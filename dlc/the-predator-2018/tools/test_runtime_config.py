@@ -2,11 +2,14 @@
 import hashlib
 import json
 import pathlib
+import subprocess
 import tempfile
 import unittest
 
 from verify_runtime_config import (CURRENT_PATH, INVENTORY_PATH, PREVIOUS_PATH,
-                                   TYPESCRIPT_PATH, TYPESCRIPT_SOURCE_COMMIT, verify_runtime_config)
+                                   TYPESCRIPT_PATH, TYPESCRIPT_SOURCE_COMMIT,
+                                   CURRENT_TYPESCRIPT_PATH, CURRENT_TYPESCRIPT_SOURCE_COMMIT,
+                                   ARCHIVED_V284_FIXTURE_EXCLUSION, verify_runtime_config)
 
 PROJECT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -16,7 +19,8 @@ class RuntimeConfigurationPins(unittest.TestCase):
         directory = tempfile.TemporaryDirectory(prefix='yautja-predator-runtime-')
         self.addCleanup(directory.cleanup)
         self.root = pathlib.Path(directory.name)
-        for name in (CURRENT_PATH, PREVIOUS_PATH, TYPESCRIPT_PATH, '.vercelignore', 'tsconfig.json'):
+        for name in (CURRENT_PATH, PREVIOUS_PATH, TYPESCRIPT_PATH, CURRENT_TYPESCRIPT_PATH,
+                     '.vercelignore', 'tsconfig.json'):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((PROJECT / name).read_bytes())
@@ -101,6 +105,101 @@ class RuntimeConfigurationPins(unittest.TestCase):
         admission['sourceCommit'] = '0' * 40
         path.write_text(json.dumps(admission))
         with self.assertRaisesRegex(AssertionError, 'Unexpected TypeScript config source'):
+            self.verify()
+
+    def test_v2_binds_exact_current_bytes_and_preserves_the_v1_chain(self):
+        report = self.verify()
+        self.assertEqual(report['typescript']['role'], 'preserved-v1-admission')
+        current = report['currentTypescript']
+        self.assertEqual(current['role'], 'current-v2-admission')
+        self.assertEqual(current['sourceCommit'], CURRENT_TYPESCRIPT_SOURCE_COMMIT)
+        self.assertEqual(current['gitBlobSha1'], '24b6abb5496be96f11cfcbada7a7fa1a2950c0b3')
+        self.assertEqual(current['sha256'], '0c16101da3a93cfd0d9b442dcc5b01eb7598050bdcfc08b3c3480ca100912849')
+        self.assertEqual(current['bytes'], 1117)
+        self.assertEqual(current['previousAdmissionGitBlob'], 'dbaaa276a8cea35b5d52fbbb2e60ba866f2f749c')
+        self.assertEqual(current['previousConfigGitBlob'], report['typescript']['gitBlobSha1'])
+        self.assertEqual(current['archiveOnlyExclusion'], ARCHIVED_V284_FIXTURE_EXCLUSION)
+        self.assertTrue(current['historicalPinPreserved'])
+
+    def test_v2_rejects_rewritten_v1_metadata_even_when_its_config_pin_is_unchanged(self):
+        path = self.root / TYPESCRIPT_PATH
+        path.write_bytes(path.read_bytes().replace(b'2026-12-09', b'2026-12-10', 1))
+        with self.assertRaisesRegex(AssertionError, 'SHA256 mismatch: ' + TYPESCRIPT_PATH):
+            self.verify()
+
+    def test_v2_cannot_repin_a_rewritten_v1_admission(self):
+        path = self.root / TYPESCRIPT_PATH
+        raw = path.read_bytes().replace(b'2026-12-09', b'2026-12-10', 1)
+        path.write_bytes(raw)
+        admission_path = self.root / CURRENT_TYPESCRIPT_PATH
+        admission = json.loads(admission_path.read_bytes())
+        admission['previousTypescriptAdmission'].update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+            gitBlobSha1=hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest())
+        admission_path.write_text(json.dumps(admission))
+        with self.assertRaisesRegex(AssertionError, 'v1 TypeScript admission must remain the immutable published source object'):
+            self.verify()
+
+    def test_v2_rejects_an_unreviewed_source_commit(self):
+        path = self.root / CURRENT_TYPESCRIPT_PATH
+        admission = json.loads(path.read_bytes())
+        admission['sourceCommit'] = '0' * 40
+        path.write_text(json.dumps(admission))
+        with self.assertRaisesRegex(AssertionError, 'Unexpected current TypeScript config source'):
+            self.verify()
+
+    def test_v2_rejects_a_broader_declared_exclusion(self):
+        path = self.root / CURRENT_TYPESCRIPT_PATH
+        admission = json.loads(path.read_bytes())
+        admission['archiveOnlyExclusion'] = 'production/**'
+        path.write_text(json.dumps(admission))
+        with self.assertRaisesRegex(AssertionError, 'Unexpected current TypeScript archive exclusion'):
+            self.verify()
+
+    def test_v2_rejects_a_truncated_mounted_config(self):
+        path = self.root / 'tsconfig.json'
+        path.write_bytes(path.read_bytes()[:-1])
+        with self.assertRaisesRegex(AssertionError, r'size mismatch: tsconfig\.json'):
+            self.verify()
+
+    def test_v2_rejects_the_previous_config_as_a_current_fallback(self):
+        self.verify()
+        path = self.root / 'tsconfig.json'
+        path.write_bytes(subprocess.check_output(
+            ['git', 'show', TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json'], cwd=PROJECT))
+        with self.assertRaisesRegex(AssertionError, r'size mismatch: tsconfig\.json'):
+            self.verify()
+
+    def test_v2_rejects_matching_mutated_configs_and_pins(self):
+        path = self.root / 'tsconfig.json'
+        original = path.read_bytes()
+        admission_path = self.root / CURRENT_TYPESCRIPT_PATH
+        original_admission = admission_path.read_bytes()
+        for mutation in ('extra-exclusion', 'compiler-option', 'include-pattern', 'whitespace'):
+            with self.subTest(mutation=mutation):
+                config = json.loads(original)
+                if mutation == 'extra-exclusion':
+                    config['exclude'].append('app/game/**')
+                elif mutation == 'compiler-option':
+                    config['compilerOptions']['strict'] = False
+                elif mutation == 'include-pattern':
+                    config['include'] = ['app/page.tsx']
+                raw = original + b'\n' if mutation == 'whitespace' else json.dumps(config).encode()
+                path.write_bytes(raw)
+                admission = json.loads(original_admission)
+                admission['currentPin'].update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                    gitBlobSha1=hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest())
+                admission_path.write_text(json.dumps(admission))
+                with self.assertRaisesRegex(AssertionError, 'current TypeScript admission must bind the exact published source blob'):
+                    self.verify()
+
+    def test_v2_rejects_symlinked_current_config(self):
+        path = self.root / 'tsconfig.json'
+        original = path.read_bytes()
+        candidate = self.root / 'same-bytes-tsconfig.json'
+        candidate.write_bytes(original)
+        path.unlink()
+        path.symlink_to(candidate)
+        with self.assertRaisesRegex(AssertionError, 'regular file without symlink traversal: tsconfig.json'):
             self.verify()
 
 

@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "HEAD",
+  "base": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "targets": [
+    "app/game/ConservationPanelV112.tsx",
+    "app/game/ConservationSpecimenV271.tsx",
+    "app/game/HunterPieceForgeV146.tsx",
+    "app/game/systems/harvestInventoryV112.ts",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV285.ts",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts"
+  ],
+  "sourceSha256": {
+    "app/game/ConservationPanelV112.tsx": "95c1be7df829ef00f85e602b0c24e70d0b1efc96ae59ea3ef64fbd5cc37ee749",
+    "app/game/ConservationSpecimenV271.tsx": "1b1a66b91bdf4fbfdbff27bf2f421c0a994a13ffdf65d1d2623c9055af424a4a",
+    "app/game/HunterPieceForgeV146.tsx": "4c1218014f9c84b38b5d7d349a966bddaffd8dcfe732860929436976ede9e275",
+    "app/game/systems/harvestInventoryV112.ts": "304d90c62970fb9c36f2e84f9807c9198531d0f80e77f53f561ca83504d49cb5",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "78a2bd4a1d756a80c53badf12f2111d5263be1e18873723c242a912f16fcd80c",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "ea21f5f3005298aa88e52f60832e1dd7d33356e45ba1d178da6a90d4ccff538b",
+    "app/game/systems/huntTrophySpriteDataV285.ts": "aeaa73ab32c786503dc6cef2c7473caaab718a11631eb5c8513d513ec63310db",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts": "2fe42de73f1003aac2886b8abd3eab048c9150cad9a274ac27d5ba43ab369018"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/ConservationPanelV112.tsx",
+    "app/game/ConservationSpecimenV271.tsx",
+    "app/game/HunterPieceForgeV146.tsx",
+    "app/game/systems/harvestInventoryV112.ts",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV285.ts",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 1186,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+      "targets": [
+        "app/game/ConservationPanelV112.tsx",
+        "app/game/ConservationSpecimenV271.tsx",
+        "app/game/HunterPieceForgeV146.tsx",
+        "app/game/systems/harvestInventoryV112.ts",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV285.ts",
+        "app/game/systems/hunterCustomizationPersistenceV146.ts"
+      ],
+      "sourceSha256": {
+        "app/game/ConservationPanelV112.tsx": "95c1be7df829ef00f85e602b0c24e70d0b1efc96ae59ea3ef64fbd5cc37ee749",
+        "app/game/ConservationSpecimenV271.tsx": "1b1a66b91bdf4fbfdbff27bf2f421c0a994a13ffdf65d1d2623c9055af424a4a",
+        "app/game/HunterPieceForgeV146.tsx": "4c1218014f9c84b38b5d7d349a966bddaffd8dcfe732860929436976ede9e275",
+        "app/game/systems/harvestInventoryV112.ts": "304d90c62970fb9c36f2e84f9807c9198531d0f80e77f53f561ca83504d49cb5",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "78a2bd4a1d756a80c53badf12f2111d5263be1e18873723c242a912f16fcd80c",
+        "app/game/systems/huntTrophySpriteDataV284.ts": "ea21f5f3005298aa88e52f60832e1dd7d33356e45ba1d178da6a90d4ccff538b",
+        "app/game/systems/huntTrophySpriteDataV285.ts": "aeaa73ab32c786503dc6cef2c7473caaab718a11631eb5c8513d513ec63310db",
+        "app/game/systems/hunterCustomizationPersistenceV146.ts": "2fe42de73f1003aac2886b8abd3eab048c9150cad9a274ac27d5ba43ab369018"
+      },
+      "checkedTargets": [
+        "app/game/ConservationPanelV112.tsx",
+        "app/game/ConservationSpecimenV271.tsx",
+        "app/game/HunterPieceForgeV146.tsx",
+        "app/game/systems/harvestInventoryV112.ts",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV285.ts",
+        "app/game/systems/hunterCustomizationPersistenceV146.ts"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 1186,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.838956125,
+          "rss": 97742848,
+          "heapTotal": 26779648,
+          "heapUsed": 15693208,
+          "external": 31624061,
+          "arrayBuffers": 212403
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 4.927969316,
+          "rss": 1011445760,
+          "heapTotal": 896196608,
+          "heapUsed": 772562848,
+          "external": 43750499,
+          "arrayBuffers": 580319
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 8.161516298,
+          "rss": 1370583040,
+          "heapTotal": 1245507584,
+          "heapUsed": 1114248008,
+          "external": 43915826,
+          "arrayBuffers": 745646
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

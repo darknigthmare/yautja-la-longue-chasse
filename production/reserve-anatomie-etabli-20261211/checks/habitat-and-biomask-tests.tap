@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: a modular fit identifies the actually selected mask, head and body preset
+ok 1 - a modular fit identifies the actually selected mask, head and body preset
+  ---
+  duration_ms: 11.564421
+  type: 'test'
+  ...
+# Subtest: source mask registration preserves all other anatomical and equipment bone registrations exactly
+ok 2 - source mask registration preserves all other anatomical and equipment bone registrations exactly
+  ---
+  duration_ms: 60.59929
+  type: 'test'
+  ...
+# Subtest: changing a modular head, mask or body selects independent fit records
+ok 3 - changing a modular head, mask or body selects independent fit records
+  ---
+  duration_ms: 49.897693
+  type: 'test'
+  ...
+# Subtest: source pivot, rotation and non-uniform scale follow the head in both directions and poses
+ok 4 - source pivot, rotation and non-uniform scale follow the head in both directions and poses
+  ---
+  duration_ms: 86.580509
+  type: 'test'
+  ...
+# Subtest: depth reorders the worn layer without mutating catalogue parts or another character
+ok 5 - depth reorders the worn layer without mutating catalogue parts or another character
+  ---
+  duration_ms: 13.124
+  type: 'test'
+  ...
+# Subtest: removing and re-equipping a mask keeps the pair profile and the selected head
+ok 6 - removing and re-equipping a mask keeps the pair profile and the selected head
+  ---
+  duration_ms: 25.969052
+  type: 'test'
+  ...
+# Subtest: the Canvas draw call receives the same fitted layer matrix and source rectangle
+ok 7 - the Canvas draw call receives the same fitted layer matrix and source rectangle
+  ---
+  duration_ms: 7.776691
+  type: 'test'
+  ...
+# Subtest: 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+ok 8 - 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+  ---
+  duration_ms: 1.894652
+  type: 'test'
+  ...
+# Subtest: vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 9 - vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 2.075864
+  type: 'test'
+  ...
+# Subtest: vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+ok 10 - vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.102704
+  type: 'test'
+  ...
+# Subtest: vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+ok 11 - vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.430466
+  type: 'test'
+  ...
+# Subtest: vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+ok 12 - vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.523906
+  type: 'test'
+  ...
+# Subtest: vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+ok 13 - vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.669964
+  type: 'test'
+  ...
+# Subtest: avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 14 - avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.609493
+  type: 'test'
+  ...
+# Subtest: avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+ok 15 - avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.605679
+  type: 'test'
+  ...
+# Subtest: avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+ok 16 - avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.70646
+  type: 'test'
+  ...
+# Subtest: avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+ok 17 - avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.611878
+  type: 'test'
+  ...
+# Subtest: avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+ok 18 - avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.729083
+  type: 'test'
+  ...
+# Subtest: khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 19 - khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.253219
+  type: 'test'
+  ...
+# Subtest: khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+ok 20 - khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.116795
+  type: 'test'
+  ...
+# Subtest: khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+ok 21 - khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.195463
+  type: 'test'
+  ...
+# Subtest: khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+ok 22 - khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.254572
+  type: 'test'
+  ...
+# Subtest: khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+ok 23 - khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.204377
+  type: 'test'
+  ...
+# Subtest: iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 24 - iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.234401
+  type: 'test'
+  ...
+# Subtest: iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+ok 25 - iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.208092
+  type: 'test'
+  ...
+# Subtest: iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+ok 26 - iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.24726
+  type: 'test'
+  ...
+# Subtest: iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+ok 27 - iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.167671
+  type: 'test'
+  ...
+# Subtest: iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+ok 28 - iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.183175
+  type: 'test'
+  ...
+# Subtest: un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+ok 29 - un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+  ---
+  duration_ms: 0.274492
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1158.402511

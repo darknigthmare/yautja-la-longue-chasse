@@ -1,0 +1,181 @@
+{
+  "schema": "planetary-fauna-art-browser-handoff-v3",
+  "date": "2026-12-10",
+  "checkout": "/workspace/scratch/60a4955ce4c8/yautja-planets-v3",
+  "baseRemoteCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "status": "frozen-local-tested-no-commit-or-push-by-art-agent",
+  "files": [
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "bytes": 4904,
+      "sha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+      "gitBlobSha": "f8d720b0788f7b1f95de4d9a2bdf07088b08f223"
+    },
+    {
+      "path": "tests/planetary-fauna-sprites-v3.test.mjs",
+      "bytes": 7956,
+      "sha256": "4f7cb4ead4534011bcb4d4add31dba1c119c7894ff5c76e249e8cff69915ca9a",
+      "gitBlobSha": "9cda68b186d95a48df836e69416edc02d8ce66db"
+    },
+    {
+      "path": "tests/browser/planetary-fauna-v3.fixture.tsx",
+      "bytes": 11729,
+      "sha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+      "gitBlobSha": "798dc277aec1f9d730416716f2cbe5da0fdf180d"
+    },
+    {
+      "path": "scripts/qa-planetary-fauna-browser-v3.mjs",
+      "bytes": 30299,
+      "sha256": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821",
+      "gitBlobSha": "823932ed787771575ed03e81b94e9034ccf3608d"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/FAUNE_REGIONALE_V3.md",
+      "bytes": 15713,
+      "sha256": "139ce1dc960ce8f900f7b9e265a2508f7d037026348ff57be067dde0ce7c92d8",
+      "gitBlobSha": "272c88a0a61b0d4c21a674764e9e1ce09d03637d"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/report.json",
+      "bytes": 889513,
+      "sha256": "ed17d6b7cb50ad7154f51a5fa359ee181b647bfc026d1b136b9cec465cedeccf",
+      "gitBlobSha": "8798c127e11a132239fe9bd3fe952c67ba52b8e0"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-01-obstacle.png",
+      "bytes": 402012,
+      "sha256": "f4a7ec82780fb8cf39e0d7b1dd67d2f3e7600e5c3d2e6a850d6d959d4e0c0661",
+      "gitBlobSha": "39428ac9b175ef885e9a28482205643329a56ee0"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-02-observation.png",
+      "bytes": 428831,
+      "sha256": "3f2f962723b595de6985a42caa73de4ecee5b2f532d8ab91c27cbf4134e48a00",
+      "gitBlobSha": "9a477ceb457f67a382c6ac27c1f51e5b27755881"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-03-blessure.png",
+      "bytes": 396314,
+      "sha256": "1dba47fddb70338d72bc2431f62f6f174141c8944be80bcd47fc6194d483b2c0",
+      "gitBlobSha": "c7eb0c06945e5a5926d8c4764c8dcd62bd41c925"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-04-reprise.png",
+      "bytes": 500889,
+      "sha256": "09d75c5a8210ff5b437a0c2dbb7812d80f92e9d747ce3f784777a29df8dcef13",
+      "gitBlobSha": "84f6e2f9e69425d0cae3bff5bd02b3d2a351f13e"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-05-carnet.png",
+      "bytes": 116798,
+      "sha256": "4b69188758319f2a15acb4467254de97303a6b8a49f1b5ec5dab34dd3a3d8249",
+      "gitBlobSha": "2bc175dc0f4d7721650730ebf513eefb5bd93b1b"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-01-obstacle.png",
+      "bytes": 375894,
+      "sha256": "6d67dafe6989e79ae71f4a6a57776781c4e277b9d80dce5ee9583ec5dd8883a1",
+      "gitBlobSha": "f95b13406613ecbace3eabeb43fe7584bb68c056"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-02-observation.png",
+      "bytes": 402444,
+      "sha256": "58da20e70f40440d9999048d3d60bb53eaf941534565da204d83b5a8b04ed750",
+      "gitBlobSha": "b01ebe6a9b67077580e3837847ff8fbaf1520b61"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-03-blessure.png",
+      "bytes": 422158,
+      "sha256": "81a5da9f42efec4fa01420edea548a3f7fa711e96c615bea2d5df52807cec932",
+      "gitBlobSha": "cef1d117b1531bf9d80832c2c5f36130eccb5788"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-04-reprise.png",
+      "bytes": 499469,
+      "sha256": "ff2f97a99bf11953d63e575153d9212c4656fe7420a97e1608a145ad6253e016",
+      "gitBlobSha": "65faf8aac03e8e9ba6cd1d27b9c51a39a32569d4"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-05-carnet.png",
+      "bytes": 117840,
+      "sha256": "612a15a5f9f4dc373fc2aa1b7e6569bfbc4c54159e82b2549e8be58cb6c5eeab",
+      "gitBlobSha": "30cab1dc078298d30207fe66b77eccd5859842a1"
+    }
+  ],
+  "restoredOriginalSources": [
+    {
+      "path": "public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png",
+      "bytes": 221990,
+      "sha256": "3134ce89c4f0f078c94e99cdf2762dffabf3709c3bdb5ab447b5db35c8c19a3e",
+      "gitBlobSha": "d5ff834fb2add9b4ebaafecc4d7aecc664944b64"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/spore-tick-sheet.png",
+      "bytes": 244065,
+      "sha256": "bfe1c21b36ab0b25ae33b7b33cef422def6d06fa5f0711a038db006bc1d33093",
+      "gitBlobSha": "74341e553192f6c8b7a0cea2711e9dad56087ef3"
+    }
+  ],
+  "runtimeSourceHashes": {
+    "app/game/PlanetaryExpeditionV1.tsx": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+    "app/game/HuntCanvas.tsx": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+    "app/game/huntPlanetaryFaunaSpriteV3.ts": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+    "app/game/huntAuthoredSceneV1.ts": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+    "app/game/systems/planetaryFaunaV3.ts": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+    "app/game/systems/planetaryExpeditionV3.ts": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+    "app/game/systems/planetarySceneCheckpointV3.ts": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+    "app/game/systems/planetaryJournalV2.ts": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8",
+    "app/game/systems/planetaryPersistenceV1.ts": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf",
+    "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+    "app/game/systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+    "app/game/systems/huntCustomLevelV1.ts": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02",
+    "app/game/save.ts": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+    "tests/browser/planetary-fauna-v3.fixture.tsx": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+    "scripts/qa-planetary-fauna-browser-v3.mjs": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821"
+  },
+  "qa": {
+    "spriteTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "browserChecks": {
+      "passed": 56,
+      "failed": 0
+    },
+    "browser": "158.0.8127.0",
+    "javascriptErrors": 0,
+    "ownFaunaAndPlanetaryResourceFailures": 0,
+    "historicalMissingResourcePaths": 138,
+    "changedSourcesDuringRun": [],
+    "screenshotsInspectedIndividually": 10,
+    "humanArtApproval": false,
+    "canonCertification": false,
+    "fullGameClientJourney": false,
+    "limitations": [
+      "Both 01-obstacle captures precede camera catch-up; LOS proof is the native V scan, world geometry and assertions, not those two images.",
+      "Historical hunter/HUD/ship assets missing in sparse checkout; native hunter fallback visible. The two fauna sheets and planetary props are original images loaded successfully.",
+      "Geometry setup explicitly moves only the player and adds/removes a temporary wall. Native scan/combat/health/objective/checkpoint/result are not injected.",
+      "Browser reports are confirmed native withdrawals; representative physical extractions belong to the separate native V3 report."
+    ]
+  },
+  "ci": {
+    "command": "node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs",
+    "node": "24.x",
+    "chromiumSelection": [
+      "PLANETARY_UI_QA_CHROMIUM",
+      "PLANETARY_QA_CHROMIUM_PATH",
+      "/tmp/chromium",
+      "playwright-core chromium.executablePath()"
+    ],
+    "outputOverride": "PLANETARY_FAUNA_UI_QA_OUT",
+    "dependencies": [
+      "existing esbuild",
+      "existing playwright-core",
+      "existing React/ReactDOM and app import graph",
+      "installed Chromium with Linux runtime libraries"
+    ],
+    "runSequentiallyAfterNativeTests": true
+  }
+}

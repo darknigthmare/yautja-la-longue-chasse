@@ -1,0 +1,53 @@
+{
+  "recordedAtUtc": "2026-12-11T12:49:55.039156+00:00",
+  "baseCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "scope": "Local uncommitted domain V4 with shared native integration; no full TypeScript, build, inventory, browser, commit or publication run by this agent.",
+  "domain": {
+    "command": "node --test --test-concurrency=1 tests/planetary-fauna-v4.test.mjs",
+    "log": "domain-02.log",
+    "exitCode": 0,
+    "pass": 11,
+    "fail": 0,
+    "skip": 0,
+    "layouts": 240,
+    "worlds": 40,
+    "regions": 120,
+    "individuals": 130,
+    "historicalIndividualsUnchanged": 120,
+    "newContacts": 10,
+    "addedSites": 8
+  },
+  "lint": {
+    "command": "node node_modules/eslint/bin/eslint.js app/game/systems/planetaryFaunaV4.ts app/game/systems/planetaryExpeditionV4.ts app/game/systems/planetarySceneCheckpointV4.ts tests/planetary-fauna-v4.test.mjs",
+    "log": "lint-02.log",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "coverage": [
+    "240 valid levels and both approaches; identical legacy actor geometry, stats and sprites",
+    "All added patrol body extents outside hazards, pits, camp, landing, entrance and solid barriers",
+    "Active V1/V2/V3 rejection; closed migration with exact V3 animal/date/receipt and logistics",
+    "Ordered bounded roster readers and reports; one shared difficulty for every actor",
+    "Independent health, death and first observations across returns, routes and difficulty",
+    "Dormant contact guards, accessor rejection, no healing or resurrection, no implicit rewards",
+    "Exact successor replay and full native decoder boundary retained"
+  ],
+  "remainingQualification": [
+    "Parent native multi-contact suite",
+    "Agent UI integration/browser recipe",
+    "Independent source/release qualification"
+  ],
+  "sourceFilesSha256": {
+    "app/game/systems/planetaryFaunaV4.ts": "555b0c998622e3e8777357b765a6f8aaf1bf51d7e476bf72c9e47e6a49cac004",
+    "app/game/systems/planetaryExpeditionV4.ts": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d",
+    "app/game/systems/planetarySceneCheckpointV4.ts": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3",
+    "tests/planetary-fauna-v4.test.mjs": "f55423a9135e35fb2ab523bed4a166d45f1a597b26e74f360e351cfbe055e21c"
+  },
+  "logsSha256": {
+    "domain-01.log": "ece5a581f317afb97aa269869914726e0a562e43688987d928c5a72e181cf1d8",
+    "domain-02.log": "b04e45c704d5f79b534c712c758d4f48afd8f7acd5834713612fb5e670bc333a",
+    "lint-01.log": "5009bdc04cb0bf1f480b6752a529f5b6474bc1e44625b3fdc29ad349268c181c",
+    "lint-02.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

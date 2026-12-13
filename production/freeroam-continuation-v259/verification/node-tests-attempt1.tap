@@ -1,0 +1,1553 @@
+TAP version 13
+# Subtest: every selectable native mask has twelve independent keys without changing inherited art registration
+ok 1 - every selectable native mask has twelve independent keys without changing inherited art registration
+  ---
+  duration_ms: 38.096204
+  type: 'test'
+  ...
+# Subtest: one mask/head adjustment never changes another body, head style, mask or edition
+ok 2 - one mask/head adjustment never changes another body, head style, mask or edition
+  ---
+  duration_ms: 0.842327
+  type: 'test'
+  ...
+# Subtest: pivot is resolution independent and remains fixed under rotation/scale before translation
+ok 3 - pivot is resolution independent and remains fixed under rotation/scale before translation
+  ---
+  duration_ms: 0.301864
+  type: 'test'
+  ...
+# Subtest: all three laser ports follow the corrected mask in animated poses and either facing
+ok 4 - all three laser ports follow the corrected mask in animated poses and either facing
+  ---
+  duration_ms: 7.105335
+  type: 'test'
+  ...
+# Subtest: legacy saves and absent/corrupt fits retain the previous registration
+ok 5 - legacy saves and absent/corrupt fits retain the previous registration
+  ---
+  duration_ms: 1.671433
+  type: 'test'
+  ...
+# Subtest: invalid input cannot introduce non-finite transforms, prototype entries or out-of-range settings
+ok 6 - invalid input cannot introduce non-finite transforms, prototype entries or out-of-range settings
+  ---
+  duration_ms: 0.479692
+  type: 'test'
+  ...
+# Subtest: reset affects only the active pair and editing does not mutate an older appearance
+ok 7 - reset affects only the active pair and editing does not mutate an older appearance
+  ---
+  duration_ms: 0.37902
+  type: 'test'
+  ...
+# Subtest: a shared catalogue fit applies without a player save and personal settings override it independently
+ok 8 - a shared catalogue fit applies without a player save and personal settings override it independently
+  ---
+  duration_ms: 0.291888
+  type: 'test'
+  ...
+# Subtest: body/head choices and complete preset/outfit changes preserve inactive fitting records
+ok 9 - body/head choices and complete preset/outfit changes preserve inactive fitting records
+  ---
+  duration_ms: 0.83771
+  type: 'test'
+  ...
+# Subtest: campaign storage, export/import and normalization retain exact fits for inactive heads too
+ok 10 - campaign storage, export/import and normalization retain exact fits for inactive heads too
+  ---
+  duration_ms: 27.86852
+  type: 'test'
+  ...
+# Subtest: a failed storage write preserves the adjusted draft and reports failure
+ok 11 - a failed storage write preserves the adjusted draft and reports failure
+  ---
+  duration_ms: 1.706196
+  type: 'test'
+  ...
+# Subtest: outfits and portable share codes retain independent fitting records
+ok 12 - outfits and portable share codes retain independent fitting records
+  ---
+  duration_ms: 1.453766
+  type: 'test'
+  ...
+# Subtest: the original Feral backpack identity, socket and complete opaque silhouette survive the retained clip
+ok 13 - the original Feral backpack identity, socket and complete opaque silhouette survive the retained clip
+  ---
+  duration_ms: 101.557483
+  type: 'test'
+  ...
+# 743215 source pixels with alpha >= 128 retained; source bytes unchanged
+# Subtest: exact-reference and source guards reject substituted identities and unselected cosmetics
+ok 14 - exact-reference and source guards reject substituted identities and unselected cosmetics
+  ---
+  duration_ms: 2.020478
+  type: 'test'
+  ...
+# Subtest: the rigid source follows every current anatomy and pose without changing the solved body
+ok 15 - the rigid source follows every current anatomy and pose without changing the solved body
+  ---
+  duration_ms: 333.280909
+  type: 'test'
+  ...
+# 2352 anatomy/pose/direction/scale cases; maximum attachment gap 8.038873388460929e-14 px
+# Subtest: arms cannot drag the backpack and turning mirrors all retained source corners
+ok 16 - arms cannot drag the backpack and turning mirrors all retained source corners
+  ---
+  duration_ms: 0.850138
+  type: 'test'
+  ...
+# Subtest: selection, removal and save/reload preserve anatomy, part overrides, equipment and Golden Angel
+ok 17 - selection, removal and save/reload preserve anatomy, part overrides, equipment and Golden Angel
+  ---
+  duration_ms: 14.259421
+  type: 'test'
+  ...
+# Subtest: Canvas shares owner alpha, validates image readiness and restores context even when a draw fails
+ok 18 - Canvas shares owner alpha, validates image readiness and restores context even when a draw fails
+  ---
+  duration_ms: 0.843027
+  type: 'test'
+  ...
+# Subtest: the DOM layer keeps the exact source once, its clip and owner matrix without imposing opacity
+ok 19 - the DOM layer keeps the exact source once, its clip and owner matrix without imposing opacity
+  ---
+  duration_ms: 8.205268
+  type: 'test'
+  ...
+# Subtest: Feral medical image keeps its exact source, visible grip and contact; no false artistic promotion
+ok 20 - Feral medical image keeps its exact source, visible grip and contact; no false artistic promotion
+  ---
+  duration_ms: 63.601668
+  type: 'test'
+  ...
+# Subtest: real official selection survives save/reload and removal without medicine or inventory mutation
+ok 21 - real official selection survives save/reload and removal without medicine or inventory mutation
+  ---
+  duration_ms: 10.267425
+  type: 'test'
+  ...
+# Subtest: 120-frame treatment on every current body keeps source rigid, attached and deterministic
+ok 22 - 120-frame treatment on every current body keeps source rigid, attached and deterministic
+  ---
+  duration_ms: 5316.70792
+  type: 'test'
+  ...
+# 20160 complete treatment frames; grip 8.038873388460929e-14px, contact 2.0495186137532014e-13px
+# Subtest: loaded cosmetic replaces only the tool, respects owner alpha; failed image retains default clamp
+ok 23 - loaded cosmetic replaces only the tool, respects owner alpha; failed image retains default clamp
+  ---
+  duration_ms: 14.365151
+  type: 'test'
+  ...
+# Subtest: the actual mounted preloader waits for the exact Golden images, retains their dimensions and does not reload on animation ticks
+ok 24 - the actual mounted preloader waits for the exact Golden images, retains their dimensions and does not reload on animation ticks
+  ---
+  duration_ms: 96.144504
+  type: 'test'
+  ...
+# Subtest: a missing or malformed Golden source blocks the actual mounted composition and its retry recovers without changing the saved selection
+ok 25 - a missing or malformed Golden source blocks the actual mounted composition and its retry recovers without changing the saved selection
+  ---
+  duration_ms: 42.658002
+  type: 'test'
+  ...
+# Subtest: removing the equipped sword cancels its pending preload and an old image completion cannot replace the new status
+ok 26 - removing the equipped sword cancels its pending preload and an old image completion cannot replace the new status
+  ---
+  duration_ms: 5.854132
+  type: 'test'
+  ...
+# Subtest: the actual mounted preloader waits for Feral, rejects wrong dimensions, retries and cancels its removed selection
+ok 27 - the actual mounted preloader waits for Feral, rejects wrong dimensions, retries and cancels its removed selection
+  ---
+  duration_ms: 10.565504
+  type: 'test'
+  ...
+# Subtest: optional official equipment belongs to the rider previews and cannot block the required mounted composition
+ok 28 - optional official equipment belongs to the rider previews and cannot block the required mounted composition
+  ---
+  duration_ms: 50.309359
+  type: 'test'
+  ...
+# Subtest: the retained sheath and hilt fit the actual fixed mounted cameras without altering rider contacts
+ok 29 - the retained sheath and hilt fit the actual fixed mounted cameras without altering rider contacts
+  ---
+  duration_ms: 5427.476704
+  type: 'test'
+  ...
+# 1680 actual mount/body/pose/facing camera cases
+# Subtest: the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed
+ok 30 - the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed
+  ---
+  duration_ms: 279.993154
+  type: 'test'
+  ...
+# 24 actual renderer cases; other-weapon matrices match the same actor without the sword
+# Subtest: Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack
+ok 31 - Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack
+  ---
+  duration_ms: 760.059242
+  type: 'test'
+  ...
+# 24 actual Hunt/DOM/traversal combinations, source-accurate image dimensions and actor alpha
+# Subtest: switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy
+ok 32 - switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy
+  ---
+  duration_ms: 82.947028
+  type: 'test'
+  ...
+# Subtest: the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images
+ok 33 - the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images
+  ---
+  duration_ms: 0.967794
+  type: 'test'
+  ...
+# Subtest: production DOM and traversal layers keep the same secondary sword without suppressing another hand model
+ok 34 - production DOM and traversal layers keep the same secondary sword without suppressing another hand model
+  ---
+  duration_ms: 121.104742
+  type: 'test'
+  ...
+# Subtest: a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization
+ok 35 - a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization
+  ---
+  duration_ms: 10.971688
+  type: 'test'
+  ...
+# Subtest: the retained sheath and sword identities, measured sockets and visible hilt match their unchanged pixels
+ok 36 - the retained sheath and sword identities, measured sockets and visible hilt match their unchanged pixels
+  ---
+  duration_ms: 182.008075
+  type: 'test'
+  ...
+# Subtest: the carried model and actual active slot own draw/stow, with no phantom sheath or duplicate equipment
+ok 37 - the carried model and actual active slot own draw/stow, with no phantom sheath or duplicate equipment
+  ---
+  duration_ms: 3.661482
+  type: 'test'
+  ...
+# Subtest: source blade and sheath remain rigid, seated and mirrored through all poses and every existing modular bind
+ok 38 - source blade and sheath remain rigid, seated and mirrored through all poses and every existing modular bind
+  ---
+  duration_ms: 239.881865
+  type: 'test'
+  ...
+# 2352 measured rig/pose/scale cases; maximum seating gap 1.7288250917028502e-13 px
+# Subtest: arm rotation cannot drag the back assembly; turning mirrors its source pixels around the rig
+ok 39 - arm rotation cannot drag the back assembly; turning mirrors its source pixels around the rig
+  ---
+  duration_ms: 1.121185
+  type: 'test'
+  ...
+# Subtest: exact-reference selection survives existing saves and cannot bypass sword ownership
+ok 40 - exact-reference selection survives existing saves and cannot bypass sword ownership
+  ---
+  duration_ms: 17.584274
+  type: 'test'
+  ...
+# Subtest: all six bodies retain their own anatomy, worn mask, registered armour and selected wrist computer
+ok 41 - all six bodies retain their own anatomy, worn mask, registered armour and selected wrist computer
+  ---
+  duration_ms: 11.218038
+  type: 'test'
+  ...
+# Subtest: user cutouts and a removed mask survive free-roam and mounted selection without a native body substitute
+ok 42 - user cutouts and a removed mask survive free-roam and mounted selection without a native body substitute
+  ---
+  duration_ms: 34.093896
+  type: 'test'
+  ...
+# Subtest: transport art belongs to the selected identity; unsupported IDs never borrow Kha-rha or skimmer
+ok 43 - transport art belongs to the selected identity; unsupported IDs never borrow Kha-rha or skimmer
+  ---
+  duration_ms: 0.63885
+  type: 'test'
+  ...
+# Subtest: seat and both feet stay attached across six bodies, builds, speeds and 16 transport headings
+ok 44 - seat and both feet stay attached across six bodies, builds, speeds and 16 transport headings
+  ---
+  duration_ms: 112.534882
+  type: 'test'
+  ...
+# Subtest: body, armour and grip layers belong to exactly one mounted depth pass
+ok 45 - body, armour and grip layers belong to exactly one mounted depth pass
+  ---
+  duration_ms: 3.367671
+  type: 'test'
+  ...
+# Subtest: selected trophy adornments remain attached to the pelvis during traversal
+ok 46 - selected trophy adornments remain attached to the pelvis during traversal
+  ---
+  duration_ms: 1.445893
+  type: 'test'
+  ...
+# Subtest: reduced motion is deterministic and does not change the stored appearance
+ok 47 - reduced motion is deterministic and does not change the stored appearance
+  ---
+  duration_ms: 0.741224
+  type: 'test'
+  ...
+# Subtest: four calibrated stations retain exact source pixels and never accept the wrong transport kind
+not ok 48 - four calibrated stations retain exact source pixels and never accept the wrong transport kind
+  ---
+  duration_ms: 81.53585
+  type: 'test'
+  location: '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/homeworld-traversal-profiles-v251.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/public/game/mobility/v1/05_scout_grav_sled__3q_left.png'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:621:18)
+    readFileSync (node:fs:487:35)
+    TestContext.<anonymous> (file:///workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/homeworld-traversal-profiles-v251.test.mjs:33:19)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: standing feet stay on the deck and seated pelvis stays on the cushion across authored bodies and both headings
+ok 49 - standing feet stay on the deck and seated pelvis stays on the cushion across authored bodies and both headings
+  ---
+  duration_ms: 8566.161948
+  type: 'test'
+  ...
+# Subtest: standing balance follows actual stature and freezes with reduced motion
+ok 50 - standing balance follows actual stature and freezes with reduced motion
+  ---
+  duration_ms: 2.172639
+  type: 'test'
+  ...
+# {"configurations":7878,"appearances":101,"worstFootError":5.684341886080802e-14,"worstHandError":5.946160873610396}
+# Subtest: thirteen new seats and the four previous stations retain exact source pixels and transport identity
+ok 51 - thirteen new seats and the four previous stations retain exact source pixels and transport identity
+  ---
+  duration_ms: 1048.540687
+  type: 'test'
+  ...
+# Subtest: all authored bodies retain their anatomy and seat contact on thirteen vehicles at both headings
+ok 52 - all authored bodies retain their anatomy and seat contact on thirteen vehicles at both headings
+  ---
+  duration_ms: 21265.820202
+  type: 'test'
+  ...
+# Subtest: complete machine review distinguishes the open Burrower from closed cabins and the uncrewed catalogue drone
+ok 53 - complete machine review distinguishes the open Burrower from closed cabins and the uncrewed catalogue drone
+  ---
+  duration_ms: 1.59506
+  type: 'test'
+  ...
+# {"configurations":1818,"appearances":101,"worstFootError":4.0194366942304644e-14,"worstHandError":5.6871505617685205,"worstHandCase":{"modelId":"escape_orb","appearanceId":"series03-narin-twin-cannon","heading":0,"speed":200,"distance":137,"errors":{"saddle":2.842170943040401e-14,"handFront":0.13754349269691793,"handBack":5.6871505617685205,"footFront":1.4210854715202004e-14,"footBack":0}}}
+# Subtest: three observed seats retain exact source images, source roles and four unresolved driver stations
+ok 54 - three observed seats retain exact source images, source roles and four unresolved driver stations
+  ---
+  duration_ms: 605.647193
+  type: 'test'
+  ...
+# Subtest: three new seats keep contacts and limb lengths for 67 appearances, two directions and three speeds
+ok 55 - three new seats keep contacts and limb lengths for 67 appearances, two directions and three speeds
+  ---
+  duration_ms: 5367.457497
+  type: 'test'
+  ...
+# Subtest: actual renderer clips all occupant passes, restores state and puts glass patches after hands
+ok 56 - actual renderer clips all occupant passes, restores state and puts glass patches after hands
+  ---
+  duration_ms: 2.191867
+  type: 'test'
+  ...
+# Subtest: previous stations preserve their pass order and closed cabins still have no exterior rider
+ok 57 - previous stations preserve their pass order and closed cabins still have no exterior rider
+  ---
+  duration_ms: 0.53162
+  type: 'test'
+  ...
+# {"configurations":1926,"appearances":107,"worstContactError":0.000009662939684484987,"worstFootAndSeatError":5.818755025955795e-14,"worstSupportDisplacementAtZoom1":17.557753149705867}
+# Subtest: Deployment Skiff uses the observed passenger seat with unchanged source and ownership
+ok 58 - Deployment Skiff uses the observed passenger seat with unchanged source and ownership
+  ---
+  duration_ms: 61.896792
+  type: 'test'
+  ...
+# Subtest: adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom
+ok 59 - adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom
+  ---
+  duration_ms: 10277.071732
+  type: 'test'
+  ...
+# Subtest: the short-leg failure is detected without the declared rest adaptation, while prior stations opt out
+ok 60 - the short-leg failure is detected without the declared rest adaptation, while prior stations opt out
+  ---
+  duration_ms: 63.153655
+  type: 'test'
+  ...
+# Subtest: real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket
+ok 61 - real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket
+  ---
+  duration_ms: 1.169898
+  type: 'test'
+  ...
+# Subtest: missing stations do not paint a fictitious driver in the cargo cage or workshop
+ok 62 - missing stations do not paint a fictitious driver in the cargo cage or workshop
+  ---
+  duration_ms: 0.458279
+  type: 'test'
+  ...
+# Subtest: movement preserves preparation and performs the command without consuming a charge
+ok 63 - movement preserves preparation and performs the command without consuming a charge
+  ---
+  duration_ms: 153.806053
+  type: 'test'
+  ...
+# Subtest: a hit interrupts the paid application and a reload preserves its exact progress
+ok 64 - a hit interrupts the paid application and a reload preserves its exact progress
+  ---
+  duration_ms: 218.49224
+  type: 'test'
+  ...
+# Subtest: pause freezes a treatment, and Second Wind still spends a separate available charge
+ok 65 - pause freezes a treatment, and Second Wind still spends a separate available charge
+  ---
+  duration_ms: 71.71164
+  type: 'test'
+  ...
+# Subtest: legacy checkpoints load without a treatment and an invalid treatment is rejected
+ok 66 - legacy checkpoints load without a treatment and an invalid treatment is rejected
+  ---
+  duration_ms: 32.620002
+  type: 'test'
+  ...
+# Subtest: latched aim interrupts treatment exactly like physical aim
+ok 67 - latched aim interrupts treatment exactly like physical aim
+  ---
+  duration_ms: 14.526421
+  type: 'test'
+  ...
+# Subtest: a Wristcomp field survey interrupts a paid treatment without losing the dose
+ok 68 - a Wristcomp field survey interrupts a paid treatment without losing the dose
+  ---
+  duration_ms: 71.291618
+  type: 'test'
+  ...
+# Subtest: every installed whole-body selection drops unrelated Assassin and PHG identities without changing native controls or equipment
+ok 69 - every installed whole-body selection drops unrelated Assassin and PHG identities without changing native controls or equipment
+  ---
+  duration_ms: 33.934087
+  type: 'test'
+  ...
+# Subtest: the three exact V250 profile/body links survive matching reselection and reject cross-body identities
+ok 70 - the three exact V250 profile/body links survive matching reselection and reject cross-body identities
+  ---
+  duration_ms: 3.746853
+  type: 'test'
+  ...
+# Subtest: returning explicitly to native bodies removes a source-bound profile but preserves a native Assassin fallback
+ok 71 - returning explicitly to native bodies removes a source-bound profile but preserves a native Assassin fallback
+  ---
+  duration_ms: 14.283644
+  type: 'test'
+  ...
+# Subtest: raw legacy saves repair only an admitted modular body and preserve all nonappearance campaign state through real persistence
+ok 72 - raw legacy saves repair only an admitted modular body and preserve all nonappearance campaign state through real persistence
+  ---
+  duration_ms: 28.986308
+  type: 'test'
+  ...
+# Subtest: invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions
+ok 73 - invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions
+  ---
+  duration_ms: 1.570341
+  type: 'test'
+  ...
+# Subtest: individual grafts preserve their source-bound base identity and measured parts through normalization
+ok 74 - individual grafts preserve their source-bound base identity and measured parts through normalization
+  ---
+  duration_ms: 57.883602
+  type: 'test'
+  ...
+# Subtest: the real DOM world preview reports the effective modular proportions for a stale Assassin save
+ok 75 - the real DOM world preview reports the effective modular proportions for a stale Assassin save
+  ---
+  duration_ms: 114.415461
+  type: 'test'
+  ...
+# Subtest: each actual PHG reference replaces the masking modular body and round-trips before a new modular selection
+ok 76 - each actual PHG reference replaces the masking modular body and round-trips before a new modular selection
+  ---
+  duration_ms: 36.560495
+  type: 'test'
+  ...
+# Subtest: an explicit valid modular backpack takes over Feral while invalid choices and other slots preserve it
+ok 77 - an explicit valid modular backpack takes over Feral while invalid choices and other slots preserve it
+  ---
+  duration_ms: 17.611838
+  type: 'test'
+  ...
+# Subtest: City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory
+ok 78 - City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory
+  ---
+  duration_ms: 1.44342
+  type: 'test'
+  ...
+# Subtest: the preserved City master and two fixed pieces retain their source identities and have no claimed City mount
+ok 79 - the preserved City master and two fixed pieces retain their source identities and have no claimed City mount
+  ---
+  duration_ms: 198.475929
+  type: 'test'
+  ...
+# Subtest: the actual catalogue action survives save normalization without changing body, inventory or loadout
+ok 80 - the actual catalogue action survives save normalization without changing body, inventory or loadout
+  ---
+  duration_ms: 30.773826
+  type: 'test'
+  ...
+# Subtest: a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip
+ok 81 - a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip
+  ---
+  duration_ms: 0.828776
+  type: 'test'
+  ...
+# Subtest: named film morphologies reuse source IDs and survive save normalization without granting equipment
+ok 82 - named film morphologies reuse source IDs and survive save normalization without granting equipment
+  ---
+  duration_ms: 28.804605
+  type: 'test'
+  ...
+# Subtest: unconfirmed aliases do not become invented species or silently modify old saves
+ok 83 - unconfirmed aliases do not become invented species or silently modify old saves
+  ---
+  duration_ms: 0.390477
+  type: 'test'
+  ...
+# Subtest: coverage accounts for all source categories and never promotes a fixed study to a runtime module
+ok 84 - coverage accounts for all source categories and never promotes a fixed study to a runtime module
+  ---
+  duration_ms: 9.340793
+  type: 'test'
+  ...
+# Subtest: editing either belt position preserves the neighbour, authored IDs, colors and other mounts
+ok 85 - editing either belt position preserves the neighbour, authored IDs, colors and other mounts
+  ---
+  duration_ms: 0.868506
+  type: 'test'
+  ...
+# Subtest: backpack edits obey capacity and compartment compatibility without discarding other contents
+ok 86 - backpack edits obey capacity and compartment compatibility without discarding other contents
+  ---
+  duration_ms: 0.783177
+  type: 'test'
+  ...
+# Subtest: all fine assembly fields persist together with an existing campaign without changing combat inventory
+ok 87 - all fine assembly fields persist together with an existing campaign without changing combat inventory
+  ---
+  duration_ms: 4.152794
+  type: 'test'
+  ...
+# Subtest: native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure
+ok 88 - native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure
+  ---
+  duration_ms: 74.913572
+  type: 'test'
+  ...
+# Subtest: City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly
+ok 89 - City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly
+  ---
+  duration_ms: 63.49793
+  type: 'test'
+  ...
+# Subtest: Lasershot readiness requires the carried model, master and all nine correctly decoded pieces
+ok 90 - Lasershot readiness requires the carried model, master and all nine correctly decoded pieces
+  ---
+  duration_ms: 6.213092
+  type: 'test'
+  ...
+# Subtest: actual native and modular layers replace the Lasershot hand, glove and housing together and recover together
+ok 91 - actual native and modular layers replace the Lasershot hand, glove and housing together and recover together
+  ---
+  duration_ms: 77.271189
+  type: 'test'
+  ...
+# Subtest: the real nine-part Lasershot draw follows the solved wrist for both anatomies and headings without blade fading
+ok 92 - the real nine-part Lasershot draw follows the solved wrist for both anatomies and headings without blade fading
+  ---
+  duration_ms: 110.360603
+  type: 'test'
+  ...
+# Subtest: a replaced native hand is not an image dependency of the ready Lasershot anatomy
+ok 93 - a replaced native hand is not an image dependency of the ready Lasershot anatomy
+  ---
+  duration_ms: 3.344963
+  type: 'test'
+  ...
+# Subtest: medical contact redraws the replacement claw above the kit without reviving the original hand or glove
+ok 94 - medical contact redraws the replacement claw above the kit without reviving the original hand or glove
+  ---
+  duration_ms: 81.708474
+  type: 'test'
+  ...
+# Subtest: Hunt preloads only the selected knee sources and deduplicates a source used on both sides
+ok 95 - Hunt preloads only the selected knee sources and deduplicates a source used on both sides
+  ---
+  duration_ms: 2.803502
+  type: 'test'
+  ...
+# Subtest: Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha
+ok 96 - Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha
+  ---
+  duration_ms: 80.334109
+  type: 'test'
+  ...
+# Subtest: native knees stay in their leg passes before arms, hands and wrist equipment
+ok 97 - native knees stay in their leg passes before arms, hands and wrist equipment
+  ---
+  duration_ms: 3.281067
+  type: 'test'
+  ...
+# Subtest: traversal retains the original chest and wrist until each selected assembly is decoded
+ok 98 - traversal retains the original chest and wrist until each selected assembly is decoded
+  ---
+  duration_ms: 58.278925
+  type: 'test'
+  ...
+# Subtest: traversal never applies City artwork through a different equipped wrist computer
+ok 99 - traversal never applies City artwork through a different equipped wrist computer
+  ---
+  duration_ms: 5.124173
+  type: 'test'
+  ...
+# Subtest: the traversal replacement hand draws nine parts and restores anatomy on any missing part
+ok 100 - the traversal replacement hand draws nine parts and restores anatomy on any missing part
+  ---
+  duration_ms: 99.47265
+  type: 'test'
+  ...
+# Subtest: traversal replaces each knee independently in native, modular and mounted views
+ok 101 - traversal replaces each knee independently in native, modular and mounted views
+  ---
+  duration_ms: 77.950404
+  type: 'test'
+  ...
+# Subtest: traversal keeps knee layers attached to the mounted near/far leg passes
+ok 102 - traversal keeps knee layers attached to the mounted near/far leg passes
+  ---
+  duration_ms: 2.919256
+  type: 'test'
+  ...
+# Subtest: an explicit recovery refreshes deduplicated exact URLs and checks source pixels, without loading on animation rerenders
+ok 103 - an explicit recovery refreshes deduplicated exact URLs and checks source pixels, without loading on animation rerenders
+  ---
+  duration_ms: 11.294846
+  type: 'test'
+  ...
+# Subtest: an HTTP refusal cannot clear the visual failure; the next deliberate retry can recover
+ok 104 - an HTTP refusal cannot clear the visual failure; the next deliberate retry can recover
+  ---
+  duration_ms: 3.084749
+  type: 'test'
+  ...
+# Subtest: wrong dimensions, corrupt decoding and empty old parts remain failures until valid images return
+ok 105 - wrong dimensions, corrupt decoding and empty old parts remain failures until valid images return
+  ---
+  duration_ms: 16.846804
+  type: 'test'
+  ...
+# Subtest: changing the body aborts its pending refresh and returning to it does not resurrect an abandoned retry
+ok 106 - changing the body aborts its pending refresh and returning to it does not resurrect an abandoned retry
+  ---
+  duration_ms: 2.755404
+  type: 'test'
+  ...
+# Subtest: unmount aborts a blocked decoder and late pixels cannot report recovery
+ok 107 - unmount aborts a blocked decoder and late pixels cannot report recovery
+  ---
+  duration_ms: 2.272618
+  type: 'test'
+  ...
+# Subtest: a replacement retry cancels the previous refresh even when the source identity is unchanged
+ok 108 - a replacement retry cancels the previous refresh even when the source identity is unchanged
+  ---
+  duration_ms: 2.478077
+  type: 'test'
+  ...
+# Subtest: optional initial preload waits for decoded exact pixels without a cache refresh or rerender churn
+ok 109 - optional initial preload waits for decoded exact pixels without a cache refresh or rerender churn
+  ---
+  duration_ms: 5.352199
+  type: 'test'
+  ...
+# Subtest: failed initial pixels stay blocked through an HTTP-failed retry, then recover with a verified refresh
+ok 110 - failed initial pixels stay blocked through an HTTP-failed retry, then recover with a verified refresh
+  ---
+  duration_ms: 2.543886
+  type: 'test'
+  ...
+# Subtest: initial preload cancels on source changes, option removal and unmount without reusing late decoded pixels
+ok 111 - initial preload cancels on source changes, option removal and unmount without reusing late decoded pixels
+  ---
+  duration_ms: 7.322562
+  type: 'test'
+  ...
+# Subtest: one failed optional image preserves independent decoded equipment through a deliberate retry
+ok 112 - one failed optional image preserves independent decoded equipment through a deliberate retry
+  ---
+  duration_ms: 2.855734
+  type: 'test'
+  ...
+# Subtest: a DOM error after preload invalidates only its source; old selection errors cannot poison the replacement
+ok 113 - a DOM error after preload invalidates only its source; old selection errors cannot poison the replacement
+  ---
+  duration_ms: 4.358885
+  type: 'test'
+  ...
+# Subtest: a source that fails a later refresh loses its earlier decoded readiness
+ok 114 - a source that fails a later refresh loses its earlier decoded readiness
+  ---
+  duration_ms: 3.401285
+  type: 'test'
+  ...
+# Subtest: both original knee sources preserve archive identity, complete pixels and honest art status
+ok 115 - both original knee sources preserve archive identity, complete pixels and honest art status
+  ---
+  duration_ms: 231.528718
+  type: 'test'
+  ...
+# archive-20261204:jungle-knee-guard-left: 455066 visible pixels; source unchanged
+# archive-20261204:jungle-knee-guard-right: 590489 visible pixels; source unchanged
+# Subtest: normalization admits exact source IDs and own side keys only; older appearances gain no field
+ok 116 - normalization admits exact source IDs and own side keys only; older appearances gain no field
+  ---
+  duration_ms: 35.641408
+  type: 'test'
+  ...
+# Subtest: independent selection and removal survive real save normalization without replacing Boar, anatomy or inventory
+ok 117 - independent selection and removal survive real save normalization without replacing Boar, anatomy or inventory
+  ---
+  duration_ms: 2.974102
+  type: 'test'
+  ...
+# Subtest: each source can occupy either stable rig side; hidden armor requests no assets and duplicate sources load once
+ok 118 - each source can occupy either stable rig side; hidden armor requests no assets and duplicate sources load once
+  ---
+  duration_ms: 3.327534
+  type: 'test'
+  ...
+# Subtest: outfits, mode assignment and share codes preserve both guards through their existing normalization
+ok 119 - outfits, mode assignment and share codes preserve both guards through their existing normalization
+  ---
+  duration_ms: 4.626928
+  type: 'test'
+  ...
+# Subtest: all native morphs and modular anatomies keep rigid guards attached through poses, mirroring and world scale
+ok 120 - all native morphs and modular anatomies keep rigid guards attached through poses, mirroring and world scale
+  ---
+  duration_ms: 656.295564
+  type: 'test'
+  ...
+# 2848 final-frame cases, 5696 rigid guards; maximum attachment error 6.355287432313019e-14px
+# Subtest: native front patella keeps the measured six-body registration, separate from the skeleton pivot
+ok 121 - native front patella keeps the measured six-body registration, separate from the skeleton pivot
+  ---
+  duration_ms: 0.916148
+  type: 'test'
+  ...
+# Subtest: ready sides are independent and reuse the real Canvas/SVG adapters without changing camouflage alpha
+ok 122 - ready sides are independent and reuse the real Canvas/SVG adapters without changing camouflage alpha
+  ---
+  duration_ms: 17.981721
+  type: 'test'
+  ...
+# Subtest: Jungle muzzle lies on the retained barrel and native source image is unchanged
+ok 123 - Jungle muzzle lies on the retained barrel and native source image is unchanged
+  ---
+  duration_ms: 179.71305
+  type: 'test'
+  ...
+# Subtest: successful native shot starts one muzzle flash; refusal and new/reloaded owner do not
+ok 124 - successful native shot starts one muzzle flash; refusal and new/reloaded owner do not
+  ---
+  duration_ms: 17.902622
+  type: 'test'
+  ...
+# Subtest: swapping, missing, expired and invalid models never borrow a City blast or replay an old shot
+ok 125 - swapping, missing, expired and invalid models never borrow a City blast or replay an old shot
+  ---
+  duration_ms: 0.450487
+  type: 'test'
+  ...
+# Subtest: airborne projectile renderer does not draw the muzzle source
+ok 126 - airborne projectile renderer does not draw the muzzle source
+  ---
+  duration_ms: 1.073855
+  type: 'test'
+  ...
+# Subtest: flash pivot follows the exact mouth through camera matrices; reduced flashes preserve alpha and source geometry
+ok 127 - flash pivot follows the exact mouth through camera matrices; reduced flashes preserve alpha and source geometry
+  ---
+  duration_ms: 4.085684
+  type: 'test'
+  ...
+# Subtest: optional or invalid flash images do not corrupt the canvas; thrown drawing restores its matrix and alpha
+ok 128 - optional or invalid flash images do not corrupt the canvas; thrown drawing restores its matrix and alpha
+  ---
+  duration_ms: 0.75815
+  type: 'test'
+  ...
+# Subtest: the 140 ms simulation lifetime expires at its boundary and cannot resume after invalidation
+ok 129 - the 140 ms simulation lifetime expires at its boundary and cannot resume after invalidation
+  ---
+  duration_ms: 0.285519
+  type: 'test'
+  ...
+# Subtest: the real actor draw finds a shot through its stable owner and follows the cannon after aiming stops
+ok 130 - the real actor draw finds a shot through its stable owner and follows the cannon after aiming stops
+  ---
+  duration_ms: 198.116101
+  type: 'test'
+  ...
+# Subtest: all spectral modes sample the plasma signature and restore the surrounding material with source alpha intact
+ok 131 - all spectral modes sample the plasma signature and restore the surrounding material with source alpha intact
+  ---
+  duration_ms: 27.129858
+  type: 'test'
+  ...
+# Subtest: 44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 132 - 44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 1372.005215
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 133 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 46.309278
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 134 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.281332
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 135 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.30032
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 136 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.171367
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 137 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 1.098837
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 138 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 51.551496
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 139 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.549284
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 140 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.217276
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 141 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 3.558605
+  type: 'test'
+  ...
+# Subtest: six exact historical references resolve only to their source body's real exported pieces
+not ok 142 - six exact historical references resolve only to their source body's real exported pieces
+  ---
+  duration_ms: 4.862498
+  type: 'test'
+  location: '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-official-modular-parts-v250.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/public/assets/user-variants/observations-spiked-tail/head.png'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:621:18)
+    readFileSync (node:fs:487:35)
+    TestContext.<anonymous> (file:///workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-official-modular-parts-v250.test.mjs:47:21)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: v185-spiked-tail-kenner-tete-alternative-spiked-tail-crete-et-pointes-craniennes: same body restores actual layers and preserves unrelated edits
+ok 143 - v185-spiked-tail-kenner-tete-alternative-spiked-tail-crete-et-pointes-craniennes: same body restores actual layers and preserves unrelated edits
+  ---
+  duration_ms: 20.696184
+  type: 'test'
+  ...
+# Subtest: v185-spiked-tail-kenner-tete-alternative-spiked-tail-crete-et-pointes-craniennes: another body becomes the correct source body and persists without granting inventory
+ok 144 - v185-spiked-tail-kenner-tete-alternative-spiked-tail-crete-et-pointes-craniennes: another body becomes the correct source body and persists without granting inventory
+  ---
+  duration_ms: 91.216394
+  type: 'test'
+  ...
+# Subtest: v185-spiked-tail-kenner-visage-spiked-tail-masque-respiratoire-inferieur: same body restores actual layers and preserves unrelated edits
+ok 145 - v185-spiked-tail-kenner-visage-spiked-tail-masque-respiratoire-inferieur: same body restores actual layers and preserves unrelated edits
+  ---
+  duration_ms: 12.384574
+  type: 'test'
+  ...
+# Subtest: v185-spiked-tail-kenner-visage-spiked-tail-masque-respiratoire-inferieur: another body becomes the correct source body and persists without granting inventory
+ok 146 - v185-spiked-tail-kenner-visage-spiked-tail-masque-respiratoire-inferieur: another body becomes the correct source body and persists without granting inventory
+  ---
+  duration_ms: 7.532061
+  type: 'test'
+  ...
+# Subtest: v185-spiked-tail-kenner-armure-piece-spiked-tail-armure-de-jambe-a-pistons: same body restores actual layers and preserves unrelated edits
+ok 147 - v185-spiked-tail-kenner-armure-piece-spiked-tail-armure-de-jambe-a-pistons: same body restores actual layers and preserves unrelated edits
+  ---
+  duration_ms: 76.144952
+  type: 'test'
+  ...
+# Subtest: v185-spiked-tail-kenner-armure-piece-spiked-tail-armure-de-jambe-a-pistons: another body becomes the correct source body and persists without granting inventory
+ok 148 - v185-spiked-tail-kenner-armure-piece-spiked-tail-armure-de-jambe-a-pistons: another body becomes the correct source body and persists without granting inventory
+  ---
+  duration_ms: 60.147291
+  type: 'test'
+  ...
+# Subtest: v185-hornhead-life-and-death-tete-alternative-hornhead-tete-demasquee-de-figurine: same body restores actual layers and preserves unrelated edits
+ok 149 - v185-hornhead-life-and-death-tete-alternative-hornhead-tete-demasquee-de-figurine: same body restores actual layers and preserves unrelated edits
+  ---
+  duration_ms: 10.131046
+  type: 'test'
+  ...
+# Subtest: v185-hornhead-life-and-death-tete-alternative-hornhead-tete-demasquee-de-figurine: another body becomes the correct source body and persists without granting inventory
+ok 150 - v185-hornhead-life-and-death-tete-alternative-hornhead-tete-demasquee-de-figurine: another body becomes the correct source body and persists without granting inventory
+  ---
+  duration_ms: 4.093435
+  type: 'test'
+  ...
+# Subtest: v185-hornhead-life-and-death-masque-accessoire-hornhead-biomask-amovible: same body restores actual layers and preserves unrelated edits
+ok 151 - v185-hornhead-life-and-death-masque-accessoire-hornhead-biomask-amovible: same body restores actual layers and preserves unrelated edits
+  ---
+  duration_ms: 9.175074
+  type: 'test'
+  ...
+# Subtest: v185-hornhead-life-and-death-masque-accessoire-hornhead-biomask-amovible: another body becomes the correct source body and persists without granting inventory
+ok 152 - v185-hornhead-life-and-death-masque-accessoire-hornhead-biomask-amovible: another body becomes the correct source body and persists without granting inventory
+  ---
+  duration_ms: 4.091354
+  type: 'test'
+  ...
+# Subtest: v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee: same body restores actual layers and preserves unrelated edits
+ok 153 - v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee: same body restores actual layers and preserves unrelated edits
+  ---
+  duration_ms: 9.274523
+  type: 'test'
+  ...
+# Subtest: v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee: another body becomes the correct source body and persists without granting inventory
+ok 154 - v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee: another body becomes the correct source body and persists without granting inventory
+  ---
+  duration_ms: 3.544643
+  type: 'test'
+  ...
+# Subtest: the absent large braid and terminal mace have no guessed modular link
+ok 155 - the absent large braid and terminal mace have no guessed modular link
+  ---
+  duration_ms: 0.324727
+  type: 'test'
+  ...
+# Subtest: coverage counts six modular references once, including the eight-piece leg set, outside missing art
+ok 156 - coverage counts six modular references once, including the eight-piece leg set, outside missing art
+  ---
+  duration_ms: 1.570565
+  type: 'test'
+  ...
+# Subtest: five removable mask references use their existing registered edition and exact PNG, without rewriting historical sources
+not ok 157 - five removable mask references use their existing registered edition and exact PNG, without rewriting historical sources
+  ---
+  duration_ms: 3.441539
+  type: 'test'
+  location: '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-official-native-parts-v251.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/public/game/customisation/biomasks/archives/neca-scavage-series-13-2015/b-rig.png'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:621:18)
+    readFileSync (node:fs:487:35)
+    TestContext.<anonymous> (file:///workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-official-native-parts-v251.test.mjs:40:19)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: explicit native selection replaces the modular body, cleans its profile and persists without granting gear
+ok 158 - explicit native selection replaces the modular body, cleans its profile and persists without granting gear
+  ---
+  duration_ms: 187.976356
+  type: 'test'
+  ...
+# Subtest: the pre-existing native-body action preserves its gabarit, profile and unrelated controls
+ok 159 - the pre-existing native-body action preserves its gabarit, profile and unrelated controls
+  ---
+  duration_ms: 1.015195
+  type: 'test'
+  ...
+# Subtest: a remembered reference can restore a changed native mask and never reports an invisible modular-body mask as applied
+ok 160 - a remembered reference can restore a changed native mask and never reports an invisible modular-body mask as applied
+  ---
+  duration_ms: 0.631259
+  type: 'test'
+  ...
+# Subtest: loading a legacy modular appearance keeps its body; missing art and unknown references do not force a native conversion
+ok 161 - loading a legacy modular appearance keeps its body; missing art and unknown references do not force a native conversion
+  ---
+  duration_ms: 1.026222
+  type: 'test'
+  ...
+# Subtest: V181 official media inventory includes publisher sources, film and NECA, and has no duplicate id
+ok 162 - V181 official media inventory includes publisher sources, film and NECA, and has no duplicate id
+  ---
+  duration_ms: 1.49011
+  type: 'test'
+  ...
+# Subtest: V181 catalog indexes source regions and modules without overwriting legacy option ids
+ok 163 - V181 catalog indexes source regions and modules without overwriting legacy option ids
+  ---
+  duration_ms: 0.546121
+  type: 'test'
+  ...
+# Subtest: V181 existing mask can be worn, without claiming official bitmap fidelity
+ok 164 - V181 existing mask can be worn, without claiming official bitmap fidelity
+  ---
+  duration_ms: 2.077983
+  type: 'test'
+  ...
+# Subtest: V181 palette studies tint the correct visible piece while preserving fine custom colors
+ok 165 - V181 palette studies tint the correct visible piece while preserving fine custom colors
+  ---
+  duration_ms: 0.488514
+  type: 'test'
+  ...
+# Subtest: V181 reuses V132 biomask study only on allowed Alpha/Samurai, not on unrelated hunters
+ok 166 - V181 reuses V132 biomask study only on allowed Alpha/Samurai, not on unrelated hunters
+  ---
+  duration_ms: 0.887364
+  type: 'test'
+  ...
+# Subtest: V181 original V127/V129 skin and Tank predlock surface studies apply to the right channels
+ok 167 - V181 original V127/V129 skin and Tank predlock surface studies apply to the right channels
+  ---
+  duration_ms: 0.388574
+  type: 'test'
+  ...
+# Subtest: V181 reference-only selection persists without pretending to change rendered body or mask
+ok 168 - V181 reference-only selection persists without pretending to change rendered body or mask
+  ---
+  duration_ms: 7.222986
+  type: 'test'
+  ...
+# Subtest: V181 sanitization discards unknown ids and slot-injection, retains valid refs only
+ok 169 - V181 sanitization discards unknown ids and slot-injection, retains valid refs only
+  ---
+  duration_ms: 0.861705
+  type: 'test'
+  ...
+# Subtest: V181 user interface is wired into customization via the existing durable save path
+ok 170 - V181 user interface is wired into customization via the existing durable save path
+  ---
+  duration_ms: 3.034741
+  type: 'test'
+  ...
+# Subtest: the actual rear palm supports the kit throughout opening, painful clamping and tool return in every anatomy
+ok 171 - the actual rear palm supports the kit throughout opening, painful clamping and tool return in every anatomy
+  ---
+  duration_ms: 912.611776
+  type: 'test'
+  ...
+# Subtest: supporting the kit preserves both feet, all limb lengths and the existing front tool contact across registered anatomies
+ok 172 - supporting the kit preserves both feet, all limb lengths and the existing front tool contact across registered anatomies
+  ---
+  duration_ms: 284.049245
+  type: 'test'
+  ...
+# Subtest: rear-arm engagement and release stay continuous, pause stable and inputs immutable
+ok 173 - rear-arm engagement and release stay continuous, pause stable and inputs immutable
+  ---
+  duration_ms: 20.097817
+  type: 'test'
+  ...
+# Subtest: releasing a real run then starting medical preparation plants the actor before that same movement tick
+ok 174 - releasing a real run then starting medical preparation plants the actor before that same movement tick
+  ---
+  duration_ms: 71.236522
+  type: 'test'
+  ...
+# Subtest: resuming a paid dose after a real interruption plants both feet without replaying the dose or pain
+ok 175 - resuming a paid dose after a real interruption plants both feet without replaying the dose or pain
+  ---
+  duration_ms: 94.756706
+  type: 'test'
+  ...
+# Subtest: held movement refuses the medical action; other refusals leave the actor’s residual momentum intact
+ok 176 - held movement refuses the medical action; other refusals leave the actor’s residual momentum intact
+  ---
+  duration_ms: 148.572363
+  type: 'test'
+  ...
+# Subtest: all medical stages fit the existing saved two-phase duration, with no new gameplay timer
+ok 177 - all medical stages fit the existing saved two-phase duration, with no new gameplay timer
+  ---
+  duration_ms: 1.76301
+  type: 'test'
+  ...
+# Subtest: the paid-phase transition is continuous and restoration reproduces the exact frame
+ok 178 - the paid-phase transition is continuous and restoration reproduces the exact frame
+  ---
+  duration_ms: 2.409271
+  type: 'test'
+  ...
+# Subtest: interruption releases presentation, invalid snapshots never create a pose, and input is immutable
+ok 179 - interruption releases presentation, invalid snapshots never create a pose, and input is immutable
+  ---
+  duration_ms: 0.174432
+  type: 'test'
+  ...
+# Subtest: the painful clamp emits exactly once across ordinary steps, pauses, interruption and checkpoint resume
+ok 180 - the painful clamp emits exactly once across ordinary steps, pauses, interruption and checkpoint resume
+  ---
+  duration_ms: 0.263065
+  type: 'test'
+  ...
+# Subtest: feet remain planted and limb lengths stay unchanged throughout treatment in both facings and at three scales
+ok 181 - feet remain planted and limb lengths stay unchanged throughout treatment in both facings and at three scales
+  ---
+  duration_ms: 24.751817
+  type: 'test'
+  ...
+# Subtest: the real grip reaches the injured thigh with the 23-unit tool throughout the clamp, without stretching
+ok 182 - the real grip reaches the injured thigh with the 23-unit tool throughout the clamp, without stretching
+  ---
+  duration_ms: 2.831025
+  type: 'test'
+  ...
+# Subtest: medical anchors mirror with the same skeleton, and reduced motion removes tremor while preserving the action
+ok 183 - medical anchors mirror with the same skeleton, and reduced motion removes tremor while preserving the action
+  ---
+  duration_ms: 0.457307
+  type: 'test'
+  ...
+# Subtest: the clamp returns to the open tray before the drawer closes and the hands release it
+ok 184 - the clamp returns to the open tray before the drawer closes and the hands release it
+  ---
+  duration_ms: 2.421019
+  type: 'test'
+  ...
+# Subtest: the revised return, tray closure and standing transition have no discontinuous pose boundary
+ok 185 - the revised return, tray closure and standing transition have no discontinuous pose boundary
+  ---
+  duration_ms: 1.724021
+  type: 'test'
+  ...
+# Subtest: kit and clamp use balanced canvas transforms and blood opt-out excludes luminous residue
+ok 186 - kit and clamp use balanced canvas transforms and blood opt-out excludes luminous residue
+  ---
+  duration_ms: 0.859632
+  type: 'test'
+  ...
+# Subtest: medical metal, tissue and fluid use their own actual spectral response, independent of the enclosing hunter
+ok 187 - medical metal, tissue and fluid use their own actual spectral response, independent of the enclosing hunter
+  ---
+  duration_ms: 11.630771
+  type: 'test'
+  ...
+# Subtest: the existing opacity, transformations and enclosing vision signature survive a full medical draw
+ok 188 - the existing opacity, transformations and enclosing vision signature survive a full medical draw
+  ---
+  duration_ms: 2.090993
+  type: 'test'
+  ...
+# Subtest: blood opt-out removes only the residue; reduced motion keeps the same material separation
+ok 189 - blood opt-out removes only the residue; reduced motion keeps the same material separation
+  ---
+  duration_ms: 5.938346
+  type: 'test'
+  ...
+# Subtest: real attached models keep their existing owner and never occupy a generic hip or back carry slot
+ok 190 - real attached models keep their existing owner and never occupy a generic hip or back carry slot
+  ---
+  duration_ms: 4.914004
+  type: 'test'
+  ...
+# Subtest: the real mounted renderer keeps exactly one attached presentation across far, near and grip passes
+ok 191 - the real mounted renderer keeps exactly one attached presentation across far, near and grip passes
+  ---
+  duration_ms: 371.175186
+  type: 'test'
+  ...
+# Subtest: empty batches are ready immediately and done settles
+ok 192 - empty batches are ready immediately and done settles
+  ---
+  duration_ms: 2.948194
+  type: 'test'
+  ...
+# Subtest: exact dimensions and original URL produce a ready batch
+ok 193 - exact dimensions and original URL produce a ready batch
+  ---
+  duration_ms: 1.589556
+  type: 'test'
+  ...
+# Subtest: incorrect dimensions never admit an image
+ok 194 - incorrect dimensions never admit an image
+  ---
+  duration_ms: 0.512619
+  type: 'test'
+  ...
+# Subtest: decode rejection is reported without unhandled rejection
+ok 195 - decode rejection is reported without unhandled rejection
+  ---
+  duration_ms: 0.610446
+  type: 'test'
+  ...
+# Subtest: concurrent decoder count is bounded, queued images eventually load
+ok 196 - concurrent decoder count is bounded, queued images eventually load
+  ---
+  duration_ms: 27.54518
+  type: 'test'
+  ...
+# Subtest: a stalled decode times out, detaches and settles done
+ok 197 - a stalled decode times out, detaches and settles done
+  ---
+  duration_ms: 13.016002
+  type: 'test'
+  ...
+# Subtest: cancel settles even when decode never settles and publishes no late progress
+ok 198 - cancel settles even when decode never settles and publishes no late progress
+  ---
+  duration_ms: 1.286701
+  type: 'test'
+  ...
+# Subtest: retry refreshes exactly the renderer URL rather than a query variant
+ok 199 - retry refreshes exactly the renderer URL rather than a query variant
+  ---
+  duration_ms: 3.767834
+  type: 'test'
+  ...
+# Subtest: non-retry loading does not duplicate image fetches through fetch()
+ok 200 - non-retry loading does not duplicate image fetches through fetch()
+  ---
+  duration_ms: 4.353673
+  type: 'test'
+  ...
+# Subtest: HTTP errors on retry cannot be admitted by a stale image cache
+ok 201 - HTTP errors on retry cannot be admitted by a stale image cache
+  ---
+  duration_ms: 2.962075
+  type: 'test'
+  ...
+# Subtest: a stalled retry fetch is aborted by the same end-to-end deadline
+ok 202 - a stalled retry fetch is aborted by the same end-to-end deadline
+  ---
+  duration_ms: 14.00063
+  type: 'test'
+  ...
+# Subtest: a stalled response body is also bounded
+ok 203 - a stalled response body is also bounded
+  ---
+  duration_ms: 22.498687
+  type: 'test'
+  ...
+# Subtest: late decoder resolution cannot revive a cancelled attempt
+ok 204 - late decoder resolution cannot revive a cancelled attempt
+  ---
+  duration_ms: 1.922685
+  type: 'test'
+  ...
+# Subtest: late retry response cannot construct an image after cancellation
+ok 205 - late retry response cannot construct an image after cancellation
+  ---
+  duration_ms: 3.409035
+  type: 'test'
+  ...
+# Subtest: an error is retained when later assets load successfully
+ok 206 - an error is retained when later assets load successfully
+  ---
+  duration_ms: 0.669534
+  type: 'test'
+  ...
+# Subtest: separate attempts never reuse a prior error
+ok 207 - separate attempts never reuse a prior error
+  ---
+  duration_ms: 0.390556
+  type: 'test'
+  ...
+# Subtest: invalid concurrency cannot leave the batch permanently pending
+ok 208 - invalid concurrency cannot leave the batch permanently pending
+  ---
+  duration_ms: 0.37323
+  type: 'test'
+  ...
+# Subtest: the three mounted sources and both distinct lid exteriors retain bytes, dimensions and provenance
+ok 209 - the three mounted sources and both distinct lid exteriors retain bytes, dimensions and provenance
+  ---
+  duration_ms: 740.604196
+  type: 'test'
+  ...
+# boar-chest-v258: 705478 opaque source pixels retained by body/lid union
+# jungle-wrist-computer-v258: 855413 opaque source pixels retained by body/lid union
+# city-wrist-computer-v258: 846155 opaque source pixels retained by body/lid union
+# Subtest: exact-reference and source guards reject substituted identities
+ok 210 - exact-reference and source guards reject substituted identities
+  ---
+  duration_ms: 3.77888
+  type: 'test'
+  ...
+# Subtest: selection and removal use the appearance draft without changing a body, weapon, unlocked model or inventory
+ok 211 - selection and removal use the appearance draft without changing a body, weapon, unlocked model or inventory
+  ---
+  duration_ms: 18.819501
+  type: 'test'
+  ...
+# Subtest: City and Jungle art respect the actual V134 model, armor visibility and a weapon's wrist ownership
+ok 212 - City and Jungle art respect the actual V134 model, armor visibility and a weapon's wrist ownership
+  ---
+  duration_ms: 3.381554
+  type: 'test'
+  ...
+# Subtest: mounted sources follow every final retargeted anatomy without distorting or modifying the body
+ok 213 - mounted sources follow every final retargeted anatomy without distorting or modifying the body
+  ---
+  duration_ms: 844.161348
+  type: 'test'
+  ...
+# 7056 anatomy/pose/direction/scale cases; maximum attachment error 1.1718571004216928e-13 px
+# Subtest: a lid folds around the same measured hinge, including the edge-on instant
+ok 214 - a lid folds around the same measured hinge, including the edge-on instant
+  ---
+  duration_ms: 0.405059
+  type: 'test'
+  ...
+# Subtest: Canvas preserves camouflage alpha and fails without hiding a source; DOM uses identical matrices and clips
+ok 215 - Canvas preserves camouflage alpha and fails without hiding a source; DOM uses identical matrices and clips
+  ---
+  duration_ms: 7.875284
+  type: 'test'
+  ...
+# Subtest: three explicit arsenal bridges preserve original identity and adaptation ancestry
+ok 216 - three explicit arsenal bridges preserve original identity and adaptation ancestry
+  ---
+  duration_ms: 212.899975
+  type: 'test'
+  ...
+# Subtest: Lasershot replaces the real wrist socket along the forearm with one uniform native scale
+ok 217 - Lasershot replaces the real wrist socket along the forearm with one uniform native scale
+  ---
+  duration_ms: 78.571699
+  type: 'test'
+  ...
+# 672 final anatomy/pose/direction registrations; no body changes
+# Subtest: Lasershot waits for the real master or all nine articulated pieces and preserves retry fallback
+ok 218 - Lasershot waits for the real master or all nine articulated pieces and preserves retry fallback
+  ---
+  duration_ms: 204.442476
+  type: 'test'
+  ...
+# Subtest: coverage totals are live, deduplicated and separate usable equipment from the remaining studies
+ok 219 - coverage totals are live, deduplicated and separate usable equipment from the remaining studies
+  ---
+  duration_ms: 7.120481
+  type: 'test'
+  ...
+# Subtest: the runtime loads only equipped native models, their states and pairs
+ok 220 - the runtime loads only equipped native models, their states and pairs
+  ---
+  duration_ms: 11.960798
+  type: 'test'
+  ...
+# Subtest: the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding
+ok 221 - the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding
+  ---
+  duration_ms: 5.009778
+  type: 'test'
+  ...
+# Subtest: the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried
+ok 222 - the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried
+  ---
+  duration_ms: 4.211179
+  type: 'test'
+  ...
+# Subtest: both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+ok 223 - both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+  ---
+  duration_ms: 14.58079
+  type: 'test'
+  ...
+# Subtest: produced melee models load from their selected family and enter the actual melee runtime
+ok 224 - produced melee models load from their selected family and enter the actual melee runtime
+  ---
+  duration_ms: 28.212366
+  type: 'test'
+  ...
+# Subtest: native hand sprites share placement and aim transforms, select compact states and preserve colors
+ok 225 - native hand sprites share placement and aim transforms, select compact states and preserve colors
+  ---
+  duration_ms: 3.250317
+  type: 'test'
+  ...
+# Subtest: new melee families enter the real melee runtime and the whip restrains only after contact
+ok 226 - new melee families enter the real melee runtime and the whip restrains only after contact
+  ---
+  duration_ms: 24.825653
+  type: 'test'
+  ...
+# Subtest: the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+ok 227 - the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+  ---
+  duration_ms: 9.006064
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths
+ok 228 - LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths
+  ---
+  duration_ms: 20.247744
+  type: 'test'
+  ...
+# Subtest: the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+ok 229 - the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+  ---
+  duration_ms: 5.211741
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+ok 230 - the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+  ---
+  duration_ms: 4.902286
+  type: 'test'
+  ...
+# Subtest: wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+ok 231 - wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+  ---
+  duration_ms: 18.048203
+  type: 'test'
+  ...
+# Subtest: a wall stops the grapple before its control effect and manual recall preserves ammunition
+ok 232 - a wall stops the grapple before its control effect and manual recall preserves ammunition
+  ---
+  duration_ms: 3.208875
+  type: 'test'
+  ...
+# Subtest: spear and shuriken become physical pickups while rifle rounds are consumed
+ok 233 - spear and shuriken become physical pickups while rifle rounds are consumed
+  ---
+  duration_ms: 42.902529
+  type: 'test'
+  ...
+# Subtest: charged energy-rifle splash uses the real cover-aware collision path
+ok 234 - charged energy-rifle splash uses the real cover-aware collision path
+  ---
+  duration_ms: 3.012701
+  type: 'test'
+  ...
+# Subtest: native thrown sprites and plasma payloads render without borrowing rifle or muzzle art
+ok 235 - native thrown sprites and plasma payloads render without borrowing rifle or muzzle art
+  ---
+  duration_ms: 2.168254
+  type: 'test'
+  ...
+# Subtest: the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change
+ok 236 - the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change
+  ---
+  duration_ms: 2.529315
+  type: 'test'
+  ...
+# Subtest: the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch
+ok 237 - the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch
+  ---
+  duration_ms: 2.919221
+  type: 'test'
+  ...
+# Subtest: the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition
+ok 238 - the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition
+  ---
+  duration_ms: 2.546592
+  type: 'test'
+  ...
+# Subtest: deferred burst projectiles cannot hit during their delay or paused time
+ok 239 - deferred burst projectiles cannot hit during their delay or paused time
+  ---
+  duration_ms: 1.615284
+  type: 'test'
+  ...
+# Subtest: real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy
+ok 240 - real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy
+  ---
+  duration_ms: 7.294616
+  type: 'test'
+  ...
+# Subtest: native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall
+ok 241 - native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall
+  ---
+  duration_ms: 17.235654
+  type: 'test'
+  ...
+# Subtest: pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment
+ok 242 - pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment
+  ---
+  duration_ms: 1.966521
+  type: 'test'
+  ...
+# Subtest: a ranged hunter extends the selected backup blades during melee startup and damages only after deployment
+ok 243 - a ranged hunter extends the selected backup blades during melee startup and damages only after deployment
+  ---
+  duration_ms: 2.888174
+  type: 'test'
+  ...
+# Subtest: the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark
+ok 244 - the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark
+  ---
+  duration_ms: 3.040092
+  type: 'test'
+  ...
+# Subtest: the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs
+ok 245 - the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs
+  ---
+  duration_ms: 3.176577
+  type: 'test'
+  ...
+# Subtest: Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again
+ok 246 - Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again
+  ---
+  duration_ms: 77.645265
+  type: 'test'
+  ...
+# Subtest: every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control
+ok 247 - every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control
+  ---
+  duration_ms: 62.20552
+  type: 'test'
+  ...
+# 24 actual installed melee models from this production batch
+# Subtest: the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return
+ok 248 - the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return
+  ---
+  duration_ms: 10.392516
+  type: 'test'
+  ...
+1..248
+# tests 248
+# suites 0
+# pass 245
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75282.011996

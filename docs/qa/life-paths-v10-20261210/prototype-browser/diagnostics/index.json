@@ -1,0 +1,44 @@
+[
+  {
+    "directory": "initial-scene-75",
+    "classification": "passed-historical",
+    "successfulChecksBeforeCompletionOrInterruption": 75,
+    "isFinalQualification": false
+  },
+  {
+    "directory": "parent-css-build",
+    "classification": "build-failed",
+    "successfulChecksBeforeCompletionOrInterruption": 0,
+    "isFinalQualification": false
+  },
+  {
+    "directory": "parent-capture-interrupted",
+    "classification": "capture-protocol-error",
+    "successfulChecksBeforeCompletionOrInterruption": 13,
+    "isFinalQualification": false
+  },
+  {
+    "directory": "mobile-page-interrupted",
+    "classification": "browser-page-crashed",
+    "successfulChecksBeforeCompletionOrInterruption": 55,
+    "isFinalQualification": false
+  },
+  {
+    "directory": "pre-exact-journal-89",
+    "classification": "passed-historical",
+    "successfulChecksBeforeCompletionOrInterruption": 89,
+    "isFinalQualification": false
+  },
+  {
+    "directory": "parent-preparation-sigkill",
+    "classification": "preparation-SIGKILL",
+    "successfulChecksBeforeCompletionOrInterruption": 0,
+    "isFinalQualification": false
+  },
+  {
+    "directory": "mobile-reload-interrupted",
+    "classification": "browser-page-crashed",
+    "successfulChecksBeforeCompletionOrInterruption": 36,
+    "isFinalQualification": false
+  }
+]

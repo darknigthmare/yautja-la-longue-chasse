@@ -1,0 +1,69 @@
+{
+  "artifactId": 16530656146,
+  "archiveBytes": 1312444,
+  "archiveSHA256": "c0fcabbb4dfcc68fdda5bfeb122051370c53d7d78d50b388924768c681e748ab",
+  "crcChecked": true,
+  "members": [
+    {
+      "path": "qa-asset-raccords-20261120/consolidation-regressions.log",
+      "bytes": 10181,
+      "sha256": "bd9ce6ee6972069a691738adc1c5bc5c081ed8fda7a95d408b3beda8b085d80f"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/catalogue-presence.json",
+      "bytes": 604820,
+      "sha256": "9cc3ac3045c94227959483ffa54b0936134dcd76cb116c5bd03e6e0097dcfe12"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/current-source-check.log",
+      "bytes": 300,
+      "sha256": "3c067e5b6b44bde86801b9c2829edc3addcea3dfc634a54bdfbb26cc6a84ab8f"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
+      "bytes": 823291,
+      "sha256": "37cdd4d2034341cd0bc0b17c1686af6dc6d72ed8664a855e2005dcf763a15028"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/materialization-candidate.json",
+      "bytes": 824941,
+      "sha256": "82c093534cd2a02b1000120dc7031fe72ecc51fe431a32d44749593d8fe034a3"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
+      "bytes": 823291,
+      "sha256": "37cdd4d2034341cd0bc0b17c1686af6dc6d72ed8664a855e2005dcf763a15028"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "090fbb7e1c103fdc3d7336dd1284ffbfa2d48a25c8aa7d7a76cd9679b4164ccb"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-generator.log",
+      "bytes": 262,
+      "sha256": "d8b99f476093b6aa6866007dbbd25a08e1ba5c70e9379b0098cd45e0313f0898"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "bytes": 1302358,
+      "sha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-reproduction.log",
+      "bytes": 184,
+      "sha256": "5cff88a2637b2d8f82607f224a2d9a5ffeb8acb9629cd2aa0c21eea26b8d37d5"
+    },
+    {
+      "path": "qa-bible-final-20261203/runtime-materialization.json",
+      "bytes": 790687,
+      "sha256": "4cd0c7e84b93e5f8223808ac8e52361754825437bec8b6037aac87283e90a19b"
+    }
+  ],
+  "candidateBytes": 1302358,
+  "candidateSHA256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+  "candidateGitBlob": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68",
+  "runtimeFiles": 6721,
+  "runtimeBytes": 2761388199,
+  "candidateReserialized": false
+}

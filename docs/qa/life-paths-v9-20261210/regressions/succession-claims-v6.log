@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: a newly created heir seeds its durable claim and repeated replacements retain it in both slot copies
+ok 1 - a newly created heir seeds its durable claim and repeated replacements retain it in both slot copies
+  ---
+  duration_ms: 197.471911
+  type: 'test'
+  ...
+# Subtest: legacy replacement archives without a receipt index still reserve the actual old inheritance
+ok 2 - legacy replacement archives without a receipt index still reserve the actual old inheritance
+  ---
+  duration_ms: 100.303079
+  type: 'test'
+  ...
+# Subtest: a backup-only claim joins both primary and backup on the next replacement
+ok 3 - a backup-only claim joins both primary and backup on the next replacement
+  ---
+  duration_ms: 177.578215
+  type: 'test'
+  ...
+# Subtest: ordinary autosave rotation retains a claim formerly present only in the slot backup
+ok 4 - ordinary autosave rotation retains a claim formerly present only in the slot backup
+  ---
+  duration_ms: 137.753198
+  type: 'test'
+  ...
+# Subtest: a working backup reserves a received legacy even when the readable primary belongs to the ancestor
+ok 5 - a working backup reserves a received legacy even when the readable primary belongs to the ancestor
+  ---
+  duration_ms: 17.460291
+  type: 'test'
+  ...
+# Subtest: unreadable or future working backup cannot be ignored while preparing a transmission
+ok 6 - unreadable or future working backup cannot be ignored while preparing a transmission
+  ---
+  duration_ms: 14.252884
+  type: 'test'
+  ...
+# Subtest: an imported different owner cannot receive the same testament as an existing heir
+ok 7 - an imported different owner cannot receive the same testament as an existing heir
+  ---
+  duration_ms: 32.836227
+  type: 'test'
+  ...
+# Subtest: a valid imported heir of a different ancestral testament remains importable
+ok 8 - a valid imported heir of a different ancestral testament remains importable
+  ---
+  duration_ms: 42.273977
+  type: 'test'
+  ...
+# Subtest: recovery of an invalid workspace keeps a recognizable heritage claim before switching to a readable checkpoint
+ok 9 - recovery of an invalid workspace keeps a recognizable heritage claim before switching to a readable checkpoint
+  ---
+  duration_ms: 22.088183
+  type: 'test'
+  ...
+# Subtest: last-resort recovery carries a recognizable claim into the new slot before a later ancestral reimport
+ok 10 - last-resort recovery carries a recognizable claim into the new slot before a later ancestral reimport
+  ---
+  duration_ms: 44.580332
+  type: 'test'
+  ...
+# Subtest: future and damaged recognized replacement archives protect their possible claims
+ok 11 - future and damaged recognized replacement archives protect their possible claims
+  ---
+  duration_ms: 112.356177
+  type: 'test'
+  ...
+# Subtest: adding a recognized replacement archive after review invalidates its frozen claim inventory
+ok 12 - adding a recognized replacement archive after review invalidates its frozen claim inventory
+  ---
+  duration_ms: 13.12886
+  type: 'test'
+  ...
+# Subtest: a malformed or duplicated durable claim list blocks a new succession without dropping either document
+ok 13 - a malformed or duplicated durable claim list blocks a new succession without dropping either document
+  ---
+  duration_ms: 29.532386
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3013.775927

@@ -1,0 +1,138 @@
+{
+  "createdAt": "2026-12-11T10:37:50.920Z",
+  "scope": "Small native Canvas fixture and actual Web Audio. No full gameplay or film-accuracy certification.",
+  "sourceSha256": {
+    "tests/browser/yautja-click-articulation-v285.fixture.ts": "b60fadd339b3510392578db6c3c8ab7241fe75d418f5a1f98f291c9f5fa0c3d5",
+    "app/game/systems/yautjaVocalAudio.ts": "d030e28efc476700ecb2b23dd5ea14a661f6bd14662505fa90bbede49e4526ca",
+    "app/game/facialPerformanceV267.ts": "17f1c9907e609215122d8fd35a9ea05b1e9d1ce746734b5e2a907c4e5612bcb5",
+    "app/game/facialCanvasV267.ts": "5b70907d4bdb82da6d8ac134d1a298b9c3cf318016bb5c2d2baf4a86895ebeb7",
+    "app/game/huntFacePerformance.ts": "8ae80fc3bc5eb6cd8f0c694824267bb18c152a4487c0a89b2805b4a7ec8f916d",
+    "app/game/hunterHeadArtV62.ts": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf",
+    "app/game/systems/yautjaVocalTimingV285.ts": "d4e42eecdfdbe98f5c6086d4c85e215ed10e40a6fefca96aed7580f312103cee",
+    "app/game/systems/sceneAudio.ts": "4d3be365bf86de3a81b8425f95a8251b9c5439d36ffc36193b8935d4c3d06c49",
+    "app/game/biomaskOpticsV270.ts": "62d06d1d90d7d3ba7711d20ab19d66461b0bb5492f06716410afa81a98ec4044",
+    "app/game/facialMixerV269.ts": "e5329dafa0fa4d3099561d344e987f9b2837dcf27669fe387a686d13a3e84934",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "scripts/qa-yautja-click-articulation-v285.mjs": "b12df3a05996cdbb4acc959a8bd8a1a9f415270aa1e6be70cf4c1c3cf392dab1",
+    "scripts/qa-native-public-server-v94-20261203.mjs": "1998ef64b0cd78009a95325b5abfca367f75778dc5955a0d6d23c54835f4fa55"
+  },
+  "bundleSha256": "f8e370ad147761e6f5ed64afc434de928538c491cc89a73551f760c30ddf958c",
+  "checks": [
+    {
+      "name": "four native heads visibly articulate actual accents and become neutral in their silent gap",
+      "status": "pass",
+      "evidence": {
+        "clockKind": "Controlled immutable receipt; the audible Web Audio rendering is verified separately.",
+        "rows": [
+          {
+            "family": "classic",
+            "source": "/game/sprites/v62/heads/classic-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 5856
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 20250
+            }
+          },
+          {
+            "family": "elder",
+            "source": "/game/sprites/v62/heads/elder-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 5711
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 20249
+            }
+          },
+          {
+            "family": "super",
+            "source": "/game/sprites/v62/heads/super-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 8172
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 21606
+            }
+          },
+          {
+            "family": "feral",
+            "source": "/game/sprites/v62/heads/feral-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 6183
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 19271
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "actual offline audio contains four attacks with matching received articulation and three silent rests",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 0.0000015836004097746852\n- 0\n"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 0.0000015836004097746852\n- 0\n",
+  "assets": {
+    "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+    "publicPrefixes": [
+      "/game/"
+    ],
+    "scope": "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
+    "assets": [
+      {
+        "path": "public/game/sprites/v62/heads/classic-head.png",
+        "mode": "100644",
+        "bytes": 1434487,
+        "gitBlob": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+        "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/heads/elder-head.png",
+        "mode": "100644",
+        "bytes": 1581931,
+        "gitBlob": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+        "sha256": "f9aae9ef9723b7bf20002a66b75130c34c8898ba49ceab91fa9b4b870103d12a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/heads/super-head.png",
+        "mode": "100644",
+        "bytes": 1802252,
+        "gitBlob": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+        "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/heads/feral-head.png",
+        "mode": "100644",
+        "bytes": 1228956,
+        "gitBlob": "522b94378ec08531420429f8087f7406916b4b5a",
+        "sha256": "98e248ad3fce6d6157f8b0d79593dbe822dd9b09652eff84cb6ba3527852ec0c",
+        "transport": "immutable-git-blob"
+      }
+    ],
+    "serverErrors": [],
+    "httpErrors": []
+  },
+  "browserErrors": [],
+  "status": "fail"
+}

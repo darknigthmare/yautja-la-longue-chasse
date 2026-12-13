@@ -1,0 +1,469 @@
+{
+  "version": 279,
+  "scope": "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, keyboard/virtual standard gamepad/touch input, death/retry/device actions, natural preview completion and native blade contact, real GameAudio receipts and existing sprites. Controlled clear-ground encounter, native lethal contact on an original mission prey, authored test checkpoint and one admitted wall; not full GameClient navigation, physical-controller hardware validation or film-fidelity certification.",
+  "styles": "Native globals.css processed through the repository postcss.config.mjs, including its Tailwind imports and source declarations; native CSS modules.",
+  "audioServices": "context-only; native campaign writer callback and native save API",
+  "sourceHashes": {
+    "scripts/qa-hunt-mimicry-management-v276.mjs": "9274044e8a542489ffadadaaad2fe9ab304cae720d444fbf7033650c163ec767",
+    "tests/fixtures/phg-native-assets-v276.json": "ad22ee19acb604c1bfcec5ad14f3fda81aace0e5052a789b4d62bf35748c8663",
+    "app/game/GameClient.tsx": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea",
+    "tests/browser/hunt-mimicry-management-v276.fixture.jsx": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d",
+    "app/game/HuntCanvas.tsx": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd",
+    "app/game/systems/mimicryProfileV276.ts": "f8f01669d0632b8c5484f9bb6f14e2516a92ab1d163d26345a69c681cd05eb4f",
+    "app/game/systems/mimicrySaveReferencesV276.ts": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994",
+    "app/game/systems/mimicryCapturedGoalsV276.ts": "fa3457ca6b4bb93c7f15fdd83d5c2bc0902f490dab30142a6cc227820c9a9396",
+    "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+    "app/globals.css": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d",
+    "app/game/systems/mimicryProgramV275.ts": "89effab3edcc55bee81dccc10f28a973c7e044109eb32e7210a6f7d70dda8243",
+    "app/game/systems/mimicryCapturedGoalsV275.ts": "1fe17e3c2a5c231d087671547a981f47e91aa53589537e947a5b44824d7e8fc2",
+    "app/game/systems/phgCrossboltV282.ts": "cc30f2a9d8264e9492edfdcd7a86432d0ee1f5f0ee63916838b6dfd3bd4de803",
+    "app/game/systems/huntDeviceRecoveryV276.ts": "7847ffd6169055fb26db451d92bae5cff3e1c22b098d1e1868e3514310d2fe4f",
+    "app/game/huntFacePerformance.ts": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d",
+    "app/game/components/HuntMimicryControlsV275.tsx": "819a563f76650d35d704bbb51c30bfc99ee1a48c2a3125abeb7bea0d72b709d3",
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/mimicryPreviewV277.ts": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97",
+    "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+    "app/game/HuntCanvas.module.css": "aef29e0a485e2c7b981827a7f3c25f1d28dfdf9b85d65a7ac65a0dc32e429c62",
+    "app/game/components/HuntMimicryControlsV275.module.css": "fc151739fbf4a08f9723a8b45e9418acef24d445d3328c5049511d6e77af26b0"
+  },
+  "output": "/workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui",
+  "checks": [
+    "native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation",
+    "preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use",
+    "resuming the native hunt stops the paused preview before returning to field audio",
+    "natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge",
+    "refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt",
+    "lost native readback is reconciled before the retry activates its proposal"
+  ],
+  "errors": [],
+  "passed": false,
+  "browserEnvironment": {
+    "executable": "/tmp/chromium",
+    "version": "158.0.8127.0",
+    "nodeVersion": "v24.22.3",
+    "diagnosticsEnabled": true,
+    "diagnosticDeadlineMs": 1000,
+    "ignoreDefaultArgs": [
+      "--disable-dev-shm-usage"
+    ],
+    "args": [
+      "--no-sandbox",
+      "--disable-accelerated-2d-canvas"
+    ]
+  },
+  "failure": "Error: page.waitForFunction: Target crashed ",
+  "failureStack": "page.waitForFunction: Target crashed \n    at /workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/scripts/qa-hunt-mimicry-management-v276.mjs:292:14",
+  "state": null,
+  "audioChannels": null,
+  "assets": {
+    "served": [
+      "/game/interface/v213/biomasks/jungle.webp",
+      "/game/hud/field/integrity.webp",
+      "/game/hud/field/endurance.webp",
+      "/game/hud/field/energy.webp",
+      "/game/hud/field/cloak-off.webp",
+      "/game/hud/field/chronometer.webp",
+      "/game/vfx/v209/oseris-iv/ambiance.webp",
+      "/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+      "/game/vfx/v209/oseris-iv/impact.webp",
+      "/game/vfx/v209/oseris-iv/mort-boss.webp",
+      "/game/vfx/v209/oseris-iv/extraction.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-04-broken.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-03-forked.webp",
+      "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-01-patch.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-05-tiered.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-01-low-wide.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-05-tiered.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-04-interrupted.webp",
+      "/game/hud/v202/objective-scanner.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-05-paired.webp",
+      "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-05-transition.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-01-straight.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-03-cluster.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-04-fallen.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-05-evidence.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-03-forked.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-02-high-narrow.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-02-pair.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-05-tiered.webp",
+      "/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-01-narrow.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-01-low-wide.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-02-high-narrow.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-04-broken.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-03-forked.webp",
+      "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-04-broken.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-04-interrupted.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-05-paired.webp",
+      "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-02-hooked.webp",
+      "/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-02-broad.webp",
+      "/game/assets/v19/biome-decor/jungle/haz/haz-spectral-flare-tripwire-04-cyclic.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-03-cluster.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-04-fallen.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-02-pair.webp",
+      "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-03-ridge.webp",
+      "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-03-cluster.webp",
+      "/game/assets/v15/trophies/trophy-vey.webp",
+      "/game/assets/v2/environments/jungle/layers/far-lake.webp",
+      "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "/game/sprites/v62/heads/classic-head.png",
+      "/game/backgrounds/jungle-multiscreen-v6.png",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "/game/planet-arrival/v1/pod-ground.webp",
+      "/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "/game/sprites/v62/masks/jungle.png",
+      "/game/planet-arrival/v3/pod-destruction-core.webp",
+      "/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+      "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+      "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+      "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "/game/props/v4/tree-trunk.png",
+      "/game/props/v4/root-platform.png",
+      "/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+      "/game/props/v4/crown-platform.png",
+      "/game/props/v4/expedition-platform.png",
+      "/game/props/v4/ruin-platform.png",
+      "/game/props/v4/foreground-ferns.png",
+      "/game/sprites/mercenary.webp",
+      "/game/sprites/cryostalker.webp",
+      "/game/sprites/bad-blood.webp",
+      "/game/sprites/v6/prey-atlas.png",
+      "/game/sprites/v6/ships-atlas.png",
+      "/game/sprites/v6/ranks-lasers-atlas.png",
+      "/game/sprites/v4/scout.png",
+      "/game/sprites/v6/masks-trophies-atlas.png",
+      "/game/sprites/v4/rifle-soldier.png",
+      "/game/sprites/v4/cryostalker-runner.png",
+      "/game/sprites/v4/heavy.png",
+      "/game/sprites/v4/cryostalker-brute.png",
+      "/game/sprites/v4/bad-blood-initiate.png",
+      "/game/sprites/v4/commandante-vey.png",
+      "/game/sprites/v8/ecology/oseris-iv/spore-bloom-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp",
+      "/game/sprites/v8/ecology/oseris-iv/corporate-juggernaut-sheet.png",
+      "/game/sprites/v8/ecology/oseris-iv/mist-pouncer-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-a-canal-thermique.webp",
+      "/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-mouchete.webp",
+      "/game/sprites/v8/ecology/oseris-iv/vey-jungle-marine-sheet.png",
+      "/game/sprites/v8/ecology/oseris-iv/jungle-xeno-scout-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp",
+      "/game/sprites/v8/ecology/oseris-iv/jungle-smuggler-drone-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-matrice-de-ciblage.webp",
+      "/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-a-quatre-narines.webp",
+      "/game/sprites/v8/ecology/oseris-iv/drumcrest-herdling-sheet.png",
+      "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-de-resonance.webp",
+      "/audio/manifest.json",
+      "/audio/sfx/ui/v54.wav",
+      "/audio/sfx/select/v54.wav",
+      "/audio/sfx/jump/v54.wav",
+      "/audio/sfx/footstep/v54.wav",
+      "/audio/sfx/plasma/v54.wav",
+      "/audio/sfx/slash/v54.wav",
+      "/audio/sfx/scan/v54.wav",
+      "/audio/sfx/cloak-off/v54.wav",
+      "/audio/sfx/mask-off/v54.wav",
+      "/audio/sfx/mask-on/v54.wav",
+      "/audio/sfx/cloak-on/v54.wav",
+      "/audio/sfx/weapon-switch/v54.wav",
+      "/audio/sfx/netgun/v54.wav",
+      "/audio/sfx/armor-repair/berceau.wav",
+      "/audio/sfx/snare/v54.wav",
+      "/audio/sfx/enemy-alert/v54.wav",
+      "/audio/sfx/medicomp/v54.wav",
+      "/audio/sfx/objective/v54.wav",
+      "/audio/sfx/ceremony-rack/threshold-metal.wav",
+      "/audio/sfx/ceremony-cohort-response/cohort-response.wav",
+      "/audio/sfx/trophy/v54.wav",
+      "/audio/sfx/hit/v54.wav",
+      "/audio/sfx/victory/v54.wav",
+      "/audio/sfx/defeat/v54.wav",
+      "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3",
+      "/audio/sfx/mimicry-congo-releve/releve-voix.mp3",
+      "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3"
+    ],
+    "missing": [],
+    "nativeAssetsComplete": true,
+    "visualFidelityVerified": false
+  },
+  "diagnosticsV282": {
+    "events": [
+      {
+        "at": "2026-12-10T13:26:10.911Z",
+        "kind": "resources",
+        "label": "before-native-ready",
+        "freeMemoryBytes": 3193827328,
+        "temporaryFreeBytes": 2407022592,
+        "sharedFreeBytes": 5225701376,
+        "processes": [
+          {
+            "type": "browser",
+            "id": 147,
+            "cpuTime": 0.1,
+            "rssBytes": 92450816
+          },
+          {
+            "type": "renderer",
+            "id": 204,
+            "cpuTime": 2.01,
+            "rssBytes": 216301568
+          },
+          {
+            "type": "GPU",
+            "id": 167,
+            "cpuTime": 0.01,
+            "rssBytes": 60637184
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "id": 169,
+            "cpuTime": 0.06,
+            "rssBytes": 68505600
+          }
+        ],
+        "metrics": {
+          "Documents": 4,
+          "JSEventListeners": 143,
+          "Nodes": 25,
+          "JSHeapUsedSize": 33475240,
+          "JSHeapTotalSize": 45420544
+        }
+      },
+      {
+        "at": "2026-12-10T13:26:11.786Z",
+        "kind": "resources",
+        "label": "native-ready",
+        "freeMemoryBytes": 4429586432,
+        "temporaryFreeBytes": 2407022592,
+        "sharedFreeBytes": 5225701376,
+        "processes": [
+          {
+            "type": "browser",
+            "id": 147,
+            "cpuTime": 0.32,
+            "rssBytes": 96067584
+          },
+          {
+            "type": "renderer",
+            "id": 204,
+            "cpuTime": 3.03,
+            "rssBytes": 353873920
+          },
+          {
+            "type": "GPU",
+            "id": 167,
+            "cpuTime": 0.38,
+            "rssBytes": 109006848
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "id": 169,
+            "cpuTime": 0.3,
+            "rssBytes": 107270144
+          }
+        ],
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 648,
+          "Nodes": 723,
+          "JSHeapUsedSize": 31148264,
+          "JSHeapTotalSize": 49152000
+        }
+      },
+      {
+        "at": "2026-12-10T13:26:25.416Z",
+        "kind": "check-passed",
+        "number": 1,
+        "description": "native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation"
+      },
+      {
+        "at": "2026-12-10T13:26:29.021Z",
+        "kind": "check-passed",
+        "number": 2,
+        "description": "preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use"
+      },
+      {
+        "at": "2026-12-10T13:26:35.071Z",
+        "kind": "check-passed",
+        "number": 3,
+        "description": "resuming the native hunt stops the paused preview before returning to field audio"
+      },
+      {
+        "at": "2026-12-10T13:26:41.068Z",
+        "kind": "check-passed",
+        "number": 4,
+        "description": "natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge"
+      },
+      {
+        "at": "2026-12-10T13:26:45.910Z",
+        "kind": "check-passed",
+        "number": 5,
+        "description": "refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt"
+      },
+      {
+        "at": "2026-12-10T13:26:49.537Z",
+        "kind": "check-passed",
+        "number": 6,
+        "description": "lost native readback is reconciled before the retry activates its proposal"
+      },
+      {
+        "at": "2026-12-10T13:27:01.254Z",
+        "kind": "page-crashed",
+        "completedChecks": 6
+      },
+      {
+        "at": "2026-12-10T13:27:01.273Z",
+        "kind": "target-crashed",
+        "targetId": "373E9D3E35C6685E0B7E0761FF1B705B",
+        "status": "killed",
+        "errorCode": 9
+      },
+      {
+        "at": "2026-12-10T13:27:01.351Z",
+        "kind": "browser-disconnected",
+        "expectedDuringCleanup": true
+      }
+    ],
+    "resourceSamples": [
+      {
+        "label": "before-native-ready",
+        "freeMemoryBytes": 3193827328,
+        "temporaryFreeBytes": 2407022592,
+        "sharedFreeBytes": 5225701376,
+        "processes": [
+          {
+            "type": "browser",
+            "id": 147,
+            "cpuTime": 0.1,
+            "rssBytes": 92450816
+          },
+          {
+            "type": "renderer",
+            "id": 204,
+            "cpuTime": 2.01,
+            "rssBytes": 216301568
+          },
+          {
+            "type": "GPU",
+            "id": 167,
+            "cpuTime": 0.01,
+            "rssBytes": 60637184
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "id": 169,
+            "cpuTime": 0.06,
+            "rssBytes": 68505600
+          }
+        ],
+        "metrics": {
+          "Documents": 4,
+          "JSEventListeners": 143,
+          "Nodes": 25,
+          "JSHeapUsedSize": 33475240,
+          "JSHeapTotalSize": 45420544
+        }
+      },
+      {
+        "label": "native-ready",
+        "freeMemoryBytes": 4429586432,
+        "temporaryFreeBytes": 2407022592,
+        "sharedFreeBytes": 5225701376,
+        "processes": [
+          {
+            "type": "browser",
+            "id": 147,
+            "cpuTime": 0.32,
+            "rssBytes": 96067584
+          },
+          {
+            "type": "renderer",
+            "id": 204,
+            "cpuTime": 3.03,
+            "rssBytes": 353873920
+          },
+          {
+            "type": "GPU",
+            "id": 167,
+            "cpuTime": 0.38,
+            "rssBytes": 109006848
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "id": 169,
+            "cpuTime": 0.3,
+            "rssBytes": 107270144
+          }
+        ],
+        "metrics": {
+          "Documents": 1,
+          "JSEventListeners": 648,
+          "Nodes": 723,
+          "JSHeapUsedSize": 31148264,
+          "JSHeapTotalSize": 49152000
+        }
+      }
+    ],
+    "resourceSampleAttempts": 2,
+    "observationDeadlineMs": 1000,
+    "scope": "At most 16 resource observations, each with a 1000 ms diagnostic-only deadline; unchanged Chromium flags and gameplay assertions; no automatic retry or inferred crash cause."
+  }
+}

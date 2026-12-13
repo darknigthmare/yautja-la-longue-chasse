@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: tests/space-routes-v159.test.mjs
+not ok 1 - tests/space-routes-v159.test.mjs
+  ---
+  duration_ms: 6189.119671
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/space-routes-v159.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6200.293863

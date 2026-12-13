@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "version": "V265",
+  "recordedAt": "2026-12-11T01:08:27.821370+00:00",
+  "recordedAtEuropeParis": "2026-12-11T02:08:27.821370+01:00",
+  "reviewer": "assistant /root/review_v265_evidence",
+  "status": "TECHNICALLY_INSPECTED",
+  "technicalVisualReviewStatus": "PASS_WITH_DOCUMENTED_LIMITS",
+  "scope": "Inspection directe des 16 JPEG référencés dans browser/latest-report.json : cadrage du corps et de la pointe, lisibilité, cohérence visible du raccord haut du torse, absence visible de doublon et de logement inventé. Chaque capture a été ouverte via view_image ; aucun nouveau navigateur, test ou rendu n’a été lancé.",
+  "humanArtCertification": false,
+  "productionArtStatus": "generated-unvalidated / not-certified-1-to-1",
+  "placementStatus": "working-placement 2D adaptation",
+  "evidence": [
+    {
+      "role": "provenance et identité du master et des sept pièces",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/source-audit.json",
+      "sha256": "58c656ae367c8ed9dbf21e17906aac6f9b03631e89e085ed8f19978374824998"
+    },
+    {
+      "role": "reçu historique des 86 tests ; aucune exécution ajoutée",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/unit-tests/latest-report.json",
+      "sha256": "1b8e7b9f6efb9987be2f102509f0ed46f09d5ecf745d08069019923e6b93b658"
+    },
+    {
+      "role": "reçu historique des sélections, rechargements, vues et captures",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/latest-report.json",
+      "sha256": "4a761c9190fa955269c993bf04bf682eb91630167dd0b19c9a15fa65f37f39b8"
+    },
+    {
+      "role": "description V265 lue avant la revue",
+      "path": "docs/clan-leader-shoulder-mount-v265.md",
+      "sha256": "d416dcb7369740b3f2670c444803524284c1709901c2791a11b0f4937a38308a"
+    }
+  ],
+  "coverage": {
+    "openedAndVisuallyInspectedCaptures": 16,
+    "anatomies": 8,
+    "shoulderChoices": 2,
+    "presentationsPerCapture": 2,
+    "countingRule": "Les 16 fichiers constituent 16 captures, avec deux présentations par fichier. Les 96 vues et 18 confirmations/rechargements proviennent du reçu navigateur et ne sont pas recomptés comme des inspections visuelles ou des tests supplémentaires.",
+    "inheritedBrowser": {
+      "status": "PASS",
+      "startedAt": "2026-12-11T00:57:16.278Z",
+      "finishedAt": "2026-12-11T00:58:16.603Z",
+      "confirmationsAndReloads": 18,
+      "distinctViews": 96,
+      "captures": 16,
+      "sourceHashes": 850,
+      "servedResources": 220,
+      "errors": 0,
+      "missingResources": 0,
+      "changedSources": []
+    },
+    "inheritedUnitTests": {
+      "status": "PASS",
+      "startedAt": "2026-12-11T00:52:50.887Z",
+      "finishedAt": "2026-12-11T00:53:33.108Z",
+      "counts": {
+        "tests": 86,
+        "suites": 0,
+        "pass": 86,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "reexecutedInThisReview": false
+    }
+  },
+  "captures": [
+    {
+      "name": "classic-shoulder-left-idle-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/classic-shoulder-left-idle-1.jpg",
+      "sha256": "263e46f3b6db4a8e15b8f6dfbea18c8f35670b2608323bcd9b1fb3a68734946f",
+      "bytes": 145105,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "classic",
+      "mount": "shoulder-left",
+      "pose": "idle",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le trajet sort du haut du pectoral vers la droite de l’image ; la chaîne et la pointe sont lisibles dans le mannequin et le Canvas.",
+      "limit": "La capture droite immobile ne permet pas de lire toute la chaîne ni de démontrer seule son indépendance à la rotation du bras."
+    },
+    {
+      "name": "classic-shoulder-right-idle--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/classic-shoulder-right-idle--1.jpg",
+      "sha256": "2e6aa689fd066cd53c1699b37a4ab59ae16c786dd41ee66a5520d7c2bf288d02",
+      "bytes": 146753,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "classic",
+      "mount": "shoulder-right",
+      "pose": "idle",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Une courte portion proximale traverse le haut du pectoral ; la tête, les dreadlocks et le bras avant masquent une grande partie du trajet. Le segment distal et la pointe ressortent à gauche du bras.",
+      "limit": "La capture droite immobile ne permet pas de lire toute la chaîne ni de démontrer seule son indépendance à la rotation du bras."
+    },
+    {
+      "name": "elder-shoulder-left-walk-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/elder-shoulder-left-walk-1.jpg",
+      "sha256": "c2e676caaf3fb61962ba25b9fe96b6cde1c29c13ebf33bb8280fd88b69556ad5",
+      "bytes": 145893,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "elder",
+      "mount": "shoulder-left",
+      "pose": "walk",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le départ haut du torse et la courbe extérieure restent lisibles au-dessus du bras ; la pointe est dégagée dans les deux présentations.",
+      "limit": "La capture droite de marche conserve une occultation importante ; aucune continuité cachée ni animation complète n’est certifiée visuellement."
+    },
+    {
+      "name": "elder-shoulder-right-walk--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/elder-shoulder-right-walk--1.jpg",
+      "sha256": "d12adf7a01b4018b5e8dcd919014179702f56a90d364f587259089efd9d7ec02",
+      "bytes": 146525,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "elder",
+      "mount": "shoulder-right",
+      "pose": "walk",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le court raccord au haut du pectoral reste identifiable sous la tête ; le trajet central est occulté par le corps et le membre avant, tandis que la pointe reste dégagée.",
+      "limit": "La capture droite de marche conserve une occultation importante ; aucune continuité cachée ni animation complète n’est certifiée visuellement."
+    },
+    {
+      "name": "super-shoulder-left-climb-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/super-shoulder-left-climb-1.jpg",
+      "sha256": "2279b97a4845a065eafb92a9be31e41f52563d2c875fcfe7c1b3eb25f3d6363a",
+      "bytes": 134615,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "super",
+      "mount": "shoulder-left",
+      "pose": "climb",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Les bras levés dégagent une partie du raccord au haut du torse et la descente de la chaîne ; corps, mains, pieds et pointe restent dans les deux panneaux.",
+      "limit": "Le corps sombre et le fond sombre réduisent le contraste local ; le départ exact sous la tête et les dreadlocks reste partiellement occulté."
+    },
+    {
+      "name": "super-shoulder-right-climb--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/super-shoulder-right-climb--1.jpg",
+      "sha256": "07b90248439a383693eb201b1ad440d7312b54749efbc465ae8d8c797d8c82a0",
+      "bytes": 134290,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "super",
+      "mount": "shoulder-right",
+      "pose": "climb",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "La chaîne part sous la zone du cou/haut du pectoral et descend devant le flanc ; le bras levé dégage le trajet, sans seconde chaîne à la main ou au dos.",
+      "limit": "Le corps sombre et le fond sombre réduisent le contraste local ; le départ exact sous la tête et les dreadlocks reste partiellement occulté."
+    },
+    {
+      "name": "feral-shoulder-left-idle-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/feral-shoulder-left-idle-1.jpg",
+      "sha256": "d24c8c7a81640f92878d6b2c23a58e435bc32a057b36949f4268f0b96a7d3d20",
+      "bytes": 143701,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "feral",
+      "mount": "shoulder-left",
+      "pose": "idle",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "La silhouette de la tête allongée reste dégagée ; le tentacule sort du haut du torse et sa courbe extérieure ainsi que sa pointe restent lisibles.",
+      "limit": "La capture droite ne montre pas la totalité du trajet proximal, et ne démontre pas à elle seule un logement physique sous les couches occultantes."
+    },
+    {
+      "name": "feral-shoulder-right-idle--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/feral-shoulder-right-idle--1.jpg",
+      "sha256": "445fbc100377a01630ff0bff1317f513827fe98ee0f2283d61d9b58e9e7780ad",
+      "bytes": 144439,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "feral",
+      "mount": "shoulder-right",
+      "pose": "idle",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "La tête inclinée et les dreadlocks couvrent une partie du départ ; un segment proximal est lisible sur le haut du pectoral et la pointe reste visible au-delà de l’avant-bras.",
+      "limit": "La capture droite ne montre pas la totalité du trajet proximal, et ne démontre pas à elle seule un logement physique sous les couches occultantes."
+    },
+    {
+      "name": "huntress-shoulder-left-walk-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/huntress-shoulder-left-walk-1.jpg",
+      "sha256": "14caa030e995543121511d5bb287213bff6b5996214db96473cdff2f7b583fa8",
+      "bytes": 143845,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "huntress",
+      "mount": "shoulder-left",
+      "pose": "walk",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "La chaîne grise se détache de la peau ocre ; le départ haut du pectoral, la courbe et la pointe sont lisibles dans les deux présentations.",
+      "limit": "La forte occultation du côté droit limite la lecture continue du raccord ; la couleur et l’anatomie existantes ne sont pas recertifiées par cette revue."
+    },
+    {
+      "name": "huntress-shoulder-right-walk--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/huntress-shoulder-right-walk--1.jpg",
+      "sha256": "b459114a229caed5dd62a3085477ce25de6c1e8286cc56e2a8cccaf901d4f576",
+      "bytes": 144729,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "huntress",
+      "mount": "shoulder-right",
+      "pose": "walk",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le raccord haut du pectoral reste visible par une courte portion ; l’avant-bras masque le trajet descendant, puis la pointe se détache à gauche.",
+      "limit": "La forte occultation du côté droit limite la lecture continue du raccord ; la couleur et l’anatomie existantes ne sont pas recertifiées par cette revue."
+    },
+    {
+      "name": "young-shoulder-left-climb-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/young-shoulder-left-climb-1.jpg",
+      "sha256": "fbb130a8d670375a78ae72633e6d5b4a0241e61b45413870321c814836e39f34",
+      "bytes": 138098,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "young",
+      "mount": "shoulder-left",
+      "pose": "climb",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le bras levé permet de suivre le passage du tentacule depuis le haut du torse, sous le membre avant, jusqu’à sa courbe extérieure et sa pointe.",
+      "limit": "Quelques petites marques ocre isolées sont visibles près de l’avant-bras levé dans les deux présentations. Les captures seules ne permettent pas d’en attribuer l’origine à un asset, une pose ou un effet. Elles ne ressemblent pas à une seconde chaîne et sont conservées comme observation hors du raccord étudié."
+    },
+    {
+      "name": "young-shoulder-right-climb--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/young-shoulder-right-climb--1.jpg",
+      "sha256": "3bb933b39bda050d7e8df2a8794b01e24a84f2b96eb1fb17e3b5763e6384a574",
+      "bytes": 137921,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "young",
+      "mount": "shoulder-right",
+      "pose": "climb",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le bras levé dégage la descente depuis le haut du pectoral vers le côté gauche de l’image ; la pointe et toute la silhouette restent cadrées, sans seconde arme à la main.",
+      "limit": "Quelques petites marques ocre isolées sont visibles près de l’avant-bras levé dans les deux présentations. Les captures seules ne permettent pas d’en attribuer l’origine à un asset, une pose ou un effet. Elles ne ressemblent pas à une seconde chaîne et sont conservées comme observation hors du raccord étudié."
+    },
+    {
+      "name": "hornhead-life-and-death-shoulder-left-idle-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/hornhead-life-and-death-shoulder-left-idle-1.jpg",
+      "sha256": "b47dc9fddde81694eb0e68cd0744fff54fe2327b5d1eb05ca1650de5d3b20c6a",
+      "bytes": 142421,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "hornhead-life-and-death",
+      "mount": "shoulder-left",
+      "pose": "idle",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "La tête frontale, les cornes et les pieds restent entièrement cadrés ; le tentacule sort au niveau haut du torse et décrit une courbe dégagée jusqu’à la pointe.",
+      "limit": "Les dreadlocks masquent une partie du contact proximal ; aucune surface cachée ni fixation circulaire n’est déduite de cette zone."
+    },
+    {
+      "name": "hornhead-life-and-death-shoulder-right-idle--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/hornhead-life-and-death-shoulder-right-idle--1.jpg",
+      "sha256": "c1383ca54efcb4c4e08f33ed5e5d1c103070d620c9091e2532f5f23b21c6cb8a",
+      "bytes": 143681,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "hornhead-life-and-death",
+      "mount": "shoulder-right",
+      "pose": "idle",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le départ passe sous les dreadlocks du haut du torse ; la chaîne longe le côté du membre supérieur puis s’en écarte vers une pointe entièrement visible.",
+      "limit": "Les dreadlocks masquent une partie du contact proximal ; aucune surface cachée ni fixation circulaire n’est déduite de cette zone."
+    },
+    {
+      "name": "spiked-tail-kenner-shoulder-left-walk-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/spiked-tail-kenner-shoulder-left-walk-1.jpg",
+      "sha256": "50539eac14f0dbc36514fc35a646360b1a45fdc3353eefe10d406f27c4b8ca71",
+      "bytes": 141754,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "spiked-tail-kenner",
+      "mount": "shoulder-left",
+      "pose": "walk",
+      "facing": 1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "La crête, les mains et les pieds restent dans le cadre ; la chaîne apparaît au haut du torse et se détache nettement sur le fond jusqu’à la pointe.",
+      "limit": "Le portrait frontal et les reliefs de peau existants ne donnent pas de vue arrière ni de géométrie du logement ; il s’agit du même placement 2D."
+    },
+    {
+      "name": "spiked-tail-kenner-shoulder-right-walk--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/spiked-tail-kenner-shoulder-right-walk--1.jpg",
+      "sha256": "069b5804c8d13378c1c78b9b346bf7f92ce03b3590a2260beda1edfe56d08e65",
+      "bytes": 143139,
+      "sha256VerifiedFromFile": true,
+      "anatomy": "spiked-tail-kenner",
+      "mount": "shoulder-right",
+      "pose": "walk",
+      "facing": -1,
+      "openedWith": "view_image",
+      "visuallyInspected": true,
+      "presentations": [
+        "DOM mannequin, anatomie dégagée",
+        "Canvas de traversée réel, anatomie dégagée"
+      ],
+      "technicalVisualVerdict": "PASS_WITH_DOCUMENTED_LIMITS",
+      "framing": {
+        "bodyInsidePanel": true,
+        "tipInsidePanel": true,
+        "headingClearOfPortrait": true
+      },
+      "visibleTentacleAssembliesPerPresentation": 1,
+      "duplicateWristOrBackAssemblyObserved": false,
+      "inventedCircularReceiverOrHousingObserved": false,
+      "observation": "Le raccord est lisible sur le haut du pectoral ; la chaîne passe devant le haut du bras, descend sur le côté puis se détache vers la pointe, sans montage dorsal supplémentaire.",
+      "limit": "Le portrait frontal et les reliefs de peau existants ne donnent pas de vue arrière ni de géométrie du logement ; il s’agit du même placement 2D."
+    }
+  ],
+  "anatomyFindings": [
+    {
+      "anatomy": "classic",
+      "label": "Classic",
+      "capturedPose": "idle",
+      "captureNames": [
+        "classic-shoulder-left-idle-1",
+        "classic-shoulder-right-idle--1"
+      ],
+      "leftShoulder": "Le trajet sort du haut du pectoral vers la droite de l’image ; la chaîne et la pointe sont lisibles dans le mannequin et le Canvas.",
+      "rightShoulder": "Une courte portion proximale traverse le haut du pectoral ; la tête, les dreadlocks et le bras avant masquent une grande partie du trajet. Le segment distal et la pointe ressortent à gauche du bras.",
+      "limit": "La capture droite immobile ne permet pas de lire toute la chaîne ni de démontrer seule son indépendance à la rotation du bras."
+    },
+    {
+      "anatomy": "elder",
+      "label": "Elder",
+      "capturedPose": "walk",
+      "captureNames": [
+        "elder-shoulder-left-walk-1",
+        "elder-shoulder-right-walk--1"
+      ],
+      "leftShoulder": "Le départ haut du torse et la courbe extérieure restent lisibles au-dessus du bras ; la pointe est dégagée dans les deux présentations.",
+      "rightShoulder": "Le court raccord au haut du pectoral reste identifiable sous la tête ; le trajet central est occulté par le corps et le membre avant, tandis que la pointe reste dégagée.",
+      "limit": "La capture droite de marche conserve une occultation importante ; aucune continuité cachée ni animation complète n’est certifiée visuellement."
+    },
+    {
+      "anatomy": "super",
+      "label": "Super",
+      "capturedPose": "climb",
+      "captureNames": [
+        "super-shoulder-left-climb-1",
+        "super-shoulder-right-climb--1"
+      ],
+      "leftShoulder": "Les bras levés dégagent une partie du raccord au haut du torse et la descente de la chaîne ; corps, mains, pieds et pointe restent dans les deux panneaux.",
+      "rightShoulder": "La chaîne part sous la zone du cou/haut du pectoral et descend devant le flanc ; le bras levé dégage le trajet, sans seconde chaîne à la main ou au dos.",
+      "limit": "Le corps sombre et le fond sombre réduisent le contraste local ; le départ exact sous la tête et les dreadlocks reste partiellement occulté."
+    },
+    {
+      "anatomy": "feral",
+      "label": "Feral",
+      "capturedPose": "idle",
+      "captureNames": [
+        "feral-shoulder-left-idle-1",
+        "feral-shoulder-right-idle--1"
+      ],
+      "leftShoulder": "La silhouette de la tête allongée reste dégagée ; le tentacule sort du haut du torse et sa courbe extérieure ainsi que sa pointe restent lisibles.",
+      "rightShoulder": "La tête inclinée et les dreadlocks couvrent une partie du départ ; un segment proximal est lisible sur le haut du pectoral et la pointe reste visible au-delà de l’avant-bras.",
+      "limit": "La capture droite ne montre pas la totalité du trajet proximal, et ne démontre pas à elle seule un logement physique sous les couches occultantes."
+    },
+    {
+      "anatomy": "huntress",
+      "label": "Huntress",
+      "capturedPose": "walk",
+      "captureNames": [
+        "huntress-shoulder-left-walk-1",
+        "huntress-shoulder-right-walk--1"
+      ],
+      "leftShoulder": "La chaîne grise se détache de la peau ocre ; le départ haut du pectoral, la courbe et la pointe sont lisibles dans les deux présentations.",
+      "rightShoulder": "Le raccord haut du pectoral reste visible par une courte portion ; l’avant-bras masque le trajet descendant, puis la pointe se détache à gauche.",
+      "limit": "La forte occultation du côté droit limite la lecture continue du raccord ; la couleur et l’anatomie existantes ne sont pas recertifiées par cette revue."
+    },
+    {
+      "anatomy": "young",
+      "label": "Young",
+      "capturedPose": "climb",
+      "captureNames": [
+        "young-shoulder-left-climb-1",
+        "young-shoulder-right-climb--1"
+      ],
+      "leftShoulder": "Le bras levé permet de suivre le passage du tentacule depuis le haut du torse, sous le membre avant, jusqu’à sa courbe extérieure et sa pointe.",
+      "rightShoulder": "Le bras levé dégage la descente depuis le haut du pectoral vers le côté gauche de l’image ; la pointe et toute la silhouette restent cadrées, sans seconde arme à la main.",
+      "limit": "Quelques petites marques ocre isolées sont visibles près de l’avant-bras levé dans les deux présentations. Les captures seules ne permettent pas d’en attribuer l’origine à un asset, une pose ou un effet. Elles ne ressemblent pas à une seconde chaîne et sont conservées comme observation hors du raccord étudié."
+    },
+    {
+      "anatomy": "hornhead-life-and-death",
+      "label": "Hornhead Life & Death",
+      "capturedPose": "idle",
+      "captureNames": [
+        "hornhead-life-and-death-shoulder-left-idle-1",
+        "hornhead-life-and-death-shoulder-right-idle--1"
+      ],
+      "leftShoulder": "La tête frontale, les cornes et les pieds restent entièrement cadrés ; le tentacule sort au niveau haut du torse et décrit une courbe dégagée jusqu’à la pointe.",
+      "rightShoulder": "Le départ passe sous les dreadlocks du haut du torse ; la chaîne longe le côté du membre supérieur puis s’en écarte vers une pointe entièrement visible.",
+      "limit": "Les dreadlocks masquent une partie du contact proximal ; aucune surface cachée ni fixation circulaire n’est déduite de cette zone."
+    },
+    {
+      "anatomy": "spiked-tail-kenner",
+      "label": "Spiked Tail Kenner",
+      "capturedPose": "walk",
+      "captureNames": [
+        "spiked-tail-kenner-shoulder-left-walk-1",
+        "spiked-tail-kenner-shoulder-right-walk--1"
+      ],
+      "leftShoulder": "La crête, les mains et les pieds restent dans le cadre ; la chaîne apparaît au haut du torse et se détache nettement sur le fond jusqu’à la pointe.",
+      "rightShoulder": "Le raccord est lisible sur le haut du pectoral ; la chaîne passe devant le haut du bras, descend sur le côté puis se détache vers la pointe, sans montage dorsal supplémentaire.",
+      "limit": "Le portrait frontal et les reliefs de peau existants ne donnent pas de vue arrière ni de géométrie du logement ; il s’agit du même placement 2D."
+    }
+  ],
+  "sourceIdentity": {
+    "item": "clan-leader-tentacle-neca",
+    "masterCount": 1,
+    "nativePartCount": 7,
+    "files": [
+      {
+        "id": "clan-leader-tentacle-neca",
+        "path": "public/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+        "bytes": 548637,
+        "sha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "connector",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/connector.png",
+        "bytes": 17013,
+        "sha256": "31b60212aeec395cfb7eab6c60cd81eb1593765cfd4ff0903ae25212b28250fd",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "chain-root",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-root.png",
+        "bytes": 117237,
+        "sha256": "7d4c0dbb1d52796426ca9d4f9ab7d7fe7bac3aaf31ae16f5b1d19fca311dd118",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "chain-upper",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-upper.png",
+        "bytes": 104338,
+        "sha256": "e81834c2d0bbe87afd2fe15a60a248b39cc72e37a7dbab9388cb1f1f3887af97",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "chain-middle",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-middle.png",
+        "bytes": 117180,
+        "sha256": "53794233cc001e5c11f8bbb4c4716165658a7564bdea109c02cb33f260b36599",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "chain-lower",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-lower.png",
+        "bytes": 83400,
+        "sha256": "3d8d43931333413322408c8f8c5aba70f01a2bc46d7d21f964cd3cf0dfa7a633",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "chain-distal",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-distal.png",
+        "bytes": 63042,
+        "sha256": "0ca1e984208f31be87ba06cee1628dbfc4ccdd5733aacc885d872929fddb4af8",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      },
+      {
+        "id": "tip",
+        "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/tip.png",
+        "bytes": 34983,
+        "sha256": "0874677ce4636e1a9eb30001a8177b4a020cbc51c77158b39a1492ac4e258aea",
+        "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+        "reopenedVisuallyInThisReview": false,
+        "presentAtRecordedRepoPath": false
+      }
+    ],
+    "unchangedKit": {
+      "sourceScale": 1,
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "side-orthographic-candidate",
+      "hiddenSurfaceStatus": "not-visible-in-master",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0
+    },
+    "placementClassification": "working-placement 2D adaptation; not a measured physical receiver or an opposite-view reconstruction.",
+    "primaryPhotographsReopenedInThisReview": false,
+    "sourceEvidenceLimit": "La provenance, les empreintes des huit images source et les observations des photographies NECA 2 et 6 sont celles de source-audit.json, lu dans cette passe. Ce checkout est volontairement sparse, comme confirmé par root ; les huit images source ont été relues via Git dans la passe Arsenal antérieure. Aucune récupération, nouvelle inspection visuelle ou nouvelle attestation de leurs SHA n’est effectuée ici. Les photographies 12 et 19 ne sont pas déclarées réinspectées.",
+    "workspaceAvailabilityContext": "Checkout sparse volontaire ; les champs presentAtRecordedRepoPath décrivent uniquement la présence locale dans ce passage, sans conclure à une ressource manquante dans la recette navigateur."
+  },
+  "blockingMountDefectsObserved": [],
+  "additionalObservations": [
+    {
+      "id": "young-climb-ochre-marks",
+      "severity": "minor-unattributed-observation",
+      "anatomy": "young",
+      "captures": [
+        "young-shoulder-left-climb-1",
+        "young-shoulder-right-climb--1"
+      ],
+      "observation": "Quelques petites marques ocre isolées sont visibles près de l’avant-bras levé dans les deux présentations. Les captures seules ne permettent pas d’en attribuer l’origine à un asset, une pose ou un effet. Elles ne ressemblent pas à une seconde chaîne et sont conservées comme observation hors du raccord étudié.",
+      "scope": "Observation du corps existant autour du membre levé ; aucune attribution à la nouvelle fixation sans preuve complémentaire."
+    },
+    {
+      "id": "right-proximal-occlusion",
+      "severity": "documented-visibility-limit",
+      "anatomies": [
+        "classic",
+        "elder",
+        "feral",
+        "huntress"
+      ],
+      "observation": "Les portions du départ et du milieu du tentacule droit peuvent être masquées par la tête, les dreadlocks, le torse et le bras avant. Une image statique n’établit pas seule la continuité cachée ni l’indépendance mécanique ; ces propriétés relèvent des matrices et tests cités."
+    }
+  ],
+  "limits": [
+    "Cette revue technique par l’assistant ne constitue aucune validation artistique humaine, certification canonique 1:1, géométrie 3D ou reconstruction d’une face cachée.",
+    "Le même master et les mêmes sept pièces sont réutilisés selon source-audit.json. La présence d’un raccord proximal source ne signifie pas qu’un logement ou une embase circulaire absent du master a été créé.",
+    "Les captures montrent l’anatomie dégagée avec le seul tentacule étudié. Elles ne couvrent pas toutes les combinaisons d’armure et d’équipement de jeu.",
+    "Les captures droites fortement occultées permettent de juger le cadrage et le segment visible, sans prouver visuellement chaque portion cachée. Les résultats de matrices et de continuité complète restent attribués à leurs reçus techniques.",
+    "Les vues climb montrent une pose d’escalade et le chemin DOM aux mains occupées ; elles ne démontrent pas une animation d’équitation, une selle ou une cinématique montée.",
+    "Les captures restent inchangées. Aucun fichier gameplay, test, script, ressource source ou rapport historique n’est modifié par cette revue.",
+    "La note du catalogue courant a été corrigée après les 86 tests : leur date et leur portée historiques restent conservées ; la recette navigateur est postérieure à cette correction.",
+    "Les empreintes des huit images source sont héritées du reçu source-audit.json et ne sont pas une vérification nouvelle des images dans ce passage.",
+    "La passe assemblée finale V265 incombe au root et reste à venir à la date de ce reçu."
+  ],
+  "finalAssembledPass": {
+    "status": "PENDING_ROOT",
+    "owner": "/root",
+    "claimedByThisReceipt": false
+  }
+}

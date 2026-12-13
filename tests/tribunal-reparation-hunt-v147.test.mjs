@@ -271,7 +271,7 @@ test("v1 pending sentences migrate without inventing conduct; completed sentence
   legacy.statistics.missionsCompleted = 99;
   const imported = api.parseSaveImport(JSON.stringify(legacy));
   assert.equal(imported.failure, null);
-  assert.equal(imported.save.tribunalV147.version, 2);
+  assert.equal(imported.save.tribunalV147.version, api.HONOR_TRIBUNAL_VERSION_V147);
   assert.equal(imported.save.tribunalV147.reparation.hunt, null);
   assert.ok(imported.save.tribunalV147.freeze);
   assert.equal(present(imported.save).result.ok, false);
@@ -302,7 +302,7 @@ test("v2 imports refuse impossible receipts and damaged sentences instead of era
     assert.equal(api.parseSaveImport(JSON.stringify(damaged)).failure, "invalid-save");
     assert.equal(present(damaged).result.ok, false);
   }
-  const future = structuredClone(save); future.tribunalV147.version = 3;
+  const future = structuredClone(save); future.tribunalV147.version = api.HONOR_TRIBUNAL_VERSION_V147 + 1;
   assert.equal(api.parseSaveImport(JSON.stringify(future)).failure, "future-version");
   assert.ok(save.tribunalV147.freeze);
 });

@@ -1,0 +1,31 @@
+{
+  "version": 266,
+  "status": "PASS",
+  "implemented": "Complete maintenance at the physical Forge counter using one native command, debit and ledger revision.",
+  "unitTests": {
+    "pass": 9,
+    "fail": 0,
+    "receipt": "production/freeroam-continuation-v266/utility/unit-tests.json"
+  },
+  "browser": {
+    "checks": 9,
+    "captures": 4,
+    "sources": 919,
+    "requestedAssets": 66,
+    "errors": 0,
+    "receipt": "production/freeroam-continuation-v266/utility/browser.json"
+  },
+  "visualReview": "production/freeroam-continuation-v266/utility/visual-review.json",
+  "nativeContracts": "production/freeroam-continuation-v266/utility/native-contract-reconciliation.json",
+  "sourceAudit": "production/freeroam-continuation-v266/utility/source-audit.json",
+  "productionFiles": [
+    "app/game/systems/mobility/ledger.ts",
+    "app/game/systems/homeworldUtilityWorkV263.ts",
+    "app/game/UtilityCrewWorkshopV263.tsx",
+    "app/game/UtilityAvailabilityV265.tsx"
+  ],
+  "noNewPersistentFields": true,
+  "newGameplayArt": 0,
+  "acquisitionOrMobileService": false,
+  "publicationTrackedSeparatelyByRoot": true
+}

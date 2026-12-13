@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "baseCommit": "38257758c6870b68e0a5063f4f77e03a44a5e851",
+  "pullRequest": 316,
+  "status": "TARGETED_TECHNICAL_AUDIT_PASSED_GLOBAL_INTEGRATION_NOT_ADMITTED",
+  "sourceBinding": "Tests ran on the stated base with the recorded working-source hashes. Publishing these unchanged bytes does not create an additional browser run.",
+  "changes": [
+    "Retry actually reloads the same selected anatomical images and retains errors until successful onLoad events.",
+    "General size uses reachable bounds while preserving proportions; locked ratios are explicit and fractional numeric bounds are valid.",
+    "Adjacent gauntlet test supplies the inspection context and checks that inspection exposes no gauntlet identity.",
+    "A reproducible inventory distinguishes selectable assets, explicit shared corrections and recorded browser cases."
+  ],
+  "node": {
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "groups": [
+      {
+        "passed": 45,
+        "log": "node-tests.log"
+      },
+      {
+        "passed": 2,
+        "log": "legacy-tests.log"
+      }
+    ]
+  },
+  "mainBrowser": {
+    "report": "../bare-anatomy/bare-audit-final-20261210/report-all.json",
+    "passed": true,
+    "groups": 17,
+    "captures": 42,
+    "loadedOriginalAssets": 123,
+    "unavailableAssets": 0,
+    "skippedCases": 0,
+    "runtimeErrors": 0,
+    "httpErrors": 0,
+    "requestFailures": 0,
+    "allCapturedSourceHashesMatch": true,
+    "allCaptureHashesMatch": true
+  },
+  "editorBrowser": {
+    "report": "editor-browser/report.json",
+    "passed": true,
+    "steps": 6,
+    "originalArtLoaded": false,
+    "scope": "Actual editor, controlled React state, keyboard and numeric bounds at 390x844."
+  },
+  "retryBrowser": {
+    "report": "retry-reproduction.json",
+    "passed": true,
+    "initialFailedRequests": 16,
+    "totalRequestsAfterRetry": 32,
+    "loadedImagesAfterRetry": 16,
+    "originalArtLoaded": false,
+    "expectedHTTPFailures": 16,
+    "pageErrors": 0,
+    "scope": "Actual DOM component with deliberate HTTP503 failures then valid synthetic1x1 PNGs; not artwork or Canvas qualification."
+  },
+  "static": {
+    "typecheck": {
+      "passed": true,
+      "project": "tsconfig.biomask-fit-v1.json",
+      "report": "typecheck.json",
+      "sourceHashesMatch": true,
+      "earlierInterruptedAttempt": "typecheck-parallel-interrupted.json"
+    },
+    "eslint": {
+      "passed": true,
+      "log": "lint.log"
+    },
+    "nodeCheck": {
+      "passed": true,
+      "files": [
+        "scripts/qa-biomask-fit-v1.mjs",
+        "scripts/qa-biomask-retry-v1.mjs",
+        "scripts/qa-biomask-fit-editor-v1.mjs",
+        "scripts/audit-biomask-fit-coverage-v1.mjs"
+      ]
+    },
+    "diffCheck": true,
+    "coverageReproduction": {
+      "passed": true,
+      "log": "coverage-check.log"
+    }
+  },
+  "coverage": {
+    "report": "coverage.json",
+    "nativeSelectableEntries": 475,
+    "nativeFitKeys": 5700,
+    "nativeObservedKeys": 13,
+    "nativeUnobservedKeys": 5687,
+    "modularPresets": 83,
+    "modularDefaultMaskedPresets": 64,
+    "modularDefaultMaskedObserved": 1,
+    "explicitSharedCorrections": 0,
+    "nativePathsAbsentFromGit": [],
+    "modularHeadAndMaskPathsAbsentFromGit": []
+  },
+  "integration": {
+    "initialRemoteFindings": "ci-initial-findings.json",
+    "globalRuntimeAdmissionUpdated": false,
+    "historicalEvidenceRewritten": false,
+    "checksDisabled": false,
+    "fullPRAllGreenClaimed": false,
+    "merged": false,
+    "deployed": false,
+    "remainingGate": "Distinct official V113 candidate and independent admission review on the final integrated source."
+  },
+  "limits": [
+    "The CSV states describe this report only; a recorded case is not an artistic 1:1 approval or a newly shared fit.",
+    "Edition entries can share a shell or differ only by finish. They are counted as selectable IDs, not unique sculptures.",
+    "Git-tree presence is distinct from a sparse working copy, successful image decoding, alpha correctness and visual approval. Only the supplied report assets are byte-rehashed.",
+    "Reference Young and Huntress reuse Classic head artwork while retaining independent fit keys.",
+    "The modular Cartesian product is informational; the CSV inventories complete default presets, including those without a separate mask.",
+    "Equipment already painted into head or body source images remains present when separate equipment layers are hidden.",
+    "Loading an asset or changing a selection without a recorded fit case does not add a covered key.",
+    "The supplied report samples poses, facings and animation phases; it does not qualify every animation frame, equipment contact, full GameClient or deployment.",
+    "A later source or asset change must pass these integrity checks or be accompanied by a fresh explicitly selected report."
+  ]
+}

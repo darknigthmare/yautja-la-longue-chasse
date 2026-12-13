@@ -1,0 +1,87 @@
+{
+  "schema": "mimicry-spatial-occlusion-v278-browser-1",
+  "passed": true,
+  "capturedAt": "2026-12-10T13:11:02.229Z",
+  "browser": "153.0.8010.12",
+  "method": "Production mimicry controller and GameSceneAudio rendered by Chromium OfflineAudioContext",
+  "calibration": "An authored test buffer with equal-amplitude 250 Hz and 6000 Hz tones; no film or gameplay voice is evaluated",
+  "sources": {
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7"
+  },
+  "bundleSha256": "07975df46779b2a01d5dc028ac4bde20de3c381dc2c2a86476fb08a33290b29e",
+  "sampleRate": 48000,
+  "frames": 96000,
+  "started": true,
+  "sourceStarts": 1,
+  "createdFilters": 2,
+  "observedTransitions": [
+    {
+      "at": 0.5013333333333333,
+      "sourceX": -160
+    },
+    {
+      "at": 1,
+      "sourceX": 160
+    },
+    {
+      "at": 1.5013333333333334,
+      "sourceX": -160
+    }
+  ],
+  "windows": [
+    {
+      "phase": "obstructed",
+      "from": 0.08,
+      "to": 0.42,
+      "low250": 0.04286003841175691,
+      "high6000": 0.0006265908745355587,
+      "highToLow": 0.014619466005043965
+    },
+    {
+      "phase": "clear",
+      "from": 0.58,
+      "to": 0.92,
+      "low250": 0.11518073790884045,
+      "high6000": 0.1262490792825969,
+      "highToLow": 1.0960954199001265
+    },
+    {
+      "phase": "obstructed",
+      "from": 1.08,
+      "to": 1.42,
+      "low250": 0.04286003820830963,
+      "high6000": 0.000626590875869627,
+      "highToLow": 0.01461946610556555
+    },
+    {
+      "phase": "clear",
+      "from": 1.58,
+      "to": 1.92,
+      "low250": 0.11518073790883976,
+      "high6000": 0.12624907928259727,
+      "highToLow": 1.0960954199001363
+    }
+  ],
+  "legacyClearHighToLow": 1.096095419258089,
+  "clearResponseError": 6.420473042112462e-10,
+  "beforeDispose": {
+    "active": 1,
+    "rememberedDevices": 1,
+    "started": 1,
+    "suppressed": 0,
+    "failures": 0,
+    "released": 0,
+    "disposed": false
+  },
+  "afterDispose": {
+    "active": 0,
+    "rememberedDevices": 0,
+    "started": 1,
+    "suppressed": 0,
+    "failures": 0,
+    "released": 1,
+    "disposed": true
+  }
+}

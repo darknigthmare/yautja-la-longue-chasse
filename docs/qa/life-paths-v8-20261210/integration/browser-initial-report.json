@@ -1,0 +1,669 @@
+{
+  "status": "passed",
+  "scope": "Seven CPU-generated saved observations rendered by the production LifePathsPanelV1 and LifeMemoryV2. Browser checks display, keyboard/touch consultation and responsive bounds; it does not play their combat or complete campaign navigation.",
+  "admissions": {
+    "combat": "One real native V5 bounded fight and paired extraction with V7 seed 0x20261210. Prior training/recruitment, clear arena, assisted prey where required and mission objectives at extraction retain the declared V5 admissions.",
+    "ceremony": "The two actual archive decisions assemble and recognize the returning apprentice.",
+    "casualty": "A later ally starts wounded in native volcano lava. The unchanged runtime produces twelve exposure seconds and its death receipt. Survivor placement at extraction and mission objectives are admitted for the real boarding and settlement reducers.",
+    "legacy": "The old cadet case preserves actual training/recruitment records while admitting a save without the later mentorship register.",
+    "protected": "Future and foreign roster variants are deliberate invalid-read cases, not valid playable saves.",
+    "presentation": "CPU snapshots for production React components; rendering these cases is not a browser-played combat, complete map or artistic certification."
+  },
+  "sourceHashes": {
+    "app/game/systems/apprenticeLifeReadoutV8.ts": "a759a59957c529832787d70d9a1c28a0128c064ce56e12d674d6be419096282f",
+    "app/game/systems/lifePathsV1.ts": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+    "app/game/systems/successionV6.ts": "c398f31721c8abc35f45baf176c07420b5ddbe0bf18802fb67170ff9f54c908f",
+    "app/game/systems/companionDeathV4.ts": "485d61a8f6254b36f0f6cba7ecc3b2f8a255b60ca4eaceacfac110855c74e463",
+    "app/game/LifePathsPanelV1.tsx": "97e04fdbc8cd87f91d3e58a4b5b9d1908c7f1401af78780bfbef66bc75ee4e79",
+    "app/game/LifeMemoryV2.tsx": "2b37692f83a783e5411478b7a3dd70544bb45b55865fec278bf10a6a78954f36",
+    "app/game/LifePathsPanelV1.module.css": "65ee7d1a0321f6ea89fbf3739fc3b9200941b6af4f86de652568e64d32a10890",
+    "app/globals.css": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d",
+    "app/game/save.ts": "496323a472401781ea0cc507f7404aaef4f715a4cacb9c32d1ecba9013437663",
+    "app/game/HuntCanvas.tsx": "b2a61f82b7e4b94ef13019c09a8f7e4f59fb40abf1f8887595460a7b5f0842a2",
+    "app/game/systems/apprenticeTrialV5.ts": "b5f7ff0c8e34b475e5c2884e3c34662b7a7f7ed83e182b64a6d1382800dcd662",
+    "app/game/systems/apprenticeTrialNativeV5.ts": "3e6d589cabd9f5534793345a3f0ddb866cb76b0e7a0dae172a7bb3ccb4e09fb1",
+    "app/game/systems/companionResidence.ts": "1467960a253aaf0167ae7c7440869a7f845588c73a5682992d2ab0d34823f11e",
+    "app/game/systems/huntInsertion.ts": "19db6803f5b2b4688074d5400607f708af83ca4312d91d1efe60be102ed253b7",
+    "app/game/systems/planetInsertion.ts": "ac51bac0bff6f5b6ed82725e3bb9c4968e1dab5408049be55da6344719e3b448",
+    "tests/helpers/apprentice-trial-v5-fixture.mjs": "201761b9544a3bd3aa9dfb9c07ef4256dbc49752c30cd512073e4e56a2ae8b84",
+    "tests/helpers/apprentice-twenty-v7.mjs": "059f479d8399cf6bda782b8521fbae5ecf6338b7d6ac8bfb9cebf1f1cd41bc2c",
+    "tests/helpers/life-memory-v8-fixtures.mjs": "5a8fb80ebc8cc1cf1682a7aac920ee221e9540c996accd0ffc0466bed64b8e33",
+    "tests/browser/life-memory-v8.fixture.tsx": "630e1dff2a7da2e5bff69efcb4f1e20fcae665f51f5d0b8fb0fac1746221d68c",
+    "scripts/qa-life-memory-v8.mjs": "f0770cf30b4ea2e627447e24de8f74e36ee6491378ca0c52714bfce9de2523d9"
+  },
+  "snapshotsSha256": "f1d6c54649969d94f7172eb0588b3a5302d753b017a9dc86c2029e67e9def79e",
+  "bundleSha256": "b9d108c2710f75cbe7a842febb6dc6d55d282dc002043011bce899a85a583306",
+  "globalCssSha256": "bbbcd8b7800a1d2f1a3f99a3f378030e42a46d93c6f7860fcfc95be7932e3a77",
+  "cases": [
+    {
+      "id": "prepared",
+      "expected": {
+        "apprenticeId": "apprentice-narek",
+        "personalRite": "prepared",
+        "witness": null,
+        "availability": "Disponible au dernier relevé",
+        "warning": false
+      }
+    },
+    {
+      "id": "returned",
+      "expected": {
+        "apprenticeId": "apprentice-narek",
+        "personalRite": "awaiting-ceremony",
+        "witness": "Ka’rhek",
+        "availability": "Soins au dernier relevé",
+        "warning": false
+      }
+    },
+    {
+      "id": "blooded",
+      "expected": {
+        "apprenticeId": "apprentice-narek",
+        "personalRite": "blooded",
+        "witness": "Ka’rhek",
+        "availability": "Disponible au dernier relevé",
+        "warning": false
+      }
+    },
+    {
+      "id": "deceased",
+      "expected": {
+        "apprenticeId": "apprentice-narek",
+        "personalRite": "blooded",
+        "witness": "Ka’rhek",
+        "availability": "Mort consignée",
+        "warning": false
+      }
+    },
+    {
+      "id": "future-roster",
+      "expected": {
+        "apprenticeId": "apprentice-narek",
+        "personalRite": "blooded",
+        "witness": "Ka’rhek",
+        "availability": "État du compagnon à vérifier",
+        "warning": true
+      }
+    },
+    {
+      "id": "invalid-roster",
+      "expected": {
+        "apprenticeId": "apprentice-narek",
+        "personalRite": "blooded",
+        "witness": "Ka’rhek",
+        "availability": "État du compagnon à vérifier",
+        "warning": true
+      }
+    },
+    {
+      "id": "legacy-cadet",
+      "expected": {
+        "apprenticeId": "cadet-sable",
+        "personalRite": "none",
+        "witness": null,
+        "availability": "Disponible au dernier relevé",
+        "warning": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "desktop/prepared: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/prepared: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/prepared: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/prepared: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/prepared: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop/prepared: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/returned: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/returned: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/returned: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/returned: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/returned: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop: return still requires recognition",
+      "passed": true
+    },
+    {
+      "name": "desktop/returned: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/blooded: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/blooded: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/blooded: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/blooded: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/blooded: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop/blooded: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/deceased: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/deceased: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/deceased: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/deceased: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/deceased: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop: earned rite and later death coexist",
+      "passed": true
+    },
+    {
+      "name": "desktop/deceased: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/future-roster: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/future-roster: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/future-roster: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/future-roster: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/future-roster: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop/future-roster: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/invalid-roster: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/invalid-roster: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/invalid-roster: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/invalid-roster: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/invalid-roster: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop/invalid-roster: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/legacy-cadet: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "desktop/legacy-cadet: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "desktop/legacy-cadet: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "desktop/legacy-cadet: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "desktop/legacy-cadet: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "desktop/legacy-cadet: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 1098,
+        "viewport": 1280,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop: native archive navigation by keyboard",
+      "passed": true
+    },
+    {
+      "name": "desktop: native close command",
+      "passed": true
+    },
+    {
+      "name": "desktop: consultation issued no campaign action",
+      "passed": true
+    },
+    {
+      "name": "mobile/prepared: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/prepared: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/prepared: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/prepared: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/prepared: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile/prepared: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/returned: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/returned: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/returned: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/returned: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/returned: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile: return still requires recognition",
+      "passed": true
+    },
+    {
+      "name": "mobile/returned: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/blooded: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/blooded: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/blooded: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/blooded: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/blooded: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile/blooded: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/deceased: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/deceased: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/deceased: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/deceased: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/deceased: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile: earned rite and later death coexist",
+      "passed": true
+    },
+    {
+      "name": "mobile/deceased: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/future-roster: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/future-roster: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/future-roster: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/future-roster: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/future-roster: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile/future-roster: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/invalid-roster: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/invalid-roster: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/invalid-roster: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/invalid-roster: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/invalid-roster: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile/invalid-roster: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/legacy-cadet: personal rite in dossier",
+      "passed": true
+    },
+    {
+      "name": "mobile/legacy-cadet: same personal rite in memorial",
+      "passed": true
+    },
+    {
+      "name": "mobile/legacy-cadet: current condition remains visible",
+      "passed": true
+    },
+    {
+      "name": "mobile/legacy-cadet: witness follows the actual receipt",
+      "passed": true
+    },
+    {
+      "name": "mobile/legacy-cadet: protected registers explained",
+      "passed": true
+    },
+    {
+      "name": "mobile/legacy-cadet: memory text fits",
+      "passed": true,
+      "detail": {
+        "width": 338,
+        "viewport": 390,
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile: native archive navigation by keyboard",
+      "passed": true
+    },
+    {
+      "name": "mobile: native close command",
+      "passed": true
+    },
+    {
+      "name": "mobile: consultation issued no campaign action",
+      "passed": true
+    },
+    {
+      "name": "320 px: no page overflow",
+      "passed": true
+    },
+    {
+      "name": "no page exception",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no missing resource",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-returned-dossier.png",
+      "bytes": 23368,
+      "sha256": "bf2b762f35216fa78ea27cc528d5fcf049158ee3dd9932b88246b8e41c3461e9"
+    },
+    {
+      "path": "desktop-returned-memorial.png",
+      "bytes": 46285,
+      "sha256": "334c1d16d51f4126d3b8128cbd9e4bbbbca4ffd204334aee43f90a747c39af8c"
+    },
+    {
+      "path": "desktop-deceased-dossier.png",
+      "bytes": 19889,
+      "sha256": "1cc6492ccf6afe682a6383fa8ded4944a7c77b4e177ef3ad0716861202f81b5d"
+    },
+    {
+      "path": "desktop-deceased-memorial.png",
+      "bytes": 47223,
+      "sha256": "e6fce333059afa69f288ffc3d8ea47c0afce4277a24b7fc47a2fc39e6ea7d078"
+    },
+    {
+      "path": "desktop-future-roster-dossier.png",
+      "bytes": 20548,
+      "sha256": "64fff2fdd67d7ff810b13d960a2fe7f264d413f41dc5b8409bbb996eaa7be96b"
+    },
+    {
+      "path": "desktop-future-roster-memorial.png",
+      "bytes": 59409,
+      "sha256": "30daec0f1e9faf87e83d338a9370e2b342fde608e693d7326a283e837fe26a26"
+    },
+    {
+      "path": "desktop-legacy-cadet-dossier.png",
+      "bytes": 15111,
+      "sha256": "58af351243b0dce4a0d0862533d983e137930475f08f546a2b39a6c10a437822"
+    },
+    {
+      "path": "desktop-legacy-cadet-memorial.png",
+      "bytes": 39135,
+      "sha256": "4640b14d6a801df8a9f10210880b64f305d8965c08a39cfd4bf96bf537cd9920"
+    },
+    {
+      "path": "mobile-returned-dossier.png",
+      "bytes": 21313,
+      "sha256": "d1e72fcbf5c341992561803f48332bc2fd1aee9047476169c37156cb3af362ff"
+    },
+    {
+      "path": "mobile-returned-memorial.png",
+      "bytes": 36106,
+      "sha256": "104f3af912e611f0f9a504c91b2fa67ff99db4225fead1d9087671d6ff042aea"
+    },
+    {
+      "path": "mobile-deceased-dossier.png",
+      "bytes": 17991,
+      "sha256": "d8b510c6cec2a5ea8e5e583ae93b698c7680ab3da21b6b5ec85aeb3489015fe5"
+    },
+    {
+      "path": "mobile-deceased-memorial.png",
+      "bytes": 36537,
+      "sha256": "41430920a9cae1fc4d5aaafeba8a865564d893948d735014f8747f3a25e98d6a"
+    },
+    {
+      "path": "mobile-future-roster-dossier.png",
+      "bytes": 18777,
+      "sha256": "1a1cfe44be15c5c5aec46707952f91aa2da79d1437e1cdc778289cf168c37d90"
+    },
+    {
+      "path": "mobile-future-roster-memorial.png",
+      "bytes": 49281,
+      "sha256": "9ed16c6fd27e6a41ee57641f3dcc1529d48e8ddee24e6b33bf12c99b02f44b80"
+    },
+    {
+      "path": "mobile-legacy-cadet-dossier.png",
+      "bytes": 13817,
+      "sha256": "f4675ddc81d1443371c689fee8204865b8ee6ec2bc76be6957de0cc1ede8ec2c"
+    },
+    {
+      "path": "mobile-legacy-cadet-memorial.png",
+      "bytes": 26546,
+      "sha256": "4666dcdd066eb2971e1ff864a3b7d2c49564214502d97e2a798fe5277cf25ca6"
+    }
+  ],
+  "missingRequests": [],
+  "pageErrors": []
+}

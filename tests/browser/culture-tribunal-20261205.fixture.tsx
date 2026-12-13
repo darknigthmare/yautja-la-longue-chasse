@@ -26,6 +26,15 @@ function prepare(): SaveGame {
   save.profile.honor = 6000;
   save.profile.rankId = "elite";
   save.profile.acquiredRankIdV166 = "elite";
+  if (scenario === "relay") {
+    const record = recordInfractionV147(null, {
+      kind: "kill-defenseless-or-unworthy", jurisdiction: "internal", recordedAt: SENTENCED,
+      source: { owner: "hunt-v1", missionId: "jungle-vey", target: "local" }, witnesses: [],
+      traces: [{ id: "mask-jungle-vey-local", kind: "mask-recording", label: "Constat local de Vey", shows: "act" }],
+    });
+    if (!record) throw new Error("Missing local record");
+    return normalizeSave({ ...save, tribunalV147: record.tribunal });
+  }
   const recorded = recordInfractionV147(null, {
     kind: "kill-defenseless-or-unworthy", jurisdiction: "internal", recordedAt: SENTENCED,
     witnesses: [], traces: [{ id: "mask-local", kind: "mask-recording", label: scenario === "unsupported"

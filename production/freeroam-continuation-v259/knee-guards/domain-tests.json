@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-10T09:43:02.735432+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "tests/hunter-knee-guards-v259.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 3.114,
+  "counts": {
+    "tests": 8,
+    "suites": 0,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scope": "Sources, sauvegarde, tenues et partage, 2 848 frames / 5 696 calques ; pas de certification artistique.",
+  "sourceHashes": {
+    "app/game/hunterKneeGuardsV259.ts": "b82e9643ea2122c5177062b8c64f0d33280cd68bf246662b4497b3fe587f74f0",
+    "app/game/data/hunterKneeGuardsV259.json": "66f238c6da0de2830e0c48051911bc9193a414608ca15b9157ebb6030fa46506",
+    "app/game/HunterKneeGuardChoiceV259.tsx": "5d68f1c5188ace1d9da06367646c0051928c9eb2af44e86f6af42f14ffdd3a43",
+    "tests/hunter-knee-guards-v259.test.mjs": "d1376d32f47df227d320530eebf87e2697a1f1445de6d1d9fdfffdd979f9f25d"
+  },
+  "log": "domain-tests.tap"
+}

@@ -1,0 +1,19 @@
+✔ native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure (59.253828ms)
+✔ City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly (50.564323ms)
+✔ official cuffs and Lasershot respect absent anatomy and compose with a reconstructed hand (43.887573ms)
+✔ Lasershot readiness requires the carried model, master and all nine correctly decoded pieces (2.778702ms)
+✔ actual native and modular layers replace the Lasershot hand, glove and housing together and recover together (38.285252ms)
+✔ the real nine-part Lasershot draw follows the solved wrist for both anatomies and headings without blade fading (100.273224ms)
+✔ a replaced native hand is not an image dependency of the ready Lasershot anatomy (3.299502ms)
+✔ medical contact redraws the replacement claw above the kit without reviving the original hand or glove (64.220457ms)
+✔ Hunt preloads only the selected knee sources and deduplicates a source used on both sides (2.483129ms)
+✔ Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha (79.915123ms)
+✔ native knees stay in their leg passes before arms, hands and wrist equipment (2.905351ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3327.153379

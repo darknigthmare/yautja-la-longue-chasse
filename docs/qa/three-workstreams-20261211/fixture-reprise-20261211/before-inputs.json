@@ -1,0 +1,57 @@
+[
+  {
+    "path": "scripts/qa-isles-vocal-v272.mjs",
+    "sha256": "d00bca1a9245d09cb709ca5c83a6d7c1c3b31e3b9b33bdce172cd0ff20f2c50d",
+    "bytes": 19238
+  },
+  {
+    "path": "tests/hunt-opening-v78.test.mjs",
+    "sha256": "4bbb5d93bbd3812f0741f9cd9a711c049278646caa0dd77b9cefea25cc8fa626",
+    "bytes": 7464
+  },
+  {
+    "path": "tests/hunt-support-native-v4.test.mjs",
+    "sha256": "4bae93d4afb74c5ce99b2ae956bc4a6b32178887952e448773e6b5ceb3f5497f",
+    "bytes": 32324
+  },
+  {
+    "path": "tests/companion-death-campaign-v4.test.mjs",
+    "sha256": "5766bee9ed11add218f92cb25711888e02864de605c3948d30b383d42fcb31a7",
+    "bytes": 18523
+  },
+  {
+    "path": "tests/helpers/game-client-life-v5.mjs",
+    "sha256": "b4fd2bc3069a46133916cb1c006fcd776173fdba21fbc76f1a1fb1b0bb6c32ca",
+    "bytes": 4552
+  },
+  {
+    "path": "tests/helpers/chronology-campaign-v8.mjs",
+    "sha256": "51c1838fe00c3f5c814a07a6505a46158ddc1c91e4fc8414946e07925e4865c5",
+    "bytes": 8039
+  },
+  {
+    "path": "tests/chronology-campaign-v8.test.mjs",
+    "sha256": "cab2d8f8b71052b5b4e00d50206c155573f3540739d09968f6b59bfddc15cebc",
+    "bytes": 15501
+  },
+  {
+    "path": "tests/chronology-deceased-v9.test.mjs",
+    "sha256": "a615b0c50a34ec38ecdbd3d2fd3e07ab4dff0cb37989287e3c0009e0cd724854",
+    "bytes": 11603
+  },
+  {
+    "path": "app/game/GameClient.tsx",
+    "sha256": "903494e4120831bd0bb6e3b301e3058a45ccd5e57f83ef6c8fae8349f3808171",
+    "bytes": 779183
+  },
+  {
+    "path": "app/game/HuntCanvas.tsx",
+    "sha256": "9bc74a8abecf724ea9b081af1ad3f05701fc8bfd99beaeff77aa595c081ffd23",
+    "bytes": 1241101
+  },
+  {
+    "path": "app/game/IslesModeV1.tsx",
+    "sha256": "3e4536ffbabab8d27941721ae8c5b3092353800e1b979d8a694b549bfec27ea0",
+    "bytes": 257171
+  }
+]

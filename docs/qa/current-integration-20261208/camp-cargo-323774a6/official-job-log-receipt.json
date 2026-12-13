@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "runId": 48749883394,
+  "jobId": 149862730579,
+  "rawLog": {
+    "bytes": 33464,
+    "sha256": "221bf27e97878d06d9a7bd5c0ae9b6a368b97d0023747e53d0ca32384c429bc2",
+    "gitBlob": "230624cbaf2d485f956e0a0ae0c272e0d0e960d2"
+  },
+  "compressedLog": {
+    "bytes": 8752,
+    "sha256": "bddefe41640cb3c4120bb82489716d695c49e7de367b7b5511f7b24456a63232",
+    "gitBlob": "539918b3b9ab122f6a66eac1f29aff5dce9623a8"
+  },
+  "rawContentPreserved": true,
+  "gzipMtime": 0
+}

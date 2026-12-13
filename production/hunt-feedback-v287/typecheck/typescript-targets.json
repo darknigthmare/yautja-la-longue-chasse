@@ -1,0 +1,25 @@
+{
+  "baseRef": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "base": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "head": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "targets": [
+    "app/game/ConservationPanelV112.tsx",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV287.ts"
+  ],
+  "sourceSha256": {
+    "app/game/ConservationPanelV112.tsx": "649f1a3c9eed2b2b5313ab36e8d60e40bebed1d546f92b11c48e9acd4d86eee8",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "91f2f0158f87ba64928cf3c25db6102216218498702f6ed5c4e3b260184eb954",
+    "app/game/systems/huntTrophySpriteDataV287.ts": "2ffe507dc0a8b3eb90f8562320fcbd94fd3004d8351aad854f065095c0aae4f4"
+  },
+  "workers": [
+    {
+      "id": "remaining",
+      "targets": [
+        "app/game/ConservationPanelV112.tsx",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV287.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "regeneratedOn": "2026-12-10",
+  "generator": "scripts/audit-yautja-color-coverage.mjs",
+  "sourceCommit": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+  "path": "production/yautja-colors-continuation-20261207/coverage.json",
+  "previousSourceCommit": "d361649b4344638cc45a139bffd2611458d63174",
+  "previousArchive": "historical-yautja-color-coverage-d361.json",
+  "beforeCheckExit": 1,
+  "regenerationExit": 0,
+  "afterCheckExit": 0,
+  "bytes": 654065,
+  "sha256": "bb728387da0768168eadbd600805d800c05836e126464f02bbe32391967945ab",
+  "inputSha256Verified": {
+    "app/game/data/yautjaColorLibrary.json": {
+      "sha256": "7aa9d9d93e1bcd7a98abbe7f4b1a7989c5deed207bcd9ce0a6693c397861808e",
+      "gitBlob": "10cd6d9d6911b0136e0dfa13b0e79d553d48cd74",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaArchiveColorPalettes.json": {
+      "sha256": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",
+      "gitBlob": "bdbac2495e416f14e58a8b36cf801138f3eee549",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaArsenalColorPalettes.json": {
+      "sha256": "03e6b543507e50f33d5441321a65a9519d7f8bedded68d67f6423f726fdc7d6d",
+      "gitBlob": "820cb1415c630ec56dc18466550258b52b4c4d17",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaColorSources.json": {
+      "sha256": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",
+      "gitBlob": "fdadad1b249d31ae3156c1abcf720768693c4510",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaExtendedPigments.json": {
+      "sha256": "9833e9c6ea438c525ed90162d05171a850b65cd5c60189b3a2c6dbd848a2af70",
+      "gitBlob": "67035924012eb10a0d15b8f9ad4bf56265320610",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaPhgColorContinuation.json": {
+      "sha256": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1",
+      "gitBlob": "1250e05d0d241fe40212c6da99bc592af59d0e58",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaExpandedUniverseColorContinuation.json": {
+      "sha256": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",
+      "gitBlob": "1012e3c571ef6083904a2fa14bb5e987b7fc17bb",
+      "matchesComposedHead": true
+    },
+    "app/game/data/yautjaColorReferenceLinks.json": {
+      "sha256": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",
+      "gitBlob": "4dd12f31549840c2aaa21225ac7bc687d1bcf134",
+      "matchesComposedHead": true
+    },
+    "app/game/data/userHunterVariants.json": {
+      "sha256": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",
+      "gitBlob": "cc3b03dcbcbd681f58898ab33c3752f90caa176f",
+      "matchesComposedHead": true
+    },
+    "app/game/data/producedArsenal.json": {
+      "sha256": "9a5a895a520c7435ba6b588c22bd0e6257eefa5a56a5d32337d9bcf12275bf9d",
+      "gitBlob": "2b0fe97cb12d51e5d9e2118d27e89ee891da3627",
+      "matchesComposedHead": true
+    },
+    "app/game/hunterColorCatalog.ts": {
+      "sha256": "4b106575f47cb7efb19f2c99566590d7025e656b30497b9f02007a8ab01a7f51",
+      "gitBlob": "12c89c51862a28d522c1e23fa55b6168b82e0f9f",
+      "matchesComposedHead": true
+    },
+    "app/game/hunterLore.ts": {
+      "sha256": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",
+      "gitBlob": "7bdbe86ca50752ca6ab45c627ebcfaabbabb606e",
+      "matchesComposedHead": true
+    },
+    "app/game/hunterSkinTones.ts": {
+      "sha256": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26",
+      "gitBlob": "c60beb3c1788ba07336400e576955a9cf0bd2da8",
+      "matchesComposedHead": true
+    }
+  },
+  "changedTotals": {
+    "sourceSamples": {
+      "before": 3866,
+      "after": 3869
+    },
+    "distinctHexPigments": {
+      "before": 25515,
+      "after": 25531
+    },
+    "distinctTripletHexPigments": {
+      "before": 9119,
+      "after": 9126
+    },
+    "supplementaryPigmentSwatches": {
+      "before": 20519,
+      "after": 20536
+    }
+  },
+  "newColorsCreated": false,
+  "artInputsChanged": false,
+  "humanArtReview": false,
+  "note": "The existing generator retains its authored reviewedOn=2026-12-07 stamp. This receipt records regeneration on 2026-12-10 from the fixed current catalogue, not a new artistic review.",
+  "changedInputHashes": {
+    "app/game/data/yautjaArsenalColorPalettes.json": {
+      "before": "cf1c07cc665e10c02e6b86596cb73bbb3426e8802e80d4143628c9cbd300e19d",
+      "after": "03e6b543507e50f33d5441321a65a9519d7f8bedded68d67f6423f726fdc7d6d"
+    },
+    "app/game/data/yautjaExtendedPigments.json": {
+      "before": "95f138c5e3b11349e011f13d09a3e7d2089ee691c7fa17b9a42c2d08ab4e41d6",
+      "after": "9833e9c6ea438c525ed90162d05171a850b65cd5c60189b3a2c6dbd848a2af70"
+    },
+    "app/game/data/producedArsenal.json": {
+      "before": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",
+      "after": "9a5a895a520c7435ba6b588c22bd0e6257eefa5a56a5d32337d9bcf12275bf9d"
+    }
+  },
+  "changedPaletteSummaries": [
+    {
+      "id": "arsenal-war-club-phg",
+      "label": "War Club \u2014 mod\u00e8le standard PHG",
+      "before": {
+        "sampleCount": 1,
+        "supplementaryPigmentCount": 5
+      },
+      "after": {
+        "sampleCount": 2,
+        "supplementaryPigmentCount": 10
+      }
+    },
+    {
+      "id": "arsenal-elder-sword-phg",
+      "label": "PHG \u2014 Elder Sword",
+      "before": {
+        "sampleCount": 1,
+        "supplementaryPigmentCount": 5
+      },
+      "after": {
+        "sampleCount": 2,
+        "supplementaryPigmentCount": 10
+      }
+    },
+    {
+      "id": "arsenal-feral-crossbolt-gun-phg",
+      "label": "Feral PHG \u2014 Crossbolt Gun",
+      "before": {
+        "sampleCount": 1,
+        "supplementaryPigmentCount": 9
+      },
+      "after": {
+        "sampleCount": 2,
+        "supplementaryPigmentCount": 16
+      }
+    }
+  ]
+}

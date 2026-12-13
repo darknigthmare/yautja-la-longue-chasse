@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "status": "PASS_SOURCE_AND_TARGETED_BEHAVIOR",
+  "scope": "Arsenal pigment revision ownership, pixel sampling, historical source continuity and colour-catalogue integration",
+  "files": [
+    {
+      "path": "scripts/build-yautja-arsenal-colors.py",
+      "sha256": "f028d61762815c402cda176ab57cbee92dea3125a574bf3513dd11f5651bafe0",
+      "bytes": 13458
+    },
+    {
+      "path": "scripts/audit-yautja-color-coverage.mjs",
+      "sha256": "e1d79e5d31fdcaf5977105b6eba925c8d0858b8f60e58606d6d24a0eec546049",
+      "bytes": 5527
+    },
+    {
+      "path": "app/game/hunterColorCatalog.ts",
+      "sha256": "83d9f561a71904d6c55924af707355cc790632cb93845234d766aa973117d24c",
+      "bytes": 19592
+    },
+    {
+      "path": "app/game/data/yautjaArsenalColorPalettesV285.json",
+      "sha256": "cc00307bcf5a8f60dbf5cab9759500740693657a60978a170bfbfd52e1ad3f20",
+      "bytes": 270622
+    },
+    {
+      "path": "tests/yautja-arsenal-colors.test.mjs",
+      "sha256": "ad02ade5e93515a1143b04d3cbd6ea0bd8345fb1040908cce292ea2a94092cd0",
+      "bytes": 13790
+    },
+    {
+      "path": "tests/yautja-extended-pigments.test.mjs",
+      "sha256": "6a28103d54d2b290c5d0ad99cc657daa88a6ea620fddaf6d9aa94d49d157347d",
+      "bytes": 7942
+    },
+    {
+      "path": "tests/test_yautja_arsenal_colors.py",
+      "sha256": "0ae25ae2867fab48b114a4e29d29f20c332b25a5f9ff75e17241403ff9657843",
+      "bytes": 2663
+    }
+  ],
+  "sourceAudit": "revision-audit.json",
+  "samplingReceipt": "arsenal-sampling-receipt.json",
+  "coverage": "coverage.json",
+  "testChecks": [
+    {
+      "command": [
+        "python3",
+        "scripts/build-yautja-arsenal-colors.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 13.68,
+      "log": "determinism-check-final.log",
+      "stage": "final-active-catalogue"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build-yautja-extended-pigments.py",
+        "--check",
+        "--verify-local"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 12.078,
+      "log": "extended-check-final.log",
+      "stage": "final-active-catalogue"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-yautja-color-coverage.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.747,
+      "log": "coverage-check-after-audit-variable-fix.log",
+      "stage": "final-verification"
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "tests/yautja-arsenal-colors.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 2.059,
+      "log": "palette-tests-final.log",
+      "stage": "final-active-catalogue"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test_yautja_arsenal_colors.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.081,
+      "log": "revision-tests-final.log",
+      "stage": "final-active-catalogue"
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=every modular piece|extensions preserve|additional pigments are unique|a supplementary source pigment",
+        "tests/yautja-extended-pigments.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 2.422,
+      "log": "extended-compatibility-tests-after-label-check.log",
+      "stage": "final-verification"
+    }
+  ],
+  "passingTests": {
+    "revisionAncestryPython": 5,
+    "arsenalRuntimeAndSources": 7,
+    "extendedCompatibilitySelected": 4
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "existingWarnings": 4,
+    "log": "lint-after-audit-variable-fix.log"
+  },
+  "pythonLibraries": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "counts": {
+    "modelPalettes": 235,
+    "accessoryPalettes": 7,
+    "sourceAssets": 258,
+    "samples": 260,
+    "historicalSamples": 3,
+    "previousSampleTripletsPreserved": 257,
+    "unchangedPalettes": 238,
+    "newSourceTriplets": 3,
+    "provenanceOnlyPaletteUpdates": 1
+  },
+  "unchangedHistoricalFiles": [
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+      "bytes": 554292
+    },
+    {
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
+      "bytes": 512329
+    },
+    {
+      "path": "app/game/data/yautjaArsenalColorPalettes.json",
+      "sha256": "cf1c07cc665e10c02e6b86596cb73bbb3426e8802e80d4143628c9cbd300e19d",
+      "bytes": 267309
+    },
+    {
+      "path": "scripts/build-yautja-color-library.py",
+      "sha256": "89e834d50f8377b213867ac9b000933f8a9bd1f7683accdeb10dab4f582b00a3",
+      "bytes": 12291
+    },
+    {
+      "path": "scripts/build-yautja-extended-pigments.py",
+      "sha256": "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8",
+      "bytes": 13229
+    },
+    {
+      "path": "app/game/data/yautjaExtendedPigments.json",
+      "sha256": "95f138c5e3b11349e011f13d09a3e7d2089ee691c7fa17b9a42c2d08ab4e41d6",
+      "bytes": 2938866
+    },
+    {
+      "path": "production/yautja-colors-20261207/arsenal-sampling-receipt.json",
+      "sha256": "6af9fe914c9d93f315908d9e738ea5b1b5770daa807f2dfa4f1cb0d89897d739",
+      "bytes": 207235
+    },
+    {
+      "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+      "sha256": "e3ac1934b6b347d8375de8ef872b53c4dc64bec09df1a22176fbf719fe7133a5",
+      "bytes": 1981998
+    },
+    {
+      "path": "production/yautja-colors-continuation-20261207/coverage.json",
+      "sha256": "d16013febc780ffc6a0c091b0bfa01ad0b8e63e8756d37a447ca63260edfdb6e",
+      "bytes": 654062
+    }
+  ],
+  "limits": [
+    "No browser personalisation or gameplay validation is claimed by this pigment work.",
+    "The extended generator recomputed checked-out sources and retained unchanged verified receipts for unavailable sources; it did not download the private archives again.",
+    "The full extended JS test that reads all 1,961 additional modular PNG files is still required in the complete CI checkout; it was not run in this sparse local check.",
+    "No PNG or asset identity catalogue was changed; no image was generated; no official colour or human artistic validation was granted."
+  ],
+  "followup": "city-wrist-launcher-followup.md"
+}

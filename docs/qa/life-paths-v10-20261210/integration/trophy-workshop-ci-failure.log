@@ -1,0 +1,35 @@
+2026-12-10T22:10:50.4997494Z ✔ actual readArchiveFile cannot discard or overwrite an unconfirmed rite (33.279338ms)
+2026-12-10T22:10:50.4998001Z ✔ actual openPit cannot discard or overwrite an unconfirmed rite (41.204781ms)
+2026-12-10T22:10:50.4998486Z ✔ actual openMap cannot discard or overwrite an unconfirmed rite (37.159155ms)
+2026-12-10T22:10:50.4999002Z ✔ actual openStationScreen cannot discard or overwrite an unconfirmed rite (42.240215ms)
+2026-12-10T22:10:50.4999577Z ✔ actual openHomeworldService cannot discard or overwrite an unconfirmed rite (26.552708ms)
+2026-12-10T22:10:50.5000140Z ✔ actual unload warning follows pending=false and removes its exact listener (2.999049ms)
+2026-12-10T22:10:50.5000698Z ✔ actual unload warning follows pending=true and removes its exact listener (1.318257ms)
+2026-12-10T22:10:50.5001314Z ✔ checkpoint and title import affordances explain that a trophy receipt blocks leaving (11.764877ms)
+2026-12-10T22:10:50.5001903Z ✔ ship acquisition has the same early guard before changing a room (12.000104ms)
+2026-12-10T22:10:50.5002649Z ℹ tests 204
+2026-12-10T22:10:50.5002896Z ℹ suites 0
+2026-12-10T22:10:50.5003149Z ℹ pass 203
+2026-12-10T22:10:50.5003358Z ℹ fail 1
+2026-12-10T22:10:50.5003529Z ℹ cancelled 0
+2026-12-10T22:10:50.5003694Z ℹ skipped 0
+2026-12-10T22:10:50.5003859Z ℹ todo 0
+2026-12-10T22:10:50.5004049Z ℹ duration_ms 32365.909922
+2026-12-10T22:10:50.5004167Z 
+2026-12-10T22:10:50.5004261Z ✖ failing tests:
+2026-12-10T22:10:50.5004356Z 
+2026-12-10T22:10:50.5004557Z test at tests/trophy-workshop-commit-v94.test.mjs:121:337
+2026-12-10T22:10:50.5005011Z ✖ actual go cannot discard or overwrite an unconfirmed rite (54.063082ms)
+2026-12-10T22:10:50.5005404Z   ReferenceError: activeWarpPrototypeSearchV10 is not defined
+2026-12-10T22:10:50.5005713Z       at evalmachine.<anonymous>:2:5
+2026-12-10T22:10:50.5006333Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/trophy-workshop-commit-v94.test.mjs:139:43)
+2026-12-10T22:10:50.5006922Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T22:10:50.5007218Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T22:10:50.5007582Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T22:10:50.5007946Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T22:10:50.5008243Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T22:10:50.5008622Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T22:10:50.5009069Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T22:10:50.5018329Z ##[error]Process completed with exit code 1.
+2026-12-10T22:10:50.5066401Z ##[group]Run node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/clanWarFenceV94.ts app/game/systems/clanWarSessionV85.ts app/game/systems/trophyWorkshopCommitV94.ts app/game/systems/archiveTransaction.ts app/game/systems/trophyWorkshopRecoveryV94.ts app/game/useTrophyRecoveryV94.ts
+2026-12-10T22:10:50.5068031Z [36;1mnode node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/clanWarFenceV94.ts app/game/systems/clanWarSessionV85.ts app/game/systems/trophyWorkshopCommitV94.ts app/game/systems/archiveTransaction.ts app/game/systems/trophyWorkshopRecoveryV94.ts app/game/useTrophyRecoveryV94.ts[0m

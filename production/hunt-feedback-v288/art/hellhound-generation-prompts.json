@@ -1,0 +1,97 @@
+{
+  "version": "V288",
+  "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "scope": "Five image-generation attempts reviewed before choosing source-pixel clipping. None is a new integrated sprite.",
+  "attempts": [
+    {
+      "stage": "raw",
+      "attempt": 1,
+      "prompt": "Use case: precise-object-edit / background-extraction.\nAsset: one transparent game sprite, Hell-Hound selected canine, RAW stage.\nImage 1 is the EDIT TARGET (V287 isolated tooth). Image 2 is the AUTHORITATIVE RAW SOURCE jaw. Image 3 is a SELECTION REFERENCE showing that same jaw after this particular canine was removed. Use all three to identify the identical tooth, not another fang.\nCorrect the isolated tooth in Image 1 to reproduce the visible front-centre canine in Image 2 more faithfully. The tooth is the large foreground canine just to the right of three small front teeth, missing from Image 3. Preserve the existing source view, slight rightward lean, exact pointed apex, slender asymmetric outline, and the original RAW enamel colours and branching cracks. Copy those visible source markings; do not generate a new crack pattern, a generic smooth fang or additional anatomy.\nKeep the original 1254x1254 transparent canvas. The source tooth occupies about x391..474 and y703..952. Its upper tip stays at (464,704), while its visible basal tip must return to about (415,949), not the enlarged lower endpoint around (408,968) in Image 1. Narrow the lower bulge to match Image 2 and remove the extra lower length. The entire result must be contained in that small source footprint at its original position. Do not recenter, enlarge, rotate, mirror or stretch the source shape. Match the precise silhouette of the visible enamel at the gum boundary, including the tapered asymmetry; no surface below that visible boundary is known.\nOutput ONLY that one original visible crown on true RGBA transparency. No jaw, gum, other tooth, root extension, newly exposed tissue, blood, text, label, graphic guide, shadow or background. Preserve all empty margins. This is a reference-matching correction, not a redesign.",
+      "refs": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png"
+      ],
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c114fde6-2ba8-4b28-a6f7-e77d2dee7e37.png",
+      "status": "rejected-not-an-improvement-over-v287",
+      "generatedPixelsModified": false,
+      "reviewPath": "production/hunt-feedback-v288/art/hellhound-rejected-raw-attempt01.png",
+      "sha256": "dbf0468b5e2c81674595a63398db7da35f944762742edfdd0c7df3140bd86cb8",
+      "bytes": 98026
+    },
+    {
+      "stage": "raw",
+      "attempt": 2,
+      "prompt": "Use case: background-extraction, fidelity-preserving edit.\nImage 1 is the PRIMARY EDIT TARGET: the original RAW jaw sprite. Image 2 is a location reference: the exact same jaw after one particular tooth was removed. Image 3 is the earlier isolated version and is only an identity guide; its wider and longer shape is wrong and must NOT be copied.\nReturn only the visible tooth that Image 1 has and Image 2 lacks: the single tall ivory foreground canine near the centre-bottom, with its point near x464 y704, directly right of three small teeth. Erase everything else to transparency. Preserve the selected original tooth surface from Image 1 as literally as possible, including the original sharp enamel outline, the fine brown crack branches and their precise positions, the narrow luminous left ridge, and the original darker right face and basal shading. Do not redesign, smooth or retexture it.\nThe output remains a 1254x1254 RGBA canvas. Keep the tooth in exactly the original position and at exactly the original scale, about 83px wide by249px tall: x391..474,y703..952. The tip at x464 y704 does not move. The lowest original visible enamel ends at x415 y949. Nothing attached to the tooth may extend below y952. Keep its narrow lower end against that original gum boundary, not the longer protrusion in Image 3. No new root or unseen lower surface. At y860, the source crown is approximately x392..470; at y920 it is approximately x398..437; the final point is near x415 y949. Trace that source contour rather than giving the isolated tooth a new elongated leaf shape.\nOne standalone crown only, authentic original RAW appearance, transparent outside the existing crown. No gum, jaw fragments, other teeth, blood, added anatomy, shadow, label or text. Do not center, enlarge, rotate or mirror. All original empty margins remain empty.",
+      "refs": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png"
+      ],
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-334c8455-ed4c-489f-a9dd-f7d2f1b40f80.png",
+      "status": "rejected-not-an-improvement-over-v287",
+      "generatedPixelsModified": false,
+      "reviewPath": "production/hunt-feedback-v288/art/hellhound-rejected-raw-attempt02.png",
+      "sha256": "cb540dd50d2f74ee6a5db2564ee136e6fd4617317a4a953a20da304dd8181de8",
+      "bytes": 103396
+    },
+    {
+      "stage": "raw",
+      "attempt": 3,
+      "prompt": "Precise sprite edit. Image 1 is the isolated RAW Hell-Hound tooth to correct. Images 2 and3 are the intact raw and cleaned jaw references showing the same foreground central canine; Image2 controls the raw surface. Keep one tooth on the same1254x1254 transparent canvas.\nMake a SMALL GEOMETRIC CORRECTION to Image1 only: keep the upper point fixed near(464,704), shorten the crown from its bottom by approximately10%, and move its lower point slightly right so it ends near(415,949). The original tooth currently ends too low around(408,968). Remove that extra length; do not extend or reconstruct it. Reduce the middle/lower width by about8%, mainly removing the excess on the left. The correct source visible crown stays inside x391..474,y703..952. The desired tooth is slender with a sharp upper point and a narrow asymmetric lower ending where the source gum meets enamel. Match the precise source contour rather than retaining the swollen leaf-shaped base.\nKeep the reference RAW ivory/ochre enamel, the exact fine cracks and their positions, the highlight ridge and darker right face. No new markings. The result remains at its original small size/location; do not center it or fill the frame. Do not add a hidden root, jaw, gum, other teeth, blood, text, shadow or background. Only that one visible crown, true RGBA transparency.",
+      "refs": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png"
+      ],
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-a69342b2-97ca-4620-beb9-0f66b2ec57c7.png",
+      "status": "rejected-not-an-improvement-over-v287",
+      "generatedPixelsModified": false,
+      "reviewPath": "production/hunt-feedback-v288/art/hellhound-rejected-raw-attempt03.png",
+      "sha256": "92440ea0424d9bf4a7eebb2954ae891e70af89b03e4d5ce3335789cc3f37e2e0",
+      "bytes": 95220
+    },
+    {
+      "stage": "cleaned",
+      "attempt": 1,
+      "prompt": "Use case: background-extraction.\nImage 1 is the edit target: the CLEANED Hell-Hound lower-jaw sprite. Image 2 is the matching jaw with the selected tooth removed, used only to identify which ONE tooth to retain. Image 3 is the raw jaw showing the same tooth from the same perspective and at the same scale; use it to cross-check identity, not to change the cleaned material.\nExtract only the existing foreground central canine from Image 1: the big pointed tooth immediately right of the three small front teeth, visible in Image1 and absent in Image2. Erase everything outside its currently visible enamel to transparent. Do not alter the tooth surface itself. Retain the source's exact outline, curvature, asymmetric tapered base, detailed fine fissures, ivory and ochre colours, highlight direction and shaded right face. Keep it dry and cleaned, without whitening or polishing. The clean tooth must remain precisely the same shape as it is in the intact jaw, not a generic replacement fang.\nMaintain the original1254x1254 canvas and the original tooth coordinates. Selected crown: approximately x391 through474, y703 through952. Apex around(464,704), narrow lower visible end around(415,949); the intervening diagonal orientation is fixed. Keep the tooth small in that exact area with all the wide transparent margins. Do not move it to the centre, scale it, rotate it, mirror it, extend it below the original gumline, or reveal any concealed root. Only the VISIBLE enamel is part of this asset; no newly invented base.\nResult: one isolated source-faithful crown on true RGBA transparency, sharp antialiased boundary, no jaw, no gums, no other tooth, no drop shadow, no outline graphic, no text, no labels. Do not create a collage or show the references in the result.",
+      "refs": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png"
+      ],
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-ada34c9c-ed16-4cc8-9c6b-92fd956f2b01.png",
+      "status": "rejected-not-an-improvement-over-v287",
+      "generatedPixelsModified": false,
+      "reviewPath": "production/hunt-feedback-v288/art/hellhound-rejected-cleaned-attempt01.png",
+      "sha256": "f44f5fe38ea0cb17dfe0c2bdc021b43b69c062952d1f512f17ced58d6714552b",
+      "bytes": 105471
+    },
+    {
+      "stage": "cleaned",
+      "attempt": 2,
+      "prompt": "Precise-object-edit. Correct ONLY the LOWER THIRD of the isolated cleaned Hell-Hound canine in Image1. Image2 is its original cleaned jaw source. Image3 is the matching jaw with this canine absent, confirming which tooth it is. Do not copy a different tooth.\nRetain the same1254x1254 transparent canvas and the same small tooth at its original coordinates. The upper pointed region remains fixed near x464,y704 and must match Image2. The visible crown in Image2 ends near x415,y949. The detached version in Image1 extends too far down and bulges too far left. Remove that extra lower material and restore the exact narrow, asymmetric original basal outline. Nothing should remain below y952. The silhouette is approximately83px wide and249px high, fitting x391..474,y703..952. Do not move the whole object or enlarge it.\nThe original cleaned enamel in Image2 is authoritative: preserve its specific fine ochre fissures and hairline marks rather than replacing them with new broad cracks, keep the same warm ivory lighting, long highlight on the left and shaded right surface. Match the shape and surface actually visible before removal. There is no newly revealed root or invisible side to reconstruct. Stop exactly at the original visible enamel/gum boundary.\nOutput one source-matching cleaned tooth only on true RGBA transparency, with the original wide empty margins. No jaw, gum, other tooth, shadow, label, text or new anatomical detail. Do not create a redesigned fang.",
+      "refs": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png"
+      ],
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c0c8aaef-1b3a-4880-9050-5c5e3d152d6f.png",
+      "status": "rejected-not-an-improvement-over-v287",
+      "generatedPixelsModified": false,
+      "reviewPath": "production/hunt-feedback-v288/art/hellhound-rejected-cleaned-attempt02.png",
+      "sha256": "04cc6ab9e13bb04cba598df5a5c1d5dee6877927f7519f56e6c39e647e4e0931",
+      "bytes": 94448
+    }
+  ]
+}

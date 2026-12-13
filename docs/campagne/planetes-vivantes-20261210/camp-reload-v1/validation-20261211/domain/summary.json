@@ -1,0 +1,31 @@
+{
+  "tests": {
+    "command": [
+      "node",
+      "--max-old-space-size=1024",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/planetary-camp-reload-v1.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 5.609
+  },
+  "lint": {
+    "command": [
+      "node",
+      "--max-old-space-size=1024",
+      "node_modules/eslint/bin/eslint.js",
+      "app/game/systems/planetaryCampCargoV1.ts",
+      "tests/planetary-camp-reload-v1.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 1.877
+  },
+  "sourceSha256": {
+    "app/game/systems/planetaryCampCargoV1.ts": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a",
+    "tests/planetary-camp-reload-v1.test.mjs": "8230c074d878f9119775f64f4c90f7f01b23cec9498bf325a3b3d3f22908f1fd",
+    "app/game/HuntCanvas.tsx": "eddf2d475f9d666e42cbda018b67ba9a32ac3dc781ab0a0569f473fc1828d6f6",
+    "app/game/save.ts": "365c5fae0a9e5720c485d03b3a45ab4c07b6c737f2cdad1f6e550b41dc9deaad"
+  }
+}

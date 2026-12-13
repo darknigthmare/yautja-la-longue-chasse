@@ -1,0 +1,33 @@
+✔ City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory (1.743512ms)
+✔ the preserved City master and two fixed pieces retain their source identities and have no claimed City mount (160.339967ms)
+✔ the actual catalogue action survives save normalization without changing body, inventory or loadout (38.242849ms)
+✔ a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip (0.917955ms)
+✔ the separate City short-mount study resolves only its exact source and does not replace HCG (2.008289ms)
+✔ the three native crops reconstruct every RGBA pixel of the accepted generated master (123.535819ms)
+✔ selecting and restoring the study keeps body, acquisition, loadout and family mechanics intact (14.049796ms)
+✔ the visible mounting shoe remains on its anatomical shoulder at either facing and aimed pose (3.278451ms)
+ℹ 30 shoulder contact, uniform scale and visible-aperture checks
+✔ nine historical source records expose eight exact existing models without replacing their provenance (1.728299ms)
+✔ the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes (31.64199ms)
+✔ reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition (0.758647ms)
+✔ duplicate or stale source registrations fail closed without borrowing a similarly named model (0.340751ms)
+✔ the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha (3657.771532ms)
+✔ current coverage retains the nine V260 links and separate V261 study without completing absent views (27.009831ms)
+✔ 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath (1674.561506ms)
+✔ every linked model survives save normalization with the existing body, inventory and loadout intact (101.944234ms)
+✔ Warrior's axe and flail remain explicit alternatives and can restore a changed model (0.428412ms)
+✔ a source-only action and invalid cross-source models never choose a first matching weapon (0.341682ms)
+✔ an unregistered sheath is not promoted by its role alone (0.22ms)
+✔ the explicit Emissary #2 appearance preserves the historical #1 default and uses the existing rifle equip gate (1.239627ms)
+✔ the Emissary #2 grip and launch point lie on the inspected retained source pixels (121.582052ms)
+✔ folded and deployed references share one model without forcing its pose or adding duplicate inventory (0.726999ms)
+✔ selecting a locked family's art does not bypass the existing campaign equip gate (0.394732ms)
+✔ coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies (5.433099ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7893.121279

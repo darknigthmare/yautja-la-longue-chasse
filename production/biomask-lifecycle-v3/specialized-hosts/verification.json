@@ -1,0 +1,412 @@
+{
+  "version": 3,
+  "generatedAt": "2026-12-10T15:49:42.930929+01:00",
+  "scope": "Reserve capture expedition and route-owned native attack boarding: campaign biomask identity, durability, return and durable host transactions.",
+  "status": "passed-scoped-host-gates",
+  "baseCommit": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+  "finalTests": {
+    "testFiles": 6,
+    "specialized": 19,
+    "compatibility": 70,
+    "uniqueTotal": 89,
+    "pass": 89,
+    "fail": 0,
+    "counting": "Only the latest successful run of each of the six distinct test files is counted."
+  },
+  "suites": [
+    {
+      "file": "tests/biomask-specialized-hosts-v3.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-specialized-hosts-v3.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "log": "specialized-hosts-final.log",
+      "result": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 14165.54956
+      }
+    },
+    {
+      "file": "tests/game-client-reserve-capture-v2.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/game-client-reserve-capture-v2.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "log": "compat-reserve-capture-final.log",
+      "result": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 13448.54019
+      }
+    },
+    {
+      "file": "tests/ship-boarding-native-resume-v14.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/ship-boarding-native-resume-v14.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "log": "compat-boarding-resume-final.log",
+      "result": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 6006.618435
+      }
+    },
+    {
+      "file": "tests/ship-boarding-native-supports-v14.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/ship-boarding-native-supports-v14.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "log": "compat-boarding-supports-final.log",
+      "result": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 7419.048367
+      }
+    },
+    {
+      "file": "tests/ship-boarding-campaign-owner-v15.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/ship-boarding-campaign-owner-v15.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "log": "compat-boarding-owner-final.log",
+      "result": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 5386.753532
+      }
+    },
+    {
+      "file": "tests/ship-boarding-campaign-settlement-v15.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/ship-boarding-campaign-settlement-v15.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "log": "compat-boarding-settlement-final.log",
+      "result": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 7425.086697
+      }
+    }
+  ],
+  "earlierEvidence": {
+    "includedInFinal89": false,
+    "files": [
+      "tests/reserve-capture-expedition-v2.test.mjs",
+      "tests/biomask-capture-checkpoint-v1.test.mjs"
+    ],
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/reserve-capture-expedition-v2.test.mjs",
+      "tests/biomask-capture-checkpoint-v1.test.mjs"
+    ],
+    "exitCode": 0,
+    "log": "capture-codec-earlier.log",
+    "result": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 24755.097984
+    },
+    "openCaptureProfilesExercised": 528,
+    "note": "Earlier evidence retained separately. This pair was not rerun in the final bounded gate; the final six files exercise the changed host and writer boundaries."
+  },
+  "lint": {
+    "standard": {
+      "files": [
+        "app/game/systems/biomaskReserveCaptureV3.ts",
+        "app/game/systems/biomaskBoardingV3.ts",
+        "app/game/systems/biomaskReserveEntryV3.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "app/game/systems/shipBoardingNativeResumeV14.ts",
+        "app/game/systems/shipBoardingSupportCampaignV14.ts",
+        "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "app/game/ShipBoardingV1.tsx",
+        "app/game/SpaceTravelBoardingHandoffV1.tsx",
+        "tests/helpers/reserve-capture-runtime-v2.mjs",
+        "tests/biomask-specialized-hosts-v3.test.mjs",
+        "tests/game-client-reserve-capture-v2.test.mjs",
+        "tests/ship-boarding-campaign-owner-v15.test.mjs",
+        "tests/ship-boarding-campaign-settlement-v15.test.mjs",
+        "app/game/save.ts",
+        "scripts/qa-isles-biomask-peer-v3.mjs",
+        "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+        "tests/isles-native-pool-v269.test.ts"
+      ],
+      "fileCount": 18,
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/systems/biomaskReserveCaptureV3.ts",
+        "app/game/systems/biomaskBoardingV3.ts",
+        "app/game/systems/biomaskReserveEntryV3.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "app/game/systems/shipBoardingNativeResumeV14.ts",
+        "app/game/systems/shipBoardingSupportCampaignV14.ts",
+        "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "app/game/ShipBoardingV1.tsx",
+        "app/game/SpaceTravelBoardingHandoffV1.tsx",
+        "tests/helpers/reserve-capture-runtime-v2.mjs",
+        "tests/biomask-specialized-hosts-v3.test.mjs",
+        "tests/game-client-reserve-capture-v2.test.mjs",
+        "tests/ship-boarding-campaign-owner-v15.test.mjs",
+        "tests/ship-boarding-campaign-settlement-v15.test.mjs",
+        "app/game/save.ts",
+        "scripts/qa-isles-biomask-peer-v3.mjs",
+        "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+        "tests/isles-native-pool-v269.test.ts"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log": "eslint-final.log"
+    },
+    "gameClientHooks": {
+      "files": [
+        "app/game/GameClient.tsx"
+      ],
+      "fileCount": 1,
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "scripts/lint-biomask-host-hooks-v2.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "scope": "GameClient hooks order and dependencies only",
+      "log": "game-client-hooks-final.log"
+    },
+    "distinctFiles": 19,
+    "scopeLimit": "The three network/browser/pool files are covered by lint only in this report. Full Next/React compiler lint of GameClient was not run."
+  },
+  "retainedInitialFailure": {
+    "file": "tests/ship-boarding-campaign-settlement-v15.test.mjs",
+    "exitCode": 1,
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "--experimental-strip-types",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/ship-boarding-campaign-settlement-v15.test.mjs"
+    ],
+    "environment": {
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "GOMAXPROCS": "1",
+      "GOMEMLIMIT": "128MiB"
+    },
+    "log": "compat-boarding-settlement-initial-failure.log",
+    "result": {
+      "tests": 15,
+      "pass": 14,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 6991.552897
+    },
+    "cause": "The legacy test wrote the route-only terminal patch and deleted a native archive containing a physical biomask without settling it. The new writer correctly returned save-conflict.",
+    "correction": "The fixture now asserts that refusal and byte preservation, then calls the real settleBoardingBiomaskV3 and writes its patch with the route patch, as GameClient does. All prior crew/captive assertions remain. No production invariant was relaxed.",
+    "finalLog": "compat-boarding-settlement-final.log"
+  },
+  "resourceLimitations": [
+    "Before cleanup, two specialized invocations (768 MiB then 512 MiB) and one 512 MiB lint invocation exited 137 before diagnostics. They are not successful evidence and have no retained substantive log.",
+    "The successful final gates ran sequentially with the recorded heap/Go/cache bounds after a regenerable Node compile cache was removed and the unchanged Chromium binary was moved off tmpfs by the parent agent.",
+    "No lost 17-test log was reconstructed. The final successful specialized run contains 19 tests.",
+    "No global build, repository-wide test run or TypeScript gate is claimed by this report."
+  ],
+  "behavioralLimits": [
+    "The two conflicting old capture archives (no snapshot or snapshot integrity100 against registry37) are refused before Canvas mounts. Their unchanged bytes and actual menu exit are tested. Automatic reconciliation of those historical conflicts is not implemented.",
+    "The physical boarding return test executes real native commands and timers from a controlled insertion pose, not a complete played combat or a browser visual review.",
+    "Other specialized HuntCanvas hosts outside these two verticals are not covered by this campaign integration."
+  ],
+  "ownedFiles": [
+    "app/game/GameClient.tsx",
+    "app/game/ReserveCaptureExpeditionRunV2.tsx",
+    "app/game/ShipBoardingV1.tsx",
+    "app/game/SpaceTravelBoardingHandoffV1.tsx",
+    "app/game/save.ts",
+    "app/game/systems/biomaskBoardingV3.ts",
+    "app/game/systems/biomaskReserveCaptureV3.ts",
+    "app/game/systems/biomaskReserveEntryV3.ts",
+    "app/game/systems/reserveCaptureExpeditionV2.ts",
+    "app/game/systems/shipBoardingNativeResumeV14.ts",
+    "app/game/systems/shipBoardingSupportCampaignV14.ts",
+    "docs/gameplay/biomask-specialized-hosts-v3.md",
+    "tests/biomask-specialized-hosts-v3.test.mjs",
+    "tests/game-client-reserve-capture-v2.test.mjs",
+    "tests/helpers/reserve-capture-runtime-v2.mjs",
+    "tests/ship-boarding-campaign-owner-v15.test.mjs",
+    "tests/ship-boarding-campaign-settlement-v15.test.mjs"
+  ],
+  "sourceHashScope": "Current direct integration files, test fixtures, lint participants and selected production dependencies; this is not a fingerprint of every transitive module in the repository.",
+  "sourceFileCount": 41,
+  "sourceSHA256": {
+    "app/game/GameClient.tsx": "f41c21cb7a2bcfdccbd67ff7921e6eaa4ca484485a7213cc9e053a27b6f9b4ca",
+    "app/game/HuntCanvas.tsx": "22be397939a2bf179b737ad66ed84684a2a6767ce13501c342707dd4ce63e009",
+    "app/game/ReserveCaptureExpeditionRunV2.tsx": "68c839812b93cea31e978be469cccd1ac5cf56cd9787a3a3b718884e5ef61c5b",
+    "app/game/ShipBoardingV1.tsx": "b5028440ee147ed00127b88e4d2a1128eb5d9e11c3f48e57c3b1fb5a2fa41536",
+    "app/game/SpaceTravelBoardingHandoffV1.tsx": "0aeaa57c3bc5a458ac3096af0ae08ad86533896580270eafdc848905db38c47c",
+    "app/game/biomaskCampaignBridgeV2.ts": "9f74b835f90ff6274c4effd5ba3d7f1b94d57cb329822a2a8ec2f254177fe426",
+    "app/game/save.ts": "d1f67e49200d28877a575914e3cf9b46e3b39adbf97a44e92df6438688f5a3c2",
+    "app/game/systems/activeHuntSave.ts": "168ee2087792bc5c0c7f5938f9f904aec83ae0d8aa0eadd255413849eba80c60",
+    "app/game/systems/biomaskBoardingV3.ts": "4e16283aa7ced4e8dcec3687aadcd6e1fba936580814afaa1ec6e84ced75cd05",
+    "app/game/systems/biomaskCampaignV2.ts": "328370a77a9e63aac71bfe9073e7d4e48a303a3230a0343fc11c056566f4ac0f",
+    "app/game/systems/biomaskIdentityV2.ts": "828def634393cbf0c7760d6a0cd5b3d791497453fac32b99f8fb8691128de259",
+    "app/game/systems/biomaskLifecycleV1.ts": "393ccdcf78ba7467a68125ff9da2818ecdd9ab4b1cb8b81cdd651fee163fcd5a",
+    "app/game/systems/biomaskReserveCaptureV3.ts": "3d79300db7bc85708071020a16d946a69e85d4895826021f4e2ad2ca83ea74a1",
+    "app/game/systems/biomaskReserveEntryV3.ts": "1a62a4eefe12e83f2e0c18a770826d8e18fdc25a392f991d5e0566e97f718306",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts": "a3222d53960dc32f550efcd2d22271edb39bd8cf8809c9fdf0d35a060dc9aa34",
+    "app/game/systems/reserveCaptureExpeditionV2.ts": "7b8f0747751c7c09cf3106762d5a238509e310179c520cbe4089404b474dae5e",
+    "app/game/systems/shipBoardingCampaignCheckpointV14.ts": "97964cc3f1b33c385c61e2b3a225588f34912c9943599e4daadc487ec23453ea",
+    "app/game/systems/shipBoardingCampaignSettlementV15.ts": "9f51390e0b3a8891f1b01314c28704df4c28202404c4fb111aac5ec3777e9143",
+    "app/game/systems/shipBoardingNativeResumeV14.ts": "61fde72422d802c7445abe3029dca13960de01bd49896c58cfda69a8c7f867e3",
+    "app/game/systems/shipBoardingSupportCampaignV14.ts": "b1b5b05eb26125b976c6a73643c37117fd10da5e99d6e5a4fea670781dcbde26",
+    "app/game/types.ts": "e524e311185113344bf0a249a73e6f5e16d1841fece29a03248d41f33b1368d8",
+    "docs/gameplay/biomask-specialized-hosts-v3.md": "07d9c4141810ea1c4ad7adfaa673e541e9f9fddd798ffda23cc65c653161b584",
+    "eslint.config.mjs": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+    "package.json": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+    "scripts/fixtures/ship-boarding-campaign-v15.ts": "f9afc4d5989fab705d8259faad8a955455aa961d54eb47dde5005490c6858b52",
+    "scripts/lint-biomask-host-hooks-v2.mjs": "34425e5034168436d76927277a5715f73b7474f6ffec13fe2aac76c52caedf88",
+    "scripts/qa-isles-biomask-peer-v3.mjs": "313b225dd42a1307e21ec83c662f959fbc71c2a2f8c68f10fe85f9bfe08b243d",
+    "tests/biomask-capture-checkpoint-v1.test.mjs": "7b0ea6cb7589822944b424c816a86e7be0de2a693a2b3acfcf7e1dba7fd69f0a",
+    "tests/biomask-specialized-hosts-v3.test.mjs": "da3c7287c8dde69cec03775ec475a64f6ebf83ed6187bf74cbf3b5710ceeab90",
+    "tests/browser/isles-biomask-peer-v3.fixture.tsx": "a61e43cb0c7c69295f706ed094f0a406f3e9f8625ae6466875124ea193bc0ddf",
+    "tests/game-client-reserve-capture-v2.test.mjs": "cf1330ef15518af817838d1cc7cdf5426a9f8488a7e70c486933d2db3776e3ff",
+    "tests/helpers/game-client-capture-write-v1.mjs": "62dcda66ab9f6e696c9cf377fdf6f6d192eceff2f2c46a9644f45b667565e771",
+    "tests/helpers/homeworld-scene-ssr-v78.mjs": "ea697f288730834a90e4c4b4ba9a8a055455969fe19081ec3197fc4f506c1399",
+    "tests/helpers/reserve-capture-runtime-v2.mjs": "018df7fcebcc4d839a14168674da3702be2171bfdf80061a014c199e3d4027ce",
+    "tests/isles-native-pool-v269.test.ts": "4c5e678aa4755fbc98a76b76fb4591f1c9aeac37ea90c7db206c2eb04575d9f1",
+    "tests/reserve-capture-expedition-v2.test.mjs": "2fd80be8fc83917141e49efa1a1da5aa48b6e9374d12cfabfa9d7510e6d8c30c",
+    "tests/ship-boarding-campaign-owner-v15.test.mjs": "f9c9164c3503ce325c2fbff8042e7e9118f6d05214a5280e792b53d1a0d1e3dc",
+    "tests/ship-boarding-campaign-settlement-v15.test.mjs": "0b2837daadc0162e3a0418953d5e2c444d066c6e19466b5fc33ac0103893f2c7",
+    "tests/ship-boarding-native-resume-v14.test.mjs": "392b023aacd825a4d4a46a20e16d3fdbf07b4fdce266f2409da5c6762eec387a",
+    "tests/ship-boarding-native-supports-v14.test.mjs": "81dd47cd4f96fa92848b32b813bfa759504bce4e2d7a0b3ece5986b1f79792e8"
+  },
+  "logSHA256": {
+    "capture-codec-earlier.log": "c1a55b0b352d99e8b4182d296f4b98740bfc5091dbe56fa2365428d6902f3016",
+    "compat-boarding-owner-final.log": "b23a7e5f643300a2fe052bc1ef177585a75d8bad674fa79653f43d2fb56504f8",
+    "compat-boarding-resume-final.log": "b7b28c15dc3ebdf4750c266b043b5e3fb68e55aece98558089d8dbbae4c11f0c",
+    "compat-boarding-settlement-final.log": "39b9fb23ea196fa03d106f294ae4417d0c78c6410b51aa3083d43cad805c5c42",
+    "compat-boarding-settlement-initial-failure.log": "d5a4b40acdfa3b2dce51f0888238fa81a97be2edc8d48b9c2ebfa1f195bf3ed7",
+    "compat-boarding-supports-final.log": "6ace58b4669912179330920b0880504d64eaccc200035f4cb63f83889f725972",
+    "compat-reserve-capture-final.log": "c99ab16c34dbe8ac0dcaea43a7ce46e8c0a121e9c8f80e8ad9379b6fd756978b",
+    "eslint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "game-client-hooks-final.log": "5f832972f384e47381e1b8800eb7825fe61cf73f93e11fe6e2bacb7efa7a7491",
+    "specialized-hosts-final.log": "0e9f4e3391f284425776ef861af89465845b1aae9c852e42b066151bd53183e4"
+  }
+}

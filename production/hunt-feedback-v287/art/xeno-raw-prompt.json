@@ -1,0 +1,24 @@
+{
+  "tool": "image_gen.imagegen",
+  "stage": "raw",
+  "purpose": "V287 xeno-drone / tooth / selected-tooth; isolate the existing V284 crown that V286 removes",
+  "prompt": "Edit the supplied game sprite references into ONE isolated tooth asset. The first image is the authoritative RAW Xeno Drone inner-jaw sprite. The second image is a technical enlargement of the EXACT tooth to isolate, not a design sheet to reproduce. In the first 1024x1536 source, select ONLY the tiny near-side upper tooth centered around (621,1218), bounded by x616..629 and y1205..1232. It is the SECOND visible small upper tooth from the rear/left, immediately LEFT of the FIRST LARGE PALE FANG. Do not select or imitate that large neighboring fang. The technical guide's orange rectangle encloses our small tooth; the guide's left panel enlarges the same source pixels.\n\nCreate a faithful enlarged reconstruction of just that visible compact tooth crown, with the same silhouette, viewpoint, orientation, coloration and highlight placement as its own source. The visible crown is only roughly 9 source pixels wide by 17 pixels tall: an asymmetric short lanceolate wedge, fuller in its upper half, tapering to a small lower-left point, with only a mild left lean. The visible neck/junction is approximately (624,1213); the crown tip is approximately (621,1229). Preserve that direction: junction above, tip below and slightly left. This is a SHORT SMALL ACCESSORY TOOTH, not an elongated canine, hook, tusk or horn. Its hidden anatomical root is NOT visible in the source: stop at the visible crown/neck boundary, do not invent a long root, bulb, serrations, socket ring, gum, jaw fragment, stem, extra teeth or new anatomy. The crown's side profile must not be widened or lengthened into the neighboring large fang.\n\nUse only the RAW source tooth material: subdued olive-grey and cool grey metallic enamel, a narrow pale vertical highlight just left of center, darker lower grey tip and muted olive-brown upper edge. Its RAW source does not show added blood or a tissue root on this tiny crown, so do not add either.\n\nUse the source's detailed painted 2D game-sprite rendering and modest surface smoothness. Since the source contains very few pixels, avoid inventing complex ridges, cracks, filigree, pores or cinematic lighting. Enlarge the visible crown for resolution only; it will be displayed at its measured tiny physical scale in the game. A square transparent canvas, one centered complete crown approximately 450 pixels tall with generous transparent margins on all sides. Its top is the visible neck edge, not a new exposed anatomical root. No shadow outside the object, no glow, no black backdrop, no scenery, no labels, no orange frame, no diagrams, no other parts. True transparent background. Preserve all object pixels within the frame. Output one standalone asset only.",
+  "referenced_image_paths": [
+    "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+    "/workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v287/art/xeno-raw-source-guide.png"
+  ],
+  "transparent_background": true,
+  "sourceMeasurement": {
+    "visibleCrownJunction": {
+      "x": 624,
+      "y": 1213
+    },
+    "crownTip": {
+      "x": 621,
+      "y": 1229
+    },
+    "axisPixels": 16.278820596099706,
+    "pointUncertaintyPixels": 1,
+    "hiddenAnatomicalRootVisible": false
+  }
+}

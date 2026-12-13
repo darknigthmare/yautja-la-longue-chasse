@@ -35,7 +35,7 @@ export { defaultSave, parseSaveImport } from "./app/game/save";
 test("each exposed base skin tone and its authored grade survive the campaign archive", async () => {
   const m = await api;
   const save = m.defaultSave("2026-11-29T00:00:00.000Z");
-  assert.equal(m.HUNTER_SKIN_TONES.length, 8);
+  assert.equal(m.HUNTER_SKIN_TONES.length, 16);
   for (const tone of m.HUNTER_SKIN_TONES) {
     assert.equal(m.HUNTER_SKIN_FILTERS_V114[tone.id], tone.filter);
     const appearance = m.appearanceWithSkinTone(save.appearance, tone.id);

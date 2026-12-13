@@ -7,6 +7,8 @@ import { DEV_DESTINATIONS, resolveDevDestination, type DevDestination } from "./
 import styles from "./dev-travel.module.css";
 import NativePaths from "./native-paths";
 import RecentAdditionsPanel from "./recent-additions-panel";
+import type { DevRecentFilters } from "./recent-additions";
+import { devSearchMatches } from "./search";
 
 const DevTravelSession = lazy(() => import("./session"));
 const IslesDevSession = lazy(() => import("./isles-session"));
@@ -26,10 +28,6 @@ type Category = (typeof CATEGORIES)[number]["id"];
 const subscribeInteractivity = () => () => {};
 const clientInteractivity = () => true;
 const serverInteractivity = () => false;
-
-function searchable(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-}
 
 function destinationUrl(id: string | null) {
   const url = new URL(window.location.href);
@@ -59,18 +57,21 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
   const [epoch, setEpoch] = useState(0);
   const [category, setCategory] = useState<Category>("all");
   const [query, setQuery] = useState("");
+  // Keep the catalogue filters above the scene switch. Returning with F8 or
+  // Lieux restores the filtered cards without touching any campaign storage.
+  const [recentFilters, setRecentFilters] = useState<DevRecentFilters>({ query: "", access: "all" });
   const [notice, setNotice] = useState(() => initialDestinationId && !resolveDevDestination(initialDestinationId)
     ? "Ce point d’arrivée est inconnu. Choisis un lieu dans la liste." : "");
   const [manualLink, setManualLink] = useState("");
   const catalogueHeading = useRef<HTMLHeadingElement>(null);
-  const lastLaunch = useRef<string | null>(null);
-  const lastLaunchFromRecent = useRef(false);
+  // Several catalogue cards open the same native scene. Keep the card that
+  // actually launched the session, even on a touch device that never focuses it.
+  const lastLaunch = useRef<{ id: string; cardId?: string } | null>(null);
 
-  const launch = (id: string) => {
+  const launch = (id: string, cardId?: string) => {
     const next = resolveDevDestination(id);
     if (!next) return;
-    lastLaunch.current = id;
-    lastLaunchFromRecent.current = document.activeElement?.hasAttribute("data-dev-recent-launch") ?? false;
+    if (!destination) lastLaunch.current = { id, cardId };
     setDestination(next);
     setEpoch(value => value + 1);
     setNotice("");
@@ -85,9 +86,13 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     setManualLink("");
     window.history.replaceState(null, "", destinationUrl(null));
     requestAnimationFrame(() => {
-      const selector = lastLaunchFromRecent.current ? "[data-dev-recent-launch]" : "[data-dev-launch]";
-      const button = Array.from(document.querySelectorAll<HTMLButtonElement>(selector))
-        .find(element => (element.dataset.devRecentLaunch ?? element.dataset.devLaunch) === lastLaunch.current);
+      const origin = lastLaunch.current;
+      const button = origin?.cardId
+        ? Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-recent-launch]"))
+          .find(element => element.dataset.devRecentLaunch === origin.id &&
+            element.closest<HTMLElement>("[data-dev-recent-card]")?.dataset.devRecentCard === origin.cardId)
+        : Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-launch]"))
+          .find(element => element.dataset.devLaunch === origin?.id);
       (button ?? catalogueHeading.current)?.focus({ preventScroll: false });
     });
   }, []);
@@ -119,9 +124,8 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     }
   };
 
-  const search = searchable(query.trim());
   const visible = DEV_DESTINATIONS.filter(item => (category === "all" || item.category === category)
-    && (!search || searchable(`${item.label} ${item.description} ${item.id} ${item.walkthrough?.join(" ") ?? ""}`).includes(search)));
+    && devSearchMatches(query, `${item.label} ${item.description} ${item.id} ${item.walkthrough?.join(" ") ?? ""}`));
 
   return <main className={styles.root} data-dev-travel data-dev-interactive={interactive}>
     <header className={styles.header}>
@@ -184,7 +188,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </aside>
       </section>
       {notice && <p className={styles.notice} role="status" data-dev-notice>{notice}</p>}
-      <RecentAdditionsPanel onSelect={launch} disabled={!interactive} />
+      <RecentAdditionsPanel onSelect={launch} disabled={!interactive} filters={recentFilters} onFiltersChange={setRecentFilters} />
       <NativePaths onSelect={launch} disabled={!interactive} />
       <section className={styles.filters} aria-label="Trouver un lieu">
         <div className={styles.categories}>

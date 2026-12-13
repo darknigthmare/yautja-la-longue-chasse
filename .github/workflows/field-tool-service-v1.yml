@@ -1,0 +1,86 @@
+{
+  "name": "Forge — physical post and native service",
+  "on": {
+    "push": {
+      "branches": [
+        "feature/field-tool-service-v1-20261210",
+        "feature/field-tool-post-v2-20261211"
+      ]
+    },
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "field-tool-service-v1-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "targeted": {
+      "name": "Exact source, native writer and real browser",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "QA_OUTPUT_DIR": "outputs/phase2-forge/browser",
+        "YAUTJA_FIELD_TOOL_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/production/fps-lock-arsenal-20261210/source-requests.json\n"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "name": "Native gameplay and storage regressions",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/phase2-forge\nnode --experimental-strip-types --test --test-concurrency=1 \\\n  tests/field-tool-service-v1.test.mjs \\\n  tests/field-tool-post-v2.test.mjs \\\n  tests/field-tool-forge-v1.test.mjs \\\n  tests/field-tool-purchase-ui-v111.test.mjs \\\n  tests/field-tools-rites-v111.test.mjs \\\n  tests/harvest-inventory-v112.test.mjs \\\n  tests/conservation-persistence-ui-v112.test.mjs \\\n  tests/hunter-customization-v146.test.mjs \\\n  tests/hunt-harvest-runtime-v111.test.mjs \\\n  tests/trophy-harvest-v111.test.mjs 2>&1 | tee outputs/phase2-forge/node-tests.log"
+        },
+        {
+          "name": "Scoped lint",
+          "run": "npx eslint --max-warnings=0 app/game/systems/harvestInventoryV112.ts app/game/systems/fieldToolsV111.ts app/game/systems/fieldToolServiceV1.ts app/game/systems/fieldToolServiceSaveGuardV1.ts app/game/systems/fieldToolForgeV1.ts app/game/systems/hunterCustomizationPersistenceV146.ts app/game/FieldToolServicePanelV1.tsx app/game/ConservationPanelV112.tsx app/game/HunterPieceForgeV146.tsx tests/browser/field-tool-service-v1.fixture.tsx scripts/qa-field-tool-service-v1.mjs app/game/HuntFieldGuideV112.tsx app/game/systems/fieldToolPostV2.ts app/game/systems/fieldToolPostAccessV2.ts tests/helpers/field-tool-post-v2.ts tests/field-tool-post-v2.test.mjs"
+        },
+        {
+          "name": "Typecheck source",
+          "run": "node node_modules/next/dist/bin/next typegen\nnpm run typecheck"
+        },
+        {
+          "name": "Real browser and localStorage service journey",
+          "run": "node scripts/qa-field-tool-service-v1.mjs"
+        },
+        {
+          "name": "Preserve results and screenshots",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "field-tool-service-${{ github.sha }}",
+            "path": "outputs/phase2-forge/**/*.json\noutputs/phase2-forge/**/*.log\noutputs/phase2-forge/**/*.png",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

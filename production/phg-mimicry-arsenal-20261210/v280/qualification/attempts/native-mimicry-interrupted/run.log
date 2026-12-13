@@ -1,0 +1,27 @@
+PASS native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation
+PASS preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use
+PASS resuming the native hunt stops the paused preview before returning to field audio
+PASS natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge
+PASS refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt
+PASS lost native readback is reconciled before the retry activates its proposal
+PASS native death and checkpoint retry keep the confirmed next-device choice while the deployed trap keeps its original recording
+PASS actual keyboard movement outside reach disables collection and leaves the spent charge unchanged
+PASS native solid wall occlusion blocks both local actions; removing the admitted wall restores access
+{
+  "passed": false,
+  "checks": [
+    "native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation",
+    "preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use",
+    "resuming the native hunt stops the paused preview before returning to field audio",
+    "natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge",
+    "refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt",
+    "lost native readback is reconciled before the retry activates its proposal",
+    "native death and checkpoint retry keep the confirmed next-device choice while the deployed trap keeps its original recording",
+    "actual keyboard movement outside reach disables collection and leaves the spent charge unchanged",
+    "native solid wall occlusion blocks both local actions; removing the admitted wall restores access"
+  ],
+  "missingAssets": 0,
+  "errors": [],
+  "output": "/workspace/scratch/56ef028fbb44/v280-work/final/native-mimicry",
+  "failure": "Error: page.evaluate: Target crashed "
+}

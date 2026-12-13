@@ -1,0 +1,3214 @@
+{
+  "schemaVersion": 3,
+  "createdOn": "2026-12-10",
+  "origin": "project-original",
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "model": "not-reported-by-tool"
+  },
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "title": "Planètes vivantes — portraits orbitaux et accessoires intégrés dans la branche de travail",
+  "humanArtValidated": false,
+  "status": {
+    "sourceAssetsPreserved": true,
+    "integration": "wired-in-working-branch",
+    "spriteBrowserReview": "actual-component-in-isolated-Chromium",
+    "wholeCampaignBrowserReview": false,
+    "published": false,
+    "humanArtValidated": false
+  },
+  "coverage": {
+    "catalogueBodies": 92,
+    "dedicatedAtlasPortraits": 26,
+    "newSurveyPortraits": 24,
+    "newAuxiliaryPortraits": 2,
+    "historicalPortraitsPreserved": 44,
+    "historicalSurveyPortraitsPreserved": 16,
+    "campaignHuntPortraitsPreserved": 8,
+    "historicalAuxiliaryPortraitsPreserved": 20,
+    "genericAuxiliaryChartSymbols": 22,
+    "surveyPlanetsWithDedicatedPortraits": 40,
+    "recoloredVariantsCountedAsNewBodies": 0
+  },
+  "sources": [
+    {
+      "filename": "planetary-bodies-atlas.png",
+      "path": "/game/planetary-v1/planetary-bodies-atlas.png",
+      "sha256": "1c905915f154fc161b48ac873bf51bd63e3c66fbd2916055909b5bcdfd9c7838",
+      "sizeBytes": 1441717,
+      "originRecord": "generated_images/exec-eeb667db-d36b-4c76-aea2-a92836c6cbfe.png",
+      "sourcePixelsModified": false,
+      "width": 1774,
+      "height": 887,
+      "alphaChannel": true,
+      "visiblePixels": 573819,
+      "fullyOpaquePixels": 278,
+      "fullyTransparentPixels": 999719,
+      "occupiedAlphaBounds": {
+        "x": 0,
+        "y": 5,
+        "width": 1768,
+        "height": 882
+      }
+    },
+    {
+      "filename": "expedition-props-atlas.png",
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "sha256": "c877d0b9ad6ac244dea0956675164aa28d1a28a767fdce2a8846b9eccacef67c",
+      "sizeBytes": 723480,
+      "originRecord": "generated_images/exec-d2e54e51-7991-4fdf-a414-f03b38e3ac6b.png",
+      "sourcePixelsModified": false,
+      "width": 2172,
+      "height": 724,
+      "alphaChannel": true,
+      "visiblePixels": 313578,
+      "fullyOpaquePixels": 843,
+      "fullyTransparentPixels": 1258950,
+      "occupiedAlphaBounds": {
+        "x": 33,
+        "y": 23,
+        "width": 2091,
+        "height": 677
+      }
+    },
+    {
+      "filename": "planetary-new-worlds-a-v1.png",
+      "path": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "sha256": "13f5c08f9c017d1fa7f6d38378de5db5bf80fea61434bae35b78c55e092969d6",
+      "sizeBytes": 2367904,
+      "originRecord": "imagegen result recovered from in-memory data URL; original on-disk file was empty after the disk filled",
+      "sourcePixelsModified": false,
+      "width": 1774,
+      "height": 887,
+      "alphaChannel": true,
+      "visiblePixels": 890729,
+      "fullyOpaquePixels": 592,
+      "fullyTransparentPixels": 682809,
+      "occupiedAlphaBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1768,
+        "height": 887
+      }
+    },
+    {
+      "filename": "planetary-new-worlds-b-v1.png",
+      "path": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "sha256": "243b6953994e73e8059e2f0414a950ae7694230db0ca311d703c8109c46fb480",
+      "sizeBytes": 2571804,
+      "originRecord": "generated_images/exec-119313f9-c252-40fa-9991-3ca3ee5237fc.png",
+      "sourcePixelsModified": false,
+      "width": 1774,
+      "height": 887,
+      "alphaChannel": true,
+      "visiblePixels": 1094536,
+      "fullyOpaquePixels": 738,
+      "fullyTransparentPixels": 479002,
+      "occupiedAlphaBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1774,
+        "height": 887
+      }
+    },
+    {
+      "filename": "planetary-new-worlds-c-v1.png",
+      "path": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "sha256": "0731d2ee6980f17371e516a94ae11af298723cac344a71a8311548ab0972c265",
+      "sizeBytes": 2142090,
+      "originRecord": "generated_images/exec-b214302c-93db-4a38-ad81-3811c745c728.png",
+      "sourcePixelsModified": false,
+      "width": 1254,
+      "height": 1254,
+      "alphaChannel": true,
+      "visiblePixels": 836475,
+      "fullyOpaquePixels": 1654,
+      "fullyTransparentPixels": 736041,
+      "occupiedAlphaBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1238,
+        "height": 1254
+      }
+    },
+    {
+      "filename": "planetary-bodies-atlas-cleanup-v2.png",
+      "path": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "sha256": "d091aa7b0733953ce4945903d6e8750ce4acad99b981ff68b8b9122e5b817f17",
+      "sizeBytes": 1296167,
+      "originRecord": "generated_images/exec-ca57843b-1bc9-4bb6-9ec5-2402ef53b149.png",
+      "sourcePixelsModified": false,
+      "width": 1774,
+      "height": 887,
+      "alphaChannel": true,
+      "visiblePixels": 510055,
+      "fullyOpaquePixels": 799,
+      "fullyTransparentPixels": 1063483,
+      "occupiedAlphaBounds": {
+        "x": 31,
+        "y": 17,
+        "width": 1723,
+        "height": 870
+      }
+    }
+  ],
+  "atlases": [
+    {
+      "id": "planetary-new-worlds-a-v1",
+      "filename": "planetary-new-worlds-a-v1.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "bodyIds": [
+        "planet-oseris-vi",
+        "planet-nivalis-r",
+        "planet-cinder-ashen",
+        "planet-naraka-rho",
+        "planet-serekh-kyre",
+        "planet-pelagos-n",
+        "planet-mycora-delta",
+        "planet-acheron-eta"
+      ],
+      "path": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "sprites": [
+        {
+          "bodyId": "planet-oseris-vi",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Oseris-VI",
+          "bodyIds": [
+            "planet-oseris-vi"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 30,
+            "y": 33,
+            "width": 387,
+            "height": 388
+          },
+          "discEllipse": {
+            "centerX": 0.5033860045146726,
+            "centerY": 0.5112866817155757,
+            "radiusX": 0.3899548532731377,
+            "radiusY": 0.39108352144469527
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "canopy",
+            "region": "Mesas des Brumes",
+            "landing": "Clairière du plateau oriental",
+            "landmark": "Arbre creux des trois passages",
+            "evidence": "Stries de griffes sur les appuis secs",
+            "ecology": "Pollinisateurs des brumes ; la piste ne révèle pas leur prédateur",
+            "lowRoute": "Fond du canyon moussu",
+            "highRoute": "Corniche des arbres creux"
+          }
+        },
+        {
+          "bodyId": "planet-nivalis-r",
+          "sourceRect": {
+            "x": 443,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Nivalis-R",
+          "bodyIds": [
+            "planet-nivalis-r"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 24,
+            "y": 33,
+            "width": 389,
+            "height": 391
+          },
+          "discEllipse": {
+            "centerX": 0.49099099099099097,
+            "centerY": 0.5146726862302483,
+            "radiusX": 0.39132882882882886,
+            "radiusY": 0.39446952595936796
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "ice-shelf",
+            "region": "Plateau des Souffles",
+            "landing": "Dalle abritée du nord",
+            "landmark": "Cheminée du Souffle Blanc",
+            "evidence": "Dépôts chauds protégés par une croûte de glace",
+            "ecology": "Terriers occupés sous les évents ; aucune proie classée",
+            "lowRoute": "Défilé des évents",
+            "highRoute": "Crête des névés"
+          }
+        },
+        {
+          "bodyId": "planet-cinder-ashen",
+          "sourceRect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Cendre-Quatre",
+          "bodyIds": [
+            "planet-cinder-ashen"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 21,
+            "y": 32,
+            "width": 392,
+            "height": 391
+          },
+          "discEllipse": {
+            "centerX": 0.4887133182844244,
+            "centerY": 0.5124153498871332,
+            "radiusX": 0.3955981941309255,
+            "radiusY": 0.39446952595936796
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 15,
+            "width": 443,
+            "height": 428
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "basalt",
+            "region": "Plaine des Tubes Froids",
+            "landing": "Plateforme de basalte sec",
+            "landmark": "Tube de lave ouvert",
+            "evidence": "Strates de cendre autour d’un évent intermittent",
+            "ecology": "Essaims thermophiles ; passages à observer après la vapeur",
+            "lowRoute": "Couloir des fumerolles",
+            "highRoute": "Dos de la coulée refroidie"
+          }
+        },
+        {
+          "bodyId": "planet-naraka-rho",
+          "sourceRect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Naraka-Rho",
+          "bodyIds": [
+            "planet-naraka-rho"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 21,
+            "y": 31,
+            "width": 390,
+            "height": 392
+          },
+          "discEllipse": {
+            "centerX": 0.48536036036036034,
+            "centerY": 0.5112866817155757,
+            "radiusX": 0.39245495495495497,
+            "radiusY": 0.3955981941309255
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 9,
+            "width": 432,
+            "height": 434
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "marsh",
+            "region": "Îlots des Racines Dérivantes",
+            "landing": "Îlot de roche noire",
+            "landmark": "Radeau enraciné à la berge",
+            "evidence": "Niveau des eaux sur une racine ancienne",
+            "ecology": "Petits amphibiens dans les nappes calmes",
+            "lowRoute": "Chenal de la tourbe",
+            "highRoute": "Levée des racines sèches"
+          }
+        },
+        {
+          "bodyId": "planet-serekh-kyre",
+          "sourceRect": {
+            "x": 0,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Kyre",
+          "bodyIds": [
+            "planet-serekh-kyre"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 30,
+            "y": 32,
+            "width": 388,
+            "height": 391
+          },
+          "discEllipse": {
+            "centerX": 0.5045146726862303,
+            "centerY": 0.5112612612612613,
+            "radiusX": 0.39108352144469527,
+            "radiusY": 0.3935810810810811
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "dunes",
+            "region": "Méandre des Caravanes",
+            "landing": "Table de grès du départ",
+            "landmark": "Balise du méandre fossilisé",
+            "evidence": "Empreintes abritées sous une dalle",
+            "ecology": "Fouisseurs de berge ; vibration distincte d’une présence confirmée",
+            "lowRoute": "Lit du fleuve sec",
+            "highRoute": "Corniche de grès"
+          }
+        },
+        {
+          "bodyId": "planet-pelagos-n",
+          "sourceRect": {
+            "x": 443,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Pelagos-N",
+          "bodyIds": [
+            "planet-pelagos-n"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 22,
+            "y": 29,
+            "width": 396,
+            "height": 397
+          },
+          "discEllipse": {
+            "centerX": 0.49436936936936937,
+            "centerY": 0.5112612612612613,
+            "radiusX": 0.3969594594594595,
+            "radiusY": 0.3980855855855856
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "tidal",
+            "region": "Terrasses de la Marée Froide",
+            "landing": "Anse de galets abritée",
+            "landmark": "Arche du courant polaire",
+            "evidence": "Ligne d’algues sur la paroi de l’arche",
+            "ecology": "Nids côtiers à préserver pendant le relevé",
+            "lowRoute": "Estran sous l’arche",
+            "highRoute": "Sentier de falaise"
+          }
+        },
+        {
+          "bodyId": "planet-mycora-delta",
+          "sourceRect": {
+            "x": 887,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Mycora-Delta",
+          "bodyIds": [
+            "planet-mycora-delta"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 19,
+            "y": 30,
+            "width": 398,
+            "height": 398
+          },
+          "discEllipse": {
+            "centerX": 0.4909706546275395,
+            "centerY": 0.5146396396396397,
+            "radiusX": 0.40011286681715574,
+            "radiusY": 0.3992117117117117
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "fungal",
+            "region": "Dalles des Spores Errantes",
+            "landing": "Dalle stérile en lisière",
+            "landmark": "Racine minéralisée suspendue",
+            "evidence": "Spores retenues dans une fissure protégée",
+            "ecology": "Brouteurs locaux ; aucun lien établi avec le Cœur-Mère de Mycora-V",
+            "lowRoute": "Dépression des lamelles",
+            "highRoute": "Dalle ventilée"
+          }
+        },
+        {
+          "bodyId": "planet-acheron-eta",
+          "sourceRect": {
+            "x": 1330,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Acheron-Êta",
+          "bodyIds": [
+            "planet-acheron-eta"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 20,
+            "y": 30,
+            "width": 396,
+            "height": 398
+          },
+          "discEllipse": {
+            "centerX": 0.48986486486486486,
+            "centerY": 0.5146396396396397,
+            "radiusX": 0.3969594594594595,
+            "radiusY": 0.3992117117117117
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 438,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "ruins",
+            "region": "Arches de l’Aqueduc Muet",
+            "landing": "Parvis de pierre intact",
+            "landmark": "Pilier aux marques superposées",
+            "evidence": "Deux couches de gravure de dates inconnues",
+            "ecology": "Traces récentes distinctes de la construction ancienne",
+            "lowRoute": "Galerie des piliers",
+            "highRoute": "Passage de l’aqueduc"
+          }
+        }
+      ],
+      "prompts": [
+        "Use case: stylized-concept. Asset type: original celestial-body SPRITE ATLAS for a detailed science-fiction game. TRUE TRANSPARENT PNG. Rich hand-painted realistic material detail, compact full spherical worlds, subtle upper-left sunlight and a slight lower-right terminator, soft atmosphere only immediately touching each edge. Every sphere must have unique continent shapes/geology; these are distinct worlds, never recolors. Each body exactly centered in its own equal square invisible cell and occupying no more than 66 percent of cell width and height; at least 17 percent completely transparent margin on every side. Very clean antialiased alpha edges, NO scattered outside colored particles or glow. No stars, moons, labels, letters, text, interface, grid, frames, shadows, background, checkerboard, or watermark. These are illustrated game portraits, not scientific charts. Composition: landscape, exactly FOUR columns by TWO rows, eight worlds in row-major order. Row1 left to right: 1) Oseris-VI, emerald jungle mesas cut into a gigantic pale three-armed canyon network, long moss-green plateaus and narrow misty seas; 2) Nivalis-R, mostly white wind-scoured ice sheet with a radial cluster of dark geothermal vents near a broad glacial crater, scattered pale steam hugging the surface; 3) Cendre-Quatre, cooled charcoal volcanic plains arranged as sweeping concentric lava flows and muted rusty ash basins, sparse tiny orange fissures, NOT a uniformly molten world; 4) Naraka-Rho, great irregular black-rock islands in shallow dark teal marsh seas, braided floating green peat mats and tangled waterways. Row2 left to right: 5) Kyre, tan sandstone desert with a giant serpentine fossil river carving looping rust-red mesas, distinct maze-like dry basins; 6) Pelagos-N, cold slate-blue ocean and two sweeping pale polar archipelago chains, long cliff-lined crescent islands, white fringes of sea ice; 7) Mycora-Delta, earthy mauve fungal plateaus separated by broad olive lamellar ridges and dark ravines, sparse pearl-gray drifting spore cloud cover; 8) Acheron-Eta, faded ivory stone continents crisscrossed by thin ancient straight aqueduct-like lines and tiers of angular ruin fields, broad still dark blue lakes. Entire spheres, well-separated compact subjects."
+      ],
+      "gitBlobSha": "6a9a7a4585352972c7f540f200715084ae389f11",
+      "sha256": "13f5c08f9c017d1fa7f6d38378de5db5bf80fea61434bae35b78c55e092969d6",
+      "sizeBytes": 2367904,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "productionStatus": "wired-in-working-branch",
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false,
+        "nativeComponentPackingReviewed": true,
+        "nativeSilhouetteClippingApplied": true,
+        "pngPixelsEdited": false
+      },
+      "alphaAudit": {
+        "filename": "planetary-new-worlds-a-v1.png",
+        "path": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+        "sha256": "13f5c08f9c017d1fa7f6d38378de5db5bf80fea61434bae35b78c55e092969d6",
+        "sizeBytes": 2367904,
+        "originRecord": "imagegen result recovered from in-memory data URL; original on-disk file was empty after the disk filled",
+        "sourcePixelsModified": false,
+        "width": 1774,
+        "height": 887,
+        "alphaChannel": true,
+        "visiblePixels": 890729,
+        "fullyOpaquePixels": 592,
+        "fullyTransparentPixels": 682809,
+        "occupiedAlphaBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1768,
+          "height": 887
+        }
+      }
+    },
+    {
+      "id": "planetary-new-worlds-b-v1",
+      "filename": "planetary-new-worlds-b-v1.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "bodyIds": [
+        "planet-kaail-mora",
+        "planet-vardos-vii",
+        "planet-umbra-vesper",
+        "planet-tempest-ravel",
+        "planet-eryndor-ii",
+        "planet-sequoia-vi",
+        "planet-khar-sul-vesh",
+        "planet-aruun-sere"
+      ],
+      "path": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "sprites": [
+        {
+          "bodyId": "planet-kaail-mora",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Kaail-Mora",
+          "bodyIds": [
+            "planet-kaail-mora"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 21,
+            "y": 27,
+            "width": 406,
+            "height": 410
+          },
+          "discEllipse": {
+            "centerX": 0.5045146726862303,
+            "centerY": 0.5225733634311512,
+            "radiusX": 0.40914221218961627,
+            "radiusY": 0.4136568848758465
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "savanna",
+            "region": "Gorge des Traversées",
+            "landing": "Butte à l’écart du troupeau",
+            "landmark": "Gué des empreintes croisées",
+            "evidence": "Marques de passage de tailles différentes",
+            "ecology": "Troupeau observé sans déclencher sa fuite",
+            "lowRoute": "Berge du gué",
+            "highRoute": "Éperon du veilleur"
+          }
+        },
+        {
+          "bodyId": "planet-vardos-vii",
+          "sourceRect": {
+            "x": 443,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Vardos-VII",
+          "bodyIds": [
+            "planet-vardos-vii"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 17,
+            "y": 28,
+            "width": 410,
+            "height": 411
+          },
+          "discEllipse": {
+            "centerX": 0.4988738738738739,
+            "centerY": 0.5259593679458239,
+            "radiusX": 0.4127252252252252,
+            "radiusY": 0.41478555304740405
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "industrial",
+            "region": "Digues de l’Usine Basse",
+            "landing": "Plateforme de maintenance désaffectée",
+            "landmark": "Vanne de vidange numérotée",
+            "evidence": "Pression résiduelle de la conduite extérieure",
+            "ecology": "Zone technique évacuée ; les habitants ne deviennent pas des cibles",
+            "lowRoute": "Canal de maintenance",
+            "highRoute": "Passerelle des conduites"
+          }
+        },
+        {
+          "bodyId": "planet-umbra-vesper",
+          "sourceRect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Umbra-Vesper",
+          "bodyIds": [
+            "planet-umbra-vesper"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 15,
+            "y": 27,
+            "width": 409,
+            "height": 412
+          },
+          "discEllipse": {
+            "centerX": 0.49435665914221216,
+            "centerY": 0.5248306997742663,
+            "radiusX": 0.41252821670428896,
+            "radiusY": 0.4159142212189616
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "fungal",
+            "region": "Replis de la Pénombre",
+            "landing": "Dalle du seuil tempéré",
+            "landmark": "Feuillage de la faille froide",
+            "evidence": "Résidu thermique sur une feuille abritée",
+            "ecology": "Faune locale non identifiée à distance par la seule chaleur",
+            "lowRoute": "Faille ombragée",
+            "highRoute": "Dos des dalles"
+          }
+        },
+        {
+          "bodyId": "planet-tempest-ravel",
+          "sourceRect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Ravel",
+          "bodyIds": [
+            "planet-tempest-ravel"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 14,
+            "y": 27,
+            "width": 410,
+            "height": 413
+          },
+          "discEllipse": {
+            "centerX": 0.49211711711711714,
+            "centerY": 0.5259593679458239,
+            "radiusX": 0.4127252252252252,
+            "radiusY": 0.4170428893905192
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "storm",
+            "region": "Aiguilles des Fulgurites",
+            "landing": "Dépression sous le vent",
+            "landmark": "Aiguille aux impacts superposés",
+            "evidence": "Verre fraîchement fondu sur le basalte",
+            "ecology": "Indices d’abri dans les fissures, sans proie attribuée",
+            "lowRoute": "Couloir sous les rafales",
+            "highRoute": "Corniche des ancrages"
+          }
+        },
+        {
+          "bodyId": "planet-eryndor-ii",
+          "sourceRect": {
+            "x": 0,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Eryndor-II",
+          "bodyIds": [
+            "planet-eryndor-ii"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 16,
+            "y": 22,
+            "width": 414,
+            "height": 418
+          },
+          "discEllipse": {
+            "centerX": 0.5022573363431151,
+            "centerY": 0.5191441441441441,
+            "radiusX": 0.4159142212189616,
+            "radiusY": 0.419481981981982
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "marsh",
+            "region": "Bassins des Roseaux Blancs",
+            "landing": "Levée de carbonate",
+            "landmark": "Roselière pétrifiée",
+            "evidence": "Bulles retenues sous la croûte du bassin",
+            "ecology": "Roseaux vivants aux marges des concrétions",
+            "lowRoute": "Bassin des empreintes",
+            "highRoute": "Levée des roseaux secs"
+          }
+        },
+        {
+          "bodyId": "planet-sequoia-vi",
+          "sourceRect": {
+            "x": 443,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Sequoia-VI",
+          "bodyIds": [
+            "planet-sequoia-vi"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 16,
+            "y": 22,
+            "width": 415,
+            "height": 418
+          },
+          "discEllipse": {
+            "centerX": 0.5022522522522522,
+            "centerY": 0.5191441441441441,
+            "radiusX": 0.4161036036036036,
+            "radiusY": 0.419481981981982
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 444,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "storm",
+            "region": "Tables des Nids Abrités",
+            "landing": "Creux de la première table",
+            "landmark": "Dalle percée par les pluies",
+            "evidence": "Accumulation de brindilles sous le vent",
+            "ecology": "Petits nicheurs hors de la zone de relevé",
+            "lowRoute": "Creux des tables",
+            "highRoute": "Arête des dalles"
+          }
+        },
+        {
+          "bodyId": "planet-khar-sul-vesh",
+          "sourceRect": {
+            "x": 887,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Vesh",
+          "bodyIds": [
+            "planet-khar-sul-vesh"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 15,
+            "y": 23,
+            "width": 413,
+            "height": 416
+          },
+          "discEllipse": {
+            "centerX": 0.49887133182844245,
+            "centerY": 0.5191441441441441,
+            "radiusX": 0.41478555304740405,
+            "radiusY": 0.4172297297297297
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "dunes",
+            "region": "Plateaux du Sel Pâle",
+            "landing": "Dalle hors des dépôts",
+            "landmark": "Ravin des strates blanches",
+            "evidence": "Empreinte protégée sous une dalle de sel",
+            "ecology": "Petite faune des anfractuosités, sans proie dominante attribuée",
+            "lowRoute": "Bassin de poussière",
+            "highRoute": "Bord du plateau"
+          }
+        },
+        {
+          "bodyId": "planet-aruun-sere",
+          "sourceRect": {
+            "x": 1330,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Aruun-Sère",
+          "bodyIds": [
+            "planet-aruun-sere"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 13,
+            "y": 23,
+            "width": 411,
+            "height": 416
+          },
+          "discEllipse": {
+            "centerX": 0.49099099099099097,
+            "centerY": 0.5191441441441441,
+            "radiusX": 0.4115990990990991,
+            "radiusY": 0.4172297297297297
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 430,
+            "height": 444
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "savanna",
+            "region": "Cuvettes de la Pluie Rare",
+            "landing": "Épaulement au-dessus de l’eau",
+            "landmark": "Citerne naturelle des trois strates",
+            "evidence": "Niveau ancien de l’eau et traces récentes",
+            "ecology": "Abreuvoir partagé ; aucun prélèvement ne vide la cuvette",
+            "lowRoute": "Dépression de l’abreuvoir",
+            "highRoute": "Épaulement des strates"
+          }
+        }
+      ],
+      "prompts": [
+        "Use case: stylized-concept. Asset type: original celestial-body SPRITE ATLAS for a detailed science-fiction game. TRUE TRANSPARENT PNG. Rich hand-painted realistic material detail, compact full spherical worlds, subtle upper-left sunlight and a slight lower-right terminator, soft atmosphere only immediately touching each edge. Every sphere must have unique continent shapes/geology; these are distinct worlds, never recolors. Each body exactly centered in its own equal square invisible cell and occupying no more than 66 percent of cell width and height; at least 17 percent completely transparent margin on every side. Very clean antialiased alpha edges, NO scattered outside colored particles or glow. No stars, moons, labels, letters, text, interface, grid, frames, shadows, background, checkerboard, or watermark. These are illustrated game portraits, not scientific charts. Composition: landscape, exactly FOUR columns by TWO rows, eight worlds in row-major order. Row1 left to right: 1) Kaail-Mora, warm yellow-green savannas on a broad horseshoe-shaped supercontinent, deep sinuous gorge dividing migration plains, scattered small blue river basins; 2) Vardos-VII, storm-gray industrial coastline world with a long rectilinear coast of old dikes and canal grids, large unlit factory districts, small dim amber harbour lights only, slate ocean; 3) Umbra-Vesper, dim copper-purple vegetation concentrated along the edge of enormous shadowed fractured continents, clear cold teal rifts and rare pale cloud ribbons, unusual winding landmass boundary; 4) Ravel, gunmetal basalt world with a huge spiral cluster of pale jagged mountain ridges, a few localized storm cells and faint white lightning within clouds, small ochre glass deserts. Row2 left to right: 5) Eryndor-II, mint-green reed marshes surrounding nested ivory carbonate lake rings on low broad continents, shallow pastel turquoise inland basins, a thin cloud cap; 6) Sequoia-VI, deep forest-green tabletop plateau continents dotted with rounded wind-eroded holes and separated by sharp red cliff canyons, long rain-cloud streaks aligned over northern highlands; 7) Vesh, pale chalk-white saltplate deserts with broad violet-shadowed terraces, several long parallel black canyon gashes and a small cluster of pink salt basins, arid little atmosphere; 8) Aruun-Sere, warm red-rock savannas with isolated circular dark-blue natural cisterns and radial ochre drainage marks, mottled hardy sparse vegetation, almost no clouds. Entire spheres, well-separated compact subjects."
+      ],
+      "gitBlobSha": "cfb353443da79817309d75b74e03a9b63998cde0",
+      "sha256": "243b6953994e73e8059e2f0414a950ae7694230db0ca311d703c8109c46fb480",
+      "sizeBytes": 2571804,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "productionStatus": "wired-in-working-branch",
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false,
+        "nativeComponentPackingReviewed": true,
+        "nativeSilhouetteClippingApplied": true,
+        "pngPixelsEdited": false
+      },
+      "alphaAudit": {
+        "filename": "planetary-new-worlds-b-v1.png",
+        "path": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+        "sha256": "243b6953994e73e8059e2f0414a950ae7694230db0ca311d703c8109c46fb480",
+        "sizeBytes": 2571804,
+        "originRecord": "generated_images/exec-119313f9-c252-40fa-9991-3ca3ee5237fc.png",
+        "sourcePixelsModified": false,
+        "width": 1774,
+        "height": 887,
+        "alphaChannel": true,
+        "visiblePixels": 1094536,
+        "fullyOpaquePixels": 738,
+        "fullyTransparentPixels": 479002,
+        "occupiedAlphaBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1774,
+          "height": 887
+        }
+      }
+    },
+    {
+      "id": "planetary-new-worlds-c-v1",
+      "filename": "planetary-new-worlds-c-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "columns": 2,
+      "rows": 2,
+      "bodyIds": [
+        "planet-velsith-iv",
+        "planet-velsith-rim",
+        "planet-thren-ii",
+        "planet-thren-vaal"
+      ],
+      "path": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "sprites": [
+        {
+          "bodyId": "planet-velsith-iv",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Velsith-IV",
+          "bodyIds": [
+            "planet-velsith-iv"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 45,
+            "y": 43,
+            "width": 555,
+            "height": 560
+          },
+          "discEllipse": {
+            "centerX": 0.5135566188197768,
+            "centerY": 0.5143540669856459,
+            "radiusX": 0.3951355661881978,
+            "radiusY": 0.3991228070175439
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "fungal",
+            "region": "Terrasses de la Vapeur Basse",
+            "landing": "Dalle froide en lisière",
+            "landmark": "Bassin aux filaments pendants",
+            "evidence": "Filaments arrachés au bord de l’évent",
+            "ecology": "Détritivores locaux sans réseau mental supposé",
+            "lowRoute": "Bassin des filaments",
+            "highRoute": "Terrasse ventilée"
+          }
+        },
+        {
+          "bodyId": "planet-velsith-rim",
+          "sourceRect": {
+            "x": 627,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Velsith-Rim",
+          "bodyIds": [
+            "planet-velsith-rim"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 21,
+            "y": 43,
+            "width": 562,
+            "height": 561
+          },
+          "discEllipse": {
+            "centerX": 0.48086124401913877,
+            "centerY": 0.5151515151515151,
+            "radiusX": 0.4007177033492823,
+            "radiusY": 0.39992025518341306
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 20,
+            "width": 611,
+            "height": 607
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "basalt",
+            "region": "Rift des Ponts Froids",
+            "landing": "Plateau de la première arche",
+            "landmark": "Pont de basalte stratifié",
+            "evidence": "Dépôt récent au pied d’une ancienne fissure",
+            "ecology": "Extrêmophiles confinés aux marges chaudes",
+            "lowRoute": "Fond du rift",
+            "highRoute": "Dos du pont refroidi"
+          }
+        },
+        {
+          "bodyId": "planet-thren-ii",
+          "sourceRect": {
+            "x": 0,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Thren-II",
+          "bodyIds": [
+            "planet-thren-ii"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 44,
+            "y": 25,
+            "width": 559,
+            "height": 567
+          },
+          "discEllipse": {
+            "centerX": 0.5151515151515151,
+            "centerY": 0.49122807017543857,
+            "radiusX": 0.39832535885167464,
+            "radiusY": 0.4047049441786284
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "savanna",
+            "region": "Mares des Dalles Noires",
+            "landing": "Dalle de la rive haute",
+            "landmark": "Mare sous les colonnes de basalte",
+            "evidence": "Pistes de contournement du ravin noyé",
+            "ecology": "Troupeaux mobiles ; la carte enregistre le passage et non leur position",
+            "lowRoute": "Lisière des mares",
+            "highRoute": "Dalles du haut ravin"
+          }
+        },
+        {
+          "bodyId": "planet-thren-vaal",
+          "sourceRect": {
+            "x": 627,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Thren-Vaal",
+          "bodyIds": [
+            "planet-thren-vaal"
+          ],
+          "gameIntegrated": true,
+          "artReviewStatus": "native-component-agent-reviewed-not-human-validated",
+          "viewport": {
+            "x": 20,
+            "y": 25,
+            "width": 562,
+            "height": 567
+          },
+          "discEllipse": {
+            "centerX": 0.47926634768740034,
+            "centerY": 0.49122807017543857,
+            "radiusX": 0.4007177033492823,
+            "radiusY": 0.4047049441786284
+          },
+          "occupiedAlphaBeforeNativeClip": {
+            "x": 0,
+            "y": 0,
+            "width": 607,
+            "height": 627
+          },
+          "usage": [
+            "GalaxyMapPanel:SpatialMap",
+            "GalaxyMapPanel:PlanetDossier",
+            "GalaxyMapPanel:PlanetDossier:sibling-navigation"
+          ],
+          "surfaceIdentity": {
+            "terrain": "ruins",
+            "region": "Terrasses des Usages Perdus",
+            "landing": "Parvis dégagé de la dune",
+            "landmark": "Mur aux plaques résonnantes",
+            "evidence": "Traces d’usure autour des plaques",
+            "ecology": "Faune de sable hors des chambres fermées",
+            "lowRoute": "Cour ensablée",
+            "highRoute": "Terrasse des murs ouverts"
+          }
+        }
+      ],
+      "prompts": [
+        "Use case: stylized-concept. Asset type: original celestial-body SPRITE ATLAS for a detailed science-fiction game. TRUE TRANSPARENT PNG. Rich hand-painted realistic material detail, compact full spherical worlds, subtle upper-left sunlight and a slight lower-right terminator, soft atmosphere only immediately touching each edge. Every sphere must have unique continent shapes/geology; these are distinct worlds, never recolors. Each body exactly centered in its own equal square invisible cell and occupying no more than 66 percent of cell width and height; at least 17 percent completely transparent margin on every side. Very clean antialiased alpha edges, NO scattered outside colored particles or glow. No stars, moons, labels, letters, text, interface, grid, frames, shadows, background, checkerboard, or watermark. These are illustrated game portraits, not scientific charts. Composition: square, exactly TWO columns by TWO rows, four worlds in row-major order. Row1 left to right: 1) Velsith-IV, smoky amber and burgundy fungal terraces with pale hanging filament patterns around irregular dark lakes, scattered shallow steam basins, no lava rivers; 2) Velsith-Rim, cold basalt world split by an enormous branching crimson-lit rift, layered dark ridges and slender natural stone bridges visible as geological texture, quiet gray plateaus and sparse pale clouds. Row2 left to right: 3) Thren-II, lively chartreuse savanna continents framed by jet-black basalt column ridges, many small asymmetric dark-blue rain pools and a distinctive drowned angular canyon near the equator, thin high cloud; 4) Thren-Vaal, dusty ochre sandstone world with vast angular stepped ruined terrace patterns half-buried under pale sand, a wide diagonal belt of eroded rust-red walls and deep shadowed rectangular courtyards, one small dark inland sea. Entire spheres, well-separated compact subjects."
+      ],
+      "gitBlobSha": "d5500cee8003a87768b5f06ea0b17aa7f86c2d1d",
+      "sha256": "0731d2ee6980f17371e516a94ae11af298723cac344a71a8311548ab0972c265",
+      "sizeBytes": 2142090,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "productionStatus": "wired-in-working-branch",
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false,
+        "nativeComponentPackingReviewed": true,
+        "nativeSilhouetteClippingApplied": true,
+        "pngPixelsEdited": false
+      },
+      "alphaAudit": {
+        "filename": "planetary-new-worlds-c-v1.png",
+        "path": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+        "sha256": "0731d2ee6980f17371e516a94ae11af298723cac344a71a8311548ab0972c265",
+        "sizeBytes": 2142090,
+        "originRecord": "generated_images/exec-b214302c-93db-4a38-ad81-3811c745c728.png",
+        "sourcePixelsModified": false,
+        "width": 1254,
+        "height": 1254,
+        "alphaChannel": true,
+        "visiblePixels": 836475,
+        "fullyOpaquePixels": 1654,
+        "fullyTransparentPixels": 736041,
+        "occupiedAlphaBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1238,
+          "height": 1254
+        }
+      }
+    },
+    {
+      "id": "planetary-bodies-cleanup-v2",
+      "path": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "filename": "planetary-bodies-atlas-cleanup-v2.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "gitBlobSha": "a299d9f1827ec99b6c17ccb68fafd7b4588ea09f",
+      "sha256": "d091aa7b0733953ce4945903d6e8750ce4acad99b981ff68b8b9122e5b817f17",
+      "sizeBytes": 1296167,
+      "productionStatus": "wired-in-working-branch",
+      "editTarget": {
+        "path": "/game/planetary-v1/planetary-bodies-atlas.png",
+        "origin": "project-original",
+        "role": "existing-eight-body-atlas",
+        "sourcePreserved": true
+      },
+      "prompts": [
+        "Use case: background-extraction. Asset type: transparent production sprite atlas for a detailed science-fiction game. Edit target is the supplied eight celestial bodies atlas. Preserve all eight bodies exactly in their original order, original geology, lighting, colors, perspective, ring shape and compact sizes, four columns and two rows with each body centered in its own cell. Correct ONLY the contaminated alpha edges: remove every detached bright red, cyan, green, yellow or white fringe/speckle around the spheres, remove those unnatural exterior color pixels entirely, retain a clean sharply cut smooth antialiased edge and only subtle natural atmosphere touching the sphere. Preserve empty transparent gutters and background. No new objects, no stars, no fog, no captions or numbers. Preserve the object identities and all internal surface detail. A production sprite atlas on true transparent background with precisely 4 columns by 2 rows, equal square cells, complete rings staying within the bottom-right cell. Clean alpha islands with ample transparent margins. Do not add a checkerboard, black plate or other opaque background."
+      ],
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false,
+        "nativeComponentPackingReviewed": true,
+        "nativeSilhouetteClippingApplied": true,
+        "pngPixelsEdited": false
+      },
+      "sprites": [
+        {
+          "id": "eryndor-karst",
+          "label": "Eryndor-V",
+          "bodyIds": [
+            "planet-eryndor-v"
+          ],
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "sequoia-canopy",
+          "label": "Sequoia-IX",
+          "bodyIds": [
+            "planet-sequoia-ix"
+          ],
+          "sourceRect": {
+            "x": 443,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "khar-sul-ridges",
+          "label": "Khar-Sul",
+          "bodyIds": [
+            "planet-khar-sul"
+          ],
+          "sourceRect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "aruun-archipelago",
+          "label": "Aruun-Prime",
+          "bodyIds": [
+            "planet-aruun-prime"
+          ],
+          "sourceRect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "ferrum-salt-variant",
+          "label": "Désert ferrique — variante non affectée",
+          "bodyIds": [],
+          "sourceRect": {
+            "x": 0,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "nivalis-fjords-variant",
+          "label": "Glaces et fjords — variante non affectée",
+          "bodyIds": [],
+          "sourceRect": {
+            "x": 443,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "fractured-moon",
+          "label": "Lune Aruun-Vel",
+          "bodyIds": [
+            "moon-aruun-vel"
+          ],
+          "sourceRect": {
+            "x": 887,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        },
+        {
+          "id": "amber-ringed-giant",
+          "label": "Géante Aruun-Nacre",
+          "bodyIds": [
+            "giant-aruun-nacre"
+          ],
+          "sourceRect": {
+            "x": 1330,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false,
+          "usage": [],
+          "artReviewStatus": "unbound-variant-historical-portrait-preserved"
+        }
+      ],
+      "alphaAudit": {
+        "filename": "planetary-bodies-atlas-cleanup-v2.png",
+        "path": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+        "sha256": "d091aa7b0733953ce4945903d6e8750ce4acad99b981ff68b8b9122e5b817f17",
+        "sizeBytes": 1296167,
+        "originRecord": "generated_images/exec-ca57843b-1bc9-4bb6-9ec5-2402ef53b149.png",
+        "sourcePixelsModified": false,
+        "width": 1774,
+        "height": 887,
+        "alphaChannel": true,
+        "visiblePixels": 510055,
+        "fullyOpaquePixels": 799,
+        "fullyTransparentPixels": 1063483,
+        "occupiedAlphaBounds": {
+          "x": 31,
+          "y": 17,
+          "width": 1723,
+          "height": 870
+        }
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "bodyId": "planet-oseris-vi",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 443,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 30,
+        "y": 33,
+        "width": 387,
+        "height": 388
+      },
+      "discEllipse": {
+        "centerX": 0.5033860045146726,
+        "centerY": 0.5112866817155757,
+        "radiusX": 0.3899548532731377,
+        "radiusY": 0.39108352144469527
+      }
+    },
+    {
+      "bodyId": "planet-nivalis-r",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 443,
+        "y": 0,
+        "width": 444,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 24,
+        "y": 33,
+        "width": 389,
+        "height": 391
+      },
+      "discEllipse": {
+        "centerX": 0.49099099099099097,
+        "centerY": 0.5146726862302483,
+        "radiusX": 0.39132882882882886,
+        "radiusY": 0.39446952595936796
+      }
+    },
+    {
+      "bodyId": "planet-cinder-ashen",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 887,
+        "y": 0,
+        "width": 443,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 21,
+        "y": 32,
+        "width": 392,
+        "height": 391
+      },
+      "discEllipse": {
+        "centerX": 0.4887133182844244,
+        "centerY": 0.5124153498871332,
+        "radiusX": 0.3955981941309255,
+        "radiusY": 0.39446952595936796
+      }
+    },
+    {
+      "bodyId": "planet-naraka-rho",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 1330,
+        "y": 0,
+        "width": 444,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 21,
+        "y": 31,
+        "width": 390,
+        "height": 392
+      },
+      "discEllipse": {
+        "centerX": 0.48536036036036034,
+        "centerY": 0.5112866817155757,
+        "radiusX": 0.39245495495495497,
+        "radiusY": 0.3955981941309255
+      }
+    },
+    {
+      "bodyId": "planet-serekh-kyre",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 0,
+        "y": 443,
+        "width": 443,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 30,
+        "y": 32,
+        "width": 388,
+        "height": 391
+      },
+      "discEllipse": {
+        "centerX": 0.5045146726862303,
+        "centerY": 0.5112612612612613,
+        "radiusX": 0.39108352144469527,
+        "radiusY": 0.3935810810810811
+      }
+    },
+    {
+      "bodyId": "planet-pelagos-n",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 443,
+        "y": 443,
+        "width": 444,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 22,
+        "y": 29,
+        "width": 396,
+        "height": 397
+      },
+      "discEllipse": {
+        "centerX": 0.49436936936936937,
+        "centerY": 0.5112612612612613,
+        "radiusX": 0.3969594594594595,
+        "radiusY": 0.3980855855855856
+      }
+    },
+    {
+      "bodyId": "planet-mycora-delta",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 887,
+        "y": 443,
+        "width": 443,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 19,
+        "y": 30,
+        "width": 398,
+        "height": 398
+      },
+      "discEllipse": {
+        "centerX": 0.4909706546275395,
+        "centerY": 0.5146396396396397,
+        "radiusX": 0.40011286681715574,
+        "radiusY": 0.3992117117117117
+      }
+    },
+    {
+      "bodyId": "planet-acheron-eta",
+      "atlasId": "planetary-new-worlds-a-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 1330,
+        "y": 443,
+        "width": 444,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 20,
+        "y": 30,
+        "width": 396,
+        "height": 398
+      },
+      "discEllipse": {
+        "centerX": 0.48986486486486486,
+        "centerY": 0.5146396396396397,
+        "radiusX": 0.3969594594594595,
+        "radiusY": 0.3992117117117117
+      }
+    },
+    {
+      "bodyId": "planet-kaail-mora",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 443,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 21,
+        "y": 27,
+        "width": 406,
+        "height": 410
+      },
+      "discEllipse": {
+        "centerX": 0.5045146726862303,
+        "centerY": 0.5225733634311512,
+        "radiusX": 0.40914221218961627,
+        "radiusY": 0.4136568848758465
+      }
+    },
+    {
+      "bodyId": "planet-vardos-vii",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 443,
+        "y": 0,
+        "width": 444,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 17,
+        "y": 28,
+        "width": 410,
+        "height": 411
+      },
+      "discEllipse": {
+        "centerX": 0.4988738738738739,
+        "centerY": 0.5259593679458239,
+        "radiusX": 0.4127252252252252,
+        "radiusY": 0.41478555304740405
+      }
+    },
+    {
+      "bodyId": "planet-umbra-vesper",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 887,
+        "y": 0,
+        "width": 443,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 15,
+        "y": 27,
+        "width": 409,
+        "height": 412
+      },
+      "discEllipse": {
+        "centerX": 0.49435665914221216,
+        "centerY": 0.5248306997742663,
+        "radiusX": 0.41252821670428896,
+        "radiusY": 0.4159142212189616
+      }
+    },
+    {
+      "bodyId": "planet-tempest-ravel",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 1330,
+        "y": 0,
+        "width": 444,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 14,
+        "y": 27,
+        "width": 410,
+        "height": 413
+      },
+      "discEllipse": {
+        "centerX": 0.49211711711711714,
+        "centerY": 0.5259593679458239,
+        "radiusX": 0.4127252252252252,
+        "radiusY": 0.4170428893905192
+      }
+    },
+    {
+      "bodyId": "planet-eryndor-ii",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 0,
+        "y": 443,
+        "width": 443,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 16,
+        "y": 22,
+        "width": 414,
+        "height": 418
+      },
+      "discEllipse": {
+        "centerX": 0.5022573363431151,
+        "centerY": 0.5191441441441441,
+        "radiusX": 0.4159142212189616,
+        "radiusY": 0.419481981981982
+      }
+    },
+    {
+      "bodyId": "planet-sequoia-vi",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 443,
+        "y": 443,
+        "width": 444,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 16,
+        "y": 22,
+        "width": 415,
+        "height": 418
+      },
+      "discEllipse": {
+        "centerX": 0.5022522522522522,
+        "centerY": 0.5191441441441441,
+        "radiusX": 0.4161036036036036,
+        "radiusY": 0.419481981981982
+      }
+    },
+    {
+      "bodyId": "planet-khar-sul-vesh",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 887,
+        "y": 443,
+        "width": 443,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 15,
+        "y": 23,
+        "width": 413,
+        "height": 416
+      },
+      "discEllipse": {
+        "centerX": 0.49887133182844245,
+        "centerY": 0.5191441441441441,
+        "radiusX": 0.41478555304740405,
+        "radiusY": 0.4172297297297297
+      }
+    },
+    {
+      "bodyId": "planet-aruun-sere",
+      "atlasId": "planetary-new-worlds-b-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 1330,
+        "y": 443,
+        "width": 444,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 13,
+        "y": 23,
+        "width": 411,
+        "height": 416
+      },
+      "discEllipse": {
+        "centerX": 0.49099099099099097,
+        "centerY": 0.5191441441441441,
+        "radiusX": 0.4115990990990991,
+        "radiusY": 0.4172297297297297
+      }
+    },
+    {
+      "bodyId": "planet-velsith-iv",
+      "atlasId": "planetary-new-worlds-c-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "atlasWidth": 1254,
+      "atlasHeight": 1254,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 627,
+        "height": 627
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 45,
+        "y": 43,
+        "width": 555,
+        "height": 560
+      },
+      "discEllipse": {
+        "centerX": 0.5135566188197768,
+        "centerY": 0.5143540669856459,
+        "radiusX": 0.3951355661881978,
+        "radiusY": 0.3991228070175439
+      }
+    },
+    {
+      "bodyId": "planet-velsith-rim",
+      "atlasId": "planetary-new-worlds-c-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "atlasWidth": 1254,
+      "atlasHeight": 1254,
+      "sourceRect": {
+        "x": 627,
+        "y": 0,
+        "width": 627,
+        "height": 627
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 21,
+        "y": 43,
+        "width": 562,
+        "height": 561
+      },
+      "discEllipse": {
+        "centerX": 0.48086124401913877,
+        "centerY": 0.5151515151515151,
+        "radiusX": 0.4007177033492823,
+        "radiusY": 0.39992025518341306
+      }
+    },
+    {
+      "bodyId": "planet-thren-ii",
+      "atlasId": "planetary-new-worlds-c-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "atlasWidth": 1254,
+      "atlasHeight": 1254,
+      "sourceRect": {
+        "x": 0,
+        "y": 627,
+        "width": 627,
+        "height": 627
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 44,
+        "y": 25,
+        "width": 559,
+        "height": 567
+      },
+      "discEllipse": {
+        "centerX": 0.5151515151515151,
+        "centerY": 0.49122807017543857,
+        "radiusX": 0.39832535885167464,
+        "radiusY": 0.4047049441786284
+      }
+    },
+    {
+      "bodyId": "planet-thren-vaal",
+      "atlasId": "planetary-new-worlds-c-v1",
+      "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "atlasWidth": 1254,
+      "atlasHeight": 1254,
+      "sourceRect": {
+        "x": 627,
+        "y": 627,
+        "width": 627,
+        "height": 627
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 20,
+        "y": 25,
+        "width": 562,
+        "height": 567
+      },
+      "discEllipse": {
+        "centerX": 0.47926634768740034,
+        "centerY": 0.49122807017543857,
+        "radiusX": 0.4007177033492823,
+        "radiusY": 0.4047049441786284
+      }
+    },
+    {
+      "bodyId": "planet-eryndor-v",
+      "atlasId": "planetary-bodies-cleanup-v2",
+      "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 443,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 71,
+        "y": 72,
+        "width": 304,
+        "height": 310
+      },
+      "discEllipse": {
+        "centerX": 0.5022573363431151,
+        "centerY": 0.5112866817155757,
+        "radiusX": 0.30530474040632055,
+        "radiusY": 0.31207674943566593
+      }
+    },
+    {
+      "bodyId": "planet-sequoia-ix",
+      "atlasId": "planetary-bodies-cleanup-v2",
+      "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 443,
+        "y": 0,
+        "width": 444,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 70,
+        "y": 72,
+        "width": 305,
+        "height": 310
+      },
+      "discEllipse": {
+        "centerX": 0.5,
+        "centerY": 0.5112866817155757,
+        "radiusX": 0.30574324324324326,
+        "radiusY": 0.31207674943566593
+      }
+    },
+    {
+      "bodyId": "planet-khar-sul",
+      "atlasId": "planetary-bodies-cleanup-v2",
+      "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 887,
+        "y": 0,
+        "width": 443,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 69,
+        "y": 72,
+        "width": 306,
+        "height": 310
+      },
+      "discEllipse": {
+        "centerX": 0.5,
+        "centerY": 0.5112866817155757,
+        "radiusX": 0.30756207674943564,
+        "radiusY": 0.31207674943566593
+      }
+    },
+    {
+      "bodyId": "planet-aruun-prime",
+      "atlasId": "planetary-bodies-cleanup-v2",
+      "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 1330,
+        "y": 0,
+        "width": 444,
+        "height": 443
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 69,
+        "y": 72,
+        "width": 305,
+        "height": 310
+      },
+      "discEllipse": {
+        "centerX": 0.49774774774774777,
+        "centerY": 0.5112866817155757,
+        "radiusX": 0.30574324324324326,
+        "radiusY": 0.31207674943566593
+      }
+    },
+    {
+      "bodyId": "moon-aruun-vel",
+      "atlasId": "planetary-bodies-cleanup-v2",
+      "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 887,
+        "y": 443,
+        "width": 443,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "disc",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 70,
+        "y": 75,
+        "width": 304,
+        "height": 307
+      },
+      "discEllipse": {
+        "centerX": 0.5,
+        "centerY": 0.5135135135135135,
+        "radiusX": 0.30530474040632055,
+        "radiusY": 0.3079954954954955
+      }
+    },
+    {
+      "bodyId": "giant-aruun-nacre",
+      "atlasId": "planetary-bodies-cleanup-v2",
+      "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "atlasWidth": 1774,
+      "atlasHeight": 887,
+      "sourceRect": {
+        "x": 1330,
+        "y": 443,
+        "width": 444,
+        "height": 444
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "shape": "ringed",
+      "origin": "project-original",
+      "productionStatus": "integrated",
+      "humanArtValidated": false,
+      "viewport": {
+        "x": 46,
+        "y": 90,
+        "width": 341,
+        "height": 275
+      },
+      "discEllipse": null,
+      "ringMask": {
+        "disc": {
+          "centerX": 0.47184684684684686,
+          "centerY": 0.5067567567567568,
+          "radiusX": 0.2747747747747748,
+          "radiusY": 0.27927927927927926
+        },
+        "ring": {
+          "centerX": 0.48761261261261263,
+          "centerY": 0.5180180180180181,
+          "radiusX": 0.40540540540540543,
+          "radiusY": 0.07432432432432433,
+          "rotationDegrees": -30.5
+        }
+      }
+    }
+  ],
+  "historicalPortraits": [
+    {
+      "bodyId": "planet-oseris-iv",
+      "name": "Oseris-IV",
+      "systemId": "system-oseris",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-oseris-iv.webp"
+    },
+    {
+      "bodyId": "planet-oseris-ii",
+      "name": "Oseris-II",
+      "systemId": "system-oseris",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-oseris-ii.webp"
+    },
+    {
+      "bodyId": "moon-khepri",
+      "name": "Lune Khepri",
+      "systemId": "system-oseris",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-khepri.webp"
+    },
+    {
+      "bodyId": "belt-saal",
+      "name": "Ceinture Saal",
+      "systemId": "system-oseris",
+      "kind": "asteroid-belt",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/belt-saal.webp"
+    },
+    {
+      "bodyId": "planet-nivalis-k",
+      "name": "Nivalis-K",
+      "systemId": "system-nivalis",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-nivalis-k.webp"
+    },
+    {
+      "bodyId": "planet-nivalis-c",
+      "name": "Nivalis-C",
+      "systemId": "system-nivalis",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-nivalis-c.webp"
+    },
+    {
+      "bodyId": "giant-boreal",
+      "name": "Géante Boréal",
+      "systemId": "system-nivalis",
+      "kind": "gas-giant",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/giant-boreal.webp"
+    },
+    {
+      "bodyId": "moon-kite",
+      "name": "Lune Kite",
+      "systemId": "system-nivalis",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-kite.webp"
+    },
+    {
+      "bodyId": "planet-cinder-12",
+      "name": "Cinder-12",
+      "systemId": "system-cinder",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-cinder-12.webp"
+    },
+    {
+      "bodyId": "planet-ferrum-6",
+      "name": "Ferrum-6",
+      "systemId": "system-cinder",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-ferrum-6.webp"
+    },
+    {
+      "bodyId": "moon-pyre",
+      "name": "Lune Pyre",
+      "systemId": "system-cinder",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-pyre.webp"
+    },
+    {
+      "bodyId": "belt-forge-ring",
+      "name": "Anneau Forge",
+      "systemId": "system-cinder",
+      "kind": "asteroid-belt",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/belt-forge-ring.webp"
+    },
+    {
+      "bodyId": "planet-naraka-delta",
+      "name": "Naraka-Delta",
+      "systemId": "system-naraka",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-naraka-delta.webp"
+    },
+    {
+      "bodyId": "planet-naraka-theta",
+      "name": "Naraka-Theta",
+      "systemId": "system-naraka",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-naraka-theta.webp"
+    },
+    {
+      "bodyId": "moon-blackwater",
+      "name": "Lune Blackwater",
+      "systemId": "system-naraka",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-blackwater.webp"
+    },
+    {
+      "bodyId": "belt-ghar-wreck-reef",
+      "name": "Récif d’épaves Ghar",
+      "systemId": "system-naraka",
+      "kind": "asteroid-belt",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/belt-ghar-wreck-reef.webp"
+    },
+    {
+      "bodyId": "planet-serekh-9",
+      "name": "Serekh-9",
+      "systemId": "system-serekh",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-serekh-9.webp"
+    },
+    {
+      "bodyId": "planet-serekh-prime",
+      "name": "Serekh-Prime",
+      "systemId": "system-serekh",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-serekh-prime.webp"
+    },
+    {
+      "bodyId": "moon-ossuary",
+      "name": "Lune Ossuaire",
+      "systemId": "system-serekh",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-ossuary.webp"
+    },
+    {
+      "bodyId": "station-pilgrim-relay",
+      "name": "Relais du Pèlerin",
+      "systemId": "system-serekh",
+      "kind": "station",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/station-pilgrim-relay.webp"
+    },
+    {
+      "bodyId": "planet-pelagos-m",
+      "name": "Pelagos-M",
+      "systemId": "system-pelagos",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-pelagos-m.webp"
+    },
+    {
+      "bodyId": "planet-thalassa-8",
+      "name": "Thalassa-8",
+      "systemId": "system-pelagos",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-thalassa-8.webp"
+    },
+    {
+      "bodyId": "giant-tempest",
+      "name": "Géante Tempest",
+      "systemId": "system-pelagos",
+      "kind": "gas-giant",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/giant-tempest.webp"
+    },
+    {
+      "bodyId": "station-watcher-platform",
+      "name": "Plateforme Watcher",
+      "systemId": "system-pelagos",
+      "kind": "station",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/station-watcher-platform.webp"
+    },
+    {
+      "bodyId": "planet-mycora-v",
+      "name": "Mycora-V",
+      "systemId": "system-mycora",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-mycora-v.webp"
+    },
+    {
+      "bodyId": "planet-mycora-nox",
+      "name": "Mycora-Nox",
+      "systemId": "system-mycora",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-mycora-nox.webp"
+    },
+    {
+      "bodyId": "moon-quarantine",
+      "name": "Lune Quarantaine",
+      "systemId": "system-mycora",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-quarantine.webp"
+    },
+    {
+      "bodyId": "anomaly-spore-drift",
+      "name": "Dérive des Spores",
+      "systemId": "system-mycora",
+      "kind": "anomaly",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/anomaly-spore-drift.webp"
+    },
+    {
+      "bodyId": "planet-acheron-sigma",
+      "name": "Acheron-Sigma",
+      "systemId": "system-acheron",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-acheron-sigma.webp"
+    },
+    {
+      "bodyId": "planet-acheron-tau",
+      "name": "Acheron-Tau",
+      "systemId": "system-acheron",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-acheron-tau.webp"
+    },
+    {
+      "bodyId": "station-acheron-orbital-city",
+      "name": "Cité orbitale Acheron",
+      "systemId": "system-acheron",
+      "kind": "station",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/station-acheron-orbital-city.webp"
+    },
+    {
+      "bodyId": "moon-obsidian",
+      "name": "Lune Obsidienne",
+      "systemId": "system-acheron",
+      "kind": "moon",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/moon-obsidian.webp"
+    },
+    {
+      "bodyId": "planet-kaail-prime",
+      "name": "Kaail-Prime",
+      "systemId": "system-kaail",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-kaail-prime.webp"
+    },
+    {
+      "bodyId": "planet-kaail-rook",
+      "name": "Kaail-Rook",
+      "systemId": "system-kaail",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-kaail-rook.webp"
+    },
+    {
+      "bodyId": "station-herd-sanctuary",
+      "name": "Sanctuaire de Harde",
+      "systemId": "system-kaail",
+      "kind": "station",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/station-herd-sanctuary.webp"
+    },
+    {
+      "bodyId": "planet-vardos-iii",
+      "name": "Vardos-III",
+      "systemId": "system-vardos",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-vardos-iii.webp"
+    },
+    {
+      "bodyId": "planet-carcer-7",
+      "name": "Carcer-7",
+      "systemId": "system-vardos",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-carcer-7.webp"
+    },
+    {
+      "bodyId": "station-vardos-shipyard",
+      "name": "Chantier Vardos",
+      "systemId": "system-vardos",
+      "kind": "station",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/station-vardos-shipyard.webp"
+    },
+    {
+      "bodyId": "planet-umbra-terminus",
+      "name": "Umbra-Terminus",
+      "systemId": "system-umbra",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-umbra-terminus.webp"
+    },
+    {
+      "bodyId": "planet-noctis-4",
+      "name": "Noctis-4",
+      "systemId": "system-umbra",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-noctis-4.webp"
+    },
+    {
+      "bodyId": "station-pulsar-beacon",
+      "name": "Balise du Pulsar",
+      "systemId": "system-umbra",
+      "kind": "station",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/station-pulsar-beacon.webp"
+    },
+    {
+      "bodyId": "planet-aeris",
+      "name": "Aeris",
+      "systemId": "system-tempest",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-aeris.webp"
+    },
+    {
+      "bodyId": "planet-fulmen",
+      "name": "Fulmen",
+      "systemId": "system-tempest",
+      "kind": "planet",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/planets/v10/planet-fulmen.webp"
+    },
+    {
+      "bodyId": "giant-core",
+      "name": "Cœur de Géante",
+      "systemId": "system-tempest",
+      "kind": "gas-giant",
+      "visualKind": "historical-portrait",
+      "historicalPath": "/game/celestial/v10/giant-core.webp"
+    }
+  ],
+  "schematicAuxiliaries": [
+    {
+      "bodyId": "moon-saal-ridge",
+      "name": "Lune des Crêtes de Saal",
+      "systemId": "system-oseris",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-boreal-outpost",
+      "name": "Vigie Boréal",
+      "systemId": "system-nivalis",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-ferrum-shard",
+      "name": "Éclat de Ferrum",
+      "systemId": "system-cinder",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-serekh-dusk",
+      "name": "Lune du Crépuscule",
+      "systemId": "system-serekh",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-thalassa-shell",
+      "name": "Coquille de Thalassa",
+      "systemId": "system-pelagos",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-kaail-watch",
+      "name": "Lune de la Veille",
+      "systemId": "system-kaail",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-vardos-foundation",
+      "name": "Fondation de Vardos",
+      "systemId": "system-vardos",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-umbra-occulter",
+      "name": "Occulteur d’Umbra",
+      "systemId": "system-umbra",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-eryndor-cairn",
+      "name": "Cairn d’Eryndor",
+      "systemId": "system-eryndor",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-eryndor-wayhouse",
+      "name": "Relais d’Eryndor",
+      "systemId": "system-eryndor",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "belt-eryndor-ruin-field",
+      "name": "Champ des Strates d’Eryndor",
+      "systemId": "system-eryndor",
+      "kind": "asteroid-belt",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-sequoia-bark",
+      "name": "Écorce de Sequoia",
+      "systemId": "system-sequoia",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-sequoia-canopy",
+      "name": "Relais de la Canopée",
+      "systemId": "system-sequoia",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-khar-sul-echo",
+      "name": "Écho de Khar-Sul",
+      "systemId": "system-khar-sul",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-khar-sul-foundry",
+      "name": "Relais des Ancrages",
+      "systemId": "system-khar-sul",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "belt-khar-sul-glass",
+      "name": "Ceinture de Verre de Khar-Sul",
+      "systemId": "system-khar-sul",
+      "kind": "asteroid-belt",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-aruun-tidewatch",
+      "name": "Vigie des Marées",
+      "systemId": "system-aruun",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-velsith-lacuna",
+      "name": "Lacune de Velsith",
+      "systemId": "system-velsith",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-velsith-lens",
+      "name": "Relais de la Lentille",
+      "systemId": "system-velsith",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "moon-thren-palisade",
+      "name": "Palissade de Thren",
+      "systemId": "system-thren",
+      "kind": "moon",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "station-thren-repeater",
+      "name": "Relais de Thren",
+      "systemId": "system-thren",
+      "kind": "station",
+      "visualKind": "schematic",
+      "historicalPath": null
+    },
+    {
+      "bodyId": "anomaly-thren-resonance",
+      "name": "Résonance de Thren",
+      "systemId": "system-thren",
+      "kind": "anomaly",
+      "visualKind": "schematic",
+      "historicalPath": null
+    }
+  ],
+  "propsAtlas": {
+    "filename": "expedition-props-atlas.png",
+    "path": "/game/planetary-v1/expedition-props-atlas.png",
+    "width": 2172,
+    "height": 724,
+    "sprites": [
+      {
+        "id": "beacon",
+        "label": "Balise de retour",
+        "sourceRect": {
+          "x": 100,
+          "y": 175,
+          "width": 360,
+          "height": 470
+        },
+        "pivotAtlasPixels": {
+          "x": 280.0,
+          "y": 633
+        },
+        "occupiedAlphaBeforeNativeClip": {
+          "x": 12,
+          "y": 0,
+          "width": 348,
+          "height": 469
+        },
+        "usage": "systems/planetaryExpeditionV1.ts:buildPlanetaryExpeditionLevelV1",
+        "humanArtValidated": false
+      },
+      {
+        "id": "shelter",
+        "label": "Abri repliable du relevé",
+        "sourceRect": {
+          "x": 530,
+          "y": 330,
+          "width": 610,
+          "height": 320
+        },
+        "pivotAtlasPixels": {
+          "x": 835.0,
+          "y": 631
+        },
+        "occupiedAlphaBeforeNativeClip": {
+          "x": 14,
+          "y": 1,
+          "width": 596,
+          "height": 307
+        },
+        "usage": "systems/planetaryExpeditionV1.ts:buildPlanetaryExpeditionLevelV1",
+        "humanArtValidated": false
+      },
+      {
+        "id": "crate",
+        "label": "Caisse étanche du relevé",
+        "sourceRect": {
+          "x": 1200,
+          "y": 370,
+          "width": 385,
+          "height": 280
+        },
+        "pivotAtlasPixels": {
+          "x": 1392.5,
+          "y": 635
+        },
+        "occupiedAlphaBeforeNativeClip": {
+          "x": 12,
+          "y": 6,
+          "width": 367,
+          "height": 268
+        },
+        "usage": "systems/planetaryExpeditionV1.ts:buildPlanetaryExpeditionLevelV1",
+        "humanArtValidated": false
+      },
+      {
+        "id": "scanner",
+        "label": "Scanner de terrain",
+        "sourceRect": {
+          "x": 1740,
+          "y": 265,
+          "width": 330,
+          "height": 390
+        },
+        "pivotAtlasPixels": {
+          "x": 1905.0,
+          "y": 636
+        },
+        "occupiedAlphaBeforeNativeClip": {
+          "x": 1,
+          "y": 9,
+          "width": 320,
+          "height": 372
+        },
+        "usage": "systems/planetaryExpeditionV1.ts:buildPlanetaryExpeditionLevelV1",
+        "humanArtValidated": false
+      }
+    ],
+    "originalPromptAvailability": "Initial generation prompt was not recovered; original PNG and exact integration bounds retained.",
+    "technicalReview": {
+      "sourceBoundsAudited": true,
+      "httpLoadConfirmedInNativeScene": true,
+      "authoredAssetErrors": 0,
+      "fullHistoricalSceneFidelityReviewed": false,
+      "humanArtValidated": false
+    }
+  },
+  "coordinateContract": {
+    "sourceRect": "absolute atlas pixels",
+    "viewport": "cell-local pixels",
+    "discEllipse": "normalized within the source cell",
+    "ringMask": "normalized within the source cell; rotation in degrees about ring center",
+    "portraitPivot": "normalized within the source cell; the native viewport centers the chart frame",
+    "propPivot": "absolute atlas pixels",
+    "orbitalPositions": "separate runtime coordinates; no hitbox or discovery rule comes from artwork"
+  },
+  "verification": {
+    "browserReport": "docs/campagne/planetes-vivantes-20261210/art-verification/browser-report-v1.json",
+    "spriteContactSheet": "docs/campagne/planetes-vivantes-20261210/art-verification/sprites-orbitaux-26-v1.png",
+    "frameCalibration": "/game/planetary-v1/frame-calibration-v2.json",
+    "sourceTests": "node --experimental-strip-types --test --test-concurrency=1 tests/planetary-art-v1.test.mjs",
+    "sourceTestResult": "4 passed, 0 failed",
+    "expeditionUiReport": "docs/campagne/planetes-vivantes-20261210/art-verification/expedition-ui/report.json",
+    "expeditionUiResult": {
+      "checksPassed": 30,
+      "javascriptErrors": 0,
+      "scope": "actual-components-with-real-checkpoint-writer-in-isolated-host",
+      "fullGameClient": false,
+      "historicalAssetsAbsentInLocalOverlay": 134,
+      "huntCanvasSha256": "e61fe189072dcedf7b3edd6cdebb04835050c58a42582ba681f0b5cfeb3f95bb",
+      "blockedNativeControls": 22,
+      "retryVisibleWithoutScrolling": true,
+      "initialCheckpointFailureCovered": true,
+      "blockedFrameProbes": {
+        "pause": {
+          "frames": 5,
+          "attemptsBefore": 2,
+          "attemptsAfter": 2,
+          "elapsedBefore": 0.5666666666666668,
+          "elapsedAfter": 0.5666666666666668,
+          "durableBytesUnchanged": true,
+          "pendingBefore": true,
+          "pendingAfter": true
+        },
+        "initial": {
+          "frames": 5,
+          "attemptsBefore": 1,
+          "attemptsAfter": 1,
+          "elapsedBefore": 0,
+          "elapsedAfter": 0,
+          "durableBytesUnchanged": true,
+          "pendingBefore": true,
+          "pendingAfter": true
+        }
+      }
+    }
+  },
+  "notes": [
+    "The source PNGs contain detached colored alpha fringe; measured native SVG silhouettes exclude it without altering image pixels.",
+    "Forty reconnaissance planets have dedicated portraits: sixteen historical, four restored from the first atlas, twenty new geographic compositions.",
+    "Twenty-two new auxiliary bodies have type-based chart symbols; these are not dedicated illustrations or additional generated sprites.",
+    "Ferrum and Nivalis variants in the first atlas remain unbound; historical portraits are preserved.",
+    "These project-original illustrated portraits are not astronomical surface maps or evidence of franchise canon.",
+    "A generated, wired or technically reviewed asset is not human-art-validated.",
+    "The recovery manifest remains an unchanged historical record of the interrupted production."
+  ]
+}

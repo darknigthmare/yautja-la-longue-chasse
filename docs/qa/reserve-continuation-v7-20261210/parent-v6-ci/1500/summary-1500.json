@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-10T15:00:11Z",
+  "sha": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+  "runs": {
+    "success": 42,
+    "failure": 5,
+    "in_progress": 1
+  },
+  "checks": {
+    "success": 55,
+    "failure": 5,
+    "in_progress": 3,
+    "skipped": 1
+  },
+  "equipment": {
+    "job": 149195009178,
+    "status": "success",
+    "nextProductionBuild": "success",
+    "smoke": "success",
+    "gameClientEquipmentJourneys": "success",
+    "finalFingerprint": "success"
+  },
+  "candidate": {
+    "job": 149195009624,
+    "generation": "success",
+    "reproduction": "success",
+    "finalGate": "failure",
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review",
+    "bytes": 1300518,
+    "sha256": "546a527f9387e7497b0056327f53931b01ebc9ce185de5265045ae799a64ed7b",
+    "runtimeFiles": 6710,
+    "runtimeBytes": 2761034384,
+    "artifactId": 16417916025,
+    "artifactSha256": "75f8d4c596790134dedca380b7f90ea28252e37e27bb2445791760e71beeea1e",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48558744177/artifacts/16417916025"
+  },
+  "vercel": {
+    "id": "dpl_A9vhpq2x5T88Jyp2fh9p3JanpZFS",
+    "state": "QUEUED"
+  },
+  "persistence": "This last read is held in tool session stores only while the local execution environment is offline. Earlier receipts through14:35UTC are already in the repository."
+}

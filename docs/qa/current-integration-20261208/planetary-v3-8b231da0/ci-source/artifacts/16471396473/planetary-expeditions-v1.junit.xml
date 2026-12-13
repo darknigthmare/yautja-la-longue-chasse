@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="40 original reconnaissance destinations expose 80 supported low/high routes across 12 terrain families" time="0.027308" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="historical hunts and orbital-only bodies never alias a reconnaissance host" time="0.000516" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="new and legacy campaigns migrate additively, without simulating an absence" time="0.000386" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="foreign, future, malformed, cyclic and accessor-based journals are refused without erasing the original" time="0.000630" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="departure retains one immutable light and time sample through duplicate launch and reload" time="0.000845" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="invalid light samples and nonfinite departure clocks are refused before launch" time="0.000315" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="a different orbital departure changes lighting and local cycles while preserving terrain geometry" time="0.000426" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="actual authored operations require location, standing, prerequisite, observed hold time and the appropriate input" time="0.000607" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="a completed return records knowledge once and awards no historical hunt, honor, currency or trophy" time="0.000815" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="abandonment preserves only completed observations and a second route revisits the same prepared camp" time="0.000665" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="success without return, foreign host, wrong route, missing prerequisites and instant camp receipts are rejected" time="0.000710" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="native snapshots preserve player state, actual authored operations and partial hold across JSON reload" time="0.003941" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="foreign identity, route, terrain fingerprint, corrupt checksum and authored progress disagreement reject restore" time="0.005524" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="stale snapshots and regressed observations cannot overwrite a more advanced saved position" time="0.004171" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="return cannot precede saved elapsed time or erase observations already checkpointed" time="0.002142" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="bounded receipt history remains replay-safe after more than 64 returns" time="0.012389" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<testcase name="all 40 body ledgers remain independent after both approaches and exact JSON roundtrip" time="0.033850" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-expeditions-v1.test.mjs"/>
+	<!-- tests 17 -->
+	<!-- suites 0 -->
+	<!-- pass 17 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 215.079959 -->
+</testsuites>

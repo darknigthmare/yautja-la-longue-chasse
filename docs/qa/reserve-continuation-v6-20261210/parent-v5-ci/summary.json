@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-10T12:56:20Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+  "pullRequest": {
+    "number": 314,
+    "state": "open",
+    "merged": false,
+    "head": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+    "mergeable": true,
+    "mergeableState": "unstable"
+  },
+  "workflowSummary": {
+    "total": 39,
+    "counts": {
+      "success": 28,
+      "queued": 7,
+      "failure": 2,
+      "in_progress": 2
+    },
+    "note": "Snapshot of workflow-level states; queued workflows can already contain a completed failing job and still await other jobs."
+  },
+  "failures": [
+    {
+      "name": "Clan quest dialogue native regressions",
+      "runId": 48544917342,
+      "jobId": 149146393470,
+      "cause": "Unchanged V113 inventory check rejects old admitted bytes before native dialogue recipes; no native report produced.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48544917342/job/149146393470"
+    },
+    {
+      "name": "Pod atmosphere and remote recovery",
+      "runId": 48544917389,
+      "jobId": 149146393342,
+      "cause": "Unchanged V113 inventory check rejects old admitted bytes before typecheck/lint, native behavior and browser recipes; no native report produced. Check precedes the local --write candidate step.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48544917389/job/149146393342"
+    },
+    {
+      "name": "Official current runtime candidate and required inventory check",
+      "runId": 48544917455,
+      "jobId": 149146393854,
+      "cause": "Official generation and reproduction succeeded; final committed-inventory equality check rejects old admission. Parent workflow still queued for its independent second job.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48544917455/job/149146393854"
+    }
+  ],
+  "inventoryMismatch": {
+    "committedBytes": 1297106,
+    "committedSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+    "candidateBytes": 1299812,
+    "candidateSha256": "fd15301026bf425455349b4a027369afe3d76e668460bb18f5d5d178a22900d5"
+  },
+  "candidate": {
+    "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+    "startedAt": "2026-12-10T12:46:35.008Z",
+    "finishedAt": "2026-12-10T12:46:43.793Z",
+    "command": [
+      "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+      "scripts/snapshot-runtime-v113.mjs",
+      "--write",
+      "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+    ],
+    "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+    "protectedInventories": [
+      {
+        "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+        "bytes": 630955,
+        "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      }
+    ],
+    "committedInventoryUnchanged": true,
+    "workflowRunId": "48544917455",
+    "workflowRunAttempt": "1",
+    "schemaVersion": 1,
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review",
+    "runtimeFiles": 6706,
+    "runtimeBytes": 2761001856,
+    "bytes": 1299812,
+    "sha256": "fd15301026bf425455349b4a027369afe3d76e668460bb18f5d5d178a22900d5",
+    "gitBlob": "a695b11f3a1932c769ee4bc4e08f66aabfb4948d",
+    "completeInventoryInArtifact": true,
+    "admittedInventorySelfReference": false
+  },
+  "artifact": {
+    "id": 16407621516,
+    "name": "asset-raccords-runtime-08ac600fe0c50058381ec134e019a19f912e2fc9",
+    "size_in_bytes": 1311786,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16407621516",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16407621516/zip",
+    "expired": false,
+    "created_at": "2026-12-10T12:46:54Z",
+    "expires_at": "2027-01-09T12:46:53Z",
+    "updated_at": "2026-12-10T12:46:54Z",
+    "digest": "sha256:27d8b8ffb0b5c849b90f1ae506a26985ef16ab29de6a9620d67517c9d51e01ef",
+    "workflow_run": {
+      "id": 48544917455,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "codex/reserve-loadout-deployment-20261210",
+      "head_sha": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    }
+  },
+  "candidateScopeLimit": "The exact official V113 candidate does not enumerate the 11 public/game/reserve-v5 PNGs. The generator includes current application sources and explicitly selected inherited/public inputs. Those new artwork files require their existing separate provenance/hash/browser proof; this read-only check does not expand the frozen declaration or claim their admission.",
+  "successes": [
+    {
+      "name": "Full repository TypeScript graph",
+      "runId": 48544917518,
+      "jobId": 149146394542,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48544917518/job/149146394542"
+    },
+    {
+      "name": "Full repository typecheck and production frontend build",
+      "runId": 48544917533,
+      "jobId": 149146393881,
+      "commands": [
+        "npm run typecheck",
+        "npm run build"
+      ],
+      "buildImplementation": "vinext build",
+      "scope": "Success of the frontend vinext build, not a build:production Next/Webpack or Vercel deployment result.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48544917533/job/149146393881"
+    }
+  ],
+  "reserve": {
+    "runId": 48544917518,
+    "jobId": 149146394107,
+    "status": "in_progress",
+    "completedSteps": [
+      "reserve/canopy/legacy regressions",
+      "shared GameClient persistence/navigation suites",
+      "reserve lint",
+      "preparation/traversal/diving/tactics browser",
+      "remapped controls/interruption/rescue browser",
+      "all-sector habitat browser",
+      "played capture/stasis/exact retry/recapture browser"
+    ],
+    "currentStep": "all-source capture and saved cinematic deployment",
+    "pendingSteps": [
+      "capture filters/frozen loadouts/deployment audio",
+      "static capacity",
+      "crowded deployment/return",
+      "native art/living capture/Endgame"
+    ],
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48544917518/job/149146394107"
+  },
+  "vercel": {
+    "deploymentId": "dpl_GcuAukDdPMsmbcGGfDgWCBm3B9wA",
+    "state": "QUEUED",
+    "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+    "url": "https://vercel.com/darknigthmares-projects/yautja-la-longue-chasse/GcuAukDdPMsmbcGGfDgWCBm3B9wA"
+  },
+  "nextActions": [
+    "Preserve the exact V5 candidate ZIP and logs; perform the existing independent reviews before documentary admission if V5 remains the intended source.",
+    "When V6 is published, generate and review its own source-bound official candidate instead of attributing V5 results to V6.",
+    "Leave inventory equality checks and workflows unchanged; the present dialogue/pod failures do not identify a gameplay bug to patch.",
+    "Finish the running Reserve workflow and inspect final native/browser reports before claiming remote Reserve success.",
+    "Distinguish successful vinext frontend build from a Next production build and from Vercel deployment readiness."
+  ],
+  "mutations": [
+    "Read-only remote requests",
+    "Only QA outputs under outputs/reserve-continuation-v6/ci-v5"
+  ],
+  "noVersionedChanges": true,
+  "noJobsTriggered": true,
+  "noExternalMessages": true,
+  "noAdmissionOrInventoryModified": true
+}

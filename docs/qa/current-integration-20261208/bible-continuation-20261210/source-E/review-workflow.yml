@@ -1,0 +1,318 @@
+name: Independent official runtime byte review 89a
+
+on:
+  push:
+    branches:
+      - qualification/review-runtime-89a-20261210
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: independent-runtime-byte-review-89a
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'darknigthmare/yautja-la-longue-chasse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the six public files at the exact E commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 89a63828f915246b960a3e23b9ac0fee985c8920
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tests/current-prop-catalogue-20261203.test.mjs
+            /tests/modular-weapon-melee-render.test.mjs
+            /tests/produced-arsenal-aim.test.mjs
+            /tests/produced-arsenal-render.test.mjs
+            /tests/produced-arsenal-wrist-side.test.mjs
+            /tests/weapon-model-world-collision.test.mjs
+
+      - name: Download the two pinned official GitHub artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="${RUNNER_TEMP}/official-runtime-byte-review"
+          mkdir -p "$target"
+          gh api --method GET repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16450064172 > "$target/C.metadata.json"
+          gh api --method GET repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16450064172/zip > "$target/C.zip"
+          gh api --method GET repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16455827151 > "$target/E.metadata.json"
+          gh api --method GET repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16455827151/zip > "$target/E.zip"
+
+      - name: Independently verify inventory bytes and twelve public Git blobs
+        id: review
+        env:
+          REVIEW_DOWNLOADS: ${{ runner.temp }}/official-runtime-byte-review
+          REVIEW_COMMIT: ${{ github.sha }}
+          REVIEW_RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import copy
+          import hashlib
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import stat
+          import subprocess
+          import sys
+          import zipfile
+          
+          REPO = "darknigthmare/yautja-la-longue-chasse"
+          CHANGED = (
+              "tests/current-prop-catalogue-20261203.test.mjs",
+              "tests/modular-weapon-melee-render.test.mjs",
+              "tests/produced-arsenal-aim.test.mjs",
+              "tests/produced-arsenal-render.test.mjs",
+              "tests/produced-arsenal-wrist-side.test.mjs",
+              "tests/weapon-model-world-collision.test.mjs",
+          )
+          SPECS = {
+              "C": {
+                  "commit": "122f0b64e43063d34f9ae5e92dd07143694847d7",
+                  "run": 48634489341,
+                  "artifact": 16450064172,
+                  "zipBytes": 1361854,
+                  "zipSha256": "4b13d4f8427b8a31ff0f072cc303a0088f5813777d2c43857bd229bd587b2076",
+                  "sha256": "324a930bdb1119c4c88d2eee1e7b7a6c1bba9bb503f0b191f3effb3baa85f8f0",
+                  "runtimeBytes": 2800408784,
+              },
+              "E": {
+                  "commit": "89a63828f915246b960a3e23b9ac0fee985c8920",
+                  "run": 48643919870,
+                  "artifact": 16455827151,
+                  "zipBytes": 1361846,
+                  "zipSha256": "ab9717321f44e25d510ff776980770f427839b465c5c024c2d50f5214814ee33",
+                  "sha256": "dd232fcc281f534b8f89a97bb078e4b768fb831a74ba37de5bfcaad598f54649",
+                  "gitBlob": "d150ac7175bb3a2efb8be8dc65723f6684df042d",
+                  "runtimeBytes": 2800417903,
+              },
+          }
+          CANDIDATE = "qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+          GENERATOR_RECEIPT = "qa-asset-raccords-20261120/runtime-generator-receipt.json"
+          REPORT = Path("review-report.json")
+          ROOT = Path(os.environ["REVIEW_DOWNLOADS"])
+          
+          class ReviewError(Exception):
+              pass
+          
+          def require(condition, code):
+              if not condition:
+                  raise ReviewError(code)
+          
+          def no_duplicates(pairs):
+              result = {}
+              for key, value in pairs:
+                  require(key not in result, "duplicate_json_key")
+                  result[key] = value
+              return result
+          
+          def parse_json(data):
+              return json.loads(data.decode("utf-8"), object_pairs_hook=no_duplicates,
+                                parse_constant=lambda _: (_ for _ in ()).throw(ReviewError("json_constant")))
+          
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          
+          def safe_path(value):
+              return (isinstance(value, str) and 0 < len(value) <= 4096
+                      and not re.search(r"[\\\x00-\x1f\x7f?#:]", value)
+                      and not value.startswith("/")
+                      and all(part not in ("", ".", "..") for part in value.split("/")))
+          
+          def strict_row(row):
+              require(isinstance(row, dict) and set(row) == {"path", "bytes", "sha256"}, "row_keys")
+              require(safe_path(row["path"]), "row_path")
+              require(type(row["bytes"]) is int and row["bytes"] >= 0, "row_bytes")
+              require(isinstance(row["sha256"], str)
+                      and re.fullmatch("[0-9a-f]{64}", row["sha256"]) is not None, "row_hash")
+          
+          def strict_inventory(raw, spec):
+              require(len(raw) == 1358623 and digest(raw) == spec["sha256"], "candidate_identity")
+              value = parse_json(raw)
+              require(isinstance(value, dict)
+                      and set(value) == {"scope", "baseline", "files", "bytes", "entries"}, "inventory_keys")
+              require(isinstance(value["scope"], str) and 0 < len(value["scope"]) <= 1000
+                      and not re.search(r"[\x00-\x1f\x7f]|://", value["scope"]), "inventory_scope")
+              strict_row(value["baseline"])
+              entries = value["entries"]
+              require(isinstance(entries, list) and len(entries) == 7033, "inventory_count")
+              for row in entries:
+                  strict_row(row)
+              paths = [row["path"] for row in entries]
+              require(paths == sorted(paths) and len(set(paths)) == 7033, "inventory_order")
+              require(type(value["files"]) is int and value["files"] == len(entries), "inventory_files")
+              require(type(value["bytes"]) is int
+                      and value["bytes"] == sum(row["bytes"] for row in entries)
+                      and value["bytes"] == spec["runtimeBytes"], "inventory_bytes")
+              canonical = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+              require(canonical == raw, "inventory_canonical_bytes")
+              return value
+          
+          def read_official(label, spec):
+              metadata = parse_json((ROOT / (label + ".metadata.json")).read_bytes())
+              require(metadata.get("id") == spec["artifact"], "artifact_id")
+              require(metadata.get("name") == "asset-raccords-runtime-" + spec["commit"], "artifact_name")
+              require(metadata.get("expired") is False, "artifact_expired")
+              require(metadata.get("size_in_bytes") == spec["zipBytes"], "artifact_api_bytes")
+              require(metadata.get("digest") == "sha256:" + spec["zipSha256"], "artifact_api_digest")
+              run = metadata.get("workflow_run")
+              require(isinstance(run, dict) and run.get("id") == spec["run"]
+                      and run.get("head_sha") == spec["commit"]
+                      and run.get("repository_id") == 1305104232
+                      and run.get("head_repository_id") == 1305104232, "artifact_provenance")
+              archive = ROOT / (label + ".zip")
+              zip_data = archive.read_bytes()
+              require(len(zip_data) == spec["zipBytes"] and digest(zip_data) == spec["zipSha256"], "zip_identity")
+              with zipfile.ZipFile(archive) as z:
+                  members = z.infolist()
+                  require(1 <= len(members) <= 64
+                          and sum(item.file_size for item in members) <= 20000000, "zip_limits")
+                  seen = set()
+                  file_names = set()
+                  for item in members:
+                      name = item.filename[:-1] if item.is_dir() else item.filename
+                      require(safe_path(name) and str(PurePosixPath(name)) == name, "zip_path")
+                      require(name not in seen and not item.flag_bits & 1, "zip_duplicate_or_encrypted")
+                      seen.add(name)
+                      mode = item.external_attr >> 16
+                      require(stat.S_IFMT(mode) in (0, stat.S_IFREG, stat.S_IFDIR)
+                              and not stat.S_ISLNK(mode), "zip_file_type")
+                      if not item.is_dir():
+                          require(name.endswith((".json", ".log")), "zip_metadata_only")
+                          file_names.add(name)
+                  require(all(not any(str(parent) in file_names for parent in PurePosixPath(name).parents
+                                      if str(parent) != ".") for name in seen), "zip_path_collision")
+                  require(z.testzip() is None, "zip_crc")
+                  require(CANDIDATE in file_names and GENERATOR_RECEIPT in file_names, "zip_required_members")
+                  raw = z.read(CANDIDATE)
+                  value = strict_inventory(raw, spec)
+                  receipt_raw = z.read(GENERATOR_RECEIPT)
+                  receipt = parse_json(receipt_raw)
+                  require(receipt.get("sourceCommit") == spec["commit"]
+                          and receipt.get("workflowRunId") == str(spec["run"])
+                          and receipt.get("exitCode") == 0
+                          and receipt.get("officialGenerator") == "scripts/snapshot-runtime-v113.mjs"
+                          and receipt.get("sha256") == spec["sha256"]
+                          and receipt.get("bytes") == len(raw)
+                          and receipt.get("runtimeFiles") == 7033
+                          and receipt.get("runtimeBytes") == spec["runtimeBytes"]
+                          and receipt.get("completeInventoryInArtifact") is True
+                          and receipt.get("committedInventoryUnchanged") is True, "producer_receipt")
+              return raw, value, len(members)
+          
+          def git_bytes(arguments):
+              result = subprocess.run(
+                  ["git", "-c", "credential.helper=", "-c", "http.extraHeader=",
+                   "-c", "core.hooksPath=/dev/null", *arguments],
+                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False, timeout=120,
+                  env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+              require(result.returncode == 0, "public_git_object_read")
+              return result.stdout
+          
+          try:
+              before_raw, before, before_members = read_official("C", SPECS["C"])
+              after_raw, after, after_members = read_official("E", SPECS["E"])
+              require(hashlib.sha1(b"blob " + str(len(after_raw)).encode("ascii") + b"\0" + after_raw).hexdigest()
+                      == SPECS["E"]["gitBlob"], "candidate_e_git_blob")
+              require(before["scope"] == after["scope"] and before["baseline"] == after["baseline"],
+                      "unchanged_header")
+              old = {row["path"]: row for row in before["entries"]}
+              new = {row["path"]: row for row in after["entries"]}
+              require(set(old) == set(new), "identical_path_set")
+              changed = tuple(sorted(path for path in old if old[path] != new[path]))
+              require(changed == CHANGED, "exact_six_delta")
+              unchanged = sum(old[path] == new[path] for path in old)
+              require(unchanged == 7027, "unchanged_7027")
+              require(after["bytes"] - before["bytes"] == 9119, "byte_delta")
+              require(git_bytes(["rev-parse", "HEAD"]).strip().decode() == SPECS["E"]["commit"], "checkout_commit")
+              git_bytes(["fetch", "--no-tags", "--depth=1", "--filter=blob:none",
+                         "https://github.com/" + REPO + ".git", SPECS["C"]["commit"]])
+              checks = []
+              reconstructed = copy.deepcopy(before)
+              replacements = {}
+              for path in CHANGED:
+                  row_check = {"path": path}
+                  for label, inventory in (("C", old), ("E", new)):
+                      data = git_bytes(["show", "--no-ext-diff", "--no-textconv",
+                                        SPECS[label]["commit"] + ":" + path])
+                      measured = {"bytes": len(data), "sha256": digest(data)}
+                      require(inventory[path] == {"path": path, **measured}, "git_blob_row_match")
+                      row_check[label] = measured
+                      if label == "E":
+                          replacements[path] = {"path": path, **measured}
+                  checks.append(row_check)
+              reconstructed["entries"] = [replacements.get(row["path"], row)
+                                          for row in reconstructed["entries"]]
+              reconstructed["bytes"] = sum(row["bytes"] for row in reconstructed["entries"])
+              reproduced = (json.dumps(reconstructed, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+              require(reproduced == after_raw, "independent_reconstruction_bytes")
+              raw_metadata = []
+              with zipfile.ZipFile(ROOT / "E.zip") as z:
+                  for member in (GENERATOR_RECEIPT, "qa-asset-raccords-20261120/runtime-reproduction.log"):
+                      content = z.read(member)
+                      require(len(content) <= 4096 and not re.search(rb"https?://|sediment://|-----BEGIN", content),
+                              "small_metadata_safety")
+                      parsed = parse_json(content)
+                      if member.endswith(".log"):
+                          require(isinstance(parsed, dict) and set(parsed) == {"status", "path", "bytes", "sha256"}
+                                  and parsed["status"] == "PASS"
+                                  and parsed["bytes"] == len(after_raw)
+                                  and parsed["sha256"] == SPECS["E"]["sha256"]
+                                  and parsed["path"] == "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+                                  "reproduction_log_metadata")
+                      else:
+                          allowed = {"sourceCommit", "startedAt", "finishedAt", "command", "officialGenerator",
+                                     "exitCode", "path", "protectedInventories", "committedInventoryUnchanged",
+                                     "workflowRunId", "workflowRunAttempt", "schemaVersion", "status", "admission",
+                                     "runtimeFiles", "runtimeBytes", "bytes", "sha256", "gitBlob",
+                                     "completeInventoryInArtifact", "admittedInventorySelfReference"}
+                          require(isinstance(parsed, dict) and set(parsed) <= allowed, "receipt_metadata_keys")
+                          require(parsed.get("gitBlob") == SPECS["E"]["gitBlob"]
+                                  and parsed.get("admittedInventorySelfReference") is False, "receipt_metadata_blob")
+                      raw_metadata.append({"basename": PurePosixPath(member).name, "bytes": len(content),
+                                           "sha256": digest(content),
+                                           "base64": base64.b64encode(content).decode("ascii")})
+              report = {
+                  "status": "PASS_OFFICIAL_C_E_BYTE_REVIEW",
+                  "reviewCommit": os.environ["REVIEW_COMMIT"],
+                  "reviewRunId": os.environ["REVIEW_RUN_ID"],
+                  "C": {**SPECS["C"], "candidateBytes": len(before_raw), "zipMembers": before_members},
+                  "E": {**SPECS["E"], "candidateBytes": len(after_raw), "zipMembers": after_members},
+                  "records": 7033, "unchangedRecords": unchanged, "changedRecords": len(changed),
+                  "changedBytes": after["bytes"] - before["bytes"], "gitBlobReadsVerified": 12,
+                  "independentReconstructionByteEqual": True, "strictMetadataSchema": True,
+                  "zipApiDigestsAndCrcVerified": True, "applicationExecuted": False,
+                  "changes": checks,
+                  "officialEMetadata": raw_metadata,
+              }
+          except Exception as error:
+              report = {"status": "FAIL_OFFICIAL_C_E_BYTE_REVIEW",
+                        "check": str(error) if isinstance(error, ReviewError) else type(error).__name__}
+              REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+              print("REVIEW_RECEIPT_JSON " + json.dumps(report, separators=(",", ":")))
+              sys.exit(1)
+          
+          REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print("REVIEW_RECEIPT_JSON " + json.dumps(report, separators=(",", ":")))
+          
+          PY
+
+      - name: Preserve only the small metadata review receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-runtime-byte-review-89a
+          path: review-report.json
+          if-no-files-found: warn
+          retention-days: 30

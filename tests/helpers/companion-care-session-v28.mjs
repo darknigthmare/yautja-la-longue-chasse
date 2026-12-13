@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,6 +48,7 @@ const imports = source.statements.filter(ts.isImportDeclaration).flatMap(stateme
 const closure = [
   'sessionAliveRef', 'saveRef', 'pendingTrophyCommitRef', 'pendingTerminalRunRef', 'pendingSocialWriteRef', 'mimicryWriteAttemptRefV276',
   'reserveCapturePendingUpdateRefV1', 'setReserveCaptureWritePendingV1',
+  'planetaryWriteStateRefV1', 'planetaryWriterOwnsRefV1', 'planetaryClockRefV1',
   'pendingTemporalRouteRefV1', 'pendingTemporalProgressionRefV1', 'activeHuntSessionRef',
   'setToast', 'setSaveFailure', 'setSave', 'setPendingTemporalProgressionV1', 'reconcileHuntWrite',
   'entry', 'screen', 'badlandsNativePlayingV1', 'gameFocusedV89', 'settingsOpen', 'archiveTransferBusy', 'archiveRecoveryIssue',
@@ -206,7 +208,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
   const action = { type: 'care-expedition', id: 'karhek', expectedAvailability: availability,
     ownerCreatedAt: OWNER, expectedRevision: loaded.save.companionResidence?.revision ?? 0 };
   return { api, storage, data, writes, messages, confirmed, failures, destinations, selectedShips, fault, bindings, observation, action,
-    callbacks: () => api.attachNativeCallbacks(bindings),
+    callbacks: () => api.attachNativeCallbacks(attachGameClientPlanetaryWriteV1(bindings)),
     primaryWrites: () => writes.filter(([key]) => key === primaryKey),
     durable: () => JSON.parse(data.get(primaryKey)),
     status: () => bindings.saveRef.current.expeditionRoster.members.find(member => member.id === 'karhek').availability };

@@ -162,8 +162,8 @@ export async function createIslesRoomServerV1({allowedOrigins = [], clock, preyS
           for (const replay of room.presentationReplay(now())) send(socket, replay);
           continue;
         }
-        if (message.t === 'appearance' || message.t === 'presentation' || message.t === 'vocal') {
-          const update = room[message.t](client.id, message.packet, now());
+        if (message.t === 'appearance' || message.t === 'presentation' || message.t === 'vocal' || message.t === 'biomask' || message.t === 'biomask-sfx') {
+          const update = room[message.t === 'biomask-sfx' ? 'biomaskSfx' : message.t](client.id, message.packet, now());
           if (update) broadcast(update);
         }
         else if (message.t === 'input') { const correction = room.input(client.id, message, now()); if (correction) send(socket, correction); }

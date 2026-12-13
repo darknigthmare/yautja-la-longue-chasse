@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T19:19:58.894Z",
+  "scope": "Exact final raw browser reports / 40 PNG, 7 byte-identical selections, 4 historical baseline copies and named overlap history. Manifest excludes its own bytes.",
+  "totals": {
+    "contexts": 3,
+    "passedChecks": 17,
+    "failedChecks": 0,
+    "captureRecords": 20,
+    "rawFinalPngs": 40,
+    "selectedFinalPngs": 7,
+    "baselinePngs": 4
+  },
+  "files": [
+    {
+      "file": "production/fps-followup-20261210/qualification.json",
+      "bytes": 7540,
+      "sha256": "48f6587fb81dcca127a1cf7b43deb49de779e13dc8be375b28acbcf48ebf2a34"
+    },
+    {
+      "file": "production/fps-followup-20261210/visual-review.json",
+      "bytes": 5547,
+      "sha256": "c308bff2e39b54012817189968cb14f2d8f0f3b0a090bc9ffc655ecc9c3800ad"
+    },
+    {
+      "file": "production/fps-followup-20261210/source-attestation.json",
+      "bytes": 1776,
+      "sha256": "49ab4e824e4dfa49789dfe538058c30074550e0776ff8b3eeaecb7d98a780281"
+    },
+    {
+      "file": "production/fps-followup-20261210/css-overlap-fix.json",
+      "bytes": 3614,
+      "sha256": "2ff26f5bc7b0ddb31e120a13a35470aee18be91b3c018124b8784308b7fa157d"
+    },
+    {
+      "file": "production/fps-followup-20261210/protocol.json",
+      "bytes": 5011,
+      "sha256": "ce19ee1adfcf237e8964d798f549ca69c8103ef87e9a10970140e30643322184"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/followup.json",
+      "bytes": 225975,
+      "sha256": "b1cd22faf216644f03b4ae289a367f53787da15eade98e0656f40d582d8cbd5d"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/actual-aim-laser-canvas.png",
+      "bytes": 1207367,
+      "sha256": "84ec7081eb176ade4836e7c64a6edb694188fd521e636fc3c1e48d4de5f55fc1"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/actual-aim-laser-viewport.png",
+      "bytes": 1006569,
+      "sha256": "ce0629c908b46e5e8cf3d5d6719543ca8b15ffeb1465dee28a15fd32df2e899f"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/actual-mask-off-canvas.png",
+      "bytes": 1193777,
+      "sha256": "9982459d3b7c5eca3da6d784fbbae7bb5ad8bf0d43d7cf8c22c1ea944ee93d92"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/actual-mask-off-viewport.png",
+      "bytes": 1009170,
+      "sha256": "7e83a1066a892f92470bb4a308c563a047220bf5a37719b4f873c0113dac251a"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/native-entry-canvas.png",
+      "bytes": 1205844,
+      "sha256": "321bbbf677a3ab8478907e88c249e20ff1182cfa1ac3e014e05372998a800b60"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/native-entry-viewport.png",
+      "bytes": 1020604,
+      "sha256": "ad13c6d803dc3de5d31a8583513ce92f3ff8555d46abfc0bc1766c9d836ef4c0"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-1-canvas.png",
+      "bytes": 1206413,
+      "sha256": "753f97d9f8ec11c5b193bc1e8f766cc4f7f0788594ca55dbc988f2c97f92b4f7"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-1-returned-canvas.png",
+      "bytes": 1206789,
+      "sha256": "591e628b897103e229d16385b7a8e1b2ba7774afe7a9bdf6085f0a39a782dabb"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-1-returned-viewport.png",
+      "bytes": 1021859,
+      "sha256": "b1715490d845fbac8261032a403dfd8f7c89439604a3e808bc7445fdc42c197b"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-1-viewport.png",
+      "bytes": 1021457,
+      "sha256": "9f81cb19d6c522c773cadd084aaecb2527e73aa510192e9dda108140eb89c71f"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-2-canvas.png",
+      "bytes": 1031987,
+      "sha256": "ac604feb4f1285f4d5cd24e5a4879c6a418eec18d3b742c7696dbdbe0deaae4f"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-2-viewport.png",
+      "bytes": 894068,
+      "sha256": "1df8e14b07ad5ec31a0a1bca558b2ad9febc21cfa0a064c65c031b014aae70cf"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-4-canvas.png",
+      "bytes": 939115,
+      "sha256": "dbafc48fd5b6a6a56eef791428b691c86f872c2135099f7c2784a40be62de379"
+    },
+    {
+      "file": "production/fps-followup-20261210/clan-final/zoom-4-viewport.png",
+      "bytes": 839364,
+      "sha256": "1f1cc3c50e88d0f86257bade65688f285716a1837c34f7e1d2ffb688275551df"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/followup.json",
+      "bytes": 239072,
+      "sha256": "1c4ff2160582d987375d8be730c07200701c10f7716f040a1ecbc8457feb0f9f"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/actual-aim-laser-canvas.png",
+      "bytes": 402098,
+      "sha256": "1b40c0727c62b4ec506ca2c3e2f3335483a5b9a275a7c4fb085c71077cbfd3f8"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/actual-aim-laser-viewport.png",
+      "bytes": 326801,
+      "sha256": "1a9967a8b0c41e263b3734a489e1ded85147decf3758ad425fa53d1f18baa234"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/actual-mask-off-canvas.png",
+      "bytes": 392370,
+      "sha256": "03c4e1605535e6b6df755750020c3326f16799e5d738827a7d39bce39f38bf46"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/actual-mask-off-viewport.png",
+      "bytes": 318377,
+      "sha256": "707c9561cf13466d2a1c7134767d97aeac204a349238b5c541e45cfc7572cf1f"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/native-entry-canvas.png",
+      "bytes": 401415,
+      "sha256": "635d51fdd928637bdb959a94010f0aa888a59ca76038f83aa535858b99ccc7a4"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/native-entry-viewport.png",
+      "bytes": 327875,
+      "sha256": "59e452668da0547880d0a1b23f664edf95377da826738254a73fac414e3a4600"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-1-canvas.png",
+      "bytes": 401415,
+      "sha256": "635d51fdd928637bdb959a94010f0aa888a59ca76038f83aa535858b99ccc7a4"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-1-returned-canvas.png",
+      "bytes": 401439,
+      "sha256": "a894549b9bf9f6dd39e2d1ab401eb821fdd1f1a7c20d105f2df596eb06045d80"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-1-returned-viewport.png",
+      "bytes": 327879,
+      "sha256": "b12e433db92b6a577120cf2ace6866856f6344d430fe545ed49c482c87ced27f"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-1-viewport.png",
+      "bytes": 327875,
+      "sha256": "59e452668da0547880d0a1b23f664edf95377da826738254a73fac414e3a4600"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-2-canvas.png",
+      "bytes": 400205,
+      "sha256": "579a79fe5f996f446e56ff914a81681d9b4ab3247a0c4c2c85e8d72201b9b165"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-2-viewport.png",
+      "bytes": 329109,
+      "sha256": "f6ac905620eef45368a473a9c98f2a9d03242eca4fab832637a31eaf125f58ed"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-4-canvas.png",
+      "bytes": 393843,
+      "sha256": "96742b052e8694f0299d73c9b051a6daf7ca356d66b5a1d547454e8e320568d4"
+    },
+    {
+      "file": "production/fps-followup-20261210/campaign-final/zoom-4-viewport.png",
+      "bytes": 327021,
+      "sha256": "597a16ba8eca52d0e4e9f7b39eaca560d547e4f81c85470cab90ddbc2606c76c"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/followup.json",
+      "bytes": 192716,
+      "sha256": "2a95b098f81ee5c77d7a35d1d0e7d02e0c67ca8b8b234a0112f01e9dcef82b52"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-actual-aim-laser-overlay.png",
+      "bytes": 167129,
+      "sha256": "af062e301c8766ead47238974ba6e429efc4018d4a7aba8a096d52cb8bcf5b18"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-actual-aim-laser-viewport.png",
+      "bytes": 119352,
+      "sha256": "189db249ce566b76a37748d3c55e048938926310ed89c515b4a394ad1916909c"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-actual-mask-off-overlay.png",
+      "bytes": 134732,
+      "sha256": "e193817484ad39240f60225db2be92e0fad0cded43bc2dfced78d131d137bbec"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-actual-mask-off-viewport.png",
+      "bytes": 100597,
+      "sha256": "3051f5706d323b277c81b013a7a0b237575059d76022fd6e09d30a53486b673d"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-1-overlay.png",
+      "bytes": 166525,
+      "sha256": "e077ffb3c063749f4fa6d30e82508e05cefc62141d128e234384e64f6b82cfb2"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-1-returned-overlay.png",
+      "bytes": 166780,
+      "sha256": "054a4a7076aeaf5c9837045cecc371ba702009d7a608d661cf74a7dfa67fab64"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-1-returned-viewport.png",
+      "bytes": 119090,
+      "sha256": "f68e4c4f0af703609d4f16162a4717ec51e449b09908b4da12af57f5794a3cbe"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-1-viewport.png",
+      "bytes": 119031,
+      "sha256": "6bc5e94e8762a49acd31c8dcee3ac87c1fab60f858302bca2817977c6fdb7841"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-2-overlay.png",
+      "bytes": 166339,
+      "sha256": "ae74b81712c7d3dc94c5a865ccad6d1370e0cfd28eee12f0fc91633502454e1b"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-2-viewport.png",
+      "bytes": 121027,
+      "sha256": "579f2c23a02b306be7a2b088ab05cdbc722cb0448c8bac91f7510ce22a618d88"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-4-overlay.png",
+      "bytes": 166435,
+      "sha256": "7a03df5783d1d234c6eabf4aa1ac3b167a00b7bb853ad3031053d43173aadd16"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-final/isles-zoom-4-viewport.png",
+      "bytes": 122199,
+      "sha256": "6acf59d6fbd332dfdefc39d07a96b6ed8eebc6f52bce87691f60e64e3b016f27"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/cinder-faces-labels.png",
+      "bytes": 1020604,
+      "sha256": "ad13c6d803dc3de5d31a8583513ce92f3ff8555d46abfc0bc1766c9d836ef4c0"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/cinder-optical-4.png",
+      "bytes": 839364,
+      "sha256": "1f1cc3c50e88d0f86257bade65688f285716a1837c34f7e1d2ffb688275551df"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/campaign-portrait-laser.png",
+      "bytes": 326801,
+      "sha256": "1a9967a8b0c41e263b3734a489e1ded85147decf3758ad425fa53d1f18baa234"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/campaign-portrait-mask-off.png",
+      "bytes": 318377,
+      "sha256": "707c9561cf13466d2a1c7134767d97aeac204a349238b5c541e45cfc7572cf1f"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/isles-portrait-laser-spacing.png",
+      "bytes": 119352,
+      "sha256": "189db249ce566b76a37748d3c55e048938926310ed89c515b4a394ad1916909c"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/isles-optical-4.png",
+      "bytes": 122199,
+      "sha256": "6acf59d6fbd332dfdefc39d07a96b6ed8eebc6f52bce87691f60e64e3b016f27"
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/isles-portrait-mask-off.png",
+      "bytes": 100597,
+      "sha256": "3051f5706d323b277c81b013a7a0b237575059d76022fd6e09d30a53486b673d"
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/clan-desktop-mobile.png",
+      "bytes": 1071082,
+      "sha256": "617d807580a1bd01b9edd33ee254ee7a9ecce4899cb5b71a028f14d816e0c248"
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/clan-desktop-fixed.png",
+      "bytes": 1033932,
+      "sha256": "0cba1577fb72fdbff42b586464ee55adf28edf75b802deb347142ca5cbfcef47"
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/campaign-portrait-fixed.png",
+      "bytes": 320376,
+      "sha256": "6d36fd0416adb29e4d133a49ba98e6c5c4359e61bd0f76f330327004c67ea45d"
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/isles-portrait-fixed.png",
+      "bytes": 143945,
+      "sha256": "33d57cff2aaefb9b8e2ade7b4cd80c088495f8bd050adbcda3a3dc31eefb60f0"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-superseded-overlap/followup.json",
+      "bytes": 192717,
+      "sha256": "2c7471891574d3aad659b02202ed47fef72810c0a54cc97f739f93709ce76f0a"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-superseded-overlap/isles-actual-aim-laser-viewport.png",
+      "bytes": 119025,
+      "sha256": "de4daaa6bb73eb9ece10b324bf67dfa2143be0dbca06d5e14b74a9a77cf314ef"
+    },
+    {
+      "file": "production/fps-followup-20261210/isles-superseded-overlap/isles-actual-aim-laser-overlay.png",
+      "bytes": 167129,
+      "sha256": "af062e301c8766ead47238974ba6e429efc4018d4a7aba8a096d52cb8bcf5b18"
+    },
+    {
+      "file": "production/fps-followup-20261210/native-materialization.json",
+      "bytes": 782,
+      "sha256": "5364842f0126d0200fe02022f58342647ccdc0c59b9327beb2a33f7faa0d71c5"
+    }
+  ]
+}

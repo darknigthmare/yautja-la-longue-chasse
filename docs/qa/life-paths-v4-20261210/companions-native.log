@@ -1,0 +1,47 @@
+✔ apprentice-kaira: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (374.856312ms)
+✔ apprentice-drauk: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (222.357212ms)
+✔ apprentice-selka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (241.616472ms)
+✔ apprentice-torek: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (219.400021ms)
+✔ apprentice-yhara: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (352.828638ms)
+✔ apprentice-keshri: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (225.956685ms)
+✔ apprentice-vorr: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (209.846207ms)
+✔ apprentice-mahka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (317.451073ms)
+✔ apprentice-narek: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (235.997595ms)
+✔ apprentice-tseya: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (288.720566ms)
+✔ apprentice-rekhan: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (167.160063ms)
+✔ apprentice-veyra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (238.842882ms)
+✔ apprentice-orrak: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (148.387133ms)
+✔ apprentice-syra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (135.330981ms)
+✔ apprentice-korr: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (351.423276ms)
+✔ apprentice-azhra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (342.840838ms)
+✔ apprentice-rhaak: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (139.667059ms)
+✔ apprentice-velka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt (130.462403ms)
+✔ a native downed pupil remains missing after an explicit departure without it, with no mastery or resurrection claim (188.227603ms)
+✔ eighteen original identities use their own native bodies, kits, health and attacks without altering the two older cadets (8.103294ms)
+✔ the first field undertaking needs three played camp lessons, the active accord and current official rights (600.830132ms)
+✔ all eighteen can finish their own real recruitment, pay for an alcove and become a ready supervised expedition member (1601.560553ms)
+✔ actual alive extraction creates one pupil-specific field receipt; mentor-only victory and replay do not (18.165816ms)
+✔ injury and disappearance persist across save/load; missing return grants no field XP and needs repatriation then care (23.823572ms)
+✔ suspending the teaching accord blocks a new native departure without removing the contract, berth, records or care (7.659018ms)
+✔ a live deployment keeps the personal accord until its exact return and a rejected write does not clear it (3.039138ms)
+✔ a real active native predation departure prevents a concurrent mentorship agreement (6.564585ms)
+✔ all twenty apprentices: zero health is downed; twelve native lava seconds create a distinct, restorable death (75.339288ms)
+✔ exposure from the first simulated instant produces a readable receipt at the floating point threshold (1.108883ms)
+✔ rescue, interrupted contact and inactive lava restart the continuous exposure; the old insertion never gains this rule (14.590483ms)
+✔ a dead ally cannot receive aid, block evacuation, be extracted or be classified as missing (2.685118ms)
+✔ native decoder rejects foreign receipts, future rules, invented terminal status and missing receipt (2.475853ms)
+✔ real HuntCanvas freezes a failed death write, retries the identical checkpoint and preserves the death over an older checkpoint (27.12263ms)
+✔ the durable reader admits an older own retry but rejects another mission, attempt, plan or run (36.512804ms)
+✔ a same-tick player death follows the confirmed companion receipt; a refused receipt freezes before that damage (29.234918ms)
+✔ campaign-confirmed death overlays an older living sidecar without a mortality extension (11.045377ms)
+✔ abandon alone invents no death; a body still in lava continues its already visible physical exposure (8.956503ms)
+✔ native pause does not consume rescue time and the HUD names the rescue window (6.411036ms)
+✔ permanent roster survives export/import, rejects care and new boarding, and gives no field XP to the dead apprentice (238.908967ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13494.14466

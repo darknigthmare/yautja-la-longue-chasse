@@ -1,0 +1,49 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/phg-projectile-boundaries-native-v280.test.mjs",
+    "tests/weapon-model-recovery-physics.test.mjs",
+    "tests/phg-disc-recovery-native-v277.test.mjs",
+    "tests/phg-device-flight-native-v278.test.mjs",
+    "tests/phg-device-contact-native-v279.test.mjs",
+    "tests/phg-arsenal-native-v275.test.mjs",
+    "tests/hunt-weapon-effects-native-v276.test.mjs",
+    "tests/phg-cover-breakage-native-v280.test.mjs",
+    "tests/phg-exalted-paired-render-native-v280.test.mjs",
+    "tests/produced-arsenal-render.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/modular-weapon-melee-render.test.mjs",
+    "tests/golden-angel-scabbard-render-v252.test.mjs"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 42.071,
+  "sourceHashesBefore": {
+    "app/game/HuntCanvas.tsx": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/HunterRigPreview.tsx": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6"
+  },
+  "sourceHashesAfter": {
+    "app/game/HuntCanvas.tsx": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/HunterRigPreview.tsx": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6"
+  },
+  "fileHashes": {
+    "tests/phg-projectile-boundaries-native-v280.test.mjs": "c9ba90c60ff08cc6252b5e86d6a8b198b7791834fe20dfa96317c8dc7fe57728",
+    "tests/weapon-model-recovery-physics.test.mjs": "d3c6ac311fb10af7ec92ed0e74fc5404bd0f7d139d2a817360ff181485e7e861",
+    "tests/phg-disc-recovery-native-v277.test.mjs": "9b6d24b7a2f07316dbe345fcba462b36869f6a7879d2d4eb50113b96ab8ba522",
+    "tests/phg-device-flight-native-v278.test.mjs": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+    "tests/phg-device-contact-native-v279.test.mjs": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d",
+    "tests/phg-arsenal-native-v275.test.mjs": "c110b0629fcc037733ec5df268f8b3f6082b7a0c44477d9e46fb0f6d6c793be8",
+    "tests/hunt-weapon-effects-native-v276.test.mjs": "0f4c0930feb133f0f6f0efa41c822654f9ae8f48631eb4c3c59871166a064c40",
+    "tests/phg-cover-breakage-native-v280.test.mjs": "c9bb6bd9504551272076a45d11275f10407125f1a3c2deb3a6c4fc5b0a1e0c33",
+    "tests/phg-exalted-paired-render-native-v280.test.mjs": "a3f2b477bcdbd4e3462f93f653ab094fb4e375d605f873a0511e0a15014a73b7",
+    "tests/produced-arsenal-render.test.mjs": "82408a0e917d512c6e4815a4a5a1f857830aac3782344888a1fd819b30162341",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "db24fa84d3da1f233ad34ecca9a365863774431ecd6ed24ae61920736bda04ad",
+    "tests/modular-weapon-melee-render.test.mjs": "199793542659a73299ccdb36ba3e9ec77938764fbc03a102878c6b7b58d2e537",
+    "tests/golden-angel-scabbard-render-v252.test.mjs": "ed6187e0f2f048ae342277eabd172d042e8d4ae7f776086144a70254e4dfe65c"
+  },
+  "logSha256": "b9366295d50789b956bc6a8b8219e768db63fb77965fcab776557404bf371b89"
+}

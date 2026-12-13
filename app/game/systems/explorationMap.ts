@@ -1,4 +1,6 @@
 import type { MissionId } from "../types";
+import type { WristcompEntry } from "./huntWristcomp";
+import { OLD_PREY_EVIDENCE_ID_R4 } from "./huntPreyIntersectorR4";
 import { getWorldScreenAtX, worldScreensFor } from "../worldScreens";
 
 /** Keep only authored sector ids, in map order, from an untrusted save field. */
@@ -67,4 +69,40 @@ export function explorationMapSnapshot(
     totalCount: rooms.length,
     percent: Math.round(visited.size / rooms.length * 100),
   };
+}
+
+type SectorReading = {
+  source: "contact" | "signature" | "track" | "history";
+  ageSeconds: number;
+  count: number;
+};
+
+/** Project only acquired evidence. No target IDs, names, live positions or discovery writes. */
+export function sectorReadings(
+  missionId: MissionId,
+  journal: readonly WristcompEntry[],
+  elapsed: number,
+): ReadonlyMap<string, SectorReading> {
+  const result = new Map<string, SectorReading>();
+  if (!Number.isFinite(elapsed) || elapsed < 0) return result;
+  const layout = worldScreensFor(missionId);
+  for (const entry of journal) {
+    if (!Number.isFinite(entry.x) || entry.x < 0 || entry.x > layout.worldWidth ||
+        !Number.isFinite(entry.y) || !Number.isFinite(entry.observedAt) ||
+        entry.observedAt < 0 || entry.observedAt > elapsed) continue;
+    const sector = getWorldScreenAtX(layout, entry.x).id;
+    const previous = result.get(sector);
+    const ageSeconds = elapsed - entry.observedAt;
+    // Keep the journal order for ties, including simultaneous scans.
+    if (previous && previous.ageSeconds <= ageSeconds) {
+      previous.count++;
+      continue;
+    }
+    result.set(sector, {
+      source: entry.id === OLD_PREY_EVIDENCE_ID_R4 ? "history" : entry.kind,
+      ageSeconds,
+      count: (previous?.count ?? 0) + 1,
+    });
+  }
+  return result;
 }

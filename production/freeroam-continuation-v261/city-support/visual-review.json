@@ -1,0 +1,108 @@
+{
+  "version": 261,
+  "method": "Direct visual inspection of generated masters and primary references, followed by the six explicitly listed captures from the final unobstructed 6+12 recipe. Visibility instrumentation covers all eighteen portraits; visual review does not certify canonical fidelity.",
+  "inspectedCaptures": [
+    {
+      "name": "native-city-neca-short-mount-study-v261-reference",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/native-city-neca-short-mount-study-v261-reference.jpg",
+      "sha256": "15dc4de1dd5545df41f77d39d25df2de9c2c6f8dc2065a54b29f1d7bbdba584d"
+    },
+    {
+      "name": "super-city-neca-short-mount-study-v261-reference",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/super-city-neca-short-mount-study-v261-reference.jpg",
+      "sha256": "4b812ebca781c6dc6a672be4128410684e61d6810ad50e71ddfdfe23b5fb86e2"
+    },
+    {
+      "name": "modular-city-neca-short-mount-study-v261-reference",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/modular-city-neca-short-mount-study-v261-reference.jpg",
+      "sha256": "0ec9cd97bd87fce650d8d04bceae2c035c2f30286ebe0aa2bb17e71e0461da24"
+    },
+    {
+      "name": "native-climb--1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/native-climb--1.jpg",
+      "sha256": "c1c9232279562668ec6da99bbd5bf89312664e70db2ff4b622e744a40746b09c"
+    },
+    {
+      "name": "super-run--1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/super-run--1.jpg",
+      "sha256": "2babe3768f737375b354433f6ee09027db57954783728c12a19ffc7b3158925c"
+    },
+    {
+      "name": "modular-run-1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/modular-run-1.jpg",
+      "sha256": "721a22b42e0ffc8fe33d7c6ad05e090935f2d3c32d39d8a3e06a0baf84d785b0"
+    }
+  ],
+  "findings": [
+    "No armor, gauntlet or net is visible in the inspected portraits; joints and body contours are more legible than in the preserved 13:21 attempt.",
+    "Armor and gauntlet rig nodes are absent; twelve native net nodes per Classic/Super portrait remain in the DOM but have display:none and zero bounds. Hornhead emits no net nodes.",
+    "No brown backdrop is visible in actual browser alpha composition.",
+    "The selected cannon remains visible. The short source post and mounting shoe travel with the complete assembly; no duplicate generic caster support is visible.",
+    "Native Classic and Super place the study near the lower face/shoulder; Hornhead keeps it adjacent to the head rather than the historical HCG crown-level mounting.",
+    "Some of the foot and short post remains naturally occluded behind torso and dreadlocks.",
+    "Three-quarter muzzle face remains an artistic limitation. Aperture-centred origin is geometrically tested; no orthographic or 1:1 claim.",
+    "The inspection filter applies only to the portrait. The original catalogue reference images and logical Forge appearance are preserved."
+  ],
+  "canonicalFidelity": "not-certified-1-to-1",
+  "fullCampaignRun": false,
+  "harnessCorrection": "pose-harness-correction.json",
+  "invalidCrouchViewsCertified": false,
+  "presentationCorrection": "inspection-presentation-correction.json",
+  "previousVisualReviewPreserved": "visual-review-before-inspection-presentation.json",
+  "visibilityEvidence": {
+    "cases": 18,
+    "bodyObservations": [
+      {
+        "body": "native",
+        "cases": 6,
+        "visibleRigLayerCounts": [
+          27,
+          30
+        ],
+        "hiddenRigLayerCounts": [
+          12
+        ],
+        "nativeNetNodeCounts": [
+          12
+        ],
+        "forbiddenVisibleLayerCount": 0
+      },
+      {
+        "body": "super",
+        "cases": 6,
+        "visibleRigLayerCounts": [
+          27,
+          30
+        ],
+        "hiddenRigLayerCounts": [
+          12
+        ],
+        "nativeNetNodeCounts": [
+          12
+        ],
+        "forbiddenVisibleLayerCount": 0
+      },
+      {
+        "body": "modular",
+        "cases": 6,
+        "visibleRigLayerCounts": [
+          19,
+          22
+        ],
+        "hiddenRigLayerCounts": [
+          0
+        ],
+        "nativeNetNodeCounts": [
+          0
+        ],
+        "forbiddenVisibleLayerCount": 0
+      }
+    ],
+    "armorAndGauntletRigNodesAbsent": true,
+    "forbiddenVisibleLayerCount": 0,
+    "nativeNetDomNodesObserved": 144,
+    "nativeNetNodesRetained": true,
+    "allNativeNetNodesDisplayNoneAndZeroBounds": true,
+    "selectedCannonVisibleInEveryCase": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": "FAIL",
+  "typescriptVersion": "5.9.3",
+  "scope": "Strict semantic and syntactic diagnostics for every changed production TS/TSX file. Actual project options and transitive source types, no stubs. Unchanged transitive source files are not all diagnosed. Not a full project build.",
+  "graphFiles": 1669,
+  "records": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "diagnostics": 0,
+      "milliseconds": 1096,
+      "sha256": "e8db45179327439a74c8f7e9ebbdb7558e62dfc4cf46ed577041a4df9ab9d994"
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "diagnostics": 0,
+      "milliseconds": 573,
+      "sha256": "97f95d8711569a4237ff8d40d1ea79af900bf2aafacafe0b82195a65295714c8"
+    },
+    {
+      "path": "app/game/UtilityCrewWorkshopV263.tsx",
+      "diagnostics": 1,
+      "milliseconds": 79,
+      "sha256": "7e8e4bae93a2c2dae1136d75baf30d4b56f44eb787a7bdfb6f6647a88f7ed87f"
+    },
+    {
+      "path": "app/game/canopyCompactRigV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 32,
+      "sha256": "17b8c8c889250e0cc924ddd3c4333dbee6a3b9acb49c1ccd9c291e1370ff6d5c"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 14,
+      "sha256": "af9054e9499ed1db1ab2a84b7590bea683bcf58df2b7a150c32be4e819451e6a"
+    },
+    {
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "diagnostics": 0,
+      "milliseconds": 275,
+      "sha256": "901097fad6051bafcaba6168bf04a1f8fa4cd660e9ba871ac1c3acf50fa232d3"
+    },
+    {
+      "path": "app/game/homeworldUtilityCrewPresentationV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 24,
+      "sha256": "ebf08f31fb8922b33bc9e55953bc384448d567e96a5b7f5abfbd93537b0548c1"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "diagnostics": 0,
+      "milliseconds": 11,
+      "sha256": "b6a946ac08519bdf534c7dc400e9aa650050af5882425e8e3b0c1b9ba52be7c9"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 6,
+      "sha256": "33cea41eac0967b25b30897e58070ae5b2a9d57b22aac3237756a651adcf2e88"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyFlightModelV262.ts",
+      "diagnostics": 0,
+      "milliseconds": 13,
+      "sha256": "ed6690e460f7a50ec7e9f23cad1282447e02b8d7a31c2aa9f04737824a59ebd0"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyGroundV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 5,
+      "sha256": "44650ffee68c8aab5589396aa2b4e191e5cde5297fa6534bc7e10c336b1aff02"
+    },
+    {
+      "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 6,
+      "sha256": "f97bd16d69f441388f01d11f3f34c32a8e1013f4611e7ac345e9198728342d9b"
+    },
+    {
+      "path": "app/game/systems/homeworldOpenWorldV225.ts",
+      "diagnostics": 0,
+      "milliseconds": 147,
+      "sha256": "c3d1e500380fd75cebd24c778581a0a6758083bb48635aff6efc6d743cbb6e18"
+    },
+    {
+      "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+      "diagnostics": 0,
+      "milliseconds": 46,
+      "sha256": "d48e4a5dfad22af35e7c79fb1e7812bbfbd35ab916a9273df64d8ad4ac7ca306"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "diagnostics": 0,
+      "milliseconds": 12,
+      "sha256": "f8519cad6296f4a5a35c3d57e053684c58d49f8872f06c89686e26e43bfb1487"
+    },
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "diagnostics": 0,
+      "milliseconds": 194,
+      "sha256": "95b9b2603ec65d3087089a082d5e9b5b6bd553b13b9776b6cd6a343df83d9115"
+    }
+  ],
+  "diagnostics": "app/game/UtilityCrewWorkshopV263.tsx(29,59): error TS2345: Argument of type 'MobilityLedger | null | undefined' is not assignable to parameter of type 'MobilityLedger | undefined'.\n  Type 'null' is not assignable to type 'MobilityLedger | undefined'.\n"
+}

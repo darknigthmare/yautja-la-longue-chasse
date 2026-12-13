@@ -148,7 +148,7 @@ test('only pristine new departures gain the extension; legacy V2 and immutable i
   assert.equal(api.keepsBirthPreludeV1(fresh.entry, { ...fresh.entry, chaptersV3: undefined }), false);
   assert.equal(api.keepsBirthPreludeV1(legacy.entry, { ...legacy.entry, chaptersV3: api.createChildhoodChaptersV3() }), false);
   assert.equal(api.birthProfileForPreludeV1('O3', 'super-colossal', fresh.entry).identity.clanId, 'arid');
-  assert.equal(api.normalizeBirthPreludeV1({ ...fresh.entry, chaptersV3: { version: 2, journal: [] } }), null);
+  assert.equal(api.normalizeBirthPreludeV1({ ...fresh.entry, chaptersV3: { version: 3, journal: [] } }), null);
   assert.equal(api.normalizeBirthPreludeV1({ ...fresh.entry, journal: [], chaptersV3: { version: 1, journal: ['begin'] } }), null);
   assert.equal(api.normalizeChildhoodChaptersV3({ version: 1, journal: new Array(3) }), null);
   const getter = {}; Object.defineProperty(getter, 'version', { get() { throw new Error('must not execute'); } });

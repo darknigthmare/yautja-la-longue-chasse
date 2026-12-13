@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -86,6 +87,8 @@ test('SSR preserves the medical group while the player reports alone at the coun
 const source = fs.readFileSync('app/game/GameClient.tsx', 'utf8');
 const ast = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   let declaration;
   const visit = node => { if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node; else ts.forEachChild(node, visit); };
   visit(ast); assert.ok(declaration, `actual ${name} callback exists`);

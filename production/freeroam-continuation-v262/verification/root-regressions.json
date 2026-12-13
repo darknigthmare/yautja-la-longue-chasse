@@ -1,0 +1,113 @@
+{
+  "suites": [
+    {
+      "name": "flight-raster-final",
+      "argv": [
+        "node",
+        "--max-old-space-size=1024",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/canopy-flight-model-v262.test.mjs",
+        "tests/canopy-flight-world-v262.test.mjs",
+        "tests/canopy-wing-raster-v262.test.mjs",
+        "tests/canopy-wing-rig-v261.test.mjs"
+      ],
+      "startedAt": "2026-12-10T15:22:55.179009+00:00",
+      "finishedAt": "2026-12-10T15:23:06.549450+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 10969.584381
+      },
+      "log": "flight-raster-final.tap",
+      "logSha256": "8b309648d2752b12a8996051733203fd902c703b6aaaeaebeb56e22982f581f6"
+    },
+    {
+      "name": "historical-travel-and-owner",
+      "argv": [
+        "node",
+        "--max-old-space-size=1024",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/homeworld-mixed-travel-v238.test.mjs",
+        "tests/homeworld-canopy-owner-v260.test.mjs"
+      ],
+      "startedAt": "2026-12-10T15:23:06.549679+00:00",
+      "finishedAt": "2026-12-10T15:23:34.385799+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 27761.445287
+      },
+      "log": "historical-travel-and-owner.tap",
+      "logSha256": "ee27992b1c036fd975d6383f9484e329fba84e7c1bb390063dd85e75858d41ba"
+    },
+    {
+      "name": "historical-renderer",
+      "argv": [
+        "node",
+        "--max-old-space-size=1024",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-name-pattern=actual renderer|previous stations|real renderer|missing stations",
+        "tests/homeworld-traversal-profiles-v253.test.mjs",
+        "tests/homeworld-traversal-supports-v258.test.mjs",
+        "tests/homeworld-utility-stations-v261.test.mjs"
+      ],
+      "startedAt": "2026-12-10T15:23:34.386604+00:00",
+      "finishedAt": "2026-12-10T15:24:09.926143+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 35442.179052
+      },
+      "log": "historical-renderer.tap",
+      "logSha256": "1b14db9396a56bbe89e6a3ea7b42bdc8b6395708f78db670602bffe4fead8d16"
+    },
+    {
+      "name": "historical-city-catalogue",
+      "argv": [
+        "node",
+        "--max-old-space-size=1024",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/hunter-official-arsenal-references-v260.test.mjs",
+        "tests/hunter-official-arsenal-v251.test.mjs",
+        "tests/hunter-city-reference-v262.test.mjs"
+      ],
+      "startedAt": "2026-12-10T15:24:09.927140+00:00",
+      "finishedAt": "2026-12-10T15:24:49.878036+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 39747.92577
+      },
+      "log": "historical-city-catalogue.tap",
+      "logSha256": "ca14b92d7964a38aa08cd467a162aacfbccccfec14655dc2d23cc0e001061512"
+    }
+  ]
+}

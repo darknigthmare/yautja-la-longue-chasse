@@ -177,14 +177,14 @@ try{
   await game.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.room()?.status==='open',null,{timeout:240000});
   await game.bringToFront();report.setup={initialPaused:(await state()).paused};
   if(report.setup.initialPaused)await game.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
-  await game.locator('[data-isles-play-v1] > canvas').focus();
+  await game.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();
   const base=(await state()).actor;await peer.evaluate(value=>window.islesVocalPeerQA.place({x:value.x+5,y:value.y,z:value.z}),base);
   await game.waitForFunction(()=>window.__islesV1.stats().nativeRemoteReady===1,null,{timeout:240000});
   game.setDefaultTimeout(15000);peer.setDefaultTimeout(15000);
   await game.keyboard.press('KeyL');await game.waitForTimeout(1000);
   if(condition==='cloaked'){await game.keyboard.press('KeyC');
     await game.waitForFunction(()=>window.__islesV1.actor().cloaked&&window.__islesV1.hunterVisuals().find(entry=>entry.id==='me')?.cloaked>.99,null,{timeout:15000});}
-  await game.locator('[data-isles-play-v1] > canvas').screenshot({path:resolve(out,'condition-before.png')});
+  await game.locator('[data-isles-play-v1] > canvas[tabindex="0"]').screenshot({path:resolve(out,'condition-before.png')});
   report.before=await state();
   assert.equal(report.before.actor.cloaked,condition==='cloaked');
   assert.ok(condition==='visible'?report.before.native.find(entry=>entry.id==='me').cloaked===0:report.before.native.find(entry=>entry.id==='me').cloaked>.99);
@@ -193,7 +193,7 @@ try{
   assert.equal(report.before.peers.peers[0]?.view?.profile?.appearance?.bodyMorphId,'feral');
   for(const [key,value]of Object.entries(report.configuration.expectedLoadedScene))assert.equal(report.before.stats[key],value,`Complete V272 scene: ${key}`);
   report.graphics=await game.evaluate(()=>{
-    const canvas=document.querySelector('[data-isles-play-v1] > canvas'),gl=canvas.getContext('webgl2'),debug=gl?.getExtension('WEBGL_debug_renderer_info');
+    const canvas=document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]'),gl=canvas.getContext('webgl2'),debug=gl?.getExtension('WEBGL_debug_renderer_info');
     return{canvas:{width:canvas.width,height:canvas.height,cssWidth:canvas.clientWidth,cssHeight:canvas.clientHeight},
       contextAttributes:gl?.getContextAttributes(),version:gl?.getParameter(gl.VERSION),renderer:gl?.getParameter(gl.RENDERER),
       unmaskedRenderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):null,unmaskedVendor:debug?gl.getParameter(debug.UNMASKED_VENDOR_WEBGL):null};

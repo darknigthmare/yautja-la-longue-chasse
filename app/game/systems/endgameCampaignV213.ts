@@ -83,6 +83,7 @@ export function endgameArenaInfractionV213(previous: SaveGame | null, requested:
     tribunal?.infractions.some(infraction => infraction.traces.some(trace => trace.id === traceId)))) return null;
   return {
     kind: "kill-defenseless-or-unworthy", jurisdiction: "internal", recordedAt: requested.updatedAt,
+    source: { owner: "reserve-v213" },
     witnesses: [], traces: [{ id: traceId, kind: "mask-recording", shows: "act",
       label: "Arène de la réserve : le civil ne portait aucune arme avant le coup mortel. Relevé de ton masque." }],
   };

@@ -1,0 +1,169 @@
+{
+  "asset": {
+    "id": "city-neca-short-mount-study-v261",
+    "src": "/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": {
+      "x": 176,
+      "y": 217,
+      "width": 1190,
+      "height": 595
+    },
+    "pivot": {
+      "x": 512,
+      "y": 802
+    },
+    "muzzle": {
+      "x": 1094,
+      "y": 529
+    },
+    "pivotStatus": "inspected-generated-master-pixel-registration-v261",
+    "registration": {
+      "anchor": "shoulder-cannon",
+      "rigPivot": {
+        "x": 161,
+        "y": 126
+      },
+      "longSideRigPx": 95,
+      "rotationDegrees": 0,
+      "shoulderBone": "armFrontUpper",
+      "status": "working-placement"
+    },
+    "sha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+    "bytes": 1686856,
+    "referenceIds": [
+      "city-neca-short-mount-study-v261-reference"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter18.jpg"
+    ],
+    "revisionOf": null,
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  },
+  "entry": {
+    "id": "city-neca-short-mount-study-v261",
+    "label": "City Hunter — étude du canon à support court",
+    "family": "plasma-caster",
+    "character": "City Hunter",
+    "binding": {
+      "kind": "weapon",
+      "id": "plasma-caster"
+    },
+    "referenceIds": [
+      "city-neca-short-mount-study-v261-reference"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter18.jpg"
+    ],
+    "defaultAssetId": "city-neca-short-mount-study-v261",
+    "visuals": [
+      {
+        "assetId": "city-neca-short-mount-study-v261",
+        "role": "main",
+        "state": "default"
+      }
+    ],
+    "grouping": "Étude générée autonome ; pied, montant et canon conservent une échelle native commune.",
+    "note": "Adaptation du canon compact fourni et de l’attache courte visible sur la vue arrière NECA. Trois découpes rectangulaires natives à joints fixes, sans surface cachée ajoutée ni course mécanique inventée. Vue trois-quarts ; bouche mesurée au centre de l’ouverture visible. Le canon HCG historique reste distinct et inchangé. Proportions et fidélité 1:1 non certifiées.",
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "balanceSource": "la-longue-chasse-game-design"
+  },
+  "kit": {
+    "id": "city-neca-short-mount-study-v261",
+    "modelId": "city-neca-short-mount-study-v261",
+    "visualId": "city-neca-short-mount-study-v261",
+    "width": 1536,
+    "height": 1024,
+    "sourceScale": 1,
+    "masterSrc": "/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+    "masterSha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+    "sourcePixelUnit": "native-pixel",
+    "includesMount": true,
+    "includesHousing": false,
+    "sourceView": "generated-three-quarter-city-neca-short-mount-study",
+    "hiddenSurfaceStatus": "not-reconstructed-fixed-joints-only",
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "maxAlphaError": 0,
+    "maxVisibleChannelError": 0,
+    "parts": [
+      {
+        "id": "mounting-foot",
+        "label": "Pied de montage court",
+        "parentId": null,
+        "src": "/assets/modular-weapons/city-neca-short-mount-study-v261/mounting-foot.png",
+        "sourceRect": {
+          "x": 0,
+          "y": 744,
+          "width": 1536,
+          "height": 280
+        },
+        "pivot": {
+          "x": 512,
+          "y": 802
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "z": 0,
+        "role": "mount",
+        "sha256": "abde3fd5b27ab1a3a401f16a5b8b844bbc6bc9ebef0dc4dc6856eaba6b058edb",
+        "bytes": 253783,
+        "visiblePixels": 15811
+      },
+      {
+        "id": "short-post",
+        "label": "Montant court nervuré",
+        "parentId": "mounting-foot",
+        "src": "/assets/modular-weapons/city-neca-short-mount-study-v261/short-post.png",
+        "sourceRect": {
+          "x": 0,
+          "y": 642,
+          "width": 1536,
+          "height": 102
+        },
+        "pivot": {
+          "x": 512,
+          "y": 744
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "z": 1,
+        "role": "support",
+        "sha256": "2a0243442ba24e638110f5e96d4fd3d0a4d34c11eafad213068428166722432f",
+        "bytes": 172128,
+        "visiblePixels": 15197
+      },
+      {
+        "id": "cannon",
+        "label": "Canon et raccord supérieur",
+        "parentId": "short-post",
+        "src": "/assets/modular-weapons/city-neca-short-mount-study-v261/cannon.png",
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 642
+        },
+        "pivot": {
+          "x": 512,
+          "y": 642
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "z": 2,
+        "role": "barrel",
+        "sha256": "88e590596e38d3661d919ec68490f73d38f9c837f24a4789e73a2f727b2aa3f5",
+        "bytes": 1736968,
+        "visiblePixels": 390568
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useMemo, useRef, useState } from "react";
 import { GEAR_BY_ID, WEAPON_BY_ID } from "./data";
+import { badBloodContentAllowedV1, isBadBloodArsenalEntryV1 } from "./systems/badBloodContentV1";
 import { PRODUCED_ARSENAL, equipProducedArsenal, producedArsenalEntryVisual,
   selectedProducedArsenal, type ProducedArsenalEntry, type ProducedArsenalVisual } from "./producedArsenal";
 import type { SaveGame } from "./types";
@@ -44,8 +45,12 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip, viewId, onView }:
   return <article className={`${styles.card} ${equipped ? styles.equipped : ""}`} data-produced-arsenal={entry.id}>
     <div className={styles.art}>
       <a href={visual.src} target="_blank" rel="noreferrer" aria-label={`Ouvrir la vue complète de ${entry.label}`}>
-        <img src={`/assets/produced-arsenal/previews/${visual.id}.webp`} alt={entry.label} width={visual.width} height={visual.height}
-          loading="lazy" decoding="async" data-produced-asset={visual.id} />
+        {visual.sourceRect ? <svg role="img" aria-label={entry.label} width="100%" height="166"
+          data-produced-asset={visual.id}
+          viewBox={`${visual.sourceRect.x} ${visual.sourceRect.y} ${visual.sourceRect.width} ${visual.sourceRect.height}`}>
+          <image href={visual.src} width={visual.width} height={visual.height} />
+        </svg> : <img src={`/assets/produced-arsenal/previews/${visual.id}.webp`} alt={entry.label} width={visual.width} height={visual.height}
+          loading="lazy" decoding="async" data-produced-asset={visual.id} />}
       </a>
     </div>
     <p className={styles.family}>{equipment.name}</p>
@@ -71,7 +76,8 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip, viewId, onView }:
       {equipped ? "Équipé" : unavailable === "locked" ? save.profile.honor < equipment.unlock.minimumHonor
         ? `${equipment.unlock.minimumHonor} honneur requis` : "Famille à débloquer en campagne"
         : unavailable === "capacity-exceeded" ? "Emport de l’armure insuffisant"
-          : unavailable === "era-unavailable" ? "Âge lointain à atteindre" : "Équiper"}
+          : unavailable === "era-unavailable" ? "Âge lointain à atteindre"
+            : unavailable === "bad-blood-only" ? "Réservé aux Bad Bloods" : "Équiper"}
     </button>
     <details className={styles.details}>
       <summary>Référence et variantes</summary>
@@ -96,9 +102,11 @@ export default function ProducedArsenalSection({ save, disabled = false, onEquip
   const families = useMemo(() => Array.from(new Map(PRODUCED_ARSENAL.map(entry => [entry.binding.id,
     entry.binding.kind === "weapon" ? WEAPON_BY_ID[entry.binding.id].name : GEAR_BY_ID[entry.binding.id].name])).entries())
     .sort((a, b) => a[1].localeCompare(b[1], "fr")), []);
+  // Models reserved for Bad Bloods are listed only once the clan has declared the player one.
+  const badBlood = badBloodContentAllowedV1(save.justice?.declaration);
   const entries = useMemo(() => PRODUCED_ARSENAL.filter(entry =>
-    (family === "all" || entry.binding.id === family)
-    && searchText(`${entry.label} ${entry.character} ${entry.family}`).includes(searchText(query.trim()))), [family, query]);
+    (badBlood || !isBadBloodArsenalEntryV1(entry.id)) && (family === "all" || entry.binding.id === family)
+    && searchText(`${entry.label} ${entry.character} ${entry.family}`).includes(searchText(query.trim()))), [family, query, badBlood]);
   const pages = Math.ceil(entries.length / PAGE_SIZE_V252);
   const currentPage = Math.min(page, Math.max(0, pages - 1));
   const start = currentPage * PAGE_SIZE_V252;

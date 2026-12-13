@@ -1,0 +1,17 @@
+[
+  {
+    "report": "docs/qa/life-paths-v6-20261210/succession/browser/report.json",
+    "checked": 14,
+    "mismatches": []
+  },
+  {
+    "report": "docs/qa/life-paths-v6-20261210/apprentice-fit/corrected/report.json",
+    "checked": 12,
+    "mismatches": []
+  },
+  {
+    "report": "docs/qa/life-paths-v6-20261210/succession/source-manifest-sha256.json",
+    "checked": 7,
+    "mismatches": []
+  }
+]

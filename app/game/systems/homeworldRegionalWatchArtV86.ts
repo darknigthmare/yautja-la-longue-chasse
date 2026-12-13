@@ -7,6 +7,8 @@ export interface RegionalWatchQueryV86 {
  readonly regionId:HomeworldRegionIdV68;readonly clanName:string;
  readonly resident:Pick<RegionResidentV68,'id'|'role'|'morphId'|'route'>;
  readonly moving?:boolean;readonly assetId?:string;
+ /** The guide has acknowledged the report during this regional journey. */
+ readonly reportReceived?:boolean;
 }
 /** These ten explicit appearance bindings do not borrow a profile's identity.
  * Only an already stationary, adult classic watch occupation in its own clan
@@ -27,7 +29,10 @@ export function regionalWatchVariantsV86({regionId,clanName,resident,moving=fals
  * never another clan, role, named person or a different costume automatically. */
 export function regionalWatchArtV86(query:RegionalWatchQueryV86):RegionalWatchArtV86|null{
  const variants=regionalWatchVariantsV86(query);
- return(query.assetId?variants.find(p=>p.assetId===query.assetId):variants[0])??null;
+ if(query.assetId!==undefined)return variants.find(p=>p.assetId===query.assetId)??null;
+ // An alternate uniform for the same post, not a second resident or a new identity.
+ const role=query.reportReceived===true?'guetteur':source.defaultSourceRole;
+ return variants.find(p=>p.sourceRole===role)??null;
 }
 /** Full native canvas, one uniform scale, no crop/rotation/mirroring. Source
  * sole socket lands at the actor's unchanged ground origin. Alpha margins and

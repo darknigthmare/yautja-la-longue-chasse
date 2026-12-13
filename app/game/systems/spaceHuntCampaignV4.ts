@@ -6,6 +6,7 @@ import {
 import { isShipId } from "../shipCatalogue";
 import { spaceHuntSiteV4, type SpaceHuntSiteV4 } from "./spaceHuntSitesV4";
 import { createPlayableSpaceHuntV4 } from "./spaceHuntPlayableV4";
+import { projectPlanetarySystemV1, validPlanetaryGameTimeV1 } from './planetaryOrbitV1';
 
 /**
  * Save authority for instanced space hunts and historical biomask simulations.
@@ -58,6 +59,7 @@ export interface SpaceHuntContextV4 {
   confirmedYear: number | null;
   surveyRecords: readonly { systemId: string; bodyIds: readonly string[] }[];
   stationReceipts: readonly { stationId: string; stage: number }[];
+  elapsedGameMs?: number;
 }
 
 export type SpaceHuntDecisionV4 =
@@ -174,6 +176,8 @@ export function actSpaceHuntsV4(
   const deny = (message: string): SpaceHuntResultV4 => ({ accepted: false, state: previous, message });
   if (action.flightHull !== context.shipId) return deny("Sélectionne la coque reconnue au chantier naval.");
   if (action.kind === "space-hunt-start") {
+    if (context.elapsedGameMs !== undefined && !validPlanetaryGameTimeV1(context.elapsedGameMs))
+      return deny("Temps de navigation invalide.");
     const site = spaceHuntSiteV4(action.siteId);
     if (!site) return deny("Ce site de chasse n'existe pas dans l'atlas.");
     if (previous.active) return deny("Une chasse spatiale est déjà engagée ; termine ou annule-la.");
@@ -181,7 +185,9 @@ export function actSpaceHuntsV4(
     const access = spaceHuntAccessV4(site, context);
     if (!access.allowed) return deny(access.reason);
     const system = GALAXY_SYSTEM_REGISTRY.find(item => item.id === site.systemId);
-    const anchor = system?.bodies.find(body => body.id === site.anchorBodyId);
+    const bodies = system && (context.elapsedGameMs === undefined ? system.bodies
+      : projectPlanetarySystemV1(system.bodies, context.elapsedGameMs));
+    const anchor = bodies?.find(body => body.id === site.anchorBodyId);
     if (!anchor || !record(action.position) ||
         !finite(action.position.x, 0, 100) || !finite(action.position.y, 0, 100) ||
         !finite(action.aspect, 0.25, 10))

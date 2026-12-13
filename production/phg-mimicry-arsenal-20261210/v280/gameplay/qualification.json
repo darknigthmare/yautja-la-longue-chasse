@@ -1,0 +1,348 @@
+{
+  "schema": "phg-v280-gameplay-qualification-v1",
+  "recordedAtUtc": "2026-12-10T11:08:25.048182+00:00",
+  "owner": "/root/audit_vocal_phg",
+  "repository": "/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280",
+  "baseCommit": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "baseTree": "61d1cfa79745dee7c90c70f113d8c9e2e7de597d",
+  "qualifiedSourceHashes": {
+    "app/game/HuntCanvas.tsx": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/HunterRigPreview.tsx": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6"
+  },
+  "ownedPaths": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256AtQualification": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b"
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "sha256AtQualification": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256AtQualification": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6"
+    },
+    {
+      "path": "tests/phg-projectile-boundaries-native-v280.test.mjs",
+      "sha256AtQualification": "c9ba90c60ff08cc6252b5e86d6a8b198b7791834fe20dfa96317c8dc7fe57728"
+    },
+    {
+      "path": "tests/phg-cover-breakage-native-v280.test.mjs",
+      "sha256AtQualification": "c9bb6bd9504551272076a45d11275f10407125f1a3c2deb3a6c4fc5b0a1e0c33"
+    },
+    {
+      "path": "tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "sha256AtQualification": "a3f2b477bcdbd4e3462f93f653ab094fb4e375d605f873a0511e0a15014a73b7"
+    },
+    {
+      "path": "tests/produced-arsenal-render.test.mjs",
+      "sha256AtQualification": "82408a0e917d512c6e4815a4a5a1f857830aac3782344888a1fd819b30162341"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "sha256AtQualification": "ed6187e0f2f048ae342277eabd172d042e8d4ae7f776086144a70254e4dfe65c"
+    }
+  ],
+  "ownershipReleased": true,
+  "repositoryCommitsOrPushesPerformed": false,
+  "changes": [
+    {
+      "id": "projectile-active-life",
+      "production": [
+        "updateProjectiles"
+      ],
+      "behavior": "All real projectile families, hostile shots and delayed launches consume no more than their remaining active lifetime; a zero-life restored projectile cannot gain one more contact."
+    },
+    {
+      "id": "authored-floor-openings",
+      "production": [
+        "updateProjectiles",
+        "settleRecoverableProjectile"
+      ],
+      "behavior": "Native floor sweeps and spent pickup gravity retain authored pit openings, real bridges and body-edge supports. Expired weapons do not teleport to the rim; spent bodies lost below the native pit depth disappear without an ammunition refund."
+    },
+    {
+      "id": "destroyed-custom-cover-blocks",
+      "production": [
+        "updateProjectiles",
+        "updateBoss",
+        "restoreCheckpoint"
+      ],
+      "behavior": "A real destruction removes only that cover's derived --cover-block in this hunt, and resume applies the same derived-body lifetime. Authored worlds/cached terrain remain intact for independent hunts."
+    },
+    {
+      "id": "exalted-paired-render",
+      "production": [
+        "drawHunterHandWeapon",
+        "drawUserHunterInHunt",
+        "drawHunterLayeredParts",
+        "producedArsenalOffhandRegistrationV280",
+        "HunterRigPreview"
+      ],
+      "behavior": "The same retained Exalted blade and modular kit render on both actual hand bones. The far hilt seats on the native rear grip, opens outward at rest and follows the arm through motion. Rear blade depth precedes torso/anatomy; each hand covers its own hilt. Canvas and menu share the exact registration. No damage, inventory, charge or attack profile is duplicated."
+    }
+  ],
+  "newTests": {
+    "total": 26,
+    "files": {
+      "tests/phg-projectile-boundaries-native-v280.test.mjs": 14,
+      "tests/phg-cover-breakage-native-v280.test.mjs": 5,
+      "tests/phg-exalted-paired-render-native-v280.test.mjs": 7
+    }
+  },
+  "baseline": [
+    {
+      "name": "boundaries-final-fixtures-baseline",
+      "tests": 14,
+      "pass": 3,
+      "fail": 11,
+      "source": "Exact base HuntCanvas copied to HuntCanvas.baseline.tsx",
+      "testFixtureStatus": "Final 14 native behavioral tests"
+    },
+    {
+      "name": "cover-baseline-valid-placements",
+      "tests": 5,
+      "pass": 0,
+      "fail": 5,
+      "sourceSha256": "4d96e62d56cf949fdcae41aeaec33eaaf7a706f00d0031811ef8b6058c7c5350",
+      "testFixtureStatus": "Validated custom level; native destructive shot, paid deployments and checkpoint restore"
+    },
+    {
+      "name": "exalted-baseline-valid-visibility",
+      "tests": 6,
+      "pass": 1,
+      "fail": 5,
+      "sourceSha256": "57a9e2eed925947f24347ab2ff20a608d2e1bbf73126972ca0176234cc222d51",
+      "testFixtureStatus": "Six initial renderer tests, one passing single-sword/medical control"
+    },
+    {
+      "name": "exalted-orientation-baseline",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "note": "Independent orientation refinement after the initial two instances exposed an occluded rear blade in root's real browser screenshot. Final test verifies outward orientation in the actual hand basis during locomotion and in world space at rest; native running arms may cross the torso."
+    }
+  ],
+  "finalRegression": {
+    "tests": 129,
+    "pass": 129,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "fileCount": 13,
+    "durationSeconds": 42.071,
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/phg-projectile-boundaries-native-v280.test.mjs",
+      "tests/weapon-model-recovery-physics.test.mjs",
+      "tests/phg-disc-recovery-native-v277.test.mjs",
+      "tests/phg-device-flight-native-v278.test.mjs",
+      "tests/phg-device-contact-native-v279.test.mjs",
+      "tests/phg-arsenal-native-v275.test.mjs",
+      "tests/hunt-weapon-effects-native-v276.test.mjs",
+      "tests/phg-cover-breakage-native-v280.test.mjs",
+      "tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "tests/produced-arsenal-render.test.mjs",
+      "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "tests/modular-weapon-melee-render.test.mjs",
+      "tests/golden-angel-scabbard-render-v252.test.mjs"
+    ],
+    "receipt": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-targeted-regression.json"
+  },
+  "lint": {
+    "exitCode": 0,
+    "fileCount": 8,
+    "durationSeconds": 18.416,
+    "receipt": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-lint.json",
+    "note": "Only Babel's non-lint large-file formatting notice."
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "receipt": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-diff-check.json"
+  },
+  "existingHarnessAdjustments": [
+    {
+      "path": "tests/produced-arsenal-render.test.mjs",
+      "detail": "Exact count is two instances per Exalted part and one for other visuals; exact path set, no-master and completeness assertions retained."
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "detail": "Added actual V278/V281 presentation and mask imports plus two native source declarations missing from its old function-extraction harness. No behavioral assertion changed."
+    }
+  ],
+  "independentPhysicalReview": "/workspace/scratch/56ef028fbb44/v280-work/review-physical-independent.json",
+  "exaltedPrimaryReference": {
+    "sourceUrl": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+    "inspectedFiles": [
+      "v280-work/art/refs/exalted-steam-01.jpg",
+      "v280-work/art/refs/exalted-steam-03.jpg",
+      "v280-work/art/native-baseline/exalted-dual-swords-phg.png"
+    ],
+    "packet": "/workspace/scratch/56ef028fbb44/v280-work/art/refs/downloaded-reference-files.json",
+    "packetSha256": "0bad5d0e043a8f826037d3e038a2f8b6ea3383372e3e8270920b2c3c0cfda9be"
+  },
+  "boundaries": [
+    "Physics distances/speeds remain LLH 2D adaptation; this does not assert numerical PHG 1:1 calibration.",
+    "Exalted source inspection supports one matching sword per hand; hidden 3D surfaces and all official animation phases are not reconstructed.",
+    "The native rendering tests execute production code with recording canvases and size-correct placeholder bitmaps. Real sprite pixels/browser proof are owned and run by root separately.",
+    "This child did not run the global TypeScript, full test runner or remote CI; root performs final combined qualification after its subsequent Crossbolt/Oni changes.",
+    "No QA admission, workflow, global runner, common documentation or external publication was modified by this child."
+  ],
+  "proofFiles": [
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/boundaries-final-fixtures-baseline.json",
+      "bytes": 454,
+      "sha256": "c7847b17f3bb656eaf8277bdde2a9b9e2164b853f23109466d1c9a5eb5867401"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/boundaries-final-fixtures-baseline.log",
+      "bytes": 12955,
+      "sha256": "c699a47da0f424b5cc1ec5575e3cad9af9b0a71ada2daf88227811c87171b919"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/boundaries-fixed-expanded.json",
+      "bytes": 454,
+      "sha256": "b2fcfd5702b68e2998daa4028f6c3785dc62b924fbbe55f03372ffc728026b20"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/boundaries-fixed-expanded.log",
+      "bytes": 1451,
+      "sha256": "1f9796d1ed9c8775585bd50eb4207041d868322af387e2fd5c6d374ce45ffdfa"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/cover-baseline-valid-placements.json",
+      "bytes": 426,
+      "sha256": "14935ec88ac3e49589bc43544c5885efcb164d9bac4cbbdcff8aad920909c711"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/cover-baseline-valid-placements.log",
+      "bytes": 5682,
+      "sha256": "882c6d58fe4df2499dfc1f382d20d1ff41b89a291044027343f5ba784af5c4a8"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/cover-fixed.json",
+      "bytes": 427,
+      "sha256": "763c353cd828fb7a843cccb6e91c1ad40db113924f26c4e69e83f7abcc5fcea9"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/cover-fixed.log",
+      "bytes": 604,
+      "sha256": "94ab51a5e180b1786748dd075d742657eda3435429bd0ac2d5e1a2cfad2f5324"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/exalted-baseline-valid-visibility.json",
+      "bytes": 434,
+      "sha256": "ab70735fa7f57ca64466cea8c6dabbcbb2ac3bcc3eee3d0b876c75b294ff0e6a"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/exalted-baseline-valid-visibility.log",
+      "bytes": 6135,
+      "sha256": "bda3dea2697d45254d027e3d09f89cdfa1fd5108a2be000ea604574329d910bf"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/exalted-orientation-baseline.json",
+      "bytes": 721,
+      "sha256": "6e5632b2b4e44a51f77fd22247e6724a38a467c4eb38226ef454e16c5504c41a"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/exalted-orientation-baseline.log",
+      "bytes": 1195,
+      "sha256": "d2e98b3512b85ead1812fe1a69a53a91e8f85697ad74ae4931af49ab2eae9231"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/exalted-final-registration.json",
+      "bytes": 677,
+      "sha256": "a04fdc931557603b8da5da27c5446a5f37a54ba1e133349d528a0c412a7c5ddc"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/exalted-final-registration.log",
+      "bytes": 1840,
+      "sha256": "51cf3d3b38f4d35b7eb6196c267954e4d4f04a7bb77c708376ebbd77d75772a3"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-targeted-regression.json",
+      "bytes": 3184,
+      "sha256": "5524b3ec0013a559344ebc4e4bb12c994fb6cf0bb02d4b057e818451179c0569"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-targeted-regression.log",
+      "bytes": 15057,
+      "sha256": "b9366295d50789b956bc6a8b8219e768db63fb77965fcab776557404bf371b89"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-lint.json",
+      "bytes": 2878,
+      "sha256": "8028f0ce9464a5c8ca669f749575e7ed5cb17effdee42bc9cfbca3d7cc2715b7"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-lint.log",
+      "bytes": 178,
+      "sha256": "d31067fd1c06a6a48d32012a35fffc6a64f41fa36ef28bc0275569291c737232"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-diff-check.json",
+      "bytes": 3252,
+      "sha256": "1b7884b5b9fb8a35bd05e8daf967b03965879ae28ef8873ae22b507627550f0f"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/final-diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "qualifiedSourceSnapshots": [
+    {
+      "sourcePath": "app/game/HuntCanvas.tsx",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/app/game/HuntCanvas.tsx",
+      "sha256": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b",
+      "bytes": 1035679
+    },
+    {
+      "sourcePath": "app/game/producedArsenal.ts",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/app/game/producedArsenal.ts",
+      "sha256": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+      "bytes": 27826
+    },
+    {
+      "sourcePath": "app/game/HunterRigPreview.tsx",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/app/game/HunterRigPreview.tsx",
+      "sha256": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6",
+      "bytes": 65957
+    },
+    {
+      "sourcePath": "tests/phg-projectile-boundaries-native-v280.test.mjs",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/tests/phg-projectile-boundaries-native-v280.test.mjs",
+      "sha256": "c9ba90c60ff08cc6252b5e86d6a8b198b7791834fe20dfa96317c8dc7fe57728",
+      "bytes": 11836
+    },
+    {
+      "sourcePath": "tests/phg-cover-breakage-native-v280.test.mjs",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/tests/phg-cover-breakage-native-v280.test.mjs",
+      "sha256": "c9bb6bd9504551272076a45d11275f10407125f1a3c2deb3a6c4fc5b0a1e0c33",
+      "bytes": 10663
+    },
+    {
+      "sourcePath": "tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "sha256": "a3f2b477bcdbd4e3462f93f653ab094fb4e375d605f873a0511e0a15014a73b7",
+      "bytes": 12555
+    },
+    {
+      "sourcePath": "tests/produced-arsenal-render.test.mjs",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/tests/produced-arsenal-render.test.mjs",
+      "sha256": "82408a0e917d512c6e4815a4a5a1f857830aac3782344888a1fd819b30162341",
+      "bytes": 16428
+    },
+    {
+      "sourcePath": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/qualified-sources/tests/golden-angel-scabbard-render-v252.test.mjs",
+      "sha256": "ed6187e0f2f048ae342277eabd172d042e8d4ae7f776086144a70254e4dfe65c",
+      "bytes": 22311
+    }
+  ]
+}

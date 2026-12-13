@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "mimicry_audio_review",
+  "capturedAt": "2026-12-10T11:25:19.692982+00:00",
+  "status": "NO_CONCRETE_BLOCKER_FOUND_READ_ONLY",
+  "scope": "Independent source review of the V280 Oni chain helper and HuntCanvas call, especially nested vision signature scopes. No application tests or browser run were performed in this review.",
+  "files": {
+    "app/game/systems/phgOniChainRenderingV280.ts": {
+      "sha256": "7ebcb914c23273d6a0e164f85dd5bead9897b677710c95c579995cd5108993ba",
+      "bytes": 3860
+    },
+    "app/game/HuntCanvas.tsx": {
+      "sha256": "e6cac53fc5856e505a1560ab1f9f00c7f51c07e70481cb9ed6def5cb5b59264c",
+      "bytes": 1036398
+    },
+    "app/game/visionCanvas.ts": {
+      "sha256": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+      "bytes": 15066
+    },
+    "app/game/systems/huntWeaponEffectsV276.ts": {
+      "sha256": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2",
+      "bytes": 5091
+    },
+    "tests/phg-oni-chain-render-v280.test.mjs": {
+      "sha256": "c90f7775c48678e891da39887459404ee0ac95dd6c8c171146320de8f7630399",
+      "bytes": 7800
+    }
+  },
+  "reviewedFunctionSha256": {
+    "drawHunterProjectile": "38f89a284a1d24655c2014dd82029dab279cd9095d80c691c72c1aa63b739a04",
+    "withVisionSignature": "0a242d005951e99ab8867c48e219e5679777576574386083e0d73e1099f26556"
+  },
+  "findings": [],
+  "observations": [
+    {
+      "area": "Nested vision scope",
+      "conclusion": "Correct nesting: both wrapper and helper compute the same projectile-owned metal signature. withVisionSignature only sets the context-local signature, saves the previous value, calls the synchronous paint, and restores in finally. It does not convert or paint by itself."
+    },
+    {
+      "area": "Spectral conversion",
+      "conclusion": "The context proxy performs one withSpectralPaint conversion per stroke. It reads the authored style, converts using the active signature, and restores the authored style in finally. The nested signature call therefore neither doubles conversion nor contaminates the following projectile payload."
+    },
+    {
+      "area": "Canvas and exceptions",
+      "conclusion": "The helper brackets its transforms, alpha and shadow changes with save and try/finally restore. The inner signature restores before canvas restore. Its normal and throwing paths leave the caller signature in place; the existing outer projectile scope then restores the surrounding scene signature."
+    },
+    {
+      "area": "Runtime integration",
+      "conclusion": "The Oni-specific chain replaces only the former single cable in its existing branch, keeps the live hand/projectile endpoints and reduced-motion setting, leaves grappling-hook paint unchanged, and leaves the existing projectile tip/impact rendering below the branch in place. The outer live projectile loop still excludes launches with a positive remaining delay."
+    },
+    {
+      "area": "Lifetime and bounded cost",
+      "conclusion": "The helper rejects hostile, spent, unrelated, delayed, dead/non-finite and degenerate inputs before painting; it caps links at 96 with two base strokes and one optional static highlight. It introduces no simulation clock, saved state, trajectory, charge, collision or audio changes."
+    },
+    {
+      "area": "Existing test design reviewed",
+      "conclusion": "The six new test definitions exercise real helper geometry, original state preservation, reduced motion, rejection/finite bounds, four actual vision-adapter modes, and exception restoration. This review inspected their assertions only; no fresh execution result is claimed."
+    }
+  ],
+  "limitations": [
+    "Review concerns technical integration and source behavior; the alternating 2D link convention is not certified PHG mesh geometry.",
+    "No independent replay of the browser screenshot or test executions was requested or performed."
+  ]
+}

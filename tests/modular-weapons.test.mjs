@@ -23,12 +23,14 @@ test('every installed part exactly reconstructs its native master with no overla
     assert.equal(hash(masterBytes),kit.masterSha256,kit.id+' immutable master');
     const {data:master,info}=await sharp(masterBytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
     assert.equal(info.width,kit.width);assert.equal(info.height,kit.height);
+    const asset=m.PRODUCED_ARSENAL_ASSETS.find(a=>a.id===kit.visualId);
+    const threshold=asset.boundsAlphaMinimum??128;
+    assert.equal(threshold,kit.visualId==='city-neca-short-mount-study-v261'?24:128,kit.id+' source alpha threshold');
     let left=kit.width,top=kit.height,right=-1,bottom=-1;
-    for(let y=0;y<kit.height;y++)for(let x=0;x<kit.width;x++)if(master[(y*kit.width+x)*4+3]>=128){
+    for(let y=0;y<kit.height;y++)for(let x=0;x<kit.width;x++)if(master[(y*kit.width+x)*4+3]>=threshold){
       left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);
     }
-    const asset=m.PRODUCED_ARSENAL_ASSETS.find(a=>a.id===kit.visualId);
-    assert.deepEqual(asset.bounds,{x:left,y:top,width:right-left+1,height:bottom-top+1},kit.id+' catalogue alpha>=128 placement bounds');
+    assert.deepEqual(asset.bounds,{x:left,y:top,width:right-left+1,height:bottom-top+1},kit.id+' catalogue alpha>='+threshold+' placement bounds');
     const assembled=Buffer.alloc(master.length),assigned=new Uint8Array(kit.width*kit.height);
     for(const {part,matrix} of m.solveModularWeapon(kit)){
       assert.deepEqual(matrix,{a:1,b:0,c:0,d:1,e:part.sourceRect.x,f:part.sourceRect.y},kit.id+':'+part.id+' native rest pose');

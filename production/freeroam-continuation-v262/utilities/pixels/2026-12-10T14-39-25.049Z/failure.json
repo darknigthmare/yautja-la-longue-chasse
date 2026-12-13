@@ -1,0 +1,48 @@
+{
+  "status": "failed",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n528 !== 0\n",
+  "results": [
+    {
+      "model": "mobile_forge",
+      "restDifferent": 0,
+      "opaqueLost": 528,
+      "changed": 20814,
+      "oldSurfacePixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ],
+      "newSurfacePixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          0,
+          255
+        ]
+      ]
+    }
+  ],
+  "captures": [
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-39-25.049Z/mobile_forge-moving.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-39-25.049Z/mobile_forge-detail.png"
+  ],
+  "sourceHashes": {
+    "app/game/homeworldUtilityFootplatesV262.ts": "c28077afd99b55f42cecaa8d795c11d1b7a96b5766dc14f858a6f7d29f909311",
+    "app/game/data/homeworldUtilityFootplatesV262.json": "f5b89d91e91f57579c5096fc1943692e1c4bb429c8afff19cb01ec7cb9b1cd2f"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1300",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v4/typecheck/ts-hunt-final.json",
+    "app/game/HuntCanvas.tsx"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 9.532,
+  "maxRssKiB": 1287120,
+  "log": "production/biomask-lifecycle-v4/typecheck/ts-hunt-final.log"
+}

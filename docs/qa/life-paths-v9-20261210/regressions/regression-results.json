@@ -1,0 +1,99 @@
+{
+  "recordedAtUtc": "2026-12-10T15:17:57.332688+00:00",
+  "head": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "worktreeState": "Local worktree includes the V9 changes under review; HEAD alone is not the tested source snapshot.",
+  "execution": "Each existing suite ran in its own sequential node --test process with --test-reporter=tap --test-concurrency=1.",
+  "nodeOptions": "--max-old-space-size=640",
+  "node": "v24.22.3",
+  "suites": [
+    {
+      "suite": "chronology-arrivals-v8",
+      "exitCode": 0,
+      "startedAtUtc": "2026-12-10T15:17:02.904062+00:00",
+      "seconds": 4.731,
+      "log": "docs/qa/life-paths-v9-20261210/regressions/chronology-arrivals-v8.log",
+      "sha256": "ba42aa45ca79823b6b25be54323f84bb5baa1806b89e0735b048530af21f0561",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "chronology-campaign-v8",
+      "exitCode": 0,
+      "startedAtUtc": "2026-12-10T15:17:07.635291+00:00",
+      "seconds": 11.791,
+      "log": "docs/qa/life-paths-v9-20261210/regressions/chronology-campaign-v8.log",
+      "sha256": "4cb82832784c85a76bf469b7ee63e762a40aca6f9d3bc169cac48deea0d1b4ac",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "life-path-memory-v8",
+      "exitCode": 0,
+      "startedAtUtc": "2026-12-10T15:17:19.426168+00:00",
+      "seconds": 7.491,
+      "log": "docs/qa/life-paths-v9-20261210/regressions/life-path-memory-v8.log",
+      "sha256": "02cf46d12141f2dadcc019f25b17d7dad311029fc1e0356094880578a7bbb4ce",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "succession-v6",
+      "exitCode": 0,
+      "startedAtUtc": "2026-12-10T15:17:26.917321+00:00",
+      "seconds": 5.33,
+      "log": "docs/qa/life-paths-v9-20261210/regressions/succession-v6.log",
+      "sha256": "63f2149f324e25cacaf9534a13f90d7835e6f87d61097830df953ad86a2d22be",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "succession-slots-v6",
+      "exitCode": 0,
+      "startedAtUtc": "2026-12-10T15:17:32.247982+00:00",
+      "seconds": 3.322,
+      "log": "docs/qa/life-paths-v9-20261210/regressions/succession-slots-v6.log",
+      "sha256": "26e23469872349f44c48b6c49d78ae8692f9651c5f522a11413355a861b36748",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "succession-claims-v6",
+      "exitCode": 0,
+      "startedAtUtc": "2026-12-10T15:17:35.571024+00:00",
+      "seconds": 3.077,
+      "log": "docs/qa/life-paths-v9-20261210/regressions/succession-claims-v6.log",
+      "sha256": "2181be712cee6ea433498a425f65052b11c93545dcea7555aaa87ca04d1feb1a",
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "limitations": [
+    "Existing native/SSR fixtures retain their documented admitted prerequisites.",
+    "These results are not a full production build, full TypeScript check, or Chromium visual proof.",
+    "The already passing 7 historical-casualty cases were not duplicated in this run."
+  ]
+}

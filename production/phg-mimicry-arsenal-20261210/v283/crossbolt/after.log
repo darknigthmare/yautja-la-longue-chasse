@@ -1,0 +1,19 @@
+✔ the separate native PNG is pinned and adds no equipment identity or replacement of the V280 gun (4.369871ms)
+✔ the loaded tip stays on the unchanged native muzzle for both facings, walking and aimed hand matrices (2.263569ms)
+✔ only the equipped Crossbolt queues the native component and mismatched dimensions remain unavailable (13.368974ms)
+✔ the real native shot removes the loaded bolt, then the native cooldown restores it even while the old projectile lives (24.319226ms)
+✔ a dry native weapon stays empty after cooldown and compact carry never exposes the loaded layer (23.781476ms)
+✔ V283: three paid shots empty the visible chamber until the real magazine rearm finishes (33.534825ms)
+✔ V283: interrupted rearm stays empty across native pause, weapon changes and deployment (36.151035ms)
+✔ V283: a native checkpoint preserves the empty chamber and the remaining magazine rearm (50.306524ms)
+✔ the same native sprite follows the paid projectile tip without changing its state or subsequent collision result (8.931531ms)
+✔ the native equipment preview is explicitly loaded by default and respects empty, recoil and folded presentation (45.922732ms)
+✔ the optional remote bit is bounded cosmetic state; stale and legacy peers cannot invent a loaded round (4.079474ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2943.976728

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "status": "API_ARTIFACT_METADATA_ONLY",
+  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "observedAtUtc": "2026-12-11 02:34:53 UTC",
+  "artifacts": [
+    {
+      "workflowRunId": 48691746996,
+      "id": 16480055349,
+      "name": "bible-continuation-5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "bytes": 7681231,
+      "apiDigest": "sha256:531528ee0c0b6d6b0570ed874c5fdf4cd6dec903fbd9211015d53330f56f2e80",
+      "expired": false,
+      "createdAt": "2026-12-11T02:12:51Z",
+      "expiresAt": "2027-01-10T02:12:49Z"
+    },
+    {
+      "workflowRunId": 48691757118,
+      "id": 16479757394,
+      "name": "asset-raccords-runtime-5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "bytes": 1481996,
+      "apiDigest": "sha256:691a4369675f3c40da40657c4c748da2340ffeb61bd7ce67caad55dbe9a11a3a",
+      "expired": false,
+      "createdAt": "2026-12-11T02:22:22Z",
+      "expiresAt": "2027-01-10T02:22:20Z"
+    }
+  ],
+  "digestSource": "GitHub Actions artifact API",
+  "independentZipDownloadAndCrcReview": false,
+  "archiveContentsInspected": false,
+  "signedUrlsStored": false
+}

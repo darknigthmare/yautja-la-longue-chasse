@@ -192,6 +192,7 @@
   color: #cfe3d8; background: transparent; font: inherit; font-size: .82rem; cursor: pointer;
 }
 .segment[aria-pressed="true"] { color: #fff; border-color: #ff6a4d; background: rgb(255 106 77 / .16); }
+.segment:disabled { opacity: .45; cursor: not-allowed; }
 .swatchRow { display: flex; flex-wrap: wrap; gap: .6rem; }
 .swatch { display: grid; justify-items: center; gap: .2rem; font-size: .75rem; color: #bcd2c8; }
 .swatch input[type="color"] { inline-size: 2.4rem; block-size: 2.4rem; padding: 0; border: 1px solid rgb(160 255 203 / .4); border-radius: 50%; background: none; cursor: pointer; }
@@ -207,3 +208,34 @@
 }
 .panel[data-forge-diegetic] .links { padding: .6rem 1rem .8rem; margin: 0; border-top: 1px solid rgb(160 255 203 / .12); }
 @media (max-width: 720px) { .forgeHeader h2 { flex: 1 1 100%; } }
+
+/* The inspection remains next to the controls and never owns saved appearance. */
+.inspection { display: grid; grid-template-columns: minmax(12rem, 24rem) minmax(0, 1fr); gap: 1rem; padding: 1rem; border-bottom: 1px solid #9fb2a329; background: radial-gradient(ellipse at 20% 60%, #5b684c24, transparent 65%), #060c0d; }
+.inspectionStage { position: relative; display: grid; place-items: center; min-width: 0; width: 100%; height: 22rem; overflow: hidden; border: 1px solid #bb927c38; border-radius: .45rem; background: linear-gradient(transparent 74%, #bb927c12), repeating-linear-gradient(0deg, #a9b9a708 0 1px, transparent 1px 32px); }
+.inspectionStage[data-workshop-view="rear"] { height: auto; min-height: 22rem; max-height: 32rem; overflow: auto; }
+.inspectionRig { position: absolute; inset: 0; }
+.inspectionRig[data-inspection-framing="face"] { transform: scale(2.7); transform-origin: 50% 16%; }
+.inspectionRig[data-inspection-framing="face"][data-inspection-anatomy="modular"] { transform: translateY(1rem) scale(2.5); transform-origin: 50% 0; }
+.rearStudy { display: block; max-width: 100%; max-height: 30rem; object-fit: contain; }
+.inspectionTools { align-self: center; min-width: 0; }
+.inspectionTools h3 { font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 500; color: #efe7d5; margin: .35rem 0 .9rem; }
+.inspectionEyebrow { color: #ce9379; font-size: .65rem; letter-spacing: .15em; }
+.inspectionNote { margin: .6rem 0; color: #aebbb2; font-size: .82rem; line-height: 1.5; }
+.inspectionTools .toggle { display: flex; width: fit-content; min-height: 2.3rem; font-size: .9rem; }
+.skinSwatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .45rem; margin: .8rem 0; }
+.skinSwatch { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .6rem .3rem; border: 1px solid #8ba18f3d; background: #0c1818; color: #dbe4da; border-radius: .3rem; font: inherit; font-size: .72rem; cursor: pointer; }
+.skinSwatch i { width: 2rem; height: 2rem; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff24, inset -.35rem -.35rem .6rem #0004; }
+.skinSwatch[aria-pressed="true"], .hairCard[aria-pressed="true"] { border-color: #ff9175; background: #38221a; }
+.skinSwatch:focus-visible, .hairCard:focus-visible { outline: 2px solid #b9f2cd; outline-offset: 3px; }
+.control input[type="search"] { width: 100%; min-height: 2.5rem; border: 1px solid #77998b; border-radius: .3rem; background: #142727; color: #f1f7f4; padding: .4rem .6rem; font: inherit; }
+.hairLibrary { margin-block: .5rem 1rem; }
+.hairGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: .5rem; margin-block: .7rem; }
+.hairCard { min-width: 0; display: flex; align-items: center; flex-direction: column; justify-content: space-between; gap: .4rem; border: 1px solid #8ba18f3d; border-radius: .35rem; background: #101b1b; color: #dbe4da; padding: .5rem; font: inherit; font-size: .72rem; cursor: pointer; overflow-wrap: anywhere; }
+.hairCard img { width: 100%; height: 5.5rem; object-fit: contain; filter: drop-shadow(0 2px 2px #000); }
+.hairCard:disabled, .skinSwatch:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 600px) {
+  .inspection { grid-template-columns: 1fr; padding: .75rem; gap: .6rem; }
+  .inspectionStage { max-width: 20rem; justify-self: center; height: 18rem; }
+  .inspectionTools h3 { font-size: 1.12rem; }
+  .inspectionStage[data-workshop-view="rear"] { min-height: 18rem; }
+}

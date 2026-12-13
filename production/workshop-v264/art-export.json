@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "built-in-imagegen",
+  "date": "2026-12-11",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "receipts": [
+    {
+      "id": "classic-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/classic-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-2fbe9973-218a-455d-b707-371409c2cb87.png",
+      "sha256": "2693fb9c4899a6fa70c1a4df872ee6fff27421c506e2b00b69673e66a1532f9b",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 458532,
+        "fullyTransparentPixels": 1084248,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "super-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/super-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-d503a925-7d6d-442f-87dd-e22bcac47b46.png",
+      "sha256": "6f4cc751b38a0576784a47a5e6cc0e50ddd966172fe14891eb78c77e2e2f215a",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 480757,
+        "fullyTransparentPixels": 1066448,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "feral-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/feral-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-73de0b65-5d7f-4aaa-8f6e-0837eff29310.png",
+      "sha256": "ffa7d7502cb3e0405db30a316a1b662a57c4b7ce4df76b46059bde49fccd9aed",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 474906,
+        "fullyTransparentPixels": 995451,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "huntress-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/huntress-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-479fc77c-0c73-4c58-aeba-c5700565b2d4.png",
+      "sha256": "f120e5d17e88dc5705e961a76913c39d2fa68a2535dfcedb38fbf62efc0ab24b",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 397993,
+        "fullyTransparentPixels": 1125191,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "elder-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/elder-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-642a63f0-c296-4ee7-b300-68533b4b85ec.png",
+      "sha256": "dad0da7801f3d29ae9691b77dba6a369dc356e8582f0199ee1aa22c8a44b263b",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 448791,
+        "fullyTransparentPixels": 1076865,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "young-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/young-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-5f66e084-bb8d-4763-9a98-71b45a4395db.png",
+      "sha256": "1412d5746c0c83ca054ff1e073ccfd17d586c8d281f8816b1cd9d4b2ad96c704",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 393627,
+        "fullyTransparentPixels": 1136004,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "hornhead-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/hornhead-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-89bb8d86-5792-4a13-b2fd-632470fc5657.png",
+      "sha256": "f46efd79ff7f4120006549c83aa44d4bbb0eb4ea1e3a604cc752ddc5a7c4c847",
+      "width": 852,
+      "height": 1846,
+      "alpha": {
+        "visiblePixels": 609975,
+        "fullyTransparentPixels": 925245,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "spiked-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/spiked-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-b1f4a734-1f8f-44f2-8f7a-a29f4466385f.png",
+      "sha256": "b3a82924ef7a31d1c8613ece87353bcb483596d7bbef2f16d9cecd6f1c554d37",
+      "width": 834,
+      "height": 1886,
+      "alpha": {
+        "visiblePixels": 653240,
+        "fullyTransparentPixels": 881116,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "upgraded-balanced-workshop-rear-v264",
+      "src": "/assets/produced-bodies/upgraded-balanced-workshop-rear-v264.png",
+      "originalGeneratedFile": "exec-26227492-cd6a-4fa2-bb05-bf787600a297.png",
+      "sha256": "596a389ff694d2242d301093a6a237d564e302d6cc6644b05126814c3a49d569",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 476840,
+        "fullyTransparentPixels": 1067155,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "upgraded-balanced-workshop-front-v264",
+      "src": "/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+      "originalGeneratedFile": "exec-652b2ff7-8cfd-4a63-a5ea-0af3e96d51d7.png",
+      "sha256": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12",
+      "width": 1024,
+      "height": 1536,
+      "alpha": {
+        "visiblePixels": 455747,
+        "fullyTransparentPixels": 1090579,
+        "occupiedBorderPixels": 0
+      }
+    },
+    {
+      "id": "ring-bronze",
+      "src": "/assets/workshop-v264/ring-bronze.png",
+      "originalGeneratedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "sha256": "284832b42b9f249fd398335dc89dd055632bb6785dcfd8b5df0ed43f01bee5eb",
+      "width": 371,
+      "height": 440,
+      "operation": "Mechanical extraction of one authored atlas cell, no painted replacement."
+    },
+    {
+      "id": "ring-bone",
+      "src": "/assets/workshop-v264/ring-bone.png",
+      "originalGeneratedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "sha256": "fd8350645cb69d1fccf7ae4e8ad658797013c771e5b14d3c1bab8906de0f7204",
+      "width": 283,
+      "height": 478,
+      "operation": "Mechanical extraction of one authored atlas cell, no painted replacement."
+    },
+    {
+      "id": "clan-wrap",
+      "src": "/assets/workshop-v264/clan-wrap.png",
+      "originalGeneratedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "sha256": "2941cf2243277a2319ae6b7417996433b28ebf6341c1acfdc4480e10c45275b6",
+      "width": 220,
+      "height": 515,
+      "operation": "Mechanical extraction of one authored atlas cell, no painted replacement."
+    },
+    {
+      "id": "tooth-charm",
+      "src": "/assets/workshop-v264/tooth-charm.png",
+      "originalGeneratedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "sha256": "66e3e759c6a07c6983631b697ede4e942d6cf90b4f615c42f6abaa7e38018f76",
+      "width": 150,
+      "height": 561,
+      "operation": "Mechanical extraction of one authored atlas cell, no painted replacement."
+    }
+  ]
+}

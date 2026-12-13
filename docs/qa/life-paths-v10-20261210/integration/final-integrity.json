@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "browserSourcesChecked": 979,
+  "browserChecks": 94,
+  "capturesChecked": 4,
+  "domainSourcesChecked": 4,
+  "targetedCorrectionTestsPassed": 150,
+  "runtimeInputsOnDiskChecked": 3919,
+  "runtimeInputsFromVerifiedGitSnapshot": 2874,
+  "runtimeManifestSha256": "1bcc5480b1d2eeec6af5a96027d5541f1f596ac7108926306891108039b06aae",
+  "workflowsParsed": 1,
+  "correctiveRegressionSuites": 10,
+  "gitFallbackHead": "6ef66104d6279cc4418a977a94777d188edc17b6",
+  "limits": [
+    "This integrity receipt verifies bytes and metadata. The 150 functional tests have separate command logs and receipts.",
+    "The preceding complete runtime snapshot write/check verified physical and Git fallback inputs. All application files remain identical to published V10 c442d2d3, whose 32 CI steps succeeded."
+  ]
+}

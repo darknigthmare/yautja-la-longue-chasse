@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: tribunal reparation follows real departure, arrival, accepted result and durable presentation
+ok 1 - tribunal reparation follows real departure, arrival, accepted result and durable presentation
+  ---
+  duration_ms: 2737.045221
+  type: 'test'
+  ...
+# Subtest: tribunal reparation departure and return remain atomic across refused writes and retry
+ok 2 - tribunal reparation departure and return remain atomic across refused writes and retry
+  ---
+  duration_ms: 1394.132607
+  type: 'test'
+  ...
+# Subtest: tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence
+ok 3 - tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence
+  ---
+  duration_ms: 4279.267819
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10079.655242

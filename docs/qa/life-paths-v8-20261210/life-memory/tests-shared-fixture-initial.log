@@ -1,0 +1,153 @@
+TAP version 13
+# Subtest: all twenty actual preparations remain proposals, without an invented personal return
+ok 1 - all twenty actual preparations remain proposals, without an invented personal return
+  ---
+  duration_ms: 2993.528511
+  type: 'test'
+  ...
+# Subtest: the native personal return keeps Unblooded until the actual archive recognition
+ok 2 - the native personal return keeps Unblooded until the actual archive recognition
+  ---
+  duration_ms: 874.648067
+  type: 'test'
+  ...
+# Subtest: the living dossier and final memorial report the same personal proof and witness
+ok 3 - the living dossier and final memorial report the same personal proof and witness
+  ---
+  duration_ms: 101.849481
+  type: 'test'
+  ...
+# Subtest: current injury, disappearance or suspended agreement never removes the past rite
+ok 4 - current injury, disappearance or suspended agreement never removes the past rite
+  ---
+  duration_ms: 19.362519
+  type: 'test'
+  ...
+# Subtest: a later native lava casualty stays dead beside its earned rite after export and import
+not ok 5 - a later native lava casualty stays dead beside its earned rite after export and import
+  ---
+  duration_ms: 6.883152
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/life-path-memory-v8.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'feature-v-cut-lava'
+    - 'v-lava-west'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'v-lava-west'
+  actual: 'feature-v-cut-lava'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/life-path-memory-v8.test.mjs:90:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: old cadet histories and old saves keep their earlier teaching without a fabricated V5 rite
+ok 6 - old cadet histories and old saves keep their earlier teaching without a fabricated V5 rite
+  ---
+  duration_ms: 732.64728
+  type: 'test'
+  ...
+# Subtest: unreadable, foreign and future registers explain missing facts without a false live status
+ok 7 - unreadable, foreign and future registers explain missing facts without a false live status
+  ---
+  duration_ms: 102.965359
+  type: 'test'
+  ...
+# Subtest: inspection neither advances the world nor aliases a proof into the save
+ok 8 - inspection neither advances the world nor aliases a proof into the save
+  ---
+  duration_ms: 155.883224
+  type: 'test'
+  ...
+# Subtest: a sealed choice never stands in for an explicit closed life
+ok 9 - a sealed choice never stands in for an explicit closed life
+  ---
+  duration_ms: 19.261999
+  type: 'test'
+  ...
+# Subtest: the three existing terminal reducers provide their own causal closure
+ok 10 - the three existing terminal reducers provide their own causal closure
+  ---
+  duration_ms: 8.780836
+  type: 'test'
+  ...
+# Subtest: Hardcore closure and sacrifice retain a testament previously sealed by a living Elder
+ok 11 - Hardcore closure and sacrifice retain a testament previously sealed by a living Elder
+  ---
+  duration_ms: 0.474171
+  type: 'test'
+  ...
+# Subtest: future and invalid end registers remain protected even beside an otherwise valid testament
+ok 12 - future and invalid end registers remain protected even beside an otherwise valid testament
+  ---
+  duration_ms: 0.559999
+  type: 'test'
+  ...
+# Subtest: incompatible ends, wrong testament and reversed dates cannot grant a succession
+ok 13 - incompatible ends, wrong testament and reversed dates cannot grant a succession
+  ---
+  duration_ms: 1.413668
+  type: 'test'
+  ...
+# Subtest: a declared Bad Blood ending without its own playable closure supplies no heir
+ok 14 - a declared Bad Blood ending without its own playable closure supplies no heir
+  ---
+  duration_ms: 0.371136
+  type: 'test'
+  ...
+# Subtest: sealing metrics stay frozen while the closure readout can show later acquired history
+ok 15 - sealing metrics stay frozen while the closure readout can show later acquired history
+  ---
+  duration_ms: 1.69553
+  type: 'test'
+  ...
+# Subtest: existing received inheritance retains its identity and single original without receiving again
+ok 16 - existing received inheritance retains its identity and single original without receiving again
+  ---
+  duration_ms: 2.435899
+  type: 'test'
+  ...
+# Subtest: all twenty actual formation paths are remembered without inventing their personal return
+ok 17 - all twenty actual formation paths are remembered without inventing their personal return
+  ---
+  duration_ms: 2627.727624
+  type: 'test'
+  ...
+# Subtest: the same native proof distinguishes awaiting recognition from actual Blooded in all memorial views
+ok 18 - the same native proof distinguishes awaiting recognition from actual Blooded in all memorial views
+  ---
+  duration_ms: 639.387847
+  type: 'test'
+  ...
+# Subtest: review rendering names both slots, the selected start and the immutable actual legacy
+ok 19 - review rendering names both slots, the selected start and the immutable actual legacy
+  ---
+  duration_ms: 11.835644
+  type: 'test'
+  ...
+# Subtest: active source review remains visibly blocked and changes no campaign data
+ok 20 - active source review remains visibly blocked and changes no campaign data
+  ---
+  duration_ms: 1.570912
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 19
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12447.196704

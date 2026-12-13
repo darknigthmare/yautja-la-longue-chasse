@@ -1,4 +1,5 @@
 import { GameSceneAudio, type SceneAudioOwner, type SceneAudioSound } from "./sceneAudio.ts";
+import { YAUTJA_SYNTH_CLICK_ACCENTS_V285 } from "./yautjaVocalTimingV285.ts";
 export type YautjaVocalCue = "click" | "growl" | "roar" | "pain" | "breath";
 export interface YautjaVocalReceipt {
   cue:YautjaVocalCue;startedAt:number;duration:number;source:"synth"|"recording";
@@ -9,6 +10,8 @@ export interface YautjaVocalReceipt {
 }
 export interface YautjaVocalOptions {
   maskClosed?:boolean;variant?:number;gain?:number;pan?:number;offsetSeconds?:number;
+  /** Optional world obstruction; null bypasses it without changing authored mask or vocal layers. */
+  lowpassHz?:number|null;
 }
 export const YAUTJA_VOCAL_PRESETS = {
   click:{duration:1.1,priority:1,cooldown:.3},growl:{duration:1.6,priority:2,cooldown:.5},
@@ -22,8 +25,8 @@ export function yautjaVocalSynthesis(cue:YautjaVocalCue,maskClosed=false,variant
   const pitch=1+(((Math.trunc(variant)%3)+3)%3-1)*.045;
   const cutoff=maskClosed?1050:3400,gain=maskClosed?.84:1;
   if(cue==="click")return{
-    tones:[0,.16,.37,.67].map((delay,i)=>({frequency:(185+i*26)*pitch,endFrequency:(125+i*12)*pitch,delay,duration:.10+(i%2)*.025,gain:.05*gain,type:"triangle" as const,filterFrequency:cutoff})),
-    noises:[0,.16,.37,.67].map((delay,i)=>({delay,duration:.073,gain:.055*gain,filterType:"bandpass" as const,filterFrequency:Math.min(cutoff,1450+i*190),endFilterFrequency:620})),
+    tones:YAUTJA_SYNTH_CLICK_ACCENTS_V285.map(({delay,toneDuration},i)=>({frequency:(185+i*26)*pitch,endFrequency:(125+i*12)*pitch,delay,duration:toneDuration,gain:.05*gain,type:"triangle" as const,filterFrequency:cutoff})),
+    noises:YAUTJA_SYNTH_CLICK_ACCENTS_V285.map(({delay,noiseDuration},i)=>({delay,duration:noiseDuration,gain:.055*gain,filterType:"bandpass" as const,filterFrequency:Math.min(cutoff,1450+i*190),endFilterFrequency:620})),
   };
   if(cue==="breath")return{noises:[{duration:1.32,gain:.032*gain,filterType:"bandpass",filterFrequency:maskClosed?430:750,endFilterFrequency:310}],tones:[{frequency:69*pitch,endFrequency:61*pitch,duration:.95,gain:.012*gain,type:"sine",filterFrequency:400}]};
   const roar=cue==="roar",pain=cue==="pain",duration=YAUTJA_VOCAL_PRESETS[cue].duration-.09;
@@ -48,7 +51,15 @@ export class YautjaVocalAudio extends GameSceneAudio {
   private last=new Map<YautjaVocalCue,number>();
   private variant=0;
   private dead=false;
+  private maskClosed=false;
   constructor(owner:SceneAudioOwner){super(owner);this.vocalOwner=owner;}
+  /** Equipment follows the current actor, without requesting another voice or
+   * replacing the receipt that owns its facial animation. Open Feral masks use false. */
+  setMaskClosed(closed:boolean):void {
+    if(this.dead||this.maskClosed===closed)return;
+    this.maskClosed=closed;
+    this.setVoiceFilter(closed?.84:1,closed?1050:null);
+  }
   cue(cue:YautjaVocalCue,options:YautjaVocalOptions={}):YautjaVocalReceipt|null {
     if(this.dead||!Object.hasOwn(YAUTJA_VOCAL_PRESETS,cue))return null;
     const offset=options.offsetSeconds??0;
@@ -56,6 +67,7 @@ export class YautjaVocalAudio extends GameSceneAudio {
     const graph=this.vocalOwner.graph();if(!graph)return null;
     const context=graph.context,now=context.currentTime,preset=YAUTJA_VOCAL_PRESETS[cue];
     if(!Number.isFinite(now)||now<0)return null;
+    if(this.active&&!this.isPlaying())this.active=null;
     if(this.active&&this.active.until>now&&YAUTJA_VOCAL_PRESETS[this.active.cue].priority>preset.priority)return null;
     const last=this.last.get(cue);if(last!==undefined&&now-last<preset.cooldown)return null;
     const rawTake=options.variant??this.variant++;
@@ -68,20 +80,23 @@ export class YautjaVocalAudio extends GameSceneAudio {
       selected={id,duration:buffer.duration,variant:(take+i)%candidates.length};break;
     }
     if(offset>=(selected?.duration??preset.duration))return null;
+    if(options.maskClosed!==undefined)this.setMaskClosed(options.maskClosed);
     super.stop();const token=++this.token;
-    if(options.gain!==undefined||options.pan!==undefined)this.setSpatial(options.gain??1,options.pan??0);
+    if(options.gain!==undefined||options.pan!==undefined||options.lowpassHz!==undefined)
+      this.setSpatial(options.gain??1,options.pan??0,options.lowpassHz);
     let source:"synth"|"recording"="synth",duration:number=preset.duration,played=false,variant=take;
     if(selected){
-      played=this.playRecorded(selected.id,{gain:options.maskClosed?.84:1,pan:0,lowpassHz:options.maskClosed?1050:12000,preserveEnvelope:true,offsetSeconds:offset});
+      played=this.playRecorded(selected.id,{gain:1,pan:0,lowpassHz:12000,preserveEnvelope:true,offsetSeconds:offset});
       if(played){source="recording";duration=selected.duration;variant=selected.variant;}
     }
-    if(!played)played=this.play(yautjaVocalSynthesis(cue,options.maskClosed,take),{offsetSeconds:offset});
+    // Keep source articulation intact; the live mask filters the owned output.
+    if(!played)played=this.play(yautjaVocalSynthesis(cue,false,take),{offsetSeconds:offset});
     if(!played)return null;
     this.last.set(cue,now);this.active={cue,until:now+duration-offset,token};
     let expired=false,lastAge=offset;
     return {cue,startedAt:now-offset,duration,source,variant,time:()=>{
       const age=context.currentTime-now+offset;
-      if(expired||this.dead||this.token!==token||!this.active||this.vocalOwner.graph()?.context!==context||
+      if(expired||this.dead||this.token!==token||!this.active||!this.isPlaying()||this.vocalOwner.graph()?.context!==context||
         !Number.isFinite(age)||age<lastAge||age>=duration){expired=true;return null;}
       lastAge=age;return age;
     }};

@@ -1,0 +1,76 @@
+{
+  "baselineLocal": "ff5e9b55295f48c23679a00321b2c0b93fc4f9c2",
+  "baselinePublished": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+  "files": [
+    {
+      "path": ".github/workflows/life-paths-v3.yml",
+      "bytes": 40461,
+      "sha256": "e973850a4c1c50aead619f3579aee36d83c0387eff945c934fa547e98f15d86b"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1065236,
+      "sha256": "b2a61f82b7e4b94ef13019c09a8f7e4f59fb40abf1f8887595460a7b5f0842a2"
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialNativeV5.ts",
+      "bytes": 20656,
+      "sha256": "3e6d589cabd9f5534793345a3f0ddb866cb76b0e7a0dae172a7bb3ccb4e09fb1"
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialGuidanceV7.ts",
+      "bytes": 13452,
+      "sha256": "ad7e37e04b9f5bfbc907ac407f962f417b74e2d10a9f7faedea3578d842530ac"
+    },
+    {
+      "path": "app/game/ApprenticeTrialFieldHudV7.tsx",
+      "bytes": 3252,
+      "sha256": "f428e79f368036dd1c1f68effded36ba47becf7298b1b87b40234584083326ed"
+    },
+    {
+      "path": "app/game/ApprenticeTrialFieldHudV7.module.css",
+      "bytes": 2864,
+      "sha256": "667feb669643e164a52457cc3c4073405ff8129c4020fd91da7558478754998f"
+    },
+    {
+      "path": "scripts/check-life-paths-v5-types.mjs",
+      "bytes": 3972,
+      "sha256": "883375c701041693ae9051b0c07fe0aa138779d1695e76b13d5f63e8f706a6a3"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 251047,
+      "sha256": "390e0ddc9742b59fe167b3ddee1fa9583a4f69d6fc39def294500f2b7d22f136"
+    },
+    {
+      "path": "scripts/qa-apprentice-guidance-v7.mjs",
+      "bytes": 10001,
+      "sha256": "196b3ea629f8e3e9317f972b25b1cd088f3c68c7bdbdc888f051c86d90c73371"
+    },
+    {
+      "path": "tests/apprentice-guidance-v7.test.mjs",
+      "bytes": 9866,
+      "sha256": "a84da34ee6a9c1e11fedc60bff365e1e0ddf2d119e564b31e52447266972b926"
+    },
+    {
+      "path": "tests/apprentice-twenty-v7.test.mjs",
+      "bytes": 7597,
+      "sha256": "fdeadf488fc53a6f2d464e6daad44a62e0abb38fa52995cc976b304e53c99cb8"
+    },
+    {
+      "path": "tests/browser/apprentice-guidance-v7.fixture.tsx",
+      "bytes": 2121,
+      "sha256": "c3e13188bfdde67f1f9970b2dca3306e5b7a930fdf1527052508f21b7b058ad0"
+    },
+    {
+      "path": "tests/helpers/apprentice-guidance-browser-v7.mjs",
+      "bytes": 4726,
+      "sha256": "3cc61da7ae6406592ead5d24d0b2ec82d2e1ed7009d0acea353bbdc5bb1ffafb"
+    },
+    {
+      "path": "tests/helpers/apprentice-twenty-v7.mjs",
+      "bytes": 5830,
+      "sha256": "059f479d8399cf6bda782b8521fbae5ecf6338b7d6ac8bfb9cebf1f1cd41bc2c"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+✔ 120 persistent individuals across 240 valid layouts use precisely two existing species, with no mandatory fauna objective (1298.12226ms)
+✔ closed V1/V2 migrate knowledge and kits without retrospective fauna; active scenes are strictly refused (5.631178ms)
+✔ observation requires a living nearby body and true LOS; pure predicate does not replace native scan proof (5.219651ms)
+✔ remaining health persists across returns and difficulty scales; zero never resurrects and death does not block extraction (21.258085ms)
+✔ float tolerance never heals and an inherited observation never fabricates a fresh timestamp (14.769673ms)
+✔ reports reject foreign identity, absent or duplicated fauna, forged observation time and malformed native state (13.236014ms)
+✔ exact terminal receipt gates writer, rejects replay and cannot mint idle knowledge, kits or health (8.009102ms)
+✔ camp kits retain the V2 bound and an abandoned optional encounter cannot award material (15.650011ms)
+✔ V3 envelope does not bypass the complete native decoder at the campaign write boundary (6.772538ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1972.101495

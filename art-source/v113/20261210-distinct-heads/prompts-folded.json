@@ -1,0 +1,15 @@
+{
+  "generator": "built-in image_gen",
+  "purpose": "Folded-mouth state for each new original project head. Bare anatomy; separately worn biomask is not painted into this source.",
+  "formatExport": "PNG generation converted losslessly to WebP, with no crop, resize, recolor or painted edits.",
+  "variants": [
+    {
+      "key": "youngFoldedV2",
+      "prompt": "Use case: precise-object-edit. Edit the provided image of one ADULT non-human science-fiction alien head, a nonviolent video-game portrait on transparent background. Change only the mouth expression to a fully CLOSED resting mouth: the four external jaw lobes fold inward tightly, all ivory tusks tuck safely inside, no projecting teeth. Keep exactly the same upper skull, eyes, brow, neck, spotting, colors, pose, rendering style, pixel dimensions and position on the canvas. No other changes, no injury, no blood, no scene, no body, no equipment, no text. Preserve genuine transparency and original canvas. This is simply the neutral closed-mouth animation state of the same adult alien."
+    },
+    {
+      "key": "huntressFoldedV2",
+      "prompt": "Use case: precise-object-edit. Project sprite EDIT TARGET is image 1, the adult huntress Yautja head. Create its exact corresponding CLOSED / MANDIBLES-FOLDED state for wearing a rigid biomask. Change ONLY the lower mouth and its four external mandibles: all four lobes and tusks fold inward tight against the face, mouth shut, a compact tucked face silhouette with no tusk tips projecting outward. Keep the entire upper skull, brow, eyes, cheeks outside the mouth joint, neck, anatomical dread roots, spotting, colors, pixel-rendered art style, three-quarter angle facing right, light, dimensions, scale, and position IDENTICAL. Do not recenter, rotate, zoom, shorten the neck or redesign the head. Preserve original transparent canvas and all transparent margins exactly. No mask is drawn: this remains BARE ANATOMY, only a folded jaw configuration that will receive a separate mask layer in the game. No equipment, jewelry, markings, effects, text, frame or other objects. ONE single same-sized head in same position, genuine transparent alpha."
+    }
+  ]
+}

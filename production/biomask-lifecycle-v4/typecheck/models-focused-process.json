@@ -1,0 +1,10 @@
+{
+  "exitCode": 0,
+  "durationSeconds": 5.228,
+  "maxRssKiB": 1163568,
+  "command": [
+    "node",
+    "--max-old-space-size=1200",
+    "/tmp/biomask-v4-focused-ts.mjs"
+  ]
+}

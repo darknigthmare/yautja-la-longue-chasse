@@ -1,0 +1,167 @@
+{
+  "scope": "Actual ApprenticeTrialPanelV5 + CompanionQuartersScene and production save writer in a declared QA host; canonical CPU-return admission, no browser combat or full GameClient navigation.",
+  "sourceHashes": {
+    "app/game/ApprenticeTrialPanelV5.tsx": "b2ee93c2da55581dea4855ad36ad44a7dd199be8fbfff1a9ba5d29e23dac60ff",
+    "app/game/ApprenticeTrialPanelV5.module.css": "9940efad02b880578b23cabe2fa877dfffd3682eb015138addccd6a8dec55bfb",
+    "app/game/CompanionQuartersScene.tsx": "3f1b43507078e283eb0049a05f67dd18de0bd9e3c8780809e7636eaff1c799af",
+    "app/game/CompanionQuartersScene.module.css": "f90c7523de93591ffa8034617e20c760b13be8ae283356c348c0c797100608c3",
+    "app/game/HunterRigPreview.tsx": "32fa51c82c068062d933063fa044f1afc5208bdba3c9c2d74d1922f4ea4dcccf",
+    "app/game/systems/apprenticeTrialV5.ts": "b5f7ff0c8e34b475e5c2884e3c34662b7a7f7ed83e182b64a6d1382800dcd662",
+    "app/game/systems/apprenticeTrialNativeV5.ts": "4b2ead0ff3dee716e6b247555f6279421f9020a926d05dda4c6a91c9c2bf5fce",
+    "app/game/systems/apprenticeTrialProfilesV5.ts": "9814e96a6bed0075500f7c7d6f36845f95b80bb96122f09e822d78b5821b9898",
+    "app/game/systems/apprenticeMentorshipV2.ts": "d5578c4cea8586dbdeab6df8d968908a976aca2a7306039f3357782167ee2be7",
+    "app/game/systems/companionResidence.ts": "1467960a253aaf0167ae7c7440869a7f845588c73a5682992d2ab0d34823f11e",
+    "app/game/save.ts": "0340986b7605f50e3367cecc69d3c81c65ce8c1546638f0c1e57e120626b1f87",
+    "app/game/types.ts": "88ff413d88e6f4f3aa3114d114d4dbc2c6cd6bc494d5ccfac1e4a99696563f78",
+    "app/globals.css": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d",
+    "tests/helpers/apprentice-trial-v5-fixture.mjs": "201761b9544a3bd3aa9dfb9c07ef4256dbc49752c30cd512073e4e56a2ae8b84",
+    "scripts/qa-apprentice-trial-v5.mjs": "d332e9126059d5daa0188059350f931d231c9ec590cfac0acd09c2aab9d94f65"
+  },
+  "mode": "isolated-native-rig-comparison",
+  "bundleSha256": "e31a5ec9fbf410dd99197ea71b6a980707fc31a32c2a39897c8b70c7ec4ca01c",
+  "apprenticeId": "apprentice-narek",
+  "witnessId": "karhek",
+  "desktop": "1280x900",
+  "mobile": "390x844",
+  "selectedAssets": 83,
+  "selectedAssetsMissing": 0,
+  "assetPreparationFailures": [],
+  "checks": {
+    "sameNativeHeadAndMaskGeometryWithoutCamera": true
+  },
+  "pageErrors": [],
+  "commandErrors": [],
+  "rigComparison": {
+    "appearance": {
+      "presetId": "custom",
+      "headStyleId": "legacy-clan",
+      "trophyAdornmentId": "none",
+      "laserColorId": "amber",
+      "bodyMorphId": "super",
+      "skinId": "dark-mottle",
+      "biomaskId": "clan-carapace-sombre",
+      "dreadStyleId": "classic",
+      "dreadTintId": "obsidian",
+      "armorStyleId": "super",
+      "armorTintId": "obsidian"
+    },
+    "pose": {
+      "size": 108,
+      "pose": "idle",
+      "phase": 0,
+      "speed": 0,
+      "facing": 1,
+      "maskWorn": true
+    },
+    "archive": {
+      "mask": "clan-carapace-sombre",
+      "body": "super",
+      "headStyle": "legacy-clan",
+      "pose": "idle",
+      "facing": "right",
+      "head": {
+        "src": "/game/customisation/biomasks/rig-heads/super-legacy-clan.webp",
+        "parents": [
+          {
+            "tag": "IMG",
+            "transform": "translate(0%, 0%) matrix(1, 0, 0, 1, 0, 0)",
+            "left": "0px",
+            "top": "0px",
+            "width": "100%",
+            "height": "100%"
+          }
+        ],
+        "relative": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "biomask": {
+        "src": "/game/assets/v3/actors/yautja/hunter/masks/registered/berserker.webp",
+        "parents": [
+          {
+            "tag": "IMG",
+            "transform": "",
+            "left": "-22.8545%",
+            "top": "-9.31424%",
+            "width": "142.222%",
+            "height": "142.222%"
+          },
+          {
+            "tag": "SPAN",
+            "transform": "translate(0%, 0%) matrix(1, 0, 0, 1, 0, 0)",
+            "left": "0px",
+            "top": "0px",
+            "width": "100%",
+            "height": "100%"
+          }
+        ],
+        "relative": {
+          "x": -0.22844345420965803,
+          "y": -0.09307465264769195,
+          "width": 1.0000003545557399,
+          "height": 1.4221642694368024
+        }
+      }
+    },
+    "isolated": {
+      "mask": "clan-carapace-sombre",
+      "body": "super",
+      "headStyle": "legacy-clan",
+      "pose": "idle",
+      "facing": "right",
+      "head": {
+        "src": "/game/customisation/biomasks/rig-heads/super-legacy-clan.webp",
+        "parents": [
+          {
+            "tag": "IMG",
+            "transform": "translate(0%, 0%) matrix(1, 0, 0, 1, 0, 0)",
+            "left": "0px",
+            "top": "0px",
+            "width": "100%",
+            "height": "100%"
+          }
+        ],
+        "relative": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "biomask": {
+        "src": "/game/assets/v3/actors/yautja/hunter/masks/registered/berserker.webp",
+        "parents": [
+          {
+            "tag": "IMG",
+            "transform": "",
+            "left": "-22.8545%",
+            "top": "-9.31424%",
+            "width": "142.222%",
+            "height": "142.222%"
+          },
+          {
+            "tag": "SPAN",
+            "transform": "translate(0%, 0%) matrix(1, 0, 0, 1, 0, 0)",
+            "left": "0px",
+            "top": "0px",
+            "width": "100%",
+            "height": "100%"
+          }
+        ],
+        "relative": {
+          "x": -0.22844328703703703,
+          "y": -0.09307484567901235,
+          "width": 1,
+          "height": 1.4221643518518519
+        }
+      }
+    },
+    "interpretation": "The same head/mask resources and identical internal transforms reproduce the visible alignment outside CompanionQuartersScene. The review camera uses only common positive scale and translation; no mask matrix was modified."
+  },
+  "status": "passed",
+  "missingAssetRequests": [],
+  "servedAssetCount": 83
+}

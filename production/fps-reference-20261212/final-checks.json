@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "finishedAt": "2026-12-12T09:18:32.736Z",
+  "technicalReferenceScopePassed": true,
+  "catalogueWideCanonicalFidelityCertified": false,
+  "sourceBaseCommit": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "checks": [
+    {
+      "name": "source-build",
+      "result": "production/fps-reference-20261212/source-build-result.json",
+      "sha256": "53570a153de17f6105612db59d2b2b368cac740c6a919f83bdd040f19ae52691"
+    },
+    {
+      "name": "typegen",
+      "result": "production/fps-reference-20261212/typegen-result.json",
+      "sha256": "8ae20a44e786865e1c07e950c43bd8300ef7ffe4cf9e9a823f2e2477b3ef621c"
+    },
+    {
+      "name": "typecheck",
+      "result": "production/fps-reference-20261212/typecheck-result.json",
+      "sha256": "5c0376ba9424878efdd21be9db96c1fd678c273b954926b2fa47a634d194ecbe"
+    },
+    {
+      "name": "lint",
+      "result": "production/fps-reference-20261212/lint-result.json",
+      "sha256": "9c06b5e9929b07fd6f2472677eedf7ebd80d1f253090d9231fba0359fd3732d6"
+    },
+    {
+      "name": "regressions",
+      "result": "production/fps-reference-20261212/regressions-result.json",
+      "sha256": "96862a701befc5ccc19566d43a34e43a3bcdb191d2cf79f1de85f5da046c24c0",
+      "counts": {
+        "tests": 391,
+        "suites": 0,
+        "pass": 391,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "gallery-core",
+      "result": "production/fps-reference-20261212/final/gallery-core/browser-report.json",
+      "sha256": "95b47213239dbba4692af6242ee2187599d34eb2c4b948c3daf8a95546d179b9",
+      "captures": 45,
+      "checks": 45
+    },
+    {
+      "name": "gallery-folded",
+      "result": "production/fps-reference-20261212/final/gallery-folded/browser-report.json",
+      "sha256": "1827c860342da06edfbe7c9b000604bee1cf53e20132782d855fd212258f3143",
+      "captures": 3,
+      "checks": 3
+    },
+    {
+      "name": "gallery-legacy",
+      "result": "production/fps-reference-20261212/final/gallery-legacy/browser-report.json",
+      "sha256": "d65f58499d1ecd2fd4968238d6a74e2cb1d5a1e3dd0bb3185980d3da1986114d",
+      "captures": 4,
+      "checks": 4
+    },
+    {
+      "name": "native-mobile",
+      "result": "production/fps-reference-20261212/final/native-mobile/browser-report.json",
+      "sha256": "b1157e625e0b77d31334118ab0d4590b1d8ce3abd4a0847a0776fe2f21e242d7",
+      "captures": 4,
+      "checks": 7
+    },
+    {
+      "name": "native-fixed-portrait",
+      "result": "production/fps-reference-20261212/final/native-fixed-portrait/browser-report.json",
+      "sha256": "79fa4c4ff1e152bffec0139e6c36b1ec44a1ff7dd907875815c6d5a54c512474",
+      "captures": 2,
+      "checks": 5
+    },
+    {
+      "name": "isles",
+      "result": "production/fps-reference-20261212/final/isles/browser-report.json",
+      "sha256": "cdd1d6d46601f4a116a59692518a54c161f65d114ba50f321fa407c4f74eff4b",
+      "captures": 2,
+      "checks": 3
+    }
+  ],
+  "qualification": "production/fps-reference-20261212/final/qualification.json",
+  "qualificationSha256": "05b06cbdc42858ffa378b216085c436af73870184d94213a84491762ff8a16ac",
+  "staticPresentations": 52,
+  "actualInputChecks": 15,
+  "captureFilesVerified": 66,
+  "uniqueCaptureSha256Count": 66,
+  "captureKinds": {
+    "gallery": 52,
+    "host-raw": 8,
+    "host-viewport": 6
+  },
+  "visualReview": "production/fps-reference-20261212/visual-review-final.json",
+  "visualReviewSha256": "502204d33be9a615c05f4edb4a54df849c4ec391d289c20c443a8cea46cc46d4",
+  "authoredForegroundsActuallyPainted": [
+    "/game/assets/fps/reference-v1/avp-computer.png",
+    "/game/assets/fps/reference-v1/avp-medicomp.png",
+    "/game/assets/fps/reference-v1/avp-rifle.png",
+    "/game/assets/fps/reference-v1/avp-wristblades.png",
+    "/game/assets/fps/reference-v1/classic-computer.png",
+    "/game/assets/fps/reference-v1/classic-medicomp.png",
+    "/game/assets/fps/reference-v1/classic-rifle.png",
+    "/game/assets/fps/reference-v1/classic-wristblades.png",
+    "/game/assets/fps/reference-v1/feral-computer.png",
+    "/game/assets/fps/reference-v1/feral-medicomp.png",
+    "/game/assets/fps/reference-v1/feral-rifle.png",
+    "/game/assets/fps/reference-v1/feral-wristblades.png"
+  ],
+  "generatedSourcesVerified": 26,
+  "dependenciesUnchanged": true,
+  "historicalCommittedEvidenceUnchanged": true,
+  "previews": "production/fps-reference-20261212/final/previews/provenance-index.json",
+  "previewsSha256": "7268f03fb5e26dc69a00470a8ffb498cd7902d120e0cdc28d484e722ad257924",
+  "previewSourcesVerified": 15,
+  "scope": "Four reference compositions across three game families. 52 static presentations and 15 actual input checks. Source-only vinext compilation omits DLC, audio and biome prebuild in this partial checkout.",
+  "limitations": [
+    "Generated original studies retain generated-unvalidated status. No franchise 1:1 certification.",
+    "The new rifle foreground is reserved for the Broken Tusk model. Other rifles retain their source and hand fallback.",
+    "Portrait framing may crop parts of the weapon, bracers and fingers outside the viewport.",
+    "Positive healing GUI witness covers native mobile. Isles positive heal timing has unit coverage, with GUI checks for full-health refusal, charge and fire."
+  ],
+  "manifest": "production/fps-reference-20261212/delivery-manifest.json",
+  "manifestSha256": "389516a88e3ed9a52b3540448cf5b18352076d131cd3aa2879cadba7567969ff"
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "method": "Byte-identical selection from the immutable final raw outputs. No cropping, editing, synchronization or new gameplay frame is implied.",
+  "captures": [
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-rest-vp.png",
+      "source": "production/fps-lock-arsenal-20261210/native-mobile-final/native-rest-vp-canvas.png",
+      "sha256": "c8bf4de73d2635de24520f12539beb1de6cf7bbc4466ac2218eef3fc9881239f",
+      "bytes": 1562979,
+      "scope": "Actual native manual firing point at the vanishing point; laser off."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-search-1.png",
+      "source": "production/fps-lock-arsenal-20261210/native-mobile-final/native-search-1-searching-canvas.png",
+      "sha256": "c8b36adf8f33222c1d18853eea933fc2493e4f16bd3551a635bf59600c265501",
+      "bytes": 1563267,
+      "scope": "Actual clock-sampled searching phase; no acquired lock or closed triangle."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-search-2.png",
+      "source": "production/fps-lock-arsenal-20261210/native-mobile-final/native-search-2-searching-canvas.png",
+      "sha256": "64e850bf788fbdd93b5ea9c5a3657665f828087aff3513622acc43300b881e5f",
+      "bytes": 1563336,
+      "scope": "Second actual native searching sample; same aim centre, animated points."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-acquiring.png",
+      "source": "production/fps-lock-arsenal-20261210/native-mobile-final/native-acquisition-1-acquiring-canvas.png",
+      "sha256": "ee5cc59da4abf2deb2e98ba3c61e9a064a074d0ec3e131d3c84bb17fbc4acc65",
+      "bytes": 1564189,
+      "scope": "Actual native progress strictly between0 and1, synchronously sampled raw canvas."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-locked-mobile.png",
+      "source": "production/fps-lock-arsenal-20261210/native-mobile-final/native-acquisition-2-locked-canvas.png",
+      "sha256": "246b6e9db0d260be00269c8ceb217cebac79e9c2b309b7f9679e661b37fef6ef",
+      "bytes": 1564321,
+      "scope": "Actual native target progress1, synchronously sampled closed triangle."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-locked-fixed.png",
+      "source": "production/fps-lock-arsenal-20261210/native-fixed-final/native-acquisition-2-locked-canvas.png",
+      "sha256": "6022d80dd9c165c6a5066d12e5b9508bc8c38a881efaff1e7f1dbf23fdd3751f",
+      "bytes": 1564127,
+      "scope": "Actual fixed-mode native target progress1, not a technical gallery slider."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-locked-portrait.png",
+      "source": "production/fps-lock-arsenal-20261210/native-portrait-final/native-acquisition-2-locked-canvas.png",
+      "sha256": "c4b8007b9165e4fbd6b1f39877b742e62a3dd0e4cb0fc85d39cae75570ebfd32",
+      "bytes": 411952,
+      "scope": "Actual390px fixed-mode native target progress1; peripheral hidden mounting area not visually certified."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/native-owned-sensor-portrait.png",
+      "source": "production/fps-lock-arsenal-20261210/native-portrait-final/native-owned-gear-0-viewport.png",
+      "sha256": "6a8ec09004cc983e0cd7992611f1cc6287fe4d499879510412c6f30bc8550147",
+      "bytes": 324684,
+      "scope": "Actual equipped sensor deployed by primary click, with one charge debited; consecutive viewport capture."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/isles-fixed-search-portrait.png",
+      "source": "production/fps-lock-arsenal-20261210/isles-final/isles-fixed-offset-search-viewport.png",
+      "sha256": "5d15af977b46e527693bcb566e74f1ce566e2a0f10a022a4b4c80d9db7af8607",
+      "bytes": 141079,
+      "scope": "Actual WebGL2 host in fixed mode with independent angular aim; searching only, no positive lock on the empty island."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/isles-owned-decoy-portrait.png",
+      "source": "production/fps-lock-arsenal-20261210/isles-final/isles-owned-gear-1-viewport.png",
+      "sha256": "fd4f940c7d12b06fa766257e7675434f203becb68a935d3a21b90ce9c2e2a3b6",
+      "bytes": 102317,
+      "scope": "Actual equipped decoy primary action, charge debit and native gear receipt."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/gallery-jungle-manual.png",
+      "source": "production/fps-lock-arsenal-20261210/gallery-measured-final/gallery-model-jungle-plasmacaster-desktop-manual.png",
+      "sha256": "cbcf249a578676df4c85dbfa77853ea08c92feb3b5c658db4082300ebc7fe4ba",
+      "bytes": 438119,
+      "scope": "Technical static renderer presentation of the inspected Jungle source axis, not a played shot."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/gallery-city-manual-portrait.png",
+      "source": "production/fps-lock-arsenal-20261210/gallery-measured-final/gallery-model-city-plasma-caster-portrait-manual.png",
+      "sha256": "b223a6a52cbd63b167a4d3c7951760e89e76c11077de28e160e1bc6f85974de9",
+      "bytes": 98103,
+      "scope": "Technical static City source presentation; only the peripheral visible barrel portion is visually observed."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/selected/gallery-sword-default.png",
+      "source": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-sword-desktop-rest.png",
+      "sha256": "bd3a87a9061db4eb34707529717abe6a3141d79054df4c2ae37a01e4f902ab66",
+      "bytes": 317224,
+      "scope": "Technical static default source presentation, not an attack or an inventory grant."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: one final 1987, 1997 or 2004 route threatens only historical companions who really joined
+ok 1 - one final 1987, 1997 or 2004 route threatens only historical companions who really joined
+  ---
+  duration_ms: 6.955667
+  type: 'test'
+  ...
+# Subtest: uncompleted historical recruitment gets its own warning; other contacts remain safe
+ok 2 - uncompleted historical recruitment gets its own warning; other contacts remain safe
+  ---
+  duration_ms: 0.551156
+  type: 'test'
+  ...
+# Subtest: a confirmed route consent is only reusable for the same owner, voyage, era and people
+ok 3 - a confirmed route consent is only reusable for the same owner, voyage, era and people
+  ---
+  duration_ms: 0.539628
+  type: 'test'
+  ...
+# Subtest: real route stores an inspectable consent in its manifest, old trip without it stays compatible
+ok 4 - real route stores an inspectable consent in its manifest, old trip without it stays compatible
+  ---
+  duration_ms: 2.758161
+  type: 'test'
+  ...
+# Subtest: mission in the same era and reading the warning do not cause a time jump
+ok 5 - mission in the same era and reading the warning do not cause a time jump
+  ---
+  duration_ms: 0.888511
+  type: 'test'
+  ...
+# Subtest: paid quarters and companions deployed on a mission block the time jump before travel
+ok 6 - paid quarters and companions deployed on a mission block the time jump before travel
+  ---
+  duration_ms: 1.401679
+  type: 'test'
+  ...
+# Subtest: departure alert names unfinished farewell interviews, but preserves completed memories
+ok 7 - departure alert names unfinished farewell interviews, but preserves completed memories
+  ---
+  duration_ms: 2.234917
+  type: 'test'
+  ...
+# Subtest: visible game dialog provides reversible confirmation and names affected companions
+ok 8 - visible game dialog provides reversible confirmation and names affected companions
+  ---
+  duration_ms: 1.639035
+  type: 'test'
+  ...
+# Subtest: the clan dashboard counts only real historic allies and shows how many safe routes remain
+ok 9 - the clan dashboard counts only real historic allies and shows how many safe routes remain
+  ---
+  duration_ms: 1.651654
+  type: 'test'
+  ...
+# Subtest: a started contact and a completed field receipt produce different pre-departure advice
+ok 10 - a started contact and a completed field receipt produce different pre-departure advice
+  ---
+  duration_ms: 1.361189
+  type: 'test'
+  ...
+# Subtest: dashboard previews are read-only and the timeline panel renders real loyalty deadlines
+ok 11 - dashboard previews are read-only and the timeline panel renders real loyalty deadlines
+  ---
+  duration_ms: 0.539338
+  type: 'test'
+  ...
+# Subtest: historical recruits missing in battle or recovering from injuries are protected at both ends
+ok 12 - historical recruits missing in battle or recovering from injuries are protected at both ends
+  ---
+  duration_ms: 1.500738
+  type: 'test'
+  ...
+# Subtest: controller and keyboard isolate the irreversible warning from background buttons
+ok 13 - controller and keyboard isolate the irreversible warning from background buttons
+  ---
+  duration_ms: 2.067146
+  type: 'test'
+  ...
+# Subtest: future-version and unreadable companion registers block a film threshold before route engagement
+ok 14 - future-version and unreadable companion registers block a film threshold before route engagement
+  ---
+  duration_ms: 1.750492
+  type: 'test'
+  ...
+# Subtest: all five historical film characters have three farewell choices and zero implied ownership
+ok 15 - all five historical film characters have three farewell choices and zero implied ownership
+  ---
+  duration_ms: 0.494871
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8146.835008

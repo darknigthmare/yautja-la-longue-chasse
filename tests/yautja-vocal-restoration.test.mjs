@@ -73,8 +73,11 @@ test('unavailable graph never queues a one-shot or allocates a voice',()=>{
 test('only a real loaded take can replace synthesis and keeps its authored envelope',()=>{
  const buffer={duration:1.75},f=fixture({'yautja-growl-02':buffer});const receipt=f.channel.cue('growl',{maskClosed:true});
  assert.equal(receipt.source,'recording');assert.equal(receipt.duration,1.75);assert.equal(f.sources.length,1);assert.equal(f.sources[0].buffer,buffer);
- const filter=f.sources[0].connections[0],gain=filter.connections[0].gain;assert.equal(filter.frequency.value,1050);
- assert.ok(gain.calls.some(call=>call.type==='set'&&call.value===.84&&call.at>11.7));
+ const filter=f.sources[0].connections[0],gain=filter.connections[0].gain;
+ assert.equal(filter.frequency.value,12000,'the authored take stays open upstream of the live mask');
+ assert.ok(gain.calls.some(call=>call.type==='set'&&call.value===1&&call.at>11.7),'the recording retains its complete envelope');
+ const maskGain=filter.connections[0].connections[0].connections[0];
+ assert.equal(maskGain.gain.value,.84);assert.equal(maskGain.connections[0].frequency.value,1050);
  assert.equal(Object.values(YAUTJA_VOCAL_RECORDING_SLOTS).flat().length,15);
 });
 test('closed masks soften synthesis without muting Feral or altering cue duration',()=>{

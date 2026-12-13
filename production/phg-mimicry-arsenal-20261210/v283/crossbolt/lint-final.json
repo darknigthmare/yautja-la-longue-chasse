@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-10T14:04:15.701694+00:00",
+  "sourceHashes": {
+    "app/game/systems/phgCrossboltV282.ts": "9c4bce134d221a93613abab4f919b0ad11a87a2baed0dba1d42986057ef938ff",
+    "tests/phg-crossbolt-native-v282.test.mjs": "e68c64312198445b54d09be10c3c28a8211ae44756d0f4039313362977a38d5c",
+    "scripts/qa-phg-crossbolt-v282.mjs": "970451f36ebdc2cc801aea100937cb8d3b06a395fd85cd30c2dabeb7a70eee10",
+    "tests/browser/phg-crossbolt-v282.fixture.jsx": "1e7003dd23847046370f406f8c7ad05a92367bd106cc87e692927368ce8644e7"
+  },
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/systems/phgCrossboltV282.ts",
+    "tests/phg-crossbolt-native-v282.test.mjs",
+    "scripts/qa-phg-crossbolt-v282.mjs",
+    "tests/browser/phg-crossbolt-v282.fixture.jsx"
+  ],
+  "exitCode": 0,
+  "sourcesStable": true
+}

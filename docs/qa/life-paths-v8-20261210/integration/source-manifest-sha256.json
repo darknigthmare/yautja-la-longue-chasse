@@ -1,0 +1,110 @@
+{
+  "scope": "Current V8 code, fixture, recipe, checker, runtime declaration and workflow sources. Sources are frozen before publication.",
+  "entries": [
+    {
+      "path": ".github/workflows/life-paths-v3.yml",
+      "bytes": 42632,
+      "sha256": "65b79c170f20430cd4f2f3c22076dc602885895c5a019e5800454ebf102b05cb"
+    },
+    {
+      "path": "app/game/GalacticChronologyPanelV1.tsx",
+      "bytes": 6900,
+      "sha256": "624b9f56df8875470e7d4ebe59e1f81f3ae071d330487360f21c361c0e18a8bf"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 732872,
+      "sha256": "9a7a460553f2c1387e1e72ee2a6c91895ee02df6f31379ba515a647279d45e92"
+    },
+    {
+      "path": "app/game/LifePathsPanelV1.tsx",
+      "bytes": 27303,
+      "sha256": "97e04fdbc8cd87f91d3e58a4b5b9d1908c7f1401af78780bfbef66bc75ee4e79"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 185223,
+      "sha256": "496323a472401781ea0cc507f7404aaef4f715a4cacb9c32d1ecba9013437663"
+    },
+    {
+      "path": "app/game/systems/apprenticeLifeReadoutV8.ts",
+      "bytes": 3516,
+      "sha256": "a759a59957c529832787d70d9a1c28a0128c064ce56e12d674d6be419096282f"
+    },
+    {
+      "path": "app/game/systems/chronologyArrivalClockV8.ts",
+      "bytes": 11331,
+      "sha256": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5"
+    },
+    {
+      "path": "app/game/systems/galacticChronologyV1.ts",
+      "bytes": 6398,
+      "sha256": "7b0b5d91116a6124dbae0661428a3b67c478d0c2027f0890c16ab63383156649"
+    },
+    {
+      "path": "app/game/systems/lifePathsV1.ts",
+      "bytes": 27864,
+      "sha256": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b"
+    },
+    {
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "bytes": 99464,
+      "sha256": "e6783b486a5ab0449920b1411b82e06cce65518d404bdd0ec245b21b0bce283c"
+    },
+    {
+      "path": "app/game/systems/successionV6.ts",
+      "bytes": 7662,
+      "sha256": "c398f31721c8abc35f45baf176c07420b5ddbe0bf18802fb67170ff9f54c908f"
+    },
+    {
+      "path": "scripts/check-life-paths-v5-types.mjs",
+      "bytes": 5330,
+      "sha256": "386ba378321c71b3bd82efc8f0eb8f2b6be7f5c002b233706161d0ab584ffd5f"
+    },
+    {
+      "path": "scripts/qa-life-memory-v8.mjs",
+      "bytes": 11733,
+      "sha256": "185d687236e05bad3f49654c67c0f9561c54338ed61feca672ed2c32bad06106"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 251545,
+      "sha256": "773e4de88f1638e815b68614853cafb2a55aea2373718103c07b3bbfb4eb8332"
+    },
+    {
+      "path": "tests/browser/life-memory-v8.fixture.tsx",
+      "bytes": 2342,
+      "sha256": "630e1dff2a7da2e5bff69efcb4f1e20fcae665f51f5d0b8fb0fac1746221d68c"
+    },
+    {
+      "path": "tests/chronology-arrivals-v8.test.mjs",
+      "bytes": 15240,
+      "sha256": "1f89b7fa23a5cdd26c34161e068e30a4434b029efeabd04973f440615066a228"
+    },
+    {
+      "path": "tests/chronology-campaign-v8.test.mjs",
+      "bytes": 15501,
+      "sha256": "cab2d8f8b71052b5b4e00d50206c155573f3540739d09968f6b59bfddc15cebc"
+    },
+    {
+      "path": "tests/helpers/chronology-campaign-v8.mjs",
+      "bytes": 8039,
+      "sha256": "51c1838fe00c3f5c814a07a6505a46158ddc1c91e4fc8414946e07925e4865c5"
+    },
+    {
+      "path": "tests/helpers/life-memory-v8-fixtures.mjs",
+      "bytes": 7755,
+      "sha256": "5a8fb80ebc8cc1cf1682a7aac920ee221e9540c996accd0ffc0466bed64b8e33"
+    },
+    {
+      "path": "tests/life-path-memory-v8.test.mjs",
+      "bytes": 9935,
+      "sha256": "2f6d629128d53192cc9ac4e6fc1facb780cbc5cfb96dc2467d87e34df8f9ad22"
+    },
+    {
+      "path": "tests/space-routes-v159.test.mjs",
+      "bytes": 17691,
+      "sha256": "4436d9e3494003b06fbe4d82ab9309add274b978e948b66b6c6835a16bede0d1"
+    }
+  ]
+}

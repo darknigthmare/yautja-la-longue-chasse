@@ -1,0 +1,261 @@
+{
+  "status": "PASS_REMOTE_HEAD_BLOBS_RECOVERED",
+  "assets": 23,
+  "bytes": 4320168,
+  "rows": [
+    {
+      "path": "public/game/homeworld/traversal-v231/ground-ruins.webp",
+      "url": "/game/homeworld/traversal-v231/ground-ruins.webp",
+      "bytes": 443802,
+      "gitBlob": "db67d729731612924690b03f8ab37f409c43dd9f",
+      "sha256": "8c9824f58a1461db849c5924d5bc2d6625e9cd871b1faca4bfecacd3ac5664bc",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/ancient-hunt-obelisk.webp",
+      "url": "/game/homeworld/traversal-v231/ancient-hunt-obelisk.webp",
+      "bytes": 209098,
+      "gitBlob": "cc1870741e9d9cb983acf36ae290b3aef393d3aa",
+      "sha256": "4427ef21c94c1b975dbe25b886d11dd316250c7dbb0349d64810e4e9e49825de",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/gate-right.webp",
+      "url": "/game/homeworld/instances-v241/gate-right.webp",
+      "bytes": 73714,
+      "gitBlob": "baccf75f5951aa023e314b6826c2382171268977",
+      "sha256": "e20712e50cdbc2d150f0458d540ef7fd40131800e40ceb992b40fd60fe58f3e2",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/gate-left.webp",
+      "url": "/game/homeworld/instances-v241/gate-left.webp",
+      "bytes": 71756,
+      "gitBlob": "ec55c61e3e50cf07571b463264ff3c18c79e686d",
+      "sha256": "2d6b57989714c98e902025b22b0a69e28fb6794a4326a9b7c361da7986db7154",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/ceremonial-waystone.webp",
+      "url": "/game/homeworld/traversal-v231/ceremonial-waystone.webp",
+      "bytes": 316134,
+      "gitBlob": "7224c168a18ab08790b4a5d040edb391db67be28",
+      "sha256": "791091992ff9155121282e5438b2c426f0f3a927159857f1ee64437104be44e2",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/brazier.webp",
+      "url": "/game/homeworld/instances-v241/brazier.webp",
+      "bytes": 100142,
+      "gitBlob": "c9a8c092fee7ab4f24206ceb307412cc7c85c500",
+      "sha256": "f38335d467454a928d19035e74672b80d268c1670f249e5597ecbb07c1879461",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/cistern.webp",
+      "url": "/game/homeworld/instances-v241/cistern.webp",
+      "bytes": 131458,
+      "gitBlob": "7b3d0f4f90c1cf6729b989c84dd90b59e867b7ac",
+      "sha256": "77b77a7b4987a208ddc9295ae9b4b539ef9e56edc4b630ebfa35f4fd98a4a992",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/basalt-plinth.webp",
+      "url": "/game/homeworld/instances-v241/basalt-plinth.webp",
+      "bytes": 151368,
+      "gitBlob": "2e063effed07d2024732210dfd63ff9b42e5b3b9",
+      "sha256": "8751a4dd8402f66b2cc8cdcf399a413387f9d04f160c266b4f0c4b6783ed097a",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/memory-stele.webp",
+      "url": "/game/homeworld/instances-v241/memory-stele.webp",
+      "bytes": 103754,
+      "gitBlob": "b1b7d8830bb64e095dabe13df2346506daf026e6",
+      "sha256": "3a6b73e267f589cb4d07942ac3029825650074167cb63e37b842acf5e44d385c",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/thermal-vent.webp",
+      "url": "/game/homeworld/instances-v241/thermal-vent.webp",
+      "bytes": 105052,
+      "gitBlob": "f98fe57d8ea00b3da261225d77881e4b1bc19fd2",
+      "sha256": "897a8a92e160c38e8b1362c2c7a21d92749564ad6fa9811066648116d3511ed5",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/workbench.webp",
+      "url": "/game/homeworld/instances-v241/workbench.webp",
+      "bytes": 105080,
+      "gitBlob": "0c606b75731fa2057ccb393197074ad8e341cca1",
+      "sha256": "bbcbd00c707f91033591bc726323521f83b6ec0bc163ccee6d0f82238f75570d",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/roof-canopy.webp",
+      "url": "/game/homeworld/instances-v241/roof-canopy.webp",
+      "bytes": 88180,
+      "gitBlob": "925f973511a357221254967c45f57667a03f199a",
+      "sha256": "c9735ab0a8fd3bbd727a02f0e3c8f2adaedd7e2abc1854623d7c2fa26c4b8b1b",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/gate-lintel.webp",
+      "url": "/game/homeworld/instances-v241/gate-lintel.webp",
+      "bytes": 63936,
+      "gitBlob": "21639b00f620e3755e503be109709dcdc21b89c8",
+      "sha256": "a02a602cb7d2c410eaa1d38b70822d53c2a1464dfc815be6c396a2511f1254d5",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/ground-jungle.webp",
+      "url": "/game/homeworld/traversal-v231/ground-jungle.webp",
+      "bytes": 428542,
+      "gitBlob": "dbfb806c8ac59ca21baf62c8edc31b628c182524",
+      "sha256": "e948801a10963b52c81f1d9c11d13d320bf785b88b3775a1a32e4646999a1db1",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/watchtower.webp",
+      "url": "/game/homeworld/instances-v241/watchtower.webp",
+      "bytes": 88392,
+      "gitBlob": "908f7e191aa0c85b5a3f51f28028fcb724a8e6ec",
+      "sha256": "13834aaf99b05201301eb224f67dd8e81b5f58c44229539ea90f7ac2e5ee1737",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/rear-wall.webp",
+      "url": "/game/homeworld/instances-v241/rear-wall.webp",
+      "bytes": 147966,
+      "gitBlob": "5a325e0b15993822588b37449c2862c4f2830262",
+      "sha256": "302c161753d0103e405daa606abf61cf4c8306cf0ee1ff0d9a144564dddfa086",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/instances-v241/side-wall.webp",
+      "url": "/game/homeworld/instances-v241/side-wall.webp",
+      "bytes": 67640,
+      "gitBlob": "7a8eb1ae7ab63d93cb7ed365120b9a95744d6e77",
+      "sha256": "dcd35573506accbe522242831bbddb1419e920fbb13d0c0b637fd45bcf6d2b27",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v236/pillar-jungle-cache.webp",
+      "url": "/game/homeworld/traversal-v236/pillar-jungle-cache.webp",
+      "bytes": 244822,
+      "gitBlob": "4333b2b5d2c391478b47163946b1f14d567b87ce",
+      "sha256": "829808b75abeb4752ea4d8935c6068be418261a9c020950d4d4fe29299c39109",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/surface-water.webp",
+      "url": "/game/homeworld/traversal-v231/surface-water.webp",
+      "bytes": 224354,
+      "gitBlob": "03a4dce2a40fef0af951c45e38cae5bbe891a3b8",
+      "sha256": "89359154713b1f9e145b1100f1664abedd23d7c954c80dde1e7ca336b16b71ac",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/stream-ford.webp",
+      "url": "/game/homeworld/traversal-v231/stream-ford.webp",
+      "bytes": 318654,
+      "gitBlob": "cd761fb81b1c7f161d94e307207ce05a4c1dce15",
+      "sha256": "d1bad181ba0b54b262562885e3c98638723bb04fdf89b3e3b71fc5d3566706e2",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/mountain-ramp.webp",
+      "url": "/game/homeworld/traversal-v231/mountain-ramp.webp",
+      "bytes": 254812,
+      "gitBlob": "f27f0436ee3371665164465dea2ec19d0eb3558c",
+      "sha256": "80b013a329b526b984f1d74f2a1e8e3a8d35fe4b57065b038c1a5301fac885bb",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/jungle-pillar-tree.webp",
+      "url": "/game/homeworld/traversal-v231/jungle-pillar-tree.webp",
+      "bytes": 254842,
+      "gitBlob": "f1e156e16e8c2ae3da2c344905ce7eb453dac45e",
+      "sha256": "293bea2ed2c8548b21c66cb9e875e1cdd05c50263853dca6fe27685a580ded93",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/jungle-canopy-crown.webp",
+      "url": "/game/homeworld/traversal-v231/jungle-canopy-crown.webp",
+      "bytes": 326670,
+      "gitBlob": "495d1796f3fdd733b85ee3f7b3aa02cb951f79b2",
+      "sha256": "28e197a392077b92b4f0fec247f2d9ff539a00fcb2d476a07e6c25e8561f16fa",
+      "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "identicalToLocalHEAD": true,
+      "registeredGitObjectOnly": true,
+      "workingTreeMaterialized": false
+    }
+  ],
+  "note": "These 23 assets were already present in the published V261 tree. The sparse local object database lacked them. Exact remote bytes were verified against HEAD SHA, then registered locally so readPublicAssetV252 can serve them without any asset change in the next commit. The earlier UI captures retain their original missing-decor limitation."
+}

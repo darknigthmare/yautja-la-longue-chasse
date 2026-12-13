@@ -1,0 +1,121 @@
+{
+  "schema": "mimicry-preview-native-completion-v279-1",
+  "capturedAt": "2026-12-10T09:36:23.933Z",
+  "browser": "158.0.8127.0",
+  "ref": null,
+  "method": "Chromium OfflineAudioContext with actual decoded project MP3s and production preview/audio modules",
+  "note": "Offline render checks native ended events and controller state; it does not certify mounted UI or artistic fidelity.",
+  "sources": {
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7",
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/mimicryPreviewV277.ts": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97"
+  },
+  "bundleSha256": "b6154d66309b19919b1d8552a44c19e08e79cac67310cced6e7cec8c0b3196ad",
+  "recordings": [
+    {
+      "clipId": "congo-releve",
+      "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1",
+      "decodedDuration": 4.655083333333334,
+      "starts": 2,
+      "ended": 1,
+      "initial": {
+        "clipId": "congo-releve",
+        "status": "playing"
+      },
+      "beforeUpdate": {
+        "clipId": "congo-releve",
+        "status": "playing"
+      },
+      "afterUpdate": {
+        "clipId": null,
+        "status": "idle"
+      },
+      "afterOneReplayClick": {
+        "clipId": "congo-releve",
+        "status": "playing"
+      },
+      "releasesBeforeDispose": 1
+    },
+    {
+      "clipId": "congo-pirogue",
+      "sha256": "1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845",
+      "decodedDuration": 3.83075,
+      "starts": 2,
+      "ended": 1,
+      "initial": {
+        "clipId": "congo-pirogue",
+        "status": "playing"
+      },
+      "beforeUpdate": {
+        "clipId": "congo-pirogue",
+        "status": "playing"
+      },
+      "afterUpdate": {
+        "clipId": null,
+        "status": "idle"
+      },
+      "afterOneReplayClick": {
+        "clipId": "congo-pirogue",
+        "status": "playing"
+      },
+      "releasesBeforeDispose": 1
+    },
+    {
+      "clipId": "congo-guetteur",
+      "sha256": "878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9",
+      "decodedDuration": 4.0107083333333335,
+      "starts": 2,
+      "ended": 1,
+      "initial": {
+        "clipId": "congo-guetteur",
+        "status": "playing"
+      },
+      "beforeUpdate": {
+        "clipId": "congo-guetteur",
+        "status": "playing"
+      },
+      "afterUpdate": {
+        "clipId": null,
+        "status": "idle"
+      },
+      "afterOneReplayClick": {
+        "clipId": "congo-guetteur",
+        "status": "playing"
+      },
+      "releasesBeforeDispose": 1
+    }
+  ],
+  "clickReceiptAfterAllLayersEnd": null,
+  "checks": [
+    {
+      "name": "congo-releve: natural completion clears preview",
+      "pass": true
+    },
+    {
+      "name": "congo-pirogue: natural completion clears preview",
+      "pass": true
+    },
+    {
+      "name": "congo-guetteur: natural completion clears preview",
+      "pass": true
+    },
+    {
+      "name": "congo-releve: one explicit click requests replay",
+      "pass": true
+    },
+    {
+      "name": "congo-pirogue: one explicit click requests replay",
+      "pass": true
+    },
+    {
+      "name": "congo-guetteur: one explicit click requests replay",
+      "pass": true
+    },
+    {
+      "name": "click receipt ends with its final actual layer",
+      "pass": true
+    }
+  ],
+  "passed": true
+}

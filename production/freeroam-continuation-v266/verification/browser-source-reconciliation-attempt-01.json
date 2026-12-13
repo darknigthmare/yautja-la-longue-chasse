@@ -1,0 +1,204 @@
+{
+  "version": 266,
+  "status": "FAIL",
+  "recordedAtUtc": "2026-12-11T08:43:58.920086+00:00",
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "sourceHashRecords": 2581,
+  "uniqueSourcePaths": 922,
+  "servedAssetRecords": 321,
+  "uniqueServedAssetPaths": 248,
+  "finalCaptureCount": 24,
+  "allSourcesAndAssetsMatch": false,
+  "reports": [
+    {
+      "scope": "young",
+      "report": "production/freeroam-continuation-v266/young-artifact/browser/latest-report.json",
+      "reportSha256": "126b2c400131bb4321383805f09fe25879713ba2a55bdb96202304219b91d3f4",
+      "reportedStatus": "PASS",
+      "sourceHashRecords": 802,
+      "sourceMismatches": [],
+      "servedAssetRecords": 212,
+      "assetMismatches": [],
+      "captures": [
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb--1-native.jpg",
+          "sha256": "d26d5683978e975f713cc2e824d6b9d7a5ffa04c8921465c5e303793a9a5546e",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-native.jpg",
+          "sha256": "0eb44c994e476703982b0f80596c526fa6067d8fceffd397e2d771dea55de89c",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb--1-grip.jpg",
+          "sha256": "fd8e77f113a1ac7935a61fd0ea0b835ee560b344b68a793eaa72eb3cde29e2a1",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-grip.jpg",
+          "sha256": "108ad1f9b87b15bca96eb7b95f3e5496c6c04751b0cb67898ba53ce379590969",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-idle-1-native.jpg",
+          "sha256": "98b3c162fc3af7f8eefe718f448086d504c0540de25cffa9726f8241fe44c8bb",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb--1-native.jpg",
+          "sha256": "3ac76e719b4494a221e20129b944510d0b30f9cd2103d82f20999fbb27f4b1e7",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-native.jpg",
+          "sha256": "4c645c95260af7e0c75a504e2177e5e82c2f1628768d840708e742ce4f275eb6",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb--1-grip.jpg",
+          "sha256": "b29d36b9d24a3d052de924059028e4aef6572f5e00f9bdf89714a6ce4bfb21a3",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-grip.jpg",
+          "sha256": "2a04175f8006c71380690b96f507f82baa9c7df43ea265e6f28779347a3e3c18",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/classic-after-climb-1-native.jpg",
+          "sha256": "45b89624387b7055ae957a68810f1faa9bd249ba054d494d3c575b62a02ffa28",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/elder-after-climb-1-native.jpg",
+          "sha256": "3e17c2e62c7ce86c7b97425a9e8ec98673920e3c788e8d13aac7e7274d16c4d2",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/super-after-climb-1-native.jpg",
+          "sha256": "1091d00dee8829109e774b278281d6967f0e80f0f82b1aeeb36c00fa304ab219",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/feral-after-climb-1-native.jpg",
+          "sha256": "1a49bad1e75e056c2a3a22a1b275c86c4f07b8559048592c2b98265316ca1f90",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/huntress-after-climb-1-native.jpg",
+          "sha256": "f639533ccfa501f2b5abf762a931590f8bdfac9bd9ba4e6f0d325c76f4a5ec09",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/hornhead-life-and-death-after-climb-1-native.jpg",
+          "sha256": "efe2c7b889806efad96bab68da714831d9b0abaa410868758a276f338697cb57",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/spiked-tail-kenner-after-climb-1-native.jpg",
+          "sha256": "d253cbe4c69f70cd1c9eed228cccf284b98726cdaef223c0ee7ae71ad1fd24c9",
+          "matchesReceipt": true
+        }
+      ],
+      "errors": [],
+      "checks": 72
+    },
+    {
+      "scope": "utility",
+      "report": "production/freeroam-continuation-v266/utility/browser.json",
+      "reportSha256": "1fcab21f357becd1705ff76b28860bc80d79f36abf349fc9cdfe777d512e3154",
+      "reportedStatus": "PASS",
+      "sourceHashRecords": 919,
+      "sourceMismatches": [],
+      "servedAssetRecords": 66,
+      "assetMismatches": [],
+      "captures": [
+        {
+          "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/01-detailed-quote-secondary-chassis.jpg",
+          "sha256": "ca2de69055bf27bf1efd53e85656bff72853ee5c87f7c28d075932e28e2f9659",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/02-confirmed-complete-service.jpg",
+          "sha256": "a49f7d763984531883db901cf82925411a8c5ef26e297a5ede3867e2a1d0db96",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/03-retry-exact-quote-after-storage-failure.jpg",
+          "sha256": "7ba15ba287b938bb7db16bb99ca7379ea4aadd305b7cc9163917629f71e4586b",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/04-reloaded-newer-campaign-remaining-repair.jpg",
+          "sha256": "8ab812c9e2164c887a026cf47d36a90e125c1cdd8a2cc9e286cf067c1d3a6ff7",
+          "matchesReceipt": true
+        }
+      ],
+      "errors": [],
+      "checks": 9
+    },
+    {
+      "scope": "canopy",
+      "report": "production/freeroam-continuation-v266/canopy/browser/latest-report.json",
+      "reportSha256": "e94a9f2abd745332ae8587cc2c6d4e2bdbc895d21b4a0dd474e1abf62463b081",
+      "reportedStatus": "PASS",
+      "sourceHashRecords": 860,
+      "sourceMismatches": [],
+      "servedAssetRecords": 43,
+      "assetMismatches": [
+        "/game/homeworld/traversal-v231/ground-basalt.webp",
+        "/game/homeworld/traversal-v231/basalt-bridge.webp",
+        "/game/homeworld/traversal-v231/mountain-ramp.webp",
+        "/game/homeworld/traversal-v231/storm-basalt-ridge.webp",
+        "/game/homeworld/traversal-v231/talus-slope.webp",
+        "/game/homeworld/traversal-v236/storm-chain-cache.webp",
+        "/game/homeworld/instances-v241/watchtower.webp",
+        "/game/homeworld/instances-v241/side-wall.webp",
+        "/game/homeworld/instances-v241/rear-wall.webp",
+        "/game/homeworld/traversal-v231/ground-frost.webp"
+      ],
+      "captures": [
+        {
+          "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/01-wide-carried-route.jpg",
+          "sha256": "7ea7f2558788487da6eee64517ad54c95c24b5f444c9e33b325995bf4541110a",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/02-placed-pedestrian-route.jpg",
+          "sha256": "ccaa592c16d8f30d6de334387fd9304f22ee008f1ec3162dda442ba57ca77be8",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/03-narrow-trail-refusal.jpg",
+          "sha256": "360948d503a4befa5c0003c0bb4335a3c18da7c2c2878d49533273deba9dc44d",
+          "matchesReceipt": true
+        },
+        {
+          "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/04-threshold-placement-instruction.jpg",
+          "sha256": "48c90a9611f708e69d33d090c9c690cdb277904f22b31b8bd23bd685a0f101e3",
+          "matchesReceipt": true
+        }
+      ],
+      "errors": [],
+      "checks": 6
+    }
+  ],
+  "errors": [
+    "canopy: asset mismatch /game/homeworld/traversal-v231/ground-basalt.webp",
+    "canopy: asset mismatch /game/homeworld/traversal-v231/basalt-bridge.webp",
+    "canopy: asset mismatch /game/homeworld/traversal-v231/mountain-ramp.webp",
+    "canopy: asset mismatch /game/homeworld/traversal-v231/storm-basalt-ridge.webp",
+    "canopy: asset mismatch /game/homeworld/traversal-v231/talus-slope.webp",
+    "canopy: asset mismatch /game/homeworld/traversal-v236/storm-chain-cache.webp",
+    "canopy: asset mismatch /game/homeworld/instances-v241/watchtower.webp",
+    "canopy: asset mismatch /game/homeworld/instances-v241/side-wall.webp",
+    "canopy: asset mismatch /game/homeworld/instances-v241/rear-wall.webp",
+    "canopy: asset mismatch /game/homeworld/traversal-v231/ground-frost.webp"
+  ],
+  "limits": [
+    "Source totals are graph entries summed across three recipes, not distinct files.",
+    "72 Young comparisons, 9 utility checks and 6 Canopy checks exercise scoped real components; they are not a complete campaign run.",
+    "No new production sprite was generated or altered. Visual certification remains separate."
+  ]
+}

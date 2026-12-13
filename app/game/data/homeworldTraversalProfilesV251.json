@@ -5,6 +5,8 @@
   "profiles": [
     {
       "id": "clan_hoverbike",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
       "kind": "vehicle",
       "src": "/game/mobility/v1/03_clan_hoverbike__3q_left.png",
       "width": 170,
@@ -72,6 +74,8 @@
     },
     {
       "id": "scout_grav_sled",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
       "kind": "vehicle",
       "src": "/game/mobility/v1/05_scout_grav_sled__3q_left.png",
       "width": 170,
@@ -169,6 +173,8 @@
     },
     {
       "id": "trophy_carrier",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
       "kind": "vehicle",
       "src": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
       "width": 170,

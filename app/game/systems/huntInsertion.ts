@@ -19,9 +19,13 @@ import { companionActorPlatformsV27, companionMeleeRepositionV27,
   companionSupportExitV27, resolveCompanionLeapMotionV27, COMPANION_GRAVITY_V27 } from './companionMeleeRepositionV27';
 import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
+import { cloneCompanionMortalityV4, restoreCompanionMortalityV4, stepCompanionMortalityV4,
+  type CompanionDeathReceiptV4, type CompanionMortalityV4 } from './companionDeathV4';
+import { apprenticeTrialMayPursueV5, cloneApprenticeTrialNativeV5, restoreApprenticeTrialNativeV5,
+  type ApprenticeTrialNativeV5, type ApprenticeTrialEnemyV5 } from './apprenticeTrialNativeV5';
 
 export type HuntCompanionOrder = HuntTacticalOrderV25;
-export type HuntCompanionStatus = 'active' | 'downed' | 'boarding' | 'extracted' | 'left-behind';
+export type HuntCompanionStatus = 'active' | 'downed' | 'boarding' | 'extracted' | 'left-behind' | 'dead';
 export interface HuntCompanion extends WorldRect {
   id: ExpeditionMemberId;
   maxHealth: number;
@@ -52,13 +56,18 @@ export interface HuntInsertionState {
   companions: HuntCompanion[];
   /** Absent in older hunts and when the personal ship landed instead. */
   podRecovery?: HuntPodRecovery;
+  /** Opt-in only for a newly launched campaign hunt with a durable writer. */
+  mortalityV4?: CompanionMortalityV4;
+  /** Only a frozen, accepted personal trial may create this native journal. */
+  apprenticeTrialV5?: ApprenticeTrialNativeV5;
 }
 
 export interface HuntInsertionOutcome {
   version: 1;
   runId: string;
   plan: PlanetInsertionPlan;
-  members: { id: ExpeditionMemberId; status: 'extracted' | 'left-behind'; health: number; maxHealth: number }[];
+  members: { id: ExpeditionMemberId; status: 'extracted' | 'left-behind' | 'dead'; health: number; maxHealth: number;
+    deathV4?: CompanionDeathReceiptV4 }[];
   extracted: ExpeditionMemberId[];
   leftBehind: ExpeditionMemberId[];
   injured: ExpeditionMemberId[];
@@ -118,6 +127,8 @@ export function createHuntInsertion(plan: PlanetInsertionPlan, runId: string, wo
 export function cloneHuntInsertion(state: HuntInsertionState): HuntInsertionState {
   return { ...state, plan: { ...state.plan }, origin: { ...state.origin }, patrolIds: [...state.patrolIds],
     alertedIds: [...state.alertedIds], companions: state.companions.map(member => ({ ...member })),
+    ...(state.mortalityV4 ? { mortalityV4: cloneCompanionMortalityV4(state.mortalityV4) } : {}),
+    ...(state.apprenticeTrialV5 ? { apprenticeTrialV5: cloneApprenticeTrialNativeV5(state.apprenticeTrialV5) } : {}),
     ...(state.podRecovery ? { podRecovery: cloneHuntPodRecovery(state.podRecovery) } : {}) };
 }
 
@@ -146,18 +157,24 @@ export function restoreHuntInsertion(raw: unknown, runId: string, world: WorldBl
         typeof member.grounded !== 'boolean' || typeof member.climbing !== 'boolean' || ![-1, 1].includes(member.facing as number) ||
         (member.jumpTargetX !== null && (!finite(member.jumpTargetX) || member.jumpTargetX < 0 || member.jumpTargetX > world.width)) ||
         !validHuntTacticalOrderV25(member.order) ||
-        !['active', 'downed', 'boarding', 'extracted', 'left-behind'].includes(member.status as string)) return null;
+        !['active', 'downed', 'boarding', 'extracted', 'left-behind', 'dead'].includes(member.status as string)) return null;
     const body = member as unknown as HuntCompanion;
     if (body.x < 0 || body.x + WIDTH > world.width || body.y < (world.minY ?? 0) - 400 || body.y + HEIGHT > world.floorY + .01 ||
         body.health < 0 || body.health > MEMBER_HEALTH[id] || Math.abs(body.velocityX) > 400 || Math.abs(body.velocityY) > 1_400 ||
         body.attackCooldown < 0 || body.attackCooldown > 5 || body.attackFlash < 0 || body.attackFlash > 1 ||
         body.invulnerability < 0 || body.invulnerability > 2 || body.blockedSeconds < 0 || body.blockedSeconds > 10 ||
-        (body.status === 'downed') !== (body.health === 0 && body.status !== 'left-behind') ||
+        (body.status === 'downed' || body.status === 'dead') !== (body.health === 0 && body.status !== 'left-behind') ||
         (body.status === 'active' && overlapsSolidPlatform(body, world.platforms))) return null;
     companions.push({ ...body });
   }
+  const mortalityV4 = raw.mortalityV4 === undefined ? undefined : restoreCompanionMortalityV4(raw.mortalityV4, companions, world);
+  if (mortalityV4 === null || !mortalityV4 && companions.some(member => member.status === 'dead')) return null;
+  const apprenticeTrialV5 = raw.apprenticeTrialV5 === undefined ? undefined : restoreApprenticeTrialNativeV5(raw.apprenticeTrialV5, { runId, plan, companions }, world);
+  if (apprenticeTrialV5 === null) return null;
   return { version: 1, runId, plan, origin: { x: raw.origin.x as number, y: raw.origin.y as number }, searchUntil: raw.searchUntil as number,
     patrolIds: [...raw.patrolIds] as string[], alertedIds: [...raw.alertedIds] as string[], companions,
+    ...(mortalityV4 ? { mortalityV4 } : {}),
+    ...(apprenticeTrialV5 ? { apprenticeTrialV5 } : {}),
     ...(podRecovery ? { podRecovery } : {}) };
 }
 
@@ -183,13 +200,14 @@ export function canAidHuntCompanion(member: HuntCompanion, player: WorldRect & {
 }
 
 export function aidHuntCompanion(member: HuntCompanion, player: WorldRect & { grounded: boolean; medicomps: number }, world: WorldBlueprint,
-  covers: WorldBlueprint['covers'] = world.covers): boolean {
+  covers: WorldBlueprint['covers'] = world.covers, mortalityV4?: CompanionMortalityV4): boolean {
   if (!canAidHuntCompanion(member, player, world, covers)) return false;
   player.medicomps -= 1;
   member.health = Math.min(member.maxHealth, member.health + member.maxHealth * .55);
   // Treatment restores capacity, not the instruction to leave a held position.
   // The existing follow/hold command remains separate, including after a fall.
   member.status = 'active'; member.invulnerability = 1.2; member.blockedSeconds = 0;
+  if (mortalityV4) mortalityV4.exposures = mortalityV4.exposures.filter(row => row.memberId !== member.id);
   return true;
 }
 
@@ -200,7 +218,7 @@ export function huntCompanionAtExtraction(member: HuntCompanion, world: WorldBlu
 
 export function missingHuntCompanions(state: HuntInsertionState, world: WorldBlueprint): HuntCompanion[] {
   return state.companions.filter(member => member.status !== 'left-behind' && member.status !== 'boarding' &&
-    member.status !== 'extracted' && !huntCompanionAtExtraction(member, world));
+    member.status !== 'extracted' && member.status !== 'dead' && !huntCompanionAtExtraction(member, world));
 }
 
 export function beginHuntCompanionBoarding(state: HuntInsertionState, world: WorldBlueprint): boolean {
@@ -217,15 +235,18 @@ export function completeHuntCompanionBoarding(state: HuntInsertionState): void {
 
 export function huntInsertionOutcome(state: HuntInsertionState, liveRunId = state.runId): HuntInsertionOutcome {
   const members = state.companions.map(member => ({ id: member.id,
-    status: member.status === 'extracted' ? 'extracted' as const : 'left-behind' as const,
-    health: member.health, maxHealth: member.maxHealth }));
+    status: member.status === 'extracted' ? 'extracted' as const : member.status === 'dead' ? 'dead' as const : 'left-behind' as const,
+    health: member.health, maxHealth: member.maxHealth,
+    ...(member.status === 'dead' && state.mortalityV4?.deaths.find(row => row.memberId === member.id)
+      ? { deathV4: { ...state.mortalityV4.deaths.find(row => row.memberId === member.id)! } } : {}) }));
   return { version: 1, runId: liveRunId, plan: { ...state.plan }, members,
     extracted: members.filter(member => member.status === 'extracted').map(member => member.id),
     leftBehind: members.filter(member => member.status === 'left-behind').map(member => member.id),
     injured: members.filter(member => member.status === 'extracted' && member.health < member.maxHealth).map(member => member.id) };
 }
 
-export interface InsertionEnemy extends WorldRect {
+export interface InsertionEnemy extends WorldRect, Partial<Pick<ApprenticeTrialEnemyV5,
+  'archetype' | 'kind' | 'health' | 'maxHealth' | 'authoredActorIdV1' | 'disarmed' | 'surrendered'>> {
   id: string;
   alive: boolean;
   active: boolean;
@@ -259,12 +280,14 @@ export interface CompanionStepInput {
 }
 
 /** Follow/hold preserve stealth; only a live threat authorizes defensive support (QA-C21). */
-function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState,
+function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState, member: HuntCompanion,
   input: Pick<CompanionStepInput, 'enemyBrains'>): boolean {
   const brain = input.enemyBrains?.[enemy.id];
+  if (member.order === 'follow' && apprenticeTrialMayPursueV5(state.apprenticeTrialV5, member.id, enemy)) return true;
   // A short-lived engage state can outlast real contact. Do not turn its memory,
   // an interrupted telegraph or a retreat into a new attack by the escort.
-  if (brain && (brain.lostContactSeconds !== 0 || brain.mode === 'flee')) return false;
+  if (brain && brain.lostContactSeconds !== 0) return false;
+  if (brain?.mode === 'flee') return false;
   const attacksGroup = !!enemy.pendingAttackId && (enemy.pendingAttackTargetId === 'hunter' ||
     state.companions.some(member => member.id === enemy.pendingAttackTargetId && member.status === 'active'));
   return attacksGroup || !!brain && ['engage', 'cover', 'coordinate'].includes(brain.mode);
@@ -293,10 +316,11 @@ export function evaluateCompanionMeleeV27(state: HuntInsertionState, member: Hun
   const rearGuardReach = isCadetDrillV23(member.id) && member.id === 'cadet-cendre' &&
     input.trainingDoctrineV23?.[member.id] === 'rear-guard' ? 115 : 100;
   const candidates = input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
-    companionMayEngage(enemy, state, input) &&
+    companionMayEngage(enemy, state, member, input) &&
     Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
     Math.abs(point(enemy).x - self.x) <= (
-      member.order === 'hold' ? rearGuardReach : member.order === 'follow' ? 240 : 175
+      member.order === 'hold' ? rearGuardReach : member.order === 'follow'
+        ? apprenticeTrialMayPursueV5(state.apprenticeTrialV5, member.id, enemy) ? 650 : 240 : 175
     ) &&
     huntTacticalMayTargetV25({
       order: member.order,
@@ -381,7 +405,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
   const strikes: { memberId: ExpeditionMemberId; enemyId: string; damage: number }[] = [];
   const delta = clamp(Number.isFinite(input.delta) ? input.delta : 0, 0, .1);
   for (const [index, member] of state.companions.entries()) {
-    if (member.status === 'extracted') continue;
+    if (member.status === 'extracted' || member.status === 'dead') continue;
     if (member.status === 'boarding') {
       member.x += (input.world.extraction.x + (index === 0 ? -35 : 35) - WIDTH / 2 - member.x) * Math.min(1, delta * 7);
       member.y = input.world.floorY - HEIGHT - 335 * clamp(input.boardingProgress ?? 0, 0, 1);
@@ -541,5 +565,6 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         damage: attack.damage + combined.total });
     }
   }
+  if (state.mortalityV4) stepCompanionMortalityV4(state.mortalityV4, state.companions, input.world, delta, input.elapsed);
   return strikes;
 }

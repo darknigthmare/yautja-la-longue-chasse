@@ -1,0 +1,108 @@
+{
+  "recordVersion": 1,
+  "recordedDate": "2026-12-10",
+  "reviewer": "/root/review_open_prs",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "worktree": "/workspace/scratch/aedbd76ecc0e/yautja-integration",
+  "reviewedCommit": "a9bc32ce0cd34aa0806b05efa239c6d5eceec591",
+  "commitUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/a9bc32ce0cd34aa0806b05efa239c6d5eceec591",
+  "recordNature": "Written record of the independent review already performed and sent to the parent agent; no second inventory was generated for this record.",
+  "scope": [
+    "New runtime declarations and preservation of historical pins",
+    "Four new head assets and three byte-identical provenance copies",
+    "Ancestry of the seven frozen published pull-request heads",
+    "Arsenal color revision graph correction and its focused regression tests"
+  ],
+  "verdict": "Favorable within this limited source-review scope. This is not an official candidate admission, a global typecheck approval, a GitHub CI attestation, a merge authorization, or an art certification.",
+  "comparisons": {
+    "immediateParent": "91151891b615c048a9a5cc48d47b1af18da7a092",
+    "integrationStartingCommitAbbreviated": "f583a45",
+    "historicalPins": {
+      "originalRuntimeInputPinsPreserved": 676,
+      "earlierAssetPinsPreserved": 17,
+      "earlierProvenancePinsPreserved": 7,
+      "comparison": "Original records and the corresponding Git blobs remained identical.",
+      "runtimeAssetsUnchanged": true,
+      "olderAdmissionRecordsByteIdentical": ["20261103", "20261208"]
+    },
+    "declaredSourceInputs": {
+      "before": 3107,
+      "after": 3201,
+      "added": 94,
+      "removed": 0,
+      "uniqueAndSorted": true,
+      "allAddedInputsAreRegularGitBlobs": true,
+      "ownAdmissionOutputsExcluded": true
+    }
+  },
+  "publishedHeads": [
+    { "pullRequest": 312, "head": "1b909364ba462a39eeb57b0a055b7cfd1f632f11", "ancestorOfReviewedCommit": true },
+    { "pullRequest": 314, "head": "c1895947d6bd14afdb6126fe999bf6544f574d1d", "ancestorOfReviewedCommit": true },
+    { "pullRequest": 315, "head": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2", "ancestorOfReviewedCommit": true },
+    { "pullRequest": 316, "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd", "ancestorOfReviewedCommit": true },
+    { "pullRequest": 317, "head": "f8e21b0206c604a9e4165e7f98dea7a1080e1186", "ancestorOfReviewedCommit": true },
+    { "pullRequest": 318, "head": "0b0501ab772a92987fabbbb04f6afc0e0683654c", "ancestorOfReviewedCommit": true },
+    { "pullRequest": 319, "head": "7871035149e067f958bbaf3872e222ba8e450644", "ancestorOfReviewedCommit": true }
+  ],
+  "newHeadAssets": {
+    "matchingPublishedPullRequest": 316,
+    "allDeclaredPinsMatchExactPublishedBlobs": true,
+    "files": [
+      { "name": "huntress-reference.webp", "bytes": 884676 },
+      { "name": "young-reference.webp", "bytes": 759558 },
+      { "name": "huntress-head.png", "bytes": 1306231 },
+      { "name": "young-head.png", "bytes": 1108398 }
+    ],
+    "validationLabelRemains": "generated-unvalidated"
+  },
+  "provenanceCopies": {
+    "sourceDirectory": "production/biomask-fit-v1/head-variants-v2-20261210",
+    "copyDirectory": "art-source/v113/20261210-distinct-heads",
+    "allCopiesByteIdenticalToOriginalAndPublishedPullRequest316": true,
+    "files": [
+      { "name": "prompts-bare.json", "sha256": "df4d1e3e9c8a78832bee24d235b7af0134607dedb5a94e456d0bf17995984ff9" },
+      { "name": "prompts-folded.json", "sha256": "3d461e944655ed1676b377c7e1029b17136249b2f5bc2824469a72dce40005e9" },
+      { "name": "registration-provenance.json", "sha256": "58dd6472444cd59faad3e1b6945b48bfd119d8ca69414243b079563fd9f6eb19" }
+    ]
+  },
+  "arsenalColors": {
+    "handoff": "/workspace/scratch/68ef6740ce40/qa-diagnostics/arsenal/handoff.json",
+    "frozenFileHashesMatchedCommit": 7,
+    "handoffLogHashesVerified": true,
+    "graphFindings": [
+      "Historical variants follow explicit revisionOf ancestors with active source preference.",
+      "Retained sources are identified with the retained-revision role.",
+      "Unknown orphans and cycles fail before output writes."
+    ],
+    "preservation": {
+      "priorExtendedSamples": 3370,
+      "unchangedPriorExtendedSamples": 3370,
+      "currentExtendedSamples": 3373,
+      "additionalModularSamplesUnchanged": true,
+      "historicalArsenalTripletsUnchanged": true,
+      "paletteIdentitiesPreserved": 242,
+      "changedPalettes": 4,
+      "changeDescription": "Three new V280 source revisions for War Club, Elder Sword and Feral Crossbolt; the Exalted palette only adds provenance URLs.",
+      "producedArsenalJsonUnchangedByColorCorrection": true
+    },
+    "independentFocusedReplay": {
+      "method": "Replayed exact test and builder blobs from the reviewed commit in a temporary directory, using the existing dependency installation; no repository edits.",
+      "nodeArsenalTestsPassed": 8,
+      "adversarialPythonTestsPassed": 2,
+      "rawReplayOutput": "The independent replay was observed in tool output; this record does not claim a separately persisted raw log for that replay."
+    },
+    "knownLimits": [
+      "The full handoff Node color run reports 12 passed and 1 failed. The remaining extended-source-hash test encountered ENOENT on a modular source absent from the sparse checkout.",
+      "The handoff identifies 1855 missing physical PNG files and 1822 missing Git blobs for the broader modular-source verification. These counts are inherited from the handoff, not a second inventory.",
+      "The test interpreter selection in a9bc used python3 while the workflow installs Pillow into its sampler virtual environment. A later working-tree correction was pending at review time and is outside this exact-commit verdict.",
+      "A full-source verification on the final published head remains necessary."
+    ]
+  },
+  "overallLimits": [
+    "The official final candidate had not yet been provided for review.",
+    "No historical inventory was rewritten and no alternative source inventory was produced.",
+    "This review does not certify the full repository as type-correct; the parent subsequently identified three Reserve clinical property accesses requiring a separate correction.",
+    "Later uncommitted changes and future commits are outside this review.",
+    "No commit, push, merge, or external publication was performed by this reviewer."
+  ]
+}

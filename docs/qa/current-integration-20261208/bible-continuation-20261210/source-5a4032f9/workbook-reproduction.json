@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS_ISOLATE_REPRODUCIBLE_BYTES",
+  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "engine": {
+    "path": "scripts/lib/workbook-ooxml.mjs",
+    "gitBlob": "521e430a80a8f5f8eea63bcb0b00c4b12611fc34"
+  },
+  "builder": {
+    "path": "scripts/build-bible-continuation-20261210.mjs",
+    "gitBlob": "c194bb08b576b1bf99f5d890217d3eb3d808ae04"
+  },
+  "method": "The checked-in deterministic engine and the actual builder parser, sheet definitions and render invocation were evaluated with in-memory JSON/CSV instead of Node filesystem imports. Original source JSON first reproduced the existing workbook exactly; the updated JSON then rendered twice in separate tool isolates and was compared byte for byte.",
+  "originalWorkbook": {
+    "bytes": 217383,
+    "sha256": "526e0bc5126c7e598fcc01d630522a3cce93b9d8ef8b427c707b73133033dab0",
+    "matchesSourceWorkflow": true
+  },
+  "updatedWorkbook": {
+    "bytes": 220043,
+    "sha256": "9a1b5c73a4b3033499ac9ee470e98bc931085038f8357d98980a3523dc095da3",
+    "lots": 8,
+    "sourcePRs": 14,
+    "bibleTasks": 246,
+    "sheets": 4,
+    "exactBytesEqual": true
+  },
+  "bibleRegistry": {
+    "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
+    "gitBlob": "505ea087c292918afb0e9800a527a3a2e3b5ee97",
+    "parsedWithOriginalBuilder": true,
+    "rows": 246,
+    "priorities": {
+      "P0": 139,
+      "P1": 79,
+      "P2": 28
+    },
+    "states": {
+      "not-implemented": 240,
+      "partially-implemented": 6
+    },
+    "modified": false
+  },
+  "freshNodeCheck": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "command": "node scripts/build-bible-continuation-20261210.mjs --check"
+  },
+  "scriptsChanged": false
+}

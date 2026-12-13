@@ -277,6 +277,51 @@ test('monture recrutée : lien requis, position selle réelle et fatigue au reto
   assert.equal(save.mountsV153.mounts[0].bond, 50, 'aucun lien cadeau');
 });
 
+test('le véritable débrief distingue le portrait du chien et de la monture homonymes stoneback', () => {
+  let base = campaign();
+  const nativeHound = source.load('app/game/companionPilotArt.ts').COMPANION_PILOT_ART.breche.src;
+  const nativeMount = source.load('app/game/systems/mobility/sourceArt.ts').mobilitySourceArt('stoneback').src;
+  const expedition = source.load('app/game/systems/mobility/mountExpeditionsV153.ts').mountExpeditionV153('stoneback');
+  function mountAction(payload) {
+    const result = mounts.actMountsV153(base, { ...payload, ownerCreatedAt: OWNER, expectedRevision: base.mountsV153?.revision ?? 0 });
+    assert(result.accepted, result.message);
+    base = { ...base, mountsV153: result.state, profile: { ...base.profile, clanMarks: result.clanMarks } };
+  }
+  mountAction({ type: 'begin-trial', mountId: 'stoneback' });
+  const trialId = base.mountsV153.trial.id;
+  for (const stage of expedition.stages) {
+    while (base.mountsV153.trial.fieldAt < stage.position) mountAction({ type: 'step-trial', trialId, direction: 1 });
+    mountAction({ type: 'trust-exercise', trialId, exerciseId: stage.id,
+      optionId: stage.options.find(option => option.ok).id, eventId: `event-portrait-${++serial}` });
+  }
+  mountAction({ type: 'recruit', mountId: 'stoneback', trialId });
+  // Declared departure prerequisite, as in the riding test above; no bond reward is claimed.
+  base.mountsV153.mounts[0].bond = 50;
+  const recruited = hounds.recruitHoundV147(hounds.emptyHuntingHoundsV147(), { id: 'stoneback', name: 'Brèche homonyme', catalogueId: 'breche' });
+  assert(recruited.ok); base.houndsV147 = recruited.state;
+  const rows = api.getReserveHuntView(base, context);
+  assert.equal(rows.hounds.find(row => row.id === 'stoneback').art.src, nativeHound);
+  assert.equal(rows.mounts.find(row => row.id === 'stoneback').art.src, nativeMount);
+  assert.notEqual(nativeHound, nativeMount);
+
+  for (const kind of ['mount', 'hound']) {
+    const selection = kind === 'mount' ? { mountId: 'stoneback' } : { houndId: 'stoneback' };
+    let save = act(prepare(buy(structuredClone(base)), selection), { type: 'launch' });
+    save = returnToShip(save);
+    assert.equal(save.reserveHuntV1.active.phase, 'returned');
+    assert.deepEqual(save.reserveHuntV1.active.supports.map(actor => [actor.kind, actor.id]), [[kind, 'stoneback']]);
+    assert.equal(api.getReserveHuntView(save, context).phase, 'debrief');
+    const before = JSON.stringify(save), never = () => assert.fail('Le rendu du bilan ne doit exécuter aucune commande.');
+    const html = source.render('app/game/ReserveHuntCommandV1.tsx', { save, context, onCommand: never, onClose: never });
+    assert.match(html, /data-reserve-hunt-debrief=/);
+    const support = html.split('data-reserve-debrief-support-id="stoneback"')[1]?.split('</li>')[0] ?? '';
+    const expected = kind === 'mount' ? nativeMount : nativeHound, other = kind === 'mount' ? nativeHound : nativeMount;
+    assert(support.includes(`src="${expected}"`), `Le ${kind} revenu doit garder son portrait natif.`);
+    assert(!support.includes(`src="${other}"`), 'Une identité d’une autre catégorie ne fournit jamais le portrait.');
+    assert.equal(JSON.stringify(save), before, 'Afficher les portraits ne change ni registre, ni accès, ni coût.');
+  }
+});
+
 test('imports malformés et versions futures refusés sans casser la lecture', () => {
   const save = buy(), state = save.reserveHuntV1;
   for (const bad of [null, [], 42, 'captif']) {

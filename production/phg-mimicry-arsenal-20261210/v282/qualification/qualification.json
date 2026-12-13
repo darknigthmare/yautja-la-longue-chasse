@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "version": 282,
+  "capturedAtUtc": "2026-12-10T13:45:42.226419+00:00",
+  "status": "BOUNDED_GAMEPLAY_AND_BROWSER_PASS_LOCAL_CAMPAIGN_SUITE_INCOMPLETE",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "scope": "Final V282 source, actual simulation and controlled native browser encounters. The source commit and its later official CI/admission are identified by Git history and the PR, not inferred from this prepublication report.",
+  "delivered": {
+    "mimicry": "Carried corpse remains a device anchor; transform and current noise follow physical transport without replay, extra pulses or refunds; native cleanup/save/recovery and occupied-hand guards retained.",
+    "face": "Consume old scene gestures on rewinds; admit genuinely new due gestures before the first living render after death; invalidate refused/replaced deferred receipts while preserving the exact accepted live receipt and its audio clock.",
+    "crossbolt": "One original generated component, visible from native ammo/cooldown and reused by the native 2D projectile. Existing grip/muzzle/damage/collision unchanged; optional stale-safe Isles presentation bit; preview and four vision wrappers.",
+    "ci": "Strict exact War Club revision ownership replaces stale active-view assumption; existing AST harnesses import real Crossbolt dependencies; diagnostics are deadline-bounded and retain original gates."
+  },
+  "tests": {
+    "phgContinuation": {
+      "exitCode": 1,
+      "tests": 358,
+      "pass": 357,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": "qualification/phg-continuation.log",
+      "run": "Incomplete standalone run: 357 individual tests passed, one file terminated before its 64 cases were published. No full 421/421 pass is claimed; original GameClient fixture retained for official CI.",
+      "expectedCompleteTests": 421,
+      "incompleteFile": "tests/game-client-ship-flow.test.mjs"
+    },
+    "combatCiExactCommand": {
+      "tests": 232,
+      "passed": 232,
+      "exitCode": 0,
+      "receipt": "qualification/ci-v281/review.json",
+      "scope": "Exact twenty-file CI command run locally; not a new official GitHub result."
+    },
+    "gameClientInvestigation": {
+      "originalFixtureRestored": true,
+      "isolatedTap": "qualification/game-client-ship-flow-isolated-tap.log",
+      "receipt": "qualification/game-client-termination-review.json",
+      "observedSignal": "SIGKILL",
+      "memoryCauseEstablished": false,
+      "experimentalCacheNotDelivered": true,
+      "requiredNextGate": "Official GitHub PHG continuation suite on the exact new source"
+    },
+    "independentReviews": {
+      "carriedLure": "reviews/carried-mimicry-independent-review-v282.json",
+      "crossbolt": "reviews/crossbolt-independent-review.json",
+      "face": "reviews/face-deferred-independent-review-v282.json",
+      "diagnostics": "reviews/qa-diagnostics-review-v282.json",
+      "ciInputs": "reviews/prepublication-runtime-ci-review.json"
+    },
+    "typescript": {
+      "explicitModules": 7,
+      "diagnostics": 0,
+      "report": "qualification/typecheck-targeted.json",
+      "wholeApplicationClaim": false
+    },
+    "lint": {
+      "sources": 21,
+      "exitCode": 0,
+      "warningsAllowed": 0,
+      "report": "qualification/lint.json"
+    }
+  },
+  "browser": {
+    "nativeHunt": {
+      "passed": true,
+      "checks": 18,
+      "originalAssertions": 72,
+      "missingAssets": 0,
+      "errors": [],
+      "sourceHashesMatched": 21,
+      "report": "qualification/native-ui/report.json"
+    },
+    "crossbolt": {
+      "passed": true,
+      "checks": 14,
+      "carriedCases": 25,
+      "projectileVisions": 4,
+      "servedAssets": 56,
+      "sourceHashesMatched": 852,
+      "report": "art/native-render/report.json"
+    },
+    "artApprovalGranted": false,
+    "scope": "Production HuntCanvas/provider and compositor in bounded encounters, real input/receipts/PNG drawing. Not full campaign navigation or hardware controller qualification."
+  },
+  "assets": {
+    "equipmentIdentities": 235,
+    "catalogueNativePngsPreserved": 258,
+    "changedHistoricalPngs": 0,
+    "separateComponent": {
+      "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+      "bytes": 203731,
+      "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9"
+    },
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "generationReceipt": "art/generation-receipt.json",
+    "independentVisualReview": "art/independent-crossbolt-visual-review-v282.json"
+  },
+  "earlierAttempts": {
+    "initialFullSuite": {
+      "tests": 407,
+      "passed": 407,
+      "scope": "Before the final death/deferred-receipt extension and six diagnostic tests; retained as initial proof only.",
+      "log": "qualification/phg-continuation-initial.log"
+    },
+    "interruptedFinalSuite": {
+      "tests": 358,
+      "passed": 357,
+      "failed": 1,
+      "file": "tests/game-client-ship-flow.test.mjs",
+      "cause": "Not established by the spec reporter; retained verbatim, not counted as a complete pass.",
+      "log": "qualification/phg-continuation-interrupted.log"
+    },
+    "interruptedCrossbolt": "art/native-render-interrupted/report.json",
+    "interruptedNativeHunt": {
+      "report": "qualification/native-ui-interrupted/report.json",
+      "completedChecks": 6,
+      "observedCrash": {
+        "status": "killed",
+        "errorCode": 9
+      },
+      "cause": "The recorded CDP status alone does not establish a cause."
+    },
+    "initialBrowserPasses": [
+      "art/native-render-initial/report.json",
+      "qualification/native-ui-initial/report.json"
+    ],
+    "standaloneIncompleteSuite": {
+      "tests": 358,
+      "passed": 357,
+      "failed": 1,
+      "log": "qualification/phg-continuation-standalone-incomplete.log",
+      "scope": "All 64 GameClient cases remain pending for complete official execution."
+    },
+    "policy": "All initial passes, intermediate failures and repairs remain dated and distinct. The browser passes come from complete executions, with no retries hidden inside a recipe. No partial test runs are summed into a complete PHG suite."
+  },
+  "officialCiAtSourcePreparation": {
+    "sourceCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+    "modularRun": 48545888687,
+    "nativeUi": "success; 18/18 with original JSON and source hashes verified",
+    "islesReceiver": "success",
+    "islesMulticlient": "success",
+    "weaponRuntime": "failure on old War Club test ownership; repaired in V282 and exact local CI command 232/232",
+    "assetsRun": 48545888397,
+    "applicationAndBrowserJob149149811120": "success",
+    "candidateJob149149811751": "failure only at comparison to previously committed inventory; official candidate produced",
+    "sourceV282": "Not yet published at report creation. Subsequent CI and official candidate review must use its own exact source commit."
+  },
+  "limits": [
+    "Isles 3D projectile art is unchanged.",
+    "No new audio recording or voice identity is claimed.",
+    "No human artistic 1:1 certification is granted.",
+    "Oni tip, Alpha Sickle closeup, City reload pieces/poses, complete Feral spear and differentiated PHG body families remain separate unfinished art lots.",
+    "No merge or deployment is claimed."
+  ],
+  "sourcePins": [
+    {
+      "path": ".github/workflows/modular-weapons-gameplay.yml",
+      "bytes": 24643,
+      "sha256": "b6a21b529bd198a018e9e99eed989ead33fbd1cdd6cbe77944a428cabeb371f4"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1040601,
+      "sha256": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 66900,
+      "sha256": "b931dbc69d2e8ce1d043b0bcaeff01b6fcf9ee30691eb9715f72b4ae0f4afd74"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 204590,
+      "sha256": "afd16bdc061ebfe7b7907f717b2c5393bf2a4ab867a81f80f6b435ce500dfe20"
+    },
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 12711,
+      "sha256": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d"
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "bytes": 21581,
+      "sha256": "0b32d04c6f5557bef9942bc1603624e6dc1b39e8bc82015b3ee0159c29adb925"
+    },
+    {
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "bytes": 6115,
+      "sha256": "ffc1e42aae2ca5347946bcb7aa7a08765eb2e3480a29eed7e388a5d89bedcdc1"
+    },
+    {
+      "path": "app/game/systems/phgCrossboltV282.ts",
+      "bytes": 3636,
+      "sha256": "cc30f2a9d8264e9492edfdcd7a86432d0ee1f5f0ee63916838b6dfd3bd4de803"
+    },
+    {
+      "path": "docs/gameplay/reprise-vocalisations-phg-v282-20261210.md",
+      "bytes": 6965,
+      "sha256": "c3e59a4af8c2d84cb7150e41176eaee67ec8e4acc76e57b46afe847e097e3c18"
+    },
+    {
+      "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+      "bytes": 203731,
+      "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9"
+    },
+    {
+      "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "bytes": 35260,
+      "sha256": "9274044e8a542489ffadadaaad2fe9ab304cae720d444fbf7033650c163ec767"
+    },
+    {
+      "path": "scripts/qa-phg-crossbolt-v282.mjs",
+      "bytes": 9428,
+      "sha256": "5b9b7801e6ec5b8d2ed3a6548d2ad26b1bbe0c511b3485b31d9e698e36414510"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 251585,
+      "sha256": "d91fef96c8f379574f118bdb3abe3faa07b25c5afdd0f893719b1580e3fe79cf"
+    },
+    {
+      "path": "scripts/test-phg-continuation-v276.mjs",
+      "bytes": 2515,
+      "sha256": "31bfba085f26887702c6360f13dd5b14ab775cf73569eac31f18b71b2037efe0"
+    },
+    {
+      "path": "tests/browser/phg-crossbolt-v282.fixture.jsx",
+      "bytes": 10131,
+      "sha256": "27ffc68eb12d918528b8bbdc8414ce15a23d82de80527c3b72cd07b1ce3446c8"
+    },
+    {
+      "path": "tests/fixtures/phg-crossbolt-assets-v282.json",
+      "bytes": 254,
+      "sha256": "42d48ea003db1f84a9bbe5023fad656915357f9b8c7ae929d90b669e9f20755b"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "bytes": 22402,
+      "sha256": "4a4a20d62131bf3b4f1deb78646a63d406245ed05a74b35e4df3418e6586bc8b"
+    },
+    {
+      "path": "tests/mimicry-qa-diagnostics-v282.test.mjs",
+      "bytes": 6917,
+      "sha256": "18ff86ccbe919fb2e8a89de5e9250756541395c1491dbb2ca9fab85cb1065100"
+    },
+    {
+      "path": "tests/modular-weapon-melee-render.test.mjs",
+      "bytes": 15985,
+      "sha256": "692c6d8a7c9b23caf8abaadb732b391877f7d797d8c127fb4197a0c836b48308"
+    },
+    {
+      "path": "tests/phg-carried-mimicry-native-v282.test.mjs",
+      "bytes": 11578,
+      "sha256": "97fdaf1bb8eb741b1267a0d093020cf94f86a2a0a44e58cfded7d83cd041c46a"
+    },
+    {
+      "path": "tests/phg-crossbolt-native-v282.test.mjs",
+      "bytes": 13241,
+      "sha256": "f04b98e7eda031041c032eab3eddbe58f1d61ecbbf3d41858fa1b052c8f83be0"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "bytes": 67665,
+      "sha256": "2706c6a7161aba80845fa47cfdc58b74d3bbfb14c1981ec90d396972a5384555"
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "bytes": 68884,
+      "sha256": "7cfa930f5aea95521b7fb0c537fca8b8346de4cca0ed6f97fdc4969e008de312"
+    },
+    {
+      "path": "tests/produced-bow-nocking-lot16.test.mjs",
+      "bytes": 15433,
+      "sha256": "6f208d33bda7501d510973c913541fa88f413457444e0e6d574b237376e56020"
+    },
+    {
+      "path": "tests/weapon-model-world-collision.test.mjs",
+      "bytes": 22329,
+      "sha256": "0c96ecddb60e7b514a048a898d3de1f9159613f6602c46dfb278e4807c5c9b10"
+    },
+    {
+      "path": "tests/yautja-face-timeline-v282.test.mjs",
+      "bytes": 11075,
+      "sha256": "797e35493108f38c9b34e5239a56c6d70d306dae15969d01928779ce182d0d64"
+    }
+  ]
+}

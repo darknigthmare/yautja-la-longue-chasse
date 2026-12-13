@@ -8,8 +8,9 @@ import type { GameSceneAudio } from "./sceneAudio";
 import type { WorldPoint } from "./worldBlueprints";
 import type { YautjaVocalAudio, YautjaVocalReceipt } from "./yautjaVocalAudio";
 
-export type MimicryRecordedChannelV275 = Pick<GameSceneAudio, "playRecorded" | "setSpatial" | "stop" | "dispose">;
-export type MimicryVocalChannelV275 = Pick<YautjaVocalAudio, "cue" | "setSpatial" | "stop" | "dispose">;
+type PlaybackStatus = Partial<Pick<GameSceneAudio, "isPlaying">>;
+export type MimicryRecordedChannelV275 = Pick<GameSceneAudio, "playRecorded" | "setSpatial" | "stop" | "dispose"> & PlaybackStatus;
+export type MimicryVocalChannelV275 = Pick<YautjaVocalAudio, "cue" | "setSpatial" | "stop" | "dispose"> & PlaybackStatus;
 export interface MimicryAudioOptionsV275 {
   /** Both factories return a fresh, exclusively owned channel on GameAudio's effects bus. */
   createSceneAudio?: () => MimicryRecordedChannelV275 | null;
@@ -94,15 +95,18 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
       const current = sources?.get(id);
       if ((sources && !current) || frame.elapsedSeconds >= voice.until) { release(id); continue; }
       if (current) voice.source = { x: current.x, y: current.y };
-      if (voice.receipt) {
-        try {
+      try {
+        // Native channels end with their actual sources. Older/custom ports
+        // without this signal still have the bounded simulation deadline.
+        if (voice.channel.isPlaying?.() === false) { release(id); continue; }
+        if (voice.receipt) {
           const age = voice.receipt.time();
           if (!finite(age) || age < 0 || age >= voice.receipt.duration) { release(id); continue; }
-        } catch { failures++; release(id); continue; }
-      }
+        }
+      } catch { failures++; release(id); continue; }
       const spatial = mimicrySpatialAudioV275(frame.listener, voice.source, frame.obstacles);
       if (spatial.gain <= 0) { release(id); continue; }
-      try { voice.channel.setSpatial(spatial.gain, spatial.pan); } catch { failures++; release(id); }
+      try { voice.channel.setSpatial(spatial.gain, spatial.pan, spatial.occlusion > 0 ? spatial.lowpassHz : null); } catch { failures++; release(id); }
     }
     return true;
   };
@@ -136,8 +140,10 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
           const recorded = options.createSceneAudio?.() ?? null;
           channel = recorded;
           if (recorded) {
-            recorded.setSpatial(spatial.gain, spatial.pan);
-            if (!recorded.playRecorded(recording, { gain: 1, pan: 0, lowpassHz: spatial.lowpassHz, preserveEnvelope: true })) {
+            recorded.setSpatial(spatial.gain, spatial.pan, spatial.occlusion > 0 ? spatial.lowpassHz : null);
+            // Obstruction belongs to the moving channel. Keeping it in the
+            // sample filter would leave the recording muffled after a wall clears.
+            if (!recorded.playRecorded(recording, { gain: 1, pan: 0, lowpassHz: 12_000, preserveEnvelope: true })) {
               recorded.stop(); recorded.dispose(); channel = null; released++;
             }
           }
@@ -147,6 +153,7 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
           if (vocal) {
             receipt = vocal.cue(clip.id === "yautja-roar" ? "roar" : "click", {
               maskClosed: false, variant: (event.serial - 1) % 3, gain: spatial.gain, pan: spatial.pan,
+              lowpassHz: spatial.occlusion > 0 ? spatial.lowpassHz : null,
             });
             if (!receipt) { vocal.stop(); vocal.dispose(); channel = null; released++; }
           }

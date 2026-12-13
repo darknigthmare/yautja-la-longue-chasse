@@ -1,0 +1,27 @@
+{
+  "scope": "Dependency setup only; no build or browser gameplay result.",
+  "sourceCommit": "47e43fe3",
+  "branch": "feature/fps-continuation-20261210",
+  "node": "v24.19.0",
+  "installationCommand": "npm ci --ignore-scripts --cache /tmp/yautja-latest-npm-cache",
+  "installationExitCode": 0,
+  "firstAttempt": {
+    "command": "npm ci --ignore-scripts",
+    "exitCode": 226,
+    "cause": "EROFS in inherited /home/agent/.npm cache; retried with a task-specific writable cache."
+  },
+  "removedOnlySymlink": "/workspace/yautja-la-longue-chasse/node_modules",
+  "nodeModulesIsSymlink": false,
+  "lockSha256Before": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "lockSha256After": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "versions": {
+    "next": "16.3.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.186.1",
+    "playwright-core": "1.63.0",
+    "sharp": "0.35.4",
+    "typescript": "5.9.3"
+  },
+  "lockUnchanged": true
+}

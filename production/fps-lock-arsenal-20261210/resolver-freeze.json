@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "baseCommit": "fac494d6",
+  "tests": {
+    "total": 8,
+    "passed": 8
+  },
+  "eslint": "passed",
+  "sourcePresence": {
+    "requested": 500,
+    "verified": 500
+  },
+  "files": {
+    "app/game/fps/fpsArsenalV1.ts": {
+      "bytes": 8341,
+      "sha256": "b7d7d9e2f2635c0e2c795fe7d4da7001b3cbf2bf626a5429c070d3cd4570be93"
+    },
+    "tests/fps-arsenal-v1.test.mjs": {
+      "bytes": 9325,
+      "sha256": "cb68dada0598ed1ac95c8e3374e66b4c79cc31ed043a7d8e9fe8a4a70aa38966"
+    },
+    "production/fps-lock-arsenal-20261210/audit.mjs": {
+      "bytes": 8663,
+      "sha256": "68234fd59d1feb6ce70b5a2969d089ff3ea4f72f12eaa8f4d86257f718f417b5"
+    },
+    "production/fps-lock-arsenal-20261210/coverage.json": {
+      "bytes": 207936,
+      "sha256": "3f70fa3042d8f41657c46d06759d6f3713c7adc830d2a65589d02cab89196b65"
+    },
+    "production/fps-lock-arsenal-20261210/source-requests.json": {
+      "bytes": 227231,
+      "sha256": "141c857ba5041841c22be74c61ee399723b927d3674367d8513ff7da1cfca948"
+    },
+    "production/fps-lock-arsenal-20261210/native-source-witnesses.json": {
+      "bytes": 6915,
+      "sha256": "1978452b015338f0e900491cdd1ee96200e832a1aa42b48778af2ed1229315a8"
+    },
+    "production/fps-lock-arsenal-20261210/native-git-source-index.txt": {
+      "bytes": 1806,
+      "sha256": "940f20168f89cb55276e6edc4db9e370bbc439330813f03accbf8560cd8fc5c5"
+    },
+    "production/fps-lock-arsenal-20261210/resolver-tests.log": {
+      "bytes": 1292,
+      "sha256": "8105b7ddf4570064e740be98ceb20ca77a05e3e8798f826ad64af5c4fc3dcf34"
+    },
+    "production/fps-lock-arsenal-20261210/resolver-README.md": {
+      "bytes": 5764,
+      "sha256": "4e80e76a754b2b254f731a7a91e525d57e8317b26b210e761d4d46c893b02813"
+    }
+  }
+}

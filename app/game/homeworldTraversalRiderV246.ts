@@ -5,6 +5,8 @@ import { mobilityDefinition } from './systems/mobility/catalogue';
 import { mountedHunterContactOffsets, solveMountedHunterPose, type MountedHunterPose } from './hunterMountedPose';
 import { multiplyAffine, solveHunterRig, transformPoint, type HunterRigBoneId } from './hunterRig';
 import { retargetUserHunterRigFrame } from './userHunterVariants';
+import { fitTraversalFootrestsV258, type TraversalSupportFitV258 } from './homeworldTraversalSupportFitV258';
+import { fitTraversalHandgripsV260, type TraversalGripFitV260 } from './homeworldTraversalGripFitV260';
 import type { UserMountAnchors } from './userHunterMountAnimations';
 import type { HunterAppearance } from './types';
 import type { Vec } from './systems/homeworldOpenWorldV225';
@@ -16,6 +18,10 @@ export interface TraversalTransportArtV246 {
   footY?: number; facesRight?: boolean;
   /** Standing stations are measured on the deck; the pelvis is fitted above its foot supports. */
   posture?: 'seated' | 'standing';
+  /** Authored support extensions may fit a seated passenger's real leg reach. */
+  adjustableFootrests?: boolean;
+  /** Only explicitly registered command extensions may move to fit the hands. */
+  adjustableHandgrips?: boolean;
   foreground?: readonly (readonly Vec[])[];
   calibration: 'native-sockets' | 'profile-sockets' | 'existing-saddle' | 'catalogue-preview';
 }
@@ -71,7 +77,9 @@ export function traversalTransportGeometryV246(art: TraversalTransportArtV246, n
 /** The existing IK solver retains rigid limb lengths and reports unreachable contacts. */
 export function traversalMountedPoseV246(appearance: HunterAppearance, art: TraversalTransportArtV246,
   geometry: ReturnType<typeof traversalTransportGeometryV246>, speed: number, distance: number,
-  reducedMotion = false, heightScale = 1, widthScale = heightScale): MountedHunterPose {
+  reducedMotion = false, heightScale = 1, widthScale = heightScale): MountedHunterPose & {
+    supportFitV258?: TraversalSupportFitV258; gripFitV260?: TraversalGripFitV260;
+  } {
   const { zoom, facing } = geometry;
   const station = geometry.point(art.saddle);
   const scale = 68 / 346 * zoom * heightScale;
@@ -87,7 +95,7 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
         y: station.y + (p.y - station.y) * (art.posture === 'standing' ? heightScale : supportFit) }; });
   // A shorter rider uses shortened stirrup straps, rather than elongated legs.
   // Their visible links still terminate on the transport's original supports.
-  const feet = art.feet?.map(socket => { const p = geometry.point(socket);
+  let feet = art.feet?.map(socket => { const p = geometry.point(socket);
     return art.posture === 'standing' ? p
       : { x: station.x + (p.x - station.x) * supportFit, y: station.y + (p.y - station.y) * supportFit }; });
   let saddle = station;
@@ -117,6 +125,10 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
       saddle.y = Math.max(saddle.y, ankleY - verticalReach - hipOffset + .05 * zoom);
     }
   }
+  const supportFitV258 = art.adjustableFootrests && art.posture === 'seated' && feet
+    ? fitTraversalFootrestsV258(appearance, saddle, feet, scale, widthRatio, facing,
+      art.feet!.map(socket => geometry.point(socket))) : undefined;
+  if (supportFitV258) feet = supportFitV258.fittedFootrests.map(point => ({ ...point }));
   const local = (x: number, y: number): Vec => ({ x: saddle.x + x * scale * facing, y: saddle.y + y * scale });
   // Overhead grips/footrests are sampled from the transport sheet. Profile assets
   // retain their measured saddle and use the registered rider's articulated reach.
@@ -126,22 +138,32 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
     footFront: feet?.[0] ?? local(43, 107), footBack: feet?.[1] ?? local(11, 99),
   };
   // Solve the canonical right-facing anatomy, then reflect its exact contact targets.
-  const anchors = Object.fromEntries(Object.entries(world).map(([key, p]) =>
-    [key, { x: (saddle.x + (p.x - saddle.x) / widthRatio) * facing, y: p.y }])) as unknown as UserMountAnchors;
-  const pose = solveMountedHunterPose({ appearance, anchors, riderScale: scale, canvasWidth: 0, facing,
-    action: reducedMotion || Math.abs(speed) < 5 ? 'idle' : Math.abs(speed) > 160 ? 'run' : 'walk',
-    phase: reducedMotion ? 0 : distance / 95 % 1, bodyProfile: false, stance: art.posture });
-  if (widthRatio === 1) return pose;
-  // One global body transform also owns armour, hands and equipped cutouts.
-  // Inverse-fitting the contacts above keeps the final sockets in world space.
-  const stretch = { a: widthRatio, b: 0, c: 0, d: 1, e: saddle.x * (1 - widthRatio), f: 0 };
-  pose.frame.localMatrices.root = multiplyAffine(stretch, pose.frame.localMatrices.root);
-  for (const id of Object.keys(pose.frame.bones) as HunterRigBoneId[]) pose.frame.bones[id] = multiplyAffine(stretch, pose.frame.bones[id]);
-  pose.frame.anchors = Object.fromEntries(Object.entries(pose.frame.anchors).map(([key, p]) =>
-    [key, transformPoint(stretch, p)])) as unknown as typeof pose.frame.anchors;
-  const contacts = Object.fromEntries(Object.entries(pose.contacts).map(([key, p]) => [key, transformPoint(stretch, p)])) as unknown as typeof pose.contacts;
-  const targets = Object.fromEntries(Object.entries(pose.targets).map(([key, p]) => [key, transformPoint(stretch, p)])) as unknown as typeof pose.targets;
-  return { ...pose, contacts, targets, contactError: Object.fromEntries(Object.entries(contacts).map(([key, p]) => {
-    const target = targets[key as keyof typeof targets]; return [key, Math.hypot(p.x - target.x, p.y - target.y)];
-  })) as unknown as typeof pose.contactError };
+  const solveAtHandgrips = (fittedHands: readonly [Vec, Vec]): MountedHunterPose => {
+    const targets = { ...world, handFront: fittedHands[0], handBack: fittedHands[1] };
+    const anchors = Object.fromEntries(Object.entries(targets).map(([key, p]) =>
+      [key, { x: (saddle.x + (p.x - saddle.x) / widthRatio) * facing, y: p.y }])) as unknown as UserMountAnchors;
+    const pose = solveMountedHunterPose({ appearance, anchors, riderScale: scale, canvasWidth: 0, facing,
+      action: reducedMotion || Math.abs(speed) < 5 ? 'idle' : Math.abs(speed) > 160 ? 'run' : 'walk',
+      phase: reducedMotion ? 0 : distance / 95 % 1, bodyProfile: false, stance: art.posture });
+    if (widthRatio === 1) return pose;
+    // One global body transform also owns armour, hands and equipped cutouts.
+    // Inverse-fitting the contacts above keeps the final sockets in world space.
+    const stretch = { a: widthRatio, b: 0, c: 0, d: 1, e: saddle.x * (1 - widthRatio), f: 0 };
+    pose.frame.localMatrices.root = multiplyAffine(stretch, pose.frame.localMatrices.root);
+    for (const id of Object.keys(pose.frame.bones) as HunterRigBoneId[]) pose.frame.bones[id] = multiplyAffine(stretch, pose.frame.bones[id]);
+    pose.frame.anchors = Object.fromEntries(Object.entries(pose.frame.anchors).map(([key, p]) =>
+      [key, transformPoint(stretch, p)])) as unknown as typeof pose.frame.anchors;
+    const contacts = Object.fromEntries(Object.entries(pose.contacts).map(([key, p]) => [key, transformPoint(stretch, p)])) as unknown as typeof pose.contacts;
+    const posedTargets = Object.fromEntries(Object.entries(pose.targets).map(([key, p]) => [key, transformPoint(stretch, p)])) as unknown as typeof pose.targets;
+    return { ...pose, contacts, targets: posedTargets, contactError: Object.fromEntries(Object.entries(contacts).map(([key, p]) => {
+      const target = posedTargets[key as keyof typeof posedTargets]; return [key, Math.hypot(p.x - target.x, p.y - target.y)];
+    })) as unknown as typeof pose.contactError };
+  };
+  const requestedHandgrips = [world.handFront, world.handBack] as const;
+  const initialPose = solveAtHandgrips(requestedHandgrips);
+  const fitted = art.adjustableHandgrips && art.hands
+    ? fitTraversalHandgripsV260([geometry.point(art.hands[0]), geometry.point(art.hands[1])],
+      requestedHandgrips, initialPose, solveAtHandgrips) : undefined;
+  return { ...(fitted?.pose ?? initialPose), ...(supportFitV258 ? { supportFitV258 } : {}),
+    ...(fitted ? { gripFitV260: fitted.gripFitV260 } : {}) };
 }

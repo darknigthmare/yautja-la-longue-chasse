@@ -1,0 +1,26 @@
+✔ cargo reader is strict, bounded and owner-bound; defensive save inspection never migrates stock (13.676589ms)
+✔ zero cargo departs without a supply ledger; positive and partial requests cannot mint one (75.592331ms)
+✔ departure debits owned doses once and keeps native equipment and the V3 journal contract (35.728554ms)
+✔ legacy regional runs and an already leased Wolf case cannot acquire cargo halfway (1.386658ms)
+✔ a real grounded camp checkpoint grants access; stale position, height, air and unconfirmed camp do not (301.891401ms)
+✔ deposit and withdrawal conserve all doses, never change the native checkpoint and reject stale double clicks (279.226637ms)
+✔ camp total is six across both IDs, and carried doses retain the actual upgraded capacities (320.651161ms)
+✔ a camp survives abandon and is shared by the other approach; only carried doses are lost (585.419558ms)
+✔ withdrawal reserves return space against the actual central case, unlocked gear and valid ledger (84.122012ms)
+✔ real physical extraction returns sealed cargo exactly once and keeps the local deposit (1330.563609ms)
+✔ bounded counters reserve a terminal receipt and never strand a carried dose at the central revision limit (348.320732ms)
+✔ ordinary writer replays the exact cargo and case delta and refuses deletion, rewinds and forged receipts (460.309081ms)
+✔ malformed, future and foreign cargo remains protected instead of loading an older empty backup (527.302601ms)
+✔ the first transfer survives before-write failure without double movement or substituted command (172.018862ms)
+✔ the first transfer survives after-write failure without double movement or substituted command (116.207595ms)
+✔ the actual root confirms a camp deposit and preserves its exact native checkpoint through readback (88.903039ms)
+✔ the actual root retains its before-write transfer, rejects another command and confirms the same retry once (149.445854ms)
+✔ the actual root retains its after-write transfer, rejects another command and confirms the same retry once (136.841766ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8776.638595

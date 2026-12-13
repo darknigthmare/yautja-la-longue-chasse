@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-10T14:15:37.963116+00:00",
+  "finishedAt": "2026-12-10T14:15:38.202186+00:00",
+  "command": [
+    "node",
+    "--test",
+    "production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs"
+  ],
+  "exitCode": 1,
+  "expectedFailures": 4,
+  "sourceSha256": {
+    "app/game/isles/islesMapV1.ts": "a424770b9930ebc6059c62e0157f0929d3157362653776ccdebddd0536e23710",
+    "app/game/isles/islesFreeHuntV1.ts": "2644a2f15f90a24380757f7fd1f2614f7982f933f2ead5e53416710be7342883",
+    "app/game/isles/islesEquipmentV268.ts": "4dd98e2e54a551e17aab2f8d66998b63659f335ace988fe8eb18ef0f6ff6fa2e",
+    "app/game/isles/islesVocalOcclusionV281.ts": "927a9947a5a6cf71ea847cf9dd6865e87f645ae6ca674701e9fd75d1974d448b",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/data/islesMapTestV1.json": "cccdf1674f438a505634e0fce8685e65ae8056f9b24a7cbbea4d87f9abcb7eac",
+    "app/game/data/islesTuningV1.json": "4e111c29a24941dcd877d37d6129c630452a092be7e4303a305bad7e0cf72bd8",
+    "app/game/data/islesFreeHuntV1.json": "370969d5a7c351dc50419d2049ee51d5181eb063243f259f1d30c549fa9590ea",
+    "production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs": "ca278feabc9b5f02006acda5bf678e05fe4cf2d744d3e6bc28146a2ab1c81fda"
+  },
+  "changedDuringProof": [],
+  "scope": "Unmodified native test-island map, actual production LOS callback, actual City wrist-launcher firing at 1/60 second. Deliberately red reproduction. No runtime source edits."
+}

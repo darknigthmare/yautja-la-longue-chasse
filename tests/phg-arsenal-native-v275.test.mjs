@@ -219,10 +219,10 @@ test("native Oni throws its chain and pulls a distant victim; the Wolf whip reta
   assert.equal(wolf.state.projectiles.length, 0); assert.equal(wolf.state.player.melee.profile.weaponId, "whip");
 });
 
-test("native Wrist Launcher spends finite incendiary ammunition and starts burn only after actual impact", () => {
+test("native Wrist Launcher has eight shots, persists depletion and starts burn only after actual impact", () => {
   const f = fixture("wrist-cannon", "city-wrist-launcher-phg"), energy = f.state.player.energy;
-  assert.equal(f.state.player.weaponAmmo[1], 10); fire(f);
-  assert.equal(f.state.projectiles.length, 1); assert.equal(f.state.player.weaponAmmo[1], 9);
+  assert.equal(f.state.player.weaponAmmo[1], 8); fire(f);
+  assert.equal(f.state.projectiles.length, 1); assert.equal(f.state.player.weaponAmmo[1], 7);
   assert.equal(f.state.player.energy, energy);
   const shot = f.state.projectiles[0]; assert.equal(shot.weaponModelId, f.modelId);
   const enemy = enemyAt(f, shot.x + 100, shot.y - 20);
@@ -230,10 +230,37 @@ test("native Wrist Launcher spends finite incendiary ammunition and starts burn 
   m.updateProjectiles(f.state, f.mission, 0.2);
   assert.ok(enemy.health < 500); assert.equal(enemy.weaponBurnV275.modelId, f.modelId);
   const health = enemy.health; m.updateWeaponBleeding(f.state, f.mission, 0.5); assert.ok(enemy.health < health);
-  const { restored } = roundtrip(f); assert.equal(restored.player.weaponAmmo[1], 9);
+  const { restored } = roundtrip(f); assert.equal(restored.player.weaponAmmo[1], 7);
   assert.equal(restored.enemies[0].weaponBurnV275.modelId, f.modelId);
-  f.state.enemies = []; f.state.projectiles = []; f.state.player.weaponAmmo[1] = 0;
-  fire(f); assert.equal(f.state.projectiles.length, 0); assert.equal(f.state.player.energy, energy);
+  f.state = restored; f.state.enemies = []; f.state.projectiles = [];
+  m.selectWeaponSlot(f.state, f.save.loadout, 0, f.save.appearance);
+  m.selectWeaponSlot(f.state, f.save.loadout, 1, f.save.appearance);
+  assert.equal(f.state.player.weaponAmmo[1], 7, "switching cannot refill a partly spent launcher");
+  for (let remaining = 7; remaining > 0; remaining--) {
+    const before = f.state.projectiles.length; fire(f);
+    assert.equal(f.state.projectiles.length, before + 1);
+    assert.equal(f.state.player.weaponAmmo[1], remaining - 1);
+  }
+  f.state = roundtrip(f).restored;
+  m.selectWeaponSlot(f.state, f.save.loadout, 0, f.save.appearance);
+  m.selectWeaponSlot(f.state, f.save.loadout, 1, f.save.appearance);
+  const before = f.state.projectiles.length; fire(f);
+  assert.equal(f.state.projectiles.length, before, "a resumed empty launcher cannot fire a ninth shot");
+  assert.equal(f.state.player.weaponAmmo[1], 0); assert.equal(f.state.player.energy, energy);
+});
+
+test("legacy ten-charge Wrist Launcher saves resume within eight without restoring spent ammunition", () => {
+  for (const remaining of [9, 3, 0]) {
+    const legacy = fixture("wrist-cannon", "city-wrist-launcher-phg");
+    legacy.state.player.weaponAmmoLimitsV275[1] = 10;
+    legacy.state.player.weaponAmmo[1] = remaining;
+    const { decoded } = roundtrip(legacy);
+    const current = fixture("wrist-cannon", "city-wrist-launcher-phg");
+    const restored = m.restoreCheckpoint(current.state, decoded.checkpoint, "resume");
+    assert.equal(restored.player.weaponAmmoLimitsV275[1], 8);
+    assert.equal(restored.player.weaponAmmo[1], Math.min(8, remaining));
+    assert.equal(decoded.checkpoint.player.weaponAmmo[1], remaining, "migration must not mutate the stored checkpoint");
+  }
 });
 
 test("native Alpha Sickle and Elder Sword reach actual contacts through their distinct authored melee profiles", () => {

@@ -73,9 +73,10 @@ test("the carried model and actual active slot own draw/stow, with no phantom sh
 
 test("source blade and sheath remain rigid, seated and mirrored through all poses and every existing modular bind", t => {
   const appearances = [selected, ...api.USER_HUNTER_VARIANTS.map(variant => api.selectUserHunterVariant(selected, variant.id))];
+  const poses = ["idle", "walk", "run", "jump", "fall", "climb", "extract"], facings = [-1, 1], scales = [.6, 1.7];
   let cases = 0, greatestGap = 0;
-  for (const appearance of appearances) for (const pose of ["idle", "walk", "run", "jump", "fall", "climb", "extract"])
-    for (const facing of [-1, 1]) for (const scale of [.6, 1.7]) {
+  for (const appearance of appearances) for (const pose of poses)
+    for (const facing of facings) for (const scale of scales) {
       const frame = api.retargetUserHunterRigFrame(appearance, api.solveHunterRig({ pose, facing, phase: .37,
         speed: 170, extractionProgress: .4, scale, worldX: 211, worldY: -82 }));
       const before = JSON.stringify(frame);
@@ -94,7 +95,8 @@ test("source blade and sheath remain rigid, seated and mirrored through all pose
       }
       assert.equal(JSON.stringify(frame), before, "the mounting cannot change anatomy or contacts"); cases++;
     }
-  assert.equal(cases, 1400); t.diagnostic(`${cases} measured rig/pose/scale cases; maximum seating gap ${greatestGap} px`);
+  assert.equal(cases, appearances.length * poses.length * facings.length * scales.length);
+  t.diagnostic(`${cases} measured rig/pose/scale cases; maximum seating gap ${greatestGap} px`);
 });
 
 test("arm rotation cannot drag the back assembly; turning mirrors its source pixels around the rig", () => {

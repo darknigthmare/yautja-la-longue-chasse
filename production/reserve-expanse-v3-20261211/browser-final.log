@@ -1,0 +1,22 @@
+PASS desktop: Modern clan preparation is mounted
+PASS desktop: Four current large territories are available
+PASS desktop: Desktop console remains inside the viewport
+PASS desktop: UI departure freezes a presentation manifest
+PASS desktop: Departure is committed once through the writer
+PASS desktop: New departure uses the current large territory
+PASS desktop: Exterior depicts the actual departure ship
+PASS desktop: All frozen prey are visible during their actual fall
+PASS desktop: The player, declared acolyte and one equipment crate fall from the ship
+PASS desktop: The open parachute clears the actual hunter rig
+PASS desktop: Real keyboard input moves the hunter after surface handoff
+PASS desktop: Pause freezes expanded terrain simulation
+PASS desktop: Reload preserves the exact large-terrain position and frozen manifest
+PASS desktop: Reload requires explicit resume
+PASS mobile: Mobile console does not overflow horizontally
+PASS mobile: UI departure freezes a presentation manifest
+PASS mobile: Departure is committed once through the writer
+PASS mobile: Skip commits once to the real writer and hands over to hunt
+PASS mobile: Mobile field fits viewport width
+PASS mobile: No browser page errors
+PASS mobile: All requested native resources were served
+{"status":"passed","checks":21,"out":"/tmp/yautja-corrections-def2f362cc96/production/reserve-expanse-v3-20261211"}

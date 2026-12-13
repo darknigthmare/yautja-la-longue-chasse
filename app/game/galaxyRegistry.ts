@@ -1,4 +1,7 @@
 import type { BiomeId } from "./types";
+import type { PlanetaryOrbitalMotionV1 } from "./systems/planetaryOrbitV1";
+import { extendPlanetarySectorsV1, extendPlanetarySystemsV1 } from "./systems/planetaryDestinationsV1";
+import { enrichPlanetaryOrbitsV1 } from "./systems/planetaryOrbitCatalogueV1";
 
 export type GalaxyBodyType =
   | "planet"
@@ -59,6 +62,7 @@ export interface GalaxyBodyRegistryEntry {
   hazard: string;
   position: Readonly<GalaxyRegistryPosition>;
   orbit: Readonly<GalaxyBodyOrbit>;
+  orbitalMotion?: Readonly<PlanetaryOrbitalMotionV1>;
   accent: string;
   missionPlanetName: string | null;
 }
@@ -164,7 +168,7 @@ const body = (
  * Explicit V9 stellar registry. The ordering is intentional and controls the
  * keyboard route through the chart; it must not be inferred from missions.
  */
-export const GALAXY_SYSTEM_REGISTRY = Object.freeze([
+export const GALAXY_SYSTEM_REGISTRY = enrichPlanetaryOrbitsV1(extendPlanetarySystemsV1(Object.freeze([
   {
     id: "system-oseris",
     name: "Système Oseris",
@@ -969,14 +973,14 @@ export const GALAXY_SYSTEM_REGISTRY = Object.freeze([
       }),
     ]),
   },
-] satisfies readonly GalaxySystemRegistryEntry[]);
+] satisfies readonly GalaxySystemRegistryEntry[])));
 
 /**
  * The Long Hunt is split into authored sectors instead of deriving clusters
  * from system names or distances. System positions here are local to their
  * sector and are therefore independent from the legacy registry coordinates.
  */
-export const GALAXY_SECTOR_REGISTRY = Object.freeze([
+export const GALAXY_SECTOR_REGISTRY = extendPlanetarySectorsV1(Object.freeze([
   {
     id: "sector-oseris-crown",
     name: "Couronne d’Oseris",
@@ -1039,7 +1043,7 @@ export const GALAXY_SECTOR_REGISTRY = Object.freeze([
       { systemId: "system-tempest", position: position(70, 66) },
     ]),
   },
-] satisfies readonly GalaxySectorRegistryEntry[]);
+] satisfies readonly GalaxySectorRegistryEntry[]));
 
 export const GALAXY_REGISTRY_COUNTS = Object.freeze({
   sectorCount: GALAXY_SECTOR_REGISTRY.length,

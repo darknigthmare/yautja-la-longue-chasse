@@ -1,0 +1,16 @@
+2026-12-11T00:54:43.1124503Z HEAD is now at e50e7439 docs(planets): admit exact official V3 inventory after independent review
+2026-12-11T00:56:12.6991265Z {"status":"PASS","sourceCommit":"e50e74396db848d02850e6fceccf8decec92fc01","sourceAppTree":"12ddd4dc0f8e8982f97bebbc3c972cbd31496f21","declaredPairs":800,"declaredPairFiles":1600,"currentCatalogueInputs":1859,"originalPngFiles":258,"files":2502,"bytes":2097536071,"sourceInputsUnchanged":true,"substituteAssets":false}
+2026-12-11T00:56:21.2495799Z {"status":"PASS","path":"docs/qa/current-integration-20261208/runtime-inputs.json","bytes":1301124,"sha256":"cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d"}
+2026-12-11T00:56:29.7329041Z {"status":"SNAPSHOT_WRITTEN","path":"outputs/qa-pod-systems/runtime-inputs.candidate.json","bytes":1301124,"sha256":"cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d"}
+2026-12-11T00:56:30.3179223Z > tsc --noEmit
+2026-12-11T00:59:49.4277719Z ##[group]Run npm run build:production
+2026-12-11T00:59:49.4277996Z [36;1mnpm run build:production[0m
+2026-12-11T00:59:49.5101838Z > node scripts/build-production-v94.mjs
+2026-12-11T00:59:51.4961058Z [production] next
+2026-12-11T00:59:51.8290267Z ▲ Next.js 16.3.5 (webpack)
+2026-12-11T01:01:08.9915438Z ✓ Compiled successfully in 74s
+2026-12-11T01:03:12.6602353Z   Finished TypeScript in 2.1min ...
+2026-12-11T01:03:20.4612643Z ✓ Generating static pages using 3 workers (16/16) in 3.1s
+2026-12-11T01:03:26.9376161Z [production] native-origin
+2026-12-11T01:03:26.9700539Z [production] static-output
+2026-12-11T01:11:51.6095453Z {"passed":true,"checks":10,"failed":0,"captures":8,"missingAssets":0,"report":"/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-pod-systems/report.json"}

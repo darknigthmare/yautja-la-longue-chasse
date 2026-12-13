@@ -1,0 +1,525 @@
+{
+  "total_count": 4,
+  "jobs": [
+    {
+      "id": 149004835893,
+      "run_id": 48503918686,
+      "workflow_name": "Modular weapons gameplay and persistence",
+      "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTcpPaM8AAAAisWFcNQ",
+      "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149004835893",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686/job/149004835893",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T08:22:01Z",
+      "started_at": "2026-12-10T08:30:28Z",
+      "completed_at": "2026-12-10T08:33:41Z",
+      "name": "PHG device programming and recovery in native HuntCanvas",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:30:29Z",
+          "completed_at": "2026-12-10T08:30:31Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:30:31Z",
+          "completed_at": "2026-12-10T08:30:45Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:30:45Z",
+          "completed_at": "2026-12-10T08:30:50Z"
+        },
+        {
+          "name": "Materialize only the observed native fixture assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:30:50Z",
+          "completed_at": "2026-12-10T08:30:51Z"
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:30:51Z",
+          "completed_at": "2026-12-10T08:31:31Z"
+        },
+        {
+          "name": "Render moving mimicry obstruction with the native Web Audio graph",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:31:31Z",
+          "completed_at": "2026-12-10T08:31:33Z"
+        },
+        {
+          "name": "Exercise campaign programming and local device management",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:31:33Z",
+          "completed_at": "2026-12-10T08:33:37Z"
+        },
+        {
+          "name": "Check real Canvas pixels in every vision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T08:33:37Z",
+          "completed_at": "2026-12-10T08:33:38Z"
+        },
+        {
+          "name": "Preserve native browser reports and screenshots",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T08:33:38Z",
+          "completed_at": "2026-12-10T08:33:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T08:33:39Z",
+          "completed_at": "2026-12-10T08:33:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T08:33:39Z",
+          "completed_at": "2026-12-10T08:33:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T08:33:39Z",
+          "completed_at": "2026-12-10T08:33:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149004835893",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000076264,
+      "runner_name": "GitHub Actions 1000076264",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149004836165,
+      "run_id": 48503918686,
+      "workflow_name": "Modular weapons gameplay and persistence",
+      "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTcpPaM8AAAAisWFdRQ",
+      "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149004836165",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686/job/149004836165",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T08:22:01Z",
+      "started_at": "2026-12-10T08:31:32Z",
+      "completed_at": "2026-12-10T08:33:09Z",
+      "name": "The Isles V277 native receiver",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:31:33Z",
+          "completed_at": "2026-12-10T08:31:34Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:31:34Z",
+          "completed_at": "2026-12-10T08:31:49Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:31:49Z",
+          "completed_at": "2026-12-10T08:31:52Z"
+        },
+        {
+          "name": "Materialize the exact native Isles assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:31:52Z",
+          "completed_at": "2026-12-10T08:31:53Z"
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:31:53Z",
+          "completed_at": "2026-12-10T08:32:28Z"
+        },
+        {
+          "name": "Verify the native probes remain additive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:32:28Z",
+          "completed_at": "2026-12-10T08:32:28Z"
+        },
+        {
+          "name": "Exercise the unchanged voice, pose and biomask freshness gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:32:28Z",
+          "completed_at": "2026-12-10T08:33:06Z"
+        },
+        {
+          "name": "Preserve native reports, screenshots and failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T08:33:06Z",
+          "completed_at": "2026-12-10T08:33:07Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T08:33:07Z",
+          "completed_at": "2026-12-10T08:33:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T08:33:07Z",
+          "completed_at": "2026-12-10T08:33:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T08:33:08Z",
+          "completed_at": "2026-12-10T08:33:08Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149004836165",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000076270,
+      "runner_name": "GitHub Actions 1000076270",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149004836241,
+      "run_id": 48503918686,
+      "workflow_name": "Modular weapons gameplay and persistence",
+      "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTcpPaM8AAAAisWFdkQ",
+      "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149004836241",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686/job/149004836241",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T08:22:01Z",
+      "started_at": "2026-12-10T08:33:44Z",
+      "completed_at": "2026-12-10T08:39:09Z",
+      "name": "weapon-runtime",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:33:44Z",
+          "completed_at": "2026-12-10T08:33:45Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:33:45Z",
+          "completed_at": "2026-12-10T08:34:07Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:34:07Z",
+          "completed_at": "2026-12-10T08:34:12Z"
+        },
+        {
+          "name": "Install repository locked dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:34:12Z",
+          "completed_at": "2026-12-10T08:34:21Z"
+        },
+        {
+          "name": "Verify native catalogue previews",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:34:21Z",
+          "completed_at": "2026-12-10T08:34:27Z"
+        },
+        {
+          "name": "Lint the PHG continuation and campaign integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:34:27Z",
+          "completed_at": "2026-12-10T08:35:18Z"
+        },
+        {
+          "name": "Check the combat and arsenal UI dependency graphs in separate processes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:35:18Z",
+          "completed_at": "2026-12-10T08:36:11Z"
+        },
+        {
+          "name": "Exercise model mechanics, native combat, checkpoints, rendering and ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T08:36:11Z",
+          "completed_at": "2026-12-10T08:36:51Z"
+        },
+        {
+          "name": "Exercise scout orders, hound tracking and motion, field gadgets and native support saves",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T08:36:51Z",
+          "completed_at": "2026-12-10T08:37:03Z"
+        },
+        {
+          "name": "Exercise PHG mimicry devices, durable programmes, thermal payloads and campaign writes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T08:37:03Z",
+          "completed_at": "2026-12-10T08:39:00Z"
+        },
+        {
+          "name": "Exercise long-frame scheduling and cancellation without changing network budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T08:39:00Z",
+          "completed_at": "2026-12-10T08:39:00Z"
+        },
+        {
+          "name": "Verify the generated gameplay register matches production code",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T08:39:00Z",
+          "completed_at": "2026-12-10T08:39:01Z"
+        },
+        {
+          "name": "Build the portable native arsenal package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T08:39:01Z",
+          "completed_at": "2026-12-10T08:39:03Z"
+        },
+        {
+          "name": "Attach the portable package to this validated run",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T08:39:03Z",
+          "completed_at": "2026-12-10T08:39:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-10T08:39:06Z",
+          "completed_at": "2026-12-10T08:39:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-10T08:39:07Z",
+          "completed_at": "2026-12-10T08:39:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-10T08:39:07Z",
+          "completed_at": "2026-12-10T08:39:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149004836241",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000076278,
+      "runner_name": "GitHub Actions 1000076278",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 149004836257,
+      "run_id": 48503918686,
+      "workflow_name": "Modular weapons gameplay and persistence",
+      "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTcpPaM8AAAAisWFdoQ",
+      "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149004836257",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686/job/149004836257",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T08:22:01Z",
+      "started_at": "2026-12-10T08:30:52Z",
+      "completed_at": "2026-12-10T08:34:12Z",
+      "name": "The Isles V277 native multiclient",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T08:30:53Z",
+          "completed_at": "2026-12-10T08:30:55Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T08:30:55Z",
+          "completed_at": "2026-12-10T08:31:16Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T08:31:16Z",
+          "completed_at": "2026-12-10T08:31:25Z"
+        },
+        {
+          "name": "Materialize the exact native Isles assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T08:31:25Z",
+          "completed_at": "2026-12-10T08:31:27Z"
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T08:31:27Z",
+          "completed_at": "2026-12-10T08:32:15Z"
+        },
+        {
+          "name": "Verify the native probes remain additive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T08:32:15Z",
+          "completed_at": "2026-12-10T08:32:15Z"
+        },
+        {
+          "name": "Exercise the unchanged voice, pose and biomask freshness gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T08:32:15Z",
+          "completed_at": "2026-12-10T08:34:06Z"
+        },
+        {
+          "name": "Preserve native reports, screenshots and failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T08:34:06Z",
+          "completed_at": "2026-12-10T08:34:09Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T08:34:09Z",
+          "completed_at": "2026-12-10T08:34:09Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T08:34:09Z",
+          "completed_at": "2026-12-10T08:34:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T08:34:09Z",
+          "completed_at": "2026-12-10T08:34:09Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149004836257",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000076266,
+      "runner_name": "GitHub Actions 1000076266",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

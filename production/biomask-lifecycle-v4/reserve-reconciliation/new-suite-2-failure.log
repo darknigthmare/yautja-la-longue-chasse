@@ -1,0 +1,68 @@
+✔ explicit unplayed capture adoption keeps37 and mounts only after the actual durable owner confirms (435.425593ms)
+✔ explicit snapshot100 capture adoption keeps37 and mounts only after the actual durable owner confirms (304.641168ms)
+✔ a stable ground mask keeps its exact coordinates and opaque native fields while the source archive remains immutable (284.598199ms)
+✖ a worn positive snapshot reconciled to zero uses the real V1 failure gesture and its recorded body position (209.656696ms)
+✖ an unplayed old departure reconciled to zero seeds the already broken shell as stowed (171.176055ms)
+✔ real quota failure keeps the original host blocked and retries the same adoption once (239.366882ms)
+✔ real readback failure keeps the original host blocked and retries the same adoption once (222.107696ms)
+✔ stale or foreign choices and writer-tampered source receipts are refused without changing the saved bytes (389.035895ms)
+✔ excluded lost keeps the historical source unchanged (94.004226ms)
+✔ excluded other identity keeps the historical source unchanged (94.21359ms)
+✔ excluded interrupted gesture keeps the historical source unchanged (90.776921ms)
+✔ excluded opaque mask keeps the historical source unchanged (92.440338ms)
+✔ excluded future registry keeps the historical source unchanged (92.024584ms)
+✔ excluded absent object keeps the historical source unchanged (90.820767ms)
+✔ oversized immutable-source preservation is refused before retaining a candidate or performing any write (260.832674ms)
+✔ corrupt and future adoption receipts remain protected at the real importer (208.890958ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12365.951766
+
+✖ failing tests:
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:109:1
+✖ a worn positive snapshot reconciled to zero uses the real V1 failure gesture and its recorded body position (209.656696ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'worn' !== 'ground'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:120:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'worn',
+    expected: 'ground',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:123:1
+✖ an unplayed old departure reconciled to zero seeds the already broken shell as stowed (171.176055ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(h.actions.reconcileCaptureBiomaskV4(p.command))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:125:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

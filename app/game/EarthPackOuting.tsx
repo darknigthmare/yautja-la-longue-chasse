@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EARTH_PACK_ORDERS, earthPackAtHome, earthPackInteraction, packStations, type PackSite } from "./systems/earthPackOuting";
+import { EARTH_PACK_ORDERS, earthPackAtHome, earthPackInteraction, earthPackRecall, packStations, type PackSite } from "./systems/earthPackOuting";
 import type { EarthFieldCommand, EarthFieldView } from "./systems/earthFieldContracts";
 import { earthPackSprite } from "./earthPackSprites";
 import styles from "./EarthPackOuting.module.css";
@@ -15,6 +15,7 @@ export default function EarthPackOuting({site, view, blocked, send}: {
   const [selected, setSelected] = useState<number | null>(null);
   const recruit = selected === null ? undefined : pack.members[selected];
   const interaction = earthPackInteraction(site, view);
+  const recall = earthPackRecall(view);
   const stations = packStations(site);
   const count = pack.members.filter(member => member.trophy).length;
   return <section className={styles.panel} data-earth-field-active={site.id} aria-label={"Sortie du pack · " + site.region}>
@@ -55,7 +56,14 @@ export default function EarthPackOuting({site, view, blocked, send}: {
       : !pack.safePassage ? "Laisse les jeunes à couvert et rejoins seul le passage humain."
       : count < site.size ? "Rejoins la faune, donne l’ordre d’encercler et guide chaque prise."
       : "Rappelle les jeunes et reviens au dépôt avec tout le pack.")}</p>
+    {pack.disobedient !== null && <p role="alert">
+      {recall ? "Le jeune peut encore rejoindre le couvert à ton signal. Il faudra ensuite dégager le passage."
+        : pack.warning === 1 ? "Trop tard pour le rappel. Interviens au passage dès ce tour ou replie le pack."
+        : "Le jeune est hors de portée du signal. Rejoins le passage ou replie le pack."}
+    </p>}
     <div className={styles.controls}>
+      {recall && pack.disobedient !== null && <button disabled={blocked}
+        onClick={() => send({kind: "interact", choice: recall})}>Rappeler Unblooded {pack.disobedient + 1}</button>}
       <button disabled={blocked || view.x <= 0} onClick={() => send({kind: "move", direction: "left"})}>Reculer</button>
       <button disabled={blocked || view.x >= (pack.safePassage ? 4 : 2)} onClick={() => send({kind: "move", direction: "right"})}>Avancer</button>
       <button disabled={blocked} onClick={() => send({kind: "wait"})}>Passer un tour</button>

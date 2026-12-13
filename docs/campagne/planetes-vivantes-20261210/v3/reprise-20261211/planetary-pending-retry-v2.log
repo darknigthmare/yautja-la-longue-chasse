@@ -1,0 +1,14 @@
+✔ the actual root retry confirms exactly the already-written departure without a second write or new access check (36.597623ms)
+✔ an unreadable retry retains the identical candidate and keeps the scene closed until exact readback succeeds (4.848779ms)
+✔ a clock retry outside any expedition confirms its retained active time without opening a scene (3.154224ms)
+✔ native checkpoint and report keys keep their own retry owner and cannot pass through the generic callback (1.01541ms)
+✔ an in-flight campaign operation prevents retry without releasing the retained departure (3.475208ms)
+✔ a conflicting primary never opens a retained departure or rewrites the other session (2.573128ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2242.754697

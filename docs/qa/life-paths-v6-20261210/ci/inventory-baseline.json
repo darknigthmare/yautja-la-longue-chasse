@@ -1,0 +1,292 @@
+{
+  "c8345f74a01ef491f1145fd20d71f72c0cf04766": {
+    "checkedSourceRows": 3477,
+    "changed": [],
+    "missing": [],
+    "additionalAppFiles": []
+  },
+  "5069cf3cd4231191987b3a8e9cf2762e39f55792": {
+    "checkedSourceRows": 3477,
+    "changed": [
+      {
+        "path": "app/game/ApprenticeMentorshipPanelV2.module.css",
+        "actualSha256": "84754ed41cf0ca365160e4d6faec8feb6bd1110f03b3d6347f0124486431a05e",
+        "actualBytes": 7406,
+        "expectedSha256": "bed7536a7d8584f48c2d26ee195a7e220c37dc8f58df436c8313f8b7814b9e61",
+        "expectedBytes": 6761
+      },
+      {
+        "path": "app/game/ApprenticeMentorshipPanelV2.tsx",
+        "actualSha256": "dbe2c2d47267995f9dcf122e5bae576467727d068ea7a030b613845438f0724a",
+        "actualBytes": 25898,
+        "expectedSha256": "c30faee61579951443bedc0b753768d89e7d4e17289aaf9861e71375a285596d",
+        "expectedBytes": 20335
+      },
+      {
+        "path": "app/game/CampaignFrontEnd.tsx",
+        "actualSha256": "d4d16326bd744d6c54dcc5d8dc0613287b2c15788eaaaab039d3a62c1fb36315",
+        "actualBytes": 12498,
+        "expectedSha256": "ba8b5d8d98b511a88668d2a1f0f8b6229d4fd847b063cc527c81f55455de1b30",
+        "expectedBytes": 12270
+      },
+      {
+        "path": "app/game/CompanionQuartersScene.module.css",
+        "actualSha256": "f90c7523de93591ffa8034617e20c760b13be8ae283356c348c0c797100608c3",
+        "actualBytes": 1883,
+        "expectedSha256": "963c7d765a2a7398556364e9e22b4cf98c0e29dc7999d2bb694bc33aa820f72b",
+        "expectedBytes": 1723
+      },
+      {
+        "path": "app/game/CompanionQuartersScene.tsx",
+        "actualSha256": "3f1b43507078e283eb0049a05f67dd18de0bd9e3c8780809e7636eaff1c799af",
+        "actualBytes": 16946,
+        "expectedSha256": "dee8541af1cc0ae008bf5a612497d1cba64fb4c106f73b684bcaa3398d7cc058",
+        "expectedBytes": 15805
+      },
+      {
+        "path": "app/game/CompanionResidencePanel.tsx",
+        "actualSha256": "7d7a90ba1b4a5d877830f020990cd1b6969631ca5747ee4c54506f00d570a448",
+        "actualBytes": 68000,
+        "expectedSha256": "7d70f9a15ca5f7c17ef39c444d3068427b443b95b0151d81985d0412559e4121",
+        "expectedBytes": 66283
+      },
+      {
+        "path": "app/game/GameClient.tsx",
+        "actualSha256": "cbff473731dc43f7e1c4b9575902d33e4f4db803942bf55c3ad6822fc7c76152",
+        "actualBytes": 732645,
+        "expectedSha256": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea",
+        "expectedBytes": 714375
+      },
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "actualSha256": "c870a5451d001c4e8932f992ac6875051c34cd930a4f35c28851871de242ee18",
+        "actualBytes": 1065838,
+        "expectedSha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa",
+        "expectedBytes": 1029972
+      },
+      {
+        "path": "app/game/InsertionPlanPanel.tsx",
+        "actualSha256": "df270124733a978159cd974dc89390a463da73cdeb6102ce2d65d49f0cde8194",
+        "actualBytes": 13970,
+        "expectedSha256": "a354ad8804d9519565ba51bb01f97b433d18a6cd6792a707fce82cbed7abf3c6",
+        "expectedBytes": 13351
+      },
+      {
+        "path": "app/game/NurseryPrologueScreen.module.css",
+        "actualSha256": "f28ecc0df0fc696726334a154eff11199c56458389bffa919622062b9b7a8bc4",
+        "actualBytes": 11724,
+        "expectedSha256": "cc4710e0810ad393a0a0f8555bebddb5948c57dfc7ea4a684653b6c0346e8c96",
+        "expectedBytes": 11343
+      },
+      {
+        "path": "app/game/NurseryPrologueScreen.tsx",
+        "actualSha256": "f36271da9bc18cc1fb7143e2095b7471ee15074596324604a6bf1b0a249b2d69",
+        "actualBytes": 62923,
+        "expectedSha256": "22e3095a64501b684cf0a7e615476d34a891fd94b50fc4fe2d0b5cd73f68975b",
+        "expectedBytes": 56789
+      },
+      {
+        "path": "app/game/childhoodChapterRenderingV3.ts",
+        "actualSha256": "c659bd4cf0e6b233d6df2975a4d5d5441ac1e1b374086788abda6fa5f76d46df",
+        "actualBytes": 16628,
+        "expectedSha256": "351950014cae12a5108bff5cc1810bdfbf34451411faa71f729be187f1b3bab4",
+        "expectedBytes": 13484
+      },
+      {
+        "path": "app/game/nurseryRendering.ts",
+        "actualSha256": "fd12cc8b7a2ca859155190b480c36bee110d6c8afa182ae2134daa99b8528711",
+        "actualBytes": 41693,
+        "expectedSha256": "fd7363bd08085ab5da9e5b3b88e0832c38c6fd13137e3e4862789ea00f60eb15",
+        "expectedBytes": 41637
+      },
+      {
+        "path": "app/game/save.ts",
+        "actualSha256": "0340986b7605f50e3367cecc69d3c81c65ce8c1546638f0c1e57e120626b1f87",
+        "actualBytes": 184966,
+        "expectedSha256": "0616f2168762eb5b1fc4f21793a86a5dba370342f5e061874707975aa6c02944",
+        "expectedBytes": 183457
+      },
+      {
+        "path": "app/game/systems/apprenticeDepartureV3.ts",
+        "actualSha256": "9d113d32b6e6b4b3516e3b35237471290f57d82626233c13c8e011f6f652047d",
+        "actualBytes": 2453,
+        "expectedSha256": "b07e0743df629e4851111f398bea54ee9d98a517de4e5fa56f0071b48e716740",
+        "expectedBytes": 2302
+      },
+      {
+        "path": "app/game/systems/apprenticeFieldDossierV3.ts",
+        "actualSha256": "bee5da5f33f05ac73fca00da0eff4fbee5ffe8cbeb1cf41fc5ffc77f8c21d8ce",
+        "actualBytes": 2850,
+        "expectedSha256": "c7933b101665e7405e29c4e7d5f3e8e43aad951cfe5ef377a2584f88182102c7",
+        "expectedBytes": 1610
+      },
+      {
+        "path": "app/game/systems/apprenticeMentorshipV2.ts",
+        "actualSha256": "d5578c4cea8586dbdeab6df8d968908a976aca2a7306039f3357782167ee2be7",
+        "actualBytes": 33422,
+        "expectedSha256": "0d9d50c19aa8dc913c51a6a7b62978f64d21ee819ef198ed9683f8f7f92e7b2e",
+        "expectedBytes": 31766
+      },
+      {
+        "path": "app/game/systems/apprenticeNativeV3.ts",
+        "actualSha256": "fe4f3397b2d9fa88a5eed32b13ef218d596d385760891d2ed9cb9e075907bdbd",
+        "actualBytes": 2399,
+        "expectedSha256": "8635d74f040773a1ef4e06e024bb73fd7925fa72f6cebe264402b9533e3f4cbf",
+        "expectedBytes": 2399
+      },
+      {
+        "path": "app/game/systems/birthOriginsV1.ts",
+        "actualSha256": "4688842e88e064d6e696f117a18e12b0d1af75e004314e2458a4da5d456cd86e",
+        "actualBytes": 19897,
+        "expectedSha256": "7fb562414451b5a4853ba201c0147dabfb3b9026a06d73aac86dfc8279c56f1b",
+        "expectedBytes": 19781
+      },
+      {
+        "path": "app/game/systems/campaignSlots.ts",
+        "actualSha256": "65c8ff2814f4b3d39267225ed06228b03114ced3d2e3a78b0de42f8188314d61",
+        "actualBytes": 72029,
+        "expectedSha256": "88438aa29093c922f60b0926c6efe0cc20abcc5364ee5159dc58cb3859fb4929",
+        "expectedBytes": 69564
+      },
+      {
+        "path": "app/game/systems/childhoodChaptersV3.ts",
+        "actualSha256": "eda36f186b9f57ba3e669217276b5e09c9d98d753a3fe40315713eb1b818a9d4",
+        "actualBytes": 29267,
+        "expectedSha256": "9ea0a2378a718ddcedde5a14aef50f83e6eb6d3dea9450dcfa5f19a2afc33805",
+        "expectedBytes": 25810
+      },
+      {
+        "path": "app/game/systems/companionCloseCombatV27.ts",
+        "actualSha256": "008349d4a23b722c66a1741ca1dc7c3d13d0103010d302d123a108b759752182",
+        "actualBytes": 5515,
+        "expectedSha256": "6da8e2be670bde11ccc62c930c6493773c49a4ee513d368b8431661fb563acce",
+        "expectedBytes": 5508
+      },
+      {
+        "path": "app/game/systems/companionDepartureV29.ts",
+        "actualSha256": "7d99c2c1e41bca63a168a327d51558b6c9db8c05cef38dc6b5cd87e1b71cf80a",
+        "actualBytes": 12340,
+        "expectedSha256": "7deb661ad4c23576baabc3c828c333d9557a0d866d8ebe0a1b8eeb405141310c",
+        "expectedBytes": 12005
+      },
+      {
+        "path": "app/game/systems/companionLoyaltyContractsV1.ts",
+        "actualSha256": "e56e30c1bf3a72b5845f648ad8179f12c6d30cc724d6a4d7973c7ad5528335d0",
+        "actualBytes": 109328,
+        "expectedSha256": "f074a511b9e4d1f2489b95ddb25b2f926d9db19de0488c3215bbfb1e79d93b09",
+        "expectedBytes": 108983
+      },
+      {
+        "path": "app/game/systems/companionLoyaltyMasteryBridgeV26.ts",
+        "actualSha256": "d6a0b66223a05f5a24ec6c027a19c5a8b3f5d8d0f2b911ddea8c2093d42d490e",
+        "actualBytes": 8030,
+        "expectedSha256": "1523b64eed8df573c8efc5c58fb6c16673d7be573f3a5be79f0b345d27b2aefb",
+        "expectedBytes": 7608
+      },
+      {
+        "path": "app/game/systems/companionResidence.ts",
+        "actualSha256": "1467960a253aaf0167ae7c7440869a7f845588c73a5682992d2ab0d34823f11e",
+        "actualBytes": 161506,
+        "expectedSha256": "6d154a1ed2c00a9266deb7f8fe877accbde97157b999053101abf8955b651773",
+        "expectedBytes": 158900
+      },
+      {
+        "path": "app/game/systems/completeArchive.ts",
+        "actualSha256": "0803bfaec449512ac3d0426d2bdf2a94fc8f09f1f70aa13a94089a70c1b5a2e6",
+        "actualBytes": 15904,
+        "expectedSha256": "8303e6cb9f59c78da71011f27583539ac605946906f7c67eaafff4305e7cdb35",
+        "expectedBytes": 15669
+      },
+      {
+        "path": "app/game/systems/huntInsertion.ts",
+        "actualSha256": "19db6803f5b2b4688074d5400607f708af83ca4312d91d1efe60be102ed253b7",
+        "actualBytes": 36669,
+        "expectedSha256": "2efa382121d21c4874886bf31ce0a64d9b8a1b1977e09aabc34caefa0aa10229",
+        "expectedBytes": 34222
+      },
+      {
+        "path": "app/game/systems/lifeActivitiesV2.ts",
+        "actualSha256": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966",
+        "actualBytes": 2896,
+        "expectedSha256": "1a9a70680f7b5e432a715247f8c7e9046e42af1ea5e3d4e7147c62dc80ccefd5",
+        "expectedBytes": 2657
+      },
+      {
+        "path": "app/game/systems/planetInsertion.ts",
+        "actualSha256": "ac51bac0bff6f5b6ed82725e3bb9c4968e1dab5408049be55da6344719e3b448",
+        "actualBytes": 30879,
+        "expectedSha256": "47b9799df6a4c9fe571cbeb047394184fd33bcee02e4152ca2b667e46ac58544",
+        "expectedBytes": 25639
+      },
+      {
+        "path": "app/game/types.ts",
+        "actualSha256": "88ff413d88e6f4f3aa3114d114d4dbc2c6cd6bc494d5ccfac1e4a99696563f78",
+        "actualBytes": 41929,
+        "expectedSha256": "640ed2aa05925902c3cb94aa4cec74772c4fe8c0da46fd1214e3f4baa54122b6",
+        "expectedBytes": 41572
+      },
+      {
+        "path": "tests/apprentice-native-hunt-v3.test.mjs",
+        "actualSha256": "49d0b719d8076be919bfa52f4bae6ec50b9f6919bf81c29f8ba47135657b35b3",
+        "actualBytes": 12918,
+        "expectedSha256": "2631aae1a6bd9f3cab84b45b77207be6a783316d238adc9adf08b79f85f046c4",
+        "expectedBytes": 12886
+      },
+      {
+        "path": "tests/canonical-heroes-v20.test.mjs",
+        "actualSha256": "75db798cda7fd2b19ebb920bf234b19786e56a49b64c7a326738db0051c93385",
+        "actualBytes": 10667,
+        "expectedSha256": "fb41826f6f8381028d63d07a1b77c400da4483502f5099b7c0862ab3f952d421",
+        "expectedBytes": 10497
+      },
+      {
+        "path": "tests/childhood-chapters-v3.test.mjs",
+        "actualSha256": "342c5ca8b41b3f32007e315ff463368f62e05847bc35f3e0869b37587c44bdbe",
+        "actualBytes": 13264,
+        "expectedSha256": "ddbee165d2d4c6e64f838a0a9f3c473f720e402ca6bb6c55e08619d7209120a1",
+        "expectedBytes": 13264
+      },
+      {
+        "path": "tests/companion-residence.test.mjs",
+        "actualSha256": "eb23b8b59032c8edc12a402ba710f2fe96b56133d24438ea6a43eb39bf505991",
+        "actualBytes": 188950,
+        "expectedSha256": "ad6a58503f0c79086286e9bd98b3a2912ec3630a4d49bb7498bf479e489ad613",
+        "expectedBytes": 188812
+      },
+      {
+        "path": "tests/fixtures/apprentice-native-v3/campaign.mjs",
+        "actualSha256": "0b4502927e94be36b5c6b73737513394e495df746725c02cd2e34220105dcaf2",
+        "actualBytes": 7967,
+        "expectedSha256": "fda6135f138761c78284ba4c3c1f8a7047039f774c468b070e7c08ec053deea1",
+        "expectedBytes": 7959
+      },
+      {
+        "path": "tests/game-client-active-hunt.test.mjs",
+        "actualSha256": "e8f07ca9d09dbc41444698f3f99c46ebf3050a034eba2062a0e81e899a21f254",
+        "actualBytes": 13575,
+        "expectedSha256": "206a263c61471f3fc6398fec54d0966d2a3cec7056689c6d47372ea54941ba3a",
+        "expectedBytes": 13345
+      }
+    ],
+    "missing": [],
+    "additionalAppFiles": [
+      "app/game/ApprenticeTrialPanelV5.module.css",
+      "app/game/ApprenticeTrialPanelV5.tsx",
+      "app/game/EnforcerPursuitHuntV5.module.css",
+      "app/game/EnforcerPursuitHuntV5.tsx",
+      "app/game/childhoodRouteRenderingV5.ts",
+      "app/game/nurserySceneArtV4.ts",
+      "app/game/systems/apprenticeFieldLoyaltyV4.ts",
+      "app/game/systems/apprenticeTrialNativeV5.ts",
+      "app/game/systems/apprenticeTrialProfilesV5.ts",
+      "app/game/systems/apprenticeTrialV5.ts",
+      "app/game/systems/childhoodFieldV5.ts",
+      "app/game/systems/childhoodGestureV4.ts",
+      "app/game/systems/childhoodRoutesV5.ts",
+      "app/game/systems/companionDeathCampaignV4.ts",
+      "app/game/systems/companionDeathV4.ts",
+      "app/game/systems/enforcerPursuitV5.ts",
+      "app/game/systems/huntDepartureIdentityV5.ts"
+    ]
+  }
+}

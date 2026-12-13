@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "status": "targeted-working-tree-validation-passed",
+  "basePR329": "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a",
+  "publishedCandidate": null,
+  "tests": {
+    "command": "node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 tests/earth-realtime-resume-v1.test.mjs tests/earth-realtime-v1.test.mjs tests/earth-okavango-v171.test.mjs tests/earth-realtime-transaction-v1.test.mjs",
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "skipped": 0,
+    "log": "earth-final-36.tap",
+    "sha256": "d7a6a394c0deeacdf1b6ece31e29c894621e0d8c47148ed2767b946899ff5efc"
+  },
+  "checks": {
+    "scopedDiffCheck": "passed",
+    "receiptModuleStrictSemanticTypecheck": "passed, 0 diagnostics",
+    "globalTypecheck": null,
+    "browserObserved": false,
+    "artApproval": false
+  },
+  "sourcePins": [
+    {
+      "path": "app/game/EarthRealtimeV1.tsx",
+      "sha256": "6ca43fa513586ddf279939f9b76286e7623cbf00a81fd8fed846677a4b4436f6",
+      "bytes": 15458
+    },
+    {
+      "path": "app/game/EarthRealtimeHandoffV1.tsx",
+      "sha256": "1be292709c22a7130b73c93e0620666f6e2de243bbe9f603868a3a1d9f1b4c59",
+      "bytes": 1388
+    },
+    {
+      "path": "app/game/EarthOkavangoV171.tsx",
+      "sha256": "7e57e3a71cb61243583aee6281dea6b13e39885fd466fe1ab4b498dbd697de4e",
+      "bytes": 48286
+    },
+    {
+      "path": "app/game/systems/earthRealtimeResumeV1.ts",
+      "sha256": "3e4001f9eff057fddbccbd1ac394011667b10f2ca0eb49c0a781e906a256fcb7",
+      "bytes": 13858
+    },
+    {
+      "path": "app/game/systems/earthRealtimeV1.ts",
+      "sha256": "c4aef175187e7c8279dd2db334f02ea21f1a1373781b4ffaa62e5456795921c3",
+      "bytes": 47131
+    },
+    {
+      "path": "app/game/systems/earthOkavangoV171.ts",
+      "sha256": "e38752f7546a8818962b194294d58762f73ab44b6f29c1c4ac1b58c873def017",
+      "bytes": 35935
+    },
+    {
+      "path": "app/game/systems/earthRealtimeReceiptV1.ts",
+      "sha256": "c6a02e33121cf8398f056dfc09de5e16be10afbaf221b151eb001a87aa7c1ee9",
+      "bytes": 5988
+    },
+    {
+      "path": "tests/earth-realtime-resume-v1.test.mjs",
+      "sha256": "cec00752b2ad2920cf7a72c1cfc08f7e2b1e0418d45d9802ebd2d123f8b4d48c",
+      "bytes": 8809
+    },
+    {
+      "path": "tests/earth-realtime-transaction-v1.test.mjs",
+      "sha256": "b916a6a855a384f8f91839c7578261e202be04b5059b39ee8f0a6763f51df4f2",
+      "bytes": 17643
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "sha256": "903494e4120831bd0bb6e3b301e3058a45ccd5e57f83ef6c8fae8349f3808171",
+      "bytes": 779183
+    },
+    {
+      "path": "app/game/save.ts",
+      "sha256": "66e4a4e2d889cadcee6c952fa8eef310427411863825c8dbfd21b98ceeb3de07",
+      "bytes": 193628
+    },
+    {
+      "path": "app/game/systems/activeHuntSave.ts",
+      "sha256": "168ee2087792bc5c0c7f5938f9f904aec83ae0d8aa0eadd255413849eba80c60",
+      "bytes": 23593
+    },
+    {
+      "path": "tests/earth-realtime-v1.test.mjs",
+      "sha256": "009f0206123e632ce1a1c55551a8487b5c4c9adf9349bc8f4e2398f002a0e8b8",
+      "bytes": 13981
+    },
+    {
+      "path": "tests/earth-okavango-v171.test.mjs",
+      "sha256": "e4c56c30b95e45b52dd20e6a181e129c097fbe0791f666fadcef9aa2acaa0eb9",
+      "bytes": 26431
+    },
+    {
+      "path": "tests/helpers/earth-okavango-fixture-v171.mjs",
+      "sha256": "8bb095a2e4e652510aa596262a1a1bce1b708cd0796f7f45f19cfbe53b9b6a08",
+      "bytes": 1972
+    },
+    {
+      "path": "tests/helpers/first-interstellar-fixture-v173.mjs",
+      "sha256": "9c08f60a1d501416aa8190eee800bc6c18384dc5598ba3eb1727a01809cf7f40",
+      "bytes": 2075
+    },
+    {
+      "path": "tests/helpers/homeworld-scene-ssr-v78.mjs",
+      "sha256": "ea697f288730834a90e4c4b4ba9a8a055455969fe19081ec3197fc4f506c1399",
+      "bytes": 2367
+    }
+  ],
+  "ownedSourceFiles": [
+    "app/game/EarthRealtimeV1.tsx",
+    "app/game/EarthRealtimeHandoffV1.tsx",
+    "app/game/EarthOkavangoV171.tsx",
+    "app/game/systems/earthRealtimeResumeV1.ts",
+    "app/game/systems/earthRealtimeV1.ts",
+    "app/game/systems/earthOkavangoV171.ts",
+    "app/game/systems/earthRealtimeReceiptV1.ts",
+    "tests/earth-realtime-resume-v1.test.mjs",
+    "tests/earth-realtime-transaction-v1.test.mjs"
+  ],
+  "invariants": [
+    "The original checkpoint and frozen terminal remain available while checkpoint or campaign writes refuse.",
+    "The host forwards false and pauses explicitly on checkpoint refusal, with a retained-payload retry.",
+    "Campaign acceptance precedes sidecar deletion; deletion compares ownership again.",
+    "A cleanup failure after acceptance allows departure and a later identical acknowledgement applies no game orders or payment.",
+    "The receipt binds campaign owner, hull, sequence, run and authored level; an occupied sequence accepts only the exact retained identity and canonical terminal.",
+    "The recent history is bounded to 16 records while nextSequence remains monotone. Evicted old sequence numbers remain refused.",
+    "The save successor recalculates the exact receipt plan and replays every ordinary command under its previous admission and version rules.",
+    "Legacy saves without a receipt ledger remain readable, with unchanged fields. Legacy neutral sidecars can acquire the additive context on an owned successful write.",
+    "A recorded clinical state, equipment, hull or terminal identity is never silently reassigned.",
+    "Clinical visual, recovery speed and injury mode reach the Earth host/Canvas; native trauma enabling remains absent."
+  ],
+  "limits": [
+    "No browser navigation, capture or artistic validation is established by these tests.",
+    "The complete archive currently does not export the separate Earth sidecar. This patch does not change archive coverage.",
+    "If the terminal itself cannot be written, it remains in memory and the older durable checkpoint is retained; closing the browser cannot preserve an unwritten final result.",
+    "An acknowledgement older than the 16 retained details is refused safely rather than reconstructed; the high-water mark prevents replay.",
+    "The new batch validator and the planner share pure functions across the existing Earth domains; the production writer is exercised, but global CI on the published candidate is still required."
+  ]
+}

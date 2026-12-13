@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { nativeMimicryWriterModuleV276 } from "../tests/helpers/mimicry-native-writer-v276.mjs";
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
-import { mkdtemp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { appendFileSync, readFileSync } from "node:fs";
+import { mkdtemp, mkdir, readFile, realpath, statfs, writeFile } from "node:fs/promises";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tmpdir } from "node:os";
+import { freemem, tmpdir } from "node:os";
 import { build, stop } from "esbuild";
 import { chromium } from "playwright-core";
 import postcss from "postcss";
@@ -25,9 +25,59 @@ for (const path of ["scripts/qa-hunt-mimicry-management-v276.mjs", "tests/fixtur
 const clientSource = await readFile(resolve(root, "app/game/GameClient.tsx"), "utf8");
 const writerSource = nativeMimicryWriterModuleV276(clientSource);
 sourceHashes["app/game/GameClient.tsx"] = createHash("sha256").update(clientSource).digest("hex");
-const report = { version: 277, scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, keyboard/virtual standard gamepad/touch input, death/retry/device actions, real GameAudio receipts and existing sprites. Controlled clear-ground encounter, native lethal contact on an original mission prey, authored test checkpoint and one admitted wall; not full GameClient navigation, physical-controller hardware validation or film-fidelity certification.",
+const report = { version: 279, scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, keyboard/virtual standard gamepad/touch input, death/retry/device actions, natural preview completion and native blade contact, real GameAudio receipts and existing sprites. Controlled clear-ground encounter, native lethal contact on an original mission prey, authored test checkpoint and one admitted wall; not full GameClient navigation, physical-controller hardware validation or film-fidelity certification.",
   styles: "Native globals.css processed through the repository postcss.config.mjs, including its Tailwind imports and source declarations; native CSS modules.", audioServices: "context-only; native campaign writer callback and native save API", sourceHashes, output, checks, errors, passed: false };
-let browser, server, page, failure;
+let browser, server, page, failure, browserDiagnostics, pageDiagnostics, closingBrowser = false;
+const diagnosticsEnabled = process.env.QA_MIMICRY_DIAGNOSTICS_V282 === "1";
+const diagnosticDeadlineMs = 1000;
+const diagnosticEvents = [], resourceSamples = [];
+let resourceSampleAttempts = 0;
+const recordDiagnostic = (kind, detail = {}) => {
+  if (!diagnosticsEnabled) return;
+  const event = { at: new Date().toISOString(), kind, ...detail };
+  diagnosticEvents.push(event);
+  try { appendFileSync(resolve(output, "native-diagnostics-v282.jsonl"), JSON.stringify(event) + "\n"); }
+  catch (error) { (report.diagnosticWriteErrors ??= []).push(String(error)); }
+};
+/** Telemetry must not wait ahead of the original gameplay gates indefinitely. */
+const observeDiagnostic = async (label, observation, discardLateValue) => {
+  let timer, timedOut = false;
+  const pending = Promise.resolve().then(observation);
+  try {
+    return await Promise.race([pending, new Promise((_, reject) => {
+      timer = setTimeout(() => { timedOut = true;
+        reject(new Error(`Diagnostic observation exceeded ${diagnosticDeadlineMs} ms: ${label}`));
+      }, diagnosticDeadlineMs);
+    })]);
+  } catch (error) {
+    recordDiagnostic("observation-unavailable", { label, timedOut, deadlineMs: diagnosticDeadlineMs, error: String(error) });
+    if (timedOut && discardLateValue) void pending.then(discardLateValue).catch(error =>
+      recordDiagnostic("observation-unavailable", { label: label + "-late-settlement", error: String(error) }));
+    return null;
+  } finally { clearTimeout(timer); }
+};
+const sampleResources = async label => {
+  if (!browserDiagnostics || !pageDiagnostics || resourceSampleAttempts >= 16) return;
+  resourceSampleAttempts++;
+  const sample = await observeDiagnostic(label, async () => {
+    const [performance, processInfo, temporary, shared] = await Promise.all([
+      pageDiagnostics.send("Performance.getMetrics"), browserDiagnostics.send("SystemInfo.getProcessInfo"),
+      statfs(tmpdir()), statfs("/dev/shm"),
+    ]);
+    const processes = await Promise.all(processInfo.processInfo.slice(0, 32).map(async process => {
+      const status = Number.isSafeInteger(process.id) && process.id > 0
+        ? await readFile(`/proc/${process.id}/status`, "utf8").catch(() => "") : "";
+      return { type: process.type, id: process.id, cpuTime: process.cpuTime,
+        rssBytes: status ? Number(status.match(/^VmRSS:\s+(\d+)/m)?.[1] ?? 0) * 1024 : null };
+    }));
+    return { label, freeMemoryBytes: freemem(),
+      temporaryFreeBytes: temporary.bavail * temporary.bsize, sharedFreeBytes: shared.bavail * shared.bsize,
+      processes, metrics: Object.fromEntries(performance.metrics.filter(metric =>
+        ["JSHeapUsedSize", "JSHeapTotalSize", "Nodes", "Documents", "JSEventListeners"].includes(metric.name))
+        .map(metric => [metric.name, metric.value])) };
+  });
+  if (sample) { resourceSamples.push(sample); recordDiagnostic("resources", sample); }
+};
 try {
   const cssPlugins = await Promise.all(Object.entries(postcssConfig.plugins)
     .filter(([, options]) => options !== false)
@@ -52,7 +102,7 @@ try {
       builder.onLoad({ filter: /\.(tsx?|jsx?|json|css)$/ }, args => {
         if (!args.path.startsWith(root + sep) || args.path.includes("/node_modules/")) return;
         let contents = readFileSync(args.path, "utf8"); const extension = extname(args.path).slice(1);
-        if (/mimicry|Mimicry|huntDeviceRecoveryV276|HuntCanvas/.test(args.path)) sourceHashes[args.path.slice(root.length + 1)] = createHash("sha256").update(contents).digest("hex");
+        if (/mimicry|Mimicry|huntDeviceRecoveryV276|HuntCanvas|phgCrossbolt|huntFacePerformance/.test(args.path)) sourceHashes[args.path.slice(root.length + 1)] = createHash("sha256").update(contents).digest("hex");
         if (args.path === resolve(root, "app/game/HuntCanvas.tsx")) {
           const marker = "    const fixedStep = 1 / 60;";
           assert.equal(contents.split(marker).length, 2, "unique native lifecycle hook");
@@ -97,13 +147,35 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? "/tmp/chromium",
     headless: true, ignoreDefaultArgs: ["--disable-dev-shm-usage"],
     args: ["--no-sandbox", "--disable-accelerated-2d-canvas"] });
+  report.browserEnvironment = { executable: process.env.CHROMIUM_PATH ?? "/tmp/chromium", version: browser.version(),
+    nodeVersion: process.version, diagnosticsEnabled, diagnosticDeadlineMs, ignoreDefaultArgs: ["--disable-dev-shm-usage"],
+    args: ["--no-sandbox", "--disable-accelerated-2d-canvas"] };
+  if (diagnosticsEnabled) {
+    browserDiagnostics = await observeDiagnostic("browser-session", async () => {
+      const session = await browser.newBrowserCDPSession();
+      await session.send("Target.setDiscoverTargets", { discover: true });
+      return session;
+    }, session => session.detach());
+    browserDiagnostics?.on("Target.targetCrashed", event => recordDiagnostic("target-crashed", event));
+    browser.on("disconnected", () => recordDiagnostic("browser-disconnected", { expectedDuringCleanup: closingBrowser }));
+  }
   page = await browser.newPage({ viewport: { width: 1280, height: 960 }, deviceScaleFactor: 1, hasTouch: true });
+  if (diagnosticsEnabled) {
+    pageDiagnostics = await observeDiagnostic("page-session", async () => {
+      const session = await page.context().newCDPSession(page);
+      await session.send("Performance.enable");
+      return session;
+    }, session => session.detach());
+    page.on("crash", () => recordDiagnostic("page-crashed", { completedChecks: checks.length }));
+  }
   page.setDefaultTimeout(16000);
   page.on("pageerror", error => errors.push(String(error)));
   await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   const state = () => page.evaluate(() => window.huntMimicryManagementV276.state());
   const ready = async () => {
+    await sampleResources("before-native-ready");
     await page.waitForFunction(() => window.huntMimicryManagementV276?.state()?.ready, null, { timeout: 45000 });
+    await sampleResources("native-ready");
     const begin = page.getByRole("button", { name: "Commencer la chasse", exact: true });
     if (await begin.count()) await begin.click();
   };
@@ -114,7 +186,8 @@ try {
   const resume = async () => {
     if ((await state()).paused) await page.getByRole("button", { name: "Reprendre", exact: true }).click();
   };
-  const mark = description => { checks.push(description); console.log("PASS " + description); };
+  const mark = description => { checks.push(description); console.log("PASS " + description);
+    recordDiagnostic("check-passed", { number: checks.length, description }); };
   const lure = page.locator('[data-mimicry-gear="audio-decoy"]');
   const snare = page.locator('[data-mimicry-gear="snare"]');
   const devices = page.locator('[data-hunt-devices-v276]');
@@ -169,6 +242,22 @@ try {
   await pause();
   await lure.locator("select").selectOption("yautja-click");
   mark("resuming the native hunt stops the paused preview before returning to field audio");
+  const completedPreviewStart = await state();
+  const acceptedPreviewCount = () => page.evaluate(() => window.huntMimicryManagementV276.channelEvents
+    .filter(event => event.action === "cue" && event.accepted).length);
+  const acceptedBefore = await acceptedPreviewCount();
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).click();
+  await page.waitForFunction(count => window.huntMimicryManagementV276.channelEvents
+    .filter(event => event.action === "cue" && event.accepted).length === count + 1, acceptedBefore);
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).waitFor();
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).click();
+  await page.waitForFunction(count => window.huntMimicryManagementV276.channelEvents
+    .filter(event => event.action === "cue" && event.accepted).length === count + 2, acceptedBefore);
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).waitFor();
+  assert.equal((await state()).elapsed, completedPreviewStart.elapsed);
+  assert.deepEqual((await state()).slots, completedPreviewStart.slots);
+  assert.equal((await state()).noiseCount, completedPreviewStart.noiseCount);
+  mark("natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge");
   const writeBaseline = await state();
   assert.equal(await lure.locator('option[value="congo-releve"]').isDisabled(), true);
   await page.evaluate(() => window.huntMimicryManagementV276.refuseWrites(true));
@@ -232,6 +321,9 @@ try {
   assert.equal(await devices.getByRole("button", { name: /^Récupérer/ }).isDisabled(), true);
   assert.equal(await devices.getByRole("button", { name: /^Neutraliser/ }).isDisabled(), true);
   await page.evaluate(() => window.huntMimicryManagementV276.admitWall(false));
+  // The fixture requests a native React snapshot; wait for its DOM commit
+  // before reading enabled state, rather than racing the scheduled render.
+  await devices.getByText("Un obstacle empêche de l’atteindre.", { exact: true }).waitFor({ state: "hidden" });
   assert.equal(await devices.getByRole("button", { name: /^Récupérer/ }).isEnabled(), true);
   mark("native solid wall occlusion blocks both local actions; removing the admitted wall restores access");
 
@@ -322,6 +414,25 @@ try {
   mark("real touch input programs and deploys a corpse lure on a body registered by native lethal contact; its chosen voice emits from the body and neutralization cannot refund it");
   await page.setViewportSize({ width: 1280, height: 960 });
 
+  await page.evaluate(() => window.huntMimicryManagementV276.newHunt(false));
+  await ready();
+  const meleeCorpseId = await page.evaluate(() => window.huntMimicryManagementV276.admitCorpse());
+  await page.keyboard.press("3");
+  await page.waitForFunction(id => window.huntMimicryManagementV276.state().traps.some(trap =>
+    trap.mimicryV275.anchor?.corpseId === id && trap.mimicryV275.pulseSerial > 0), meleeCorpseId);
+  const beforeBladeContact = await state();
+  assert.equal(beforeBladeContact.traps.length, 1);
+  // The actual standing wristblade mask reaches this body-mounted emitter.
+  // No direct combat-function call or enlarged ground-device hitbox is used.
+  await page.keyboard.press("j");
+  await page.waitForFunction(() => window.huntMimicryManagementV276.state().traps.length === 0);
+  await page.waitForFunction(() => window.huntMimicryManagementV276.channelState().every(channel => channel.stopped));
+  await pause();
+  assert.equal((await state()).slots[0].charges, beforeBladeContact.slots[0].charges);
+  assert.equal((await state()).queuedAudio, 0);
+  assert.ok((await state()).corpses.some(corpse => corpse.id === meleeCorpseId));
+  mark("a real keyboard wristblade strike neutralizes the emitting corpse lure through the native contact mask, preserving the body and spent charge while clearing its audio");
+
   await page.evaluate(() => window.huntMimicryManagementV276.newHunt(true));
   await ready(); await pause();
   await devices.waitFor();
@@ -358,7 +469,16 @@ try {
   if (page) report.audioChannels = await page.evaluate(() => ({ channels: window.huntMimicryManagementV276?.channelState(), events: window.huntMimicryManagementV276?.channelEvents })).catch(() => null);
   report.assets = { served: [...served], missing: [...missing], nativeAssetsComplete: missing.size === 0,
     visualFidelityVerified: false };
-  await browser?.close(); await new Promise(resolve => server ? server.close(resolve) : resolve());
+  closingBrowser = true;
+  try { await browser?.close(); }
+  catch (error) {
+    report.cleanupFailure = String(error); report.passed = false;
+    if (!failure) { failure = error; report.failure = String(error); }
+  }
+  await new Promise(resolve => server ? server.close(resolve) : resolve());
+  if (diagnosticsEnabled) report.diagnosticsV282 = { events: diagnosticEvents, resourceSamples, resourceSampleAttempts,
+    observationDeadlineMs: diagnosticDeadlineMs,
+    scope: "At most 16 resource observations, each with a 1000 ms diagnostic-only deadline; unchanged Chromium flags and gameplay assertions; no automatic retry or inferred crash cause." };
   await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ passed: report.passed, checks, missingAssets: missing.size, errors, output, failure: report.failure }, null, 2));
 }

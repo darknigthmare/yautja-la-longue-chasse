@@ -1,0 +1,347 @@
+[
+  {
+    "archive": "Yautja_Variantes_Archives_20261210.zip",
+    "gitBlobSha": "0cb62b215f2466e12c49cf0c1fe8d845d0a4b389",
+    "bytes": 6805051,
+    "sha256": "c6c240dbd34f6db12cb345df9f7572c51b0b5a54bf20372bdd811763eb49a22a",
+    "memberCount": 73,
+    "imageCount": 3,
+    "targetedMatches": [
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_03/MANIFESTE.json",
+        "bytes": 94282,
+        "crc32": "e5101f6b"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_03/PROMPTS.md",
+        "bytes": 62751,
+        "crc32": "dcf19560"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_04/MANIFESTE.json",
+        "bytes": 60166,
+        "crc32": "2430b050"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_03/GALERIE.html",
+        "bytes": 43467,
+        "crc32": "e126fa96"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_04/PROMPTS.md",
+        "bytes": 40981,
+        "crc32": "5b702699"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_04/GALERIE.html",
+        "bytes": 35383,
+        "crc32": "da99aa78"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_03/LIRE_MOI.md",
+        "bytes": 2542,
+        "crc32": "583a4363"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_04/LIRE_MOI.md",
+        "bytes": 2393,
+        "crc32": "5f5cd48b"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_v1/MANIFESTE.json",
+        "bytes": 120514,
+        "crc32": "62d4bfc5"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_02/MANIFESTE.json",
+        "bytes": 114291,
+        "crc32": "348dbd4b"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_v1/PROMPTS.md",
+        "bytes": 82101,
+        "crc32": "980cbcfd"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_02/PROMPTS.md",
+        "bytes": 73539,
+        "crc32": "fe43e8cf"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_v1/GALERIE.html",
+        "bytes": 40191,
+        "crc32": "79a90c2d"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_02/GALERIE.html",
+        "bytes": 39170,
+        "crc32": "d2dfbb05"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_02/LIRE_MOI.md",
+        "bytes": 5710,
+        "crc32": "e29d730c"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_v1/LIRE_MOI.md",
+        "bytes": 5611,
+        "crc32": "6041c752"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Yautja_Gauntlets_V142_Arsenal_Clans.xlsx",
+        "bytes": 517839,
+        "crc32": "c9104733"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Sprites_Homeworld_V3/LIRE_MOI.md",
+        "bytes": 2537,
+        "crc32": "d0a78955"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_05/GALERIE.html",
+        "bytes": 31919,
+        "crc32": "0f9c607e"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_05/MANIFESTE.json",
+        "bytes": 26898,
+        "crc32": "eedf0ba0"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Sprites_Homeworld_V2/LIRE_MOI.md",
+        "bytes": 3191,
+        "crc32": "17fbf06e"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Warp_Universe_Sprites_Complement_05/LIRE_MOI.md",
+        "bytes": 2437,
+        "crc32": "48043add"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/Sprites_Homeworld_42_V1/LIRE_MOI.md",
+        "bytes": 3849,
+        "crc32": "99c0d50c"
+      }
+    ],
+    "imageMembers": [
+      {
+        "path": "files/Yautja The Long Hunt/NECA_Combat_2D_2026_09_20/03_AVP/scar.png",
+        "bytes": 2439430,
+        "crc32": "06a001fe",
+        "sha256": "b391d423ab436845f24493b12f9ce2a48b68dc91b8ebd397069a99992679cb05"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/NECA_Combat_2D_2026_09_20/03_AVP/youngblood.png",
+        "bytes": 2357150,
+        "crc32": "58c22039",
+        "sha256": "549d2e11c69eface3974a2a9f73e0f217ec544e26b3ad6deb5862b9b39d4eec7"
+      },
+      {
+        "path": "files/Yautja The Long Hunt/image.webp",
+        "bytes": 2838,
+        "crc32": "22a4ac10",
+        "sha256": "89038310203c980ca5b62591833e70ecb55629231243310c1dd33a76f509dfa3"
+      }
+    ],
+    "allMembersCrcVerified": true
+  },
+  {
+    "archive": "Yautja_Travaux_Locaux_20261210.zip",
+    "gitBlobSha": "219a4c4dd76a4a6229e044efdb609fe1d2910cf5",
+    "bytes": 4397209,
+    "sha256": "f1648f6b29aa382d2094ce286772f24326386655a830ab345f2e3e27819a24b9",
+    "memberCount": 108,
+    "imageCount": 4,
+    "targetedMatches": [
+      {
+        "path": "files/4cdf1ea1a5b5/app/game/data/producedArsenal.json",
+        "bytes": 547967,
+        "crc32": "9f9eb450"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/app/game/hunterOfficialVariantsV181.ts",
+        "bytes": 134838,
+        "crc32": "62adb55a"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/scripts/build-produced-arsenal-manifest.py",
+        "bytes": 71838,
+        "crc32": "c9065554"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentArsenalLinksV258.json",
+        "bytes": 1806,
+        "crc32": "3b589541"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+        "bytes": 1996113,
+        "crc32": "e7ba16a8"
+      },
+      {
+        "path": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/baseline.log",
+        "bytes": 9403,
+        "crc32": "7988af3a"
+      },
+      {
+        "path": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/fixed.log",
+        "bytes": 1975,
+        "crc32": "2cb8d9b3"
+      },
+      {
+        "path": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/qualification.json",
+        "bytes": 5160,
+        "crc32": "0efeaa85"
+      }
+    ],
+    "imageMembers": [
+      {
+        "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-17-605Z/observations-spiked-tail-recovered.png",
+        "bytes": 129239,
+        "crc32": "f4dc5bbe",
+        "sha256": "9aa69db84533cb6c81d062cb297fbd5066101d11d18f59b9299341265c9252c0"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-hornhead-recovered.png",
+        "bytes": 124871,
+        "crc32": "19dcb841",
+        "sha256": "c857b051b5152720b8858da034f0554ecb4afed5f20853e9e46de4f3c9b815ae"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-spiked-tail-recovered.png",
+        "bytes": 129239,
+        "crc32": "f4dc5bbe",
+        "sha256": "9aa69db84533cb6c81d062cb297fbd5066101d11d18f59b9299341265c9252c0"
+      },
+      {
+        "path": "files/4cdf1ea1a5b5/public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+        "bytes": 1996113,
+        "crc32": "e7ba16a8",
+        "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23"
+      }
+    ],
+    "allMembersCrcVerified": true,
+    "archivedArsenalSources": [
+      {
+        "id": "assassin-wrist-cannon-neca",
+        "src": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+        "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+        "referenceIds": [
+          "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "assassin-wristblade-neca",
+        "src": "/assets/produced-arsenal/assassin-wristblade-neca.png",
+        "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+        "referenceIds": [
+          "v183-assassin-lames-poignet-assassin-wristblade-amovible"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-combistick-collapsed",
+        "src": "/assets/produced-arsenal/city-combistick-collapsed.png",
+        "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+        "referenceIds": [
+          "v183-city-arme-secondaire-city-hunter-lance-repliee"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-combistick-extended",
+        "src": "/assets/produced-arsenal/city-combistick-extended.png",
+        "sha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+        "referenceIds": [
+          "v183-city-arme-city-hunter-lance-deployee"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-net-launcher-r2",
+        "src": "/assets/produced-arsenal/city-net-launcher-r2.png",
+        "sha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+        "referenceIds": [
+          "v183-city-gadget-city-hunter-lance-filet-amovible"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-plasmacaster-blast-effect",
+        "src": "/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+        "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+        "referenceIds": [
+          "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-smart-disc-front",
+        "src": "/assets/produced-arsenal/city-smart-disc-front.png",
+        "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+        "referenceIds": [
+          "v183-city-dos-city-hunter-smart-disc-a-accrocher"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-wrist-computer-open",
+        "src": "/assets/produced-arsenal/city-wrist-computer-open.png",
+        "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+        "referenceIds": [
+          "v183-city-gauntlet-city-hunter-gauntlet-ouvrant"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-wrist-gauntlet",
+        "src": "/assets/produced-arsenal/city-wrist-gauntlet.png",
+        "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+        "referenceIds": [
+          "city-wrist-gauntlet-reference"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-wrist-blades",
+        "src": "/assets/produced-arsenal/city-wrist-blades.png",
+        "sha256": "c3406756b1ea6b564d6c940574ad192e1d1b03dd7d47d2bc28b1489d323e4b43",
+        "referenceIds": [
+          "city-wrist-blades-reference"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-plasma-caster",
+        "src": "/assets/produced-arsenal/city-plasma-caster.png",
+        "sha256": "001d3efae407cb918fa20507e8386dc2707c4ddf43d85e67e6aa0c59ed98922c",
+        "referenceIds": [
+          "city-plasma-caster-reference"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      {
+        "id": "city-wrist-launcher-phg",
+        "src": "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+        "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+        "referenceIds": [
+          "v275-city-wrist-launcher-phg-reference"
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      }
+    ]
+  }
+]

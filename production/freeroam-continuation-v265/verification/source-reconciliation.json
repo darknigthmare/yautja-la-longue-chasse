@@ -1,0 +1,167 @@
+{
+  "status": "PASS",
+  "browser": {
+    "canopy": {
+      "receipt": "production/freeroam-continuation-v265/canopy-equipment/ui/latest-report.json",
+      "sha256": "31b07d81b2b7387e75c2fd7460dd372d3d022ecfb005efca0d329d149e666463",
+      "checkedSourceCount": 859,
+      "mismatches": [],
+      "sourceMode": "captured during the successful browser recipe"
+    },
+    "clanLeader": {
+      "receipt": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/latest-report.json",
+      "sha256": "4a761c9190fa955269c993bf04bf682eb91630167dd0b19c9a15fa65f37f39b8",
+      "checkedSourceCount": 850,
+      "mismatches": [],
+      "sourceMode": "captured during the successful browser recipe"
+    },
+    "utility": {
+      "receipt": "production/freeroam-continuation-v265/utility-availability/browser.json",
+      "sha256": "6363e39423db88c992e1019f496e2b49867ce6922a6a21e64502fb39f40b81fd",
+      "checkedSourceCount": 918,
+      "mismatches": [],
+      "sourceMode": "Final source hashes after the exact source reconciliations; original executed source hashes remain in the linked component receipts."
+    }
+  },
+  "finalCompilerGraphUnchanged": true,
+  "unitAndLintDelta": [
+    {
+      "path": "tests/homeworld-utility-availability-v265.test.mjs",
+      "beforeSha256": "af6bd9884207bd6de0605aa3d413dc49c0d6fcdc002dce8268634a66b7da0a8e",
+      "afterSha256": "480faff79c9645740134ae862939f94a9b7d155e3143365fd1c211262985d228",
+      "productionChanged": false
+    }
+  ],
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v265/canopy-equipment/ui/2026-12-11T00-59-56.279Z/01-pickup-command.jpg",
+      "sha256": "fa444b744680a4bbf350550dba7df43d9b44324060893ceda1c26e6fe742aabf"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/canopy-equipment/ui/2026-12-11T00-59-56.279Z/02-carried-guidance.jpg",
+      "sha256": "4953ea6067b2385b81b723c1dfdff808901de6485c0ac6c85a6b3e6f5a976530"
+    },
+    {
+      "name": "classic-shoulder-left-idle-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/classic-shoulder-left-idle-1.jpg",
+      "sha256": "263e46f3b6db4a8e15b8f6dfbea18c8f35670b2608323bcd9b1fb3a68734946f"
+    },
+    {
+      "name": "classic-shoulder-right-idle--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/classic-shoulder-right-idle--1.jpg",
+      "sha256": "2e6aa689fd066cd53c1699b37a4ab59ae16c786dd41ee66a5520d7c2bf288d02"
+    },
+    {
+      "name": "elder-shoulder-left-walk-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/elder-shoulder-left-walk-1.jpg",
+      "sha256": "c2e676caaf3fb61962ba25b9fe96b6cde1c29c13ebf33bb8280fd88b69556ad5"
+    },
+    {
+      "name": "elder-shoulder-right-walk--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/elder-shoulder-right-walk--1.jpg",
+      "sha256": "d12adf7a01b4018b5e8dcd919014179702f56a90d364f587259089efd9d7ec02"
+    },
+    {
+      "name": "super-shoulder-left-climb-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/super-shoulder-left-climb-1.jpg",
+      "sha256": "2279b97a4845a065eafb92a9be31e41f52563d2c875fcfe7c1b3eb25f3d6363a"
+    },
+    {
+      "name": "super-shoulder-right-climb--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/super-shoulder-right-climb--1.jpg",
+      "sha256": "07b90248439a383693eb201b1ad440d7312b54749efbc465ae8d8c797d8c82a0"
+    },
+    {
+      "name": "feral-shoulder-left-idle-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/feral-shoulder-left-idle-1.jpg",
+      "sha256": "d24c8c7a81640f92878d6b2c23a58e435bc32a057b36949f4268f0b96a7d3d20"
+    },
+    {
+      "name": "feral-shoulder-right-idle--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/feral-shoulder-right-idle--1.jpg",
+      "sha256": "445fbc100377a01630ff0bff1317f513827fe98ee0f2283d61d9b58e9e7780ad"
+    },
+    {
+      "name": "huntress-shoulder-left-walk-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/huntress-shoulder-left-walk-1.jpg",
+      "sha256": "14caa030e995543121511d5bb287213bff6b5996214db96473cdff2f7b583fa8"
+    },
+    {
+      "name": "huntress-shoulder-right-walk--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/huntress-shoulder-right-walk--1.jpg",
+      "sha256": "b459114a229caed5dd62a3085477ce25de6c1e8286cc56e2a8cccaf901d4f576"
+    },
+    {
+      "name": "young-shoulder-left-climb-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/young-shoulder-left-climb-1.jpg",
+      "sha256": "fbb130a8d670375a78ae72633e6d5b4a0241e61b45413870321c814836e39f34"
+    },
+    {
+      "name": "young-shoulder-right-climb--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/young-shoulder-right-climb--1.jpg",
+      "sha256": "3bb933b39bda050d7e8df2a8794b01e24a84f2b96eb1fb17e3b5763e6384a574"
+    },
+    {
+      "name": "hornhead-life-and-death-shoulder-left-idle-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/hornhead-life-and-death-shoulder-left-idle-1.jpg",
+      "sha256": "b47dc9fddde81694eb0e68cd0744fff54fe2327b5d1eb05ca1650de5d3b20c6a"
+    },
+    {
+      "name": "hornhead-life-and-death-shoulder-right-idle--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/hornhead-life-and-death-shoulder-right-idle--1.jpg",
+      "sha256": "c1383ca54efcb4c4e08f33ed5e5d1c103070d620c9091e2532f5f23b21c6cb8a"
+    },
+    {
+      "name": "spiked-tail-kenner-shoulder-left-walk-1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/spiked-tail-kenner-shoulder-left-walk-1.jpg",
+      "sha256": "50539eac14f0dbc36514fc35a646360b1a45fdc3353eefe10d406f27c4b8ca71"
+    },
+    {
+      "name": "spiked-tail-kenner-shoulder-right-walk--1",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/spiked-tail-kenner-shoulder-right-walk--1.jpg",
+      "sha256": "069b5804c8d13378c1c78b9b346bf7f92ce03b3590a2260beda1edfe56d08e65"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/01-forge-card.jpg",
+      "sha256": "a3c584a62e0ead7c6ab8b0577f0df41d69a9f9bc0b3a7573bbce7bca87719078"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/02-hauler-card.jpg",
+      "sha256": "8946327a94f09f3dcccae0aca3d45fc87a42a349a0f35196b0bb7631e05fe0a0"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/03-forge-paid-service.jpg",
+      "sha256": "0c6e01537003129b32c6b80f5d2f5e8690d5282276bd26e22db1fe2a6974e4d8"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/04-hauler-empty-inspection.jpg",
+      "sha256": "c0e4b89618be7ebb5aed8e06813d25efcb2f544b968ac7f05144062599088e3d"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/05-missing-source-keeps-service-closed.jpg",
+      "sha256": "ee47042b3266ea66472caa07d91eeb902923e319bdc0f95ff609e21a37ba900b"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-59-29.659Z/06-canopy-remembered-reference.jpg",
+      "sha256": "af9b89a27da0b2ba532a17363c86401bd058d29333b94dfd0e834ec607e32a98"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-59-29.659Z/07-canopy-equipped-pack.jpg",
+      "sha256": "b3cc4f75a6ad77caf293e5606c28190bb63a104118a0560fbb3c8ad8eb7aa928"
+    }
+  ],
+  "captureCount": 25,
+  "noHumanArtCertification": true,
+  "terminalNewlineOnly": {
+    "status": "PASS",
+    "scope": "Remove only an extra terminal blank line from one test. All JavaScript tokens, comments and assertions are byte-identical. No production change or repeated test required.",
+    "path": "tests/clan-leader-shoulder-mount-v265.test.mjs",
+    "beforeSha256": "6fd876a2adf4d752a45a468bbabfee83d0461205a90b7e6626ec777b97cbb3f3",
+    "afterSha256": "afe95727ea47eee25ea9daf2e80343a55304ac14e0dcaf8eb4ce3a37aec60801",
+    "bytesRemovedAtEnd": 1,
+    "tokenContentByteIdentical": true,
+    "rawDiagnosticWhitespacePreserved": [
+      "production/freeroam-continuation-v265/verification/attempts/2026-12-11T01-05-34Z/unit-tests.stdout.log"
+    ]
+  }
+}

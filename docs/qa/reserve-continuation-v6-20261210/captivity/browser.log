@@ -1,0 +1,149 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS desktop: All native source images decode
+PASS desktop: amber-restrained: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-restrained: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-restrained: no pixels change beyond the local edge
+PASS desktop: amber-restrained: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-restrained: DOM changes stay within the local edge
+PASS desktop: amber-restrained: Canvas edge gains visible contrast over the same vegetation
+PASS desktop: amber-restrained: DOM edge gains visible contrast over the same vegetation
+PASS desktop: amber-restrained: real decoded DOM body carries the cue
+PASS desktop: amber-stasis: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-stasis: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-stasis: no pixels change beyond the local edge
+PASS desktop: amber-stasis: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-stasis: DOM changes stay within the local edge
+PASS desktop: amber-stasis: Canvas edge gains visible contrast over the same vegetation
+PASS desktop: amber-stasis: DOM edge gains visible contrast over the same vegetation
+PASS desktop: amber-stasis: real decoded DOM body carries the cue
+PASS desktop: xeno-stasis: cue preserves source, crop, pivot and selected frame
+PASS desktop: xeno-stasis: fully opaque source pixels stay identical in Canvas
+PASS desktop: xeno-stasis: no pixels change beyond the local edge
+PASS desktop: xeno-stasis: fully opaque source pixels stay identical in DOM
+PASS desktop: xeno-stasis: DOM changes stay within the local edge
+PASS desktop: xeno-stasis: Canvas edge gains visible contrast over the same vegetation
+PASS desktop: xeno-stasis: DOM edge gains visible contrast over the same vegetation
+PASS desktop: xeno-stasis: real decoded DOM body carries the cue
+PASS desktop: amber-active: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-active: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-active: no pixels change beyond the local edge
+PASS desktop: amber-active: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-active: DOM changes stay within the local edge
+PASS desktop: amber-active: cue changes no Canvas pixels
+PASS desktop: amber-active: cue changes no DOM pixels
+PASS desktop: amber-active: no captive edge is attached
+PASS desktop: amber-dead: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-dead: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-dead: no pixels change beyond the local edge
+PASS desktop: amber-dead: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-dead: DOM changes stay within the local edge
+PASS desktop: amber-dead: cue changes no Canvas pixels
+PASS desktop: amber-dead: cue changes no DOM pixels
+PASS desktop: amber-dead: no captive edge is attached
+PASS desktop: amber-outline: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-outline: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-outline: no pixels change beyond the local edge
+PASS desktop: amber-outline: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-outline: DOM changes stay within the local edge
+PASS desktop: amber-outline: cue changes no Canvas pixels
+PASS desktop: amber-outline: cue changes no DOM pixels
+PASS desktop: amber-outline: no captive edge is attached
+PASS desktop: amber-hidden: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-hidden: DOM changes stay within the local edge
+PASS desktop: amber-hidden: cue changes no Canvas pixels
+PASS desktop: amber-hidden: cue changes no DOM pixels
+PASS desktop: amber-hidden: no captive edge is attached
+PASS desktop: amber-clipped: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-clipped: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-clipped: no pixels change beyond the local edge
+PASS desktop: amber-clipped: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-clipped: DOM changes stay within the local edge
+PASS desktop: amber-clipped: Canvas edge gains visible contrast over the same vegetation
+PASS desktop: amber-clipped: DOM edge gains visible contrast over the same vegetation
+PASS desktop: amber-clipped: real decoded DOM body carries the cue
+PASS desktop: Both renderers preserve the occluding clip
+PASS desktop: amber-transparent: cue preserves source, crop, pivot and selected frame
+PASS desktop: amber-transparent: fully opaque source pixels stay identical in Canvas
+PASS desktop: amber-transparent: no pixels change beyond the local edge
+PASS desktop: amber-transparent: fully opaque source pixels stay identical in DOM
+PASS desktop: amber-transparent: DOM changes stay within the local edge
+PASS desktop: amber-transparent: cue changes no Canvas pixels
+PASS desktop: amber-transparent: cue changes no DOM pixels
+PASS desktop: Paused preview keeps identical body and edge pixels
+PASS desktop: Reduced motion and advancing ticks do not pulse a captive edge
+PASS mobile: All native source images decode
+PASS mobile: amber-restrained: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-restrained: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-restrained: no pixels change beyond the local edge
+PASS mobile: amber-restrained: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-restrained: DOM changes stay within the local edge
+PASS mobile: amber-restrained: Canvas edge gains visible contrast over the same vegetation
+PASS mobile: amber-restrained: DOM edge gains visible contrast over the same vegetation
+PASS mobile: amber-restrained: real decoded DOM body carries the cue
+PASS mobile: amber-stasis: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-stasis: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-stasis: no pixels change beyond the local edge
+PASS mobile: amber-stasis: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-stasis: DOM changes stay within the local edge
+PASS mobile: amber-stasis: Canvas edge gains visible contrast over the same vegetation
+PASS mobile: amber-stasis: DOM edge gains visible contrast over the same vegetation
+PASS mobile: amber-stasis: real decoded DOM body carries the cue
+PASS mobile: xeno-stasis: cue preserves source, crop, pivot and selected frame
+PASS mobile: xeno-stasis: fully opaque source pixels stay identical in Canvas
+PASS mobile: xeno-stasis: no pixels change beyond the local edge
+PASS mobile: xeno-stasis: fully opaque source pixels stay identical in DOM
+PASS mobile: xeno-stasis: DOM changes stay within the local edge
+PASS mobile: xeno-stasis: Canvas edge gains visible contrast over the same vegetation
+PASS mobile: xeno-stasis: DOM edge gains visible contrast over the same vegetation
+PASS mobile: xeno-stasis: real decoded DOM body carries the cue
+PASS mobile: amber-active: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-active: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-active: no pixels change beyond the local edge
+PASS mobile: amber-active: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-active: DOM changes stay within the local edge
+PASS mobile: amber-active: cue changes no Canvas pixels
+PASS mobile: amber-active: cue changes no DOM pixels
+PASS mobile: amber-active: no captive edge is attached
+PASS mobile: amber-dead: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-dead: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-dead: no pixels change beyond the local edge
+PASS mobile: amber-dead: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-dead: DOM changes stay within the local edge
+PASS mobile: amber-dead: cue changes no Canvas pixels
+PASS mobile: amber-dead: cue changes no DOM pixels
+PASS mobile: amber-dead: no captive edge is attached
+PASS mobile: amber-outline: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-outline: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-outline: no pixels change beyond the local edge
+PASS mobile: amber-outline: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-outline: DOM changes stay within the local edge
+PASS mobile: amber-outline: cue changes no Canvas pixels
+PASS mobile: amber-outline: cue changes no DOM pixels
+PASS mobile: amber-outline: no captive edge is attached
+PASS mobile: amber-hidden: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-hidden: DOM changes stay within the local edge
+PASS mobile: amber-hidden: cue changes no Canvas pixels
+PASS mobile: amber-hidden: cue changes no DOM pixels
+PASS mobile: amber-hidden: no captive edge is attached
+PASS mobile: amber-clipped: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-clipped: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-clipped: no pixels change beyond the local edge
+PASS mobile: amber-clipped: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-clipped: DOM changes stay within the local edge
+PASS mobile: amber-clipped: Canvas edge gains visible contrast over the same vegetation
+PASS mobile: amber-clipped: DOM edge gains visible contrast over the same vegetation
+PASS mobile: amber-clipped: real decoded DOM body carries the cue
+PASS mobile: Both renderers preserve the occluding clip
+PASS mobile: amber-transparent: cue preserves source, crop, pivot and selected frame
+PASS mobile: amber-transparent: fully opaque source pixels stay identical in Canvas
+PASS mobile: amber-transparent: no pixels change beyond the local edge
+PASS mobile: amber-transparent: fully opaque source pixels stay identical in DOM
+PASS mobile: amber-transparent: DOM changes stay within the local edge
+PASS mobile: amber-transparent: cue changes no Canvas pixels
+PASS mobile: amber-transparent: cue changes no DOM pixels
+PASS mobile: Paused preview keeps identical body and edge pixels
+PASS mobile: Reduced motion and advancing ticks do not pulse a captive edge
+PASS resources: Sources and original asset bytes stayed stable throughout the recipe
+PASS resources: No browser exceptions or missing/failed image requests
+PASSED: 146 checks; /tmp/reserve-captive-readability-v6-final-pivot

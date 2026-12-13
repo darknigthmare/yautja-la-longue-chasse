@@ -4,7 +4,8 @@
 import type {ArmorId, FieldToolId, SaveGame} from "../types";
 import {effectiveArmorStats} from "../systems/arsenal";
 import {normalizeFieldToolIdsV111} from "../systems/fieldToolsV111";
-import {anatomyPartsV112, anatomyPartEligibleV112, anatomyIntegrityV112, applyAnatomyDamageV112} from "../systems/anatomyHarvestV112";
+import {anatomyPartsV112, anatomyPartEligibleV112, anatomyIntegrityV112, applyAnatomyDamageV112, ANATOMY_ACTION_LABELS_V112} from "../systems/anatomyHarvestV112";
+import {anatomyPartialMeasuresV282,anatomyItemsConflictV282} from "../systems/anatomyProfilesV282";
 import {createRitesOfHuntV77, registerRitePreyV77, startHuntRiteV77, stepHuntRiteV77,
   discoverHuntRiteV77, riteOperationSecondsV77, HUNT_RITE_ACTIONS_V77,
   type RitesOfHuntV77, type HuntRiteActionV77, type RiteLiveContextV77, type RitePreyProofV77} from "../systems/ritesOfHuntV77";
@@ -84,8 +85,10 @@ export function normalizeIslesFieldcraftV268(raw:unknown):IslesFieldcraftPersist
   const depot:FieldSpecimenV112[]=[];
   for(const rawItem of v.depot){const item=normalizeFieldSpecimenV112(rawItem);
     const part=item&&anatomyPartsV112(item.speciesId).find(p=>p.partId===item.partId);
+    const measures=item&&part?anatomyPartialMeasuresV282(item.speciesId,item.partId,part,item.anatomyV282):null;
     if(!item||!part||item.stage!=="raw"||!item.sourceId.startsWith("isles:")||item.id!==item.sourceId+":"+item.partId||
-      item.label!==part.label||item.massKg!==part.massKg||item.volumeUnits!==part.volumeUnits||depot.some(d=>d.id===item.id))return null;
+      item.label!==part.label||item.massKg!==measures?.massKg||item.volumeUnits!==measures?.volumeUnits||
+      depot.some(d=>d.id===item.id||d.sourceId===item.sourceId&&anatomyItemsConflictV282(d,item)))return null;
     depot.push(item);
   }
   return {version:1,nextRun:v.nextRun as number,toolCondition:v.toolCondition,depot};
@@ -102,7 +105,8 @@ export function createIslesFieldcraftV268(options:{runId:string;modeId:string;ki
     delivered:new Set(),sequence:0,seconds:0,message:"",revision:0};
 }
 export function exportIslesFieldcraftV268(state:IslesFieldcraftV268):IslesFieldcraftPersistentV268 {
-  return {version:1,nextRun:state.persistent.nextRun,toolCondition:state.persistent.toolCondition,depot:state.persistent.depot.map(p=>({...p}))};
+  return {version:1,nextRun:state.persistent.nextRun,toolCondition:state.persistent.toolCondition,depot:state.persistent.depot.map(p=>({...p,
+    ...(p.anatomyV282?{anatomyV282:{...p.anatomyV282,resourceIds:[...p.anatomyV282.resourceIds],excludedPartIds:[...p.anatomyV282.excludedPartIds]}}:{})}))};
 }
 export function recordIslesFieldcraftDamageV268(state:IslesFieldcraftV268,hit:{targetId:string;damage:number;remainingHealth:number;maxHealth:number;source:"melee"|"weapon"}):void {
   if(!validId(hit.targetId))return;
@@ -270,13 +274,12 @@ export function stepIslesFieldcraftV268(state:IslesFieldcraftV268,input:IslesFie
   return {...result(state,stepped.accepted,op?stepped.message:dropped?"Carcasse déposée avant déplacement ou combat.":"",changed,0,state.rites.honorDelta-beforeHonor),witnesses};
 }
 
-const labels:Record<HuntRiteActionV77,string>={analyze:"Analyser",mark:"Marquer",flay:"Dépecer",hang:"Suspendre",carry:"Porter la carcasse",drop:"Déposer la carcasse",leave:"Laisser",erase:"Effacer la trace","harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l’os secondaire","harvest-skull":"Prélever le crâne et la colonne",
-  "harvest-head":"Séparer la tête pour préparation ultérieure","harvest-spine":"Prélever la colonne seule","harvest-limb":"Prélever un avant-bras de trophée"};
+const labels:Record<HuntRiteActionV77,string>={analyze:"Analyser",mark:"Marquer",flay:"Dépecer",hang:"Suspendre",carry:"Porter la carcasse",drop:"Déposer la carcasse",leave:"Laisser",erase:"Effacer la trace",...ANATOMY_ACTION_LABELS_V112};
 export function islesFieldcraftViewV268(state:IslesFieldcraftV268,input:IslesFieldcraftInputV268){
   const context=contextFor(state,input),activeBodies=new Set(context.prey.map(p=>p.id));
   const nearest=state.rites.corpses.filter(c=>activeBodies.has(c.id)&&!c.erased&&bodyFor(state,c.id)&&distance(bodyFor(state,c.id)!.position,input.actor)<=88/PX)
     .sort((a,b)=>distance(bodyFor(state,a.id)!.position,input.actor)-distance(bodyFor(state,b.id)!.position,input.actor))[0];
-  const actions=nearest?HUNT_RITE_ACTIONS_V77.filter(action=>!["harvest-skull","harvest-head","harvest-spine","harvest-limb"].includes(action)||
+  const actions=nearest?HUNT_RITE_ACTIONS_V77.filter(action=>!action.startsWith('harvest-')||
     anatomyPartsV112(nearest.sourceEnemyId).some(part=>part.action===action&&anatomyPartEligibleV112(part,nearest))).map(action=>{
     const support=input.supports?.filter(s=>s.suitable&&distance(s,input.actor)<=180/PX).sort((a,b)=>distance(a,input.actor)-distance(b,input.actor))[0];
     const projected=action==="hang"?hangingProjection(state,input,nearest.id,support?.id):{rites:state.rites,context,restore:(r:RitesOfHuntV77)=>r};

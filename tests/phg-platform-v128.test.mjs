@@ -6,7 +6,7 @@ import {PHG_V128_ATLAS,PHG_PLATFORM_STUDIES_V128,PHG_OGRE_MASK_CORRECTION_V128}
   from "../app/game/phgPlatformStudiesV128.ts";
 import {PHG_CHROMATIC_MATERIALS_V113,getChromaticMaterialV113,chromaticOverlayStyleV113}
   from "../app/game/hunterChromaticsV113.ts";
-import {chromaticCanvasSourceV113} from "../app/game/hunterChromaticCanvasV113.ts";
+import {chromaticCanvasSourceV113} from "./helpers/chromatic-canvas-runtime-v113.mjs";
 
 test("V128 validates SHA256 of committed local atlas and four save-safe material IDs",()=>{
  const file=new URL("../public/game/assets/v128/phg-platform/atlas.webp",import.meta.url);

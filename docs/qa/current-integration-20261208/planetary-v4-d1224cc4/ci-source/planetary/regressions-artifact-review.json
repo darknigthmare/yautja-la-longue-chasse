@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "validation": {
+    "artifactId": 16531821753,
+    "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-regressions.zip",
+    "bytes": 5712791,
+    "sha256": "37a22b5f15fe79acc42fbb465f86c77756a4d7d1c3061774a8d32bde8f41a7a5",
+    "crc": "passed",
+    "members": 91,
+    "uncompressedBytes": 7689235
+  },
+  "totals": {
+    "suites": 28,
+    "tests": 513,
+    "pass": 513,
+    "fail": 0,
+    "skipped": 0,
+    "junitTestcases": 513
+  },
+  "browsers": [
+    {
+      "name": "fauna-ui-v3",
+      "status": "passed",
+      "checks": 56,
+      "screenshots": 10,
+      "errors": [],
+      "consoleErrors": null,
+      "missingAssets": []
+    },
+    {
+      "name": "camp-cargo-v1",
+      "status": "passed",
+      "checks": 106,
+      "screenshots": 9,
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "missingAssets": []
+    }
+  ]
+}

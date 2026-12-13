@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-10T14:55:33.538Z",
+  "scope": "Actual TypeScript/TSX parser and transform only; not a TypeScript semantic check, lint, browser or full build.",
+  "results": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "sha256": "faba9bba72e7da314936b8027087b60b1d17abae7c0c0ee4f6b4345a232a4dd6",
+      "status": "PASS"
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "sha256": "f21ded30d1993c774521f33515ac29fec855661123591c2e3d423b2afa0da9ae",
+      "status": "PASS"
+    },
+    {
+      "path": "app/game/CanopyFlightSchoolV262.tsx",
+      "sha256": "476f809cce6b723446291d3633dec04e669c2a54a0ef5788cd105dd3a4b8b910",
+      "status": "PASS"
+    },
+    {
+      "path": "app/game/systems/mobility/canopyTrainingV262.ts",
+      "sha256": "a024365e03db64fa756fea26cd7819e4e6bf49e4b829576a1a3c4249d73a057f",
+      "status": "PASS"
+    },
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "sha256": "6b3d5bf4973e80762ad071a3ec2fcfa8ded5709ffb8a0f3181b8f1c6d0008545",
+      "status": "PASS"
+    },
+    {
+      "path": "app/game/systems/mobility/catalogue.ts",
+      "sha256": "f0670ae959b71339ef5ceed6a91eed1daab08424cd0733e5c1952a6d0c8b9a16",
+      "status": "PASS"
+    },
+    {
+      "path": "app/game/systems/acquisitionProgressionV1.ts",
+      "sha256": "9f56971ced4215efbd486d477b0da7b9bdcb0170bc3fe9ceaf573a667ffd2b51",
+      "status": "PASS"
+    }
+  ]
+}

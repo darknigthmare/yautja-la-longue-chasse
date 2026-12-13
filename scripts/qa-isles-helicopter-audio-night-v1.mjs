@@ -81,7 +81,7 @@ const shot = async name => {
 const audit = () => page.evaluate(() => JSON.parse(JSON.stringify(window.__audioAudit)));
 const zoneOf = id => hook((isles, zone) => isles.archipelago().sites.find(site => site.id === zone), id);
 async function goTo(x, z) { await hook((isles, p) => isles.travel(p.x, p.z), {x, z}); await page.waitForTimeout(1500); await hook(isles => isles.advance(0.3)); }
-const zoomOut = async () => { await page.locator('canvas').first().hover(); for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 400); await page.waitForTimeout(600); };
+const zoomOut = async () => { await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').hover(); for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 400); await page.waitForTimeout(600); };
 /** Samples the renderer over a few frames: the mean of the drawn triangles and calls, and the loaded totals. */
 async function measure(label) {
   const samples = [];

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "recordedAtUtc": "2026-12-10T15:08:41.483252+00:00",
+  "status": "INTERRUPTED_COMPILATION_EVIDENCE_LOST_AFTER_ENVIRONMENT_RESTART",
+  "attempt": "browser-final-02",
+  "source": "Observed command output in the conversation; this receipt is not a reconstruction of the lost run.json or compile.json.",
+  "knownResults": {
+    "compileStarted": true,
+    "compileSucceeded": false,
+    "compileFailure": "Error: The service was stopped",
+    "processExitCode": 1,
+    "browserStarted": false,
+    "sceneChecksPassed": 0,
+    "sceneScenariosStarted": 0
+  },
+  "environmentSequence": [
+    "esbuild service stopped",
+    "exec-server transport disconnected during the first attempt to read metrics",
+    "environment reported reconnecting then offline",
+    "local files survived reconnection; the RAM report directory no longer exists"
+  ],
+  "lostRamDirectory": "/dev/shm/yautja-v284-proof-final02-fpqzi_5z",
+  "lostArtifacts": [
+    "compile.json",
+    "run.json",
+    "compile-memory.ndjson"
+  ],
+  "unavailableEvidence": [
+    "final process-tree RSS samples",
+    "final compiler phase memory",
+    "the final compilation report source manifest"
+  ],
+  "cause": null,
+  "causeNote": "The recorded error and subsequent environment outage do not identify why esbuild stopped. No OOM, code defect or successful browser check is inferred.",
+  "recoveredLocalHarness": {
+    "path": "scripts/qa-isles-phg-v284.mjs",
+    "bytes": 34208,
+    "sha256": "648fd2858ff1731920cc78e98511e11b0b42d08ee5ba85cda0c16dd86d73bb07",
+    "scope": "Digest read from the surviving local file after reconnection, not from the lost compilation report."
+  },
+  "nextGate": "A new isolated run after the code checkpoint. Neither this failed attempt nor the earlier intermediate compile-only pass qualifies the five final scenes."
+}

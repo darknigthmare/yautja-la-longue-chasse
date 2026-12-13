@@ -1,0 +1,57 @@
+✖ an already finished silent facial action cannot replay after scene time rewinds (3.206117ms)
+✔ rewinding before a still-active silent onset consumes it instead of scheduling a replay (2.095792ms)
+✖ scene rewinds consume old deliberate blinks and observation gestures (0.619449ms)
+✔ an independent live audio receipt continues through a scene rewind without restarting its clock (0.483004ms)
+✔ a refused pending request cannot restore a previous silent action from the old timeline (0.294282ms)
+✔ a pending request retains its still-audible predecessor across the scene discontinuity (0.211837ms)
+✔ fresh gestures and genuine new receipts remain admissible in the new scene timeline (0.385718ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.024932
+
+✖ failing tests:
+
+test at tests/yautja-face-timeline-v282.test.mjs:15:1
+✖ an already finished silent facial action cannot replay after scene time rewinds (3.206117ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pain' !== 'idle'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pain',
+    expected: 'idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-face-timeline-v282.test.mjs:36:1
+✖ scene rewinds consume old deliberate blinks and observation gestures (0.619449ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

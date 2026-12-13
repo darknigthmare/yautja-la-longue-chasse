@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: 24 cancelled departures and three real arrivals do not trigger the fourth-arrival historical warning
+ok 1 - 24 cancelled departures and three real arrivals do not trigger the fourth-arrival historical warning
+  ---
+  duration_ms: 517.462598
+  type: 'test'
+  ...
+# Subtest: the real fourth-arrival warning can be cancelled without consuming a voyage or removing its companion
+ok 2 - the real fourth-arrival warning can be cancelled without consuming a voyage or removing its companion
+  ---
+  duration_ms: 222.258034
+  type: 'test'
+  ...
+# Subtest: confirmed launch retries quota without changing trip identity or duplicating the arrival clock
+ok 3 - confirmed launch retries quota without changing trip identity or duplicating the arrival clock
+  ---
+  duration_ms: 382.973599
+  type: 'test'
+  ...
+# Subtest: confirmed launch retries readback without changing trip identity or duplicating the arrival clock
+ok 4 - confirmed launch retries readback without changing trip identity or duplicating the arrival clock
+  ---
+  duration_ms: 380.575586
+  type: 'test'
+  ...
+# Subtest: arrival and historical roster loss remain one transaction through quota and retry
+ok 5 - arrival and historical roster loss remain one transaction through quota and retry
+  ---
+  duration_ms: 190.516736
+  type: 'test'
+  ...
+# Subtest: arrival and historical roster loss remain one transaction through readback and retry
+ok 6 - arrival and historical roster loss remain one transaction through readback and retry
+  ---
+  duration_ms: 202.29877
+  type: 'test'
+  ...
+# Subtest: ordinary campaign writes refuse clock removal, route deletion, a rewritten anchor and a stale rewind
+ok 7 - ordinary campaign writes refuse clock removal, route deletion, a rewritten anchor and a stale rewind
+  ---
+  duration_ms: 1101.968152
+  type: 'test'
+  ...
+# Subtest: an unrelated ordinary save keeps the clock while explicit same-owner import or replacement remains available
+ok 8 - an unrelated ordinary save keeps the clock while explicit same-owner import or replacement remains available
+  ---
+  duration_ms: 229.262755
+  type: 'test'
+  ...
+# Subtest: a legacy in-flight consent for 2025 is reviewed again before its real next arrival in 2004
+ok 9 - a legacy in-flight consent for 2025 is reviewed again before its real next arrival in 2004
+  ---
+  duration_ms: 214.666119
+  type: 'test'
+  ...
+# Subtest: malformed clock writes are refused and a future primary cannot recover an older backup silently
+ok 10 - malformed clock writes are refused and a future primary cannot recover an older backup silently
+  ---
+  duration_ms: 538.633113
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11710.925966

@@ -1,0 +1,126 @@
+{
+  "version": 263,
+  "checkedAt": "2026-12-10T22:10:16.470073+00:00",
+  "scope": "Assistant visual readability review of the listed actual browser captures. This is not human artistic 1:1 certification; no image was edited.",
+  "sourceReport": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+  "sourceReportStatus": "FAIL",
+  "globalFailurePreserved": "The auxiliary Ahab image was missing in the complete run; that incident is reconciled separately.",
+  "reviewedCaptureCount": 14,
+  "allPlannedCapturesVisuallyCertified": false,
+  "inspectedPresentation": {
+    "armorVisible": false,
+    "nativeNetVisible": false,
+    "nativeNetNodesRemoved": false,
+    "nativeNetPresentationFilter": "portrait-only display:none",
+    "studiedEquipmentRetained": true
+  },
+  "artStatus": "generated-unvalidated",
+  "fidelity": "not-certified-1-to-1",
+  "records": [
+    {
+      "name": "native-arme-phganubis-anubis-eye-of-ra",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-arme-phganubis-anubis-eye-of-ra.jpg",
+      "sha256": "4a8aabaa19bf82bdabbc16aee0921d631799ad0adad3f4517face81d57368554",
+      "actuallyOpened": true,
+      "observation": "Le canon sélectionné, son ouverture et le master de référence sont lisibles. Profil et poignée reconstitués restent une adaptation, pas une mesure artistique 1:1."
+    },
+    {
+      "name": "native-official-v181-arme-witch-drone",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-official-v181-arme-witch-drone.jpg",
+      "sha256": "fb05ec4e7fadc7b01eac22b97aa1aa99d0729478779c3b50b024ae77c7400b29",
+      "actuallyOpened": true,
+      "observation": "Le drone et ses appendices sont visibles comme compagnon distinct, sans armure ni filet masquant le corps. La projection existante n’est pas requalifiée en vue de profil canonique."
+    },
+    {
+      "name": "native-arme-necadek-neca-dek-fouet-de-razor-grass",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-arme-necadek-neca-dek-fouet-de-razor-grass.jpg",
+      "sha256": "27f192dc0ee6acb64463d06dfe60a67a6c457f8dfaccf938f62b79ce89bfc2c1",
+      "actuallyOpened": true,
+      "observation": "Le fouet est visible depuis la main ; les deux cartes de référence montrent le même modèle. Les deux états restent des poses du fouet, pas deux identités."
+    },
+    {
+      "name": "native-gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable.jpg",
+      "sha256": "760194df0b6e176cb3556ecad8b89b4d1b9a47f54a64a02b1c3940070ffd2b48",
+      "actuallyOpened": true,
+      "observation": "Émetteur et champ du bouclier étudié visibles sur le poignet ; le champ ne constitue pas un modèle physique supplémentaire."
+    },
+    {
+      "name": "native-v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches.jpg",
+      "sha256": "d12ff0c9092eb7e27c9f911d2b12596a1fa68a14f7dd2a1a80248f43a44e043d",
+      "actuallyOpened": true,
+      "observation": "Le gauntlet Feral étudié reste visible sans gantelet accessoire superposé. Le côté canonique isolé et la finition Camo Reveal ne sont pas certifiés par cette recette."
+    },
+    {
+      "name": "native-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-viper-bras-droit-viper-gauntlet-lame-droit.jpg",
+      "sha256": "34a7267dcc5b238ab6b5b9c33159bf2cad39b535af5a1391d8b4dd8c1b0a4fde",
+      "actuallyOpened": true,
+      "observation": "Le gantelet Viper droit et ses lames sont visibles ; les limites de source sont affichées dans la carte. La propriété anatomique précise est contrôlée par le test DOM/Canvas."
+    },
+    {
+      "name": "native-v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-viper-bras-gauche-viper-gauntlet-lame-gauche.jpg",
+      "sha256": "9ed35b40699f8bc73c7c64f176f8efee47df1afee4bea2836d593667923e3465",
+      "actuallyOpened": true,
+      "observation": "Le gantelet Viper gauche et ses lames sont lisibles sur l’avant-bras. La note indique qu’un choix de la famille remplace l’autre côté."
+    },
+    {
+      "name": "native-v182-kwei-bouclier-kwei-bouclier",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-kwei-bouclier-kwei-bouclier.jpg",
+      "sha256": "c16905a7a9cc11c98d0090178b75bfb62de246a766e21c3c2ffce9eb27d237dc",
+      "actuallyOpened": true,
+      "observation": "Le bouclier Kwei et ses ailes sont visibles. Le prototype et les angles adaptés au jeu restent identifiés comme non certifiés."
+    },
+    {
+      "name": "native-v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc.jpg",
+      "sha256": "a69cd9415c56a9f9309ce0ca2bcba97e434b4ea25e00aea0fc957e106b09d573",
+      "actuallyOpened": true,
+      "observation": "Le Smart Disc Cleopatra est visible et décrit comme apparence de l’arme existante, sans nouvelle famille physique."
+    },
+    {
+      "name": "native-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche.jpg",
+      "sha256": "1507dee88aae81925380ce9fd7368d7432b605304c9fabfb6af69a56904fd434",
+      "actuallyOpened": true,
+      "observation": "Un seul tentacule Clan Leader part du poignet étudié. La carte garde la limite aux trois autres attaches non raccordées."
+    },
+    {
+      "name": "modular-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche.jpg",
+      "sha256": "72065021916dd63b0e09d5900131066bf3b4fb9ea2d777631867624a92315a3d",
+      "actuallyOpened": true,
+      "observation": "Le corps Hornhead modulaire sans armure visible conserve le tentacule étudié ; sa racine et sa silhouette restent lisibles."
+    },
+    {
+      "name": "super-viper-wrist-gauntlet-left-neca-climb--1",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-viper-wrist-gauntlet-left-neca-climb--1.jpg",
+      "sha256": "106545f75b496269410809f9d3b9b2a9e73bd62f9df8c92d5c118a5c8ee407fd",
+      "actuallyOpened": true,
+      "observation": "Instantané Super en pose climb vers la gauche : l’avant-bras et les lames restent lisibles sans armure/filet visible. Aucun tir pendant l’escalade n’est revendiqué."
+    },
+    {
+      "name": "modular-clan-leader-tentacle-neca-run-1",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-clan-leader-tentacle-neca-run-1.jpg",
+      "sha256": "08830e1f9908df09a8b2ebc1593c19d0745ce035a0df3b9243aaca03780835a5",
+      "actuallyOpened": true,
+      "observation": "Instantané Hornhead modulaire demandé en pose run : le raccord et l’extrémité du tentacule restent visibles. Ce contrôle statique ne mesure pas un déplacement animé complet."
+    },
+    {
+      "name": "native-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/native-v182-viper-bras-droit-viper-gauntlet-lame-droit.jpg",
+      "sha256": "34a7267dcc5b238ab6b5b9c33159bf2cad39b535af5a1391d8b4dd8c1b0a4fde",
+      "actuallyOpened": true,
+      "sourceReport": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/report.json",
+      "observation": "Contrôle auxiliaire final Viper droit : gantelet et lames sur le côté attendu, note d’édition conservée, aucun équipement accessoire ni filet visible. La vignette Ahab est vérifiée en HTTP et décodage indépendamment de cette capture."
+    }
+  ],
+  "limits": [
+    "Static pose inspection only; no full campaign or complete animated traversal was run here.",
+    "Source-specific owners and projectile origins are separately covered by real runtime DOM/Canvas geometry tests.",
+    "Historical reconstructed proportions, profiles and joint amplitudes are retained and not certified by a successful browser check."
+  ],
+  "auxiliaryReceipt": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/report.json"
+}

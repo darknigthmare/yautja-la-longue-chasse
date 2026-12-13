@@ -180,3 +180,10 @@ Le [catalogue courant](customisation-yautja-v181-source-inventory.csv) compte **
 ## V185 — audit anatomique des figurines
 
 Nouvelle [bible V185](customisation-yautja-v185-neca-morphologie.md) : profils morphologiques sources (17) et 37 parties à découper, notamment **Spiked Tail, Hornhead, Alpha, Feral**. Le registre V181 sert toujours à assurer la compatibilité des sauvegardes : le [CSV actuel des 399 références](customisation-yautja-v181-source-inventory.csv) relie les profils aux pièces V181–V185 sans créer de doublons. Les 17 profils de morphotype ne sont **pas** additionnés aux 399 fiches de pièces pour prétendre à 416 sprites uniques.
+
+
+## Synchronisation du registre V259 — 10 décembre 2026
+
+Le CSV consolidé compte désormais **407 références, soit 408 lignes avec l’en-tête**. La ligne `city-plasma-caster-reference` manquait à l’export alors que le [registre source V259](../app/game/hunterOfficialCityCasterV259.ts) la contient déjà. Les 406 lignes de données précédentes restent inchangées ; les totaux des étapes V181 à V186 ci-dessus restent historiques.
+
+Cette référence HCG distribuée par Sideshow pointe vers le modèle existant `city-plasma-caster` du [manifeste d’arsenal](../app/game/data/producedArsenal.json), sans créer d’asset ni d’arme. Son illustration locale reste `generated-unvalidated`, avec une fidélité `not-certified-1-to-1`. Le CSV conserve `reference-a-illustrer`, `visual_certified_1to1=false` et `needs_new_art=true` : le support articulé City n’est pas montré dans cette référence et reste à produire ; la présence du canon généré ne clôt pas ce travail ni sa revue artistique.

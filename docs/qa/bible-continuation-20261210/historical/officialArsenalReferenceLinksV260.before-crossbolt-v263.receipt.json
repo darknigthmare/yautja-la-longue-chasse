@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-12-10T19:19:54Z",
+  "sourceCommit": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "compositionCommit": "5fe6d69a41bb23c28dec86ac16438a0f2cd3d913",
+  "originalPath": "app/game/data/officialArsenalReferenceLinksV260.json",
+  "sourceGitBlob": "8cf1701247e4aeb968656b2444594642bf5ac3e9",
+  "archivedPath": "docs/qa/bible-continuation-20261210/historical/officialArsenalReferenceLinksV260.before-crossbolt-v263.json",
+  "archivedBytes": 8751,
+  "archivedSha256": "01ad4c28150b4b79427eb5d745156d0dc3e55409037eeb456fa2cd72bc648eb5",
+  "scope": "Exact prior JSON bytes before refreshing only the stale Crossbolt bridge to the already installed V280 source. This archive does not approve the former art.",
+  "previousCrossbolt": {
+    "referenceId": "v184-feral-arme-feral-crossbolt-gun",
+    "slot": "arme",
+    "modelId": "feral-crossbolt-gun-phg",
+    "assetId": "feral-crossbolt-gun-phg",
+    "assetSha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+    "sourceReferenceId": "v275-feral-crossbolt-gun-phg-reference",
+    "referenceSourceUrl": "https://predator.illfonic.com/news/patch-notes-3-00/",
+    "assetSourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg",
+    "primaryEvidenceUrl": "https://predator.illfonic.com/news/patch-notes-3-00/",
+    "weaponId": "spear-gun",
+    "state": "default",
+    "note": "Crossbolt Gun de Feral raccordé à son modèle PHG existant et à sa sortie de tir. Le lance-projectiles de figurine NECA et la référence de munition Crossbolt restent des éléments séparés."
+  },
+  "reconstructionNote": "Public receipt reconstructed from the exact public source and completed local edit command. observedAt is preserved to second precision; the original local receipt's subsecond timestamp remains local."
+}

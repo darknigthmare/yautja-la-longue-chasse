@@ -1,0 +1,16 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "status": "PASS_SCOPED",
+  "scope": "Strict syntactic/semantic diagnostics of the new browser fixture with real imported types. Not a complete repository typecheck.",
+  "target": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+  "startedAt": "2026-12-10T13:08:42.162Z",
+  "finishedAt": "2026-12-10T13:08:48.341Z",
+  "node": "v22.24.0",
+  "typescript": "5.9.3",
+  "strict": true,
+  "resolvedSources": 1606,
+  "sha256": "ff13bbce1ed40926cbc8daf27cf964801816fe5921facd82d4b86d2fd5b9ede5",
+  "changed": false,
+  "diagnostics": []
+}

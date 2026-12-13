@@ -1,0 +1,29 @@
+{
+  "status": "EXACT_HEAD_BYTES_RESTORED",
+  "rows": [
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-back.webp",
+      "source": "/workspace/scratch/cd1b1a8c3960/yautja/public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-back.webp",
+      "bytes": 3132,
+      "gitBlob": "1aae863d53915b7d811a9962a4d83024f6684c75",
+      "sha256": "9fd939384b34601a0dc380d2956f474e5dec3e3181cf6d07c840d420aaf5230b",
+      "identicalToHEAD": true
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp",
+      "source": "/workspace/scratch/cd1b1a8c3960/yautja/public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp",
+      "bytes": 2546,
+      "gitBlob": "85770a005ebac90247d290420d8a337cda10e100",
+      "sha256": "183d935718d7c4bccae45a922b8113252ddd1690b19d03a4b62922c192d6ac90",
+      "identicalToHEAD": true
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-back.webp",
+      "source": "/workspace/scratch/cd1b1a8c3960/yautja/public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-back.webp",
+      "bytes": 2464,
+      "gitBlob": "bdd43d59c751939c7ee451ffdd723b69a8dc3049",
+      "sha256": "f18f66dd9ba0ac98e4b1779de73143cce5d805ac17a931a9faa88aaba492abd7",
+      "identicalToHEAD": true
+    }
+  ]
+}

@@ -14,7 +14,7 @@ const caches = new WeakMap();
 export function reserveCaptureRuntimeV2(source = homeworldSceneSsrV78(), root = process.cwd()) {
   if (caches.has(source)) return caches.get(source);
   const file = path.resolve(root, 'app/game/HuntCanvas.tsx');
-  const exported = fs.readFileSync(file, 'utf8') + '\nexport { makeGameState, activateGearSlot, updateHuntTraps, manageNativeHuntDeviceV276, interact, updateRegularEnemy, stepGame, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, hurtPlayer, HuntHeldControls };\n';
+  const exported = fs.readFileSync(file, 'utf8') + '\nexport { makeGameState, activateGearSlot, updateHuntTraps, manageNativeHuntDeviceV276, interact, updateRegularEnemy, stepGame, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, hurtPlayer, commandHunterBiomaskV1, updateHunterBiomaskV1, beginBoardingDecisionV13, boardingDecisionReportV13, beginBoardingReturnV13, stepBoardingNativeReturnV13, boardingNativeHuntPersistenceKeyV14, HuntHeldControls };\n';
   const code = ts.transpileModule(exported, { fileName: file, compilerOptions: {
     target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
   } }).outputText.replace(/\bimport\.meta\.url\b/g, JSON.stringify(pathToFileURL(file).href));
@@ -62,9 +62,9 @@ export function reserveCaptureNativeStateV2(harness, save, session) {
   const shipId = harness.source.load('app/game/systems/shipReceiptV161.ts').shipReceiptV161(save).receipt?.shipId;
   assert(shipId, 'native expedition uses the acquired personal ship');
   const state = runtime.makeGameState(scene.mission, session.loadout, save.inventory, save.settings.difficultyId,
-    save.appearance, false, false, session.config.sourceBatch, save.exploration,
+    session.biomaskV3?.appearance ?? save.appearance, false, false, session.config.sourceBatch, save.exploration,
     { version: 1, method: 'ship', team: 'solo' }, session.config.sourceRunId, shipId, scene.level,
-    undefined, [], session.recoveryV2.moveSpeedMultiplier, undefined, undefined, session.recoveryV2.mode, true, session.config);
+    undefined, [], session.recoveryV2.moveSpeedMultiplier, undefined, undefined, session.recoveryV2.mode, true, session.config, session.biomaskV3?.flight ?? undefined);
   const input = { keyboardHeld: new Set(), touchHeld: new runtime.HuntHeldControls(), gamepadHeld: new Set(), pressed: new Set(),
     previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
   return { scene, state, input };

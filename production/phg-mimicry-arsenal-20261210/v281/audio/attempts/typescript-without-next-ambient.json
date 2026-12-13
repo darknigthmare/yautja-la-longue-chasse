@@ -1,0 +1,9 @@
+{
+  "roots": [
+    "app/game/isles/islesVocalOcclusionV281.ts",
+    "app/game/isles/islesRemoteAudioV270.ts",
+    "app/game/IslesModeV1.tsx"
+  ],
+  "sourceFiles": 1744,
+  "diagnostics": 21
+}

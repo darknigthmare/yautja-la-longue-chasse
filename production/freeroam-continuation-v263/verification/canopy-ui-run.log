@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at observe (/workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v263.mjs:85:28)
+    at /workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v263.mjs:179:54
+    at until (/workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v263.mjs:80:15)
+    at async file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v263.mjs:179:23 {
+  log: []
+}
+
+Node.js v24.22.3

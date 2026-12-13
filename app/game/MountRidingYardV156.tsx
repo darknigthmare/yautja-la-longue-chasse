@@ -25,6 +25,7 @@ import {renderAnimalAppearance} from './animalAppearanceCanvas';
 import {mountAppearanceArt} from './mountAppearanceArt';
 import type {AnimalAppearance} from './systems/animalAppearance';
 import type {ArmorId,GearId,HunterAppearance,WeaponId} from './types';
+import type {PlayerProstheticsVisualV1} from './playerProstheticsVisualV1';
 import MountedHunterPreview,{useMountedReducedMotion} from './MountedHunterPreview';
 import {mountedActionDuration,mountedCompositionBounds,userHunterMountAnimation,userMountGaitFromSpeed} from './userHunterMountAnimations';
 import {MountRideTransitionV156,type MountRideFinishV156} from './systems/mobility/mountRideTransitionV156';
@@ -33,7 +34,7 @@ const actionControls:Partial<Record<ControlActionId,MobilityControl>>={
  'hunt.moveUp':'forward','hunt.moveDown':'reverse','hunt.moveLeft':'left','hunt.moveRight':'right',
  'hunt.jump':'brake','hunt.aim':'boost',
 };
-interface Props {state:MountRidesV156;appearance?:AnimalAppearance;riderAppearance?:HunterAppearance;riderArmorId?:ArmorId;riderWeaponIds?:readonly WeaponId[];riderGearIds?:readonly GearId[];bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
+interface Props {state:MountRidesV156;appearance?:AnimalAppearance;riderAppearance?:HunterAppearance;riderProstheticsVisualV1?:PlayerProstheticsVisualV1|null;riderArmorId?:ArmorId;riderGauntletVariantId?:string;riderWeaponIds?:readonly WeaponId[];riderGearIds?:readonly GearId[];bindings:ControlBindings;suspended:boolean;onCommand:MountRideWriterV156;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 /**
  * V156 : sortie montée sur l'aire des convois. Même géométrie, mêmes balises,
  * même trafic et mêmes commandes que l'aire des machines (constantes de
@@ -247,7 +248,8 @@ export default function MountRidingYardV156(props:Props){
     {visualMount&&visualBounds&&props.riderAppearance&&<foreignObject
       data-mounted-live-actor x={-visualBounds.ground.x*visualScale} y={-visualBounds.ground.y*visualScale}
       width={visualBounds.width*visualScale} height={visualBounds.height*visualScale} style={{overflow:'visible'}}>
-      <MountedHunterPreview mount={visualMount} appearance={props.riderAppearance} armorId={props.riderArmorId} weaponIds={props.riderWeaponIds} gearIds={props.riderGearIds}
+      <MountedHunterPreview mount={visualMount} appearance={props.riderAppearance} armorId={props.riderArmorId} gauntletVariantId={props.riderGauntletVariantId} weaponIds={props.riderWeaponIds} gearIds={props.riderGearIds}
+        prostheticsVisualV1={props.riderProstheticsVisualV1}
         action={visualAction} cycleMs={visualCycleMs} seatAmount={rider.seatAmount} hurtAmount={reducedMotion?0:visualHurt} facing={visualFacing}
         label={`${model.name} · habillage ${visualMount.name} · cavalier équipé`}/>
     </foreignObject>}
@@ -267,7 +269,8 @@ export default function MountRidingYardV156(props:Props){
   {visualMount&&props.riderAppearance&&<details onToggle={event=>setShowRider(event.currentTarget.open)} data-mounted-live-review>
    <summary>Voir le cavalier en selle · {visualMount.name}</summary>
    {showRider&&<div style={{maxWidth:520,margin:'0 auto'}}><MountedHunterPreview mount={visualMount}
-    appearance={props.riderAppearance} armorId={props.riderArmorId} weaponIds={props.riderWeaponIds} gearIds={props.riderGearIds} action={visualAction} cycleMs={visualCycleMs}
+    prostheticsVisualV1={props.riderProstheticsVisualV1}
+    appearance={props.riderAppearance} armorId={props.riderArmorId} gauntletVariantId={props.riderGauntletVariantId} weaponIds={props.riderWeaponIds} gearIds={props.riderGearIds} action={visualAction} cycleMs={visualCycleMs}
     seatAmount={rider.seatAmount} hurtAmount={reducedMotion?0:visualHurt} facing={visualFacing}/></div>}
    <p className={styles.hint}>L’allure et les chocs suivent cette chevauchée. Habillage visuel choisi pour {model.name}.</p>
   </details>}

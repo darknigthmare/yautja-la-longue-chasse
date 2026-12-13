@@ -64,7 +64,7 @@ test("Yautja mimicry gets a dedicated speaker; the local actor receives no cue o
   assert.equal(h.audio.play(event(), frame()), true);
   assert.deepEqual(h.factoryCalls, ["vocal"]);
   assert.deepEqual(h.channels[0].calls[0], { cue: "click", options: {
-    maskClosed: false, variant: 0, gain: M.mimicrySpatialAudioV275(frame().listener, event()).gain, pan: 1,
+    maskClosed: false, variant: 0, gain: M.mimicrySpatialAudioV275(frame().listener, event()).gain, pan: 1, lowpassHz: null,
   } });
   assert.equal(h.audio.receipt, undefined, "there is no actor-facing receipt API");
   assert.equal(playerReceipt.time(), .2);

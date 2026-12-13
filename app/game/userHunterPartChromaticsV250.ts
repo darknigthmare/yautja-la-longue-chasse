@@ -12,6 +12,7 @@ const SKIN_SLOTS = new Set<UserHunterSlot>(['head', 'torso', 'pelvis', 'upper-ar
   'shin-back', 'shin-front', 'foot-back', 'foot-front']);
 const EQUIPMENT: Partial<Record<UserHunterSlot, UserHunterPartChromaticV250>> = {
   mask: { channel: 'biomask', piece: 'biomask' }, dreads: { channel: 'dreads', piece: 'dreads' },
+  'head-mark': { channel: 'skin', piece: 'skin-pattern' }, 'face-cover': { channel: 'outfit', piece: 'cape' },
   chest: { channel: 'armor', piece: 'chest' }, 'chest-accent': { channel: 'armor', piece: 'chest' },
   'shoulder-back': { channel: 'armor', piece: 'shoulder' }, 'shoulder-front': { channel: 'armor', piece: 'shoulder' },
   'upper-arm-armor-back': { channel: 'armor', piece: 'shoulder' }, 'upper-arm-armor-front': { channel: 'armor', piece: 'shoulder' },

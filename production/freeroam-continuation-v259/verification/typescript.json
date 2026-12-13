@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-10T10:03:17.821489+00:00",
+  "command": [
+    "node",
+    "--max-old-space-size=8192",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.freeroam-v258.json"
+  ],
+  "exitCode": 0,
+  "seconds": 49.326,
+  "configSha256": "ead40190d903321ee054ebce42640c6861f3d4a6502bdda61077e850357033da",
+  "scope": "Projet ciblé et dépendances transitives comprenant V259 et le correctif final des mains natives ; pas build global",
+  "log": "typescript.log",
+  "supersedes": "typescript-before-native-clip.json"
+}

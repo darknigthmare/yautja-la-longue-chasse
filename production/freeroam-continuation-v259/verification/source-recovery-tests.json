@@ -1,0 +1,96 @@
+{
+  "version": 259,
+  "recordType": "completed-source-recovery-verification",
+  "recordedDate": "2026-12-10",
+  "status": "passed",
+  "scope": "The three source-dependent test files that failed in the initial final suite because tracked PNG files were absent from the sparse working tree. This record does not claim another execution of the complete suite.",
+  "testExecution": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-profiles-v251.test.mjs tests/hunter-official-modular-parts-v250.test.mjs tests/hunter-official-native-parts-v251.test.mjs",
+    "workingDirectory": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse",
+    "exitCode": 0,
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 22848.015405,
+    "rerunForThisRecord": false,
+    "log": {
+      "location": "Execution output of agent /root/sources_manquantes_v259",
+      "format": "Node.js test runner console output",
+      "capturedFile": null,
+      "tapFile": null,
+      "executionSessionId": 62227,
+      "outputChunkIds": ["0df59f", "e3f4ec", "38e9db"],
+      "note": "The executed command and its output were retained in the agent tool execution history. No separate log or TAP file was captured; none has been reconstructed or invented."
+    }
+  },
+  "sourceRecovery": {
+    "method": "git restore --ignore-skip-worktree-bits -- <the 19 absent paths listed below>",
+    "selection": "All source-consuming loops in the three test files were inspected. Transport paths were read from homeworldTraversalProfilesV251.json, modular paths were resolved from HUNTER_OFFICIAL_MODULAR_PART_LINKS_V250 through hunterOfficialModularPartV250, and the five native mask editions were read from the test fixture.",
+    "totalConsumedPngSources": 22,
+    "alreadyPresent": 3,
+    "restored": 19,
+    "stillAbsentAfterRecovery": 0,
+    "identityVerification": {
+      "command": "git diff --name-only HEAD -- <all 22 source paths listed below>",
+      "exitCode": 0,
+      "output": "",
+      "result": "All 22 consumed PNG sources were present and identical to HEAD after recovery."
+    },
+    "groups": [
+      {
+        "name": "calibrated-transport-profiles",
+        "sourceCount": 4,
+        "restoredCount": 3,
+        "sources": [
+          { "path": "public/game/mobility/v1/03_clan_hoverbike__3q_left.png", "restored": false },
+          { "path": "public/game/mobility/v1/05_scout_grav_sled__3q_left.png", "restored": true },
+          { "path": "public/game/mobility/v1/19_trophy_carrier__3q_left.png", "restored": true },
+          { "path": "public/game/mobility/mounts/40_ice_fang__3q_left.png", "restored": true }
+        ]
+      },
+      {
+        "name": "official-modular-parts",
+        "sourceCount": 13,
+        "restoredCount": 12,
+        "sources": [
+          { "path": "public/assets/user-variants/observations-spiked-tail/head.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/mask.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/thigh-armor-back.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/thigh-armor-front.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/knee-back.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/knee-front.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/greave-back.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/greave-front.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/foot-armor-back.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-spiked-tail/foot-armor-front.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-hornhead/head.png", "restored": false },
+          { "path": "public/assets/user-variants/observations-hornhead/mask.png", "restored": true },
+          { "path": "public/assets/user-variants/observations-hornhead/backpack.png", "restored": true }
+        ]
+      },
+      {
+        "name": "official-native-mask-editions",
+        "sourceCount": 5,
+        "restoredCount": 4,
+        "sources": [
+          { "path": "public/game/customisation/biomasks/archives/neca-viper-series-12/b-rig.png", "restored": false },
+          { "path": "public/game/customisation/biomasks/archives/neca-scavage-series-13-2015/b-rig.png", "restored": true },
+          { "path": "public/game/customisation/biomasks/archives/neca-spiked-tail-series-16-2016/b-rig.png", "restored": true },
+          { "path": "public/game/customisation/biomasks/archives/neca-stalker-kenner-series-16/b-rig.png", "restored": true },
+          { "path": "public/game/customisation/biomasks/archives/neca-ghost-series-16-2016/b-rig.png", "restored": true }
+        ]
+      }
+    ]
+  },
+  "changeBoundary": {
+    "runtimeChanged": false,
+    "applicationCodeChanged": false,
+    "testCodeChanged": false,
+    "sourceImageContentChanged": false,
+    "newArtworkCreated": false,
+    "description": "The recovery materialized exact existing Git versions of absent local PNG files. It did not alter rendering, behavior, test assertions, source pixels or art-validation status. This JSON document is the only file created to record that completed recovery."
+  }
+}

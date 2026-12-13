@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "stage": "raw",
+      "source": {
+        "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+        "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+        "bytes": 1428393,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 267,
+          "top": 124,
+          "width": 408,
+          "height": 1155
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1345239
+      },
+      "withoutToothReference": {
+        "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png",
+        "sha256": "3350c6045711886d44e92cffb62ea35c099eefb67ab328dfaf05c7818e794470",
+        "bytes": 1236386,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 267,
+          "top": 123,
+          "width": 411,
+          "height": 830
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1392784
+      },
+      "output": {
+        "path": "/workspace/scratch/d052a02814c0/generated_images/exec-0a8d0f07-5681-47d8-93ff-3190ee9718bf.png",
+        "sha256": "0f90a3a3b2b2230e6e67284767a6a19245b5502b8896020a26b2e14dbcb64d6e",
+        "bytes": 1578952,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 107,
+          "top": 175,
+          "width": 798,
+          "height": 1182
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1243593
+      },
+      "sourceVisibleCrown": {
+        "root": {
+          "x": 592,
+          "y": 902,
+          "alpha": 253
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272,
+          "alpha": 243
+        },
+        "rootToTipPixels": 420.5948168962618,
+        "rootMeaning": "Visible crown attachment near the occluding collar, not the unknown anatomical root.",
+        "estimatedLandmarkUncertaintyPixels": 6,
+        "manuallyBoundedOcclusionContour": [
+          [
+            528,
+            941
+          ],
+          [
+            544,
+            914
+          ],
+          [
+            568,
+            897
+          ],
+          [
+            600,
+            880
+          ],
+          [
+            623,
+            880
+          ],
+          [
+            641,
+            894
+          ],
+          [
+            652,
+            920
+          ],
+          [
+            660,
+            946
+          ],
+          [
+            680,
+            1285
+          ],
+          [
+            375,
+            1285
+          ]
+        ]
+      },
+      "outputVisibleCrown": {
+        "root": {
+          "x": 740,
+          "y": 244,
+          "alpha": 253
+        },
+        "tip": {
+          "x": 114,
+          "y": 1346,
+          "alpha": 250
+        },
+        "rootToTipPixels": 1267.3910209560427,
+        "rootMeaning": "Corresponding visible crown attachment; no added hidden root.",
+        "estimatedLandmarkUncertaintyPixels": 18
+      },
+      "calibration": {
+        "uniformEnlargementFromSourceLandmarks": 3.013330098332239,
+        "sourcePixelsPerOutputPixel": 0.33185876335070663,
+        "orientationDeltaDegrees": 1.2060714026399915,
+        "outputFromSourceAffine": [
+          3.0126625211984175,
+          -0.06342566421707095,
+          -986.2862634256651,
+          0.06342566421707095,
+          3.0126625211984175,
+          -2510.9695873374785
+        ],
+        "physicalScaleRule": "Multiply the intact parent pixel-to-world scale by sourcePixelsPerOutputPixel. No generic procedural tooth size was used."
+      },
+      "comparison": {
+        "alphaThreshold": 24,
+        "fullVisibleCrownMaskIoUUsingManualOcclusionBoundary": 0.8384019234212343,
+        "unoccludedShaftRegion": {
+          "left": 360,
+          "top": 980,
+          "width": 340,
+          "height": 305
+        },
+        "unoccludedShaftMaskIoU": 0.8459342750494036,
+        "unoccludedRowEdgeDisplacementMedianPx": 7.5,
+        "unoccludedRowEdgeDisplacementP95Px": 11.0,
+        "meanAbsoluteRGBDifferenceWithinCommonCrown": 39.34369565880594,
+        "method": "Read-only RGBA analysis. The output is uniformly aligned by two manually selected corresponding visible landmarks solely for this technical comparison. Original generated PNG bytes remain untouched."
+      }
+    },
+    {
+      "stage": "cleaned",
+      "source": {
+        "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+        "sha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+        "bytes": 1406994,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 268,
+          "top": 122,
+          "width": 408,
+          "height": 1157
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1356159
+      },
+      "withoutToothReference": {
+        "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png",
+        "sha256": "b1073647869f3d8af718fc7926420c7f02c9bc173215d1b676365dbb79a980e7",
+        "bytes": 1298556,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 268,
+          "top": 122,
+          "width": 410,
+          "height": 837
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1389482
+      },
+      "output": {
+        "path": "/workspace/scratch/d052a02814c0/generated_images/exec-b070a4e2-00e3-43c7-b959-cafbad97eb33.png",
+        "sha256": "f1895cd2ab268f8c29ec588e0efd6eb71dc2a89cc7959cb234e794546423a446",
+        "bytes": 1608386,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 101,
+          "top": 204,
+          "width": 821,
+          "height": 1212
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1228706
+      },
+      "sourceVisibleCrown": {
+        "root": {
+          "x": 592,
+          "y": 902,
+          "alpha": 253
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272,
+          "alpha": 249
+        },
+        "rootToTipPixels": 420.5948168962618,
+        "rootMeaning": "Visible crown attachment near the occluding collar, not the unknown anatomical root.",
+        "estimatedLandmarkUncertaintyPixels": 6,
+        "manuallyBoundedOcclusionContour": [
+          [
+            528,
+            941
+          ],
+          [
+            544,
+            914
+          ],
+          [
+            568,
+            897
+          ],
+          [
+            600,
+            880
+          ],
+          [
+            623,
+            880
+          ],
+          [
+            641,
+            894
+          ],
+          [
+            652,
+            920
+          ],
+          [
+            660,
+            946
+          ],
+          [
+            680,
+            1285
+          ],
+          [
+            375,
+            1285
+          ]
+        ]
+      },
+      "outputVisibleCrown": {
+        "root": {
+          "x": 750,
+          "y": 275,
+          "alpha": 252
+        },
+        "tip": {
+          "x": 108,
+          "y": 1406,
+          "alpha": 250
+        },
+        "rootToTipPixels": 1300.5095155361225,
+        "rootMeaning": "Corresponding visible crown attachment; no added hidden root.",
+        "estimatedLandmarkUncertaintyPixels": 18
+      },
+      "calibration": {
+        "uniformEnlargementFromSourceLandmarks": 3.092072139959082,
+        "sourcePixelsPerOutputPixel": 0.3234077197219704,
+        "orientationDeltaDegrees": 1.1879259008508845,
+        "outputFromSourceAffine": [
+          3.091407574901074,
+          -0.06410401356698639,
+          -1022.2914641040142,
+          0.06410401356698639,
+          3.091407574901074,
+          -2551.3992085924247
+        ],
+        "physicalScaleRule": "Multiply the intact parent pixel-to-world scale by sourcePixelsPerOutputPixel. No generic procedural tooth size was used."
+      },
+      "comparison": {
+        "alphaThreshold": 24,
+        "fullVisibleCrownMaskIoUUsingManualOcclusionBoundary": 0.8421213979153893,
+        "unoccludedShaftRegion": {
+          "left": 360,
+          "top": 980,
+          "width": 340,
+          "height": 305
+        },
+        "unoccludedShaftMaskIoU": 0.8466439635285071,
+        "unoccludedRowEdgeDisplacementMedianPx": 7.0,
+        "unoccludedRowEdgeDisplacementP95Px": 13.0,
+        "meanAbsoluteRGBDifferenceWithinCommonCrown": 35.26119402985075,
+        "method": "Read-only RGBA analysis. The output is uniformly aligned by two manually selected corresponding visible landmarks solely for this technical comparison. Original generated PNG bytes remain untouched."
+      }
+    }
+  ]
+}

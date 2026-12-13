@@ -1,0 +1,14 @@
+✔ absolute time reproduces orbit positions after serialization and projection of an existing tree (1.723238ms)
+✔ satellites orbit their moving parent independently from catalogue order (0.361431ms)
+✔ invalid clocks and ambiguous orbital parentage are rejected explicitly (0.475565ms)
+✔ day, twilight and night depend on local rotation, independent from the longer orbital period (0.330348ms)
+✔ tilt and orbital phase produce opposite polar seasons without invalid sunrise values (0.360339ms)
+✔ different active frame rates and a suspended session produce the same orbital state (0.982365ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.816154

@@ -1,0 +1,119 @@
+{
+  "schema": "yautja.mimicry-qa-diagnostics-review.v282",
+  "reviewedAtUtc": "2026-12-10T13:24:47.243225+00:00",
+  "status": "INITIAL_REVIEW_FINDING_FIXED_TARGETED_CHECKS_PASS",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "authorship": "Initial review independent. After the reviewer reported the unbounded-CDP finding, root explicitly assigned its correction to the same reviewer. The correction is not presented as an independent review of its own implementation.",
+  "initialFinding": {
+    "code": "UNBOUNDED_OPTIONAL_CDP_OBSERVATION",
+    "beforeScriptSha256": "b28e80a39565014b32d4c4c2926da2f4196b4f3c45a68b4764cef949f4ff0f37",
+    "reproduction": "The exact sampleResources initializer never returns when one CDP request never resolves. Installed CDPSession.send uses kNoTimeout. ready awaited this observation before reaching its original 45000 ms waitForFunction gate."
+  },
+  "fix": {
+    "diagnosticOnlyDeadlineMs": 1000,
+    "maximumResourceAttempts": 16,
+    "coverage": [
+      "browser CDP creation and Target.setDiscoverTargets",
+      "page CDP creation and Performance.enable",
+      "resource CDP calls, statfs and proc status reads"
+    ],
+    "lateResourceSamples": "discarded",
+    "lateCreatedSessions": "detach requested without delaying gameplay",
+    "diagnosticFailures": "observation-unavailable, separate from gameplay checks, assertions, errors and passed flag",
+    "writeMethod": "complete /tmp temporary source, prior source hash check, fsync and atomic replacement"
+  },
+  "preservation": {
+    "originalCheckCalls": 18,
+    "originalAssertCalls": 72,
+    "exactOriginalCallTextAndOrder": true,
+    "markCallsSha256": "732b22196dd7e289850ac6ef89eb6c152b9317c9366029db14c1da069a2d98f7",
+    "assertCallsSha256": "13e2bc24898ac49bbcff7c3de6d772c091a3a4dbc4266bbeecf5b615b9f9533d",
+    "chromiumLaunchExpressionIdentical": true,
+    "newPageExpressionIdentical": true,
+    "viewport": {
+      "width": 1280,
+      "height": 960
+    },
+    "deviceScaleFactor": 1,
+    "hasTouch": true,
+    "ignoreDefaultArgs": [
+      "--disable-dev-shm-usage"
+    ],
+    "args": [
+      "--no-sandbox",
+      "--disable-accelerated-2d-canvas"
+    ],
+    "originalReadyGateTimeoutMs": 45000,
+    "originalPageDefaultTimeoutMs": 16000
+  },
+  "failureAttribution": "Original failure/failureStack remain authoritative. Crash events and resource observations remain separate. Cleanup errors remain failures. No retry, relaxed assertion or inferred memory/disk crash cause is introduced.",
+  "verification": {
+    "tests": {
+      "command": "node --test --test-reporter=spec tests/mimicry-qa-diagnostics-v282.test.mjs",
+      "passed": 6,
+      "failed": 0,
+      "exitCode": 0,
+      "cases": [
+        "never-answering metrics and discarded late response",
+        "late browser session disposal",
+        "never-answering Performance.enable",
+        "collection rejection and 16-attempt ceiling",
+        "successful bounded observations",
+        "diagnostic ENOSPC remains separate from gameplay errors"
+      ]
+    },
+    "eslint": {
+      "command": "node node_modules/eslint/bin/eslint.js scripts/qa-hunt-mimicry-management-v276.mjs tests/mimicry-qa-diagnostics-v282.test.mjs --max-warnings 0",
+      "exitCode": 0
+    }
+  },
+  "sources": [
+    {
+      "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "bytes": 35260,
+      "sha256": "9274044e8a542489ffadadaaad2fe9ab304cae720d444fbf7033650c163ec767"
+    },
+    {
+      "path": "tests/mimicry-qa-diagnostics-v282.test.mjs",
+      "bytes": 6917,
+      "sha256": "18ff86ccbe919fb2e8a89de5e9250756541395c1491dbb2ca9fab85cb1065100"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "qa-diagnostics-initial-review-v282.json",
+      "bytes": 1307,
+      "sha256": "9694ac0cabfe014d81b590a4d217ea6b1e35f0ed42726572ee5cf2dfd2f0da98"
+    },
+    {
+      "path": "qa-and-gameplay-preservation-v282.json",
+      "bytes": 1757,
+      "sha256": "07c9d653c700154ed1bd108434e51b9b24d12d0e4b953293cf06bcf340b4ab4c"
+    },
+    {
+      "path": "qa-diagnostics-regression.log",
+      "bytes": 810,
+      "sha256": "469b4389c73b7df6b16225224c85012d5a30d842931ee707e90736944a4b0958"
+    },
+    {
+      "path": "qa-diagnostics-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limits": [
+    "The exact diagnostic helpers were exercised with controlled CDP/filesystem outcomes; this is not execution of the full 18-check browser route.",
+    "Deadlines bound asynchronous observations; JavaScript event-loop scheduling still applies. No telemetry value alone establishes a crash cause."
+  ],
+  "browserOrGlobalSuiteRerunByReviewer": false,
+  "commitOrPushPerformed": false,
+  "postVerificationMetadataOnlyChange": {
+    "author": "root",
+    "reviewedAtUtc": "2026-12-10T13:27:36.809744+00:00",
+    "verifiedByteDelta": "sourceHashes path regex additionally includes huntFacePerformance; every other script byte unchanged",
+    "testedSourceSha256": "ceca4a243bc79bbc7314a3061369d1cd85a7d1080e3fa31027a5ee2095ce2d1f",
+    "frozenSourceSha256": "9274044e8a542489ffadadaaad2fe9ab304cae720d444fbf7033650c163ec767",
+    "testsRerunForThisHashCollectionOnlyChange": false,
+    "originalAssertionsAndDiagnosticImplementationUnchanged": true
+  }
+}

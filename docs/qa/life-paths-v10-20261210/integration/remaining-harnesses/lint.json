@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-12-11T00:45:04.496046+00:00",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "tests/game-client-solo-v70-integration.test.mjs",
+    "tests/game-client-solo-v90-integration.test.mjs",
+    "tests/hunt-support-native-v4.test.mjs"
+  ],
+  "NODE_OPTIONS": "--max-old-space-size=3072",
+  "scope": "three changed test files only",
+  "exit_code": 0,
+  "elapsed_seconds": 2.479,
+  "maximum_child_rss_kib": 359940
+}

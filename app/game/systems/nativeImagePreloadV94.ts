@@ -21,6 +21,8 @@ interface ImageBatchOptionsV94 {
   timeoutMs?: number;
   /** Optional consumer receives the same verified image, without a second load. */
   onDecoded?: (src: string, image: HTMLImageElement) => void;
+  /** Per-source failure lets optional assemblies keep independent healthy art. */
+  onFailed?: (src: string, error: string) => void;
 }
 
 /** Native animation/scene atlases require their exact declared dimensions. */
@@ -49,7 +51,7 @@ export function preloadSceneImagesV94({ urls, validateDimensions, ...options }: 
 
 /** Bounded, cancellable native image verification, shared by both contracts. */
 function preloadImageBatchV94<T extends { src: string; kind?: 'scene' }>({
-  sources, reload = false, onProgress, onDecoded,
+  sources, reload = false, onProgress, onDecoded, onFailed,
   concurrency = NATIVE_IMAGE_CONCURRENCY_V94,
   timeoutMs = NATIVE_IMAGE_TIMEOUT_MS_V94,
 }: ImageBatchOptionsV94 & { sources: readonly T[] }, validate: (source: T, width: number, height: number) => void) {
@@ -92,9 +94,11 @@ function preloadImageBatchV94<T extends { src: string; kind?: 'scene' }>({
       if (alive && !controller.signal.aborted) { loaded++; report(); }
     } catch (reason) {
       if (!alive) return;
-      error ??= reason instanceof Error && /^(Dimensions |Délai de chargement dépassé)/.test(reason.message)
+      const sourceError = reason instanceof Error && /^(Dimensions |Délai de chargement dépassé)/.test(reason.message)
         ? reason.message
         : `Impossible de charger ou de décoder ${source.kind === 'scene' ? 'le décor natif' : 'l’animation'} : ${source.src}. Vérifie la connexion puis réessaie.`;
+      error ??= sourceError;
+      onFailed?.(source.src, sourceError);
       report();
     } finally {
       settled = true; clearTimeout(timeout); pending.delete(cancel); image = null;

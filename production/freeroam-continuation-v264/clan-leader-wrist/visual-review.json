@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-10T23:58:35.941275+00:00",
+  "status": "TECHNICALLY_INSPECTED",
+  "humanArtCertification": false,
+  "productionArtStatus": "generated-unvalidated / not-certified-1-to-1",
+  "captures": [
+    {
+      "name": "classic-idle-1",
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/browser/attempts/2026-12-10T23-49-30-255Z/classic-idle-1.jpg",
+      "sha256": "047a7d1eb6b8be30c42ce5b86186e7235bd374012ccf903a9274a19a9f4f2540",
+      "technicalInspection": "Connector visible on anatomical right wrist; complete chain and tip retained in frame; no second carried assembly. DOM anatomy inspection and actual traversal Canvas presentation kept distinct."
+    },
+    {
+      "name": "young-walk--1",
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/browser/attempts/2026-12-10T23-49-30-255Z/young-walk--1.jpg",
+      "sha256": "29d269bc0eb7cb5e15da0cbfbbf6e960cd4616b71d8d3f1dd5b40404cd7c9266",
+      "technicalInspection": "Connector visible on anatomical right wrist; complete chain and tip retained in frame; no second carried assembly. DOM anatomy inspection and actual traversal Canvas presentation kept distinct."
+    },
+    {
+      "name": "hornhead-life-and-death-climb--1",
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/reframed-captures/attempts/2026-12-10T23-56-17-326Z/hornhead-life-and-death-climb--1.jpg",
+      "sha256": "0ff32a6c465da77facd9df85bf4705bf78a35fd306a2eaa06de10dbeccf0256d",
+      "technicalInspection": "Connector visible on anatomical right wrist; complete chain and tip retained in frame; no second carried assembly. DOM anatomy inspection and actual traversal Canvas presentation kept distinct."
+    },
+    {
+      "name": "spiked-tail-kenner-climb-1",
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/reframed-captures/attempts/2026-12-10T23-56-17-326Z/spiked-tail-kenner-climb-1.jpg",
+      "sha256": "5a89d18ac3af46f0c4e41aad79bace605a1ef209a58ab44c028b1e62e3b996a5",
+      "technicalInspection": "Connector visible on anatomical right wrist; complete chain and tip retained in frame; no second carried assembly. DOM anatomy inspection and actual traversal Canvas presentation kept distinct."
+    }
+  ],
+  "notes": [
+    "Classic and Young use the complete browser receipt.",
+    "Hornhead and Spiked Tail use the final two-case scoped-heading recapture, replacing earlier cropped or heading-overlap captures for review.",
+    "Two recaptures are repeats, not additional distinct poses."
+  ]
+}

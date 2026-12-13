@@ -1,0 +1,23 @@
+PASS four native heads visibly articulate actual accents and become neutral in their silent gap
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 0.0000015836004097746852
+- 0
+
+    at file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/qa-yautja-click-articulation-v285.mjs:77:14
+    at async check (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/qa-yautja-click-articulation-v285.mjs:44:26)
+    at async file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/qa-yautja-click-articulation-v285.mjs:63:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0.0000015836004097746852,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "seed": 539365904,
+  "scope": "Read-only guidance projection sampled immediately after actual HuntCanvas CPU frames, then frozen for rendering.",
+  "admissions": [
+    "V5 campaign formation and recruitment preconditions retained",
+    "Existing clear arena and initial spawns admitted before the observed loop",
+    "Original mission opponent and maximum health retained",
+    "The existing fixture may admit 45 percent prior damage attributed to the mentor",
+    "All subsequent movements, strikes, tactical orders and care use the existing native frame loop",
+    "No objective completion, extraction or ceremony is played by the browser HUD host"
+  ],
+  "observedCodes": [
+    "observe-before-strike",
+    "place-witness",
+    "care-needed",
+    "return-together"
+  ],
+  "cases": [
+    {
+      "id": "observe",
+      "label": "Observer avant de frapper",
+      "guidance": {
+        "readout": {
+          "id": "apprentice-velka",
+          "title": "Le regard que le témoin rejoint",
+          "family": "observe",
+          "instruction": "Laisse 2 secondes continues de regard direct sur le même adversaire avant la première frappe de l’apprenti. Tenir à distance permet de préparer ce moment.",
+          "value": 0.21666666666666662,
+          "target": 2,
+          "unit": "s",
+          "enemyId": "ice-runners-0",
+          "strikes": 0,
+          "damageShare": 0,
+          "lethal": false,
+          "witnessed": false,
+          "ready": false
+        },
+        "code": "observe-before-strike",
+        "tone": "progress",
+        "title": "Laisse-lui le temps de regarder",
+        "detail": "Laisse 2 secondes continues de regard direct sur le même adversaire avant la première frappe de l’apprenti. Tenir à distance permet de préparer ce moment.",
+        "witness": {
+          "id": "karhek",
+          "name": "Ka’rhek",
+          "state": "watching",
+          "label": "Ka’rhek voit actuellement cet adversaire. Cette vue doit rester ouverte au coup décisif."
+        },
+        "combat": "L’adversaire est visible, mais l’apprenti n’est pas encore engagé. Avance avec lui en gardant sa trajectoire libre.",
+        "care": null,
+        "damage": {
+          "earned": 0,
+          "needed": 31.5,
+          "remaining": 63,
+          "possible": true
+        }
+      },
+      "observed": {
+        "apprenticeId": "apprentice-velka",
+        "missionId": "ice-cryostalker",
+        "runId": "trial-v5-apprentice-velka-first-5",
+        "elapsed": 0.2333333333333333,
+        "pupil": {
+          "id": "apprentice-velka",
+          "x": 500,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 92,
+          "maxHealth": 92,
+          "grounded": true,
+          "status": "active",
+          "order": "hold"
+        },
+        "witness": {
+          "id": "karhek",
+          "x": 1400,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 100,
+          "maxHealth": 100,
+          "grounded": true,
+          "status": "active",
+          "order": "hold"
+        },
+        "mentor": {
+          "id": "mentor",
+          "x": 1250,
+          "y": 508,
+          "width": 72,
+          "height": 116,
+          "health": 160,
+          "maxHealth": 160,
+          "grounded": true,
+          "status": null,
+          "order": null
+        },
+        "mentorMedicomps": 3,
+        "mentorTreatment": null,
+        "opponent": {
+          "id": "ice-runners-0",
+          "x": 962.3166666666659,
+          "y": 532,
+          "width": 124,
+          "height": 92,
+          "health": 63,
+          "maxHealth": 63,
+          "status": null,
+          "order": null,
+          "archetype": "cryostalker-alpha",
+          "alive": true,
+          "active": true
+        },
+        "nativeTrial": {
+          "version": 1,
+          "nativeRunId": "ice-cryostalker:5",
+          "intent": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "id": "apprentice-velka",
+            "missionId": "ice-cryostalker",
+            "acceptedRevision": 167,
+            "runId": "trial-v5-apprentice-velka-first-5",
+            "encounterRun": 5,
+            "witnessId": "karhek"
+          },
+          "lastAt": 0.2333333333333333,
+          "lastBody": {
+            "x": 532,
+            "y": 568
+          },
+          "opponents": [
+            {
+              "enemyId": "ice-runners-0",
+              "archetype": "cryostalker-alpha",
+              "kind": "beast",
+              "maxHealth": 63,
+              "firstSeenAt": 0.016666666666666666,
+              "firstStrikeAt": null,
+              "lastStrikeAt": null,
+              "strikes": 0,
+              "damage": 0,
+              "lethalAt": null,
+              "witnessedAt": null,
+              "approachDistance": 0,
+              "holdSeconds": 0,
+              "holdContinuous": 0,
+              "observeSeconds": 0.21666666666666662,
+              "observeContinuous": 0.21666666666666662,
+              "observedBeforeStrike": 0.21666666666666662,
+              "regroupDistance": 0,
+              "regrouped": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "witness",
+      "label": "Rapprocher le témoin",
+      "guidance": {
+        "readout": {
+          "id": "apprentice-velka",
+          "title": "Le regard que le témoin rejoint",
+          "family": "observe",
+          "instruction": "Laisse 2 secondes continues de regard direct sur le même adversaire avant la première frappe de l’apprenti. Tenir à distance permet de préparer ce moment.",
+          "value": 1.7166666666666655,
+          "target": 2,
+          "unit": "s",
+          "enemyId": "ice-runners-0",
+          "strikes": 0,
+          "damageShare": 0,
+          "lethal": false,
+          "witnessed": false,
+          "ready": false
+        },
+        "code": "place-witness",
+        "tone": "progress",
+        "title": "Replace le témoin avant le coup décisif",
+        "detail": "Ka’rhek ne voit pas cet adversaire. Fais-le rejoindre un appui avec une vue dégagée avant le dernier coup.",
+        "witness": {
+          "id": "karhek",
+          "name": "Ka’rhek",
+          "state": "out-of-sight",
+          "label": "Ka’rhek ne voit pas cet adversaire. Fais-le rejoindre un appui avec une vue dégagée avant le dernier coup."
+        },
+        "combat": "L’adversaire est visible, mais l’apprenti n’est pas encore engagé. Avance avec lui en gardant sa trajectoire libre.",
+        "care": null,
+        "damage": {
+          "earned": 0,
+          "needed": 31.5,
+          "remaining": 63,
+          "possible": true
+        }
+      },
+      "observed": {
+        "apprenticeId": "apprentice-velka",
+        "missionId": "ice-cryostalker",
+        "runId": "trial-v5-apprentice-velka-first-5",
+        "elapsed": 1.733333333333332,
+        "pupil": {
+          "id": "apprentice-velka",
+          "x": 500,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 92,
+          "maxHealth": 92,
+          "grounded": true,
+          "status": "active",
+          "order": "hold"
+        },
+        "witness": {
+          "id": "karhek",
+          "x": 1400,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 100,
+          "maxHealth": 100,
+          "grounded": true,
+          "status": "active",
+          "order": "hold"
+        },
+        "mentor": {
+          "id": "mentor",
+          "x": 1250,
+          "y": 508,
+          "width": 72,
+          "height": 116,
+          "health": 160,
+          "maxHealth": 160,
+          "grounded": true,
+          "status": null,
+          "order": null
+        },
+        "mentorMedicomps": 3,
+        "mentorTreatment": null,
+        "opponent": {
+          "id": "ice-runners-0",
+          "x": 720.0666666666611,
+          "y": 532,
+          "width": 124,
+          "height": 92,
+          "health": 63,
+          "maxHealth": 63,
+          "status": null,
+          "order": null,
+          "archetype": "cryostalker-alpha",
+          "alive": true,
+          "active": true
+        },
+        "nativeTrial": {
+          "version": 1,
+          "nativeRunId": "ice-cryostalker:5",
+          "intent": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "id": "apprentice-velka",
+            "missionId": "ice-cryostalker",
+            "acceptedRevision": 167,
+            "runId": "trial-v5-apprentice-velka-first-5",
+            "encounterRun": 5,
+            "witnessId": "karhek"
+          },
+          "lastAt": 1.733333333333332,
+          "lastBody": {
+            "x": 532,
+            "y": 568
+          },
+          "opponents": [
+            {
+              "enemyId": "ice-runners-0",
+              "archetype": "cryostalker-alpha",
+              "kind": "beast",
+              "maxHealth": 63,
+              "firstSeenAt": 0.016666666666666666,
+              "firstStrikeAt": null,
+              "lastStrikeAt": null,
+              "strikes": 0,
+              "damage": 0,
+              "lethalAt": null,
+              "witnessedAt": null,
+              "approachDistance": 0,
+              "holdSeconds": 1.0499999999999974,
+              "holdContinuous": 1.0499999999999974,
+              "observeSeconds": 1.7166666666666655,
+              "observeContinuous": 1.7166666666666655,
+              "observedBeforeStrike": 1.7166666666666655,
+              "regroupDistance": 0,
+              "regrouped": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact",
+      "label": "Libérer la trajectoire",
+      "guidance": {
+        "readout": {
+          "id": "apprentice-velka",
+          "title": "Le regard que le témoin rejoint",
+          "family": "observe",
+          "instruction": "Laisse 2 secondes continues de regard direct sur le même adversaire avant la première frappe de l’apprenti. Tenir à distance permet de préparer ce moment.",
+          "value": 2,
+          "target": 2,
+          "unit": "s",
+          "enemyId": "ice-runners-0",
+          "strikes": 1,
+          "damageShare": 9,
+          "lethal": false,
+          "witnessed": false,
+          "ready": false
+        },
+        "code": "place-witness",
+        "tone": "progress",
+        "title": "Replace le témoin avant le coup décisif",
+        "detail": "Ka’rhek ne voit pas cet adversaire. Fais-le rejoindre un appui avec une vue dégagée avant le dernier coup.",
+        "witness": {
+          "id": "karhek",
+          "name": "Ka’rhek",
+          "state": "out-of-sight",
+          "label": "Ka’rhek ne voit pas cet adversaire. Fais-le rejoindre un appui avec une vue dégagée avant le dernier coup."
+        },
+        "combat": "Ton corps coupe sa trajectoire de frappe. Décale-toi sans prendre sa place au combat.",
+        "care": null,
+        "damage": {
+          "earned": 6,
+          "needed": 25.5,
+          "remaining": 57,
+          "possible": true
+        }
+      },
+      "observed": {
+        "apprenticeId": "apprentice-velka",
+        "missionId": "ice-cryostalker",
+        "runId": "trial-v5-apprentice-velka-first-5",
+        "elapsed": 4.733333333333322,
+        "pupil": {
+          "id": "apprentice-velka",
+          "x": 582.5345592688205,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 60.5,
+          "maxHealth": 92,
+          "grounded": true,
+          "status": "active",
+          "order": "follow"
+        },
+        "witness": {
+          "id": "karhek",
+          "x": 1400,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 100,
+          "maxHealth": 100,
+          "grounded": true,
+          "status": "active",
+          "order": "hold"
+        },
+        "mentor": {
+          "id": "mentor",
+          "x": 607.2502475577181,
+          "y": 494.3888888888889,
+          "width": 72,
+          "height": 116,
+          "health": 160,
+          "maxHealth": 160,
+          "grounded": false,
+          "status": null,
+          "order": null
+        },
+        "mentorMedicomps": 3,
+        "mentorTreatment": null,
+        "opponent": {
+          "id": "ice-runners-0",
+          "x": 616.8966666666608,
+          "y": 532,
+          "width": 124,
+          "height": 92,
+          "health": 57,
+          "maxHealth": 63,
+          "status": null,
+          "order": null,
+          "archetype": "cryostalker-alpha",
+          "alive": true,
+          "active": true
+        },
+        "nativeTrial": {
+          "version": 1,
+          "nativeRunId": "ice-cryostalker:5",
+          "intent": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "id": "apprentice-velka",
+            "missionId": "ice-cryostalker",
+            "acceptedRevision": 167,
+            "runId": "trial-v5-apprentice-velka-first-5",
+            "encounterRun": 5,
+            "witnessId": "karhek"
+          },
+          "lastAt": 4.733333333333322,
+          "lastBody": {
+            "x": 614.5345592688205,
+            "y": 568
+          },
+          "opponents": [
+            {
+              "enemyId": "ice-runners-0",
+              "archetype": "cryostalker-alpha",
+              "kind": "beast",
+              "maxHealth": 63,
+              "firstSeenAt": 0.016666666666666666,
+              "firstStrikeAt": 2.366666666666663,
+              "lastStrikeAt": 2.366666666666663,
+              "strikes": 1,
+              "damage": 6,
+              "lethalAt": null,
+              "witnessedAt": null,
+              "approachDistance": 82.53455926882054,
+              "holdSeconds": 1.4833333333333292,
+              "holdContinuous": 0,
+              "observeSeconds": 4.716666666666654,
+              "observeContinuous": 4.716666666666654,
+              "observedBeforeStrike": 2.33333333333333,
+              "regroupDistance": 0,
+              "regrouped": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "care",
+      "label": "Préserver le retour",
+      "guidance": {
+        "readout": {
+          "id": "apprentice-velka",
+          "title": "Le regard que le témoin rejoint",
+          "family": "observe",
+          "instruction": "Laisse 2 secondes continues de regard direct sur le même adversaire avant la première frappe de l’apprenti. Tenir à distance permet de préparer ce moment.",
+          "value": 2,
+          "target": 2,
+          "unit": "s",
+          "enemyId": "ice-runners-0",
+          "strikes": 9,
+          "damageShare": 85,
+          "lethal": false,
+          "witnessed": false,
+          "ready": false
+        },
+        "code": "care-needed",
+        "tone": "progress",
+        "title": "Préserve le retour de la triade",
+        "detail": "Velka-Shaar est en difficulté et tu n’as plus de médicomp. Romps le contact et prépare le retour.",
+        "witness": {
+          "id": "karhek",
+          "name": "Ka’rhek",
+          "state": "out-of-sight",
+          "label": "Ka’rhek ne voit pas cet adversaire. Fais-le rejoindre un appui avec une vue dégagée avant le dernier coup."
+        },
+        "combat": "L’apprenti reprend sa garde avant sa prochaine frappe.",
+        "care": "Velka-Shaar est en difficulté et tu n’as plus de médicomp. Romps le contact et prépare le retour.",
+        "damage": {
+          "earned": 54,
+          "needed": 0,
+          "remaining": 9,
+          "possible": true
+        }
+      },
+      "observed": {
+        "apprenticeId": "apprentice-velka",
+        "missionId": "ice-cryostalker",
+        "runId": "trial-v5-apprentice-velka-first-5",
+        "elapsed": 23.633333333333272,
+        "pupil": {
+          "id": "apprentice-velka",
+          "x": 582.5345592688205,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 29,
+          "maxHealth": 92,
+          "grounded": true,
+          "status": "active",
+          "order": "follow"
+        },
+        "witness": {
+          "id": "karhek",
+          "x": 1400,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 100,
+          "maxHealth": 100,
+          "grounded": true,
+          "status": "active",
+          "order": "hold"
+        },
+        "mentor": {
+          "id": "mentor",
+          "x": 492.06117310081646,
+          "y": 508,
+          "width": 72,
+          "height": 116,
+          "health": 160,
+          "maxHealth": 160,
+          "grounded": true,
+          "status": null,
+          "order": null
+        },
+        "mentorMedicomps": 0,
+        "mentorTreatment": null,
+        "opponent": {
+          "id": "ice-runners-0",
+          "x": 616.8966666666608,
+          "y": 532,
+          "width": 124,
+          "height": 92,
+          "health": 9,
+          "maxHealth": 63,
+          "status": null,
+          "order": null,
+          "archetype": "cryostalker-alpha",
+          "alive": true,
+          "active": true
+        },
+        "nativeTrial": {
+          "version": 1,
+          "nativeRunId": "ice-cryostalker:5",
+          "intent": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "id": "apprentice-velka",
+            "missionId": "ice-cryostalker",
+            "acceptedRevision": 167,
+            "runId": "trial-v5-apprentice-velka-first-5",
+            "encounterRun": 5,
+            "witnessId": "karhek"
+          },
+          "lastAt": 23.633333333333272,
+          "lastBody": {
+            "x": 614.5345592688205,
+            "y": 568
+          },
+          "opponents": [
+            {
+              "enemyId": "ice-runners-0",
+              "archetype": "cryostalker-alpha",
+              "kind": "beast",
+              "maxHealth": 63,
+              "firstSeenAt": 0.016666666666666666,
+              "firstStrikeAt": 2.366666666666663,
+              "lastStrikeAt": 21.550000000000058,
+              "strikes": 9,
+              "damage": 54,
+              "lethalAt": null,
+              "witnessedAt": null,
+              "approachDistance": 82.53455926882054,
+              "holdSeconds": 1.4833333333333292,
+              "holdContinuous": 0,
+              "observeSeconds": 20,
+              "observeContinuous": 20,
+              "observedBeforeStrike": 2.33333333333333,
+              "regroupDistance": 0,
+              "regrouped": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ready",
+      "label": "Revenir ensemble",
+      "guidance": {
+        "readout": {
+          "id": "apprentice-velka",
+          "title": "Le regard que le témoin rejoint",
+          "family": "observe",
+          "instruction": "Laisse 2 secondes continues de regard direct sur le même adversaire avant la première frappe de l’apprenti. Tenir à distance permet de préparer ce moment.",
+          "value": 2,
+          "target": 2,
+          "unit": "s",
+          "enemyId": "ice-runners-0",
+          "strikes": 11,
+          "damageShare": 100,
+          "lethal": true,
+          "witnessed": true,
+          "ready": true
+        },
+        "code": "return-together",
+        "tone": "ready",
+        "title": "L’épreuve personnelle est attestée",
+        "detail": "Achève la mission et ramène les deux compagnons vivants. Le rang Blooded sera proposé aux archives après leur retour.",
+        "witness": {
+          "id": "karhek",
+          "name": "Ka’rhek",
+          "state": "recorded",
+          "label": "Ka’rhek a vu le coup décisif. Son retour vivant reste nécessaire."
+        },
+        "combat": null,
+        "care": "Velka-Shaar est en difficulté et tu n’as plus de médicomp. Romps le contact et prépare le retour.",
+        "damage": null
+      },
+      "observed": {
+        "apprenticeId": "apprentice-velka",
+        "missionId": "ice-cryostalker",
+        "runId": "trial-v5-apprentice-velka-first-5",
+        "elapsed": 26.283333333333122,
+        "pupil": {
+          "id": "apprentice-velka",
+          "x": 829.3280551616881,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 29,
+          "maxHealth": 92,
+          "grounded": true,
+          "status": "active",
+          "order": "follow"
+        },
+        "witness": {
+          "id": "karhek",
+          "x": 914.8333333333262,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "health": 100,
+          "maxHealth": 100,
+          "grounded": true,
+          "status": "active",
+          "order": "regroup"
+        },
+        "mentor": {
+          "id": "mentor",
+          "x": 750.1859416754965,
+          "y": 508,
+          "width": 72,
+          "height": 116,
+          "health": 160,
+          "maxHealth": 160,
+          "grounded": true,
+          "status": null,
+          "order": null
+        },
+        "mentorMedicomps": 0,
+        "mentorTreatment": null,
+        "opponent": {
+          "id": "ice-runners-0",
+          "x": 842.6799999999932,
+          "y": 532,
+          "width": 124,
+          "height": 92,
+          "health": 0,
+          "maxHealth": 63,
+          "status": null,
+          "order": null,
+          "archetype": "cryostalker-alpha",
+          "alive": false,
+          "active": true
+        },
+        "nativeTrial": {
+          "version": 1,
+          "nativeRunId": "ice-cryostalker:5",
+          "intent": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "id": "apprentice-velka",
+            "missionId": "ice-cryostalker",
+            "acceptedRevision": 167,
+            "runId": "trial-v5-apprentice-velka-first-5",
+            "encounterRun": 5,
+            "witnessId": "karhek"
+          },
+          "lastAt": 26.283333333333122,
+          "lastBody": {
+            "x": 861.3280551616881,
+            "y": 568
+          },
+          "opponents": [
+            {
+              "enemyId": "ice-runners-0",
+              "archetype": "cryostalker-alpha",
+              "kind": "beast",
+              "maxHealth": 63,
+              "firstSeenAt": 0.016666666666666666,
+              "firstStrikeAt": 2.366666666666663,
+              "lastStrikeAt": 26.283333333333122,
+              "strikes": 11,
+              "damage": 63,
+              "lethalAt": 26.283333333333122,
+              "witnessedAt": 26.283333333333122,
+              "approachDistance": 348.34991405033986,
+              "holdSeconds": 1.4833333333333292,
+              "holdContinuous": 0,
+              "observeSeconds": 20,
+              "observeContinuous": 0,
+              "observedBeforeStrike": 2.33333333333333,
+              "regroupDistance": 0,
+              "regrouped": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+  "observedAt": "2026-12-10T15:00:11Z",
+  "verifiedAt": "2026-12-10T15:38:44.233496+00:00",
+  "status": "ALL_14_GIT_BLOBS_MATCH_EXACTLY",
+  "recovery": "Fetched by exact Git blob SHA after functions stores were reset; UTF-8 bytes written in bounded base64 chunks.",
+  "files": [
+    {
+      "file": "candidate-artifacts-1500.tool-response.json",
+      "bytes": 2069,
+      "gitBlobSha": "2a30d1a4614418ae3f139bc94c032f6c4905fc51",
+      "sha256": "b4cec7cf779d46344193a6396b9171a1bf8974f22b1188d6b98c3db71ae9caa5"
+    },
+    {
+      "file": "candidate-job-149195009624.log",
+      "bytes": 56720,
+      "gitBlobSha": "33c323cc6f0ceda933bcd2ec7de35c20540462a6",
+      "sha256": "2c50bb39c3ca1d36e06e6298623dc305d77dd08652f2ccd513a593a7b902c479"
+    },
+    {
+      "file": "candidate-jobs-1500.tool-response.json",
+      "bytes": 8640,
+      "gitBlobSha": "1615852c61e56cf65c8b73024b44f59e846d3e72",
+      "sha256": "0a257794723b9f4dde7db21bf649cbf1e038738b461ce93d057f0c2ee73af7ba"
+    },
+    {
+      "file": "check-runs-1500.json",
+      "bytes": 238150,
+      "gitBlobSha": "075ac1e4d1fe56ff9c87f2f2163b2c1222f4368e",
+      "sha256": "741f2162db8deb8f690d7e66787e37ea9510e02a5ba2e9d9888a2395d4cff7d0"
+    },
+    {
+      "file": "equipment-job-149195009178.log",
+      "bytes": 403221,
+      "gitBlobSha": "28720ffcc7300409c5cc20f01e0e69bbeba7434a",
+      "sha256": "f944c63befddfc7f6173247fe2ed91e1e917141a47ac20a0d29f9cadf64ac268"
+    },
+    {
+      "file": "equipment-native-gameclient-summary.json",
+      "bytes": 268,
+      "gitBlobSha": "639329fb94a32edcfc2e2e3dfc87416451d5eadd",
+      "sha256": "2cd39497f8824202989b8c1b695585882dc4f221b2538ef4226df1258c063b53"
+    },
+    {
+      "file": "equipment-next-smoke-summary.json",
+      "bytes": 212,
+      "gitBlobSha": "7cadafc6996336e7cfce626822fd61cd71d6474a",
+      "sha256": "c07307997bba0c7a6024055c506193ab8dd056c09e69b3371e461c1f52ceef3d"
+    },
+    {
+      "file": "equipment-production-assets-summary.json",
+      "bytes": 145,
+      "gitBlobSha": "e7a0e176f94bcf91c51cadedec40aa36eef37ab6",
+      "sha256": "163b44a928566ecc162b2528d463f00a7a98827ce9ba479145b3cf0002cfb85c"
+    },
+    {
+      "file": "official-candidate-receipt.json",
+      "bytes": 1257,
+      "gitBlobSha": "17e87633593ba2a2d67749a6858865609729e624",
+      "sha256": "4b0fcbd22822e62468425c576efe8efc5a633a8666e4d0bfe7f02c6265447850"
+    },
+    {
+      "file": "provenance.json",
+      "bytes": 6148,
+      "gitBlobSha": "2ff48a5c41aff6988605c6170d3ad6ece897a00c",
+      "sha256": "c5a3d5d17ce23eccc861f8212502cc1feb47461e0aa62384601607ee961bc360"
+    },
+    {
+      "file": "reserve-job-149195013307.log",
+      "bytes": 385312,
+      "gitBlobSha": "ad713183070a6fb28214eebb00713eb574116460",
+      "sha256": "3902c6ad90b44f0e1fe1a13e51002592d05d259bdf9649c0a72704f4ffa6bf49"
+    },
+    {
+      "file": "summary-1500.json",
+      "bytes": 1384,
+      "gitBlobSha": "7d70cda919e2b5fe5be5955fea332ff970eaa2aa",
+      "sha256": "49b3b62b13874f2a29faa150dffc830d5b3d96b1a3c16862034474464d86544a"
+    },
+    {
+      "file": "vercel-deployment-1500.json",
+      "bytes": 1218,
+      "gitBlobSha": "6a4b3f7f3ce4ac6938316af78da797422880377d",
+      "sha256": "5567c6255da87e429a6a25533e8ea2e374526be238415dc529d4b2ab38ce63e1"
+    },
+    {
+      "file": "workflow-runs-1500.json",
+      "bytes": 718090,
+      "gitBlobSha": "f1b5e33a9a6f549746d4709cec8151cbaa4ff069",
+      "sha256": "67118f6d3629a015844d1d22989ac4108b80159cbd68c51f5a1666c331aea2f1"
+    }
+  ],
+  "rawLogArchive": {
+    "file": "ci-v6-1500-raw-logs.zip",
+    "bytes": 353910,
+    "sha256": "75052313260db9908649678b311f0a2d8c91a8bdce901889fb5c7c424c038c83",
+    "contentsVerifiedByteForByte": true
+  }
+}

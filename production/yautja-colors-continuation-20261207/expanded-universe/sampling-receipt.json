@@ -12,11 +12,11 @@
   "samplers": [
     {
       "path": "scripts/build-yautja-color-library.py",
-      "sha256": "89e834d50f8377b213867ac9b000933f8a9bd1f7683accdeb10dab4f582b00a3"
+      "sha256": "f91a330020e40553935be9949745da0904b7a4ba67d0e00ca9ceee6d360237aa"
     },
     {
       "path": "scripts/build-yautja-extended-pigments.py",
-      "sha256": "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8"
+      "sha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807"
     }
   ],
   "referenceCount": 27,

@@ -129,6 +129,6 @@ export function apprenticeNativeFixtureV3(load, options = {}) {
     return install(save, 'karhek');
   }
   return { id, profile, owner, now, shipId, host, rawResult, context, perform, teach,
-    fresh, trained, hunt, recruited, install, ready,
+    fresh, trained, lesson, hunt, recruited, install, ready,
     plan: { version: 1, method: 'ship', team: 'triad', memberIds: ['karhek', id] } };
 }

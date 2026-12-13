@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "stage": "raw",
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+        "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+        "bytes": 1428393,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 267,
+          "top": 124,
+          "width": 408,
+          "height": 1155
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1345239,
+        "visiblePixels24": 204939
+      },
+      "output": {
+        "path": "public/game/assets/v287/hunt-trophy-art/raw-badblood-selected-tooth.png",
+        "sha256": "19ed686f5bc6ef6a40869c8caa0b9084c686033063427e63759e87acdcad7882",
+        "bytes": 811025,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 386,
+          "top": 897,
+          "width": 273,
+          "height": 379
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1534506,
+        "visiblePixels24": 35521
+      },
+      "sourceVisibleCrown": {
+        "root": {
+          "x": 592,
+          "y": 902,
+          "alpha": 253
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272,
+          "alpha": 243
+        },
+        "rootToTipPixels": 420.5948168962618,
+        "rootMeaning": "Visible crown attachment near the occluding collar. This does not claim the position or length of any hidden anatomical root.",
+        "estimatedLandmarkUncertaintyPixels": 6
+      },
+      "outputVisibleCrown": {
+        "root": {
+          "x": 592,
+          "y": 902,
+          "alpha": 249
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272,
+          "alpha": 245
+        },
+        "rootToTipPixels": 420.5948168962618,
+        "rootMeaning": "Visible crown attachment near the occluding collar. This does not claim the position or length of any hidden anatomical root.",
+        "estimatedLandmarkUncertaintyPixels": 6
+      },
+      "physicalCalibration": {
+        "sourcePixelsPerOutputPixel": 1,
+        "uniformScale": 1,
+        "rotationDeltaDegrees": 0,
+        "pivot": {
+          "x": 592,
+          "y": 902
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272
+        },
+        "sourceCrownLengthPixels": 420.5948168962618,
+        "outputCrownLengthPixels": 420.5948168962618,
+        "rule": "Use the intact parent pixel-to-world scale directly. This retained native-coordinate output uses one parent pixel per output pixel. Do not use a generic procedural tooth size.",
+        "hiddenRootLengthIncluded": false
+      },
+      "comparison": {
+        "alphaThreshold": 24,
+        "canvasAndPixelCoordinatesComparedDirectly": true,
+        "noAlignmentRescaleForFinalComparison": true,
+        "fullVisibleCrownMaskIoUUsingManualOcclusionBoundary": 0.9357645861782741,
+        "unoccludedShaftRegion": {
+          "left": 360,
+          "top": 980,
+          "width": 340,
+          "height": 305
+        },
+        "unoccludedShaftMaskIoU": 0.9637201919806507,
+        "unoccludedRowEdgeDisplacementMedianPx": 1.0,
+        "unoccludedRowEdgeDisplacementP95Px": 5.0,
+        "meanAbsoluteRGBDifferenceWithinCommonCrown": 14.948246919232384,
+        "limitation": "The upper occlusion boundary is manually interpreted; its full-crown IoU is a review aid, not a certified anatomical mask. The unoccluded shaft metric uses the original alpha directly."
+      }
+    },
+    {
+      "stage": "cleaned",
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+        "sha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+        "bytes": 1406994,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 268,
+          "top": 122,
+          "width": 408,
+          "height": 1157
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1356159,
+        "visiblePixels24": 207583
+      },
+      "output": {
+        "path": "public/game/assets/v287/hunt-trophy-art/cleaned-badblood-selected-tooth.png",
+        "sha256": "86b9ea8328df9d61b933ff422dea44feddf1b2a32b14267b83a9057db73a6e2f",
+        "bytes": 994494,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 385,
+          "top": 888,
+          "width": 275,
+          "height": 390
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1533556,
+        "visiblePixels24": 36815
+      },
+      "sourceVisibleCrown": {
+        "root": {
+          "x": 592,
+          "y": 902,
+          "alpha": 253
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272,
+          "alpha": 249
+        },
+        "rootToTipPixels": 420.5948168962618,
+        "rootMeaning": "Visible crown attachment near the occluding collar. This does not claim the position or length of any hidden anatomical root.",
+        "estimatedLandmarkUncertaintyPixels": 6
+      },
+      "outputVisibleCrown": {
+        "root": {
+          "x": 592,
+          "y": 902,
+          "alpha": 252
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272,
+          "alpha": 248
+        },
+        "rootToTipPixels": 420.5948168962618,
+        "rootMeaning": "Visible crown attachment near the occluding collar. This does not claim the position or length of any hidden anatomical root.",
+        "estimatedLandmarkUncertaintyPixels": 6
+      },
+      "physicalCalibration": {
+        "sourcePixelsPerOutputPixel": 1,
+        "uniformScale": 1,
+        "rotationDeltaDegrees": 0,
+        "pivot": {
+          "x": 592,
+          "y": 902
+        },
+        "tip": {
+          "x": 392,
+          "y": 1272
+        },
+        "sourceCrownLengthPixels": 420.5948168962618,
+        "outputCrownLengthPixels": 420.5948168962618,
+        "rule": "Use the intact parent pixel-to-world scale directly. This retained native-coordinate output uses one parent pixel per output pixel. Do not use a generic procedural tooth size.",
+        "hiddenRootLengthIncluded": false
+      },
+      "comparison": {
+        "alphaThreshold": 24,
+        "canvasAndPixelCoordinatesComparedDirectly": true,
+        "noAlignmentRescaleForFinalComparison": true,
+        "fullVisibleCrownMaskIoUUsingManualOcclusionBoundary": 0.9670294579419356,
+        "unoccludedShaftRegion": {
+          "left": 360,
+          "top": 980,
+          "width": 340,
+          "height": 305
+        },
+        "unoccludedShaftMaskIoU": 0.9863483802843459,
+        "unoccludedRowEdgeDisplacementMedianPx": 0.0,
+        "unoccludedRowEdgeDisplacementP95Px": 2.0,
+        "meanAbsoluteRGBDifferenceWithinCommonCrown": 13.855494404696387,
+        "limitation": "The upper occlusion boundary is manually interpreted; its full-crown IoU is a review aid, not a certified anatomical mask. The unoccluded shaft metric uses the original alpha directly."
+      }
+    }
+  ]
+}

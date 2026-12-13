@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "tests/phg-device-contact-native-v279.test.mjs",
+    "tests/hunt-melee-combat.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "--max-warnings=0"
+  ],
+  "exitCode": 1,
+  "seconds": 1.724,
+  "logSha256": "13d02a38f04b21931abcdd5387afec22812bc1956e0a8e67e4dc360a38bfcb14"
+}

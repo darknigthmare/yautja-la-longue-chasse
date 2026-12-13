@@ -1,0 +1,1953 @@
+{
+  "schemaVersion": 1,
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:46:41.874197+00:00",
+  "status": "PASS",
+  "method": "Select unchanged passing cases from the first run, replace all head/hand and Canopy occurrences with their final targeted receipts, and exclude the file-startup placeholder.",
+  "distinctIdentity": "TAP top-level subtest name, verified unique across the selected receipts",
+  "counts": {
+    "distinctTests": 183,
+    "pass": 183,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "selection": {
+    "initialUnchangedPassing": 164,
+    "headHandRetry": 6,
+    "finalCanopy": 13,
+    "excludedInitialCanopyOccurrences": 13,
+    "excludedInitialHeadOccurrences": 3,
+    "excludedInitialFileFailurePlaceholders": 1
+  },
+  "duplicateSelectedNames": [],
+  "originalRun": {
+    "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+    "sha256": "b8dc332850d899095cee55d40e01c9a591754ef278bf4bead0a85d24fe0845dc",
+    "bytes": 4743,
+    "wrapperStatus": "FAIL",
+    "reportedCounts": {
+      "tests": 181,
+      "suites": 0,
+      "pass": 179,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "explanation": "181 reported items included a hand-file startup placeholder. The two failures were preserved; no raw result was relabeled."
+  },
+  "targetedRuns": [
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "sha256": "c836d79ad2f54bcd13610b82eaf4908bff0546db787d643d1b53e1a5f2d1e3cb",
+      "bytes": 2139
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "sha256": "763227351ef159bd23f7716f2c7a921e943878b7f70e4cb9945ad537fdbd5835",
+      "bytes": 1943
+    }
+  ],
+  "sourceVerification": {
+    "retainedInitial": {
+      "checked": 19,
+      "currentHashes": {
+        "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+        "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+        "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+        "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+        "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+        "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+        "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+        "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+        "tests/canopy-equipment-checkpoint-v265.test.mjs": "5bd09fef14565ec1cb30160c3e3f904bb13e465732e6dd30eb641d63c55cb48a",
+        "tests/canopy-equipment-v265.test.mjs": "b271ccc4f187c3a093310af5ee015b809afda7996f00ea9e8be97407c5927564",
+        "tests/canopy-ground-navigation-v263.test.mjs": "a308a25a42679f94dea03b5822bf9be874b45cf6096f070992e7faf572fff9a8",
+        "tests/canopy-version-compatibility-v264.test.mjs": "c865e0da99c7b9b9d6e99324fa889879c267a21999c26cf991efd7d8164dc167",
+        "tests/homeworld-canopy-carry-v262.test.mjs": "2af318750ba538633fbce88f7fce8bf0d44c6fa40d9f3653f703a609d66a4680",
+        "tests/homeworld-utility-availability-v265.test.mjs": "480faff79c9645740134ae862939f94a9b7d155e3143365fd1c211262985d228",
+        "tests/homeworld-utility-maintenance-v266.test.mjs": "c2adbc34df72ad10fee39a0d7d23f750bddf6eab302f80f9f67848a310ec3df2",
+        "tests/homeworld-utility-work-v263.test.mjs": "4f1c7717fb016de2161c810b69788fe6b232e104d13b5ae492c54faf9bb88cdd",
+        "tests/mobility-core.test.mjs": "2df6b4a4d1ab4c2dbe178d802198147171bd63aca0091459266df3f8ae55abf5",
+        "tests/mobility-hardening.test.mjs": "2b96474e763f8489d0d412dabd80d5342ba02a9421de0b1514ffa9369c8421c7",
+        "tests/mobility-multi-chassis-v21.test.mjs": "2157bda60eab7ea411b2dbe7d8ac0bef690f55b0e754a424aef6768e014799dd"
+      },
+      "mismatches": []
+    },
+    "headHandRetry": {
+      "checked": 10,
+      "currentHashes": {
+        "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+        "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+        "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+        "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+        "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+        "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+        "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+        "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+        "tests/hunter-head-v62.test.mjs": "377bb1140b950f6f27c9a7fe4e25e5c4060da0110df96f530e8ae976e5652199",
+        "tests/hunter-native-hand-clip-v259.test.mjs": "2066e0803a40271e7815dcaae71c23efd656d20816148210e600b695f35f587c"
+      },
+      "mismatches": []
+    },
+    "finalCanopy": {
+      "checked": 9,
+      "currentHashes": {
+        "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+        "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+        "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+        "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+        "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+        "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+        "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+        "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+        "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd"
+      },
+      "mismatches": []
+    },
+    "finalDistinctSourceHashes": {
+      "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+      "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+      "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+      "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+      "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+      "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+      "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+      "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+      "tests/canopy-equipment-checkpoint-v265.test.mjs": "5bd09fef14565ec1cb30160c3e3f904bb13e465732e6dd30eb641d63c55cb48a",
+      "tests/canopy-equipment-v265.test.mjs": "b271ccc4f187c3a093310af5ee015b809afda7996f00ea9e8be97407c5927564",
+      "tests/canopy-ground-navigation-v263.test.mjs": "a308a25a42679f94dea03b5822bf9be874b45cf6096f070992e7faf572fff9a8",
+      "tests/canopy-version-compatibility-v264.test.mjs": "c865e0da99c7b9b9d6e99324fa889879c267a21999c26cf991efd7d8164dc167",
+      "tests/homeworld-canopy-carry-v262.test.mjs": "2af318750ba538633fbce88f7fce8bf0d44c6fa40d9f3653f703a609d66a4680",
+      "tests/homeworld-utility-availability-v265.test.mjs": "480faff79c9645740134ae862939f94a9b7d155e3143365fd1c211262985d228",
+      "tests/homeworld-utility-maintenance-v266.test.mjs": "c2adbc34df72ad10fee39a0d7d23f750bddf6eab302f80f9f67848a310ec3df2",
+      "tests/homeworld-utility-work-v263.test.mjs": "4f1c7717fb016de2161c810b69788fe6b232e104d13b5ae492c54faf9bb88cdd",
+      "tests/mobility-core.test.mjs": "2df6b4a4d1ab4c2dbe178d802198147171bd63aca0091459266df3f8ae55abf5",
+      "tests/mobility-hardening.test.mjs": "2b96474e763f8489d0d412dabd80d5342ba02a9421de0b1514ffa9369c8421c7",
+      "tests/mobility-multi-chassis-v21.test.mjs": "2157bda60eab7ea411b2dbe7d8ac0bef690f55b0e754a424aef6768e014799dd",
+      "tests/hunter-head-v62.test.mjs": "377bb1140b950f6f27c9a7fe4e25e5c4060da0110df96f530e8ae976e5652199",
+      "tests/hunter-native-hand-clip-v259.test.mjs": "2066e0803a40271e7815dcaae71c23efd656d20816148210e600b695f35f587c",
+      "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd"
+    },
+    "supersededInitialHashes": {
+      "tests/canopy-navigation-v266.test.mjs": {
+        "initial": "767a3c6439d83fefe575bc29f40df6ba9cd3192152d416aa7602f70fbb4da413",
+        "final": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd"
+      },
+      "tests/hunter-native-hand-clip-v259.test.mjs": {
+        "initial": "d637259ca081e1ca35e74b0e78f2391a6f4f2ff2aa161306a22a49f6b25bee78",
+        "final": "2066e0803a40271e7815dcaae71c23efd656d20816148210e600b695f35f587c"
+      }
+    }
+  },
+  "excludedInitialItems": [
+    {
+      "name": "a real recorded pickup obtains a checked wide route without mutating actor or pedestrian source",
+      "status": "PASS",
+      "reportedTapNumber": 33,
+      "tapHeaderLine": 197,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "a real pedestrian trail accepted in V265 is rejected with the same carried footprint used by movement",
+      "status": "PASS",
+      "reportedTapNumber": 34,
+      "tapHeaderLine": 203,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "unchanged native movement actually refuses the warned trail while an unladen pedestrian continues",
+      "status": "PASS",
+      "reportedTapNumber": 35,
+      "tapHeaderLine": 210,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "standing side changes are swept, including the offset body crossing a real building corner",
+      "status": "PASS",
+      "reportedTapNumber": 36,
+      "tapHeaderLine": 217,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "a long verification budget is reported as unverified, not as a physical obstacle",
+      "status": "PASS",
+      "reportedTapNumber": 37,
+      "tapHeaderLine": 223,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "invalid lines and distant empty arrivals are never certified; nearby zero/one-point arrivals remain valid",
+      "status": "PASS",
+      "reportedTapNumber": 38,
+      "tapHeaderLine": 229,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "the current arrow first rejoins the checked line and looks ahead no farther than 128 units",
+      "status": "PASS",
+      "reportedTapNumber": 39,
+      "tapHeaderLine": 235,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "a blocked live connector returns no arrow even when old pedestrian progress remains ready",
+      "status": "PASS",
+      "reportedTapNumber": 40,
+      "tapHeaderLine": 241,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "legacy four/five-argument cache and progress results match the immutable published V265 source",
+      "status": "PASS",
+      "reportedTapNumber": 41,
+      "tapHeaderLine": 247,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "the volatile cache is reused until a meaningful facing, movement or ownership change",
+      "status": "PASS",
+      "reportedTapNumber": 42,
+      "tapHeaderLine": 253,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "actual walking and placement invalidate the diagnosis while recorded physical replay remains exact",
+      "status": "PASS",
+      "reportedTapNumber": 43,
+      "tapHeaderLine": 259,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "an exterior threshold is marked for placement using the actual entrance, without entering or placing",
+      "status": "PASS",
+      "reportedTapNumber": 44,
+      "tapHeaderLine": 266,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "current-route checks have bounded lookahead and measured local cost, with no full-route replan",
+      "status": "PASS",
+      "reportedTapNumber": 45,
+      "tapHeaderLine": 272,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the final Canopy file after strengthening an assertion; counted once from its final 13-case run."
+    },
+    {
+      "name": "native heads preserve their original pixels and alpha, with transparent margins and proportional registration",
+      "status": "PASS",
+      "reportedTapNumber": 78,
+      "tapHeaderLine": 525,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the passing head/hand retry after materializing the original fixtures; counted once from the retry."
+    },
+    {
+      "name": "all six morphs use a new head; only four distinct families are claimed and legacy files remain intact",
+      "status": "FAIL",
+      "reportedTapNumber": 79,
+      "tapHeaderLine": 531,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the passing head/hand retry after materializing the original fixtures; counted once from the retry."
+    },
+    {
+      "name": "Super arm clipping removes exactly the detached old jaw island and preserves all1934 arm pixels",
+      "status": "PASS",
+      "reportedTapNumber": 80,
+      "tapHeaderLine": 557,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "Superseded by the passing head/hand retry after materializing the original fixtures; counted once from the retry."
+    },
+    {
+      "name": "tests/hunter-native-hand-clip-v259.test.mjs",
+      "status": "FAIL",
+      "reportedTapNumber": 11,
+      "tapHeaderLine": 578,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "exclusionReason": "File-level startup failure before hand tests were registered: missing historical V259 measurements fixture. This placeholder is not a distinct behavioral test."
+    }
+  ],
+  "selectedTests": [
+    {
+      "name": "only an explicit V265 departure removes the false blocker from an unproduced dorsal reference",
+      "status": "PASS",
+      "reportedTapNumber": 1,
+      "tapHeaderLine": 2,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "explicit backpack selection remains blocking in the recorded departure",
+      "status": "PASS",
+      "reportedTapNumber": 2,
+      "tapHeaderLine": 8,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "the setup codec accepts only supported policy with an existing recorded carry decision",
+      "status": "PASS",
+      "reportedTapNumber": 3,
+      "tapHeaderLine": 14,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "recorded policy survives a real checkpoint serialization and leaves the physical state schema unchanged",
+      "status": "PASS",
+      "reportedTapNumber": 4,
+      "tapHeaderLine": 20,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "an old record keeps its historical blocker after reload and is never silently upgraded",
+      "status": "PASS",
+      "reportedTapNumber": 5,
+      "tapHeaderLine": 26,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "a newly occupied back invalidates continuation against the campaign, but never rewrites the saved replay",
+      "status": "PASS",
+      "reportedTapNumber": 6,
+      "tapHeaderLine": 32,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "an unrelated remembered reference remains compatible while forged recorded eligibility is rejected against the campaign",
+      "status": "PASS",
+      "reportedTapNumber": 7,
+      "tapHeaderLine": 38,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "the explicit pickup intent survives cloning, serialization and resume without becoming an interaction command",
+      "status": "PASS",
+      "reportedTapNumber": 8,
+      "tapHeaderLine": 44,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "pickup guidance rejects unknown values, mixed targets and incompatible departure policies",
+      "status": "PASS",
+      "reportedTapNumber": 9,
+      "tapHeaderLine": 50,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265",
+      "status": "PASS",
+      "reportedTapNumber": 10,
+      "tapHeaderLine": 56,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "isolated dorsal references never become invented equipment; the connected Feral selection is the exception",
+      "status": "PASS",
+      "reportedTapNumber": 11,
+      "tapHeaderLine": 62,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "all four explicitly selected V180 packs remain reserved with their real catalogue names",
+      "status": "PASS",
+      "reportedTapNumber": 12,
+      "tapHeaderLine": 69,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "malformed V180 pack ids are discarded by the real appearance normalizer before either departure policy",
+      "status": "PASS",
+      "reportedTapNumber": 13,
+      "tapHeaderLine": 75,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "selected modular backpacks block; actual removal releases only that module without deleting its reference",
+      "status": "PASS",
+      "reportedTapNumber": 14,
+      "tapHeaderLine": 81,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "the connected Feral source replaces the displayed modular pack without double counting or mutation",
+      "status": "PASS",
+      "reportedTapNumber": 15,
+      "tapHeaderLine": 88,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once",
+      "status": "PASS",
+      "reportedTapNumber": 16,
+      "tapHeaderLine": 94,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason",
+      "status": "PASS",
+      "reportedTapNumber": 17,
+      "tapHeaderLine": 100,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "both explicit Clan Leader shoulder sockets keep their one attachment without inventing a second dorsal weapon",
+      "status": "PASS",
+      "reportedTapNumber": 18,
+      "tapHeaderLine": 106,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons",
+      "status": "PASS",
+      "reportedTapNumber": 19,
+      "tapHeaderLine": 112,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "only opted-in V265 guidance reports the carried footprint restriction",
+      "status": "PASS",
+      "reportedTapNumber": 20,
+      "tapHeaderLine": 118,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged",
+      "status": "PASS",
+      "reportedTapNumber": 21,
+      "tapHeaderLine": 124,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource",
+      "status": "PASS",
+      "reportedTapNumber": 22,
+      "tapHeaderLine": 130,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical",
+      "status": "PASS",
+      "reportedTapNumber": 23,
+      "tapHeaderLine": 137,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership",
+      "status": "PASS",
+      "reportedTapNumber": 24,
+      "tapHeaderLine": 143,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance",
+      "status": "PASS",
+      "reportedTapNumber": 25,
+      "tapHeaderLine": 149,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear",
+      "status": "PASS",
+      "reportedTapNumber": 26,
+      "tapHeaderLine": 155,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "dismounting restores real pedestrian motion while the parked glider retains its resources",
+      "status": "PASS",
+      "reportedTapNumber": 27,
+      "tapHeaderLine": 161,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle",
+      "status": "PASS",
+      "reportedTapNumber": 28,
+      "tapHeaderLine": 167,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected",
+      "status": "PASS",
+      "reportedTapNumber": 29,
+      "tapHeaderLine": 173,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy",
+      "status": "PASS",
+      "reportedTapNumber": 30,
+      "tapHeaderLine": 179,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes",
+      "status": "PASS",
+      "reportedTapNumber": 31,
+      "tapHeaderLine": 185,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route",
+      "status": "PASS",
+      "reportedTapNumber": 32,
+      "tapHeaderLine": 191,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "four complete V263 states still match the hashes captured before V264 edits",
+      "status": "PASS",
+      "reportedTapNumber": 46,
+      "tapHeaderLine": 279,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V264 changes presentation selection only: ground, flight, ownership and interrupted carrying retain V263 physics",
+      "status": "PASS",
+      "reportedTapNumber": 47,
+      "tapHeaderLine": 285,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "only the explicit supported Canopy revisions enable flight input; future and incompatible contexts remain invalid",
+      "status": "PASS",
+      "reportedTapNumber": 48,
+      "tapHeaderLine": 291,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "the V264 departure and checkpoint preserve an exhausted owned glider, its carry stream and a fresh lease",
+      "status": "PASS",
+      "reportedTapNumber": 49,
+      "tapHeaderLine": 297,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "returning the replayed V264 trip updates the same owned hull without adding an item, charge or reward",
+      "status": "PASS",
+      "reportedTapNumber": 50,
+      "tapHeaderLine": 303,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "an old V263 checkpoint is not upgraded and a forged V264 checkpoint on another model is refused",
+      "status": "PASS",
+      "reportedTapNumber": 51,
+      "tapHeaderLine": 309,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: actual approach, ownership, rigid resource owner and placement/remount",
+      "status": "PASS",
+      "reportedTapNumber": 52,
+      "tapHeaderLine": 325,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: held button cannot repeat; interruption restores exactly one owner",
+      "status": "PASS",
+      "reportedTapNumber": 53,
+      "tapHeaderLine": 331,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: opt-in flags, original replay and paused/reloaded gestures are deterministic",
+      "status": "PASS",
+      "reportedTapNumber": 54,
+      "tapHeaderLine": 337,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: dorsal gear, Feral medicomp and modular backpack remain selected",
+      "status": "PASS",
+      "reportedTapNumber": 55,
+      "tapHeaderLine": 343,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: dangerous ground, walls, threats, transport direction and airborne manipulation are refused",
+      "status": "PASS",
+      "reportedTapNumber": 56,
+      "tapHeaderLine": 349,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: a loaded harness is placed outside before entering any instance",
+      "status": "PASS",
+      "reportedTapNumber": 57,
+      "tapHeaderLine": 355,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: persisted checkpoint and return settle one original vehicle, with no duplicated reward",
+      "status": "PASS",
+      "reportedTapNumber": 58,
+      "tapHeaderLine": 361,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V262 carry: six bodies and all modular variants conserve source scale, limb lengths and two hand contacts",
+      "status": "PASS",
+      "reportedTapNumber": 59,
+      "tapHeaderLine": 367,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V265 counter availability never grants, sells or loans mobile_forge",
+      "status": "PASS",
+      "reportedTapNumber": 60,
+      "tapHeaderLine": 373,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V265 counter availability never grants, sells or loans grand_trophy_hauler",
+      "status": "PASS",
+      "reportedTapNumber": 61,
+      "tapHeaderLine": 379,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V265 utility entry cannot start either manipulation without its source scene",
+      "status": "PASS",
+      "reportedTapNumber": 62,
+      "tapHeaderLine": 385,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 one native payment repairs and recharges only the selected owned chassis",
+      "status": "PASS",
+      "reportedTapNumber": 63,
+      "tapHeaderLine": 407,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 charges only missing work, preserves separate services and never maintains a mount",
+      "status": "PASS",
+      "reportedTapNumber": 64,
+      "tapHeaderLine": 413,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 refuses stale cost components, serials, revisions, owners and unaffordable work without any partial result",
+      "status": "PASS",
+      "reportedTapNumber": 65,
+      "tapHeaderLine": 419,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 handles the existing restored V23 serial without repairing the historical bike or its carrier",
+      "status": "PASS",
+      "reportedTapNumber": 66,
+      "tapHeaderLine": 425,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 paid gestures accept only the complete native receipt and never change their accepted quote",
+      "status": "PASS",
+      "reportedTapNumber": 67,
+      "tapHeaderLine": 431,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 save/load preserves one paid complete service and legacy saves require no new field",
+      "status": "PASS",
+      "reportedTapNumber": 68,
+      "tapHeaderLine": 437,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 a storage failure keeps the original resources, then retries one complete service",
+      "status": "PASS",
+      "reportedTapNumber": 69,
+      "tapHeaderLine": 443,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 an uncertain acknowledgement reconciles the already written full service without another debit",
+      "status": "PASS",
+      "reportedTapNumber": 70,
+      "tapHeaderLine": 449,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V266 a newer stored campaign is retained when an old maintenance quote reaches the writer",
+      "status": "PASS",
+      "reportedTapNumber": 71,
+      "tapHeaderLine": 455,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "Forge V263 uses real price, exact chassis and native receipt once; repair does not recharge",
+      "status": "PASS",
+      "reportedTapNumber": 72,
+      "tapHeaderLine": 461,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "Forge V263 recharge and a single upgrade use distinct native costs and effects",
+      "status": "PASS",
+      "reportedTapNumber": 73,
+      "tapHeaderLine": 467,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "Forge V263 rejects stale quotes, unavailable resources, fake acknowledgements and incompatible campaigns",
+      "status": "PASS",
+      "reportedTapNumber": 74,
+      "tapHeaderLine": 473,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V263 owned work clocks pause independently and never charge, unlock, or create cargo",
+      "status": "PASS",
+      "reportedTapNumber": 75,
+      "tapHeaderLine": 479,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "Four actual modular workers preserve every bone and both planted feet throughout their two-handed gestures",
+      "status": "PASS",
+      "reportedTapNumber": 76,
+      "tapHeaderLine": 485,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V263 reuses exact V261 machinery, opaque contact points and honest missing-source behavior",
+      "status": "PASS",
+      "reportedTapNumber": 77,
+      "tapHeaderLine": 519,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "catalogue retains exactly the fifty bible identities and all acquisition text",
+      "status": "PASS",
+      "reportedTapNumber": 82,
+      "tapHeaderLine": 590,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "legacy absent register grants no vehicle or permit",
+      "status": "PASS",
+      "reportedTapNumber": 83,
+      "tapHeaderLine": 596,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: blade_fighter_k93",
+      "status": "PASS",
+      "reportedTapNumber": 84,
+      "tapHeaderLine": 602,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: blade_fighter_viper",
+      "status": "PASS",
+      "reportedTapNumber": 85,
+      "tapHeaderLine": 608,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: hunter_hoverbike",
+      "status": "PASS",
+      "reportedTapNumber": 86,
+      "tapHeaderLine": 614,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: scout_grav_sled",
+      "status": "PASS",
+      "reportedTapNumber": 87,
+      "tapHeaderLine": 620,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: hunter_speeder",
+      "status": "PASS",
+      "reportedTapNumber": 88,
+      "tapHeaderLine": 626,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: thunder_fang_warbike",
+      "status": "PASS",
+      "reportedTapNumber": 89,
+      "tapHeaderLine": 632,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: sand_skimmer",
+      "status": "PASS",
+      "reportedTapNumber": 90,
+      "tapHeaderLine": 638,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: swamp_skimmer",
+      "status": "PASS",
+      "reportedTapNumber": 91,
+      "tapHeaderLine": 644,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: ice_skimmer",
+      "status": "PASS",
+      "reportedTapNumber": 92,
+      "tapHeaderLine": 650,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: jungle_strider",
+      "status": "PASS",
+      "reportedTapNumber": 93,
+      "tapHeaderLine": 656,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: cliff_crawler",
+      "status": "PASS",
+      "reportedTapNumber": 94,
+      "tapHeaderLine": 662,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: burrower_tunnel_rig",
+      "status": "PASS",
+      "reportedTapNumber": 95,
+      "tapHeaderLine": 668,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: river_manta",
+      "status": "PASS",
+      "reportedTapNumber": 96,
+      "tapHeaderLine": 674,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: canopy_glider",
+      "status": "PASS",
+      "reportedTapNumber": 97,
+      "tapHeaderLine": 680,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: hunt_deployment_skiff",
+      "status": "PASS",
+      "reportedTapNumber": 98,
+      "tapHeaderLine": 686,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: war_skiff",
+      "status": "PASS",
+      "reportedTapNumber": 99,
+      "tapHeaderLine": 692,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: siege_crawler",
+      "status": "PASS",
+      "reportedTapNumber": 100,
+      "tapHeaderLine": 698,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: trophy_carrier",
+      "status": "PASS",
+      "reportedTapNumber": 101,
+      "tapHeaderLine": 704,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: grand_trophy_hauler",
+      "status": "PASS",
+      "reportedTapNumber": 102,
+      "tapHeaderLine": 710,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: mobile_forge",
+      "status": "PASS",
+      "reportedTapNumber": 103,
+      "tapHeaderLine": 716,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: medivac_scarab",
+      "status": "PASS",
+      "reportedTapNumber": 104,
+      "tapHeaderLine": 722,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: drop_spear_capsule",
+      "status": "PASS",
+      "reportedTapNumber": 105,
+      "tapHeaderLine": 728,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: escape_orb",
+      "status": "PASS",
+      "reportedTapNumber": 106,
+      "tapHeaderLine": 734,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: blood_runner",
+      "status": "PASS",
+      "reportedTapNumber": 107,
+      "tapHeaderLine": 740,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: bone_grinder",
+      "status": "PASS",
+      "reportedTapNumber": 108,
+      "tapHeaderLine": 746,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: scavenger_raider",
+      "status": "PASS",
+      "reportedTapNumber": 109,
+      "tapHeaderLine": 752,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: trophy_thief_sled",
+      "status": "PASS",
+      "reportedTapNumber": 110,
+      "tapHeaderLine": 758,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: enforcer_pursuit_bike",
+      "status": "PASS",
+      "reportedTapNumber": 111,
+      "tapHeaderLine": 764,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: enforcer_interceptor",
+      "status": "PASS",
+      "reportedTapNumber": 112,
+      "tapHeaderLine": 770,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: enforcer_prison_skiff",
+      "status": "PASS",
+      "reportedTapNumber": 113,
+      "tapHeaderLine": 776,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: arbiter_command_chariot",
+      "status": "PASS",
+      "reportedTapNumber": 114,
+      "tapHeaderLine": 782,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: tracker_drone_sled",
+      "status": "PASS",
+      "reportedTapNumber": 115,
+      "tapHeaderLine": 788,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: barrier_carrier",
+      "status": "PASS",
+      "reportedTapNumber": 116,
+      "tapHeaderLine": 794,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: kha_rha",
+      "status": "PASS",
+      "reportedTapNumber": 117,
+      "tapHeaderLine": 800,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: war_kha_rha",
+      "status": "PASS",
+      "reportedTapNumber": 118,
+      "tapHeaderLine": 806,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: forest_stalker_mount",
+      "status": "PASS",
+      "reportedTapNumber": 119,
+      "tapHeaderLine": 812,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: sand_mauler",
+      "status": "PASS",
+      "reportedTapNumber": 120,
+      "tapHeaderLine": 818,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: stoneback",
+      "status": "PASS",
+      "reportedTapNumber": 121,
+      "tapHeaderLine": 824,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: ice_fang",
+      "status": "PASS",
+      "reportedTapNumber": 122,
+      "tapHeaderLine": 830,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: swamp_strider_mount",
+      "status": "PASS",
+      "reportedTapNumber": 123,
+      "tapHeaderLine": 836,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: night_stalker_mount",
+      "status": "PASS",
+      "reportedTapNumber": 124,
+      "tapHeaderLine": 842,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: blood_beast",
+      "status": "PASS",
+      "reportedTapNumber": 125,
+      "tapHeaderLine": 848,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: elder_great_beast",
+      "status": "PASS",
+      "reportedTapNumber": 126,
+      "tapHeaderLine": 854,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: bone_bison_war_mount",
+      "status": "PASS",
+      "reportedTapNumber": 127,
+      "tapHeaderLine": 860,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: razorwing",
+      "status": "PASS",
+      "reportedTapNumber": 128,
+      "tapHeaderLine": 866,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: cliff_leaper",
+      "status": "PASS",
+      "reportedTapNumber": 129,
+      "tapHeaderLine": 872,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: burrow_wyrm_mount",
+      "status": "PASS",
+      "reportedTapNumber": 130,
+      "tapHeaderLine": 878,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: ash_horn",
+      "status": "PASS",
+      "reportedTapNumber": 131,
+      "tapHeaderLine": 884,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "non-sale acquisition is protected: storm_runner",
+      "status": "PASS",
+      "reportedTapNumber": 132,
+      "tapHeaderLine": 890,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "purchase requires permit, adequate rank and exact price",
+      "status": "PASS",
+      "reportedTapNumber": 133,
+      "tapHeaderLine": 896,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "upgrade cap and exact geometric cost: drive",
+      "status": "PASS",
+      "reportedTapNumber": 134,
+      "tapHeaderLine": 902,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "upgrade cap and exact geometric cost: armor",
+      "status": "PASS",
+      "reportedTapNumber": 135,
+      "tapHeaderLine": 908,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "upgrade cap and exact geometric cost: cargo",
+      "status": "PASS",
+      "reportedTapNumber": 136,
+      "tapHeaderLine": 914,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "upgrade cap and exact geometric cost: cooling",
+      "status": "PASS",
+      "reportedTapNumber": 137,
+      "tapHeaderLine": 920,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "repair and charge are independent; no cost/no-op exploit",
+      "status": "PASS",
+      "reportedTapNumber": 138,
+      "tapHeaderLine": 926,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "stale revision, foreign owner and changed quote cannot spend marks",
+      "status": "PASS",
+      "reportedTapNumber": 139,
+      "tapHeaderLine": 932,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 0",
+      "status": "PASS",
+      "reportedTapNumber": 140,
+      "tapHeaderLine": 938,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 1",
+      "status": "PASS",
+      "reportedTapNumber": 141,
+      "tapHeaderLine": 944,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 2",
+      "status": "PASS",
+      "reportedTapNumber": 142,
+      "tapHeaderLine": 950,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 3",
+      "status": "PASS",
+      "reportedTapNumber": 143,
+      "tapHeaderLine": 956,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 4",
+      "status": "PASS",
+      "reportedTapNumber": 144,
+      "tapHeaderLine": 962,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 5",
+      "status": "PASS",
+      "reportedTapNumber": 145,
+      "tapHeaderLine": 968,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 6",
+      "status": "PASS",
+      "reportedTapNumber": 146,
+      "tapHeaderLine": 974,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 7",
+      "status": "PASS",
+      "reportedTapNumber": 147,
+      "tapHeaderLine": 980,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 8",
+      "status": "PASS",
+      "reportedTapNumber": 148,
+      "tapHeaderLine": 986,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 9",
+      "status": "PASS",
+      "reportedTapNumber": 149,
+      "tapHeaderLine": 992,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 10",
+      "status": "PASS",
+      "reportedTapNumber": 150,
+      "tapHeaderLine": 998,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 11",
+      "status": "PASS",
+      "reportedTapNumber": 151,
+      "tapHeaderLine": 1004,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid/future ledger rejected without normalization loss 12",
+      "status": "PASS",
+      "reportedTapNumber": 152,
+      "tapHeaderLine": 1010,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "machine upgrades have actual tradeoffs and cargo mass affects handling",
+      "status": "PASS",
+      "reportedTapNumber": 153,
+      "tapHeaderLine": 1016,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "loaner tutorial is actually driven: gates, physical cargo, stop, permit only",
+      "status": "PASS",
+      "reportedTapNumber": 154,
+      "tapHeaderLine": 1022,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "parking at start or recovery never grants permit",
+      "status": "PASS",
+      "reportedTapNumber": 155,
+      "tapHeaderLine": 1028,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "own driving consumes energy, persists damage, blocks garage transactions",
+      "status": "PASS",
+      "reportedTapNumber": 156,
+      "tapHeaderLine": 1034,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "course serialization is lossless and input counts cannot fast-forward",
+      "status": "PASS",
+      "reportedTapNumber": 157,
+      "tapHeaderLine": 1040,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "fixed timestep clamps motion before obstacles and never tunnels through",
+      "status": "PASS",
+      "reportedTapNumber": 158,
+      "tapHeaderLine": 1046,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "overheat suppresses boost and power exhaustion does not teleport",
+      "status": "PASS",
+      "reportedTapNumber": 159,
+      "tapHeaderLine": 1052,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "NPC logistics remains in its lane and actually yields to nearby driver",
+      "status": "PASS",
+      "reportedTapNumber": 160,
+      "tapHeaderLine": 1058,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "owned recovery records bounded debt once and keeps wear and energy",
+      "status": "PASS",
+      "reportedTapNumber": 161,
+      "tapHeaderLine": 1064,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "debt blocks personal departure and workshop but not training loan",
+      "status": "PASS",
+      "reportedTapNumber": 162,
+      "tapHeaderLine": 1070,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "recovery settlement uses exact quote, current revision and one debit",
+      "status": "PASS",
+      "reportedTapNumber": 163,
+      "tapHeaderLine": 1076,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "insufficient funds cannot erase recovery debt",
+      "status": "PASS",
+      "reportedTapNumber": 164,
+      "tapHeaderLine": 1082,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "loan recovery gives no permit, debt or property",
+      "status": "PASS",
+      "reportedTapNumber": 165,
+      "tapHeaderLine": 1088,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "prior draft ledger migrates only absent recovery fields without changing ownership",
+      "status": "PASS",
+      "reportedTapNumber": 166,
+      "tapHeaderLine": 1094,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid recovery state rejected: negative debt",
+      "status": "PASS",
+      "reportedTapNumber": 167,
+      "tapHeaderLine": 1100,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid recovery state rejected: fractional debt",
+      "status": "PASS",
+      "reportedTapNumber": 168,
+      "tapHeaderLine": 1106,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "invalid recovery state rejected: partial migration",
+      "status": "PASS",
+      "reportedTapNumber": 169,
+      "tapHeaderLine": 1112,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "controller rejects accepted but inconsistent receipt: stale revision",
+      "status": "PASS",
+      "reportedTapNumber": 170,
+      "tapHeaderLine": 1118,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "controller rejects accepted but inconsistent receipt: skipped revision",
+      "status": "PASS",
+      "reportedTapNumber": 171,
+      "tapHeaderLine": 1124,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "controller rejects accepted but inconsistent receipt: wrong model",
+      "status": "PASS",
+      "reportedTapNumber": 172,
+      "tapHeaderLine": 1130,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "controller rejects accepted but inconsistent receipt: wrong position",
+      "status": "PASS",
+      "reportedTapNumber": 173,
+      "tapHeaderLine": 1136,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "cargo cannot be delivered and aboard at once or appear before checkpoint two",
+      "status": "PASS",
+      "reportedTapNumber": 174,
+      "tapHeaderLine": 1142,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V21 buys a genuinely second and third chassis with separate strict paid receipts",
+      "status": "PASS",
+      "reportedTapNumber": 175,
+      "tapHeaderLine": 1148,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V21 rejects free/unowned models, wrong ranks, debt, driving and repeat or forged purchases",
+      "status": "PASS",
+      "reportedTapNumber": 176,
+      "tapHeaderLine": 1154,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V21 paints, repairs and upgrades ONLY the selected extra physical instance",
+      "status": "PASS",
+      "reportedTapNumber": 177,
+      "tapHeaderLine": 1160,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V21 starts the selected chassis, applies its modules and records actual wear",
+      "status": "PASS",
+      "reportedTapNumber": 178,
+      "tapHeaderLine": 1166,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V21 receipt and active-run tampering invalidates saves without erasing old saves",
+      "status": "PASS",
+      "reportedTapNumber": 179,
+      "tapHeaderLine": 1172,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "real garage, driving controller, overlay and ownership registry all use the same V21 identity",
+      "status": "PASS",
+      "reportedTapNumber": 180,
+      "tapHeaderLine": 1178,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "V21 physical recovery archives the exact chassis and bills towing without restoring it",
+      "status": "PASS",
+      "reportedTapNumber": 181,
+      "tapHeaderLine": 1184,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "selectedFrom": "initial-unchanged"
+    },
+    {
+      "name": "native heads preserve their original pixels and alpha, with transparent margins and proportional registration",
+      "status": "PASS",
+      "reportedTapNumber": 1,
+      "tapHeaderLine": 2,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "selectedFrom": "head-hand-retry"
+    },
+    {
+      "name": "all six morphs use a new head; only four distinct families are claimed and legacy files remain intact",
+      "status": "PASS",
+      "reportedTapNumber": 2,
+      "tapHeaderLine": 8,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "selectedFrom": "head-hand-retry"
+    },
+    {
+      "name": "Super arm clipping removes exactly the detached old jaw island and preserves all1934 arm pixels",
+      "status": "PASS",
+      "reportedTapNumber": 3,
+      "tapHeaderLine": 14,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "selectedFrom": "head-hand-retry"
+    },
+    {
+      "name": "six native hand envelopes preserve every measured hand pixel including alpha fringes and the Huntress thumb",
+      "status": "PASS",
+      "reportedTapNumber": 4,
+      "tapHeaderLine": 20,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "selectedFrom": "head-hand-retry"
+    },
+    {
+      "name": "the net uses each measured hand envelope and removes its detached extension without changing source bytes",
+      "status": "PASS",
+      "reportedTapNumber": 5,
+      "tapHeaderLine": 26,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "selectedFrom": "head-hand-retry"
+    },
+    {
+      "name": "DOM clip polygons and Canvas rectangles cover the same source pixels for every native morphology",
+      "status": "PASS",
+      "reportedTapNumber": 6,
+      "tapHeaderLine": 32,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "selectedFrom": "head-hand-retry"
+    },
+    {
+      "name": "a real recorded pickup obtains a checked wide route without mutating actor or pedestrian source",
+      "status": "PASS",
+      "reportedTapNumber": 1,
+      "tapHeaderLine": 2,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "a real pedestrian trail accepted in V265 is rejected with the same carried footprint used by movement",
+      "status": "PASS",
+      "reportedTapNumber": 2,
+      "tapHeaderLine": 8,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "unchanged native movement actually refuses the warned trail while an unladen pedestrian continues",
+      "status": "PASS",
+      "reportedTapNumber": 3,
+      "tapHeaderLine": 15,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "standing side changes are swept, including the offset body crossing a real building corner",
+      "status": "PASS",
+      "reportedTapNumber": 4,
+      "tapHeaderLine": 22,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "a long verification budget is reported as unverified, not as a physical obstacle",
+      "status": "PASS",
+      "reportedTapNumber": 5,
+      "tapHeaderLine": 28,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "invalid lines and distant empty arrivals are never certified; nearby zero/one-point arrivals remain valid",
+      "status": "PASS",
+      "reportedTapNumber": 6,
+      "tapHeaderLine": 34,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "the current arrow first rejoins the checked line and looks ahead no farther than 128 units",
+      "status": "PASS",
+      "reportedTapNumber": 7,
+      "tapHeaderLine": 40,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "a blocked live connector returns no arrow even when old pedestrian progress remains ready",
+      "status": "PASS",
+      "reportedTapNumber": 8,
+      "tapHeaderLine": 46,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "legacy four/five-argument cache and progress results match the immutable published V265 source",
+      "status": "PASS",
+      "reportedTapNumber": 9,
+      "tapHeaderLine": 52,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "the volatile cache is reused until a meaningful facing, movement or ownership change",
+      "status": "PASS",
+      "reportedTapNumber": 10,
+      "tapHeaderLine": 58,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "actual walking and placement invalidate the diagnosis while recorded physical replay remains exact",
+      "status": "PASS",
+      "reportedTapNumber": 11,
+      "tapHeaderLine": 64,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "an exterior threshold is marked for placement using the actual entrance, without entering or placing",
+      "status": "PASS",
+      "reportedTapNumber": 12,
+      "tapHeaderLine": 71,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    },
+    {
+      "name": "current-route checks have bounded lookahead and measured local cost, with no full-route replan",
+      "status": "PASS",
+      "reportedTapNumber": 13,
+      "tapHeaderLine": 77,
+      "tap": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "receipt": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "selectedFrom": "final-canopy"
+    }
+  ],
+  "limitations": [
+    "These are selected native regression tests, not the complete repository test suite or a complete campaign run.",
+    "Unit receipts hash their test files and eight changed production sources; TypeScript transitive project sources are checked separately."
+  ]
+}

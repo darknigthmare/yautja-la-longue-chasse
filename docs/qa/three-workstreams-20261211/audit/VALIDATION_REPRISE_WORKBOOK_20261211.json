@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "timezone": "Europe/Paris",
+  "file": "ADDENDUM_AUDIT_YAUTJA_20261211.xlsx",
+  "sha256": "93a45f7697034e58b16736679de854f24dc937aef6ba58dc6f451bb359f6a36e",
+  "bytes": 18978,
+  "previousWorkbookSha256": "e955d38b5a1e4fe8b1799b7f156e97652621afdef133658b69b3a34134190dfd",
+  "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "editScope": "Constats!B79:E109",
+  "originalContentVerified": [
+    {
+      "sheet": "Priorités",
+      "original_cells_preserved": 114,
+      "original_native_hyperlinks_preserved": 10,
+      "effective_styles_dimensions_panes_and_merges_preserved": true
+    },
+    {
+      "sheet": "Constats",
+      "original_cells_preserved": 318,
+      "original_native_hyperlinks_preserved": 29,
+      "effective_styles_dimensions_panes_and_merges_preserved": true
+    }
+  ],
+  "nativeHyperlinksBefore": 39,
+  "newNativeHyperlinks": 19,
+  "nativeHyperlinksAfter": 58,
+  "appendedNativeHyperlinks": {
+    "E80": "ADDENDUM_INTEGRATION.md",
+    "E81": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/5660c429a5a6b46d7b8f767a2421b8f85d2b2757",
+    "E84": "COVERAGE_REPRISE_4be75aef64.json",
+    "E89": "COVERAGE_REPRISE_4be75aef64.json",
+    "E90": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5660c429a5a6b46d7b8f767a2421b8f85d2b2757/app/game/data/spidermanSkinnerArsenalV1.json",
+    "E91": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5660c429a5a6b46d7b8f767a2421b8f85d2b2757/app/game/data/spidermanSkinnerVariantsV1.json",
+    "E92": "evidence-reprise-4be75aef64/limb-tests-4be75aef64.log",
+    "E93": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/328",
+    "E94": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/5660c429a5a6b46d7b8f767a2421b8f85d2b2757/app/game/data/spidermanSkinnerVariantsV1.json",
+    "E100": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsV1.ts",
+    "E101": "V180_V264_RECONCILIATION.md",
+    "E102": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3727c5731766a7e4d6f0da9663222e33427b782d/docs/gameplay/RESERVE_CONTINUATION_V9_2026-12-11.md",
+    "E103": "../incoming-pr322-52666602/README.md",
+    "E104": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/docs/gameplay/life-paths-v10-20261210.md",
+    "E105": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/amengi/INTEGRATION_NATIVE_V2.md",
+    "E106": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/ship-boarding-v17-validation-20261209.md",
+    "E107": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/hunt-contact-radio-sys17-v1-20261210.md",
+    "E108": "COVERAGE_REPRISE_4be75aef64.json",
+    "E109": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/pitCampaignCareer.ts"
+  },
+  "prioritiesFormulaText": "COUNT(B9:B18)",
+  "prioritiesFormulaCachedValue": 10,
+  "newFormulas": 0,
+  "formulaMutationTest": "Not repeated: no original formula or dependency edited. Previous 10→9→10 evidence remains historical.",
+  "recalculatedWithArtifactTool": true,
+  "authoringEngine": "@oai/artifact-tool from the bundled primary runtime",
+  "nativeExportFix": "Nineteen native hyperlink relationships only, placed in worksheet schema order. Official helper applies workbook calculation defaults.",
+  "styleCheck": "passed including 22 single-line rows observed at their saved widths",
+  "formulaCheck": "passed on edited scope",
+  "worksheetOrderCheck": "passed",
+  "formulaErrors": [],
+  "calculationSettings": {
+    "calcMode": "autoNoTable",
+    "iterate": "1",
+    "iterateCount": "100",
+    "iterateDelta": "0.001"
+  },
+  "renderedViewsReviewed": [
+    {
+      "range": "Constats!A63:E76",
+      "stage": "before",
+      "retained": "Original workbook SHA records this unchanged input."
+    },
+    {
+      "range": "Constats!A79:E95",
+      "stage": "after",
+      "file": "evidence-reprise-4be75aef64/current-observation.png",
+      "sha256": "072d8b3497b83a902a74c8eaebff75ef7d71644d1187dc0b6becc406da1a16eb"
+    },
+    {
+      "range": "Constats!A98:E109",
+      "stage": "after",
+      "file": "evidence-reprise-4be75aef64/current-priorities.png",
+      "sha256": "73baee6e7ec156e7db58c06382f7980e880b4aa7fa144d67f4a57693269ab15c"
+    }
+  ],
+  "nativeExcelOpened": false,
+  "historicalValidationPreserved": [
+    "VALIDATION_ADDENDUM_20261211.json",
+    "VALIDATION_PR329_WORKBOOK_20261211.json"
+  ],
+  "publishedCandidate": null,
+  "qualificationLimit": "Read-only source audit and workbook checks only. Clinical browser incomplete and integrated CI still in qualification at this observation."
+}

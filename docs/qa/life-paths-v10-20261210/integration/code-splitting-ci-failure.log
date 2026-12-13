@@ -1,0 +1,17 @@
+2026-12-10T22:31:24.6239199Z   duration_ms: 6.587764
+2026-12-10T22:31:24.6239457Z   type: 'test'
+2026-12-10T22:31:24.6239703Z   ...
+2026-12-10T22:31:24.8408481Z # Subtest: GameClient lazily loads every heavyweight game surface
+2026-12-10T22:31:24.8477123Z not ok 2 - GameClient lazily loads every heavyweight game surface
+2026-12-10T22:31:24.8499255Z   ---
+2026-12-10T22:31:24.8499553Z   duration_ms: 208.232001
+2026-12-10T22:31:24.8499908Z   type: 'test'
+2026-12-10T22:31:24.8500578Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/game-client-code-splitting.test.mjs:39:1'
+2026-12-10T22:31:24.8501185Z   failureType: 'testCodeFailure'
+2026-12-10T22:31:24.8501567Z   error: |-
+2026-12-10T22:31:24.8502183Z     The input did not match the regular expression /const HuntCanvas = React\.lazy\(\(\) => import\("\.\/HuntCanvas"\)\)/. Input:
+2026-12-10T22:31:24.8502690Z     
+2026-12-10T22:31:24.8503000Z     '"use client";\n' +
+2026-12-10T22:31:25.1621645Z # tests 14
+2026-12-10T22:31:25.1621776Z # pass 13
+2026-12-10T22:31:25.1621845Z # fail 1

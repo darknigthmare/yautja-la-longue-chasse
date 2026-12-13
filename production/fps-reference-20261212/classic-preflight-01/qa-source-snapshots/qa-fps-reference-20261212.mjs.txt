@@ -1,0 +1,139 @@
+/** Reference composition witnesses. Static pictures and accepted host actions are reported separately. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {openFpsReferenceHost,sha256} from './qa-fps-reference-harness-20261212.mjs';
+
+const host=process.env.FPS_REFERENCE_HOST??'gallery',preflight=process.argv.includes('--preflight');
+const output=process.env.FPS_REFERENCE_OUTPUT??`production/fps-reference-20261212/${host}-${preflight?'preflight':'final'}`;
+const qa=await openFpsReferenceHost({host,output,preflight}),{page}=qa;
+console.log('Technical local route (only while this process runs): '+qa.origin+'/');
+const near=(a,b,tolerance=1e-5)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tolerance,`${a} differs from ${b} ±${tolerance}`);
+const foregroundOf=sample=>host==='isles'?sample.view.hands?.grips?.foreground:sample.view.grips?.foreground;
+const hudOf=sample=>sample.view.hudFrame;
+const barOf=sample=>sample.view.hudChargeBar;
+const handsOf=foreground=>Array.isArray(foreground.hands)?foreground.hands:Object.entries(foreground.hands).map(([side,hand])=>({side,...hand}));
+function wholeCutOutside(points,width,height){
+  assert.ok(points.length>=2&&points.every(point=>point&&Number.isFinite(point.x)&&Number.isFinite(point.y)),'All measured cut vertices must really project');
+  const margin=8*Math.min(width/390,height/520)-1e-5;
+  return points.every(point=>point.y>height+margin)||points.every(point=>point.x< -margin)||points.every(point=>point.x>width+margin);
+}
+function assertForeground(observation,expectedMode){
+  const foreground=observation.foreground;assert.ok(foreground,'No authored reference foreground selected');
+  assert.equal(foreground.mode,expectedMode);assert.equal(foreground.framingStatus,'ready','An unresolved crop cannot qualify');
+  assert.equal(foreground.presentation,'authored-viewmodel-study');assert.equal(foreground.status,'generated-unvalidated');
+  assert.equal(observation.paintReceipt?.foregroundDrawn,true,'The production painter must actually accept the decoded complete sprite');
+  assert.equal(observation.paintReceipt.foregroundId,foreground.id);assert.equal(observation.paintReceipt.foregroundSrc,foreground.src);
+  assert.ok(observation.draws.some(draw=>draw.src===foreground.src&&draw.crop.every((value,index)=>value===foreground.crop[index])),'The selected complete source crop must actually be passed to drawImage');
+  assert.ok(observation.draws.every(draw=>draw.src===foreground.src),'Complete foreground may not double-paint legacy hands or inventory masters');
+  assert.deepEqual([...foreground.sourceVisualIds].sort(),[...observation.resolved.visualIds].sort(),'The complete image must retain closed native item identity');
+  for(const hand of handsOf(foreground))assert.ok(wholeCutOutside(hand.cutBoundary,observation.width,observation.height),`Internal ${hand.side} arm cut`);
+  if(expectedMode==='wrist-computer'){
+    const mounted=observation.itemLayouts.filter(item=>item.mount==='shoulder-cannon');assert.ok(mounted.length>0);
+    for(const item of mounted){assert.equal(item.offscreenByReference,true);assert.ok(!observation.draws.some(draw=>draw.src===item.src),'Shoulder tube is offscreen in the supplied reference composition');}
+  }
+  return foreground;
+}
+async function galleryCase(){
+  await qa.start();qa.report.phase='static-reference-presentations';
+  const catalogue=await page.evaluate(()=>window.__fpsReferenceGallery.catalogue);
+  const defaults=[
+    {key:'weapon:rifle',action:'idle',state:'default',mode:'rifle'},
+    {key:'weapon:plasma-caster',action:'idle',state:'default',mode:'wrist-computer'},
+    {key:'weapon:plasma-caster',action:'charge',state:'default',mode:'wrist-computer'},
+    {key:'weapon:wristblades',action:'idle',state:'extended',mode:'wristblades'},
+    {key:'weapon:wristblades',action:'heal',state:'extended',mode:'medicomp'},
+  ];
+  const cases=process.env.FPS_REFERENCE_CASES?JSON.parse(process.env.FPS_REFERENCE_CASES):defaults;
+  const formats=(process.env.FPS_REFERENCE_FORMATS??'reference-4x3,desktop,portrait-tall').split(',');
+  const families=(process.env.FPS_REFERENCE_FAMILIES??'classic').split(','),aims=(process.env.FPS_REFERENCE_AIMS??'rest').split(',');
+  qa.report.presentations=[];
+  for(const family of families)for(const format of formats)for(const aim of aims)for(const item of cases){
+    const row=catalogue.find(value=>value.key===item.key);assert.ok(row,'Unknown closed native identity: '+item.key);assert.ok(row.availableStates.includes(item.state));
+    await page.getByRole('combobox',{name:'Famille anatomique',exact:true}).selectOption(family);
+    await page.getByRole('combobox',{name:'Format technique',exact:true}).selectOption(format);
+    await page.getByRole('combobox',{name:'Visée',exact:true}).selectOption(aim);
+    await page.getByRole('combobox',{name:'Équipement technique',exact:true}).selectOption(item.key);
+    await page.getByRole('combobox',{name:'État visuel natif',exact:true}).selectOption(item.state);
+    await page.getByRole('combobox',{name:'Pose illustrative',exact:true}).selectOption(item.action);
+    await page.waitForFunction(({key,state,action,format,family,aim})=>{const s=window.__fpsReferenceGallery.snapshot();return s?.selected===key&&s.requestedState===state&&s.action===action&&s.format===format&&s.family===family&&s.aim===aim&&!s.error;},{key:item.key,state:item.state,action:item.action,format,family,aim});
+    const observation=await page.evaluate(()=>window.__fpsReferenceGallery.snapshot());
+    assert.ok(observation.resolved);assert.ok(observation.assets.every(asset=>asset.ready));
+    assert.equal(observation.sameFrameControl.differentPixels,0,'Identical frame must be pixel-identical before a masked control is considered');
+    const foreground=assertForeground(observation,item.mode);
+    assert.ok(observation.foregroundPixelDifference.pixels>0,'The authored foreground contributes actual pixels');
+    if(item.action==='charge'){assert.equal(observation.hud.chargeWeapon,'plasma-caster');near(observation.hud.charge,.75);near(observation.hud.bar.ratio,.75);}
+    if(item.action==='heal')assert.deepEqual(observation.actionValues.medicalAction,{kind:'medicomp',phase:'apply',progress:.5});
+    const file=['reference',item.key.replaceAll(':','-'),family,format,aim,item.action,item.state].join('-')+'.png';
+    const raw=await page.locator('[data-fps-reference-canvas]').evaluate(canvas=>canvas.toDataURL('image/png'));
+    const bytes=Buffer.from(raw.split(',')[1],'base64');await fs.writeFile(path.join(qa.out,file),bytes);
+    qa.report.captures.push({file,sha256:sha256(bytes),observation,scope:'Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions.'});
+    qa.report.presentations.push({key:item.key,family,format,aim,action:item.action,state:item.state,foregroundId:foreground.id,src:foreground.src,file});
+    qa.pass('authored '+item.mode+' '+family+' '+format+' '+aim+' '+item.action,{file,foregroundId:foreground.id});
+  }
+}
+function liveForegroundReceipt(sample,mode){
+  const foreground=foregroundOf(sample);assert.ok(foreground,'Actual host must report the frame it supplied to the shared foreground renderer');assert.equal(foreground.mode,mode);
+  assert.equal(foreground.framingStatus,'ready');
+  const current=(sample.observedPaint??[]).filter(draw=>Number.isFinite(draw.lastElapsed)&&Math.abs(draw.lastElapsed-sample.elapsed)<1e-8);
+  assert.ok(current.some(draw=>draw.src===foreground.src&&draw.calls>0),'Current simulation frame must really draw the selected foreground source');
+  return foreground;
+}
+async function nativeCase(){
+  await qa.start();const mode=process.env.FPS_REFERENCE_MODE==='fixed'?'fixed':'mobile';await qa.mode(mode);
+  await qa.canvas().focus();await page.keyboard.press('Digit2');await qa.waitSim(.15);
+  let state=await qa.state();assert.equal(state.view.activeItem?.id,'plasma-caster');liveForegroundReceipt(state,'wrist-computer');
+  const hud=hudOf(state);assert.ok(hud,'Actual native HUD frame diagnostics required');assert.equal(hud.chargeWeapon,'plasma-caster');near(hud.charge,0);
+  await qa.capture('native-computer-idle');qa.pass('native '+mode+' selects the owned cannon and actually paints the offscreen-cannon wrist-computer composition');
+  const box=await qa.canvas().boundingBox();await qa.canvas().hover({position:{x:box.width*.8,y:box.height*.36}});await qa.canvas().focus();await page.keyboard.down('ShiftLeft');
+  await page.waitForFunction(()=>document.querySelector('canvas.hunt-canvas').__huntQaState.player.weaponChargeSeconds>.2);
+  const early=await qa.state();await qa.waitSim(.25);const late=await qa.state();
+  assert.ok(late.player.weaponChargeSeconds>early.player.weaponChargeSeconds);assert.ok(hudOf(late).charge>hudOf(early).charge);assert.equal(hudOf(late).chargeWeapon,'plasma-caster');
+  near(barOf(late)?.ratio,hudOf(late).charge);liveForegroundReceipt(late,'wrist-computer');await qa.capture('native-computer-charging');
+  qa.pass('real native aim hold advances the native charge and matching HUD rail',{early,late});
+  await qa.pause();const pausedBefore=await qa.state();await page.waitForTimeout(150);const pausedAfter=await qa.state();near(pausedAfter.elapsed,pausedBefore.elapsed);near(pausedAfter.player.weaponChargeSeconds,pausedBefore.player.weaponChargeSeconds);near(hudOf(pausedAfter).charge,hudOf(pausedBefore).charge);await qa.resume();
+  qa.pass('actual pause freezes native time and the recorded active charge without an independent HUD clock',{before:pausedBefore,after:pausedAfter});
+  await page.keyboard.up('ShiftLeft');await qa.canvas().focus();await page.keyboard.down('ShiftLeft');await page.waitForFunction(()=>document.querySelector('canvas.hunt-canvas').__huntQaState.player.weaponChargeSeconds>.2);
+  const before=await qa.state();await qa.canvas().click();await page.waitForFunction(id=>document.querySelector('canvas.hunt-canvas').__huntQaState.nextProjectileId>id,before.nextProjectileId);
+  await page.keyboard.up('ShiftLeft');await qa.waitSim(.08);const fired=await qa.state();assert.ok(fired.player.energy<before.player.energy);near(fired.player.weaponChargeSeconds,0);near(hudOf(fired).charge,0);
+  qa.pass('primary click emits a paid real projectile; releasing native aim clears both charge owner and rail',{before,after:fired});
+  if(mode==='mobile')await nativeHealing();
+}
+async function nativeHealing(){
+  let state=await qa.state();assert.ok(state.player.medicomps>0,'The existing armour must supply a native medicomp; no grant is made');
+  const initialHealth=state.player.health;
+  await qa.canvas().focus();await page.keyboard.down('KeyD');
+  try{await page.waitForFunction(health=>{const p=document.querySelector('canvas.hunt-canvas').__huntQaState.player;return p.health<health||p.x>625;},initialHealth,{timeout:15000});}finally{await page.keyboard.up('KeyD');}
+  await page.waitForFunction(health=>document.querySelector('canvas.hunt-canvas').__huntQaState.player.health<health,initialHealth,{timeout:20000});
+  const wounded=await qa.state();assert.ok(wounded.player.health>0&&wounded.player.health<wounded.player.maxHealth);
+  await qa.canvas().focus();await page.keyboard.down('KeyQ');
+  try{await page.waitForFunction(()=>document.querySelector('canvas.hunt-canvas').__huntQaState.player.x<430,null,{timeout:15000});}finally{await page.keyboard.up('KeyQ');}
+  await qa.waitSim(.15);state=await qa.state();qa.pass('native movement entered the real stationary hostile reach, incurred actual damage and retreated',{beforeHealth:initialHealth,wounded,retreated:state});
+  await page.evaluate(()=>{window.__fpsReferenceMedicalSamples=new Promise(resolve=>{const samples=[],started=performance.now();
+    const read=()=>{const c=document.querySelector('canvas.hunt-canvas'),g=c.__huntQaState;return{elapsed:g.elapsed,health:g.player.health,medicomps:g.player.medicomps,treatment:structuredClone(g.player.medicompTreatment??null),view:structuredClone(c.__huntQaFirstPerson()),observedPaint:window.__fpsReferenceObservedPaint?.()??[]};};
+    const tick=()=>{const before=read(),phase=before.treatment?.phase,wanted=samples.length===0?'preparation':'application';
+      if(phase===wanted){const png=document.querySelector('canvas.hunt-canvas').toDataURL('image/png'),after=read();samples.push({phase,before,after,png});if(samples.length===2){resolve({samples});return;}}
+      if(performance.now()-started>10000){resolve({samples,error:'Native treatment phase sampling timed out',last:before});return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);});});
+  await qa.canvas().focus();await page.keyboard.press('KeyH');const result=await page.evaluate(()=>window.__fpsReferenceMedicalSamples);
+  assert.equal(result.error,undefined,result.error);assert.equal(result.samples.length,2);
+  for(const sample of result.samples){near(sample.before.elapsed,sample.after.elapsed);assert.equal(sample.before.treatment.interrupted,false);liveForegroundReceipt({...sample.before,player:{health:sample.before.health}},'medicomp');
+    const bytes=Buffer.from(sample.png.split(',')[1],'base64'),file='native-medical-'+sample.phase+'-canvas.png';delete sample.png;await fs.writeFile(path.join(qa.out,file),bytes);qa.report.captures.push({file,sha256:sha256(bytes),...sample,scope:'Synchronous real treatment phase; health, time, charges and treatment were only read.'});}
+  assert.equal(result.samples[0].before.medicomps,state.player.medicomps);assert.equal(result.samples[1].before.medicomps,state.player.medicomps-1);
+  await page.waitForFunction(()=>!document.querySelector('canvas.hunt-canvas').__huntQaState.player.medicompTreatment);const healed=await qa.state();
+  assert.ok(healed.player.health>state.player.health);assert.equal(healed.player.medicomps,state.player.medicomps-1);assert.notEqual(foregroundOf(healed)?.mode,'medicomp');
+  qa.pass('actual H treatment owns both healing-tool poses, consumes at the native application phase and completes real healing',{before:state,phases:result.samples.map(sample=>({phase:sample.phase,before:sample.before})),after:healed});
+}
+async function islesCase(){
+  await qa.start();await qa.mode('fps-mobile');await qa.canvas().focus();await page.keyboard.press('KeyU');await qa.waitSim(.15);
+  const state=await qa.state();assert.equal(state.view.activeItem?.id,'plasma-caster');liveForegroundReceipt(state,'wrist-computer');assert.equal(hudOf(state).chargeWeapon,'plasma-caster');
+  await page.keyboard.down('KeyK');await page.keyboard.down('KeyF');await qa.waitSim(.3);const charging=await qa.state();assert.ok(charging.equipment.chargeSeconds>0);assert.ok(hudOf(charging).charge>0);near(barOf(charging)?.ratio,hudOf(charging).charge);await qa.capture('isles-computer-charging');
+  const before=await qa.state();await page.keyboard.up('KeyF');await page.keyboard.up('KeyK');await qa.waitSim(.1);const fired=await qa.state();assert.ok(fired.equipment.energy<before.equipment.energy);assert.ok(fired.equipment.sequence>before.equipment.sequence||fired.view.firedReceipt?.id==='plasma-caster'&&fired.view.firedReceipt.startedAt>=before.elapsed,'A real native projectile/accepted fired receipt must corroborate the debit');near(fired.equipment.chargeSeconds,0);near(hudOf(fired).charge,0);
+  qa.pass('actual Isles aim hold and fire use native charge, HUD rail and real energy debit',{before,charging,after:fired});
+  const beforeHeal=await qa.state();near(hudOf(beforeHeal).health,hudOf(beforeHeal).maxHealth);await page.keyboard.press('KeyH');await qa.waitSim(.1);const afterHeal=await qa.state();assert.equal(afterHeal.equipment.medicomps,beforeHeal.equipment.medicomps);assert.equal(afterHeal.equipment.healRemaining,0);assert.notEqual(foregroundOf(afterHeal)?.mode,'medicomp');
+  qa.pass('actual H input at full Isles health leaves stock and healing pose unchanged',{before:beforeHeal,after:afterHeal,scope:'Observed full-health input guard; no separate acceptance/refusal receipt is invented.'});
+  await qa.mode('fps-fixed');await qa.capture('isles-fixed-computer');qa.pass('real Isles fixed mode paints the same owned wrist-computer reference foreground',{state:await qa.state()});
+}
+let failure;
+try{if(host==='gallery')await galleryCase();else if(host==='native')await nativeCase();else if(host==='isles')await islesCase();else throw Error('Unknown reference host '+host);}
+catch(error){failure=error;qa.report.failureState=host==='gallery'?await page.evaluate(()=>window.__fpsReferenceGallery.snapshot()).catch(()=>null):await qa.state().catch(()=>null);console.error(error.stack??error);}
+const result=await qa.finish(failure);assert.ok(result.checks.length>0);assert.equal(result.technicalPass,true);if(failure)throw failure;

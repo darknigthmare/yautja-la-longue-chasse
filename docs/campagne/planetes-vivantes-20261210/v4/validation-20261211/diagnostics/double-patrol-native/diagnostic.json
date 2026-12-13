@@ -1,0 +1,1472 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-11T13:17:14.258Z",
+  "scope": "native-only-double-patrol-scan-wound-checkpoint",
+  "status": "pass",
+  "noHealthOrObjectiveInjection": true,
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "1db43369cd690b8b0ecb0c86c2bad7ca0702f44cdc5c7fa23c0871e9d5bd58c5",
+    "app/game/systems/planetaryFaunaV4.ts": "555b0c998622e3e8777357b765a6f8aaf1bf51d7e476bf72c9e47e6a49cac004",
+    "app/game/systems/planetaryExpeditionV4.ts": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d",
+    "app/game/systems/planetarySceneCheckpointV4.ts": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts": "2674370ad03a56cfc4f8419b507511d6716edf81cc086a33962cfb55005a0c81",
+    "tests/planetary-native-fauna-v4.test.mjs": "4b001aacdc39f4512cd3249621012da02cd2d462cac80a558d569440bc564a4f",
+    "tests/helpers/planetary-native-v4.mjs": "7dd2b86f0a49189ff8c58b9138903208972bc4cb0df09794f098e0ee51d67519"
+  },
+  "steps": [
+    {
+      "name": "create-campaign-and-real-native-scene",
+      "startedAt": "2026-12-11T13:17:14.264Z",
+      "before": null,
+      "status": "pass",
+      "wallMs": 49.34515499999998,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 0,
+        "climbedFrames": 0,
+        "elapsed": 0,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3179,
+            "y": 549,
+            "active": false,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1941,
+            "y": 530,
+            "active": false,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3691,
+            "y": 530,
+            "active": false,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 160,
+          "y": 508,
+          "health": 160,
+          "energy": 100
+        },
+        "completed": []
+      }
+    },
+    {
+      "name": "activate-camp-by-walking-and-native-hold",
+      "startedAt": "2026-12-11T13:17:14.315Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 0,
+        "climbedFrames": 0,
+        "elapsed": 0,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3179,
+            "y": 549,
+            "active": false,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1941,
+            "y": 530,
+            "active": false,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3691,
+            "y": 530,
+            "active": false,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 160,
+          "y": 508,
+          "health": 160,
+          "energy": 100
+        },
+        "completed": []
+      },
+      "status": "pass",
+      "wallMs": 72.33286599999974,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 363,
+        "climbedFrames": 0,
+        "elapsed": 6.049999999999984,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3179,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1941,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3691,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 759.7391020185289,
+          "y": 508,
+          "health": 160,
+          "energy": 100
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "approach-first-patrol-by-walking",
+      "startedAt": "2026-12-11T13:17:14.392Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 363,
+        "climbedFrames": 0,
+        "elapsed": 6.049999999999984,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3179,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1941,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3691,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 759.7391020185289,
+          "y": 508,
+          "health": 160,
+          "energy": 100
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 79.73180599999978,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 578,
+        "climbedFrames": 0,
+        "elapsed": 9.633333333333391,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3104.180386666698,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1892.665419999989,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3602.7461000000253,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1761.6833639201764,
+          "y": 508,
+          "health": 160,
+          "energy": 100
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "scan-first-patrol-by-input",
+      "startedAt": "2026-12-11T13:17:14.474Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 578,
+        "climbedFrames": 0,
+        "elapsed": 9.633333333333391,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3104.180386666698,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1892.665419999989,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3602.7461000000253,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1761.6833639201764,
+          "y": 508,
+          "health": 160,
+          "energy": 100
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 2.2809739999997873,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 579,
+        "climbedFrames": 0,
+        "elapsed": 9.650000000000059,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3103.567820000031,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1893.5768199999889,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3602.391666666692,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1761.6340847716278,
+          "y": 508,
+          "health": 160,
+          "energy": 92.16666666666667
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "wound-first-patrol-by-melee-input",
+      "startedAt": "2026-12-11T13:17:14.477Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 579,
+        "climbedFrames": 0,
+        "elapsed": 9.650000000000059,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3103.567820000031,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1893.5768199999889,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3602.391666666692,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1761.6340847716278,
+          "y": 508,
+          "health": 160,
+          "energy": 92.16666666666667
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 7.423326999999972,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 586,
+        "climbedFrames": 0,
+        "elapsed": 9.766666666666731,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3099.2798533333644,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1902.5452199999886,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3601,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1775.3049623754198,
+          "y": 508,
+          "health": 160,
+          "energy": 93.33333333333337
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint-writer-and-native-restore-after-first-patrol",
+      "startedAt": "2026-12-11T13:17:14.488Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 586,
+        "climbedFrames": 0,
+        "elapsed": 9.766666666666731,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3099.2798533333644,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1902.5452199999886,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3601,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1775.3049623754198,
+          "y": 508,
+          "health": 160,
+          "energy": 93.33333333333337
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 76.36358400000017,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 603,
+        "climbedFrames": 0,
+        "elapsed": 9.783333333333399,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3098.6672866666977,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1905.5829067912114,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3601,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1776.9500603793592,
+          "y": 508,
+          "health": 160,
+          "energy": 93.50000000000004
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "approach-second-patrol-by-walking",
+      "startedAt": "2026-12-11T13:17:14.565Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 603,
+        "climbedFrames": 0,
+        "elapsed": 9.783333333333399,
+        "playerHealth": 160,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3098.6672866666977,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 1905.5829067912114,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3601,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 1776.9500603793592,
+          "y": 508,
+          "health": 160,
+          "energy": 93.50000000000004
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 144.258378,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 968,
+        "climbedFrames": 0,
+        "elapsed": 15.866666666667035,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3105.6991999999937,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3628.3419999999987,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3511.6997416677314,
+          "y": 508,
+          "health": 157.42,
+          "energy": 100
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "scan-second-patrol-by-input",
+      "startedAt": "2026-12-11T13:17:14.711Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 968,
+        "climbedFrames": 0,
+        "elapsed": 15.866666666667035,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3105.6991999999937,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3628.3419999999987,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": null
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3511.6997416677314,
+          "y": 508,
+          "health": 157.42,
+          "energy": 100
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 1.3552299999996649,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 969,
+        "climbedFrames": 0,
+        "elapsed": 15.883333333333702,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3106.4775199999935,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3629.2533999999987,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3511.6387127406642,
+          "y": 508,
+          "health": 157.42,
+          "energy": 92.16666666666667
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint-writer-and-native-restore-after-second-scan",
+      "startedAt": "2026-12-11T13:17:14.714Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 969,
+        "climbedFrames": 0,
+        "elapsed": 15.883333333333702,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3106.4775199999935,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3629.2533999999987,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3511.6387127406642,
+          "y": 508,
+          "health": 157.42,
+          "energy": 92.16666666666667
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 95.79680800000006,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 986,
+        "climbedFrames": 0,
+        "elapsed": 15.90000000000037,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3107.2558399999934,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3630.1647999999986,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3511.5962637688385,
+          "y": 508,
+          "health": 157.42,
+          "energy": 92.33333333333334
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "wound-second-patrol-by-melee-input",
+      "startedAt": "2026-12-11T13:17:14.811Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 986,
+        "climbedFrames": 0,
+        "elapsed": 15.90000000000037,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3107.2558399999934,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3630.1647999999986,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 59.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3511.5962637688385,
+          "y": 508,
+          "health": 157.42,
+          "energy": 92.33333333333334
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 3.9654099999997925,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 993,
+        "climbedFrames": 0,
+        "elapsed": 16.01666666666704,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3112.7040799999927,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3639.1331999999984,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3525.2873660643486,
+          "y": 508,
+          "health": 157.42,
+          "energy": 93.50000000000004
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint-writer-and-native-restore-with-both-wounds",
+      "startedAt": "2026-12-11T13:17:14.817Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 993,
+        "climbedFrames": 0,
+        "elapsed": 16.01666666666704,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3112.7040799999927,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3639.1331999999984,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3525.2873660643486,
+          "y": 508,
+          "health": 157.42,
+          "energy": 93.50000000000004
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 88.55357700000013,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 1010,
+        "climbedFrames": 0,
+        "elapsed": 16.033333333333704,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3113.4823999999926,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3642.170886791221,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3526.933323852833,
+          "y": 508,
+          "health": 157.42,
+          "energy": 93.66666666666671
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    },
+    {
+      "name": "settle-and-persist-both-observations-and-wounds",
+      "startedAt": "2026-12-11T13:17:14.907Z",
+      "before": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 1010,
+        "climbedFrames": 0,
+        "elapsed": 16.033333333333704,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3113.4823999999926,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3642.170886791221,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3526.933323852833,
+          "y": 508,
+          "health": 157.42,
+          "energy": 93.66666666666671
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      },
+      "status": "pass",
+      "wallMs": 47.5660170000001,
+      "after": {
+        "bodyId": "planet-nivalis-c",
+        "regionId": "planet-nivalis-c-region-1",
+        "routeId": "low",
+        "frames": 1010,
+        "climbedFrames": 0,
+        "elapsed": 16.033333333333704,
+        "playerHealth": 157.42,
+        "kills": 0,
+        "contacts": [
+          {
+            "actorId": "planet-nivalis-c-region-1-fauna",
+            "rosterId": "common--spore-tick",
+            "x": 3113.4823999999926,
+            "y": 549,
+            "active": true,
+            "alive": true,
+            "scanned": false,
+            "health": 38.28,
+            "maxHealth": 38.28,
+            "observedAtSeconds": null
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+            "rosterId": "common--colonial-patrol",
+            "x": 2031,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 9.650000000000059
+          },
+          {
+            "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+            "rosterId": "common--colonial-patrol",
+            "x": 3642.170886791221,
+            "y": 530,
+            "active": true,
+            "alive": true,
+            "scanned": true,
+            "health": 37.4,
+            "maxHealth": 59.4,
+            "observedAtSeconds": 15.883333333333702
+          }
+        ],
+        "paused": false,
+        "player": {
+          "x": 3526.933323852833,
+          "y": 508,
+          "health": 157.42,
+          "energy": 93.66666666666671
+        },
+        "completed": [
+          "exp4-planet-nivalis-c-region-1-low-insertion",
+          "exp4-planet-nivalis-c-region-1-low-camp"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "limits": [
+    "No DOM, image decode, canvas draw or browser screenshot is exercised.",
+    "Fixed random seed and default campaign loadout from the existing native helper.",
+    "Camp, approaches, scans and melee use actual stepGame inputs."
+  ],
+  "persistedContacts": [
+    {
+      "actorId": "planet-nivalis-c-region-1-fauna",
+      "rosterId": "common--spore-tick",
+      "healthRatio": 1,
+      "observed": false,
+      "firstObservedGameMs": null
+    },
+    {
+      "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+      "rosterId": "common--colonial-patrol",
+      "healthRatio": 0.6296296296296297,
+      "observed": true,
+      "firstObservedGameMs": 9650.000000000058
+    },
+    {
+      "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+      "rosterId": "common--colonial-patrol",
+      "healthRatio": 0.6296296296296297,
+      "observed": true,
+      "firstObservedGameMs": 15883.333333333703
+    }
+  ],
+  "finishedAt": "2026-12-11T13:17:14.957Z"
+}

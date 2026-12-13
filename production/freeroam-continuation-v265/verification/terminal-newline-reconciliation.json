@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Remove only an extra terminal blank line from one test. All JavaScript tokens, comments and assertions are byte-identical. No production change or repeated test required.",
+  "path": "tests/clan-leader-shoulder-mount-v265.test.mjs",
+  "beforeSha256": "6fd876a2adf4d752a45a468bbabfee83d0461205a90b7e6626ec777b97cbb3f3",
+  "afterSha256": "afe95727ea47eee25ea9daf2e80343a55304ac14e0dcaf8eb4ce3a37aec60801",
+  "bytesRemovedAtEnd": 1,
+  "tokenContentByteIdentical": true,
+  "rawDiagnosticWhitespacePreserved": [
+    "production/freeroam-continuation-v265/verification/attempts/2026-12-11T01-05-34Z/unit-tests.stdout.log"
+  ]
+}

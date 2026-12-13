@@ -1,0 +1,43 @@
+{
+  "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+  "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9",
+  "bytes": 203731,
+  "mode": "RGBA",
+  "dimensions": [
+    2172,
+    724
+  ],
+  "alphaRange": [
+    0,
+    255
+  ],
+  "alphaNonzeroPixels": 88535,
+  "alphaOpaquePixels": 13,
+  "alphaPartialPixels": 88522,
+  "alphaBounds1": [
+    55,
+    209,
+    2074,
+    529
+  ],
+  "alphaBounds128": [
+    103,
+    338,
+    2068,
+    386
+  ],
+  "alphaBounds255": [
+    104,
+    338,
+    134,
+    371
+  ],
+  "allOuterImageBordersTransparent": true,
+  "alpha128Components": 1,
+  "alpha128ComponentSizesDescending": [
+    60987
+  ],
+  "saturatedRedOrGreenPixelsAtAlpha128": 0,
+  "readOnlyPixelAnalysis": true,
+  "pixelEditingPerformed": false
+}

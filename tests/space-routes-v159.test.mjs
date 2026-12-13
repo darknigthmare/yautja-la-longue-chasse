@@ -232,9 +232,14 @@ test('accord W3-S18 : poste confirmé, décision explicite, passage borné et ar
  assert.equal(travelling.w3S18Passage,undefined);
  assert.deepEqual(travelling.trip.manifest.w3S18Passage,agreed.w3S18Passage);
  assert.equal((await attempt(travelling)).accepted,false);
+ // The real campaign callback commits each accepted route action. Its V8
+ // clock guard must see the engaged trip before its eventual arrival.
+ assert.equal(saves.writeSaveWithStatus({...blooded(),spaceRoutesV159:travelling},campaign,key).persisted,true);
  for(let step=0;step<7&&travelling.trip;step++){
   const action=routes.pendingSpaceIncidentV159(travelling)?{kind:'choose',option:0}:{kind:'advance'};
   travelling=act(travelling,action).state;
+  assert.equal(saves.writeSaveWithStatus({...blooded(),spaceRoutesV159:travelling},campaign,key).persisted,true,
+   `étape ${step+1} durable avant la commande suivante`);
  }
  assert.equal(travelling.trip,null);
  assert.deepEqual(travelling.arrivals[0].w3S18Passage,agreed.w3S18Passage);

@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "createdAtUtc": "2026-12-11T01:30:26.844862+00:00",
+  "baseCommit": "8a535b4829800832c3a04e0e927c7f541200b87d",
+  "branch": "feature/biomask-lifecycle-v1-20261210",
+  "pullRequest": 319,
+  "status": "PASS_TARGETED_BEHAVIOR_BROWSER_AND_STATIC_WITH_LIMITATIONS",
+  "scope": "V4 ground projectile collision in HuntCanvas, remote Isles physical biomask audio, explicit conservative legacy capture reconciliation and the V3 terminal type error fix.",
+  "behavior": {
+    "distinctTests": 229,
+    "distinctTestFiles": 18,
+    "passed": 229,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "files": [
+      "tests/biomask-campaign-hunt-v2.test.mjs",
+      "tests/biomask-campaign-save-v2.test.mjs",
+      "tests/biomask-capture-checkpoint-v1.test.mjs",
+      "tests/biomask-ground-contact-v4.test.mjs",
+      "tests/biomask-ground-hunt-v4.test.mjs",
+      "tests/biomask-hunt-integration-v1.test.mjs",
+      "tests/biomask-lifecycle-v1.test.mjs",
+      "tests/biomask-presentation-v1.test.mjs",
+      "tests/biomask-reserve-reconciliation-v4.test.mjs",
+      "tests/biomask-specialized-hosts-v3.test.mjs",
+      "tests/game-client-reserve-capture-v2.test.mjs",
+      "tests/isles-biomask-network-v3.test.mjs",
+      "tests/isles-biomask-sfx-v4.test.mjs",
+      "tests/isles-remote-audio-v270.test.mjs",
+      "tests/isles-room-coalescing-v271.test.mjs",
+      "tests/isles-room-v1.test.mjs",
+      "tests/isles-vocal-protocol-v270.test.mjs",
+      "tests/reserve-capture-expedition-v2.test.mjs"
+    ],
+    "batches": [
+      {
+        "name": "ground-runtime",
+        "tests": 87,
+        "process": "ground/runtime-regression-process.json"
+      },
+      {
+        "name": "audio",
+        "tests": 74,
+        "report": "audio/verification.json"
+      },
+      {
+        "name": "reserve-reconciliation",
+        "tests": 69,
+        "report": "reserve-reconciliation/verification.json"
+      }
+    ],
+    "deduplicated": {
+      "file": "tests/biomask-capture-checkpoint-v1.test.mjs",
+      "count": 1
+    },
+    "afterTypeCorrections": {
+      "tests": 34,
+      "alreadyIncludedInDistinctTotal": true,
+      "process": "final-model-regression/post-type-tests-process.json"
+    }
+  },
+  "browser": [
+    {
+      "report": "free-browser-final/verification.json",
+      "status": "PASS",
+      "checks": 7,
+      "captures": 3,
+      "recordedSourceCount": 983,
+      "finalSourceMismatches": []
+    },
+    {
+      "report": "network-audio-browser-verified/verification.json",
+      "status": "PASS",
+      "checks": 13,
+      "captures": 7,
+      "recordedSourceCount": 985,
+      "finalSourceMismatches": []
+    }
+  ],
+  "typescript": {
+    "status": "PASS_19_EXPLICIT_TARGETS",
+    "checker": "scripts/typecheck-biomask-targets-v4.mjs",
+    "targets": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/IslesModeV1.tsx",
+      "app/game/ReserveCaptureExpeditionRunV2.tsx",
+      "app/game/biomaskGroundContactV4.ts",
+      "app/game/biomaskPresentationV1.ts",
+      "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+      "app/game/isles/islesBiomaskSfxV4.ts",
+      "app/game/isles/islesNetClientV1.ts",
+      "app/game/isles/islesRealtimeV1.ts",
+      "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+      "app/game/isles/islesRoomV1.ts",
+      "app/game/save.ts",
+      "app/game/systems/biomaskLifecycleV1.ts",
+      "app/game/systems/biomaskReserveCaptureV3.ts",
+      "app/game/systems/biomaskReserveEntryV3.ts",
+      "app/game/systems/biomaskReserveReconciliationV4.ts",
+      "app/game/systems/campaignSaveLimitsV1.ts",
+      "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "tests/browser/isles-biomask-peer-v3.fixture.tsx"
+    ],
+    "runs": [
+      {
+        "report": "typecheck/ts-models-final.json",
+        "targets": [
+          "app/game/systems/biomaskLifecycleV1.ts",
+          "app/game/biomaskPresentationV1.ts",
+          "app/game/biomaskGroundContactV4.ts",
+          "app/game/isles/islesBiomaskSfxV4.ts",
+          "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+          "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+          "app/game/isles/islesNetClientV1.ts",
+          "app/game/isles/islesRealtimeV1.ts",
+          "app/game/isles/islesRoomV1.ts",
+          "app/game/systems/biomaskReserveCaptureV3.ts",
+          "app/game/systems/biomaskReserveEntryV3.ts",
+          "app/game/systems/biomaskReserveReconciliationV4.ts",
+          "app/game/systems/campaignSaveLimitsV1.ts",
+          "app/game/systems/reserveCaptureExpeditionV2.ts"
+        ],
+        "diagnosticCount": 0,
+        "resolvedSourceFiles": 1135,
+        "recordedProjectSourceHashes": 944,
+        "finalSourceMismatches": []
+      },
+      {
+        "report": "typecheck/ts-hunt-final.json",
+        "targets": [
+          "app/game/HuntCanvas.tsx"
+        ],
+        "diagnosticCount": 0,
+        "resolvedSourceFiles": 1120,
+        "recordedProjectSourceHashes": 929,
+        "finalSourceMismatches": []
+      },
+      {
+        "report": "typecheck/ts-isles.json",
+        "targets": [
+          "app/game/IslesModeV1.tsx"
+        ],
+        "diagnosticCount": 0,
+        "resolvedSourceFiles": 1752,
+        "recordedProjectSourceHashes": 1030,
+        "finalSourceMismatches": []
+      },
+      {
+        "report": "typecheck/ts-save-fixtures.json",
+        "targets": [
+          "app/game/save.ts",
+          "app/game/ReserveCaptureExpeditionRunV2.tsx",
+          "tests/browser/isles-biomask-peer-v3.fixture.tsx"
+        ],
+        "diagnosticCount": 0,
+        "resolvedSourceFiles": 1756,
+        "recordedProjectSourceHashes": 1033,
+        "finalSourceMismatches": []
+      }
+    ],
+    "scopeLimit": "Uses real configuration and resolved dependencies, but requests semantic diagnostics only for explicit target files; not a whole-program or Next build.",
+    "gameClient": {
+      "status": "NOT_COMPLETED_HEAP_LIMIT",
+      "attempts": [
+        "typecheck/ts-client-process.json",
+        "typecheck/ts-client-final-process.json"
+      ],
+      "heapMiB": [
+        1300,
+        1750
+      ]
+    }
+  },
+  "lint": {
+    "standardDistinctFiles": 28,
+    "files": [
+      "app/game/ReserveCaptureExpeditionRunV2.tsx",
+      "app/game/biomaskGroundContactV4.ts",
+      "app/game/biomaskPresentationV1.ts",
+      "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+      "app/game/isles/islesBiomaskSfxV4.ts",
+      "app/game/isles/islesNetClientV1.ts",
+      "app/game/isles/islesRealtimeV1.ts",
+      "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+      "app/game/isles/islesRoomV1.ts",
+      "app/game/save.ts",
+      "app/game/systems/biomaskLifecycleV1.ts",
+      "app/game/systems/biomaskReserveCaptureV3.ts",
+      "app/game/systems/biomaskReserveEntryV3.ts",
+      "app/game/systems/biomaskReserveReconciliationV4.ts",
+      "app/game/systems/campaignSaveLimitsV1.ts",
+      "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "scripts/qa-isles-biomask-peer-v3.mjs",
+      "scripts/serve-isles-room-v1.mjs",
+      "scripts/typecheck-biomask-targets-v4.mjs",
+      "tests/biomask-ground-contact-v4.test.mjs",
+      "tests/biomask-ground-hunt-v4.test.mjs",
+      "tests/biomask-reserve-reconciliation-v4.test.mjs",
+      "tests/biomask-specialized-hosts-v3.test.mjs",
+      "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+      "tests/game-client-reserve-capture-v2.test.mjs",
+      "tests/helpers/biomask-capture-host-v4.mjs",
+      "tests/helpers/biomask-hunt-runtime-v1.mjs",
+      "tests/isles-biomask-sfx-v4.test.mjs"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "finalRunnerRepeat": "lint/runner-lint-final-process.json",
+    "gameClientHooksOnly": "lint/client-hooks-process.json",
+    "fullHostNextReactLint": "NOT_CLAIMED"
+  },
+  "build": {
+    "nextLocal": "NOT_RUN",
+    "publicationBuild": "READ_PR_CHECKS_AFTER_PUBLICATION",
+    "v3Failure": "baseline-static/vercel-type-error.json",
+    "v3FailureCode": "TS2352",
+    "v3FailureCorrection": "Actual terminal report guard plus typed local variable; targeted checker passes."
+  },
+  "provenance": {
+    "sourceSnapshotCapturedAtPackaging": true,
+    "browserAndFinalTypecheckHashMapsMatchCurrentFiles": true,
+    "historicalReportsNotRewritten": true,
+    "audioInitialHashes": "Initial audio report predates the explicit point guard. Final 18 audio tests were repeated in the 34-case post-type run; current source hashes are below.",
+    "stateInitialRuntime": "State tests preceded the interface-to-closed-type-alias correction; the 16 reconciliation cases were repeated afterward.",
+    "runtimeHashScope": "Final packaging snapshot is not a claim that all sources were hashed at each Node test start."
+  },
+  "limitations": [
+    "No cinematic 1:1 image/sound certification; existing art unchanged, procedural poses/timings and original synthesized audio.",
+    "Ground projectile damage integrated only in HuntCanvas; no Isles ground-object contact, melee, explosion or physical impulse added.",
+    "Ground contact uses a tight rotated alpha bounding rectangle, not inner transparent holes or an exact 3D shell.",
+    "Remote browser scenario uses one real graphical observer and a production Node owner with declared positions/head contacts; no two simultaneous graphical clients or hosted Supabase claim.",
+    "Native Web Audio source starts, context and buses are checked, not acoustic recording or listening fidelity.",
+    "Legacy capture adoption panel is covered through the real host under Node, not by the two Chromium recipes.",
+    "Targeted TypeScript and lint do not establish full GameClient/Next build success.",
+    "Existing autosave cadence retained; no guaranteed final write after external browser/process crash.",
+    "Cooperative network retained; no authoritative combat server or target-device performance measurement."
+  ],
+  "sourceSnapshot": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 731256,
+      "sha256": "f792c1731ee672f6ec4b2c6472205e27514a7351af5123ca8fd294911c56053f"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1060534,
+      "sha256": "fb0bafd4a5641941b471b0d261d821abe40ed202127b7bca63bfadcb53653c46"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 216006,
+      "sha256": "d218df57dd8d3a3adbfea5747007bd5ebdcab7c020f83960cb2337a46769c353"
+    },
+    {
+      "path": "app/game/ReserveCaptureExpeditionRunV2.tsx",
+      "bytes": 5946,
+      "sha256": "3df6b8cefb4a1c00709a5b6d43d642df871151e7bc4831b05f27b881dd77e5e5"
+    },
+    {
+      "path": "app/game/biomaskGroundContactV4.ts",
+      "bytes": 8395,
+      "sha256": "72ead7da9a2e0d73f841096e923c968fe789a9b09539cb98c84aecee4645c573"
+    },
+    {
+      "path": "app/game/biomaskPresentationV1.ts",
+      "bytes": 23279,
+      "sha256": "47c578214057637ef58ea3e41225c072c104545fd41527adb7b1c694ca279ecd"
+    },
+    {
+      "path": "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+      "bytes": 10378,
+      "sha256": "1724d0cbe69bc93ca250859ab1844590e145830f1010cbc38f39fff6fcf6f45a"
+    },
+    {
+      "path": "app/game/isles/islesBiomaskSfxV4.ts",
+      "bytes": 5757,
+      "sha256": "5562d087aff0200cc94d6d86928f6554e4c1dc9d663b0e1d246adab20dcd7431"
+    },
+    {
+      "path": "app/game/isles/islesNetClientV1.ts",
+      "bytes": 12864,
+      "sha256": "a0b9e3bf75022e70fc35f9d7cbc40d6bed4aa125551c00562cf25ca0e9f82829"
+    },
+    {
+      "path": "app/game/isles/islesRealtimeV1.ts",
+      "bytes": 39050,
+      "sha256": "eab70c2c2524e7e0f0c329cb345ece90b6827f0372c90f8566f6cd173d7165d1"
+    },
+    {
+      "path": "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+      "bytes": 8281,
+      "sha256": "d2c4847581d48e7c4f022d2ffa6fe06c00eec9298f43a3e3e5683c98ca2c1ace"
+    },
+    {
+      "path": "app/game/isles/islesRoomV1.ts",
+      "bytes": 29569,
+      "sha256": "2f07944990b43d406fa5d28e1095ba3c7620f20d45dc3e0f9fdcff267873663d"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 186447,
+      "sha256": "4ab1b072c0ddcc855840f52c5cb34abbc139e7a0482e9e340b2cd1a0a455da81"
+    },
+    {
+      "path": "app/game/systems/biomaskLifecycleV1.ts",
+      "bytes": 20922,
+      "sha256": "f28af1c206c5fa4b4fa9a0dcfc82b594cad1022636abcd082597c037d579e1b1"
+    },
+    {
+      "path": "app/game/systems/biomaskReserveCaptureV3.ts",
+      "bytes": 11899,
+      "sha256": "28d5dff05e2d8408c7f2f34a756a0c94f215c19be900357a38e3b9e4fbee9df0"
+    },
+    {
+      "path": "app/game/systems/biomaskReserveEntryV3.ts",
+      "bytes": 2687,
+      "sha256": "a9643d2423b9c94b8c2bf7bd8aac66f3c91d1a8f095134cfb9cd50edc680e7c7"
+    },
+    {
+      "path": "app/game/systems/biomaskReserveReconciliationV4.ts",
+      "bytes": 16995,
+      "sha256": "e2e9a17087e12d64c3a5bd34e0635d033462427edb49a091ec2af7c4e2e2a123"
+    },
+    {
+      "path": "app/game/systems/campaignSaveLimitsV1.ts",
+      "bytes": 182,
+      "sha256": "dd5b7ca641a8e585fab82a1328c7610f40b60eec8586a67ac83ba6d70db8a49f"
+    },
+    {
+      "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "bytes": 56041,
+      "sha256": "3127a7b043142c4fc0409ce6a791ccc7323bcc5043d28258b7f8b73f554cbd5c"
+    },
+    {
+      "path": "docs/gameplay/biomask-ground-contact-v4.md",
+      "bytes": 12742,
+      "sha256": "ac94c0d4deef97a6eb7799ebc74475e638dc4a6ec527a6b113c942bfea51ce1d"
+    },
+    {
+      "path": "docs/gameplay/biomask-lifecycle-v4.md",
+      "bytes": 7378,
+      "sha256": "a37e8568b87b8a06b21074f05a383b52ac97f18a8fb080af83b0920d5a5ac511"
+    },
+    {
+      "path": "docs/gameplay/biomask-reserve-reconciliation-v4.md",
+      "bytes": 6782,
+      "sha256": "714e0479804aecc6bbc0c7ee19ac9ef5ab27af9f25bd76d31d7c3a65d1e95b5b"
+    },
+    {
+      "path": "docs/gameplay/isles-biomask-audio-v4.md",
+      "bytes": 11345,
+      "sha256": "fb9db6795c8312d3f4ff111e0d354162310ff92990fa70091665cc6973102cbb"
+    },
+    {
+      "path": "scripts/qa-isles-biomask-peer-v3.mjs",
+      "bytes": 37063,
+      "sha256": "d38a12d019292f87031467ca90a18c385a35a4c00c2f170450db5d81c2aed5b6"
+    },
+    {
+      "path": "scripts/serve-isles-room-v1.mjs",
+      "bytes": 11269,
+      "sha256": "91bcac23c52c8cbc9e260d334903eb7f6563997e20d6cecb50d16c41f299d552"
+    },
+    {
+      "path": "scripts/typecheck-biomask-targets-v4.mjs",
+      "bytes": 6099,
+      "sha256": "20b598ce37e8503dc117492205733cd02061d4cbf686df8b37c8f4021629ef0d"
+    },
+    {
+      "path": "tests/biomask-ground-contact-v4.test.mjs",
+      "bytes": 14642,
+      "sha256": "f0cd000811e01d71a259b6be558c1f212ceffe2d2e5be6afd3bf5bed08694c29"
+    },
+    {
+      "path": "tests/biomask-ground-hunt-v4.test.mjs",
+      "bytes": 7937,
+      "sha256": "8ecd911c5075d1fda73ed0d3eb92804977409652102a1de6578382636bf2eadd"
+    },
+    {
+      "path": "tests/biomask-reserve-reconciliation-v4.test.mjs",
+      "bytes": 16846,
+      "sha256": "e04214f8071cdc27fa8c916e8c727695d993f6b17d55fb6828894a6fbf89fe90"
+    },
+    {
+      "path": "tests/biomask-specialized-hosts-v3.test.mjs",
+      "bytes": 36699,
+      "sha256": "fffb886f8ef664a50aacbfd5d06658d9b375f81e102d5c22af69b0510705331a"
+    },
+    {
+      "path": "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+      "bytes": 7770,
+      "sha256": "f460403568df3ecfca8bce515158d89d8dc835feb6baf364428a0e774db4d262"
+    },
+    {
+      "path": "tests/game-client-reserve-capture-v2.test.mjs",
+      "bytes": 30844,
+      "sha256": "a393f0bbc5310512c75fd04225361eb309b9d7f9eee907221b75255955845793"
+    },
+    {
+      "path": "tests/helpers/biomask-capture-host-v4.mjs",
+      "bytes": 10843,
+      "sha256": "59af030f944a2f45d678c7fdfc336bda0cc1a58db06ba80fd2af2a423f4ba840"
+    },
+    {
+      "path": "tests/helpers/biomask-hunt-runtime-v1.mjs",
+      "bytes": 4418,
+      "sha256": "1b0456140a59a384587007408cebbe01b47eba4bbccbcb2ef90e073b2f7eb7ac"
+    },
+    {
+      "path": "tests/isles-biomask-sfx-v4.test.mjs",
+      "bytes": 29722,
+      "sha256": "2417e2aa4985bce0719091f56ce1367ae0c2075842515df955600661f72de46e"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "production/biomask-lifecycle-v4/README.md",
+      "bytes": 10252,
+      "sha256": "81d3caa29e94b685850b589676c258a168b221817b5b157a7b260930b869cb82"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/audio/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/audio/network-regressions-process.json",
+      "bytes": 2582,
+      "sha256": "41ddd20744fcd8ccf79ac66a88caac76d1d219830c27f3c6ded253e54f80b317"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/audio/network-regressions.log",
+      "bytes": 6851,
+      "sha256": "1938aed8a88380dc112a779d34c64881190c5bc8ad9e0dd8a2e52deae74f3b5a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/audio/protocol-tests.log",
+      "bytes": 2311,
+      "sha256": "2725f4efc2762fd6a556bb28cf857737b300f387a69afd8c7015e15c44efaa2e"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/audio/verification.json",
+      "bytes": 3684,
+      "sha256": "46edf604df4cc3413abd352a4e7276b04420136c4bd3526fd7d0832bc7437bf0"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/baseline-static/models.json",
+      "bytes": 693,
+      "sha256": "b2a5cb9acb3ef618eacf8a38b0b1e2e14e0034e685984992ee9414df30c5ca2e"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/baseline-static/models.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/baseline-static/vercel-type-error.json",
+      "bytes": 3584,
+      "sha256": "2064fa9f32f9b57710890187410032bd0e4c754a7496111b0a44406e190c8d38"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/final-model-regression/post-type-tests-process.json",
+      "bytes": 467,
+      "sha256": "465514699fb51b394791bd41aed4b88784f9d0713d6dcf519911bcb34f0c5a4c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/final-model-regression/post-type-tests.log",
+      "bytes": 3942,
+      "sha256": "9f94e5e5aa116532c3cba3bfea7fa76a606f587e8ddf5348f6b9238ee18d6598"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-after-type-fix/01-real-head-hit-mask-65.png",
+      "bytes": 168276,
+      "sha256": "fa14b301de20eaa5d24f0c9648468892b52421c0c1a07e07f471be58f82231b1"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-after-type-fix/02-real-broken-mask-ground.png",
+      "bytes": 127218,
+      "sha256": "e1420c6f001da882790c32ce84a51ccc8d9f66de6ef2cab5cb8db785cb7605c4"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-after-type-fix/03-write-refused-exit-retained.png",
+      "bytes": 95735,
+      "sha256": "f0bad961e9c41cd9d1c6959df9ec0a71d566853929fc994bd6e904a6fecbb268"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-after-type-fix/process.json",
+      "bytes": 454,
+      "sha256": "0975c72bcda3cfb79f8f46ea34faf6e983b0aa69f348a28463f50987eab62b75"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-after-type-fix/runner.log",
+      "bytes": 721,
+      "sha256": "b0bed27b82ec30d96f95f164d2bc7b409e8ea83f616bcc0baf4049aecefadef4"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-after-type-fix/verification.json",
+      "bytes": 170786,
+      "sha256": "4ec73ce15c2360508eff81daf6091585d41f05e9186e45e16f959ce454db578a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-final/01-real-head-hit-mask-65.png",
+      "bytes": 168028,
+      "sha256": "fd5ab19ee40c26e3055260e32cbf143f7d83b037a16628b18b4033a8b5f6e34e"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-final/02-real-broken-mask-ground.png",
+      "bytes": 127126,
+      "sha256": "506199415f2edc5f46dcf42fc3a3743c58e702ffbb56b9edde4fa176ec7fd3d9"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-final/03-write-refused-exit-retained.png",
+      "bytes": 95735,
+      "sha256": "f0bad961e9c41cd9d1c6959df9ec0a71d566853929fc994bd6e904a6fecbb268"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-final/free-browser-process.json",
+      "bytes": 470,
+      "sha256": "0cc0db9d988a5aff80e5580a88a614ffa52255022db596dda393a5cb39555baa"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-final/free-browser.log",
+      "bytes": 721,
+      "sha256": "7ebb64a2bf44e25aa2676421dc1b284e9e8e167947ad4f67686330dde7050ae0"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/free-browser-final/verification.json",
+      "bytes": 171459,
+      "sha256": "3aa78c68ec7de727cc992eb5ac3234ae365a27c5537b5e84c8c5ef481b08dc92"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/ground/runtime-regression-process.json",
+      "bytes": 686,
+      "sha256": "6162f868890490ede06947f4a8a694babb7907b94eb0433eebb70aef52176a8a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/ground/runtime-regression.log",
+      "bytes": 8986,
+      "sha256": "b1d88b7e2669a697833d8a4d02aca54b6df3373172154fc11fc39641eec31ec7"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/ground/runtime-tests-initial-process.json",
+      "bytes": 213,
+      "sha256": "011a7865bff6b53130e8c384fada59c4cedc8ec0426a9d984413b495ed5e9024"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/ground/runtime-tests-initial.log",
+      "bytes": 1494,
+      "sha256": "00ecbb513e54f20e0b950616dd7b0bc7e28f5d882b6855dd5f2000993519f7f1"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/aux-lint-process.json",
+      "bytes": 471,
+      "sha256": "0fcc31a8f002a5c7ec7edce81a227ebe614ceb8ca37170c8fe236c61cd800ef3"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/aux-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/client-hooks-process.json",
+      "bytes": 350,
+      "sha256": "bf7f7a38fb6b4459c8daf906b921bae9591003d34ce3e9c9a9f2c266e23f1e25"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/client-hooks.log",
+      "bytes": 91,
+      "sha256": "5f832972f384e47381e1b8800eb7825fe61cf73f93e11fe6e2bacb7efa7a7491"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/runner-lint-final-process.json",
+      "bytes": 394,
+      "sha256": "c44efeb5e57d7e0c19b479bfcf422946b9d83d98c9411f3975ea2097ea60a16d"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/runner-lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/scoped-lint-process.json",
+      "bytes": 1522,
+      "sha256": "982a4329576788f2266bb231e5760f23e21d029d605688b53ecdc1892f2a2af9"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/lint/scoped-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser/failure-0.png",
+      "bytes": 157310,
+      "sha256": "d3e5cdf39ce48fa518a601a0c9b2f640cbd5af872dd2264a5c79e9b1eb34bceb"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser/network-browser-process.json",
+      "bytes": 510,
+      "sha256": "7eef3c9c501a23878c8f90a5091f45a1897b9700f0021bdea18fac5994277ce9"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser/network-browser.log",
+      "bytes": 2103,
+      "sha256": "b9f8f22f40929e139ff5d09433745447355df036375dc249dc952c4b038d3466"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser/verification.json",
+      "bytes": 169292,
+      "sha256": "aff3c07123458f72ca1ced91fb4ca2aade1a6fd4defa55c39ae57608cee65ea6"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/01-observer-two-native-hunters.png",
+      "bytes": 187051,
+      "sha256": "3c6ba8df19c7e15a4d6baf6360c49de5a77d73fa7fd787d4236d7c12841ba3e4"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/02-native-disconnected.png",
+      "bytes": 123287,
+      "sha256": "0b1ca8ceb24f4e4e3174f2a13e4a635935ecd2393cd55dd17aa275cc84e59d8c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/03-exact-remote-ground-mask.png",
+      "bytes": 20878,
+      "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/05-unmasked-owner-without-ground-duplicate.png",
+      "bytes": 141340,
+      "sha256": "09b5505be8086c94f55c0093aecfe9fce8b5a2ee6ff855e028ac0756a0a40829"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/06-ground-remains-after-owner-walks.png",
+      "bytes": 20878,
+      "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/07-reconnected-owner-mask-equipped.png",
+      "bytes": 134780,
+      "sha256": "66d884033fc17dd0a70fbb59b577460a1af384b7dc38e6bd73be5628b5f70cbe"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/08-broken-remote-ground-mask.png",
+      "bytes": 20939,
+      "sha256": "8101e0c5a8ddaa17700998780c136f78a1c746ed49ac66130b80b715f62a1cec"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/failure-0.png",
+      "bytes": 94910,
+      "sha256": "f0723e6dfbb244fb53198e4a44a31a5c613d3c624a4d744ea0e36d48b25dec6a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/network-browser-final-process.json",
+      "bytes": 528,
+      "sha256": "819d9251b85708caa971968e52a07ff36c95303fff3ebe665a5495a327665a93"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/network-browser-final.log",
+      "bytes": 3036,
+      "sha256": "882332c1c63e2eab0f353f9adc02eb056b3a6528d0581c1154ba48d705b3ee64"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-final/verification.json",
+      "bytes": 183481,
+      "sha256": "953d8cd3ca1bb4a99c38bbd7e4a70f3793c12a1901bac79c640f2f4859620a99"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/01-observer-two-native-hunters.png",
+      "bytes": 187149,
+      "sha256": "bccfce0764c67b9a883a4f5ff1cdd25f0e436b67badf381c962ef0b19a64dc3b"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/02-native-disconnected.png",
+      "bytes": 123287,
+      "sha256": "0b1ca8ceb24f4e4e3174f2a13e4a635935ecd2393cd55dd17aa275cc84e59d8c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/03-exact-remote-ground-mask.png",
+      "bytes": 20878,
+      "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/05-unmasked-owner-without-ground-duplicate.png",
+      "bytes": 139703,
+      "sha256": "347ae2c080378cd4fde22763a6e0e029ea50da8acb4d998b935c055745c3c83a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/06-ground-remains-after-owner-walks.png",
+      "bytes": 20878,
+      "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/07-reconnected-owner-mask-equipped.png",
+      "bytes": 137957,
+      "sha256": "ceef626855333f1a28c0121cad4ce8e39794c8e7726975cfdafd2e21c2187700"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/08-broken-remote-ground-mask.png",
+      "bytes": 20939,
+      "sha256": "8101e0c5a8ddaa17700998780c136f78a1c746ed49ac66130b80b715f62a1cec"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/network-browser-verified-process.json",
+      "bytes": 537,
+      "sha256": "15be26a38d3343f98917878282440699f3a9403e5e5f4f6442f72ab7b04bb99c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/network-browser-verified.log",
+      "bytes": 1648,
+      "sha256": "df15d2e02a4a37bf71e48dfb482fd61eea42cf3678df7244dae77b8e58e4511d"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/network-audio-browser-verified/verification.json",
+      "bytes": 178345,
+      "sha256": "62c62e2689e3515386c9fcb39c15c7671d94aa5d665248456e36dd51e98a3dbb"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/README.md",
+      "bytes": 3249,
+      "sha256": "a861078641fc68b8c1007eb2c013690c95a72f031887a9201f9e96b3eb07111f"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/new-suite-1-failure.log",
+      "bytes": 74865,
+      "sha256": "c62bb3f6b3bf2dbcb74eddd4ecf74584990e1b90560b338d85ba47724ecc7d59"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/new-suite-2-failure.log",
+      "bytes": 3761,
+      "sha256": "e5cc1e6e4f653f46fd15a6191028a00f4f6a83b484791c2c0c8daf49ce31490f"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/new-suite-3-final.log",
+      "bytes": 1752,
+      "sha256": "5c5e32ba24269e46f49dffc1b0d4c765d849c901ba99fa0b006edaf556ccaa38"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-biomask-campaign-save-v2.test.log",
+      "bytes": 895,
+      "sha256": "b695ee5c9c86bfe890adf93da94909e05ef0a314e96cc86db364cfb821f69148"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-biomask-capture-checkpoint-v1.test.log",
+      "bytes": 225,
+      "sha256": "c551b05a81fe1000a36fff5821d4c2ebd704e7306a2074f0ae3b217ef13f838d"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-biomask-specialized-hosts-v3.test.log",
+      "bytes": 2547,
+      "sha256": "e2cf695f053137b73808ae021c54bfa7e1550a57135b8126206645ad3955ce3a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-game-client-reserve-capture-v2.test.log",
+      "bytes": 1784,
+      "sha256": "090902a6158649cfc7f1918816d01f222f2cd8e05506dd21bcf3158221118482"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-reserve-capture-expedition-v2.test.log",
+      "bytes": 1412,
+      "sha256": "5b0e9bca4a65e24c20bbd159759e819d3a1fd0d9db6b91795d444bafafe30879"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/related-process-results-original.json",
+      "bytes": 1998,
+      "sha256": "82261e0cda10b494f21edc000eead41a63a901867beae5411a510ae5f071dfb3"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/reserve-reconciliation/verification.json",
+      "bytes": 21183,
+      "sha256": "c5932685b2eb80ff770e02cd9778c8739330af90e91c8c7ab27aa584c7e94e65"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/models-focused-process.json",
+      "bytes": 174,
+      "sha256": "992fa47fff722765f82c5d85de870c78b426c15be1d2b769b05d733ef0ca4c1c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/models-focused.json",
+      "bytes": 1414,
+      "sha256": "739cdc756af9107bded5650b16c36b689da8bbcdda8f685c3d19d91f5c1320cc"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/models-focused.log",
+      "bytes": 1276,
+      "sha256": "8dcdefc930ce4c7c9200c24421aff4f62106118be14d277a0af3f994f9995f89"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-client-final-process.json",
+      "bytes": 481,
+      "sha256": "2deb7115c6d7e4b14e398bbb5b1511f8937718bbe7d965b1b73db38040d3a79a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-client-final.log",
+      "bytes": 868,
+      "sha256": "176d80fa08be432fe9dfa6a3e8f52f8415b8d4c79958c3282297360d7b11e42d"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-client-process.json",
+      "bytes": 468,
+      "sha256": "3dc84142d9ad761e02cff819bd52cb7a1a4aa26572206b789d88365ca4a41c6c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-client.log",
+      "bytes": 809,
+      "sha256": "2770526d416b89a8d28e9571386bc37853ccef1c227a987d480f0e7c46bc7b32"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-hunt-final-process.json",
+      "bytes": 475,
+      "sha256": "36a0f4e30341c00565888add86fca013a35b750cf74e0159e58d287a82fb23cb"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-hunt-final.json",
+      "bytes": 108523,
+      "sha256": "4730e603cc8fa02dfbc842a1db3387a63798a703d97bdf02b6f7931debec60bf"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-hunt-final.log",
+      "bytes": 181,
+      "sha256": "20d5b56837df0d213f75d4e67619ce9dc9868505044f1c7012cede2864630d8a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-hunt-process.json",
+      "bytes": 463,
+      "sha256": "97c8eac2e58678abbd3476c04f2a4c3d6ec0d6c193a870e805f13a6468a58859"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-hunt.json",
+      "bytes": 108523,
+      "sha256": "ba03079fde4dd51f3ca918d6a20218231a83c27a3d7ef9a6ac15cbd412d131fc"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-hunt.log",
+      "bytes": 175,
+      "sha256": "5aa536b07034360dba7c25daba855d6ba5e84b991f02b3c86fe66a6ff62a7b29"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-isles-process.json",
+      "bytes": 466,
+      "sha256": "ee05504f8f64b190a6a5f1538803b3e44b2bda4b8e9fcb61d1b418dadd587a9c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-isles.json",
+      "bytes": 119837,
+      "sha256": "9e1807e00a3dcf2bcfcb726dc26c88ea0491f3784c5a05dd784000dda7749b4a"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-isles.log",
+      "bytes": 177,
+      "sha256": "22fbc6127a831dfe1a66456a85e0b0f10f128655a94a46c8190e12b2f599d255"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-models-final-process.json",
+      "bytes": 1102,
+      "sha256": "c959ac65c2e9381084326d82c57c50b3b15f3acc429025e89b371a3587e7d95c"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-models-final.json",
+      "bytes": 110827,
+      "sha256": "6ff90ee295ef4068481a50c3af2ecb5ecb8070cc9b1047178fcd42aee0afa332"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-models-final.log",
+      "bytes": 741,
+      "sha256": "4881ba3ee7a4457abfd2191460a087f448cbc728f9027d0e89d1f7889dc795de"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-models-process.json",
+      "bytes": 1090,
+      "sha256": "6da09974d3a9e703a79ba015e8d44826070b7fe1577e05eda55a6cfaa686264e"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-models.json",
+      "bytes": 111723,
+      "sha256": "eda3c6253325440635eb1637559785ea2b83894fe091fd4db6ec6dd1c76e1956"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-models.log",
+      "bytes": 1266,
+      "sha256": "c6eb5cca1a3227ed73aeb74941e0992b13ec39f6d9e9c705401325f0f06ef569"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-save-fixtures-process.json",
+      "bytes": 579,
+      "sha256": "84e7b467e7ba80b8eb3dc37ead4c86dda9f988ee4e0dddcec3fa806506aa8df7"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-save-fixtures.json",
+      "bytes": 120292,
+      "sha256": "a6a3388e0bba11ea92f110ecbd9bcfa2d4d44754c57e0439dd201831e903969d"
+    },
+    {
+      "path": "production/biomask-lifecycle-v4/typecheck/ts-save-fixtures.log",
+      "bytes": 272,
+      "sha256": "4026e7d1788feff990edae408470d9ccdd44a8b3d01eebfa45e44c31a2aee4a2"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "harnessSha256": "77ed0158a424573d732e34b41e3bafa92ace26d4e1c021307618abeff0eb3eb7",
+  "cases": [
+    "jotun",
+    "shield",
+    "drone",
+    "burn"
+  ],
+  "priorRunPreserved": "browser-final-03; Crossbolt passed eight mandatory checks there",
+  "productionChanges": [],
+  "resourceServerFixReport": "production/phg-mimicry-arsenal-20261210/v284/isles/native-kit-server-fix/verification.json",
+  "resourceServerFixSha256": "3bb0f6469ee1c9fc080571afd496b0ef39bede28fd8902c44c50a000389267ca"
+}

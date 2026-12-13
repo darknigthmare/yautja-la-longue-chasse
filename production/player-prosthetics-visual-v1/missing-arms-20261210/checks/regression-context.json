@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "ebc1d32e4098bba1f180e70c61dbadd885bad136",
+  "workingTreeAtStart": "",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/player-prosthetics-browser-reload-v1.test.mjs",
+    "tests/player-prosthetics-campaign-v1.test.mjs",
+    "tests/player-prosthetics-native-combat-v1.test.mjs",
+    "tests/player-prosthetics-return-v1.test.mjs",
+    "tests/player-prosthetics-v1.test.mjs",
+    "tests/player-prosthetics-visual-v1.test.mjs",
+    "tests/campaign-checkpoint-navigation-v1.test.mjs",
+    "tests/user-hunter-part-fit-v251.test.mjs",
+    "tests/homeworld-traversal-avatar-v246.test.mjs",
+    "tests/user-hunter-variants.test.mjs",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/hunter-equipment-colors.test.mjs",
+    "tests/modular-weapon-melee-render.test.mjs",
+    "tests/produced-arsenal-wrist-side.test.mjs",
+    "tests/produced-bow-nocking-lot16.test.mjs",
+    "tests/hunter-caster-colors-lot14.test.mjs",
+    "tests/golden-angel-scabbard-render-v252.test.mjs"
+  ],
+  "exitCode": 0
+}

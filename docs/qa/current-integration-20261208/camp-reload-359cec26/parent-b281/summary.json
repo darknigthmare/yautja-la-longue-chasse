@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "HISTORICAL_PARENT_RESULT_NOT_NEW_SOURCE_QUALIFICATION",
+  "sourceCommit": "b281d31fac0823dd44636b9988153128db9fb7dd",
+  "workflowRunId": 48765544970,
+  "workflowJobId": 149916194034,
+  "workflowConclusion": "success",
+  "sourceTree": "0401a5324b0fdd22044c0bbe71461284f464b6e0",
+  "sourceAppTree": "bc84b1e12da515a5981f790e0173191c9d05e47a",
+  "report": {
+    "file": "pod-report.json.gz",
+    "uncompressedBytes": 878844,
+    "uncompressedSHA256": "7daa9692fed7d97851b530e3e86fcedf9d2ffd417fc1820cca0a1262ad372dfd"
+  },
+  "passedChecks": 10,
+  "failedChecks": 0,
+  "captures": 8,
+  "errors": 0,
+  "consoleErrors": 0,
+  "missingAssets": 0,
+  "failedRequests": 0,
+  "storageOperations": 0,
+  "databaseOpens": 0,
+  "scope": "Atmospheric shutters and heating, natural triad handoff, safe remote pod controls, native in-memory suspend/resume, single-pod and ship exclusions, isolated reset/reload. No campaign durability, art approval or performance qualification.",
+  "artifact": {
+    "id": 16514076373,
+    "bytes": 46315911,
+    "sha256": "a503f2f8a5651a3df0511cb80a84ffd6fe7e63592cad57fbb973a7094e523c98",
+    "downloadedAndCrcChecked": true,
+    "largeVideoArchiveNotRepublishedInThisAdmission": true
+  }
+}

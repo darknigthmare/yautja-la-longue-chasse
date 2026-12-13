@@ -17,6 +17,7 @@ const bundled = await build({
     contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
 export { clearHuntScoutTargetV4, hunterAppearanceHasMask, makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { boardingNativeHuntLifecycleV14, attachBoardingNativeHuntLifecycleV14, boardingNativePersistenceV13, checkpointBoardingNativeHuntV14, persistencePayloadFor, ritePersistenceKeyV77, huntPodRecoveryPersistenceKey, medicompPersistenceKey, heritageFieldMarkerV152, heritageFieldHuntsV152 }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112"; export {interruptPredatorLeap} from "./systems/predatorLeapHunt";
 export { createMimicryAudioV275 } from "./systems/mimicryAudioV275";
+export { biomaskForRetryV1, biomaskOnlineV1 };
 export { createMimicryPreviewV277 } from "./systems/mimicryPreviewV277";
 export { resolveMimicryProgramV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
 export { normalizeMimicryProgramV275 } from "./systems/mimicryProgramV275";`,
@@ -99,6 +100,9 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     frozenSupportSortieV2: undefined, frozenFieldSupplyFlightV3: undefined,
     frozenPlayerInjuryModeV1: "standard", frozenPlayerTraumaEnabledV1: false,
     frozenReserveCaptureV2: undefined,
+    // Capture the same optional departure snapshot as the mounted component;
+    // the default movement hunt has no campaign biomask flight.
+    frozenBiomaskFlightV2: state.biomaskFlightV2 === undefined ? undefined : structuredClone(state.biomaskFlightV2),
     frozenNativeBoardingV13: false, nativeDecisionNotifiedV13: false,
     setOpeningHint(hint) { environment.openingHint = hint; },
     // The optional hound is absent from this movement fixture.

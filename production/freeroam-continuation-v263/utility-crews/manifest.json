@@ -1,0 +1,159 @@
+{
+  "version": 263,
+  "status": "PASS",
+  "scope": "Physical counter crew work and explicit empty-rig inspection only",
+  "noCommitOrPublicationByAgent": true,
+  "evidence": {
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-03-49.887Z/failure.json": {
+      "sha256": "5805876f16cbcc9dc747b02ef8abb4e8b213df8f633b4017cc79ad5e8493cc55",
+      "bytes": 118731
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-03-49.887Z/seed.json": {
+      "sha256": "f4f99bafbcca3814427b31eaab6533f97e8394ac58ff060aef686b1377b5f5a3",
+      "bytes": 17019
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/01-forge-bare-paid-paused.jpg": {
+      "sha256": "c45b0aa77c765747561ef294821329c36f5fe29220264e6d63f608dcde980090",
+      "bytes": 235255
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/02-forge-module-working.jpg": {
+      "sha256": "62bf91b14560e65fb889d97578aa70047b912aeccfed182d77337004de46e6e6",
+      "bytes": 239220
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/03-hauler-bare-empty-rig.jpg": {
+      "sha256": "e78df4e408a4ffad2bbb21130daf9aa91100ab4cf5ba1a0c20db87a905d71b10",
+      "bytes": 213301
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/04-missing-source-blocks-work.jpg": {
+      "sha256": "1403576ffacecd26183d9f7abfa895f5269b907af3ba2deec91413340a532a7a",
+      "bytes": 101555
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/receipt.json": {
+      "sha256": "18f8bb3aab4e5bc4801140aa5ba3c804eb23896f669b0a0b76387e5ee98d10aa",
+      "bytes": 155590
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/seed.json": {
+      "sha256": "f4f99bafbcca3814427b31eaab6533f97e8394ac58ff060aef686b1377b5f5a3",
+      "bytes": 17019
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-17-12.081Z/failure.json": {
+      "sha256": "1caf5f58f41999ef7d967e1e29008d1febd5f3982ad7d84ea94ee86df970de5e",
+      "bytes": 120613
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-17-12.081Z/seed.json": {
+      "sha256": "f4f99bafbcca3814427b31eaab6533f97e8394ac58ff060aef686b1377b5f5a3",
+      "bytes": 17019
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-21-01.707Z/05-forge-paid-quote-kept-during-pause.jpg": {
+      "sha256": "1550af459705983c9557fdc55967496a95b590a7ad1cb267e74df9f9c8cf5675",
+      "bytes": 241116
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-21-01.707Z/receipt.json": {
+      "sha256": "dadb95852f8a89e7715a60c1181ab98815718ea73dec5834dc9234830ecb2430",
+      "bytes": 183353
+    },
+    "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-21-01.707Z/seed.json": {
+      "sha256": "f4f99bafbcca3814427b31eaab6533f97e8394ac58ff060aef686b1377b5f5a3",
+      "bytes": 17019
+    },
+    "production/freeroam-continuation-v263/utility-crews/browser.json": {
+      "sha256": "18f8bb3aab4e5bc4801140aa5ba3c804eb23896f669b0a0b76387e5ee98d10aa",
+      "bytes": 155590
+    },
+    "production/freeroam-continuation-v263/utility-crews/native-source-restoration.json": {
+      "sha256": "33e0939c5ec2d76a7d37cca360baa75d7372cfb96b3155ce4546f9e82964de8a",
+      "bytes": 45249
+    },
+    "production/freeroam-continuation-v263/utility-crews/quotation-fix/browser.json": {
+      "sha256": "dadb95852f8a89e7715a60c1181ab98815718ea73dec5834dc9234830ecb2430",
+      "bytes": 183353
+    },
+    "production/freeroam-continuation-v263/utility-crews/quotation-fix/production-change.patch": {
+      "sha256": "5bb9f1ca0490ba94e8d074aba11bee8f1b9774ac0347dda1d707495edcb19760",
+      "bytes": 5617
+    },
+    "production/freeroam-continuation-v263/utility-crews/quotation-fix/reconciliation.json": {
+      "sha256": "a911f997c5edaa7fc4cd450669785183525c83aaab6f95a9ddc023a2e0bc53cd",
+      "bytes": 1963
+    },
+    "production/freeroam-continuation-v263/utility-crews/verification.json": {
+      "sha256": "d58eba07b5425c37883adee9b6ef4a61d548c2e0e4f2dd39d9831849da767813",
+      "bytes": 4234
+    },
+    "production/freeroam-continuation-v263/utility-crews/visual-review.json": {
+      "sha256": "3f1e33adadfb5629cc9c186fb95d949b38e7c625b73509ca93a7867922d2a6c5",
+      "bytes": 2084
+    }
+  },
+  "historicalAttemptsPreserved": true,
+  "baseFullBrowserChecks": 10,
+  "finalTargetedBrowserChecks": 3,
+  "numericTests": 6,
+  "numericPoses": 808,
+  "capturesInspected": 5,
+  "artValidated": false,
+  "canonValidated": false,
+  "openContracts": [
+    "Mobile-forge vehicle acquisition and traveling crews",
+    "Colossus prey/classification and earned unique trophy proof",
+    "Single cargo owner, clan service entitlement, route, loading/unloading transaction and dedicated lifting art"
+  ],
+  "files": {
+    "app/game/data/homeworldUtilityCrewsV263.json": {
+      "sha256": "f75a711df1bb7c08bc4efd4709a03b080052a06c512f13d76c0622e4a97c1dff",
+      "bytes": 5249,
+      "role": "production-runtime"
+    },
+    "app/game/homeworldUtilityCrewPresentationV263.ts": {
+      "sha256": "8c4bd733aa57f170a95bec83e6ee0eb7178a6530eee59f094065af87cb125881",
+      "bytes": 13158,
+      "role": "production-runtime"
+    },
+    "app/game/systems/homeworldUtilityWorkV263.ts": {
+      "sha256": "87c9cbc85fdab16e13722e770574575cf63c6805ecc7df905c0e56e7ed7d5580",
+      "bytes": 9366,
+      "role": "production-runtime"
+    },
+    "app/game/UtilityCrewWorkshopV263.tsx": {
+      "sha256": "37994e4dc05f9d05ea0d8ba0b6fb1aabe21a825917dba65ce5b7ad6603245539",
+      "bytes": 12045,
+      "role": "production-runtime"
+    },
+    "app/game/UtilityCrewWorkshopV263.module.css": {
+      "sha256": "2ae9ec9c594207413c04f5795941be2ce2668deddd68d3c42913ee60773a37e4",
+      "bytes": 1323,
+      "role": "production-runtime"
+    },
+    "app/game/MobilityGarage.tsx": {
+      "sha256": "97f95d8711569a4237ff8d40d1ea79af900bf2aafacafe0b82195a65295714c8",
+      "bytes": 57644,
+      "role": "shared-Garage-integration"
+    },
+    "tests/homeworld-utility-work-v263.test.mjs": {
+      "sha256": "caa37d27d821531a997ed47c7b213b81254b002d2c4d4c307aa893479ba52e43",
+      "bytes": 14085,
+      "role": "verification-tool"
+    },
+    "tests/browser/utility-work-v263.fixture.tsx": {
+      "sha256": "9cc1c58a9f979609605a92c7ba2a9ad5f323f63bebe54c204c7a3ca85b78ac22",
+      "bytes": 4364,
+      "role": "verification-tool"
+    },
+    "scripts/qa-utility-work-v263.mjs": {
+      "sha256": "3947f9e3a22ed7267297e0e4ac8c3d7ad32496dfd2274dd74f2bc7fc9e7e61fb",
+      "bytes": 21805,
+      "role": "verification-tool"
+    },
+    "docs/freeroam-utility-crews-v263.md": {
+      "sha256": "c4fc4a78513255c7e7f12862a1a3aef70e0e93230c7a7f970fb4cddf6cf1151c",
+      "bytes": 18297,
+      "role": "documentation"
+    }
+  },
+  "counts": {
+    "productionFiles": 6,
+    "verificationTools": 3,
+    "documentationFiles": 1,
+    "evidenceFiles": 20
+  }
+}

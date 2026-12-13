@@ -1,0 +1,75 @@
+{
+  "status": "DOCUMENTARY_SUCCESSOR_DESIGN_COMPATIBLE_WITH_UNCHANGED_CHECKS",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "readOnlyReview": true,
+  "rulesAndProgramsRead": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4263,
+      "sha256": "438f35200c84acf7de98bb738b036b9b00ee571be8949bca0f4c1754127ae7ed",
+      "gitBlob": "5bd5902696d6b4403e9c154933edf6d53a23c8e0"
+    },
+    {
+      "path": "docs/v113-production-proof-protocol.md",
+      "bytes": 3031,
+      "sha256": "32ee0e50b3632002d042f9eda601898782e89114118891ec7a3d6db0e9fde8fd",
+      "gitBlob": "a0b2bd7cf5691cdd487685d5faedd55ba420c455"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10110,
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7"
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "bytes": 2934,
+      "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17377,
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1"
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "bytes": 8570,
+      "sha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f"
+    }
+  ],
+  "admissionCommitA": {
+    "directParent": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "onlyChangedPrefix": "docs/qa/current-integration-20261208/"
+  },
+  "documentarySuccessorB": {
+    "directParent": "the reviewed admission commit A",
+    "allowedPaths": [
+      "docs/campagne/planetes-vivantes-20261210/README.md",
+      "docs/campagne/planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md",
+      "docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+      "docs/campagne/planetes-vivantes-20261210/RENCONTRES_REGIONALES_V4.md"
+    ],
+    "allPathsAbsentFromExactOfficialCandidate": true,
+    "applicationAndAllCandidateInputsMustRemainIdenticalToA": true,
+    "admissionFolderMustRemainIdenticalToA": true
+  },
+  "observations": [
+    "The V113 CLI --check compares recomputed canonical bytes with the committed inventory; it does not inspect HEAD ancestry or admission.json.",
+    "V112 enumerates app and explicit inherited/declared source, asset and recipe inputs; V113 extends those inputs. The four notes are absent from the complete official candidate, and no generator or declaration is changed.",
+    "The unchanged producer workflow verifies that CI production itself does not modify the committed inventories, then runs the required byte check.",
+    "The direct-parent and QA-only representation remains scoped to commit A. Commit B only updates the four current explanatory Markdown notes, preserving A and every runtime input.",
+    "The first official unchanged --check must pass on final head B. This read-only analysis is not that future check."
+  ],
+  "guardsChanged": false,
+  "runtimeGeneratorExecuted": false,
+  "newFinalHeadCheck": "PENDING_AFTER_PUBLICATION"
+}

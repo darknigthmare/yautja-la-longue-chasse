@@ -1,0 +1,178 @@
+[
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-modular-v124/report.json",
+    "status": true,
+    "checks": 37,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "browser preview is a genuine V115 recipe"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-regional-kit-v128/result.json",
+    "status": true,
+    "checks": 65,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "The region kit acts on a canonical V115 world"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-random-v144/result.json",
+    "status": true,
+    "checks": 27,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "V144 has one visible global random button even before V115 is enabled"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-regional-random-v145/result.json",
+    "status": true,
+    "checks": 17,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "V145 materials editor supplies global and region/domain random controls"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-environment-v146/result.json",
+    "status": true,
+    "checks": 13,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "V146 creates a real diagnostic for the exact V115 world"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-earth-v147/result.json",
+    "status": true,
+    "checks": 12,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "V147 source opens only on user action, without generating or overwriting an alien world"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-relief-v150/result.json",
+    "status": true,
+    "checks": 14,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "V150 produces a real elevation map for this exact V115 world"
+  },
+  {
+    "artifactId": 16471312992,
+    "file": "qa-planet-traversal-v154/result.json",
+    "status": true,
+    "checks": 12,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": null,
+    "changedSources": null,
+    "executedAt": null,
+    "schema": "str",
+    "firstCheck": "V154 playable traversal is tied to exact canonical planet, not another front"
+  },
+  {
+    "artifactId": 16471396473,
+    "file": "fauna-ui-v3/report.json",
+    "status": "passed",
+    "checks": 56,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": [],
+    "changedSources": [],
+    "executedAt": "2026-12-11T00:09:59.020Z",
+    "schema": "str",
+    "firstCheck": "charognard: real acquired-ship approach opens the V3 dossier"
+  },
+  {
+    "artifactId": 16472831331,
+    "file": "player-prosthetics-v1/report.json",
+    "status": true,
+    "checks": 19,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": [],
+    "changedSources": null,
+    "executedAt": "2026-12-11T00:33:30.755Z",
+    "schema": "dict",
+    "firstCheck": {
+      "name": "The real GameClient opens the declared ship campaign",
+      "passed": true
+    }
+  },
+  {
+    "artifactId": 16472831331,
+    "file": "player-prosthetics-hunt-return-v1/report.json",
+    "status": true,
+    "checks": 12,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": [],
+    "changedSources": null,
+    "executedAt": "2026-12-11T00:35:02.029Z",
+    "schema": "dict",
+    "firstCheck": {
+      "name": "The initial campaign and native checkpoint contain no anatomical trauma",
+      "passed": true,
+      "detail": {
+        "missionId": "ruins-ancient-guardian",
+        "mode": "severe",
+        "health": 8,
+        "medicomps": 1,
+        "marks": 0,
+        "elapsedSeconds": 12,
+        "player": {
+          "x": 6850.8,
+          "y": 508
+        },
+        "boss": {
+          "x": 6910.8,
+          "y": 474,
+          "attackId": "guardian-blade",
+          "telegraphSeconds": 0.9
+        },
+        "originalWorld": true,
+        "originalEnemies": true,
+        "guardianSignal": {
+          "kind": "contact",
+          "strength": 1
+        },
+        "structuralBarrier": false,
+        "traumasBefore": 0,
+        "checkpointAnatomicalTrauma": null
+      }
+    }
+  }
+]

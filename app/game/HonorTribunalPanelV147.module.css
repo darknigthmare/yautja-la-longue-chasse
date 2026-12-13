@@ -9,3 +9,13 @@
 .history{margin:14px 0;font-size:.85rem;color:#bdcfc1}
 .history summary{cursor:pointer}
 @media(max-width:640px){.columns{grid-template-columns:1fr}}
+
+.relay{margin:12px 0;border-inline-start:2px solid #aa9564;background:#091412;padding:10px 12px;color:#c5d5c9;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere}
+.relay summary{cursor:pointer;color:#efdcad;font-weight:650}
+.recipients,.remit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.remit{justify-content:space-between}
+.remit span{flex:1 1 11rem;min-width:0}
+.relay button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.recipients button[aria-pressed=true]{border-color:#e2c481;background:#33301e;color:#ffe9b8}
+.receipts{margin:10px 0;padding:10px;border:1px solid #406556;color:#bee6ce}
+.relay :is(summary,button):focus-visible{outline:2px solid #f8d792;outline-offset:3px}

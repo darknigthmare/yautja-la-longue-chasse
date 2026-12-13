@@ -1,0 +1,74 @@
+[
+  {
+    "path": "app/game/HuntCanvas.tsx",
+    "bytes": 1030084,
+    "sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+    "gitBlob": "1531d8bfece07561e9609368dc0514a0efe9df2d",
+    "mode": "100644",
+    "previousGitBlob": "34321ec6e850b90062c0e0fb9df59e8accafa16b",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/systems/mimicryAudioV275.ts",
+    "bytes": 9813,
+    "sha256": "a51af857010426185d181bc2c1d36c286cdbffa4ee367e5a6c83cad738ec7f97",
+    "gitBlob": "646d82e5f28eb62936757ca070de166f9a7827e1",
+    "mode": "100644",
+    "previousGitBlob": "7607d9b4387ddec54a51b3dd5c707ed5879551f0",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/systems/sceneAudio.ts",
+    "bytes": 16309,
+    "sha256": "3173cba7ed7b6b4704d00f9c6b3811cd2e2bee9b3103b3de565804b8d4ed3875",
+    "gitBlob": "c2033fd933d3737947c2186e707a2fb458f5318a",
+    "mode": "100644",
+    "previousGitBlob": "8c0ed403f535ed1f183db154facf5291801a7bae",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/systems/yautjaVocalAudio.ts",
+    "bytes": 6639,
+    "sha256": "0cd125615a4f0395e7f8cf6c25192e3153c3b700d84092802b098ece0c234785",
+    "gitBlob": "9a5be2823cf66ab557f2fc810c19530cba86e919",
+    "mode": "100644",
+    "previousGitBlob": "d5327efd7525c45152ea8e778790e71fd85bbb98",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "scripts/test-phg-continuation-v276.mjs",
+    "bytes": 1456,
+    "sha256": "b36b2dda504872921ecd28c8d7c707723c883b44dfbdbd5eab76f1e75d1f2907",
+    "gitBlob": "25691794573ce76b091a138c472e5bfb0b55afb6",
+    "mode": "100644",
+    "previousGitBlob": "5e09acffeaedc204f36f5e13b9ee3ccc4e4d86da",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "tests/mimicry-audio-v275.test.mjs",
+    "bytes": 15028,
+    "sha256": "a8ed56021341acfc5af094ff78f2a7953300d74fb05e44982a26e5cac8e1ba76",
+    "gitBlob": "70819844d803d92ddb4c23e1032257d81399b23a",
+    "mode": "100644",
+    "previousGitBlob": "637e85173949bb74ee05880f8edec0a10f344973",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "tests/mimicry-occlusion-v278.test.mjs",
+    "bytes": 10790,
+    "sha256": "0ed4842125451d42315ea1ff6bfaee3e27dd3e75ccf32a10c34948bb2be564e7",
+    "gitBlob": "9daf06424357fd57ef5c9cf74f47d1a7b8834c10",
+    "mode": "100644",
+    "previousGitBlob": null,
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "tests/phg-device-flight-native-v278.test.mjs",
+    "bytes": 11936,
+    "sha256": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+    "gitBlob": "77e30b0d83d39f7b3ac3e5dfbe72cd0661b534a0",
+    "mode": "100644",
+    "previousGitBlob": null,
+    "readFrom": "regular-checkout-file"
+  }
+]

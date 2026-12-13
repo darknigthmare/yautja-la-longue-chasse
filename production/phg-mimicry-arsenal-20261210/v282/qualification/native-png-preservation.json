@@ -1,0 +1,8 @@
+{
+  "sourceBase": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "cataloguePngCount": 258,
+  "changedPngs": [],
+  "missingPngs": [],
+  "newSeparateComponent": "public/assets/phg-crossbolt-v282/crossbolt.png",
+  "scope": "Byte preservation against exact published V281 tree, including V280 weapon revisions; separate component is not a new equipment identity."
+}

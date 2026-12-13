@@ -1,0 +1,155 @@
+{
+  "base": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "files": [
+    {
+      "path": ".github/workflows/planetary-regressions-v2.yml",
+      "bytes": 17025,
+      "sha256": "b2b0ab5da327a8316f0789908cbfdbad8a1842aee5988feb1d9d638ce691601b",
+      "gitBlob": "ba5693f5193cfd92af09e40ed78669c887268de8"
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "bytes": 17626,
+      "sha256": "2193463dca7c6ce6c9f5dd43c2fd3e211c8f6dfe425e9c1b192b08f93d0f3c5d",
+      "gitBlob": "1f66ea1d37de7556fa94f0c9c7f4816f8c428890"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 731921,
+      "sha256": "561e2fb7d477eee4b6e726976cd52791a32517a69dd38ecbaab899b8ba6ecf83",
+      "gitBlob": "54bf0f859dfa7561acbb437074d6146ec6cf8b84"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1047746,
+      "sha256": "1db43369cd690b8b0ecb0c86c2bad7ca0702f44cdc5c7fa23c0871e9d5bd58c5",
+      "gitBlob": "519781213be558b568a560746b5aeecc2c157dde"
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "bytes": 29659,
+      "sha256": "e2b27b4409e857cadfadf3d59566561b3aa26d50897289c793ba065fc1a69c19",
+      "gitBlob": "b63c5b26e8ef4dfd5e0dc2e36075454bf7d6de73"
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV4.ts",
+      "bytes": 5123,
+      "sha256": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e",
+      "gitBlob": "41377cb8c4726a8579ea69ddd477b4c4eaac0393"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 187004,
+      "sha256": "8080c7f043c02101adfb8c17ca0d4e2ae4d214f0a62597c88bc03bbcabe8c26a",
+      "gitBlob": "4d030aa98a7c6f7a2dbedf022c29e1d87ff7e55f"
+    },
+    {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "bytes": 21242,
+      "sha256": "f2723120a8c20cebd695952839175117bc3295c71c8257b5d8465c53396d8556",
+      "gitBlob": "20e1b4b6abeb211dfda547f0e0d30081bb93ec36"
+    },
+    {
+      "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "bytes": 39886,
+      "sha256": "2674370ad03a56cfc4f8419b507511d6716edf81cc086a33962cfb55005a0c81",
+      "gitBlob": "a3805ff84984d881fea827f39066455ad5de03c5"
+    },
+    {
+      "path": "app/game/systems/planetaryCampCargoV1.ts",
+      "bytes": 35458,
+      "sha256": "55e9f2d04d5871e6e331d92f77eec3bd5f4010b4156db061dd076f6fd582de99",
+      "gitBlob": "6399334ececc8aeb663d044a727878cc2b0d0819"
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV4.ts",
+      "bytes": 37407,
+      "sha256": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d",
+      "gitBlob": "0b33dd70c508b21eca874ac0f7498e8d38e2ca65"
+    },
+    {
+      "path": "app/game/systems/planetaryFaunaV4.ts",
+      "bytes": 19106,
+      "sha256": "555b0c998622e3e8777357b765a6f8aaf1bf51d7e476bf72c9e47e6a49cac004",
+      "gitBlob": "5c9b17b56547f677d53e178e6133a5645fd80392"
+    },
+    {
+      "path": "app/game/systems/planetaryJournalV2.ts",
+      "bytes": 2317,
+      "sha256": "e44c6b1760f30d132071d3439d1406e83f3d0a1dbc068ab9272475c52348e80b",
+      "gitBlob": "0084c57eb43104dcce5601fe606d7a10bcf74790"
+    },
+    {
+      "path": "app/game/systems/planetaryPersistenceV1.ts",
+      "bytes": 6113,
+      "sha256": "933b5e96a9a146d076947cf97ab9b9f459545b382c8020ecb90b19ad7b3f2014",
+      "gitBlob": "61b67102015e595310a3d77ba3c25af37bf572c9"
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV4.ts",
+      "bytes": 11336,
+      "sha256": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3",
+      "gitBlob": "0ed2799879a41410f6db721228d6915dbe8a47af"
+    },
+    {
+      "path": "app/game/types.ts",
+      "bytes": 42465,
+      "sha256": "e8bdaaad96b5b69033dd19175eff6500e48ab8d1a946f52286200dc13acc546e",
+      "gitBlob": "2aee25ca63ee628646fe892d20887d041243f255"
+    },
+    {
+      "path": "scripts/qa-planetary-fauna-browser-v4.mjs",
+      "bytes": 41755,
+      "sha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+      "gitBlob": "5021fd5c62282d59bb0f6aa607f55b412c3af8df"
+    },
+    {
+      "path": "tests/browser/planetary-fauna-v4.fixture.tsx",
+      "bytes": 17409,
+      "sha256": "d28d55dee59fd82e0bfa938cd0a2d6bf6c7d0cee83458b3049b13c3b6dcd11fa",
+      "gitBlob": "e0d20e3e05d8e37003ef27a034c6accc6ea2d3c7"
+    },
+    {
+      "path": "tests/helpers/planetary-native-v4.mjs",
+      "bytes": 2916,
+      "sha256": "7dd2b86f0a49189ff8c58b9138903208972bc4cb0df09794f098e0ee51d67519",
+      "gitBlob": "939a62afc8893863b7653fc7a47d783f857da32f"
+    },
+    {
+      "path": "tests/planetary-fauna-sprites-v4.test.mjs",
+      "bytes": 6350,
+      "sha256": "bd44c1ec2aca7e635f7784fbb886287c8fcf60ec3f8261abaf8ac18f36f3b9d4",
+      "gitBlob": "5b5769c21e5830ad62be0a258800a0a9e59f1b17"
+    },
+    {
+      "path": "tests/planetary-fauna-v4.test.mjs",
+      "bytes": 24116,
+      "sha256": "f55423a9135e35fb2ab523bed4a166d45f1a597b26e74f360e351cfbe055e21c",
+      "gitBlob": "36163fe2e47cc254dc937c2faf2f5ec046e42133"
+    },
+    {
+      "path": "tests/planetary-native-fauna-v4.test.mjs",
+      "bytes": 19176,
+      "sha256": "4b001aacdc39f4512cd3249621012da02cd2d462cac80a558d569440bc564a4f",
+      "gitBlob": "5679f77af2d37fd0135288aa7bd6e5b3def382c5"
+    },
+    {
+      "path": "tests/planetary-persistence-v1.test.mjs",
+      "bytes": 8534,
+      "sha256": "6cb1fa376511decb2651cae9e288b88692954573b6748b0932988b3672ef014b",
+      "gitBlob": "9398902902d79df1644946e6a798a6e0489bf706"
+    },
+    {
+      "path": "tests/planetary-root-dispatch-v3.test.mjs",
+      "bytes": 9878,
+      "sha256": "ab7d5c69f2c23409c82fb728346678a75d83e88a0f574de66085659be286e927",
+      "gitBlob": "c6dcc16471404be0ee5b2be500ba4d0efb8dd457"
+    },
+    {
+      "path": "tests/planetary-v4-integration.test.mjs",
+      "bytes": 18031,
+      "sha256": "03c42f1058cb4a1128e96da1c2c5f75496fe247af5f12723d90ed6cebfe3a4d8",
+      "gitBlob": "029ffe67cf87ea85a99c3bc27b123916496a06cf"
+    }
+  ]
+}

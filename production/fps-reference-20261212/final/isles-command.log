@@ -1,0 +1,5 @@
+{"executable":"/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","args":["scripts/qa-fps-reference-20261212.mjs"],"envOverrides":{"FPS_REFERENCE_HOST":"isles","FPS_REFERENCE_OUTPUT":"production/fps-reference-20261212/final/isles"}}
+Technical local route (only while this process runs): http://127.0.0.1:35133/
+PASS actual Isles aim hold and fire use native charge, a visible HUD rail above touch controls and real energy debit
+PASS actual H input at full Isles health leaves stock and healing pose unchanged
+PASS real Isles fixed mode paints the same owned wrist-computer reference foreground

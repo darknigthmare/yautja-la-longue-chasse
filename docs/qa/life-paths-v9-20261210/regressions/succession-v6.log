@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: a sealed choice never stands in for an explicit closed life
+ok 1 - a sealed choice never stands in for an explicit closed life
+  ---
+  duration_ms: 25.696814
+  type: 'test'
+  ...
+# Subtest: the three existing terminal reducers provide their own causal closure
+ok 2 - the three existing terminal reducers provide their own causal closure
+  ---
+  duration_ms: 9.061107
+  type: 'test'
+  ...
+# Subtest: Hardcore closure and sacrifice retain a testament previously sealed by a living Elder
+ok 3 - Hardcore closure and sacrifice retain a testament previously sealed by a living Elder
+  ---
+  duration_ms: 0.416704
+  type: 'test'
+  ...
+# Subtest: future and invalid end registers remain protected even beside an otherwise valid testament
+ok 4 - future and invalid end registers remain protected even beside an otherwise valid testament
+  ---
+  duration_ms: 0.581932
+  type: 'test'
+  ...
+# Subtest: incompatible ends, wrong testament and reversed dates cannot grant a succession
+ok 5 - incompatible ends, wrong testament and reversed dates cannot grant a succession
+  ---
+  duration_ms: 1.347208
+  type: 'test'
+  ...
+# Subtest: a declared Bad Blood ending without its own playable closure supplies no heir
+ok 6 - a declared Bad Blood ending without its own playable closure supplies no heir
+  ---
+  duration_ms: 0.189283
+  type: 'test'
+  ...
+# Subtest: sealing metrics stay frozen while the closure readout can show later acquired history
+ok 7 - sealing metrics stay frozen while the closure readout can show later acquired history
+  ---
+  duration_ms: 1.763242
+  type: 'test'
+  ...
+# Subtest: existing received inheritance retains its identity and single original without receiving again
+ok 8 - existing received inheritance retains its identity and single original without receiving again
+  ---
+  duration_ms: 0.850314
+  type: 'test'
+  ...
+# Subtest: all twenty actual formation paths are remembered without inventing their personal return
+ok 9 - all twenty actual formation paths are remembered without inventing their personal return
+  ---
+  duration_ms: 2350.181473
+  type: 'test'
+  ...
+# Subtest: the same native proof distinguishes awaiting recognition from actual Blooded in all memorial views
+ok 10 - the same native proof distinguishes awaiting recognition from actual Blooded in all memorial views
+  ---
+  duration_ms: 511.550443
+  type: 'test'
+  ...
+# Subtest: review rendering names both slots, the selected start and the immutable actual legacy
+ok 11 - review rendering names both slots, the selected start and the immutable actual legacy
+  ---
+  duration_ms: 10.406161
+  type: 'test'
+  ...
+# Subtest: active source review remains visibly blocked and changes no campaign data
+ok 12 - active source review remains visibly blocked and changes no campaign data
+  ---
+  duration_ms: 1.423173
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5240.538709

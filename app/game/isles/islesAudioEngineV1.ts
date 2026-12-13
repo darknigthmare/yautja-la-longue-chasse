@@ -51,6 +51,7 @@ export class IslesAudioV1 {
   private readonly rules: IslesAudioRulesV1;
   private readonly voices = new Map<LoopName, GameSceneAudio>();
   private readonly oneShots: GameSceneAudio;
+  private readonly musicShots: GameSceneAudio;
   private readonly keys = new Map<LoopName, string>();
   private mix: IslesAudioMixV1;
   private ambience: string | null = null;
@@ -62,6 +63,7 @@ export class IslesAudioV1 {
   private last: {x: number; z: number} | null = null;
   private rolls = 0x2f6b1d;
   private disposed = false;
+  private paused = false;
   private counts: Record<string, number> = {};
   private pans: Record<string, number> = {};
 
@@ -69,8 +71,9 @@ export class IslesAudioV1 {
     this.rules = rules;
     this.mix = mix;
     this.applyMix();
-    for (const name of LOOPS) this.voices.set(name, this.audio.createSceneAudio());
+    for (const name of LOOPS) this.voices.set(name, this.audio.createSceneAudio({bus: name === "pad" ? "music" : "effects"}));
     this.oneShots = this.audio.createSceneAudio();
+    this.musicShots = this.audio.createSceneAudio({bus: "music"});
   }
 
   /** From a key or a pointer event only: the browser lets audio start inside a user gesture. */
@@ -81,7 +84,12 @@ export class IslesAudioV1 {
 
   setMix(mix: IslesAudioMixV1): void { this.mix = mix; this.applyMix(); }
 
-  setPaused(paused: boolean): void { this.audio.setPaused(paused); }
+  setPaused(paused: boolean): void {
+    if (this.disposed || this.paused === paused) return;
+    this.paused = paused;
+    if (paused) { this.last = null; this.stride = 0; }
+    this.audio.setPaused(paused);
+  }
 
   private applyMix(): void {
     this.audio.setMix({master: clampVolume(this.mix.masterVolume, 0.8), music: clampVolume(this.mix.musicVolume, 0.65),
@@ -96,23 +104,26 @@ export class IslesAudioV1 {
     const voice = this.voices.get(name)!;
     const stepped = islesAudioStepV1(this.rules, gain, max);
     const key = name + ":" + stepped.toFixed(4);
-    if (this.keys.get(name) === key) return;
+    const changed = this.keys.get(name) !== key;
+    // A cached mix key is not a live source: pause cancels scene voices and
+    // the first pre-gesture unlock may have been refused by the browser.
+    if (!changed && (stepped <= 0 || voice.isPlaying())) return;
     this.keys.set(name, key);
     if (stepped <= 0) { voice.stop(); return; }
     voice.loop(key, sound(stepped));
-    this.count("loop:" + name);
+    if (changed || voice.isPlaying()) this.count("loop:" + name);
   }
 
   /** A recorded effect of public/audio (procedural fallback of GameAudio when a file is missing). */
   cue(id: Extract<GameSfxId, "plasma" | "hit" | "trophy" | "enemy-alert" | "objective" | "slash">): void {
-    if (this.disposed) return;
+    if (this.disposed || this.paused) return;
     this.audio.playSfx(id);
     this.count("sfx:" + id);
   }
 
   /** Called each frame; the mix is worked out four times a second, the steps and the beats each frame. */
   update(frame: IslesAudioFrameV1): void {
-    if (this.disposed) return;
+    if (this.disposed || this.paused) return;
     const r = this.rules, h = frame.hunter;
     // Footsteps: one per stride on the ground.
     if (this.last && h.grounded && h.moving) {
@@ -138,30 +149,33 @@ export class IslesAudioV1 {
       return !best || d < best.d ? {d, x: item.x, z: item.z} : best;
     }, null);
     const car = nearest(frame.vehicles), heli = nearest(frame.helicopters);
+    for (const [name, source] of [["engine", car], ["rotor", heli]] as const) {
+      const pan = source ? islesAudioPanV1(source.x - h.x, source.z - h.z, frame.yaw) : 0;
+      this.voices.get(name)!.setSpatial(1, pan);
+      if (source) this.pans[name] = pan; else delete this.pans[name];
+    }
     this.loop("engine", car ? islesAudioLoopGainV1(r.loops.vehicle, car.d) : 0, r.loops.vehicle.gain, LOOP_SOUNDS.engine);
     this.loop("rotor", heli ? islesAudioLoopGainV1(r.loops.helicopter, heli.d) : 0, r.loops.helicopter.gain, LOOP_SOUNDS.rotor);
-    if (heli) this.pans.rotor = islesAudioPanV1(heli.x - h.x, heli.z - h.z, frame.yaw); else delete this.pans.rotor;
 
     // Music: the recorded context through GameAudio (no file yet for these: silence) and the synthesized layer.
     const music = islesAudioMusicV1(r, {alert: frame.alert, boss: frame.boss, current: this.music});
     const layer = islesAudioMusicLayerV1(r, music);
-    // The layer plays on the effects bus: scale it so the music volume of the settings still governs it.
-    const musicScale = Math.min(2, clampVolume(this.mix.musicVolume, 0.65) / Math.max(0.05, clampVolume(this.mix.effectsVolume, 0.85)));
     if (music !== this.music) {
       this.music = music; void this.audio.setMusicContext(music as GameMusicContext, {fadeSeconds: 1.5}); this.count("music:" + music);
       this.keys.delete("pad"); this.nextPulse = frame.seconds;
     }
     if (layer) {
-      const padGain = layer.padGain * musicScale;
+      const padGain = layer.padGain;
       const key = "pad:" + music + ":" + padGain.toFixed(3);
-      if (this.keys.get("pad") !== key) {
+      const voice = this.voices.get("pad")!, changed = this.keys.get("pad") !== key;
+      if (changed || !voice.isPlaying()) {
         this.keys.set("pad", key);
-        this.voices.get("pad")!.loop(key, {tones: layer.pad.map(frequency => ({frequency, gain: padGain, type: "sine" as OscillatorType, filterFrequency: 600}))});
-        this.count("loop:pad");
+        voice.loop(key, {tones: layer.pad.map(frequency => ({frequency, gain: padGain, type: "sine" as OscillatorType, filterFrequency: 600}))});
+        if (changed || voice.isPlaying()) this.count("loop:pad");
       }
       if (layer.bpm > 0 && frame.seconds >= this.nextPulse) {
         this.nextPulse = frame.seconds + 60 / layer.bpm;
-        if (this.oneShots.play({tones: [{frequency: 64, endFrequency: 40, duration: 0.2, gain: layer.pulseGain * musicScale, type: "sine", filterFrequency: 400}]})) this.count("pulse");
+        if (this.musicShots.play({tones: [{frequency: 64, endFrequency: 40, duration: 0.2, gain: layer.pulseGain, type: "sine", filterFrequency: 400}]})) this.count("pulse");
       }
     }
 
@@ -190,6 +204,7 @@ export class IslesAudioV1 {
     this.disposed = true;
     for (const voice of this.voices.values()) voice.dispose();
     this.oneShots.dispose();
+    this.musicShots.dispose();
     this.audio.dispose();
   }
 }

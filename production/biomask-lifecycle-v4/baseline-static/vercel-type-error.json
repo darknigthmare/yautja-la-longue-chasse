@@ -1,0 +1,109 @@
+{
+  "commit": "8a535b4829800832c3a04e0e927c7f541200b87d",
+  "deploymentId": "dpl_AbMTxD2TF2EpvEjG5M36Yot34Zkr",
+  "state": "ERROR",
+  "errorCode": "type_error",
+  "events": [
+    {
+      "type": "stderr",
+      "text": "Error: [BUILD_UTILS_SPAWN_1] Command \"node scripts/build-production-v94.mjs\" exited with 1",
+      "created": 1796920803334
+    },
+    {
+      "type": "stdout",
+      "text": "[production] Échec de next; les étapes suivantes ne seront pas exécutées.",
+      "created": 1796920803300
+    },
+    {
+      "type": "stderr",
+      "text": "",
+      "created": 1796920803282
+    },
+    {
+      "type": "stderr",
+      "text": "Failed to type check.",
+      "created": 1796920803282
+    },
+    {
+      "type": "stdout",
+      "text": "  Type 'JsonObject' is missing the following properties from type 'BiomaskSortieReportV2': outcome, version, lease, sequence, runtime",
+      "created": 1796920803095
+    },
+    {
+      "type": "stdout",
+      "text": "app/game/systems/biomaskReserveCaptureV3.ts(59,62): error TS2352: Conversion of type 'string | number | boolean | JsonValue[] | JsonObject' to type 'BiomaskSortieReportV2' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.",
+      "created": 1796920803095
+    },
+    {
+      "type": "stdout",
+      "text": "  Running TypeScript ...",
+      "created": 1796920522741
+    },
+    {
+      "type": "stdout",
+      "text": "✓ Compiled successfully in 2.2min",
+      "created": 1796920521688
+    },
+    {
+      "type": "stdout",
+      "text": "  Creating an optimized production build ...",
+      "created": 1796920381897
+    },
+    {
+      "type": "stdout",
+      "text": "",
+      "created": 1796920381794
+    },
+    {
+      "type": "stdout",
+      "text": "  ✓ webpackMemoryOptimizations",
+      "created": 1796920381793
+    },
+    {
+      "type": "stdout",
+      "text": "- Experiments (use with caution):",
+      "created": 1796920381792
+    },
+    {
+      "type": "stdout",
+      "text": "✓ Running next.config.ts took 918ms",
+      "created": 1796920381759
+    },
+    {
+      "type": "stdout",
+      "text": "  Applying modifyConfig from Vercel",
+      "created": 1796920381743
+    },
+    {
+      "type": "stdout",
+      "text": "▲ Next.js 16.3.5 (webpack)",
+      "created": 1796920380839
+    },
+    {
+      "type": "stdout",
+      "text": "[production] Configuration mémoire Next : {\"policy\":\"conditional-old-space-4096-replaced-explicit\",\"baseline\":{\"nodeVersion\":\"v24.24.0\",\"heapLimitMiB\":8384,\"totalMemoryMiB\":8404.03125,\"constrainedMemoryMiB\":8192,\"availableMemoryMiB\":7397.70703125},\"candidate\":{\"nodeVersion\":\"v24.24.0\",\"heapLimitMiB\":4288,\"totalMemoryMiB\":8404.03125,\"constrainedMemoryMiB\":8192,\"availableMemoryMiB\":7397.55078125}}",
+      "created": 1796920378287
+    },
+    {
+      "type": "stdout",
+      "text": "[production] Threads Rayon SWC/Tailwind : 1 (default-one-rayon-thread)",
+      "created": 1796920378287
+    },
+    {
+      "type": "stdout",
+      "text": "[production] Pool natif Node/SWC : 1 (invalid-native-limit-replaced)",
+      "created": 1796920378286
+    },
+    {
+      "type": "stdout",
+      "text": "[production] Parallélisme des modules Webpack : 2 (default-two-tasks)",
+      "created": 1796920378279
+    },
+    {
+      "type": "stdout",
+      "text": "[production] next",
+      "created": 1796920378111
+    }
+  ],
+  "note": "Read from the deployment service on2026-12-11. No environment variables or account credentials are included."
+}

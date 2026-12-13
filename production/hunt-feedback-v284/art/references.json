@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "baseCommit": "7f7c6b76bdf4554be04779d9360c9ca4f11fd86d",
+  "references": [
+    {
+      "file": "colonial-marine-sheet.png",
+      "sourcePath": "public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+      "role": "source identity, armour and palette",
+      "sha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22",
+      "bytes": 214515,
+      "width": 1536,
+      "height": 192,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "bad-blood-duelist-sheet.png",
+      "sourcePath": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png",
+      "role": "exact Bad Blood source variant",
+      "sha256": "0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b",
+      "bytes": 259508,
+      "width": 1536,
+      "height": 192,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "xeno-drone-sheet.png",
+      "sourcePath": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+      "role": "exact xenomorph drone material and form",
+      "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+      "bytes": 217751,
+      "width": 1536,
+      "height": 192,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "weyland-synth-sheet.png",
+      "sourcePath": "public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+      "role": "exact synthetic source variant",
+      "sha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752",
+      "bytes": 199439,
+      "width": 1536,
+      "height": 192,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "hell-hound-stalker-sheet.png",
+      "sourcePath": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "role": "exact stalker jaws, fangs and material",
+      "sha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+      "bytes": 204337,
+      "width": 1536,
+      "height": 192,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "flayed-human.png",
+      "sourcePath": "public/game/rituals/v270/flayed-human.png",
+      "role": "existing explicit human trophy rendering style",
+      "sha256": "8e451c5333d6ca00313501c1a7dda82a819a9def80fe8768cfe282cefb90a1c9",
+      "bytes": 1532253,
+      "width": 1024,
+      "height": 1536,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "human-skull.png",
+      "sourcePath": "public/game/rituals/v270/human-skull.png",
+      "role": "existing detailed bone and restrained gore material style",
+      "sha256": "4176dfdbe2978ab06cbb306b9a80a0f23759345f65631ef5855e34568351b50a",
+      "bytes": 1502338,
+      "width": 1254,
+      "height": 1254,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    },
+    {
+      "file": "trophy-spine.webp",
+      "sourcePath": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "role": "existing held spine presentation",
+      "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959",
+      "bytes": 7344,
+      "width": 256,
+      "height": 384,
+      "channels": 4,
+      "hasAlpha": true,
+      "inspectedWith": "view_image"
+    }
+  ],
+  "artStatus": "references-inspected; awaiting selected generation scope",
+  "limitation": "Repository artwork is a local visual reference. It is not evidence of canonical 1:1 anatomy."
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "phg-v280-strict-types-2",
+  "strict": true,
+  "sourceFiles": 1693,
+  "diagnostics": 0,
+  "targetDiagnostics": 0,
+  "detail": [],
+  "durationSeconds": 46.625740895999996,
+  "changedInputs": [],
+  "passed": true,
+  "scope": "All strict pre-emit diagnostics on the real dependency graph of ten changed production modules; not a full repository build."
+}

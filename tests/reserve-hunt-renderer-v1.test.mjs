@@ -101,24 +101,31 @@ for (const equipment of ['standard', 'unarmed', 'blades']) {
   });
 }
 
-test('le terrain découpe les six cellules natives et distingue les individus de chaque convoi', () => {
+test('le terrain découpe les cellules natives et garde les captifs vivants distincts des morts', () => {
   const save = renderFixture('standard', { prey: [
     { id: 'stasis:1:sere-voss', definitionId: 'sere-voss', source: 'stasis' },
     { id: 'stasis:2:sere-voss', definitionId: 'sere-voss', source: 'stasis' },
+    { id: 'stasis:3:sere-voss', definitionId: 'sere-voss', source: 'stasis' },
+    { id: 'stasis:4:sere-voss', definitionId: 'sere-voss', source: 'stasis' },
   ] });
-  // Two specific visual states, not fabricated capture results in a real save.
+  // Isolated visual states; these fixtures never replace campaign outcomes.
   save.reserveHuntV1.active.tick = 6;
   save.reserveHuntV1.active.prey[0].status = 'active';
   save.reserveHuntV1.active.prey[1].status = 'stunned';
+  save.reserveHuntV1.active.prey[2].status = 'captured';
+  save.reserveHuntV1.active.prey[3].status = 'dead';
   const html = renderField(deepFreeze(save));
-  const sheets = [...html.matchAll(/<span class="sheet"[^>]*style="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(sheets.length, 2);
-  for (const style of sheets) {
-    assert.match(style, /width:145px;height:108\.75px;/, 'Une cellule garde le rapport natif 256 × 192.');
-    assert.match(style, /background-size:600% 100%/, 'Les atlas 1536 × 192 ont six cellules.');
-  }
-  assert.match(sheets[0], /background-position:40% 0/, 'La marche sélectionne une cellule intermédiaire.');
-  assert.match(sheets[1], /background-position:100% 0/, 'L’incapacité atteint la sixième cellule entière.');
+  const bodies = [...html.matchAll(/<span data-reserve-art-v5="([^"]+)"[^>]*data-reserve-art-frame="(\d+)"[^>]*style="([^"]+)"/g)];
+  assert.equal(bodies.length, 4);
+  assert.deepEqual(bodies.map(body => body[1]), ['walk', 'restrained', 'stasis', 'dead']);
+  assert.deepEqual(bodies.slice(1).map(body => Number(body[2])), [4, 4, 5],
+    'L’immobilisation et la stase utilisent la cellule vivante, la mort seule utilise la dernière.');
+  for (const body of bodies) assert.match(body[3], /width:145px;height:108\.75px;/,
+    'Le corps conserve le rapport natif 256 × 192.');
+  const windows = [...html.matchAll(/data-reserve-art-window-v5="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(windows.length, 4);
+  assert(windows.every(window => /^\d+:0:256:192$/.test(window)),
+    'Chaque fenêtre prélève une seule cellule native et jamais la planche entière.');
   const identities = [
     ['stasis:1:sere-voss', 'Sere Voss · convoi 1'],
     ['stasis:2:sere-voss', 'Éclaireuse armée · C2-01'],
@@ -128,10 +135,9 @@ test('le terrain découpe les six cellules natives et distingue les individus de
     assert(html.includes(label), `Le terrain doit montrer l’identité ${label}.`);
   }
   const reduced = renderField(save, { reducedMotion: true });
-  const reducedSheets = [...reduced.matchAll(/<span class="sheet"[^>]*style="([^"]+)"/g)].map(match => match[1]);
-  assert.match(reducedSheets[0], /background-position:0% 0/);
-  assert.match(reducedSheets[1], /background-position:100% 0/,
-    'La réduction des animations conserve la lisibilité d’une proie immobilisée.');
+  const reducedBodies = [...reduced.matchAll(/data-reserve-art-v5="([^"]+)"[^>]*data-reserve-art-frame="(\d+)"/g)];
+  assert.deepEqual(reducedBodies.map(body => Number(body[2])), [0, 4, 4, 5],
+    'La réduction des animations conserve les captifs vivants et la distinction de mort.');
   const nativeId = `native:reserve:${OWNER}:7:ghost-amber`;
   const wild = renderFixture('standard', { draft: { worldId: 'avar-kesh', source: 'wild' },
     prey: [{ id: nativeId, definitionId: 'ghost-amber', source: 'wild' }] });

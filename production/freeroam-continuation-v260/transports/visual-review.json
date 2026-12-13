@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10T12:20:58.424436+00:00",
+  "status": "reviewed-for-contact-composition",
+  "scope": "Five galleries, four appearances and two headings per vehicle, no equipment overlays",
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v260/transports/browser/attempts/2026-12-10T12-17-18.983Z/clan_hoverbike-bare.png",
+      "sha256": "a6c40c7ea0e89d26b3e1489a605d6c369420a21ba6d34551e0fa66561fb9ce02"
+    },
+    {
+      "path": "production/freeroam-continuation-v260/transports/browser/attempts/2026-12-10T12-17-18.983Z/scout_grav_sled-bare.png",
+      "sha256": "82e4a65fc3d7d47b5b921665528e243034a324a6054ea026f9aaf8d5fafc5f26"
+    },
+    {
+      "path": "production/freeroam-continuation-v260/transports/browser/attempts/2026-12-10T12-17-18.983Z/trophy_carrier-bare.png",
+      "sha256": "8fec8426474be9887a2a5bff93faea8b47e3bafc19ca1a83bdd4e66d1c579546"
+    },
+    {
+      "path": "production/freeroam-continuation-v260/transports/browser/attempts/2026-12-10T12-17-18.983Z/swamp_skimmer-bare.png",
+      "sha256": "898e632a513d4e867855906ee4d269e93e5f6d3c431b306755f3f24655b958dc"
+    },
+    {
+      "path": "production/freeroam-continuation-v260/transports/browser/attempts/2026-12-10T12-17-18.983Z/jungle_strider-bare.png",
+      "sha256": "6655ba9fc904fbbc8644acaa44034a5373c7faf41c1340a38546e934b1d26efe"
+    }
+  ],
+  "observations": [
+    "Native complete unmasked heads and dreadlocks remain visible; no armour, biomask, net, weapon or backpack overlays conceal joint contacts.",
+    "Each bare body remains on its seat or deck and at its observed size. Both reflected headings retain the same control and contact arrangement.",
+    "Scout Grav Sled / Bone Crown shows the adapted endpoints below the unchanged upper command bar; source markers remain separate from solved hands.",
+    "The near hull/command surface occludes seated legs on the Clan Hoverbike, Swamp Skimmer and Jungle Strider; visibility alone is not used as proof of each hidden contact.",
+    "The source designs retain their three-quarter geometry and original postures. Technical fitting does not certify canonical proportions, opposite views or artistic seams."
+  ],
+  "canonicalFidelity": "not-certified-1-to-1",
+  "limitations": [
+    "Source character and vehicle artwork remains generated-unvalidated.",
+    "No complete campaign run; body source pixel anatomy has not been redrawn by this lot."
+  ]
+}

@@ -1,0 +1,43 @@
+✔ absent legacy ledgers remain absent through normalizing, writing and portable import (33.321691ms)
+✔ empty stocks and active leases roundtrip without refill or shared references (10.476331ms)
+✔ invalid, foreign and future ledgers are protected and never fall back to an older full reserve (35.501223ms)
+✔ ordinary campaign writes cannot delete, rewind or alter a ledger at the same revision (9.340221ms)
+✔ quota failure leaves stock and clan marks together in the previous durable save (5.937959ms)
+✔ real campaign writer imports, persists and reloads three regions without automatic cache awards (60.678564ms)
+✔ V1 active sorties round-trip unchanged and migrate only after their confirmed legacy return (8.839336ms)
+✔ failed readback keeps exactly the reserved kit and reconciles the same departure without a second debit (21.471512ms)
+✔ V2 corrupt or future primary remains protected against normalization, backup and ordinary writes (9.039728ms)
+✔ ordinary campaign writes cannot fabricate a region report or drop a V2 journal (9.92423ms)
+✔ the actual root retry confirms exactly the already-written departure without a second write or new access check (30.23313ms)
+✔ an unreadable retry retains the identical candidate and keeps the scene closed until exact readback succeeds (4.989602ms)
+✔ a clock retry outside any expedition confirms its retained active time without opening a scene (3.040391ms)
+✔ native checkpoint and report keys keep their own retry owner and cannot pass through the generic callback (1.009939ms)
+✔ an in-flight campaign operation prevents retry without releasing the retained departure (3.468646ms)
+✔ a conflicting primary never opens a retained departure or rewrites the other session (2.411676ms)
+✔ legacy saves migrate only the active clock and retain optional reconnaissance absence (24.962917ms)
+✔ foreign, future or malformed planetary fields are refused and never repaired into empty progress (6.106592ms)
+✔ invalid planetary journal preserves the primary and refuses an older automatic backup (3.186667ms)
+✔ failed confirmation retains the exact departure and another action cannot overwrite it (9.775069ms)
+✔ a concurrent campaign writer prevents the retained candidate from replacing foreign progress (3.055209ms)
+✔ ordinary writers cannot rewind astronomy, delete a sortie or mint a completed visit (5.761102ms)
+✔ a refused contract returning the previous save cannot be acknowledged as the requested action (0.244498ms)
+✔ a pending planetary result blocks all replacement entry points before any storage or file access (2.060542ms)
+✔ failed import and reset confirmations preserve the old clock and never clear planetary runtime state (0.786764ms)
+✔ an integral import rechecks pending planetary writes after acquiring its asynchronous archive lock (0.512471ms)
+✔ clock confirmation only acknowledges the requested active time after an older write is reconciled (0.239671ms)
+✔ the real campaign departure writes V3 before opening, with the exact active clock and orbital conditions (41.147883ms)
+✔ the real root refuses unowned cargo before committing or opening the scene (1.651706ms)
+✔ the actual root rejects foreign departure fields instead of silently discarding them (0.659452ms)
+✔ the actual camp callback cannot transfer from an unverified landing position (6.647667ms)
+✔ an unconfirmed V3 departure never opens the field or replaces the current campaign (0.946976ms)
+✔ a V3 source cannot use an empty checkpoint or a V2-shaped terminal report to erase its animal (5.272216ms)
+✔ the actual root still settles an active V1 through its original reducer (2.926115ms)
+✔ the actual root still settles an active V2 through its original reducer (3.550204ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21820.702692

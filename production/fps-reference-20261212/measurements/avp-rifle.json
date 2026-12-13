@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/avp-rifle.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1752121,
+  "sha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+  "originalGenerationPath": "/workspace/generated_images/exec-38c7a263-0f89-442d-8206-b846455a6ef3.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1121319,
+    "alphaGe200Pixels": 430954,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1461,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1413,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            305
+          ],
+          [
+            762,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1463,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1415,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            304
+          ],
+          [
+            763,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 764,
+    "unrepresentedBorderPixels": 0
+  },
+  "family": "avp",
+  "mode": "rifle",
+  "sourceAim": [
+    364,
+    681
+  ],
+  "sourceAimMeaning": "Declared layout anchor one full apparent axis step beyond the front point. It is not a painted point, a certified internal bore, or proof of the true 3D vanishing distance.",
+  "sourceAimDerivation": {
+    "formula": "muzzle + 1 * (muzzle - rear)",
+    "coefficient": 1
+  },
+  "recommendedAuthoredRotationRadians": 0.3,
+  "sourceBore": {
+    "rear": [
+      542,
+      765
+    ],
+    "muzzle": [
+      453,
+      723
+    ],
+    "uncertaintyPx": 14,
+    "scope": "Independently inspected apparent axis of the narrow ribbed upper spine in the AvP-family authored perspective image; does not certify mechanical muzzle depth or franchise dimensions.",
+    "alphaWitnesses": {
+      "rear": 253,
+      "muzzle": 253
+    },
+    "sourceAimCollinearityCross": 0,
+    "sourceAimBeyondMuzzleDot": 9685
+  },
+  "hands": {
+    "left": {
+      "grip": [
+        491,
+        946
+      ],
+      "wrist": [
+        352,
+        1065
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1461
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          305,
+          1535
+        ]
+      ],
+      "contactMeaning": "Visible forward-handle clasp centre in this source; fingers and thumb surround the green forward grip.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        46,
+        245,
+        80
+      ]
+    },
+    "right": {
+      "grip": [
+        700,
+        1137
+      ],
+      "wrist": [
+        825,
+        1270
+      ],
+      "cutBoundary": [
+        [
+          762,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1413
+        ]
+      ],
+      "contactMeaning": "Rear-handle clasp centre under the curled hand; the contact is partly occluded by fingers.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        53,
+        246,
+        75
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 18,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

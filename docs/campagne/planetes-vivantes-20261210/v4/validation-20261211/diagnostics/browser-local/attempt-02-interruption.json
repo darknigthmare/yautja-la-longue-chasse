@@ -1,0 +1,73 @@
+{
+  "status": "interrupted",
+  "qualifying": false,
+  "endedAt": "2026-12-11T13:14:54.221254+00:00",
+  "exitCode": 130,
+  "reason": "No progress after the second Nivalis patrol observation screenshot; parent authorized interruption through the running session. The original process did not emit a final report or exception. Cause undetermined.",
+  "sourceCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "completedChecks": 31,
+  "lastLogLines": [
+    "PASS ferrum-synth: Chromium temporary profile and artifacts are removed before the next scenario",
+    "STEP ferrum-synth: passed",
+    "STEP nivalis-patrol: dossier, camp and native contacts",
+    "PASS nivalis-patrol: V4 dossier describes optional living observation",
+    "PASS nivalis-patrol: departure freezes the original animal and all distinct additions",
+    "PASS nivalis-patrol: all native bodies remain dormant before their real prerequisite",
+    "PASS nivalis-patrol: real camp/entry actions activate all the same individuals",
+    "PASS nivalis-patrol: target 0 is physically visible and within scan reach",
+    "PASS nivalis-patrol: V records only the living identified target with native time and energy",
+    "PASS nivalis-patrol: real melee wounds the same individual without replacing it",
+    "PASS nivalis-patrol: target 1 is physically visible and within scan reach",
+    "PASS nivalis-patrol: V records only the living identified target with native time and energy"
+  ],
+  "log": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-02.log",
+  "logSha256": "d694a8b6e0215df19f5b6259ac91a587f60281ec12a10e0b333937faa20d7189",
+  "screenshots": [
+    {
+      "path": "ferrum-synth-01-depot.png",
+      "bytes": 372889,
+      "sha256": "484a0e5e4ac6b4b8698817864065ef1b6cb0a99a3fac2a0b25c82b21b15ee450"
+    },
+    {
+      "path": "ferrum-synth-02-observation-0.png",
+      "bytes": 442648,
+      "sha256": "50577b31e7a27d6ea6816a4f470c48d7628a814165cd375b3144950bfd359d86"
+    },
+    {
+      "path": "ferrum-synth-03-blessure-0.png",
+      "bytes": 216511,
+      "sha256": "b7240b8c393902f207853a9a0a38adeda2564aab65aecd89996e842defef19f7"
+    },
+    {
+      "path": "ferrum-synth-04-reprise.png",
+      "bytes": 431543,
+      "sha256": "3b8c8477493559805d83ee0be4929c913ff68eef2092aa343f13b62c0432eef4"
+    },
+    {
+      "path": "ferrum-synth-05-carnet-mobile.png",
+      "bytes": 149169,
+      "sha256": "f04eed23ddf169b31e608cc97439a9daee2e060d787337af544de4103b861343"
+    },
+    {
+      "path": "nivalis-patrol-02-observation-0.png",
+      "bytes": 536869,
+      "sha256": "7da468f9ecf84fff1541d9a8eeff1f6c08fb0b3f29be6290601c044202b79d6d"
+    },
+    {
+      "path": "nivalis-patrol-02-observation-1.png",
+      "bytes": 520892,
+      "sha256": "7df3d170e6a5a2b6303b44dab38d2ffb3d042b5f3cf607fa77ea0f11d0d1098f"
+    },
+    {
+      "path": "nivalis-patrol-03-blessure-0.png",
+      "bytes": 256658,
+      "sha256": "9585dd2a5be5374a5ab6fa0e0fed8d8b5e4a2670e1eaf02328d51dc915ec7354"
+    }
+  ],
+  "temporaryRoot": "/workspace/scratch/4d274cd880e5/planetary-v4-tmp-02",
+  "limitations": [
+    "No overall PASS and no full source/asset verification are claimed.",
+    "The already observed first scenario and partial second scenario are diagnostic evidence only.",
+    "No gameplay cause, Chromium crash or out-of-memory cause is established by this interruption."
+  ]
+}

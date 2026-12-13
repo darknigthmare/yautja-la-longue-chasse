@@ -1,0 +1,64 @@
+{
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:43:58.924318+00:00",
+  "node": "v24.24.0",
+  "lockedDependencies": {
+    "next": "16.3.5",
+    "react": "19.2.8",
+    "typescript": "5.9.3",
+    "eslint": "9.39.4",
+    "esbuild": "0.28.1",
+    "playwright-core": "1.63.0",
+    "sharp": "0.35.4"
+  },
+  "packageJsonSha256": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+  "packageLockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "dependencyInstall": "npm ci --ignore-scripts --no-audit --no-fund",
+  "browserRuntime": {
+    "status": "PASS",
+    "node": "v24.24.0",
+    "browser": "153.0.8010.0",
+    "executablePath": "/tmp/yautja-v266-browser/chromium",
+    "binarySha256": "53a15d6c3a3d27dfb54c4ba60278b1683136f70cf1e67e989da7dfbd3d451ef0",
+    "playwrightVersion": "1.63.0",
+    "chromiumPackage": "@sparticuz/chromium@153.0.0",
+    "source": "Published npm package; direct Playwright CDN unavailable",
+    "checks": {
+      "click": "OK",
+      "pixel": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    "args": [
+      "--ash-no-nudges",
+      "--disable-domain-reliability",
+      "--disable-print-preview",
+      "--disk-cache-size=33554432",
+      "--no-default-browser-check",
+      "--no-pings",
+      "--single-process",
+      "--font-render-hinting=none",
+      "--disable-features=AudioServiceOutOfProcess,IsolateOrigins,site-per-process",
+      "--enable-features=SharedArrayBuffer",
+      "--ignore-gpu-blocklist",
+      "--in-process-gpu",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--allow-running-insecure-content",
+      "--disable-setuid-sandbox",
+      "--disable-site-isolation-trials",
+      "--disable-web-security",
+      "--headless='shell'",
+      "--no-sandbox",
+      "--no-zygote"
+    ]
+  },
+  "limits": [
+    "Browser package was installed in a separate QA runtime; project dependencies and lockfile are unchanged.",
+    "Chromium uses software rendering in this environment; captures are not a workstation GPU benchmark."
+  ]
+}

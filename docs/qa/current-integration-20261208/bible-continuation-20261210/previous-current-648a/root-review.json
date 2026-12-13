@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-10T08:38:00.549268+00:00",
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "workflowRunId": 48503918465,
+  "jobId": 149004836012,
+  "artifactId": 16384680268,
+  "zip": {
+    "bytes": 1310730,
+    "sha256": "d0936c1e477b37c0699770585245be25e07142b897842187138b2aa7e59816a6",
+    "crc": "PASS",
+    "safeUniquePaths": true,
+    "digestMatchesGitHub": true
+  },
+  "candidate": {
+    "bytes": 1296281,
+    "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f",
+    "files": 6686,
+    "entryBytes": 2760853924
+  },
+  "baselineSourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "baselineInventorySha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+  "unchangedRowsAndGitObjects": 6677,
+  "added": [],
+  "changed": [
+    ".github/workflows/modular-weapons-gameplay.yml",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/mimicryAudioV275.ts",
+    "app/game/systems/sceneAudio.ts",
+    "app/game/systems/yautjaVocalAudio.ts",
+    "docs/gameplay/mimicry-audio-v275-20261209.md",
+    "docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
+    "scripts/test-phg-continuation-v276.mjs",
+    "tests/mimicry-audio-v275.test.mjs"
+  ],
+  "removed": [],
+  "directlyHashed": 9,
+  "hashedBytes": 1112912,
+  "historicalFilesUnchanged": 31,
+  "nativeRowsUnchanged": 2946,
+  "nativeChanged": [],
+  "allAppFilesCovered": 2813,
+  "declaredInputsCovered": 3037,
+  "sourceFingerprint": {
+    "result": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceRef": "648a12082152edb9309630912ac0dfdde391e50b",
+    "files": 6319,
+    "bytes": 202390450,
+    "inventorySha256": "7b5422f075f57b9807af7f7fd399d398797c08bc047e297643d571e4806ce48b",
+    "currentSourceCovered": true,
+    "runtimeExecuted": false,
+    "historicalInventoryRewritten": false
+  },
+  "ancestry": {
+    "previousSourceIsAncestor": true,
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "648a12082152edb9309630912ac0dfdde391e50b"
+    ],
+    "exitCode": 0
+  },
+  "retainedPriorSourceHeads": {
+    "count": 37,
+    "method": "Transitive ancestry through the byte-preserved prior independent admission and its retained source heads",
+    "previousAdmissionSha256": "cbddb3b80b1ae5f249092324969243d32186d84422132ea72dcf6b16903b2719"
+  },
+  "receiptPreservedRaw": true,
+  "rawReceiptSha256": "133d2e029fedaf027943e69e036149bfb34bfbe3d3734614d0d2c26ffd936270",
+  "runtimeGameplayExecutedByThisReview": false,
+  "artworkCertified": false,
+  "scope": "Exact official declared runtime inventory, direct hashes for every changed row, unchanged Git objects for the remainder, source fingerprint and retained prior ancestry. Gameplay and artwork qualification remain separate."
+}

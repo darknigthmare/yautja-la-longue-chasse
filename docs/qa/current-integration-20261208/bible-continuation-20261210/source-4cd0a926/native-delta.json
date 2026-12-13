@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+  "base": {
+    "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+    "bytes": 1454379,
+    "files": 7507
+  },
+  "candidate": {
+    "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
+    "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "bytes": 1454379,
+    "files": 7507,
+    "entryBytes": 2976932636
+  },
+  "unchangedCount": 7505,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": ".github/workflows/bible-continuation-20261210.yml",
+        "bytes": 23985,
+        "sha256": "63d231895d2d86885109f90cf8a994a2f4403f7d664c309d2f9f1216dacc5289"
+      },
+      "after": {
+        "path": ".github/workflows/bible-continuation-20261210.yml",
+        "bytes": 24030,
+        "sha256": "906b62ae1a1c3a0ca38650501e63fe0fa18ad2b50852a20d75e12701cd3f9ba3"
+      }
+    },
+    {
+      "before": {
+        "path": "tests/hunt-exploration-save-runtime.test.mjs",
+        "bytes": 21295,
+        "sha256": "37c0c1d8696397c71ccb9c01946e5dbf108fc66c9f73ba76c2787880f176fbf0"
+      },
+      "after": {
+        "path": "tests/hunt-exploration-save-runtime.test.mjs",
+        "bytes": 21954,
+        "sha256": "1de644c806edf1034cc735ce7538ad82c0f532ad1bbdbba7f84779d4c043e53e"
+      }
+    }
+  ],
+  "removed": []
+}

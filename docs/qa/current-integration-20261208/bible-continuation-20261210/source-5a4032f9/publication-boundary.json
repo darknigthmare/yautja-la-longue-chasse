@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_NATIVE_PUBLICATION_PATH_BOUNDARY",
+  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "sourceTree": "f1b1024f7d4e6dc73785a98c68fe8fe6d3060a75",
+  "changedPaths": [
+    "docs/qa/bible-continuation-20261210/README.md",
+    "docs/qa/current-integration-20261208/README.md",
+    "docs/qa/current-integration-20261208/admission.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/README.md",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/admission.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/root-review.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/runtime-inputs.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/artifact-api-metadata.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/current-source-check.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/generator-receipt-from-log.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/github-pr-snapshot.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/independent-review.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/native-delta.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/publication-boundary.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/reproduction-stdout.log",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/runtime-inputs.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/targeted-evidence.json",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/workbook-reproduction.json",
+    "docs/qa/current-integration-20261208/root-review.json",
+    "docs/qa/current-integration-20261208/runtime-inputs.json",
+    "production/BIBLE_CONTINUATION_20261210.json",
+    "production/BIBLE_CONTINUATION_20261210.xlsx"
+  ],
+  "officialRuntimeInputCount": 7507,
+  "declaredSourceInputCount": 3758,
+  "changedRuntimeInputs": [],
+  "changedDeclaredSourceInputs": [],
+  "changedCurrentSourcePaths": [],
+  "currentSourceScopeMethod": "Exact inScope predicate from scripts/check-hunt-integration-source-v112.mjs; compare every changed publication path with the official runtime set, declared sourceInputs, and current-source scope.",
+  "publicationKinds": [
+    "QA evidence",
+    "documentation",
+    "deterministic production workbook"
+  ],
+  "preservedTopLevelEntries": [
+    {
+      "path": ".agents",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ce435cf9f1a7af6d416f4b08c3211aad5ae0e98c"
+    },
+    {
+      "path": ".ai-tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a4f385825f86b2f5d376cfbbad2affbeb8aa855c"
+    },
+    {
+      "path": ".claude",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "564c31d46917a23235757ecf5303829250ae437d"
+    },
+    {
+      "path": ".external-sources",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b1c73e2b23f830a8dfa760a5a31b7a852410a2b7"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d8d6b98590f57391f74ee30ceb7963e22fd6f53"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e4f0f1042f963554dd5edd5c951534bf6a268e85"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "652b439eb7cbf32fe621a42a34f71efaeaa96e0d"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69761af5d356bbb85ab6fa399ad107e70d1d8c7d"
+    },
+    {
+      "path": ".openai",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4acd47b85fe270bed5004fc41745ef488efe4f69"
+    },
+    {
+      "path": ".vercelignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "503e6b9c384d2d4ba1e668eb836b2419eb7dc8b2"
+    },
+    {
+      "path": ".worktreeinclude",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65968cdff0196416fb4b044cdce516f1d75afaab"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bd5902696d6b4403e9c154933edf6d53a23c8e0"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1200b5803716ecb3ac1218c48f16ad882a0fc57"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f87391df3cacf677f19243ec0931bcb10c8f190"
+    },
+    {
+      "path": "app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5864fb2226fc1603a926394d9a3f094cba5da8bb"
+    },
+    {
+      "path": "archives",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47dd7bc6ffaf50d6d61e85c2131890a472e5cfa6"
+    },
+    {
+      "path": "art-source",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "631d6ac02782bcba75e6bc37c265cb7f51271305"
+    },
+    {
+      "path": "assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a80af532b7c254a369d71848f712304b0edd390c"
+    },
+    {
+      "path": "build",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e4caf579c58061db70eac981f9475c4b07b702f8"
+    },
+    {
+      "path": "content",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "93bfb49bd95a085842f101477fef866b241f549e"
+    },
+    {
+      "path": "db",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3292512192d38a154f3085afbc831fa0d5c10078"
+    },
+    {
+      "path": "design-qa.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5685cbd56f4b5b129c4aa709c3968b27496ff127"
+    },
+    {
+      "path": "design",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "982b24c04f7641deae8ab1a497d1e3cd54cc5830"
+    },
+    {
+      "path": "desktop",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b65b3e06e6cc91b8619f895ff73f3c89c7516ed7"
+    },
+    {
+      "path": "dlc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e8db49ae29d376349a1157ea3d2b40c6c55afb21"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2b2f34376984744343453838ce66658ad9d9b6a"
+    },
+    {
+      "path": "drizzle",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "94094670afd3a1249945ed806f797828b31ae5fd"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3673e524f355a53b40589cbce82eed1e35d044d9"
+    },
+    {
+      "path": "examples",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e987e3414dd5725d636da9be199bbb35bc0fc640"
+    },
+    {
+      "path": "next.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcf676861a702c5d12075fcc37dd66e363159039"
+    },
+    {
+      "path": "outputs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "22f3dc1a0daa0644d9dcdbf7c2fef09a1386a59c"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f2e99740b4466cd8494d48c5457d92cccd5d0c2"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0ea5d23fa26ed10b5bb96a18bac4831bb2f9aa0"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3"
+    },
+    {
+      "path": "project.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "008e93e66785f1ae79c287fc3e0a528e2ebe1fea"
+    },
+    {
+      "path": "proxy.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ffaac7288a454aba120944a161a390381ec8e19"
+    },
+    {
+      "path": "public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7e184a17759c06070a171ce1159851f2c64142b6"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8e4e9c5885601e42ecff16db7660b4cb3a927049"
+    },
+    {
+      "path": "studio-tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9ab38fc0a4b0862f4773bece9609f61fea917d85"
+    },
+    {
+      "path": "supabase",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e57f38a74bfce8057c7e4e7f72303c2c45c41c9"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "971b5af1c1a2ec1f01d65f1d107c75959599e03e"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59a036c2bc344410efe9082c2b644970973f61ef"
+    },
+    {
+      "path": "tsconfig.biomask-campaign-v2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1c195ddcfc61aae866fc60741da50037733f809"
+    },
+    {
+      "path": "tsconfig.biomask-fit-v1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9693cb29c53b90eeae536262f93cdcb8bd392f00"
+    },
+    {
+      "path": "tsconfig.biomask-lifecycle-v1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce1822e3cb2a6a2eafc9432271d471756de64bfa"
+    },
+    {
+      "path": "tsconfig.biomask-runtime-v2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8c8d58ebb6f139ee7d04b0111a8633ff4d82555"
+    },
+    {
+      "path": "tsconfig.clan-field-20261103.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7975b61e38e00d72804991281eaa7f272a56b48"
+    },
+    {
+      "path": "tsconfig.clan-war-rts25d-v241.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee9862e6416f0cca2ecf684b2d50645dadfff141"
+    },
+    {
+      "path": "tsconfig.clan-war-rts25d-v242.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d91950a6d5c1b8eec5d39fc408387d43bfe13b7"
+    },
+    {
+      "path": "tsconfig.clan-war-rts25d-v243.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a00292c7dc3f6271713745bbc5703d57a4457dae"
+    },
+    {
+      "path": "tsconfig.clan-war-v126.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2d9599f5d44169db31f4f488b0a1eaa0c68950e"
+    },
+    {
+      "path": "tsconfig.clan-war-v127.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba3a50bb57ce8f46d47b734a05f544d844158634"
+    },
+    {
+      "path": "tsconfig.clan-war-v128.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b719dd20e42ae829f4a1ca9facf21a6779a4b09c"
+    },
+    {
+      "path": "tsconfig.clan-war-v129.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "915ec6344a432eb128cd84f4a20f16b9f47a65af"
+    },
+    {
+      "path": "tsconfig.clan-war-v131.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "810c8f2f65323ef1e8627e8f8abee251c52a4770"
+    },
+    {
+      "path": "tsconfig.clan-war-v133.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59b95bda722c90c4c927465af4cb28cf699b0a4e"
+    },
+    {
+      "path": "tsconfig.clan-war-v135.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57916c3aad701273b4ec64e2232d0c24ae45f1fb"
+    },
+    {
+      "path": "tsconfig.clan-war-v136.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46c71dbc276d46c34d3fc6d7bc80d47e883f6399"
+    },
+    {
+      "path": "tsconfig.clan-war-v137.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "103069fc270843b744815b3e645101732b7eb588"
+    },
+    {
+      "path": "tsconfig.clan-war-v138.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3939c665c1415fee21463c14f9c6fb4842f5f4ae"
+    },
+    {
+      "path": "tsconfig.clan-war-v139.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a6fc35a8dda7dc00ce0086e6c3ed7b9ac1b5a36"
+    },
+    {
+      "path": "tsconfig.clan-war-v140.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07d5e5ae53319d240db9f1c932d310ee58ab519c"
+    },
+    {
+      "path": "tsconfig.clan-war-v141.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7fcaa2c5758196596fa8e7b02650c702681a90d"
+    },
+    {
+      "path": "tsconfig.clan-war-v142.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52e7c84fa41a27cf49d2d3d1d0cc22b1ae1281ea"
+    },
+    {
+      "path": "tsconfig.clan-war-v143.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2bd73857a8fcdb879382db204662440df2c944e"
+    },
+    {
+      "path": "tsconfig.clan-war-v144.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ca065c4de0a0005813c9814f19a8d30f660af15"
+    },
+    {
+      "path": "tsconfig.clan-war-v145.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "179a0adf0d8d9a173ab009cd34f943cdc1fcdadb"
+    },
+    {
+      "path": "tsconfig.clan-war-v146.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8405a34f8d816926f8e84fe1c039ce365e83a016"
+    },
+    {
+      "path": "tsconfig.clan-war-v147.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dcc20484d776e63328f22eaa2a14441a0061009"
+    },
+    {
+      "path": "tsconfig.clan-war-v152.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "214b18ca38eca93379d576203aa084819c6de07f"
+    },
+    {
+      "path": "tsconfig.clan-war-variants-v120.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb60889aa8ce67100948d32114b9fd22b75eac50"
+    },
+    {
+      "path": "tsconfig.freeroam-v246.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96bcc382ce46704c9ead80b779f7d043af776cea"
+    },
+    {
+      "path": "tsconfig.freeroam-v253.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "941aaeb5036e6bcd95a59e35710dee9a8f43b7cc"
+    },
+    {
+      "path": "tsconfig.freeroam-v258.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4550312159e52892b16fea15a0dc4f1e3556c72c"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68d47ab7e92e05354c6c37a6ae71ece5ae33a879"
+    },
+    {
+      "path": "tsconfig.main-rts-integration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "906801a7db0bdc373fdc27f2c62db4900199453c"
+    },
+    {
+      "path": "types",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f5f5c5ecbe26096d22b84cb2affd9f1f6147d5ba"
+    },
+    {
+      "path": "vercel.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299847552a0de5cff806e73a7f7b46b144ade264"
+    },
+    {
+      "path": "vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4119815c243a853e091180c96c6c72a85e1e2d9"
+    },
+    {
+      "path": "worker",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "534262246ef7d02635110a3989accfbd8a3494c9"
+    }
+  ],
+  "preservedProductionModuleTree": {
+    "path": "production/modular-weapons-20261207",
+    "gitTree": "0a8f180a6cbc02989e5a78132ed0622be342802a"
+  },
+  "captureJaw": {
+    "path": "production/modular-weapons-20261207/continuation-20261208/capture-jaw/",
+    "gitTree": "9eb6b24515df4829aa5d0936ab79452500d51992",
+    "recursiveEntries": 19,
+    "regularFiles": 17,
+    "subtrees": 2,
+    "changedPaths": [],
+    "copiedIntoPackage": true,
+    "connectedToGame": false,
+    "qualifiedByNativePngReview": false
+  },
+  "historicalArchives": {
+    "previousCurrent": [
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/README.md",
+        "gitBlob": "60a1e67d5245663988efdff19000cd1f6338c7ee",
+        "bytes": 1199,
+        "sha256": "54df0baf2b9fe871abbaae34d963b7c8e1bf7df9fc3d1d39fc0defa324c81684",
+        "originalPath": "docs/qa/current-integration-20261208/README.md"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/admission.json",
+        "gitBlob": "fe48a4c23b808ef19af74266efd2bcf5bc07aa07",
+        "bytes": 1851,
+        "sha256": "61923a8a76878ee8eb6633a3c77e72635831dd3cd70710570c5a47ddae12e1fe",
+        "originalPath": "docs/qa/current-integration-20261208/admission.json"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/root-review.json",
+        "gitBlob": "b12a7627869b7e1dfa4c7a5b445ca2349b49bbe2",
+        "bytes": 7112,
+        "sha256": "e03911b3877031d762b46dd6be74fd2d90c226444cfb928e15adb4989985b732",
+        "originalPath": "docs/qa/current-integration-20261208/root-review.json"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/runtime-inputs.json",
+        "gitBlob": "f41e13ef721528ff442726d791f5eaa770825b6e",
+        "bytes": 1358623,
+        "sha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9",
+        "originalPath": "docs/qa/current-integration-20261208/runtime-inputs.json"
+      }
+    ],
+    "unchangedPriorEvidenceTrees": [
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-648a",
+        "gitTree": "31ac9c7bd900398b3b3549fecb32808faef4655b"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-C",
+        "gitTree": "9a898026bd1adc4e20a7ade2e827e864d0566a92"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-E",
+        "gitTree": "05c92f05818e9f33de720b5f3e817ab20601400a"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-G",
+        "gitTree": "c889eca06b357bba515b53e4068fc51f4ada80c4"
+      }
+    ]
+  },
+  "fingerprintLimit": "The current-source entries remain unchanged. A fresh current-source invocation at the publishing commit must emit its own sourceRef/header and fingerprint digest; no identical global fingerprint hash is asserted.",
+  "freshNodeWorkbookCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+  "globalCi": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+  "sourceOrRuntimeExecutionByThisPublication": false,
+  "artworkCertified": false,
+  "independentInventoryReview": {
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/independent-review.json",
+    "gitBlob": "f65334b24f23735dd103870b19f675258d14fc2a",
+    "status": "PASS_INDEPENDENT_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION",
+    "runtimeIntersection": [],
+    "declaredInputIntersection": []
+  },
+  "sourceFingerprint": {
+    "result": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceRef": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "files": 6602,
+    "bytes": 205841532,
+    "inventorySha256": "f80a563f14f688e9bd725702680549401da9e7999e611a688115e77a22a48d1a",
+    "currentSourceCovered": true,
+    "runtimeExecuted": false,
+    "historicalInventoryRewritten": false
+  }
+}

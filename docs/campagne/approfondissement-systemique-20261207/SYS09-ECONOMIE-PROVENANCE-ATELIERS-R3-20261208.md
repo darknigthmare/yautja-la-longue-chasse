@@ -185,3 +185,15 @@ Toutes les lignes sont **À IMPLÉMENTER** ; les dépendances désignent des con
 [SYS09-SCENARIOS-R3-20261208.json](SYS09-SCENARIOS-R3-20261208.json) contient exactement douze scénarios **non exécutés** : devis, présence, droits, capacité, interruption, bilan, partage d'original, règlement partiel, panne inter-stockages, budget, temps logique et compatibilité.
 
 La validation de ces documents vérifie structure, liens et sources ; elle ne prouve ni fabrication jouée, ni transaction entre modules, ni comportement graphique. La première intégration devra montrer les quatre parcours avec succès, retrait et interruption, en conservant les quantités, les mêmes objets et les contrats historiques.
+
+## Raccord partiel Flaying Tool — 11 décembre 2026
+
+`SYS09-R3-03` passe à `partially-implemented` pour le sous-parcours de devis et paiement du Flaying Tool aux postes physiques existants. Le devis, l’état de l’outil, les fonds et le propriétaire courant sont revérifiés avant confirmation ; un devis périmé est refusé sans débit. Paiement et commande sont enregistrés dans la même sauvegarde native, puis une reprise rapproche le reçu sans payer une seconde fois.
+
+Les trois postes physiques couverts sont l’Atelier des parures (`deep-forge/forge-service`), l’Échoppe d’équipement (`market-armory/market-service`) et l’armurerie murale du vaisseau personnel actuellement possédé et sélectionné (`wall-armory`). Aucun poste de clan supplémentaire n’est créé par ce raccord.
+
+Preuves propres : [PR 326, source `8782a9898e3e9e8f8746c972a44dd0ea3d005c02`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/8782a9898e3e9e8f8746c972a44dd0ea3d005c02), qualification dédiée de 157 tests Node et parcours navigateur du [workflow de service](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48700772192). Le [raccord de code cumulé `11014c2db38928b0743f797b8121c793ac2b68f9`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/11014c2db38928b0743f797b8121c793ac2b68f9) réunit Forge V2 et le raccord V266 du poignet droit ; sa qualification commune dix lots reste **pending**. Les résultats propres d’un lot ne sont pas attribués à cette révision cumulée.
+
+Les priorités, dépendances et critères d’acceptation du suivi R7 sont conservés. Ce statut partiel ne déclare ni achèvement global de la forge ou du stock par lots, ni validation des douze recettes de ce chapitre, ni validation artistique.
+
+Les réservations générales, le stock par lots, les capacités, la provenance, les matières et rebuts des autres filières ne sont pas fournis par ce service. `SYS09-R3-02`, `SYS09-R3-05` et `SYS09-R3-12` restent ouverts ; leurs dépendances et l’acceptation complète de `SYS09-R3-03` ne sont pas levées par analogie avec l’entretien d’un outil.

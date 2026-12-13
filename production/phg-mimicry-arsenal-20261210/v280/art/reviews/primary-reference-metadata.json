@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "scope": "Reference metadata only. Third-party JPGs are not bundled as game assets. Video captures are identified as screenshots, not original video media.",
+  "referenceCount": 25,
+  "references": [
+    {
+      "id": "exalted-steam-01",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/b05f6a663c9a83d08bafecca950bb2e149e70b21/ss_b05f6a663c9a83d08bafecca950bb2e149e70b21.1920x1080.jpg?t=1764096297",
+      "bytes": 266823,
+      "sha256": "883050de233ae91716c8effd67d0be86b9ac81a3264d1a791d04a6e3d2e3019a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+      "inspectedLocalBasename": "exalted-steam-01.jpg"
+    },
+    {
+      "id": "exalted-steam-02",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/14f8b43510ed990ea58d4d341586d84ade287588/ss_14f8b43510ed990ea58d4d341586d84ade287588.1920x1080.jpg?t=1764096297",
+      "bytes": 333162,
+      "sha256": "a758a31c7807add9dfcbab7a7da63c636c1024f2b217fd339da2a666490aa769",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+      "inspectedLocalBasename": "exalted-steam-02.jpg"
+    },
+    {
+      "id": "exalted-steam-03",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/c0dd5cd08eea3e532991e076570ae04da88dafa0/ss_c0dd5cd08eea3e532991e076570ae04da88dafa0.1920x1080.jpg?t=1764096297",
+      "bytes": 174340,
+      "sha256": "f7eee25f38f9f91442d3130e670c53e8ead6fa84b62a0cdb2815a55cf048aec4",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+      "inspectedLocalBasename": "exalted-steam-03.jpg"
+    },
+    {
+      "id": "exalted-steam-04",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/9c9779231e5adc39875da002ee5d8462abc7acc0/ss_9c9779231e5adc39875da002ee5d8462abc7acc0.1920x1080.jpg?t=1764096297",
+      "bytes": 227464,
+      "sha256": "aa094580878986d7ee67d0f2f406e98669d2aa5695c2b3557e07116cca2bab12",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+      "inspectedLocalBasename": "exalted-steam-04.jpg"
+    },
+    {
+      "id": "exalted-steam-06",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/2c05c2e4ba17686dc4fb60ff4f8b795a3baeec88/ss_2c05c2e4ba17686dc4fb60ff4f8b795a3baeec88.1920x1080.jpg?t=1764096297",
+      "bytes": 392009,
+      "sha256": "c6bf30ee2f9f82a6b39ffe1810a58cbbf2eff65cd4521f82f4faa017f2fb2d5c",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+      "inspectedLocalBasename": "exalted-steam-06.jpg"
+    },
+    {
+      "id": "feral-steam-00",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_0326e11483913c691cba9a8eb5a062f935df1b4f.1920x1080.jpg?t=1764096521",
+      "bytes": 426230,
+      "sha256": "96fc46bb3e932c0d138eece5c6bce30a794e5ceb1b23f4310efdefb10d6236f5",
+      "dimensions": [
+        1920,
+        1034
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-00.jpg"
+    },
+    {
+      "id": "feral-steam-01",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_f07fe79bd030ee840aec1d21599e09f6da694a8f.1920x1080.jpg?t=1764096521",
+      "bytes": 460774,
+      "sha256": "887f4008d8fc3332828b26182ea76c4c77f27b8653ef358396252f63dd7744d0",
+      "dimensions": [
+        1914,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-01.jpg"
+    },
+    {
+      "id": "feral-steam-02",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_3691844c2d3681aa3f933d8b206ccb68a2099ea0.1920x1080.jpg?t=1764096521",
+      "bytes": 388293,
+      "sha256": "e3f5ad259ce23e8033b037635469c13aea3813191000744632e02e440a776d6a",
+      "dimensions": [
+        1920,
+        1034
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-02.jpg"
+    },
+    {
+      "id": "feral-steam-03",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_d51dd4fe82304b0934e2268b6d3bd9aa6dbeafb8.1920x1080.jpg?t=1764096521",
+      "bytes": 494753,
+      "sha256": "5fd3a242a8679484b051e419c31984402b1f3e259f32ab35fbbee865da3cb18d",
+      "dimensions": [
+        1920,
+        1079
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-03.jpg"
+    },
+    {
+      "id": "feral-steam-04",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_8585b1bc88419491109f244beaae969ba57a2568.1920x1080.jpg?t=1764096521",
+      "bytes": 343439,
+      "sha256": "066adc1007567697aaa20cb22693a4238c9787cab0b58b463b9582bf7ed60440",
+      "dimensions": [
+        1914,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-04.jpg"
+    },
+    {
+      "id": "feral-steam-05",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_b644ca297736e4321f387b7493056aba64885692.1920x1080.jpg?t=1764096521",
+      "bytes": 778243,
+      "sha256": "82fa5eede79ba26aa82974f90a25457732a703602a3f72066b6549d609071570",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-05.jpg"
+    },
+    {
+      "id": "feral-steam-06",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521",
+      "bytes": 401533,
+      "sha256": "2a0e535ae005f8b989d0746a77666c6c497e56c922da9f7efab1086c85214c05",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-06.jpg"
+    },
+    {
+      "id": "feral-steam-07",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_b3f765602eea624ef98636de0872c37213d073cf.1920x1080.jpg?t=1764096521",
+      "bytes": 365252,
+      "sha256": "5537a651813f6d21cc4330cd4008c566be54160df405b1e861f72ce25dd0951a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-07.jpg"
+    },
+    {
+      "id": "feral-steam-08",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521",
+      "bytes": 639176,
+      "sha256": "9de5a16f3689082d256274efa329ba7df8eae0fde178f540e92dd9ba475b35c0",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-08.jpg"
+    },
+    {
+      "id": "feral-steam-09",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521",
+      "bytes": 514480,
+      "sha256": "71f82ced165ef4d44aab8710ef52d8c45f3909c54d87581b2179e4d4c10cd757",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-09.jpg"
+    },
+    {
+      "id": "feral-steam-10",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_b65c2f4d1c669c5afcdae7ea21f78b250909deb1.1920x1080.jpg?t=1764096521",
+      "bytes": 792251,
+      "sha256": "a2305b4697698166ab1724a6f1a9c5acc3dc674b75fb7536da1fa20f4fc599a7",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-publisher-store-screenshot",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "inspectedLocalBasename": "feral-steam-10.jpg"
+    },
+    {
+      "id": "oni-official-steam-28_969543s",
+      "bytes": 128479,
+      "sha256": "35c05950ff358d3e8cc13193e94f67ebb4ae054b8355fc7c83d2cdf800673f0e",
+      "dimensions": [
+        1349,
+        926
+      ],
+      "source_kind": "browser-screenshot-of-official-publisher-trailer",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3873870/Predator_Hunting_Grounds_Oni_Predator/",
+      "video_current_time_seconds": 28.969543,
+      "media_dimensions": [
+        1280,
+        720
+      ],
+      "inspectedLocalBasename": "oni-official-steam-28_969543s.jpg"
+    },
+    {
+      "id": "exalted-official-steam-24_824809s",
+      "bytes": 125877,
+      "sha256": "da6ef8144589bb8e59020e87c899113cf5507cefc33f055705b9b543813cb674",
+      "dimensions": [
+        1349,
+        926
+      ],
+      "source_kind": "browser-screenshot-of-official-publisher-trailer",
+      "inspected_pixels": true,
+      "source_page": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+      "video_current_time_seconds": 24.824809,
+      "inspectedLocalBasename": "exalted-official-steam-24_824809s.jpg"
+    },
+    {
+      "id": "ophion-warclub-technical",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771",
+      "bytes": 749271,
+      "sha256": "ae4084d23e1a683f3afa0e5ee942c1cec87f8a6dd1925be4e3151f8985de6c15",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "source_kind": "original-production-studio-portfolio",
+      "inspected_pixels": true,
+      "source_page": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "inspectedLocalBasename": "ophion-warclub-technical.jpg"
+    },
+    {
+      "id": "ophion-netgun-technical",
+      "url": "https://cdna.artstation.com/p/assets/images/images/077/425/276/4k/ophion-studios-netgun-thecnical-03.jpg?1719414660",
+      "bytes": 1509422,
+      "sha256": "a3c133e607ab4cb19149dedf718c8f065767cc5da9349c8bb1e8207e57ad9b19",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "source_kind": "original-production-studio-portfolio",
+      "inspected_pixels": true,
+      "source_page": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "inspectedLocalBasename": "ophion-netgun-technical.jpg"
+    },
+    {
+      "id": "ophion-combistick-open-technical",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/077/425/337/4k/ophion-studios-stick-open-thecnical-01.jpg?1719414747",
+      "bytes": 745625,
+      "sha256": "9da260891a897f0446f4cb20039e378d1ee9054d934285023d3f2d8f409a5ea1",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "source_kind": "original-production-studio-portfolio",
+      "inspected_pixels": true,
+      "source_page": "https://ophionstudios.artstation.com/projects/ob43oB",
+      "inspectedLocalBasename": "ophion-combistick-open-technical.jpg"
+    },
+    {
+      "id": "exalted-official-forum-closeup",
+      "url": "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg",
+      "bytes": 439093,
+      "sha256": "6eb53444baa585eed2d8c0110062c69d308558d04a77d449c4d6921632ec318a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_kind": "official-community-team-illustration",
+      "inspected_pixels": true,
+      "source_page": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+      "inspectedLocalBasename": "exalted-official-forum-closeup.jpg"
+    },
+    {
+      "id": "elder-musaab-primary-1",
+      "inspectedLocalBasename": "elder-musaab-primary-1.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+      "source_page": "https://musaabalazawi.artstation.com/projects/e0OBaG",
+      "author": "Musaab Shukri",
+      "source_kind": "original-production-artist-portfolio",
+      "role": "Profile A, complete sword, point to upper left, grip to lower right",
+      "bytes": 171453,
+      "sha256": "53a5ba1fc97a6f2c753f06acff090d51db8e1f6533c69764e6a2b4c3de7d7abb",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "inspected_pixels": true
+    },
+    {
+      "id": "elder-musaab-primary-2",
+      "inspectedLocalBasename": "elder-musaab-primary-2.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185",
+      "source_page": "https://musaabalazawi.artstation.com/projects/e0OBaG",
+      "author": "Musaab Shukri",
+      "source_kind": "original-production-artist-portfolio",
+      "role": "Composite of two complete presentation orientations; not a separate close-up",
+      "bytes": 232449,
+      "sha256": "da2c58cb26c7f99f583e3202d2fa4793125e574f74e632bbadb353d3b7eba465",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "inspected_pixels": true
+    },
+    {
+      "id": "elder-musaab-primary-3",
+      "inspectedLocalBasename": "elder-musaab-primary-3.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/807/large/musaab-shukri-3.jpg?1589213217",
+      "source_page": "https://musaabalazawi.artstation.com/projects/e0OBaG",
+      "author": "Musaab Shukri",
+      "source_kind": "original-production-artist-portfolio",
+      "role": "Profile B, complete sword, grip upper left, point lower right",
+      "bytes": 166386,
+      "sha256": "b0a03bc2bc194aba9c665aa4acae3ac0d83c3850d07eef2e7a64bc4166c480ac",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "inspected_pixels": true
+    }
+  ],
+  "humanArtReviewGranted": false
+}

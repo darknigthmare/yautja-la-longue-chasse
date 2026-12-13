@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "attempt": "production/freeroam-continuation-v263/canopy-carry/ui/attempts/2026-12-10T22-05-36.597Z/report.json",
+  "exitCode": 0,
+  "captures": 12,
+  "sourceFingerprintsRechecked": 852,
+  "assetsServed": 59,
+  "unexpectedMissingAssets": [],
+  "pageErrors": [],
+  "reviewedImages": [
+    "03-carried-after-reload.jpg",
+    "09-flight-super.jpg"
+  ],
+  "visualObservations": [
+    "The carried compact assembly is visible once on the same hunter after reload; the ground owner marker is absent.",
+    "The Super projection places the glider and its pilot above the terrain, with a separate ground shadow; the controlled screenshot is paused."
+  ],
+  "limits": [
+    "Isolated QA campaign, native real checkpoint and command path; no user campaign used.",
+    "64 ms or smaller virtual-time batches with raster readback; no FPS or continuous long-session memory guarantee.",
+    "The earlier three interrupted attempts are preserved. The completed behavioral run used four fresh browser processes with exact checkpoint/replay assertions between phases.",
+    "Visual inspection is not human 1:1 artistic certification."
+  ]
+}

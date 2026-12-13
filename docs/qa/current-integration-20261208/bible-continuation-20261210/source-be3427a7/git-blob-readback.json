@@ -1,0 +1,17 @@
+{
+  "status": "GIT_BLOB_READBACK_EXACT_MATCH",
+  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "helperCommit": "ae9f9b7b3864f7811f2b55d937d67ba4d32cd5a2",
+  "workflowRunId": 48975627378,
+  "jobId": 150636309831,
+  "receipt": {
+    "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc",
+    "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+    "bytes": 1723077,
+    "files": 8917,
+    "runtimeBytes": 3507618458
+  },
+  "encoding": "utf8",
+  "bytesRechecked": 1723077,
+  "verifiedAtUtc": "2026-12-12 12:49:50 UTC"
+}

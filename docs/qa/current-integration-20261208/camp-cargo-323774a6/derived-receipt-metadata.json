@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "command": [
+    "node",
+    "scripts/snapshot-runtime-v113.mjs",
+    "--write",
+    "outputs/qa-ship-interior-25d/runtime-inputs.json"
+  ],
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "exitCode": 0,
+  "path": "outputs/qa-ship-interior-25d/runtime-inputs.json",
+  "workflowRunId": "48749883394",
+  "workflowJobId": "149862730579",
+  "artifactId": "16502254319",
+  "artifactSha256": "d23726b4858c1187265aa00e0968c4a4f89058006dd355567215ed1aa1b1c389",
+  "receiptKind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
+  "rawReceiptInArtifact": false,
+  "producerSuccessEvidence": "SNAPSHOT_WRITTEN line at 2026-12-11T09:04:08.9470950Z",
+  "workflowJobConclusion": "failure",
+  "workflowFailure": "The following unchanged committed-inventory check recomputed this exact cargo candidate and rejected the preceding admitted inventory.",
+  "officialCheck": {
+    "command": [
+      "node",
+      "scripts/snapshot-runtime-v113.mjs",
+      "--check",
+      "docs/qa/current-integration-20261208/runtime-inputs.json"
+    ],
+    "exitCode": 1,
+    "expectedBytes": 1301124,
+    "expectedSha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+    "currentBytes": 1301654,
+    "currentSha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32",
+    "observedAt": "2026-12-11T09:04:17.6801123Z"
+  },
+  "standaloneCandidateCheckExecuted": false
+}

@@ -1,0 +1,75 @@
+{
+  "status": "ASSISTANT_VISUAL_REVIEW_COMPLETE",
+  "humanArtisticValidation": false,
+  "reviewedCaptures": [
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/classic.jpg",
+      "sha256": "cf998a26b5c00998b56e55ddf6ace3d9dfd8e150e09b9c57bb43669dd87adfb1"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/elder.jpg",
+      "sha256": "c13e5a4012ed5e11c04843fe195cf4af5fb1b7aec31884bff04c2f36ffb22644"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/super.jpg",
+      "sha256": "1db022dc4cfea442b735265f194a85b90086a4e585c93711dd1533dad3d32105"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/feral.jpg",
+      "sha256": "d8c783577a3ff274f8578293e6ac1a5a8d9788b84a2f7064bfa9bd561ee063b3"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/huntress.jpg",
+      "sha256": "8ea516354640f39d744019e10dcb234d61535bb4e842aca32b54e111391619b5"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/young.jpg",
+      "sha256": "a087da7bdf1b1fe5f631c71b45dfc0215ac3997281bb061d0ed7ff9905b0fac2"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/series03-bone-crown-lineart.jpg",
+      "sha256": "e9d8527f0af9c5081a047a5ccb56f59fcc403f14876d2174c2108119bc0e95df"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/observations-spiked-tail.jpg",
+      "sha256": "dd144c6bf2b36bc8173f331f0863b6d0784f250451bcbb23c4795f9bad933d87"
+    }
+  ],
+  "reviewedCompositions": 48,
+  "conditions": {
+    "canvas": [
+      1536,
+      940
+    ],
+    "zoom": 1.9,
+    "anatomies": [
+      "classic",
+      "elder",
+      "super",
+      "feral",
+      "huntress",
+      "young",
+      "series03-bone-crown-lineart",
+      "observations-spiked-tail"
+    ],
+    "directions": 2,
+    "gesturePhases": [
+      0,
+      0.5,
+      1
+    ],
+    "inspectionHideEquipmentV260": true
+  },
+  "observations": [
+    "The native seat, handling grips and recognizable hardware remain visible in both headings.",
+    "The intermediate arm/wing rotations read as a fold of the same equipment; the final width is not obtained by changing the complete glider scale.",
+    "The six native bodies and the two selected variants remain complete, with their own proportions and contacts.",
+    "The complete device remains inside every captured panel; no atlas rectangle or duplicate parked object is introduced by this isolated carrying renderer.",
+    "The package remains large on Young and its low hardware sits near the ground in the final standing pose. Super has greater visible clearance."
+  ],
+  "limits": [
+    "These are fixed controlled compositions, not all walking phases or an independent 3D collision test.",
+    "The retaining atlas is generated-unvalidated and the opposite heading reflects the existing view.",
+    "Root owns the real UI, ownership, checkpoint and zero-energy exit recipe."
+  ]
+}

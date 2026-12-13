@@ -1,0 +1,32 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1300",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v4/typecheck/ts-models.json",
+    "app/game/systems/biomaskLifecycleV1.ts",
+    "app/game/biomaskPresentationV1.ts",
+    "app/game/biomaskGroundContactV4.ts",
+    "app/game/isles/islesBiomaskSfxV4.ts",
+    "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+    "app/game/isles/islesNetClientV1.ts",
+    "app/game/isles/islesRealtimeV1.ts",
+    "app/game/isles/islesRoomV1.ts",
+    "app/game/systems/biomaskReserveCaptureV3.ts",
+    "app/game/systems/biomaskReserveEntryV3.ts",
+    "app/game/systems/biomaskReserveReconciliationV4.ts",
+    "app/game/systems/campaignSaveLimitsV1.ts",
+    "app/game/systems/reserveCaptureExpeditionV2.ts"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 1,
+  "seconds": 6.239,
+  "maxRssKiB": 1239412,
+  "log": "production/biomask-lifecycle-v4/typecheck/ts-models.log"
+}

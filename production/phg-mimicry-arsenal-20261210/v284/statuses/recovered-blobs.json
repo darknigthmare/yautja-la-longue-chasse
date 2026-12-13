@@ -1,0 +1,60 @@
+{
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "baseline": "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4",
+  "scope": "Only Git blob objects were created while the execution environment was unavailable. No commit, tree or ref was changed.",
+  "originalStatusTest": {
+    "path": "tests/isles-weapon-statuses-v284.test.mjs",
+    "sha256": "e47fd870edc80860727ab20f6c39117fd91bf2adc662e885d2c617b49799d22f",
+    "disposition": "Original file recovered with the environment; no replacement was invented or substituted."
+  },
+  "records": [
+    {
+      "path": "app/game/isles/islesCompanionTargetV268.ts",
+      "baselineBlob": "0efff4b86fed73ae1b0a17ab7b3b217dc50c6d01",
+      "baselineGitShaVerified": true,
+      "bytes": 2247,
+      "sha256": "6cdfe0c458000e7bfdf7cef611a977515219f330fc3d3ec776e395c94a1c436e",
+      "expectedGitBlobSha": "a8306d5c3901a37f7c63bb7f0f3f721085599de0",
+      "provenance": "GitHub baseline 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 plus exact applied hunks retained in context",
+      "blobSha": "a8306d5c3901a37f7c63bb7f0f3f721085599de0",
+      "createdGitShaVerified": true,
+      "originalFinalSha256ConfirmedAfterRecovery": true,
+      "originalReceipt": "production/phg-mimicry-arsenal-20261210/v284/statuses/recon-height-after.json"
+    },
+    {
+      "path": "app/game/isles/islesPeopleV1.ts",
+      "baselineBlob": "d1e292a7723872b342851cd03c10f93341feebcc",
+      "baselineGitShaVerified": true,
+      "bytes": 70454,
+      "sha256": "965833e83c078702f521fdd35cbce8fb46d375a3847be6e31f7ac4df0ef4c358",
+      "expectedGitBlobSha": "a225c3affbb86189f9ada020894624057cdfdc7c",
+      "provenance": "GitHub baseline 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 plus exact applied hunks retained in context",
+      "blobSha": "a225c3affbb86189f9ada020894624057cdfdc7c",
+      "createdGitShaVerified": true,
+      "originalFinalSha256ConfirmedAfterRecovery": true,
+      "originalReceipt": "production/phg-mimicry-arsenal-20261210/v284/statuses/recon-height-after.json"
+    },
+    {
+      "path": "app/game/isles/islesWeaponStatusesV284.ts",
+      "bytes": 8090,
+      "sha256": "e12360aa71563210c1d6094d2a4f5f53e9b4633da2e73914df6254d8224cb148",
+      "expectedGitBlobSha": "661a8fae618f0c93ea60fd4a3ec4f217133f4a17",
+      "provenance": "Complete source from retained cat; reconstructed SHA256 equals attested pre-outage final SHA256",
+      "blobSha": "661a8fae618f0c93ea60fd4a3ec4f217133f4a17",
+      "createdGitShaVerified": true,
+      "originalFinalSha256ConfirmedAfterRecovery": true,
+      "originalReceipt": "production/phg-mimicry-arsenal-20261210/v284/statuses/behavior-final.json"
+    },
+    {
+      "path": "tests/isles-recon-target-height-v284.test.mjs",
+      "bytes": 8285,
+      "sha256": "d6a9c4dfe159a55ff82f74beecf8e0e7cb1fd5f87092f0667ca747f3aea3e22e",
+      "expectedGitBlobSha": "dd96eabc3e119f6ca5c58f11038a2ac6c81bffcc",
+      "provenance": "Exact Add File patch plus two successful subsequent corrections; original final SHA256 was not displayed",
+      "blobSha": "dd96eabc3e119f6ca5c58f11038a2ac6c81bffcc",
+      "createdGitShaVerified": true,
+      "originalFinalSha256ConfirmedAfterRecovery": true,
+      "originalReceipt": "production/phg-mimicry-arsenal-20261210/v284/statuses/recon-height-after.json"
+    }
+  ]
+}

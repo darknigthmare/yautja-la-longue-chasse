@@ -1,0 +1,731 @@
+{
+  "run": {
+    "id": 48792847171,
+    "name": "Current asset raccords - equipment and physical supports",
+    "node_id": "WFR_kwLOTcpPaM8AAAALXEfDQw",
+    "head_branch": "feature/planetes-vivantes-suite-20261210",
+    "head_sha": "d0029e98450a982659b99e319528736cbfd984e3",
+    "path": ".github/workflows/assets-raccords-20261120.yml",
+    "display_title": "Planètes : orbites, régions, faune et dépôts persistants",
+    "run_number": 1417,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 424912462,
+    "check_suite_id": 131902873497,
+    "check_suite_node_id": "CS_kwDOTcpPaM8AAAAetgYfmQ",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls/322",
+        "id": 5757942655,
+        "number": 322,
+        "head": {
+          "ref": "feature/planetes-vivantes-suite-20261210",
+          "sha": "d0029e98450a982659b99e319528736cbfd984e3",
+          "repo": {
+            "id": 1305104232,
+            "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+            "name": "yautja-la-longue-chasse"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "47e43fe35612d761af98f25980b3b424db43290c",
+          "repo": {
+            "id": 1305104232,
+            "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+            "name": "yautja-la-longue-chasse"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-11T13:31:23Z",
+    "updated_at": "2026-12-11T13:45:08Z",
+    "actor": {
+      "login": "darknigthmare",
+      "id": 7942594,
+      "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/darknigthmare",
+      "html_url": "https://github.com/darknigthmare",
+      "followers_url": "https://api.github.com/users/darknigthmare/followers",
+      "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+      "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+      "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+      "repos_url": "https://api.github.com/users/darknigthmare/repos",
+      "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-11T13:31:23Z",
+    "triggering_actor": {
+      "login": "darknigthmare",
+      "id": 7942594,
+      "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/darknigthmare",
+      "html_url": "https://github.com/darknigthmare",
+      "followers_url": "https://api.github.com/users/darknigthmare/followers",
+      "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+      "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+      "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+      "repos_url": "https://api.github.com/users/darknigthmare/repos",
+      "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/jobs",
+    "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/logs",
+    "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131902873497",
+    "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/artifacts",
+    "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/cancel",
+    "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/424912462",
+    "head_commit": {
+      "id": "d0029e98450a982659b99e319528736cbfd984e3",
+      "tree_id": "6d8434e5107172f3e86dc064d2d7b8a00979dd11",
+      "message": "feat(planets): persist regional encounters across revisits",
+      "timestamp": "2026-12-11T13:31:01Z",
+      "author": {
+        "name": "darknigthmare",
+        "email": "chuckykill@hotmail.fr"
+      },
+      "committer": {
+        "name": "darknigthmare",
+        "email": "chuckykill@hotmail.fr"
+      }
+    },
+    "repository": {
+      "id": 1305104232,
+      "node_id": "R_kgDOTcpPaA",
+      "name": "yautja-la-longue-chasse",
+      "full_name": "darknigthmare/yautja-la-longue-chasse",
+      "private": false,
+      "owner": {
+        "login": "darknigthmare",
+        "id": 7942594,
+        "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/darknigthmare",
+        "html_url": "https://github.com/darknigthmare",
+        "followers_url": "https://api.github.com/users/darknigthmare/followers",
+        "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+        "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+        "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+        "repos_url": "https://api.github.com/users/darknigthmare/repos",
+        "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse",
+      "description": "Préparez votre chasseur à bord du vaisseau, choisissez vos armes et partez traquer des proies sur différentes planètes. Une aventure de chasse en vue latérale, avec trophées, progression et retour au monde natal.",
+      "fork": false,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+      "forks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/forks",
+      "keys_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/teams",
+      "hooks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/hooks",
+      "issue_events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/events",
+      "assignees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/tags",
+      "blobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/languages",
+      "stargazers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/stargazers",
+      "contributors_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contributors",
+      "subscribers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscribers",
+      "subscription_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscription",
+      "commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/merges",
+      "archive_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/downloads",
+      "issues_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
+      "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+    },
+    "head_repository": {
+      "id": 1305104232,
+      "node_id": "R_kgDOTcpPaA",
+      "name": "yautja-la-longue-chasse",
+      "full_name": "darknigthmare/yautja-la-longue-chasse",
+      "private": false,
+      "owner": {
+        "login": "darknigthmare",
+        "id": 7942594,
+        "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/darknigthmare",
+        "html_url": "https://github.com/darknigthmare",
+        "followers_url": "https://api.github.com/users/darknigthmare/followers",
+        "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+        "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+        "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+        "repos_url": "https://api.github.com/users/darknigthmare/repos",
+        "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse",
+      "description": "Préparez votre chasseur à bord du vaisseau, choisissez vos armes et partez traquer des proies sur différentes planètes. Une aventure de chasse en vue latérale, avec trophées, progression et retour au monde natal.",
+      "fork": false,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+      "forks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/forks",
+      "keys_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/teams",
+      "hooks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/hooks",
+      "issue_events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/events",
+      "assignees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/tags",
+      "blobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/languages",
+      "stargazers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/stargazers",
+      "contributors_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contributors",
+      "subscribers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscribers",
+      "subscription_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscription",
+      "commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/merges",
+      "archive_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/downloads",
+      "issues_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
+      "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+    }
+  },
+  "jobs": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 150010161801,
+        "run_id": 48792847171,
+        "workflow_name": "Current asset raccords - equipment and physical supports",
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAi7U1qiQ",
+        "head_sha": "d0029e98450a982659b99e319528736cbfd984e3",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/150010161801",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/job/150010161801",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-11T13:31:24Z",
+        "started_at": "2026-12-11T13:37:50Z",
+        "completed_at": "2026-12-11T13:45:08Z",
+        "name": "Equipment continuity, physical support bindings and native browser evidence",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T13:37:52Z",
+            "completed_at": "2026-12-11T13:37:53Z"
+          },
+          {
+            "name": "Checkout the exact source head",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T13:37:53Z",
+            "completed_at": "2026-12-11T13:39:36Z"
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T13:39:36Z",
+            "completed_at": "2026-12-11T13:39:40Z"
+          },
+          {
+            "name": "Materialize exact official current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T13:39:40Z",
+            "completed_at": "2026-12-11T13:40:52Z"
+          },
+          {
+            "name": "Install the unchanged dependency lock without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T13:40:52Z",
+            "completed_at": "2026-12-11T13:41:10Z"
+          },
+          {
+            "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T13:41:10Z",
+            "completed_at": "2026-12-11T13:41:53Z"
+          },
+          {
+            "name": "Prepare exact GameClient resources without claiming a browser pass",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-11T13:41:53Z",
+            "completed_at": "2026-12-11T13:42:31Z"
+          },
+          {
+            "name": "Prepare only the physical support images resolved by current production exports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-11T13:42:31Z",
+            "completed_at": "2026-12-11T13:42:40Z"
+          },
+          {
+            "name": "Fingerprint the current source before qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-11T13:42:40Z",
+            "completed_at": "2026-12-11T13:42:42Z"
+          },
+          {
+            "name": "Generate Next types and check the whole application",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 10,
+            "started_at": "2026-12-11T13:42:42Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Strict lint of changed presentation, registry, test and QA sources",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Execute current parent rendering, real selectors and adjacent regressions",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Materialize exact DLC inputs and every declared native PIT pack",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Build the actual Next production application",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 14,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Smoke the compiled Next HTTP server and required resources",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 16,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Play the real GameClient equipment continuity journeys",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 17,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Render actual rigid support plans and record flexible binding metadata separately",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 18,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 19,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Fingerprint final source and reject tracked changes from verification",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 20,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:03Z"
+          },
+          {
+            "name": "Preserve raw receipts, dated historical regression failures and original captures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-11T13:45:03Z",
+            "completed_at": "2026-12-11T13:45:05Z"
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 41,
+            "started_at": "2026-12-11T13:45:05Z",
+            "completed_at": "2026-12-11T13:45:05Z"
+          },
+          {
+            "name": "Post Checkout the exact source head",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 42,
+            "started_at": "2026-12-11T13:45:05Z",
+            "completed_at": "2026-12-11T13:45:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 43,
+            "started_at": "2026-12-11T13:45:06Z",
+            "completed_at": "2026-12-11T13:45:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/150010161801",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000080867,
+        "runner_name": "GitHub Actions 1000080867",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 150010162546,
+        "run_id": 48792847171,
+        "workflow_name": "Current asset raccords - equipment and physical supports",
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAi7U1tcg",
+        "head_sha": "d0029e98450a982659b99e319528736cbfd984e3",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/150010162546",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847171/job/150010162546",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-11T13:31:24Z",
+        "started_at": "2026-12-11T13:41:46Z",
+        "completed_at": "2026-12-11T13:44:56Z",
+        "name": "Official current runtime candidate and required inventory check",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T13:41:46Z",
+            "completed_at": "2026-12-11T13:41:48Z"
+          },
+          {
+            "name": "Checkout the exact source head and bounded current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T13:41:48Z",
+            "completed_at": "2026-12-11T13:42:39Z"
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T13:42:39Z",
+            "completed_at": "2026-12-11T13:42:43Z"
+          },
+          {
+            "name": "Materialize exact official paths and preserve historical public bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T13:42:43Z",
+            "completed_at": "2026-12-11T13:43:12Z"
+          },
+          {
+            "name": "Install the unchanged dependency lock without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T13:43:12Z",
+            "completed_at": "2026-12-11T13:43:22Z"
+          },
+          {
+            "name": "Check bounded candidate receipts and input scope before production",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T13:43:22Z",
+            "completed_at": "2026-12-11T13:43:24Z"
+          },
+          {
+            "name": "Check merged optics, voices, carcass transport and physical signatures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-11T13:43:24Z",
+            "completed_at": "2026-12-11T13:43:39Z"
+          },
+          {
+            "name": "Hydrate the exact current V19 pairs and original batch before the official snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-11T13:43:39Z",
+            "completed_at": "2026-12-11T13:44:05Z"
+          },
+          {
+            "name": "Generate the candidate only through the official V113 program",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-11T13:44:05Z",
+            "completed_at": "2026-12-11T13:44:34Z"
+          },
+          {
+            "name": "Reproduce the candidate and fingerprint the exact current source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-11T13:44:34Z",
+            "completed_at": "2026-12-11T13:44:44Z"
+          },
+          {
+            "name": "State the generation-only qualification boundary",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-11T13:44:44Z",
+            "completed_at": "2026-12-11T13:44:44Z"
+          },
+          {
+            "name": "Preserve the official bytes, generator receipt and materialization pins",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T13:44:44Z",
+            "completed_at": "2026-12-11T13:44:45Z"
+          },
+          {
+            "name": "Require the committed current inventory to match the official generator",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 13,
+            "started_at": "2026-12-11T13:44:45Z",
+            "completed_at": "2026-12-11T13:44:54Z"
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25,
+            "started_at": "2026-12-11T13:44:54Z",
+            "completed_at": "2026-12-11T13:44:54Z"
+          },
+          {
+            "name": "Post Checkout the exact source head and bounded current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-11T13:44:54Z",
+            "completed_at": "2026-12-11T13:44:54Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-11T13:44:54Z",
+            "completed_at": "2026-12-11T13:44:54Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/150010162546",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000080888,
+        "runner_name": "GitHub Actions 1000080888",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16526493876,
+    "node_id": "MDg6QXJ0aWZhY3QxNjUyNjQ5Mzg3Ng==",
+    "name": "asset-raccords-runtime-d0029e98450a982659b99e319528736cbfd984e3",
+    "size_in_bytes": 1312449,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16526493876",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16526493876/zip",
+    "expired": false,
+    "digest": "sha256:8b187bafaf6184ff3fa7661e69fb690fde010e109bfb11978c6b675ae834005b",
+    "created_at": "2026-12-11T13:44:45Z",
+    "updated_at": "2026-12-11T13:44:45Z",
+    "expires_at": "2027-01-10T13:44:44Z",
+    "workflow_run": {
+      "id": 48792847171,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "feature/planetes-vivantes-suite-20261210",
+      "head_sha": "d0029e98450a982659b99e319528736cbfd984e3"
+    }
+  },
+  "allArtifacts": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 16527660984,
+        "node_id": "MDg6QXJ0aWZhY3QxNjUyNzY2MDk4NA==",
+        "name": "asset-raccords-native-d0029e98450a982659b99e319528736cbfd984e3",
+        "size_in_bytes": 1034286,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16527660984",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16527660984/zip",
+        "expired": false,
+        "digest": "sha256:00877e39ffba4be765b9c8b7b7f8cac44b4e72ed7c20b57831f880266263a697",
+        "created_at": "2026-12-11T13:45:05Z",
+        "updated_at": "2026-12-11T13:45:05Z",
+        "expires_at": "2027-01-10T13:45:03Z",
+        "workflow_run": {
+          "id": 48792847171,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "d0029e98450a982659b99e319528736cbfd984e3"
+        }
+      },
+      {
+        "id": 16526493876,
+        "node_id": "MDg6QXJ0aWZhY3QxNjUyNjQ5Mzg3Ng==",
+        "name": "asset-raccords-runtime-d0029e98450a982659b99e319528736cbfd984e3",
+        "size_in_bytes": 1312449,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16526493876",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16526493876/zip",
+        "expired": false,
+        "digest": "sha256:8b187bafaf6184ff3fa7661e69fb690fde010e109bfb11978c6b675ae834005b",
+        "created_at": "2026-12-11T13:44:45Z",
+        "updated_at": "2026-12-11T13:44:45Z",
+        "expires_at": "2027-01-10T13:44:44Z",
+        "workflow_run": {
+          "id": 48792847171,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "d0029e98450a982659b99e319528736cbfd984e3"
+        }
+      }
+    ]
+  },
+  "sourceCommit": {
+    "sha": "d0029e98450a982659b99e319528736cbfd984e3",
+    "node_id": "C_kwDOTcpPaNoAKGQwMDI5ZTk4NDUwYTk4MjY1OWI5OWUzMTk1Mjg3MzZjYmZkOTg0ZTM",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/d0029e98450a982659b99e319528736cbfd984e3",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d0029e98450a982659b99e319528736cbfd984e3",
+    "author": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-11T13:31:01Z"
+    },
+    "committer": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-11T13:31:01Z"
+    },
+    "tree": {
+      "sha": "6d8434e5107172f3e86dc064d2d7b8a00979dd11",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/6d8434e5107172f3e86dc064d2d7b8a00979dd11"
+    },
+    "message": "feat(planets): persist regional encounters across revisits",
+    "parents": [
+      {
+        "sha": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/2678629878aa8983c9c9f3e447a47a278a08c7bf",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/2678629878aa8983c9c9f3e447a47a278a08c7bf"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  }
+}

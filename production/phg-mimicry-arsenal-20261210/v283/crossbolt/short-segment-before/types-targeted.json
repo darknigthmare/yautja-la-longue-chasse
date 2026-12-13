@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-10T14:19:27.156609+00:00",
+  "finishedAt": "2026-12-10T14:19:27.971406+00:00",
+  "command": [
+    "node",
+    "--input-type=module",
+    "-e",
+    "import ts from \"typescript\";\nconst roots=[\"app/game/isles/islesProjectileCollisionV283.ts\"];\nconst options={target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,strict:true,noEmit:true,skipLibCheck:true,types:[],lib:[\"lib.es2022.d.ts\"]};\nconst program=ts.createProgram(roots,options);\nconst diagnostics=ts.getPreEmitDiagnostics(program);\nconsole.log(JSON.stringify({roots,scope:\"new helper and its imported native map dependency only\",diagnostics:diagnostics.map(d=>({file:d.file?.fileName,code:d.code,message:ts.flattenDiagnosticMessageText(d.messageText,\"\\n\"),start:d.start})),sourceFiles:program.getSourceFiles().filter(f=>!f.isDeclarationFile).map(f=>f.fileName)},null,2));\nif(diagnostics.length)process.exitCode=1;"
+  ],
+  "exitCode": 0,
+  "sourceSha256": {
+    "app/game/isles/islesProjectileCollisionV283.ts": "08820af62bddf81b3c14a95b5691e40172e08ef425af711099f63aa7bfd9d0a6",
+    "app/game/isles/islesMapV1.ts": "a424770b9930ebc6059c62e0157f0929d3157362653776ccdebddd0536e23710"
+  },
+  "scope": "Strict targeted TypeScript program: new collision helper and native map only."
+}

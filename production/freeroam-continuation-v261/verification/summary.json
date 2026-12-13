@@ -1,0 +1,174 @@
+{
+  "version": 261,
+  "checkedAt": "2026-12-10T13:37:36.356297+00:00",
+  "stage": "prepublication",
+  "status": "targeted-checks-passed-with-documented-limits",
+  "base": {
+    "localCommit": "bfda06a7f64ef5518bfb5ce6614fc2cb85b076d2",
+    "publishedCommit": "16084af4470a79508b0f32b3acc2c19b28865965",
+    "tree": "c7039600793e3744e1074860a21df62f57404d15",
+    "pullRequest": 318,
+    "branch": "fix/modular-characters-recovery-v258-20261210"
+  },
+  "integration": {
+    "command": "node --test --test-concurrency=1 --test-reporter=tap [10 targeted test files]",
+    "testFiles": [
+      "tests/canopy-wing-rig-v261.test.mjs",
+      "tests/homeworld-utility-stations-v261.test.mjs",
+      "tests/homeworld-canopy-owner-v260.test.mjs",
+      "tests/homeworld-traversal-profiles-v253.test.mjs",
+      "tests/homeworld-traversal-supports-v258.test.mjs",
+      "tests/hunter-city-support-v261.test.mjs",
+      "tests/produced-arsenal-aim.test.mjs",
+      "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "tests/hunter-official-arsenal-v251.test.mjs",
+      "tests/hunter-city-caster-catalogue-v259.test.mjs"
+    ],
+    "exitCode": 0,
+    "tests": 69,
+    "pass": 69,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 177294.067535,
+    "log": "integration-tests.tap",
+    "logSha256": "56d7aab23441a08311b741504177b7967481f29a488a0c05d8d4b4158e638788"
+  },
+  "identityAudit": {
+    "tests": 9,
+    "pass": 9,
+    "separateFromIntegrationSuite": true,
+    "receipt": "../assassin-identity/verification.json",
+    "receiptSha256": "22a3508064221de4bac6223e79106ab034101618c8ef212a48d67de468ee8139"
+  },
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc --project production/freeroam-continuation-v261/utilities/tsconfig.scoped.json",
+    "exitCode": 0,
+    "scope": "New utility module, continuous Canopy imported by actual world renderer, and transitive source graph with project strict options. Broader Forge/project typing was stopped with exit137 and is not claimed.",
+    "log": "typescript-renderer.txt",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "broaderAttempts": "initial-attempts.json"
+  },
+  "eslint": {
+    "commandFile": "eslint-command.json",
+    "files": 20,
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0,
+    "log": "eslint.txt",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "browser": {
+    "canopy": {
+      "compositions": 112,
+      "assets": 125,
+      "dependencies": 801,
+      "errors": [],
+      "missing": [],
+      "endpoint": {
+        "progress": [
+          0.999999,
+          1
+        ],
+        "raster": [
+          768,
+          512
+        ],
+        "lostOpaquePixels": 0,
+        "addedOpaquePixels": 0,
+        "alphaDifferenceOver64": 134,
+        "maximumAlphaDifference": 91
+      },
+      "benchmark": {
+        "V260": {
+          "median": 5.199999999254942,
+          "p95": 7.899999998509884,
+          "maximum": 47.5
+        },
+        "V261": {
+          "median": 10.199999999254942,
+          "p95": 14.300000000745058,
+          "maximum": 96.39999999850988
+        }
+      }
+    },
+    "utilities": {
+      "compositions": 144,
+      "assets": 126,
+      "dependencies": 801,
+      "errors": [],
+      "missing": []
+    },
+    "city": {
+      "saveReloadCases": 6,
+      "poseViews": 12,
+      "poses": [
+        "run",
+        "climb"
+      ],
+      "assets": 92,
+      "dependencies": 833,
+      "captures": 18,
+      "errors": [],
+      "missing": [],
+      "inspectionPresentation": {
+        "previewOnly": true,
+        "appearanceHelper": "traversalInspectionAppearanceV260",
+        "showArmor": false,
+        "showNativeArmor": false,
+        "showGauntlet": false,
+        "nativeNet": "DOM nodes retained; portrait-only display:none; effective visibility and zero bounds asserted",
+        "savedAppearanceModified": false,
+        "inspectedCannonRetained": true
+      }
+    }
+  },
+  "evidenceConsistency": {
+    "receipt": "final-evidence-consistency.json",
+    "receiptSha256": "25b290a015c44849cb84220ac90fd92448282137e823c7d56b9009444e7610ae"
+  },
+  "catalogue": {
+    "references": 408,
+    "arsenalLinks": 58,
+    "referenceOnly": 239,
+    "studies": 5,
+    "missingArt": 234,
+    "originalUtilitiesDoNotCertifyCanonicalReferences": true
+  },
+  "codeSha256": {
+    "app/game/canopyWingRigV261.ts": "33a5cd2ab77b8b3854c358f1e723ebcb95adff389788670ee421b2ede8946f21",
+    "app/game/data/canopyWingRigV261.json": "880bc74157c799ed97458f3e1a7bc5914bc00688c98c86cbb20b3f7be05bad5c",
+    "app/game/data/homeworldUtilityStationsV261.json": "65de3a2cd3842e76ca5ec531b2b9d8a6bb3c705c592e9866f31b3a7699753f5f",
+    "app/game/data/modularWeaponKits.json": "c0ae01a6ba47cb7c1683378421b8b2eb212c803374a9c54ec965f86767925137",
+    "app/game/data/producedArsenal.json": "08b99ea398801bbe191943a142da7977e7b1715530ab900d14013325ee29028e",
+    "app/game/homeworldTraversalRendererV231.ts": "46598a34eb945222c90c4b68c33281d47483055eb8874742b8f2b41418f540c0",
+    "app/game/homeworldUtilityStationsV261.ts": "ce096a627c40180f65d13d2ac4c67cb94eba1f83109af6e3a7fe7b2c134836c9",
+    "app/game/hunterOfficialCitySupportV261.ts": "513b8d27d448c94887f94cbafa037ac91cff4d6f3e8450ba3a5f9396fe352337",
+    "app/game/hunterOfficialVariantsV181.ts": "189841810ce29eb01a5ddd7057d06d6863c6ae120580f285b34ef619c19a6ebd",
+    "scripts/audit-modular-recovery-v258.mjs": "ed2256d58edaa67774ceeebf775fd010a4c2540eccba4d9cb7c81201b4f2ec04",
+    "scripts/build-city-short-mount-v261.mjs": "1c7170bc9d31210069258f8e1eb0b3621f8b605587b7001fce23cc4a2bc6bd36",
+    "scripts/qa-canopy-wing-rig-v261.mjs": "83438d52e97615361ad6614a054c75a6c4fcedf791f3ad3fbe5f1c67c5116c46",
+    "scripts/qa-city-support-v261.mjs": "9e184070119538cd54bc94a183a8ea3d6ed11ca921fb1e91324a09907ee952f8",
+    "scripts/qa-utility-stations-v261.mjs": "cd819af2a7f4e9e2706240cd94a81cace00539dad9a9d528a2bf956a7ec25dbc",
+    "tests/browser/city-support-v261.fixture.tsx": "719afd889258593e305e44008373e6d77562bcc8303b51bf99e6618489d746f9",
+    "tests/canopy-wing-rig-v261.test.mjs": "d236800ce6d0f2a5e02de870bac997dc13982b97ebb32a6fe104c7b50786b19a",
+    "tests/homeworld-canopy-owner-v260.test.mjs": "0b86bd17592a650765e85878e582a17ae8a7a30c107e54b61c6c42498cf9cbc1",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "af9612180e2a6468e0eee70ada4141bb655816dea826fdc3aa70b0af13737700",
+    "tests/homeworld-traversal-supports-v258.test.mjs": "258fab3ef9f7cfc96c39aa549ab0dc8749c11ae96901294cdc5d000f9215d021",
+    "tests/homeworld-utility-stations-v261.test.mjs": "50dfec389552c6eee05620cc1b643642c060fa403407c0985ff5126cfd7ac997",
+    "tests/hunter-city-support-v261.test.mjs": "cc1718ec42eca52bba6ce94faaa7305c7863aaf95e228bb6c4823853e1c4e4af",
+    "tests/hunter-official-arsenal-references-v260.test.mjs": "51c9f1044fa87575ed5f176439b4f54cd925452c49dc9582365019ad437966df",
+    "tests/hunter-official-arsenal-v251.test.mjs": "a8cc218ec709d5dbc3033f3ba3462913a6b2256953b52de06df5190394fbb553",
+    "tests/produced-arsenal-aim.test.mjs": "2e2a21470050cfdf0cf0fe211dbf4d6c6626ca9c8307b823de713584ab270f00"
+  },
+  "limits": [
+    "Generated art has not received human 1:1 approval.",
+    "Canopy is two-dimensional deformation; software-raster benchmark shows higher transient cost, not a game FPS measurement.",
+    "Utility foot platforms remain painted; existing presentation links connect adjusted contacts.",
+    "City native net is hidden only by inspection-fixture CSS; saved appearance remains intact.",
+    "City is a three-quarter generated study with fixed internal joints.",
+    "Assassin anatomy still lacks a distinct complete approved modular kit.",
+    "No full campaign, whole-project build, merge or deployment is claimed."
+  ]
+}

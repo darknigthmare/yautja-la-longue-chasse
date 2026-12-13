@@ -1,0 +1,573 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T20:43:58.869Z",
+  "status": "PASS_SCOPED_INPUT_WITNESSES_AND_TECHNICAL_PRESENTATIONS_VISUAL_LIMITED",
+  "baseCommit": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+  "startedAt": "2026-12-10T20:35:12.528Z",
+  "finishedAt": "2026-12-10T20:39:34.674Z",
+  "counts": {
+    "finalRuns": 7,
+    "nativeTechnicalInputChecks": 18,
+    "islesComponentUiChecks": 5,
+    "technicalCatalogueChecks": 3,
+    "failedChecks": 0,
+    "captureRecords": 69,
+    "rawFinalPngs": 86,
+    "selectedByteIdenticalPngs": 13,
+    "derivativeContactSheets": 3,
+    "measuredCasterPresentations": 12,
+    "familyEntries": 27,
+    "resolvedFamilyObjects": 26,
+    "preparedNullEntries": 1,
+    "producedModelEntries": 235,
+    "producedModelStatePresentations": 248,
+    "totalTechnicalGalleryObservations": 287
+  },
+  "runs": [
+    {
+      "id": "native-mobile-final",
+      "kind": "native-mechanics",
+      "mode": "mobile",
+      "command": "FPS_LOCK_HOST=native FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/native-mobile-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/native-mobile-final/browser-report.json",
+      "sha256": "f3ecc5174491865d376cd668736feb43512225a2a85ca92c778c1b816ded979c",
+      "host": "native",
+      "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "startedAt": "2026-12-10T20:35:12.528Z",
+      "finishedAt": "2026-12-10T20:35:44.908Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "passedChecks": 6,
+      "checks": [
+        {
+          "name": "native authored encounter admitted; real default caster rests on the actual vanishing point",
+          "status": "PASS"
+        },
+        {
+          "name": "actual held aim produces three clock-animated searching points without a triangle or invented lock",
+          "status": "PASS"
+        },
+        {
+          "name": "actual native enemy acquisition reaches progress1; common cannon/HUD centre yields the closed triangle only then",
+          "status": "PASS"
+        },
+        {
+          "name": "actual locked primary click emits a paid native projectile",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned native gear slot0 consumes one real charge",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned native gear slot1 consumes one real charge",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 8,
+      "rawPngs": 12,
+      "sourceInputs": 884,
+      "servedAssets": 116,
+      "presentationCount": 0,
+      "resolverEntries": 0,
+      "bundles": {
+        "/fps-followup.js": "7d3b77cd6a54d1b23dbf9bfd660f19ba294bac1f2e7ca61b52d68ec0d84e30db",
+        "/fps-followup.css": "52b6876950fad1de13816c39a4ca32ce44182f1dd326fbf412a6ced86748dffd"
+      },
+      "eligibility": {
+        "ui": false,
+        "nativeMechanics": true,
+        "technicalCatalogue": false
+      }
+    },
+    {
+      "id": "native-fixed-final",
+      "kind": "native-mechanics",
+      "mode": "fixed",
+      "command": "FPS_LOCK_HOST=native FPS_LOCK_MODE=fixed FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/native-fixed-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/native-fixed-final/browser-report.json",
+      "sha256": "57e794146b05f26a556d40475c0d3444c7a93e2777d16366f725636b5b9130f4",
+      "host": "native",
+      "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "startedAt": "2026-12-10T20:35:57.286Z",
+      "finishedAt": "2026-12-10T20:36:21.776Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "passedChecks": 6,
+      "checks": [
+        {
+          "name": "native authored encounter admitted; real default caster rests on the actual vanishing point",
+          "status": "PASS"
+        },
+        {
+          "name": "actual held aim produces three clock-animated searching points without a triangle or invented lock",
+          "status": "PASS"
+        },
+        {
+          "name": "actual native enemy acquisition reaches progress1; common cannon/HUD centre yields the closed triangle only then",
+          "status": "PASS"
+        },
+        {
+          "name": "actual locked primary click emits a paid native projectile",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned native gear slot0 consumes one real charge",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned native gear slot1 consumes one real charge",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 8,
+      "rawPngs": 12,
+      "sourceInputs": 884,
+      "servedAssets": 116,
+      "presentationCount": 0,
+      "resolverEntries": 0,
+      "bundles": {
+        "/fps-followup.js": "7d3b77cd6a54d1b23dbf9bfd660f19ba294bac1f2e7ca61b52d68ec0d84e30db",
+        "/fps-followup.css": "52b6876950fad1de13816c39a4ca32ce44182f1dd326fbf412a6ced86748dffd"
+      },
+      "eligibility": {
+        "ui": false,
+        "nativeMechanics": true,
+        "technicalCatalogue": false
+      }
+    },
+    {
+      "id": "native-portrait-final",
+      "kind": "native-mechanics",
+      "mode": "fixed",
+      "command": "FPS_LOCK_HOST=native FPS_LOCK_MODE=fixed FPS_LOCK_VIEWPORT=portrait FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/native-portrait-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/native-portrait-final/browser-report.json",
+      "sha256": "172edd4b2634e4e4cc0c948c2cd4d5768a5f9d72594990ced9ae0a24fa60f87d",
+      "host": "native",
+      "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "startedAt": "2026-12-10T20:36:33.129Z",
+      "finishedAt": "2026-12-10T20:36:49.783Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedChecks": 6,
+      "checks": [
+        {
+          "name": "native authored encounter admitted; real default caster rests on the actual vanishing point",
+          "status": "PASS"
+        },
+        {
+          "name": "actual held aim produces three clock-animated searching points without a triangle or invented lock",
+          "status": "PASS"
+        },
+        {
+          "name": "actual native enemy acquisition reaches progress1; common cannon/HUD centre yields the closed triangle only then",
+          "status": "PASS"
+        },
+        {
+          "name": "actual locked primary click emits a paid native projectile",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned native gear slot0 consumes one real charge",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned native gear slot1 consumes one real charge",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 8,
+      "rawPngs": 12,
+      "sourceInputs": 884,
+      "servedAssets": 116,
+      "presentationCount": 0,
+      "resolverEntries": 0,
+      "bundles": {
+        "/fps-followup.js": "7d3b77cd6a54d1b23dbf9bfd660f19ba294bac1f2e7ca61b52d68ec0d84e30db",
+        "/fps-followup.css": "52b6876950fad1de13816c39a4ca32ce44182f1dd326fbf412a6ced86748dffd"
+      },
+      "eligibility": {
+        "ui": false,
+        "nativeMechanics": true,
+        "technicalCatalogue": false
+      }
+    },
+    {
+      "id": "isles-final",
+      "kind": "isles-ui",
+      "mode": "mobile-and-fixed",
+      "command": "FPS_LOCK_HOST=isles FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/isles-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/isles-final/browser-report.json",
+      "sha256": "5ac34b539d25182985f4a83b48ab36f084845392ba1f031919f4338d00dce02d",
+      "host": "isles",
+      "status": "PASS_SCOPED_UI_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "startedAt": "2026-12-10T20:37:13.550Z",
+      "finishedAt": "2026-12-10T20:37:43.024Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passedChecks": 5,
+      "checks": [
+        {
+          "name": "actual Isles default caster and common firing point are projected consistently",
+          "status": "PASS"
+        },
+        {
+          "name": "actual Isles native clock animates three search points, without fabricating a lock on the empty island",
+          "status": "PASS"
+        },
+        {
+          "name": "actual fixed Isles aim uses the same off-center cannon/HUD point",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned Isles gear slot0 consumes a real charge and records its native receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "actual owned Isles gear slot1 consumes a real charge and records its native receipt",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 7,
+      "rawPngs": 12,
+      "sourceInputs": 993,
+      "servedAssets": 95,
+      "presentationCount": 0,
+      "resolverEntries": 0,
+      "bundles": {
+        "/fps-followup.js": "dc2402aec707a3cd7a89e0a30d882b45e4f6c3fb64820ab8ad3b5e47dde58978",
+        "/fps-followup.css": "34899cb8dc33767c64ef06e44561062da480dc3e4c6762309f59db946adab933"
+      },
+      "eligibility": {
+        "ui": true,
+        "nativeMechanics": false,
+        "technicalCatalogue": false
+      }
+    },
+    {
+      "id": "gallery-measured-final",
+      "kind": "technical-gallery",
+      "mode": "presentation-only",
+      "command": "FPS_LOCK_HOST=gallery FPS_GALLERY_SCOPE=measured FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/gallery-measured-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/gallery-measured-final/browser-report.json",
+      "sha256": "4d62bdaa168f05d223ddc801f17ef968bc9c11e27f3ca1962f63df4fc68fda05",
+      "host": "gallery",
+      "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+      "startedAt": "2026-12-10T20:37:58.218Z",
+      "finishedAt": "2026-12-10T20:38:03.571Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 1400,
+        "height": 1000
+      },
+      "passedChecks": 1,
+      "checks": [
+        {
+          "name": "closed technical catalogue presentations use real verified and actually visible model images",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 12,
+      "rawPngs": 12,
+      "sourceInputs": 739,
+      "servedAssets": 10,
+      "presentationCount": 12,
+      "resolverEntries": 3,
+      "bundles": {
+        "/fps-followup.js": "1bfd3982cc433e57e3d844616a9361babb5500b50f1669ea396f224e6ecdbb94"
+      },
+      "eligibility": {
+        "ui": false,
+        "nativeMechanics": false,
+        "technicalCatalogue": true
+      }
+    },
+    {
+      "id": "gallery-families-final",
+      "kind": "technical-gallery",
+      "mode": "presentation-only",
+      "command": "FPS_LOCK_HOST=gallery FPS_GALLERY_SCOPE=families FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/gallery-families-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/gallery-families-final/browser-report.json",
+      "sha256": "e8c3c88d6d29e4873e595de08977739c64f6ac9ee0f5a3d6efff9e6040cf4c1c",
+      "host": "gallery",
+      "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+      "startedAt": "2026-12-10T20:38:32.479Z",
+      "finishedAt": "2026-12-10T20:38:41.642Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 1400,
+        "height": 1000
+      },
+      "passedChecks": 1,
+      "checks": [
+        {
+          "name": "closed technical catalogue presentations use real verified and actually visible model images",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 26,
+      "rawPngs": 26,
+      "sourceInputs": 739,
+      "servedAssets": 58,
+      "presentationCount": 27,
+      "resolverEntries": 27,
+      "bundles": {
+        "/fps-followup.js": "1bfd3982cc433e57e3d844616a9361babb5500b50f1669ea396f224e6ecdbb94"
+      },
+      "eligibility": {
+        "ui": false,
+        "nativeMechanics": false,
+        "technicalCatalogue": true
+      }
+    },
+    {
+      "id": "gallery-models-final",
+      "kind": "technical-gallery",
+      "mode": "presentation-only",
+      "command": "FPS_LOCK_HOST=gallery FPS_GALLERY_SCOPE=models FPS_LOCK_OUTPUT=production/fps-lock-arsenal-20261210/gallery-models-final node scripts/qa-fps-lock-arsenal-20261210.mjs",
+      "report": "production/fps-lock-arsenal-20261210/gallery-models-final/browser-report.json",
+      "sha256": "3347e186e75cafc84db192ad157050ea48a6998457eaac27aafb9b35f03986c4",
+      "host": "gallery",
+      "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+      "startedAt": "2026-12-10T20:38:57.927Z",
+      "finishedAt": "2026-12-10T20:39:34.674Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 1400,
+        "height": 1000
+      },
+      "passedChecks": 1,
+      "checks": [
+        {
+          "name": "closed technical catalogue presentations use real verified and actually visible model images",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 0,
+      "rawPngs": 0,
+      "sourceInputs": 739,
+      "servedAssets": 478,
+      "presentationCount": 248,
+      "resolverEntries": 235,
+      "bundles": {
+        "/fps-followup.js": "1bfd3982cc433e57e3d844616a9361babb5500b50f1669ea396f224e6ecdbb94"
+      },
+      "eligibility": {
+        "ui": false,
+        "nativeMechanics": false,
+        "technicalCatalogue": true
+      }
+    }
+  ],
+  "actualNativeAcquisition": [
+    {
+      "run": "native-mobile-final",
+      "samples": [
+        {
+          "file": "native-acquisition-1-acquiring-canvas.png",
+          "elapsed": 1.8833333333333315,
+          "phase": "acquiring",
+          "nativeTargetId": "ame-p-m01-actor-1",
+          "nativeProgress": 0.13157894736842105,
+          "poseProgress": 0.13157894736842105,
+          "triangleVertices": 0,
+          "sameFrameElapsed": true
+        },
+        {
+          "file": "native-acquisition-2-locked-canvas.png",
+          "elapsed": 2.2166666666666637,
+          "phase": "locked",
+          "nativeTargetId": "ame-p-m01-actor-1",
+          "nativeProgress": 1,
+          "poseProgress": 1,
+          "triangleVertices": 3,
+          "sameFrameElapsed": true
+        }
+      ]
+    },
+    {
+      "run": "native-fixed-final",
+      "samples": [
+        {
+          "file": "native-acquisition-1-acquiring-canvas.png",
+          "elapsed": 1.8333333333333317,
+          "phase": "acquiring",
+          "nativeTargetId": "ame-p-m01-actor-1",
+          "nativeProgress": 0.13157894736842105,
+          "poseProgress": 0.13157894736842105,
+          "triangleVertices": 0,
+          "sameFrameElapsed": true
+        },
+        {
+          "file": "native-acquisition-2-locked-canvas.png",
+          "elapsed": 2.166666666666664,
+          "phase": "locked",
+          "nativeTargetId": "ame-p-m01-actor-1",
+          "nativeProgress": 1,
+          "poseProgress": 1,
+          "triangleVertices": 3,
+          "sameFrameElapsed": true
+        }
+      ]
+    },
+    {
+      "run": "native-portrait-final",
+      "samples": [
+        {
+          "file": "native-acquisition-1-acquiring-canvas.png",
+          "elapsed": 1.5333333333333328,
+          "phase": "acquiring",
+          "nativeTargetId": "ame-p-m01-actor-1",
+          "nativeProgress": 0.13157894736842105,
+          "poseProgress": 0.13157894736842105,
+          "triangleVertices": 0,
+          "sameFrameElapsed": true
+        },
+        {
+          "file": "native-acquisition-2-locked-canvas.png",
+          "elapsed": 1.866666666666665,
+          "phase": "locked",
+          "nativeTargetId": "ame-p-m01-actor-1",
+          "nativeProgress": 1,
+          "poseProgress": 1,
+          "triangleVertices": 3,
+          "sameFrameElapsed": true
+        }
+      ]
+    }
+  ],
+  "framing": [
+    {
+      "run": "native-mobile-final",
+      "x": 1,
+      "y": 103,
+      "width": 1278,
+      "height": 648,
+      "bottom": 751,
+      "backingWidth": 1278,
+      "backingHeight": 648,
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "relativeAspectError": 0
+    },
+    {
+      "run": "native-fixed-final",
+      "x": 1,
+      "y": 103,
+      "width": 1278,
+      "height": 648,
+      "bottom": 751,
+      "backingWidth": 1278,
+      "backingHeight": 648,
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "relativeAspectError": 0
+    },
+    {
+      "run": "native-portrait-final",
+      "x": 1,
+      "y": 199,
+      "width": 388,
+      "height": 607.671875,
+      "bottom": 806.671875,
+      "backingWidth": 388,
+      "backingHeight": 608,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "relativeAspectError": 0.0005396792763158187
+    }
+  ],
+  "technicalCatalogue": {
+    "allVisible": true,
+    "identicalControlDifferentPixels": 0,
+    "minimumProducedObjectDifferentPixels": 1340,
+    "producedRequestedStateFallbacks": 0,
+    "preparedNullItems": [
+      "weapon:laser-mine"
+    ],
+    "inspectedBoreAxes": {
+      "totalIncludingLegacy": 21,
+      "produced": 20,
+      "producedCasterEntries": 42,
+      "remaining": "Unmeasured source axes remain unattested; layout visibility and projected metadata alone are not calibration."
+    },
+    "explicitWhipStates": [
+      {
+        "requested": "default",
+        "resolved": "extended",
+        "fallback": false
+      },
+      {
+        "requested": "coiled",
+        "resolved": "coiled",
+        "fallback": false
+      },
+      {
+        "requested": "extended",
+        "resolved": "extended",
+        "fallback": false
+      }
+    ],
+    "defaultStateMeaning": "A requested visual default is the catalogue default source, not a generic inference of resting native gameplay state. Native hosts explicitly choose coiled/extended where applicable."
+  },
+  "scope": [
+    "Native inputs are played in the actual HuntCanvas using an explicitly technical authored level outside AmengiCampaignV1, ClanWarOperationsV115 and GameClient progression. One genuine native Amengi enemy source is initially active with a stationary authored patrol; its health, damage, controller and sprite are retained. The flat floor and distant unvisited objective are declared initial data, not live state injection.",
+    "Positive acquisition and lock are observed from actual held-aim updates, with the same actual enemy target and native progress. Real primary shots cost energy; the two equipped native gear slots consume their own charges. No lock, target, progress, time, damage, kill or terminal outcome is assigned by the checker.",
+    "The Isles run uses the actual IslesModeV1 and real WebGL2 scene through software SwiftShader. Existing QA mutators remain exposed by its QA flag, but this harness never calls them to arrange gameplay. Its empty island gives search-only evidence; no positive Isles lock or enemy defeat is claimed.",
+    "The235 produced models,20 playable weapon defaults and6 gear defaults are static technical renderer presentations, not235 played attacks or equipment grants. One prepared laser-mine has no source and remains explicitly null. All states are rendered at desktop/rest; only the three measured caster examples also have portrait and manual presentations.",
+    "Object visibility is a pixel difference against the exact same frame, hands, labels and background with only that item image set removed. An independent identical unmasked draw must first have zero changed pixels. All three technical Canvas2D contexts use the same CPU readback settings; actual game canvas contexts are unchanged.",
+    "No campaign reward, full GameClient traversal, multiplayer, physical controller, performance or franchise1:1 certification is claimed. Human image review is limited to the recorded visible surfaces; hidden mounts, offscreen ends and every individual artwork are not certified."
+  ],
+  "provenance": {
+    "fixtures": [
+      "tests/browser/fps-lock-native-20261210.fixture.tsx",
+      "tests/browser/isles-fps-20261210.fixture.tsx",
+      "tests/browser/fps-lock-arsenal-gallery-20261210.fixture.tsx"
+    ],
+    "materialization": "production/fps-lock-arsenal-20261210/asset-materialization.json",
+    "sourceAttestation": "production/fps-lock-arsenal-20261210/source-attestation.json",
+    "harnessFreeze": "production/fps-lock-arsenal-20261210/harness-freeze.json",
+    "visualReview": "production/fps-lock-arsenal-20261210/visual-review.json",
+    "selection": "production/fps-lock-arsenal-20261210/selected/captures.json",
+    "contactSheets": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/contact-sheets.json"
+  },
+  "priorProofs": [
+    "production/fps-20261210/qualification.json",
+    "production/fps-followup-20261210/qualification.json"
+  ],
+  "exploratoryHistory": {
+    "scope": "Preserved without qualification or relabelling as finals.",
+    "folders": [
+      "native-calibration-01",
+      "native-calibration-02",
+      "native-calibration-03",
+      "native-calibration-04",
+      "gallery-calibration-01",
+      "gallery-calibration-02",
+      "families-calibration-01",
+      "pixel-diagnostic-01",
+      "pixel-diagnostic-02",
+      "raised-calibration-01",
+      "coiled-calibration-01",
+      "isles-calibration-01"
+    ],
+    "resolvedHarnessIssues": [
+      "Authored fixture route-waypoint validation and duplicate extraction objective fixed before final runs.",
+      "Checker no longer treats laser-off as an instruction to redirect a real manual cannon shot to the vanishing point.",
+      "Identical-render control exposed mixed GPU/CPU raster differences in the old diagnostic; matching technical readback contexts gives delta0 without changing game renderer contexts."
+    ]
+  },
+  "rootChecks": "Parent-owned final-checks.json and build/type/lint/regression logs remain separate from these browser and technical-gallery counts."
+}

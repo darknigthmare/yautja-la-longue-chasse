@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "baselineCommit": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+  "startedAt": "2026-12-10T14:35:33.464Z",
+  "scope": "Four established Reverse maps, three fixed seeds, original 240-second input replay. Only human shot resolution intentionally changes.",
+  "scenarios": [
+    {
+      "map": "verdant",
+      "seed": 3,
+      "baselineDigest": "fa026a0a213d7d8f",
+      "currentDigest": "fa026a0a213d7d8f",
+      "repeatDigest": "fa026a0a213d7d8f",
+      "firstDifference": null
+    },
+    {
+      "map": "verdant",
+      "seed": 77,
+      "baselineDigest": "d93f63809427585c",
+      "currentDigest": "d93f63809427585c",
+      "repeatDigest": "d93f63809427585c",
+      "firstDifference": null
+    },
+    {
+      "map": "verdant",
+      "seed": 2026,
+      "baselineDigest": "6c21ca6ae60e4f1d",
+      "currentDigest": "6c21ca6ae60e4f1d",
+      "repeatDigest": "6c21ca6ae60e4f1d",
+      "firstDifference": null
+    },
+    {
+      "map": "tallgrass",
+      "seed": 3,
+      "baselineDigest": "924a0ea58ac35544",
+      "currentDigest": "fa874a032e47446e",
+      "repeatDigest": "fa874a032e47446e",
+      "firstDifference": {
+        "tick": 663,
+        "seconds": 33.15,
+        "differences": [
+          {
+            "path": "yautja.health",
+            "before": 320,
+            "after": 294
+          }
+        ],
+        "sameRng": true,
+        "sameHumanCadences": true,
+        "previousScalarHits": [],
+        "currentGeometricHits": [
+          {
+            "amount": 26,
+            "by": "h1",
+            "contact": {
+              "version": 3,
+              "kind": "hitscan",
+              "sourceId": "h1",
+              "zone": "unresolved",
+              "origin": {
+                "x": 38.40641306842174,
+                "y": 1.35,
+                "z": 159.5935869315783
+              },
+              "point": {
+                "x": 37.85380849551164,
+                "y": 0.00889559284942365,
+                "z": 164.22856131192438
+              },
+              "normal": {
+                "x": 0.8602683478213162,
+                "y": 0.0063804866105524344,
+                "z": -0.509801588000072
+              },
+              "direction": {
+                "x": -0.11378338618855116,
+                "y": -0.2761385051057244,
+                "z": 0.954358877480292
+              },
+              "distance": 4.85663673248724,
+              "range": 40,
+              "targetFeet": {
+                "x": 37.564069101917944,
+                "y": -1.1,
+                "z": 164.45282485578815
+              },
+              "targetHeight": 2.17625,
+              "targetProfile": "unresolved-body-v3",
+              "targetVolume": {
+                "zone": "unresolved",
+                "center": {
+                  "x": 37.564069101917944,
+                  "y": -0.01187500000000008,
+                  "z": 164.45282485578815
+                },
+                "radii": {
+                  "x": 0.4,
+                  "y": 1.088125,
+                  "z": 0.35
+                },
+                "yaw": 1.5707963267948966
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "map": "tallgrass",
+      "seed": 77,
+      "baselineDigest": "a719a8236df10eb8",
+      "currentDigest": "c3808de2cc5ffa5f",
+      "repeatDigest": "c3808de2cc5ffa5f",
+      "firstDifference": {
+        "tick": 251,
+        "seconds": 12.55,
+        "differences": [
+          {
+            "path": "yautja.health",
+            "before": 320,
+            "after": 313
+          }
+        ],
+        "sameRng": true,
+        "sameHumanCadences": true,
+        "previousScalarHits": [],
+        "currentGeometricHits": [
+          {
+            "amount": 7,
+            "by": "h2",
+            "contact": {
+              "version": 3,
+              "kind": "hitscan",
+              "sourceId": "h2",
+              "zone": "head",
+              "origin": {
+                "x": 72.87584412271414,
+                "y": 1.35,
+                "z": 137
+              },
+              "point": {
+                "x": 64.67642853354998,
+                "y": 1.7659353636190094,
+                "z": 139.2543803742464
+              },
+              "normal": {
+                "x": 0.7362488844334907,
+                "y": -0.49073529024617196,
+                "z": -0.4659575678937362
+              },
+              "direction": {
+                "x": -0.96306784561924,
+                "y": 0.048853966505465106,
+                "z": 0.2647897556383158
+              },
+              "distance": 8.51385042752834,
+              "range": 16,
+              "targetFeet": {
+                "x": 64.4959469788524,
+                "y": 0,
+                "z": 139.2486036322433
+              },
+              "targetHeight": 2.17625,
+              "targetProfile": "registered-native-upright-v3",
+              "targetVolume": {
+                "zone": "head",
+                "center": {
+                  "x": 64.4959469788524,
+                  "y": 1.90625,
+                  "z": 139.3686036322433
+                },
+                "radii": {
+                  "x": 0.25,
+                  "y": 0.27,
+                  "z": 0.25
+                },
+                "yaw": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "map": "tallgrass",
+      "seed": 2026,
+      "baselineDigest": "0fff64ab02897d73",
+      "currentDigest": "7a5c04963c741756",
+      "repeatDigest": "7a5c04963c741756",
+      "firstDifference": {
+        "tick": 221,
+        "seconds": 11.05,
+        "differences": [
+          {
+            "path": "yautja.health",
+            "before": 320,
+            "after": 307
+          }
+        ],
+        "sameRng": true,
+        "sameHumanCadences": true,
+        "previousScalarHits": [],
+        "currentGeometricHits": [
+          {
+            "amount": 13,
+            "by": "h0",
+            "contact": {
+              "version": 3,
+              "kind": "hitscan",
+              "sourceId": "h0",
+              "zone": "torso",
+              "origin": {
+                "x": 81,
+                "y": 1.35,
+                "z": 135.19898987322185
+              },
+              "point": {
+                "x": 64.83561489514199,
+                "y": 1.4467774971663157,
+                "z": 126.39989586361703
+              },
+              "normal": {
+                "x": 0.9442792619670956,
+                "y": 0.24757080365544434,
+                "z": 0.21689945273392178
+              },
+              "direction": {
+                "x": -0.8782906846318919,
+                "y": 0.005258398243532256,
+                "z": -0.4780981306559929
+              },
+              "distance": 18.40436815247883,
+              "range": 26,
+              "targetFeet": {
+                "x": 64.4959469788524,
+                "y": 0,
+                "z": 126.34860363224308
+              },
+              "targetHeight": 2.17625,
+              "targetProfile": "registered-native-upright-v3",
+              "targetVolume": {
+                "zone": "torso",
+                "center": {
+                  "x": 64.4959469788524,
+                  "y": 1.25,
+                  "z": 126.34860363224308
+                },
+                "radii": {
+                  "x": 0.37,
+                  "y": 0.55,
+                  "z": 0.3
+                },
+                "yaw": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "map": "saltmarsh",
+      "seed": 3,
+      "baselineDigest": "a7152dc887d260ea",
+      "currentDigest": "c42f8d49b94794cf",
+      "repeatDigest": "c42f8d49b94794cf",
+      "firstDifference": {
+        "tick": 551,
+        "seconds": 27.55,
+        "differences": [
+          {
+            "path": "yautja.health",
+            "before": 304,
+            "after": 320
+          }
+        ],
+        "sameRng": true,
+        "sameHumanCadences": true,
+        "previousScalarHits": [
+          {
+            "amount": 16,
+            "by": "h1"
+          }
+        ],
+        "currentGeometricHits": []
+      }
+    },
+    {
+      "map": "saltmarsh",
+      "seed": 77,
+      "baselineDigest": "0afc12547ec84294",
+      "currentDigest": "4b30560bedd770a8",
+      "repeatDigest": "4b30560bedd770a8",
+      "firstDifference": {
+        "tick": 470,
+        "seconds": 23.5,
+        "differences": [
+          {
+            "path": "yautja.health",
+            "before": 304,
+            "after": 320
+          }
+        ],
+        "sameRng": true,
+        "sameHumanCadences": true,
+        "previousScalarHits": [
+          {
+            "amount": 16,
+            "by": "h0"
+          }
+        ],
+        "currentGeometricHits": []
+      }
+    },
+    {
+      "map": "saltmarsh",
+      "seed": 2026,
+      "baselineDigest": "75de000dce1b3865",
+      "currentDigest": "685f721a887cb22e",
+      "repeatDigest": "685f721a887cb22e",
+      "firstDifference": {
+        "tick": 501,
+        "seconds": 25.05,
+        "differences": [
+          {
+            "path": "yautja.health",
+            "before": 320,
+            "after": 311
+          }
+        ],
+        "sameRng": true,
+        "sameHumanCadences": true,
+        "previousScalarHits": [],
+        "currentGeometricHits": [
+          {
+            "amount": 9,
+            "by": "h3",
+            "contact": {
+              "version": 3,
+              "kind": "hitscan",
+              "sourceId": "h3",
+              "zone": "unresolved",
+              "origin": {
+                "x": 74.2692958297498,
+                "y": 1.35,
+                "z": 101
+              },
+              "point": {
+                "x": 82.11536820868285,
+                "y": 0.10577747358988332,
+                "z": 92.94669581435384
+              },
+              "normal": {
+                "x": -0.8976114422829841,
+                "y": 0.03903650078557662,
+                "z": -0.43905563461716196
+              },
+              "direction": {
+                "x": 0.6935971563338099,
+                "y": -0.10998996242778455,
+                "z": -0.7119165631524436
+              },
+              "distance": 11.312146117215272,
+              "range": 24,
+              "targetFeet": {
+                "x": 82.48094697885232,
+                "y": -1.1,
+                "z": 93.08360363224313
+              },
+              "targetHeight": 2.17625,
+              "targetProfile": "unresolved-body-v3",
+              "targetVolume": {
+                "zone": "unresolved",
+                "center": {
+                  "x": 82.48094697885232,
+                  "y": -0.01187500000000008,
+                  "z": 93.08360363224313
+                },
+                "radii": {
+                  "x": 0.4,
+                  "y": 1.088125,
+                  "z": 0.35
+                },
+                "yaw": 3.141592653589793
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "map": "hollowpine",
+      "seed": 3,
+      "baselineDigest": "a3e50c73619d66aa",
+      "currentDigest": "a3e50c73619d66aa",
+      "repeatDigest": "a3e50c73619d66aa",
+      "firstDifference": null
+    },
+    {
+      "map": "hollowpine",
+      "seed": 77,
+      "baselineDigest": "9337a937c9c5fd81",
+      "currentDigest": "9337a937c9c5fd81",
+      "repeatDigest": "9337a937c9c5fd81",
+      "firstDifference": null
+    },
+    {
+      "map": "hollowpine",
+      "seed": 2026,
+      "baselineDigest": "1abdd59009e71b68",
+      "currentDigest": "1abdd59009e71b68",
+      "repeatDigest": "1abdd59009e71b68",
+      "firstDifference": null
+    }
+  ],
+  "currentFrozen": {
+    "verdant": [
+      "fa026a0a213d7d8f",
+      "d93f63809427585c",
+      "6c21ca6ae60e4f1d"
+    ],
+    "tallgrass": [
+      "fa874a032e47446e",
+      "c3808de2cc5ffa5f",
+      "7a5c04963c741756"
+    ],
+    "saltmarsh": [
+      "c42f8d49b94794cf",
+      "4b30560bedd770a8",
+      "685f721a887cb22e"
+    ],
+    "hollowpine": [
+      "a3e50c73619d66aa",
+      "9337a937c9c5fd81",
+      "1abdd59009e71b68"
+    ]
+  },
+  "baselineSources": {
+    "app/game/isles/islesMapV1.ts": "a424770b9930ebc6059c62e0157f0929d3157362653776ccdebddd0536e23710",
+    "app/game/isles/islesMovementV1.ts": "a1e195bfba7efbfb9db37225115faf86f709c42b25fd6f0bb71cd5b6f423c93e",
+    "app/game/isles/islesReverseHuntMapsV1.ts": "9dac4bf61cbc029b6fa122dee78d7cb33910950d150aa4d7790f35a771076563",
+    "app/game/isles/islesReverseHuntV1.ts": "f6ca63e8ac9b9cab2aaf78b9ecb697d07aa80f12acb7a84b2dd97e5149516d36",
+    "app/game/isles/islesPathV1.ts": "7830e98d9764d384cfa8dd05a68389bc82d930bbd9d90d9a1157fb4e9b0eb0f7",
+    "app/game/isles/islesPeopleV1.ts": "1846f4c22e023605eb4268954fe8d3292ccffca7c5237c40f2fbb16cd679d2ab",
+    "app/game/isles/islesCompanionTargetV268.ts": "f8a0b393ee2f67e2ef90d990dfb19451bbc4e6340954b0800881e15063a3356e",
+    "app/game/data/islesTuningV1.json": "4e111c29a24941dcd877d37d6129c630452a092be7e4303a305bad7e0cf72bd8",
+    "app/game/data/islesReverseHuntV1.json": "761522f0fc1882df2732bea4655503d1830973e1d1f538c171dd71f7a78004b8",
+    "app/game/data/islesReverseHuntMapsV1.json": "be0f8f88582605e9b13f7248d6b12d824ddefff55c543ea372fa86cabb87c2a4",
+    "app/game/data/islesMapVerdantV1.json": "b62cd118252f9ffa8e8789937b98aeddab4fe9412af892eb932b3583d737b1e5",
+    "app/game/data/islesMapTallgrassV1.json": "d729b8dca89df0ed51c280acbd919b111b0bdb8cf12d7bb0f9050fe7875b8c47",
+    "app/game/data/islesMapSaltmarshV1.json": "059554e750632b530fef9a457f2d3ec08a869408ee38f1aa36a3cea130d68583",
+    "app/game/data/islesMapHollowpineV1.json": "68b55235bbdb64257674e939fe3578cb501405988d5c6f69f2df96252801d070"
+  },
+  "currentSources": {
+    "app/game/isles/islesReverseHuntMapsV1.ts": "9dac4bf61cbc029b6fa122dee78d7cb33910950d150aa4d7790f35a771076563",
+    "app/game/isles/islesMapV1.ts": "a424770b9930ebc6059c62e0157f0929d3157362653776ccdebddd0536e23710",
+    "app/game/isles/islesMovementV1.ts": "a1e195bfba7efbfb9db37225115faf86f709c42b25fd6f0bb71cd5b6f423c93e",
+    "app/game/isles/islesReverseHuntV1.ts": "2789c27196b4d33c82ce1bffad622649e7e42701fd3fd7ff95e630fca58578d4",
+    "app/game/isles/islesPathV1.ts": "7830e98d9764d384cfa8dd05a68389bc82d930bbd9d90d9a1157fb4e9b0eb0f7",
+    "app/game/isles/islesCompanionTargetV268.ts": "f8a0b393ee2f67e2ef90d990dfb19451bbc4e6340954b0800881e15063a3356e",
+    "app/game/isles/islesShotContactV3.ts": "52e00203e866a6b6e828e21c514874449c79c32f532483ef4ef9032359a90c9e",
+    "app/game/isles/islesPeopleV1.ts": "99ebc41dea7c1da9e8f23343f8fa2b9e27c8dd862f374d530ac36c74f24761c4",
+    "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+    "app/game/data/islesTuningV1.json": "4e111c29a24941dcd877d37d6129c630452a092be7e4303a305bad7e0cf72bd8",
+    "app/game/data/islesReverseHuntV1.json": "761522f0fc1882df2732bea4655503d1830973e1d1f538c171dd71f7a78004b8",
+    "app/game/data/islesReverseHuntMapsV1.json": "be0f8f88582605e9b13f7248d6b12d824ddefff55c543ea372fa86cabb87c2a4",
+    "app/game/data/islesMapVerdantV1.json": "b62cd118252f9ffa8e8789937b98aeddab4fe9412af892eb932b3583d737b1e5",
+    "app/game/data/islesMapTallgrassV1.json": "d729b8dca89df0ed51c280acbd919b111b0bdb8cf12d7bb0f9050fe7875b8c47",
+    "app/game/data/islesMapSaltmarshV1.json": "059554e750632b530fef9a457f2d3ec08a869408ee38f1aa36a3cea130d68583",
+    "app/game/data/islesMapHollowpineV1.json": "68b55235bbdb64257674e939fe3578cb501405988d5c6f69f2df96252801d070"
+  },
+  "baselineBundle": "1255b914be329bfdd3ce40d4a529e4711db98e82d5c3cd9fa6430828d1aa753a",
+  "currentBundle": "0f0bc1a24c3f9d6dc7733d3140f03b8f5e49e5b7f4e2bba61fae4cb1a90a4512",
+  "changedDuringRun": [],
+  "status": "DETERMINISTIC_GEOMETRIC_COMBAT_CHANGE",
+  "finishedAt": "2026-12-10T14:35:38.804Z"
+}

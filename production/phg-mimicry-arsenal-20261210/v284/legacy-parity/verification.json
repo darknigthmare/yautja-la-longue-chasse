@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T15:27:03.189485+00:00",
+  "status": "FOCUSED_BEFORE_AFTER_PASS",
+  "testFile": "tests/isles-parity-v268.test.mjs",
+  "before": {
+    "receipt": "before.json",
+    "log": "before.log",
+    "cases": 43,
+    "passed": 39,
+    "failed": 4,
+    "failedTitles": [
+      "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+      "equipped wrist-shield reaches a real target with its shared weapon identity",
+      "equipped articulated-arm reaches a real target with its shared weapon identity",
+      "equipped recon-drone reaches a real target with its shared weapon identity"
+    ],
+    "testFileSha256": "27f1027cdc92225cb84b624cb1f9a8d5676151090d2aab6e1b329876ec1078f5"
+  },
+  "after": {
+    "receipt": "after.json",
+    "log": "after.log",
+    "cases": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "testFileSha256": "3034973573572f3dafc8e7c3fb41e19a7eaf4a0df563100ce498803e40455138"
+  },
+  "same43TitlesAndOrder": true,
+  "unchangedProductionInputs": {
+    "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+    "app/game/isles/islesWeaponActivationsV284.ts": "4bc8c680991211ebbe976b0a30231cbeb08bb258624c60602d43315007367ee0",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846"
+  },
+  "patch": {
+    "file": "fix.patch",
+    "sha256": "822a13c148d057d1e3d5744f070954f1c61cdf626e4a413a82a90d34788cf61d",
+    "matchesAppliedFileExactly": true,
+    "original": "original.test.mjs.txt",
+    "proposed": "proposed.test.mjs.txt"
+  },
+  "preservedGuarantees": [
+    "Every original test case and title is retained; there are no skipped tests or lower damage thresholds.",
+    "All unchanged offensive weapon assertions remain in the file.",
+    "Each support case requires actual positive wristblade melee, blade attribution and exact fallback stamina, without support activation or energy debit.",
+    "Primary actions require the explicit native model identity, exact shared costs and real directional guard, temporary assistance, observed position or finite physical scout effects.",
+    "The selected support models emit no damage or projectile, and refusal/pause cannot manufacture their effects."
+  ],
+  "execution": "Only this file was executed once before and once after, after browser QA released the execution slot. No lint, project typecheck, extra suite or production edit."
+}

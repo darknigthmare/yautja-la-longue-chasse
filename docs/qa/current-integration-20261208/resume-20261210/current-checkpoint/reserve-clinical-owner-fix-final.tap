@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: departure appearance uses the campaign outfit and actual ally wardrobe, with independent normalized values
+ok 1 - departure appearance uses the campaign outfit and actual ally wardrobe, with independent normalized values
+  ---
+  duration_ms: 11.643337
+  type: 'test'
+  ...
+# Subtest: changing current campaign name, appearance, wardrobe and inventory cannot change either committed renderer
+ok 2 - changing current campaign name, appearance, wardrobe and inventory cannot change either committed renderer
+  ---
+  duration_ms: 713.536164
+  type: 'test'
+  ...
+# Subtest: standard, blades and unarmed show only the effective equipment without consuming or awarding items
+ok 3 - standard, blades and unarmed show only the effective equipment without consuming or awarding items
+  ---
+  duration_ms: 44.567975
+  type: 'test'
+  ...
+# Subtest: malformed, future, foreign or extra presentation payloads are rejected without repairing a frozen identity
+ok 4 - malformed, future, foreign or extra presentation payloads are rejected without repairing a frozen identity
+  ---
+  duration_ms: 7.665673
+  type: 'test'
+  ...
+# Subtest: the real launch persists one appearance snapshot through quota failure, readback retry, skip and reload
+ok 5 - the real launch persists one appearance snapshot through quota failure, readback retry, skip and reload
+  ---
+  duration_ms: 796.24751
+  type: 'test'
+  ...
+# Subtest: legacy launch receipts still have no presentation payload; invalid feature flags cannot charge a departure
+ok 6 - legacy launch receipts still have no presentation payload; invalid feature flags cannot charge a departure
+  ---
+  duration_ms: 359.663576
+  type: 'test'
+  ...
+# Subtest: Reserve deployment, field and debrief retain the owner’s absent or reconstructed arm through real save normalization
+ok 7 - Reserve deployment, field and debrief retain the owner’s absent or reconstructed arm through real save normalization
+  ---
+  duration_ms: 914.54072
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10899.301788

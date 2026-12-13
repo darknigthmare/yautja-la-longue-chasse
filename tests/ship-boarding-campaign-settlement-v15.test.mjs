@@ -15,6 +15,7 @@ export { makeGameState, resultFor, persistencePayloadFor, beginBoardingDecisionV
   boardingDecisionReportV13, beginBoardingReturnV13, stepBoardingNativeReturnV13,
   hurtPlayer, damageEnemy, finishTrophyExtraction, addHonor, defenselessKillViolationV1, HUNT_HONOR_CODE };
 export * from "./systems/shipBoardingCampaignSettlementV15";
+export { settleBoardingBiomaskV3 } from "./systems/biomaskBoardingV3";
 export * from "./systems/shipBoardingCampaignCheckpointV14";
 export * from "./systems/shipBoardingNativeResumeV13";
 export * from "./systems/shipBoardingResumeV4";
@@ -274,12 +275,22 @@ test("V15 actual native final death commits crew loss and captive fate, never a 
   assert.equal(prepared.patch.spaceBoardingJournalV2.entries[0].captivesMissingV10, 1);
   assert.equal(prepared.patch.spaceBoardingResumeV4, null);
   assert.equal(r.writeSaveWithStatus(plain(f.save), target, key).persisted, true);
-  const written = r.writeSaveWithStatus(plain({ ...f.save, ...prepared.patch }), target, key);
+  const preserved = target.getItem(key);
+  const withoutMask = r.writeSaveWithStatus(plain({ ...f.save, ...prepared.patch }), target, key);
+  assert.equal(withoutMask.persisted, false, "the native archive cannot disappear before its physical mask is settled");
+  assert.equal(withoutMask.failure, "save-conflict");
+  assert.equal(target.getItem(key), preserved);
+  const biomask = r.settleBoardingBiomaskV3(f.save, f.contact, terminal,
+    r.resultFor(f.state, f.authored.mission, f.configuration.difficulty, "failed"));
+  assert.equal(biomask.ok, true, biomask.message);
+  const written = r.writeSaveWithStatus(plain({ ...f.save, ...prepared.patch, ...biomask.patch }), target, key);
   assert.equal(written.persisted, true, written.failure);
   const loaded = r.loadSaveWithStatus(target, key);
   assert.equal(loaded.loaded, true, loaded.failure);
   assert.equal(contactFor(loaded.save), null);
   assert.equal(loaded.save.spaceBoardingResumeV4, null);
+  assert.equal(loaded.save.biomaskCampaignV2.pieces[0].condition, f.state.player.biomaskV1.condition);
+  assert.equal(loaded.save.biomaskCampaignV2.lastReturn.report.outcome, "failed");
   assert.equal(prepare(loaded.save, terminal, f.contact).accepted, false);
 });
 

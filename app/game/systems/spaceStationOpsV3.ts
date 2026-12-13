@@ -3,6 +3,7 @@ import {
   galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint,
 } from "../galaxyFlight";
 import { isShipId, type ShipId } from "../shipCatalogue";
+import { projectPlanetarySystemV1, validPlanetaryGameTimeV1 } from './planetaryOrbitV1';
 
 /**
  * Remote station reconnaissance. This is NOT docking/interior gameplay and
@@ -16,6 +17,8 @@ export interface StationReconObservationV3 {
   order: StationReconOrderV3;
   position: GalaxyFlightPoint;
   aspect: number;
+  /** Recorded with new observations so moving-station proofs survive reload. */
+  elapsedGameMs?: number;
 }
 export interface StationReconRecordV3 {
   stationId: string;
@@ -73,9 +76,12 @@ const STATION_PROFILE = Object.freeze({
   },
 } as const);
 
-export function stationLocationV3(stationId: string) {
+export function stationLocationV3(stationId: string, elapsedGameMs?: number) {
+  if (elapsedGameMs !== undefined && !validPlanetaryGameTimeV1(elapsedGameMs)) return null;
   for (const system of GALAXY_SYSTEM_REGISTRY) {
-    const station = system.bodies.find(body => body.type === "station" && body.id === stationId);
+    if (!system.bodies.some(body => body.type === "station" && body.id === stationId)) continue;
+    const bodies = elapsedGameMs === undefined ? system.bodies : projectPlanetarySystemV1(system.bodies, elapsedGameMs);
+    const station = bodies.find(body => body.type === "station" && body.id === stationId);
     if (station) return { station, systemId: system.id, systemName: system.name };
   }
   return null;
@@ -98,8 +104,8 @@ const point = (x: number, y: number): GalaxyFlightPoint => ({
 });
 
 /** Staged approach through physically distinct places, still within safe bounds. */
-export function stationReconStepsV3(stationId: string): readonly StationReconStepV3[] {
-  const found = stationLocationV3(stationId);
+export function stationReconStepsV3(stationId: string, elapsedGameMs?: number): readonly StationReconStepV3[] {
+  const found = stationLocationV3(stationId, elapsedGameMs);
   if (!found || !stationProfileV3(stationId)) return [];
   const { x, y } = found.station.position;
   return [
@@ -128,11 +134,14 @@ export function readStationReconV3(raw: unknown): StationReconJournalV3 | null {
         (value.stage !== 1 && value.stage !== 2 && value.stage !== 3) ||
         !Array.isArray(value.observations) || value.observations.length !== value.stage ||
         journal.some(entry => entry.stationId === value.stationId)) return null;
-    const steps = stationReconStepsV3(value.stationId);
     const observations: StationReconObservationV3[] = [];
     for (const rawStep of value.observations) {
-      const expected = steps[observations.length];
-      if (!expected || !record(rawStep) || !keys(rawStep, ["order", "position", "aspect"]) ||
+      if (!record(rawStep)) return null;
+      const timed = Object.hasOwn(rawStep, 'elapsedGameMs');
+      if (timed && !validPlanetaryGameTimeV1(rawStep.elapsedGameMs)) return null;
+      const elapsedGameMs = timed ? rawStep.elapsedGameMs as number : undefined;
+      const expected = stationReconStepsV3(value.stationId, elapsedGameMs)[observations.length];
+      if (!expected || !keys(rawStep, ["order", "position", "aspect", ...(timed ? ['elapsedGameMs'] : [])]) ||
           rawStep.order !== expected.order || !finite(rawStep.aspect, 0.25, 10) ||
           !record(rawStep.position) ||
           !keys(rawStep.position, ["x", "y"]) ||
@@ -143,7 +152,8 @@ export function readStationReconV3(raw: unknown): StationReconJournalV3 | null {
         galaxyFlightPointFromMapPosition(expected.position, rawStep.aspect),
         STATION_RECON_RANGE_V3,
       )) return null;
-      observations.push({ order: expected.order, position, aspect: rawStep.aspect });
+      observations.push({ order: expected.order, position, aspect: rawStep.aspect,
+        ...(timed ? { elapsedGameMs } : {}) });
     }
     journal.push({
       stationId: value.stationId,
@@ -159,10 +169,13 @@ export function performStationReconV3(
   previous: readonly StationReconRecordV3[],
   action: StationReconActionV3,
   confirmedYear: number | null,
+  elapsedGameMs?: number,
 ): StationReconResultV3 {
   const deny = (message: string): StationReconResultV3 =>
     ({ accepted: false, journal: [...previous], message });
-  const found = stationLocationV3(action.stationId);
+  if (elapsedGameMs !== undefined && !validPlanetaryGameTimeV1(elapsedGameMs))
+    return deny("Temps de navigation invalide.");
+  const found = stationLocationV3(action.stationId, elapsedGameMs);
   const profile = stationProfileV3(action.stationId);
   if (!found || !profile || found.systemId !== action.systemId)
     return deny("Station absente de ce système : impossible d'inventer une destination.");
@@ -176,7 +189,7 @@ export function performStationReconV3(
   const old = stationReconForV3(previous, action.stationId);
   if (old && old.shipId !== action.flightHull)
     return deny("Seule la coque ayant commencé le relevé peut en achever le protocole.");
-  const steps = stationReconStepsV3(action.stationId);
+  const steps = stationReconStepsV3(action.stationId, elapsedGameMs);
   const expected = steps[old?.stage ?? 0];
   if (!expected) return deny("Relevé de station déjà terminé.");
   if (action.kind !== expected.order)
@@ -195,6 +208,7 @@ export function performStationReconV3(
         order: expected.order,
         position: { x: action.position.x, y: action.position.y },
         aspect: action.aspect,
+        ...(elapsedGameMs !== undefined ? { elapsedGameMs } : {}),
       },
     ],
   };

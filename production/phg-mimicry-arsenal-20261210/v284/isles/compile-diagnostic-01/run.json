@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-10T14:45:49.386Z",
+  "sourceCommit": "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4",
+  "status": "COMPILE_ONLY",
+  "stages": [
+    {
+      "stage": "compile",
+      "startedAt": "2026-12-10T14:45:49.393Z",
+      "finishedAt": "2026-12-10T14:45:51.452Z",
+      "code": 0,
+      "signal": null,
+      "samples": 3,
+      "sampledPeakTreeRssBytes": 114712576,
+      "limitation": "One-second process-tree samples can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    }
+  ],
+  "scope": "Native scene proof with isolated compilation/browser processes. A completed compilation is not a gameplay success.",
+  "finishedAt": "2026-12-10T14:45:51.452Z",
+  "reproducibleBundleRetained": false
+}

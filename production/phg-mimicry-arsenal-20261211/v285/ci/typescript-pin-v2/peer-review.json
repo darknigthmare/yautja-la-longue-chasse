@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-11T11:09:53.561365+00:00",
+  "status": "READ_ONLY_PEER_REVIEW_PASS",
+  "reviewer": "v285_ci",
+  "sourceConfigurationCommit": "1c23e1f21ea03f189f118fa2b54896fb91181e95",
+  "sourceFiles": [
+    {
+      "path": "dlc/the-predator-2018/production/integration-20261211/typescript-config-pin.json",
+      "bytes": 1733,
+      "sha256": "9cf78ab3dddb6d3c62bb5ab7af6a1e2a0cb70b8fa78ca6222fb5c82ed1d5d1fc",
+      "gitBlobSha1": "0497357955eb484963274acddf911f82d6f30744"
+    },
+    {
+      "path": "dlc/the-predator-2018/tools/verify_runtime_config.py",
+      "bytes": 11674,
+      "sha256": "e1809ba3a86f44cb475d94f92ce523fb58b0110da124b8c821957e7b3a4d79b1",
+      "gitBlobSha1": "2b68c23024bdf23bed54795d82d5e982f7f3cb11"
+    },
+    {
+      "path": "dlc/the-predator-2018/tools/test_runtime_config.py",
+      "bytes": 10818,
+      "sha256": "67cc34b45d6c18d4eb462fb60fed6fc4b29b04c197cbbcd7a92fc27d4cd1038f",
+      "gitBlobSha1": "a500de80d772fca79bb6be3fa6bfd2d16d6586cf"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 251673,
+      "sha256": "edf817283722493ae50dcaef3b830c6fb4cfbff50fe1274451d3a29617641fa9",
+      "gitBlobSha1": "bb9e1c38a464049967b383a40354adc0b3db2f64"
+    }
+  ],
+  "currentConfigExactSourceBlob": {
+    "bytes": 1117,
+    "sha256": "0c16101da3a93cfd0d9b442dcc5b01eb7598050bdcfc08b3c3480ca100912849",
+    "gitBlobSha1": "24b6abb5496be96f11cfcbada7a7fa1a2950c0b3"
+  },
+  "previousConfigExactSourceBlob": {
+    "bytes": 985,
+    "sha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba",
+    "gitBlobSha1": "68d47ab7e92e05354c6c37a6ae71ece5ae33a879"
+  },
+  "previousPinBytePreserved": true,
+  "previousDeploymentPinsBytePreserved": true,
+  "onlyConfigSemanticChange": "append exact archived V284 diagnostic exclusion",
+  "allOtherConfigFieldsUnchanged": true,
+  "oldTestBodiesByteIdentical": 9,
+  "totalTestMethodsInspected": 18,
+  "newMutationCasesReviewed": [
+    "changed v1 metadata",
+    "repinned v1",
+    "wrong source commit",
+    "broader exclusion",
+    "truncated config",
+    "actual v1 fallback bytes",
+    "matching mutated config and pin (4 subcases)",
+    "symlink"
+  ],
+  "declarationBefore": 3081,
+  "declarationAfter": 3082,
+  "onlyDeclaredAddition": "dlc/the-predator-2018/production/integration-20261211/typescript-config-pin.json",
+  "declarationRemoved": [],
+  "oldPinStillDeclared": true,
+  "all11V17ExclusionsPreserved": true,
+  "verifierReadInFull": true,
+  "testsExecutedByReviewer": false,
+  "runtimeEditedByReviewer": false,
+  "candidateGeneratedByReviewer": false,
+  "admissionWrittenByReviewer": false,
+  "limit": "Static logic and exact bytes review of the proposed S2 sources; future official candidate and remote CI remain separate.",
+  "sourceInputOrderOtherwiseIdentical": true
+}

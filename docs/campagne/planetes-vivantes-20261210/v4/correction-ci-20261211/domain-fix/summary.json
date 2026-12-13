@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-11T13:50:08.448456+00:00",
+  "scope": "Targeted progress-reader type narrowing; domain regression and lint only, no full TypeScript compilation.",
+  "publishedReference": "d0029e98450a982659b99e319528736cbfd984e3",
+  "runs": [
+    {
+      "name": "domain",
+      "command": [
+        "node",
+        "--test",
+        "tests/planetary-fauna-v4.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "wallSeconds": 2.6684770890024083,
+      "tests": 11,
+      "suites": 0,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "lint",
+      "command": [
+        "/workspace/scratch/4d274cd880e5/yautja-planets/node_modules/.bin/eslint",
+        "app/game/systems/planetaryFaunaV4.ts",
+        "tests/planetary-fauna-v4.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "wallSeconds": 3.479570944000443
+    }
+  ],
+  "finishedAt": "2026-12-11T13:50:14.597946+00:00",
+  "status": "pass",
+  "sourceSha256": {
+    "app/game/systems/planetaryFaunaV4.ts": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2",
+    "tests/planetary-fauna-v4.test.mjs": "f96da40089a29ed084ba8d662bb15d12eba0882060981ea0b34df7936cde9b3d"
+  },
+  "logSha256": {
+    "domain.log": "eee76dd6dcf74fb9de87c71280fcf27fe7f6a6a534eaeaa38df3d9b12579c117",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

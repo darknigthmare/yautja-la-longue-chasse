@@ -1,0 +1,257 @@
+{
+  "base": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+  "branch": "fix/reserve-anatomie-etabli-20261211",
+  "codeAndDocs": [
+    "app/game/ChromaticSurfaceV113.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterDreadAdornmentV264.tsx",
+    "app/game/HunterFaceLayer.tsx",
+    "app/game/HunterLookBasics.module.css",
+    "app/game/HunterLookBasics.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/HunterWorkshopHairV264.tsx",
+    "app/game/HunterWorkshopInspectionV264.tsx",
+    "app/game/ReserveHuntCommandV1.module.css",
+    "app/game/ReserveHuntCommandV1.tsx",
+    "app/game/ReserveHuntDeploymentSceneV1.module.css",
+    "app/game/ReserveHuntDeploymentSceneV1.tsx",
+    "app/game/ReserveHuntFieldV2.module.css",
+    "app/game/ReserveHuntFieldV2.tsx",
+    "app/game/UserHunterPaintedSurfaceV251.tsx",
+    "app/game/data/producedBodyStudies.json",
+    "app/game/data/userHunterVariants.json",
+    "app/game/facialCanvasV267.ts",
+    "app/game/facialPerformanceV267.ts",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/hunterBiomaskAnatomyV264.ts",
+    "app/game/hunterBodyIdentityV253.ts",
+    "app/game/hunterChromaticCanvasV113.ts",
+    "app/game/hunterCustomizationV180.ts",
+    "app/game/hunterDreadAdornmentsV264.ts",
+    "app/game/hunterDreadColorsV145.ts",
+    "app/game/hunterDreadPigmentsV264.ts",
+    "app/game/hunterDreadStylesV264.ts",
+    "app/game/hunterDreadsV63.ts",
+    "app/game/hunterFaceAnatomyV264.ts",
+    "app/game/hunterFaceDecorations.ts",
+    "app/game/hunterLookAppearance.ts",
+    "app/game/hunterLookOptions.ts",
+    "app/game/hunterMorphologyProfilesV249.ts",
+    "app/game/hunterNativeColorCanvas.ts",
+    "app/game/hunterPieceZonesV148.ts",
+    "app/game/hunterSkinPigmentV264.ts",
+    "app/game/hunterSkinTones.ts",
+    "app/game/hunterVisuals.ts",
+    "app/game/hunterWorkshopV264.ts",
+    "app/game/hunterWorldMorphologyV1.ts",
+    "app/game/isles/islesHunterPresentationV269.ts",
+    "app/game/pitPersonalFighterArt.ts",
+    "app/game/pitPersonalFighterRenderingV147.ts",
+    "app/game/save.ts",
+    "app/game/systems/companionWardrobeV21.ts",
+    "app/game/systems/reserveHuntCatalogueV1.ts",
+    "app/game/systems/reserveHuntDeploymentCompositionV2.ts",
+    "app/game/systems/reserveHuntDeploymentV1.ts",
+    "app/game/systems/reserveHuntExpanseV3.ts",
+    "app/game/systems/reserveHuntHabitatWorldsV2.ts",
+    "app/game/systems/reserveHuntOrbitalShotV3.ts",
+    "app/game/systems/reserveHuntSimulationV2.ts",
+    "app/game/systems/reserveHuntV1.ts",
+    "app/game/systems/reserveHuntVisualScaleV3.ts",
+    "app/game/systems/reserveHuntWorldsV2.ts",
+    "app/game/types.ts",
+    "app/game/userHunterColors.ts",
+    "app/game/userHunterFaceCanvasV264.ts",
+    "app/game/userHunterPartCanvasV251.ts",
+    "app/game/userHunterVariants.ts",
+    "docs/customisation-yautja-v249-atelier-et-morphologies.md",
+    "docs/reserve-anatomie-etabli-v264-20261211.md",
+    "docs/v66-game-reserve-delivery.md",
+    "scripts/export-upgraded-kit-v264.mjs",
+    "scripts/export-workshop-art-v264.mjs",
+    "scripts/qa-hunter-workshop-v264.mjs",
+    "scripts/qa-reserve-expanse-browser-v3.mjs",
+    "scripts/qa-reserve-expanse-worker-v3.mjs",
+    "tests/biomask-modular-fit-v1.test.mjs",
+    "tests/browser/hunter-workshop-v264.fixture.tsx",
+    "tests/hunter-anatomy-browser-v264.test.mjs",
+    "tests/hunter-anatomy-v264.test.mjs",
+    "tests/hunter-body-identity-v253.test.mjs",
+    "tests/hunter-skin-tones.test.mjs",
+    "tests/hunter-workshop-v264.test.mjs",
+    "tests/reserve-hunt-canopy-v1.test.mjs",
+    "tests/reserve-hunt-deployment-composition-v2.test.mjs",
+    "tests/reserve-hunt-expanse-v3.test.mjs",
+    "tests/reserve-hunt-habitat-motion-v2.test.mjs",
+    "tests/reserve-hunt-rescue-v1.test.mjs",
+    "tests/reserve-hunt-simulation-v2.test.mjs",
+    "tests/reserve-hunt-tactics-v1.test.mjs"
+  ],
+  "newRasterAssets": [
+    {
+      "path": "public/assets/produced-bodies/classic-balanced-workshop-rear-v264.png",
+      "bytes": 2046774,
+      "sha256": "2693fb9c4899a6fa70c1a4df872ee6fff27421c506e2b00b69673e66a1532f9b"
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-workshop-rear-v264.png",
+      "bytes": 2119922,
+      "sha256": "dad0da7801f3d29ae9691b77dba6a369dc356e8582f0199ee1aa22c8a44b263b"
+    },
+    {
+      "path": "public/assets/produced-bodies/feral-balanced-workshop-rear-v264.png",
+      "bytes": 2128518,
+      "sha256": "ffa7d7502cb3e0405db30a316a1b662a57c4b7ce4df76b46059bde49fccd9aed"
+    },
+    {
+      "path": "public/assets/produced-bodies/hornhead-balanced-workshop-rear-v264.png",
+      "bytes": 1712364,
+      "sha256": "f46efd79ff7f4120006549c83aa44d4bbb0eb4ea1e3a604cc752ddc5a7c4c847"
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-workshop-rear-v264.png",
+      "bytes": 1865860,
+      "sha256": "f120e5d17e88dc5705e961a76913c39d2fa68a2535dfcedb38fbf62efc0ab24b"
+    },
+    {
+      "path": "public/assets/produced-bodies/spiked-balanced-workshop-rear-v264.png",
+      "bytes": 1936985,
+      "sha256": "b3a82924ef7a31d1c8613ece87353bcb483596d7bbef2f16d9cecd6f1c554d37"
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-workshop-rear-v264.png",
+      "bytes": 2096536,
+      "sha256": "6f4cc751b38a0576784a47a5e6cc0e50ddd966172fe14891eb78c77e2e2f215a"
+    },
+    {
+      "path": "public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+      "bytes": 2068287,
+      "sha256": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12"
+    },
+    {
+      "path": "public/assets/produced-bodies/upgraded-balanced-workshop-rear-v264.png",
+      "bytes": 2181565,
+      "sha256": "596a389ff694d2242d301093a6a237d564e302d6cc6644b05126814c3a49d569"
+    },
+    {
+      "path": "public/assets/produced-bodies/young-balanced-workshop-rear-v264.png",
+      "bytes": 1887296,
+      "sha256": "1412d5746c0c83ca054ff1e073ccfd17d586c8d281f8816b1cd9d4b2ad96c704"
+    },
+    {
+      "path": "public/assets/user-variants/observations-spiked-tail/head-front-v264.png",
+      "bytes": 2436984,
+      "sha256": "ff32adf61606fc5e543485d6ea9cc6b5de41437d72f9cd53d3401b6aaf7cb8dc"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/dreads.png",
+      "bytes": 1290760,
+      "sha256": "98396d68844b627ae708ed0444fd8ec2367af2fc8aa03cdb85b5e92a84406f40"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/foot-back.png",
+      "bytes": 47218,
+      "sha256": "ca099b93d9ac497972a811781394e2512bb5358dfb15b07d1f1ae8ed6a89da0f"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/foot-front.png",
+      "bytes": 48026,
+      "sha256": "cbcd7a6b9661317137b20303a0af76bf3bf627b28fad4d40c12d7fba19b980ca"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/forearm-back.png",
+      "bytes": 81816,
+      "sha256": "c7bfb8e6c554f50b537e9cd11a10f573fe7adbd936b102ff55b8830b4496a811"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/forearm-front.png",
+      "bytes": 82298,
+      "sha256": "e7617d62ee69454dbc0537f398512ccfd9a707724da8934831cf33c76714680a"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/full.png",
+      "bytes": 2068287,
+      "sha256": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/hand-back.png",
+      "bytes": 54758,
+      "sha256": "92315cfd028530787fdffb51b294d6d0f8a2b682a5543fcc8d5d2f78344057ba"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/hand-front.png",
+      "bytes": 54817,
+      "sha256": "b3221bfd834986862426519f05655700b371fe9a5e95904d5775d07cc77d141c"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/head.png",
+      "bytes": 174666,
+      "sha256": "e8308db34a3e3d9230eeaa29cfe1fc7533a68f06cac3bae045564e5dba960602"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/pelvis.png",
+      "bytes": 230765,
+      "sha256": "b698a9a9cd7a06c69ccfd6702dc5cb9a9e3cc245888694917c9b589239a57668"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/shin-back.png",
+      "bytes": 129376,
+      "sha256": "dcc0e7fdff89dfd3a125a4a2f19ad464c29d3ecd7e851ae3f7dcfb394ccacece"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/shin-front.png",
+      "bytes": 130914,
+      "sha256": "412b11450787bd41d1f651deed5317a77935b861bd4002d32806b099c795013b"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/thigh-back.png",
+      "bytes": 180397,
+      "sha256": "0e0393b54a6d11e6307b762ec7489d0002946f6ad4eb9cf9415bc94c5e0e46cc"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/thigh-front.png",
+      "bytes": 180255,
+      "sha256": "97bb19205dd450bc3add23980b46772f340d81834d935230c70c3bf447a286ea"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/torso.png",
+      "bytes": 371151,
+      "sha256": "96489e2d7f4faff7cf57d3d3b7ad685e4a8eab54e6da9df6a57a5a71fa4d806a"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/upper-arm-back.png",
+      "bytes": 107637,
+      "sha256": "53bc05671ff8b3f599602defdcb523bfa2dd177c264ec19dbdda6cf76d240c51"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/upper-arm-front.png",
+      "bytes": 108333,
+      "sha256": "39e23262088763ad7324051a7a5313be8263a30f1d2d13d670b65ed84945dcdf"
+    },
+    {
+      "path": "public/assets/workshop-v264/clan-wrap.png",
+      "bytes": 319157,
+      "sha256": "2941cf2243277a2319ae6b7417996433b28ebf6341c1acfdc4480e10c45275b6"
+    },
+    {
+      "path": "public/assets/workshop-v264/dread-adornments.png",
+      "bytes": 1103238,
+      "sha256": "ae78986963a93fd6644d4a3fcbf0cc04fa2fc94aa4d3254b21f49fb7a0155dca"
+    },
+    {
+      "path": "public/assets/workshop-v264/ring-bone.png",
+      "bytes": 280598,
+      "sha256": "fd8350645cb69d1fccf7ae4e8ad658797013c771e5b14d3c1bab8906de0f7204"
+    },
+    {
+      "path": "public/assets/workshop-v264/ring-bronze.png",
+      "bytes": 458661,
+      "sha256": "284832b42b9f249fd398335dc89dd055632bb6785dcfd8b5df0ed43f01bee5eb"
+    },
+    {
+      "path": "public/assets/workshop-v264/tooth-charm.png",
+      "bytes": 187632,
+      "sha256": "66e3e759c6a07c6983631b697ede4e942d6cf90b4f615c42f6abaa7e38018f76"
+    }
+  ]
+}

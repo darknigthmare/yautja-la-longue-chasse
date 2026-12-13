@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: ten exact catalogue references reuse their historical source, edition, bytes and placement
+ok 1 - ten exact catalogue references reuse their historical source, edition, bytes and placement
+  ---
+  duration_ms: 1.934249
+  type: 'test'
+  ...
+# Subtest: all ten actual catalogue selections survive normalization on three anatomies without granting equipment
+ok 2 - all ten actual catalogue selections survive normalization on three anatomies without granting equipment
+  ---
+  duration_ms: 25.839972
+  type: 'test'
+  ...
+# Subtest: appearance links keep the real family acquisition and Badlands era gates
+ok 3 - appearance links keep the real family acquisition and Badlands era gates
+  ---
+  duration_ms: 1.440687
+  type: 'test'
+  ...
+# Subtest: incorrect source, placement, side or duplicate registrations fail closed
+ok 4 - incorrect source, placement, side or duplicate registrations fail closed
+  ---
+  duration_ms: 1.704704
+  type: 'test'
+  ...
+# Subtest: unsupported editions, missing sides and incomplete pairs remain open
+ok 5 - unsupported editions, missing sides and incomplete pairs remain open
+  ---
+  duration_ms: 0.373762
+  type: 'test'
+  ...
+# Subtest: all reused masters and native pieces preserve their real pixels and dimensions
+ok 6 - all reused masters and native pieces preserve their real pixels and dimensions
+  ---
+  duration_ms: 3856.525885
+  type: 'test'
+  ...
+# 44 unchanged master/part assets, including both Dek poses
+# Subtest: coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance
+ok 7 - coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance
+  ---
+  duration_ms: 18.870109
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7930.47326

@@ -51,6 +51,7 @@ jobs:
             /public/game/assets/v17/enemy-trophies/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
             /public/game/assets/v28/sprite-review/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

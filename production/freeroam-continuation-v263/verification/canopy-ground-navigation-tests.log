@@ -1,0 +1,40 @@
+✔ four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership (2542.925223ms)
+✔ V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance (101.370259ms)
+✔ a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear (30.708227ms)
+✔ dismounting restores real pedestrian motion while the parked glider retains its resources (27.621557ms)
+✔ the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle (1165.04713ms)
+✔ V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected (68.811131ms)
+✖ real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy (30.295719ms)
+✔ guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes (79.849399ms)
+✔ mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route (28.273387ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5046.759917
+
+✖ failing tests:
+
+test at tests/canopy-ground-navigation-v263.test.mjs:108:1
+✖ real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy (30.295719ms)
+  AssertionError [ERR_ASSERTION]: Archive de mobilité incompatible ; elle reste protégée.
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/canopy-ground-navigation-v263.test.mjs:119:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

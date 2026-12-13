@@ -1,0 +1,77 @@
+{
+  "schema": "yautja.carried-mimicry-independent-review.v282",
+  "reviewedAtUtc": "2026-12-10T13:24:47.243225+00:00",
+  "status": "PASS_INDEPENDENT_BOUNDED_REVIEW",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "reviewer": "audio_face_audit",
+  "reviewedFunctions": [
+    {
+      "name": "huntMimicryAnchorsV275",
+      "bytes": 328,
+      "sha256": "d32ea4ed3b173d917711c35a768e3ae84a6e91ea89ce40444c5b4df23e93e430",
+      "matchesAuthorReceipt": true
+    },
+    {
+      "name": "syncHuntMimicryAnchorsV282",
+      "bytes": 799,
+      "sha256": "cad22883157eecba1a9f262c6bc9978f0bcb6c677ecebd7faba57776a93ffa43",
+      "matchesAuthorReceipt": true
+    },
+    {
+      "name": "syncCarcassTransportV112",
+      "bytes": 2334,
+      "sha256": "4f0432c3684a6c9cab582c43bf21c53aef04ec12bf710cfdb040d52cb0e2dd30",
+      "matchesAuthorReceipt": true
+    }
+  ],
+  "sourceAtReview": {
+    "path": "app/game/HuntCanvas.tsx",
+    "bytes": 1040601,
+    "sha256": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd"
+  },
+  "blockingFindings": [],
+  "findings": [
+    "Carrying no longer invalidates the existing anchor. New placement still checks stable stance and free hands; management still has its hands-busy gate.",
+    "Post-transport synchronization updates only device x/y, destination and current source noise position. It calls neither trap stepping nor audio emission, and changes no timer, serial, charge, identity or acquired AI memory.",
+    "The V281 noise reconciler moves only the owned current programmable pulse. Legacy and unrelated noises keep their own fields and lifetime.",
+    "mimicryAudioV275.play selects current frame.sources coordinates, so the audible onset does not revert to queued pre-transport coordinates.",
+    "Existing erasure/claim/protection eligibility, physical contact destruction and the single-refund ledger remain authoritative. The native cold codec and restore path are exercised."
+  ],
+  "verification": {
+    "command": "node --test --test-reporter=spec tests/phg-carried-mimicry-native-v282.test.mjs",
+    "passed": 5,
+    "failed": 0,
+    "exitCode": 0,
+    "authorFunctionReceiptMatchesCurrent": true,
+    "authorBeforeAfterAndLintEvidenceHashesVerified": true
+  },
+  "sources": [
+    {
+      "path": "tests/phg-carried-mimicry-native-v282.test.mjs",
+      "bytes": 11578,
+      "sha256": "97fdaf1bb8eb741b1267a0d093020cf94f86a2a0a44e58cfded7d83cd041c46a"
+    },
+    {
+      "path": "app/game/systems/mimicryAudioV275.ts",
+      "bytes": 10143,
+      "sha256": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "carried-mimicry-independent.log",
+      "bytes": 739,
+      "sha256": "9c04a385962cdf183d8dd219b227840f957bf060b52a79721626a786a428d0aa"
+    },
+    {
+      "path": "qa-and-gameplay-preservation-v282.json",
+      "bytes": 1757,
+      "sha256": "07c9d653c700154ed1bd108434e51b9b24d12d0e4b953293cf06bcf340b4ab4c"
+    }
+  ],
+  "limits": [
+    "Only the five targeted native tests were replayed; no full campaign, global suite or browser was rerun.",
+    "Whole-file HuntCanvas bytes include parallel rendering changes; the three function hashes delimit this gameplay review."
+  ],
+  "reviewModifiedGameplaySources": false
+}

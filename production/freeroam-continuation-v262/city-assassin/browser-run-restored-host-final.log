@@ -1,0 +1,7 @@
+{"scenario":"native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","stage":"start"}
+{"scenario":"native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","status":"PASS"}
+{"scenario":"super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","stage":"start"}
+{"scenario":"super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","status":"PASS"}
+{"scenario":"modular-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","stage":"start"}
+{"scenario":"modular-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","status":"PASS"}
+{"status":"PASS","scenarios":3,"views":12,"captures":15,"assets":78,"errors":[],"missing":[],"changedSources":[]}

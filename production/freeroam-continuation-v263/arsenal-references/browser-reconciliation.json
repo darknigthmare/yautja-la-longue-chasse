@@ -1,0 +1,106 @@
+{
+  "version": 263,
+  "checkedAt": "2026-12-10T22:10:16.470073+00:00",
+  "status": "PASS_TARGETED_RECONCILIATION",
+  "scope": "Separate reconciliation of one restored historical Ahab thumbnail. The full browser receipt retains its original FAIL and is not rerun or rewritten.",
+  "completeReceipt": {
+    "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+    "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f",
+    "bytes": 560735,
+    "status": "FAIL",
+    "successfulSelectionsAndReloads": 30,
+    "successfulAdditionalViews": 12,
+    "pageErrors": 0,
+    "missingRequests": 5,
+    "distinctMissingAssets": 1,
+    "dependencySources": 845,
+    "servedAssets": 135,
+    "plannedCaptures": 28,
+    "failureCapture": 1,
+    "preserved": true
+  },
+  "failure": {
+    "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "role": "Historical Ahab catalogue thumbnail requested briefly before the Viper-right search filter settled. No studied V263 master or kit component was missing.",
+    "requests": [
+      {
+        "scenario": "native-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+        "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png"
+      },
+      {
+        "scenario": "super-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+        "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png"
+      },
+      {
+        "scenario": "super-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+        "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png"
+      },
+      {
+        "scenario": "modular-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+        "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png"
+      },
+      {
+        "scenario": "modular-v182-viper-bras-droit-viper-gauntlet-lame-droit",
+        "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png"
+      }
+    ]
+  },
+  "restoration": {
+    "path": "production/freeroam-continuation-v263/arsenal-references/auxiliary-asset-restoration.json",
+    "sha256": "693fdf9d19f8cea31f509a0b42e926a6094fb65b14143d32c48fa5500cec6d6a",
+    "bytes": 495,
+    "asset": {
+      "checkedAt": "2026-12-10T21:56:52.708Z",
+      "path": "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+      "gitSha": "095d9d544c483a4eaaf851df08a14fb02947d459",
+      "sha256": "7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795",
+      "bytes": 1863733,
+      "role": "Historical Ahab study thumbnail encountered before Viper catalogue filter settles; not a V263 model.",
+      "source": "Exact HEAD object read from original promisor; no source image or runtime change."
+    },
+    "gitObjectMatchesHead": true,
+    "gitObjectShaVerified": true,
+    "servedSha256MatchesExactObject": true
+  },
+  "targetedReceipt": {
+    "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/report.json",
+    "sha256": "5dbcdaf87439b2f156aefd13af181b35e475b7e313d0f1aa8ee719d848e048c2",
+    "bytes": 120538,
+    "status": "PASS",
+    "selectionAndReloads": 1,
+    "additionalViews": 0,
+    "referenceId": "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+    "body": "native",
+    "auxiliaryChecks": [
+      {
+        "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+        "status": 200,
+        "width": 1536,
+        "height": 1024
+      }
+    ],
+    "servedAssets": 35,
+    "pageErrors": 0,
+    "missingAssets": 0,
+    "inventoryAndLoadoutUnchanged": true
+  },
+  "sourceConsistency": {
+    "dependencySources": 845,
+    "sourceGraphsEqual": true,
+    "bundleSha256Equal": true,
+    "bundleSha256": "7202959c8f8bea24cbfe89bbf66517dbd5349e2d01a957e5f4f15e3bb8566c6c",
+    "postRunSourceChanges": [],
+    "sharedAssetCount": 34,
+    "sharedAssetHashesEqual": true,
+    "newlyServedAssets": [
+      "/game/customisation/parts/v215/ahab-equipment-study-native.png"
+    ],
+    "distinctServedAssetPathsAcrossBothReceipts": 136
+  },
+  "noAggregationOfPartialAttempts": true,
+  "fullRecipeRerun": false,
+  "originalFailureStatusReplaced": false,
+  "artStatus": "generated-unvalidated",
+  "fidelity": "not-certified-1-to-1",
+  "campaignRunClaimed": false
+}

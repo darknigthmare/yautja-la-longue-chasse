@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "id": "observations-spiked-tail",
+      "pattern": "spots",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-spiked-tail",
+      "pattern": "stripes",
+      "facing": -1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-spiked-tail",
+      "pattern": "marbled",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-spiked-tail",
+      "pattern": "scales",
+      "facing": -1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-spiked-tail",
+      "pattern": "bands",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-hornhead",
+      "pattern": "spots",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-hornhead",
+      "pattern": "stripes",
+      "facing": -1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-hornhead",
+      "pattern": "marbled",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-hornhead",
+      "pattern": "scales",
+      "facing": -1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-hornhead",
+      "pattern": "bands",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-bone-crown",
+      "pattern": "spots",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-bone-crown",
+      "pattern": "stripes",
+      "facing": -1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-bone-crown",
+      "pattern": "marbled",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-bone-crown",
+      "pattern": "scales",
+      "facing": -1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    },
+    {
+      "id": "observations-bone-crown",
+      "pattern": "bands",
+      "facing": 1,
+      "identicalHuntTraversalPixels": true,
+      "sourceAlphaPreserved": true,
+      "domComposedPixelsIdentical": true
+    }
+  ],
+  "pageErrors": [],
+  "missing": [],
+  "actualHuntFunctionExecuted": true,
+  "coloursChangeHuntPixels": true,
+  "clearingRestoresOriginalPixels": true,
+  "delayedMaterialLoadedInDomAndBothCanvases": true,
+  "animation": {
+    "frames": 24,
+    "imageAllocations": 0,
+    "articulationsMoved": true,
+    "canvasSourcesUnchanged": true
+  },
+  "domPatternSurfaces": 15,
+  "limitation": "The isolated actual avatar draw path is tested, not a full hunt or frame-rate qualification."
+}

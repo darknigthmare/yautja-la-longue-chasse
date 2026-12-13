@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-10T12:29:38.293611+00:00",
+  "status": "passed",
+  "command": "node --experimental-strip-types --test tests/homeworld-canopy-owner-v260.test.mjs",
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "sourceSha256": {
+    "app/game/homeworldTraversalRendererV231.ts": "6cfea7fab241cbf16a61157ee67611871f987ccb459066a43e52bd26d7d02a29",
+    "app/game/homeworldCanopyGliderV260.ts": "532cba78314b0146f1e11fe1ffec676a0efa6a55e80f676f06eafea7cb86b240",
+    "app/game/data/canopyGliderV260.json": "3d5b59023ab51d8bedacebd264afbd73854ccf6cb41f87c4f7ae528a05c19445",
+    "tests/homeworld-canopy-owner-v260.test.mjs": "6e1860b2b4370b8355a2ba3ed16358d03cb5960043408aabff0cb20f4c75882f"
+  },
+  "sourcesStableDuringRun": true,
+  "testLog": "tests.tap",
+  "testLogSha256": "830b4679638b5bb48f653a894ff18e9b81c6d74790a5e5e9ab901c8320e2ac35",
+  "lintLog": "eslint.log",
+  "lintErrors": 0,
+  "lintWarnings": 0,
+  "realProductionDeclarations": [
+    "drawTraversalWorldV231",
+    "canopyPresentationsV260",
+    "inBounds",
+    "usesRoadNetworkV237",
+    "parkedTransportForV238"
+  ],
+  "realProductionImports": [
+    "stepCanopyGliderPresentationV260",
+    "CANOPY_GLIDER_TRANSITION_TICKS_V260"
+  ],
+  "observedBoundaries": [
+    "drawEliteWorldV242 dispatches the real player and parked-transport callbacks",
+    "drawTransportPoseV238 receives the owner presentation snapshot for occupied and parked transports",
+    "canvas datasets expose the same progress and transition state",
+    "simulation state and parked heading are retained"
+  ],
+  "scenarios": [
+    "initial folded transport and activation",
+    "occupied at zero speed keeps deployed wings",
+    "dismount advances the parked transport folding state",
+    "remount reverses continuously",
+    "same simulation tick freezes repeated paints despite speed/distance changes",
+    "reduced motion snaps to current occupancy",
+    "tick rewind resets to the resumed occupancy",
+    "two canvases have independent WeakMap states",
+    "changing model clears only the matching canvas cache"
+  ],
+  "limitations": [
+    "Terrain and art rendering are spies, so this is not a pixel proof or campaign playthrough.",
+    "The existing real-renderer Canopy browser recipe separately covers image composition and source loading.",
+    "The selected minimal elite-zone route exercises occupied and parked transport dispatch without loading the complete world."
+  ]
+}

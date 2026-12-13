@@ -5,6 +5,7 @@ import {
 } from "./stationRoomServicesV7";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "../galaxyFlight";
 import { stationLocationV3, stationProfileV3, type StationReconJournalV3 } from "./spaceStationOpsV3";
+import { validPlanetaryGameTimeV1 } from './planetaryOrbitV1';
 import type { GearId, MissionId, UpgradeLevel } from "../types";
 import {
   stationWalkCanEnterV7, stationWalkNearV7, STATION_INTERIOR_BOUNDS_V7,
@@ -222,6 +223,7 @@ export interface StationPortContextV6 {
   unlockedGearIds: readonly GearId[];
   gearUpgrades: Readonly<Record<GearId,UpgradeLevel>>;
   completedMissionIds: readonly MissionId[];
+  elapsedGameMs?: number;
 }
 export interface StationPortDecisionV6 {
   accepted:boolean; journal:StationPortJournalV6; message:string;
@@ -233,9 +235,11 @@ export function actStationPortV6(
   const deny=(message:string):StationPortDecisionV6=>({accepted:false,journal:original,message});
   if(action.flightHull!==ctx.shipId)return deny("Le manifeste du port exige la coque réellement acquise.");
   if(action.kind==="station-dock") {
+    if(ctx.elapsedGameMs!==undefined&&!validPlanetaryGameTimeV1(ctx.elapsedGameMs))
+      return deny("Temps de navigation invalide.");
     if(original.active)return deny("Un autre accostage est déjà ouvert.");
     const port=stationPortSpecV6(action.stationId);
-    const station=stationLocationV3(action.stationId),profile=stationProfileV3(action.stationId);
+    const station=stationLocationV3(action.stationId,ctx.elapsedGameMs),profile=stationProfileV3(action.stationId);
     if(!port||!station||!profile||station.systemId!==ctx.systemId)return deny("Station hors de ce système.");
     if(port.era && (!Number.isSafeInteger(ctx.confirmedYear) ||
        ctx.confirmedYear!<port.era[0]||ctx.confirmedYear!>port.era[1]))

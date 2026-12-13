@@ -74,6 +74,9 @@ export function temporalDepartureWarningV1(save:Pick<SaveGame,
     if(fate.fateYear>targetYear)continue;
     const member=residence.state?.members.find(m=>m.id===fate.id);
     const deployed=roster.state?.members.find(m=>m.id===fate.id);
+    // Only the validated native roster can establish this earlier casualty.
+    // It is already irreversible; a later arrival must not offer a second loss.
+    if(deployed?.availability==="dead")continue;
     const contact=residence.state?.contacts.find(m=>m.id===fate.id);
     const current=member&&(
       member.relation!=="suspended"||member.installation!==null||member.assignment!==null||

@@ -1,0 +1,22 @@
+{
+  "kind": "DERIVED_ROOT_CHECK_RECEIPT",
+  "sourceParent": "52666602d9a6139014d5520b20b65cabb2af5944",
+  "syntaxChecks": [
+    "app/game/PlanetaryCampCargoPanelV1.tsx",
+    "app/game/PlanetaryExpeditionV1.tsx"
+  ],
+  "syntaxResult": "PASS_ESBUILD_TRANSFORM_ONLY",
+  "lint": {
+    "files": [
+      "app/game/PlanetaryCampCargoPanelV1.tsx",
+      "app/game/PlanetaryExpeditionV1.tsx"
+    ],
+    "heapMiB": 512,
+    "exitCode": 137,
+    "stdout": "",
+    "result": "NON_QUALIFYING_PROCESS_KILLED"
+  },
+  "noFullLocalTypecheck": true,
+  "noLocalFullBuild": true,
+  "noLocalRuntimeInventoryGeneration": true
+}

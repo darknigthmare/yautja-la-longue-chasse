@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
@@ -240,6 +241,7 @@ ${captureChange.getText(clientTree)}
 export function mount(initial, api, storage, key) {
   const { activeLifeActivityV2, actBadBloodNativeV3, actBadBloodPredationV2, actLifePathV1, actApprenticeMentorshipV2, confirmedMainlineYearV1, retainUnchangedSaveReferencesV276 } = api;
   const saveRef = { current: initial }, sessionAliveRef = { current: true };
+  const { planetaryWriteStateRefV1, planetaryWriterOwnsRefV1, planetaryClockRefV1, readPlanetaryClockV1 } = api.attachGameClientPlanetaryWriteV1({ saveRef });
   const pendingTrophyCommitRef = { current: null }, pendingTerminalRunRef = { current: null };
   const activeHuntSessionRef = { current: null }, pendingTemporalRouteRefV1 = { current: null }, pendingTemporalProgressionRefV1 = { current: null };
   const entry = { ownerCreatedAt: initial.createdAt }, screen = "clan-chronicle", gameFocusedV89 = true;
@@ -274,7 +276,7 @@ export function mount(initial, api, storage, key) {
     get save() { return saveRef.current; }, get rendered() { return rendered; }, get failure() { return failure; }, get toast() { return toast; } };
 }`, { loader: "ts", format: "esm", target: "es2022" });
 const { mount: mountPredation } = await import(`data:text/javascript;base64,${Buffer.from(callbackHarness.code).toString("base64")}`);
-const callbackApi = { ...saves, ...activities, ...predation, ...nativePredation, ...life, ...mentor,
+const callbackApi = { attachGameClientPlanetaryWriteV1, ...saves, ...activities, ...predation, ...nativePredation, ...life, ...mentor,
   ...qa.load("app/game/systems/galacticChronologyV1.ts"), ...qa.load("app/game/systems/mimicrySaveReferencesV276.ts") };
 
 test("the actual GameClient predation callback acknowledges an uncertain crime once and rejects a different stale field gesture", () => {

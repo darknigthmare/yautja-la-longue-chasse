@@ -1,0 +1,2726 @@
+{
+  "schema": 1,
+  "sourceBaseCommit": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "files": {
+    ".gitattributes": {
+      "sha256": "f13ff36eb51d70a905b3c8ec7e38f035e07574e68f53bd6138ea73e3138cf127",
+      "bytes": 2203
+    },
+    "app/game/HuntCanvas.tsx": {
+      "sha256": "eb324203b4a1a09e4312748c71f77f775077c204ca77e44211024d0447062f3d",
+      "bytes": 1077259
+    },
+    "app/game/IslesModeV1.tsx": {
+      "sha256": "c7acd17c470e4cb9fcebcf3b1c818026e280effb9aeff47f2f3ab52e1c4fc0f4",
+      "bytes": 231412
+    },
+    "app/game/data/fpsGripHandArtV1.json": {
+      "sha256": "a346a9be90436bc28e0ae6880e6b77479fcf65e52a8e5138944ec2072423e051",
+      "bytes": 204793
+    },
+    "app/game/data/fpsReferenceViewmodelsV1.json": {
+      "sha256": "110e5bf55f82ca65a248f852af4ae8fcacb8e2e5387a8cf42cee05a10fd3b983",
+      "bytes": 19553
+    },
+    "app/game/fps/fpsBiomaskHudV1.ts": {
+      "sha256": "15d09d50d5a885065032829ab694cff838cc7156634f92e60331a0056df059b0",
+      "bytes": 17333
+    },
+    "app/game/fps/fpsCannonRigidSourceV1.ts": {
+      "sha256": "4e17ec67da411db9949aa4c2557e7561d7f3b930b8953b7837c1081642a9c5a4",
+      "bytes": 5039
+    },
+    "app/game/fps/fpsGripHandArtRegistrationsV1.ts": {
+      "sha256": "d4de99f33f46e30444b103b59df524afb359a88c1255031ab3b6a1abebe81d16",
+      "bytes": 2778
+    },
+    "app/game/fps/fpsGripProfilesV1.ts": {
+      "sha256": "ad018ec8a445994688e2287807d28c339cdfe9150109099105206d165f2cf607",
+      "bytes": 18013
+    },
+    "app/game/fps/fpsHandAssetsV1.ts": {
+      "sha256": "7700313a0be968168c10a8fbe4dcf24a764f87be750ba96126eb0a642ee2e488",
+      "bytes": 9204
+    },
+    "app/game/fps/fpsHandsDiagnosticsV1.ts": {
+      "sha256": "ef66e36cb944b7d312ff5216f497d39f88b0130dd2853fc01dca7bfdba84df10",
+      "bytes": 6348
+    },
+    "app/game/fps/fpsHandsV1.ts": {
+      "sha256": "6c2b9f4450c8d16c45c4cce64a372612daf2bf59fbf3ab6de8d766863841341d",
+      "bytes": 54118
+    },
+    "app/game/fps/fpsReferenceViewmodelsV1.ts": {
+      "sha256": "fb9f4881bf70cd73fad9ef03174687cab0ac35082b96b98d21925b320fd336d3",
+      "bytes": 11785
+    },
+    "docs/MODE_FPS_YAUTJA.md": {
+      "sha256": "b0b3861e7e71701e36ce184da937c7bb66df69d7a39278502388b75c79e7ef42",
+      "bytes": 47907
+    },
+    "docs/gameplay/fps-grips-20261210.md": {
+      "sha256": "eb48a956fb7374eb65ee76ffcb1de0e7235fa771c16f99e219983ff5181a694e",
+      "bytes": 26179
+    },
+    "docs/gameplay/fps-reference-20261212.md": {
+      "sha256": "093a704299392b63b168601330844332619acb6e74e45c4ed53acf9a2332ac00",
+      "bytes": 8382
+    },
+    "production/fps-grips-20261210/README.md": {
+      "sha256": "0dcae0b66350328d7917cd4b61fc96cf6800c849b680cedaddb83651fa584c79",
+      "bytes": 6617
+    },
+    "production/fps-grips-20261210/anatomy-preflight-01/browser-report.json": {
+      "sha256": "4a7acce46016624c27ca7f7038aa14462d6d913ed1dbb3e0440effb22abd5832",
+      "bytes": 216412
+    },
+    "production/fps-grips-20261210/anatomy-preflight-01/grip-weapon-sword-avp-desktop-rest-idle-default.png": {
+      "sha256": "57be08f240246cd57abb6dddab15c5ecb930200671d31a897ff58187300b67e3",
+      "bytes": 386277
+    },
+    "production/fps-grips-20261210/anatomy-preflight-01/grip-weapon-sword-feral-desktop-rest-idle-default.png": {
+      "sha256": "b7ed1aa79265f98f4d08ee6508450b742e8ab7e01c051991b21bf52bc51f859a",
+      "bytes": 357991
+    },
+    "production/fps-grips-20261210/anatomy-preflight-01/grip-weapon-yautja-bow-avp-desktop-rest-idle-default.png": {
+      "sha256": "6246c67adde2cbfd75cc4785bacbfebe7663519d20db6cc92e977f04110271a1",
+      "bytes": 335517
+    },
+    "production/fps-grips-20261210/anatomy-preflight-01/grip-weapon-yautja-bow-feral-desktop-rest-idle-default.png": {
+      "sha256": "c2f0189a493b01e4dec1270918b038376e6d08be6a312687cf859c77d3d86179",
+      "bytes": 326325
+    },
+    "production/fps-grips-20261210/attest-final.mjs": {
+      "sha256": "411681366918bb121cad095f8b2b1d44f7b969140cb0aa8edb8206614c2531c1",
+      "bytes": 4938
+    },
+    "production/fps-grips-20261210/avp-cut-measurements.json": {
+      "sha256": "694eb9568c6e181e841b526d2d16fd15b26148d16c4ed2898c33eefefd391131",
+      "bytes": 19770
+    },
+    "production/fps-grips-20261210/avp-grip-alpha-audit.json": {
+      "sha256": "fff71b572978c370e90fc418b869a6624a803a9ed0a54bb12e84666451d170c7",
+      "bytes": 19695
+    },
+    "production/fps-grips-20261210/avp-grip-measurements.json": {
+      "sha256": "b499623c222777ef4d0f8bb6dec14bdd71d5e252b2c4db5b7b4cbeb47e8015fc",
+      "bytes": 76617
+    },
+    "production/fps-grips-20261210/avp-grip-validation.json": {
+      "sha256": "8a27a7c594b9d06eec2214462d40e2eb21af986670c2057b43a9a49586194e06",
+      "bytes": 11823
+    },
+    "production/fps-grips-20261210/baseline-exploratory/README.md": {
+      "sha256": "c63839e8723e21067abed2ab7a6c189e4e93b94c7231ad06d54d617f146df00c",
+      "bytes": 1372
+    },
+    "production/fps-grips-20261210/baseline-exploratory/browser-report.json": {
+      "sha256": "576d8d249bc950397815156859ddaede3c1d66179778cc9805fbe4e8c68a8ff5",
+      "bytes": 160687
+    },
+    "production/fps-grips-20261210/baseline-exploratory/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "af3027f1d780fef0175254d0c5d120c097a2dbde6b004ed03dabc5659ca9a6a1",
+      "bytes": 697459
+    },
+    "production/fps-grips-20261210/baseline-exploratory/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "faac909c485e10fdebc5548eb7bbc15c8636160869e7634bc232c18f4f3c2ca2",
+      "bytes": 320360
+    },
+    "production/fps-grips-20261210/baseline-exploratory/grip-weapon-sword-classic-desktop-rest-idle-default.png": {
+      "sha256": "bd3a87a9061db4eb34707529717abe6a3141d79054df4c2ae37a01e4f902ab66",
+      "bytes": 317224
+    },
+    "production/fps-grips-20261210/cannon-framing-preflight-01/browser-report.json": {
+      "sha256": "0b1929fe972c5f0fa31d3c43c74d5893cd234d3b77bd6e79d40012028e337baa",
+      "bytes": 155169
+    },
+    "production/fps-grips-20261210/cannon-framing-preflight-01/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "4ac62140cc81ca32fe879b9992a4a00225f2bc77e08a21317da95b0d88cff440",
+      "bytes": 304630
+    },
+    "production/fps-grips-20261210/cannon-framing-preflight-01/grip-weapon-plasma-caster-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "ff1fb1a5b843f637914008d730f97eb9b78e64959bc06903ce72699ab6d7a5b2",
+      "bytes": 87128
+    },
+    "production/fps-grips-20261210/cannon-framing-preflight-01/grip-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "b78810fc46174ca8c56fd4e638d9a37759a321b1b7842ccee2c7db6a5f713b93",
+      "bytes": 115936
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/browser-report.json": {
+      "sha256": "92b8e9e58a69afdb36314ad14b5fd370bf8698cfb08be800e4ddeecfb286f516",
+      "bytes": 332601
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-city-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "23d6aa3edaaee387fa60fce15f6ead03f9fc3d7cb5220c26f0e0c91ad9bcf07f",
+      "bytes": 342462
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-city-plasma-caster-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "72353bee0003b12cefeb01c037ad521a2272f570fe1e450951f33f004b2b1db7",
+      "bytes": 81609
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-city-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "0ec7768758a9b217da7fb4e701ad5a254a1a9dd0ac9e71781279c967ea863dec",
+      "bytes": 98779
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-jungle-plasmacaster-classic-desktop-rest-idle-default.png": {
+      "sha256": "9a1fac10ecde049101d8bedb0d8414aa6bcc221d33e9117ff57870437362e65c",
+      "bytes": 351178
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-jungle-plasmacaster-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "44facac3b1b3631b8e82fc47410c2eb69315167f804d33c855967b5b7f1ad2fd",
+      "bytes": 83306
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-jungle-plasmacaster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "fb16cf3b4cbb9db2149c328f91ee468384f6087be431502ce6a375b4ea41f891",
+      "bytes": 100461
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "aced74456be3606e7c1f33c014182211e3e3bf9ed4ad1410fceb7ab0ae2c7440",
+      "bytes": 372138
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "a613986a7d676f6ecb40060f0ef08e5b16e2cd29c722d34466e882f1d5ea4d4b",
+      "bytes": 87643
+    },
+    "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "b9075f69c03b7f47009025ac4b6ea966ae7e17441a9b352b2befbc783584aa3d",
+      "bytes": 104663
+    },
+    "production/fps-grips-20261210/cannon/README.md": {
+      "sha256": "115ff7d6303315f8985c9bdd6f92a37e21a968fb67529b7705f68037939b181d",
+      "bytes": 4902
+    },
+    "production/fps-grips-20261210/cannon/framing-study-02.json": {
+      "sha256": "7e09564a32298373d3bdc1c45b400806544233bff90ad2d63b1e0f706d1d1005",
+      "bytes": 256735
+    },
+    "production/fps-grips-20261210/cannon/framing-study-03.json": {
+      "sha256": "0edc179ffdad50b0c12c8bea941935c4a3615c7e40a849b8625bce89d9a2c627",
+      "bytes": 256746
+    },
+    "production/fps-grips-20261210/cannon/framing-study.json": {
+      "sha256": "813e1c274cb620e42ac9ebc87328e76b2fdf9e5d8f10d358765e665c9c9fe229",
+      "bytes": 240205
+    },
+    "production/fps-grips-20261210/cannon/framing-study.mjs": {
+      "sha256": "1cd982bf2d73f642459a3ca7c4bd143e10fa991ac7a7724aca2451b6b02fa279",
+      "bytes": 4417
+    },
+    "production/fps-grips-20261210/cannon/rejected-framing-source.ts.txt": {
+      "sha256": "78160b74de96b0a29a0e1d753859423afbc623e0d0a517e31989ed60f4d1ede7",
+      "bytes": 2148
+    },
+    "production/fps-grips-20261210/cannon/rejected-framing-test.mjs.txt": {
+      "sha256": "0d8f3685525a3db48d77372beedf6658dcd6b96322a993d30d06b54f5d7e4400",
+      "bytes": 2252
+    },
+    "production/fps-grips-20261210/checks-attempt-01/attempt-index.json": {
+      "sha256": "561bb6d3c55a722f6e7f60399e98ec8909224b8c39746024b5c7ca30a13438b0",
+      "bytes": 621
+    },
+    "production/fps-grips-20261210/checks-attempt-01/regressions-command.txt": {
+      "sha256": "6a0221be716b85d0f7f1d1b1ec8ab06c03b10e442a8258ba0a9157e0e5c8d262",
+      "bytes": 1297
+    },
+    "production/fps-grips-20261210/checks-attempt-01/regressions-parser-initial.json": {
+      "sha256": "eff2c4f17b2a1b2bf1401dd893b73c07b1dfd15f59fea6ec443c0dea3fe1af2b",
+      "bytes": 10288
+    },
+    "production/fps-grips-20261210/checks-attempt-01/regressions-result.json": {
+      "sha256": "e9d89ef0c9461d85f703fb1f361e270b0355e721e19270a764927a5b4174728e",
+      "bytes": 11029
+    },
+    "production/fps-grips-20261210/checks-attempt-01/regressions.log": {
+      "sha256": "1b1c32dc14cb6cc5f4b43af210ac6aa0feddf66156e0fdbd43aaa8e74610d95d",
+      "bytes": 39623
+    },
+    "production/fps-grips-20261210/checks-attempt-01/source-build-result.json": {
+      "sha256": "cfafb10a40b242e5313a1c5255502c1e19697095c7c98f9b422f0eb1f610e637",
+      "bytes": 4377
+    },
+    "production/fps-grips-20261210/checks-attempt-01/source-build.log": {
+      "sha256": "7fe80e280d4d75cb25701e2afb5a16a3e798c4bd65d956ace9f10bcee397a836",
+      "bytes": 10398
+    },
+    "production/fps-grips-20261210/checks-attempt-01/typecheck-result.json": {
+      "sha256": "edd4edd1ed4b26a6296e4c6fe1c15b356f566b7edc6e04016793313c57268d5c",
+      "bytes": 4314
+    },
+    "production/fps-grips-20261210/checks-attempt-01/typecheck.log": {
+      "sha256": "66119f4eae17903aee7d333dc7a59379fed974a32f06daa4e98253964f25b884",
+      "bytes": 1056
+    },
+    "production/fps-grips-20261210/checks-attempt-01/typegen-result.json": {
+      "sha256": "dc83c6f5c43826461d590f38f3f3539d280a521febbf61ff08c60880c4540bee",
+      "bytes": 4327
+    },
+    "production/fps-grips-20261210/checks-attempt-01/typegen.log": {
+      "sha256": "c708588b34ce63b84a277efef391f251d06cb47674dea74363f2a7b3aed2fa58",
+      "bytes": 90
+    },
+    "production/fps-grips-20261210/checks-attempt-02/attempt-index.json": {
+      "sha256": "f8e0a89014d65334ba5eec2ed8989fface0bc14bf37663f4ff553fe2839819bb",
+      "bytes": 662
+    },
+    "production/fps-grips-20261210/checks-attempt-02/lint-result.json": {
+      "sha256": "cfccfe978d82244fcb0d8af84ae645afacff33ae5c1d6698b58b6ea24b1e8bd8",
+      "bytes": 4987
+    },
+    "production/fps-grips-20261210/checks-attempt-02/lint.log": {
+      "sha256": "ca286fa869761d43dda21df197d7e89a8b2946d05123b2278a1282b4c9917729",
+      "bytes": 791
+    },
+    "production/fps-grips-20261210/checks-attempt-02/regressions-command.txt": {
+      "sha256": "6a0221be716b85d0f7f1d1b1ec8ab06c03b10e442a8258ba0a9157e0e5c8d262",
+      "bytes": 1297
+    },
+    "production/fps-grips-20261210/checks-attempt-02/regressions-result.json": {
+      "sha256": "f4cfef3adee6aeda23bba285b284772fb10bbc556a582a05b0db178cd0c27a44",
+      "bytes": 10410
+    },
+    "production/fps-grips-20261210/checks-attempt-02/regressions.log": {
+      "sha256": "96990da844b2848e21928b758e663d55052eb9880804d79f2b0744e7b1695d8b",
+      "bytes": 39620
+    },
+    "production/fps-grips-20261210/checks-attempt-02/source-build-result.json": {
+      "sha256": "0afe3693adc6be1a0a69a27dfca166454a2016de20927f37acb7301cfbfa5a7d",
+      "bytes": 4377
+    },
+    "production/fps-grips-20261210/checks-attempt-02/source-build.log": {
+      "sha256": "7cfc5181ceeb362ba379f149973cb0fb32ea3210394b919247cce0722e382da8",
+      "bytes": 10468
+    },
+    "production/fps-grips-20261210/checks-attempt-02/typecheck-result.json": {
+      "sha256": "3ae4786040167cc0e8d722e9988bb7c8c78193c74b24d212dbe0af237131bdce",
+      "bytes": 4314
+    },
+    "production/fps-grips-20261210/checks-attempt-02/typecheck.log": {
+      "sha256": "fa002320bfea9a1a6205977401d04dff6c03808867d5fd228dedfc002d486461",
+      "bytes": 285
+    },
+    "production/fps-grips-20261210/checks-attempt-02/typegen-result.json": {
+      "sha256": "764967f97b03743d839298447f70f0b78442c082ab02f24f18ee06fbd75368d8",
+      "bytes": 4327
+    },
+    "production/fps-grips-20261210/checks-attempt-02/typegen.log": {
+      "sha256": "c708588b34ce63b84a277efef391f251d06cb47674dea74363f2a7b3aed2fa58",
+      "bytes": 90
+    },
+    "production/fps-grips-20261210/classic-a-composition-01/browser-report.json": {
+      "sha256": "95b5f838fcbb76f1d609bf0a4c0eb9c6e1b29737b48d7b37698f9dd6edd23ca2",
+      "bytes": 187215
+    },
+    "production/fps-grips-20261210/classic-a-composition-01/grip-model-anubis-eye-of-ra-phg-classic-desktop-rest-idle-default.png": {
+      "sha256": "e04b7554fbebf4376aed4d35af0a19d8b8e71140ab8c55a96325e95b5bd87463",
+      "bytes": 359234
+    },
+    "production/fps-grips-20261210/classic-a-composition-01/grip-model-net-gun-phg-classic-desktop-rest-idle-default.png": {
+      "sha256": "47d426b4a016fd92adf3cfe48702085132627a7fb1e4215db774caad8db49918",
+      "bytes": 337502
+    },
+    "production/fps-grips-20261210/classic-a-composition-01/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png": {
+      "sha256": "6f546f588da90f9a61853d1ba06097402f2b9ba815607c4abbbbb51a94a15561",
+      "bytes": 326641
+    },
+    "production/fps-grips-20261210/classic-a-composition-01/grip-weapon-wristblades-classic-desktop-rest-idle-default.png": {
+      "sha256": "5fbf97aa4eb649312820e54250d2c05b865ee333962458bc03bfe091916d83ce",
+      "bytes": 274874
+    },
+    "production/fps-grips-20261210/classic-a-hand-measurements.json": {
+      "sha256": "9c8a902ccb642d20720e53b78eaa7067f80302307ef105d1ebec5c186238dbbb",
+      "bytes": 23092
+    },
+    "production/fps-grips-20261210/classic-b-hand-measurements.json": {
+      "sha256": "f9c35383e7d6e71cf851e196872a4533cf541c32a8eeaa72d1105d40d87f50f7",
+      "bytes": 14156
+    },
+    "production/fps-grips-20261210/classic-broken-tusk-support-measurements.json": {
+      "sha256": "574cfce89c0ba3d700298c8dca0dbce253332f5d52d50725529767b797af3c50",
+      "bytes": 9720
+    },
+    "production/fps-grips-20261210/classic-c-hand-measurements.json": {
+      "sha256": "b235d8b93f0e2afec28bba4bc6f14b143e28009ea9bcdb5c0c0fc3bbbf6d54b4",
+      "bytes": 14929
+    },
+    "production/fps-grips-20261210/classic-composition-02/browser-report.json": {
+      "sha256": "1847fa44e80bccc5482042cf144185fae0b53b1bcf57888e7be3cb42978bc77b",
+      "bytes": 200967
+    },
+    "production/fps-grips-20261210/classic-composition-02/grip-weapon-combistick-classic-desktop-rest-idle-default.png": {
+      "sha256": "6455204f07036f3d4f84077ebded5ce49a36f53574813d2d49adaa0b1abc622d",
+      "bytes": 284836
+    },
+    "production/fps-grips-20261210/classic-composition-02/grip-weapon-smart-disc-classic-desktop-rest-idle-default.png": {
+      "sha256": "8abc6dfef71bb71a122850690bb4d7c7c5595e94213530eacceee37cb868c81e",
+      "bytes": 330082
+    },
+    "production/fps-grips-20261210/classic-composition-02/grip-weapon-sword-classic-desktop-rest-idle-default.png": {
+      "sha256": "241a26b7005b3bb3fe937bae58d62337c2a5a86f2aecbfe1d8bb360e228effdd",
+      "bytes": 346610
+    },
+    "production/fps-grips-20261210/classic-composition-02/grip-weapon-yautja-bow-classic-desktop-rest-idle-default.png": {
+      "sha256": "b99cb41d2cd00e2bdc037e6fa714e489edaf871d48d356571d371b191a1b3137",
+      "bytes": 295185
+    },
+    "production/fps-grips-20261210/classic-d-hand-measurements.json": {
+      "sha256": "27d48084c4a4c30570284bb5413dcb20efeeaaa098cfd1b3e6f60e9f323f2e16",
+      "bytes": 21465
+    },
+    "production/fps-grips-20261210/classic-emissary-support-measurements.json": {
+      "sha256": "6155e8cbacd0ca5ed0214ee993e11c6a2681475fcaffaac0a8d5d934f9ff5a80",
+      "bytes": 6951
+    },
+    "production/fps-grips-20261210/contact-fit-preflight-01/browser-report.json": {
+      "sha256": "90be71d6dfc238482e9de74f475e81a855b735738e1c9f55e34b7b80744814e6",
+      "bytes": 175366
+    },
+    "production/fps-grips-20261210/contact-fit-preflight-01/grip-gear-motion-sensor-classic-desktop-rest-idle-default.png": {
+      "sha256": "1c67476ac685c98c54127998652f86f2f3ec746bb5517b1693936216e844a9d6",
+      "bytes": 331419
+    },
+    "production/fps-grips-20261210/contact-fit-preflight-01/grip-gear-netgun-classic-desktop-rest-idle-default.png": {
+      "sha256": "ffca55720f421cff6304468ae77ed58dbfc2c0720d11f5ec397a46d768f5368e",
+      "bytes": 309932
+    },
+    "production/fps-grips-20261210/contact-fit-preflight-01/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "fb82b32f20700fb99a44cd53dd0cc9ad290d6ccd989b3b3f9b14030784024d4b",
+      "bytes": 371633
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/browser-report.json": {
+      "sha256": "cf9035ba952b5a3bc2561cf3cf417a6f6a149d4239707591adf0c748e534fcfb",
+      "bytes": 707040
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-desktop-rest-attack-default.png": {
+      "sha256": "c3d1e01f5a7a15f48c135cb7ca6feee1c7d94346d322347cb87277cd506a0a49",
+      "bytes": 160703
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "bytes": 166508
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "76298bc99172c3ad332cf14897c461fceaf758182a60d3e0a82d06bcf8bd9f8c",
+      "bytes": 34895
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "7fc1c5e81d30c1965f239844d8e7d808671726bac58efbee3303000ddf07ab0c",
+      "bytes": 39307
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-attack-default.png": {
+      "sha256": "f6e95b529b0fbfbcb45439af5ef166eb2608757bdc873fa7bce8b366d0abbeb2",
+      "bytes": 456783
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png": {
+      "sha256": "85a3d0d8a7aa462a8cee6ff663685fd8efa93ca6971e377a5bf0da4d073f2e49",
+      "bytes": 537487
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "1201d5f7f3b8aa86bd7a35fb653093368cc4675d1db1826af24088a5e2b102ad",
+      "bytes": 95308
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "6ea6927a37bfb09feb9dafcc0bf37e3f3ce9d68a229a540783de8779b60107ba",
+      "bytes": 100810
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-desktop-rest-attack-default.png": {
+      "sha256": "19f2ddf410bc797d79c54b970270d129bce2bb1a5d6e431a3906d47c4d373c8e",
+      "bytes": 239295
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "41ce073a7a4b0d16763781379d6cbe0d9a56e38449c77f5e7a7c01f339815e91",
+      "bytes": 218213
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "e0e784479f03f752d794b6a3e429383b2015ed110e559dfad47373e004b0a558",
+      "bytes": 52390
+    },
+    "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "1c627335212df3894adfecfe4bc9d4d5ff7c39dc051dfee911b8348bb0349003",
+      "bytes": 67556
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/browser-report.json": {
+      "sha256": "20060719a7d0ca7d71011792f11ee6009cd400f1ddb0504d5cea8dbdb3d980ee",
+      "bytes": 1011766
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-desktop-rest-attack-default.png": {
+      "sha256": "c3d1e01f5a7a15f48c135cb7ca6feee1c7d94346d322347cb87277cd506a0a49",
+      "bytes": 160703
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "bytes": 166508
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "76298bc99172c3ad332cf14897c461fceaf758182a60d3e0a82d06bcf8bd9f8c",
+      "bytes": 34895
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "85b4b32953585b291df2ca191f3ad81d287ea3b3a0f5b578468a212795e510b7",
+      "bytes": 39387
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-portrait-tall-rest-attack-default.png": {
+      "sha256": "f04cc91bffe9fbd0e262bd601241f7140c795128d98a559ef77d5a58ae81d3d5",
+      "bytes": 37105
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "07cdc294f4a1f496e3e1ffdf84d363d4b502ac67f75b6c261f3111600be577b4",
+      "bytes": 41325
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-attack-default.png": {
+      "sha256": "f6e95b529b0fbfbcb45439af5ef166eb2608757bdc873fa7bce8b366d0abbeb2",
+      "bytes": 456783
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png": {
+      "sha256": "85a3d0d8a7aa462a8cee6ff663685fd8efa93ca6971e377a5bf0da4d073f2e49",
+      "bytes": 537487
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "1201d5f7f3b8aa86bd7a35fb653093368cc4675d1db1826af24088a5e2b102ad",
+      "bytes": 95308
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "6ea6927a37bfb09feb9dafcc0bf37e3f3ce9d68a229a540783de8779b60107ba",
+      "bytes": 100810
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-portrait-tall-rest-attack-default.png": {
+      "sha256": "ab7c7af103ee7a2b98d435c3929025a802d0795ada23606788c338a375df2b84",
+      "bytes": 107464
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "0c045a2f7293ba2725a6a6375dafb12df3a9001cd9372a3da0e4c36acfc437db",
+      "bytes": 110922
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-weapon-rifle-classic-desktop-rest-attack-default.png": {
+      "sha256": "45f56c025b4bf6c41c6ca24abb31fb25f5a2cd3f6a6437fe4e52395d34361707",
+      "bytes": 387270
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "d5b361b96940ee9f22e9659f5a4dfb4c3fe90edd6e7c8bdd0f1181dfec7c7ee5",
+      "bytes": 398901
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-weapon-rifle-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "682fb9cb84b003937b528242804a8af806a4f4108d83965255affc8933d4bf02",
+      "bytes": 93135
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "3a9fe6fd401f99fb6fc68e8f5d00d748ad3aa93b06421f6e554e6139021aa5b4",
+      "bytes": 108055
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-weapon-rifle-classic-portrait-tall-rest-attack-default.png": {
+      "sha256": "591305a122e42de4030849aa6cab62790750e429a7700dfa6c17d09320edfefe",
+      "bytes": 97262
+    },
+    "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-weapon-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "ce1abfebdfbdac0f22f27e21a7762fb625d93801fe06ab918ad8ff3d24911332",
+      "bytes": 117135
+    },
+    "production/fps-grips-20261210/early-visual-review.json": {
+      "sha256": "1a33a4c6fb41e32e1d6518dd3f84f831a7796bbb7ae08bb0d1392730d45db4cd",
+      "bytes": 11090
+    },
+    "production/fps-grips-20261210/feral-grip-measurements.json": {
+      "sha256": "d8925267929276b878103bb96b9a278ab344c887c4bede8330af76b668926656",
+      "bytes": 116271
+    },
+    "production/fps-grips-20261210/final-attempt-01/attempt-index.json": {
+      "sha256": "458753f95912c6ab6fdf1c4bf2c7f36b4a86226114043aa864ebea8919fc6d52",
+      "bytes": 2140
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/browser-report.json": {
+      "sha256": "9be390640f6016436eb8bcbf9e77b53b3b5e27aaa14f88a8a47e4365d555397a",
+      "bytes": 324946
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/grip-gear-netgun-avp-desktop-rest-idle-default.png": {
+      "sha256": "7152abe4afc400f30960840fa44278fe4ecddc394ea3c02467840956ba2d4522",
+      "bytes": 348670
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/grip-gear-netgun-feral-desktop-rest-idle-default.png": {
+      "sha256": "12583b18a351cc3de5139d3f53eb1f6812d7cb2f296ef33adbbfb73645234fe6",
+      "bytes": 317651
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/grip-weapon-sword-avp-desktop-rest-idle-default.png": {
+      "sha256": "57be08f240246cd57abb6dddab15c5ecb930200671d31a897ff58187300b67e3",
+      "bytes": 386277
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/grip-weapon-sword-feral-desktop-rest-idle-default.png": {
+      "sha256": "b7ed1aa79265f98f4d08ee6508450b742e8ab7e01c051991b21bf52bc51f859a",
+      "bytes": 357991
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/grip-weapon-yautja-bow-avp-desktop-rest-idle-default.png": {
+      "sha256": "6246c67adde2cbfd75cc4785bacbfebe7663519d20db6cc92e977f04110271a1",
+      "bytes": 335517
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/grip-weapon-yautja-bow-feral-desktop-rest-idle-default.png": {
+      "sha256": "c2f0189a493b01e4dec1270918b038376e6d08be6a312687cf859c77d3d86179",
+      "bytes": 326325
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/browser-report.json": {
+      "sha256": "a93e87ed0e6dd33d4ec5ddf65a03e558a60a41bbc46560b4c13c0c292f18ba40",
+      "bytes": 726168
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-gear-motion-sensor-classic-desktop-rest-idle-default.png": {
+      "sha256": "1c67476ac685c98c54127998652f86f2f3ec746bb5517b1693936216e844a9d6",
+      "bytes": 331419
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-gear-netgun-classic-desktop-rest-idle-default.png": {
+      "sha256": "ffca55720f421cff6304468ae77ed58dbfc2c0720d11f5ec397a46d768f5368e",
+      "bytes": 309932
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-gear-wolf-cleaner-classic-desktop-rest-idle-default.png": {
+      "sha256": "27c8db6766543b2bf064077dc23e7e37ae63ed2aef827e609a9f3c28fd9f0155",
+      "bytes": 297593
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-gear-wolf-trace-syringe-classic-desktop-rest-idle-default.png": {
+      "sha256": "6a562458184f2bfde45e8a6a87296938453062a825bbf3c55aa9bfb04bcc1cf8",
+      "bytes": 277557
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-model-city-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "23d6aa3edaaee387fa60fce15f6ead03f9fc3d7cb5220c26f0e0c91ad9bcf07f",
+      "bytes": 342462
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "bytes": 166508
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-model-fugitive-lab-rifle-neca-classic-desktop-rest-idle-default.png": {
+      "sha256": "0a46df8f54b051208eb8e44f32e377aca9b93fbb0c4b7c920100b0e8d915c491",
+      "bytes": 310685
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-model-jungle-plasmacaster-classic-desktop-rest-idle-default.png": {
+      "sha256": "9a1fac10ecde049101d8bedb0d8414aa6bcc221d33e9117ff57870437362e65c",
+      "bytes": 351178
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png": {
+      "sha256": "85a3d0d8a7aa462a8cee6ff663685fd8efa93ca6971e377a5bf0da4d073f2e49",
+      "bytes": 537487
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-combistick-classic-desktop-rest-idle-default.png": {
+      "sha256": "6455204f07036f3d4f84077ebded5ce49a36f53574813d2d49adaa0b1abc622d",
+      "bytes": 284836
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "aced74456be3606e7c1f33c014182211e3e3bf9ed4ad1410fceb7ab0ae2c7440",
+      "bytes": 372138
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "41ce073a7a4b0d16763781379d6cbe0d9a56e38449c77f5e7a7c01f339815e91",
+      "bytes": 218213
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-smart-disc-classic-desktop-rest-idle-default.png": {
+      "sha256": "8abc6dfef71bb71a122850690bb4d7c7c5595e94213530eacceee37cb868c81e",
+      "bytes": 330082
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-sword-classic-desktop-rest-idle-default.png": {
+      "sha256": "241a26b7005b3bb3fe937bae58d62337c2a5a86f2aecbfe1d8bb360e228effdd",
+      "bytes": 346610
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-wrist-gauntlet-classic-desktop-rest-idle-default.png": {
+      "sha256": "04c765b4862032701e0f715613a71e0729fc5d4107b60451398a12b9d6352149",
+      "bytes": 312753
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-wristblades-classic-desktop-rest-idle-default.png": {
+      "sha256": "878362359f2fbe04a16aa97808c7fe81f036c0a8529d95533bbb35044b6cfb18",
+      "bytes": 294605
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-classic/grip-weapon-yautja-bow-classic-desktop-rest-idle-default.png": {
+      "sha256": "e031847d370592c05e8d94099a815a82362963dced720f349bf843484872dae6",
+      "bytes": 295505
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/browser-report.json": {
+      "sha256": "518882601ec273860bbf6f7b7c635539b90f110d772c95e42cd0b488856e4eb2",
+      "bytes": 325886
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/failure.png": {
+      "sha256": "80c98da6df6ba3c2826a22d7d31c514753e56c45e5d7a5aaf822f8fe09319eb6",
+      "bytes": 441038
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "6ea6927a37bfb09feb9dafcc0bf37e3f3ce9d68a229a540783de8779b60107ba",
+      "bytes": 100810
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/grip-model-wolf-plasma-pistol-avpr-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "0c045a2f7293ba2725a6a6375dafb12df3a9001cd9372a3da0e4c36acfc437db",
+      "bytes": 110922
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/grip-weapon-combistick-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "072679defe050b8d9a80765602ab54196eca50c93eadcc05bd8c32db53db3f70",
+      "bytes": 110232
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/grip-weapon-plasma-caster-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "a613986a7d676f6ecb40060f0ef08e5b16e2cd29c722d34466e882f1d5ea4d4b",
+      "bytes": 87643
+    },
+    "production/fps-grips-20261210/final-attempt-01/gallery-portrait/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "17095129fc50ae4dec94a03934ac8d1548b0604439ef4b357960907ea88b8533",
+      "bytes": 67579
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/browser-report.json": {
+      "sha256": "012e3dbcc64244bf36c6f37c30fc8db4cb72ad7772ef049cbc5b7dd1d0d47a9d",
+      "bytes": 460203
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-fixed-offset-search-overlay.png": {
+      "sha256": "5b3287c57a835a23ebe678760bcb7d05d433c10d9a6d40572b90e2b4331a81d5",
+      "bytes": 140964
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-fixed-offset-search-viewport.png": {
+      "sha256": "e7e6c45ded4e0ad0662f8dcace8683288c709ff930b375ab1406e7d6d56a5769",
+      "bytes": 108670
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-owned-combistick-overlay.png": {
+      "sha256": "0821f93d344400a5da4e2d3f324467030d5b7486c5b0c106fc20f1a6249ef6c0",
+      "bytes": 193733
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-owned-combistick-viewport.png": {
+      "sha256": "62a5ab260afa922786c07c150bd816bec0b1069cb4c0a07ecd47eece3ce9e1ff",
+      "bytes": 135199
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-owned-gear-0-overlay.png": {
+      "sha256": "de4a03dc3d17b15999873cf2a015876d63c2aa4d04b0b057ea1fc6cae6e72bae",
+      "bytes": 149763
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-owned-gear-0-viewport.png": {
+      "sha256": "0c3dbddb184987f8282cd7d6b9b00006a4184a03b7de86e27c78edcee36226cd",
+      "bytes": 116396
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-owned-gear-1-overlay.png": {
+      "sha256": "a989da000d0bd65fa5b3a1f5ed0c983cbc0fe3b7d824443d152977dfa4f5316d",
+      "bytes": 148312
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-owned-gear-1-viewport.png": {
+      "sha256": "f780b59c40c6f2471ae7c6688c69751ab8716dd23faaa1312c83aef41c56bc2a",
+      "bytes": 114922
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-rest-vp-overlay.png": {
+      "sha256": "8b47722010ca1ba368b21c6e07f17771845a24992b34671595b72323ccc966b6",
+      "bytes": 140634
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-rest-vp-viewport.png": {
+      "sha256": "952d760cd22e88d1074e90cfa9f2489c57c3240d77ecff03a409564e848944be",
+      "bytes": 108704
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-search-1-searching-overlay.png": {
+      "sha256": "15b28b7161a45727b32b89333934120450f847d37a5d7b55eb72607e1d1e88ba",
+      "bytes": 141258
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-search-2-searching-overlay.png": {
+      "sha256": "927c99238bcace3094d2d743d7c9d74c72a3e5345f9eeb65bea464ef21ee01a3",
+      "bytes": 141233
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-search-later-overlay.png": {
+      "sha256": "4b14d9c71fe33bac65d6dfa2352750c2be50dd0264847b68a46ba1b18779e055",
+      "bytes": 141230
+    },
+    "production/fps-grips-20261210/final-attempt-01/isles/isles-search-later-viewport.png": {
+      "sha256": "cdb5055c9b3f4071ff7325ef7d627ecbdb27e8692d1c064da1fbf141b1007401",
+      "bytes": 109127
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/browser-report.json": {
+      "sha256": "c916639504d24229a581a8067a84ef6d6b72d8ecb2ea1acc107b9e2e63dc93af",
+      "bytes": 833083
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-acquisition-1-acquiring-canvas.png": {
+      "sha256": "74cc9617e92c2f5abf3aefa70e6591bc63e3d02b945e4a479c2cc319551b98b6",
+      "bytes": 393046
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-acquisition-2-locked-canvas.png": {
+      "sha256": "6d145147e206c741e2afd7309f228524aa3c2ae26d8fc6da8032387482fe623d",
+      "bytes": 392756
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-locked-later-canvas.png": {
+      "sha256": "a157c1efeb6d670fe3ba1891c043d9f29a95df15b27658f5f4b8d10d42d9598c",
+      "bytes": 392775
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-locked-later-viewport.png": {
+      "sha256": "e8048eccd9a327a3825814faea862c2638ba8c1c7b0688635331536dc2e1e338",
+      "bytes": 310634
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-owned-combistick-canvas.png": {
+      "sha256": "ee284920d7675dd12d38b16e94e5566a4a855531a6345023114e63039cc034eb",
+      "bytes": 425070
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-owned-combistick-viewport.png": {
+      "sha256": "b8cfcf5341b183792da656a9da6776f3861139ee427a8c8681591fbb7cf2de5c",
+      "bytes": 334350
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-owned-gear-0-canvas.png": {
+      "sha256": "3a24b415a37a508cbf1c31e0e0377b70135df29834e5faa86b0530d900410ce1",
+      "bytes": 449162
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-owned-gear-0-viewport.png": {
+      "sha256": "402d553a64bceda95c60a0a173a9e8c1d12c9751dfd6101445afd3b2cc57d7e1",
+      "bytes": 351100
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-owned-gear-1-canvas.png": {
+      "sha256": "7a579f851e440fff4d486678811391c5c4a44831c1cc99c58d4430b8812b7186",
+      "bytes": 446210
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-owned-gear-1-viewport.png": {
+      "sha256": "175dbadd4eee8cf84a3fa7adb829fc5d25f27c75728a263096a6bca2516dced0",
+      "bytes": 347698
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-rest-vp-canvas.png": {
+      "sha256": "b613a58a3233161cd49977758d41200d272f9e39afc366bb8f654245b18f275b",
+      "bytes": 392175
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-rest-vp-viewport.png": {
+      "sha256": "3c3cbbb2234183840a1ee305c4e2d031306bd5fdfa3eaa88ae353298016e8d50",
+      "bytes": 315441
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-search-1-searching-canvas.png": {
+      "sha256": "90948e86dbb353837d37c02116e6a587f52de122ca5e32e41949e923dab8f5d5",
+      "bytes": 392683
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/native-search-2-searching-canvas.png": {
+      "sha256": "068d017fcd2c716dde5ad53ab4161f822f58953fe48c101e0ebf252a34d0285f",
+      "bytes": 392691
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/browser-report.json": {
+      "sha256": "6b007ec47c4470d9cdea3c03f3f0a806e6b0495c5e6117c97564233860b985fb",
+      "bytes": 833271
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-acquisition-1-acquiring-canvas.png": {
+      "sha256": "2632aac49e25676c1e22283d4787b6a7136c04612f4b98e905589ed1842531c2",
+      "bytes": 1496278
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-acquisition-2-locked-canvas.png": {
+      "sha256": "687dc4901488332d9a3cef4e4908389adadb1214f62b677c4babc2c60dc7d84d",
+      "bytes": 1496131
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-locked-later-canvas.png": {
+      "sha256": "fdf796d30f595b13fd9a85407a4d0312108a5a5efa38cc47096eb45ff9d63892",
+      "bytes": 1496339
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-locked-later-viewport.png": {
+      "sha256": "2af13e72aa7c2ec9619f1c547579d659e50bcdd5b016209c07926c0a7d4c8445",
+      "bytes": 986667
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-owned-combistick-canvas.png": {
+      "sha256": "ce58320bf510d1e2ed18a5aebc5dad5dd0807edb9ffc4042f40b792140ad220b",
+      "bytes": 1469702
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-owned-combistick-viewport.png": {
+      "sha256": "2db6e8d44a2c97a4dcaa56a2844b057b8a121954470c4ee5d8c237c79f8a6e43",
+      "bytes": 949989
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-owned-gear-0-canvas.png": {
+      "sha256": "e0eaab853bea7b9d68c7d73d8a4bebd5dc739c800e6f6f0ee9dc54998bfc5910",
+      "bytes": 1499256
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-owned-gear-0-viewport.png": {
+      "sha256": "400e849fda4f25e58c914979f9d3a9d8d819fa9bcc31ccdcc529b4389e2cec78",
+      "bytes": 1004097
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-owned-gear-1-canvas.png": {
+      "sha256": "8c848b6cba2544b6b9475067ebf9267aa8eabc5501794ad06f856cd3a6822ade",
+      "bytes": 1508514
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-owned-gear-1-viewport.png": {
+      "sha256": "eb402b4b80ac8ed8dc788ee6f38f1fe920abb5f17a9dca9601d9306d71510089",
+      "bytes": 998288
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-rest-vp-canvas.png": {
+      "sha256": "d6a2788d546e2be4ba64c218b2082469ef69a54a24767ce3a4735be2d1c69be2",
+      "bytes": 1495048
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-rest-vp-viewport.png": {
+      "sha256": "7c4b84be686a077f9d0448fdfeb2055407f0fe0492e59fe37c14c475e596bdb1",
+      "bytes": 989295
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-search-1-searching-canvas.png": {
+      "sha256": "e8c845924cd1001808ac7bc8562aa55b75053b24f275c704bca95dba9d8afc97",
+      "bytes": 1494983
+    },
+    "production/fps-grips-20261210/final-attempt-01/native-mobile/native-search-2-searching-canvas.png": {
+      "sha256": "e9658d4685e744d39546d8e56452f09ab705cfac863666d888a02d996708c1a8",
+      "bytes": 1495299
+    },
+    "production/fps-grips-20261210/final-attempt-02/attempt-index.json": {
+      "sha256": "821af1617f8199aecb53555759e8ab8d1e558daaff8ca5b02f7e9c89dd091ec5",
+      "bytes": 826
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-offset/browser-report.json": {
+      "sha256": "bbcc05809ee479e7e169cdfc0ab882ecec207aea2d016099eab4c8005de76e5b",
+      "bytes": 114909
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-offset/failure.png": {
+      "sha256": "7d5c72ce65d201bb3e3089504fc674195e3729504d84f1a1c54c3afcd3487d23",
+      "bytes": 460375
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/browser-report.json": {
+      "sha256": "bd4981b228be0e22adf833004175ac67a8fdcb8d559f99e0be3fe6d65a66c90b",
+      "bytes": 534053
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "85b4b32953585b291df2ca191f3ad81d287ea3b3a0f5b578468a212795e510b7",
+      "bytes": 39387
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-model-emissary-neca-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "07cdc294f4a1f496e3e1ffdf84d363d4b502ac67f75b6c261f3111600be577b4",
+      "bytes": 41325
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "6ea6927a37bfb09feb9dafcc0bf37e3f3ce9d68a229a540783de8779b60107ba",
+      "bytes": 100810
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-model-wolf-plasma-pistol-avpr-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "0c045a2f7293ba2725a6a6375dafb12df3a9001cd9372a3da0e4c36acfc437db",
+      "bytes": 110922
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-weapon-combistick-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "072679defe050b8d9a80765602ab54196eca50c93eadcc05bd8c32db53db3f70",
+      "bytes": 110232
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-weapon-combistick-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "1b8941699a6f53d19ae25c5509526baf55ce61b4ddd16b767a6be09690641c03",
+      "bytes": 170076
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-weapon-plasma-caster-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "a613986a7d676f6ecb40060f0ef08e5b16e2cd29c722d34466e882f1d5ea4d4b",
+      "bytes": 87643
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "b9075f69c03b7f47009025ac4b6ea966ae7e17441a9b352b2befbc783584aa3d",
+      "bytes": 104663
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "3a9fe6fd401f99fb6fc68e8f5d00d748ad3aa93b06421f6e554e6139021aa5b4",
+      "bytes": 108055
+    },
+    "production/fps-grips-20261210/final-attempt-02/gallery-portrait/grip-weapon-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "ce1abfebdfbdac0f22f27e21a7762fb625d93801fe06ab918ad8ff3d24911332",
+      "bytes": 117135
+    },
+    "production/fps-grips-20261210/final-matrix.json": {
+      "sha256": "79025ee2a5074cbf8f602b632073f54f2722333730194a48f601573d406c6ca4",
+      "bytes": 5131
+    },
+    "production/fps-grips-20261210/fugitive-support-limit.md": {
+      "sha256": "53e098fbfd63fbecaab3a13bbf2176210d9fdb8b786ed022fd121899f0da8aef",
+      "bytes": 1069
+    },
+    "production/fps-grips-20261210/generated-assets.json": {
+      "sha256": "7a2c7332b0382ec3ffffb98e06e277e1c92ffdd1dc48bcd4c8d8471e067a3a4e",
+      "bytes": 10716
+    },
+    "production/fps-grips-20261210/grip-firearm-contacts.json": {
+      "sha256": "5efd7f4238c89beab740c47a80dfe155c173b236831e2273f040b3a5b43fd0c0",
+      "bytes": 17395
+    },
+    "production/fps-grips-20261210/grip-handle-axes.json": {
+      "sha256": "80e9f33afc4a6eed14a17b7182c692d8f66648c11bc2ec290d571cd7fc22c62c",
+      "bytes": 4648
+    },
+    "production/fps-grips-20261210/grip-model-audit.json": {
+      "sha256": "86a288a8036ac0b061cf19b806693537b29b3209a0c2aec99633547094b362fe",
+      "bytes": 232029
+    },
+    "production/fps-grips-20261210/grip-model-audit.md": {
+      "sha256": "0ec26ed19a33c958e6aca640fa05b978116a48d33ee4ef2cde6a4ddbdf8c394c",
+      "bytes": 5297
+    },
+    "production/fps-grips-20261210/hand-exit-refinement.json": {
+      "sha256": "ec4d81f3b581c66f5696e58bc9fa21e14e849e4032c3a59e339755ec802d3b4e",
+      "bytes": 67083
+    },
+    "production/fps-grips-20261210/hand-registry-evidence.json": {
+      "sha256": "5c5d588777a9a24ffa19931a2642e39afb9cc57d971a51309c2f436e379ae564",
+      "bytes": 3832
+    },
+    "production/fps-grips-20261210/hand-registry-lint.log": {
+      "sha256": "e0d5fd0bdebcba8fe9c7e303d0e6bfcfbbc4cda1af1190b751ea1251221ce456",
+      "bytes": 208
+    },
+    "production/fps-grips-20261210/hand-registry-tests.log": {
+      "sha256": "541e027edc6e6281ebf433b936a8eab62f505fe17cbde4dca0bb4b558490ed62",
+      "bytes": 1560
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/browser-report.json": {
+      "sha256": "2631da20875ff6bab0bfcc0201d510d62625fcb8d789f135323c71226f8fa668",
+      "bytes": 414029
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-fixed-offset-search-overlay.png": {
+      "sha256": "df20f73f467aff56a2316226aa78078990d0267b1ca6a0b529cc48ed98d19289",
+      "bytes": 167053
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-fixed-offset-search-viewport.png": {
+      "sha256": "28a66184443904edfc37920856a3a06387cece6ae097a35e06bb9813241bcd4e",
+      "bytes": 131118
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-owned-combistick-overlay.png": {
+      "sha256": "0821f93d344400a5da4e2d3f324467030d5b7486c5b0c106fc20f1a6249ef6c0",
+      "bytes": 193733
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-owned-combistick-viewport.png": {
+      "sha256": "62a5ab260afa922786c07c150bd816bec0b1069cb4c0a07ecd47eece3ce9e1ff",
+      "bytes": 135199
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-owned-gear-0-overlay.png": {
+      "sha256": "de4a03dc3d17b15999873cf2a015876d63c2aa4d04b0b057ea1fc6cae6e72bae",
+      "bytes": 149763
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-owned-gear-0-viewport.png": {
+      "sha256": "c353d2a936f1a0dbae34861666f0245e8747fa84dd697f078deccab27b8f4e18",
+      "bytes": 115181
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-owned-gear-1-overlay.png": {
+      "sha256": "a989da000d0bd65fa5b3a1f5ed0c983cbc0fe3b7d824443d152977dfa4f5316d",
+      "bytes": 148312
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-owned-gear-1-viewport.png": {
+      "sha256": "cfa27cc2d4b5a0feec3cd8efc9c95610d3ea6e58f6c54c253ba4174c9bb1a406",
+      "bytes": 114727
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-rest-vp-overlay.png": {
+      "sha256": "14d446f5773e2be578604c075967050ba537d8385f324759035a8102ddfc0582",
+      "bytes": 172026
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-rest-vp-viewport.png": {
+      "sha256": "bcfaeaf0b55fb4e00c3fb1bb083b1bbe4de47a7ecad9c22385d683bf16709c1a",
+      "bytes": 134753
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-search-1-searching-overlay.png": {
+      "sha256": "089c74d742ea6043711cc0e251a4e43d503e35be63a12d85fb67068c10a941e9",
+      "bytes": 172592
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-search-2-searching-overlay.png": {
+      "sha256": "4a652df57a6d1f3aeedab710844e68518ce8404aa44ae22c77e52fae7cdfb415",
+      "bytes": 172618
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-search-later-overlay.png": {
+      "sha256": "da4c35c22b24d2e1fe0f3d6e31888676453d2b55d076873ea42eef163a0ad573",
+      "bytes": 172585
+    },
+    "production/fps-grips-20261210/isles-hand-preflight-01/isles-search-later-viewport.png": {
+      "sha256": "24a7b87567304d2aa9293793746714f82698c82003ea33775b92877559c95468",
+      "bytes": 135169
+    },
+    "production/fps-grips-20261210/measure-avp-grips.mjs": {
+      "sha256": "04983f373c0f79a9a6964da37fb55b4d1299c553d7dd400d67dff5b70971a897",
+      "bytes": 12049
+    },
+    "production/fps-grips-20261210/measure-classic-bc.mjs": {
+      "sha256": "6c025409d394aa8667fecae94dc0cf36f174b004ddf7ba544b5c3994d2bd6125",
+      "bytes": 4865
+    },
+    "production/fps-grips-20261210/measure-classic-emissary-support.mjs": {
+      "sha256": "fde6e8904930687ddafd7c69530b5278f36ae6d4170c1af67a9769f2f6157dad",
+      "bytes": 3875
+    },
+    "production/fps-grips-20261210/merge-hand-measurements.mjs": {
+      "sha256": "f26c6c7f93a9ae246bae9bc2bcd13fc4eb89d9e30eacce9368dee0ab76cd8e4b",
+      "bytes": 3774
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/browser-report.json": {
+      "sha256": "e8fe4cb02e04293aba334254403ff3a3d671f2df405f3b2e63f9e47a6673e420",
+      "bytes": 642143
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-acquisition-1-acquiring-canvas.png": {
+      "sha256": "cf1cfb10cfbc11e4032344f90d484f9de9276c3a1f5305d8371cc54e4b80ebf4",
+      "bytes": 1553608
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-acquisition-2-locked-canvas.png": {
+      "sha256": "5d53986887fbf4dccc5c03b6613b902985feae879b07385e0ca3dc9d5989f3a6",
+      "bytes": 1553488
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-locked-later-canvas.png": {
+      "sha256": "985a171f4921ab7b5775939de4b8da7e49391b0cb5cdd587958299f449851e3b",
+      "bytes": 1553623
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-locked-later-viewport.png": {
+      "sha256": "743067a8ce077bb582b7bbdcae8cccb51dd793e2b55f39c8446ca3721c8bfa53",
+      "bytes": 1031917
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-owned-combistick-canvas.png": {
+      "sha256": "ce58320bf510d1e2ed18a5aebc5dad5dd0807edb9ffc4042f40b792140ad220b",
+      "bytes": 1469702
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-owned-combistick-viewport.png": {
+      "sha256": "2db6e8d44a2c97a4dcaa56a2844b057b8a121954470c4ee5d8c237c79f8a6e43",
+      "bytes": 949989
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-owned-gear-0-canvas.png": {
+      "sha256": "e0eaab853bea7b9d68c7d73d8a4bebd5dc739c800e6f6f0ee9dc54998bfc5910",
+      "bytes": 1499256
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-owned-gear-0-viewport.png": {
+      "sha256": "c9c96d4e946f4aac239477ff13c7a02f522679b7378539f85fc9728dd5840bf7",
+      "bytes": 1011900
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-owned-gear-1-canvas.png": {
+      "sha256": "31cb57edfa0abdcba631834b66e82a16d4438480894de8a5d7ed59a839129fab",
+      "bytes": 1507038
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-owned-gear-1-viewport.png": {
+      "sha256": "cc2b6a5f27b8e6150378ebf69848055772954e704196a1d0a903a7d9fb33a391",
+      "bytes": 990779
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-rest-vp-canvas.png": {
+      "sha256": "ef69f722e7033b0f36f34a692034d56c57d292cbc75f8add1a01205dc26ac357",
+      "bytes": 1554016
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-rest-vp-viewport.png": {
+      "sha256": "0a0f2ab54580fb0f8bc3a3b1e13beaebaa8d0594a4f2b8bf342e289cc2efb43b",
+      "bytes": 1035132
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-search-1-searching-canvas.png": {
+      "sha256": "3bc2e5cadc0747c7a61dfe01597aa219ec38ae6436a0804dfd0c0be9c9a0ecb0",
+      "bytes": 1550489
+    },
+    "production/fps-grips-20261210/native-hand-preflight-01/native-search-2-searching-canvas.png": {
+      "sha256": "fe8ac0679718399858535397afac7061464617f3eac8301c456a29d04bc10379",
+      "bytes": 1550525
+    },
+    "production/fps-grips-20261210/negative-pov-held-false-01/browser-report.json": {
+      "sha256": "8742184b8e660ccd3a9898746a668b9cdabe47458b7c003414bdbf98240effa9",
+      "bytes": 120218
+    },
+    "production/fps-grips-20261210/negative-pov-held-false-01/failure.png": {
+      "sha256": "d8f9f34952ca1dfd5a719a9aa66723ba3c65f849cf3d349f9d92feba5f09221a",
+      "bytes": 308393
+    },
+    "production/fps-grips-20261210/negative-pov-held-false-01/grip-weapon-plasma-caster-classic-desktop-rest-released-default.png": {
+      "sha256": "aced74456be3606e7c1f33c014182211e3e3bf9ed4ad1410fceb7ab0ae2c7440",
+      "bytes": 372138
+    },
+    "production/fps-grips-20261210/normalize-hand-exits.mjs": {
+      "sha256": "b9d4649d242f00cc3ecc4fbc78c3554316b4d55473ba8c760c3b6ad30781016d",
+      "bytes": 1669
+    },
+    "production/fps-grips-20261210/previews/cannon-rigid-preflight-02/contact-sheet.json": {
+      "sha256": "3da88fb05e1b3763205d1e910b79929c13cf2699b93e6a877bf1787a7ae55787",
+      "bytes": 5333
+    },
+    "production/fps-grips-20261210/previews/cannon-rigid-preflight-02/grips.png": {
+      "sha256": "2d328be28577432632e19d180bd81890b72f1c5e009339cd3a3a0e44c974e255",
+      "bytes": 331037
+    },
+    "production/fps-grips-20261210/previews/classic-composition-02/contact-sheet.json": {
+      "sha256": "c85788ba22d7d55a4eee67da9426b281238e84a2b3672be983c025e7fcd94c14",
+      "bytes": 2708
+    },
+    "production/fps-grips-20261210/previews/classic-composition-02/grips.png": {
+      "sha256": "3266ff7ab7aac9582322058c7ef9a51e576d3f8092529e686881dc9c75e70595",
+      "bytes": 269800
+    },
+    "production/fps-grips-20261210/previews/coupled-framing-preflight-04/contact-sheet.json": {
+      "sha256": "08dbeb19c3200cc716d94777229abd012009894186f012b4691852602a89cc48",
+      "bytes": 6872
+    },
+    "production/fps-grips-20261210/previews/coupled-framing-preflight-04/grips.png": {
+      "sha256": "36f39decf5d22e70faaead07b600f8ebc184bff7bba4115f1b1944a0f51e63a5",
+      "bytes": 523738
+    },
+    "production/fps-grips-20261210/previews/rifle-long-arm-preflight-02/contact-sheet.json": {
+      "sha256": "dfa1a9c47791d2d3929eedb70c64cd5a23c6cff234b9286f82e9fdde699df01e",
+      "bytes": 2774
+    },
+    "production/fps-grips-20261210/previews/rifle-long-arm-preflight-02/grips.png": {
+      "sha256": "c1bbe64b701c4a47ca887df49a051b9fa28c1ae4bb047c73df136aa2713c38d9",
+      "bytes": 222391
+    },
+    "production/fps-grips-20261210/qa-harness-audit.json": {
+      "sha256": "6350182a551359babdf1b083e9e4acc5a5f29be75ba87f299d98db7ab6e1e476",
+      "bytes": 2319
+    },
+    "production/fps-grips-20261210/qa-plan.json": {
+      "sha256": "fda1f8fe6d52704933bea9763ff3ea68972e87586917b6815fd0da17a7841b5c",
+      "bytes": 5288
+    },
+    "production/fps-grips-20261210/qa-source-freeze.json": {
+      "sha256": "65e52f380bf1d4f3c1bfb5a1cb4e9b120fef51fe1c3b9c279ef897a9be3a9ee1",
+      "bytes": 939
+    },
+    "production/fps-grips-20261210/qa-status.json": {
+      "sha256": "4bfbc75b94fd590a1c99fc06a33a5b52a2a62c4c09eae6a51ce02654ac71dbd5",
+      "bytes": 1390
+    },
+    "production/fps-grips-20261210/reference-audit.json": {
+      "sha256": "cab62b81b9a889028811959194b83e195cff13030380e02ee10a436b7ce381ba",
+      "bytes": 23576
+    },
+    "production/fps-grips-20261210/rejected-hands/classic-emissary-support-v1.png": {
+      "sha256": "2d6e7ba125129a0e29d6ed4a9bbf1f79b2a518b8489ca299cc2ac2cd7bfdec88",
+      "bytes": 1692841
+    },
+    "production/fps-grips-20261210/rejected-hands/v1-classic-emissary-support-measurements.json": {
+      "sha256": "2ea3b62d626f2bca4c71d43737a778089d809ae5f56ce16b8283d065ecbe4ca1",
+      "bytes": 5925
+    },
+    "production/fps-grips-20261210/rejected-hands/v1-generated-assets.json": {
+      "sha256": "aece2bb0cdcfae3557362e0ece8ecf3819d2e4c979f63125308bcfd6ffd1ec2b",
+      "bytes": 10557
+    },
+    "production/fps-grips-20261210/renderer/cannon-alpha-diagnostic.json": {
+      "sha256": "03bfbabd6b56ca84ffd5f62fee7bd31d279183e2e7fa6338de4bdd397c347aab",
+      "bytes": 9187
+    },
+    "production/fps-grips-20261210/renderer/classic-d-independent-review.json": {
+      "sha256": "3ee77835f22c55dc088fa5ad535a0323f232d6555da8ef549f0abaa0585349b3",
+      "bytes": 5063
+    },
+    "production/fps-grips-20261210/renderer/emissary-native-stance-offset-study.json": {
+      "sha256": "2ef7a502424c11d6ba16e6c140d56b79dba83122568a7d224a8323d97f354871",
+      "bytes": 5066
+    },
+    "production/fps-grips-20261210/renderer/rifle-long-arm-offset-study.json": {
+      "sha256": "628060b703206020b3409a8eaa9cc1f8758ac40fb3a03fb4c84aa9c54112726c",
+      "bytes": 7609
+    },
+    "production/fps-grips-20261210/renderer/rifle-rigid-placement-modulo-pi-study.json": {
+      "sha256": "7824eaca34520ed381d7262018e350189b91fbc8b676c421aee2e7a66d7436be",
+      "bytes": 7935
+    },
+    "production/fps-grips-20261210/renderer/rifle-rigid-placement-study.json": {
+      "sha256": "9851af9756eec9c5c0ba23befeedbc2ee2ee1444db2c470e4285aa7e095bb99b",
+      "bytes": 4625
+    },
+    "production/fps-grips-20261210/renderer/tall-portrait-continuous-domain-study.json": {
+      "sha256": "281c082798a56e02cb67d385412042434aff61ae0a31693febbe2c240d7ed00b",
+      "bytes": 4654
+    },
+    "production/fps-grips-20261210/renderer/tusk-native-depth-study.json": {
+      "sha256": "a10992edef9f3e0a2f173c7fb043668f60f3ee2f0f23485b4fdb65c9d6ba0568",
+      "bytes": 2548
+    },
+    "production/fps-grips-20261210/renderer/wolf-action-offset-study.json": {
+      "sha256": "f7287252090b03a916bbdc4a152edc5e474bf0e35d352328102d0cdff11ce1af",
+      "bytes": 4091
+    },
+    "production/fps-grips-20261210/renderer/wolf-native-stance-offset-study.json": {
+      "sha256": "96dc8da447c42d4c07765ce20c781bdc4852aaeffcc1136b06d7c094e8fb5c2d",
+      "bytes": 9957
+    },
+    "production/fps-grips-20261210/rifle-bore-measurements.json": {
+      "sha256": "10d4fc2907d0fefb7e5f3611aad611934a80557486b74a534317cfaae2cddf5e",
+      "bytes": 3747
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-02/browser-report.json": {
+      "sha256": "bdca782746a3de9d0ce0ba6a9c6298816d86b7ce9c87314fb8261170564ca364",
+      "bytes": 306117
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "66419b787bc3ca1eb3c07d6cb97e8adc742f5bb383e09efb011afa5ceebfc200",
+      "bytes": 180329
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "660e8c34b4a397d1abb3d884a5c8979dbffa6484875ae4f3f950668bbac10704",
+      "bytes": 42897
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "5ed37edeffd2c9bf0a056e6df7122abc658983d56901bcb9976aed55e29d77e5",
+      "bytes": 531683
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "06d033a076c11cf967d1473391ff8fdb525952a3b30c2d848b1e150af5e42427",
+      "bytes": 161733
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/browser-report.json": {
+      "sha256": "36432e5b4e788adf0b2594e7f0d3a753e9a4530a9584a66318334ef48d54c6b8",
+      "bytes": 526774
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-desktop-rest-attack-default.png": {
+      "sha256": "904c9189d805b3284383a49226c75898d6eec32739377af6f5610d19b86fc5d6",
+      "bytes": 195951
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "bytes": 166508
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "e420b97254b73198e45e4f3473e98d7057e7443ecf18d37f9b56eb554240ecd7",
+      "bytes": 56441
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "5ce31c36372e7547759885e43c372b5f86fee830ea5b09b995655f38be9a4d30",
+      "bytes": 40790
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-weapon-rifle-classic-desktop-rest-attack-default.png": {
+      "sha256": "e4b600fa0c83aebf9359c08f97004a51ac25f72b81c1dd5e94712e4688779e91",
+      "bytes": 248541
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "41ce073a7a4b0d16763781379d6cbe0d9a56e38449c77f5e7a7c01f339815e91",
+      "bytes": 218213
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-weapon-rifle-classic-portrait-short-rest-attack-default.png": {
+      "sha256": "1f2b4257979c8a5b2ae3b353920833d9e8860301f087b0d54dc70bac635e4623",
+      "bytes": 92641
+    },
+    "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "1c627335212df3894adfecfe4bc9d4d5ff7c39dc051dfee911b8348bb0349003",
+      "bytes": 67556
+    },
+    "production/fps-grips-20261210/rifles-source-preflight-01/browser-report.json": {
+      "sha256": "2caceb8f897dd328b204e3af503fd240f4eee0b6194d7dec15a460180ed8b946",
+      "bytes": 152897
+    },
+    "production/fps-grips-20261210/rifles-source-preflight-01/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "de3d0170936df6dea85de66558f9e8c4c2afe779990a4a0e8e4074101905714e",
+      "bytes": 328166
+    },
+    "production/fps-grips-20261210/rifles-source-preflight-01/grip-model-fugitive-lab-rifle-neca-classic-desktop-rest-idle-default.png": {
+      "sha256": "0a46df8f54b051208eb8e44f32e377aca9b93fbb0c4b7c920100b0e8d915c491",
+      "bytes": 310685
+    },
+    "production/fps-grips-20261210/verify-regressions.mjs": {
+      "sha256": "f7135693b269cff8ef91d52ac6eb5568edb7966e07c0368df03269b7143ca77f",
+      "bytes": 2246
+    },
+    "production/fps-grips-20261210/verify-source.mjs": {
+      "sha256": "437b3240049fe54d2ca320e73c9c5de9ec36d79ca987875581107b7896422c3a",
+      "bytes": 2056
+    },
+    "production/fps-grips-20261210/wolf-coupled-preflight-02/browser-report.json": {
+      "sha256": "01a17cef938b8ae8610961efc66b13cb4061f2d6de018574e28f5ec8827545f7",
+      "bytes": 158103
+    },
+    "production/fps-grips-20261210/wolf-coupled-preflight-02/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png": {
+      "sha256": "85a3d0d8a7aa462a8cee6ff663685fd8efa93ca6971e377a5bf0da4d073f2e49",
+      "bytes": 537487
+    },
+    "production/fps-grips-20261210/wolf-coupled-preflight-02/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "6ea6927a37bfb09feb9dafcc0bf37e3f3ce9d68a229a540783de8779b60107ba",
+      "bytes": 100810
+    },
+    "production/fps-grips-20261210/wolf-pistol-bore-measurement.json": {
+      "sha256": "f55fb7b56a27530f656e7401b67897c6c8828437babced5547a8aa5f5e8281b6",
+      "bytes": 984
+    },
+    "production/fps-grips-20261210/wolf-rigid-preflight-01/browser-report.json": {
+      "sha256": "fe5ab226654fcf82954ae42b4a66074fb5778b7709764fed0aa4a8d9e548d0a7",
+      "bytes": 154404
+    },
+    "production/fps-grips-20261210/wolf-rigid-preflight-01/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png": {
+      "sha256": "0de87a3672a4ed45f3107883c969b92ed73daacfa44f8b04543828d770ece2ff",
+      "bytes": 610654
+    },
+    "production/fps-grips-20261210/wolf-rigid-preflight-01/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png": {
+      "sha256": "25a81e84ef2fa4a04c4ffb3ae34b678db8df4c5b501871af9eeaba99a11a02f3",
+      "bytes": 126002
+    },
+    "production/fps-reference-20261212/README.md": {
+      "sha256": "5f12e8cfeacf6453bd917ac1f8b99dbdf8bc0ee421b6fb0e2c00317a94d03315",
+      "bytes": 7032
+    },
+    "production/fps-reference-20261212/attest-final.mjs": {
+      "sha256": "27ecba2046a75f36a081aab54243652c38e3e2eb8c85cf73cb60d8f047b0593e",
+      "bytes": 9867
+    },
+    "production/fps-reference-20261212/charge-visibility-analysis-corrected.json": {
+      "sha256": "4352790bc5db43ebe7f5e9f7ed5dc4e703ef4059c377b2c44b69884a242d3c45",
+      "bytes": 1332
+    },
+    "production/fps-reference-20261212/charge-visibility-analysis-initial.json": {
+      "sha256": "8b9645cdaadf50a3fa129067556026fdc9a3bafe373f95edf4fe5d9fdcfce3e9",
+      "bytes": 860
+    },
+    "production/fps-reference-20261212/checks-attempt-01/attempt-index.json": {
+      "sha256": "3aa0a19f15315a9df51e92a5f7839f5fdb34939bbae355a0db98a489ba8612f0",
+      "bytes": 697
+    },
+    "production/fps-reference-20261212/checks-attempt-01/lint-result.json": {
+      "sha256": "4673249b9d00d77c029057140ad2830984a73b1b1253e215a31b901cb5070969",
+      "bytes": 8578
+    },
+    "production/fps-reference-20261212/checks-attempt-01/lint.log": {
+      "sha256": "eaaff14157f288382de7a208d6184ba41418095137f0e1cecff7453343d018cf",
+      "bytes": 1297
+    },
+    "production/fps-reference-20261212/checks-attempt-01/regressions-command.txt": {
+      "sha256": "9d0cd50872afecb4f120c83a7a969e95b90d4b4744e859c390585dd7962bf6d3",
+      "bytes": 1475
+    },
+    "production/fps-reference-20261212/checks-attempt-01/regressions-result.json": {
+      "sha256": "f0d4e86fd9cea32d899824683653fde29a0abdc6a92004522c9d1c88bab6c8ce",
+      "bytes": 13867
+    },
+    "production/fps-reference-20261212/checks-attempt-01/regressions.log": {
+      "sha256": "7234b3372edff8b8dc87f2715b5fcbfd77d7493f3151ed9ba2b366be01c60321",
+      "bytes": 100073
+    },
+    "production/fps-reference-20261212/checks-attempt-01/source-build-result.json": {
+      "sha256": "4f18efbfbea78424149b5d229851da3cdb0ea69556e063471de27e061be1ab44",
+      "bytes": 7462
+    },
+    "production/fps-reference-20261212/checks-attempt-01/source-build.log": {
+      "sha256": "98ea16e8de76b948c642fa30a60c9934bdc85cdc877d3f4ecfc13b1d9f277b20",
+      "bytes": 10481
+    },
+    "production/fps-reference-20261212/checks-attempt-01/typecheck-result.json": {
+      "sha256": "d2d2c9ca096663598a0f512ae274ad1d373e004fe0aff56e57bd2cb47d8a7131",
+      "bytes": 7399
+    },
+    "production/fps-reference-20261212/checks-attempt-01/typecheck.log": {
+      "sha256": "fa002320bfea9a1a6205977401d04dff6c03808867d5fd228dedfc002d486461",
+      "bytes": 285
+    },
+    "production/fps-reference-20261212/checks-attempt-01/typegen-result.json": {
+      "sha256": "0c963d8e1d43eb5b68da7c3e7d06d668926d739b798ce468f83f8cedff10f73f",
+      "bytes": 7412
+    },
+    "production/fps-reference-20261212/checks-attempt-01/typegen.log": {
+      "sha256": "c708588b34ce63b84a277efef391f251d06cb47674dea74363f2a7b3aed2fa58",
+      "bytes": 90
+    },
+    "production/fps-reference-20261212/classic-preflight-01/browser-report.json": {
+      "sha256": "b2927c21a72ed20b13add738b2bd63125b06878f156292f28a6cb629796e572b",
+      "bytes": 250478
+    },
+    "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/fps-reference-20261212.fixture.tsx.txt": {
+      "sha256": "9c60b13b2606116c52ac49a61bb71a6d5e3d530c89ac1fa6ea1ed92f1b586b90",
+      "bytes": 13593
+    },
+    "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/index.json": {
+      "sha256": "9d9fcb38cd6b2a87b4159aa882b5ab1f17f012e55e3411ffa117996cee65e00b",
+      "bytes": 1352
+    },
+    "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/qa-fps-reference-20261212.mjs.txt": {
+      "sha256": "fcd142c39328f0d667c74db1b92a2598b35ce939afb93823a42f9eb96350ae80",
+      "bytes": 16738
+    },
+    "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/qa-fps-reference-harness-20261212.mjs.txt": {
+      "sha256": "c2f51fcf27af1df9173f152375796fe33f61ebf8268eec09d85bebe9868af500",
+      "bytes": 18596
+    },
+    "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/qa-fps-reference-materialize-20261212.mjs.txt": {
+      "sha256": "1b053083d12eaad92b8724c55b2004000f827ab9527ba19b8261c752868ee8d9",
+      "bytes": 4756
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-desktop-rest-charge-default.png": {
+      "sha256": "2e4657479b1c899f9b028a0e71af6f63b323737e3f61a4acd79a4d434189434a",
+      "bytes": 330128
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "d0d7c2b494751e8aabf868d6cca860a5bbe4a61ef817b925e362d52f96e6b061",
+      "bytes": 326229
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-portrait-tall-rest-charge-default.png": {
+      "sha256": "e7638fd82873375ba723be88e9e7e5dcb7e65c6b02966490e007dbf1e6e988c9",
+      "bytes": 308517
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "aeabb068ac4c59e0e2594f6dd19b5239935c937e51089fb22b88fc5de5c77922",
+      "bytes": 306575
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-reference-4x3-rest-charge-default.png": {
+      "sha256": "50c5a79fb101368fc026330d6bb83e5d17550862ff95a1669a5212dc86ca8018",
+      "bytes": 154092
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "865ef2f88a08abdc61b203ed93bb5ed6f7d1bc49a3762c8be8748b152d547f79",
+      "bytes": 152000
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "bab5f8bcb159d0a4324cda38c5647d4ff0896f95810aa99acf24f5c19f3bdfc7",
+      "bytes": 455994
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "e10f677bb69c2cf1ea5fbb79593e0f6607c5c7e248e6d841b436910a1b88c3dd",
+      "bytes": 301510
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-rifle-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "50126b76f56f3265725e202356c3fb87796dab556210b21559c229d2945457e0",
+      "bytes": 209455
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-desktop-rest-heal-extended.png": {
+      "sha256": "03952f31f8bf5c10bb764fae0f95daa292d66b4ec1a39efa83c7bbe7afd79f23",
+      "bytes": 339800
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-desktop-rest-idle-extended.png": {
+      "sha256": "c7c8c33e75ece565382bcf1f2420ab1a540cd038635cd110fc8fbdabcebadd20",
+      "bytes": 391975
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-portrait-tall-rest-heal-extended.png": {
+      "sha256": "744fc2635b8429eb2dc516c7e4a3d4589cdbb00f99219a736ef6efdb767421a0",
+      "bytes": 246455
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-portrait-tall-rest-idle-extended.png": {
+      "sha256": "1fd3cda70b587ee9aac0d70a6c2724fcf411839eaa9d17d2f7cef9202c8018ec",
+      "bytes": 274772
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-reference-4x3-rest-heal-extended.png": {
+      "sha256": "6d50d6fa41e80ec1a0433db0dbe259a33cdaa014dfee5d2fe535373761849f32",
+      "bytes": 171292
+    },
+    "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-reference-4x3-rest-idle-extended.png": {
+      "sha256": "5df86c91f36a91ba7fe88a2862600ff8a6a1303d9f925309a4397b396447df9f",
+      "bytes": 195213
+    },
+    "production/fps-reference-20261212/final-attempt-01/archive-index.json": {
+      "sha256": "aae369aa5b97690e90b8000e1fb746916a4b5139bbcbb93141eba47a0218bb63",
+      "bytes": 13125
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core-command.log": {
+      "sha256": "7f03fcf41d246cdf030336b3e952fd66adde38f4eb7dc45654140bb63e663ee3",
+      "bytes": 2867
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/browser-report.json": {
+      "sha256": "180008331d60024b76556245a32af5c0153dc90936340aec934f08366373cbd4",
+      "bytes": 555491
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-desktop-rest-charge-default.png": {
+      "sha256": "d4b002e23f31f87b143f0d5bad3ad5ec90c96193dfa2daf710bee92a5f8901b7",
+      "bytes": 328773
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-desktop-rest-idle-default.png": {
+      "sha256": "dcbaf2b8107cb14ff2107469781c1895afea57d2734e8139ee36326d0f4751f4",
+      "bytes": 325227
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-portrait-tall-rest-charge-default.png": {
+      "sha256": "ad4ac63547425568a72e4b02dad2c66aeb756cd137b417373cb9d2eafc4b8c50",
+      "bytes": 315301
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-portrait-tall-rest-idle-default.png": {
+      "sha256": "612d1c96451325308fa300ba5effb0c0a615fb598e35c38fc5b78f3d4a30110a",
+      "bytes": 313590
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png": {
+      "sha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3",
+      "bytes": 151139
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-idle-default.png": {
+      "sha256": "edf485fffd2bdeb4883204491245e4dc33a040616f33b6b3ad6ceee9dabfcd11",
+      "bytes": 149309
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-classic-desktop-rest-charge-default.png": {
+      "sha256": "50a0b0878e01e89f60e2f50d6eeb8ed5fdefb0419aa8304f22944600b9818c6b",
+      "bytes": 325104
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "15af7d285f78acbbd740e0c909ec540fe0e88f08f78db33fa8e3b4f590ef01c8",
+      "bytes": 321540
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-classic-portrait-tall-rest-charge-default.png": {
+      "sha256": "042dd73e725f6899651f6299429aaf047fa1a0e171b7ac2959bd4a5519fafc47",
+      "bytes": 304051
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "65f1c2521e883f0c0e4dcbee28bb2cac042f2b2d88dc3116dd37f33249ec2073",
+      "bytes": 302295
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-classic-reference-4x3-rest-charge-default.png": {
+      "sha256": "9ddd67c83f7aa4fd5dba5785ec0db773b6e739ae6105a2df66fe8e55a79399ed",
+      "bytes": 149116
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "8062acce0bb0b299f04be7811ec37185ce0d3885c6ecb9fb4a9085b464288e9b",
+      "bytes": 147254
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-desktop-rest-charge-default.png": {
+      "sha256": "de1e68590d2cfd0bc56d34606e59a0ef4f596177739b2c18f2e7672df95cae69",
+      "bytes": 327344
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-desktop-rest-idle-default.png": {
+      "sha256": "0df45af70ff2b1f23a1a8b3f442a03c6f1d2c8aa6e440e133689cd97fb5e9702",
+      "bytes": 323594
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-portrait-tall-rest-charge-default.png": {
+      "sha256": "32d57091765fca7ca5ce0dd52f51bf2d229b285aa2ceae29a1b5a5109d679977",
+      "bytes": 317523
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-portrait-tall-rest-idle-default.png": {
+      "sha256": "a64166a4fe6e6153f7436494285a2f72ed75e6e68c43862224aac2a0d4d902ce",
+      "bytes": 315722
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png": {
+      "sha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "bytes": 150928
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-idle-default.png": {
+      "sha256": "5ec6135355522dce2b0cf7fca5fceb1ae2644ae83cfb229271c0e3efd724f498",
+      "bytes": 149009
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-avp-desktop-rest-idle-default.png": {
+      "sha256": "ed580db70fe459392719ae0e3adb3953929b9ab1b68eadc4a48ff616e011415d",
+      "bytes": 462670
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-avp-portrait-tall-rest-idle-default.png": {
+      "sha256": "f91ce4e3bc1eb60acc663065f71888724ecb80fc7cd89ef7938f5fe0c5a1b69c",
+      "bytes": 306295
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png": {
+      "sha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46",
+      "bytes": 211122
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "0f346c1affd4bb160d95273aa372ce5ef154d34c9e535aafb9217dd635fc19c5",
+      "bytes": 452153
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "ee4bde1550f0cfcb12df84f59b882211cbf5b87727ff87663738f333bf9dd4f2",
+      "bytes": 297767
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "bb0efaf3d58cd48f84db0c0af35095a641cf14e06f263370a22bb3b67b62c2e5",
+      "bytes": 205506
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-feral-desktop-rest-idle-default.png": {
+      "sha256": "cabbc990035c5b828cf9b165c6eb6f85453b170be994c33d3ca62d4f3c69c91a",
+      "bytes": 472814
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-feral-portrait-tall-rest-idle-default.png": {
+      "sha256": "2d5609d1ef470c95f30c35b67fabd057c920e8980379d5f74b35dfc62ed6a579",
+      "bytes": 311104
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png": {
+      "sha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "bytes": 215040
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-desktop-rest-heal-extended.png": {
+      "sha256": "2d62d826e02ecd859b6a3cf81aef13ee77f26a79a61fa4883c65fd50dfd8cae1",
+      "bytes": 375119
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-desktop-rest-idle-extended.png": {
+      "sha256": "e9e6db6fcfd45b0faa0c9428b964f782579b8966db30da22f1f3c20bdb29b395",
+      "bytes": 415780
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-portrait-tall-rest-heal-extended.png": {
+      "sha256": "7cf3eb5938bcbdea3afd76bdc71947541f2904a1db824f15ebb9f468302e3e9d",
+      "bytes": 261517
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-portrait-tall-rest-idle-extended.png": {
+      "sha256": "65b25f41b5cdc6284ae212548611744bfa0ccf79dfba440c1fdcf250484b36d4",
+      "bytes": 280391
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png": {
+      "sha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba",
+      "bytes": 182794
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png": {
+      "sha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87",
+      "bytes": 198975
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-classic-desktop-rest-heal-extended.png": {
+      "sha256": "b4b9084998be27a2c817b2991c86ffb2061dd2a5e5fee325368c0493c310bcf1",
+      "bytes": 335368
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-classic-desktop-rest-idle-extended.png": {
+      "sha256": "b1c30189b3c1144aec78354d9eb889d5181d1ce399a165ed676d3d7b10267b7c",
+      "bytes": 387479
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-classic-portrait-tall-rest-heal-extended.png": {
+      "sha256": "082e013e45c295244af5714ae81026aa0bc6732f7b3a735cc8c8dc2ae2ad1edf",
+      "bytes": 242016
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-classic-portrait-tall-rest-idle-extended.png": {
+      "sha256": "d552aa4b7b9fa5fa2dc864de2eb0ab515ae8b2b76b43f6fa3c30debb9ba94245",
+      "bytes": 270490
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-classic-reference-4x3-rest-heal-extended.png": {
+      "sha256": "0ed04c64860e0241c80c882277138c435ee3ce52958f4a239390408635b04e24",
+      "bytes": 166432
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-classic-reference-4x3-rest-idle-extended.png": {
+      "sha256": "e2c825dd7b0fb841bedfb314362a2a32590688b385f549c2caeb6aa93b57c293",
+      "bytes": 190432
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-desktop-rest-heal-extended.png": {
+      "sha256": "ad9a12376a78c515c38ffa745016e87d489bcff999e9b71dcbc554195e45d67a",
+      "bytes": 372739
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-desktop-rest-idle-extended.png": {
+      "sha256": "8cf4d3b4dbd451a25d836efe96c7fc33fc19ed4bba7e647b297a7bb60e3382cd",
+      "bytes": 412003
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-heal-extended.png": {
+      "sha256": "cb2ca25600b4bcdb0e20e6e12347ba0af3d844d1a9adcd54030bc8c29283927a",
+      "bytes": 257682
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-idle-extended.png": {
+      "sha256": "bc62cfd3cd7c866dea700a5a62934e08d1510fb493369f95b2dee13566fe420e",
+      "bytes": 286583
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png": {
+      "sha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "bytes": 182024
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png": {
+      "sha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "bytes": 201638
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-folded-command.log": {
+      "sha256": "1e38f3db67dddd83b0938f734d1132dad8f5efb21dc0b37127c6ff89aa200af3",
+      "bytes": 693
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-folded/browser-report.json": {
+      "sha256": "5549b9b4c59d6565f1f52ab887de4034c1950eddc72116318434b2f7703eb12a",
+      "bytes": 142846
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-folded/reference-weapon-wristblades-avp-reference-4x3-rest-idle-folded.png": {
+      "sha256": "90bceb909e121b30c643283737a15e82a0b4ce92fb6eb5b85e159a64a7505688",
+      "bytes": 204546
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-folded/reference-weapon-wristblades-classic-reference-4x3-rest-idle-folded.png": {
+      "sha256": "101cbe5acbef8af306334b3e691f51981cd4aa5bbffe2b3586456269d69d4e7b",
+      "bytes": 183018
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-folded/reference-weapon-wristblades-feral-reference-4x3-rest-idle-folded.png": {
+      "sha256": "d2482e667f1576432b573a8d61c1077ba5d269f93bafe6f679b406e57f02f53e",
+      "bytes": 177187
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-legacy-command.log": {
+      "sha256": "6d3e43b3ef09a96135de7715dca47b8b9f4624eee65dfe5fcf770d3ec757e954",
+      "bytes": 1103
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-legacy/browser-report.json": {
+      "sha256": "703b33df96e27e6a9eab320f7fe9cf56ce270658d71cac28d664cc20b585b319",
+      "bytes": 149832
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-legacy/reference-gear-netgun-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "c96ac4d3b27774ece1c34df4e3573b91fbefb52f11e611f86c750c8da9563362",
+      "bytes": 155269
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-legacy/reference-weapon-combistick-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "1e77490288d57e9fc2fa60aa10accb28036e74e7c3f7477960f4b4a96bf1ba81",
+      "bytes": 138873
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-legacy/reference-weapon-smart-disc-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "f6ad1a436ced3e17b163674b5d91916d7e1790f2a466638d9bead751d6ddf843",
+      "bytes": 155498
+    },
+    "production/fps-reference-20261212/final-attempt-01/gallery-legacy/reference-weapon-sword-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "7be0327bf92d376766e4547a304867226b7e5f1b9a61ad2f9253aa8425f4a531",
+      "bytes": 175714
+    },
+    "production/fps-reference-20261212/final-attempt-01/isles-command.log": {
+      "sha256": "a91f5df9acc27a681678da0923b278b027dcac739d3eda210f4ac272d38323ba",
+      "bytes": 582
+    },
+    "production/fps-reference-20261212/final-attempt-01/isles/browser-report.json": {
+      "sha256": "6656301e50f9316ab2586158c6b288383140a93b76e84e7b437e07f1442e6eea",
+      "bytes": 358948
+    },
+    "production/fps-reference-20261212/final-attempt-01/isles/isles-computer-charging-overlay.png": {
+      "sha256": "299370525f773c9ad17c4fe46da7dc4c1f00a9e02d210300ac62e0c27e6996cd",
+      "bytes": 287261
+    },
+    "production/fps-reference-20261212/final-attempt-01/isles/isles-computer-charging-viewport.png": {
+      "sha256": "f2352749d91303a5d9cbe7e9c0099e2defeba2014dab5ceac6732ff8bf2e0f4d",
+      "bytes": 204211
+    },
+    "production/fps-reference-20261212/final-attempt-01/isles/isles-fixed-computer-overlay.png": {
+      "sha256": "d98ab92f6b9a48c33f4d2b204aab20ee19b587975073611d6fa52f0aca1efbb1",
+      "bytes": 285839
+    },
+    "production/fps-reference-20261212/final-attempt-01/isles/isles-fixed-computer-viewport.png": {
+      "sha256": "7568e95d6224a8a6aed186fd1daadbe5bdec649d0fc57c713bc67467c8fb4df9",
+      "bytes": 205882
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-fixed-portrait-command.log": {
+      "sha256": "5c4f0ffc1966605f5fca296829719b668ed9c4f9c4a6f50fcd42e4c09a7d8157",
+      "bytes": 925
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-fixed-portrait/browser-report.json": {
+      "sha256": "9a4961fb99087abf17c7dc8385f3495476cb450ec66279983d194580daa703e1",
+      "bytes": 709567
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-fixed-portrait/native-computer-charging-canvas.png": {
+      "sha256": "2d525ba22b0352b5c3694b6075c478e3d75a93e70d62677882367c9ae727bf84",
+      "bytes": 485245
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-fixed-portrait/native-computer-charging-viewport.png": {
+      "sha256": "7a1bd657f7eb2580c882063e1b2b66c4bcc5b2ceee1fcf0118dea006740e9b83",
+      "bytes": 377971
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-fixed-portrait/native-computer-idle-canvas.png": {
+      "sha256": "beecfbdde28065517079af0e11947ed0ca9f8c43d549147c5c1b5d2057e5bd04",
+      "bytes": 484870
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-fixed-portrait/native-computer-idle-viewport.png": {
+      "sha256": "2479393f25aaf907e462f11542fcd80c45c35874b1f43417237e0623ff3ade79",
+      "bytes": 374083
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile-command.log": {
+      "sha256": "7b20d43b4272ba3376b65b56a1b3133d2ea5aedf8e6187b7c4c87b9f85269137",
+      "bytes": 1106
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/browser-report.json": {
+      "sha256": "a79c84a3042cf5cd0ccec8685a3ef0185cd807db9926a71fc330d67c1917ea99",
+      "bytes": 1120901
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/native-computer-charging-canvas.png": {
+      "sha256": "304e43ee7ff5664d131dd60b4ace65e0baadd1eba572ddc5561fee460f9216ba",
+      "bytes": 1474473
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/native-computer-charging-viewport.png": {
+      "sha256": "1a4fcf549abd799d7b00906c944be3c5c3db893d7318558f5b5515cfbb144d6e",
+      "bytes": 966108
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/native-computer-idle-canvas.png": {
+      "sha256": "e6d385661f810aeffe3d97d313fdfdaf03b4f281ce6b94059fa0a9a5ccaebdbf",
+      "bytes": 1474248
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/native-computer-idle-viewport.png": {
+      "sha256": "d6f86cf1b2e1b6402a575a9acf4f40bbaaf10b03958fa4e2dd31b0003a934bf3",
+      "bytes": 960987
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/native-medical-application-canvas.png": {
+      "sha256": "7ca422761ebfeb24625dfe44a43018856d22dc7ae44f829b04497a22a3b47201",
+      "bytes": 1492962
+    },
+    "production/fps-reference-20261212/final-attempt-01/native-mobile/native-medical-preparation-canvas.png": {
+      "sha256": "13332dd5106fea8adda7a614d0ddb6bb8f2fab0e20a86d8346d27bd05edf0f97",
+      "bytes": 1492888
+    },
+    "production/fps-reference-20261212/final-attempt-01/preview-selections/avp-4x3/browser-report.json": {
+      "sha256": "94784d31d1759f5869cb087e966863ae75e998ecb6897debf51d3aa08cc4ca4a",
+      "bytes": 44462
+    },
+    "production/fps-reference-20261212/final-attempt-01/preview-selections/classic-4x3/browser-report.json": {
+      "sha256": "db50e42dd9935badaf66098f9898113ac245e6a75d265cea723d1c2adc385ff4",
+      "bytes": 47468
+    },
+    "production/fps-reference-20261212/final-attempt-01/preview-selections/feral-4x3/browser-report.json": {
+      "sha256": "72db2afa56f547c67887fe6feb917a50d91402624db8549f94a87004b63c52ab",
+      "bytes": 44396
+    },
+    "production/fps-reference-20261212/final-attempt-01/previews/avp-4x3/contact-sheet.json": {
+      "sha256": "06753f7ba615e0557f7c73f541040805606079cb99901e4f53c693cbc42952ef",
+      "bytes": 3037
+    },
+    "production/fps-reference-20261212/final-attempt-01/previews/avp-4x3/reference-compositions.png": {
+      "sha256": "15097eb73e0db92a4f82401c5200ffa22eceedc718967cf642ecd9fe0c9bb556",
+      "bytes": 379468
+    },
+    "production/fps-reference-20261212/final-attempt-01/previews/classic-4x3/contact-sheet.json": {
+      "sha256": "88c3457f70f51f36afe85af4c6c52d8c5ac4e89c30120ca75fcd3895e98614c5",
+      "bytes": 3085
+    },
+    "production/fps-reference-20261212/final-attempt-01/previews/classic-4x3/reference-compositions.png": {
+      "sha256": "da893806423168e8a327373f7d7843a14bd8ac6622d6beb2fd5ddb54a3e41a2e",
+      "bytes": 367561
+    },
+    "production/fps-reference-20261212/final-attempt-01/previews/feral-4x3/contact-sheet.json": {
+      "sha256": "d47f1ab14d1b309b055475243c3353fda9495ee82f25f94c310594618cf1acd2",
+      "bytes": 3061
+    },
+    "production/fps-reference-20261212/final-attempt-01/previews/feral-4x3/reference-compositions.png": {
+      "sha256": "8475d55299c06fb7b625652760092a58734e810cc32b61eedec3643aed59be8a",
+      "bytes": 384434
+    },
+    "production/fps-reference-20261212/final-attempt-01/qualification.json": {
+      "sha256": "8b900e102789ce39ea1b8ff93645d011f3590279154988ebc6ebf1d5cfc350d6",
+      "bytes": 6052
+    },
+    "production/fps-reference-20261212/final/gallery-core-command.log": {
+      "sha256": "12f656442973787dc3a1354ce403bab333d88b4eeeeba57a3d548b7a2c17c785",
+      "bytes": 2867
+    },
+    "production/fps-reference-20261212/final/gallery-core/browser-report.json": {
+      "sha256": "95b47213239dbba4692af6242ee2187599d34eb2c4b948c3daf8a95546d179b9",
+      "bytes": 555491
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-desktop-rest-charge-default.png": {
+      "sha256": "d4b002e23f31f87b143f0d5bad3ad5ec90c96193dfa2daf710bee92a5f8901b7",
+      "bytes": 328773
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-desktop-rest-idle-default.png": {
+      "sha256": "dcbaf2b8107cb14ff2107469781c1895afea57d2734e8139ee36326d0f4751f4",
+      "bytes": 325227
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-portrait-tall-rest-charge-default.png": {
+      "sha256": "ad4ac63547425568a72e4b02dad2c66aeb756cd137b417373cb9d2eafc4b8c50",
+      "bytes": 315301
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-portrait-tall-rest-idle-default.png": {
+      "sha256": "612d1c96451325308fa300ba5effb0c0a615fb598e35c38fc5b78f3d4a30110a",
+      "bytes": 313590
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png": {
+      "sha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3",
+      "bytes": 151139
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-idle-default.png": {
+      "sha256": "edf485fffd2bdeb4883204491245e4dc33a040616f33b6b3ad6ceee9dabfcd11",
+      "bytes": 149309
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-desktop-rest-charge-default.png": {
+      "sha256": "50a0b0878e01e89f60e2f50d6eeb8ed5fdefb0419aa8304f22944600b9818c6b",
+      "bytes": 325104
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-desktop-rest-idle-default.png": {
+      "sha256": "15af7d285f78acbbd740e0c909ec540fe0e88f08f78db33fa8e3b4f590ef01c8",
+      "bytes": 321540
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-portrait-tall-rest-charge-default.png": {
+      "sha256": "042dd73e725f6899651f6299429aaf047fa1a0e171b7ac2959bd4a5519fafc47",
+      "bytes": 304051
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "65f1c2521e883f0c0e4dcbee28bb2cac042f2b2d88dc3116dd37f33249ec2073",
+      "bytes": 302295
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-reference-4x3-rest-charge-default.png": {
+      "sha256": "9ddd67c83f7aa4fd5dba5785ec0db773b6e739ae6105a2df66fe8e55a79399ed",
+      "bytes": 149116
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "8062acce0bb0b299f04be7811ec37185ce0d3885c6ecb9fb4a9085b464288e9b",
+      "bytes": 147254
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-desktop-rest-charge-default.png": {
+      "sha256": "de1e68590d2cfd0bc56d34606e59a0ef4f596177739b2c18f2e7672df95cae69",
+      "bytes": 327344
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-desktop-rest-idle-default.png": {
+      "sha256": "0df45af70ff2b1f23a1a8b3f442a03c6f1d2c8aa6e440e133689cd97fb5e9702",
+      "bytes": 323594
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-portrait-tall-rest-charge-default.png": {
+      "sha256": "32d57091765fca7ca5ce0dd52f51bf2d229b285aa2ceae29a1b5a5109d679977",
+      "bytes": 317523
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-portrait-tall-rest-idle-default.png": {
+      "sha256": "a64166a4fe6e6153f7436494285a2f72ed75e6e68c43862224aac2a0d4d902ce",
+      "bytes": 315722
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png": {
+      "sha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "bytes": 150928
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-idle-default.png": {
+      "sha256": "5ec6135355522dce2b0cf7fca5fceb1ae2644ae83cfb229271c0e3efd724f498",
+      "bytes": 149009
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-desktop-rest-idle-default.png": {
+      "sha256": "ed580db70fe459392719ae0e3adb3953929b9ab1b68eadc4a48ff616e011415d",
+      "bytes": 462670
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-portrait-tall-rest-idle-default.png": {
+      "sha256": "f91ce4e3bc1eb60acc663065f71888724ecb80fc7cd89ef7938f5fe0c5a1b69c",
+      "bytes": 306295
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png": {
+      "sha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46",
+      "bytes": 211122
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-classic-desktop-rest-idle-default.png": {
+      "sha256": "0f346c1affd4bb160d95273aa372ce5ef154d34c9e535aafb9217dd635fc19c5",
+      "bytes": 452153
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-classic-portrait-tall-rest-idle-default.png": {
+      "sha256": "ee4bde1550f0cfcb12df84f59b882211cbf5b87727ff87663738f333bf9dd4f2",
+      "bytes": 297767
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "bb0efaf3d58cd48f84db0c0af35095a641cf14e06f263370a22bb3b67b62c2e5",
+      "bytes": 205506
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-desktop-rest-idle-default.png": {
+      "sha256": "cabbc990035c5b828cf9b165c6eb6f85453b170be994c33d3ca62d4f3c69c91a",
+      "bytes": 472814
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-portrait-tall-rest-idle-default.png": {
+      "sha256": "2d5609d1ef470c95f30c35b67fabd057c920e8980379d5f74b35dfc62ed6a579",
+      "bytes": 311104
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png": {
+      "sha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "bytes": 215040
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-desktop-rest-heal-extended.png": {
+      "sha256": "2d62d826e02ecd859b6a3cf81aef13ee77f26a79a61fa4883c65fd50dfd8cae1",
+      "bytes": 375119
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-desktop-rest-idle-extended.png": {
+      "sha256": "e9e6db6fcfd45b0faa0c9428b964f782579b8966db30da22f1f3c20bdb29b395",
+      "bytes": 415780
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-portrait-tall-rest-heal-extended.png": {
+      "sha256": "7cf3eb5938bcbdea3afd76bdc71947541f2904a1db824f15ebb9f468302e3e9d",
+      "bytes": 261517
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-portrait-tall-rest-idle-extended.png": {
+      "sha256": "65b25f41b5cdc6284ae212548611744bfa0ccf79dfba440c1fdcf250484b36d4",
+      "bytes": 280391
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png": {
+      "sha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba",
+      "bytes": 182794
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png": {
+      "sha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87",
+      "bytes": 198975
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-desktop-rest-heal-extended.png": {
+      "sha256": "b4b9084998be27a2c817b2991c86ffb2061dd2a5e5fee325368c0493c310bcf1",
+      "bytes": 335368
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-desktop-rest-idle-extended.png": {
+      "sha256": "b1c30189b3c1144aec78354d9eb889d5181d1ce399a165ed676d3d7b10267b7c",
+      "bytes": 387479
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-portrait-tall-rest-heal-extended.png": {
+      "sha256": "082e013e45c295244af5714ae81026aa0bc6732f7b3a735cc8c8dc2ae2ad1edf",
+      "bytes": 242016
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-portrait-tall-rest-idle-extended.png": {
+      "sha256": "d552aa4b7b9fa5fa2dc864de2eb0ab515ae8b2b76b43f6fa3c30debb9ba94245",
+      "bytes": 270490
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-reference-4x3-rest-heal-extended.png": {
+      "sha256": "0ed04c64860e0241c80c882277138c435ee3ce52958f4a239390408635b04e24",
+      "bytes": 166432
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-reference-4x3-rest-idle-extended.png": {
+      "sha256": "e2c825dd7b0fb841bedfb314362a2a32590688b385f549c2caeb6aa93b57c293",
+      "bytes": 190432
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-desktop-rest-heal-extended.png": {
+      "sha256": "ad9a12376a78c515c38ffa745016e87d489bcff999e9b71dcbc554195e45d67a",
+      "bytes": 372739
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-desktop-rest-idle-extended.png": {
+      "sha256": "8cf4d3b4dbd451a25d836efe96c7fc33fc19ed4bba7e647b297a7bb60e3382cd",
+      "bytes": 412003
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-heal-extended.png": {
+      "sha256": "cb2ca25600b4bcdb0e20e6e12347ba0af3d844d1a9adcd54030bc8c29283927a",
+      "bytes": 257682
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-idle-extended.png": {
+      "sha256": "bc62cfd3cd7c866dea700a5a62934e08d1510fb493369f95b2dee13566fe420e",
+      "bytes": 286583
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png": {
+      "sha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "bytes": 182024
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png": {
+      "sha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "bytes": 201638
+    },
+    "production/fps-reference-20261212/final/gallery-folded-command.log": {
+      "sha256": "7fece5a76c16763a3d920266f58de4fd944300627a9f996197154498ab455a27",
+      "bytes": 693
+    },
+    "production/fps-reference-20261212/final/gallery-folded/browser-report.json": {
+      "sha256": "1827c860342da06edfbe7c9b000604bee1cf53e20132782d855fd212258f3143",
+      "bytes": 142846
+    },
+    "production/fps-reference-20261212/final/gallery-folded/reference-weapon-wristblades-avp-reference-4x3-rest-idle-folded.png": {
+      "sha256": "90bceb909e121b30c643283737a15e82a0b4ce92fb6eb5b85e159a64a7505688",
+      "bytes": 204546
+    },
+    "production/fps-reference-20261212/final/gallery-folded/reference-weapon-wristblades-classic-reference-4x3-rest-idle-folded.png": {
+      "sha256": "101cbe5acbef8af306334b3e691f51981cd4aa5bbffe2b3586456269d69d4e7b",
+      "bytes": 183018
+    },
+    "production/fps-reference-20261212/final/gallery-folded/reference-weapon-wristblades-feral-reference-4x3-rest-idle-folded.png": {
+      "sha256": "d2482e667f1576432b573a8d61c1077ba5d269f93bafe6f679b406e57f02f53e",
+      "bytes": 177187
+    },
+    "production/fps-reference-20261212/final/gallery-legacy-command.log": {
+      "sha256": "5f5e11887879be0e4b6cc9a0877a80ed6b97a91c506fdd0e810cfd455b086a17",
+      "bytes": 1103
+    },
+    "production/fps-reference-20261212/final/gallery-legacy/browser-report.json": {
+      "sha256": "d65f58499d1ecd2fd4968238d6a74e2cb1d5a1e3dd0bb3185980d3da1986114d",
+      "bytes": 149832
+    },
+    "production/fps-reference-20261212/final/gallery-legacy/reference-gear-netgun-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "c96ac4d3b27774ece1c34df4e3573b91fbefb52f11e611f86c750c8da9563362",
+      "bytes": 155269
+    },
+    "production/fps-reference-20261212/final/gallery-legacy/reference-weapon-combistick-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "1e77490288d57e9fc2fa60aa10accb28036e74e7c3f7477960f4b4a96bf1ba81",
+      "bytes": 138873
+    },
+    "production/fps-reference-20261212/final/gallery-legacy/reference-weapon-smart-disc-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "f6ad1a436ced3e17b163674b5d91916d7e1790f2a466638d9bead751d6ddf843",
+      "bytes": 155498
+    },
+    "production/fps-reference-20261212/final/gallery-legacy/reference-weapon-sword-classic-reference-4x3-rest-idle-default.png": {
+      "sha256": "7be0327bf92d376766e4547a304867226b7e5f1b9a61ad2f9253aa8425f4a531",
+      "bytes": 175714
+    },
+    "production/fps-reference-20261212/final/isles-command.log": {
+      "sha256": "e3648137aa5b4885f7adcb893fc5c7131c9ab087ce74411a74eec9c88fe020b2",
+      "bytes": 613
+    },
+    "production/fps-reference-20261212/final/isles/browser-report.json": {
+      "sha256": "cdd1d6d46601f4a116a59692518a54c161f65d114ba50f321fa407c4f74eff4b",
+      "bytes": 372350
+    },
+    "production/fps-reference-20261212/final/isles/isles-computer-charging-overlay.png": {
+      "sha256": "451a98376e26f17b2a004ea298d4c54a9974aa2990eb51cafd023db51b46163c",
+      "bytes": 288725
+    },
+    "production/fps-reference-20261212/final/isles/isles-computer-charging-viewport.png": {
+      "sha256": "c2f5441a099a76ad561e2e7a7e3f602ec66ce702712e003019156b0fea2e149d",
+      "bytes": 205100
+    },
+    "production/fps-reference-20261212/final/isles/isles-fixed-computer-overlay.png": {
+      "sha256": "1ce010f207af390c77368daafdbcc3f3c8ad47c2ad57325798a13435abc67db3",
+      "bytes": 286870
+    },
+    "production/fps-reference-20261212/final/isles/isles-fixed-computer-viewport.png": {
+      "sha256": "182a459aae8c1fc58c3da58b092f50a86d2a19431cae2c662ec363d955a75897",
+      "bytes": 207085
+    },
+    "production/fps-reference-20261212/final/native-fixed-portrait-command.log": {
+      "sha256": "9b9f3374249fe72d57992fd1fe9da0f362ca35a8c68ba11188f2e88fdd264a4d",
+      "bytes": 964
+    },
+    "production/fps-reference-20261212/final/native-fixed-portrait/browser-report.json": {
+      "sha256": "79fa4c4ff1e152bffec0139e6c36b1ec44a1ff7dd907875815c6d5a54c512474",
+      "bytes": 725542
+    },
+    "production/fps-reference-20261212/final/native-fixed-portrait/native-computer-charging-canvas.png": {
+      "sha256": "6ec0388adaa4bb0371f259f9c6dc7559224f91af96fba1040928344bd0a7dfca",
+      "bytes": 485177
+    },
+    "production/fps-reference-20261212/final/native-fixed-portrait/native-computer-charging-viewport.png": {
+      "sha256": "89c768bb91586ccfdcd86d915619fbb2f664850a1fcf5246584204df62d9e48d",
+      "bytes": 378147
+    },
+    "production/fps-reference-20261212/final/native-fixed-portrait/native-computer-idle-canvas.png": {
+      "sha256": "9ea7ffd32c24ecc142bca3da37159ce6c71c4445b8803f775489cd141391412a",
+      "bytes": 485741
+    },
+    "production/fps-reference-20261212/final/native-fixed-portrait/native-computer-idle-viewport.png": {
+      "sha256": "3846f92af15e6d5e8fb12dde034a3726d7c2f0e2e4a55dc61ece7683b1adf5c1",
+      "bytes": 374791
+    },
+    "production/fps-reference-20261212/final/native-mobile-command.log": {
+      "sha256": "c92eb925a22bf6efe826fee76a6bf841562a6c2526c182a5a215c72d00d96808",
+      "bytes": 1145
+    },
+    "production/fps-reference-20261212/final/native-mobile/browser-report.json": {
+      "sha256": "b1157e625e0b77d31334118ab0d4590b1d8ce3abd4a0847a0776fe2f21e242d7",
+      "bytes": 1146044
+    },
+    "production/fps-reference-20261212/final/native-mobile/native-computer-charging-canvas.png": {
+      "sha256": "fb89fff9da0d4c6fec40433b1ba35d798ad058393482bd71893bafd01741a120",
+      "bytes": 1475094
+    },
+    "production/fps-reference-20261212/final/native-mobile/native-computer-charging-viewport.png": {
+      "sha256": "3a5fe540630860c560a559e7b64c66df18847edacdb1c2b84885cba2c7e60c55",
+      "bytes": 967307
+    },
+    "production/fps-reference-20261212/final/native-mobile/native-computer-idle-canvas.png": {
+      "sha256": "edf5678c5fed6080116e3599eb989ff9fbb040d497700e3a4e09d0963f650a7a",
+      "bytes": 1475249
+    },
+    "production/fps-reference-20261212/final/native-mobile/native-computer-idle-viewport.png": {
+      "sha256": "456aac581274183abe09e6ff95550b1bc0b037255d229f633a44f29c7cb8aaff",
+      "bytes": 962222
+    },
+    "production/fps-reference-20261212/final/native-mobile/native-medical-application-canvas.png": {
+      "sha256": "db34bcf588cc6eb7595830794096b9418e5c7bf4cdc2312ada0547c922f9e859",
+      "bytes": 1492576
+    },
+    "production/fps-reference-20261212/final/native-mobile/native-medical-preparation-canvas.png": {
+      "sha256": "131d2ca199e1f91b9b49e9efafee7fdbdf28b799476e4d7967de3e5880b21df7",
+      "bytes": 1492670
+    },
+    "production/fps-reference-20261212/final/preview-selections/avp-4x3/browser-report.json": {
+      "sha256": "bf773d52d523284e9681134200dc826c6dce263e5c5eb32c2b24831885ae25f5",
+      "bytes": 44546
+    },
+    "production/fps-reference-20261212/final/preview-selections/classic-4x3/browser-report.json": {
+      "sha256": "b44836075a148b207de91d741a75328827562fa6abcebf2bcb501c8a76dbb3fe",
+      "bytes": 47552
+    },
+    "production/fps-reference-20261212/final/preview-selections/feral-4x3/browser-report.json": {
+      "sha256": "ae012c3a7d024b31bc293a6cace5af223c7938dcbefdb3df060f0849bfa15935",
+      "bytes": 44480
+    },
+    "production/fps-reference-20261212/final/previews/README.md": {
+      "sha256": "a5ddcfb3d0f278d5da486ca7e3af954573336b61d674b463625f9ed3f76a884d",
+      "bytes": 5236
+    },
+    "production/fps-reference-20261212/final/previews/avp-4x3/contact-sheet.json": {
+      "sha256": "b06679057ebe4a5a8397245dd8ea6fb97441f39a8ab993c697ef6877d6d89d5f",
+      "bytes": 3037
+    },
+    "production/fps-reference-20261212/final/previews/avp-4x3/reference-compositions.png": {
+      "sha256": "15097eb73e0db92a4f82401c5200ffa22eceedc718967cf642ecd9fe0c9bb556",
+      "bytes": 379468
+    },
+    "production/fps-reference-20261212/final/previews/classic-4x3/contact-sheet.json": {
+      "sha256": "6a46f7fe178843bf0be9aa06089bc3adda00267830efa413122962def74c07d0",
+      "bytes": 3085
+    },
+    "production/fps-reference-20261212/final/previews/classic-4x3/reference-compositions.png": {
+      "sha256": "da893806423168e8a327373f7d7843a14bd8ac6622d6beb2fd5ddb54a3e41a2e",
+      "bytes": 367561
+    },
+    "production/fps-reference-20261212/final/previews/feral-4x3/contact-sheet.json": {
+      "sha256": "edd1d709b97d39a16e4435c35746acd2f005cffd00818219aa9d0695550ad3a0",
+      "bytes": 3061
+    },
+    "production/fps-reference-20261212/final/previews/feral-4x3/reference-compositions.png": {
+      "sha256": "8475d55299c06fb7b625652760092a58734e810cc32b61eedec3643aed59be8a",
+      "bytes": 384434
+    },
+    "production/fps-reference-20261212/final/previews/provenance-index.json": {
+      "sha256": "7268f03fb5e26dc69a00470a8ffb498cd7902d120e0cdc28d484e722ad257924",
+      "bytes": 3651
+    },
+    "production/fps-reference-20261212/final/qualification.json": {
+      "sha256": "05b06cbdc42858ffa378b216085c436af73870184d94213a84491762ff8a16ac",
+      "bytes": 6052
+    },
+    "production/fps-reference-20261212/generated-assets.json": {
+      "sha256": "46d4ad7063d8ef7587e96deb0684ef897760a509820ed7975f0a908e74784a00",
+      "bytes": 8299
+    },
+    "production/fps-reference-20261212/harness-audit-resolution.json": {
+      "sha256": "498b6dc6ffc7d16918b5be986220b19dc0a31cab823a76910ec5a5f8b525302e",
+      "bytes": 1210
+    },
+    "production/fps-reference-20261212/harness-audit.json": {
+      "sha256": "1e22b0c1bcc6261669cead5ccc3de789cdf76eadce70fd39b6eb31968e3e1fa6",
+      "bytes": 3755
+    },
+    "production/fps-reference-20261212/hosts-contract.json": {
+      "sha256": "da9122d66b5831722867ccc47d9cbcc3bf9985490005646a18a08d200ff62b59",
+      "bytes": 3005
+    },
+    "production/fps-reference-20261212/hosts-fix-contract.json": {
+      "sha256": "af7835fd2bee3cf48a677ac9a511b54e67b4efe03482db37497142e8e5b7f79b",
+      "bytes": 2210
+    },
+    "production/fps-reference-20261212/hosts-fix-lint.log": {
+      "sha256": "1420533e51456aa46ff74a64a63271d0615b32b2d429d0ac772f4a97b3cb5548",
+      "bytes": 149
+    },
+    "production/fps-reference-20261212/hosts-fix-tests.log": {
+      "sha256": "02ae81f0cdae9c2f9a9f076f1a4ae414f5e812da129a9b160ed5fe926882b327",
+      "bytes": 1737
+    },
+    "production/fps-reference-20261212/hosts-lint.log": {
+      "sha256": "1420533e51456aa46ff74a64a63271d0615b32b2d429d0ac772f4a97b3cb5548",
+      "bytes": 149
+    },
+    "production/fps-reference-20261212/hosts-occlusion-checks.json": {
+      "sha256": "6df81e9a45c4311559d7cc1a78d0396c0ebded9f2607daf5b5d1cb210ac1f5f4",
+      "bytes": 1615
+    },
+    "production/fps-reference-20261212/hosts-occlusion-lint.log": {
+      "sha256": "1420533e51456aa46ff74a64a63271d0615b32b2d429d0ac772f4a97b3cb5548",
+      "bytes": 149
+    },
+    "production/fps-reference-20261212/hosts-occlusion-tests.log": {
+      "sha256": "0fb2d8bdf65044a78c23975c4ce2e27528994160ce9d8c4833a1c75a49893f84",
+      "bytes": 7805
+    },
+    "production/fps-reference-20261212/hosts-tests.log": {
+      "sha256": "bafc722cf5f5d050404ecaa1f2e47322158f485ad4cb9deb45354b9cd00774a5",
+      "bytes": 10302
+    },
+    "production/fps-reference-20261212/hud-before-bottom-inset/archive-note.json": {
+      "sha256": "6fbde5d1b00edccd6a20a32e2284cfc9af63f8fbec162684d1520ae34e2d00fc",
+      "bytes": 270
+    },
+    "production/fps-reference-20261212/hud-before-bottom-inset/hud-contract.json": {
+      "sha256": "4177366c1218417539a1a0e2def98622dc06557b8a478bfe88b44f002fb83029",
+      "bytes": 3008
+    },
+    "production/fps-reference-20261212/hud-before-bottom-inset/hud-lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "production/fps-reference-20261212/hud-before-bottom-inset/hud-tests.log": {
+      "sha256": "a455991bcc6be2dd7ea0e86b9e9420f39b590aa9087cea04a6e1b40652d2ba5c",
+      "bytes": 4908
+    },
+    "production/fps-reference-20261212/hud-contract.json": {
+      "sha256": "f1f43e0af99e1cc76deac48bfd3f1db1ce0f08be76ade54ad80836d83a2bbdbf",
+      "bytes": 3628
+    },
+    "production/fps-reference-20261212/hud-lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "production/fps-reference-20261212/hud-tests.log": {
+      "sha256": "d5d98e3d8dc46b8e2bbb84e2b74dd3f24056a4954b3672e4cc82394137226cdd",
+      "bytes": 5464
+    },
+    "production/fps-reference-20261212/isles-visibility-preflight-01/browser-report.json": {
+      "sha256": "cd60378ca3e9445aa28d3fa956d52782c39ae7c252123ed81f30eb8f7c2ef555",
+      "bytes": 372137
+    },
+    "production/fps-reference-20261212/isles-visibility-preflight-01/isles-computer-charging-overlay.png": {
+      "sha256": "13389b0273f3f779642e12663a5bd5103f13bd7d27aeb8c0390fcc96104ad722",
+      "bytes": 288742
+    },
+    "production/fps-reference-20261212/isles-visibility-preflight-01/isles-computer-charging-viewport.png": {
+      "sha256": "bc3bde73c1a2410892676aa7eb6cedb23282e52dfc0627b7ec18e7271c54e516",
+      "bytes": 205083
+    },
+    "production/fps-reference-20261212/isles-visibility-preflight-01/isles-fixed-computer-overlay.png": {
+      "sha256": "95f5f5c7c728d0155c5c5f2b89fdeb8a35c2ac0f8db2d84d2cba26b8a31fdb14",
+      "bytes": 286952
+    },
+    "production/fps-reference-20261212/isles-visibility-preflight-01/isles-fixed-computer-viewport.png": {
+      "sha256": "831d902764ed05b14aa7cc882fea08e784b1284be8b9e211697fbe50765439a4",
+      "bytes": 207088
+    },
+    "production/fps-reference-20261212/lint-result.json": {
+      "sha256": "9c06b5e9929b07fd6f2472677eedf7ebd80d1f253090d9231fba0359fd3732d6",
+      "bytes": 8725
+    },
+    "production/fps-reference-20261212/lint.log": {
+      "sha256": "aee43e815592c6af154592a2397568889f9abbfd0c72ac5d79d94e98089c21e5",
+      "bytes": 1333
+    },
+    "production/fps-reference-20261212/measurements/avp-computer.json": {
+      "sha256": "7a324edceef762ed7fc5557c98b59461a17320bc1369f348d62973ab27d4ed86",
+      "bytes": 3390
+    },
+    "production/fps-reference-20261212/measurements/avp-layout-feasibility.json": {
+      "sha256": "1537fead775aa61ff1003039b2935a4f81235a71165fe4f32b708dcfdde6233a",
+      "bytes": 25779
+    },
+    "production/fps-reference-20261212/measurements/avp-medicomp.json": {
+      "sha256": "3e230cc1a1f25178574be5479edc36e9d07644d1c24e00db06cd61d5925aa51d",
+      "bytes": 3368
+    },
+    "production/fps-reference-20261212/measurements/avp-rifle.json": {
+      "sha256": "885f8882396f1da4e0dfc52ca6dbabc822ca191ad06642b88f3037f455245285",
+      "bytes": 3983
+    },
+    "production/fps-reference-20261212/measurements/avp-wristblades.json": {
+      "sha256": "602c36bdc2f160e7a9eccc7698c500c2fef4f8c03a22b3ca3efefa62ef1f7253",
+      "bytes": 3340
+    },
+    "production/fps-reference-20261212/measurements/classic-computer.json": {
+      "sha256": "b07b98d4923336f11da9b7648978960e2f30441865a17ad3222fc03160b1e575",
+      "bytes": 3377
+    },
+    "production/fps-reference-20261212/measurements/classic-layout-feasibility.json": {
+      "sha256": "efb61cbd878718b9d83bcccdc62b002268b2d4fdde86313fa8f2877d3449ff3b",
+      "bytes": 25608
+    },
+    "production/fps-reference-20261212/measurements/classic-medicomp.json": {
+      "sha256": "d26d22fead2f5e540e71e4cf041a61205c8a5b7f03fb901aead780f0cf1f0529",
+      "bytes": 3222
+    },
+    "production/fps-reference-20261212/measurements/classic-rifle-layout-study.json": {
+      "sha256": "d3611d17dd8ec3367daad8c758a6366e71c917187aeb80f34ecbf15ce5d7abf4",
+      "bytes": 4662
+    },
+    "production/fps-reference-20261212/measurements/classic-rifle.json": {
+      "sha256": "3354da039884c157c17c9dfa861eefba3a9ca00dfd5d1231aeeaf59db27bb831",
+      "bytes": 3928
+    },
+    "production/fps-reference-20261212/measurements/classic-wristblades.json": {
+      "sha256": "9dda3c2da08de988a8c8bdb8f39adf210d460be9a028c6f7efa6436ecc9c3667",
+      "bytes": 3294
+    },
+    "production/fps-reference-20261212/measurements/feral-computer.json": {
+      "sha256": "420bc9732e09a1ebfe8e143d3d6d16a48e362be0c31913855690fcecd1c0b822",
+      "bytes": 3284
+    },
+    "production/fps-reference-20261212/measurements/feral-layout-feasibility.json": {
+      "sha256": "031a130596e57eca4faf7118ac4f6fa0b1ced517548300404423f2fa91ad1557",
+      "bytes": 25375
+    },
+    "production/fps-reference-20261212/measurements/feral-medicomp.json": {
+      "sha256": "730d29629099159fbae69e8142d167f3efbce5ee7dc97482821ac0633c8208fa",
+      "bytes": 3371
+    },
+    "production/fps-reference-20261212/measurements/feral-rifle.json": {
+      "sha256": "35eae78022ae30eb52d98c51ab412c6af35e58709235564748e6fa5124e417b0",
+      "bytes": 4033
+    },
+    "production/fps-reference-20261212/measurements/feral-wristblades.json": {
+      "sha256": "9ae46ced0f673ccc31537eebf44c117ac1ca6918e34c84466ec3fe2ac9b4bd7d",
+      "bytes": 3355
+    },
+    "production/fps-reference-20261212/measurements/measure-foreground.py": {
+      "sha256": "28cb4bf162c7a7a3c75e6dd75b922b9d8925b8f203625314626dd4bd069d2510",
+      "bytes": 20705
+    },
+    "production/fps-reference-20261212/measurements/measurement-index.json": {
+      "sha256": "fd9bdfb3e5cdf978cd878380331524ec478d4137f72a5ca14a2b8104251d0b77",
+      "bytes": 2862
+    },
+    "production/fps-reference-20261212/measurements/study-foreground-layout.py": {
+      "sha256": "83c40a61a4d71921e1c2c3ebeff584c68ea97f21002a4f928b6931c4b2406ab4",
+      "bytes": 4472
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-01/browser-report.json": {
+      "sha256": "8d5018b36bf099cc2103c2fa06b7cae44fe5298f85cd46a7e26f0a77cdb9fb75",
+      "bytes": 453903
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-01/failure.png": {
+      "sha256": "1eb99d416bb0041bb31ca4445c55dc1f268945bef3f5aac0ddb27304a8dd4d8c",
+      "bytes": 421955
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-01/native-computer-charging-canvas.png": {
+      "sha256": "1a03f99561114e6609c47e7d0bd12a557195df16cb93c2500a83f1fb0f4e8627",
+      "bytes": 1474400
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-01/native-computer-charging-viewport.png": {
+      "sha256": "d8307bfbcb88db071c045c5fd14ce5f83932ffb0a939e27559173c5298cda421",
+      "bytes": 963402
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-01/native-computer-idle-canvas.png": {
+      "sha256": "e6d385661f810aeffe3d97d313fdfdaf03b4f281ce6b94059fa0a9a5ccaebdbf",
+      "bytes": 1474248
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-01/native-computer-idle-viewport.png": {
+      "sha256": "d6f86cf1b2e1b6402a575a9acf4f40bbaaf10b03958fa4e2dd31b0003a934bf3",
+      "bytes": 960987
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-02/browser-report.json": {
+      "sha256": "2a3b78dcc85a09f0d34edd5c701659ab589a15129d469f784428704067c07724",
+      "bytes": 742130
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-02/failure.png": {
+      "sha256": "5b96dc13dea7717b9c07577e2feef4c513a9525b76b96978a338bf855ffea3a1",
+      "bytes": 946730
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-02/native-computer-charging-canvas.png": {
+      "sha256": "86f98605dcfde05ce710d42997b983addb92afe43a650294e0c42a2929dd60fa",
+      "bytes": 1474748
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-02/native-computer-charging-viewport.png": {
+      "sha256": "bbf0c9cc870d6bb8c9161da06313f3921f26adde8dd5581492b0686283acd02c",
+      "bytes": 963183
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-02/native-computer-idle-canvas.png": {
+      "sha256": "e6d385661f810aeffe3d97d313fdfdaf03b4f281ce6b94059fa0a9a5ccaebdbf",
+      "bytes": 1474248
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-02/native-computer-idle-viewport.png": {
+      "sha256": "d6f86cf1b2e1b6402a575a9acf4f40bbaaf10b03958fa4e2dd31b0003a934bf3",
+      "bytes": 960987
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/browser-report.json": {
+      "sha256": "5b7c5782278304fadca246ce20947a5f4965e538a0a1cd031faf831b0dcee59a",
+      "bytes": 1121309
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/native-computer-charging-canvas.png": {
+      "sha256": "78a2c8949c23573d436b19dab894136017397fdc9558ffd6cb061c4245bc3aca",
+      "bytes": 1474245
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/native-computer-charging-viewport.png": {
+      "sha256": "3f191967881d0d849422f0215302d193058702fc391fc1af841d98f2f0e3cd67",
+      "bytes": 966143
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/native-computer-idle-canvas.png": {
+      "sha256": "e6d385661f810aeffe3d97d313fdfdaf03b4f281ce6b94059fa0a9a5ccaebdbf",
+      "bytes": 1474248
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/native-computer-idle-viewport.png": {
+      "sha256": "d6f86cf1b2e1b6402a575a9acf4f40bbaaf10b03958fa4e2dd31b0003a934bf3",
+      "bytes": 960987
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/native-medical-application-canvas.png": {
+      "sha256": "66c4792d5ea6bd44cc48b0c780a51d00c595dab689a3a4fd6925c47686ae4d93",
+      "bytes": 1493013
+    },
+    "production/fps-reference-20261212/native-mobile-preflight-03/native-medical-preparation-canvas.png": {
+      "sha256": "151a3bc50cc887af78ba59583bf3db840fa930f385c53d46e3b1db7dbfa5ca5d",
+      "bytes": 1492666
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/browser-report.json": {
+      "sha256": "787db495bcd18451f5147a45b91cb6a59cef1b70a7192aface93ad26f58136f6",
+      "bytes": 1145829
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/native-computer-charging-canvas.png": {
+      "sha256": "7c8597d2413f1a268ad14443175ce6909d04bc37527b6d4fc5390bd979e3f072",
+      "bytes": 1475499
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/native-computer-charging-viewport.png": {
+      "sha256": "db2c17c7403ec844a84fc7a68d8bca1500a05337cfef6670fa77f37cec9cda30",
+      "bytes": 967127
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/native-computer-idle-canvas.png": {
+      "sha256": "edf5678c5fed6080116e3599eb989ff9fbb040d497700e3a4e09d0963f650a7a",
+      "bytes": 1475249
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/native-computer-idle-viewport.png": {
+      "sha256": "456aac581274183abe09e6ff95550b1bc0b037255d229f633a44f29c7cb8aaff",
+      "bytes": 962222
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/native-medical-application-canvas.png": {
+      "sha256": "8c791eb5d4cbde82d6bf89c6ef119b4cf277b9e6cafa89a0a74b321cc8a4fb3d",
+      "bytes": 1493406
+    },
+    "production/fps-reference-20261212/native-visibility-preflight-01/native-medical-preparation-canvas.png": {
+      "sha256": "3b82b7921564503513cac392bdbf126c2b22695758a9031fde57a8e801866236",
+      "bytes": 1492947
+    },
+    "production/fps-reference-20261212/qa-lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "production/fps-reference-20261212/qa-plan.json": {
+      "sha256": "b3940e4070e08bfca4f9d4ab3b9edff1543f90f9e8ef9c390bbcf765f67f59d3",
+      "bytes": 4583
+    },
+    "production/fps-reference-20261212/qa-source-freeze-attempt-01.json": {
+      "sha256": "848facba346485c1a0e1908a5dca6f5ad57147e66dd7cd2e574d4c0e16e0f0ee",
+      "bytes": 1255
+    },
+    "production/fps-reference-20261212/qa-source-freeze.json": {
+      "sha256": "46db73010409961e0f295a07006bf13a5a049182e3ac6e93498e06f7868ef0e3",
+      "bytes": 1718
+    },
+    "production/fps-reference-20261212/recovery-audit.json": {
+      "sha256": "458dfbeb4694d59e3fc27f8b1ffcc756f8b4e8bdb7fe405fb8712d1865a2aeac",
+      "bytes": 13078
+    },
+    "production/fps-reference-20261212/reference-audit.md": {
+      "sha256": "7e7785137157db473ef7207b92696353eb442529baa2d1d3cb26a73198aa6e05",
+      "bytes": 9395
+    },
+    "production/fps-reference-20261212/regressions-command.txt": {
+      "sha256": "ffc27528d4a3f8e8a305d1588a80fc645e824a9e9ead84a1da2840e2320b274e",
+      "bytes": 1511
+    },
+    "production/fps-reference-20261212/regressions-result.json": {
+      "sha256": "96862a701befc5ccc19566d43a34e43a3bcdb191d2cf79f1de85f5da046c24c0",
+      "bytes": 14057
+    },
+    "production/fps-reference-20261212/regressions.log": {
+      "sha256": "8cd8879d990c4c622b0a159e611389f12106c1b959fd934863c79087631f1eba",
+      "bytes": 101327
+    },
+    "production/fps-reference-20261212/source-build-result.json": {
+      "sha256": "53570a153de17f6105612db59d2b2b368cac740c6a919f83bdd040f19ae52691",
+      "bytes": 7573
+    },
+    "production/fps-reference-20261212/source-build.log": {
+      "sha256": "b4e8b8b731f290266e5ccfd0318b2a9f6f135d6421c46c1c333a510d50d5ded6",
+      "bytes": 10591
+    },
+    "production/fps-reference-20261212/typecheck-result.json": {
+      "sha256": "5c0376ba9424878efdd21be9db96c1fd678c273b954926b2fa47a634d194ecbe",
+      "bytes": 7510
+    },
+    "production/fps-reference-20261212/typecheck.log": {
+      "sha256": "fa002320bfea9a1a6205977401d04dff6c03808867d5fd228dedfc002d486461",
+      "bytes": 285
+    },
+    "production/fps-reference-20261212/typegen-result.json": {
+      "sha256": "8ae20a44e786865e1c07e950c43bd8300ef7ffe4cf9e9a823f2e2477b3ef621c",
+      "bytes": 7523
+    },
+    "production/fps-reference-20261212/typegen.log": {
+      "sha256": "c708588b34ce63b84a277efef391f251d06cb47674dea74363f2a7b3aed2fa58",
+      "bytes": 90
+    },
+    "production/fps-reference-20261212/verify-regressions.mjs": {
+      "sha256": "e374302dca40db41f9b8fe4552707190abe8f655943a7d61ea9d4785ccbfa931",
+      "bytes": 2439
+    },
+    "production/fps-reference-20261212/verify-source.mjs": {
+      "sha256": "b55f856ccd39e03bc9d7addb96fbb3f552b9f8973e78b7641c813caa31fa4b43",
+      "bytes": 2136
+    },
+    "production/fps-reference-20261212/viewmodel-lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "production/fps-reference-20261212/viewmodel-tests.log": {
+      "sha256": "80b4d729434bf7a5e3be08178d626efb4dc3d7681486a554e5cf0c38b7a288b1",
+      "bytes": 4118
+    },
+    "production/fps-reference-20261212/visual-review-attempt-01-mapping.json": {
+      "sha256": "b9a8a6159b2218c3108018c1e4dc1ea26bf9542aae23157cd26cc76446a580df",
+      "bytes": 5602
+    },
+    "production/fps-reference-20261212/visual-review-attempt-01.json": {
+      "sha256": "2efd30deb6db16eed5c15816ab5b021a51308f2ad68d354180d61be490e3bcaf",
+      "bytes": 9609
+    },
+    "production/fps-reference-20261212/visual-review-final.json": {
+      "sha256": "502204d33be9a615c05f4edb4a54df849c4ec391d289c20c443a8cea46cc46d4",
+      "bytes": 16130
+    },
+    "production/fps-reference-20261212/visual-review-preflight-01.json": {
+      "sha256": "a77b117ce05df6432048c577adb03c74292a92f851c1416560847e8d65b40efc",
+      "bytes": 2779
+    },
+    "public/game/assets/fps/grips-v2/avp-a.png": {
+      "sha256": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+      "bytes": 2230495
+    },
+    "public/game/assets/fps/grips-v2/avp-b.png": {
+      "sha256": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+      "bytes": 2333028
+    },
+    "public/game/assets/fps/grips-v2/avp-c.png": {
+      "sha256": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+      "bytes": 2320013
+    },
+    "public/game/assets/fps/grips-v2/avp-d.png": {
+      "sha256": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+      "bytes": 2371549
+    },
+    "public/game/assets/fps/grips-v2/classic-a.png": {
+      "sha256": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+      "bytes": 2112243
+    },
+    "public/game/assets/fps/grips-v2/classic-b.png": {
+      "sha256": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+      "bytes": 2271943
+    },
+    "public/game/assets/fps/grips-v2/classic-broken-tusk-support.png": {
+      "sha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "bytes": 1689328
+    },
+    "public/game/assets/fps/grips-v2/classic-c.png": {
+      "sha256": "c1d71c87f0f6e71bcf22ff923fb230ebd92e058be6c2c55f03b3ea5468af9507",
+      "bytes": 2262950
+    },
+    "public/game/assets/fps/grips-v2/classic-d.png": {
+      "sha256": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+      "bytes": 2241031
+    },
+    "public/game/assets/fps/grips-v2/classic-emissary-support.png": {
+      "sha256": "b46f0765bb784b9cd136285aff862d51bc20b59b53f6df846988eb952daa129c",
+      "bytes": 1806891
+    },
+    "public/game/assets/fps/grips-v2/feral-a.png": {
+      "sha256": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+      "bytes": 2192807
+    },
+    "public/game/assets/fps/grips-v2/feral-b.png": {
+      "sha256": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+      "bytes": 2293097
+    },
+    "public/game/assets/fps/grips-v2/feral-c.png": {
+      "sha256": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+      "bytes": 2274981
+    },
+    "public/game/assets/fps/grips-v2/feral-d.png": {
+      "sha256": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+      "bytes": 2250162
+    },
+    "public/game/assets/fps/reference-v1/avp-computer.png": {
+      "sha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578",
+      "bytes": 1704902
+    },
+    "public/game/assets/fps/reference-v1/avp-medicomp.png": {
+      "sha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+      "bytes": 1645162
+    },
+    "public/game/assets/fps/reference-v1/avp-rifle.png": {
+      "sha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+      "bytes": 1752121
+    },
+    "public/game/assets/fps/reference-v1/avp-wristblades.png": {
+      "sha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+      "bytes": 1644414
+    },
+    "public/game/assets/fps/reference-v1/classic-computer.png": {
+      "sha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+      "bytes": 1819690
+    },
+    "public/game/assets/fps/reference-v1/classic-medicomp.png": {
+      "sha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2",
+      "bytes": 1512102
+    },
+    "public/game/assets/fps/reference-v1/classic-rifle.png": {
+      "sha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+      "bytes": 1761579
+    },
+    "public/game/assets/fps/reference-v1/classic-wristblades.png": {
+      "sha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49",
+      "bytes": 1610574
+    },
+    "public/game/assets/fps/reference-v1/feral-computer.png": {
+      "sha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+      "bytes": 1724071
+    },
+    "public/game/assets/fps/reference-v1/feral-medicomp.png": {
+      "sha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+      "bytes": 1600748
+    },
+    "public/game/assets/fps/reference-v1/feral-rifle.png": {
+      "sha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+      "bytes": 2003724
+    },
+    "public/game/assets/fps/reference-v1/feral-wristblades.png": {
+      "sha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+      "bytes": 1655829
+    },
+    "scripts/qa-fps-grips-20261210.mjs": {
+      "sha256": "4ae84e3fb09c4fcbac32c168288670511b06b9f4db5a12c8773c1903f268d5f8",
+      "bytes": 22863
+    },
+    "scripts/qa-fps-grips-contact-sheet-20261210.mjs": {
+      "sha256": "d36c65219ca1c28d5bf950dd0f9514d0a8bd5f6a019079cb229771c7d4160cda",
+      "bytes": 3792
+    },
+    "scripts/qa-fps-grips-harness-20261210.mjs": {
+      "sha256": "1b1b6a4d5f4266330aa5644dc17102cf1800dc02142b64cd536a1baa9d59621e",
+      "bytes": 18118
+    },
+    "scripts/qa-fps-grips-materialize-20261210.mjs": {
+      "sha256": "bd2f98d83b08fce21a1791a704c76a3eab82938b7ff3d487ed832cb3e0718f9d",
+      "bytes": 4752
+    },
+    "scripts/qa-fps-reference-20261212.mjs": {
+      "sha256": "8a871931e085ed6ce8723b2f13c281cce8abba090e4a68cf0c8a07ca75d5209a",
+      "bytes": 23073
+    },
+    "scripts/qa-fps-reference-contact-sheet-20261212.mjs": {
+      "sha256": "cb10796244502c76b8f429c4ef3d4982464f00d317a4ad86920db128a5b8185d",
+      "bytes": 3891
+    },
+    "scripts/qa-fps-reference-harness-20261212.mjs": {
+      "sha256": "1778b02b86d3a76487c2bbb30be81579d4a994fa787a403526faebabdae4e160",
+      "bytes": 18700
+    },
+    "scripts/qa-fps-reference-materialize-20261212.mjs": {
+      "sha256": "1b053083d12eaad92b8724c55b2004000f827ab9527ba19b8261c752868ee8d9",
+      "bytes": 4756
+    },
+    "scripts/qa-fps-reference-run-final-20261212.mjs": {
+      "sha256": "ce7c18cc0931b65ec0207d83490605b1387d28ba658803ea29154f5b953e3f39",
+      "bytes": 3967
+    },
+    "tests/browser/fps-grips-20261210.fixture.tsx": {
+      "sha256": "af6e22319f948a8c4adc562b714c9348d97849c0e0b1b3d9836dd9cb7fcd620f",
+      "bytes": 17114
+    },
+    "tests/browser/fps-reference-20261212.fixture.tsx": {
+      "sha256": "a12779a43a72e47f0aaacafa253b90e4c77fc9b9c3f91f8921365e2faa6236f8",
+      "bytes": 13611
+    },
+    "tests/fps-biomask-hud-v1.test.mjs": {
+      "sha256": "0537ffd98b4e105a96e73be72e1548c8376cc0a5af306e62c44706f964ed394d",
+      "bytes": 26395
+    },
+    "tests/fps-cannon-rigid-source-v1.test.mjs": {
+      "sha256": "20cf305e8b3f631f4762e592399c4e0dc38d6d0a9e913a00a4f4ee5f76068262",
+      "bytes": 3941
+    },
+    "tests/fps-grip-art-v1.test.mjs": {
+      "sha256": "7d4fb28dc43e860a1bfc8c971d203507923e0d6fbbb7dd0d03d7110e379bfe10",
+      "bytes": 6220
+    },
+    "tests/fps-grip-profiles-v1.test.mjs": {
+      "sha256": "73cfed38d4b463b927e4e942f7c991a5652f6b08fb49718545acf2c1d68da1ca",
+      "bytes": 8862
+    },
+    "tests/fps-hands-v1.test.mjs": {
+      "sha256": "56243f789b58d3c4ef868a42b1cab01e4b7c93113f03bc488ee25ba41ee24f0d",
+      "bytes": 38804
+    },
+    "tests/fps-hud-occlusion-v1.test.mjs": {
+      "sha256": "71994db7c53bb353336bbaa72f6985b68bff9370cc79317ba40872b4b69340a5",
+      "bytes": 3574
+    },
+    "tests/fps-reference-art-v1.test.mjs": {
+      "sha256": "239987db835ef8dfdb9772be7753fe05e42b9df1f6ac42c5bb46413cfe95a61e",
+      "bytes": 4720
+    },
+    "tests/fps-reference-viewmodels-v1.test.mjs": {
+      "sha256": "918f3868920e4d72561d136cbe777bd63c565de92d64ae1c755235625648543a",
+      "bytes": 7768
+    },
+    "tests/hunt-medicomp-runtime.test.mjs": {
+      "sha256": "6a15e9efeccebeb0317936019eadd7da23114e64b995fceeec0dade1dcf8c346",
+      "bytes": 10555
+    }
+  }
+}

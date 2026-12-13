@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "d361649b4344638cc45a139bffd2611458d63174",
+  "node": "v24.22.3",
+  "officialArtifactReceived": false,
+  "protectedInitial": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "stages": [
+    {
+      "name": "01-bible-materialization",
+      "command": [
+        "node",
+        "scripts/materialize-bible-runtime-20261203.mjs"
+      ],
+      "exitCode": 1,
+      "seconds": 16.266,
+      "log": "outputs/reprise-github-4-20261210/01-bible-materialization.log",
+      "bytes": 645,
+      "sha256": "ac0cb3dfe2fb92dd592f57b96360bb003c848f7cc42bd009667d9614df651bd3"
+    }
+  ],
+  "protectedCurrent": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "protectedUnchanged": true
+}

@@ -1,0 +1,97 @@
+✔ City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory (1.853898ms)
+✔ the preserved City master and two fixed pieces retain their source identities and have no claimed City mount (134.745603ms)
+✔ the actual catalogue action survives save normalization without changing body, inventory or loadout (16.885314ms)
+✔ a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip (0.577696ms)
+✔ the separate City short-mount study resolves only its exact source and does not replace HCG (2.627458ms)
+✔ the three native crops reconstruct every RGBA pixel of the accepted generated master (145.288869ms)
+✔ selecting and restoring the study keeps body, acquisition, loadout and family mechanics intact (19.493142ms)
+✔ the visible mounting shoe remains on its anatomical shoulder at either facing and aimed pose (5.180263ms)
+ℹ 30 shoulder contact, uniform scale and visible-aperture checks
+✔ nine historical source records expose eight exact existing models without replacing their provenance (2.413858ms)
+✔ the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes (32.433703ms)
+✔ reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition (0.704666ms)
+✔ duplicate or stale source registrations fail closed without borrowing a similarly named model (0.372398ms)
+✔ the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha (3193.720917ms)
+✖ current coverage removes nine missing references without inventing models or completing absent views (5.27823ms)
+✖ 44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath (1.837523ms)
+✔ every linked model survives save normalization with the existing body, inventory and loadout intact (62.052499ms)
+✔ Warrior's axe and flail remain explicit alternatives and can restore a changed model (0.294051ms)
+✔ a source-only action and invalid cross-source models never choose a first matching weapon (0.335934ms)
+✔ an unregistered sheath is not promoted by its role alone (0.188713ms)
+✔ the explicit Emissary #2 appearance preserves the historical #1 default and uses the existing rifle equip gate (1.020439ms)
+✔ the Emissary #2 grip and launch point lie on the inspected retained source pixels (65.17ms)
+✔ folded and deployed references share one model without forcing its pose or adding duplicate inventory (0.437886ms)
+✔ selecting a locked family's art does not bypass the existing campaign equip gate (0.243696ms)
+✖ coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies (4.000896ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 21
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7411.116188
+
+✖ failing tests:
+
+test at tests/hunter-official-arsenal-references-v260.test.mjs:134:1
+✖ current coverage removes nine missing references without inventing models or completing absent views (5.27823ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  408 !== 407
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-references-v260.test.mjs:136:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 408,
+    expected: 407,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunter-official-arsenal-v251.test.mjs:26:1
+✖ 44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath (1.837523ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  45 !== 44
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-v251.test.mjs:27:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 45,
+    expected: 44,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunter-official-arsenal-v251.test.mjs:178:1
+✖ coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies (4.000896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  408 !== 407
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-v251.test.mjs:181:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 408,
+    expected: 407,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

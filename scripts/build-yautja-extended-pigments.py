@@ -29,7 +29,10 @@ SOURCES = (
     ("app/game/data/yautjaColorLibrary.json", "production/yautja-colors-20261207/sampling-receipt.json"),
     ("app/game/data/yautjaArchiveColorPalettes.json", "production/yautja-colors-20261207/archive-sampling-receipt.json"),
     ("app/game/data/yautjaArsenalColorPalettes.json", "production/yautja-colors-20261207/arsenal-sampling-receipt.json"),
+    ("app/game/data/yautjaArsenalColorPalettesV285.json", "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json"),
 )
+LEGACY_SAMPLER_PATH = "production/yautja-colors-20261211/source-rect-v1/legacy-extended-sampler.py"
+LEGACY_SAMPLER_SHA256 = "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8"
 SAMPLER_PATH = ROOT / "scripts/build-yautja-color-library.py"
 spec = importlib.util.spec_from_file_location("yautja_triplet_sampler", SAMPLER_PATH)
 sampler = importlib.util.module_from_spec(spec)
@@ -52,13 +55,9 @@ def lab(rgb: np.ndarray) -> np.ndarray:
     return np.column_stack((116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])))
 
 
-def extended(data: bytes, triplet: dict, atlas: dict | None = None) -> tuple[list, dict]:
+def extended(data: bytes, triplet: dict, atlas: dict | None = None, source_rect: dict | None = None) -> tuple[list, dict]:
     with Image.open(io.BytesIO(data)) as image:
-        rgba = image.convert("RGBA")
-        if atlas:
-            tw, th = rgba.width / atlas["columns"], rgba.height / atlas["rows"]
-            rgba = rgba.crop((round(atlas["column"] * tw), round(atlas["row"] * th),
-                              round((atlas["column"] + 1) * tw), round((atlas["row"] + 1) * th)))
+        rgba = sampler.source_rgba(image, atlas, source_rect)
         pixels = np.asarray(rgba).reshape(-1, 4)
         opaque = pixels[pixels[:, 3] >= 224, :3]
         if not len(opaque):
@@ -102,28 +101,55 @@ def extended(data: bytes, triplet: dict, atlas: dict | None = None) -> tuple[lis
                         "eligibleOpaquePixels": len(opaque), "sampledOpaquePixels": len(visible)}
 
 
-def build(archives: Path | None, check: bool, verify_local: bool) -> None:
-    input_bytes = {path: (ROOT / path).read_bytes() for pair in SOURCES for path in pair}
-    users_path = "app/game/data/userHunterVariants.json"
-    input_bytes[users_path] = (ROOT / users_path).read_bytes()
-    users = json.loads(input_bytes[users_path])
-    palettes = {p["id"]: p for path, _ in SOURCES for p in json.loads(input_bytes[path])["palettes"]}
-    jobs = []
-    represented = set()
+def sampling_jobs(input_bytes: dict) -> tuple[dict, list, set]:
+    """Keep earlier receipts verbatim; new authorities may only add matching or new samples."""
+    palettes, jobs, seen, represented = {}, [], {}, set()
     for catalogue_path, receipt_path in SOURCES:
+        local = {p["id"]: p for p in json.loads(input_bytes[catalogue_path])["palettes"]}
+        palettes.update(local)
         for proof in json.loads(input_bytes[receipt_path])["samples"]:
-            palette = palettes[proof["paletteId"]]
+            palette = local[proof["paletteId"]]
             sample_id = proof.get("sampleId", palette["samples"][0]["id"])
             sample = next(s for s in palette["samples"] if s["id"] == sample_id)
+            key = (palette["id"], sample_id)
+            identity = {field: proof.get(field) for field in ("path", "archive", "member", "sha256", "atlas", "sourceRect")}
+            if key in seen:
+                previous_identity, previous_colors = seen[key]
+                if previous_identity != identity or previous_colors != sample["colors"]:
+                    raise ValueError("Conflicting historical/current sample authority: " + str(key))
+                continue
+            seen[key] = (identity, sample["colors"])
             jobs.append((palette["id"], sample, proof))
             if proof.get("path"):
-                represented.add((palette["id"], proof["path"]))
+                represented.add((palette["id"], *sampler.window_key(proof["path"], proof.get("atlas"), proof.get("sourceRect"))))
+    return palettes, jobs, represented
+
+
+def retained_sampler_source(prior: dict, source: dict) -> dict | None:
+    if prior.get("samplerSha256") == sha(Path(__file__).read_bytes()):
+        return None
+    # A preserved historical receipt continues to name its actual old program.
+    # This pinned source is verified as bytes; it is never relabelled as today's sampler.
+    if (source.get("sourceRect") is not None or source.get("path") or not source.get("archive") or not source.get("member")
+            or prior.get("samplerSha256") != LEGACY_SAMPLER_SHA256):
+        raise ValueError("Retained source was sampled with an unverified method")
+    historical = (ROOT / LEGACY_SAMPLER_PATH).read_bytes()
+    if sha(historical) != LEGACY_SAMPLER_SHA256:
+        raise ValueError("Historical sampler source fingerprint changed")
+    return {"path": LEGACY_SAMPLER_PATH, "sha256": LEGACY_SAMPLER_SHA256}
+
+
+def build(archives: Path | None, check: bool, verify_local: bool) -> None:
+    input_bytes = {path: (ROOT / path).read_bytes() for pair in SOURCES for path in pair}
+    users, user_inputs, source_records = sampler.read_user_catalogue(ROOT)
+    input_bytes.update(user_inputs)
+    palettes, jobs, represented = sampling_jobs(input_bytes)
 
     js = """
       import { build } from 'esbuild'; import { createRequire } from 'node:module';
       const source = `import {userHunterColorBinding} from './app/game/userHunterColors.ts';
-        import d from './app/game/data/userHunterVariants.json';
-        export const channels=Object.fromEntries(d.parts.map(p=>[p.id,userHunterColorBinding(p).channel]));`;
+        import {USER_HUNTER_PARTS} from './app/game/userHunterVariants.ts';
+        export const channels=Object.fromEntries(USER_HUNTER_PARTS.map(p=>[p.id,userHunterColorBinding(p).channel]));`;
       const compiled = await build({stdin:{contents:source,resolveDir:process.cwd(),loader:'ts'},
         bundle:true,platform:'node',format:'cjs',packages:'external',write:false,logLevel:'silent'});
       const module={exports:{}};
@@ -131,15 +157,24 @@ def build(archives: Path | None, check: bool, verify_local: bool) -> None:
       console.log(JSON.stringify(module.exports.channels));
     """
     channels = json.loads(subprocess.check_output(["node", "--experimental-strip-types", "--input-type=module", "-e", js], cwd=ROOT, text=True))
+    if set(channels) != {part["id"] for part in users["parts"]}:
+        raise ValueError("Runtime and composed modular part identities differ")
     additions = []
     for part in users["parts"]:
         palette_id = "user-" + part["variantId"]
-        if (palette_id, part["src"]) in represented:
+        window = (palette_id, *sampler.window_key(part["src"], source_rect=part.get("sourceRect")))
+        if window in represented:
             continue
         if palette_id not in palettes:
             raise ValueError("Modular source has no owning palette: " + part["id"])
         sample = {"id": "part-" + part["id"], "label": part["name"], "channel": channels[part["id"]], "partId": part["id"]}
         proof = {"paletteId": palette_id, "sampleId": sample["id"], "path": part["src"], "partId": part["id"]}
+        if part.get("sourceRect") is not None:
+            proof["sourceRect"] = part["sourceRect"]
+            represented.add(window)
+        if part["src"] in source_records:
+            record = source_records[part["src"]]
+            proof.update({key: record[key] for key in ("sha256", "artStatus", "canonicalFidelity") if record.get(key) is not None})
         jobs.append((palette_id, sample, proof))
         additions.append({"paletteId": palette_id, "sample": sample})
 
@@ -150,18 +185,20 @@ def build(archives: Path | None, check: bool, verify_local: bool) -> None:
     prior_additions = {(entry["paletteId"], entry["sample"]["id"]): entry["sample"] for entry in previous_payload.get("additionalSamples", [])}
     zips = {}
     entries, receipts = [], []
+    retained_sources = {}
     try:
         for position, (palette_id, sample, proof) in enumerate(jobs):
             key = (palette_id, sample["id"])
-            source = {k: proof[k] for k in ("path", "archive", "member", "atlas", "partId") if k in proof}
+            source = {k: proof[k] for k in ("path", "archive", "member", "atlas", "sourceRect", "partId", "artStatus", "canonicalFidelity") if k in proof}
             local = ROOT / ("public" + proof["path"]) if proof.get("path") else None
             unavailable = (proof.get("archive") and not proof.get("path") and not archives) or (verify_local and local and not local.is_file())
             if unavailable:
                 prior = prior_proofs.get(key)
                 if key not in prior_entries or not prior or any(prior.get(k) != v for k, v in source.items()) or (proof.get("sha256") and prior["sha256"] != proof["sha256"]):
                     raise ValueError("A source cannot be omitted without an unchanged verified receipt: " + str(key))
-                if prior.get("samplerSha256") != sha(Path(__file__).read_bytes()):
-                    raise ValueError("Retained source was sampled with a different method: " + str(key))
+                historical = retained_sampler_source(prior, source)
+                if historical:
+                    retained_sources[historical["path"]] = historical["sha256"]
                 entries.append(prior_entries[key])
                 receipts.append(prior)
                 if "colors" not in sample:
@@ -169,6 +206,7 @@ def build(archives: Path | None, check: bool, verify_local: bool) -> None:
                 continue
             if proof.get("path"):
                 data = sampler.source_bytes(proof["path"])
+                sampler.verify_source_record(proof["path"], data, source_records)
             else:
                 name = proof["archive"]
                 if name not in zips:
@@ -178,8 +216,8 @@ def build(archives: Path | None, check: bool, verify_local: bool) -> None:
             if proof.get("sha256") and proof["sha256"] != source_sha:
                 raise ValueError("Source fingerprint changed: " + str(key))
             if "colors" not in sample:
-                sample["colors"] = sampler.sample(data, proof.get("atlas"))
-            pigments, pixel_counts = extended(data, sample["colors"], proof.get("atlas"))
+                sample["colors"] = sampler.sample(data, proof.get("atlas"), proof.get("sourceRect"))
+            pigments, pixel_counts = extended(data, sample["colors"], proof.get("atlas"), proof.get("sourceRect"))
             entries.append({"paletteId": palette_id, "sampleId": sample["id"], "pigments": pigments})
             receipts.append({"paletteId": palette_id, "sampleId": sample["id"], **source, "sha256": source_sha,
                              "samplerSha256": sha(Path(__file__).read_bytes()), **pixel_counts,
@@ -195,6 +233,7 @@ def build(archives: Path | None, check: bool, verify_local: bool) -> None:
                "additionalSamples": additions, "entries": entries}
     receipt = {"schemaVersion": 1, "method": METHOD, "pythonLibraries": {"Pillow": pillow_version, "numpy": np.__version__},
                "inputSha256": {path: sha(data) for path, data in input_bytes.items()},
+               "retainedHistoricalSamplerSources": retained_sources,
                "originalTripletSamplerSha256": sha(SAMPLER_PATH.read_bytes()), "sampleCount": len(entries),
                "additionalModularSamples": len(additions), "modularParts": len(users["parts"]),
                "extraPigments": sum(len(e["pigments"]) for e in entries),

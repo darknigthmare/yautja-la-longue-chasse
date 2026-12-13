@@ -1,0 +1,37 @@
+{
+  "createdAtUtc": "2026-12-10T14:12:25Z",
+  "checks": [
+    {
+      "name": "lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "tests/hunt-face-actor-lifecycle-v283.test.mjs",
+        "scripts/test-phg-continuation-v276.mjs",
+        "--max-warnings=0"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "name": "runner-syntax",
+      "command": [
+        "node",
+        "--check",
+        "scripts/test-phg-continuation-v276.mjs"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "name": "workflow-yaml-and-paths",
+      "exitCode": 0,
+      "scope": "Three jobs remain, new browser steps have actual scripts, explicit V283 outputs and pinned-server sparse entries. Remote CI was not executed."
+    }
+  ],
+  "sha256": {
+    "tests/hunt-face-actor-lifecycle-v283.test.mjs": "1c2ae8744407fc226433578a7c1df3fd2f1af4fb7fca850d9da80095fa483a9a",
+    "scripts/test-phg-continuation-v276.mjs": "325dc295d1cd9dc3b0fc37d9b8bfd419ab62557b46c3e118707072b7918d7dd3",
+    ".github/workflows/modular-weapons-gameplay.yml": "aebeb458ec090523204a6f3ef83874479d8d77364e217548eff107ab8bf4c50f"
+  }
+}

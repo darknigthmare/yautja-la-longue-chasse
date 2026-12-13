@@ -1,0 +1,74 @@
+{
+  "exitCode": 1,
+  "fileCount": 36,
+  "errors": 5,
+  "warnings": 1,
+  "filesWithMessages": [
+    {
+      "file": "/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx",
+      "messages": [
+        {
+          "ruleId": "react-hooks/immutability",
+          "severity": 2,
+          "message": "Error: Cannot modify local variables after render completes\n\nThis argument is a function which may reassign or mutate `reports` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.\n\n/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx:76:13\n  74 |   imageVersion: number; reports: Record<string, CanvasReport> }) {\n  75 |   const canvas = useRef<HTMLCanvasElement>(null), input = item.input;\n> 76 |   useEffect(() => {\n     |             ^^^^^^^\n> 77 |     const context = canvas.current?.getContext('2d', { willReadFrequently: true });\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 78 |     if (!context) throw new Error('A real 2D canvas is required for art QA.');\n     …\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 85 |       body, chosen, geometry, draw, pixels: pixels(context) };\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 86 |   }, [input, bank, imageVersion, item.id, reports]);\n     | ^^^^ This function may (indirectly) reassign or modify `reports` after render\n  87 |   return <article className=\"qa-card\" data-qa-case={item.id}>\n  88 |     <h3>{item.title}</h3>\n  89 |     <div className=\"qa-pair\">\n\n/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx:84:5\n  82 |     const body = { x: (STAGE.width - width) / 2, y: STAGE.foot - height, width, height };\n  83 |     const draw = drawReserveHuntArtV5(context, input, bank, body);\n> 84 |     reports[item.id] = { id: item.id, tick: input.tick, reducedMotion: !!input.reducedMotion,\n     |     ^^^^^^^ This modifies `reports`\n  85 |       body, chosen, geometry, draw, pixels: pixels(context) };\n  86 |   }, [input, bank, imageVersion, item.id, reports]);\n  87 |   return <article className=\"qa-card\" data-qa-case={item.id}>",
+          "line": 76,
+          "column": 13,
+          "nodeType": null,
+          "endLine": 86,
+          "endColumn": 4
+        },
+        {
+          "ruleId": "react-hooks/immutability",
+          "severity": 2,
+          "message": "Error: This value cannot be modified\n\nModifying component props or hook arguments is not allowed. Consider using a local variable instead.\n\n/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx:84:5\n  82 |     const body = { x: (STAGE.width - width) / 2, y: STAGE.foot - height, width, height };\n  83 |     const draw = drawReserveHuntArtV5(context, input, bank, body);\n> 84 |     reports[item.id] = { id: item.id, tick: input.tick, reducedMotion: !!input.reducedMotion,\n     |     ^^^^^^^ `reports` cannot be modified\n  85 |       body, chosen, geometry, draw, pixels: pixels(context) };\n  86 |   }, [input, bank, imageVersion, item.id, reports]);\n  87 |   return <article className=\"qa-card\" data-qa-case={item.id}>",
+          "line": 84,
+          "column": 5,
+          "nodeType": null,
+          "endLine": 84,
+          "endColumn": 12
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx:115:3\n  113 |     ...(item.id === 'youth-walk' ? { direction: directions[direction] } : {}) } }));\n  114 |   const current = useRef({ tick, paused, reducedMotion, direction, mode, inputs });\n> 115 |   current.current = { tick, paused, reducedMotion, direction, mode, inputs };\n      |   ^^^^^^^^^^^^^^^ Cannot update ref during render\n  116 |   useEffect(() => {\n  117 |     let active = true;\n  118 |     for (const src of new Set([...cases.flatMap(item => reserveHuntArtPresentationSourcesV5(item.input)), ...endgame.map(item => item.art.src)])) {",
+          "line": 115,
+          "column": 3,
+          "nodeType": null,
+          "endLine": 115,
+          "endColumn": 18
+        },
+        {
+          "ruleId": "react-hooks/exhaustive-deps",
+          "severity": 1,
+          "message": "The ref value 'bank.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'bank.current' to a variable inside the effect, and use that variable in the cleanup function.",
+          "line": 124,
+          "column": 55,
+          "nodeType": "Identifier",
+          "endLine": 124,
+          "endColumn": 62
+        },
+        {
+          "ruleId": "react-hooks/immutability",
+          "severity": 2,
+          "message": "Error: This value cannot be modified\n\nModifying a variable defined outside a component or hook is not allowed. Consider using an effect.\n\n/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx:127:5\n  125 |   }, []);\n  126 |   useEffect(() => {\n> 127 |     window.__reserveArtQaV5 = () => {\n      |     ^^^^^^ value cannot be modified\n  128 |       const state = current.current, parsed = loadSaveWithStatus(localStorage, KEY);\n  129 |       return structuredClone({ tick: state.tick, paused: state.paused, reducedMotion: state.reducedMotion,\n  130 |         direction: state.direction, mode: state.mode, cases: state.inputs, canvas: reports.current,",
+          "line": 127,
+          "column": 5,
+          "nodeType": null,
+          "endLine": 127,
+          "endColumn": 11
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/workspace/scratch/cfe314294240/yautja-reserve/tests/browser/reserve-art-v5.fixture.tsx:179:74\n  177 |     </nav>\n  178 |     <div hidden={mode !== 'gallery'}>\n> 179 |       {[...manifest.entries.map(entry => entry.id), 'native-motion'].map(family => <section className=\"qa-family\" data-qa-family={family} key={family}>\n      |                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 180 |         <h2>{family === 'native-motion' ? 'Animations et directions natives' : family}</h2>\n      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 181 |         {family !== 'native-motion' && <p>Source au repos, immobilisation vivante, stase vivante. Le trait indique le pivot au sol.</p>}\n      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 182 |         <div className=\"qa-grid\">{inputs.filter(item => item.family === family).map(item => <ArtCard key={item.id} item={item}\n      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 183 |           bank={bank.current} imageVersion={imageVersion} reports={reports.current} />)}</div>\n      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 184 |       </section>)}\n      | ^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  185 |     </div>\n  186 |     <section hidden={mode !== 'endgame'} data-qa-endgame-section>\n  187 |       <h2>Six scènes Endgame préparées</h2>",
+          "line": 179,
+          "column": 74,
+          "nodeType": null,
+          "endLine": 184,
+          "endColumn": 17
+        }
+      ]
+    }
+  ],
+  "stderr": "(node:28) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/cfe314294240/yautja-reserve/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.\n"
+}

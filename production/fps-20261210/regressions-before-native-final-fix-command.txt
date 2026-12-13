@@ -1,0 +1,14 @@
+Working directory: /workspace/yautja-fps-latest
+Node: v24.19.0
+Exit: 0
+Result: 224 tests passed, 0 failed, 0 skipped, 20 test files.
+Command (shell glob expansion by Bash):
+
+node --experimental-strip-types --test --test-concurrency=1 tests/fps-*.test.mjs tests/hunt-first-person-v1.test.mjs tests/hunt-camera-feedback-v272.test.mjs tests/hydra-heads-v211.test.mjs tests/hunt-rituals-runtime-v270.test.mjs tests/isles-equipment-models-v1.test.mjs tests/isles-first-person-*.test.mjs tests/isles-fps-controls-v1.test.mjs tests/isles-line-of-sight-v1.test.mjs tests/isles-free-hunt-v1.test.mjs tests/isles-render-resources-v270.test.mjs tests/isles-vision-render-v272.test.mjs tests/isles-fieldcraft-v268.test.mjs tests/isles-hunter-support-v268.test.mjs tests/isles-people-v1.test.mjs tests/isles-reverse-hunt-v1.test.mjs tests/isles-view-v1.test.mjs tests/isles-underground-look-v1.test.mjs > production/fps-20261210/final-regressions.log 2>&1
+
+The older tests/isles-parity-v268.test.mjs is reported separately, including its
+four unchanged historical failures; it was neither edited nor marked skipped.
+See selected-regressions.log and known-legacy-parity/README.md.
+
+The earlier restricted-process run only reported file-level witnesses. It is
+preserved in regressions-sandbox-attempt.log and is not the 224-case result.

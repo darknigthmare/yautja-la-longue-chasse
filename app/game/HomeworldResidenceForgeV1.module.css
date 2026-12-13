@@ -1,0 +1,4 @@
+.object{position:absolute;width:0;height:0;pointer-events:none}
+.sconce{position:absolute;left:-23px;top:-62px;width:46px;height:69px;overflow:visible;filter:drop-shadow(2px 3px 2px #050907b3)}
+.workpiece{position:absolute;left:-25px;top:-43px;width:35px;height:52px;transform:rotate(78deg);transform-origin:center;filter:drop-shadow(2px 3px 2px #050907b3)}
+.box{position:absolute;left:-26px;top:-27px;width:52px;height:32px;filter:drop-shadow(1px 3px 2px #05090799)}

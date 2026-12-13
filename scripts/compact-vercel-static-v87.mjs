@@ -113,9 +113,12 @@ async function reclaimVerifiedBuild(root,{allowCloneRemoval=false,sameVolume=tru
  let requiredCopyBytes=0;
  for(const file of staticFiles)requiredCopyBytes+=Number((await checkedPath(root,file)).size);
  const before=await measure(root);
- // Leave source caches alone when capacity suffices, or when cleanup cannot
- // reclaim space on the separate destination volume. Mount guards remain.
- const cache=before>=requiredCopyBytes+reserveBytes||!sameVolume?{files:0,bytes:0}:await removeDisposableTree(root,path.join(root,'.next','cache'));
+ // The completed compiler cache is disposable. Different device IDs may
+ // still draw from shared backing storage (for example an overlay mount),
+ // so they do not prove that removing this cache cannot help the destination.
+ // Re-measure the actual destination after cleanup; never credit cache byte
+ // counts as free destination capacity. All containment/mount guards remain.
+ const cache=before>=requiredCopyBytes+reserveBytes?{files:0,bytes:0}:await removeDisposableTree(root,path.join(root,'.next','cache'));
  const afterCache=await measure(root);
  let clone={files:0,bytes:0};
  // A Git clone is a recoverable build input copy, not the user's repository.
@@ -125,8 +128,13 @@ async function reclaimVerifiedBuild(root,{allowCloneRemoval=false,sameVolume=tru
  // cannot be credited toward that mount's capacity. Never reclaim them there.
  if(afterCache<requiredCopyBytes+reserveBytes&&allowCloneRemoval&&sameVolume)clone=await removeDisposableTree(root,path.join(root,'.git','objects'));
  const after=await measure(root);
- if(after<requiredCopyBytes+reserveBytes)throw new Error(`Final static copy requires ${requiredCopyBytes+reserveBytes} free bytes; available ${after} after disposable build cleanup`);
- return{sameVolume,freeBytesBefore:before,freeBytesAfterCache:afterCache,freeBytesAfter:after,requiredCopyBytes,reserveBytes,cache,ephemeralClone:clone};
+ const reclamation={sameVolume,freeBytesBefore:before,freeBytesAfterCache:afterCache,freeBytesAfter:after,requiredCopyBytes,reserveBytes,cache,ephemeralClone:clone};
+ if(after<requiredCopyBytes+reserveBytes){
+  const error=new Error(`Final static copy requires ${requiredCopyBytes+reserveBytes} free bytes; available ${after} after disposable build cleanup`);
+  error.reclamation=reclamation;
+  throw error;
+ }
+ return reclamation;
 }
 
 async function compactVerifiedRoot(root,linkFile=fs.link){
@@ -240,5 +248,8 @@ export async function runVercelStaticCompactionV87(){
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{console.log(JSON.stringify(await runVercelStaticCompactionV87()));}
- catch(error){console.error('Static compaction refused: '+error.message);process.exitCode=1;}
+ catch(error){
+  if(error.reclamation)console.error(JSON.stringify({status:'static-capacity-refused',...error.reclamation}));
+  console.error('Static compaction refused: '+error.message);process.exitCode=1;
+ }
 }

@@ -1,0 +1,116 @@
+{
+  "recordVersion": 1,
+  "recordedDate": "2026-12-10",
+  "reviewer": "/root/review_open_prs",
+  "status": "targeted-fix-complete",
+  "initialCommit": "a9bc32ce0cd34aa0806b05efa239c6d5eceec591",
+  "recordedCommitContainingFix": "fab34b53bf84115817c3b6825466b88fb61f0199",
+  "files": [
+    {
+      "path": "/workspace/scratch/aedbd76ecc0e/yautja-integration/app/game/ReserveHuntCommandV1.tsx",
+      "bytes": 52425,
+      "sha256": "6a5cad64a2ad4922a17971e0c2049ec3200728e2c764ba56f5de41fcb3534f64",
+      "repositoryPath": "app/game/ReserveHuntCommandV1.tsx",
+      "matchesRecordedCommit": true
+    },
+    {
+      "path": "/workspace/scratch/aedbd76ecc0e/yautja-integration/app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "bytes": 29756,
+      "sha256": "35f7df050aecc83ea5a9119846d1d4260a3b73331de281e75681992377ef6643",
+      "repositoryPath": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "matchesRecordedCommit": true
+    },
+    {
+      "path": "/workspace/scratch/aedbd76ecc0e/yautja-integration/app/game/ReserveHuntFieldV2.tsx",
+      "bytes": 110953,
+      "sha256": "08dc918e5cf466de508cb42b099df389f5801e260b92d007922292df775a93e1",
+      "repositoryPath": "app/game/ReserveHuntFieldV2.tsx",
+      "matchesRecordedCommit": true
+    },
+    {
+      "path": "/workspace/scratch/aedbd76ecc0e/yautja-integration/tests/reserve-hunt-presentation-v1.test.mjs",
+      "bytes": 21040,
+      "sha256": "980d552141736e82469b6d2b0f8e2dc1b98d7b02603e70499a3bd3fcfc330150",
+      "repositoryPath": "tests/reserve-hunt-presentation-v1.test.mjs",
+      "matchesRecordedCommit": true
+    }
+  ],
+  "change": "The three Reserve renderers consume SaveGame.prostheticsV1, including useMemo dependencies; the previous playerProstheticsV1 property does not exist on SaveGame.",
+  "regression": {
+    "realReserveWriterCampaign": true,
+    "realSaveGameOwner": true,
+    "medicalStateCreatedByNativeReducers": true,
+    "medicalSavePatchUsed": true,
+    "hosts": [
+      "deployment",
+      "field",
+      "debrief"
+    ],
+    "sides": [
+      "left-arm",
+      "right-arm"
+    ],
+    "statuses": [
+      "absent",
+      "reconstructed"
+    ],
+    "clinicalCases": 12,
+    "foreignOwnerCases": 6,
+    "pathsCompared": [
+      "direct SaveGame SSR",
+      "normalizeSave then SSR",
+      "parseSaveImport then SSR"
+    ],
+    "checks": [
+      "Missing biological arm stays absent",
+      "Reconstructed arm uses all three native ref12 clinical source parts",
+      "Opposite arm remains biological",
+      "No duplicate biological arm behind mechanical parts",
+      "Only player receives owner medical projection",
+      "Acolyte native rig subtrees stay identical",
+      "Departure manifest and medical record remain immutable",
+      "Foreign-owner save import is rejected and foreign projection is not rendered"
+    ],
+    "componentMocks": false,
+    "cssModuleNamesSubstitutedByExistingHelper": true
+  },
+  "validation": [
+    {
+      "command": "node --preserve-symlinks --test --test-reporter=tap tests/reserve-hunt-presentation-v1.test.mjs",
+      "exitCode": 0,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "log": {
+        "path": "/workspace/scratch/68ef6740ce40/qa-diagnostics/biomask-phg/reserve-clinical-owner-fix-final.tap",
+        "bytes": 2112,
+        "sha256": "320247ff030d19bbae8124a3b685b6ccf3b5150bbc86523007347bc3af09e698"
+      }
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js app/game/ReserveHuntCommandV1.tsx app/game/ReserveHuntDeploymentSceneV1.tsx app/game/ReserveHuntFieldV2.tsx tests/reserve-hunt-presentation-v1.test.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "/workspace/scratch/68ef6740ce40/qa-diagnostics/biomask-phg/reserve-clinical-owner-fix-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "git diff --check -- app/game/ReserveHuntCommandV1.tsx app/game/ReserveHuntDeploymentSceneV1.tsx app/game/ReserveHuntFieldV2.tsx tests/reserve-hunt-presentation-v1.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "environmentNote": "The shared node_modules links Next from another checkout. Without --preserve-symlinks, next/image resolves a second React instance and reports invalid hook call. The successful run preserved Node symlink resolution; no dependency directory or helper source was changed, and real next/image/React SSR executed.",
+  "limits": [
+    "SSR checks native rendered markup and source identities, not browser pixels or hydration.",
+    "Only the four assigned files were modified by this agent for this fix.",
+    "Global TypeScript and broader browser checks remain owned by the parent."
+  ],
+  "earlierIndependentReview": {
+    "path": "/workspace/scratch/68ef6740ce40/qa-diagnostics/biomask-phg/review-a9bc32ce0c.json",
+    "bytes": 6410,
+    "sha256": "1b7f85c8c347b1d36002060044a2a30e7a1a2f94449dbef842f33f94faa5ce27"
+  },
+  "gitAction": "The parent committed the fix during validation. No commit, staging, push or external publication by this agent."
+}

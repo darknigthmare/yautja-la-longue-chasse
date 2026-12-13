@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="92 identities keep 44 historical portraits, 26 explicit atlas portraits and 22 honest symbols" time="0.001308" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-art-v1.test.mjs"/>
+	<testcase name="source images match the recorded hashes, dimensions and alpha; every used frame contains its visible subject" time="0.145840" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-art-v1.test.mjs"/>
+	<testcase name="native clipping remains bounded and preserves the separately measured giant ring" time="0.000389" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-art-v1.test.mjs"/>
+	<testcase name="the real component preserves old images and renders new auxiliaries as symbols without a borrowed portrait" time="0.038809" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-art-v1.test.mjs"/>
+	<!-- tests 4 -->
+	<!-- suites 0 -->
+	<!-- pass 4 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 601.622408 -->
+</testsuites>

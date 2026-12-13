@@ -1,0 +1,17 @@
+✔ short segments entering the actual test-island wall are blocked in both directions (1.145634ms)
+✔ vertical ballistics and a point inside the native floor cannot skip that floor (0.214231ms)
+✔ the actual short diagonal wall crossing blocks even when both endpoints are clear (0.238447ms)
+✔ open space, flight above a wall and an exact corner graze remain clear (0.309793ms)
+✔ the real paid City projectile stops at the native wall at the scene's 1/60 s step (4.59101ms)
+✔ water remains traversable above its native bed and low foliage adds no physical wall (0.391516ms)
+✔ elevated shrub ground stays solid while foliage above it remains permeable (0.226699ms)
+✔ the same native geometry works through the streamed map provider without mutation (0.238036ms)
+✔ invalid and unexamined geometry fails closed with bounded provider work (0.378717ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.316141

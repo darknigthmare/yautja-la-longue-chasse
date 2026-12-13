@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: launch uses actual drop, clear trajectory, ownership and opened wings; no flat-ground takeoff
+ok 1 - launch uses actual drop, clear trajectory, ownership and opened wings; no flat-ground takeoff
+  ---
+  duration_ms: 1.816274
+  type: 'test'
+  ...
+# Subtest: launch and a complete safe glide consume no energy, move in altitude, and settle exactly once
+ok 2 - launch and a complete safe glide consume no energy, move in altitude, and settle exactly once
+  ---
+  duration_ms: 12.14533
+  type: 'test'
+  ...
+# Subtest: held launch cannot trigger another flight; descent and remount need a full wing transition
+ok 3 - held launch cannot trigger another flight; descent and remount need a full wing transition
+  ---
+  duration_ms: 2.049533
+  type: 'test'
+  ...
+# Subtest: braking can stall; a controlled dive restores airspeed while paying altitude
+ok 4 - braking can stall; a controlled dive restores airspeed while paying altitude
+  ---
+  duration_ms: 0.982884
+  type: 'test'
+  ...
+# Subtest: steering banks the complete glider and costs height; releasing levels it
+ok 5 - steering banks the complete glider and costs height; releasing levels it
+  ---
+  duration_ms: 1.629634
+  type: 'test'
+  ...
+# Subtest: an environmental current adds lift but boost never creates propulsion
+ok 6 - an environmental current adds lift but boost never creates propulsion
+  ---
+  duration_ms: 4.408571
+  type: 'test'
+  ...
+# Subtest: solid collisions do not tunnel or teleport the actor; impact cooldown limits wear
+ok 7 - solid collisions do not tunnel or teleport the actor; impact cooldown limits wear
+  ---
+  duration_ms: 0.601742
+  type: 'test'
+  ...
+# Subtest: hard ground landing applies bounded wear; an unlandable floor cannot become a safe parking point
+ok 8 - hard ground landing applies bounded wear; an unlandable floor cannot become a safe parking point
+  ---
+  duration_ms: 0.38683
+  type: 'test'
+  ...
+# Subtest: old journeys and other models gain no flight state or action
+ok 9 - old journeys and other models gain no flight state or action
+  ---
+  duration_ms: 0.460881
+  type: 'test'
+  ...
+# Subtest: recorded control sequence reproduces every flight field and resource
+ok 10 - recorded control sequence reproduces every flight field and resource
+  ---
+  duration_ms: 6.220036
+  type: 'test'
+  ...
+# Subtest: all 16 launch hints occupy real clear terrace rims with a sufficient physical drop
+ok 11 - all 16 launch hints occupy real clear terrace rims with a sufficient physical drop
+  ---
+  duration_ms: 2199.203248
+  type: 'test'
+  ...
+# Subtest: the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable
+ok 12 - the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable
+  ---
+  duration_ms: 1528.620476
+  type: 'test'
+  ...
+# Subtest: a ground raider cannot bite or be rammed by a glider flying above its contact envelope
+ok 13 - a ground raider cannot bite or be rammed by a glider flying above its contact envelope
+  ---
+  duration_ms: 51.389692
+  type: 'test'
+  ...
+# Subtest: launch bit belongs only to its opted-in replay and all recording limits remain enforced
+ok 14 - launch bit belongs only to its opted-in replay and all recording limits remain enforced
+  ---
+  duration_ms: 0.557735
+  type: 'test'
+  ...
+# Subtest: full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields
+ok 15 - full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields
+  ---
+  duration_ms: 163.84742
+  type: 'test'
+  ...
+# Subtest: a real flight trajectory reproduces from its fixed exercise seed using only recorded commands
+ok 16 - a real flight trajectory reproduces from its fixed exercise seed using only recorded commands
+  ---
+  duration_ms: 4249.295284
+  type: 'test'
+  ...
+# Subtest: wing-only obstacle blocks flight even when the centre and a perpendicular frame clear it
+ok 17 - wing-only obstacle blocks flight even when the centre and a perpendicular frame clear it
+  ---
+  duration_ms: 0.878427
+  type: 'test'
+  ...
+# Subtest: raster buckets cover the requested display pixels without changing source-space geometry
+ok 18 - raster buckets cover the requested display pixels without changing source-space geometry
+  ---
+  duration_ms: 1.382232
+  type: 'test'
+  ...
+# Subtest: paused poses resize when their display bucket changes, while owners share only immutable source layers
+ok 19 - paused poses resize when their display bucket changes, while owners share only immutable source layers
+  ---
+  duration_ms: 7.166383
+  type: 'test'
+  ...
+# Subtest: server-side use and a failed canvas allocation keep the complete image as fallback
+ok 20 - server-side use and a failed canvas allocation keep the complete image as fallback
+  ---
+  duration_ms: 0.389915
+  type: 'test'
+  ...
+# {"meshStates":194,"triangles":2716,"maximumRadialError":3.410605131648481e-13,"maximumStep":13.488673901487514}
+# Subtest: one unchanged original master supplies the continuous wings and only exact decoded dimensions activate it
+ok 21 - one unchanged original master supplies the continuous wings and only exact decoded dimensions activate it
+  ---
+  duration_ms: 8.357409
+  type: 'test'
+  ...
+# Subtest: both wing meshes remain finite, oriented and radially continuous throughout deployment without a second contour
+ok 22 - both wing meshes remain finite, oriented and radially continuous throughout deployment without a second contour
+  ---
+  duration_ms: 21.706041
+  type: 'test'
+  ...
+# Subtest: composition reuses one surface per owner, shares source masks and invalidates when the decoded image changes
+ok 23 - composition reuses one surface per owner, shares source masks and invalidates when the decoded image changes
+  ---
+  duration_ms: 7.376579
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10969.584381

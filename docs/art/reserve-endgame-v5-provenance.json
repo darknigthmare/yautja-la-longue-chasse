@@ -1,0 +1,416 @@
+{
+  "version": 5,
+  "createdAt": "2026-12-10",
+  "generator": "image_gen.imagegen",
+  "reviewStatus": "pending-human-art-review",
+  "entries": [
+    {
+      "id": "dune-burrower",
+      "name": "Fouisseur des dunes",
+      "subject": "An original alien dune burrower from Serekh-9: low, heavily muscled quadruped with overlapping sandy ochre carapace plates that can curl into an armored ball. Broad shovel-shaped digging foreclaws, compact head with small recessed eyes, tapered plated tail. It is alive and alert, standing outside the sand. Its anatomy must clearly support digging and curling; a fierce wild animal, not a humanoid.",
+      "prompt": "Use case: stylized-concept. Asset type: production 2D side-scrolling game creature sprite, single full-body transparent PNG. Primary request: create the missing individual art for an ORIGINAL endemic species in Yautja — La Longue Chasse. This is a new game species, not a claimed film replica. An original alien dune burrower from Serekh-9: low, heavily muscled quadruped with overlapping sandy ochre carapace plates that can curl into an armored ball. Broad shovel-shaped digging foreclaws, compact head with small recessed eyes, tapered plated tail. It is alive and alert, standing outside the sand. Its anatomy must clearly support digging and curling; a fierce wild animal, not a humanoid. Style: detailed hand-painted sci-fi bestiary sprite with crisp controlled edges, readable material highlights and a clear silhouette at small gameplay size, matching a serious painted 2D game. Composition: one creature only, strict side profile facing RIGHT, full body with all claws, tail and appendages inside the frame; a balanced idle stance with feet aligned to one ground baseline. Landscape 1536 by 1024 canvas, creature centered, generous transparent margin around every extremity. Lighting neutral soft top-left, no cast shadow, no ground or scenery. Background must be genuine alpha transparency; no checkerboard, black backdrop, halo, plate, outline border, text, label, UI, watermark, grid or additional pose.",
+      "tool": "image_gen.imagegen",
+      "useCase": "stylized-concept",
+      "path": "public/game/reserve-v5/endgame/dune-burrower.png",
+      "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb",
+      "bytes": 2026415,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": {
+        "0": [
+          0,
+          9,
+          1500,
+          1024
+        ],
+        "7": [
+          29,
+          202,
+          1416,
+          824
+        ],
+        "32": [
+          30,
+          202,
+          1415,
+          823
+        ],
+        "128": [
+          30,
+          203,
+          1415,
+          823
+        ]
+      },
+      "originWorld": "Serekh-9",
+      "displayRect": [
+        17,
+        190,
+        1411,
+        646
+      ],
+      "sourceSpecification": {
+        "path": "app/game/systems/endgameV213.ts",
+        "commit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+        "status": "original-game-species",
+        "identity": "dune-burrower"
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "original-species-no-film-replica-claim",
+      "pixelProcessing": "Unchanged image_gen PNG bytes; display uses metadata crop only. Low alpha noise outside visible bounds is not removed.",
+      "knownLimitations": [
+        "One idle silhouette, no new movement/attack/capture/death animation frames.",
+        "This is original game fauna, not a reconstruction certified against franchise reference art.",
+        "No additional gameplay ability is inferred from this drawing."
+      ]
+    },
+    {
+      "id": "canopy-prowler",
+      "name": "Rôdeur de canopée",
+      "subject": "An original alien canopy prowler from Oseris-IV: lean four-limbed arboreal predator in a low ready-to-pounce crouch, powerful rear haunches, long grasping foreclaws, a long muscular balancing tail, leaf-like dark green dorsal ridges and muted moss pattern on leathery skin. Animal head with a broad predatory jaw, no human face. This creature climbs and leaps through branches; no wings. Show all limbs separated and legible.",
+      "prompt": "Use case: stylized-concept. Asset type: production 2D side-scrolling game creature sprite, single full-body transparent PNG. Primary request: create the missing individual art for an ORIGINAL endemic species in Yautja — La Longue Chasse. This is a new game species, not a claimed film replica. An original alien canopy prowler from Oseris-IV: lean four-limbed arboreal predator in a low ready-to-pounce crouch, powerful rear haunches, long grasping foreclaws, a long muscular balancing tail, leaf-like dark green dorsal ridges and muted moss pattern on leathery skin. Animal head with a broad predatory jaw, no human face. This creature climbs and leaps through branches; no wings. Show all limbs separated and legible. Style: detailed hand-painted sci-fi bestiary sprite with crisp controlled edges, readable material highlights and a clear silhouette at small gameplay size, matching a serious painted 2D game. Composition: one creature only, strict side profile facing RIGHT, full body with all claws, tail and appendages inside the frame; a balanced idle stance with feet aligned to one ground baseline. Landscape 1536 by 1024 canvas, creature centered, generous transparent margin around every extremity. Lighting neutral soft top-left, no cast shadow, no ground or scenery. Background must be genuine alpha transparency; no checkerboard, black backdrop, halo, plate, outline border, text, label, UI, watermark, grid or additional pose.",
+      "tool": "image_gen.imagegen",
+      "useCase": "stylized-concept",
+      "path": "public/game/reserve-v5/endgame/canopy-prowler.png",
+      "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+      "bytes": 1880257,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": {
+        "0": [
+          0,
+          19,
+          1516,
+          1024
+        ],
+        "7": [
+          22,
+          276,
+          1482,
+          863
+        ],
+        "32": [
+          23,
+          277,
+          1482,
+          863
+        ],
+        "128": [
+          23,
+          277,
+          1481,
+          862
+        ]
+      },
+      "originWorld": "Oseris-IV",
+      "displayRect": [
+        10,
+        264,
+        1484,
+        611
+      ],
+      "sourceSpecification": {
+        "path": "app/game/systems/endgameV213.ts",
+        "commit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+        "status": "original-game-species",
+        "identity": "canopy-prowler"
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "original-species-no-film-replica-claim",
+      "pixelProcessing": "Unchanged image_gen PNG bytes; display uses metadata crop only. Low alpha noise outside visible bounds is not removed.",
+      "knownLimitations": [
+        "One idle silhouette, no new movement/attack/capture/death animation frames.",
+        "This is original game fauna, not a reconstruction certified against franchise reference art.",
+        "No additional gameplay ability is inferred from this drawing."
+      ]
+    },
+    {
+      "id": "ash-salamander",
+      "name": "Salamandre des cendres",
+      "subject": "An original alien ash salamander from Cinder-12: a robust long-bodied salamander with exactly four low sprawling legs, broad flattened amphibian head, thick tail curling gently behind, dark ash-grey pebbled skin and charcoal heat-resistant dorsal plates. Subtle ember-orange fissures and a dim warm throat sac suggest its ember-spitting behavior. Alive, standing alert. Preserve salamander anatomy; no dragon wings, no fire breath effect obscuring its body.",
+      "prompt": "Use case: stylized-concept. Asset type: production 2D side-scrolling game creature sprite, single full-body transparent PNG. Primary request: create the missing individual art for an ORIGINAL endemic species in Yautja — La Longue Chasse. This is a new game species, not a claimed film replica. An original alien ash salamander from Cinder-12: a robust long-bodied salamander with exactly four low sprawling legs, broad flattened amphibian head, thick tail curling gently behind, dark ash-grey pebbled skin and charcoal heat-resistant dorsal plates. Subtle ember-orange fissures and a dim warm throat sac suggest its ember-spitting behavior. Alive, standing alert. Preserve salamander anatomy; no dragon wings, no fire breath effect obscuring its body. Style: detailed hand-painted sci-fi bestiary sprite with crisp controlled edges, readable material highlights and a clear silhouette at small gameplay size, matching a serious painted 2D game. Composition: one creature only, strict side profile facing RIGHT, full body with all claws, tail and appendages inside the frame; a balanced idle stance with feet aligned to one ground baseline. Landscape 1536 by 1024 canvas, creature centered, generous transparent margin around every extremity. Lighting neutral soft top-left, no cast shadow, no ground or scenery. Background must be genuine alpha transparency; no checkerboard, black backdrop, halo, plate, outline border, text, label, UI, watermark, grid or additional pose.",
+      "tool": "image_gen.imagegen",
+      "useCase": "stylized-concept",
+      "path": "public/game/reserve-v5/endgame/ash-salamander.png",
+      "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5",
+      "bytes": 1491997,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": {
+        "0": [
+          25,
+          32,
+          1522,
+          990
+        ],
+        "7": [
+          47,
+          309,
+          1485,
+          720
+        ],
+        "32": [
+          47,
+          310,
+          1485,
+          720
+        ],
+        "128": [
+          48,
+          310,
+          1484,
+          720
+        ]
+      },
+      "originWorld": "Cinder-12",
+      "displayRect": [
+        35,
+        297,
+        1462,
+        435
+      ],
+      "sourceSpecification": {
+        "path": "app/game/systems/endgameV213.ts",
+        "commit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+        "status": "original-game-species",
+        "identity": "ash-salamander"
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "original-species-no-film-replica-claim",
+      "pixelProcessing": "Unchanged image_gen PNG bytes; display uses metadata crop only. Low alpha noise outside visible bounds is not removed.",
+      "knownLimitations": [
+        "One idle silhouette, no new movement/attack/capture/death animation frames.",
+        "This is original game fauna, not a reconstruction certified against franchise reference art.",
+        "No additional gameplay ability is inferred from this drawing."
+      ]
+    },
+    {
+      "id": "mire-hydra-young",
+      "name": "Jeune hydre de vase",
+      "subject": "An original juvenile alien mire hydra from Naraka-Delta: one connected amphibious reptilian body, exactly THREE distinct long necks ending in exactly THREE separate predator heads, four short clawed limbs, long tapering swimming tail. Mud olive, peat brown and muted teal scales, wet folds, modest dorsal fins. Arrange all three heads at different heights toward the right so their neck roots are clearly countable and their silhouettes do not overlap. Alive on its feet, still a juvenile creature, not a giant boss. No additional heads or disconnected body parts.",
+      "prompt": "Use case: stylized-concept. Asset type: production 2D side-scrolling game creature sprite, single full-body transparent PNG. Primary request: create the missing individual art for an ORIGINAL endemic species in Yautja — La Longue Chasse. This is a new game species, not a claimed film replica. An original juvenile alien mire hydra from Naraka-Delta: one connected amphibious reptilian body, exactly THREE distinct long necks ending in exactly THREE separate predator heads, four short clawed limbs, long tapering swimming tail. Mud olive, peat brown and muted teal scales, wet folds, modest dorsal fins. Arrange all three heads at different heights toward the right so their neck roots are clearly countable and their silhouettes do not overlap. Alive on its feet, still a juvenile creature, not a giant boss. No additional heads or disconnected body parts. Style: detailed hand-painted sci-fi bestiary sprite with crisp controlled edges, readable material highlights and a clear silhouette at small gameplay size, matching a serious painted 2D game. Composition: one creature only, strict side profile facing RIGHT, full body with all claws, tail and appendages inside the frame; a balanced idle stance with feet aligned to one ground baseline. Landscape 1536 by 1024 canvas, creature centered, generous transparent margin around every extremity. Lighting neutral soft top-left, no cast shadow, no ground or scenery. Background must be genuine alpha transparency; no checkerboard, black backdrop, halo, plate, outline border, text, label, UI, watermark, grid or additional pose.",
+      "tool": "image_gen.imagegen",
+      "useCase": "stylized-concept",
+      "path": "public/game/reserve-v5/endgame/mire-hydra-young.png",
+      "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58",
+      "bytes": 1700786,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": {
+        "0": [
+          0,
+          19,
+          1520,
+          1024
+        ],
+        "7": [
+          21,
+          117,
+          1507,
+          862
+        ],
+        "32": [
+          21,
+          117,
+          1507,
+          862
+        ],
+        "128": [
+          22,
+          118,
+          1505,
+          862
+        ]
+      },
+      "originWorld": "Naraka-Delta",
+      "displayRect": [
+        9,
+        105,
+        1510,
+        769
+      ],
+      "sourceSpecification": {
+        "path": "app/game/systems/endgameV213.ts",
+        "commit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+        "status": "original-game-species",
+        "identity": "mire-hydra-young"
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "original-species-no-film-replica-claim",
+      "pixelProcessing": "Unchanged image_gen PNG bytes; display uses metadata crop only. Low alpha noise outside visible bounds is not removed.",
+      "knownLimitations": [
+        "One idle silhouette, no new movement/attack/capture/death animation frames.",
+        "This is original game fauna, not a reconstruction certified against franchise reference art.",
+        "No additional gameplay ability is inferred from this drawing."
+      ]
+    },
+    {
+      "id": "spore-bearer",
+      "name": "Porteur de spores",
+      "subject": "An original alien spore bearer from Mycora-V: a living stocky six-legged woodland grazer-predator, asymmetrical clusters of fleshy fungal spore pods growing symbiotically along its arched back, sturdy dark root-textured limbs, small broad animal head with sensory feelers under a bony brow, thick short tail. Earthy mauve, muted ochre and dark olive palette. Creature must be unmistakably mobile living fauna, not a planted mushroom. Alive, alert on all legs. No spore cloud or particle halo: all body detail remains visible.",
+      "prompt": "Use case: stylized-concept. Asset type: production 2D side-scrolling game creature sprite, single full-body transparent PNG. Primary request: create the missing individual art for an ORIGINAL endemic species in Yautja — La Longue Chasse. This is a new game species, not a claimed film replica. An original alien spore bearer from Mycora-V: a living stocky six-legged woodland grazer-predator, asymmetrical clusters of fleshy fungal spore pods growing symbiotically along its arched back, sturdy dark root-textured limbs, small broad animal head with sensory feelers under a bony brow, thick short tail. Earthy mauve, muted ochre and dark olive palette. Creature must be unmistakably mobile living fauna, not a planted mushroom. Alive, alert on all legs. No spore cloud or particle halo: all body detail remains visible. Style: detailed hand-painted sci-fi bestiary sprite with crisp controlled edges, readable material highlights and a clear silhouette at small gameplay size, matching a serious painted 2D game. Composition: one creature only, strict side profile facing RIGHT, full body with all claws, tail and appendages inside the frame; a balanced idle stance with feet aligned to one ground baseline. Landscape 1536 by 1024 canvas, creature centered, generous transparent margin around every extremity. Lighting neutral soft top-left, no cast shadow, no ground or scenery. Background must be genuine alpha transparency; no checkerboard, black backdrop, halo, plate, outline border, text, label, UI, watermark, grid or additional pose.",
+      "tool": "image_gen.imagegen",
+      "useCase": "stylized-concept",
+      "path": "public/game/reserve-v5/endgame/spore-bearer.png",
+      "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de",
+      "bytes": 2456329,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": {
+        "0": [
+          33,
+          0,
+          1502,
+          994
+        ],
+        "7": [
+          54,
+          11,
+          1466,
+          964
+        ],
+        "32": [
+          55,
+          12,
+          1466,
+          964
+        ],
+        "128": [
+          55,
+          12,
+          1465,
+          963
+        ]
+      },
+      "originWorld": "Mycora-V",
+      "displayRect": [
+        42,
+        0,
+        1436,
+        976
+      ],
+      "sourceSpecification": {
+        "path": "app/game/systems/endgameV213.ts",
+        "commit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+        "status": "original-game-species",
+        "identity": "spore-bearer"
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "original-species-no-film-replica-claim",
+      "pixelProcessing": "Unchanged image_gen PNG bytes; display uses metadata crop only. Low alpha noise outside visible bounds is not removed.",
+      "knownLimitations": [
+        "One idle silhouette, no new movement/attack/capture/death animation frames.",
+        "This is original game fauna, not a reconstruction certified against franchise reference art.",
+        "No additional gameplay ability is inferred from this drawing."
+      ]
+    },
+    {
+      "id": "obsidian-sentry",
+      "name": "Sentinelle d’obsidienne",
+      "subject": "An original alien obsidian sentry from Acheron-Sigma: an organic quadrupedal ambush predator with dark muscular reptilian body, naturally grown black volcanic-glass armor facets along its back, two long bladed forelimbs poised low, powerful jointed hind legs and tapering plated tail. Low mineral-creature silhouette, clearly a living animal, not a humanoid robot or statue. Obsidian edges catch subtle violet-grey reflected light, small warm eyes, restrained mineral accents, no neon. Alive and tense in an idle hunting stance, with both glass foreblades clearly readable.",
+      "prompt": "Use case: stylized-concept. Asset type: production 2D side-scrolling game creature sprite, single full-body transparent PNG. Primary request: create the missing individual art for an ORIGINAL endemic species in Yautja — La Longue Chasse. This is a new game species, not a claimed film replica. An original alien obsidian sentry from Acheron-Sigma: an organic quadrupedal ambush predator with dark muscular reptilian body, naturally grown black volcanic-glass armor facets along its back, two long bladed forelimbs poised low, powerful jointed hind legs and tapering plated tail. Low mineral-creature silhouette, clearly a living animal, not a humanoid robot or statue. Obsidian edges catch subtle violet-grey reflected light, small warm eyes, restrained mineral accents, no neon. Alive and tense in an idle hunting stance, with both glass foreblades clearly readable. Style: detailed hand-painted sci-fi bestiary sprite with crisp controlled edges, readable material highlights and a clear silhouette at small gameplay size, matching a serious painted 2D game. Composition: one creature only, strict side profile facing RIGHT, full body with all claws, tail and appendages inside the frame; a balanced idle stance with feet aligned to one ground baseline. Landscape 1536 by 1024 canvas, creature centered, generous transparent margin around every extremity. Lighting neutral soft top-left, no cast shadow, no ground or scenery. Background must be genuine alpha transparency; no checkerboard, black backdrop, halo, plate, outline border, text, label, UI, watermark, grid or additional pose.",
+      "tool": "image_gen.imagegen",
+      "useCase": "stylized-concept",
+      "path": "public/game/reserve-v5/endgame/obsidian-sentry.png",
+      "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c",
+      "bytes": 1662769,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBounds": {
+        "0": [
+          0,
+          20,
+          1518,
+          1024
+        ],
+        "7": [
+          29,
+          208,
+          1412,
+          820
+        ],
+        "32": [
+          30,
+          208,
+          1412,
+          819
+        ],
+        "128": [
+          30,
+          209,
+          1411,
+          819
+        ]
+      },
+      "originWorld": "Acheron-Sigma",
+      "displayRect": [
+        17,
+        196,
+        1407,
+        636
+      ],
+      "sourceSpecification": {
+        "path": "app/game/systems/endgameV213.ts",
+        "commit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+        "status": "original-game-species",
+        "identity": "obsidian-sentry"
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "original-species-no-film-replica-claim",
+      "pixelProcessing": "Unchanged image_gen PNG bytes; display uses metadata crop only. Low alpha noise outside visible bounds is not removed.",
+      "knownLimitations": [
+        "One idle silhouette, no new movement/attack/capture/death animation frames.",
+        "This is original game fauna, not a reconstruction certified against franchise reference art.",
+        "No additional gameplay ability is inferred from this drawing."
+      ]
+    }
+  ]
+}

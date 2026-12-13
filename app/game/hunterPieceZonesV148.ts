@@ -16,6 +16,9 @@ import {
   type HunterPieceIdV146, type PieceColorsV146,
 } from "./hunterPiecesV146.ts";
 import { recolorDreadPlateV145, registeredDreadStyleV145 } from "./hunterDreadColorsV145.ts";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
+import { normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
+import { hunterSkinPigmentZonesV264, HUNTER_SKIN_ZONE_STATS_V264 } from "./hunterSkinPigmentV264";
 
 /** Share of opaque pixels given to the dark (secondary) and bright (accent) zones. */
 export const AUTO_ZONE_DARK_SHARE_V148 = 0.22;
@@ -158,10 +161,19 @@ export function recolorPlateAutoV148(
 
 /** The zone colours a piece wears, or null when the player set none. */
 export function pieceZoneColorsV148(
-  appearance: { piecesV146?: unknown } | null | undefined, piece: HunterPieceIdV146 | null | undefined,
+  appearance: { piecesV146?: unknown; chromaticsV113?: unknown; skinId?: string } | null | undefined, piece: HunterPieceIdV146 | null | undefined,
 ): PieceColorsV146 | null {
   if (!appearance || !piece) return null;
   const colors = normalizePieceColorsV146(appearance.piecesV146)[piece];
+  if (piece === "skin") {
+    const primary = colors?.primary ?? normalizeHunterChromaticsV113(appearance.chromaticsV113).skinHex
+      ?? HUNTER_SKIN_TONES.find(tone => tone.id === appearance.skinId)?.swatch;
+    if (primary) {
+      const shared = hunterSkinPigmentZonesV264(primary);
+      return { ...colors, ...shared, secondary: colors?.secondary ?? shared.secondary,
+        accent: colors?.accent ?? shared.accent, light: colors?.light ?? null };
+    }
+  }
   return hasZoneColorsV148(colors) ? colors! : null;
 }
 
@@ -197,14 +209,15 @@ export function pieceCanvasSourceV148(
   colors: PieceColorsV146 | null,
   placement?: Placement,
   baseFilter = "none",
-  { dreadBase, untintedTransparent = false }: { dreadBase?: HTMLCanvasElement | null; untintedTransparent?: boolean } = {},
+  { dreadBase, untintedTransparent = false, skinContinuous = false }:
+    { dreadBase?: HTMLCanvasElement | null; untintedTransparent?: boolean; skinContinuous?: boolean } = {},
 ): HTMLCanvasElement | null {
   if (!colors || !hasZoneColorsV148(colors) || typeof document === "undefined") return null;
   const style = !placement && "src" in original ? registeredDreadStyleV145(original.src) : null;
   const gradedDreads = style ? dreadBase : null;
   const cacheSource = gradedDreads ?? original;
   const key = [
-    colors.primary ?? "", colors.secondary ?? "", colors.accent ?? "", colors.finish ?? "", baseFilter, untintedTransparent,
+    colors.primary ?? "", colors.secondary ?? "", colors.accent ?? "", colors.finish ?? "", baseFilter, untintedTransparent, skinContinuous,
     placement ? [placement.x, placement.y, placement.width, placement.height].join(":") : "full",
   ].join("|");
   let perImage = cache.get(cacheSource);
@@ -229,7 +242,7 @@ export function pieceCanvasSourceV148(
     const contrast = colors.finish ? PIECE_FINISHES_V148[colors.finish].contrast : 1;
     pixels.data.set(recolorDreadPlateV145(style, authored.data, pixels.data, effectiveZoneColorsV148(colors), contrast));
   } else {
-    pixels.data.set(recolorPlateAutoV148(pixels.data, colors, undefined, untintedTransparent));
+    pixels.data.set(recolorPlateAutoV148(pixels.data, colors, skinContinuous ? HUNTER_SKIN_ZONE_STATS_V264 : undefined, untintedTransparent));
   }
   ctx.putImageData(pixels, 0, 0);
   if (!perImage) { perImage = new Map(); cache.set(cacheSource, perImage); }

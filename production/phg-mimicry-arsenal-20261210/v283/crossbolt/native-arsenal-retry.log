@@ -1,0 +1,22 @@
+✔ native handheld and Eye of Ra consume their own magazines, reload without reserve ammo, and never charge on aim (44.024986ms)
+✔ native Trident throws exactly one object, falls back to blades, and resume/retry/recovery cannot duplicate it (20.683594ms)
+✔ native Jotun rejects an airborne blast without state or resource costs and its grounded wave pushes visible prey (4.686644ms)
+✔ native Exalted heavy attack lunges during contact and remains blocked by the ordinary world solver (9.07502ms)
+✔ native Father blade inflicts a saved, pause-safe burn only on damaging blade contact (42.184213ms)
+✔ native Crossbolt uses its own guided projectile; the Feral figure spear gun stays ballistic and walls stop both (4.234556ms)
+✔ native Oni throws its chain and pulls a distant victim; the Wolf whip retains close melee (3.946213ms)
+✔ native Wrist Launcher has eight shots, persists depletion and starts burn only after actual impact (16.818773ms)
+✔ legacy ten-charge Wrist Launcher saves resume within eight without restoring spent ammunition (25.168134ms)
+✔ native Alpha Sickle and Elder Sword reach actual contacts through their distinct authored melee profiles (4.135136ms)
+✔ native Net Gun pays one gear charge, flies from the hunter, stops at walls and captures only its first prey (7.404423ms)
+✔ native missed nets expire at their physical range and collide with the floor without a remote capture (1.530307ms)
+✔ native net flight and confirmed wrapping survive resume without aliased timers, free charges or paused movement (38.379032ms)
+✔ native Apex net resistance shortens capture and prevents new attacks while immobilized (3.796959ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4048.600983

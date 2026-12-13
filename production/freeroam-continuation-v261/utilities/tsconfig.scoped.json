@@ -1,0 +1,10 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": { "incremental": false, "plugins": [] },
+  "include": [],
+  "files": [
+    "../../../node_modules/next/types/global.d.ts",
+    "../../../app/game/homeworldUtilityStationsV261.ts",
+    "../../../app/game/homeworldTraversalRendererV231.ts"
+  ]
+}

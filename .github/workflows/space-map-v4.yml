@@ -85,6 +85,7 @@ jobs:
             /content/the-pit/les-masques-brises/poses.v209.json
             /.openai/hosting.json
             /build/sites-vite-plugin.ts
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Setup Node 22 + npm cache
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

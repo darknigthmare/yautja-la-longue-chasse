@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "status": "PUBLIC_SOURCE_VERIFIED_WAITING_FOR_OFFICIAL_CANDIDATE",
+  "reviewedAtUtc": "2026-12-11T09:02:08.851356+00:00",
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "sourceTree": "1fde7667baeae9c6497cc0fc8c66bfabea8d1c34",
+  "sourceAppTree": "bc84b1e12da515a5981f790e0173191c9d05e47a",
+  "parentCommit": "2f00adf86d07e29bdcf4a50a9ffb60a9202c4ec2",
+  "baseCommit": "2f00adf86d07e29bdcf4a50a9ffb60a9202c4ec2",
+  "baseInventory": {
+    "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+    "bytes": 1301124,
+    "sha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+    "gitBlob": "cc44e4a183ed6c354832aae5a792620034b7c845"
+  },
+  "publicSourceInventoryUnchanged": true,
+  "expectedRuntimeFiles": 6717,
+  "expectedRuntimeBytes": 2761290292,
+  "expectedUnchangedRows": 6707,
+  "expectedPublicRows": 1796,
+  "changes": [
+    {
+      "path": "app/dev/recent-additions.ts",
+      "bytes": 16023,
+      "sha256": "376fe8c4c5b87cf3395d346131f78447583e67402df7d4d026e57dfd107a996b",
+      "gitBlob": "b6c6cf7892889777d4a77e1873c29ccbcd30e434",
+      "status": "M",
+      "before": {
+        "path": "app/dev/recent-additions.ts",
+        "bytes": 15755,
+        "sha256": "20bd3c791274ec5ef97fb6423610c80553342eff9d3e9816b698444abc6e212f",
+        "gitBlob": "4fb052803d13c73252373ed6cc4f3bb8e6e3b1fa"
+      }
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 731462,
+      "sha256": "18bdb9e686518d46e01d8539786316d39e75d8485ec1dc75be06c27e39854e39",
+      "gitBlob": "31bd5979b750fcff9dc3de7ab1cba88f616e4800",
+      "status": "M",
+      "before": {
+        "path": "app/game/GameClient.tsx",
+        "bytes": 729524,
+        "sha256": "55f5106560d7d1d08b1f5f4001332b58ffe6d7b4cf4fc32e9fa7334242e7a0a6",
+        "gitBlob": "3684596336616220733be960ac05a7a28b381462"
+      }
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1044877,
+      "sha256": "eddf2d475f9d666e42cbda018b67ba9a32ac3dc781ab0a0569f473fc1828d6f6",
+      "gitBlob": "1cbe43f27663cf95c677ac8ecda4ce864862bc75",
+      "status": "M",
+      "before": {
+        "path": "app/game/HuntCanvas.tsx",
+        "bytes": 1042284,
+        "sha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+        "gitBlob": "c75291348cd4ed63bc0af18a3fda2c753b6fdfb0"
+      }
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.module.css",
+      "bytes": 4915,
+      "sha256": "30e201fb4caabc0807c5d0e4b55db4e220438939184e1c722ed071eb19dec892",
+      "gitBlob": "5856d354f85243003818c27859954c56d7f0208f",
+      "status": "A"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.tsx",
+      "bytes": 12639,
+      "sha256": "5149631d0170c6a3c407a514e82ce316b9a9ee3c2ff723e240c5f8dccb928862",
+      "gitBlob": "0c371d99039ee9d487fed1596113d8727a3bf14d",
+      "status": "A"
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.module.css",
+      "bytes": 3027,
+      "sha256": "8eb14ffaab0f7a7fea094c3ef0aea49c953279d7777bf6e687f484b01b665005",
+      "gitBlob": "16b1836146defab03740180780ebd894fcf53322",
+      "status": "M",
+      "before": {
+        "path": "app/game/PlanetaryExpeditionV1.module.css",
+        "bytes": 2608,
+        "sha256": "a1492f0f8262e480620895ac3ebb6bae4cb2adaea5a5cb2a24ed2c1ab2164bca",
+        "gitBlob": "f87e167670f0dfd9baf3f9970b5fb4cb7dffdc29"
+      }
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "bytes": 24507,
+      "sha256": "11db8bfba36cbaa41ea9cc7d5ecc406cc547b858f026a1e5a5f2f15f1102620a",
+      "gitBlob": "6a51dfcfe95090d0ce6289a2477f7983ca32a341",
+      "status": "M",
+      "before": {
+        "path": "app/game/PlanetaryExpeditionV1.tsx",
+        "bytes": 19900,
+        "sha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+        "gitBlob": "d5db364580e5f63f2c8ea5f44d3f1c47b1329647"
+      }
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 187004,
+      "sha256": "365c5fae0a9e5720c485d03b3a45ab4c07b6c737f2cdad1f6e550b41dc9deaad",
+      "gitBlob": "7615b3d4a271919f97724f7f7deebd288881db13",
+      "status": "M",
+      "before": {
+        "path": "app/game/save.ts",
+        "bytes": 186110,
+        "sha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+        "gitBlob": "e7e773edea6ca28d4630a21799ff81eb69102767"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryCampCargoV1.ts",
+      "bytes": 26154,
+      "sha256": "6fd89c6520928bbcb4de672808521483840a8153afd1bc8214fccea5c6e8962a",
+      "gitBlob": "fd1565153f3f7e985acc039c11c897c2d1fc67ba",
+      "status": "A"
+    },
+    {
+      "path": "app/game/types.ts",
+      "bytes": 42282,
+      "sha256": "e08e26513a6324097e1ab21ecfda2986d83a3fc029e00987a619668a88c43682",
+      "gitBlob": "d8073e38a66d7679591f0ad83fdab8aa557e5b92",
+      "status": "M",
+      "before": {
+        "path": "app/game/types.ts",
+        "bytes": 42100,
+        "sha256": "3f4682367a1cca8a86b6707440b113e5e1b212b8b94c7994fc6d0e6aa7bd2dfd",
+        "gitBlob": "5bbe0081ff67959e42d995776d68365f0786f366"
+      }
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10110,
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 249086,
+      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf"
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "bytes": 209076,
+      "sha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17377,
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1"
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "bytes": 26013,
+      "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71"
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "bytes": 2934,
+      "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "bytes": 8570,
+      "sha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f"
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "bytes": 4680,
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7"
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "bytes": 14550,
+      "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec"
+    },
+    {
+      "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+      "bytes": 7258,
+      "sha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491"
+    },
+    {
+      "path": "tests/production-evidence-v112.test.mjs",
+      "bytes": 7997,
+      "sha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db"
+    },
+    {
+      "path": "tests/production-evidence-v113.test.mjs",
+      "bytes": 5788,
+      "sha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54"
+    }
+  ],
+  "protectedCount": 13,
+  "generatorExecuted": false,
+  "admissionPerformed": false,
+  "repositoryModified": false
+}

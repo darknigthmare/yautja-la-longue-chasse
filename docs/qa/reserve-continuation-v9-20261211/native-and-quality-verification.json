@@ -1,0 +1,501 @@
+{
+  "verifiedAt": "2026-12-11T10:59:06.150Z",
+  "baseCommit": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+  "publishedCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+  "models": 8,
+  "projections": 16,
+  "inputs": [
+    {
+      "kind": "source-glb",
+      "id": "ours-brun",
+      "file": "public/game/isles/models/ours-brun.glb",
+      "expected": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+      "bytes": 680500,
+      "worktreeSha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+      "publishedSha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+      "match": true,
+      "baseSha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943"
+    },
+    {
+      "kind": "projection-png",
+      "id": "ours-brun",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/ours-brun-side.png",
+      "expected": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+      "bytes": 154019,
+      "worktreeSha256": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+      "publishedSha256": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "ours-brun",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/ours-brun-quarter.png",
+      "expected": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+      "bytes": 160711,
+      "worktreeSha256": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+      "publishedSha256": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "loup",
+      "file": "public/game/isles/models/loup.glb",
+      "expected": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+      "bytes": 850860,
+      "worktreeSha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+      "publishedSha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+      "match": true,
+      "baseSha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572"
+    },
+    {
+      "kind": "projection-png",
+      "id": "loup",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/loup-side.png",
+      "expected": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+      "bytes": 139730,
+      "worktreeSha256": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+      "publishedSha256": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "loup",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/loup-quarter.png",
+      "expected": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+      "bytes": 120175,
+      "worktreeSha256": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+      "publishedSha256": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "cerf",
+      "file": "public/game/isles/models/cerf.glb",
+      "expected": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "bytes": 593828,
+      "worktreeSha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "publishedSha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "match": true,
+      "baseSha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16"
+    },
+    {
+      "kind": "projection-png",
+      "id": "cerf",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/cerf-side.png",
+      "expected": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+      "bytes": 87502,
+      "worktreeSha256": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+      "publishedSha256": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "cerf",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/cerf-quarter.png",
+      "expected": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+      "bytes": 80695,
+      "worktreeSha256": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+      "publishedSha256": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "sanglier",
+      "file": "public/game/isles/models/sanglier.glb",
+      "expected": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+      "bytes": 666788,
+      "worktreeSha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+      "publishedSha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+      "match": true,
+      "baseSha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d"
+    },
+    {
+      "kind": "projection-png",
+      "id": "sanglier",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/sanglier-side.png",
+      "expected": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+      "bytes": 114861,
+      "worktreeSha256": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+      "publishedSha256": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "sanglier",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/sanglier-quarter.png",
+      "expected": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+      "bytes": 106907,
+      "worktreeSha256": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+      "publishedSha256": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "jaguar",
+      "file": "public/game/isles/models/jaguar.glb",
+      "expected": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+      "bytes": 655620,
+      "worktreeSha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+      "publishedSha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+      "match": true,
+      "baseSha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47"
+    },
+    {
+      "kind": "projection-png",
+      "id": "jaguar",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/jaguar-side.png",
+      "expected": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+      "bytes": 194611,
+      "worktreeSha256": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+      "publishedSha256": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "jaguar",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/jaguar-quarter.png",
+      "expected": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+      "bytes": 174639,
+      "worktreeSha256": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+      "publishedSha256": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "crocodile",
+      "file": "public/game/isles/models/crocodile.glb",
+      "expected": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+      "bytes": 682748,
+      "worktreeSha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+      "publishedSha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+      "match": true,
+      "baseSha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64"
+    },
+    {
+      "kind": "projection-png",
+      "id": "crocodile",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/crocodile-side.png",
+      "expected": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+      "bytes": 46074,
+      "worktreeSha256": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+      "publishedSha256": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "crocodile",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/crocodile-quarter.png",
+      "expected": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+      "bytes": 56449,
+      "worktreeSha256": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+      "publishedSha256": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "lion",
+      "file": "public/game/isles/models/lion.glb",
+      "expected": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "bytes": 733056,
+      "worktreeSha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "publishedSha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "match": true,
+      "baseSha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29"
+    },
+    {
+      "kind": "projection-png",
+      "id": "lion",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/lion-side.png",
+      "expected": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+      "bytes": 131887,
+      "worktreeSha256": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+      "publishedSha256": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "lion",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/lion-quarter.png",
+      "expected": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+      "bytes": 111056,
+      "worktreeSha256": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+      "publishedSha256": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+      "match": true
+    },
+    {
+      "kind": "source-glb",
+      "id": "buffle",
+      "file": "public/game/isles/models/buffle.glb",
+      "expected": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+      "bytes": 466160,
+      "worktreeSha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+      "publishedSha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+      "match": true,
+      "baseSha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901"
+    },
+    {
+      "kind": "projection-png",
+      "id": "buffle",
+      "view": "side",
+      "file": "public/game/assets/reserve-isles-v9/buffle-side.png",
+      "expected": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+      "bytes": 74649,
+      "worktreeSha256": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+      "publishedSha256": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+      "match": true
+    },
+    {
+      "kind": "projection-png",
+      "id": "buffle",
+      "view": "quarter",
+      "file": "public/game/assets/reserve-isles-v9/buffle-quarter.png",
+      "expected": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+      "bytes": 70619,
+      "worktreeSha256": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+      "publishedSha256": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+      "match": true
+    }
+  ],
+  "exporterSources": [
+    {
+      "file": "scripts/render-reserve-isles-native-v9.mjs",
+      "expected": "b1aac404e7f7951e5fc786ebee0752d8eed09742d41191c10bbd7aceef61fd58",
+      "actual": "b1aac404e7f7951e5fc786ebee0752d8eed09742d41191c10bbd7aceef61fd58"
+    },
+    {
+      "file": "app/game/data/islesModelsV1.json",
+      "expected": "49b2a37608a2ec0d4e54c3a80695756905640b7d6cfe88c681833ef3cffce2d2",
+      "actual": "49b2a37608a2ec0d4e54c3a80695756905640b7d6cfe88c681833ef3cffce2d2"
+    },
+    {
+      "file": "app/game/isles/islesSceneV1.ts",
+      "expected": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941",
+      "actual": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941"
+    }
+  ],
+  "manifestSha256": "5898a10ef7e27452d9625454e1d7b09b5b2f7ab2209c6681cc87245926b6a2a2",
+  "recordedManifestSha256": "5898a10ef7e27452d9625454e1d7b09b5b2f7ab2209c6681cc87245926b6a2a2",
+  "typeConfigs": [
+    {
+      "file": "tsconfig.json",
+      "expected": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba",
+      "actual": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+    },
+    {
+      "file": "package.json",
+      "expected": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+      "actual": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370"
+    },
+    {
+      "file": "package-lock.json",
+      "expected": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+      "actual": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+    },
+    {
+      "file": "node_modules/typescript/package.json",
+      "expected": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+      "actual": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    {
+      "file": "node_modules/typescript/lib/typescript.js",
+      "expected": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "actual": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+    },
+    {
+      "file": "scripts/check-reserve-continuation-v9-types.mjs",
+      "expected": "665acf4e0efcce8a1e31e994e1f2c59aa2c0b112e0dcc9c83a31df296927972b",
+      "actual": "665acf4e0efcce8a1e31e994e1f2c59aa2c0b112e0dcc9c83a31df296927972b"
+    }
+  ],
+  "qualitySources": [
+    {
+      "file": "app/dev/recent-additions.ts",
+      "bytes": 14359,
+      "sha256": "d359b5bf5022ab8a1cc9397739790c1f73327e5f37c08bf8fee3dd85ed3ce143",
+      "publishedSha256": "d359b5bf5022ab8a1cc9397739790c1f73327e5f37c08bf8fee3dd85ed3ce143",
+      "match": true
+    },
+    {
+      "file": "app/game/HuntCanvas.tsx",
+      "bytes": 1031774,
+      "sha256": "748fe6423b49a7fa50e57a3821d066ea344c2549287ce48560649b7cc61e5127",
+      "publishedSha256": "748fe6423b49a7fa50e57a3821d066ea344c2549287ce48560649b7cc61e5127",
+      "match": true
+    },
+    {
+      "file": "app/game/ReserveHuntActorArtV5.tsx",
+      "bytes": 7646,
+      "sha256": "3601c5ab1a4c1bcc336a935849269bfbc45fb0363bb1d18cf531ac8fe0cb0499",
+      "publishedSha256": "3601c5ab1a4c1bcc336a935849269bfbc45fb0363bb1d18cf531ac8fe0cb0499",
+      "match": true
+    },
+    {
+      "file": "app/game/ReserveHuntCommandV1.tsx",
+      "bytes": 54582,
+      "sha256": "4adda2b3317d195625d9e68a7916ab634932523a48285a1ae5c73d9b5024e665",
+      "publishedSha256": "4adda2b3317d195625d9e68a7916ab634932523a48285a1ae5c73d9b5024e665",
+      "match": true
+    },
+    {
+      "file": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "bytes": 31924,
+      "sha256": "64f73281bec7d4a4a1dbd228c3b82d998ce6e5ca70a43bce06a7f38a9e507ecf",
+      "publishedSha256": "64f73281bec7d4a4a1dbd228c3b82d998ce6e5ca70a43bce06a7f38a9e507ecf",
+      "match": true
+    },
+    {
+      "file": "app/game/ReserveHuntFieldV1.tsx",
+      "bytes": 27147,
+      "sha256": "a3041ae0f5e8569fa235c05c4944ae4cfb7ad7b7438f64274c9724dc7b8148d0",
+      "publishedSha256": "a3041ae0f5e8569fa235c05c4944ae4cfb7ad7b7438f64274c9724dc7b8148d0",
+      "match": true
+    },
+    {
+      "file": "app/game/ReserveHuntFieldV2.tsx",
+      "bytes": 111892,
+      "sha256": "8bbcfdfc3c0455cd557f165104d7cbf508f2ad121b8f6c59436b74b0463e1735",
+      "publishedSha256": "8bbcfdfc3c0455cd557f165104d7cbf508f2ad121b8f6c59436b74b0463e1735",
+      "match": true
+    },
+    {
+      "file": "app/game/systems/reserveCaptureCatalogueV2.ts",
+      "bytes": 43271,
+      "sha256": "c6655fc46822c225b70c2b9cb154f04ee132b5ad96e7291606effdb50049bda5",
+      "publishedSha256": "c6655fc46822c225b70c2b9cb154f04ee132b5ad96e7291606effdb50049bda5",
+      "match": true
+    },
+    {
+      "file": "app/game/systems/reserveHuntArtCanvasV5.ts",
+      "bytes": 5393,
+      "sha256": "97bf65fbdc0faf029b3aaf2ec8613f2bae1007fca4b240c2ca422b8cc92651ea",
+      "publishedSha256": "97bf65fbdc0faf029b3aaf2ec8613f2bae1007fca4b240c2ca422b8cc92651ea",
+      "match": true
+    },
+    {
+      "file": "app/game/systems/reserveHuntArtPresentationV5.ts",
+      "bytes": 18867,
+      "sha256": "cc08de2f20ea4fb0ca67bd438f3f11b607cdf8d617dabdcd6d8e71c06f70e7fa",
+      "publishedSha256": "cc08de2f20ea4fb0ca67bd438f3f11b607cdf8d617dabdcd6d8e71c06f70e7fa",
+      "match": true
+    },
+    {
+      "file": "app/game/systems/reserveHuntCatalogueV1.ts",
+      "bytes": 11329,
+      "sha256": "8e916623a851cde8016695a69f8406096aed301adc884b9c8d964d73348a93c2",
+      "publishedSha256": "8e916623a851cde8016695a69f8406096aed301adc884b9c8d964d73348a93c2",
+      "match": true
+    },
+    {
+      "file": "app/game/systems/reserveHuntRequiredAssetsV9.ts",
+      "bytes": 1104,
+      "sha256": "e31a6a3d0625b47a32eb4e24afa0abe880fa16c6417834508ce9a1018bd19de3",
+      "publishedSha256": "e31a6a3d0625b47a32eb4e24afa0abe880fa16c6417834508ce9a1018bd19de3",
+      "match": true
+    },
+    {
+      "file": "app/game/systems/reserveIslesNativeArtV9.ts",
+      "bytes": 6068,
+      "sha256": "699be8e09042eb297897991d70e72338149779a26c9bdbd884ad1875137345d9",
+      "publishedSha256": "699be8e09042eb297897991d70e72338149779a26c9bdbd884ad1875137345d9",
+      "match": true
+    },
+    {
+      "file": "scripts/check-reserve-continuation-v9-types.mjs",
+      "bytes": 6823,
+      "sha256": "665acf4e0efcce8a1e31e994e1f2c59aa2c0b112e0dcc9c83a31df296927972b",
+      "publishedSha256": "665acf4e0efcce8a1e31e994e1f2c59aa2c0b112e0dcc9c83a31df296927972b",
+      "match": true
+    },
+    {
+      "file": "scripts/qa-reserve-hybrid-browser.mjs",
+      "bytes": 58381,
+      "sha256": "b65b47cb57cc636d00cfa665565ea5c2547943c4dc8043224da9c1ae68774e01",
+      "publishedSha256": "b65b47cb57cc636d00cfa665565ea5c2547943c4dc8043224da9c1ae68774e01",
+      "match": true
+    },
+    {
+      "file": "scripts/qa-reserve-native-models-browser-v9.mjs",
+      "bytes": 37753,
+      "sha256": "9f02216a9948e0fada301bf492de6e916cf10e0aa23d0f12878e6a056ef24c38",
+      "publishedSha256": "9f02216a9948e0fada301bf492de6e916cf10e0aa23d0f12878e6a056ef24c38",
+      "match": true
+    },
+    {
+      "file": "scripts/render-reserve-isles-native-v9.mjs",
+      "bytes": 16846,
+      "sha256": "b1aac404e7f7951e5fc786ebee0752d8eed09742d41191c10bbd7aceef61fd58",
+      "publishedSha256": "b1aac404e7f7951e5fc786ebee0752d8eed09742d41191c10bbd7aceef61fd58",
+      "match": true
+    },
+    {
+      "file": "tests/browser/reserve-native-models-v9.fixture.tsx",
+      "bytes": 2093,
+      "sha256": "2d541c8e650cd32a81e8dae56b4751270e3a410e9b8fd712a0fd6b7c49096a03",
+      "publishedSha256": "2d541c8e650cd32a81e8dae56b4751270e3a410e9b8fd712a0fd6b7c49096a03",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-capture-catalogue-v2.test.mjs",
+      "bytes": 34048,
+      "sha256": "38c32c33cdf34ebc0ac496d1bb2dcf0a7f418ce58a2fffc7c9a95fc8c91ac2b7",
+      "publishedSha256": "38c32c33cdf34ebc0ac496d1bb2dcf0a7f418ce58a2fffc7c9a95fc8c91ac2b7",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-capture-native-preload-v9.test.mjs",
+      "bytes": 5015,
+      "sha256": "262424f53b393a8e309a06be084088a71392bedc941e617ea1347a9564b1f466",
+      "publishedSha256": "262424f53b393a8e309a06be084088a71392bedc941e617ea1347a9564b1f466",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-capture-panel-renderer-v2.test.mjs",
+      "bytes": 5823,
+      "sha256": "4ad2dcce2a79d545cf8cd3aefec24df37013f3832691fb3cec1dff3ee4209f9c",
+      "publishedSha256": "4ad2dcce2a79d545cf8cd3aefec24df37013f3832691fb3cec1dff3ee4209f9c",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+      "bytes": 9458,
+      "sha256": "ec26248676c2cf1ff1efca3f41b52657ac83991883b2167ddc468eafe2f2ae13",
+      "publishedSha256": "ec26248676c2cf1ff1efca3f41b52657ac83991883b2167ddc468eafe2f2ae13",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-hunt-renderer-v1.test.mjs",
+      "bytes": 10333,
+      "sha256": "230351cadacd9bc0c0c93636182341547c838db38d3d4121765f1e38274633da",
+      "publishedSha256": "230351cadacd9bc0c0c93636182341547c838db38d3d4121765f1e38274633da",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-isles-native-art-v9.test.mjs",
+      "bytes": 12143,
+      "sha256": "74a08705c0cfb299f20c7e4ab299ac4cbecb97b9f7a727c00b0de410caae7a93",
+      "publishedSha256": "74a08705c0cfb299f20c7e4ab299ac4cbecb97b9f7a727c00b0de410caae7a93",
+      "match": true
+    },
+    {
+      "file": "tests/reserve-required-assets-v9.test.mjs",
+      "bytes": 2033,
+      "sha256": "2ed431c9fea0f48e28ccc4d3aac25065411e73fa017d9fb8ad08a8bbbe06fc33",
+      "publishedSha256": "2ed431c9fea0f48e28ccc4d3aac25065411e73fa017d9fb8ad08a8bbbe06fc33",
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-10T10:51:15.019045+00:00",
+  "finishedAt": "2026-12-10T10:52:01.586226+00:00",
+  "cwd": "/workspace/scratch/5efa8c40bd3d/yautja-biomask-fit-bare",
+  "command": [
+    "node",
+    "--max-old-space-size=3072",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/BiomaskInspectionPreviewV1.tsx",
+    "app/game/HunterLookBasics.tsx",
+    "app/game/HunterPieceForgeV146.tsx",
+    "app/dev/appearance-exercise.tsx",
+    "app/game/GameClient.tsx",
+    "scripts/qa-biomask-workbench-v1.mjs"
+  ],
+  "elapsedSeconds": 46.56718404699859,
+  "exitCode": -6,
+  "maxRssKiB": 3630288,
+  "userSeconds": 69.857445,
+  "systemSeconds": 11.828292
+}

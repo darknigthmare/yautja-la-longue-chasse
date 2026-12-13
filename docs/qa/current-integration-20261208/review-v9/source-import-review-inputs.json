@@ -1,0 +1,2718 @@
+[
+  {
+    "path": "art-source/amengi/20261209/production-v2/build-gallery.mjs",
+    "gitBlob": "1ec977ffff0572f3d290aee56218ad3ef1a3e9b2"
+  },
+  {
+    "path": "art-source/amengi/20261209/production-v2/export-runtime.mjs",
+    "gitBlob": "7380275e910f1c2a66c2d1da21270386c173dd39"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/browser.js",
+    "gitBlob": "6b82cfb01e98eed1617a0a097a622021a252525a"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/codex-data.js",
+    "gitBlob": "ac86026c8e2528796cd3ece439e949436f82c71f"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/expedition-data.js",
+    "gitBlob": "8fe55ee234a3e494a56f63e3ed19d4901f050f43"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/field-renderer.js",
+    "gitBlob": "0a9c814149430c7bb377be3c4129a565c3a4d874"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+    "gitBlob": "1583f5990af2aaf034e35af44ebd2c468fce64dc"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
+    "gitBlob": "d34127e670f835999ed0257646b6c3b4b68f7c71"
+  },
+  {
+    "path": "dlc/predator-badlands/runtime/tests/prime-motion.test.mjs",
+    "gitBlob": "e29fd797c83bad9d71069030e5a1b0547f607a38"
+  },
+  {
+    "path": "postcss.config.mjs",
+    "gitBlob": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3"
+  },
+  {
+    "path": "scripts/audit-homeworld-spatial-v112.mjs",
+    "gitBlob": "2103beb645a8ad7a735c3910049afccd6f06f9d3"
+  },
+  {
+    "path": "scripts/build-amengi-assets-v1.mjs",
+    "gitBlob": "414834745acbb9eb0ffd202e8788f477cdb5cce5"
+  },
+  {
+    "path": "scripts/build-audio-manifest.mjs",
+    "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe"
+  },
+  {
+    "path": "scripts/build-badlands-screen-assets.mjs",
+    "gitBlob": "af416295756f6b98e9d4f51832114b949c0ccaaa"
+  },
+  {
+    "path": "scripts/build-homeworld-followup-v111.mjs",
+    "gitBlob": "a9580e885efa1af9e16904debfaf6251aeedf994"
+  },
+  {
+    "path": "scripts/build-hunt-mechanics-workbook-v112.mjs",
+    "gitBlob": "28ae4daec4b95c2e9617fedae24b5a3a71904e9a"
+  },
+  {
+    "path": "scripts/build-pit-backward-art-v112.mjs",
+    "gitBlob": "61bc09a882a4b71c9a97d77c07ed51e63ce6e21d"
+  },
+  {
+    "path": "scripts/build-preserve-history-v6-20261102.mjs",
+    "gitBlob": "f320c3c13f9d4a195eb67eff5b00d17fb8cf26d7"
+  },
+  {
+    "path": "scripts/build-preserve-legacy-baseline.mjs",
+    "gitBlob": "235f8c7ed81aefeb8353e1172049e790b90dbfb1"
+  },
+  {
+    "path": "scripts/build-production-v94.mjs",
+    "gitBlob": "5ce682e1afb65aa113bb8bb859563455c1d41350"
+  },
+  {
+    "path": "scripts/build-warp-w01-cliff-art.mjs",
+    "gitBlob": "9435b8d6ad98130231d7a980513f81ad806ce850"
+  },
+  {
+    "path": "scripts/campaign-browser-helpers.mjs",
+    "gitBlob": "9ea83679ee1e54d5cd0af17f9217cf0db6d88096"
+  },
+  {
+    "path": "scripts/check-excel-history-v112.mjs",
+    "gitBlob": "e12c62f53e91996234f816ad7ca7376fd036ce7b"
+  },
+  {
+    "path": "scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "gitBlob": "484f66953b3a8fa0cf04469fd6c6f108b5b910e1"
+  },
+  {
+    "path": "scripts/check-homeworld-publication-history-v112.mjs",
+    "gitBlob": "9119d067a19c75b66ab4ae1d281d5db5c3831e3c"
+  },
+  {
+    "path": "scripts/check-p0p1-coherence-20261109.mjs",
+    "gitBlob": "aae82461e9ddada455908423f94afbdfea5d3640"
+  },
+  {
+    "path": "scripts/check-phg-continuation-types-v276.mjs",
+    "gitBlob": "b8151eb5a24d75b994455ebe0d200211cae28eff"
+  },
+  {
+    "path": "scripts/check-phg-mimicry-types-v275.mjs",
+    "gitBlob": "9184c22854a8b17768d42084208a5550d625b2eb"
+  },
+  {
+    "path": "scripts/check-reserve-continuation-v5-types.mjs",
+    "gitBlob": "9a4703d8e4ed532da9bf790f4fb745e4e65b5c47"
+  },
+  {
+    "path": "scripts/check-reserve-continuation-v6-types.mjs",
+    "gitBlob": "b5feb2615c682d277b4b43146ffa3000eb1b227f"
+  },
+  {
+    "path": "scripts/check-reserve-continuation-v7-types.mjs",
+    "gitBlob": "b2312d8c636d00b52ae14ba93d3d2d5149bc7bb1"
+  },
+  {
+    "path": "scripts/check-reserve-continuation-v9-types.mjs",
+    "gitBlob": "79dac8ce58902400a87b0fa8086b10303593a570"
+  },
+  {
+    "path": "scripts/compact-vercel-static-v87.mjs",
+    "gitBlob": "b9a30cae40276fa638af83dff63de03fa8ac6b16"
+  },
+  {
+    "path": "scripts/export-biomask-revisions-20261209.mjs",
+    "gitBlob": "43b0164c2243712ba5a255309a54d33c6a58bac8"
+  },
+  {
+    "path": "scripts/export-homeworld-npc-casting-v115.mjs",
+    "gitBlob": "5114c43b14736ea118a6734e6601c71b3d51fa89"
+  },
+  {
+    "path": "scripts/generate-m006-ceremony-score.mjs",
+    "gitBlob": "5ea1249a7529bb3150052630393cb142af439ab7"
+  },
+  {
+    "path": "scripts/generate-m006-cohort-response.mjs",
+    "gitBlob": "bd70832aa0ae2de7fe08e44f0781af0f83a50184"
+  },
+  {
+    "path": "scripts/generate-m006-rack-audio.mjs",
+    "gitBlob": "45a2bb761977c379fcf3428df192433b4ae46176"
+  },
+  {
+    "path": "scripts/generate-preserve-grand-hunts.mjs",
+    "gitBlob": "3c48a0c80c88790d438b8810d84a1d32091f3ca2"
+  },
+  {
+    "path": "scripts/generate-preserve-legacy-decor.mjs",
+    "gitBlob": "d073d8e75a2d62b502062c5ac1958d56ffb978d0"
+  },
+  {
+    "path": "scripts/helpers/npc-medical-fixture-v115.mjs",
+    "gitBlob": "5b942fbb6978dfb2edf414d87ebbe3f5c00379b0"
+  },
+  {
+    "path": "scripts/helpers/npc-medical-view-v115.tsx",
+    "gitBlob": "216e69c6aef27cbc2601b923f69f2ee0735d71a4"
+  },
+  {
+    "path": "scripts/helpers/player-prosthetics-browser-host-v1.mjs",
+    "gitBlob": "d1ba80027d0fbfcc95477f6c93f6a7421dfd36a5"
+  },
+  {
+    "path": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs",
+    "gitBlob": "ad5e3d5975caf0d44bd1f1ded089bc5d67fa2138"
+  },
+  {
+    "path": "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs",
+    "gitBlob": "59f14fcabfb15340f79edf9933e118543633880f"
+  },
+  {
+    "path": "scripts/historical-excel-context-homeworld-v112.mjs",
+    "gitBlob": "798340fb95676f013975e166434b55f54b298e40"
+  },
+  {
+    "path": "scripts/homeworld-navigation-browser-v66.mjs",
+    "gitBlob": "a61a518b80eb7da2c07f409fa13bb4e77a55ffd8"
+  },
+  {
+    "path": "scripts/homeworld-navigation-browser-v77.mjs",
+    "gitBlob": "81c4fcf11a3b70908b55846a5047482a003d462e"
+  },
+  {
+    "path": "scripts/homeworld-npc-browser-evidence-v115.mjs",
+    "gitBlob": "bcd80c69f4dd76e8802208094282cfba6bd89e5b"
+  },
+  {
+    "path": "scripts/homeworld-qa-model-v64.mjs",
+    "gitBlob": "86241cd75563704733e9d834831f8d808ce33990"
+  },
+  {
+    "path": "scripts/homeworld-region-navigation-v68.mjs",
+    "gitBlob": "9b702d666fb3299a3ae393e546f398e78539f1e4"
+  },
+  {
+    "path": "scripts/include-p0p1-ci-inputs-20261109.mjs",
+    "gitBlob": "e1f34592ce1957f988bd9666839565c39e64aecb"
+  },
+  {
+    "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+    "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7"
+  },
+  {
+    "path": "scripts/lib/excel-followup-evidence.mjs",
+    "gitBlob": "f2eb8b542eab6f9eed67299b79b9f570d5029c66"
+  },
+  {
+    "path": "scripts/lib/fixture-global-css-v94.mjs",
+    "gitBlob": "502762eedb13b4593e3d2e1d13081cd864a086db"
+  },
+  {
+    "path": "scripts/lib/historical-document-context-20261203.mjs",
+    "gitBlob": "8f01de76328fa190cccc28b77daf5143e5e8e9c9"
+  },
+  {
+    "path": "scripts/lib/historical-excel-context.mjs",
+    "gitBlob": "ad557b004d65b46291aa1879641b7b9450609b46"
+  },
+  {
+    "path": "scripts/lib/historical-git.mjs",
+    "gitBlob": "836101d85c2c8940b9d06b4460057d960995e4e4"
+  },
+  {
+    "path": "scripts/lib/historical-locked-dependencies-20261203.mjs",
+    "gitBlob": "7fcb157430888721f4b5268f4692790e79b8fef4"
+  },
+  {
+    "path": "scripts/lib/historical-node-dependencies.mjs",
+    "gitBlob": "717353803a3470400594d128a6ed190ebe2eac69"
+  },
+  {
+    "path": "scripts/lib/historical-shared-inputs.mjs",
+    "gitBlob": "4cd45ece9869ae6ba1e41771830c1c3906d86f8f"
+  },
+  {
+    "path": "scripts/lib/native-equipment-preloads-20261209.mjs",
+    "gitBlob": "c2e877da148554047618b9fd1203b2e2eeac2252"
+  },
+  {
+    "path": "scripts/lib/native-rig-equipment-observation-20261208.mjs",
+    "gitBlob": "0a3ad3391d74ae773857bb93c96e8bc17f76c982"
+  },
+  {
+    "path": "scripts/lib/pit-observed-launch-v112.mjs",
+    "gitBlob": "f8dda8d680474c025639c0f1c9b6e1b2bf5a1698"
+  },
+  {
+    "path": "scripts/lib/qa-clan-field-fixture-20261109.mjs",
+    "gitBlob": "f10a028b3fff70474a8098b3c86cf5bf5e74cae0"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-accessibility-v112.mjs",
+    "gitBlob": "d53aca6a74505c39f98862e639c77c95d4fbb636"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-campaign-input-v112.mjs",
+    "gitBlob": "79c9192d854f07eae501f0f856ef0a4fd53b8b93"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-field-guide-v112.mjs",
+    "gitBlob": "61f600117a1fa2bb6bb507da3c0e76ff98901687"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-full-canopy-route-v112.mjs",
+    "gitBlob": "87f5562c17edd052f233034942b6a7d6cb11f812"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-ground-harvest-v112.mjs",
+    "gitBlob": "9df6c23252d72c0f15360de352335ce6112a920b"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-ground-policy-v112.mjs",
+    "gitBlob": "43257b2ca41eda00336f20435e20a62411e1f875"
+  },
+  {
+    "path": "scripts/lib/qa-hunt-render-profile.mjs",
+    "gitBlob": "d0e65f803baa5bd9f557d4c666c20d3ed84a89bb"
+  },
+  {
+    "path": "scripts/lib/qa-native-hunt-inspection-20261109.mjs",
+    "gitBlob": "7825f4e4835b3b25eaf7e078679c587e322a56bd"
+  },
+  {
+    "path": "scripts/lib/qa-reserve-deployment-browser-v1.mjs",
+    "gitBlob": "423290b6efe28e5a143ba4f6ad17d0ab3d67bc5e"
+  },
+  {
+    "path": "scripts/lib/read-public-asset-v252.mjs",
+    "gitBlob": "d28b5f124c23129b6c5cf88fd1d0b1db9de88db9"
+  },
+  {
+    "path": "scripts/lib/runtime-audio-admission-20261208.mjs",
+    "gitBlob": "a7726214642e653e099a8eb81b75061014134665"
+  },
+  {
+    "path": "scripts/lib/runtime-audio-generation-20261208.mjs",
+    "gitBlob": "088788cc69532f93a84692ddc4a1d0f0d7b231a9"
+  },
+  {
+    "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+    "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271"
+  },
+  {
+    "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+    "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
+  },
+  {
+    "path": "scripts/lib/trace-p0p1-file-inputs-20261109.mjs",
+    "gitBlob": "b81cd487da55019d1a3f37ada7bf63db02031b0b"
+  },
+  {
+    "path": "scripts/lib/v112-hunt-native-scope.mjs",
+    "gitBlob": "8f7d2752d4d712df59dfeb4c903047a30f929d3e"
+  },
+  {
+    "path": "scripts/lib/workbook-ooxml.mjs",
+    "gitBlob": "521e430a80a8f5f8eea63bcb0b00c4b12611fc34"
+  },
+  {
+    "path": "scripts/materialize-asset-raccords-20261120.mjs",
+    "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71"
+  },
+  {
+    "path": "scripts/materialize-bible-runtime-20261203.mjs",
+    "gitBlob": "f968e3f46d495395c90838e0533380d663b888fc"
+  },
+  {
+    "path": "scripts/materialize-current-prop-catalogue-20261203.mjs",
+    "gitBlob": "d2398a14cc39b9fd632d60abdcee4eae4ed89271"
+  },
+  {
+    "path": "scripts/materialize-dlc-build-inputs.mjs",
+    "gitBlob": "5748545a398b2c2eb6a2c2afbc99cd0b2782e67a"
+  },
+  {
+    "path": "scripts/materialize-homeworld-npc-browser-v115.mjs",
+    "gitBlob": "3d57ec611446e6bbb33d913c4d917d5ccea213d2"
+  },
+  {
+    "path": "scripts/mobility-qa-driver.mjs",
+    "gitBlob": "0a3cdc5c039e34ee1c4d2074a7222e8b7a8e45e9"
+  },
+  {
+    "path": "scripts/pit-selection-browser-helpers.mjs",
+    "gitBlob": "82a6b92f95faae848d43a612f001dcdf1a21058b"
+  },
+  {
+    "path": "scripts/publish-validation-homeworld-v111.mjs",
+    "gitBlob": "f1b93d3cbf7d9bcb40745d14fcaa83bf20d546ce"
+  },
+  {
+    "path": "scripts/publish-validation-v112.mjs",
+    "gitBlob": "2e77522a1da9ad6aaacb225e1e3583529e4aee4e"
+  },
+  {
+    "path": "scripts/publish-validation-v113.mjs",
+    "gitBlob": "b9d8c451cd4d452e0e80fb3ded0f408f440239b1"
+  },
+  {
+    "path": "scripts/qa-acheron-field-20261128.mjs",
+    "gitBlob": "ab51d791af80f8b72a0df1f06185ca6f4fb14d2f"
+  },
+  {
+    "path": "scripts/qa-amengi-native-v1.mjs",
+    "gitBlob": "4b3308bb5ae0404d288e65a0f9d1e10e9b7f9382"
+  },
+  {
+    "path": "scripts/qa-apprentice-mentorship-v2.mjs",
+    "gitBlob": "251cb6dedeb0fae6b595bd02944a9cd02546da95"
+  },
+  {
+    "path": "scripts/qa-asset-raccords-browser-20261120.mjs",
+    "gitBlob": "ef073708a006279b1762f9758e7bf0f379711c7c"
+  },
+  {
+    "path": "scripts/qa-bad-blood-predation-v2.mjs",
+    "gitBlob": "dab4cd989137698a8f83ef9b382090406725fc81"
+  },
+  {
+    "path": "scripts/qa-biomask-fit-v1.mjs",
+    "gitBlob": "fd687c790d6b16c0a7114f090c87ae9a0119d381"
+  },
+  {
+    "path": "scripts/qa-birth-clans-v2.mjs",
+    "gitBlob": "f30a5d23508fbfde6496062b61a8a161a8aff486"
+  },
+  {
+    "path": "scripts/qa-birth-origins-v1.mjs",
+    "gitBlob": "4535d7b35e5ed0e89a9e361bc55a39f114194ade"
+  },
+  {
+    "path": "scripts/qa-blooded-temple-v174.mjs",
+    "gitBlob": "939af448ef3a73fd40da0437a9c4afb8a8078389"
+  },
+  {
+    "path": "scripts/qa-campaign-coop-lobby.mjs",
+    "gitBlob": "82f573efd0d3a90d21e62643fdf3465dcb9e4fd6"
+  },
+  {
+    "path": "scripts/qa-childhood-chapters-v3.mjs",
+    "gitBlob": "6d89f360d4ceead1dfd744e9cc6a2d0a6080a477"
+  },
+  {
+    "path": "scripts/qa-cinder-decors-v19-20261128.mjs",
+    "gitBlob": "58a0c97a6181b13094760b3e98a32346086543bd"
+  },
+  {
+    "path": "scripts/qa-clan-field-20261103.mjs",
+    "gitBlob": "ede341066f12a9f111ec21bb37750c4a179e464e"
+  },
+  {
+    "path": "scripts/qa-clan-hull-rights-m044.mjs",
+    "gitBlob": "9cafe00c3e69517ffe5606166f5bf5be9598842c"
+  },
+  {
+    "path": "scripts/qa-clan-ship-crew-dialogue-20261109.mjs",
+    "gitBlob": "98c086ecb05c0587c6c0f66d615c45c5666893c2"
+  },
+  {
+    "path": "scripts/qa-clan-ship-field-p0p1-20261109.mjs",
+    "gitBlob": "2fe3645c40784afa8047324b2dfca2bf18463297"
+  },
+  {
+    "path": "scripts/qa-clan-ship-maintenance-20261109.mjs",
+    "gitBlob": "92cd457b928f5c990a122b98f6ae23a450ea1905"
+  },
+  {
+    "path": "scripts/qa-clan-ship-p0p1-20261109.mjs",
+    "gitBlob": "c05359c0f5e3c0d03678b709c72dfce825640571"
+  },
+  {
+    "path": "scripts/qa-clan-war-command-20261109.mjs",
+    "gitBlob": "49f7f62c0de723c598dd34b5564e832411134132"
+  },
+  {
+    "path": "scripts/qa-clan-war-command-next-20261109.mjs",
+    "gitBlob": "17cf44055c8b7a2d254f530fa459889877f0b6d0"
+  },
+  {
+    "path": "scripts/qa-clan-war-command-operations-20261109.mjs",
+    "gitBlob": "018cca3242bd32b24f6a7efc2ca06e5c5f02779e"
+  },
+  {
+    "path": "scripts/qa-clan-war-four-modes-v147.mjs",
+    "gitBlob": "0a96dce1d7a058c7e68feb1d6d92c3bb40bad4a7"
+  },
+  {
+    "path": "scripts/qa-clan-war-operations-archive-20261109.mjs",
+    "gitBlob": "fc7a780e4df02eb93fac9317a7b1eb051dbc3fa7"
+  },
+  {
+    "path": "scripts/qa-clan-war-rts-two-tabs-v152.mjs",
+    "gitBlob": "8eee0390f1b0f03ef532c4e749a4526ef139c9a6"
+  },
+  {
+    "path": "scripts/qa-clan-war-v115-multitab-v148.mjs",
+    "gitBlob": "f6a9d271c29783d9b914b6de29fe2d1c1f9293cb"
+  },
+  {
+    "path": "scripts/qa-clan-war-v115-multitab-v151.mjs",
+    "gitBlob": "9f47f3080f868b01e2025a03a480603531459c6c"
+  },
+  {
+    "path": "scripts/qa-culture-endgame-v20-20261206.mjs",
+    "gitBlob": "a4dd1932ec4f2944bfa54f92c634e33675f36139"
+  },
+  {
+    "path": "scripts/qa-culture-leader-v20-20261206.mjs",
+    "gitBlob": "b76f9005a0d8b5242c29b8dce03176acc3b734a7"
+  },
+  {
+    "path": "scripts/qa-dev-exercises-browser.mjs",
+    "gitBlob": "66855a86a282553e1b3a90eb9b6ccb0946b5cb56"
+  },
+  {
+    "path": "scripts/qa-discovery-hud-layout-v112.mjs",
+    "gitBlob": "74893c1ca5286ae5e59166a944af62d2e4280ee3"
+  },
+  {
+    "path": "scripts/qa-earth-okavango-browser-v171.mjs",
+    "gitBlob": "d3d74f4ecaa8b87b3e0bbaec3a4c815f062b1f19"
+  },
+  {
+    "path": "scripts/qa-elder-mentoring-v168.mjs",
+    "gitBlob": "e52a2683c8b03635e9f9f36bea27018157e94c36"
+  },
+  {
+    "path": "scripts/qa-elite-clan-rites-v175.mjs",
+    "gitBlob": "3eb4461ba29c30a8dd88a9a56341013f3d82dd0e"
+  },
+  {
+    "path": "scripts/qa-homeworld-capital-v115.mjs",
+    "gitBlob": "8426b3a03c2b2779753c4c5f215e8e27da4f0635"
+  },
+  {
+    "path": "scripts/qa-homeworld-childhood-v175.mjs",
+    "gitBlob": "950a45293c17e356d70697fdeb0fe5848e1a87ed"
+  },
+  {
+    "path": "scripts/qa-homeworld-city-street-m003.mjs",
+    "gitBlob": "bd3c133a2bcdbe480877d85db894d5c93f1a6237"
+  },
+  {
+    "path": "scripts/qa-homeworld-forge-fire-v113.mjs",
+    "gitBlob": "7352c509ccbc0ac96b41002d20fc5efa57ac7a8d"
+  },
+  {
+    "path": "scripts/qa-homeworld-marsh-ground-joints-v113.mjs",
+    "gitBlob": "1f4d8a43c510f85f951509e0770c53cd12e023dd"
+  },
+  {
+    "path": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+    "gitBlob": "44edc7b233c7aa70e419bed0bc4680291ef39f47"
+  },
+  {
+    "path": "scripts/qa-homeworld-public-spaces-v113.mjs",
+    "gitBlob": "8c713adf2ba1292058294483fc969fce317c4f7e"
+  },
+  {
+    "path": "scripts/qa-homeworld-region-return-v1.mjs",
+    "gitBlob": "891711c0a9d2a049a15630d883b0978b329cf00b"
+  },
+  {
+    "path": "scripts/qa-hound-kennel-20261128.mjs",
+    "gitBlob": "ad5e6d77698634cb549030590aadc5ca7630a9d5"
+  },
+  {
+    "path": "scripts/qa-hunt-campaign-browser-v112.mjs",
+    "gitBlob": "6149ea154596261cded05f4adfaacccc7840185b"
+  },
+  {
+    "path": "scripts/qa-hunt-carry-visibility-v278.mjs",
+    "gitBlob": "1ddc5a27f689247789a6bae8967f612c667504d4"
+  },
+  {
+    "path": "scripts/qa-hunt-feedback-mounted-v275.mjs",
+    "gitBlob": "fe70c1cdba3e80065509d3768cab0dffbd38d857"
+  },
+  {
+    "path": "scripts/qa-hunt-feedback-mounted-v276.mjs",
+    "gitBlob": "2975c75961e02ad3e107fd1d6663c0876ae4c0f8"
+  },
+  {
+    "path": "scripts/qa-hunt-feedback-mounted-v277.mjs",
+    "gitBlob": "4bce4ca765fa04a370ff54f10532e82bdf2e1c64"
+  },
+  {
+    "path": "scripts/qa-hunt-ground-campaign-v112.mjs",
+    "gitBlob": "aff5f9ae79327711c30a4f86fbf4055b2ac6c597"
+  },
+  {
+    "path": "scripts/qa-hunt-ground-deposit-composition-v112.mjs",
+    "gitBlob": "85ffc2f4691996248669db4fa3128a2472004313"
+  },
+  {
+    "path": "scripts/qa-hunt-harvest-preview-browser-20261109.mjs",
+    "gitBlob": "ea43714f7675c0c74c8a12ddc7f0dceca2f3d14a"
+  },
+  {
+    "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+    "gitBlob": "af7cadf2af030f41c44e92360dfe9aaa9b4df0f0"
+  },
+  {
+    "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
+    "gitBlob": "25c2ed52b8444348bf6dc53f828562d876499464"
+  },
+  {
+    "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "gitBlob": "ceea73d15768457f02c07a593ea542602d2cbda7"
+  },
+  {
+    "path": "scripts/qa-hunt-mimicry-native-v275.mjs",
+    "gitBlob": "9681d9fd53d02460b0c7d263c80d88ac50ecaea4"
+  },
+  {
+    "path": "scripts/qa-hunt-native-performance-v112.mjs",
+    "gitBlob": "3b99f4bbf910179d41c1a71d0198ac3ef378241b"
+  },
+  {
+    "path": "scripts/qa-hunt-scout-target-v4.mjs",
+    "gitBlob": "02ee6a37335c78a2a9c194fdbc8382d9e57f6b71"
+  },
+  {
+    "path": "scripts/qa-hunt-trophy-gestures-node-v281.mjs",
+    "gitBlob": "2c2b6d8376535d39865b57b22cb847c6b7992484"
+  },
+  {
+    "path": "scripts/qa-hunt-trophy-gestures-v281.mjs",
+    "gitBlob": "192c03bf70fa870cc28276a13dfceb469407c5db"
+  },
+  {
+    "path": "scripts/qa-hunt-trophy-methods-v281.mjs",
+    "gitBlob": "e3d8df2d169cdb458e690adeab9f3f714b37330a"
+  },
+  {
+    "path": "scripts/qa-hunt-weapon-effects-v276.mjs",
+    "gitBlob": "755c106aebe1f1c757d9a52ec5b59b8d64eae27e"
+  },
+  {
+    "path": "scripts/qa-hunter-forge-wear-20261121.mjs",
+    "gitBlob": "491764db925e0680734426b1f794bae337e561b3"
+  },
+  {
+    "path": "scripts/qa-isles-browser-barrier-v272.mjs",
+    "gitBlob": "378268c1c67056d8c6bd374c19684b896a61f4fa"
+  },
+  {
+    "path": "scripts/qa-isles-continuation-v277.mjs",
+    "gitBlob": "68e58b0479fb90cad134277035222ee1d58d34ef"
+  },
+  {
+    "path": "scripts/qa-isles-multiclient-v272.mjs",
+    "gitBlob": "189c27bf4fbe2070a38e6eb9373b5c7dda739490"
+  },
+  {
+    "path": "scripts/qa-isles-optics-upload-v275.mjs",
+    "gitBlob": "7b0883493f12ef6bed7b779f3a135cc0856e3276"
+  },
+  {
+    "path": "scripts/qa-isles-realtime-relay-v269.mjs",
+    "gitBlob": "b1d064a7ace15d72ba1e7068573237cf8d8c88e9"
+  },
+  {
+    "path": "scripts/qa-isles-runtime-observer-v272.mjs",
+    "gitBlob": "711b7ab24a749b278a94cf727954257b2e448a76"
+  },
+  {
+    "path": "scripts/qa-isles-runtime-observer-v277.test.mjs",
+    "gitBlob": "d286602d72b315f566e773026aa14a7960723665"
+  },
+  {
+    "path": "scripts/qa-isles-texture-upload-order-v276.mjs",
+    "gitBlob": "7353099f895375c770e17b99e57268166bb75c6f"
+  },
+  {
+    "path": "scripts/qa-isles-three-cost-v274-instrument.mjs",
+    "gitBlob": "5ffe2e5876ba28336df20e9b751d0e7d950a3c8d"
+  },
+  {
+    "path": "scripts/qa-isles-three-cost-v274-runtime.mjs",
+    "gitBlob": "c3e424c3fc014159d2037c317a7f55b8197abdd7"
+  },
+  {
+    "path": "scripts/qa-isles-three-cost-v274.mjs",
+    "gitBlob": "7d39cddef67a6925d3651ba8c3a3c151fda83f88"
+  },
+  {
+    "path": "scripts/qa-isles-three-cost-v277.mjs",
+    "gitBlob": "1d9fd6b19250ed1346dbefbf19b33971eaccf989"
+  },
+  {
+    "path": "scripts/qa-isles-v273-render-profile-instrument.mjs",
+    "gitBlob": "baf023a7d2da9b73fc4f4ca236954e7b50b62b76"
+  },
+  {
+    "path": "scripts/qa-isles-v273-render-profile-runtime.mjs",
+    "gitBlob": "9f11962788aba218d393295c179a5f2e5d1254fe"
+  },
+  {
+    "path": "scripts/qa-m015-ceremony-audio-20261128.mjs",
+    "gitBlob": "dbf1c0eaac08af397a956df806a1e0291481e374"
+  },
+  {
+    "path": "scripts/qa-menu-native-dialog-20261109.mjs",
+    "gitBlob": "040a1631374c1a6b97cd5d5505bc7ed3988a967a"
+  },
+  {
+    "path": "scripts/qa-mobility-campaign-20261109.mjs",
+    "gitBlob": "8fd5b1a615c8a1f8f5cbc73dfb1b28eb3a8e4d82"
+  },
+  {
+    "path": "scripts/qa-mobility-convoys-20261128.mjs",
+    "gitBlob": "79ff90d0b849d930adba0bd1c330bbc5904b1d3c"
+  },
+  {
+    "path": "scripts/qa-mobility-notice-smoke-20261109.mjs",
+    "gitBlob": "c7e6e2ac506898846ee43f19ecff1cc1526782d8"
+  },
+  {
+    "path": "scripts/qa-mycora-loaded-canopy-v112.mjs",
+    "gitBlob": "5943844ff43ad4cf81ea6b2dacee459bf0fadd19"
+  },
+  {
+    "path": "scripts/qa-native-audio-server-20261208.mjs",
+    "gitBlob": "7dc0d28b97b2c0fcafe0de4926e150e6421ad4e0"
+  },
+  {
+    "path": "scripts/qa-native-public-server-v94-20261203.mjs",
+    "gitBlob": "56d86b8deabdc9072ef7065d039c97d84c607e6f"
+  },
+  {
+    "path": "scripts/qa-next-production-v94.mjs",
+    "gitBlob": "12d55e6d2b41cdc335df4e282320e703e6087619"
+  },
+  {
+    "path": "scripts/qa-npc-medical-v115-20261202.mjs",
+    "gitBlob": "601afb3d0c6877885adb019864f2149e19b589a2"
+  },
+  {
+    "path": "scripts/qa-o6-novice-departure-r2.mjs",
+    "gitBlob": "ccb70dca8359d27da07de6a6b53afb04e7bd06af"
+  },
+  {
+    "path": "scripts/qa-origin-cohort-race-o6.mjs",
+    "gitBlob": "b1b176eab0fa2db1ff40f728c4308188a81f59dc"
+  },
+  {
+    "path": "scripts/qa-origin-continuation-o6.mjs",
+    "gitBlob": "8b2aac5c8a5be97511a8122700b4a17d95885d77"
+  },
+  {
+    "path": "scripts/qa-origin-first-shock-o6.mjs",
+    "gitBlob": "d691e2672bc6f3547f6ffa66a29057c2f12d41ae"
+  },
+  {
+    "path": "scripts/qa-origin-horizons-o6.mjs",
+    "gitBlob": "a92bf4a5a1193678d6731e4def3ef193b1d6626e"
+  },
+  {
+    "path": "scripts/qa-origin-little-trail-o6.mjs",
+    "gitBlob": "bf5e57a7be412aaee5a42e24458712b278faefb1"
+  },
+  {
+    "path": "scripts/qa-origin-rival-race-o6.mjs",
+    "gitBlob": "73cf3a302cabb40ed7245fb64b783f0a844969c1"
+  },
+  {
+    "path": "scripts/qa-origin-town-bell-o6.mjs",
+    "gitBlob": "77732b68874509e0f86c6f188ed13819942d55f8"
+  },
+  {
+    "path": "scripts/qa-origin-twilight-return-o6.mjs",
+    "gitBlob": "0483814ed826b9f840884b71b1e3508f1c1796aa"
+  },
+  {
+    "path": "scripts/qa-oseris-authored-hunt-v112.mjs",
+    "gitBlob": "5e485a5531e5f1ea693f1a3b0d5c97dc1c5d21a9"
+  },
+  {
+    "path": "scripts/qa-oseris-trophy-return-20261128.mjs",
+    "gitBlob": "0e6dbdc85a70a15e04a23469a17f3f46f696d24e"
+  },
+  {
+    "path": "scripts/qa-outer-inspection-browser.mjs",
+    "gitBlob": "138a1c6ecb6a22e02e4b56078694010ef26104c9"
+  },
+  {
+    "path": "scripts/qa-outer-pace-browser.mjs",
+    "gitBlob": "7e8f9358d6a0a84df605b60f1a23154507077f5a"
+  },
+  {
+    "path": "scripts/qa-phg-arsenal-art-v275.mjs",
+    "gitBlob": "53c718ad49996717a492c96c8b6fde5ae6b02c87"
+  },
+  {
+    "path": "scripts/qa-phg-endurance-p0p1-20261109.mjs",
+    "gitBlob": "95b34103f9488c44ff77a3d3b5a2a422ea89c3fb"
+  },
+  {
+    "path": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
+    "gitBlob": "c3ea57a436c51567554b43ccf5d1f8250b499b59"
+  },
+  {
+    "path": "scripts/qa-phg-p0p1-20261109.mjs",
+    "gitBlob": "25fe1e92d94ab72b5d5e63daba66e8df4f44f5b0"
+  },
+  {
+    "path": "scripts/qa-pit-backward-throws-v113.mjs",
+    "gitBlob": "73ac00377888ca8be9e9b3aac9033704733f5faf"
+  },
+  {
+    "path": "scripts/qa-pit-badlands-amber-v1.mjs",
+    "gitBlob": "92ddc9ff8b8be1049bcd1dd7ae808c5fe7fe4481"
+  },
+  {
+    "path": "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+    "gitBlob": "868a905d2c26db430bde2b0ed3bd868cd19354fd"
+  },
+  {
+    "path": "scripts/qa-player-prosthetics-v1.mjs",
+    "gitBlob": "3fd13948cc7b320a36571c03cd9f776be5d9213d"
+  },
+  {
+    "path": "scripts/qa-preserve-grand-hunts-v6.mjs",
+    "gitBlob": "1b4622ab9528f8bd9b43d1823f92ec2dbc1c89b0"
+  },
+  {
+    "path": "scripts/qa-quatza-triad-return-20261121.mjs",
+    "gitBlob": "0664c79ed8228d065b6b8d45345b11bb47c32166"
+  },
+  {
+    "path": "scripts/qa-reserve-art-browser-v5.mjs",
+    "gitBlob": "f3bc111491727783f6c04bab404b4c3db922dbf7"
+  },
+  {
+    "path": "scripts/qa-reserve-art-worker-v5.mjs",
+    "gitBlob": "5cbca26f77ef372330bf7fed1781b54cf4b533c3"
+  },
+  {
+    "path": "scripts/qa-reserve-canopy-legacy.mjs",
+    "gitBlob": "266adea79409b4dc96664d809379cc182a4ad9e2"
+  },
+  {
+    "path": "scripts/qa-reserve-captive-readability-v6.mjs",
+    "gitBlob": "93795f0562a8d8406d207b5297e849a725bcefc5"
+  },
+  {
+    "path": "scripts/qa-reserve-capture-browser-v2.mjs",
+    "gitBlob": "c666cd27f99b1e54ecbdc2472ba59a759a92772b"
+  },
+  {
+    "path": "scripts/qa-reserve-capture-worker-v2.mjs",
+    "gitBlob": "44e4f351583d04eda1137cd0ebd8902527769af1"
+  },
+  {
+    "path": "scripts/qa-reserve-continuation-browser.mjs",
+    "gitBlob": "6473d4855c6f2496bdeaffb66645228caad133aa"
+  },
+  {
+    "path": "scripts/qa-reserve-endgame-hunter-browser-v6.mjs",
+    "gitBlob": "f685fe4b920d1b52ff598af985e3c565fc73862a"
+  },
+  {
+    "path": "scripts/qa-reserve-endgame-hunter-browser-v7.mjs",
+    "gitBlob": "9dfb1447ef838c3cc44cc1d87db0c282da462b29"
+  },
+  {
+    "path": "scripts/qa-reserve-habitat-browser.mjs",
+    "gitBlob": "a289e3674e25640edd0fb7190fbb6f3e279f6d22"
+  },
+  {
+    "path": "scripts/qa-reserve-hybrid-browser.mjs",
+    "gitBlob": "b45bcde092b7fe7c12161ff1beab0675f579b8fc"
+  },
+  {
+    "path": "scripts/qa-reserve-intake-browser.mjs",
+    "gitBlob": "3a56dac6072b0c2830eafeacf135df1243d2eadf"
+  },
+  {
+    "path": "scripts/qa-reserve-native-models-browser-v9.mjs",
+    "gitBlob": "cef831b5ca9e5995e50ecaf36128db37d1afa958"
+  },
+  {
+    "path": "scripts/qa-reserve-original-fauna-browser-v6.mjs",
+    "gitBlob": "aaa08d3fc424868a799568eb71d360eee78fbfdf"
+  },
+  {
+    "path": "scripts/qa-reserve-original-fauna-browser-v7.mjs",
+    "gitBlob": "966cbfc6c5c55d371f529f6d7e03d72f5222d14f"
+  },
+  {
+    "path": "scripts/qa-reserve-presentation-browser-v3.mjs",
+    "gitBlob": "85d3123db6ce5a71ac906d06849e6f4536372013"
+  },
+  {
+    "path": "scripts/qa-reserve-presentation-worker-v3.mjs",
+    "gitBlob": "b385da95650fa0c714af7069736fccad7a26746f"
+  },
+  {
+    "path": "scripts/qa-reserve-return-browser-v4.mjs",
+    "gitBlob": "bc4944700a8e5ca6bae4c2764aa7030fd3e7f0e1"
+  },
+  {
+    "path": "scripts/qa-reserve-return-worker-v4.mjs",
+    "gitBlob": "9d378a696f8204aa1f207e43f21c7224aa63ae0b"
+  },
+  {
+    "path": "scripts/qa-ship-interior-25d.mjs",
+    "gitBlob": "ccf0147680126dafe4f8838624ccc779b6da5dcd"
+  },
+  {
+    "path": "scripts/qa-skinning-canopy-durable-browser-20261109.mjs",
+    "gitBlob": "f218fc31618118028a194a497b9ceafddb861457"
+  },
+  {
+    "path": "scripts/qa-space-itinerary-v159.mjs",
+    "gitBlob": "c9a9a51184195d4ecc71e7bbc179608b287e4b02"
+  },
+  {
+    "path": "scripts/qa-space-route-incident-battle-v1.mjs",
+    "gitBlob": "859cc5f4f43d3bdd4109efd64da1ed46023a7013"
+  },
+  {
+    "path": "scripts/qa-space-travel-boarding-v1.mjs",
+    "gitBlob": "ac7e01167dd516c316120e3a5ddf05b904e1edd2"
+  },
+  {
+    "path": "scripts/qa-stealth-last-contact-browser.mjs",
+    "gitBlob": "2c2812d058fc6d04e4bd01255b0e8e2e31e7e42d"
+  },
+  {
+    "path": "scripts/qa-stealth-reconciliation-browser.mjs",
+    "gitBlob": "cc80c9af8f2e44a59e97f29172b4a7e0bb1a52dd"
+  },
+  {
+    "path": "scripts/qa-temple-depths-m017.mjs",
+    "gitBlob": "18724b36ec8683dbe4d6beac8ec07560ed40ff5b"
+  },
+  {
+    "path": "scripts/qa-temple-mobile-m017.mjs",
+    "gitBlob": "b836d9c2e2477c5ed0a55ef7aa4580b1d8f2f33c"
+  },
+  {
+    "path": "scripts/qa-triad-roles-m016.mjs",
+    "gitBlob": "ec40f216274eb9a938285845f755a855589364e8"
+  },
+  {
+    "path": "scripts/qa-trophy-tutorial-campaign-20261109.mjs",
+    "gitBlob": "bbc4650d3a5ae5aa07cfeda6e8fe602f3de7500f"
+  },
+  {
+    "path": "scripts/qa-trophy-tutorial-fixture-v2-20261109.mjs",
+    "gitBlob": "3be1296339c38cffcc2dc4b443b98bd08074f56a"
+  },
+  {
+    "path": "scripts/qa-v70-nef-m017.mjs",
+    "gitBlob": "cecd8b26ab2a49c124682c02394b9f9ee3ef27db"
+  },
+  {
+    "path": "scripts/qa-w3-s09-campaign-route-20261128.mjs",
+    "gitBlob": "2bfe46f1150cd17079cd93ed0d9c1da8b86e6fe2"
+  },
+  {
+    "path": "scripts/qa-warp-fjord-w01.mjs",
+    "gitBlob": "0e40ca5a475059cad4c889d45153ea0b8b4ac0f4"
+  },
+  {
+    "path": "scripts/qa-warp-fortress-w01.mjs",
+    "gitBlob": "8de0555ea30dafa11a4c56a2d67a88c839b3f33b"
+  },
+  {
+    "path": "scripts/qa-warp-module-p0p1-20261109.mjs",
+    "gitBlob": "53548627c9db79362400f0a23abb774d70d0444e"
+  },
+  {
+    "path": "scripts/qa-workshop-save-browser-v94.mjs",
+    "gitBlob": "dcc6e62955795a5ddff7f0d8c09d4f2ab30d7c7d"
+  },
+  {
+    "path": "scripts/qa-world-hazard-vfx-20261128.mjs",
+    "gitBlob": "a7ce09a5ee9171ccf8a73e923e85406871d36dae"
+  },
+  {
+    "path": "scripts/render-existing-cadet-cendre-portrait-v2.mjs",
+    "gitBlob": "fd7b2da8034e86f072c3f633f0b5a5dcf4719c78"
+  },
+  {
+    "path": "scripts/render-reserve-isles-native-v9.mjs",
+    "gitBlob": "9a4f2a8d87e24c0191342356172d652f39a43cd2"
+  },
+  {
+    "path": "scripts/replay-clan-war-assault-v115.mjs",
+    "gitBlob": "73b6bb3c6b650856c12747161712a0e7411cdd17"
+  },
+  {
+    "path": "scripts/serve-isles-room-v1.mjs",
+    "gitBlob": "67546e71c00851a9d7136ed91a2ffaf79fc6dcec"
+  },
+  {
+    "path": "scripts/snapshot-runtime-v111.mjs",
+    "gitBlob": "ffbd517a9df821a9ccbbb4bca091dfb8531ee432"
+  },
+  {
+    "path": "scripts/snapshot-runtime-v112.mjs",
+    "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d"
+  },
+  {
+    "path": "scripts/snapshot-runtime-v113.mjs",
+    "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7"
+  },
+  {
+    "path": "scripts/test-phg-continuation-v276.mjs",
+    "gitBlob": "5e09acffeaedc204f36f5e13b9ee3ccc4e4d86da"
+  },
+  {
+    "path": "scripts/test-phg-mimicry-v275.mjs",
+    "gitBlob": "97e542fea7c234c5774a3e0ec606d03b0e6d476b"
+  },
+  {
+    "path": "scripts/verify-life-paths-v2-assets.mjs",
+    "gitBlob": "8f6e5eb85a633af390bf70c7c6d9de3fa61cbab4"
+  },
+  {
+    "path": "scripts/verify-life-paths-v3-assets.mjs",
+    "gitBlob": "a12a5edeea5158b453e3dc9a2396484bd3a52414"
+  },
+  {
+    "path": "tests/active-hunt-ownership.test.mjs",
+    "gitBlob": "de2db19dd6abc1797d28d4d83afe8106459e9061"
+  },
+  {
+    "path": "tests/amengi-campaign-save-v1.test.mjs",
+    "gitBlob": "0a6bb6d07dbc9f7bb68bb3ebb042caa68a09e6d4"
+  },
+  {
+    "path": "tests/amengi-campaign-v1.test.mjs",
+    "gitBlob": "cd1fec8b2b76cb029253e7d74e6b84fa88667d2e"
+  },
+  {
+    "path": "tests/amengi-game-client-v1.test.mjs",
+    "gitBlob": "2ec93283a5a93c508569b00a84134138fe5f1dc9"
+  },
+  {
+    "path": "tests/amengi-native-hunt-v1.test.mjs",
+    "gitBlob": "249b5b8f07f6c918b061ea550141428d17081cc0"
+  },
+  {
+    "path": "tests/amengi-player-kit-v1.test.mjs",
+    "gitBlob": "82e915633df4c9535612d7aaf66bb4ec8ff9d44d"
+  },
+  {
+    "path": "tests/amengi-player-medical-v1.test.mjs",
+    "gitBlob": "2fd04954642a26066e9a947356d7779b03363be6"
+  },
+  {
+    "path": "tests/apprentice-mentorship-v2.test.mjs",
+    "gitBlob": "aec2b71417a07be3cdc7a9c59a1c26de374513f6"
+  },
+  {
+    "path": "tests/apprentice-native-hunt-v3.test.mjs",
+    "gitBlob": "f3efe2f0c3fc5d059a77578d894c99f4ff66028d"
+  },
+  {
+    "path": "tests/apprentice-native-v3.test.mjs",
+    "gitBlob": "ccfa7d41982afd339034ff72448505f2607e6569"
+  },
+  {
+    "path": "tests/audio-files.test.mjs",
+    "gitBlob": "4bbbddd451a2fbc9b1538d6a86d76a87b6dc1c76"
+  },
+  {
+    "path": "tests/audio-manifest.test.mjs",
+    "gitBlob": "836b46f93c0f5528153509bdd9ceace148ada68a"
+  },
+  {
+    "path": "tests/audio-pack-v54.test.mjs",
+    "gitBlob": "a0782a4f09531790dc79d1231f480db46150b1e2"
+  },
+  {
+    "path": "tests/bad-blood-native-canvas-v3.test.mjs",
+    "gitBlob": "2cb5e14b221bb26cd1b3af1b87b877e0a8487060"
+  },
+  {
+    "path": "tests/bad-blood-native-medical-v3.test.mjs",
+    "gitBlob": "4f58e8863386d11403782e448a1253f69a167eca"
+  },
+  {
+    "path": "tests/bad-blood-native-v3.test.mjs",
+    "gitBlob": "6533a49e6d66b12bc1ad651eaedc7fc050bb33fe"
+  },
+  {
+    "path": "tests/bad-blood-predation-v2.test.mjs",
+    "gitBlob": "6ff9d5a106d88f1b5737c15e7441c5930fdde2d5"
+  },
+  {
+    "path": "tests/biomask-fit-profiles-v1.test.mjs",
+    "gitBlob": "bc27491c1696fd7693daa56174b54a7b3e1011d6"
+  },
+  {
+    "path": "tests/biomask-modular-fit-v1.test.mjs",
+    "gitBlob": "81ed3354173208b7cc9421a13138c7d3a760af90"
+  },
+  {
+    "path": "tests/biomask-native-render-fit-v1.test.mjs",
+    "gitBlob": "fc868a2ddf23538be5711999f2f903cd60063a98"
+  },
+  {
+    "path": "tests/birth-clans-v2.test.mjs",
+    "gitBlob": "7711ee3cc9b98f5e20a16299435cf8df28d51fd8"
+  },
+  {
+    "path": "tests/birth-origins-v1.test.mjs",
+    "gitBlob": "f7f5f7aa44284bf9824b349ec67e3ea9c53cfcc7"
+  },
+  {
+    "path": "tests/black-god-v162.test.mjs",
+    "gitBlob": "96874d957996d603661667cdf97de5d7e3150647"
+  },
+  {
+    "path": "tests/blooded-temple-v174.test.mjs",
+    "gitBlob": "bfa392f1a000d30442e338ce0e54c18b73947953"
+  },
+  {
+    "path": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "gitBlob": "a9f19b6f0292aebf6977b95aed9a2c6daa5bdd74"
+  },
+  {
+    "path": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+    "gitBlob": "910204366afb138101c98ed775a5e49972ccae2f"
+  },
+  {
+    "path": "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx",
+    "gitBlob": "4ec891859895f4c9ac2241eabd871df292e4d1e3"
+  },
+  {
+    "path": "tests/browser/homeworld-region-return-v1.fixture.tsx",
+    "gitBlob": "1d9bb2d1f6f0eb8b659da111063b08fb9af1d490"
+  },
+  {
+    "path": "tests/browser/hunt-carry-image-comparison-v278.mjs",
+    "gitBlob": "48359a0eb82313edaf3019fee2b2ba13bb772521"
+  },
+  {
+    "path": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "gitBlob": "984c71c25da22d9d67981d2ea171bb22b0875a96"
+  },
+  {
+    "path": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "gitBlob": "2f9cb0ea4a891e800ef604a46ab6a1711e46aed1"
+  },
+  {
+    "path": "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+    "gitBlob": "12e7156c293f983e187d0f65ed5d1a21f38dfe17"
+  },
+  {
+    "path": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+    "gitBlob": "d1d5fe88aa50ee84c1084873565f40011bea7ed9"
+  },
+  {
+    "path": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "gitBlob": "3b072ba363d6dd21e3421b35d0a0034804aba684"
+  },
+  {
+    "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "gitBlob": "2dfd5f6237297b62a4af35b24b92441614564d5d"
+  },
+  {
+    "path": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "gitBlob": "d8a95db93425be983fa2d9267b60b105b780b1d9"
+  },
+  {
+    "path": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "gitBlob": "f877e5a3f88bd04418e14f4bd34f55f2d5d53dd9"
+  },
+  {
+    "path": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "gitBlob": "b9a3df3f84da7486fb75d8f148b04461f64a6146"
+  },
+  {
+    "path": "tests/browser/menu-native-dialog-20261109.fixture.tsx",
+    "gitBlob": "a8d851aa6aa34ea1d68d5959ff4a64b113c89651"
+  },
+  {
+    "path": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "gitBlob": "76b67ec7195af1aa47f49e9545b11b682b285d3e"
+  },
+  {
+    "path": "tests/browser/pit-badlands-preview-v1.fixture.tsx",
+    "gitBlob": "fdfecfaace70fa789c8ad7fb5b63ab006c9420db"
+  },
+  {
+    "path": "tests/browser/reserve-art-v5.fixture.tsx",
+    "gitBlob": "52501e3e051e2b2f1dc66106a6c9b3ba55a46fee"
+  },
+  {
+    "path": "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+    "gitBlob": "adf3fa610014d75ce22e9215b492a391e7fa1609"
+  },
+  {
+    "path": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "gitBlob": "bebcf9b9ec8f13de0dcd154c01f4c6c56ae7616e"
+  },
+  {
+    "path": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "gitBlob": "4dee8ce0e3d168905700a607bc3e5e139d8a9614"
+  },
+  {
+    "path": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "gitBlob": "3064eae4e0b76d3d5f472e50498705ae43a0c218"
+  },
+  {
+    "path": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "gitBlob": "4da3cf7a8a2d5fa79174bb0a60d8bfd6ce038c37"
+  },
+  {
+    "path": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "gitBlob": "ff3bd39fbd9458728b9bc853ead5566dfe3aa5ad"
+  },
+  {
+    "path": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "gitBlob": "e3c44c0023d01bb0e2483f560a6e67a24cd4c595"
+  },
+  {
+    "path": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "gitBlob": "647f37dc363c17a4eb88c1e734cfb5bb394eea0a"
+  },
+  {
+    "path": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "gitBlob": "991debf965f644a8c159a23abc3e31fe84bddb1a"
+  },
+  {
+    "path": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "gitBlob": "8399228219866781d292696bf9eaf7457d75d2c8"
+  },
+  {
+    "path": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "gitBlob": "8ea2ce7ea5f97e74969e36e3771810175ee1fa07"
+  },
+  {
+    "path": "tests/browser/reserve-return-v4.fixture.tsx",
+    "gitBlob": "e1273d3261bf43ed2bab56246498724aa8dcaecf"
+  },
+  {
+    "path": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "gitBlob": "62edfc7fb2d1a21046c538ff0a0a9fad243bd947"
+  },
+  {
+    "path": "tests/browser/trophy-tutorial-v6.fixture.tsx",
+    "gitBlob": "97934ac40d5e7d6962d77f32609d600b23b471ac"
+  },
+  {
+    "path": "tests/campaign-checkpoint-navigation-v1.test.mjs",
+    "gitBlob": "970c1f2dbf0e45bc1a957072d9b947b6b619c7f6"
+  },
+  {
+    "path": "tests/campaign-coop-lobby.test.mjs",
+    "gitBlob": "59363a6f2ffb07859deb3da6fafa78c52fd8950d"
+  },
+  {
+    "path": "tests/campaign-front-menu-v50.test.mjs",
+    "gitBlob": "2e0fc1689b9a41dbd8cec45807fbcc8047ddf0a2"
+  },
+  {
+    "path": "tests/campaign-menu-navigation.test.mjs",
+    "gitBlob": "7a3ea3baca555461561852eda9a05e6d1108bd3d"
+  },
+  {
+    "path": "tests/campaign-menu-ui.test.mjs",
+    "gitBlob": "6aa16f37616c42de159e2ef25f0cd809e99671e4"
+  },
+  {
+    "path": "tests/campaign-slots.test.mjs",
+    "gitBlob": "c8fa0492474fe3e28ab9d4f742e76cbb70143107"
+  },
+  {
+    "path": "tests/campaign-solo-v70.test.mjs",
+    "gitBlob": "c7d2a2589de32f31f8778e2e770fa763a5c1c369"
+  },
+  {
+    "path": "tests/canonical-heroes-v20.test.mjs",
+    "gitBlob": "999bc99c1bb2e108b4d6f74c65ebc7994fa48231"
+  },
+  {
+    "path": "tests/canopy-traversal-v112.test.mjs",
+    "gitBlob": "720c5f5d8ef9b87d419eeb5b61ef87f3a21f9804"
+  },
+  {
+    "path": "tests/carcass-anatomy-v112.test.mjs",
+    "gitBlob": "44382ee9cd91aaeed996b701207b9bc4eed8aeb7"
+  },
+  {
+    "path": "tests/childhood-chapters-v3.test.mjs",
+    "gitBlob": "a9a0b030e1782a93b43c578eaae4640d314aacc6"
+  },
+  {
+    "path": "tests/clan-logistics-v108.test.mjs",
+    "gitBlob": "54f63af4e3edfa587d2a0b2f8440a37f98d0c580"
+  },
+  {
+    "path": "tests/clan-ship-crew-dialogue-ui.test.mjs",
+    "gitBlob": "4f966c3e7cf74d2bd46d8b1958edfb9c9fcd5dc7"
+  },
+  {
+    "path": "tests/clan-ship-crew-dialogue.test.mjs",
+    "gitBlob": "fd586a7a92f7a970dc360500da21a866d48f64ea"
+  },
+  {
+    "path": "tests/clan-ship-maintenance-diagnostics.test.mjs",
+    "gitBlob": "07dbe0b2d2e552f29238e0a90eebeb3b0ce0c00f"
+  },
+  {
+    "path": "tests/clan-ship-operations-audio.test.mjs",
+    "gitBlob": "a740e59e004d35d32c03333414a3060d7ed18ce2"
+  },
+  {
+    "path": "tests/clan-ship-return-escort-ui.test.mjs",
+    "gitBlob": "93c25c9edb63446e227e182d57c90333d17d9483"
+  },
+  {
+    "path": "tests/clan-war-climate-place-tokens.test.mjs",
+    "gitBlob": "7ff313ebcd1bf22cb02e6ddf63b0a83001da9a88"
+  },
+  {
+    "path": "tests/clan-war-operations-archive.test.mjs",
+    "gitBlob": "b53a76f908c7202a073c5fe68100e5f015c18788"
+  },
+  {
+    "path": "tests/clan-war-outer-recall-continuity.test.mjs",
+    "gitBlob": "2a6745fc943aed2099ab4c521a5d0b0f7486a3aa"
+  },
+  {
+    "path": "tests/clan-war-v115-multitab-v148.test.mjs",
+    "gitBlob": "4f349bd50112da95744eceb65a29e62b467a1422"
+  },
+  {
+    "path": "tests/clan-war-v115-multitab-v151.test.mjs",
+    "gitBlob": "d36b0a466cb8558df4a22ece6ec40c2d883d3b85"
+  },
+  {
+    "path": "tests/clan-war-variant-export-coherence.test.mjs",
+    "gitBlob": "7baa57cec97896662225c066b7e928e13e9161f1"
+  },
+  {
+    "path": "tests/clan-war-w3-s10-campaign-mount.test.mjs",
+    "gitBlob": "143098838e67443fdf8f5758e576f658126b4ef8"
+  },
+  {
+    "path": "tests/cloud-account-gamepad-isolation-v71.test.mjs",
+    "gitBlob": "0cd443b94819cfbc2105711103f6c2f389789bc6"
+  },
+  {
+    "path": "tests/companion-medical-paint-clearance-v115.test.mjs",
+    "gitBlob": "9211cc6d2944f09f187bd5c5009d5ef3e662ad4e"
+  },
+  {
+    "path": "tests/companion-recovery-view-v28.test.mjs",
+    "gitBlob": "99c475a7ac9c27c7608e7c27309987dc02587b59"
+  },
+  {
+    "path": "tests/companion-residence.test.mjs",
+    "gitBlob": "d75884dc4368b38d63b008d811f489f47d24f958"
+  },
+  {
+    "path": "tests/companion-wardrobe-v21.test.mjs",
+    "gitBlob": "29dc4e7e3ac798dbe6c124102d3fda5bbcabb5d0"
+  },
+  {
+    "path": "tests/conservation-persistence-ui-v112.test.mjs",
+    "gitBlob": "c7ba36bc0da7143a0cfaebfd749f4935fe467756"
+  },
+  {
+    "path": "tests/corpse-discovery-v112.test.mjs",
+    "gitBlob": "4c62c59d87223db36b260fff295a36d82f5d232f"
+  },
+  {
+    "path": "tests/current-prop-catalogue-20261203.test.mjs",
+    "gitBlob": "f57737dbda9afed2b27f4c72e153e8805fed0a78"
+  },
+  {
+    "path": "tests/discovery-signals-hud-v112.test.mjs",
+    "gitBlob": "8f0a549375075840da3a977a8edc978d47af3ff0"
+  },
+  {
+    "path": "tests/dlc-build-inputs.test.mjs",
+    "gitBlob": "849842d541875e9a43a42368376da3fc873ade06"
+  },
+  {
+    "path": "tests/earth-okavango-v171.test.mjs",
+    "gitBlob": "2b82fa3b823857208438f2b01e4835d1e36a03f5"
+  },
+  {
+    "path": "tests/elite-recognition-v174.test.mjs",
+    "gitBlob": "6b03e042bdb4663a9f93e34f76dd40ea5dca00ee"
+  },
+  {
+    "path": "tests/endgame-capture-intake-v1.test.mjs",
+    "gitBlob": "b079223475f33089118224144cb6327acd159078"
+  },
+  {
+    "path": "tests/endgame-capture-intake-v2.test.mjs",
+    "gitBlob": "a326da175f72b7f692ba3dba76332c820b6193dc"
+  },
+  {
+    "path": "tests/environment-prop-registry-v19.test.mjs",
+    "gitBlob": "7d7b9e21e00c87cf72d9c57cea86c208abf4e839"
+  },
+  {
+    "path": "tests/excel-history-preservation-v112.test.mjs",
+    "gitBlob": "4d2b16472d6401d6e237c8632d50740aa0347800"
+  },
+  {
+    "path": "tests/field-stash-v112.test.mjs",
+    "gitBlob": "8ff2055537e31054497a6241c5e49930513d76ea"
+  },
+  {
+    "path": "tests/field-tool-purchase-ui-v111.test.mjs",
+    "gitBlob": "cf32d3313eac17fc3da6d324599aab07019a9f7c"
+  },
+  {
+    "path": "tests/fixtures/apprentice-native-v3/campaign.mjs",
+    "gitBlob": "9923af7730ec4fa54af765a04ae0355e1dd966d7"
+  },
+  {
+    "path": "tests/fixtures/apprentice-native-v3/identities.mjs",
+    "gitBlob": "bbe9327e722d96ea4b617ebc57b29a5db84cae5d"
+  },
+  {
+    "path": "tests/fixtures/cadet-mentors-v25/campaign.mjs",
+    "gitBlob": "39144a1bc9f6b648bd23334a84cb59ec4d2d628e"
+  },
+  {
+    "path": "tests/fixtures/environment-prop-raccord-contract-20261120.mjs",
+    "gitBlob": "379aaf6875bf8d306afc801e2653a22ff457205e"
+  },
+  {
+    "path": "tests/fixtures/homeworld-inquiry.mjs",
+    "gitBlob": "afedebe7dbaa40d02a86ec9d52905ea20a1a6140"
+  },
+  {
+    "path": "tests/game-client-active-hunt.test.mjs",
+    "gitBlob": "a59527012f54190d72fbfe603195db07466c3be0"
+  },
+  {
+    "path": "tests/game-client-exploration-persistence.test.mjs",
+    "gitBlob": "f443f3a5131e7ec080b2e3cb75b5a87d8c41e709"
+  },
+  {
+    "path": "tests/game-client-reserve-capture-v2.test.mjs",
+    "gitBlob": "a232c53e7d0be8dace8b0f9c1048d7798891c623"
+  },
+  {
+    "path": "tests/game-client-ship-flow.test.mjs",
+    "gitBlob": "a6c0050f34ab4855b60395a93adada524af605b9"
+  },
+  {
+    "path": "tests/game-client-solo-v70-integration.test.mjs",
+    "gitBlob": "149b5fef1d6e2a00613825ca62b2a8d2a6d4782a"
+  },
+  {
+    "path": "tests/game-client-solo-v90-integration.test.mjs",
+    "gitBlob": "07b761a45fb35aacb1ef463ec29f1ab2b0d039e0"
+  },
+  {
+    "path": "tests/game-reserve-biomes-persistence-v109.test.mjs",
+    "gitBlob": "ef50b0b675c21485204662ca21874e28b500f54c"
+  },
+  {
+    "path": "tests/game-reserve-expedition-persistence-v107.test.mjs",
+    "gitBlob": "52787877420d227ec599ae8a35b51018ee646b86"
+  },
+  {
+    "path": "tests/game-reserve-expedition-persistence-v108.test.mjs",
+    "gitBlob": "2eb8112cae5842f54f13165f26f39cf1f73753ac"
+  },
+  {
+    "path": "tests/game-reserve-grand-hunt-persistence-v6.test.mjs",
+    "gitBlob": "d5d05b9b98bfdfa98aa49e1eba4ba5ea6e441f66"
+  },
+  {
+    "path": "tests/game-reserve-grand-hunts.test.mjs",
+    "gitBlob": "364b9713825410985613b6262edc97fa09aa932b"
+  },
+  {
+    "path": "tests/game-reserve-legacy-parity-v6.test.mjs",
+    "gitBlob": "a2b1dd02ce1682e5687db808cd848b919306a2ea"
+  },
+  {
+    "path": "tests/game-reserve-lookout-persistence-v104.test.mjs",
+    "gitBlob": "36d68728d0021c9fbcd6fa5bdeb2b4458eac8305"
+  },
+  {
+    "path": "tests/game-reserve-native-cover-scale-v6.test.mjs",
+    "gitBlob": "dd2a6ea608399f69f4b524d30a9dd9045cb47ca2"
+  },
+  {
+    "path": "tests/game-reserve-v66.test.mjs",
+    "gitBlob": "d91ed7f1f2abd99b4370df7047e51e4cfc915244"
+  },
+  {
+    "path": "tests/harvest-inventory-v112.test.mjs",
+    "gitBlob": "47ca4df5208108f45f417c13486754f00a84fc95"
+  },
+  {
+    "path": "tests/helpers/apprentice-native-v3.mjs",
+    "gitBlob": "c1b1dbb84a58f75db6a98a4a7da168e0d7e0f422"
+  },
+  {
+    "path": "tests/helpers/blooded-temple-fixture-v174.mjs",
+    "gitBlob": "f9df28c26f89a45b8d974f8e127e5a02427556cd"
+  },
+  {
+    "path": "tests/helpers/buried-cradle-return-route.mjs",
+    "gitBlob": "c4c3d9c23bdd1fe41f97b6c27b916592684335e2"
+  },
+  {
+    "path": "tests/helpers/cadet-sparring-v24.mjs",
+    "gitBlob": "8285c1083c3902572882e99d5b4c3d5ed831ef23"
+  },
+  {
+    "path": "tests/helpers/cargo-v108-route.mjs",
+    "gitBlob": "b90aa8dabd472139acedd4d8e3b5788047d59cac"
+  },
+  {
+    "path": "tests/helpers/clan-ship-maintenance-fixtures-20261109.mjs",
+    "gitBlob": "8cbcb24caac923d6e6462679c56d16a751fceca0"
+  },
+  {
+    "path": "tests/helpers/clan-ship-return-escort-fixture.mjs",
+    "gitBlob": "5098010c87c096e2bca5dd26a558807878ce2cb0"
+  },
+  {
+    "path": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs",
+    "gitBlob": "a5200cdf8f80fc558cee9d99f0ebe4368dfdc32e"
+  },
+  {
+    "path": "tests/helpers/companion-care-session-v28.mjs",
+    "gitBlob": "49d97ce5691a8479f6ed733c3e1f4c043e326998"
+  },
+  {
+    "path": "tests/helpers/earth-field-route.mjs",
+    "gitBlob": "89f998cdab2620bcb53a4a89a654c9c2d411baec"
+  },
+  {
+    "path": "tests/helpers/earth-okavango-fixture-v171.mjs",
+    "gitBlob": "602c482d84d82f99c60caae801938964415ed2ed"
+  },
+  {
+    "path": "tests/helpers/elder-workshop-fixture-v172.mjs",
+    "gitBlob": "e259d3aa5fe001b8a7577dffb989112953cbdfc0"
+  },
+  {
+    "path": "tests/helpers/elite-recognition-played-v175.mjs",
+    "gitBlob": "7eded426d014ac6ea5e8b1b68126eafe1c6fa79c"
+  },
+  {
+    "path": "tests/helpers/endgame-honor-fixture-v20.mjs",
+    "gitBlob": "5fd8edc48366ccad611e93ab02bc48a6bdfba569"
+  },
+  {
+    "path": "tests/helpers/first-interstellar-fixture-v173.mjs",
+    "gitBlob": "8cc913b442937a56d766693a29a6017c199dbc22"
+  },
+  {
+    "path": "tests/helpers/game-client-capture-write-v1.mjs",
+    "gitBlob": "60511f3398871fb02169b0e870dd95c9d6232105"
+  },
+  {
+    "path": "tests/helpers/historical-installation-20261208.mjs",
+    "gitBlob": "025cf5489b777005915148f2914bc0536fb77e7f"
+  },
+  {
+    "path": "tests/helpers/homeworld-childhood-v175.mjs",
+    "gitBlob": "ea4685135882ebd60da475b0128be94ad12ae5b0"
+  },
+  {
+    "path": "tests/helpers/homeworld-city-places-m003.mjs",
+    "gitBlob": "26a2c4a29b1f2c31f953a4bed3b5f7127c2841f4"
+  },
+  {
+    "path": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "gitBlob": "c5450ad10064df0d9bd11588d5b304f42a7d51b1"
+  },
+  {
+    "path": "tests/helpers/homeworld-interior-point-fixture.mjs",
+    "gitBlob": "e26453434526a5e6656698b509d3e28a4e344cbf"
+  },
+  {
+    "path": "tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "gitBlob": "4c191a0966f71f2fe3dfaeb608d3bdac0f2877b5"
+  },
+  {
+    "path": "tests/helpers/legacy-finale-r2.mjs",
+    "gitBlob": "0b7338fc5c40e573ddca1289c6bbe9a325b73272"
+  },
+  {
+    "path": "tests/helpers/long-memory-r2-m055.mjs",
+    "gitBlob": "74a111166f74c95fad5cae0e8c388eb7189c1070"
+  },
+  {
+    "path": "tests/helpers/mimicry-native-writer-v276.mjs",
+    "gitBlob": "b83a726753321477b2d1c4d4e0ed6feb1711a9ff"
+  },
+  {
+    "path": "tests/helpers/mount-riding-v156-route.mjs",
+    "gitBlob": "b60be8d9fd08e93ec4ddb5132d8b13841478a6eb"
+  },
+  {
+    "path": "tests/helpers/origin-cohort-race-o6.mjs",
+    "gitBlob": "d77c1fc883c8459309dfb87a088adab1ef906b97"
+  },
+  {
+    "path": "tests/helpers/origin-continuation-o6.mjs",
+    "gitBlob": "91d9d5f1deb3fd75cc894d15c06f1629d8c8ef4e"
+  },
+  {
+    "path": "tests/helpers/origin-first-shock-o6.mjs",
+    "gitBlob": "ba9cf6c16219990038118f09383c45e9631ecf61"
+  },
+  {
+    "path": "tests/helpers/origin-horizons-o6.mjs",
+    "gitBlob": "f37c1377e928d392f63b5103b5348bfd33040cd0"
+  },
+  {
+    "path": "tests/helpers/origin-little-trail-o6.mjs",
+    "gitBlob": "26d732e0cdaf38dc35c767101b6526b08ec276e1"
+  },
+  {
+    "path": "tests/helpers/origin-rival-race-o6.mjs",
+    "gitBlob": "ef0dc6e4eb9df95f7f3707076902939d9bd57fcc"
+  },
+  {
+    "path": "tests/helpers/origin-town-bell-o6.mjs",
+    "gitBlob": "c5a8241a6a64dbf38081f426f33d396ba8f57163"
+  },
+  {
+    "path": "tests/helpers/origin-training-yard-o6.mjs",
+    "gitBlob": "2fbca5ac846e64fbd53a4d662f4b3634514dca8c"
+  },
+  {
+    "path": "tests/helpers/origin-twilight-return-o6.mjs",
+    "gitBlob": "9175f2953281512ecf9411d2b458a3db35460b46"
+  },
+  {
+    "path": "tests/helpers/preserve-historical-v6.mjs",
+    "gitBlob": "f7c2fef79484cf464ad258f3f9fb0969cb04a44c"
+  },
+  {
+    "path": "tests/helpers/preserve-legacy-snapshot-v6.mjs",
+    "gitBlob": "7f3d77514d70e9279219a904274a8d68d584d45f"
+  },
+  {
+    "path": "tests/helpers/quatza-triage-route.mjs",
+    "gitBlob": "f5a5cb9972109313f96b39b6c9aafa1ff2b8bfe6"
+  },
+  {
+    "path": "tests/helpers/reserve-capture-runtime-v2.mjs",
+    "gitBlob": "0328d5670ae1a4ce0fcd23c514afa85c62262ef5"
+  },
+  {
+    "path": "tests/helpers/reserve-habitat-campaign-v4.mjs",
+    "gitBlob": "b47444817d75c86a7be975de5fabc37af1f0e480"
+  },
+  {
+    "path": "tests/helpers/reserve-hunt-driver-v2.mjs",
+    "gitBlob": "c0e4e106e480e379ba7cb83d0307d3f646123d14"
+  },
+  {
+    "path": "tests/helpers/reserve-intake-campaign-v1.mjs",
+    "gitBlob": "6cfb5b7c9f16d6e175d04b7e56ef8fcf7a7fc250"
+  },
+  {
+    "path": "tests/helpers/reserve-rescue-campaign-v1.mjs",
+    "gitBlob": "9a9fe101c0f9082dd4df190eacdbf3a84b9fec82"
+  },
+  {
+    "path": "tests/helpers/senior-rite-campaign.mjs",
+    "gitBlob": "c991a3378fe2a0ba2951fcd4a941382f8cc141c8"
+  },
+  {
+    "path": "tests/helpers/ship-receipt-v161.mjs",
+    "gitBlob": "b94886b1e49a5eb92270cab3cdf132ff92674837"
+  },
+  {
+    "path": "tests/helpers/solo-v66-played-route.mjs",
+    "gitBlob": "2403803ba1843a2e724dd4cd2e7d08ec19942164"
+  },
+  {
+    "path": "tests/helpers/solo-v67-campaign-route.mjs",
+    "gitBlob": "c15087f74b6e47a6ee6ab5cede0cfa5fe1d246c0"
+  },
+  {
+    "path": "tests/helpers/solo-v67-played-route.mjs",
+    "gitBlob": "904743e20b32ab4b32ad66a05efe11f8a844cc10"
+  },
+  {
+    "path": "tests/helpers/solo-v68-played-route.mjs",
+    "gitBlob": "307e2e18f0bdfc1dd679ef61ddcd0fc18b8279ab"
+  },
+  {
+    "path": "tests/helpers/solo-v69-played-route.mjs",
+    "gitBlob": "0aff913a893561f8d6bdd4e8fcdaffc2713ae0ac"
+  },
+  {
+    "path": "tests/helpers/solo-v70-played-route.mjs",
+    "gitBlob": "0a31bcfc46822fa43b9afe01f17ff67bddae384f"
+  },
+  {
+    "path": "tests/helpers/solo-v90-played-route.mjs",
+    "gitBlob": "97ae8a5ba0b2c14a2f7626ac64d7b7122bc5ac3f"
+  },
+  {
+    "path": "tests/helpers/war-conquest-r2-m037.mjs",
+    "gitBlob": "2012a4b5ef2f844f3243ea55a5d38c4f4279d84d"
+  },
+  {
+    "path": "tests/helpers/youth-cage-played-route.mjs",
+    "gitBlob": "ccdb6a4d2d077694816350c669184ca275a9135f"
+  },
+  {
+    "path": "tests/helpers/youth-patrol-played-route.mjs",
+    "gitBlob": "d2a9fd959800b98f3bc47248480ce10eaf56146b"
+  },
+  {
+    "path": "tests/homeworld-activity-access-v112.test.mjs",
+    "gitBlob": "53961d7eba491cb953a86bb17072eb5e0df98707"
+  },
+  {
+    "path": "tests/homeworld-adjutant-save-m029.test.mjs",
+    "gitBlob": "277d6094bfbfd6da8b08ab29ae051f71f0366920"
+  },
+  {
+    "path": "tests/homeworld-build5-origin-residence-integration.test.mjs",
+    "gitBlob": "85bbb02f77556d8ddbd762c466f49e85a7702074"
+  },
+  {
+    "path": "tests/homeworld-capital-posts-v115.test.mjs",
+    "gitBlob": "797c8718c5cd60cfafbafa0c8b3d5af4a7efe3aa"
+  },
+  {
+    "path": "tests/homeworld-childhood-v175.test.mjs",
+    "gitBlob": "f9296a3075e4e1e4b17fde7b418c3aef09b19780"
+  },
+  {
+    "path": "tests/homeworld-city-street-m003.test.mjs",
+    "gitBlob": "0697ee6a18e33fba873ef0e9b2f1068c9e48801b"
+  },
+  {
+    "path": "tests/homeworld-collision-cost-v113.test.mjs",
+    "gitBlob": "d7a400d74f25d47db289a5056e696158cb9c5fa7"
+  },
+  {
+    "path": "tests/homeworld-connector-detour-history-v113.test.mjs",
+    "gitBlob": "309c02d355cf110215f17de9c559b0276734c634"
+  },
+  {
+    "path": "tests/homeworld-connector-detour-v113.test.mjs",
+    "gitBlob": "dfeefa20094c86eb8eb5a0c936fbe1ad814ddc34"
+  },
+  {
+    "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+    "gitBlob": "9e353f153a19d936c4bb8bd92241318ce33161ef"
+  },
+  {
+    "path": "tests/homeworld-current-production-v113.test.mjs",
+    "gitBlob": "61af51385e62f372c89254370feeb1487393b183"
+  },
+  {
+    "path": "tests/homeworld-ecotones-v112.test.mjs",
+    "gitBlob": "0a1a6168787085fe153eb0ea129ba2bc45c94f57"
+  },
+  {
+    "path": "tests/homeworld-excel-followup-v112.test.mjs",
+    "gitBlob": "915a771b703b68c8806cae6ff79920d6bbab01b8"
+  },
+  {
+    "path": "tests/homeworld-excel-history-v112.test.mjs",
+    "gitBlob": "13df85930789d5f2e662b40d2a867e074fc2efb9"
+  },
+  {
+    "path": "tests/homeworld-excel-publication-original-v112.test.mjs",
+    "gitBlob": "106053462f9bab8de1a084610152314f0a8da1af"
+  },
+  {
+    "path": "tests/homeworld-forge-fire-v113.test.mjs",
+    "gitBlob": "283649c277ccc372dbe005a0fa2e0e958a1f2e83"
+  },
+  {
+    "path": "tests/homeworld-geometry-recovery-integration-v112.test.mjs",
+    "gitBlob": "72f66e009387640cffc26d5142d98e36a9b605bc"
+  },
+  {
+    "path": "tests/homeworld-geometry-recovery-matrix-v112.test.mjs",
+    "gitBlob": "9bbe96bfa2c04d912dedea2a19cb9bd3b288a7a4"
+  },
+  {
+    "path": "tests/homeworld-geometry-recovery-v112.test.mjs",
+    "gitBlob": "853ac611facc8e78b3365e11389da14980c994f6"
+  },
+  {
+    "path": "tests/homeworld-ground-joints-v112.test.mjs",
+    "gitBlob": "6d7dccd6f95a47437d4e6b5664ea9169b584e7eb"
+  },
+  {
+    "path": "tests/homeworld-life-v69.test.mjs",
+    "gitBlob": "37b79a5a882723d0cd3e9eebec6464e6d2ac6eb4"
+  },
+  {
+    "path": "tests/homeworld-live-guidance-v112.test.mjs",
+    "gitBlob": "00ed9bafa58e68f272b5fdb96c150c916486c975"
+  },
+  {
+    "path": "tests/homeworld-marsh-ground-joints-v113.test.mjs",
+    "gitBlob": "28bc72cc50305a63ca190ce02ad787485cfdc341"
+  },
+  {
+    "path": "tests/homeworld-mobility-v112.test.mjs",
+    "gitBlob": "5d3cc22bc1791fff66d362756a8bb42264a0e43c"
+  },
+  {
+    "path": "tests/homeworld-motion-source-contracts-v113.test.mjs",
+    "gitBlob": "a00a5a9a1737f9a83a0a4c874cdbfdcb23b5e785"
+  },
+  {
+    "path": "tests/homeworld-native-occupations-v115.test.mjs",
+    "gitBlob": "965579c626eb4fafe4fa7b55d105fe91d69d2128"
+  },
+  {
+    "path": "tests/homeworld-natural-placements-v112.test.mjs",
+    "gitBlob": "e0fa416ecd6a48049f097695640fed98af82e17c"
+  },
+  {
+    "path": "tests/homeworld-natural-rock-faces-v112.test.mjs",
+    "gitBlob": "055a1f82238e5bd54966fc177fbbd8376cf7c759"
+  },
+  {
+    "path": "tests/homeworld-navigation-cost-v113.test.mjs",
+    "gitBlob": "1b2a8a412c04e9438cab3e4e6d0f152c8f62cbe9"
+  },
+  {
+    "path": "tests/homeworld-npc-browser-evidence-v115.test.mjs",
+    "gitBlob": "cae418e4554b04f465ceb41a13d9dd4e5ac8fa65"
+  },
+  {
+    "path": "tests/homeworld-npc-casting-v115.test.mjs",
+    "gitBlob": "8988becddfcd17f40bc7ca5bd596c0feae55a6a8"
+  },
+  {
+    "path": "tests/homeworld-npc-renderer-v115.test.mjs",
+    "gitBlob": "07cd998900405a984970a282131a44c8a74ffa7a"
+  },
+  {
+    "path": "tests/homeworld-public-life-v112.test.mjs",
+    "gitBlob": "f6fe40ccf6303f57c5946133e67fbf05de55555e"
+  },
+  {
+    "path": "tests/homeworld-public-places-v112.test.mjs",
+    "gitBlob": "0249502231f74658d88e1970955d5266d544a50b"
+  },
+  {
+    "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
+    "gitBlob": "8cb81e48b44b602dcce018709f2a3c73c7ca184b"
+  },
+  {
+    "path": "tests/homeworld-region-return-v68.test.mjs",
+    "gitBlob": "f5a63f88b1d14d25676542d1a671cfc4d5d696f7"
+  },
+  {
+    "path": "tests/homeworld-resident-dressing-occlusion-20261202.test.mjs",
+    "gitBlob": "30872f9dc1b14beda0ec1f6b9a75d63596d228c7"
+  },
+  {
+    "path": "tests/homeworld-route-cancellation-v113.test.mjs",
+    "gitBlob": "bdae4f517f91e9e627291d3bdb102052a2120def"
+  },
+  {
+    "path": "tests/homeworld-spatial-v112.test.mjs",
+    "gitBlob": "65d53fa49764e889c47e7322572b4f2319dc9c26"
+  },
+  {
+    "path": "tests/homeworld-triad-city-m016.test.mjs",
+    "gitBlob": "65e94386c3dcb8b9706c3e86bbf974c5014071cf"
+  },
+  {
+    "path": "tests/homeworld-village-life-v69.test.mjs",
+    "gitBlob": "ff7bb58f3da5157b4e2225378737b817d10d5758"
+  },
+  {
+    "path": "tests/homeworld-village-service-npcs-v115.test.mjs",
+    "gitBlob": "a30590bf8b5bc75ff8f1fc17424c540f55c78450"
+  },
+  {
+    "path": "tests/homeworld-world-checkpoint-v77.test.mjs",
+    "gitBlob": "21af766ba87bc43975787467cb13d19dc766bd2f"
+  },
+  {
+    "path": "tests/homeworld-world-codex-v77.test.mjs",
+    "gitBlob": "100b9449e4a7669a4390523cb33756841b55035f"
+  },
+  {
+    "path": "tests/homeworld-world-native-v77.test.mjs",
+    "gitBlob": "ce9887eb8f349202f4b27b856067ec2554a29e99"
+  },
+  {
+    "path": "tests/homeworld-world-navigation-v77.test.mjs",
+    "gitBlob": "3828c688b76c58a4c223dece1f63ff07780e46e7"
+  },
+  {
+    "path": "tests/homeworld-world-v77.test.mjs",
+    "gitBlob": "58aa9bf8dd094991e0c18e69f0b841102e6996e5"
+  },
+  {
+    "path": "tests/honor-tribunal-v147.test.mjs",
+    "gitBlob": "60506867f8805883ef7de84b863c6732fbc7d4d4"
+  },
+  {
+    "path": "tests/hunt-accessibility-v112.test.mjs",
+    "gitBlob": "282d220181b32ff990b68038322dd9e13832ce37"
+  },
+  {
+    "path": "tests/hunt-blood-motion-preference-v277.test.mjs",
+    "gitBlob": "c32bc5091989a5ead80fe83752837702af6c2e5b"
+  },
+  {
+    "path": "tests/hunt-canopy-runtime-v112.test.mjs",
+    "gitBlob": "82587dff6c7723f53cf3bbbe3ff94efc5615e048"
+  },
+  {
+    "path": "tests/hunt-capture-v2.test.mjs",
+    "gitBlob": "36d29e96593bdf55b16b16e471136f6138b658bf"
+  },
+  {
+    "path": "tests/hunt-carcass-carry-native-v278.test.mjs",
+    "gitBlob": "88f12950af292ed7bd790a8578af12033f61feb1"
+  },
+  {
+    "path": "tests/hunt-carcass-carry-presentation-v278.test.mjs",
+    "gitBlob": "40cbd84140a7262a8c869c255884a3229b8d70e1"
+  },
+  {
+    "path": "tests/hunt-carcass-runtime-v112.test.mjs",
+    "gitBlob": "ba43658c75808e13e35374ade9813b3d9dde8c56"
+  },
+  {
+    "path": "tests/hunt-carcass-transport-v277.test.mjs",
+    "gitBlob": "baf02dc68b2a0a67a7fa0e5ee53880d5d69a3df6"
+  },
+  {
+    "path": "tests/hunt-carried-corpse-menu-v112.test.mjs",
+    "gitBlob": "e2c09550ec90c7618f4598dad44f0856afe43c37"
+  },
+  {
+    "path": "tests/hunt-catalogue-contract-v112.test.mjs",
+    "gitBlob": "f9e444eeea41149beace40a0b88ef9cf33b5e7f6"
+  },
+  {
+    "path": "tests/hunt-device-recovery-v276.test.mjs",
+    "gitBlob": "85bfe6450b5e5439e00a9258b06dbb87616db4f3"
+  },
+  {
+    "path": "tests/hunt-exploration-save-runtime.test.mjs",
+    "gitBlob": "a1cf7bd0c63aef5497877a3c255e6847c29c6451"
+  },
+  {
+    "path": "tests/hunt-field-audio-context-v275.test.mjs",
+    "gitBlob": "895690751bdd13c42b90d11f363b03dda0120dc1"
+  },
+  {
+    "path": "tests/hunt-field-guide-v112.test.mjs",
+    "gitBlob": "638ef46fc43232f0eb08478b9798890b9b38a10e"
+  },
+  {
+    "path": "tests/hunt-field-load-v112.test.mjs",
+    "gitBlob": "f27df731ab92aeb4542e00a5852cd58d0474b3a0"
+  },
+  {
+    "path": "tests/hunt-field-stash-runtime-v112.test.mjs",
+    "gitBlob": "5a6e23517adc566278016cd42e5053173a7b41af"
+  },
+  {
+    "path": "tests/hunt-fieldwork-presentation-v272.test.mjs",
+    "gitBlob": "ed63888189fc3f1f4c578ab562f4d880fb4795ee"
+  },
+  {
+    "path": "tests/hunt-fieldwork-presentation-v281.test.mjs",
+    "gitBlob": "3582d306363821a6c7ced5a072b2451477417025"
+  },
+  {
+    "path": "tests/hunt-ground-recovery-v112.test.mjs",
+    "gitBlob": "c09810658798fec9f695188a31cb319bae17c503"
+  },
+  {
+    "path": "tests/hunt-harvest-runtime-v111.test.mjs",
+    "gitBlob": "8ab24be8d7c4bed95ccf27a90eaf73c8addc412b"
+  },
+  {
+    "path": "tests/hunt-input-runtime.test.mjs",
+    "gitBlob": "2b4ed29c8fd22cc047bc902b46a7d9168aff15b8"
+  },
+  {
+    "path": "tests/hunt-insertion.test.mjs",
+    "gitBlob": "fef4bef88bebfcebb1f9b3d55aeb7d5cc8697aac"
+  },
+  {
+    "path": "tests/hunt-jump-assist-runtime.test.mjs",
+    "gitBlob": "ddb12b6a1dd7eb2002ccec1b56ab0a54be64affe"
+  },
+  {
+    "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
+    "gitBlob": "cfc398c3592388aac51dac1be1400fefec479e68"
+  },
+  {
+    "path": "tests/hunt-mechanics-workbook-v112.test.mjs",
+    "gitBlob": "4ac166a9846fd847e3f4871398d248d116bdf09e"
+  },
+  {
+    "path": "tests/hunt-melee-combat.test.mjs",
+    "gitBlob": "9603bfa422e21be275887a17d9366570c121cc00"
+  },
+  {
+    "path": "tests/hunt-mimicry-native-v275.test.mjs",
+    "gitBlob": "f537fc0c2313f67ee07a6b3e35ea1415fa4bbc2b"
+  },
+  {
+    "path": "tests/hunt-mimicry-native-v276.test.mjs",
+    "gitBlob": "499eff247881cd004e2e5d421d738954d1433c7b"
+  },
+  {
+    "path": "tests/hunt-opening-v78.test.mjs",
+    "gitBlob": "3d14380f09ead5bcf9f772fe96eaa863735130cc"
+  },
+  {
+    "path": "tests/hunt-physical-signatures-integration-v1.test.mjs",
+    "gitBlob": "12bda1659da99584897b33fe5fcd5792101c78bd"
+  },
+  {
+    "path": "tests/hunt-projectile-runtime.test.mjs",
+    "gitBlob": "59dec3f56c781706926a569269ed03b5b791b6f8"
+  },
+  {
+    "path": "tests/hunt-rite-methods-v281.test.mjs",
+    "gitBlob": "952ca348708e385cf3733cbbc40555fe4fc1b108"
+  },
+  {
+    "path": "tests/hunt-rites-v77.test.mjs",
+    "gitBlob": "4d917a7ddbb52e449436f0c1ad6d4ef08c7db5a4"
+  },
+  {
+    "path": "tests/hunt-ritual-visibility-v277.test.mjs",
+    "gitBlob": "8ebf425ce0d01b31c9e2efa5b1211cbd82a899e9"
+  },
+  {
+    "path": "tests/hunt-rituals-runtime-v270.test.mjs",
+    "gitBlob": "64e39c31e6b452ee37b33191b20707e977733f35"
+  },
+  {
+    "path": "tests/hunt-skinning-worksite-20261109.test.mjs",
+    "gitBlob": "919a7eab792af93b3e5a898790d78db18d4da8e9"
+  },
+  {
+    "path": "tests/hunt-support-game-client-v2.test.mjs",
+    "gitBlob": "b5817676062d23e6e941608b432aee750e2bec1a"
+  },
+  {
+    "path": "tests/hunt-support-native-v4.test.mjs",
+    "gitBlob": "7d3d34533bfaadd8adaac3b558c7dc86b18186c7"
+  },
+  {
+    "path": "tests/hunt-support-recovery-v2.test.mjs",
+    "gitBlob": "9455061aaa7339434ee15f4870f2a783a25285d3"
+  },
+  {
+    "path": "tests/hunt-suspension-timing-v279.test.mjs",
+    "gitBlob": "31466ba9d62352e915c5e41a9e2fea1aec2f3a51"
+  },
+  {
+    "path": "tests/hunt-trophy-cue-v278.test.mjs",
+    "gitBlob": "5aa645c48e9e5f598f0b426bcbc2e1213f4c6bba"
+  },
+  {
+    "path": "tests/hunt-trophy-cue-v279.test.mjs",
+    "gitBlob": "f881a6285110184e53d98bb50718996412d1652a"
+  },
+  {
+    "path": "tests/hunt-trophy-methods-native-v281.test.mjs",
+    "gitBlob": "359737a4064046b1ede5ea793470892d526e8ee2"
+  },
+  {
+    "path": "tests/hunt-trophy-parts-v281.test.mjs",
+    "gitBlob": "5b8836d14b74d80700fe3934f1c7784815388ec2"
+  },
+  {
+    "path": "tests/hunt-weapon-effects-native-v276.test.mjs",
+    "gitBlob": "0520e8fe232b5319ae373b687f25cacfd4f1253f"
+  },
+  {
+    "path": "tests/hunt-weapon-effects-v276.test.mjs",
+    "gitBlob": "238766087783ad07854b6a66874d9d3635b5d22e"
+  },
+  {
+    "path": "tests/hunter-armor-chromatic-clipping.test.mjs",
+    "gitBlob": "77cfd562dac67c28c23b7bb8bbd5e3f495734f70"
+  },
+  {
+    "path": "tests/hunter-dread-inertia-v1.test.mjs",
+    "gitBlob": "3fa55b24d6bb1ca618a2437e72f6a6c358749403"
+  },
+  {
+    "path": "tests/hunter-forge-wear-v172.test.mjs",
+    "gitBlob": "c4768df168db4b47eee272dd0e802f2df8bae48c"
+  },
+  {
+    "path": "tests/hunter-material-facilities-v113.test.mjs",
+    "gitBlob": "39b21599bab6b48b42c27a3410067290cf13b818"
+  },
+  {
+    "path": "tests/hunter-material-hunt-v113.test.mjs",
+    "gitBlob": "d27bd81b4edb2dbe1ca71a7d071e926a33a53749"
+  },
+  {
+    "path": "tests/hunter-material-preview-v113.test.mjs",
+    "gitBlob": "9072a28467c8adc34b0e85ba6353c7182e886457"
+  },
+  {
+    "path": "tests/hunter-materials-v113.test.mjs",
+    "gitBlob": "9e0a14ac81c68c668406e779ecbad4fb8a021673"
+  },
+  {
+    "path": "tests/hunter-rig-origin.test.mjs",
+    "gitBlob": "c5c416780ba9e52a4ff8023ba8b99efe92982a21"
+  },
+  {
+    "path": "tests/hunter-social-standing-v1.test.mjs",
+    "gitBlob": "ff0bc27b21521ec0c9b285da6332b589e2b97394"
+  },
+  {
+    "path": "tests/hunting-hounds-v147.test.mjs",
+    "gitBlob": "7ef2695fa89f7d8caa53dc4072c10d73481bb1d8"
+  },
+  {
+    "path": "tests/isles-fieldcraft-v268.test.mjs",
+    "gitBlob": "1de21262ccdffffd5dd42f932ea3bd382d25fe50"
+  },
+  {
+    "path": "tests/isles-frame-scheduler-v277.test.mjs",
+    "gitBlob": "7191edeba79c0a60cef2163065d2423cf2097c98"
+  },
+  {
+    "path": "tests/isles-optics-clock-v272.test.mjs",
+    "gitBlob": "f5bf76e1c8eb974ca0927eead40ff1da343b26ad"
+  },
+  {
+    "path": "tests/isles-presentation-v269.test.mjs",
+    "gitBlob": "aafadef8037a73a7d035585d9b8206e86b4bb60a"
+  },
+  {
+    "path": "tests/isles-remote-audio-dispatch-v272.test.mjs",
+    "gitBlob": "4106190f85d64f872a691d669d41c2d1a1873695"
+  },
+  {
+    "path": "tests/isles-remote-hunter-v269.test.mjs",
+    "gitBlob": "dd16488cbc30463b42fbc7ea57b002a748273c07"
+  },
+  {
+    "path": "tests/isles-render-resources-v270.test.mjs",
+    "gitBlob": "6f557233c164fd113c8366e4519663f235362026"
+  },
+  {
+    "path": "tests/isles-shadow-reuse-v274.test.mjs",
+    "gitBlob": "90387e5fa81b028a8769cb45ff05efd20931bca2"
+  },
+  {
+    "path": "tests/isles-vision-render-v272.test.mjs",
+    "gitBlob": "28e4aff253037a9f4ace6c9e88f381cf420a8534"
+  },
+  {
+    "path": "tests/isles-vocal-onset-v272.test.mjs",
+    "gitBlob": "5869b9361d400745b4bbdd0370ada63dd6cfc952"
+  },
+  {
+    "path": "tests/justice.test.mjs",
+    "gitBlob": "b5f29d42000a39b5cf2a9f7c0908cbc6c30c42a6"
+  },
+  {
+    "path": "tests/legacy-finale-r2.test.mjs",
+    "gitBlob": "9ca6273ae8184dbfb480228f3358df0c9bcc813e"
+  },
+  {
+    "path": "tests/life-activities-v2.test.mjs",
+    "gitBlob": "02c7983e2d8f44a8759abdabf30390a49361cd35"
+  },
+  {
+    "path": "tests/life-chronicle-closed-v1.test.mjs",
+    "gitBlob": "b2c06ff0402b57cac7b0d8e82e09a25e46354272"
+  },
+  {
+    "path": "tests/life-paths-v1.test.mjs",
+    "gitBlob": "76fe176c9dac28f5b97fb9c7110b544b0c78addb"
+  },
+  {
+    "path": "tests/mimicry-audio-v275.test.mjs",
+    "gitBlob": "637e85173949bb74ee05880f8edec0a10f344973"
+  },
+  {
+    "path": "tests/mimicry-campaign-write-v276.test.mjs",
+    "gitBlob": "cf243c7a4ecd4c0474dab1e4f5e13e10168f42bb"
+  },
+  {
+    "path": "tests/mimicry-captured-goals-v275.test.mjs",
+    "gitBlob": "4231f4b909c1e225e4ffc06362830352f080fc39"
+  },
+  {
+    "path": "tests/mimicry-captured-history-v276.test.mjs",
+    "gitBlob": "ad24a17115cc48a69976242cc5036a4d957aecd8"
+  },
+  {
+    "path": "tests/mimicry-preview-v277.test.mjs",
+    "gitBlob": "f8e6950ce0b34559be42397e8c7457030410eb36"
+  },
+  {
+    "path": "tests/mimicry-profile-v276.test.mjs",
+    "gitBlob": "4d984d496f55c5a3d564cc4413e22a96fedc1934"
+  },
+  {
+    "path": "tests/mimicry-program-v275.test.mjs",
+    "gitBlob": "485d163a8d49edea887fbbea5d4a0f16fa77dd2c"
+  },
+  {
+    "path": "tests/mimicry-traps-v275.test.mjs",
+    "gitBlob": "28a4891f75521d4ebf11a5beda1cf1db76604319"
+  },
+  {
+    "path": "tests/minor-arcs-v160.test.mjs",
+    "gitBlob": "dd363266b3a518c14af97958735ddcc65a9725cd"
+  },
+  {
+    "path": "tests/mobility-convoys-20261128.test.mjs",
+    "gitBlob": "b4f01778c2129f4910fe44d5def7f609beb8582c"
+  },
+  {
+    "path": "tests/mobility-forge-delivery.test.mjs",
+    "gitBlob": "701635144a241b5bb403662e7353d6b05ceaef2a"
+  },
+  {
+    "path": "tests/mobility-market-cross-services.test.mjs",
+    "gitBlob": "effd97c5410dacf7aabb75c5b7058c5392874d43"
+  },
+  {
+    "path": "tests/motion-detector-v275.test.mjs",
+    "gitBlob": "250d63acd761a83cf3a500dd52f1dbe4f57a07d4"
+  },
+  {
+    "path": "tests/mount-expeditions-v153.test.mjs",
+    "gitBlob": "aa0668a2a67bb25bc86ed61408a902ac6b60b150"
+  },
+  {
+    "path": "tests/mount-riding-v156.test.mjs",
+    "gitBlob": "eb52e940544367132b94c279043d98f8aef5ead8"
+  },
+  {
+    "path": "tests/mounts-v153.test.mjs",
+    "gitBlob": "2ac1d8e85e4d864c51707919fa5727f8b922ec49"
+  },
+  {
+    "path": "tests/nef-rejoin-m017.test.mjs",
+    "gitBlob": "c09f1d520d75e360e7854c83c17e4140b2256eea"
+  },
+  {
+    "path": "tests/nursery-campaign.test.mjs",
+    "gitBlob": "6a5257a9021a90b571e0bb87da47329bd0157003"
+  },
+  {
+    "path": "tests/open-travel-settlement-v229.test.mjs",
+    "gitBlob": "6cec239ec173c7a74e430974de43fd116a124277"
+  },
+  {
+    "path": "tests/origin-cohort-race-o6.test.mjs",
+    "gitBlob": "2db8c3bd9f9d9d189548a1933c2e65044b9c9aaf"
+  },
+  {
+    "path": "tests/origin-continuation-o6.test.mjs",
+    "gitBlob": "1392c4096766cf8239e4884c230ab026b4628c7d"
+  },
+  {
+    "path": "tests/origin-departure-o6.test.mjs",
+    "gitBlob": "914461b7b60b3bc6bd368342f56b3d68db8cdaee"
+  },
+  {
+    "path": "tests/origin-endings-v170.test.mjs",
+    "gitBlob": "e3ab70137fae2eec750b0fb7c4d0c06c41153da7"
+  },
+  {
+    "path": "tests/origin-first-shock-o6.test.mjs",
+    "gitBlob": "c892b61c5c1e6e8eb939c1229a25f29798aecdc1"
+  },
+  {
+    "path": "tests/origin-horizons-o6.test.mjs",
+    "gitBlob": "90d6a7cc22aecbb1bd517c9386b01a6602d9a789"
+  },
+  {
+    "path": "tests/origin-little-trail-o6.test.mjs",
+    "gitBlob": "dbc5e164b5b81eb5410ca68925da3d34ba9d5bba"
+  },
+  {
+    "path": "tests/origin-rival-race-o6.test.mjs",
+    "gitBlob": "b8342810ae0a88e9c07382ec67c657757492a84c"
+  },
+  {
+    "path": "tests/origin-town-bell-o6.test.mjs",
+    "gitBlob": "61913bee165b86c8ba81f3fafeac3c1cfb32140b"
+  },
+  {
+    "path": "tests/origin-twilight-return-o6.test.mjs",
+    "gitBlob": "5ff54afcbf4f4d21090d772df8c5a5b43edf66cd"
+  },
+  {
+    "path": "tests/ownership-workshops-v1.test.mjs",
+    "gitBlob": "b74dfd983431b71bc087ffba219a81c2b901d031"
+  },
+  {
+    "path": "tests/phg-arsenal-native-v275.test.mjs",
+    "gitBlob": "5f6504ed7bd77d0525d2525cb2ce47009bcd984e"
+  },
+  {
+    "path": "tests/phg-arsenal-v275.test.mjs",
+    "gitBlob": "1f64ecc7a882adde3b31aaef94389d66f57e967e"
+  },
+  {
+    "path": "tests/phg-disc-recovery-native-v277.test.mjs",
+    "gitBlob": "e2ceadac089bd26268e7fa97af126da4ae5deff6"
+  },
+  {
+    "path": "tests/phg-produced-arsenal-v275.test.mjs",
+    "gitBlob": "a834b128cbe2282c0df05f6f2feab8f2865c5cf0"
+  },
+  {
+    "path": "tests/pit-backward-art-provenance-v112.test.mjs",
+    "gitBlob": "484c1c97508585d1e98725f7ed05d006ff1351a5"
+  },
+  {
+    "path": "tests/pit-backward-controls-v112.test.mjs",
+    "gitBlob": "4a2f537a2cf2fa57e075728c82960e413364bb35"
+  },
+  {
+    "path": "tests/pit-backward-throw-art-v112.test.mjs",
+    "gitBlob": "e1d9258d8ebb52cd30ba68b02f36098600e19e92"
+  },
+  {
+    "path": "tests/pit-backward-throws-v112.test.mjs",
+    "gitBlob": "e484983afc3e4520c1ea8ec0c86bbb47e09a96f0"
+  },
+  {
+    "path": "tests/pit-badlands-amber-cave-v1.test.mjs",
+    "gitBlob": "b1ffe76be1239a3f189dd654892957f22508e2fd"
+  },
+  {
+    "path": "tests/pit-browser-launch-observation-v112.test.mjs",
+    "gitBlob": "709e93514b5bf79f17d2fd1cc5cf8334b0dc685b"
+  },
+  {
+    "path": "tests/pit-browser-whiff-observation-v112.test.mjs",
+    "gitBlob": "f5d3317e95628837b8c7b5082b86dee9c98f9a94"
+  },
+  {
+    "path": "tests/pit-browser-worker-observation-v112.test.mjs",
+    "gitBlob": "fe2e17b193c97029ba943ab35b2ea9d81a18ef08"
+  },
+  {
+    "path": "tests/pit-replay-export-v112.test.mjs",
+    "gitBlob": "dc5c9a889f882a205324a22f5004a60709055ff2"
+  },
+  {
+    "path": "tests/player-prosthetics-browser-reload-v1.test.mjs",
+    "gitBlob": "9a76ea5cf8dfaaa2e3654f2ac88f6667e6a76c54"
+  },
+  {
+    "path": "tests/player-prosthetics-return-v1.test.mjs",
+    "gitBlob": "38ffe249895ad531479ff0157aa70c941b81d463"
+  },
+  {
+    "path": "tests/produced-arsenal-aim.test.mjs",
+    "gitBlob": "476ef6a5b85db8c8bb1011e26fd1096a4b8449c3"
+  },
+  {
+    "path": "tests/produced-arsenal-ci-inputs.test.mjs",
+    "gitBlob": "8eb2f71780792954b34bf166451087ef872642f7"
+  },
+  {
+    "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "gitBlob": "1187036601bdcac3c16c7cef797c606c85a6cac3"
+  },
+  {
+    "path": "tests/produced-arsenal-wrist-side.test.mjs",
+    "gitBlob": "b3c3b9727a26af63616ef2b5eb7e108aa6add9b1"
+  },
+  {
+    "path": "tests/produced-bow-nocking-lot16.test.mjs",
+    "gitBlob": "03496601875cb0c781792385b6db851b5198ed2c"
+  },
+  {
+    "path": "tests/production-evidence-v112.test.mjs",
+    "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db"
+  },
+  {
+    "path": "tests/production-evidence-v113.test.mjs",
+    "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54"
+  },
+  {
+    "path": "tests/production-pipeline-v94.test.mjs",
+    "gitBlob": "f45dc57addba57a5f97c027da9d7375eeb576179"
+  },
+  {
+    "path": "tests/quatza-rij.test.mjs",
+    "gitBlob": "52891fafae96f608593a55d7649a136316c23caa"
+  },
+  {
+    "path": "tests/r7-publication-history-v113.test.mjs",
+    "gitBlob": "520915ceff8e861936f760700b92a5f0d95b2831"
+  },
+  {
+    "path": "tests/reserve-captive-readability-v6.test.mjs",
+    "gitBlob": "ac49f125a449be11903cac102e248eb8ee479b54"
+  },
+  {
+    "path": "tests/reserve-capture-availability-v3.test.mjs",
+    "gitBlob": "9cac62830eea7809a74e46f18d700dd826f11b28"
+  },
+  {
+    "path": "tests/reserve-capture-catalogue-v2.test.mjs",
+    "gitBlob": "40e18d4ec5d62508ea2f9a96db045e8711349a7d"
+  },
+  {
+    "path": "tests/reserve-capture-expedition-v2.test.mjs",
+    "gitBlob": "1f1bdf1483d73e0bfad83b396e5e18d8e4258d00"
+  },
+  {
+    "path": "tests/reserve-capture-intake-v2.test.mjs",
+    "gitBlob": "f6ed50a986ba8474f5a0d35136073da24abfaf21"
+  },
+  {
+    "path": "tests/reserve-capture-native-equipment-v2.test.mjs",
+    "gitBlob": "4d416651b4fec000f7f81b7657b403c4a3fb77f6"
+  },
+  {
+    "path": "tests/reserve-capture-native-preload-v9.test.mjs",
+    "gitBlob": "ed9cf1b712baf92496c0268cbc64221060fa1b86"
+  },
+  {
+    "path": "tests/reserve-capture-panel-renderer-v2.test.mjs",
+    "gitBlob": "f52a1ff73a4a8d4dc0e98180b6dbad7533996ac5"
+  },
+  {
+    "path": "tests/reserve-capture-v242-protection-v5.test.mjs",
+    "gitBlob": "09fda2bc5b24923ab634bcc18b87f5efa72aa522"
+  },
+  {
+    "path": "tests/reserve-earth-duel-fauna-v7.test.mjs",
+    "gitBlob": "0401e99c7501cf28423959c4983864c3ef12cf56"
+  },
+  {
+    "path": "tests/reserve-endgame-net-gesture-v7.test.mjs",
+    "gitBlob": "88b2ec63957209dfb1e7f1de38cc1c8282e2c249"
+  },
+  {
+    "path": "tests/reserve-hunt-art-canvas-v5.test.mjs",
+    "gitBlob": "5e36dd5fe136c9170b40b5829e90a0396f5a0616"
+  },
+  {
+    "path": "tests/reserve-hunt-art-presentation-v5.test.mjs",
+    "gitBlob": "bbfbb0d3005c8fda5fb0170fc6ec2f1fe8fbd1f5"
+  },
+  {
+    "path": "tests/reserve-hunt-campaign-v1.test.mjs",
+    "gitBlob": "ad91a2a144512063bd43e91cebee111f925e05ec"
+  },
+  {
+    "path": "tests/reserve-hunt-campaign-v2.test.mjs",
+    "gitBlob": "8d9a408a5abcc8b83d3dc4ff7e17ee5d66a747b1"
+  },
+  {
+    "path": "tests/reserve-hunt-canopy-campaign-v1.test.mjs",
+    "gitBlob": "f1f5154455a5d13f69f94b3fc32c95bdd8c2ea1e"
+  },
+  {
+    "path": "tests/reserve-hunt-canopy-v1.test.mjs",
+    "gitBlob": "f12ecca624d0a570fe502fbab184b63cc9f50432"
+  },
+  {
+    "path": "tests/reserve-hunt-controls-v3.test.mjs",
+    "gitBlob": "32bf22d592a0c916e5e7cbb4e585105359bf57db"
+  },
+  {
+    "path": "tests/reserve-hunt-deployment-audio-v1.test.mjs",
+    "gitBlob": "b2d31b416c500674d9701a312986403c54249a39"
+  },
+  {
+    "path": "tests/reserve-hunt-deployment-composition-v2.test.mjs",
+    "gitBlob": "8c541ead11f1d2624b6d7dce8dce1785b9c0c868"
+  },
+  {
+    "path": "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+    "gitBlob": "029b71a6246fcf97abaff237bc258bab3c1637c9"
+  },
+  {
+    "path": "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+    "gitBlob": "5b40051bdf22906db51ef854ba28e6babbe77373"
+  },
+  {
+    "path": "tests/reserve-hunt-deployment-v1.test.mjs",
+    "gitBlob": "7c7efeab87c10e36535fa2c8a95c6b964883d66b"
+  },
+  {
+    "path": "tests/reserve-hunt-endgame-art-v5.test.mjs",
+    "gitBlob": "d67feaa9c025fd3963e6d308a722f5ab3dbbdccf"
+  },
+  {
+    "path": "tests/reserve-hunt-endgame-hunter-v6.test.mjs",
+    "gitBlob": "ed79c4cfd1c5926d30a41ef7517c95912007a94e"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-all-sectors-v3.test.mjs",
+    "gitBlob": "07551ba664f26749c55fddea06b68ab6d773f04d"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-campaign-v1.test.mjs",
+    "gitBlob": "1a74fd251a4c5b05633d7331431f1d9b66e24f9f"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-campaign-v4.test.mjs",
+    "gitBlob": "4533e6c76e9a6a0289546df5ea691112c4564ea3"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-motion-v2.test.mjs",
+    "gitBlob": "c0624aa9cebba158112320a2150f2e292e630b9c"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-renderer-v2.test.mjs",
+    "gitBlob": "0d79c87b8b438eefc8c5e64d8768b1ba47c51a60"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-v1.test.mjs",
+    "gitBlob": "88e7d9f1cba71ff61efd50279077610368cd4cd7"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-worlds-v1.test.mjs",
+    "gitBlob": "fc50a336c496de237914249066fda91ab222b288"
+  },
+  {
+    "path": "tests/reserve-hunt-habitat-worlds-v2.test.mjs",
+    "gitBlob": "42fb1282f52c9fce9efb7f81b2f9843912d26d46"
+  },
+  {
+    "path": "tests/reserve-hunt-intake-campaign-v1.test.mjs",
+    "gitBlob": "18ede4c154105d12f7ab7c401b3048648c127d29"
+  },
+  {
+    "path": "tests/reserve-hunt-intake-renderer-v1.test.mjs",
+    "gitBlob": "60d8e062f54118c29b33a36ee5b5c79c57134e57"
+  },
+  {
+    "path": "tests/reserve-hunt-intake-v2.test.mjs",
+    "gitBlob": "a1ec75a74b5078d823daba7205345b83d81e5ece"
+  },
+  {
+    "path": "tests/reserve-hunt-medical-v1.test.mjs",
+    "gitBlob": "00eaae339742ffcc4c5ea147b4c8bba83f8b9bbd"
+  },
+  {
+    "path": "tests/reserve-hunt-native-mobility-v1.test.mjs",
+    "gitBlob": "f92b435e38906ab65c0574c35646b39c4207c968"
+  },
+  {
+    "path": "tests/reserve-hunt-presentation-v1.test.mjs",
+    "gitBlob": "104b374efed9f46baf46f4067c571a2706b83735"
+  },
+  {
+    "path": "tests/reserve-hunt-renderer-v1.test.mjs",
+    "gitBlob": "227b5a65d7d86db787ccf15cba44778697c2fa00"
+  },
+  {
+    "path": "tests/reserve-hunt-renderer-v2.test.mjs",
+    "gitBlob": "fb3f3ab8e2ee52448b78b7ad9792940756ee2a8d"
+  },
+  {
+    "path": "tests/reserve-hunt-rescue-campaign-v1.test.mjs",
+    "gitBlob": "3414e6625812dbe68938a7d03e9fc29236945a4b"
+  },
+  {
+    "path": "tests/reserve-hunt-rescue-v1.test.mjs",
+    "gitBlob": "9ef63977e2cd0397a2b035e7fb4f4a1b85f88b93"
+  },
+  {
+    "path": "tests/reserve-hunt-return-readout-v1.test.mjs",
+    "gitBlob": "df4e05d89609d86f8e6ce70f9e2b25122863fdd4"
+  },
+  {
+    "path": "tests/reserve-hunt-routing-v1.test.mjs",
+    "gitBlob": "f566e8359bd1f2a28094821a53317f5dd204c691"
+  },
+  {
+    "path": "tests/reserve-hunt-simulation-v2.test.mjs",
+    "gitBlob": "1b80abd9ac50556945e11aff9987e4c0334b82ec"
+  },
+  {
+    "path": "tests/reserve-hunt-tactics-campaign-v1.test.mjs",
+    "gitBlob": "441f06e48aed5d59114f92d6324336ffca8fbe77"
+  },
+  {
+    "path": "tests/reserve-hunt-tactics-v1.test.mjs",
+    "gitBlob": "f316fb6e7157690fd8a8a48d2240148cb8e6e6a1"
+  },
+  {
+    "path": "tests/reserve-hunt-v1.test.mjs",
+    "gitBlob": "3dd22a2870fc7228b58860463a0d443dae3c971f"
+  },
+  {
+    "path": "tests/reserve-hunt-worlds-v2.test.mjs",
+    "gitBlob": "6941ffb24b6a2a396f18a1da36e9f096ed4af0f0"
+  },
+  {
+    "path": "tests/reserve-isles-native-art-v9.test.mjs",
+    "gitBlob": "ad3b5b03f215b17f4974202da6a7fdb1a6f15502"
+  },
+  {
+    "path": "tests/reserve-original-fauna-actions-v7.test.mjs",
+    "gitBlob": "81e54a83e2791b7a5e635ed962989c9281f6f83b"
+  },
+  {
+    "path": "tests/reserve-original-fauna-motion-v6.test.mjs",
+    "gitBlob": "65bf2ae2809610a12d72a05549559cc45d6227a3"
+  },
+  {
+    "path": "tests/reserve-required-assets-v9.test.mjs",
+    "gitBlob": "6932b2e4bcf441d7fc2170a4dc41cea2d3730a3f"
+  },
+  {
+    "path": "tests/residence-scenes-v154.test.mjs",
+    "gitBlob": "b6b1924bd57da1747262d60b0afd033355ae7d05"
+  },
+  {
+    "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+    "gitBlob": "dd07fb85d8954af78f18814df3522284fcd1f541"
+  },
+  {
+    "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+    "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec"
+  },
+  {
+    "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+    "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491"
+  },
+  {
+    "path": "tests/runtime-replacements-20261203.test.mjs",
+    "gitBlob": "ec70e997bc943c4b0879f752575bb8479e78aed3"
+  },
+  {
+    "path": "tests/save-social-reconciliation.test.mjs",
+    "gitBlob": "26458a5c96921b703aafc37cddcde462cbf3b028"
+  },
+  {
+    "path": "tests/ship-boarding-campaign-owner-v15.test.mjs",
+    "gitBlob": "018f04dbb3b8e3a66ca115bee931532619e00031"
+  },
+  {
+    "path": "tests/ship-boarding-native-resume-v14.test.mjs",
+    "gitBlob": "3fa9fb95649be09b3436f523ea134dacdf28e957"
+  },
+  {
+    "path": "tests/ship-boarding-native-supports-v14.test.mjs",
+    "gitBlob": "d6d2e965617969caf6d5ac9f886515ecd2696e57"
+  },
+  {
+    "path": "tests/tailwind-source-boundary-v94.test.mjs",
+    "gitBlob": "a811b8ccf65ba3862747eac1f73bb282b6e3a4b8"
+  },
+  {
+    "path": "tests/temple-depths-m017.test.mjs",
+    "gitBlob": "64883eff02b0f14a33bedbf38c8094081b052721"
+  },
+  {
+    "path": "tests/temple-full-depths-m017.test.mjs",
+    "gitBlob": "b99754e5fa519bf9b62f70b284b0b90021beba0e"
+  },
+  {
+    "path": "tests/trophy-tutorial-save-v6.test.mjs",
+    "gitBlob": "5d0829acecf8f1646db8b0b8ed83924a601ca70b"
+  },
+  {
+    "path": "tests/trophy-tutorial-v6.test.mjs",
+    "gitBlob": "266cc64d603ee05a734ba60b4d103101ca7aeeea"
+  },
+  {
+    "path": "tests/trophy-workshop-commit-v94.test.mjs",
+    "gitBlob": "aaf71d6e26aaa945c48b29adf46356c481afbdd7"
+  },
+  {
+    "path": "tests/user-hunter-part-fit-v251.test.mjs",
+    "gitBlob": "6d9499e8bb51bf9e1bc03781870b88267eab7551"
+  },
+  {
+    "path": "tests/user-hunter-variants.test.mjs",
+    "gitBlob": "6d3c3ff206f9b55b7502d966530d7c3823ced614"
+  },
+  {
+    "path": "tests/vercel-static-compaction-v87.test.mjs",
+    "gitBlob": "4ea39ed68c0ef694d9ee674be99d1abed6f7bf7a"
+  },
+  {
+    "path": "tests/warp-epochs-v165.test.mjs",
+    "gitBlob": "63fd39f7e12476a75a1bff4030a9429d2d53fc9b"
+  },
+  {
+    "path": "tests/warp-fjord-w01.test.mjs",
+    "gitBlob": "5f783dc157607d41a06b8c13a5511799786e2154"
+  },
+  {
+    "path": "tests/warp-fortress-w01.test.mjs",
+    "gitBlob": "df4fc98627d2931d6e29c9c8e4b349499a1ff5b5"
+  },
+  {
+    "path": "tests/warp-module-bay.test.mjs",
+    "gitBlob": "29e9280ddd74d5da95f5c3956c0444ba799049e3"
+  },
+  {
+    "path": "tests/weapon-model-checkpoint.test.mjs",
+    "gitBlob": "2dead1320a25e84a558385aae781ea5ab96b643f"
+  },
+  {
+    "path": "tests/weapon-model-world-collision.test.mjs",
+    "gitBlob": "28174184b5589aba2dbf878ecb67db7198d1071a"
+  },
+  {
+    "path": "tests/world-hazard-rendering-20261128.test.mjs",
+    "gitBlob": "7feaea0e26d1b1fd4e20baf36843a366c8944152"
+  },
+  {
+    "path": "tests/yautja-place-names.test.mjs",
+    "gitBlob": "5c1a1b48bffc9ed93a15659233a7139756db38ea"
+  },
+  {
+    "path": "tests/yautja-translation-v67.test.mjs",
+    "gitBlob": "58f02ff5a30a9e4f344486df2907873778cf7e88"
+  },
+  {
+    "path": "tests/youth-campaign.test.mjs",
+    "gitBlob": "62568f98ee4ab79eba6987958a960d4873f805a8"
+  }
+]

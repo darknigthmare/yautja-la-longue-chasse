@@ -1,0 +1,42 @@
+{
+  "version": 262,
+  "checkedAt": "2026-12-10T15:23:06.549450+00:00",
+  "status": "passed-final-wing-envelope",
+  "behavioralTests": 17,
+  "renderingAndMeshTests": 6,
+  "combinedTests": 23,
+  "pass": 23,
+  "fail": 0,
+  "launchSites": 16,
+  "physicalWingProbes": 7,
+  "command": "node --max-old-space-size=1024 --test --test-concurrency=1 --test-reporter=tap tests/canopy-flight-model-v262.test.mjs tests/canopy-flight-world-v262.test.mjs tests/canopy-wing-raster-v262.test.mjs tests/canopy-wing-rig-v261.test.mjs",
+  "log": "../verification/flight-raster-final.tap",
+  "logSha256": "8b309648d2752b12a8996051733203fd902c703b6aaaeaebeb56e22982f581f6",
+  "sourceSha256": {
+    "app/game/systems/homeworldCanopyFlightModelV262.ts": "eccf626fc0a3b0cd1fde241968702fba36ec48786b51da655978e8b52ed64e61",
+    "app/game/systems/homeworldCanopyFlightV262.ts": "b2153065e82524989cb5723adcd6c2ddfecf4702885324627a4ee299dd8f78f2",
+    "app/game/systems/homeworldOpenWorldV225.ts": "7551e8972ba1dfea8a4855956f5abab8e4654cb0999092656e142491aa909eaf",
+    "tests/canopy-flight-model-v262.test.mjs": "6a1bb71612ba347c384c42aac85fc7d7fb04782de3406e2002759e4e31ecacc6",
+    "tests/canopy-flight-world-v262.test.mjs": "8ff0fd5d319a8cad453189e3bf52ceb53eb15aa3bee3108215d5610099bb59db",
+    "app/game/canopyWingRasterV262.ts": "2d2c8fbebe01f6454beb0aa9cf2903e36cc3c0da9636ea4c64057fd8d157c87c",
+    "app/game/canopyWingRigV261.ts": "f07f0c84c3baad13ed2135dcbfee46286a54529db18b2fcbefbe50ec1a932cc5"
+  },
+  "scope": [
+    "10 deterministic glide model behaviors",
+    "7 real OpenWorld/terrain/recording integration tests",
+    "16 real terrace rims with full wing clearance",
+    "wing-only obstacle rejected even when harness centre clears",
+    "actual full flight from fixed district4 exercise seed replayed from input segments",
+    "ground contact range, forbidden dismount, safe touchdown and immutable previous state",
+    "3 cache and resolution tests",
+    "3 V261 shared wing mesh tests"
+  ],
+  "limits": [
+    "Not a full repository build or hardware framerate benchmark.",
+    "Browser, acquisition and carrying receipts are recorded separately.",
+    "Unknown tree/landmark roofs remain conservative solid obstacles.",
+    "Earlier18-site and16-test receipts retained as historical, not final."
+  ],
+  "durationMs": 10969.584381,
+  "finalHarnessChange": "Local CommonJS loader variable renamed from module to loadedModel for ESLint. No assertion or runtime model changed; all23 checks rerun successfully."
+}

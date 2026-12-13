@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
@@ -11,7 +12,9 @@ const tribunal=homeworldQaModelV64(process.cwd(),['honorTribunalV147.ts','spaceR
 
 const source=await readFile(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8'),tree=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function find(name){let found;function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(tree)===name)found=n;ts.forEachChild(n,visit);}visit(tree);assert(found,'actual GameClient declaration '+name);return found;}
-function implementation(name,environment){const decl=find(name),fn=decl.initializer.arguments[0],compiled=ts.transpileModule('const handler='+fn.getText(tree)+';',{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;return runInNewContext('(()=>{'+compiled+';return handler;})()',environment);}
+function implementation(name,environment){
+  attachGameClientPlanetaryWriteV1(environment);
+const decl=find(name),fn=decl.initializer.arguments[0],compiled=ts.transpileModule('const handler='+fn.getText(tree)+';',{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;return runInNewContext('(()=>{'+compiled+';return handler;})()',environment);}
 let route;const played=()=>route??=formationCampaignRoute();let n=0;
 function fixture(save){const key='solo-runtime-v90-'+n++,values=new Map([[key,JSON.stringify(save)]]),screens=[],notices=[];let quota=false,afterWrite=false,badRead=false;
  const store={getItem(k){if(k===key&&badRead){badRead=false;throw Error('readback interrupted');}return values.get(k)??null;},setItem(k,v){if(k===key&&quota)throw new DOMException('quota','QuotaExceededError');values.set(k,v);if(k===key&&afterWrite){afterWrite=false;badRead=true;}},removeItem:k=>values.delete(k)};
@@ -34,7 +37,7 @@ test('actual GameClient completed return navigates only after ownership and dura
 });
 
 test('hydration keeps a valid active triad preparation ahead of a terminal at-city region retained by an older archive',async()=>{
- const extras=homeworldQaModelV64(process.cwd(),['campaignSoloV70.ts','campaignSoloV90.ts','homeworldRegionsV68.ts','campaignSoloV69.ts','campaignSoloV68.ts','campaignSoloV67.ts','campaignSoloV66.ts','youthCampaign.ts','clanChronicle.ts','campaignWorldResumeV70.ts']);
+ const extras=homeworldQaModelV64(process.cwd(),['campaignSoloV70.ts','campaignSoloV90.ts','homeworldRegionsV68.ts','campaignSoloV69.ts','campaignSoloV68.ts','campaignSoloV67.ts','campaignSoloV66.ts','youthCampaign.ts','clanChronicle.ts','campaignWorldResumeV70.ts','warpPrototypeSearchCampaignV10.ts']);
  const terminal=extras.stepHomeworldRegionV68(extras.createHomeworldRegionV68('ash-marches','hydration-audit'),{interact:true});assert.equal(terminal.status,'at-city');const active=formationModel.startSoloV90Campaign({...played().origin,homeworldRegionV68:terminal});assert(active);const parsed=p.parseSaveImport(JSON.stringify(active));assert.equal(parsed.failure,null);
  const screens=[],env={...extras,...formationModel,...tribunal,ARCHIVE_TRANSFER_JOURNAL_KEY:'not-present',hydrationCancelled:false,entry:{ownerCreatedAt:active.createdAt,location:'youth-training'},sessionAliveRef:{current:true},expeditionOwnerRef:{current:null},saveRef:{current:null},window:{localStorage:{getItem:()=>null}},loadSaveWithStatus:()=>({save:parsed.save,loaded:true,failure:null}),setSave(){},setScreen(s){screens.push(s);},setNewGamePhase(){},setHubLocation(){},setSaveLoadIssue(){},setSelectedShipId(){},loadShipProgression:()=>({selectedShipId:'none'}),hydratePitReplayForOwner:()=>({replay:null,diagnostic:null}),setLastPitReplay(){},loadActiveHuntSave:()=>({save:null}),setCampaignCatalog(){},loadCampaignSlots:()=>null,setHydrated(){}};
  await implementation('hydrationTask',env)();assert.equal(screens.at(-1),'solo-v90','terminal region must not replace the active chapter selected during hydration');

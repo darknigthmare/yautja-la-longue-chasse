@@ -1,0 +1,222 @@
+{
+  "artisans-de-la-roche-chaude": {
+    "patrouilleur": {
+      "id": "artisans-de-la-roche-chaude-garde-03",
+      "label": "Patrouilleur des Galeries Rouges",
+      "src": "/game/imports/v85/library/9e3cc36211fbf4c9389e0c295c104272a92b47385bc02579ee501d31bbafefdf.png"
+    },
+    "garde-des-reserves": {
+      "id": "artisans-de-la-roche-chaude-garde-04",
+      "label": "Gardien des Réserves de Creusets",
+      "src": "/game/imports/v85/library/9cdda04280e5ca811f5f61e4640428ace23b596300df367424a732de5580fc91.png"
+    },
+    "escorte": {
+      "id": "artisans-de-la-roche-chaude-garde-05",
+      "label": "Escorte des Wagons de Minerai",
+      "src": "/game/imports/v85/library/c6690f6d4ab38e3d4d8c1966e4f26769650b82240ebcee931f248b44207adab3.png"
+    },
+    "garde-des-ateliers": {
+      "id": "artisans-de-la-roche-chaude-garde-07",
+      "label": "Garde des Établis Profonds",
+      "src": "/game/imports/v85/library/a06c8058648e68f15776c21987a6e868b66abed2975c5c80abd493e0538f0fab.png"
+    }
+  },
+  "conservateurs-des-anciennes-pierres": {
+    "patrouilleur": {
+      "id": "conservateurs-des-anciennes-pierres-garde-03",
+      "label": "Patrouilleur des Dalles Inventoriées",
+      "src": "/game/imports/v85/library/e595bce0ebb2f31dee6d41178ae1ac8c9aaa18ca9cbbeeaab332e84efac301b0.png"
+    },
+    "garde-des-reserves": {
+      "id": "conservateurs-des-anciennes-pierres-garde-04",
+      "label": "Garde des Réserves de Fragments",
+      "src": "/game/imports/v85/library/8f134c77abc2ee012b2a787d02402f1c0719eefafa9fa38b84aeabbc141679ce.png"
+    },
+    "escorte": {
+      "id": "conservateurs-des-anciennes-pierres-garde-05",
+      "label": "Escorte des Tablettes Scellées",
+      "src": "/game/imports/v85/library/9bc2c2df560604ffa20481854d28c8264d794c4d4805ceac0188329de4dc9679.png"
+    },
+    "garde-des-ateliers": {
+      "id": "conservateurs-des-anciennes-pierres-garde-07",
+      "label": "Garde de l’Atelier des Scellés",
+      "src": "/game/imports/v85/library/c9903ba99a27253691293f0c170555d083e0dd78da97f9186e42e10853275560.png"
+    }
+  },
+  "gardiens-des-hautes-branches": {
+    "patrouilleur": {
+      "id": "gardiens-des-hautes-branches-garde-03",
+      "label": "Patrouilleur des Dalles Suspendues",
+      "src": "/game/imports/v85/library/d93172838a080677827b08b471365e21e511e848edd1de66164206e8a1d943d7.png"
+    },
+    "garde-des-reserves": {
+      "id": "gardiens-des-hautes-branches-garde-04",
+      "label": "Garde des Réserves de Cordages",
+      "src": "/game/imports/v85/library/8a22acc2af6a051870ea7e627b205f5e88d9845c817ab12dc1c70de205dd4b91.png"
+    },
+    "escorte": {
+      "id": "gardiens-des-hautes-branches-garde-05",
+      "label": "Escorte des Monte-Charges",
+      "src": "/game/imports/v85/library/ba72dae48d4394f4c11078178ad0d7b9b28082910b69f496503e7c8bc84c72da.png"
+    },
+    "garde-des-ateliers": {
+      "id": "gardiens-des-hautes-branches-garde-07",
+      "label": "Garde des Ateliers de Taille",
+      "src": "/game/imports/v85/library/80c3e8031ddcd3ff4ba3264a1a02ef3d55db67323e48e2b3006aa8f35e39940e.png"
+    }
+  },
+  "gardiens-du-confinement": {
+    "patrouilleur": {
+      "id": "gardiens-du-confinement-garde-03",
+      "label": "Patrouilleur des Enclos Silencieux",
+      "src": "/game/imports/v85/library/ff3bc3d094bb8bab834253a45b640883d0e085ed559185f3ef9954c5fe9e4622.png"
+    },
+    "garde-des-reserves": {
+      "id": "gardiens-du-confinement-garde-04",
+      "label": "Garde des Réserves de Contention",
+      "src": "/game/imports/v85/library/5121d89e3ae197a0b7f2c216daed29fd6c6e93827cb610f92db4f36007acbed3.png"
+    },
+    "escorte": {
+      "id": "gardiens-du-confinement-garde-05",
+      "label": "Escorte des Transferts Contrôlés",
+      "src": "/game/imports/v85/library/bc5fdb39b951063bb5a35ccba9d06521e45304d6fbc23878baef40665154a4f1.png"
+    },
+    "garde-des-ateliers": {
+      "id": "gardiens-du-confinement-garde-07",
+      "label": "Garde de l’Atelier des Entraves",
+      "src": "/game/imports/v85/library/e5c8c37dcf905250b3e67e1cd33c9b6a026136ad184c87b5eb228cab5d8e3607.png"
+    }
+  },
+  "maisons-des-braises": {
+    "patrouilleur": {
+      "id": "maisons-des-braises-garde-03",
+      "label": "Patrouilleur des Traces Grises",
+      "src": "/game/imports/v85/library/9403e1ca6f123528a0402f070013c9a05117a94bff5a1ea80affcbc1e3275835.png"
+    },
+    "garde-des-reserves": {
+      "id": "maisons-des-braises-garde-04",
+      "label": "Gardien des Caissons de Route",
+      "src": "/game/imports/v85/library/383bd30be063d30039b020e279ee2e0eb31155749206a0111eb76eef3e474f1d.png"
+    },
+    "escorte": {
+      "id": "maisons-des-braises-garde-05",
+      "label": "Escorte des Porte-Cendres",
+      "src": "/game/imports/v85/library/e5962447268a5673c9f3cf55fc64044c3964666c7c553e4e17f7774330ded21c.png"
+    },
+    "garde-des-ateliers": {
+      "id": "maisons-des-braises-garde-07",
+      "label": "Garde des Attelages Blindés",
+      "src": "/game/imports/v85/library/a6148290162953ee47d63cd380d5ead374f94638a4b5cfe6e98d61f56f653d72.png"
+    }
+  },
+  "maisons-du-givre": {
+    "patrouilleur": {
+      "id": "maisons-du-givre-garde-03",
+      "label": "Patrouilleur des Balises Blanches",
+      "src": "/game/imports/v85/library/1b2bce6fe95c256cdc0c2055a7d5c9a56f01117e4bf51ad6d98536e02f13a65a.png"
+    },
+    "garde-des-reserves": {
+      "id": "maisons-du-givre-garde-04",
+      "label": "Gardien des Dépôts d’Altitude",
+      "src": "/game/imports/v85/library/fd8ea5e131d6a05bafc82788a6acedcf241c8001a7f19ca5efd87684aaa3ed5d.png"
+    },
+    "escorte": {
+      "id": "maisons-du-givre-garde-05",
+      "label": "Escorte du Passage Étagé",
+      "src": "/game/imports/v85/library/ecb04527d4a42a4e8d6ef9f950189173b1f1fb0f77e6b64446348bccccd9eebf.png"
+    },
+    "garde-des-ateliers": {
+      "id": "maisons-du-givre-garde-07",
+      "label": "Garde des Ateliers de Crampons",
+      "src": "/game/imports/v85/library/d7d322fce3b5cdd8138a0af73b5cfa6250a5f15e87eac0dde91c55c9a9bbb97d.png"
+    }
+  },
+  "maisons-du-rivage": {
+    "patrouilleur": {
+      "id": "maisons-du-rivage-garde-03",
+      "label": "Patrouilleur des Pontons Longs",
+      "src": "/game/imports/v85/library/b3c3dd2e61590a515797b28767d8071ec27a6290e23939c2f66b719df6d36f45.png"
+    },
+    "garde-des-reserves": {
+      "id": "maisons-du-rivage-garde-04",
+      "label": "Garde des Magasins de Marée",
+      "src": "/game/imports/v85/library/ac1a06c50378cb758445a1301cfa38cb0037a02f6f1fb43768f114037f5ef4b8.png"
+    },
+    "escorte": {
+      "id": "maisons-du-rivage-garde-05",
+      "label": "Escorte des Écluses",
+      "src": "/game/imports/v85/library/ade038d2781e62556d80efb12c1dd0de0e0e38647e21f41de3c212f821db41c7.png"
+    },
+    "garde-des-ateliers": {
+      "id": "maisons-du-rivage-garde-07",
+      "label": "Garde des Ateliers du Quai",
+      "src": "/game/imports/v85/library/985ece303965302a9880535a8841a6eaa89fc672e20f1ce1bcea5798220e2229.png"
+    }
+  },
+  "peuple-des-citernes": {
+    "patrouilleur": {
+      "id": "peuple-des-citernes-garde-03",
+      "label": "Patrouilleur des Conduites de Verre",
+      "src": "/game/imports/v85/library/f17412f53e6376c702397286df1884664799a13ddec3af5bf7782123934c5378.png"
+    },
+    "garde-des-reserves": {
+      "id": "peuple-des-citernes-garde-04",
+      "label": "Gardien des Réserves Scellées",
+      "src": "/game/imports/v85/library/ecbb66dd5b6ffabc71a04c8f2f514ba683d32758c1b6a1c8ddc34570f572f3d8.png"
+    },
+    "escorte": {
+      "id": "peuple-des-citernes-garde-05",
+      "label": "Escorte des Porte-Réserves",
+      "src": "/game/imports/v85/library/2cc251354c76705d96b9885c58f2647f6c59872fea2476cf02f3d975d5fc8c11.png"
+    },
+    "garde-des-ateliers": {
+      "id": "peuple-des-citernes-garde-07",
+      "label": "Garde des Ateliers de Vannes",
+      "src": "/game/imports/v85/library/f7753596c6a98d774e33b3920a70214cc2d467bd971500636a88f677d43dc1da.png"
+    }
+  },
+  "veilleurs-des-cretes": {
+    "patrouilleur": {
+      "id": "veilleurs-des-cretes-garde-03",
+      "label": "Patrouilleur des Trois Vents",
+      "src": "/game/imports/v85/library/c041c81f98115c969d99eb4369db29572398190be535ee799db8e3e710c26660.png"
+    },
+    "garde-des-reserves": {
+      "id": "veilleurs-des-cretes-garde-04",
+      "label": "Garde des Réserves Suspendues",
+      "src": "/game/imports/v85/library/f527c376209dcf3039e4fc67715fb7dd75d3325d0ae0946014c6c7286d1de2fe.png"
+    },
+    "escorte": {
+      "id": "veilleurs-des-cretes-garde-05",
+      "label": "Escorte de la Brèche Étroite",
+      "src": "/game/imports/v85/library/232309915ff4619a04ea8201184d7b7f736474ad1ab9725c1e56585c24943a88.png"
+    },
+    "garde-des-ateliers": {
+      "id": "veilleurs-des-cretes-garde-07",
+      "label": "Garde des Ateliers d’Ancrage",
+      "src": "/game/imports/v85/library/8aebe4c347472f16b494fd7a450e251412a41e3e0b21fcf81cac28d104f60e63.png"
+    }
+  },
+  "veilleurs-des-eaux-calmes": {
+    "patrouilleur": {
+      "id": "veilleurs-des-eaux-calmes-garde-03",
+      "label": "Patrouilleur des Racines Basses",
+      "src": "/game/imports/v85/library/8ac514f7d204ad578fc50e6b777bb111b997767aeaf78e930cd7fef68934babd.png"
+    },
+    "garde-des-reserves": {
+      "id": "veilleurs-des-eaux-calmes-garde-04",
+      "label": "Garde des Réserves Étanches",
+      "src": "/game/imports/v85/library/bd501a8c496d5c9b184995de6cd1b3e3feda977ce7f7001540e968766f8d96eb.png"
+    },
+    "escorte": {
+      "id": "veilleurs-des-eaux-calmes-garde-05",
+      "label": "Escorte des Pirogues Scellées",
+      "src": "/game/imports/v85/library/c80d0fee4b42a55563afbe1db6d16578c03815477532978835f37dab9c750aa2.png"
+    },
+    "garde-des-ateliers": {
+      "id": "veilleurs-des-eaux-calmes-garde-07",
+      "label": "Garde des Ateliers de Vannes",
+      "src": "/game/imports/v85/library/97f2bd214cd74ea5f3587d950d0b468f0ebc81f90e17148232235c92d6307437.png"
+    }
+  }
+}

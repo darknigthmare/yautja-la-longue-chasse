@@ -1,0 +1,103 @@
+{
+  "artifact": {
+    "id": 16526493876,
+    "node_id": "MDg6QXJ0aWZhY3QxNjUyNjQ5Mzg3Ng==",
+    "name": "asset-raccords-runtime-d0029e98450a982659b99e319528736cbfd984e3",
+    "size_in_bytes": 1312449,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16526493876",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16526493876/zip",
+    "expired": false,
+    "digest": "sha256:8b187bafaf6184ff3fa7661e69fb690fde010e109bfb11978c6b675ae834005b",
+    "created_at": "2026-12-11T13:44:45Z",
+    "updated_at": "2026-12-11T13:44:45Z",
+    "expires_at": "2027-01-10T13:44:44Z",
+    "workflow_run": {
+      "id": 48792847171,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "feature/planetes-vivantes-suite-20261210",
+      "head_sha": "d0029e98450a982659b99e319528736cbfd984e3"
+    }
+  },
+  "archiveBytes": 1312449,
+  "archiveSha256": "8b187bafaf6184ff3fa7661e69fb690fde010e109bfb11978c6b675ae834005b",
+  "crc": "PASS",
+  "members": [
+    {
+      "path": "qa-asset-raccords-20261120/consolidation-regressions.log",
+      "bytes": 10174,
+      "crc": 3541260020
+    },
+    {
+      "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
+      "bytes": 823291,
+      "crc": 2375698695
+    },
+    {
+      "path": "qa-asset-raccords-20261120/current-source-check.log",
+      "bytes": 300,
+      "crc": 873178705
+    },
+    {
+      "path": "qa-asset-raccords-20261120/catalogue-presence.json",
+      "bytes": 604820,
+      "crc": 916403750
+    },
+    {
+      "path": "qa-asset-raccords-20261120/materialization-candidate.json",
+      "bytes": 824941,
+      "crc": 4114302729
+    },
+    {
+      "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
+      "bytes": 823291,
+      "crc": 2375698695
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+      "bytes": 1437,
+      "crc": 2344065312
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-generator.log",
+      "bytes": 262,
+      "crc": 2576987468
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "bytes": 1302358,
+      "crc": 1466771365
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-reproduction.log",
+      "bytes": 184,
+      "crc": 2113057834
+    },
+    {
+      "path": "qa-bible-final-20261203/runtime-materialization.json",
+      "bytes": 790687,
+      "crc": 2360097207
+    }
+  ],
+  "extracted": [
+    {
+      "member": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "path": "runtime-inputs.candidate.json",
+      "bytes": 1302358,
+      "sha256": "e97873540d0241373af2fa7a11011bb0b1b25784943ea86dccc8f773eaca7c78"
+    },
+    {
+      "member": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+      "path": "runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "73b1249f46187bfa51ebf9b3630680e04d8b54f3253b3dbabbc69f63954bf943"
+    },
+    {
+      "member": "qa-asset-raccords-20261120/runtime-generator.log",
+      "path": "runtime-generator.log",
+      "bytes": 262,
+      "sha256": "03972ea8469381b5a6d5fdd3d819015d4aaf6dcabbc743876f501fc9e9c5da51"
+    }
+  ],
+  "classification": "Official candidate for failed source d002 only; not admitted and not valid for a corrected application source."
+}

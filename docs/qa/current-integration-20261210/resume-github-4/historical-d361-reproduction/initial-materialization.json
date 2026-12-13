@@ -1,0 +1,11 @@
+{
+  "command": [
+    "git",
+    "sparse-checkout",
+    "add",
+    "--stdin"
+  ],
+  "paths": 380,
+  "exitCode": 0,
+  "seconds": 11.681
+}

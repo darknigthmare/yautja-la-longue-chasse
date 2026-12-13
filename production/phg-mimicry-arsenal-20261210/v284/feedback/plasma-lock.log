@@ -1,0 +1,12 @@
+✔ the three-dimensional adapter uses the native acquisition clock (2.689318ms)
+✔ stabilization cannot extend range, including targets outside a three-dimensional sphere (0.607892ms)
+✔ mask permission, actual obstruction, death and target changes invalidate the old lock (0.383937ms)
+✔ render-sized zero or invalid time cannot add lock progress (0.489385ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.026582

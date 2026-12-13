@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: Sol depends on acquired Blooded plus the owned hull and a completed M023 return
+ok 1 - Sol depends on acquired Blooded plus the owned hull and a completed M023 return
+  ---
+  duration_ms: 52.852156
+  type: 'test'
+  ...
+# Subtest: Both V1 deposits retain their landmarks, closed channel and physical return
+ok 2 - Both V1 deposits retain their landmarks, closed channel and physical return
+  ---
+  duration_ms: 32.776933
+  type: 'test'
+  ...
+# Subtest: A durable write cannot queue orders twice or adopt a survey from another hull
+ok 3 - A durable write cannot queue orders twice or adopt a survey from another hull
+  ---
+  duration_ms: 35.062193
+  type: 'test'
+  ...
+# Subtest: The low ford is a shortcut and the log keeps the evidence actually read there
+ok 4 - The low ford is a shortcut and the log keeps the evidence actually read there
+  ---
+  duration_ms: 6.22423
+  type: 'test'
+  ...
+# Subtest: A flooded position survives reload and can reach the substitute track without teleporting
+ok 5 - A flooded position survives reload and can reach the substitute track without teleporting
+  ---
+  duration_ms: 13.9626
+  type: 'test'
+  ...
+# Subtest: A post-survey orbit starts from historic V1 and V2 reports without replaying them in another regime
+ok 6 - A post-survey orbit starts from historic V1 and V2 reports without replaying them in another regime
+  ---
+  duration_ms: 12.653399
+  type: 'test'
+  ...
+# Subtest: The orbital approach lowers speed after a recoverable failure and logs a separate piloted return
+ok 7 - The orbital approach lowers speed after a recoverable failure and logs a separate piloted return
+  ---
+  duration_ms: 168.043828
+  type: 'test'
+  ...
+# Subtest: The overflow route is played from the completed orbit and keeps one owner-bound Okavango history
+ok 8 - The overflow route is played from the completed orbit and keeps one owner-bound Okavango history
+  ---
+  duration_ms: 255.912498
+  type: 'test'
+  ...
+# Subtest: The Sundarbans report binds both tidal observations and the return to the same hull
+ok 9 - The Sundarbans report binds both tidal observations and the return to the same hull
+  ---
+  duration_ms: 124.928997
+  type: 'test'
+  ...
+# Subtest: The village patrol alerts and the lower route floods without moving the hunter
+ok 10 - The village patrol alerts and the lower route floods without moving the hunter
+  ---
+  duration_ms: 126.611675
+  type: 'test'
+  ...
+# Subtest: Sundarbans journal rules reject a parallel sortie, forged archive and foreign hull
+ok 11 - Sundarbans journal rules reject a parallel sortie, forged archive and foreign hull
+  ---
+  duration_ms: 5.769736
+  type: 'test'
+  ...
+# Subtest: Pantanal smoke blocks thermal readings, irrigation stops the front, and the dossier survives reload
+ok 12 - Pantanal smoke blocks thermal readings, irrigation stops the front, and the dossier survives reload
+  ---
+  duration_ms: 15.989031
+  type: 'test'
+  ...
+# Subtest: A cut forest deposit moves the extraction marker to the river without relocating the player
+ok 13 - A cut forest deposit moves the extraction marker to the river without relocating the player
+  ---
+  duration_ms: 5.798799
+  type: 'test'
+  ...
+# Subtest: a city resume roundtrips the real bounded envelope and stays scoped to campaign + level
+ok 14 - a city resume roundtrips the real bounded envelope and stays scoped to campaign + level
+  ---
+  duration_ms: 6.293093
+  type: 'test'
+  ...
+# Subtest: claiming resume or winning the first write prevents a stale tab from writing or settling the newer run
+ok 15 - claiming resume or winning the first write prevents a stale tab from writing or settling the newer run
+  ---
+  duration_ms: 4.752164
+  type: 'test'
+  ...
+# Subtest: a rejected native settle returns to the briefing without a receipt and keeps the winning checkpoint
+ok 16 - a rejected native settle returns to the briefing without a receipt and keeps the winning checkpoint
+  ---
+  duration_ms: 2105.241391
+  type: 'test'
+  ...
+# Subtest: another checkpoint written since the briefing cannot be resumed or erased using stale observations
+ok 17 - another checkpoint written since the briefing cannot be resumed or erased using stale observations
+  ---
+  duration_ms: 1.723654
+  type: 'test'
+  ...
+# Subtest: changed equipment or difficulty never silently resets the city; explicit restart is possible
+ok 18 - changed equipment or difficulty never silently resets the city; explicit restart is possible
+  ---
+  duration_ms: 0.615366
+  type: 'test'
+  ...
+# Subtest: future or corrupt sidecars are preserved, with no silent overwrite
+ok 19 - future or corrupt sidecars are preserved, with no silent overwrite
+  ---
+  duration_ms: 0.595977
+  type: 'test'
+  ...
+# Subtest: an unavailable store is explicitly volatile and a write failure retains the older snapshot
+ok 20 - an unavailable store is explicitly volatile and a write failure retains the older snapshot
+  ---
+  duration_ms: 0.476607
+  type: 'test'
+  ...
+# Subtest: a rejected final checkpoint cannot be erased by finish; the latest terminal retries without replacing the prior point
+ok 21 - a rejected final checkpoint cannot be erased by finish; the latest terminal retries without replacing the prior point
+  ---
+  duration_ms: 6.859747
+  type: 'test'
+  ...
+# Subtest: campaign refusal preserves the terminal across reload, and the real writer admits its exact command batch once
+ok 22 - campaign refusal preserves the terminal across reload, and the real writer admits its exact command batch once
+  ---
+  duration_ms: 225.246892
+  type: 'test'
+  ...
+# Subtest: clear failure after acceptance allows departure and a reloaded acknowledgement never repeats campaign payment
+ok 23 - clear failure after acceptance allows departure and a reloaded acknowledgement never repeats campaign payment
+  ---
+  duration_ms: 42.987046
+  type: 'test'
+  ...
+# Subtest: ownership is checked again after acceptance and a replacement tab is never cleared
+ok 24 - ownership is checked again after acceptance and a replacement tab is never cleared
+  ---
+  duration_ms: 1.487709
+  type: 'test'
+  ...
+# Subtest: a second tab cannot commit a receipt under an occupied sequence or impersonate its exact acknowledgement
+ok 25 - a second tab cannot commit a receipt under an occupied sequence or impersonate its exact acknowledgement
+  ---
+  duration_ms: 25.636164
+  type: 'test'
+  ...
+# Subtest: bounded receipt details keep a permanent monotone replay floor and never reset after old records are pruned
+ok 26 - bounded receipt details keep a permanent monotone replay floor and never reset after old records are pruned
+  ---
+  duration_ms: 7.015261
+  type: 'test'
+  ...
+# Subtest: old campaign saves retain their fields and single-command rules; adding a receipt cannot hide arbitrary batch edits
+ok 27 - old campaign saves retain their fields and single-command rules; adding a receipt cannot hide arbitrary batch edits
+  ---
+  duration_ms: 115.212128
+  type: 'test'
+  ...
+# Subtest: the actual host and handoff keep the scene on refusal, then acknowledge once and close after acceptance
+ok 28 - the actual host and handoff keep the scene on refusal, then acknowledge once and close after acceptance
+  ---
+  duration_ms: 33.946896
+  type: 'test'
+  ...
+# Subtest: the actual host pauses on checkpoint refusal and its explicit retry unblocks only after persistence succeeds
+ok 29 - the actual host pauses on checkpoint refusal and its explicit retry unblocks only after persistence succeeds
+  ---
+  duration_ms: 7.188922
+  type: 'test'
+  ...
+# Subtest: future terminal data and changed clinical configuration remain preserved, and reentrant acknowledgement cannot write twice
+ok 30 - future terminal data and changed clinical configuration remain preserved, and reentrant acknowledgement cannot write twice
+  ---
+  duration_ms: 1.505868
+  type: 'test'
+  ...
+# Subtest: legacy neutral checkpoints migrate additively without relaxing equipment, clinical or explicit owner bindings
+ok 31 - legacy neutral checkpoints migrate additively without relaxing equipment, clinical or explicit owner bindings
+  ---
+  duration_ms: 3.171885
+  type: 'test'
+  ...
+# Subtest: every Earth level validates in the hunt runtime and is stable for the same request
+ok 32 - every Earth level validates in the hunt runtime and is stable for the same request
+  ---
+  duration_ms: 27.34748
+  type: 'test'
+  ...
+# Subtest: hunt results reduce to the button receipts
+ok 33 - hunt results reduce to the button receipts
+  ---
+  duration_ms: 1.021508
+  type: 'test'
+  ...
+# Subtest: Okavango: a real-time survey writes the button survey (same zone, traces, return)
+ok 34 - Okavango: a real-time survey writes the button survey (same zone, traces, return)
+  ---
+  duration_ms: 162.823003
+  type: 'test'
+  ...
+# Subtest: ARGOS escape: real-time receipts write the same report as the buttons
+ok 35 - ARGOS escape: real-time receipts write the same report as the buttons
+  ---
+  duration_ms: 255.309523
+  type: 'test'
+  ...
+# Subtest: contracts: withdrawal, archive with choices, the ARGOS duel and its capture are the button results
+ok 36 - contracts: withdrawal, archive with choices, the ARGOS duel and its capture are the button results
+  ---
+  duration_ms: 2588.523104
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60410.527928

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "generator": "built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "method": "One image-generation edit per asset, using the corresponding V284 raw sprite as the sole reference; selected outputs copied byte-for-byte.",
+  "assets": [
+    {
+      "speciesId": "weyland-synth",
+      "partId": "eye",
+      "stage": "cleaned",
+      "path": "public/game/assets/v285/hunt-trophy-art/cleaned-weyland-synth-optic.png",
+      "sourcePath": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-optic.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: transparent 2D game trophy sprite for Yautja The Long Hunt; exact slot weyland-synth / eye / cleaned.\nEdit the attached RAW Weyland synthetic optic sprite into the CLEANED stage of the very same object. Treat the input as a locked composition, not a design brief for a new object.\nKeep the source canvas and framing (1199 by 1312 pixels) as closely as possible. Preserve the full silhouette, exact three-quarter angle, object scale and location, upper twin flexible conduit branches, neck collar, pale worn segmented casing, all screws and vents, every panel seam and the large glass optical lens at the lower end. Keep the existing muted green-grey glass, lens reflections, mechanical inner optics and existing wear. Keep both conduit tips and every solid connector shape intact. Preserve every component count, relative dimension and connector placement. No rotation, mirror, recrop, new parts, removed hardware, text or branding.\nChange ONLY the cleaning state: remove all pale milky liquid, wet drips and loose organic residue at the upper conduit ends and any residual wet film. Reveal the existing solid cut connector ends as clean dry sockets with the same shape. Washed and dried technological specimen, still visibly used and scuffed. Retain the old paint, scratches, metal patina and matte rubber. Do not redesign, polish to new chrome, brighten the whole object, add glossy wet highlights, or turn the lens into a biological eye.\nMaintain the same detailed painted 2D game-sprite style and edge quality as the reference. True transparent RGBA background, preserving the existing transparency and clear margins on all sides. No glow, halo, cast ground shadow, background, checkerboard picture, UI, border, stand, hand or additional object. Show the entire original optic and both conduit branches, with no cropped extremities."
+    },
+    {
+      "speciesId": "weyland-synth",
+      "partId": "component",
+      "stage": "cleaned",
+      "path": "public/game/assets/v285/hunt-trophy-art/cleaned-weyland-synth-secondary-coupler.png",
+      "sourcePath": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-secondary-coupler.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: transparent 2D game trophy sprite for Yautja The Long Hunt; exact slot weyland-synth / component / cleaned.\nEdit the attached RAW Weyland synthetic secondary trunk coupler into the CLEANED stage of this exact object. Treat the input as a locked composition. It is the secondary coupler in the input, not a memory core, skull, optic or newly designed device.\nKeep the source canvas and framing (1312 by 1199 pixels) as closely as possible. Preserve the full silhouette, exact front/three-quarter viewing angle, the object scale and position, broad upper handle with its open slot, pale rectangular worn housing, both front electrical sockets with every visible pin in the same position, vent slits, screws, ribs, lower couplings and the two dangling conduit branches. Preserve all panel boundaries, fastening points, solid connector tips and exact component proportions. No crop, rotation, mirror, added hardware, removed wires, text or branding.\nChange ONLY the cleaning state: completely remove all pale milky liquid droplets at the lower cut conduit ends, wet residue and loose organic remnants. Leave the same exposed solid wires and pins dry and clean. Wash away fluid only; retain the existing worn paint, dark old metal, scratches, patina and matte rubber. This is a used cleaned technological specimen, not newly manufactured equipment. Do not redesign, over-polish, replace the surface with bright chrome, straighten the conduits, change port geometry, or add wet shine.\nMaintain the reference's detailed painted 2D game-sprite style, lighting and controlled outline. True transparent RGBA background, preserving all existing clear margins. No halo, glow, floor shadow, opaque background, checkerboard image, border, label, hand, stand or extra object. The complete upper handle and both lower conduit ends must remain entirely visible."
+    }
+  ]
+}

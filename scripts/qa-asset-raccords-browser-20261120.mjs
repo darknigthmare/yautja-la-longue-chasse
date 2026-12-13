@@ -122,6 +122,15 @@ async function equipment(kind,expected){
       width:img.naturalWidth,height:img.naturalHeight,bounds:box(img),
       placement:{left:img.style.left,top:img.style.top,width:img.style.width,height:img.style.height},
       transform:img.closest('[data-rig-placement]')?.style.transform??img.style.transform});
+    // A decoded V148 skin plate replaces its fallback image in the same slot.
+    // Read the painted pixels and the actual CSS matrix, not a detached asset.
+    const forearms=node.querySelectorAll('[data-rig-slot="body-lower-arm-front"]');
+    const arm=forearms[0];
+    const forearm=arm?.matches('canvas[data-piece-zones-v148="skin"]')
+      ? {slot:arm.dataset.rigSlot,kind:'skin-plate',bounds:box(arm),width:arm.width,height:arm.height,
+        transform:arm.style.transform,complete:arm.width===256&&arm.height===384&&
+          arm.getContext('2d')?.getImageData(0,0,arm.width,arm.height).data.some((v,i)=>i%4===3&&v>0)}
+      : arm?.matches('img') ? image(arm) : null;
     const armor=[...node.querySelectorAll('img[data-rig-slot^="armor-"]')].map(image);
     return{
       modular:!!node.querySelector('[data-modular-homeworld-character]'),
@@ -129,8 +138,7 @@ async function equipment(kind,expected){
       gauntlets:[...node.querySelectorAll('img[data-rig-slot="gauntlet-base"],img[data-rig-slot="gauntlet-lid"]')].map(img=>({...image(img),part:img.getAttribute('data-rig-slot').slice('gauntlet-'.length)})),
       armor:[...new Set(armor.map(item=>item.slot.slice('armor-'.length).replace(/-wrap$/,'').replace(/-far$/,'')))].sort(),
       armorImages:armor,
-      forearmCount:node.querySelectorAll('img[data-rig-slot="body-lower-arm-front"]').length,
-      forearm:node.querySelector('img[data-rig-slot="body-lower-arm-front"]')?image(node.querySelector('img[data-rig-slot="body-lower-arm-front"]')):null,
+      forearmCount:forearms.length,forearm,
       blades:[...node.querySelectorAll('img[data-rig-slot="blade-housing"]')].map(image),
       body:node.querySelector('[data-modular-homeworld-character]')?.getAttribute('data-body-morph'),
       socketBounds:box(node),
@@ -146,6 +154,7 @@ async function equipment(kind,expected){
   assert.equal(observed.gauntlets.length,2);
   assert.equal(observed.forearmCount,1);
   assert.ok(observed.forearm?.complete&&observed.forearm.width>0&&observed.forearm.height>0);
+  assert.ok(observed.forearm.bounds.width>0&&observed.forearm.bounds.height>0,kind+': visible forearm');
   for(const part of ['base','lid']){
     const image=observed.gauntlets.find(item=>item.part===part);
     assert.equal(image?.src,expected.gauntlet[part]);assert.ok(image.complete&&image.width>0&&image.height>0);

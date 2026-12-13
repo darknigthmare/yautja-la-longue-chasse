@@ -1,0 +1,26 @@
+{
+  "scope": "No result is promoted to a full pass. The final rerun had one failing file before its individual cases were reported. A separate TAP investigation is in progress.",
+  "sourceFaceSha256": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d",
+  "browserFinalReports": [
+    "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/report.json",
+    "production/phg-mimicry-arsenal-20261210/v282/art/native-render/report.json"
+  ],
+  "standaloneSuite": {
+    "testsReported": 358,
+    "passed": 357,
+    "failedFiles": [
+      "tests/game-client-ship-flow.test.mjs"
+    ],
+    "exitCode": 1,
+    "log": "phg-continuation-standalone-incomplete.log"
+  },
+  "concurrentSuite": {
+    "testsReported": 358,
+    "passed": 357,
+    "failedFiles": [
+      "tests/game-client-ship-flow.test.mjs"
+    ],
+    "exitCode": 1,
+    "log": "phg-continuation-interrupted.log"
+  }
+}

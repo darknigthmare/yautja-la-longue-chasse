@@ -9,7 +9,7 @@ let completedA,completedB,carrying;
 function a(){if(!completedA){reset();completedA=structuredClone(f.complete());}f.restore(completedA);return f.state();}
 function broute(){if(!completedB){reset();completedB=structuredClone(f.complete('B'));}f.restore(completedB);return f.state();}
 function carry(){if(!carrying){reset();f.start();f.walkTo(b.objects[0].stand);for(const a of ['observe-plaque','copy-plaque','take-plaque'])f.action(a);carrying=structuredClone(f.state());}f.restore(carrying);return f.state();}
-function saveState(){const save=f.qa.load('app/game/save.ts').normalizeSave({}),loc=f.qa.load('app/game/systems/homeworldLocationV77.ts');save.createdAt=owner;save.homeworld.visitedDistrictIds=['port'];save.homeworld.archivePlaqueV109=f.state().ledger;save.homeworld.locationV77=loc.createHomeworldCheckpointV77(owner,'0',f.state().actor,null,f.state().actor);return save;}
+function saveState(){const save=f.qa.load('app/game/save.ts').normalizeSave({createdAt:owner}),loc=f.qa.load('app/game/systems/homeworldLocationV77.ts');save.homeworld.visitedDistrictIds=['port'];save.homeworld.archivePlaqueV109=f.state().ledger;save.homeworld.locationV77=loc.createHomeworldCheckpointV77(owner,'0',f.state().actor,null,f.state().actor);return save;}
 
 test('ROLE03 exact source lines and three actual independent native regions are pinned, without fabricated art admission',()=>{
  const bytes=fs.readFileSync('public/game/dialogues/v85/bible-dialogues.json'),corpus=JSON.parse(bytes),source=defs.HOMEWORLD_ARCHIVE_PLAQUE_SOURCE_V109;

@@ -1,0 +1,9 @@
+{
+  "change": "Displayed flight advice distinguishes a parked glider from a carried one for explicit V265 departures.",
+  "productionPath": "app/game/HomeworldOpenWorldV225.tsx",
+  "beforeSha256": "faa37b10a60a1fade7651c1d6a72ccc28613b2c44b1a6e0f39189e1388befba0",
+  "afterSha256": "49f75831306927a712612a440d8269f0f69d58207d6b4a33c3b641c6663aaa4c",
+  "physicalSimulationChanged": false,
+  "legacyUiPolicyChanged": false,
+  "retest": "scripts/qa-canopy-equipment-ui-v265.mjs"
+}

@@ -1,0 +1,300 @@
+{
+  "verified_at": "2026-12-11T00:39:34.363Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "commit": "c442d2d31b25d524d18fec97f795254a6fa7a916",
+  "run": {
+    "id": 48659270425,
+    "name": "Life paths V10 — prototype search, historical memory and succession",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48659270425"
+  },
+  "job": {
+    "id": 149555468902,
+    "steps_count": 32,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Checkout the source graph and only the required runtime assets",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Use Node 24 as declared by package.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Install the locked dependency tree without package scripts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Check the complete TypeScript source graph",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Lint the prototype search and its campaign integration",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run V3 native bodies, journals and chapter regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run save ownership, controls and older companion paths",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run V4 loyalty, gestures and native death transactions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run V5 physical routes, personal trials, interceptions and campaign transactions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Run V6 closure, successor slots and preserved inheritance boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Verify all twenty apprentices and field guidance boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Verify completed-arrival calendar, durable warnings and apprentice memory",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Verify native historical casualties and the prototype investigation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Verify the orbital prototype search and the original flight rules",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Install Chromium from the locked Playwright version",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Play the twelve childhood sorties in Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Exercise the apprentice loyalty dossier in Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Play both V5 routes in all twelve childhood sorties",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Play the native Enforcer interception on desktop and touch",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Exercise the personal trial archive ceremony in Chromium",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Verify the twenty apprentice rigs in three poses and both mask states",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Review and confirm an heir through the actual campaign menu",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      },
+      {
+        "name": "Verify field guidance on desktop and touch",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24
+      },
+      {
+        "name": "Inspect the native life dossier and memorial on desktop and touch",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      },
+      {
+        "name": "Play the prototype investigation with keyboard, touch and interrupted writes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Pilot the prototype search with keyboard, touch and interrupted writes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      },
+      {
+        "name": "Verify and fully decode the six original clan grounds",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28
+      },
+      {
+        "name": "Preserve qualification results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29
+      },
+      {
+        "name": "Post Use Node 24 as declared by package.json",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 57
+      },
+      {
+        "name": "Post Checkout the source graph and only the required runtime assets",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 58
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 59
+      }
+    ]
+  },
+  "suites": [
+    {
+      "suite": "warp-prototype-search-v10",
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "evidence": [
+        "2026-12-10T22:37:38.4253096Z # tests 20",
+        "2026-12-10T22:37:38.4253299Z # suites 0",
+        "2026-12-10T22:37:38.4253469Z # pass 20",
+        "2026-12-10T22:37:38.4253636Z # fail 0",
+        "2026-12-10T22:37:38.4253809Z # cancelled 0",
+        "2026-12-10T22:37:38.4254008Z # skipped 0",
+        "2026-12-10T22:37:38.4254188Z # todo 0",
+        "2026-12-10T22:37:38.4254416Z # duration_ms 1155.756836",
+        "2026-12-10T22:37:38.4627183Z TAP version 13"
+      ]
+    },
+    {
+      "suite": "warp-prototype-search-campaign-v10",
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "evidence": [
+        "2026-12-10T22:38:00.6722445Z # tests 24",
+        "2026-12-10T22:38:00.6722660Z # suites 0",
+        "2026-12-10T22:38:00.6723186Z # pass 24",
+        "2026-12-10T22:38:00.6723678Z # fail 0",
+        "2026-12-10T22:38:00.6723885Z # cancelled 0",
+        "2026-12-10T22:38:00.6724123Z # skipped 0",
+        "2026-12-10T22:38:00.6724313Z # todo 0",
+        "2026-12-10T22:38:00.6724548Z # duration_ms 22218.739514",
+        "2026-12-10T22:38:00.7092851Z TAP version 13"
+      ]
+    },
+    {
+      "suite": "galaxy-flight-v10",
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "evidence": [
+        "2026-12-10T22:38:00.9640989Z # tests 14",
+        "2026-12-10T22:38:00.9641179Z # suites 0",
+        "2026-12-10T22:38:00.9641358Z # pass 14",
+        "2026-12-10T22:38:00.9641532Z # fail 0",
+        "2026-12-10T22:38:00.9641712Z # cancelled 0",
+        "2026-12-10T22:38:00.9641910Z # skipped 0",
+        "2026-12-10T22:38:00.9642056Z # todo 0",
+        "2026-12-10T22:38:00.9642219Z # duration_ms 264.323557",
+        "2026-12-10T22:38:01.0002003Z TAP version 13"
+      ]
+    },
+    {
+      "suite": "first-interstellar-v173",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "evidence": [
+        "2026-12-10T22:38:06.8844737Z # tests 8",
+        "2026-12-10T22:38:06.8845128Z # suites 0",
+        "2026-12-10T22:38:06.8845339Z # pass 8",
+        "2026-12-10T22:38:06.8845522Z # fail 0",
+        "2026-12-10T22:38:06.8845697Z # cancelled 0",
+        "2026-12-10T22:38:06.8845889Z # skipped 0",
+        "2026-12-10T22:38:06.8846061Z # todo 0",
+        "2026-12-10T22:38:06.8846263Z # duration_ms 5893.400989"
+      ]
+    }
+  ],
+  "browser_v10": {
+    "status": "passed",
+    "checks": 94,
+    "captures": 4,
+    "evidence": [
+      "2026-12-10T22:47:49.2873007Z {\"status\":\"passed\",\"checks\":94,\"captures\":4,\"output\":\"/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/life-paths-v10/prototype-browser\"}"
+    ]
+  },
+  "attribution_note": "The run.head_sha identifies the tested source; pull_requests[].head.sha is mutable PR metadata and already points to the later correction."
+}

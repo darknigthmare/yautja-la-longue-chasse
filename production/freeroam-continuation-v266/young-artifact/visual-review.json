@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:39:41.746217+00:00",
+  "status": "PASS",
+  "scope": "Relecture visuelle technique de la correction Young et de la non-régression des autres anatomies, limitée aux 16 captures finales effectivement ouvertes.",
+  "reviewerKind": "assistant-visual-review",
+  "humanArtCertification": false,
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "sourceAudit": {
+    "path": "production/freeroam-continuation-v266/young-artifact/source-audit.json",
+    "sha256": "46a02f03ca2d917de58f8dd6b6e9763ba745040879f08ea5baf139d0bb59e8c2",
+    "bytes": 8655
+  },
+  "browserReport": {
+    "path": "production/freeroam-continuation-v266/young-artifact/browser/latest-report.json",
+    "sha256": "126b2c400131bb4321383805f09fe25879713ba2a55bdb96202304219b91d3f4",
+    "bytes": 274145
+  },
+  "browserAttempt": "2026-12-11T08-32-56-819Z",
+  "capturesOpened": 16,
+  "capturesSha256Verified": 16,
+  "expectedBeforeArtifactCaptures": 4,
+  "afterCaptures": 12,
+  "findings": [
+    "Les quatre vues Young avant servent de références avec les fragments attendus ; elles ne sont pas déclarées propres.",
+    "Les vues Young après montrent la disparition des fragments ciblés dans les deux orientations, avec mains natives et mains de prise.",
+    "Les deux colonnes utilisent les mêmes choix de mains, une pose commune et un cadrage complet ; les libellés restent lisibles.",
+    "Les 56 comparaisons Canvas des sept autres anatomies sont identiques avant/après. Leurs captures après ont été relues pour vérifier cadrage et cohérence entre colonnes.",
+    "Classic, Elder, Feral et Huntress présentent encore des éléments détachés visibles près des bras ; leur correction nécessiterait une attribution propre à leurs sources.",
+    "L’audit source préserve les 54 pixels des deux petites composantes du pouce arrière Young ; la seule taille d’un îlot ne définit pas un défaut."
+  ],
+  "limitations": [
+    "Cette relecture ne certifie pas la fidélité artistique 1:1 et ne change aucun statut artistique antérieur.",
+    "Les captures présentent une anatomie dégagée sans filet ; la conservation du filet est mesurée séparément sur les sources originales.",
+    "Les interfaces testées sont le mannequin réel et le Canvas de traversée réel dans une fixture ; aucune session complète de chasse ou de PIT n’est revendiquée.",
+    "Les petites différences de rasterisation DOM/Canvas ne sont pas assimilées à une égalité pixel par pixel entre renderers ; les identités de pixels annoncées concernent le Canvas avant/après."
+  ],
+  "captures": [
+    {
+      "name": "young-before-climb--1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb--1-native.jpg",
+      "sha256": "d26d5683978e975f713cc2e824d6b9d7a5ffa04c8921465c5e303793a9a5546e",
+      "bytes": 72647,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "expected-before-artifact",
+      "observation": "Référence avant : petits fragments ocre visibles près du bras levé dans les deux rendus. La tête, les mains, les pieds et la chaîne restent dans le cadre. Les mains sont natives ou de prise conformément au libellé de la capture."
+    },
+    {
+      "name": "young-before-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-native.jpg",
+      "sha256": "0eb44c994e476703982b0f80596c526fa6067d8fceffd397e2d771dea55de89c",
+      "bytes": 72741,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "expected-before-artifact",
+      "observation": "Référence avant : petits fragments ocre visibles près du bras levé dans les deux rendus. La tête, les mains, les pieds et la chaîne restent dans le cadre. Les mains sont natives ou de prise conformément au libellé de la capture."
+    },
+    {
+      "name": "young-before-climb--1-grip",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb--1-grip.jpg",
+      "sha256": "fd8e77f113a1ac7935a61fd0ea0b835ee560b344b68a793eaa72eb3cde29e2a1",
+      "bytes": 72856,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "expected-before-artifact",
+      "observation": "Référence avant : petits fragments ocre visibles près du bras levé dans les deux rendus. La tête, les mains, les pieds et la chaîne restent dans le cadre. Les mains sont natives ou de prise conformément au libellé de la capture."
+    },
+    {
+      "name": "young-before-climb-1-grip",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-grip.jpg",
+      "sha256": "108ad1f9b87b15bca96eb7b95f3e5496c6c04751b0cb67898ba53ce379590969",
+      "bytes": 72896,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "expected-before-artifact",
+      "observation": "Référence avant : petits fragments ocre visibles près du bras levé dans les deux rendus. La tête, les mains, les pieds et la chaîne restent dans le cadre. Les mains sont natives ou de prise conformément au libellé de la capture."
+    },
+    {
+      "name": "young-after-idle-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-idle-1-native.jpg",
+      "sha256": "98b3c162fc3af7f8eefe718f448086d504c0540de25cffa9726f8241fe44c8bb",
+      "bytes": 72737,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "young-after-idle",
+      "observation": "Pose de repos Young entièrement cadrée, mains ouvertes cohérentes DOM/Canvas. Les avant-bras et la main arrière gardent leur silhouette ; la chaîne reste distincte et complète."
+    },
+    {
+      "name": "young-after-climb--1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb--1-native.jpg",
+      "sha256": "3ac76e719b4494a221e20129b944510d0b30f9cd2103d82f20999fbb27f4b1e7",
+      "bytes": 71573,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "young-after-correction",
+      "observation": "Escalade Young : les fragments ocre ciblés visibles dans la référence correspondante ont disparu. Même orientation, échelle et choix de mains dans les deux colonnes ; doigts ou mains de prise entièrement visibles, sans tronquer la tête, les pieds ni la chaîne."
+    },
+    {
+      "name": "young-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-native.jpg",
+      "sha256": "4c645c95260af7e0c75a504e2177e5e82c2f1628768d840708e742ce4f275eb6",
+      "bytes": 71625,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "young-after-correction",
+      "observation": "Escalade Young : les fragments ocre ciblés visibles dans la référence correspondante ont disparu. Même orientation, échelle et choix de mains dans les deux colonnes ; doigts ou mains de prise entièrement visibles, sans tronquer la tête, les pieds ni la chaîne."
+    },
+    {
+      "name": "young-after-climb--1-grip",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb--1-grip.jpg",
+      "sha256": "b29d36b9d24a3d052de924059028e4aef6572f5e00f9bdf89714a6ce4bfb21a3",
+      "bytes": 71758,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "young-after-correction",
+      "observation": "Escalade Young : les fragments ocre ciblés visibles dans la référence correspondante ont disparu. Même orientation, échelle et choix de mains dans les deux colonnes ; doigts ou mains de prise entièrement visibles, sans tronquer la tête, les pieds ni la chaîne."
+    },
+    {
+      "name": "young-after-climb-1-grip",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-grip.jpg",
+      "sha256": "2a04175f8006c71380690b96f507f82baa9c7df43ea265e6f28779347a3e3c18",
+      "bytes": 71814,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "young-after-correction",
+      "observation": "Escalade Young : les fragments ocre ciblés visibles dans la référence correspondante ont disparu. Même orientation, échelle et choix de mains dans les deux colonnes ; doigts ou mains de prise entièrement visibles, sans tronquer la tête, les pieds ni la chaîne."
+    },
+    {
+      "name": "classic-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/classic-after-climb-1-native.jpg",
+      "sha256": "45b89624387b7055ae957a68810f1faa9bd249ba054d494d3c575b62a02ffa28",
+      "bytes": 75510,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Corps complet et mains natives visibles dans les deux colonnes. Des fragments ocre séparés restent visibles près du bras avant ; ils appartiennent au rendu historique inchangé et restent hors correction Young."
+    },
+    {
+      "name": "elder-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/elder-after-climb-1-native.jpg",
+      "sha256": "3e17c2e62c7ce86c7b97425a9e8ec98673920e3c788e8d13aac7e7274d16c4d2",
+      "bytes": 75429,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Corps complet, peau claire et mains natives cohérents dans les deux colonnes. De petits éléments détachés restent visibles près des bras ; ils ne sont pas corrigés par les enveloppes Young."
+    },
+    {
+      "name": "super-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/super-after-climb-1-native.jpg",
+      "sha256": "1091d00dee8829109e774b278281d6967f0e80f0f82b1aeeb36c00fa304ab219",
+      "bytes": 64272,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Silhouette sombre, tête et membres entièrement cadrés ; mains natives et pose cohérentes entre colonnes. Aucune régression visible dans cette capture, sans certification artistique globale."
+    },
+    {
+      "name": "feral-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/feral-after-climb-1-native.jpg",
+      "sha256": "1a49bad1e75e056c2a3a22a1b275c86c4f07b8559048592c2b98265316ca1f90",
+      "bytes": 71629,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Tête Feral, silhouette et mains natives entièrement cadrées. Des fragments détachés sont encore visibles près des bras dans les deux colonnes ; ils restent dans les sources historiques inchangées."
+    },
+    {
+      "name": "huntress-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/huntress-after-climb-1-native.jpg",
+      "sha256": "f639533ccfa501f2b5abf762a931590f8bdfac9bd9ba4e6f0d325c76f4a5ec09",
+      "bytes": 72279,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Palette orangée, silhouette et mains natives cohérentes entre colonnes. Des fragments détachés près des bras restent visibles dans les deux rendus et ne sont pas présentés comme résolus."
+    },
+    {
+      "name": "hornhead-life-and-death-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/hornhead-life-and-death-after-climb-1-native.jpg",
+      "sha256": "efe2c7b889806efad96bab68da714831d9b0abaa410868758a276f338697cb57",
+      "bytes": 65417,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Tête Hornhead, membres et chaîne entièrement cadrés ; même pose et mains natives visibles dans les deux colonnes. Pas de changement mesuré avant/après."
+    },
+    {
+      "name": "spiked-tail-kenner-after-climb-1-native",
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/spiked-tail-kenner-after-climb-1-native.jpg",
+      "sha256": "d253cbe4c69f70cd1c9eed228cccf284b98726cdaef223c0ee7ae71ad1fd24c9",
+      "bytes": 65280,
+      "openedWithViewImage": true,
+      "sha256Verified": true,
+      "category": "other-anatomy-regression-review",
+      "observation": "Tête à crête, motif rayé, pagne et membres entièrement cadrés ; même pose et mains natives visibles dans les deux colonnes. Pas de changement mesuré avant/après."
+    }
+  ]
+}

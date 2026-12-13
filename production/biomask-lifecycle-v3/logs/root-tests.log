@@ -1,0 +1,34 @@
+✔ a ray into the front shell wears the worn item and preserves the existing HP damage (4.770986ms)
+✔ front/rear distinction uses the contact orientation at yaw 0 (0.830416ms)
+✔ front/rear distinction uses the contact orientation at yaw 1.5707963267948966 (0.549254ms)
+✔ front/rear distinction uses the contact orientation at yaw 3.141592653589793 (0.462354ms)
+✔ front/rear distinction uses the contact orientation at yaw -1.5707963267948966 (0.432649ms)
+✔ torso ray changes health without inventing mask wear (0.348673ms)
+✔ legs ray changes health without inventing mask wear (0.294422ms)
+✔ unlocalised damage, companion targets, source mismatches and stale feet cannot hit the local mask (0.384927ms)
+✔ the real dodge and parry windows intercept the shell before the parry is consumed (1.008994ms)
+✔ later contacts in a fatal frame cannot damage a dead hunter or his mask (0.550625ms)
+✔ the actual host distinguishes the breaking hit from a later body hit within the same tick (92.682848ms)
+✔ a disconnected shell still on the face takes wear; carried and ground objects do not (1.693851ms)
+✔ actual Free NPC shots drive condition, failure, physical recovery and confirmed profile round-trip (325.857516ms)
+✔ actual centre-mass Free gunfire retains health damage and leaves the mask intact (0.458088ms)
+✔ the actual G handler preserves another interaction when the mask is unreachable (1.057236ms)
+✔ the actual G handler reserves the input for an accepted physical recovery (0.22678ms)
+✔ explicit quit without saving skips the actual teardown write even when storage recovers (1.61961ms)
+✔ explicit restart without saving skips the actual teardown write even when storage recovers (0.507701ms)
+✔ world: a refused biomask profile write remains dirty and a retry preserves its exact damage (0.647812ms)
+✔ free: a refused biomask profile write remains dirty and a retry preserves its exact damage (1.497356ms)
+✔ a drop failure cannot be mistaken for a confirmed Isles write (0.306009ms)
+✔ a read failure cannot be mistaken for a confirmed Isles write (0.271197ms)
+✔ the actual quit handler retains the scene until its profile is confirmed (0.314091ms)
+✔ the actual restart handler retains the scene until its profile is confirmed (0.509794ms)
+✔ an unsupported biomask ledger stays byte-equivalent while the real host retries other profile progress (0.509905ms)
+✔ a test island with no durable profile can leave without creating an Isles save (0.334301ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1889.549304

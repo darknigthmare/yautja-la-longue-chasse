@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-10T08:07:59.504630+00:00",
+  "baseline_commit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "baseline_source": "app/game/HuntCanvas.tsx via git show c8345f74; imports resolve to the working checkout",
+  "baseline_runner": "Exact delivered native test with only HuntCanvas source read replaced by git show c8345f74, executed from a temporary sibling test; no working product file was rewritten.",
+  "cases": [
+    {
+      "case": "baseline",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/.phg-device-flight-baseline-v278.test.mjs"
+      ],
+      "exit_code": 1,
+      "log": "baseline.log",
+      "log_sha256": "2429f79a59cf06cbe7010c0991896a12540013687f74558563cb058cc912530f",
+      "test_runner_sha256": "f3b92611672d3d8a1f178111e8e33824c743877be35e350d94da4986e83264e7",
+      "source_sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa",
+      "working_source_hashes_before": {
+        "app/game/HuntCanvas.tsx": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+        "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+        "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+        "app/game/systems/motionDetectorV275.ts": "6aa418b14abd7146af826c3aae453df1c3e17478c5703a537b91146e8b53689e",
+        "app/game/systems/weaponModelGameplay.ts": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+        "app/game/systems/arsenal.ts": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5",
+        "tests/phg-device-flight-native-v278.test.mjs": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876"
+      },
+      "working_source_hashes_after": {
+        "app/game/HuntCanvas.tsx": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+        "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+        "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+        "app/game/systems/motionDetectorV275.ts": "6aa418b14abd7146af826c3aae453df1c3e17478c5703a537b91146e8b53689e",
+        "app/game/systems/weaponModelGameplay.ts": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+        "app/game/systems/arsenal.ts": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5",
+        "tests/phg-device-flight-native-v278.test.mjs": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876"
+      },
+      "sources_unchanged_during_run": true
+    },
+    {
+      "case": "fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/phg-device-flight-native-v278.test.mjs"
+      ],
+      "exit_code": 0,
+      "log": "fixed.log",
+      "log_sha256": "e95af74791e757f48786ba52032198bcf10525347e472be6ff8c28f2c31d6d95",
+      "test_runner_sha256": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+      "source_sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+      "working_source_hashes_before": {
+        "app/game/HuntCanvas.tsx": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+        "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+        "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+        "app/game/systems/motionDetectorV275.ts": "6aa418b14abd7146af826c3aae453df1c3e17478c5703a537b91146e8b53689e",
+        "app/game/systems/weaponModelGameplay.ts": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+        "app/game/systems/arsenal.ts": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5",
+        "tests/phg-device-flight-native-v278.test.mjs": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876"
+      },
+      "working_source_hashes_after": {
+        "app/game/HuntCanvas.tsx": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+        "app/game/systems/mimicryTrapsV275.ts": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+        "app/game/systems/mimicryPlacementV275.ts": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+        "app/game/systems/motionDetectorV275.ts": "6aa418b14abd7146af826c3aae453df1c3e17478c5703a537b91146e8b53689e",
+        "app/game/systems/weaponModelGameplay.ts": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+        "app/game/systems/arsenal.ts": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5",
+        "tests/phg-device-flight-native-v278.test.mjs": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876"
+      },
+      "sources_unchanged_during_run": true
+    }
+  ],
+  "limitations": [
+    "Native simulation and serialization checks; no browser, visual fidelity or performance certification."
+  ]
+}

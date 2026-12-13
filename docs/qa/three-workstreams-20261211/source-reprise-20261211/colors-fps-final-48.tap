@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: every native weapon and tool resolves an identifiable original/default item without granting any gameplay state
+ok 1 - every native weapon and tool resolves an identifiable original/default item without granting any gameplay state
+  ---
+  duration_ms: 3.206078
+  type: 'test'
+  ...
+# Subtest: all 242 composed produced models retain their binding and every authored main state, including all 63 currently selected exact kits
+ok 2 - all 242 composed produced models retain their binding and every authored main state, including all 63 currently selected exact kits
+  ---
+  duration_ms: 7.004177
+  type: 'test'
+  ...
+# Subtest: authored folded, coiled and deployed views change the actual source rather than renaming a default picture
+ok 3 - authored folded, coiled and deployed views change the actual source rather than renaming a default picture
+  ---
+  duration_ms: 0.31923
+  type: 'test'
+  ...
+# Subtest: paired Alpha blades remain one model and no sheath, projectile, blast or mounting illustration becomes the held item
+ok 4 - paired Alpha blades remain one model and no sheath, projectile, blast or mounting illustration becomes the held item
+  ---
+  duration_ms: 0.435075
+  type: 'test'
+  ...
+# Subtest: all six actual tools resolve with native gear identity, including four produced models and three measured legacy devices
+ok 5 - all six actual tools resolve with native gear identity, including four produced models and three measured legacy devices
+  ---
+  duration_ms: 0.255845
+  type: 'test'
+  ...
+# Subtest: unknown, cross-family and URL-shaped model IDs fail closed without borrowing another item or mutating appearance
+ok 6 - unknown, cross-family and URL-shaped model IDs fail closed without borrowing another item or mutating appearance
+  ---
+  duration_ms: 0.214533
+  type: 'test'
+  ...
+# Subtest: preload paths share the resolver's state choices and preserve the original legacy identities
+ok 7 - preload paths share the resolver's state choices and preserve the original legacy identities
+  ---
+  duration_ms: 0.213692
+  type: 'test'
+  ...
+# Subtest: all four native tool source images contain their measured pivots and complete nonempty crops
+ok 8 - all four native tool source images contain their measured pivots and complete nonempty crops
+  ---
+  duration_ms: 54.392125
+  type: 'test'
+  ...
+# Subtest: every current source character and accessory collection contributes its own labelled sampled palette
+ok 9 - every current source character and accessory collection contributes its own labelled sampled palette
+  ---
+  duration_ms: 3.990118
+  type: 'test'
+  ...
+# Subtest: new observation palettes keep their three native identities and unvalidated source provenance without replacing historical notices
+ok 10 - new observation palettes keep their three native identities and unvalidated source provenance without replacing historical notices
+  ---
+  duration_ms: 5.679602
+  type: 'test'
+  ...
+# Subtest: every integrated PHG material has a sampled palette without activating uninstalled V120 textures
+ok 11 - every integrated PHG material has a sampled palette without activating uninstalled V120 textures
+  ---
+  duration_ms: 0.427414
+  type: 'test'
+  ...
+# Subtest: sample metadata uses the actual surface channel for capes, facial tendrils, tails and every other modular slot
+ok 12 - sample metadata uses the actual surface channel for capes, facial tendrils, tails and every other modular slot
+  ---
+  duration_ms: 0.565041
+  type: 'test'
+  ...
+# Subtest: all 156 archive pigments retain the V120 original SHA-256 and exact ZIP member provenance
+ok 13 - all 156 archive pigments retain the V120 original SHA-256 and exact ZIP member provenance
+  ---
+  duration_ms: 8.093167
+  type: 'test'
+  ...
+# Subtest: every runtime pigment is valid and source identities never become invented official colour certifications
+ok 14 - every runtime pigment is valid and source identities never become invented official colour certifications
+  ---
+  duration_ms: 14.31839
+  type: 'test'
+  ...
+# Subtest: verified Hydra and Waves aliases resolve their archive pigment; comics remain searchable and filterable
+ok 15 - verified Hydra and Waves aliases resolve their archive pigment; comics remain searchable and filterable
+  ---
+  duration_ms: 2.594056
+  type: 'test'
+  ...
+# Subtest: existing comic presets and the Demon study are associated with their documentary identities
+ok 16 - existing comic presets and the Demon study are associated with their documentary identities
+  ---
+  duration_ms: 0.410267
+  type: 'test'
+  ...
+# Subtest: applying a whole palette changes pigments while retaining morphology, arsenal, material, finishes, lighting and marks
+ok 17 - applying a whole palette changes pigments while retaining morphology, arsenal, material, finishes, lighting and marks
+  ---
+  duration_ms: 3.745831
+  type: 'test'
+  ...
+# Subtest: replaceLocal=false retains all per-slot and assembled subpart overrides
+ok 18 - replaceLocal=false retains all per-slot and assembled subpart overrides
+  ---
+  duration_ms: 0.624801
+  type: 'test'
+  ...
+# Subtest: the default replacement removes only overrides affected by the chosen palette
+ok 19 - the default replacement removes only overrides affected by the chosen palette
+  ---
+  duration_ms: 0.981378
+  type: 'test'
+  ...
+# Subtest: materials remain selected unless keepMaterials=false explicitly clears an affected channel
+ok 20 - materials remain selected unless keepMaterials=false explicitly clears an affected channel
+  ---
+  duration_ms: 0.65112
+  type: 'test'
+  ...
+# Subtest: a source pigment can paint any valid destination piece without moving parts or changing energy
+ok 21 - a source pigment can paint any valid destination piece without moving parts or changing energy
+  ---
+  duration_ms: 0.941387
+  type: 'test'
+  ...
+# Subtest: unknown palettes, invalid colours and unsupported piece zones cannot change the appearance
+ok 22 - unknown palettes, invalid colours and unsupported piece zones cannot change the appearance
+  ---
+  duration_ms: 0.262595
+  type: 'test'
+  ...
+# Subtest: reset removes common and local pigments, preserving material, finishes, lights, earned marks and assemblies
+ok 23 - reset removes common and local pigments, preserving material, finishes, lights, earned marks and assemblies
+  ---
+  duration_ms: 0.726915
+  type: 'test'
+  ...
+# Subtest: first pigment edit and reset preserve Alpha and Samurai mask lineage when the preset becomes custom
+ok 24 - first pigment edit and reset preserve Alpha and Samurai mask lineage when the preset becomes custom
+  ---
+  duration_ms: 1.730175
+  type: 'test'
+  ...
+# Subtest: palette pigments and modular local overrides survive campaign appearance normalization and saved outfits
+ok 25 - palette pigments and modular local overrides survive campaign appearance normalization and saved outfits
+  ---
+  duration_ms: 3.015271
+  type: 'test'
+  ...
+# Subtest: shared palettes retain pigments and modular colours without granting locked finishes
+ok 26 - shared palettes retain pigments and modular colours without granting locked finishes
+  ---
+  duration_ms: 2.862781
+  type: 'test'
+  ...
+# Subtest: a complete skin palette reaches facial tendrils and body parts without changing eyes, lights or geometry
+ok 27 - a complete skin palette reaches facial tendrils and body parts without changing eyes, lights or geometry
+  ---
+  duration_ms: 11.363561
+  type: 'test'
+  ...
+# Subtest: copying three pigments clears empty shadows and accents while preserving finishes, lights and caster energy
+ok 28 - copying three pigments clears empty shadows and accents while preserving finishes, lights and caster energy
+  ---
+  duration_ms: 0.834546
+  type: 'test'
+  ...
+# Subtest: Narin's cannon on chest-accent follows the caster control and retains its own colour when editing the chest
+ok 29 - Narin's cannon on chest-accent follows the caster control and retains its own colour when editing the chest
+  ---
+  duration_ms: 10.150776
+  type: 'test'
+  ...
+# Subtest: every produced model has exactly one searchable palette with its existing name and identity
+ok 30 - every produced model has exactly one searchable palette with its existing name and identity
+  ---
+  duration_ms: 20.923747
+  type: 'test'
+  ...
+# Subtest: all visual states and companion equipment retain distinct samples covering every produced sprite
+ok 31 - all visual states and companion equipment retain distinct samples covering every produced sprite
+  ---
+  duration_ms: 4.698976
+  type: 'test'
+  ...
+# Subtest: the three preserved PHG sources remain historical pigments of their original models after V280
+ok 32 - the three preserved PHG sources remain historical pigments of their original models after V280
+  ---
+  duration_ms: 1.018113
+  type: 'test'
+  ...
+# Subtest: the production sampler rejects an unrelated orphan and a cyclic revision before writing
+ok 33 - the production sampler rejects an unrelated orphan and a cyclic revision before writing
+  ---
+  duration_ms: 236.336377
+  type: 'test'
+  ...
+# Subtest: all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue
+ok 34 - all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue
+  ---
+  duration_ms: 224.251801
+  type: 'test'
+  ...
+# Subtest: all arsenal swatches are valid reference pigments without body assignments or official colour claims
+ok 35 - all arsenal swatches are valid reference pigments without body assignments or official colour claims
+  ---
+  duration_ms: 1.429913
+  type: 'test'
+  ...
+# Subtest: selecting an arsenal reference as a whole palette leaves appearance and model ownership untouched
+ok 36 - selecting an arsenal reference as a whole palette leaves appearance and model ownership untouched
+  ---
+  duration_ms: 2.600727
+  type: 'test'
+  ...
+# Subtest: every produced sprite contributes a reusable armour pigment while geometry and equipment remain unchanged
+ok 37 - every produced sprite contributes a reusable armour pigment while geometry and equipment remain unchanged
+  ---
+  duration_ms: 13.891228
+  type: 'test'
+  ...
+# Subtest: the sidecar is included as an active owner and arsenal authority with exact windows
+ok 38 - the sidecar is included as an active owner and arsenal authority with exact windows
+  ---
+  duration_ms: 1.036822
+  type: 'test'
+  ...
+# Subtest: counts cannot hide omitted runtime identities, duplicate authorities or missing palettes
+ok 39 - counts cannot hide omitted runtime identities, duplicate authorities or missing palettes
+  ---
+  duration_ms: 3.344686
+  type: 'test'
+  ...
+# Subtest: whole-image or neighbouring-window receipts cannot attest a cropped modular part
+ok 40 - whole-image or neighbouring-window receipts cannot attest a cropped modular part
+  ---
+  duration_ms: 0.89613
+  type: 'test'
+  ...
+# Subtest: a contradictory second owner receipt or an uncropped arsenal receipt is rejected
+ok 41 - a contradictory second owner receipt or an uncropped arsenal receipt is rejected
+  ---
+  duration_ms: 0.826474
+  type: 'test'
+  ...
+# Subtest: matching but invalid or out-of-image crop receipts are still rejected
+ok 42 - matching but invalid or out-of-image crop receipts are still rejected
+  ---
+  duration_ms: 0.957923
+  type: 'test'
+  ...
+# Subtest: every modular piece now has a separately identified source sample in its owning palette
+ok 43 - every modular piece now has a separately identified source sample in its owning palette
+  ---
+  duration_ms: 42.294258
+  type: 'test'
+  ...
+# Subtest: extensions preserve every historical ID, representative triplet and anatomical mapping
+ok 44 - extensions preserve every historical ID, representative triplet and anatomical mapping
+  ---
+  duration_ms: 10.604968
+  type: 'test'
+  ...
+# Subtest: additional pigments are unique valid swatches, separate from the saved three zones, with complete receipts
+ok 45 - additional pigments are unique valid swatches, separate from the saved three zones, with complete receipts
+  ---
+  duration_ms: 128.535881
+  type: 'test'
+  ...
+# Subtest: extended receipts still identify the exact source catalogues and original triplet sampler
+ok 46 - extended receipts still identify the exact source catalogues and original triplet sampler
+  ---
+  duration_ms: 468.615432
+  type: 'test'
+  ...
+# Subtest: the current arsenal adds only sources absent from the historical pigment receipts
+ok 47 - the current arsenal adds only sources absent from the historical pigment receipts
+  ---
+  duration_ms: 3.490116
+  type: 'test'
+  ...
+# Subtest: a supplementary source pigment can paint an unrelated piece and survives appearance normalization
+ok 48 - a supplementary source pigment can paint an unrelated piece and survives appearance normalization
+  ---
+  duration_ms: 2.697462
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8749.124313

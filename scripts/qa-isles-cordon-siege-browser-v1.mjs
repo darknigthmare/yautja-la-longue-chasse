@@ -120,7 +120,7 @@ async function runAdjust() {
   assert.equal(start.stage, 1);
 
   // The widest zoom (« repérage ») for every capture of this pass.
-  const zoomOut = async page => { await page.locator('canvas').first().hover(); for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 400); await page.waitForTimeout(600); };
+  const zoomOut = async page => { await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').hover(); for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 400); await page.waitForTimeout(600); };
   /** Drops the hunter from above onto the ground of a point (not onto a tree top). */
   const dropAt = async (page, p) => { await hook(page, (isles, q) => { isles.place(q.x, q.z, 25); isles.advance(1.5); }, p); };
   await zoomOut(solo);

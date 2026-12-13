@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,6 +15,7 @@ const native = qa.load('app/game/systems/amengiNativeHuntV1.ts');
 const kit = qa.load('app/game/systems/amengiPlayerKitV1.ts');
 const medical = qa.load('app/game/systems/amengiPlayerMedicalV1.ts');
 const activities = qa.load('app/game/systems/lifeActivitiesV2.ts');
+const { activeWarpPrototypeSearchV10 } = qa.load('app/game/systems/warpPrototypeSearchCampaignV10.ts');
 const saveReferences = qa.load('app/game/systems/mimicrySaveReferencesV276.ts');
 const base = qa.load('app/game/systems/badlandsBaseIntegrationV1.ts');
 const world = qa.load('app/game/systems/homeworldWorldV77.ts');
@@ -44,6 +46,8 @@ function attribute(root, element, name) {
   return attr.initializer.expression;
 }
 function execute(node, root, environment, statement = false) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   const compiled = ts.transpileModule(statement ? `return () => {${node.getText(root)}};` : `return (${node.getText(root)});`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   });
@@ -111,6 +115,7 @@ function client(save = initial()) {
   const written = saves.writeSaveWithStatus(save, disk); assert.equal(written.persisted, true, written.failure);
   writes.length = 0; events.length = 0;
   const env = { ...campaign, ...base, ...rescue, ...chronology, ...medical, ...activities, ...saveReferences,
+    activeWarpPrototypeSearchV10,
     tribunalAccessV147: tribunal.tribunalAccessV147,
     saveRef: { current: written.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
     screen: 'homeworld', hubLocation: 'homeworld', amengiCampaignOriginV1: 'homeworld',

@@ -10,7 +10,7 @@ import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 export default function ChromaticSurfaceV113({
   appearance, channel, maskPath, style, placement, piece, base, baseFilter, slot, zoneStyle = style, materialInRigFrame = false,
 }: {
-  appearance?: Pick<HunterAppearance, "chromaticsV113"> & Partial<Pick<HunterAppearance, "piecesV146">>;
+  appearance?: Pick<HunterAppearance, "chromaticsV113"> & Partial<Pick<HunterAppearance, "piecesV146" | "skinId">>;
   /** V146: per-piece colour for this layer (falls back to the channel colour). */
   piece?: HunterPieceIdV146 | null;
   channel: ChromaticChannelV113;

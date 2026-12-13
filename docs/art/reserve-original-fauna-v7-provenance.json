@@ -1,0 +1,5720 @@
+{
+  "version": 7,
+  "date": "2026-12-10",
+  "selectedSheets": 11,
+  "selectedFrames": 102,
+  "species": 6,
+  "artisticStatus": "human-review-pending",
+  "scope": "Six original Reserve species. 72 new action drawings (anticipation, attack, impact, collapse and settled death), plus30 revised walk/restrained/stasis drawings. No cosmetic recolor is counted as a new creature.",
+  "method": {
+    "generation": "All PNG artwork was produced or edited with image_gen.imagegen using the listed source images. Published PNG bytes exactly match the selected original tool output.",
+    "geometry": "Only source rectangle/pivot metadata is measured. Shared uniform scale per atlas; no per-frame resizing, pixel repainting or alpha removal is applied in code.",
+    "motionRetention": "Dune V7 motion candidate rejected because it increased silhouette discontinuity. Existing Dune V6 walk/restrained/stasis remains active.",
+    "saveRecovery": "Obsidian motion PNG was restored losslessly from the original imagegen data URL after disk-full produced a zero-byte local file; identical original bytes were copied to the repository."
+  },
+  "manifest": "app/game/data/reserveOriginalFaunaActionsV7.json",
+  "manifestSha256": "7125f130010d9161df0e9205e4a8a582b92acc54e2ca2ed684eac5f581a897ac",
+  "measurementScript": "scripts/measure-reserve-original-fauna-v7.py",
+  "measurementScriptSha256": "ddbfc02c7b0ae9bb7b3be3a441fcc100541b9f95b007a713b26e338950b936b5",
+  "reviewEvidence": "docs/qa/reserve-continuation-v7-20261210/art/independent-review.json",
+  "limits": [
+    "Automated alpha/crop/geometry checks are not a canonical1:1 approval.",
+    "Independent visual review retains human-review-pending for anatomical and style fidelity.",
+    "Measured silhouette-height variation and accepted residuals are recorded below; no claim of perfect per-frame anatomy."
+  ],
+  "generationHistory": [
+    {
+      "id": "dune-burrower-actions-first",
+      "creature": "dune-burrower",
+      "kind": "actions",
+      "selected": false,
+      "originalFile": "exec-2e68e3de-c7d2-4281-82f6-ac1b584908d7.png",
+      "prompt": "Create a production 2D game animation spritesheet editing the EXACT creature in the attached reference. Preserve its identity, proportions, material, color, plate topology, limb count, foot/claw construction, eye and jaw shape. It must look like ONE fixed creature model with joints articulated across animation keys, never twelve separately redesigned creatures. Painterly high-detail semi-realistic game asset matching reference, crisp readable edges, consistent neutral top-left light. Fully transparent RGBA background, with no background glow, scenery, floor, cast shadow, labels, captions, numbers, lines, borders, extra effects or duplicate detached parts.\n\nOutput one landscape 1536 by 1024 PNG, organized precisely as FOUR columns by THREE rows. Twelve equally spaced non-overlapping frames in reading order. Logical cell width384,height341, rows start y0,341,682. Each whole creature fully contained in its cell with generous 32px minimum clear side margins and 28px top/bottom margins. ALL body parts including tail tips and claws must remain inside the cell. Draw each standing creature approximately300 pixels long. Keep torso, skull and limb lengths at the SAME pixel scale in all twelve cells; never scale up a collapsed creature just to fill space. Facing RIGHT in three-quarter side profile in every frame, with the same camera. The local ground contact line is y292 in every cell: standing feet, then falling knees/body, finally settled cheek/flank. Keep pelvis/torso x registration stable around cell center; animation changes articulated limbs, neck and torso, NOT camera/zoom.\n\nTWELVE distinctly readable sequential keys:\nrow1 col1 frame0 attack anticipation: weight loads rear limbs, head retracts.\nrow1 col2 frame1 attack extension: articulate forward shoulder/head thrust, rear limbs anchor.\nrow1 col3 frame2 attack contact at maximum forward reach, clear threatening jaw/claw contact gesture, no target drawn.\nrow1 col4 frame3 recovery: limb retracts, mass returns towards original low stance.\nrow2 col1 frame4 receiving an impact: torso recoils and forelimbs brace, still alive and supported.\nrow2 col2 frame5 recovering from impact: stable protective crouch ready to stand, still alive.\nrow2 col3 frame6 loss of balance: near foreleg buckles, head begins dropping; anatomically continuous from standing.\nrow2 col4 frame7 collapse midway: knees and elbows bend under weight, shoulder dropping.\nrow3 col1 frame8 body landing: flank contacts ground, legs fold without disappearing.\nrow3 col2 frame9 fall settles: tail and head lower following mass; creature fully grounded.\nrow3 col3 frame10 dead final posture: still on same flank, eyes closed, jaw slack, muscles relaxed, no respiration cue.\nrow3 col4 frame11 terminal settled corpse: nearly identical final posture with tiny tail/head relaxation; preserve all anatomical parts. No blood, wounds or gore needed.\n\nThe fall/death rows MUST have a substantially lower silhouette than standing, clear physical contact, no hovering torso and no cut-off feet/tails. Preserve detailed body continuity from the source rather than inventing new armor plates, horns or limbs.\nSPECIES LOCK: Serekh Dune Burrower from the reference: sandy ochre heavy low quadruped, compact barrel torso, four short powerful legs, exactly the broad shovel-like hooked foreclaws, blunt insectile reptilian head, overlapping broad angular desert carapace plates, thick armored tapered tail. NO insect legs, NO horn, NO wings. Attack is a heavy forward shoulder/shovel-claw sweep with a short head lunge, NOT jumping upright. Maintain its low height and weight across the first six frames.",
+      "references": [
+        "public/game/reserve-v5/endgame/dune-burrower.png"
+      ],
+      "reason": "Residual low-alpha backdrop",
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "1557098a6763f2f8ffa522eb720db1b1d225055aa05f2925970b4e73b78172e2",
+      "bytes": 2363409,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/dune-burrower.png": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb"
+      }
+    },
+    {
+      "id": "dune-burrower-actions-selected",
+      "creature": "dune-burrower",
+      "kind": "actions",
+      "selected": true,
+      "originalFile": "exec-2d0aad5d-3afa-4e32-9b4c-7eb6d27c0c16.png",
+      "prompt": "Clean transparent game cutouts from the attached EXACT twelve-frame Serekh Dune Burrower animation spritesheet. This request is background removal ONLY: preserve the same twelve creatures, same positions, grid, pose order, scale, geometry, plates, shovelclaws, colors and texture as closely as possible. Output1536×1024RGBA, fourcolumns bythreerows, twelveindependent cutouts. Remove ALL brown haze/gradients/glow/softcanvas and floor shadows around the creatures, including emptyspaces betweenlegs, so every empty background pixel is actual alpha0. No pale/grey/brown painted background, no checkerboard texture. Important current image has low-opacity brown veil acrossnearlywholecanvas; eliminateit. Creature edges clean with normal 1–2pxantialiasing only, NO diffuse halo extending outward. Keep tinyclaw/tailtips intact. Do not generate any new props, text, lines or frames, and do not redesign/repose the creature. Keep all12 and allbodyparts, including the finaltwo closed-eye corpseposes. Preserve targetcellbounds384×341; allcreaturestayinowncell.",
+      "references": [
+        "exec-2e68e3de-c7d2-4281-82f6-ac1b584908d7.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52",
+      "bytes": 2106787,
+      "referenceSha256": {
+        "exec-2e68e3de-c7d2-4281-82f6-ac1b584908d7.png": "1557098a6763f2f8ffa522eb720db1b1d225055aa05f2925970b4e73b78172e2"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+      "publishedSha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52"
+    },
+    {
+      "id": "dune-burrower-motion-rejected",
+      "creature": "dune-burrower",
+      "kind": "motion",
+      "selected": false,
+      "originalFile": "exec-28196ecf-2e18-4153-bd17-1af6b246e2b6.png",
+      "prompt": "Correct the animated walking spritesheet in reference image2 to match the EXACT original creature in reference image1. Preserve identity, colors, skull shape, SAME fixed plate topology, toes, limb lengths and anatomy. These are six articulated keyframes of ONE model. Production game asset, detailed semi-realistic painted rendering matching references, consistent light, right-facing three-quarter side profile. Output landscape1536×1024 transparent PNG, THREE columns by TWO rows, each cell512×512. No grid, text, numbers, border, ground, scenery, mist or cast shadow; background alpha zero. Exactly6 whole-bodied creatures, one percell, entirely within cell with at least36px empty side margins and generous top/bottom margins. Keep root at localx256, ground contacty400, same torso scale in all cells. Each entire tail-to-snout horizontal extent about420px. Do not zoom differently percell. Four chronological WALK keys in reading order cells0,1,2,3: contactA (nearforeleg forward and opposite hindleg forward), passingA (those legs load while others swing), contactB (oppositeforeleg/hindleg contact), passingB (complete loop into contactA). Animate joint rotation at elbows/knees rather than changing limb lengths, biped stance or up-and-down torso scaling. Avoid every leg pointing same way. Same skull and back plates in all4. Cell4 is restrained but ALIVE: compact defensive crouch, tense neck, eyes OPEN, no net drawn. Cell5 is calm STASIS but ALIVE: legs neatly tucked, chest gently lifted, eyes slightly open, head supported in a neutral resting position, NO dead flattened posture. No dead or bloody poses.\nCorrection for Serekh Dune Burrower: same low bulky sandy-ochre quadruped as original1, exactshovel foreclaws, broadangularoverlappingdesertplates, short powerful4legs, smallhooked reptilianhead, heavyarmoredtail. Priorimage2 was5–8%too tall; keepwholecreatureheight190–200px for440pxlength andfeetatlocal400, highestback200–210. Torsohasweightandverylittleverticalbob, original shortneck. Fourdistinct walkkeys withheavyalternatingforeclaw/hindlegplant, not slidingstaticfeet. PreserveSAME numberandshapeoflargecarapaceplates andforeclawsegments across6poses, noextra spikes/horns, noinsectlegs. Tailwholewithclearmargins. Capturealivecompactbracewithopeneye,stasislegsneatlytuckedwithheadpartlyraisedandeyestillvisible, clearlyALIVE notdeadflank. No changesinbodymass or sizebetweenposes.",
+      "references": [
+        "public/game/reserve-v5/endgame/dune-burrower.png",
+        "public/game/reserve-v6/endgame/dune-burrower-motion-capture.png"
+      ],
+      "reason": "Candidate increased walk-height discontinuity. Existing V6 walk and living poses are retained.",
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "c873123f75f3c6665826aca9599dd70c692cf5c189161501504bac901932be88",
+      "bytes": 2005265,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/dune-burrower.png": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb",
+        "public/game/reserve-v6/endgame/dune-burrower-motion-capture.png": "61a387137fc14a333f1edaca28163af25568580d92dff27d57084f8fe920fa92"
+      }
+    },
+    {
+      "id": "canopy-prowler-actions-first",
+      "creature": "canopy-prowler",
+      "kind": "actions",
+      "selected": false,
+      "originalFile": "exec-2a1d9e7b-f71e-4c3a-9d77-0327c6463c03.png",
+      "prompt": "Create a production 2D game animation spritesheet editing the EXACT creature in the attached reference. Preserve its identity, proportions, material, color, plate topology, limb count, foot/claw construction, eye and jaw shape. It must look like ONE fixed creature model with joints articulated across animation keys, never twelve separately redesigned creatures. Painterly high-detail semi-realistic game asset matching reference, crisp readable edges, consistent neutral top-left light. Fully transparent RGBA background, with no background glow, scenery, floor, cast shadow, labels, captions, numbers, lines, borders, extra effects or duplicate detached parts.\n\nOutput one landscape 1536 by 1024 PNG, organized precisely as FOUR columns by THREE rows. Twelve equally spaced non-overlapping frames in reading order. Logical cell width384,height341, rows start y0,341,682. Each whole creature fully contained in its cell with generous 32px minimum clear side margins and 28px top/bottom margins. ALL body parts including tail tips and claws must remain inside the cell. Draw each standing creature approximately300 pixels long. Keep torso, skull and limb lengths at the SAME pixel scale in all twelve cells; never scale up a collapsed creature just to fill space. Facing RIGHT in three-quarter side profile in every frame, with the same camera. The local ground contact line is y292 in every cell: standing feet, then falling knees/body, finally settled cheek/flank. Keep pelvis/torso x registration stable around cell center; animation changes articulated limbs, neck and torso, NOT camera/zoom.\n\nTWELVE distinctly readable sequential keys:\nrow1 col1 frame0 attack anticipation: weight loads rear limbs, head retracts.\nrow1 col2 frame1 attack extension: articulate forward shoulder/head thrust, rear limbs anchor.\nrow1 col3 frame2 attack contact at maximum forward reach, clear threatening jaw/claw contact gesture, no target drawn.\nrow1 col4 frame3 recovery: limb retracts, mass returns towards original low stance.\nrow2 col1 frame4 receiving an impact: torso recoils and forelimbs brace, still alive and supported.\nrow2 col2 frame5 recovering from impact: stable protective crouch ready to stand, still alive.\nrow2 col3 frame6 loss of balance: near foreleg buckles, head begins dropping; anatomically continuous from standing.\nrow2 col4 frame7 collapse midway: knees and elbows bend under weight, shoulder dropping.\nrow3 col1 frame8 body landing: flank contacts ground, legs fold without disappearing.\nrow3 col2 frame9 fall settles: tail and head lower following mass; creature fully grounded.\nrow3 col3 frame10 dead final posture: still on same flank, eyes closed, jaw slack, muscles relaxed, no respiration cue.\nrow3 col4 frame11 terminal settled corpse: nearly identical final posture with tiny tail/head relaxation; preserve all anatomical parts. No blood, wounds or gore needed.\n\nThe fall/death rows MUST have a substantially lower silhouette than standing, clear physical contact, no hovering torso and no cut-off feet/tails. Preserve detailed body continuity from the source rather than inventing new armor plates, horns or limbs.\nSPECIES LOCK: Oseris Canopy Prowler from the reference: lithe olive/lichen-green crouched four-legged alien reptile, long bent muscular limbs with hooked grasping toes, broad thin leaf-like plates running only along the low back, long whip tail curling down then up to the left, single elongated toothed lizard head. Preserve LOW CROUCH: shoulder height roughly HALF torso+tail length, never transform into tall upright dinosaur or add a biped stance. Reference overall standing silhouette height/width about0.41. Four legs persist in every frame. Attack is a grounded forward foreclaw rake and short predatory bite, NOT an airborne leap. Corpse limbs fold along ground. SAME leaf plates and SAME head in all frames, no mammalian paws.",
+      "references": [
+        "public/game/reserve-v5/endgame/canopy-prowler.png"
+      ],
+      "reason": "Height discontinuity from corrected walk",
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "26888b0d4b7b066ea48ed2401ef75c189443fcad22083fe8f1eb267ba2c748ad",
+      "bytes": 2211805,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/canopy-prowler.png": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48"
+      }
+    },
+    {
+      "id": "canopy-prowler-actions-low-background",
+      "creature": "canopy-prowler",
+      "kind": "actions",
+      "selected": false,
+      "originalFile": "exec-3fc32dba-3e26-4193-a29d-bbfeeea7b65c.png",
+      "prompt": "Repair the TWELVE-FRAME ACTION SPRITESHEET in reference3 so that its creature has the SAME LOW CROUCHED PROPORTIONS as the corrected walking sheet in reference1, whose silhouette is the authority for continuity. Reference2 is original identity. Preserve exactly4columns by3rows in1536×1024, cells384×341; one fullyvisible rightfacing creature percell on transparentbackground. No text/grid/shadow/scenery. Keep at least24px clear horizontal margins. Keep SAME skull, SAME leaf-shaped backplates, SAME fourlegs with hooked reptiliantoes, SAME lichen green skin, SAME long thin tail. One character with articulated joints, not12 redesigns.\nIMPORTANT ERROR TO FIX: in reference3 the body gains about30% height at attackstart compared to reference1. Make standing figures LOW AND LONG, roughly330px tip-to-snout and125–135px high. Highest back/tail point aroundlocaly150 and feetat280. Bend elbows and knees deeply; keep spine almosthorizontal and neck low. Tail SHALL curve only shallowly behindbody, NOT a tall upright circularloop. Allattack/recovery frames must stay within +/-8% height of correctedwalk when displayedatsamelength. Do not solve this by vertical squashing or shrinkingbody, DRAW the crouched articulatedposition. Skull andlimblengthsunchanged.\nRow1 frames0–3: low anticipatorycrouch withforelimbretracted; groundedforward extension; maximum horizontal claw rake+bite contact withoneforearmextendedright; returntoward lowcrouch. The feet/ankles/elbows flex, no wholecreature rotation.\nRow2 frame4 hit: recoil backwards with elbows bent and headretracting LOW, not rearingup; frame5 recovery lowbrace; frame6forelegbuckles;frame7kneesandshoulderdrop.\nRow3 frame8flanklanding;9settling;10deadwithclosedeyes;11samefinaldeadposewithtinyrelaxation. Keep wholebody/legs/tailvisiblewithinframe; allfinal bodiesonlocalgroundy280. The tail rests progressively lower onground, fourlegsremainattached. No injuries/blood needed. Do not produce any livingcaptureposes in this action sheet. Backgroundtruealpha0 no haze.",
+      "references": [
+        "exec-71979231-4f3e-4097-8ca2-ae0bd3dea9dc.png",
+        "public/game/reserve-v5/endgame/canopy-prowler.png",
+        "exec-2a1d9e7b-f71e-4c3a-9d77-0327c6463c03.png"
+      ],
+      "reason": "Corrected crouch retained a visible background; a further tool edit removes it.",
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "85ca54d0e7c176520fc15ce3215343fdee8d2af7e1dd0eb80b1a918d4050433f",
+      "bytes": 2356901,
+      "referenceSha256": {
+        "exec-71979231-4f3e-4097-8ca2-ae0bd3dea9dc.png": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649",
+        "public/game/reserve-v5/endgame/canopy-prowler.png": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+        "exec-2a1d9e7b-f71e-4c3a-9d77-0327c6463c03.png": "26888b0d4b7b066ea48ed2401ef75c189443fcad22083fe8f1eb267ba2c748ad"
+      }
+    },
+    {
+      "id": "canopy-prowler-actions-selected",
+      "creature": "canopy-prowler",
+      "kind": "actions",
+      "selected": true,
+      "originalFile": "exec-69162ff6-d762-45f7-b807-5156aeb18559.png",
+      "prompt": "Remove ONLY the grey/green/white background from this exact12-frame creature spritesheet. Return a clean transparent-background RGBA PNG of the SAME1536×1024dimensions, same4columns3rows, same exact12creaturepositionsandposes, samecharactercolors/proportions/plate contours andallpixelsinsidecreaturesasfaithfullyaspossible. This is BACKGROUND REMOVAL for game sprites: all blank areas and gaps between legs/tail must be alpha0, not greywhiteblack or hazy pixels. Do not redraw/repose/enlarge the creatures. Do not add a checkerboard, grid, letters, glow, floor or shadow. Carefully retain the complete thin tailtips,toes andclaws. The twelvecreaturesmustbe separate cutouts, with no background connecting any cells. Keep all12 and preserve their existing positions/order. Essential: actual transparency, not paintedwhitebackground.",
+      "references": [
+        "exec-3fc32dba-3e26-4193-a29d-bbfeeea7b65c.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3",
+      "bytes": 1920083,
+      "referenceSha256": {
+        "exec-3fc32dba-3e26-4193-a29d-bbfeeea7b65c.png": "85ca54d0e7c176520fc15ce3215343fdee8d2af7e1dd0eb80b1a918d4050433f"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/canopy-prowler-actions.png",
+      "publishedSha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3"
+    },
+    {
+      "id": "canopy-prowler-motion-selected",
+      "creature": "canopy-prowler",
+      "kind": "motion",
+      "selected": true,
+      "originalFile": "exec-71979231-4f3e-4097-8ca2-ae0bd3dea9dc.png",
+      "prompt": "Correct the animated walking spritesheet in reference image2 to match the EXACT original creature in reference image1. Preserve identity, colors, skull shape, SAME fixed plate topology, toes, limb lengths and anatomy. These are six articulated keyframes of ONE model. Production game asset, detailed semi-realistic painted rendering matching references, consistent light, right-facing three-quarter side profile. Output landscape1536×1024 transparent PNG, THREE columns by TWO rows, each cell512×512. No grid, text, numbers, border, ground, scenery, mist or cast shadow; background alpha zero. Exactly6 whole-bodied creatures, one percell, entirely within cell with at least36px empty side margins and generous top/bottom margins. Keep root at localx256, ground contacty400, same torso scale in all cells. Each entire tail-to-snout horizontal extent about420px. Do not zoom differently percell. Four chronological WALK keys in reading order cells0,1,2,3: contactA (nearforeleg forward and opposite hindleg forward), passingA (those legs load while others swing), contactB (oppositeforeleg/hindleg contact), passingB (complete loop into contactA). Animate joint rotation at elbows/knees rather than changing limb lengths, biped stance or up-and-down torso scaling. Avoid every leg pointing same way. Same skull and back plates in all4. Cell4 is restrained but ALIVE: compact defensive crouch, tense neck, eyes OPEN, no net drawn. Cell5 is calm STASIS but ALIVE: legs neatly tucked, chest gently lifted, eyes slightly open, head supported in a neutral resting position, NO dead flattened posture. No dead or bloody poses.\nCritical correction for Oseris Canopy Prowler: reference2 had a walking body silhouette about30% TOO TALL. Reference1 is authority. DO NOT preserve that excess height. All four walk figures must have height about170–180px for420px full length, so highest tail/back point aroundlocaly220 and feet at400. Keep long back HORIZONTAL and shoulders LOW, bent crouched legs under the chest. Long thin tail should stretch backward horizontally with ONLY A SHALLOW curve, not a tall upright loop. No stretching, no squashing image: draw the actual legs bent and neck low to preserve original proportions. Four reptilian legs, long hooked toes, olive leaf-like plates exactly like original, same toothy narrow reptilian head; no mammal stance. Final two livingcaptureposes keep same body mass and lineart; restrained lower thanwalk, stasis lowerstill. All tailtips fullyvisiblewellinsidecell.",
+      "references": [
+        "public/game/reserve-v5/endgame/canopy-prowler.png",
+        "public/game/reserve-v6/endgame/canopy-prowler-motion-capture.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649",
+      "bytes": 1846115,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/canopy-prowler.png": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+        "public/game/reserve-v6/endgame/canopy-prowler-motion-capture.png": "ee34433f9b6a57da9d3a66986201c925e1aa9297677ed3e28f57c4be7f16c2fc"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+      "publishedSha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649"
+    },
+    {
+      "id": "ash-salamander-actions-selected",
+      "creature": "ash-salamander",
+      "kind": "actions",
+      "selected": true,
+      "originalFile": "exec-50c3948a-e14c-419a-b225-9dd8c51d2cb7.png",
+      "prompt": "Create a production 2D game animation spritesheet editing the EXACT creature in the attached reference. Preserve its identity, proportions, material, color, plate topology, limb count, foot/claw construction, eye and jaw shape. It must look like ONE fixed creature model with joints articulated across animation keys, never twelve separately redesigned creatures. Painterly high-detail semi-realistic game asset matching reference, crisp readable edges, consistent neutral top-left light. Fully transparent RGBA background, with no background glow, scenery, floor, cast shadow, labels, captions, numbers, lines, borders, extra effects or duplicate detached parts.\n\nOutput one landscape 1536 by 1024 PNG, organized precisely as FOUR columns by THREE rows. Twelve equally spaced non-overlapping frames in reading order. Logical cell width384,height341, rows start y0,341,682. Each whole creature fully contained in its cell with generous 32px minimum clear side margins and 28px top/bottom margins. ALL body parts including tail tips and claws must remain inside the cell. Draw each standing creature approximately300 pixels long. Keep torso, skull and limb lengths at the SAME pixel scale in all twelve cells; never scale up a collapsed creature just to fill space. Facing RIGHT in three-quarter side profile in every frame, with the same camera. The local ground contact line is y292 in every cell: standing feet, then falling knees/body, finally settled cheek/flank. Keep pelvis/torso x registration stable around cell center; animation changes articulated limbs, neck and torso, NOT camera/zoom.\n\nTWELVE distinctly readable sequential keys:\nrow1 col1 frame0 attack anticipation: weight loads rear limbs, head retracts.\nrow1 col2 frame1 attack extension: articulate forward shoulder/head thrust, rear limbs anchor.\nrow1 col3 frame2 attack contact at maximum forward reach, clear threatening jaw/claw contact gesture, no target drawn.\nrow1 col4 frame3 recovery: limb retracts, mass returns towards original low stance.\nrow2 col1 frame4 receiving an impact: torso recoils and forelimbs brace, still alive and supported.\nrow2 col2 frame5 recovering from impact: stable protective crouch ready to stand, still alive.\nrow2 col3 frame6 loss of balance: near foreleg buckles, head begins dropping; anatomically continuous from standing.\nrow2 col4 frame7 collapse midway: knees and elbows bend under weight, shoulder dropping.\nrow3 col1 frame8 body landing: flank contacts ground, legs fold without disappearing.\nrow3 col2 frame9 fall settles: tail and head lower following mass; creature fully grounded.\nrow3 col3 frame10 dead final posture: still on same flank, eyes closed, jaw slack, muscles relaxed, no respiration cue.\nrow3 col4 frame11 terminal settled corpse: nearly identical final posture with tiny tail/head relaxation; preserve all anatomical parts. No blood, wounds or gore needed.\n\nThe fall/death rows MUST have a substantially lower silhouette than standing, clear physical contact, no hovering torso and no cut-off feet/tails. Preserve detailed body continuity from the source rather than inventing new armor plates, horns or limbs.\nSPECIES LOCK: Cinder Ash Salamander from reference: low squat four-legged elongated amphibian, short broad rounded salamander head, big amber eyes, rough dark grey basalt skin with subtle glowing ember-orange cracks, broad overlapping dorsal stone plates, heavy long curling tail, four short stout legs with small claws. Small warm orange throat sac preserved. Never replace with dragon, horned reptile, long neck or big ears. Standing body low: full silhouette height about0.30 of length. Attack is a grounded short forward bite and thrust of shoulder, with jaw opening, NO fire breath / NO projectile / NO added effects. Upon collapse the belly and tail contact ground, no new wounds. Keep very same plate shapes and orange crack landmarks across cells.",
+      "references": [
+        "public/game/reserve-v5/endgame/ash-salamander.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a",
+      "bytes": 2063253,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/ash-salamander.png": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/ash-salamander-actions.png",
+      "publishedSha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a"
+    },
+    {
+      "id": "ash-salamander-motion-selected",
+      "creature": "ash-salamander",
+      "kind": "motion",
+      "selected": true,
+      "originalFile": "exec-a92690a6-db53-480d-8abf-b9070efef75a.png",
+      "prompt": "Correct the animated walking spritesheet in reference image2 to match the EXACT original creature in reference image1. Preserve identity, colors, skull shape, SAME fixed plate topology, toes, limb lengths and anatomy. These are six articulated keyframes of ONE model. Production game asset, detailed semi-realistic painted rendering matching references, consistent light, right-facing three-quarter side profile. Output landscape1536×1024 transparent PNG, THREE columns by TWO rows, each cell512×512. No grid, text, numbers, border, ground, scenery, mist or cast shadow; background alpha zero. Exactly6 whole-bodied creatures, one percell, entirely within cell with at least36px empty side margins and generous top/bottom margins. Keep root at localx256, ground contacty400, same torso scale in all cells. Each entire tail-to-snout horizontal extent about420px. Do not zoom differently percell. Four chronological WALK keys in reading order cells0,1,2,3: contactA (nearforeleg forward and opposite hindleg forward), passingA (those legs load while others swing), contactB (oppositeforeleg/hindleg contact), passingB (complete loop into contactA). Animate joint rotation at elbows/knees rather than changing limb lengths, biped stance or up-and-down torso scaling. Avoid every leg pointing same way. Same skull and back plates in all4. Cell4 is restrained but ALIVE: compact defensive crouch, tense neck, eyes OPEN, no net drawn. Cell5 is calm STASIS but ALIVE: legs neatly tucked, chest gently lifted, eyes slightly open, head supported in a neutral resting position, NO dead flattened posture. No dead or bloody poses.\nCritical correction for Cinder Ash Salamander: prior atlas2 walking silhouette is20% TOO TALL. Authorityoriginalimage1 is a low, squat amphibian with short limbs, NOT upright crocodile. Draw walking wholecreature length440px and height125–135px ONLY, feet atlocaly400, highestbackat265–275. Keep spine low/horizontal, elbow/knee bend deeply, bellycloseground. Same four short stoutlegs, roundbroadhead,ambereyes,emberorangecracks and overlappingbasaltplates. Same tail curves very low/horizontally, no tallcoil. Do NOT stretch/squash final image; articulate original lowposture. Keep same preciseorangecracksanddorsalplatecontours in all6. Groundedslowfourbeatcrawl withactualalternatingfeet. Capturealive has clearopeneye/throat,stasiscalmeyepartlyopen,nostackeddeadbody. No fire,smokeorprojectile.",
+      "references": [
+        "public/game/reserve-v5/endgame/ash-salamander.png",
+        "public/game/reserve-v6/endgame/ash-salamander-motion-capture.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481",
+      "bytes": 1592914,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/ash-salamander.png": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5",
+        "public/game/reserve-v6/endgame/ash-salamander-motion-capture.png": "8cb3010d9be9ff15bbd81b65012732dd780fbc44b9da40ce3806bbae589d5c04"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+      "publishedSha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481"
+    },
+    {
+      "id": "mire-hydra-young-actions-selected",
+      "creature": "mire-hydra-young",
+      "kind": "actions",
+      "selected": true,
+      "originalFile": "exec-c827ec79-88af-41e6-a7c5-c865faddd182.png",
+      "prompt": "Create a production 2D game animation spritesheet editing the EXACT creature in the attached reference. Preserve its identity, proportions, material, color, plate topology, limb count, foot/claw construction, eye and jaw shape. It must look like ONE fixed creature model with joints articulated across animation keys, never twelve separately redesigned creatures. Painterly high-detail semi-realistic game asset matching reference, crisp readable edges, consistent neutral top-left light. Fully transparent RGBA background, with no background glow, scenery, floor, cast shadow, labels, captions, numbers, lines, borders, extra effects or duplicate detached parts.\n\nOutput one landscape 1536 by 1024 PNG, organized precisely as FOUR columns by THREE rows. Twelve equally spaced non-overlapping frames in reading order. Logical cell width384,height341, rows start y0,341,682. Each whole creature fully contained in its cell with generous 32px minimum clear side margins and 28px top/bottom margins. ALL body parts including tail tips and claws must remain inside the cell. Draw each standing creature approximately300 pixels long. Keep torso, skull and limb lengths at the SAME pixel scale in all twelve cells; never scale up a collapsed creature just to fill space. Facing RIGHT in three-quarter side profile in every frame, with the same camera. The local ground contact line is y292 in every cell: standing feet, then falling knees/body, finally settled cheek/flank. Keep pelvis/torso x registration stable around cell center; animation changes articulated limbs, neck and torso, NOT camera/zoom.\n\nTWELVE distinctly readable sequential keys:\nrow1 col1 frame0 attack anticipation: weight loads rear limbs, head retracts.\nrow1 col2 frame1 attack extension: articulate forward shoulder/head thrust, rear limbs anchor.\nrow1 col3 frame2 attack contact at maximum forward reach, clear threatening jaw/claw contact gesture, no target drawn.\nrow1 col4 frame3 recovery: limb retracts, mass returns towards original low stance.\nrow2 col1 frame4 receiving an impact: torso recoils and forelimbs brace, still alive and supported.\nrow2 col2 frame5 recovering from impact: stable protective crouch ready to stand, still alive.\nrow2 col3 frame6 loss of balance: near foreleg buckles, head begins dropping; anatomically continuous from standing.\nrow2 col4 frame7 collapse midway: knees and elbows bend under weight, shoulder dropping.\nrow3 col1 frame8 body landing: flank contacts ground, legs fold without disappearing.\nrow3 col2 frame9 fall settles: tail and head lower following mass; creature fully grounded.\nrow3 col3 frame10 dead final posture: still on same flank, eyes closed, jaw slack, muscles relaxed, no respiration cue.\nrow3 col4 frame11 terminal settled corpse: nearly identical final posture with tiny tail/head relaxation; preserve all anatomical parts. No blood, wounds or gore needed.\n\nThe fall/death rows MUST have a substantially lower silhouette than standing, clear physical contact, no hovering torso and no cut-off feet/tails. Preserve detailed body continuity from the source rather than inventing new armor plates, horns or limbs.\nSPECIES LOCK: Naraka juvenile Mire Hydra in reference: one low amphibious reptile body with FOUR short clawed legs, one tapering tail, EXACTLY THREE long supple necks and EXACTLY THREE separate lizard heads, amber eyes, wet olive-bronze scales, muted blue-green thin dorsal fins along each neck and back. Three necks emerge from the same chest. Body low and heavy; preserve torso/neck/leg lengths from the reference, no giant upright dragon body. All three heads must remain visibly separate in ALL twelve cells, including prone final poses, arranged as a compact horizontal fan near ground when dead. Never hide/remove/merge a head or add a fourth neck/head. Keep necks angled forward, never make them taller to fill space. Attack: nearest neck draws back then lunges right for bite while other two heads brace a little behind, legs stay grounded. Fall: all three necks descend successively and remain attached, final three heads lying distinct beside each other near ground, eyes closed. Tail curls within cell to guarantee at least32px side margins. Clear alpha-zero blank background, no mist/glow/cast shadow. Do NOT draw particles, breath or venom.",
+      "references": [
+        "public/game/reserve-v5/endgame/mire-hydra-young.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96",
+      "bytes": 2047927,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/mire-hydra-young.png": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+      "publishedSha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96"
+    },
+    {
+      "id": "mire-hydra-young-motion-selected",
+      "creature": "mire-hydra-young",
+      "kind": "motion",
+      "selected": true,
+      "originalFile": "exec-042329fe-f07c-4bc7-8631-71a48fb69821.png",
+      "prompt": "Correct the animated walking spritesheet in reference image2 to match the EXACT original creature in reference image1. Preserve identity, colors, skull shape, SAME fixed plate topology, toes, limb lengths and anatomy. These are six articulated keyframes of ONE model. Production game asset, detailed semi-realistic painted rendering matching references, consistent light, right-facing three-quarter side profile. Output landscape1536×1024 transparent PNG, THREE columns by TWO rows, each cell512×512. No grid, text, numbers, border, ground, scenery, mist or cast shadow; background alpha zero. Exactly6 whole-bodied creatures, one percell, entirely within cell with at least36px empty side margins and generous top/bottom margins. Keep root at localx256, ground contacty400, same torso scale in all cells. Each entire tail-to-snout horizontal extent about420px. Do not zoom differently percell. Four chronological WALK keys in reading order cells0,1,2,3: contactA (nearforeleg forward and opposite hindleg forward), passingA (those legs load while others swing), contactB (oppositeforeleg/hindleg contact), passingB (complete loop into contactA). Animate joint rotation at elbows/knees rather than changing limb lengths, biped stance or up-and-down torso scaling. Avoid every leg pointing same way. Same skull and back plates in all4. Cell4 is restrained but ALIVE: compact defensive crouch, tense neck, eyes OPEN, no net drawn. Cell5 is calm STASIS but ALIVE: legs neatly tucked, chest gently lifted, eyes slightly open, head supported in a neutral resting position, NO dead flattened posture. No dead or bloody poses.\nCritical correction for Naraka juvenile Mire Hydra: reference2 raised its necks TOO UPRIGHT and made its silhouette30% TOO TALL. Reference1 is authority. All FOUR walk figures should have full silhouette height about210–225px for420px full length, with feet atlocaly400 and highest skull atlocaly175–190. Keep neck LENGTHS but angle and curl them FORWARD at shallow diagonals, not vertically straight. Low heavy amphibian chest, FOUR short legs, EXACTLY THREE separate necks and THREE distinct heads in EVERY frame, wet olive-bronze scales and blue-green fins. Tail stretches horizontally toleft. Source1 overallshape0.51 height/width torespect. Three necks keep same insertion, fin arrangement and head shapes; do not make taller necks between phases. Same torso size in all6. Cell4 restrainedALIVE: three heads tense separated, all eyes OPEN, chest crouched. Cell5 stasisALIVE: three necks loosely folded with heads clearly supported and eyes partly open, no slackjaw or deadflattened silhouette. All3heads/tailinsideeachcell, not croppedatleft.",
+      "references": [
+        "public/game/reserve-v5/endgame/mire-hydra-young.png",
+        "public/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb",
+      "bytes": 1934401,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/mire-hydra-young.png": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58",
+        "public/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png": "c85edb0a25d6446c9079893d23dbbef5077ed8e0edcced2446a4ba18b1afee87"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+      "publishedSha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb"
+    },
+    {
+      "id": "spore-bearer-actions-first",
+      "creature": "spore-bearer",
+      "kind": "actions",
+      "selected": false,
+      "originalFile": "exec-d6670c01-e9a6-4d3d-a5e8-690c2f4fe73d.png",
+      "prompt": "Create a production 2D game animation spritesheet editing the EXACT creature in the attached reference. Preserve its identity, proportions, material, color, plate topology, limb count, foot/claw construction, eye and jaw shape. It must look like ONE fixed creature model with joints articulated across animation keys, never twelve separately redesigned creatures. Painterly high-detail semi-realistic game asset matching reference, crisp readable edges, consistent neutral top-left light. Fully transparent RGBA background, with no background glow, scenery, floor, cast shadow, labels, captions, numbers, lines, borders, extra effects or duplicate detached parts.\n\nOutput one landscape 1536 by 1024 PNG, organized precisely as FOUR columns by THREE rows. Twelve equally spaced non-overlapping frames in reading order. Logical cell width384,height341, rows start y0,341,682. Each whole creature fully contained in its cell with generous 32px minimum clear side margins and 28px top/bottom margins. ALL body parts including tail tips and claws must remain inside the cell. Draw each standing creature approximately300 pixels long. Keep torso, skull and limb lengths at the SAME pixel scale in all twelve cells; never scale up a collapsed creature just to fill space. Facing RIGHT in three-quarter side profile in every frame, with the same camera. The local ground contact line is y292 in every cell: standing feet, then falling knees/body, finally settled cheek/flank. Keep pelvis/torso x registration stable around cell center; animation changes articulated limbs, neck and torso, NOT camera/zoom.\n\nTWELVE distinctly readable sequential keys:\nrow1 col1 frame0 attack anticipation: weight loads rear limbs, head retracts.\nrow1 col2 frame1 attack extension: articulate forward shoulder/head thrust, rear limbs anchor.\nrow1 col3 frame2 attack contact at maximum forward reach, clear threatening jaw/claw contact gesture, no target drawn.\nrow1 col4 frame3 recovery: limb retracts, mass returns towards original low stance.\nrow2 col1 frame4 receiving an impact: torso recoils and forelimbs brace, still alive and supported.\nrow2 col2 frame5 recovering from impact: stable protective crouch ready to stand, still alive.\nrow2 col3 frame6 loss of balance: near foreleg buckles, head begins dropping; anatomically continuous from standing.\nrow2 col4 frame7 collapse midway: knees and elbows bend under weight, shoulder dropping.\nrow3 col1 frame8 body landing: flank contacts ground, legs fold without disappearing.\nrow3 col2 frame9 fall settles: tail and head lower following mass; creature fully grounded.\nrow3 col3 frame10 dead final posture: still on same flank, eyes closed, jaw slack, muscles relaxed, no respiration cue.\nrow3 col4 frame11 terminal settled corpse: nearly identical final posture with tiny tail/head relaxation; preserve all anatomical parts. No blood, wounds or gore needed.\n\nThe fall/death rows MUST have a substantially lower silhouette than standing, clear physical contact, no hovering torso and no cut-off feet/tails. Preserve detailed body continuity from the source rather than inventing new armor plates, horns or limbs.\nSPECIES LOCK: Mycora Spore Bearer from the exact reference: squat alien herbivore with SIX legs (three paired leg sets), four dangling thin pink jaw feelers, broad plated low lizard-turtle head with tan irregular skull cap, olive-brown barklike chitin, plum/pink mushroom caps and round spore sacks rooted organically on its domed back, long tapered armored tail. Preserve SAME cluster arrangement of large mushrooms and SAME count/placement of the main caps and spore balls across every key. All six legs have clear separate silhouette routes, do not add another leg or lose a foreleg. All FOUR jaw feelers must be visibly separately readable with small gaps rather than fused. Keep mushroom stack at source proportion relative to torso; do not extend vertical stalks. Attack is low forward head shove plus leading forefoot stomp, grounded, no emitted spores/effects. Fall is a gradual six-legged kneeling collapse, mushroom mass tilts with body (NOT falling off). Final dead body and cheek rest on ground, eyes closed, four feelers limp but attached, all six legs folded and traceable. SAME creature geometry throughout. Clear alpha-zero blank background; no fungus terrain or ground shadow.",
+      "references": [
+        "public/game/reserve-v5/endgame/spore-bearer.png"
+      ],
+      "reason": "Feeler overflow across cell boundary",
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "b2730a5eb5ed56f597836c4d4e1b81b8df11f5b5f2e5c9eef7c750b71fc64ad0",
+      "bytes": 2641596,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/spore-bearer.png": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de"
+      }
+    },
+    {
+      "id": "spore-bearer-actions-selected",
+      "creature": "spore-bearer",
+      "kind": "actions",
+      "selected": true,
+      "originalFile": "exec-95061f09-6af3-4324-b1c9-eda3f4958061.png",
+      "prompt": "Edit the attached twelve-frame Mycora spritesheet, preserving the creature design, the twelve action stages, the 4-column × 3-row order, the camera, colors, anatomical identity, mushrooms and frame content. The current sheet is NOT safe as an atlas: the feeler tips in row1 column3 extend over the cell boundary into column4. REPAIR atlas registration and spacing. Produce1536×1024 transparent RGBA PNG. Four columns384px and three rows341px. Make EVERY whole creature, INCLUDING tail, all six feet, and all four jaw feelers, only about290px wide, centered in its cell; MINIMUM40px truly blank alpha-zero margin on LEFT AND RIGHT of EVERY cell. Keep a single consistent reduced drawing scale across all twelve frames, preserving height/width proportions, and register physical ground at localy290. No solid or semitransparent body pixels may cross a cell boundary. Final poses all remain inside their own cells. Make the four dangling facial feelers individually visible separated by3px or more; keep exactly six anatomically traceable legs, same mushroom caps and skull cap. Same single character joint animation, do not redesign as twelve different creatures. Maintain first4 attack, next2 hit/recover, next4 collapse, last2 closed-eye settled dead positions. Recoil can rise slightly but tail/head stay within clear margins. No numbers, grid lines, captions, backdrop, gradient, glow or ground shadow: surrounding area truly transparent. Source image1 is the sheet to fix; source image2 is original identity reference.",
+      "references": [
+        "exec-d6670c01-e9a6-4d3d-a5e8-690c2f4fe73d.png",
+        "public/game/reserve-v5/endgame/spore-bearer.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5",
+      "bytes": 2258779,
+      "referenceSha256": {
+        "exec-d6670c01-e9a6-4d3d-a5e8-690c2f4fe73d.png": "b2730a5eb5ed56f597836c4d4e1b81b8df11f5b5f2e5c9eef7c750b71fc64ad0",
+        "public/game/reserve-v5/endgame/spore-bearer.png": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/spore-bearer-actions.png",
+      "publishedSha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5"
+    },
+    {
+      "id": "spore-bearer-motion-selected",
+      "creature": "spore-bearer",
+      "kind": "motion",
+      "selected": true,
+      "originalFile": "exec-34103ae5-72bb-4e2a-960d-b9d0dfb888f5.png",
+      "prompt": "Correct the animated walking spritesheet in reference image2 to match the EXACT original creature in reference image1. Preserve identity, colors, skull shape, SAME fixed plate topology, toes, limb lengths and anatomy. These are six articulated keyframes of ONE model. Production game asset, detailed semi-realistic painted rendering matching references, consistent light, right-facing three-quarter side profile. Output landscape1536×1024 transparent PNG, THREE columns by TWO rows, each cell512×512. No grid, text, numbers, border, ground, scenery, mist or cast shadow; background alpha zero. Exactly6 whole-bodied creatures, one percell, entirely within cell with at least36px empty side margins and generous top/bottom margins. Keep root at localx256, ground contacty400, same torso scale in all cells. Each entire tail-to-snout horizontal extent about420px. Do not zoom differently percell. Four chronological WALK keys in reading order cells0,1,2,3: contactA (nearforeleg forward and opposite hindleg forward), passingA (those legs load while others swing), contactB (oppositeforeleg/hindleg contact), passingB (complete loop into contactA). Animate joint rotation at elbows/knees rather than changing limb lengths, biped stance or up-and-down torso scaling. Avoid every leg pointing same way. Same skull and back plates in all4. Cell4 is restrained but ALIVE: compact defensive crouch, tense neck, eyes OPEN, no net drawn. Cell5 is calm STASIS but ALIVE: legs neatly tucked, chest gently lifted, eyes slightly open, head supported in a neutral resting position, NO dead flattened posture. No dead or bloody poses.\nCorrection for Mycora Spore Bearer: six-legged alien body, three pairs of legs, skullcap, overlapping barklike carapace, domed pink/plum mushroom and roundsporesack growth exactly from image1. Preserve originalbodyheight/lengthabout0.66; do NOT grow taller fungus stalks. Prior atlas2 left feelers/legs ambiguous. REQUIRE EXACTLY FOUR pink facial feelers visible individually with clear space between them; two closer and two farther ones must be distinctly traced to jaw, no merging into a three-prong. REQUIRE EXACTLY SIX legs in ALL sixframes, distinguish farlegs through clear negative spaces, never stack allfeet into one. Keep main mushroomcaps arranged IDENTICALLY across allsixpositions; no randomnewcaps. Wholebodyapproximately390pxlong, maximum60pxclearmarginsleft/right (allfeelers/tailinside). Nearlegtripod and farlegtripod alternate support duringwalk, no floating/disconnected middlelegs. Preserve stabletorso, roots, skull andcapplacements. Capturealiveeyesopen, stasisaliveeyespartlyopen, fourfeelersrestseparately. No soil/sporecloud or effects. All6feetremaintraceableagainsttransparentbackground.",
+      "references": [
+        "public/game/reserve-v5/endgame/spore-bearer.png",
+        "public/game/reserve-v6/endgame/spore-bearer-motion-capture.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195",
+      "bytes": 2173976,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/spore-bearer.png": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de",
+        "public/game/reserve-v6/endgame/spore-bearer-motion-capture.png": "31c420691bcdebdb90799c937c3a6e5d00a97af40a7c7a20e0738794981e0ed9"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+      "publishedSha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195"
+    },
+    {
+      "id": "obsidian-sentry-actions-selected",
+      "creature": "obsidian-sentry",
+      "kind": "actions",
+      "selected": true,
+      "originalFile": "exec-5eed3356-68a6-44f2-b2b1-954134ad8b2e.png",
+      "prompt": "Create a production 2D game animation spritesheet editing the EXACT creature in the attached reference. Preserve its identity, proportions, material, color, plate topology, limb count, foot/claw construction, eye and jaw shape. It must look like ONE fixed creature model with joints articulated across animation keys, never twelve separately redesigned creatures. Painterly high-detail semi-realistic game asset matching reference, crisp readable edges, consistent neutral top-left light. Fully transparent RGBA background, with no background glow, scenery, floor, cast shadow, labels, captions, numbers, lines, borders, extra effects or duplicate detached parts.\n\nOutput one landscape 1536 by 1024 PNG, organized precisely as FOUR columns by THREE rows. Twelve equally spaced non-overlapping frames in reading order. Logical cell width384,height341, rows start y0,341,682. Each whole creature fully contained in its cell with generous 32px minimum clear side margins and 28px top/bottom margins. ALL body parts including tail tips and claws must remain inside the cell. Draw each standing creature approximately300 pixels long. Keep torso, skull and limb lengths at the SAME pixel scale in all twelve cells; never scale up a collapsed creature just to fill space. Facing RIGHT in three-quarter side profile in every frame, with the same camera. The local ground contact line is y292 in every cell: standing feet, then falling knees/body, finally settled cheek/flank. Keep pelvis/torso x registration stable around cell center; animation changes articulated limbs, neck and torso, NOT camera/zoom.\n\nTWELVE distinctly readable sequential keys:\nrow1 col1 frame0 attack anticipation: weight loads rear limbs, head retracts.\nrow1 col2 frame1 attack extension: articulate forward shoulder/head thrust, rear limbs anchor.\nrow1 col3 frame2 attack contact at maximum forward reach, clear threatening jaw/claw contact gesture, no target drawn.\nrow1 col4 frame3 recovery: limb retracts, mass returns towards original low stance.\nrow2 col1 frame4 receiving an impact: torso recoils and forelimbs brace, still alive and supported.\nrow2 col2 frame5 recovering from impact: stable protective crouch ready to stand, still alive.\nrow2 col3 frame6 loss of balance: near foreleg buckles, head begins dropping; anatomically continuous from standing.\nrow2 col4 frame7 collapse midway: knees and elbows bend under weight, shoulder dropping.\nrow3 col1 frame8 body landing: flank contacts ground, legs fold without disappearing.\nrow3 col2 frame9 fall settles: tail and head lower following mass; creature fully grounded.\nrow3 col3 frame10 dead final posture: still on same flank, eyes closed, jaw slack, muscles relaxed, no respiration cue.\nrow3 col4 frame11 terminal settled corpse: nearly identical final posture with tiny tail/head relaxation; preserve all anatomical parts. No blood, wounds or gore needed.\n\nThe fall/death rows MUST have a substantially lower silhouette than standing, clear physical contact, no hovering torso and no cut-off feet/tails. Preserve detailed body continuity from the source rather than inventing new armor plates, horns or limbs.\nSPECIES LOCK: Acheron Obsidian Sentry from reference: heavy low crouched FOUR-legged slate-black reptilian guardian, dark pebbled skin, sharply angular layered obsidian plates with faint cold violet edge glints, hooked wedge-shaped reptilian skull with amber eye, distinctive long forearm blade projections, thick plated tail. Exactly four legs, no wings, no mammalian ears, no horns not in reference. Keep original bent-leg low shoulder position and same broad body proportions. Attack is a grounded sweeping slash of the nearest FOREARM blade; frames0arm drawn back,1shoulder and elbow extend,2blade reaches forward at contact,3arm recoils. No separate weapons or floating blade. Show the real joint bend rather than rotating the whole creature. Collapse is heavy knees buckling followed by flank contact, blade still attached and laid alongside the body. Dead final eyes closed. SAME precise obsidian plate silhouettes across all cells; no new spikes randomly growing. Pure transparent blank background, no aura or ground texture.",
+      "references": [
+        "public/game/reserve-v5/endgame/obsidian-sentry.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2",
+      "bytes": 2079228,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/obsidian-sentry.png": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+      "publishedSha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2"
+    },
+    {
+      "id": "obsidian-sentry-motion-selected",
+      "creature": "obsidian-sentry",
+      "kind": "motion",
+      "selected": true,
+      "originalFile": "exec-cda3e642-cf1b-4357-a8dd-55515917832f.png",
+      "prompt": "Correct the animated walking spritesheet in reference image2 to match the EXACT original creature in reference image1. Preserve identity, colors, skull shape, SAME fixed plate topology, toes, limb lengths and anatomy. These are six articulated keyframes of ONE model. Production game asset, detailed semi-realistic painted rendering matching references, consistent light, right-facing three-quarter side profile. Output landscape1536×1024 transparent PNG, THREE columns by TWO rows, each cell512×512. No grid, text, numbers, border, ground, scenery, mist or cast shadow; background alpha zero. Exactly6 whole-bodied creatures, one percell, entirely within cell with at least36px empty side margins and generous top/bottom margins. Keep root at localx256, ground contacty400, same torso scale in all cells. Each entire tail-to-snout horizontal extent about420px. Do not zoom differently percell. Four chronological WALK keys in reading order cells0,1,2,3: contactA (nearforeleg forward and opposite hindleg forward), passingA (those legs load while others swing), contactB (oppositeforeleg/hindleg contact), passingB (complete loop into contactA). Animate joint rotation at elbows/knees rather than changing limb lengths, biped stance or up-and-down torso scaling. Avoid every leg pointing same way. Same skull and back plates in all4. Cell4 is restrained but ALIVE: compact defensive crouch, tense neck, eyes OPEN, no net drawn. Cell5 is calm STASIS but ALIVE: legs neatly tucked, chest gently lifted, eyes slightly open, head supported in a neutral resting position, NO dead flattened posture. No dead or bloody poses.\nCritical correction for Acheron Obsidian Sentry: previousimage2 taller upright walking stance isabout12%too tall. Referenceimage1 isauthority. Draw fullsilhouetteheight180–190px for440pxlength, lowcrouchedshoulders, bentelbowsknees, foothorizontalcontactat400 and topplates210–220. ExactlyFOUR powerfulreptilelegs, blackobsidianarmorplateswithvioletedges, distinctiveattachedforearmblades and angularbeakedreptileheadambereyes, longarmoredtail. SAME mainbladeandplate geometrythroughout; no randomnewspikes or changes of forearmblade length. Allblade tips insidecells withclearspace. Walk framesmust alternate limbcontact without limbsdisappearing; bladesmove withforearmjoints. Farforelegandnearforelegdistinct. Restrainedaliveplantedhands,stasiscalmwithsupporthead/openeyes; donotcurltailoutofcell. Preservegeometry ratherthanrandomredrawdetails.",
+      "references": [
+        "public/game/reserve-v5/endgame/obsidian-sentry.png",
+        "public/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png"
+      ],
+      "generator": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalSha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699",
+      "bytes": 1800342,
+      "referenceSha256": {
+        "public/game/reserve-v5/endgame/obsidian-sentry.png": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c",
+        "public/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png": "3b00f750f117ed1430596b02dff7a728adcfc761e23255ce9cacdedd0336ae6c"
+      },
+      "publishedPath": "public/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+      "publishedSha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699"
+    }
+  ],
+  "selectedMeasurements": [
+    {
+      "path": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+      "bytes": 2106787,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              11,
+              36,
+              382,
+              328
+            ],
+            "8": [
+              13,
+              98,
+              355,
+              281
+            ],
+            "32": [
+              14,
+              98,
+              354,
+              281
+            ],
+            "128": [
+              15,
+              99,
+              354,
+              280
+            ],
+            "240": [
+              16,
+              101,
+              353,
+              279
+            ]
+          },
+          "groundYLocal": 281,
+          "solidMargin": [
+            14,
+            98,
+            30,
+            60
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              41,
+              380,
+              328
+            ],
+            "8": [
+              17,
+              97,
+              369,
+              278
+            ],
+            "32": [
+              17,
+              98,
+              369,
+              278
+            ],
+            "128": [
+              18,
+              98,
+              368,
+              277
+            ],
+            "240": [
+              21,
+              99,
+              368,
+              277
+            ]
+          },
+          "groundYLocal": 278,
+          "solidMargin": [
+            17,
+            98,
+            15,
+            63
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              7,
+              39,
+              384,
+              316
+            ],
+            "8": [
+              13,
+              105,
+              375,
+              277
+            ],
+            "32": [
+              13,
+              106,
+              375,
+              277
+            ],
+            "128": [
+              14,
+              106,
+              374,
+              276
+            ],
+            "240": [
+              16,
+              107,
+              373,
+              275
+            ]
+          },
+          "groundYLocal": 277,
+          "solidMargin": [
+            13,
+            106,
+            9,
+            64
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              3,
+              41,
+              368,
+              316
+            ],
+            "8": [
+              12,
+              98,
+              358,
+              282
+            ],
+            "32": [
+              13,
+              99,
+              358,
+              281
+            ],
+            "128": [
+              14,
+              99,
+              357,
+              280
+            ],
+            "240": [
+              16,
+              102,
+              357,
+              279
+            ]
+          },
+          "groundYLocal": 281,
+          "solidMargin": [
+            13,
+            99,
+            26,
+            60
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            0,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              14,
+              2,
+              380,
+              341
+            ],
+            "8": [
+              16,
+              63,
+              355,
+              263
+            ],
+            "32": [
+              16,
+              64,
+              355,
+              263
+            ],
+            "128": [
+              17,
+              65,
+              354,
+              262
+            ],
+            "240": [
+              19,
+              66,
+              354,
+              260
+            ]
+          },
+          "groundYLocal": 263,
+          "solidMargin": [
+            16,
+            64,
+            29,
+            78
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            384,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              9,
+              10,
+              384,
+              327
+            ],
+            "8": [
+              16,
+              87,
+              358,
+              264
+            ],
+            "32": [
+              16,
+              88,
+              358,
+              264
+            ],
+            "128": [
+              17,
+              88,
+              357,
+              263
+            ],
+            "240": [
+              18,
+              89,
+              357,
+              262
+            ]
+          },
+          "groundYLocal": 264,
+          "solidMargin": [
+            16,
+            88,
+            26,
+            77
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceCell": [
+            768,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              2,
+              376,
+              341
+            ],
+            "8": [
+              13,
+              94,
+              347,
+              266
+            ],
+            "32": [
+              14,
+              94,
+              346,
+              266
+            ],
+            "128": [
+              15,
+              95,
+              346,
+              265
+            ],
+            "240": [
+              17,
+              98,
+              345,
+              264
+            ]
+          },
+          "groundYLocal": 266,
+          "solidMargin": [
+            14,
+            94,
+            38,
+            75
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceCell": [
+            1152,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              9,
+              10,
+              368,
+              297
+            ],
+            "8": [
+              13,
+              115,
+              364,
+              266
+            ],
+            "32": [
+              13,
+              115,
+              362,
+              266
+            ],
+            "128": [
+              14,
+              115,
+              362,
+              265
+            ],
+            "240": [
+              15,
+              118,
+              361,
+              264
+            ]
+          },
+          "groundYLocal": 266,
+          "solidMargin": [
+            13,
+            115,
+            22,
+            75
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceCell": [
+            0,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              11,
+              61,
+              384,
+              275
+            ],
+            "8": [
+              13,
+              123,
+              368,
+              267
+            ],
+            "32": [
+              13,
+              123,
+              368,
+              267
+            ],
+            "128": [
+              14,
+              124,
+              368,
+              266
+            ],
+            "240": [
+              17,
+              126,
+              367,
+              265
+            ]
+          },
+          "groundYLocal": 267,
+          "solidMargin": [
+            13,
+            123,
+            16,
+            74
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceCell": [
+            384,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              1,
+              382,
+              265
+            ],
+            "8": [
+              11,
+              132,
+              366,
+              263
+            ],
+            "32": [
+              12,
+              133,
+              365,
+              263
+            ],
+            "128": [
+              12,
+              133,
+              365,
+              262
+            ],
+            "240": [
+              15,
+              135,
+              364,
+              261
+            ]
+          },
+          "groundYLocal": 263,
+          "solidMargin": [
+            12,
+            133,
+            19,
+            78
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceCell": [
+            768,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              7,
+              1,
+              370,
+              266
+            ],
+            "8": [
+              11,
+              137,
+              367,
+              262
+            ],
+            "32": [
+              12,
+              138,
+              367,
+              262
+            ],
+            "128": [
+              13,
+              138,
+              366,
+              262
+            ],
+            "240": [
+              15,
+              140,
+              366,
+              261
+            ]
+          },
+          "groundYLocal": 262,
+          "solidMargin": [
+            12,
+            138,
+            17,
+            79
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceCell": [
+            1152,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              9,
+              19,
+              369,
+              316
+            ],
+            "8": [
+              11,
+              137,
+              367,
+              262
+            ],
+            "32": [
+              12,
+              137,
+              367,
+              262
+            ],
+            "128": [
+              12,
+              138,
+              366,
+              261
+            ],
+            "240": [
+              14,
+              140,
+              366,
+              261
+            ]
+          },
+          "groundYLocal": 262,
+          "solidMargin": [
+            12,
+            137,
+            17,
+            79
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 1114083,
+        "oneToSeven": 59711,
+        "eightPlus": 399070,
+        "thirtyTwoPlus": 393869
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/canopy-prowler-actions.png",
+      "bytes": 1920083,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              49,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              131,
+              369,
+              255
+            ],
+            "32": [
+              19,
+              131,
+              369,
+              254
+            ],
+            "128": [
+              19,
+              132,
+              368,
+              254
+            ],
+            "240": [
+              20,
+              134,
+              367,
+              250
+            ]
+          },
+          "groundYLocal": 254,
+          "solidMargin": [
+            19,
+            131,
+            15,
+            87
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              43,
+              384,
+              324
+            ],
+            "8": [
+              13,
+              134,
+              366,
+              254
+            ],
+            "32": [
+              14,
+              135,
+              365,
+              254
+            ],
+            "128": [
+              14,
+              135,
+              365,
+              253
+            ],
+            "240": [
+              15,
+              136,
+              364,
+              251
+            ]
+          },
+          "groundYLocal": 254,
+          "solidMargin": [
+            14,
+            135,
+            19,
+            87
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              49,
+              384,
+              338
+            ],
+            "8": [
+              10,
+              142,
+              380,
+              252
+            ],
+            "32": [
+              10,
+              142,
+              380,
+              252
+            ],
+            "128": [
+              11,
+              143,
+              380,
+              251
+            ],
+            "240": [
+              12,
+              144,
+              379,
+              250
+            ]
+          },
+          "groundYLocal": 252,
+          "solidMargin": [
+            10,
+            142,
+            4,
+            89
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              49,
+              366,
+              317
+            ],
+            "8": [
+              7,
+              136,
+              350,
+              254
+            ],
+            "32": [
+              7,
+              136,
+              349,
+              254
+            ],
+            "128": [
+              8,
+              136,
+              349,
+              254
+            ],
+            "240": [
+              9,
+              137,
+              348,
+              250
+            ]
+          },
+          "groundYLocal": 254,
+          "solidMargin": [
+            7,
+            136,
+            35,
+            87
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            0,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              378,
+              331
+            ],
+            "8": [
+              21,
+              126,
+              336,
+              254
+            ],
+            "32": [
+              21,
+              126,
+              336,
+              253
+            ],
+            "128": [
+              22,
+              127,
+              335,
+              252
+            ],
+            "240": [
+              23,
+              128,
+              334,
+              252
+            ]
+          },
+          "groundYLocal": 253,
+          "solidMargin": [
+            21,
+            126,
+            48,
+            88
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            384,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              5,
+              16,
+              384,
+              341
+            ],
+            "8": [
+              17,
+              134,
+              358,
+              256
+            ],
+            "32": [
+              18,
+              134,
+              358,
+              255
+            ],
+            "128": [
+              18,
+              135,
+              357,
+              254
+            ],
+            "240": [
+              19,
+              137,
+              356,
+              252
+            ]
+          },
+          "groundYLocal": 255,
+          "solidMargin": [
+            18,
+            134,
+            26,
+            86
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceCell": [
+            768,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              4,
+              384,
+              333
+            ],
+            "8": [
+              8,
+              142,
+              358,
+              257
+            ],
+            "32": [
+              10,
+              142,
+              357,
+              257
+            ],
+            "128": [
+              10,
+              143,
+              357,
+              256
+            ],
+            "240": [
+              11,
+              145,
+              356,
+              253
+            ]
+          },
+          "groundYLocal": 257,
+          "solidMargin": [
+            10,
+            142,
+            27,
+            84
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceCell": [
+            1152,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              6,
+              370,
+              329
+            ],
+            "8": [
+              5,
+              147,
+              361,
+              257
+            ],
+            "32": [
+              5,
+              148,
+              361,
+              256
+            ],
+            "128": [
+              6,
+              148,
+              360,
+              256
+            ],
+            "240": [
+              7,
+              150,
+              357,
+              253
+            ]
+          },
+          "groundYLocal": 256,
+          "solidMargin": [
+            5,
+            148,
+            23,
+            85
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceCell": [
+            0,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              57,
+              384,
+              322
+            ],
+            "8": [
+              16,
+              138,
+              367,
+              242
+            ],
+            "32": [
+              16,
+              139,
+              367,
+              241
+            ],
+            "128": [
+              16,
+              140,
+              367,
+              241
+            ],
+            "240": [
+              17,
+              141,
+              365,
+              239
+            ]
+          },
+          "groundYLocal": 241,
+          "solidMargin": [
+            16,
+            139,
+            17,
+            100
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceCell": [
+            384,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              1,
+              384,
+              322
+            ],
+            "8": [
+              14,
+              149,
+              370,
+              243
+            ],
+            "32": [
+              14,
+              149,
+              370,
+              241
+            ],
+            "128": [
+              15,
+              149,
+              370,
+              241
+            ],
+            "240": [
+              16,
+              151,
+              368,
+              239
+            ]
+          },
+          "groundYLocal": 241,
+          "solidMargin": [
+            14,
+            149,
+            14,
+            100
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceCell": [
+            768,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              69,
+              384,
+              326
+            ],
+            "8": [
+              9,
+              153,
+              369,
+              242
+            ],
+            "32": [
+              10,
+              154,
+              368,
+              242
+            ],
+            "128": [
+              10,
+              155,
+              368,
+              241
+            ],
+            "240": [
+              11,
+              156,
+              367,
+              239
+            ]
+          },
+          "groundYLocal": 242,
+          "solidMargin": [
+            10,
+            154,
+            16,
+            99
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceCell": [
+            1152,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              87,
+              371,
+              318
+            ],
+            "8": [
+              6,
+              154,
+              367,
+              242
+            ],
+            "32": [
+              7,
+              156,
+              367,
+              242
+            ],
+            "128": [
+              7,
+              156,
+              367,
+              241
+            ],
+            "240": [
+              9,
+              158,
+              365,
+              239
+            ]
+          },
+          "groundYLocal": 242,
+          "solidMargin": [
+            7,
+            156,
+            17,
+            99
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 1174311,
+        "oneToSeven": 116193,
+        "eightPlus": 282360,
+        "thirtyTwoPlus": 274137
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+      "bytes": 1846115,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              16,
+              192,
+              506,
+              393
+            ],
+            "32": [
+              16,
+              192,
+              506,
+              393
+            ],
+            "128": [
+              16,
+              193,
+              505,
+              392
+            ],
+            "240": [
+              17,
+              193,
+              505,
+              389
+            ]
+          },
+          "groundYLocal": 393,
+          "solidMargin": [
+            16,
+            192,
+            6,
+            119
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              15,
+              192,
+              497,
+              388
+            ],
+            "32": [
+              16,
+              192,
+              496,
+              388
+            ],
+            "128": [
+              16,
+              193,
+              496,
+              387
+            ],
+            "240": [
+              17,
+              194,
+              495,
+              385
+            ]
+          },
+          "groundYLocal": 388,
+          "solidMargin": [
+            16,
+            192,
+            16,
+            124
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              16,
+              192,
+              496,
+              389
+            ],
+            "32": [
+              16,
+              192,
+              496,
+              388
+            ],
+            "128": [
+              16,
+              193,
+              496,
+              387
+            ],
+            "240": [
+              17,
+              193,
+              495,
+              386
+            ]
+          },
+          "groundYLocal": 388,
+          "solidMargin": [
+            16,
+            192,
+            16,
+            124
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              17,
+              192,
+              497,
+              388
+            ],
+            "32": [
+              17,
+              192,
+              496,
+              387
+            ],
+            "128": [
+              17,
+              193,
+              496,
+              386
+            ],
+            "240": [
+              18,
+              194,
+              495,
+              384
+            ]
+          },
+          "groundYLocal": 387,
+          "solidMargin": [
+            17,
+            192,
+            16,
+            125
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              16,
+              204,
+              482,
+              369
+            ],
+            "32": [
+              16,
+              205,
+              482,
+              369
+            ],
+            "128": [
+              17,
+              205,
+              481,
+              369
+            ],
+            "240": [
+              17,
+              206,
+              481,
+              368
+            ]
+          },
+          "groundYLocal": 369,
+          "solidMargin": [
+            16,
+            205,
+            30,
+            143
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              511,
+              512
+            ],
+            "8": [
+              16,
+              206,
+              479,
+              361
+            ],
+            "32": [
+              16,
+              207,
+              478,
+              361
+            ],
+            "128": [
+              16,
+              207,
+              478,
+              360
+            ],
+            "240": [
+              17,
+              208,
+              477,
+              356
+            ]
+          },
+          "groundYLocal": 361,
+          "solidMargin": [
+            16,
+            207,
+            34,
+            151
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 1076545,
+        "oneToSeven": 217160,
+        "eightPlus": 279159,
+        "thirtyTwoPlus": 270552
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/ash-salamander-actions.png",
+      "bytes": 2063253,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              17,
+              138,
+              365,
+              265
+            ],
+            "32": [
+              19,
+              138,
+              364,
+              264
+            ],
+            "128": [
+              20,
+              138,
+              364,
+              263
+            ],
+            "240": [
+              21,
+              140,
+              363,
+              262
+            ]
+          },
+          "groundYLocal": 264,
+          "solidMargin": [
+            19,
+            138,
+            20,
+            77
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              129,
+              364,
+              264
+            ],
+            "32": [
+              21,
+              129,
+              363,
+              264
+            ],
+            "128": [
+              21,
+              130,
+              362,
+              263
+            ],
+            "240": [
+              23,
+              133,
+              361,
+              261
+            ]
+          },
+          "groundYLocal": 264,
+          "solidMargin": [
+            21,
+            129,
+            21,
+            77
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              5,
+              384,
+              341
+            ],
+            "8": [
+              17,
+              122,
+              368,
+              260
+            ],
+            "32": [
+              18,
+              123,
+              367,
+              259
+            ],
+            "128": [
+              19,
+              124,
+              367,
+              258
+            ],
+            "240": [
+              20,
+              125,
+              366,
+              257
+            ]
+          },
+          "groundYLocal": 259,
+          "solidMargin": [
+            18,
+            123,
+            17,
+            82
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              17,
+              130,
+              366,
+              260
+            ],
+            "32": [
+              19,
+              131,
+              364,
+              259
+            ],
+            "128": [
+              20,
+              131,
+              364,
+              259
+            ],
+            "240": [
+              21,
+              133,
+              363,
+              257
+            ]
+          },
+          "groundYLocal": 259,
+          "solidMargin": [
+            19,
+            131,
+            20,
+            82
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            0,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              90,
+              358,
+              264
+            ],
+            "32": [
+              19,
+              91,
+              358,
+              263
+            ],
+            "128": [
+              20,
+              92,
+              357,
+              262
+            ],
+            "240": [
+              21,
+              92,
+              356,
+              260
+            ]
+          },
+          "groundYLocal": 263,
+          "solidMargin": [
+            19,
+            91,
+            26,
+            78
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            384,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              19,
+              120,
+              366,
+              265
+            ],
+            "32": [
+              21,
+              122,
+              365,
+              265
+            ],
+            "128": [
+              21,
+              123,
+              364,
+              264
+            ],
+            "240": [
+              22,
+              124,
+              364,
+              263
+            ]
+          },
+          "groundYLocal": 265,
+          "solidMargin": [
+            21,
+            122,
+            19,
+            76
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceCell": [
+            768,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              17,
+              125,
+              367,
+              272
+            ],
+            "32": [
+              19,
+              127,
+              366,
+              272
+            ],
+            "128": [
+              20,
+              128,
+              365,
+              271
+            ],
+            "240": [
+              21,
+              129,
+              365,
+              269
+            ]
+          },
+          "groundYLocal": 272,
+          "solidMargin": [
+            19,
+            127,
+            18,
+            69
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceCell": [
+            1152,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              137,
+              365,
+              266
+            ],
+            "32": [
+              20,
+              138,
+              364,
+              266
+            ],
+            "128": [
+              20,
+              139,
+              363,
+              266
+            ],
+            "240": [
+              22,
+              141,
+              362,
+              264
+            ]
+          },
+          "groundYLocal": 266,
+          "solidMargin": [
+            20,
+            138,
+            20,
+            75
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceCell": [
+            0,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              151,
+              366,
+              270
+            ],
+            "32": [
+              19,
+              152,
+              366,
+              270
+            ],
+            "128": [
+              20,
+              152,
+              365,
+              269
+            ],
+            "240": [
+              21,
+              155,
+              364,
+              267
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            19,
+            152,
+            18,
+            71
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceCell": [
+            384,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              167,
+              369,
+              270
+            ],
+            "32": [
+              19,
+              167,
+              368,
+              270
+            ],
+            "128": [
+              20,
+              168,
+              368,
+              269
+            ],
+            "240": [
+              21,
+              169,
+              366,
+              267
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            19,
+            167,
+            16,
+            71
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceCell": [
+            768,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              334
+            ],
+            "8": [
+              16,
+              169,
+              369,
+              270
+            ],
+            "32": [
+              18,
+              170,
+              368,
+              270
+            ],
+            "128": [
+              18,
+              171,
+              368,
+              269
+            ],
+            "240": [
+              19,
+              172,
+              366,
+              268
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            18,
+            170,
+            16,
+            71
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceCell": [
+            1152,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              328
+            ],
+            "8": [
+              18,
+              170,
+              368,
+              270
+            ],
+            "32": [
+              18,
+              171,
+              368,
+              270
+            ],
+            "128": [
+              19,
+              172,
+              367,
+              269
+            ],
+            "240": [
+              19,
+              173,
+              366,
+              268
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            18,
+            171,
+            16,
+            71
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 357964,
+        "oneToSeven": 851815,
+        "eightPlus": 363085,
+        "thirtyTwoPlus": 346434
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+      "bytes": 1592914,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              64,
+              512,
+              512
+            ],
+            "8": [
+              32,
+              209,
+              489,
+              359
+            ],
+            "32": [
+              32,
+              209,
+              489,
+              359
+            ],
+            "128": [
+              33,
+              210,
+              488,
+              358
+            ],
+            "240": [
+              34,
+              211,
+              488,
+              357
+            ]
+          },
+          "groundYLocal": 359,
+          "solidMargin": [
+            32,
+            209,
+            23,
+            153
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              30,
+              512,
+              512
+            ],
+            "8": [
+              32,
+              211,
+              474,
+              357
+            ],
+            "32": [
+              32,
+              212,
+              474,
+              357
+            ],
+            "128": [
+              33,
+              212,
+              473,
+              356
+            ],
+            "240": [
+              34,
+              213,
+              472,
+              355
+            ]
+          },
+          "groundYLocal": 357,
+          "solidMargin": [
+            32,
+            212,
+            38,
+            155
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              55,
+              488,
+              512
+            ],
+            "8": [
+              25,
+              211,
+              479,
+              359
+            ],
+            "32": [
+              26,
+              212,
+              479,
+              359
+            ],
+            "128": [
+              26,
+              212,
+              478,
+              358
+            ],
+            "240": [
+              27,
+              213,
+              478,
+              356
+            ]
+          },
+          "groundYLocal": 359,
+          "solidMargin": [
+            26,
+            212,
+            33,
+            153
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              32,
+              193,
+              488,
+              339
+            ],
+            "32": [
+              33,
+              193,
+              487,
+              339
+            ],
+            "128": [
+              33,
+              194,
+              487,
+              338
+            ],
+            "240": [
+              34,
+              195,
+              486,
+              336
+            ]
+          },
+          "groundYLocal": 339,
+          "solidMargin": [
+            33,
+            193,
+            25,
+            173
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              32,
+              210,
+              477,
+              338
+            ],
+            "32": [
+              32,
+              210,
+              477,
+              337
+            ],
+            "128": [
+              33,
+              211,
+              477,
+              337
+            ],
+            "240": [
+              33,
+              212,
+              476,
+              336
+            ]
+          },
+          "groundYLocal": 337,
+          "solidMargin": [
+            32,
+            210,
+            35,
+            175
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              1,
+              494,
+              512
+            ],
+            "8": [
+              26,
+              223,
+              482,
+              334
+            ],
+            "32": [
+              26,
+              223,
+              481,
+              334
+            ],
+            "128": [
+              26,
+              224,
+              481,
+              334
+            ],
+            "240": [
+              27,
+              225,
+              480,
+              333
+            ]
+          },
+          "groundYLocal": 334,
+          "solidMargin": [
+            26,
+            223,
+            31,
+            178
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 1261198,
+        "oneToSeven": 73996,
+        "eightPlus": 237670,
+        "thirtyTwoPlus": 233834
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+      "bytes": 2047927,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              20,
+              81,
+              355,
+              284
+            ],
+            "32": [
+              20,
+              81,
+              354,
+              283
+            ],
+            "128": [
+              21,
+              82,
+              350,
+              282
+            ],
+            "240": [
+              31,
+              86,
+              333,
+              281
+            ]
+          },
+          "groundYLocal": 283,
+          "solidMargin": [
+            20,
+            81,
+            30,
+            58
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              79,
+              369,
+              284
+            ],
+            "32": [
+              19,
+              79,
+              368,
+              283
+            ],
+            "128": [
+              19,
+              80,
+              362,
+              282
+            ],
+            "240": [
+              22,
+              82,
+              338,
+              280
+            ]
+          },
+          "groundYLocal": 283,
+          "solidMargin": [
+            19,
+            79,
+            16,
+            58
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              7,
+              384,
+              341
+            ],
+            "8": [
+              7,
+              98,
+              376,
+              283
+            ],
+            "32": [
+              7,
+              98,
+              375,
+              283
+            ],
+            "128": [
+              8,
+              99,
+              370,
+              282
+            ],
+            "240": [
+              17,
+              103,
+              357,
+              280
+            ]
+          },
+          "groundYLocal": 283,
+          "solidMargin": [
+            7,
+            98,
+            9,
+            58
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              13,
+              80,
+              357,
+              284
+            ],
+            "32": [
+              13,
+              80,
+              356,
+              283
+            ],
+            "128": [
+              14,
+              81,
+              352,
+              281
+            ],
+            "240": [
+              18,
+              85,
+              334,
+              280
+            ]
+          },
+          "groundYLocal": 283,
+          "solidMargin": [
+            13,
+            80,
+            28,
+            58
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            0,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              18,
+              31,
+              359,
+              273
+            ],
+            "32": [
+              18,
+              34,
+              358,
+              272
+            ],
+            "128": [
+              19,
+              35,
+              353,
+              271
+            ],
+            "240": [
+              21,
+              36,
+              336,
+              270
+            ]
+          },
+          "groundYLocal": 272,
+          "solidMargin": [
+            18,
+            34,
+            26,
+            69
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            384,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              14,
+              60,
+              364,
+              273
+            ],
+            "32": [
+              14,
+              61,
+              363,
+              272
+            ],
+            "128": [
+              15,
+              62,
+              361,
+              271
+            ],
+            "240": [
+              16,
+              63,
+              338,
+              269
+            ]
+          },
+          "groundYLocal": 272,
+          "solidMargin": [
+            14,
+            61,
+            21,
+            69
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceCell": [
+            768,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              11,
+              88,
+              361,
+              274
+            ],
+            "32": [
+              11,
+              88,
+              360,
+              273
+            ],
+            "128": [
+              12,
+              90,
+              354,
+              272
+            ],
+            "240": [
+              16,
+              92,
+              336,
+              270
+            ]
+          },
+          "groundYLocal": 273,
+          "solidMargin": [
+            11,
+            88,
+            24,
+            68
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceCell": [
+            1152,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              11,
+              118,
+              370,
+              274
+            ],
+            "32": [
+              11,
+              120,
+              369,
+              273
+            ],
+            "128": [
+              12,
+              121,
+              365,
+              272
+            ],
+            "240": [
+              16,
+              124,
+              343,
+              271
+            ]
+          },
+          "groundYLocal": 273,
+          "solidMargin": [
+            11,
+            120,
+            15,
+            68
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceCell": [
+            0,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              14,
+              129,
+              370,
+              269
+            ],
+            "32": [
+              15,
+              130,
+              369,
+              269
+            ],
+            "128": [
+              15,
+              131,
+              367,
+              268
+            ],
+            "240": [
+              25,
+              133,
+              345,
+              267
+            ]
+          },
+          "groundYLocal": 269,
+          "solidMargin": [
+            15,
+            130,
+            15,
+            72
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceCell": [
+            384,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              334
+            ],
+            "8": [
+              11,
+              163,
+              370,
+              270
+            ],
+            "32": [
+              13,
+              164,
+              370,
+              270
+            ],
+            "128": [
+              13,
+              165,
+              365,
+              268
+            ],
+            "240": [
+              16,
+              167,
+              354,
+              267
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            13,
+            164,
+            14,
+            71
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceCell": [
+            768,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              324
+            ],
+            "8": [
+              16,
+              178,
+              371,
+              270
+            ],
+            "32": [
+              16,
+              178,
+              370,
+              270
+            ],
+            "128": [
+              17,
+              178,
+              367,
+              269
+            ],
+            "240": [
+              17,
+              180,
+              355,
+              268
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            16,
+            178,
+            14,
+            71
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceCell": [
+            1152,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              16,
+              179,
+              369,
+              271
+            ],
+            "32": [
+              16,
+              180,
+              369,
+              271
+            ],
+            "128": [
+              16,
+              180,
+              364,
+              269
+            ],
+            "240": [
+              17,
+              182,
+              355,
+              267
+            ]
+          },
+          "groundYLocal": 271,
+          "solidMargin": [
+            16,
+            180,
+            15,
+            70
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 739303,
+        "oneToSeven": 512741,
+        "eightPlus": 320820,
+        "thirtyTwoPlus": 303991
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+      "bytes": 1934401,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "8": [
+              17,
+              149,
+              506,
+              407
+            ],
+            "32": [
+              17,
+              151,
+              505,
+              406
+            ],
+            "128": [
+              18,
+              152,
+              500,
+              406
+            ],
+            "240": [
+              31,
+              156,
+              485,
+              404
+            ]
+          },
+          "groundYLocal": 406,
+          "solidMargin": [
+            17,
+            151,
+            7,
+            106
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "8": [
+              19,
+              153,
+              486,
+              407
+            ],
+            "32": [
+              19,
+              153,
+              484,
+              406
+            ],
+            "128": [
+              20,
+              155,
+              481,
+              405
+            ],
+            "240": [
+              32,
+              158,
+              466,
+              404
+            ]
+          },
+          "groundYLocal": 406,
+          "solidMargin": [
+            19,
+            153,
+            28,
+            106
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              1,
+              512,
+              512
+            ],
+            "8": [
+              0,
+              157,
+              490,
+              408
+            ],
+            "32": [
+              1,
+              158,
+              490,
+              408
+            ],
+            "128": [
+              2,
+              159,
+              484,
+              407
+            ],
+            "240": [
+              7,
+              162,
+              468,
+              405
+            ]
+          },
+          "groundYLocal": 408,
+          "solidMargin": [
+            1,
+            158,
+            22,
+            104
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              17,
+              157,
+              504,
+              395
+            ],
+            "32": [
+              17,
+              158,
+              504,
+              394
+            ],
+            "128": [
+              18,
+              159,
+              501,
+              393
+            ],
+            "240": [
+              23,
+              162,
+              479,
+              391
+            ]
+          },
+          "groundYLocal": 394,
+          "solidMargin": [
+            17,
+            158,
+            8,
+            118
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              12,
+              171,
+              488,
+              391
+            ],
+            "32": [
+              13,
+              172,
+              487,
+              391
+            ],
+            "128": [
+              14,
+              173,
+              485,
+              390
+            ],
+            "240": [
+              22,
+              177,
+              464,
+              388
+            ]
+          },
+          "groundYLocal": 391,
+          "solidMargin": [
+            13,
+            172,
+            25,
+            121
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              8,
+              195,
+              487,
+              386
+            ],
+            "32": [
+              9,
+              196,
+              487,
+              385
+            ],
+            "128": [
+              10,
+              197,
+              486,
+              385
+            ],
+            "240": [
+              22,
+              198,
+              485,
+              384
+            ]
+          },
+          "groundYLocal": 385,
+          "solidMargin": [
+            9,
+            196,
+            25,
+            127
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 857627,
+        "oneToSeven": 411385,
+        "eightPlus": 303852,
+        "thirtyTwoPlus": 291659
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/spore-bearer-actions.png",
+      "bytes": 2258779,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              15,
+              384,
+              341
+            ],
+            "8": [
+              47,
+              66,
+              336,
+              274
+            ],
+            "32": [
+              48,
+              66,
+              336,
+              273
+            ],
+            "128": [
+              48,
+              67,
+              335,
+              273
+            ],
+            "240": [
+              49,
+              68,
+              324,
+              271
+            ]
+          },
+          "groundYLocal": 273,
+          "solidMargin": [
+            48,
+            66,
+            48,
+            68
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              25,
+              384,
+              341
+            ],
+            "8": [
+              45,
+              64,
+              336,
+              272
+            ],
+            "32": [
+              45,
+              64,
+              336,
+              272
+            ],
+            "128": [
+              46,
+              65,
+              335,
+              271
+            ],
+            "240": [
+              47,
+              65,
+              324,
+              270
+            ]
+          },
+          "groundYLocal": 272,
+          "solidMargin": [
+            45,
+            64,
+            48,
+            69
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              21,
+              384,
+              340
+            ],
+            "8": [
+              34,
+              76,
+              352,
+              272
+            ],
+            "32": [
+              34,
+              76,
+              352,
+              272
+            ],
+            "128": [
+              35,
+              77,
+              351,
+              271
+            ],
+            "240": [
+              35,
+              78,
+              337,
+              270
+            ]
+          },
+          "groundYLocal": 272,
+          "solidMargin": [
+            34,
+            76,
+            32,
+            69
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              17,
+              368,
+              328
+            ],
+            "8": [
+              49,
+              63,
+              335,
+              272
+            ],
+            "32": [
+              49,
+              63,
+              335,
+              271
+            ],
+            "128": [
+              50,
+              63,
+              334,
+              271
+            ],
+            "240": [
+              51,
+              64,
+              332,
+              270
+            ]
+          },
+          "groundYLocal": 271,
+          "solidMargin": [
+            49,
+            63,
+            49,
+            70
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            0,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              339
+            ],
+            "8": [
+              46,
+              43,
+              327,
+              268
+            ],
+            "32": [
+              47,
+              44,
+              327,
+              268
+            ],
+            "128": [
+              47,
+              44,
+              326,
+              268
+            ],
+            "240": [
+              48,
+              45,
+              309,
+              267
+            ]
+          },
+          "groundYLocal": 268,
+          "solidMargin": [
+            47,
+            44,
+            57,
+            73
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            384,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              43,
+              56,
+              328,
+              265
+            ],
+            "32": [
+              44,
+              56,
+              328,
+              265
+            ],
+            "128": [
+              44,
+              57,
+              327,
+              264
+            ],
+            "240": [
+              45,
+              58,
+              318,
+              263
+            ]
+          },
+          "groundYLocal": 265,
+          "solidMargin": [
+            44,
+            56,
+            56,
+            76
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceCell": [
+            768,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              2,
+              384,
+              341
+            ],
+            "8": [
+              33,
+              67,
+              336,
+              266
+            ],
+            "32": [
+              34,
+              67,
+              336,
+              266
+            ],
+            "128": [
+              34,
+              68,
+              335,
+              265
+            ],
+            "240": [
+              36,
+              69,
+              332,
+              264
+            ]
+          },
+          "groundYLocal": 266,
+          "solidMargin": [
+            34,
+            67,
+            48,
+            75
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceCell": [
+            1152,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              5,
+              378,
+              341
+            ],
+            "8": [
+              45,
+              88,
+              345,
+              266
+            ],
+            "32": [
+              45,
+              88,
+              345,
+              265
+            ],
+            "128": [
+              46,
+              89,
+              344,
+              265
+            ],
+            "240": [
+              48,
+              90,
+              332,
+              264
+            ]
+          },
+          "groundYLocal": 265,
+          "solidMargin": [
+            45,
+            88,
+            39,
+            76
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceCell": [
+            0,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              18,
+              384,
+              322
+            ],
+            "8": [
+              41,
+              93,
+              343,
+              264
+            ],
+            "32": [
+              42,
+              94,
+              343,
+              263
+            ],
+            "128": [
+              42,
+              94,
+              342,
+              263
+            ],
+            "240": [
+              43,
+              96,
+              340,
+              262
+            ]
+          },
+          "groundYLocal": 263,
+          "solidMargin": [
+            42,
+            94,
+            41,
+            78
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceCell": [
+            384,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              310
+            ],
+            "8": [
+              40,
+              103,
+              349,
+              264
+            ],
+            "32": [
+              40,
+              103,
+              349,
+              263
+            ],
+            "128": [
+              41,
+              103,
+              348,
+              263
+            ],
+            "240": [
+              43,
+              104,
+              348,
+              262
+            ]
+          },
+          "groundYLocal": 263,
+          "solidMargin": [
+            40,
+            103,
+            35,
+            78
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceCell": [
+            768,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              1,
+              384,
+              324
+            ],
+            "8": [
+              35,
+              109,
+              347,
+              265
+            ],
+            "32": [
+              35,
+              110,
+              347,
+              265
+            ],
+            "128": [
+              36,
+              110,
+              347,
+              264
+            ],
+            "240": [
+              37,
+              111,
+              325,
+              262
+            ]
+          },
+          "groundYLocal": 265,
+          "solidMargin": [
+            35,
+            110,
+            37,
+            76
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceCell": [
+            1152,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              1,
+              0,
+              368,
+              323
+            ],
+            "8": [
+              36,
+              112,
+              345,
+              267
+            ],
+            "32": [
+              36,
+              112,
+              345,
+              267
+            ],
+            "128": [
+              37,
+              113,
+              345,
+              266
+            ],
+            "240": [
+              38,
+              114,
+              342,
+              262
+            ]
+          },
+          "groundYLocal": 267,
+          "solidMargin": [
+            36,
+            112,
+            39,
+            74
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 1058600,
+        "oneToSeven": 116721,
+        "eightPlus": 397543,
+        "thirtyTwoPlus": 388549
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+      "bytes": 2173976,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              7,
+              512,
+              512
+            ],
+            "8": [
+              37,
+              92,
+              475,
+              418
+            ],
+            "32": [
+              39,
+              93,
+              474,
+              417
+            ],
+            "128": [
+              39,
+              93,
+              474,
+              417
+            ],
+            "240": [
+              40,
+              95,
+              473,
+              416
+            ]
+          },
+          "groundYLocal": 417,
+          "solidMargin": [
+            39,
+            93,
+            38,
+            95
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              7,
+              512,
+              512
+            ],
+            "8": [
+              37,
+              92,
+              475,
+              416
+            ],
+            "32": [
+              38,
+              93,
+              474,
+              416
+            ],
+            "128": [
+              39,
+              94,
+              474,
+              415
+            ],
+            "240": [
+              40,
+              95,
+              473,
+              414
+            ]
+          },
+          "groundYLocal": 416,
+          "solidMargin": [
+            38,
+            93,
+            38,
+            96
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              3,
+              511,
+              512
+            ],
+            "8": [
+              39,
+              91,
+              475,
+              417
+            ],
+            "32": [
+              39,
+              92,
+              474,
+              417
+            ],
+            "128": [
+              40,
+              93,
+              474,
+              416
+            ],
+            "240": [
+              40,
+              94,
+              473,
+              415
+            ]
+          },
+          "groundYLocal": 417,
+          "solidMargin": [
+            39,
+            92,
+            38,
+            95
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              38,
+              93,
+              475,
+              407
+            ],
+            "32": [
+              39,
+              94,
+              475,
+              407
+            ],
+            "128": [
+              39,
+              94,
+              474,
+              406
+            ],
+            "240": [
+              40,
+              95,
+              473,
+              405
+            ]
+          },
+          "groundYLocal": 407,
+          "solidMargin": [
+            39,
+            94,
+            37,
+            105
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              41,
+              133,
+              475,
+              392
+            ],
+            "32": [
+              41,
+              133,
+              475,
+              392
+            ],
+            "128": [
+              41,
+              134,
+              475,
+              391
+            ],
+            "240": [
+              42,
+              135,
+              474,
+              391
+            ]
+          },
+          "groundYLocal": 392,
+          "solidMargin": [
+            41,
+            133,
+            37,
+            120
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              509,
+              512
+            ],
+            "8": [
+              40,
+              149,
+              475,
+              390
+            ],
+            "32": [
+              40,
+              150,
+              475,
+              390
+            ],
+            "128": [
+              41,
+              151,
+              474,
+              389
+            ],
+            "240": [
+              44,
+              152,
+              473,
+              388
+            ]
+          },
+          "groundYLocal": 390,
+          "solidMargin": [
+            40,
+            150,
+            37,
+            122
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 935029,
+        "oneToSeven": 220181,
+        "eightPlus": 417654,
+        "thirtyTwoPlus": 410256
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+      "bytes": 2079228,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              13,
+              91,
+              352,
+              271
+            ],
+            "32": [
+              14,
+              92,
+              352,
+              270
+            ],
+            "128": [
+              14,
+              92,
+              351,
+              270
+            ],
+            "240": [
+              16,
+              95,
+              351,
+              268
+            ]
+          },
+          "groundYLocal": 270,
+          "solidMargin": [
+            14,
+            92,
+            32,
+            71
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              3,
+              384,
+              341
+            ],
+            "8": [
+              12,
+              90,
+              370,
+              267
+            ],
+            "32": [
+              12,
+              90,
+              370,
+              267
+            ],
+            "128": [
+              13,
+              91,
+              369,
+              266
+            ],
+            "240": [
+              16,
+              93,
+              364,
+              263
+            ]
+          },
+          "groundYLocal": 267,
+          "solidMargin": [
+            12,
+            90,
+            14,
+            74
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              13,
+              102,
+              383,
+              266
+            ],
+            "32": [
+              13,
+              102,
+              383,
+              265
+            ],
+            "128": [
+              14,
+              103,
+              382,
+              264
+            ],
+            "240": [
+              19,
+              106,
+              381,
+              263
+            ]
+          },
+          "groundYLocal": 265,
+          "solidMargin": [
+            13,
+            102,
+            1,
+            76
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              9,
+              384,
+              341
+            ],
+            "8": [
+              16,
+              89,
+              355,
+              267
+            ],
+            "32": [
+              17,
+              90,
+              354,
+              266
+            ],
+            "128": [
+              17,
+              90,
+              354,
+              265
+            ],
+            "240": [
+              23,
+              92,
+              353,
+              264
+            ]
+          },
+          "groundYLocal": 266,
+          "solidMargin": [
+            17,
+            90,
+            30,
+            75
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            0,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              17,
+              60,
+              358,
+              263
+            ],
+            "32": [
+              18,
+              62,
+              358,
+              263
+            ],
+            "128": [
+              18,
+              62,
+              357,
+              262
+            ],
+            "240": [
+              20,
+              63,
+              356,
+              260
+            ]
+          },
+          "groundYLocal": 263,
+          "solidMargin": [
+            18,
+            62,
+            26,
+            78
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            384,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              14,
+              76,
+              357,
+              261
+            ],
+            "32": [
+              15,
+              77,
+              357,
+              260
+            ],
+            "128": [
+              16,
+              78,
+              356,
+              260
+            ],
+            "240": [
+              18,
+              80,
+              355,
+              254
+            ]
+          },
+          "groundYLocal": 260,
+          "solidMargin": [
+            15,
+            77,
+            27,
+            81
+          ]
+        },
+        {
+          "cell": 6,
+          "sourceCell": [
+            768,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              13,
+              91,
+              357,
+              259
+            ],
+            "32": [
+              14,
+              92,
+              357,
+              259
+            ],
+            "128": [
+              15,
+              92,
+              356,
+              258
+            ],
+            "240": [
+              19,
+              94,
+              350,
+              256
+            ]
+          },
+          "groundYLocal": 259,
+          "solidMargin": [
+            14,
+            92,
+            27,
+            82
+          ]
+        },
+        {
+          "cell": 7,
+          "sourceCell": [
+            1152,
+            341,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              374,
+              341
+            ],
+            "8": [
+              12,
+              107,
+              354,
+              261
+            ],
+            "32": [
+              13,
+              107,
+              353,
+              260
+            ],
+            "128": [
+              13,
+              108,
+              353,
+              259
+            ],
+            "240": [
+              21,
+              110,
+              352,
+              258
+            ]
+          },
+          "groundYLocal": 260,
+          "solidMargin": [
+            13,
+            107,
+            31,
+            81
+          ]
+        },
+        {
+          "cell": 8,
+          "sourceCell": [
+            0,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              16,
+              119,
+              362,
+              255
+            ],
+            "32": [
+              16,
+              119,
+              360,
+              255
+            ],
+            "128": [
+              17,
+              120,
+              360,
+              254
+            ],
+            "240": [
+              18,
+              122,
+              359,
+              252
+            ]
+          },
+          "groundYLocal": 255,
+          "solidMargin": [
+            16,
+            119,
+            24,
+            86
+          ]
+        },
+        {
+          "cell": 9,
+          "sourceCell": [
+            384,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              13,
+              130,
+              364,
+              251
+            ],
+            "32": [
+              13,
+              130,
+              363,
+              251
+            ],
+            "128": [
+              14,
+              131,
+              362,
+              250
+            ],
+            "240": [
+              21,
+              135,
+              361,
+              248
+            ]
+          },
+          "groundYLocal": 251,
+          "solidMargin": [
+            13,
+            130,
+            21,
+            90
+          ]
+        },
+        {
+          "cell": 10,
+          "sourceCell": [
+            768,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              384,
+              341
+            ],
+            "8": [
+              14,
+              137,
+              366,
+              251
+            ],
+            "32": [
+              14,
+              137,
+              365,
+              251
+            ],
+            "128": [
+              15,
+              138,
+              364,
+              250
+            ],
+            "240": [
+              18,
+              139,
+              363,
+              248
+            ]
+          },
+          "groundYLocal": 251,
+          "solidMargin": [
+            14,
+            137,
+            19,
+            90
+          ]
+        },
+        {
+          "cell": 11,
+          "sourceCell": [
+            1152,
+            682,
+            384,
+            341
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              381,
+              341
+            ],
+            "8": [
+              14,
+              137,
+              365,
+              251
+            ],
+            "32": [
+              14,
+              137,
+              364,
+              251
+            ],
+            "128": [
+              15,
+              137,
+              363,
+              250
+            ],
+            "240": [
+              23,
+              139,
+              362,
+              249
+            ]
+          },
+          "groundYLocal": 251,
+          "solidMargin": [
+            14,
+            137,
+            20,
+            90
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 761099,
+        "oneToSeven": 454301,
+        "eightPlus": 357464,
+        "thirtyTwoPlus": 344220
+      }
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+      "bytes": 1800342,
+      "mode": "RGBA",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699",
+      "measurements": [
+        {
+          "cell": 0,
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              23,
+              175,
+              490,
+              391
+            ],
+            "32": [
+              23,
+              175,
+              490,
+              391
+            ],
+            "128": [
+              24,
+              176,
+              490,
+              390
+            ],
+            "240": [
+              25,
+              177,
+              489,
+              388
+            ]
+          },
+          "groundYLocal": 391,
+          "solidMargin": [
+            23,
+            175,
+            22,
+            121
+          ]
+        },
+        {
+          "cell": 1,
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              23,
+              175,
+              484,
+              396
+            ],
+            "32": [
+              23,
+              175,
+              483,
+              396
+            ],
+            "128": [
+              24,
+              176,
+              483,
+              395
+            ],
+            "240": [
+              25,
+              177,
+              481,
+              388
+            ]
+          },
+          "groundYLocal": 396,
+          "solidMargin": [
+            23,
+            175,
+            29,
+            116
+          ]
+        },
+        {
+          "cell": 2,
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              511,
+              512
+            ],
+            "8": [
+              24,
+              175,
+              483,
+              393
+            ],
+            "32": [
+              24,
+              175,
+              483,
+              393
+            ],
+            "128": [
+              25,
+              176,
+              482,
+              392
+            ],
+            "240": [
+              26,
+              177,
+              481,
+              391
+            ]
+          },
+          "groundYLocal": 393,
+          "solidMargin": [
+            24,
+            175,
+            29,
+            119
+          ]
+        },
+        {
+          "cell": 3,
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              23,
+              175,
+              484,
+              381
+            ],
+            "32": [
+              23,
+              175,
+              484,
+              381
+            ],
+            "128": [
+              24,
+              176,
+              483,
+              380
+            ],
+            "240": [
+              25,
+              177,
+              482,
+              378
+            ]
+          },
+          "groundYLocal": 381,
+          "solidMargin": [
+            23,
+            175,
+            28,
+            131
+          ]
+        },
+        {
+          "cell": 4,
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "8": [
+              23,
+              192,
+              482,
+              377
+            ],
+            "32": [
+              23,
+              193,
+              481,
+              376
+            ],
+            "128": [
+              24,
+              193,
+              481,
+              376
+            ],
+            "240": [
+              26,
+              194,
+              480,
+              374
+            ]
+          },
+          "groundYLocal": 376,
+          "solidMargin": [
+            23,
+            193,
+            31,
+            136
+          ]
+        },
+        {
+          "cell": 5,
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "alphaBoundsLocal": {
+            "1": [
+              0,
+              0,
+              511,
+              512
+            ],
+            "8": [
+              24,
+              196,
+              482,
+              363
+            ],
+            "32": [
+              24,
+              197,
+              482,
+              362
+            ],
+            "128": [
+              25,
+              198,
+              481,
+              361
+            ],
+            "240": [
+              31,
+              199,
+              480,
+              360
+            ]
+          },
+          "groundYLocal": 362,
+          "solidMargin": [
+            24,
+            197,
+            30,
+            150
+          ]
+        }
+      ],
+      "alphaCounts": {
+        "zero": 1000268,
+        "oneToSeven": 291629,
+        "eightPlus": 280967,
+        "thirtyTwoPlus": 274230
+      }
+    }
+  ],
+  "continuity": [
+    {
+      "id": "dune-burrower",
+      "width": 180,
+      "maxHeight": 160,
+      "alphaThreshold": 32,
+      "sourceIdleHeight": 79.220411,
+      "previousWalkHeights": [
+        84.836066,
+        84.836066,
+        85.204918,
+        83.360656
+      ],
+      "currentWalkHeights": [
+        84.836066,
+        84.836066,
+        85.204918,
+        83.360656
+      ],
+      "currentWalkRelativeHeightPercent": [
+        7.0886,
+        7.0886,
+        7.5542,
+        5.2262
+      ],
+      "actionHeights": [
+        93.050847,
+        91.525424,
+        86.949153,
+        92.542373,
+        101.186441,
+        89.491525,
+        87.457627,
+        76.779661,
+        73.220339,
+        66.101695,
+        63.050847,
+        63.559322
+      ],
+      "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+    },
+    {
+      "id": "canopy-prowler",
+      "width": 180,
+      "maxHeight": 160,
+      "alphaThreshold": 32,
+      "sourceIdleHeight": 71.078167,
+      "previousWalkHeights": [
+        91.764706,
+        91.411765,
+        90.0,
+        90.0
+      ],
+      "currentWalkHeights": [
+        73.536585,
+        71.707317,
+        71.707317,
+        71.341463
+      ],
+      "currentWalkRelativeHeightPercent": [
+        3.4588,
+        0.8852,
+        0.8852,
+        0.3704
+      ],
+      "actionHeights": [
+        62.542373,
+        60.508475,
+        55.932203,
+        60.0,
+        64.576271,
+        61.525424,
+        58.474576,
+        54.915254,
+        51.864407,
+        46.779661,
+        44.745763,
+        43.728814
+      ],
+      "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+    },
+    {
+      "id": "ash-salamander",
+      "width": 180,
+      "maxHeight": 160,
+      "alphaThreshold": 32,
+      "sourceIdleHeight": 50.478796,
+      "previousWalkHeights": [
+        61.084337,
+        59.277108,
+        60.722892,
+        60.722892
+      ],
+      "currentWalkHeights": [
+        58.002148,
+        56.068743,
+        56.842105,
+        56.455424
+      ],
+      "currentWalkRelativeHeightPercent": [
+        14.904,
+        11.0739,
+        12.6059,
+        11.8399
+      ],
+      "actionHeights": [
+        63.529412,
+        68.067227,
+        68.571429,
+        64.537815,
+        86.722689,
+        72.10084,
+        73.109244,
+        64.537815,
+        59.495798,
+        51.932773,
+        50.420168,
+        49.915966
+      ],
+      "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+    },
+    {
+      "id": "mire-hydra-young",
+      "width": 180,
+      "maxHeight": 160,
+      "alphaThreshold": 32,
+      "sourceIdleHeight": 88.807947,
+      "previousWalkHeights": [
+        117.176471,
+        116.470588,
+        113.647059,
+        115.058824
+      ],
+      "currentWalkHeights": [
+        91.891892,
+        91.171171,
+        90.09009,
+        85.045045
+      ],
+      "currentWalkRelativeHeightPercent": [
+        3.4726,
+        2.6611,
+        1.4437,
+        -4.2371
+      ],
+      "actionHeights": [
+        102.422535,
+        103.43662,
+        93.802817,
+        102.929577,
+        120.676056,
+        106.985915,
+        93.802817,
+        77.577465,
+        70.478873,
+        53.746479,
+        46.647887,
+        46.140845
+      ],
+      "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+    },
+    {
+      "id": "spore-bearer",
+      "width": 180,
+      "maxHeight": 160,
+      "alphaThreshold": 32,
+      "sourceIdleHeight": 119.331476,
+      "previousWalkHeights": [
+        129.241706,
+        129.668246,
+        129.668246,
+        127.109005
+      ],
+      "currentWalkHeights": [
+        130.324022,
+        129.921788,
+        130.726257,
+        125.899441
+      ],
+      "currentWalkRelativeHeightPercent": [
+        9.2118,
+        8.8747,
+        9.5488,
+        5.504
+      ],
+      "actionHeights": [
+        125.033557,
+        125.637584,
+        118.389262,
+        125.637584,
+        135.302013,
+        126.241611,
+        120.201342,
+        106.912752,
+        102.080537,
+        96.644295,
+        93.624161,
+        93.624161
+      ],
+      "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+    },
+    {
+      "id": "obsidian-sentry",
+      "width": 180,
+      "maxHeight": 160,
+      "alphaThreshold": 32,
+      "sourceIdleHeight": 78.166311,
+      "previousWalkHeights": [
+        87.636364,
+        87.636364,
+        87.636364,
+        86.545455
+      ],
+      "currentWalkHeights": [
+        82.285714,
+        84.190476,
+        83.047619,
+        78.47619
+      ],
+      "currentWalkRelativeHeightPercent": [
+        5.27,
+        7.7069,
+        6.2448,
+        0.3964
+      ],
+      "actionHeights": [
+        91.542857,
+        91.028571,
+        83.828571,
+        90.514286,
+        103.371429,
+        94.114286,
+        85.885714,
+        78.685714,
+        69.942857,
+        62.228571,
+        58.628571,
+        58.628571
+      ],
+      "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+    }
+  ]
+}

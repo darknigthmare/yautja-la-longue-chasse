@@ -1,0 +1,3 @@
+{"phase":"desktop","checks":30,"revision":117,"ticks":105}
+{"phase":"mobile","checks":80,"revision":126,"ticks":114}
+{"status":"passed","checks":94,"captures":4,"output":"/tmp/yautja-v10-search-browser-qualification"}

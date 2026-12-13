@@ -1,0 +1,41 @@
+{
+  "version": 261,
+  "note": "Historical tracked bytes missing only from the sparse local materialization; no runtime substitution or source alteration.",
+  "restored": [
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp",
+      "gitBlob": "09acfa81f489119df9d331d65c9c523d3cddd47e",
+      "sha256": "c4f3c54720791185879de4f118ae975a878573da416ed0bd7939fb279d47ef86",
+      "bytes": 318,
+      "restoredFrom": "read-only git cat-file in original promisor repository"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "gitBlob": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "sha256": "f8b761ee11d88e170eda7b93d85b05723e99b77b837b3d105308af1fe9f16d99",
+      "bytes": 3514,
+      "restoredFrom": "read-only git cat-file in original promisor repository"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-base.png",
+      "gitBlob": "ec121095388b761a17a3bfe4f3be8785ed316f0b",
+      "sha256": "03c1f2cefcccb1e472ddf0c660e1705b5ab95483742ed1bad3ca0c39075821e4",
+      "bytes": 3058,
+      "restoredFrom": "read-only git cat-file in original promisor repository"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-lid.png",
+      "gitBlob": "6e3f8532f0f5cdaa3bc36b16513d5f683fba6971",
+      "sha256": "3692526a696814508907bccc3bbdc25217e5fe8eb9330d0364b9ebf2022086fb",
+      "bytes": 1050,
+      "restoredFrom": "read-only git cat-file in original promisor repository"
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-berserker-reference-body.png",
+      "gitBlob": "950713032156fe4b32f1b4fc4c357181f2ad0e58",
+      "sha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "bytes": 2097604,
+      "restoredFrom": "read-only git cat-file in original promisor repository"
+    }
+  ]
+}

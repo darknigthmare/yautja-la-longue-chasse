@@ -34,6 +34,28 @@ const closeMatrix = (actual, expected) => {
     assert.ok(Math.abs(actual[key] - expected[key]) < 1e-8, `${key}: ${actual[key]} != ${expected[key]}`);
 };
 
+test('City/Super uses its closed-jaw source only while that shell is equipped, in both native hosts', () => {
+  const candidate = '/game/customisation/biomasks/rig-heads/super-reference-city-v2.png';
+  for (const morph of ['classic', 'elder', 'super', 'feral', 'huntress', 'young']) {
+    for (const style of ['reference', 'legacy-clan']) for (const mask of ['city', 'jungle', 'feral', null]) {
+      const appearance = { ...look(morph, style), biomaskId: mask };
+      const selected = morph === 'super' && style === 'reference' && mask === 'city';
+      const traversal = layer(appearance).find(row => row.id === 'body-head');
+      const pit = m.getPitPersonalFighterArtPlan(appearance, loadout).layers.find(row => row.id === 'body-head');
+      assert.equal(traversal.src === candidate, selected, `${morph}/${style}/${mask} traversal`);
+      assert.equal(pit.src === candidate, selected, `${morph}/${style}/${mask} PIT`);
+      assert.deepEqual(traversal.placement, m.hunterBodyPartPlacement(morph, 'head', style));
+      if (mask) assert.deepEqual(m.hunterMaskFitV1(appearance).placement, m.hunterMaskRigPlacement(mask, morph, style));
+    }
+  }
+  const city = { ...look(), biomaskId: 'city' };
+  const before = m.hunterMaskFitV1(city);
+  const reequipped = { ...city, biomaskId: null };
+  assert.notEqual(layer(reequipped).find(row => row.id === 'body-head').src, candidate);
+  assert.equal(layer({ ...reequipped, biomaskId: 'city' }).find(row => row.id === 'body-head').src, candidate);
+  assert.deepEqual(m.hunterMaskFitV1({ ...reequipped, biomaskId: 'city' }), before);
+});
+
 test('Homeworld Canvas corrects only the selected biomask and keeps its native source', () => {
   for (const morph of ['classic', 'elder', 'super', 'feral', 'huntress', 'young']) {
     for (const style of ['reference', 'legacy-clan']) {

@@ -1,0 +1,33 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: war-club-phg: the model must own this exact modular view
+    at file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/weapon-model-world-collision.test.mjs:27:10
+    at Array.map (<anonymous>)
+    at file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/weapon-model-world-collision.test.mjs:24:59
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+✖ tests/weapon-model-world-collision.test.mjs (3144.875739ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3155.209365
+
+✖ failing tests:
+
+test at tests/weapon-model-world-collision.test.mjs:1:1
+✖ tests/weapon-model-world-collision.test.mjs (3144.875739ms)
+  'test failed'

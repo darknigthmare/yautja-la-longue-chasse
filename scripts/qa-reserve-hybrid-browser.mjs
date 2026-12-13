@@ -26,13 +26,17 @@ const bundled=new Map(bundle.outputFiles.map(file=>['/'+path.basename(file.path)
 const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Réserve · Recette interface</title><link rel="stylesheet" href="/app.css"><style>:root{--font-display:"Arial Narrow","Segoe UI",sans-serif;--font-body:Inter,ui-sans-serif,system-ui,sans-serif}html,body{margin:0;background:#070d0c;color:#edf2e8}button,input,select{font:inherit}</style></head><body><div id="root"></div><script type="module" src="/app.js"></script></body></html>';
 const mime={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const publicRoot=path.join(root,'public');
+const assetHashes={},changedAssets=[];
 const server=createServer(async(request,response)=>{
  const pathname=decodeURIComponent(new URL(request.url,'http://127.0.0.1').pathname);
  if(pathname==='/'){response.writeHead(200,{'Content-Type':mime['.html']});response.end(html);return;}
  if(bundled.has(pathname)){response.writeHead(200,{'Content-Type':mime[path.extname(pathname)]});response.end(bundled.get(pathname));return;}
  const file=path.resolve(publicRoot,'.'+pathname);
  if(!pathname.startsWith('/game/')||!file.startsWith(publicRoot+path.sep)){response.writeHead(404);response.end();return;}
- try{const data=await fs.readFile(file);response.writeHead(200,{'Content-Type':mime[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store'});response.end(data);}
+ try{const data=await fs.readFile(file),digest=createHash('sha256').update(data).digest('hex');
+  if(assetHashes[pathname]&&assetHashes[pathname]!==digest)changedAssets.push(pathname);
+  assetHashes[pathname]??=digest;
+  response.writeHead(200,{'Content-Type':mime[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store'});response.end(data);}
  catch{response.writeHead(404);response.end('Missing native asset');}
 });
 await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -46,7 +50,7 @@ const browser=await chromium.launch({...(process.env.RESERVE_QA_CHROMIUM?{execut
 const sourceHashes={};
 const inspectedSources=new Set(['app/game/GameClient.tsx','scripts/qa-reserve-hybrid-browser.mjs',
  'scripts/lib/qa-reserve-deployment-browser-v1.mjs',
- ...Object.keys(bundle.metafile.inputs).filter(name=>/^app\/game\/(?:systems\/)?[Rr]eserveHunt/.test(name)||/^tests\/(?:browser|helpers)\/reserve-hunt/.test(name))]);
+ ...Object.keys(bundle.metafile.inputs).filter(name=>/^(?:app|tests|public)\//.test(name))]);
 for(const name of [...inspectedSources].sort())
  sourceHashes[name]=createHash('sha256').update(await fs.readFile(path.join(root,name))).digest('hex');
 let page=await browser.newPage({viewport:{width:1440,height:900}});
@@ -85,6 +89,17 @@ const resourceTimer=setInterval(async()=>{
 const observePage=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push({url:r.url(),status:r.status()});});};
 observePage(page);
 const check=(name,value)=>{assert.ok(value,name);checks.push(name);console.log('PASS '+name);};
+// Network idle does not cover the fixture's React effect. Wait for the
+// campaign and the rendered command panel to agree before inspecting either.
+// Leave the expected world and checkpoint contents to the scenario assertions.
+async function waitForReserveMount(phase) {
+ await page.waitForFunction(expected=>{
+  const view=window.__reserveQa?.view;
+  const panel=document.querySelector('[data-reserve-command-v1]')?.dataset;
+  return !!view?.state?.draft&&typeof window.__pilot==='function'&&view.phase===expected&&
+   panel?.reserveCommandV1===expected&&panel.reserveCommandRevision===String(view.state.revision);
+ },phase);
+}
 const field=()=>page.locator('[data-reserve-managed-field]');
 const getState=()=>field().evaluate(n=>({...n.dataset}));
 const pulse=async(code,ms=90)=>{await page.keyboard.down(code);await page.waitForTimeout(ms);await page.keyboard.up(code);};
@@ -196,7 +211,9 @@ async function navigate(goal,stop,timeout=60000) {
  throw Error('Route timeout '+goal+' '+JSON.stringify(await getState()));
 }
 try {
- await page.goto(`http://127.0.0.1:${address.port}/?crew=1`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/?crew=1&terrain=legacy`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
+ check('Legacy map campaign retains its original Vharuun sector IDs',await page.evaluate(()=>window.__reserveQa.view.state.draft.worldId==='vharuun'));
  await page.getByRole('heading',{name:/Réserve.*Vharuun/i}).waitFor();
  check('Planning describes all three physical play modes',await page.getByText('Traque isométrique',{exact:true}).isVisible()&&await page.getByText('Forêt et corniches en 2D',{exact:true}).isVisible()&&await page.getByText('Combat en profondeur',{exact:true}).isVisible());
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
@@ -291,6 +308,7 @@ try {
  await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
  const checkpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Reload restores exact scene actors and elevation',checkpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active)));
  await page.setViewportSize({width:390,height:844});
  await page.getByRole('tab',{name:'Territoire',exact:true}).click();
@@ -363,6 +381,8 @@ try {
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
  await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
+ check('Fresh encounter uses the current expanded terrain',await page.evaluate(()=>window.__reserveQa.view.state.draft.worldId==='vharuun-expanse-v3'));
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  const armedOfferName=await page.evaluate(()=>window.__reserveQa.view.offers.find(offer=>offer.definitionId==='sere-voss')?.name);
@@ -400,12 +420,14 @@ try {
  await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
  const encounterCheckpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Encounter memory and attack feedback survive an exact reload',encounterCheckpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active)));
  // Independent canopy campaign keeps the intended captive in the far sector,
  // so a nearby stunned captive cannot take priority over the shared E action.
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
- await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/?terrain=legacy`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  await page.getByRole('button',{name:/Acquérir ·/}).first().click();
@@ -438,6 +460,7 @@ try {
  check('The climb gains height over time while keeping its ground plane',climbingState.canopyMode==='climb'&&Number(climbingState.fieldZ)>0&&Number(climbingState.fieldZ)<132&&Math.abs(Number(climbingState.fieldY)-115)<18);
  const canopyCheckpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Reload preserves the exact in-progress tree climb',canopyCheckpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active))&&(await getState()).canopyMode==='climb');
  await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='perch');
@@ -497,7 +520,8 @@ try {
  // that initial fixture uses the market, preparation and real physical inputs.
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
- await page.goto(`http://127.0.0.1:${address.port}/?canopy=1`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/?canopy=1&terrain=legacy`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  const canopyOfferName=await page.evaluate(()=>window.__reserveQa.view.offers.find(offer=>offer.definitionId==='ghost-amber')?.name);
@@ -560,6 +584,7 @@ try {
   marks:window.__reserveQa.save.profile.clanMarks,energy:window.__reserveQa.view.state.active.player.energy,point:window.__reserveQa.view.state.active.hybrid.canopy.dive.landing}));
  check('A brief touch commits a moving aerial strike with a locked landing point',divingState.divePhase==='dive'&&Number(divingState.fieldZ)>0&&Number(divingState.fieldZ)<144);
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Reload in flight preserves the exact action energy and paid balance',await page.evaluate(expected=>JSON.stringify(window.__reserveQa.view.state.active)===expected.field
   &&window.__reserveQa.view.state.active.player.energy===expected.energy&&window.__reserveQa.save.profile.clanMarks===expected.marks,diveCheckpoint));
  check('The restored overlay keeps the committed point instead of retargeting',await page.locator('[data-reserve-dive-marker]').evaluate((node,point)=>node.dataset.diveLocked==='true'
@@ -598,7 +623,8 @@ try {
   &&window.__reserveQa.view.state.captives[0].status==='stasis'&&window.__reserveQa.view.state.captives[0].recaptures===1
   &&window.__reserveQa.view.state.history.length===1,diveCaptiveId));
  check('No browser exceptions',errors.length===0);check('Every requested native asset is available',missing.length===0);
- await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,aerialMetrics,deploymentTransitions,resourceSamples,checks,errors,missing},null,2));
+ check('Requested native assets retain the same bytes throughout the journey',changedAssets.length===0);
+ await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,assetHashes,changedAssets,terrainMetrics,aerialMetrics,deploymentTransitions,resourceSamples,checks,errors,missing},null,2));
  console.log(JSON.stringify({passed:checks.length,errors,missing}));
 } catch(error){
  await apply().catch(()=>{});
@@ -606,7 +632,9 @@ try {
   const active=window.__reserveQa?.view.state.active;
   return active?{tick:active.tick,prey:active.prey.map(prey=>({id:prey.id,x:prey.x,y:prey.y,status:prey.status,scene:active.hybrid?.actors[prey.id]?.sceneId,z:active.hybrid?.actors[prey.id]?.z}))}:null;
  }).catch(()=>null);
- await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,resourceSamples,aerialMetrics,deploymentTransitions,state:await getState().catch(()=>null),checkpointActors},null,2));
+ // A failed planning mount has no field. Read the DOM without waiting for one.
+ const failedState=await field().evaluateAll(nodes=>nodes[0]?{...nodes[0].dataset}:null).catch(()=>null);
+ await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,sourceHashes,assetHashes,changedAssets,resourceSamples,aerialMetrics,deploymentTransitions,state:failedState,checkpointActors},null,2));
  await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1;
 }
 finally{clearInterval(resourceTimer);await browser.close();await new Promise(resolve=>server.close(resolve));}

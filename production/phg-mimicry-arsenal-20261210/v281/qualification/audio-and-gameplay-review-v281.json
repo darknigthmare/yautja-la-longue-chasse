@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T12:15:12.550810+00:00",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "reviewer": "audio_face_audit",
+  "scope": "V281 native remote-vocal world obstruction and independent PHG device-lifecycle review",
+  "result": "PASS_WITH_EXPLICIT_SCOPE",
+  "sourceSha256": {
+    "app/game/isles/islesVocalOcclusionV281.ts": "927a9947a5a6cf71ea847cf9dd6865e87f645ae6ca674701e9fd75d1974d448b",
+    "app/game/isles/islesRemoteAudioV270.ts": "93415ccd43137a71dc8977333a05345e9c3d0e65498b987b9293b47e2a4b4185",
+    "app/game/IslesModeV1.tsx": "7466478a981a811b024aa52110085b45a1375ecf7961f563a4ada5daaf454bc9",
+    "tests/isles-vocal-occlusion-v281.test.mjs": "04bae060ee360b3d221c5728d6f5ba7b333eb3c59f6564da622588177101c0b9"
+  },
+  "checks": {
+    "audioTargetedRegression": {
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/isles-vocal-occlusion-v281.test.mjs tests/isles-remote-audio-v270.test.mjs tests/isles-remote-audio-dispatch-v272.test.mjs tests/isles-face-continuity-v280.test.mjs tests/isles-vocal-onset-v272.test.mjs tests/yautja-spatial-vocal-v270.test.mjs",
+      "log": "audio/audio-targeted-final.log"
+    },
+    "lint": {
+      "exitCode": 0,
+      "maximumWarnings": 0,
+      "files": [
+        "app/game/isles/islesVocalOcclusionV281.ts",
+        "app/game/isles/islesRemoteAudioV270.ts",
+        "app/game/IslesModeV1.tsx",
+        "tests/isles-vocal-occlusion-v281.test.mjs"
+      ],
+      "log": "audio/audio-lint.log",
+      "note": "The npm wrapper printed a deprecation warning about its existing http-proxy environment option; ESLint produced no source warning/error."
+    },
+    "strictTargetTypes": {
+      "exitCode": 0,
+      "diagnostics": 0,
+      "targetModules": 3,
+      "dependencyGraphFiles": 1734,
+      "command": "node scripts/check-phg-mimicry-types-v275.mjs --worker [\"app/game/isles/islesVocalOcclusionV281.ts\",\"app/game/isles/islesRemoteAudioV270.ts\",\"app/game/IslesModeV1.tsx\"]",
+      "receipt": "qualification/audio-typescript-targeted.json",
+      "scope": "Strict syntactic/semantic checks of the three named production modules using the real dependency graph and Next ambient declarations; not a whole-repository build or full-graph semantic pass."
+    },
+    "baselineReproduction": {
+      "result": "EXPECTED_FAILURE",
+      "log": "audio/audio-baseline.log",
+      "sourceCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+      "clearGain": 0.5964497041420119,
+      "wallGain": 0.5964497041420119,
+      "lowpassReachedChannel": false
+    },
+    "independentGameplayReview": {
+      "result": "PASS",
+      "receipt": "qualification/independent-gameplay-review-v281.json",
+      "probe": "qualification/review-native-ai.mjs",
+      "log": "qualification/review-native-ai-final.log",
+      "blockingFindings": 0
+    }
+  },
+  "nativeBrowserEvidence": {
+    "path": "audio/native-occlusion.json",
+    "ownership": "Produced by root; preserved unchanged. Its own recorded scope, source hashes and checks remain authoritative."
+  },
+  "earlierAttempts": [
+    {
+      "path": "audio/attempts/initial-fixture-tests.log",
+      "result": "35/37 initial checks passed. Two authored fixture expectations were wrong: the sloped ray already passed above the wall, and zero-length boundary contacts need not read a tile. Final fixtures verify a real partial-height crossing and bounded reads."
+    },
+    {
+      "path": "audio/attempts/typescript-without-next-ambient.json",
+      "result": "21 CSS-module declaration diagnostics because this isolated harness omitted Next ambient declarations; no success claimed."
+    },
+    {
+      "path": "audio/attempts/typescript-full-graph-exit137.json",
+      "result": "Incomplete, exit137; final targeted check does not replace this as a full-graph success."
+    },
+    {
+      "path": "qualification/attempts/review-native-ai-exact-position.log",
+      "result": "First independent probe incorrectly demanded exact acoustic coordinates. Native perception retains localization uncertainty. The final probe verifies actual acquisition near the lure and exact preservation of that acquired memory after neutralization."
+    }
+  ],
+  "limits": [
+    "Audio mix values and the common 1.6 m head height are local gameplay conventions, not 1:1 franchise sound measurements.",
+    "Obstruction uses existing tile columns and the strongest crossed material, not diffraction, room reverberation, animated doors outside map geometry, or a full acoustic solver.",
+    "This change does not add recordings, vocal morphotypes, sprites, network packet fields or save fields.",
+    "The 54 focused checks overlap broader continuation suites and must not be added as unique coverage.",
+    "The independent native AI probe exercises one controlled real hunt encounter; no complete campaign certification is claimed.",
+    "The preserved independent probe source records the original executor paths as historical evidence; the canonical executable regression remains tests/phg-device-lifecycle-native-v281.test.mjs."
+  ],
+  "evidence": {
+    "audio/audio-targeted-final.log": {
+      "sha256": "59dda691fc600121eac46251a3db569e12db737c74fd6c09b8ced5f71d64f2bd",
+      "bytes": 6270
+    },
+    "audio/audio-lint.log": {
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    "audio/audio-baseline.log": {
+      "sha256": "522cc86e8a0c9207281c1586a1852e4267366659b462347ab5ffe40ef9864e78",
+      "bytes": 829
+    },
+    "audio/probe-baseline.mjs": {
+      "sha256": "a306d38411f7cb0d79ff91ce29d8623a53f6c01ac4fe16f3fff0fa8912328165",
+      "bytes": 2096
+    },
+    "audio/attempts/initial-fixture-tests.log": {
+      "sha256": "32138b5f8472e0faeb5271a5b0eac6d14b4ca204120a3183cddf04e9914137e3",
+      "bytes": 6719
+    },
+    "audio/attempts/typescript-without-next-ambient.log": {
+      "sha256": "6950da114b43306c6653beb60d12306a56cba5aea2090d4622ce1b3066eb667c",
+      "bytes": 6756
+    },
+    "audio/attempts/typescript-without-next-ambient.json": {
+      "sha256": "f3dc95d3d489a889020704dfba0716d908435bbe4342725d4a0be44085751125",
+      "bytes": 191
+    },
+    "qualification/audio-typescript-targeted.json": {
+      "sha256": "5e1dc45db5aa6f5b8b910c91066065f138a8f1e5947b37e4a2f83fc311a59f6f",
+      "bytes": 162
+    },
+    "qualification/audio-typescript-targeted.log": {
+      "sha256": "6414a60b797cda0285465426074b000ab022f6ede5b6ea83eccdb3b54b100427",
+      "bytes": 192
+    },
+    "qualification/independent-gameplay-review-v281.json": {
+      "sha256": "7f281882d81616d3fd142d7f1280bbe585765a0f00e75a5d4deb9206b7abaa24",
+      "bytes": 2489
+    },
+    "qualification/review-native-ai.mjs": {
+      "sha256": "76a37768fac3b8bf291e040d38742e4dbf806842754e9b2e65700f792f2b8557",
+      "bytes": 6283
+    },
+    "qualification/review-native-ai-final.log": {
+      "sha256": "a6ee3231803b63dca9ae6fae4aeff02e7d776d00aa1625cfff306a765e037db3",
+      "bytes": 906
+    },
+    "qualification/attempts/review-native-ai-exact-position.log": {
+      "sha256": "cefcc55f5834b81804b9016af1a225f1ad2e5db20a4b285ef58e5f2becb66563",
+      "bytes": 523
+    },
+    "audio/attempts/typescript-full-graph-exit137.json": {
+      "sha256": "079644c45c28840f4ea4e01073bebefd44d8500df54217887785d0bd46e7a917",
+      "bytes": 915
+    },
+    "audio/native-occlusion.json": {
+      "sha256": "9f8fc9b6dfa4915c95b47fb534d4a8500eddd3fbe00725c077920d1a0d652429",
+      "bytes": 23839
+    },
+    "audio/independent-audio-review-v281.json": {
+      "sha256": "25b3ed3ef932025cd2e8a5f7c4786cd1a05e541a6de5c949027d70b57a964671",
+      "bytes": 2831
+    }
+  },
+  "historicalEvidencePolicy": "Raw logs and copied original probe bytes are preserved without normalization. Existing root browser evidence was not overwritten."
+}

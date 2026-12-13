@@ -5,6 +5,7 @@ import { reservePreyNaturalWeaponsV2, reservePreyContainmentV2, reservePreyV1, r
 import { stepReserveHuntFieldV2, reserveHuntFieldValidV2, type ReserveHybridStateV2, type ReserveSquadOrderV2 } from './reserveHuntSimulationV2';
 import { reserveHuntRecoveryValidV1, type ReserveHuntRecoveryV1 } from './reserveHuntMedicalV1';
 import type { ReserveHuntDeploymentStateV1 } from './reserveHuntDeploymentV1';
+import { reserveHuntPresentationValidV1, type ReserveHuntPresentationV1 } from './reserveHuntPresentationV1';
 
 export const RESERVE_HUNT_HZ_V1 = 30;
 export interface ReserveHuntInputV1 {
@@ -41,6 +42,8 @@ export interface ReserveHuntFieldV1 {
   recoveryV1?: ReserveHuntRecoveryV1;
   /** Explicitly frozen on new airdrop departures; absent on every older replay. */
   deploymentV1?: ReserveHuntDeploymentStateV1;
+  /** Optional, versioned appearance snapshot; historical departures stay unchanged. */
+  presentationV1?: ReserveHuntPresentationV1;
 }
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 const approach = (at: number, target: number, speed: number) => at + clamp(target - at, -speed, speed);
@@ -214,6 +217,8 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
 /** Structural import validation; the authoritative writer also replays each input batch. */
 export function reserveHuntFieldValidV1(value: unknown): value is ReserveHuntFieldV1 {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const presentation = (value as ReserveHuntFieldV1).presentationV1;
+  if (presentation !== undefined && !reserveHuntPresentationValidV1(presentation, value as ReserveHuntFieldV1)) return false;
   if ((value as ReserveHuntFieldV1).deploymentV1 !== undefined && !(value as ReserveHuntFieldV1).hybrid) return false;
   const medical = (value as ReserveHuntFieldV1).recoveryV1;
   if (medical !== undefined && !reserveHuntRecoveryValidV1(medical, (value as ReserveHuntFieldV1).runId)) return false;

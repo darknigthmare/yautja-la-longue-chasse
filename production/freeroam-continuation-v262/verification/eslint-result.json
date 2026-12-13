@@ -1,0 +1,37 @@
+{
+  "status": "no-new-diagnostics-four-inherited-homeworld-errors",
+  "files": 47,
+  "cleanFiles": 46,
+  "newErrors": 0,
+  "newWarnings": 0,
+  "inheritedErrors": 4,
+  "inheritedRules": [
+    {
+      "ruleId": "react-hooks/refs",
+      "severity": 2,
+      "sourceStatement": "checkpointCallback.current = onCheckpoint;"
+    },
+    {
+      "ruleId": "react-hooks/refs",
+      "severity": 2,
+      "sourceStatement": "const exitCallback = useRef(onExit); exitCallback.current = onExit;"
+    },
+    {
+      "ruleId": "react-hooks/refs",
+      "severity": 2,
+      "sourceStatement": "const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;"
+    },
+    {
+      "ruleId": "react-hooks/set-state-in-effect",
+      "severity": 2,
+      "sourceStatement": "plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;"
+    }
+  ],
+  "comparison": "Same rules, severity and unchanged offending source statements in local V261 HEAD and current worktree. No rule disabled.",
+  "baseCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+  "fullScopeExitCode": 1,
+  "currentReport": "eslint-final.json",
+  "baselineReport": "eslint-existing-homeworld.json",
+  "initialReport": "eslint-before-test-loader-rename.log",
+  "checkedAt": "2026-12-10T15:24:29.673303+00:00"
+}

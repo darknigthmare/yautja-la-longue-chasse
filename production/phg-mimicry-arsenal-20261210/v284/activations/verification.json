@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T14:56:06.592824+00:00",
+  "sourceBaseCommit": "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4",
+  "status": "BOUNDED_BEHAVIOR_PASS_TYPECHECK_INCOMPLETE",
+  "sourceSha256": {
+    "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+    "app/game/isles/islesWeaponActivationsV284.ts": "4bc8c680991211ebbe976b0a30231cbeb08bb258624c60602d43315007367ee0",
+    "tests/isles-weapon-activations-v284.test.mjs": "c643d5f5134c2171e1471e24c7066fec1c805c29365d1ea5079180f080b1b7da"
+  },
+  "newActivations": {
+    "before": {
+      "cases": 18,
+      "pass": 0,
+      "fail": 18,
+      "receipt": "before.json",
+      "log": "before.log"
+    },
+    "final": {
+      "cases": 22,
+      "pass": 22,
+      "fail": 0,
+      "receipt": "privacy-final.json",
+      "log": "privacy-final.log"
+    },
+    "additionalCases": "Patrol full-route safety, overlapping mark lifetime, contact metadata and the 32-observation privacy bound were added after the initial 18-case baseline."
+  },
+  "regressions": {
+    "distinctSuccessfulCasesObserved": 74,
+    "composition": {
+      "newActivations": 22,
+      "unchangedSupport": 25,
+      "v283Models": 18,
+      "nativeCollision": 9
+    },
+    "supportFinal": {
+      "cases": 25,
+      "pass": 25,
+      "fail": 0,
+      "receipt": "support-isolated-after.json",
+      "log": "support-isolated-after.log"
+    },
+    "earlierCombined": {
+      "casesReportedIncludingFailedFileProcess": 74,
+      "successfulCaseLines": 73,
+      "failedFileProcesses": 1,
+      "receipt": "focused-final.json",
+      "log": "focused-final.log",
+      "qualification": "All 25 support cases emitted success, then their file process failed. The isolated retry completed successfully. The earlier helper source precedes the final observation-eviction fix, which is covered by the final 22 cases. This receipt does not claim one single combined green run."
+    }
+  },
+  "legacyContractReview": {
+    "testFile": "tests/isles-parity-v268.test.mjs",
+    "testFileUnchangedFromBase": true,
+    "oldExpectations": [
+      "articulated-arm",
+      "recon-drone",
+      "wrist-gauntlet",
+      "wrist-shield"
+    ],
+    "finding": "The unchanged legacy loop sends melee for every zero-speed family and demands positive damage under that support identity. The shared native contract instead uses wristblades for melee and explicit ranged primary actions for support; shield, stabilizer and recon own no damaging attack. V284 adds the real primary actions and verifies the unchanged genuine melee fallback, without inventing damaging support attacks or lowering the old assertions.",
+    "newProof": "support equipment keeps its genuine wristblade melee fallback instead of inventing damaging shield, arm or drone attacks",
+    "legacySuiteRerun": false
+  },
+  "lint": {
+    "exitCode": 0,
+    "receipt": "lint-release.json",
+    "log": "lint-release.log",
+    "targets": [
+      "app/game/isles/islesEquipmentV268.ts",
+      "app/game/isles/islesWeaponActivationsV284.ts",
+      "tests/isles-weapon-activations-v284.test.mjs"
+    ]
+  },
+  "typecheck": {
+    "status": "INCOMPLETE",
+    "exitCode": -9,
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "production/phg-mimicry-arsenal-20261210/v284/activations/typecheck-command.mjs"
+    ],
+    "script": "typecheck-command.mjs",
+    "receipt": "typecheck-process.json",
+    "log": "typecheck-process.log",
+    "finding": "The single explicitly rooted semantic check, capped at 512 MB of old space, was terminated by SIGKILL (-9) without diagnostics. No typecheck success is claimed and no retry was attempted."
+  },
+  "limits": [
+    "This adapter changes only a live Isles session, with no campaign save/protocol update.",
+    "Scouts use the native identities, stocks, endurance, sensor timing and health profiles with world-metre 3D movement. Point and patrol orders require clear physical segments; this bounded adapter does not import the 2D route-graph pathfinder or claim full navigation parity.",
+    "Scene feedback, controls, status effects, incoming drone collisions and artistic presentation are owned and qualified separately by the parent task.",
+    "The existing four legacy support/damage assertions are preserved; their contradictory positive-damage contract has not been declared green.",
+    "The pinned external custom-engines/game-feel references remained unavailable in the web tool. Local project instructions, the Next client-boundary guide and actual native modules were read."
+  ]
+}

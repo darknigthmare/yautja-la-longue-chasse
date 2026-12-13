@@ -128,7 +128,7 @@ test('thirty-three independent loyalty arcs stage 198 actual campaign contracts 
   const text=readFileSync(new URL('../app/game/systems/companionLoyaltyContractsV1.ts',import.meta.url),'utf8');
   const match=text.match(/export const COMPANION_LOYALTY_CONTRACTS_V1 = (\[[\s\S]*?\]) as const;/);
   assert.ok(match,'literal V1 contract catalogue must remain auditable');
-  const base=JSON.parse(match[1].replace(/,\s*\.\.\.ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20\s*,?\s*(?=\])/,''));
+  const base=JSON.parse(match[1].replace(/,\s*\.\.\.ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20\s*,\s*\.\.\.APPRENTICE_LOYALTY_CONTRACTS_V4\s*,?\s*(?=\])/,''));
   const added=readFileSync(new URL('../app/game/systems/additionalCanonicalHeroesV20.ts',import.meta.url),'utf8');
   const addedMatch=added.match(/export const ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20 = (\[[\s\S]*?\]) as const;/);
   assert.ok(addedMatch);

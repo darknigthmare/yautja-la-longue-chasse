@@ -18,7 +18,7 @@ import { spaceTravelBoardingLaunchV1, type SpaceTravelContactV1 } from "./system
 /** The hunter and settings the on-foot boarding needs, taken from the campaign save by the owner. */
 export type SpaceTravelBoardingHunterV1 = Pick<ShipBoardingV1Props, "loadout" | "inventory" | "appearance" | "difficulty"
   | "controlBindings" | "huntAccessibility" | "reducedGore" | "screenShake" | "highContrastVision"
-  | "supportSortieV2" | "fieldSupplyFlightV3" | "reducedMotion" | "personalShipId" | "onSound" | "playerShipId" | "boardingCrewCandidatesV6">;
+  | "supportSortieV2" | "fieldSupplyFlightV3" | "biomaskFlightV2" | "reducedMotion" | "personalShipId" | "onSound" | "playerShipId" | "boardingCrewCandidatesV6">;
 
 /**
  * Hand-off from a space-route contact to the on-foot boarding: boarding a ship

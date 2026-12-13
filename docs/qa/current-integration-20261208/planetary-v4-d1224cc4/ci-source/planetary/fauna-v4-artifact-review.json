@@ -1,0 +1,120 @@
+{
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "validation": {
+    "artifactId": 16532862004,
+    "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-fauna-v4.zip",
+    "bytes": 7049573,
+    "sha256": "b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1",
+    "crc": "passed",
+    "members": 35,
+    "uncompressedBytes": 9727541
+  },
+  "status": "passed",
+  "checks": 110,
+  "screenshots": 19,
+  "sourceFiles": 889,
+  "sourceSetsAgree": true,
+  "recipeSha256": "e2bef8d1b46de2e32182cc3fa9be4bcff813dc088804468a1b5030ffdef892b3",
+  "cases": [
+    {
+      "scenario": "nivalis-patrol",
+      "status": "passed",
+      "checks": 29,
+      "screenshots": [
+        "nivalis-patrol-02-observation-0.png",
+        "nivalis-patrol-03-blessure-0.png",
+        "nivalis-patrol-02-observation-1.png",
+        "nivalis-patrol-03-blessure-1.png",
+        "nivalis-patrol-04-reprise.png",
+        "nivalis-patrol-05-carnet-mobile.png"
+      ],
+      "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+      "temporaryRemaining": [],
+      "errors": [],
+      "consoleErrors": [],
+      "missingAssets": [],
+      "crashes": []
+    },
+    {
+      "scenario": "ferrum-synth",
+      "status": "passed",
+      "checks": 28,
+      "screenshots": [
+        "ferrum-synth-01-depot.png",
+        "ferrum-synth-02-observation-0.png",
+        "ferrum-synth-03-blessure-0.png",
+        "ferrum-synth-04-reprise.png",
+        "ferrum-synth-05-carnet-mobile.png"
+      ],
+      "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+      "temporaryRemaining": [],
+      "errors": [],
+      "consoleErrors": [],
+      "missingAssets": [],
+      "crashes": []
+    },
+    {
+      "scenario": "acheron-scout",
+      "status": "passed",
+      "checks": 26,
+      "screenshots": [
+        "acheron-scout-02-observation-0.png",
+        "acheron-scout-03-blessure-0.png",
+        "acheron-scout-04-reprise.png",
+        "acheron-scout-05-carnet-mobile.png"
+      ],
+      "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+      "temporaryRemaining": [],
+      "errors": [],
+      "consoleErrors": [],
+      "missingAssets": [],
+      "crashes": []
+    },
+    {
+      "scenario": "ferrum-drone",
+      "status": "passed",
+      "checks": 26,
+      "screenshots": [
+        "ferrum-drone-02-observation-0.png",
+        "ferrum-drone-03-blessure-0.png",
+        "ferrum-drone-04-reprise.png",
+        "ferrum-drone-05-carnet-mobile.png"
+      ],
+      "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+      "temporaryRemaining": [],
+      "errors": [],
+      "consoleErrors": [],
+      "missingAssets": [],
+      "crashes": []
+    }
+  ],
+  "contactAssetHashes": {
+    "common--colonial-patrol": {
+      "path": "public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+      "bytes": 227568,
+      "sha256": "8dad30a111f3f2af5c35611d9b89c4b7955042548dc49375408d47b25eb34a03"
+    },
+    "common--weyland-security-synth": {
+      "path": "public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png",
+      "bytes": 192730,
+      "sha256": "2140ca707d2e3c9ae488cbe29de88e88ab41cfc881b3bd58fddf726cd96ecef8"
+    },
+    "common--bad-blood-scout": {
+      "path": "public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png",
+      "bytes": 199754,
+      "sha256": "170729b9eb2d576901f645ff0642981d7316b47dbd79bfe3f7d1dd16cb0a932f"
+    },
+    "common--wandering-xeno-drone": {
+      "path": "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "bytes": 246865,
+      "sha256": "6e2998625c3065eda68f18deb0335a502017cfe2461efa15118a51cf71d90861"
+    }
+  },
+  "preparation": "Rank, unlocked/equipped Wolf tools, earlier system arrival and historical camps/caches are declared fixtures. Ship acquisition and orbital survey use their reducers. Recorded player placements isolate contact geometry; no health, observation, objectives, native clock, actor identity or checkpoint is injected.",
+  "limits": [
+    "This is not the complete GameClient menu route or a production Next build.",
+    "Earlier intersystem travel, camp/cache acquisition and gear acquisition are not played.",
+    "Four fixed sites cover the four added V8 profiles; the whole campaign is not traversed.",
+    "No human art approval, physical-device behavior or audio listening is inferred."
+  ]
+}

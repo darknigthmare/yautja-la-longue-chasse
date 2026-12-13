@@ -1,0 +1,33 @@
+{
+  "change": "Remove redundant final blank lines only, after browser proof. Original logs and report hashes remain intact.",
+  "records": [
+    {
+      "file": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "beforeSha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+      "afterSha256": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640",
+      "identicalCompiledJavaScript": true,
+      "javascriptSha256": "1d354d7ba2facc011c4faf24fbc88ad328bfff848958d16933399a2a2ad75c6b"
+    },
+    {
+      "file": "scripts/qa-planetary-fauna-browser-v3.mjs",
+      "beforeSha256": "c472defe1d21b60c39df9857ddb9f83cb1e750b25d26be2ac7d05f78db264252",
+      "afterSha256": "ae115c913812de365ae461a8fdee8a57b020cd17e7b6c4b3221de243abf8060d",
+      "identicalCompiledJavaScript": true,
+      "javascriptSha256": "728284d59db7b65692c131814733b2d30a86e4d64b9d67784d200db20cd0e261"
+    },
+    {
+      "file": "tests/browser/planetary-fauna-v3.fixture.tsx",
+      "beforeSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+      "afterSha256": "5c7afe2179ff95d54df945215565d5a9d296134cd2487ead2102a0526ed26ef6",
+      "identicalCompiledJavaScript": true,
+      "javascriptSha256": "5b0c38e673251cd5cb72389076c7723341be0b0624ff63f4be976286ef4ef4d5"
+    },
+    {
+      "file": "tests/planetary-fauna-sprites-v3.test.mjs",
+      "beforeSha256": "4f7cb4ead4534011bcb4d4add31dba1c119c7894ff5c76e249e8cff69915ca9a",
+      "afterSha256": "330e5e1ccb62c6724978c529f45b0e491d3e06b8797be1b1b8e3e263b27bc0e8",
+      "identicalCompiledJavaScript": true,
+      "javascriptSha256": "f3f5eeed88d323aae4b83f0c09a3c33520ceef6fe3535ce72751ec8a506c9d82"
+    }
+  ]
+}

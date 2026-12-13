@@ -24,26 +24,31 @@ interface FitControlProps {
   value: number;
   min: number;
   max: number;
-  step: number;
+  step: number | "any";
   unit?: string;
+  disabled?: boolean;
+  description?: string;
   onChange: (value: number) => void;
 }
 
 /** A numeric draft permits typing a minus sign or decimal before committing a finite value. */
-function FitControl({ name, label, value, min, max, step, unit, onChange }: FitControlProps) {
+function FitControl({ name, label, value, min, max, step, unit, disabled, description, onChange }: FitControlProps) {
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
-  const shown = Number(value.toFixed(2));
+  // Continuous sizing keeps exact fractional bounds valid in the numeric input too.
+  const shown = step === "any" ? value : Number(value.toFixed(2));
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
   return <div className={styles.control}>
     <label htmlFor={`${id}-range`}>{label}</label>
     <div className={styles.inputs}>
       <input id={`${id}-range`} type="range" min={min} max={max} step={step} value={shown}
+        disabled={disabled} aria-describedby={description ? `${id}-description` : undefined}
         data-biomask-fit-control={name} onChange={event => {
           setDraft(null);
           onChange(event.currentTarget.valueAsNumber);
         }} />
       <input type="number" aria-label={`${label} : valeur`} min={min} max={max} step={step}
+        disabled={disabled} aria-describedby={description ? `${id}-description` : undefined}
         data-biomask-fit-value={name} value={draft ?? shown} onChange={event => {
           setDraft(event.currentTarget.value);
           const next = event.currentTarget.valueAsNumber;
@@ -51,6 +56,8 @@ function FitControl({ name, label, value, min, max, step, unit, onChange }: FitC
         }} onBlur={() => setDraft(null)} />
       <span className={styles.unit} aria-hidden="true">{unit ?? ""}</span>
     </div>
+    {description && <p id={`${id}-description`} className={styles.controlNote}
+      data-biomask-fit-range-note={name}>{description}</p>}
   </div>;
 }
 
@@ -62,6 +69,20 @@ function FitControls({ appearance, onChange, disabled, fit, maskLabel, headLabel
   const id = useId();
   const [linked, setLinked] = useState(true);
   const settings = fit.settings;
+  const size = Math.sqrt(settings.scaleX * settings.scaleY);
+  const minFactor = Math.max(BIOMASK_FIT_LIMITS_V1.scaleX[0] / settings.scaleX,
+    BIOMASK_FIT_LIMITS_V1.scaleY[0] / settings.scaleY);
+  const maxFactor = Math.min(BIOMASK_FIT_LIMITS_V1.scaleX[1] / settings.scaleX,
+    BIOMASK_FIT_LIMITS_V1.scaleY[1] / settings.scaleY);
+  const minSize = size * minFactor * 100;
+  const maxSize = size * maxFactor * 100;
+  const sizeLocked = minFactor === maxFactor;
+  const percentage = (value: number) => Number(value.toFixed(2)).toLocaleString("fr-FR");
+  const sizeDescription = sizeLocked
+    ? `Taille fixe à ${percentage(size * 100)} %. ${linked
+      ? "Décoche « Conserver les proportions », puis ajuste la largeur ou la hauteur pour libérer la taille générale."
+      : "Ajuste la largeur ou la hauteur pour libérer la taille générale."}`
+    : `Plage possible en conservant les proportions : ${percentage(minSize)} à ${percentage(maxSize)} %.`;
   const update = (patch: Partial<BiomaskFitSettingsV1>) => {
     if (disabled) return;
     onChange({ ...appearance, presetId: "custom", biomaskFitsV1:
@@ -69,10 +90,6 @@ function FitControls({ appearance, onChange, disabled, fit, maskLabel, headLabel
   };
   const scaleBoth = (factor: number) => {
     // Clamp the multiplier jointly: preserving the current ratio must also hold at the limits.
-    const minFactor = Math.max(BIOMASK_FIT_LIMITS_V1.scaleX[0] / settings.scaleX,
-      BIOMASK_FIT_LIMITS_V1.scaleY[0] / settings.scaleY);
-    const maxFactor = Math.min(BIOMASK_FIT_LIMITS_V1.scaleX[1] / settings.scaleX,
-      BIOMASK_FIT_LIMITS_V1.scaleY[1] / settings.scaleY);
     const bounded = Math.min(maxFactor, Math.max(minFactor, factor));
     update({ scaleX: settings.scaleX * bounded, scaleY: settings.scaleY * bounded });
   };
@@ -83,8 +100,6 @@ function FitControls({ appearance, onChange, disabled, fit, maskLabel, headLabel
         if (linked && (field === "scaleX" || field === "scaleY")) scaleBoth(next / multiplier / settings[field]);
         else update({ [field]: next / multiplier });
       }} />;
-  const size = Math.sqrt(settings.scaleX * settings.scaleY);
-
   return <fieldset className={styles.editor} disabled={disabled} data-biomask-fit-editor
     data-biomask-fit-key={fit.key} aria-describedby={`${id}-scope`}>
     <legend>Ajustement du biomask</legend>
@@ -99,8 +114,8 @@ function FitControls({ appearance, onChange, disabled, fit, maskLabel, headLabel
       Les autres gabarits et masques conservent leurs ajustements.</p>
     <div className={styles.grid}>
       <FitControl name="size" label="Taille générale" value={size * 100}
-        min={Math.sqrt(BIOMASK_FIT_LIMITS_V1.scaleX[0] * BIOMASK_FIT_LIMITS_V1.scaleY[0]) * 100}
-        max={Math.sqrt(BIOMASK_FIT_LIMITS_V1.scaleX[1] * BIOMASK_FIT_LIMITS_V1.scaleY[1]) * 100} step={1} unit="%"
+        min={minSize} max={maxSize} step="any" unit="%"
+        disabled={sizeLocked} description={sizeDescription}
         onChange={next => scaleBoth(next / 100 / size)} />
       {control("offsetX", "Position horizontale")}
       {control("offsetY", "Position verticale")}

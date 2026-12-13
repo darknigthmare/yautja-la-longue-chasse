@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "scripts/qa-isles-biomask-peer-v3.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB",
+    "NODE_OPTIONS": "--max-old-space-size=512",
+    "ISLES_BIOMASK_PEER_OUTPUT": "production/biomask-lifecycle-v4/network-audio-browser-final",
+    "ISLES_BIOMASK_AUDIO_V4": "1"
+  },
+  "exitCode": 1,
+  "seconds": 64.022,
+  "maxRssKiB": 544096,
+  "log": "production/biomask-lifecycle-v4/network-audio-browser-final/network-browser-final.log"
+}

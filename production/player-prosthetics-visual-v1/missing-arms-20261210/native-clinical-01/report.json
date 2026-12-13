@@ -1,0 +1,3391 @@
+{
+  "version": 1,
+  "sourceCommit": "9bcc315dd7b9e7b1e87e6886cd4e635b7d868de1",
+  "workingTreeAtStart": "",
+  "recordedAt": "2026-12-10T09:49:42.250Z",
+  "scope": "One declared pre-impact checkpoint; native loss and actual Canvas omission, return, missing-arm reload, physical medical approach, reconstruction and second reload.",
+  "phase": "failed",
+  "passed": false,
+  "checks": [
+    {
+      "name": "The initial campaign and native checkpoint contain no anatomical trauma",
+      "passed": true,
+      "detail": {
+        "missionId": "ruins-ancient-guardian",
+        "mode": "severe",
+        "health": 8,
+        "medicomps": 1,
+        "marks": 0,
+        "elapsedSeconds": 12,
+        "player": {
+          "x": 6850.8,
+          "y": 508
+        },
+        "boss": {
+          "x": 6910.8,
+          "y": 474,
+          "attackId": "guardian-blade",
+          "telegraphSeconds": 0.9
+        },
+        "originalWorld": true,
+        "originalEnemies": true,
+        "guardianSignal": {
+          "kind": "contact",
+          "strength": 1
+        },
+        "structuralBarrier": false,
+        "traumasBefore": 0,
+        "checkpointAnatomicalTrauma": null
+      }
+    },
+    {
+      "name": "The declared pre-impact bodies produce real vacuum contact with no structural barrier",
+      "passed": true,
+      "detail": {
+        "missionId": "ruins-ancient-guardian",
+        "mode": "severe",
+        "health": 8,
+        "medicomps": 1,
+        "marks": 0,
+        "elapsedSeconds": 12,
+        "player": {
+          "x": 6850.8,
+          "y": 508
+        },
+        "boss": {
+          "x": 6910.8,
+          "y": 474,
+          "attackId": "guardian-blade",
+          "telegraphSeconds": 0.9
+        },
+        "originalWorld": true,
+        "originalEnemies": true,
+        "guardianSignal": {
+          "kind": "contact",
+          "strength": 1
+        },
+        "structuralBarrier": false,
+        "traumasBefore": 0,
+        "checkpointAnatomicalTrauma": null
+      }
+    },
+    {
+      "name": "GameClient admits and claims the uninjured native checkpoint",
+      "passed": true
+    },
+    {
+      "name": "The real hunt canvas draws both intact arms before the declared impact",
+      "passed": true,
+      "detail": {
+        "absentArmSources": [
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp"
+        ],
+        "beforeImpactSources": [
+          "/game/assets/v19/biome-decor/ruins/clm/clm-fractured-spire-01-straight.webp",
+          "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-02-hooked.webp",
+          "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-05-paired.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-reactive-stela-04-fallen.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-reactive-stela-05-destructible.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-sentinel-shield-wreck-02-broad.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-sentinel-shield-wreck-03-pierced.webp",
+          "/game/assets/v19/biome-decor/ruins/haz/haz-gravity-pulse-emitter-05-unstable.webp",
+          "/game/assets/v19/biome-decor/ruins/haz/haz-nanite-field-obelisk-05-unstable.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-ancient-mechanism-04-fallen.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-dormant-sentinel-shell-02-pair.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-dormant-sentinel-shell-03-cluster.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-memory-prism-05-evidence.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-01-low-wide.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-02-high-narrow.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-05-tiered.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-01-low-wide.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-02-high-narrow.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-04-broken.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-05-tiered.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-sentinel-gantry-01-low-wide.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-sentinel-gantry-04-broken.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-electrostatic-debris-02-trail.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-obsidian-scuff-track-01-patch.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-phase-tile-04-crater.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-phase-tile-05-transition.webp",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+          "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+          "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+          "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+          "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+          "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+          "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+          "/game/backgrounds/ruins-depth-v8.png",
+          "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+          "/game/sprites/v6/prey-atlas.png",
+          "/game/sprites/v62/masks/jungle.png",
+          "/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png",
+          "/game/sprites/v8/ecology/acheron-sigma/temple-xeno-sheet.png",
+          "/game/vfx/v209/acheron-sigma/annonce-attaque.webp"
+        ]
+      }
+    },
+    {
+      "name": "The live Guardian strike spends Second Wind and records the right arm",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "missionId": "ruins-ancient-guardian",
+        "attackId": "guardian-blade",
+        "slot": "right-arm",
+        "encounterRun": 0,
+        "mode": "severe",
+        "severity": "severed",
+        "observedAtSeconds": 12.900000000000045,
+        "healthBefore": 8,
+        "appliedDamage": 34,
+        "maxHealth": 160,
+        "secondWindTriggered": true
+      }
+    },
+    {
+      "name": "The actual hunt canvas omits the severed arm and its attached artwork after the live impact",
+      "passed": true,
+      "detail": {
+        "ownerMatches": true,
+        "missingArms": "right-arm",
+        "absentArmSources": [
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp"
+        ],
+        "afterImpactSources": [
+          "/game/assets/v19/biome-decor/ruins/clm/clm-fractured-spire-01-straight.webp",
+          "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-02-hooked.webp",
+          "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-05-paired.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-reactive-stela-04-fallen.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-reactive-stela-05-destructible.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-sentinel-shield-wreck-02-broad.webp",
+          "/game/assets/v19/biome-decor/ruins/cov/cov-sentinel-shield-wreck-03-pierced.webp",
+          "/game/assets/v19/biome-decor/ruins/haz/haz-gravity-pulse-emitter-05-unstable.webp",
+          "/game/assets/v19/biome-decor/ruins/haz/haz-nanite-field-obelisk-05-unstable.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-ancient-mechanism-04-fallen.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-dormant-sentinel-shell-02-pair.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-dormant-sentinel-shell-03-cluster.webp",
+          "/game/assets/v19/biome-decor/ruins/orn/orn-memory-prism-05-evidence.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-01-low-wide.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-02-high-narrow.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-05-tiered.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-01-low-wide.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-02-high-narrow.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-03-forked.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-04-broken.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-05-tiered.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-sentinel-gantry-01-low-wide.webp",
+          "/game/assets/v19/biome-decor/ruins/plt/plt-sentinel-gantry-04-broken.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-electrostatic-debris-02-trail.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-obsidian-scuff-track-01-patch.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-phase-tile-04-crater.webp",
+          "/game/assets/v19/biome-decor/ruins/srf/srf-phase-tile-05-transition.webp",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+          "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+          "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+          "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+          "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+          "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+          "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+          "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+          "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+          "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+          "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+          "/game/backgrounds/ruins-depth-v8.png",
+          "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+          "/game/sprites/v6/prey-atlas.png",
+          "/game/sprites/v62/masks/jungle.png",
+          "/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png",
+          "/game/sprites/v8/ecology/acheron-sigma/archive-mold-sheet.png",
+          "/game/sprites/v8/ecology/acheron-sigma/sentinel-drone-sheet.png",
+          "/game/sprites/v8/ecology/acheron-sigma/stone-orchid-sheet.png",
+          "/game/sprites/v8/ecology/acheron-sigma/temple-xeno-sheet.png",
+          "/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+          "/game/vfx/v209/acheron-sigma/annonce-attaque.webp"
+        ],
+        "remainingLostArmSources": []
+      }
+    },
+    {
+      "name": "The native return atomically settles exactly one wound and one mission attempt",
+      "passed": true,
+      "detail": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+        "revision": 2,
+        "mode": "severe",
+        "limbs": {
+          "left-arm": {
+            "slot": "left-arm",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-arm": {
+            "slot": "right-arm",
+            "condition": "missing",
+            "stabilized": false,
+            "prosthesis": null
+          },
+          "left-leg": {
+            "slot": "left-leg",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-leg": {
+            "slot": "right-leg",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "left-eye": {
+            "slot": "left-eye",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-eye": {
+            "slot": "right-eye",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "torso": {
+            "slot": "torso",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          }
+        },
+        "traumas": [
+          {
+            "id": "trauma:a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+            "sessionId": "a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+            "missionId": "ruins-ancient-guardian",
+            "slot": "right-arm",
+            "source": "boss-finisher",
+            "severity": "severed",
+            "at": "2026-12-10T09:50:10.496Z"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "declared-risk-selection",
+            "revision": 1,
+            "action": "set-mode",
+            "slot": null,
+            "modelId": null,
+            "reason": null,
+            "mode": "severe",
+            "cost": 0,
+            "standingDelta": 0,
+            "at": "2026-12-09T10:00:00.000Z",
+            "locationId": "clan-lodge"
+          }
+        ],
+        "electiveSlots": [],
+        "traditionalistStanding": 0
+      }
+    },
+    {
+      "name": "The actual serious injury is repairable with no money",
+      "passed": true
+    },
+    {
+      "name": "The returned playable ship actor omits the missing arm before care",
+      "passed": true,
+      "detail": {
+        "ownerMatches": true,
+        "missingArms": "right-arm",
+        "remainingBackArm": [],
+        "fittedParts": 0,
+        "intactArm": [
+          {
+            "slot": "body-upper-arm-front",
+            "loaded": true,
+            "visibleArea": 14340.834237709641
+          },
+          {
+            "slot": "body-lower-arm-front",
+            "loaded": true,
+            "visibleArea": 14340.834237709641
+          },
+          {
+            "slot": "body-hand-front",
+            "loaded": true,
+            "visibleArea": 14340.834237709641
+          }
+        ]
+      }
+    },
+    {
+      "name": "The missing arm and exact clinical loss survive reload before treatment",
+      "passed": true,
+      "detail": {
+        "comparison": {
+          "passed": true,
+          "expected": {
+            "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+            "profile": {
+              "clanMarks": 0,
+              "honor": 0,
+              "rankId": "young-blood",
+              "acquiredRankIdV166": "young-blood"
+            },
+            "prostheticsV1": {
+              "version": 1,
+              "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+              "revision": 2,
+              "mode": "severe",
+              "limbs": {
+                "left-arm": {
+                  "slot": "left-arm",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "right-arm": {
+                  "slot": "right-arm",
+                  "condition": "missing",
+                  "stabilized": false,
+                  "prosthesis": null
+                },
+                "left-leg": {
+                  "slot": "left-leg",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "right-leg": {
+                  "slot": "right-leg",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "left-eye": {
+                  "slot": "left-eye",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "right-eye": {
+                  "slot": "right-eye",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "torso": {
+                  "slot": "torso",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                }
+              },
+              "traumas": [
+                {
+                  "id": "trauma:a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+                  "sessionId": "a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+                  "missionId": "ruins-ancient-guardian",
+                  "slot": "right-arm",
+                  "source": "boss-finisher",
+                  "severity": "severed",
+                  "at": "2026-12-10T09:50:10.496Z"
+                }
+              ],
+              "receipts": [
+                {
+                  "id": "declared-risk-selection",
+                  "revision": 1,
+                  "action": "set-mode",
+                  "slot": null,
+                  "modelId": null,
+                  "reason": null,
+                  "mode": "severe",
+                  "cost": 0,
+                  "standingDelta": 0,
+                  "at": "2026-12-09T10:00:00.000Z",
+                  "locationId": "clan-lodge"
+                }
+              ],
+              "electiveSlots": [],
+              "traditionalistStanding": 0
+            }
+          },
+          "actual": {
+            "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+            "profile": {
+              "clanMarks": 0,
+              "honor": 0,
+              "rankId": "young-blood",
+              "acquiredRankIdV166": "young-blood"
+            },
+            "prostheticsV1": {
+              "version": 1,
+              "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+              "revision": 2,
+              "mode": "severe",
+              "limbs": {
+                "left-arm": {
+                  "slot": "left-arm",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "right-arm": {
+                  "slot": "right-arm",
+                  "condition": "missing",
+                  "stabilized": false,
+                  "prosthesis": null
+                },
+                "left-leg": {
+                  "slot": "left-leg",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "right-leg": {
+                  "slot": "right-leg",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "left-eye": {
+                  "slot": "left-eye",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "right-eye": {
+                  "slot": "right-eye",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                },
+                "torso": {
+                  "slot": "torso",
+                  "condition": "sound",
+                  "stabilized": true,
+                  "prosthesis": null
+                }
+              },
+              "traumas": [
+                {
+                  "id": "trauma:a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+                  "sessionId": "a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+                  "missionId": "ruins-ancient-guardian",
+                  "slot": "right-arm",
+                  "source": "boss-finisher",
+                  "severity": "severed",
+                  "at": "2026-12-10T09:50:10.496Z"
+                }
+              ],
+              "receipts": [
+                {
+                  "id": "declared-risk-selection",
+                  "revision": 1,
+                  "action": "set-mode",
+                  "slot": null,
+                  "modelId": null,
+                  "reason": null,
+                  "mode": "severe",
+                  "cost": 0,
+                  "standingDelta": 0,
+                  "at": "2026-12-09T10:00:00.000Z",
+                  "locationId": "clan-lodge"
+                }
+              ],
+              "electiveSlots": [],
+              "traditionalistStanding": 0
+            }
+          }
+        },
+        "visual": {
+          "ownerMatches": true,
+          "missingArms": "right-arm",
+          "remainingBackArm": [],
+          "fittedParts": 0,
+          "intactArm": [
+            {
+              "slot": "body-upper-arm-front",
+              "loaded": true,
+              "visibleArea": 19227.054276645184
+            },
+            {
+              "slot": "body-lower-arm-front",
+              "loaded": true,
+              "visibleArea": 19227.054276645184
+            },
+            {
+              "slot": "body-hand-front",
+              "loaded": true,
+              "visibleArea": 19227.054276645184
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ship residents do not inherit the player missing arm",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "captures": [
+    {
+      "file": "01a-missing-arm-native-canvas.png",
+      "sha256": "73c64453e253dd2ce9f6f2fd8d58eb9f164f55711a28f3ab36af34e0da1de0f5"
+    },
+    {
+      "file": "01-played-injury-paused.png",
+      "sha256": "ffa1190cc6821a42260e88b4efbbe365adf08e281f2efbe7e9e7e54d93d03298"
+    },
+    {
+      "file": "02-native-return.png",
+      "sha256": "4c5bc6bbd161413ee5ebe4472faff11383b25c6e1c6d8a9f05006fc53d070af3"
+    },
+    {
+      "file": "02a-missing-arm-ship-after-reload.png",
+      "sha256": "705573692e1a1e979c892d727c8614a44be81b43c4a52baf2a4a6d88c0dce397"
+    }
+  ],
+  "fixture": {
+    "setup": {
+      "missionId": "ruins-ancient-guardian",
+      "mode": "severe",
+      "health": 8,
+      "medicomps": 1,
+      "marks": 0,
+      "elapsedSeconds": 12,
+      "player": {
+        "x": 6850.8,
+        "y": 508
+      },
+      "boss": {
+        "x": 6910.8,
+        "y": 474,
+        "attackId": "guardian-blade",
+        "telegraphSeconds": 0.9
+      },
+      "originalWorld": true,
+      "originalEnemies": true,
+      "guardianSignal": {
+        "kind": "contact",
+        "strength": 1
+      },
+      "structuralBarrier": false,
+      "traumasBefore": 0,
+      "checkpointAnatomicalTrauma": null
+    },
+    "source": {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "7d0ca8e4f77283735276d8b10c5e8c90ab4ead23dd4522bd8b9211c4d588eb06"
+    },
+    "limits": [
+      "Late mission availability, low health, risk mode, initial body contact and a pending telegraph are declared encounter fixtures.",
+      "The anatomical injury is absent from both campaign and checkpoint before browser play.",
+      "This encounter does not establish a complete hunt, a full campaign, production hydration or artistic fidelity."
+    ],
+    "campaignSha256": "96d08aa8c35b213d63135bf7dfbf133e7fef49ec2fa874290b115d8bc84e90ea",
+    "sidecarSha256": "6a731fb79dcb1d72150f6b47aae671c54a12a2723bf5f75c0b577374c2517668"
+  },
+  "admittedSidecar": {
+    "version": 1,
+    "runtimeRevision": 1,
+    "ownerSaveCreatedAt": "2026-12-09T10:00:00.000Z",
+    "missionId": "ruins-ancient-guardian",
+    "difficultyId": "hunter",
+    "encounterRun": 0,
+    "runId": "a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+    "sequence": 1,
+    "startedAt": "2026-12-09T10:00:00.000Z",
+    "savedAt": "2026-12-10T09:49:50.474Z",
+    "configuration": {
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster",
+          "polearm",
+          "sword",
+          "hook"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "yautja-bow": 0,
+          "smart-disc": 0,
+          "polearm": 0,
+          "sword": 0,
+          "heavy-melee": 0,
+          "rifle": 0,
+          "energy-rifle": 0,
+          "spear-gun": 0,
+          "shuriken": 0,
+          "hook": 0,
+          "grappling-hook": 0,
+          "whip": 0,
+          "wrist-cannon": 0,
+          "wrist-gauntlet": 0,
+          "wrist-shield": 0,
+          "articulated-arm": 0,
+          "recon-drone": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0,
+          "wolf-trace-syringe": 0,
+          "wolf-cleaner": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "combistick",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "appearance": {
+        "presetId": "jungle-hunter",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "chromaticsV113": {
+          "skinHex": null,
+          "dreadHex": null,
+          "outfitHex": null,
+          "armorHex": null,
+          "maskHex": null,
+          "maskOriginId": null,
+          "maskDecalId": null,
+          "faceDecalId": null,
+          "bodyDecalId": null,
+          "armorDecalId": null,
+          "skinMaterialId": null,
+          "dreadMaterialId": null,
+          "outfitMaterialId": null,
+          "armorMaterialId": null,
+          "maskMaterialId": null
+        }
+      },
+      "prostheticsV1": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+        "revision": 1,
+        "mode": "severe",
+        "limbs": {
+          "left-arm": {
+            "slot": "left-arm",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-arm": {
+            "slot": "right-arm",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "left-leg": {
+            "slot": "left-leg",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-leg": {
+            "slot": "right-leg",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "left-eye": {
+            "slot": "left-eye",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-eye": {
+            "slot": "right-eye",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "torso": {
+            "slot": "torso",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          }
+        },
+        "traumas": [],
+        "receipts": [
+          {
+            "id": "declared-risk-selection",
+            "revision": 1,
+            "action": "set-mode",
+            "slot": null,
+            "modelId": null,
+            "reason": null,
+            "mode": "severe",
+            "cost": 0,
+            "standingDelta": 0,
+            "at": "2026-12-09T10:00:00.000Z",
+            "locationId": "clan-lodge"
+          }
+        ],
+        "electiveSlots": [],
+        "traditionalistStanding": 0
+      },
+      "visualOptions": {
+        "screenShake": false,
+        "reducedGore": true,
+        "highContrastVision": false,
+        "huntAccessibility": {
+          "version": 1,
+          "ritualTiming": "normal",
+          "ritualConfirm": "press",
+          "gripInput": "hold",
+          "aimInput": "hold",
+          "fieldGuide": true,
+          "hudStyle": "biomask",
+          "largeGlyphs": true,
+          "gamepadButtons": {
+            "jump": 0,
+            "melee": 2,
+            "weapon": 7,
+            "scan": 4,
+            "cloak": 3,
+            "heal": 5,
+            "interact": 1,
+            "weaponNext": 8,
+            "gearOne": 10,
+            "gearTwo": 11,
+            "pause": 9,
+            "aim": 6
+          }
+        }
+      },
+      "elapsedSeconds": 12
+    },
+    "snapshot": {
+      "version": 1,
+      "nextCheckpointIndex": 0,
+      "checksum": "gf9btl",
+      "checkpoint": {
+        "insertion": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "plan": {
+            "version": 1,
+            "method": "pod",
+            "team": "solo"
+          },
+          "origin": {
+            "x": 261,
+            "y": 624
+          },
+          "searchUntil": 0,
+          "patrolIds": [],
+          "alertedIds": [],
+          "companions": [],
+          "podRecovery": {
+            "version": 1,
+            "phase": "ready",
+            "remainingSeconds": 0,
+            "destroyedAt": null,
+            "alertedIds": []
+          }
+        },
+        "ecosystem": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "elapsed": 0,
+          "nextScanAt": 0,
+          "cursor": 0,
+          "receipts": [],
+          "events": [],
+          "reactions": [],
+          "zones": [],
+          "pendingRadios": []
+        },
+        "huntRites": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "missionId": "ruins-ancient-guardian",
+          "elapsed": 12,
+          "corpses": [],
+          "operation": null,
+          "honorDelta": 0,
+          "awareness": 0,
+          "fear": 0,
+          "completedEventIds": [],
+          "carryingCorpseId": null,
+          "specimensV112": [],
+          "stashedSpecimensV112": []
+        },
+        "riteOperationDamageStart": null,
+        "exploration": {
+          "abilityIds": [],
+          "openedGateIds": [],
+          "secretIds": [],
+          "discoveredRoomIds": []
+        },
+        "visitedScreenIds": [
+          "ruins-1"
+        ],
+        "phase": "target",
+        "elapsed": 12,
+        "player": {
+          "x": 6850.8,
+          "y": 508,
+          "previousY": 508,
+          "width": 72,
+          "height": 116,
+          "velocityX": 0,
+          "velocityY": 0,
+          "facing": 1,
+          "grounded": true,
+          "aerialBoostUsed": false,
+          "health": 8,
+          "maxHealth": 160,
+          "stamina": 100,
+          "maxStamina": 100,
+          "energy": 100,
+          "maxEnergy": 100,
+          "medicomps": 1,
+          "activeWeaponSlot": 1,
+          "weaponAmmo": [
+            1,
+            -1
+          ],
+          "weaponAmmoLimitsV275": [
+            1,
+            -1
+          ],
+          "cloaked": false,
+          "maskOn": true,
+          "aiming": false,
+          "aimAngle": 0,
+          "aimPoint": {
+            "x": 650,
+            "y": 534
+          },
+          "climbing": false,
+          "climbZoneId": null,
+          "climbReattachSeconds": 0,
+          "climbGripExhausted": false,
+          "gauntletOpen": 0,
+          "bladeExtension": 0,
+          "dreadAngles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dreadVelocities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "attackFlash": 0,
+          "melee": {
+            "phase": "idle",
+            "phaseRemainingSeconds": 0,
+            "comboIndex": 0,
+            "actionSequence": 0,
+            "facing": 1,
+            "buffered": false,
+            "queuedFacing": 1,
+            "hitTargetIds": [],
+            "profile": null,
+            "queuedProfile": null,
+            "actionKind": "light",
+            "lockedTargetId": null,
+            "defensePhase": "neutral",
+            "defenseRemainingSeconds": 0,
+            "defenseCooldownSeconds": 0,
+            "dodgeDirection": 1,
+            "parryConsumed": false,
+            "riposte": null
+          },
+          "invulnerability": 0,
+          "meleeCooldown": 0,
+          "weaponCooldown": 0,
+          "weaponChargeSeconds": 0,
+          "scanCooldown": 0,
+          "healCooldown": 0,
+          "canopySwing": null
+        },
+        "projectiles": [],
+        "scentNodes": [],
+        "noiseEvents": [],
+        "tracks": [],
+        "enemies": [
+          {
+            "id": "ruins-ancient-guardian-foragers-0",
+            "archetype": "acheron-sigma--temple-xeno",
+            "kind": "beast",
+            "factionId": "coordination:xeno",
+            "x": 1444.113534456259,
+            "y": 528,
+            "width": 114,
+            "height": 96,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 135.3,
+            "maxHealth": 135.3,
+            "damage": 19.8,
+            "moveSpeed": 178.08,
+            "patrolLeft": 1254.113534456259,
+            "patrolRight": 1634.113534456259,
+            "attackCooldown": 1.1334759479313667,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 528,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 1444.113534456259,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-1",
+            "archetype": "acheron-sigma--stone-orchid",
+            "kind": "beast",
+            "factionId": "coordination:flora:acheron-sigma--stone-orchid",
+            "x": 2270.736673706598,
+            "y": 524,
+            "width": 108,
+            "height": 100,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 122.09999999999998,
+            "maxHealth": 122.09999999999998,
+            "damage": 18.36,
+            "moveSpeed": 0,
+            "patrolLeft": 2080.736673706598,
+            "patrolRight": 2460.736673706598,
+            "attackCooldown": 0.8295767581857784,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 524,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": false,
+            "waveActivationAt": 0.7,
+            "lastTrackX": 2270.736673706598,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-2",
+            "archetype": "acheron-sigma--sentinel-drone",
+            "kind": "human",
+            "factionId": "coordination:automaton:ruins-ancient-guardian",
+            "x": 3129.501,
+            "y": 411,
+            "width": 88,
+            "height": 107,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 122.09999999999998,
+            "maxHealth": 122.09999999999998,
+            "damage": 18.36,
+            "moveSpeed": 188.16000000000003,
+            "patrolLeft": 2939.501,
+            "patrolRight": 3319.501,
+            "attackCooldown": 1.2035839378641382,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 411,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": false,
+            "waveActivationAt": 1.4,
+            "lastTrackX": 3018.737225989549,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-3",
+            "archetype": "common--colonial-patrol",
+            "kind": "human",
+            "factionId": "coordination:human",
+            "x": 3803.283625764797,
+            "y": 530,
+            "width": 66,
+            "height": 94,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 108.9,
+            "maxHealth": 108.9,
+            "damage": 16.92,
+            "moveSpeed": 164.64,
+            "patrolLeft": 3613.283625764797,
+            "patrolRight": 3993.283625764797,
+            "attackCooldown": 1.2026871349423545,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 530,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": false,
+            "waveActivationAt": 2.0999999999999996,
+            "lastTrackX": 3803.283625764797,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-4",
+            "archetype": "acheron-sigma--archive-mold",
+            "kind": "beast",
+            "factionId": "coordination:flora:acheron-sigma--archive-mold",
+            "x": 2221.9377445942987,
+            "y": 534,
+            "width": 98,
+            "height": 90,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 108.9,
+            "maxHealth": 108.9,
+            "damage": 16.92,
+            "moveSpeed": 0,
+            "patrolLeft": 2031.9377445942987,
+            "patrolRight": 2411.9377445942987,
+            "attackCooldown": 1.045190679725881,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 534,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": false,
+            "waveActivationAt": 2.8,
+            "lastTrackX": 2221.9377445942987,
+            "lastTrackAt": 0
+          }
+        ],
+        "aiBrains": {
+          "ruins-ancient-guardian-foragers-0": {
+            "agentId": "ruins-ancient-guardian-foragers-0",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 0,
+            "lostContactSeconds": 0,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-1": {
+            "agentId": "ruins-ancient-guardian-foragers-1",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 0,
+            "lostContactSeconds": 0,
+            "lastKnownTarget": null,
+            "searchDirection": -1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-2": {
+            "agentId": "ruins-ancient-guardian-foragers-2",
+            "role": "human",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.62,
+            "timeInMode": 0,
+            "lostContactSeconds": 0,
+            "lastKnownTarget": null,
+            "searchDirection": -1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-3": {
+            "agentId": "ruins-ancient-guardian-foragers-3",
+            "role": "human",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.62,
+            "timeInMode": 0,
+            "lostContactSeconds": 0,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-4": {
+            "agentId": "ruins-ancient-guardian-foragers-4",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 0,
+            "lostContactSeconds": 0,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          }
+        },
+        "scanNodes": [
+          {
+            "id": "trace-1",
+            "x": 924,
+            "y": 588,
+            "scanned": false
+          },
+          {
+            "id": "trace-2",
+            "x": 2016,
+            "y": 395,
+            "scanned": false
+          },
+          {
+            "id": "trace-3",
+            "x": 3108,
+            "y": 588,
+            "scanned": false
+          }
+        ],
+        "recoveryNodes": [
+          {
+            "id": "technology-1",
+            "x": 4157.999,
+            "y": 590,
+            "recovered": false
+          },
+          {
+            "id": "technology-2",
+            "x": 5202,
+            "y": 590,
+            "recovered": false
+          }
+        ],
+        "purgeConsoleNodes": [
+          {
+            "id": "purge-a",
+            "x": 6432,
+            "y": 578,
+            "recovered": false
+          },
+          {
+            "id": "purge-b",
+            "x": 6945,
+            "y": 578,
+            "recovered": false
+          },
+          {
+            "id": "purge-c",
+            "x": 7458,
+            "y": 578,
+            "recovered": false
+          }
+        ],
+        "regularTrophyDrops": [],
+        "regularTrophyDropId": null,
+        "spawnedWaves": [
+          "ruins-ancient-guardian-foragers"
+        ],
+        "ecologySpawnIndex": 5,
+        "completedObjectives": [],
+        "honorEvents": [],
+        "honor": 0,
+        "kills": 0,
+        "scans": 0,
+        "supportKills": 0,
+        "damageTaken": 0,
+        "secondWindUsed": false,
+        "boss": {
+          "id": "mission-boss",
+          "archetype": "acheron-sigma--ancient-guardian",
+          "kind": "beast",
+          "factionId": "coordination:automaton:ruins-ancient-guardian",
+          "x": 6910.8,
+          "y": 474,
+          "width": 156,
+          "height": 150,
+          "velocityX": 0,
+          "facing": -1,
+          "health": 1250,
+          "maxHealth": 1250,
+          "damage": 0,
+          "moveSpeed": 182,
+          "patrolLeft": 6120,
+          "patrolRight": 7614,
+          "attackCooldown": 1.5,
+          "telegraph": 0.9,
+          "pendingAttackId": "guardian-blade",
+          "restrainedUntil": 0,
+          "hitFlash": 0,
+          "hitStunSeconds": 0,
+          "knockbackVelocityX": 0,
+          "knockbackVelocityY": 0,
+          "knockbackRestY": 474,
+          "scanned": false,
+          "alive": true,
+          "deathAnimation": 0,
+          "boss": true,
+          "active": true,
+          "waveActivationAt": null,
+          "lastTrackX": 6910.8,
+          "lastTrackAt": 0
+        },
+        "bossMechanics": {
+          "missionId": "ruins-ancient-guardian",
+          "elapsedSeconds": 0,
+          "phaseId": "ruins-ancient-guardian-phase-1",
+          "phaseElapsedSeconds": 0,
+          "attackCooldownSeconds": 1.35,
+          "sequence": 0,
+          "guardianAdaptation": {
+            "energyUses": 0,
+            "observationSeconds": 0,
+            "warningSeconds": 0,
+            "fieldSeconds": 0
+          }
+        },
+        "bossVulnerabilityMultiplier": 1,
+        "bossThermalVisibility": 1,
+        "energyWeaponsLocked": false,
+        "brokenPillarIds": [],
+        "mud": {
+          "coating": 0,
+          "wetness": 0,
+          "thermalVisibility": 1,
+          "cloakShimmer": 0.08,
+          "footprintMultiplier": 0.15,
+          "scentMultiplier": 1
+        },
+        "bossHitPillar": false,
+        "disabledConsoleId": null,
+        "playerUsedRangedWeapon": false,
+        "playerUsedEnergyWeapon": false,
+        "bossDefeatedAt": null,
+        "trophyClaimedAt": null,
+        "trophyQuality": null,
+        "trophyClaim": null,
+        "trophyExtracting": false,
+        "trophyExtraction": 0,
+        "trophyCarried": false,
+        "retreatRequestedV1": false,
+        "preyFlightV1": null,
+        "preyEscapeCountV1": 0,
+        "preyReengagedV1": false,
+        "trophyRitual": null,
+        "trophyVictory": null,
+        "dropShip": null,
+        "rangedBossViolation": false,
+        "nextProjectileId": 1,
+        "nextSignalId": 1,
+        "arsenal": {
+          "schemaVersion": 1,
+          "difficultyId": "hunter",
+          "elapsedSeconds": 0,
+          "sequence": 0,
+          "slots": [
+            {
+              "slotIndex": 0,
+              "gearId": "motion-sensor",
+              "upgradeLevel": 0,
+              "charges": 3,
+              "maxCharges": 3,
+              "cooldownRemainingSeconds": 0
+            },
+            {
+              "slotIndex": 1,
+              "gearId": "audio-decoy",
+              "upgradeLevel": 0,
+              "charges": 3,
+              "maxCharges": 3,
+              "cooldownRemainingSeconds": 0
+            }
+          ],
+          "activeEffects": []
+        },
+        "traps": [],
+        "mimicryProgramV275": {
+          "version": 1,
+          "audio-decoy": {
+            "clipId": "yautja-click",
+            "trigger": "proximity",
+            "placement": "throw"
+          },
+          "snare": {
+            "clipId": "yautja-click",
+            "trigger": "proximity",
+            "placement": "throw"
+          }
+        },
+        "motionSensorsV275": []
+      }
+    },
+    "retryCheckpoint": null
+  },
+  "beforeImpactDrawSources": [
+    "/game/assets/v19/biome-decor/ruins/clm/clm-fractured-spire-01-straight.webp",
+    "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-02-hooked.webp",
+    "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-03-forked.webp",
+    "/game/assets/v19/biome-decor/ruins/clm/clm-service-ladder-05-paired.webp",
+    "/game/assets/v19/biome-decor/ruins/cov/cov-reactive-stela-04-fallen.webp",
+    "/game/assets/v19/biome-decor/ruins/cov/cov-reactive-stela-05-destructible.webp",
+    "/game/assets/v19/biome-decor/ruins/cov/cov-sentinel-shield-wreck-02-broad.webp",
+    "/game/assets/v19/biome-decor/ruins/cov/cov-sentinel-shield-wreck-03-pierced.webp",
+    "/game/assets/v19/biome-decor/ruins/haz/haz-gravity-pulse-emitter-05-unstable.webp",
+    "/game/assets/v19/biome-decor/ruins/haz/haz-nanite-field-obelisk-05-unstable.webp",
+    "/game/assets/v19/biome-decor/ruins/orn/orn-ancient-mechanism-04-fallen.webp",
+    "/game/assets/v19/biome-decor/ruins/orn/orn-dormant-sentinel-shell-02-pair.webp",
+    "/game/assets/v19/biome-decor/ruins/orn/orn-dormant-sentinel-shell-03-cluster.webp",
+    "/game/assets/v19/biome-decor/ruins/orn/orn-memory-prism-05-evidence.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-01-low-wide.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-02-high-narrow.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-03-forked.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-gravity-slab-05-tiered.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-01-low-wide.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-02-high-narrow.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-obsidian-bridge-03-forked.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-03-forked.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-04-broken.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-prism-dais-05-tiered.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-sentinel-gantry-01-low-wide.webp",
+    "/game/assets/v19/biome-decor/ruins/plt/plt-sentinel-gantry-04-broken.webp",
+    "/game/assets/v19/biome-decor/ruins/srf/srf-electrostatic-debris-02-trail.webp",
+    "/game/assets/v19/biome-decor/ruins/srf/srf-obsidian-scuff-track-01-patch.webp",
+    "/game/assets/v19/biome-decor/ruins/srf/srf-phase-tile-04-crater.webp",
+    "/game/assets/v19/biome-decor/ruins/srf/srf-phase-tile-05-transition.webp",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+    "/game/backgrounds/ruins-depth-v8.png",
+    "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+    "/game/sprites/v6/prey-atlas.png",
+    "/game/sprites/v62/masks/jungle.png",
+    "/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png",
+    "/game/sprites/v8/ecology/acheron-sigma/temple-xeno-sheet.png",
+    "/game/vfx/v209/acheron-sigma/annonce-attaque.webp"
+  ],
+  "playedImpactSidecar": {
+    "version": 1,
+    "runtimeRevision": 1,
+    "ownerSaveCreatedAt": "2026-12-09T10:00:00.000Z",
+    "missionId": "ruins-ancient-guardian",
+    "difficultyId": "hunter",
+    "encounterRun": 0,
+    "runId": "a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+    "sequence": 4,
+    "startedAt": "2026-12-09T10:00:00.000Z",
+    "savedAt": "2026-12-10T09:49:59.515Z",
+    "configuration": {
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster",
+          "polearm",
+          "sword",
+          "hook"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "yautja-bow": 0,
+          "smart-disc": 0,
+          "polearm": 0,
+          "sword": 0,
+          "heavy-melee": 0,
+          "rifle": 0,
+          "energy-rifle": 0,
+          "spear-gun": 0,
+          "shuriken": 0,
+          "hook": 0,
+          "grappling-hook": 0,
+          "whip": 0,
+          "wrist-cannon": 0,
+          "wrist-gauntlet": 0,
+          "wrist-shield": 0,
+          "articulated-arm": 0,
+          "recon-drone": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0,
+          "wolf-trace-syringe": 0,
+          "wolf-cleaner": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "combistick",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "appearance": {
+        "presetId": "jungle-hunter",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "chromaticsV113": {
+          "skinHex": null,
+          "dreadHex": null,
+          "outfitHex": null,
+          "armorHex": null,
+          "maskHex": null,
+          "maskOriginId": null,
+          "maskDecalId": null,
+          "faceDecalId": null,
+          "bodyDecalId": null,
+          "armorDecalId": null,
+          "skinMaterialId": null,
+          "dreadMaterialId": null,
+          "outfitMaterialId": null,
+          "armorMaterialId": null,
+          "maskMaterialId": null
+        }
+      },
+      "prostheticsV1": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+        "revision": 1,
+        "mode": "severe",
+        "limbs": {
+          "left-arm": {
+            "slot": "left-arm",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-arm": {
+            "slot": "right-arm",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "left-leg": {
+            "slot": "left-leg",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-leg": {
+            "slot": "right-leg",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "left-eye": {
+            "slot": "left-eye",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "right-eye": {
+            "slot": "right-eye",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          },
+          "torso": {
+            "slot": "torso",
+            "condition": "sound",
+            "stabilized": true,
+            "prosthesis": null
+          }
+        },
+        "traumas": [],
+        "receipts": [
+          {
+            "id": "declared-risk-selection",
+            "revision": 1,
+            "action": "set-mode",
+            "slot": null,
+            "modelId": null,
+            "reason": null,
+            "mode": "severe",
+            "cost": 0,
+            "standingDelta": 0,
+            "at": "2026-12-09T10:00:00.000Z",
+            "locationId": "clan-lodge"
+          }
+        ],
+        "electiveSlots": [],
+        "traditionalistStanding": 0
+      },
+      "visualOptions": {
+        "screenShake": false,
+        "reducedGore": true,
+        "highContrastVision": false,
+        "huntAccessibility": {
+          "version": 1,
+          "ritualTiming": "normal",
+          "ritualConfirm": "press",
+          "gripInput": "hold",
+          "aimInput": "hold",
+          "fieldGuide": true,
+          "hudStyle": "biomask",
+          "largeGlyphs": true,
+          "gamepadButtons": {
+            "jump": 0,
+            "melee": 2,
+            "weapon": 7,
+            "scan": 4,
+            "cloak": 3,
+            "heal": 5,
+            "interact": 1,
+            "weaponNext": 8,
+            "gearOne": 10,
+            "gearTwo": 11,
+            "pause": 9,
+            "aim": 6
+          }
+        }
+      },
+      "elapsedSeconds": 13.500000000000075
+    },
+    "snapshot": {
+      "version": 1,
+      "nextCheckpointIndex": 1,
+      "checksum": "bwuvje",
+      "checkpoint": {
+        "insertion": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "plan": {
+            "version": 1,
+            "method": "pod",
+            "team": "solo"
+          },
+          "origin": {
+            "x": 261,
+            "y": 624
+          },
+          "searchUntil": 0,
+          "patrolIds": [],
+          "alertedIds": [],
+          "companions": [],
+          "podRecovery": {
+            "version": 1,
+            "phase": "ready",
+            "remainingSeconds": 0,
+            "destroyedAt": null,
+            "alertedIds": []
+          }
+        },
+        "boardingCaptivesV10": [],
+        "ecosystem": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "elapsed": 13.500000000000075,
+          "nextScanAt": 13.516666666666737,
+          "cursor": 0,
+          "receipts": [],
+          "events": [],
+          "reactions": [],
+          "zones": [],
+          "pendingRadios": []
+        },
+        "huntRites": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "missionId": "ruins-ancient-guardian",
+          "elapsed": 13.500000000000075,
+          "corpses": [],
+          "operation": null,
+          "honorDelta": 0,
+          "awareness": 0,
+          "fear": 0,
+          "completedEventIds": [],
+          "carryingCorpseId": null,
+          "specimensV112": [],
+          "stashedSpecimensV112": []
+        },
+        "riteOperationDamageStart": null,
+        "exploration": {
+          "abilityIds": [],
+          "openedGateIds": [],
+          "secretIds": [],
+          "discoveredRoomIds": []
+        },
+        "visitedScreenIds": [
+          "ruins-1",
+          "ruins-5"
+        ],
+        "phase": "target",
+        "elapsed": 13.500000000000075,
+        "player": {
+          "x": 6850.8,
+          "y": 508,
+          "previousY": 508,
+          "width": 72,
+          "height": 116,
+          "velocityX": 0,
+          "velocityY": 0,
+          "facing": 1,
+          "grounded": true,
+          "aerialBoostUsed": false,
+          "health": 48,
+          "maxHealth": 160,
+          "stamina": 100,
+          "maxStamina": 100,
+          "energy": 100,
+          "maxEnergy": 100,
+          "medicomps": 0,
+          "activeWeaponSlot": 1,
+          "weaponAmmo": [
+            1,
+            -1
+          ],
+          "weaponAmmoLimitsV275": [
+            1,
+            -1
+          ],
+          "cloaked": false,
+          "maskOn": true,
+          "aiming": false,
+          "aimAngle": 0.2140475214065795,
+          "aimPoint": {
+            "x": 6980.104781213093,
+            "y": 537
+          },
+          "climbing": false,
+          "climbZoneId": null,
+          "climbReattachSeconds": 0,
+          "climbGripExhausted": false,
+          "gauntletOpen": 0,
+          "bladeExtension": 0,
+          "dreadAngles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dreadVelocities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "attackFlash": 0,
+          "melee": {
+            "phase": "idle",
+            "phaseRemainingSeconds": 0,
+            "comboIndex": 0,
+            "actionSequence": 0,
+            "facing": 1,
+            "buffered": false,
+            "queuedFacing": 1,
+            "hitTargetIds": [],
+            "profile": null,
+            "queuedProfile": null,
+            "actionKind": "light",
+            "lockedTargetId": null,
+            "defensePhase": "neutral",
+            "defenseRemainingSeconds": 0,
+            "defenseCooldownSeconds": 0,
+            "dodgeDirection": 1,
+            "parryConsumed": false,
+            "riposte": null
+          },
+          "invulnerability": 1.4000000000000021,
+          "meleeCooldown": 0,
+          "weaponCooldown": 0,
+          "weaponChargeSeconds": 0,
+          "scanCooldown": 0,
+          "healCooldown": 0,
+          "canopySwing": null,
+          "weaponMechanics": {
+            "version": 1,
+            "activeModelId": "base-plasma-caster",
+            "models": {
+              "base-plasma-caster": {
+                "weaponId": "plasma-caster",
+                "modelId": "base-plasma-caster",
+                "heat": 0,
+                "overheated": false,
+                "magazineRemaining": 0,
+                "reloadRemainingSeconds": 0,
+                "deployment": 1
+              }
+            },
+            "shieldModelId": null,
+            "shieldRemainingSeconds": 0,
+            "stabilizerModelId": null,
+            "stabilizerRemainingSeconds": 0,
+            "droneModelId": null,
+            "droneRemainingSeconds": 0,
+            "dronePulseRemainingSeconds": 0
+          }
+        },
+        "projectiles": [],
+        "scentNodes": [],
+        "noiseEvents": [],
+        "tracks": [
+          {
+            "id": "track-ruins-ancient-guardian-foragers-0-1",
+            "sourceId": "ruins-ancient-guardian-foragers-0",
+            "x": 1502.360094456259,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.016666666666667,
+            "lifetimeSeconds": 7.4399999999999995,
+            "intensity": 0.7150000000000001,
+            "material": "obsidian",
+            "directionX": 0.249312,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-0",
+            "ownerLabel": "Xénomorphe du temple",
+            "ownerSpecies": "beast",
+            "strideIndex": 1
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-3-2",
+            "sourceId": "ruins-ancient-guardian-foragers-3",
+            "x": 3837.436105764797,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.016666666666667,
+            "lifetimeSeconds": 8,
+            "intensity": 0.43034999999999995,
+            "material": "ruin",
+            "directionX": 0.23049599999999998,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-3",
+            "ownerLabel": "Patrouilleur colonial itinérant",
+            "ownerSpecies": "human",
+            "strideIndex": 2
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-0-3",
+            "sourceId": "ruins-ancient-guardian-foragers-0",
+            "x": 1527.29129445626,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.350000000000017,
+            "lifetimeSeconds": 7.4399999999999995,
+            "intensity": 0.7150000000000001,
+            "material": "obsidian",
+            "directionX": 0.249312,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-0",
+            "ownerLabel": "Xénomorphe du temple",
+            "ownerSpecies": "beast",
+            "strideIndex": 3
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-3-4",
+            "sourceId": "ruins-ancient-guardian-foragers-3",
+            "x": 3867.400585764802,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.450000000000022,
+            "lifetimeSeconds": 8,
+            "intensity": 0.43034999999999995,
+            "material": "ruin",
+            "directionX": 0.23049599999999998,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-3",
+            "ownerLabel": "Patrouilleur colonial itinérant",
+            "ownerSpecies": "human",
+            "strideIndex": 4
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-0-5",
+            "sourceId": "ruins-ancient-guardian-foragers-0",
+            "x": 1552.2224944562608,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.683333333333367,
+            "lifetimeSeconds": 7.4399999999999995,
+            "intensity": 0.7150000000000001,
+            "material": "obsidian",
+            "directionX": 0.249312,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-0",
+            "ownerLabel": "Xénomorphe du temple",
+            "ownerSpecies": "beast",
+            "strideIndex": 5
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-3-6",
+            "sourceId": "ruins-ancient-guardian-foragers-3",
+            "x": 3897.3650657648072,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.883333333333377,
+            "lifetimeSeconds": 8,
+            "intensity": 0.43034999999999995,
+            "material": "ruin",
+            "directionX": 0.23049599999999998,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-3",
+            "ownerLabel": "Patrouilleur colonial itinérant",
+            "ownerSpecies": "human",
+            "strideIndex": 6
+          },
+          {
+            "id": "track-mission-boss-7",
+            "sourceId": "mission-boss",
+            "x": 6991.287333333334,
+            "y": 624,
+            "facing": -1,
+            "createdAtSeconds": 12.900000000000045,
+            "lifetimeSeconds": 9.92,
+            "intensity": 0.7150000000000001,
+            "material": "ruin",
+            "directionX": 0.4974666666666666,
+            "mudTransfer": 0,
+            "ownerId": "mission-boss",
+            "ownerLabel": "Gardien d’obsidienne",
+            "ownerSpecies": "beast",
+            "strideIndex": 7
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-0-8",
+            "sourceId": "ruins-ancient-guardian-foragers-0",
+            "x": 1577.1536944562617,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 13.016666666666717,
+            "lifetimeSeconds": 7.4399999999999995,
+            "intensity": 0.7150000000000001,
+            "material": "obsidian",
+            "directionX": 0.249312,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-0",
+            "ownerLabel": "Xénomorphe du temple",
+            "ownerSpecies": "beast",
+            "strideIndex": 8
+          },
+          {
+            "id": "track-mission-boss-9",
+            "sourceId": "mission-boss",
+            "x": 6991.347999999998,
+            "y": 624,
+            "facing": -1,
+            "createdAtSeconds": 13.233333333333395,
+            "lifetimeSeconds": 9.92,
+            "intensity": 0.7150000000000001,
+            "material": "ruin",
+            "directionX": 0.4974666666666666,
+            "mudTransfer": 0,
+            "ownerId": "mission-boss",
+            "ownerLabel": "Gardien d’obsidienne",
+            "ownerSpecies": "beast",
+            "strideIndex": 9
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-3-10",
+            "sourceId": "ruins-ancient-guardian-foragers-3",
+            "x": 3927.3295457648123,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 13.316666666666732,
+            "lifetimeSeconds": 8,
+            "intensity": 0.43034999999999995,
+            "material": "ruin",
+            "directionX": 0.23049599999999998,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-3",
+            "ownerLabel": "Patrouilleur colonial itinérant",
+            "ownerSpecies": "human",
+            "strideIndex": 10
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-0-11",
+            "sourceId": "ruins-ancient-guardian-foragers-0",
+            "x": 1602.0848944562626,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 13.350000000000067,
+            "lifetimeSeconds": 7.4399999999999995,
+            "intensity": 0.7150000000000001,
+            "material": "obsidian",
+            "directionX": 0.249312,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-0",
+            "ownerLabel": "Xénomorphe du temple",
+            "ownerSpecies": "beast",
+            "strideIndex": 11
+          }
+        ],
+        "enemies": [
+          {
+            "id": "ruins-ancient-guardian-foragers-0",
+            "archetype": "acheron-sigma--temple-xeno",
+            "kind": "beast",
+            "factionId": "coordination:xeno",
+            "x": 1556.303934456263,
+            "y": 528,
+            "width": 114,
+            "height": 96,
+            "velocityX": 74.7936,
+            "facing": 1,
+            "health": 135.3,
+            "maxHealth": 135.3,
+            "damage": 19.8,
+            "moveSpeed": 178.08,
+            "patrolLeft": 1254.113534456259,
+            "patrolRight": 1634.113534456259,
+            "attackCooldown": 0,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 528,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 1602.0848944562626,
+            "lastTrackAt": 13.350000000000067
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-1",
+            "archetype": "acheron-sigma--stone-orchid",
+            "kind": "beast",
+            "factionId": "coordination:flora:acheron-sigma--stone-orchid",
+            "x": 2270.736673706598,
+            "y": 524,
+            "width": 108,
+            "height": 100,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 122.09999999999998,
+            "maxHealth": 122.09999999999998,
+            "damage": 18.36,
+            "moveSpeed": 0,
+            "patrolLeft": 2080.736673706598,
+            "patrolRight": 2460.736673706598,
+            "attackCooldown": 0,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 524,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 2270.736673706598,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-2",
+            "archetype": "acheron-sigma--sentinel-drone",
+            "kind": "human",
+            "factionId": "coordination:automaton:ruins-ancient-guardian",
+            "x": 3112.378439999998,
+            "y": 408.88617868165284,
+            "width": 88,
+            "height": 107,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 122.09999999999998,
+            "maxHealth": 122.09999999999998,
+            "damage": 18.36,
+            "moveSpeed": 188.16000000000003,
+            "patrolLeft": 2939.501,
+            "patrolRight": 3319.501,
+            "attackCooldown": 0.9869172711974722,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 98.33333333333334,
+            "knockbackRestY": 411,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 3018.737225989549,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-3",
+            "archetype": "common--colonial-patrol",
+            "kind": "human",
+            "factionId": "coordination:human",
+            "x": 3907.0068257648145,
+            "y": 530,
+            "width": 66,
+            "height": 94,
+            "velocityX": 69.1488,
+            "facing": 1,
+            "health": 108.9,
+            "maxHealth": 108.9,
+            "damage": 16.92,
+            "moveSpeed": 164.64,
+            "patrolLeft": 3613.283625764797,
+            "patrolRight": 3993.283625764797,
+            "attackCooldown": 0,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 530,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 3927.3295457648123,
+            "lastTrackAt": 13.316666666666732
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-4",
+            "archetype": "acheron-sigma--archive-mold",
+            "kind": "beast",
+            "factionId": "coordination:flora:acheron-sigma--archive-mold",
+            "x": 2221.9377445942987,
+            "y": 534,
+            "width": 98,
+            "height": 90,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 108.9,
+            "maxHealth": 108.9,
+            "damage": 16.92,
+            "moveSpeed": 0,
+            "patrolLeft": 2031.9377445942987,
+            "patrolRight": 2411.9377445942987,
+            "attackCooldown": 0,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 534,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 2221.9377445942987,
+            "lastTrackAt": 0
+          }
+        ],
+        "aiBrains": {
+          "ruins-ancient-guardian-foragers-0": {
+            "agentId": "ruins-ancient-guardian-foragers-0",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 1.4999999999999996,
+            "lostContactSeconds": 1.4999999999999996,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-1": {
+            "agentId": "ruins-ancient-guardian-foragers-1",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 1.4999999999999996,
+            "lostContactSeconds": 1.4999999999999996,
+            "lastKnownTarget": null,
+            "searchDirection": -1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-2": {
+            "agentId": "ruins-ancient-guardian-foragers-2",
+            "role": "human",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.62,
+            "timeInMode": 0.21666666666666665,
+            "lostContactSeconds": 0.21666666666666665,
+            "lastKnownTarget": null,
+            "searchDirection": -1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-3": {
+            "agentId": "ruins-ancient-guardian-foragers-3",
+            "role": "human",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.62,
+            "timeInMode": 1.4999999999999996,
+            "lostContactSeconds": 1.4999999999999996,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-4": {
+            "agentId": "ruins-ancient-guardian-foragers-4",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 1.4999999999999996,
+            "lostContactSeconds": 1.4999999999999996,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          }
+        },
+        "scanNodes": [
+          {
+            "id": "trace-1",
+            "x": 924,
+            "y": 588,
+            "scanned": false
+          },
+          {
+            "id": "trace-2",
+            "x": 2016,
+            "y": 395,
+            "scanned": false
+          },
+          {
+            "id": "trace-3",
+            "x": 3108,
+            "y": 588,
+            "scanned": false
+          }
+        ],
+        "recoveryNodes": [
+          {
+            "id": "technology-1",
+            "x": 4157.999,
+            "y": 590,
+            "recovered": false
+          },
+          {
+            "id": "technology-2",
+            "x": 5202,
+            "y": 590,
+            "recovered": false
+          }
+        ],
+        "purgeConsoleNodes": [
+          {
+            "id": "purge-a",
+            "x": 6432,
+            "y": 578,
+            "recovered": false
+          },
+          {
+            "id": "purge-b",
+            "x": 6945,
+            "y": 578,
+            "recovered": false
+          },
+          {
+            "id": "purge-c",
+            "x": 7458,
+            "y": 578,
+            "recovered": false
+          }
+        ],
+        "regularTrophyDrops": [],
+        "regularTrophyDropId": null,
+        "spawnedWaves": [
+          "ruins-ancient-guardian-foragers"
+        ],
+        "ecologySpawnIndex": 5,
+        "completedObjectives": [],
+        "honorEvents": [
+          {
+            "id": "second-wind",
+            "label": "Soin d’urgence au médicomp",
+            "value": 0,
+            "kind": "objective"
+          }
+        ],
+        "honor": 0,
+        "kills": 0,
+        "scans": 0,
+        "supportKills": 0,
+        "damageTaken": 34,
+        "secondWindUsed": true,
+        "playerAnatomicalTraumaV1": {
+          "version": 1,
+          "missionId": "ruins-ancient-guardian",
+          "attackId": "guardian-blade",
+          "slot": "right-arm",
+          "encounterRun": 0,
+          "mode": "severe",
+          "severity": "severed",
+          "observedAtSeconds": 12.900000000000045,
+          "healthBefore": 8,
+          "appliedDamage": 34,
+          "maxHealth": 160,
+          "secondWindTriggered": true
+        },
+        "boss": {
+          "id": "mission-boss",
+          "archetype": "acheron-sigma--ancient-guardian",
+          "kind": "beast",
+          "factionId": "coordination:automaton:ruins-ancient-guardian",
+          "x": 6901.851929346212,
+          "y": 474,
+          "width": 156,
+          "height": 150,
+          "velocityX": -15.171112012849887,
+          "facing": -1,
+          "health": 1250,
+          "maxHealth": 1250,
+          "damage": 0,
+          "moveSpeed": 182,
+          "patrolLeft": 6120,
+          "patrolRight": 7614,
+          "attackCooldown": 1.5,
+          "telegraph": 0.7499999999999996,
+          "pendingAttackId": "guardian-blade",
+          "restrainedUntil": 0,
+          "hitFlash": 0,
+          "hitStunSeconds": 0,
+          "knockbackVelocityX": 0,
+          "knockbackVelocityY": 0,
+          "knockbackRestY": 474,
+          "scanned": false,
+          "alive": true,
+          "deathAnimation": 0,
+          "boss": true,
+          "active": true,
+          "waveActivationAt": null,
+          "lastTrackX": 6991.347999999998,
+          "lastTrackAt": 13.233333333333395
+        },
+        "bossMechanics": {
+          "missionId": "ruins-ancient-guardian",
+          "elapsedSeconds": 1.4999999999999996,
+          "phaseId": "ruins-ancient-guardian-phase-1",
+          "phaseElapsedSeconds": 1.4999999999999996,
+          "attackCooldownSeconds": 1.3500000000000005,
+          "sequence": 1,
+          "guardianAdaptation": {
+            "energyUses": 0,
+            "observationSeconds": 0,
+            "warningSeconds": 0,
+            "fieldSeconds": 0
+          }
+        },
+        "bossVulnerabilityMultiplier": 1,
+        "bossThermalVisibility": 0.62,
+        "energyWeaponsLocked": false,
+        "brokenPillarIds": [],
+        "mud": {
+          "coating": 0,
+          "wetness": 0,
+          "thermalVisibility": 1,
+          "cloakShimmer": 0.08,
+          "footprintMultiplier": 0.15,
+          "scentMultiplier": 1
+        },
+        "bossHitPillar": false,
+        "disabledConsoleId": null,
+        "playerUsedRangedWeapon": false,
+        "playerUsedEnergyWeapon": false,
+        "bossDefeatedAt": null,
+        "trophyClaimedAt": null,
+        "trophyQuality": null,
+        "trophyClaim": null,
+        "trophyExtracting": false,
+        "trophyExtraction": 0,
+        "trophyCarried": false,
+        "retreatRequestedV1": false,
+        "preyFlightV1": null,
+        "preyEscapeCountV1": 0,
+        "preyReengagedV1": false,
+        "trophyRitual": null,
+        "trophyVictory": null,
+        "dropShip": null,
+        "rangedBossViolation": false,
+        "nextProjectileId": 1,
+        "nextSignalId": 12,
+        "arsenal": {
+          "schemaVersion": 1,
+          "difficultyId": "hunter",
+          "elapsedSeconds": 1.50003,
+          "sequence": 0,
+          "slots": [
+            {
+              "slotIndex": 0,
+              "gearId": "motion-sensor",
+              "upgradeLevel": 0,
+              "charges": 3,
+              "maxCharges": 3,
+              "cooldownRemainingSeconds": 0
+            },
+            {
+              "slotIndex": 1,
+              "gearId": "audio-decoy",
+              "upgradeLevel": 0,
+              "charges": 3,
+              "maxCharges": 3,
+              "cooldownRemainingSeconds": 0
+            }
+          ],
+          "activeEffects": []
+        },
+        "traps": [],
+        "mimicryProgramV275": {
+          "version": 1,
+          "audio-decoy": {
+            "clipId": "yautja-click",
+            "trigger": "proximity",
+            "placement": "throw"
+          },
+          "snare": {
+            "clipId": "yautja-click",
+            "trigger": "proximity",
+            "placement": "throw"
+          }
+        },
+        "motionSensorsV275": []
+      }
+    },
+    "retryCheckpoint": {
+      "version": 1,
+      "nextCheckpointIndex": 1,
+      "checksum": "1ixvr3b",
+      "checkpoint": {
+        "insertion": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "plan": {
+            "version": 1,
+            "method": "pod",
+            "team": "solo"
+          },
+          "origin": {
+            "x": 261,
+            "y": 624
+          },
+          "searchUntil": 0,
+          "patrolIds": [],
+          "alertedIds": [],
+          "companions": [],
+          "podRecovery": {
+            "version": 1,
+            "phase": "ready",
+            "remainingSeconds": 0,
+            "destroyedAt": null,
+            "alertedIds": []
+          }
+        },
+        "boardingCaptivesV10": [],
+        "ecosystem": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "elapsed": 12.016666666666667,
+          "nextScanAt": 12.116666666666667,
+          "cursor": 0,
+          "receipts": [],
+          "events": [],
+          "reactions": [],
+          "zones": [],
+          "pendingRadios": []
+        },
+        "huntRites": {
+          "version": 1,
+          "runId": "ruins-ancient-guardian:0",
+          "missionId": "ruins-ancient-guardian",
+          "elapsed": 12.016666666666667,
+          "corpses": [],
+          "operation": null,
+          "honorDelta": 0,
+          "awareness": 0,
+          "fear": 0,
+          "completedEventIds": [],
+          "carryingCorpseId": null,
+          "specimensV112": [],
+          "stashedSpecimensV112": []
+        },
+        "riteOperationDamageStart": null,
+        "exploration": {
+          "abilityIds": [],
+          "openedGateIds": [],
+          "secretIds": [],
+          "discoveredRoomIds": []
+        },
+        "visitedScreenIds": [
+          "ruins-1",
+          "ruins-5"
+        ],
+        "phase": "target",
+        "elapsed": 12.016666666666667,
+        "player": {
+          "x": 6850.8,
+          "y": 508,
+          "previousY": 508,
+          "width": 72,
+          "height": 116,
+          "velocityX": 0,
+          "velocityY": 0,
+          "facing": 1,
+          "grounded": true,
+          "aerialBoostUsed": false,
+          "health": 8,
+          "maxHealth": 160,
+          "stamina": 100,
+          "maxStamina": 100,
+          "energy": 100,
+          "maxEnergy": 100,
+          "medicomps": 1,
+          "activeWeaponSlot": 1,
+          "weaponAmmo": [
+            1,
+            -1
+          ],
+          "weaponAmmoLimitsV275": [
+            1,
+            -1
+          ],
+          "cloaked": false,
+          "maskOn": true,
+          "aiming": false,
+          "aimAngle": 0.207081429425497,
+          "aimPoint": {
+            "x": 6988.8,
+            "y": 537
+          },
+          "climbing": false,
+          "climbZoneId": null,
+          "climbReattachSeconds": 0,
+          "climbGripExhausted": false,
+          "gauntletOpen": 0,
+          "bladeExtension": 0,
+          "dreadAngles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dreadVelocities": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "attackFlash": 0,
+          "melee": {
+            "phase": "idle",
+            "phaseRemainingSeconds": 0,
+            "comboIndex": 0,
+            "actionSequence": 0,
+            "facing": 1,
+            "buffered": false,
+            "queuedFacing": 1,
+            "hitTargetIds": [],
+            "profile": null,
+            "queuedProfile": null,
+            "actionKind": "light",
+            "lockedTargetId": null,
+            "defensePhase": "neutral",
+            "defenseRemainingSeconds": 0,
+            "defenseCooldownSeconds": 0,
+            "dodgeDirection": 1,
+            "parryConsumed": false,
+            "riposte": null
+          },
+          "invulnerability": 0,
+          "meleeCooldown": 0,
+          "weaponCooldown": 0,
+          "weaponChargeSeconds": 0,
+          "scanCooldown": 0,
+          "healCooldown": 0,
+          "canopySwing": null,
+          "weaponMechanics": {
+            "version": 1,
+            "activeModelId": "base-plasma-caster",
+            "models": {
+              "base-plasma-caster": {
+                "weaponId": "plasma-caster",
+                "modelId": "base-plasma-caster",
+                "heat": 0,
+                "overheated": false,
+                "magazineRemaining": 0,
+                "reloadRemainingSeconds": 0,
+                "deployment": 1
+              }
+            },
+            "shieldModelId": null,
+            "shieldRemainingSeconds": 0,
+            "stabilizerModelId": null,
+            "stabilizerRemainingSeconds": 0,
+            "droneModelId": null,
+            "droneRemainingSeconds": 0,
+            "dronePulseRemainingSeconds": 0
+          }
+        },
+        "projectiles": [],
+        "scentNodes": [],
+        "noiseEvents": [],
+        "tracks": [
+          {
+            "id": "track-ruins-ancient-guardian-foragers-0-1",
+            "sourceId": "ruins-ancient-guardian-foragers-0",
+            "x": 1502.360094456259,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.016666666666667,
+            "lifetimeSeconds": 7.4399999999999995,
+            "intensity": 0.7150000000000001,
+            "material": "obsidian",
+            "directionX": 0.249312,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-0",
+            "ownerLabel": "Xénomorphe du temple",
+            "ownerSpecies": "beast",
+            "strideIndex": 1
+          },
+          {
+            "id": "track-ruins-ancient-guardian-foragers-3-2",
+            "sourceId": "ruins-ancient-guardian-foragers-3",
+            "x": 3837.436105764797,
+            "y": 624,
+            "facing": 1,
+            "createdAtSeconds": 12.016666666666667,
+            "lifetimeSeconds": 8,
+            "intensity": 0.43034999999999995,
+            "material": "ruin",
+            "directionX": 0.23049599999999998,
+            "mudTransfer": 0,
+            "ownerId": "ruins-ancient-guardian-foragers-3",
+            "ownerLabel": "Patrouilleur colonial itinérant",
+            "ownerSpecies": "human",
+            "strideIndex": 2
+          }
+        ],
+        "enemies": [
+          {
+            "id": "ruins-ancient-guardian-foragers-0",
+            "archetype": "acheron-sigma--temple-xeno",
+            "kind": "beast",
+            "factionId": "coordination:xeno",
+            "x": 1445.360094456259,
+            "y": 528,
+            "width": 114,
+            "height": 96,
+            "velocityX": 74.7936,
+            "facing": 1,
+            "health": 135.3,
+            "maxHealth": 135.3,
+            "damage": 19.8,
+            "moveSpeed": 178.08,
+            "patrolLeft": 1254.113534456259,
+            "patrolRight": 1634.113534456259,
+            "attackCooldown": 1.1168092812647001,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 528,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 1502.360094456259,
+            "lastTrackAt": 12.016666666666667
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-1",
+            "archetype": "acheron-sigma--stone-orchid",
+            "kind": "beast",
+            "factionId": "coordination:flora:acheron-sigma--stone-orchid",
+            "x": 2270.736673706598,
+            "y": 524,
+            "width": 108,
+            "height": 100,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 122.09999999999998,
+            "maxHealth": 122.09999999999998,
+            "damage": 18.36,
+            "moveSpeed": 0,
+            "patrolLeft": 2080.736673706598,
+            "patrolRight": 2460.736673706598,
+            "attackCooldown": 0.8129100915191116,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 524,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 2270.736673706598,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-2",
+            "archetype": "acheron-sigma--sentinel-drone",
+            "kind": "human",
+            "factionId": "coordination:automaton:ruins-ancient-guardian",
+            "x": 3128.18388,
+            "y": 413.2934031612788,
+            "width": 88,
+            "height": 107,
+            "velocityX": -79.02720000000001,
+            "facing": -1,
+            "health": 122.09999999999998,
+            "maxHealth": 122.09999999999998,
+            "damage": 18.36,
+            "moveSpeed": 188.16000000000003,
+            "patrolLeft": 2939.501,
+            "patrolRight": 3319.501,
+            "attackCooldown": 1.1869172711974716,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 411,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 3018.737225989549,
+            "lastTrackAt": 0
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-3",
+            "archetype": "common--colonial-patrol",
+            "kind": "human",
+            "factionId": "coordination:human",
+            "x": 3804.436105764797,
+            "y": 530,
+            "width": 66,
+            "height": 94,
+            "velocityX": 69.1488,
+            "facing": 1,
+            "health": 108.9,
+            "maxHealth": 108.9,
+            "damage": 16.92,
+            "moveSpeed": 164.64,
+            "patrolLeft": 3613.283625764797,
+            "patrolRight": 3993.283625764797,
+            "attackCooldown": 1.1860204682756879,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 530,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 3837.436105764797,
+            "lastTrackAt": 12.016666666666667
+          },
+          {
+            "id": "ruins-ancient-guardian-foragers-4",
+            "archetype": "acheron-sigma--archive-mold",
+            "kind": "beast",
+            "factionId": "coordination:flora:acheron-sigma--archive-mold",
+            "x": 2221.9377445942987,
+            "y": 534,
+            "width": 98,
+            "height": 90,
+            "velocityX": 0,
+            "facing": -1,
+            "health": 108.9,
+            "maxHealth": 108.9,
+            "damage": 16.92,
+            "moveSpeed": 0,
+            "patrolLeft": 2031.9377445942987,
+            "patrolRight": 2411.9377445942987,
+            "attackCooldown": 1.0285240130592144,
+            "telegraph": 0,
+            "pendingAttackId": null,
+            "restrainedUntil": 0,
+            "hitFlash": 0,
+            "hitStunSeconds": 0,
+            "knockbackVelocityX": 0,
+            "knockbackVelocityY": 0,
+            "knockbackRestY": 534,
+            "scanned": false,
+            "alive": true,
+            "deathAnimation": 0,
+            "boss": false,
+            "active": true,
+            "waveActivationAt": null,
+            "lastTrackX": 2221.9377445942987,
+            "lastTrackAt": 0
+          }
+        ],
+        "aiBrains": {
+          "ruins-ancient-guardian-foragers-0": {
+            "agentId": "ruins-ancient-guardian-foragers-0",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 0.016666666666666666,
+            "lostContactSeconds": 0.016666666666666666,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-1": {
+            "agentId": "ruins-ancient-guardian-foragers-1",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 0.016666666666666666,
+            "lostContactSeconds": 0.016666666666666666,
+            "lastKnownTarget": null,
+            "searchDirection": -1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-2": {
+            "agentId": "ruins-ancient-guardian-foragers-2",
+            "role": "human",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.62,
+            "timeInMode": 0.016666666666666666,
+            "lostContactSeconds": 0.016666666666666666,
+            "lastKnownTarget": null,
+            "searchDirection": -1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-3": {
+            "agentId": "ruins-ancient-guardian-foragers-3",
+            "role": "human",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.62,
+            "timeInMode": 0.016666666666666666,
+            "lostContactSeconds": 0.016666666666666666,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          },
+          "ruins-ancient-guardian-foragers-4": {
+            "agentId": "ruins-ancient-guardian-foragers-4",
+            "role": "beast",
+            "mode": "patrol",
+            "suspicion": 0,
+            "morale": 0.82,
+            "timeInMode": 0.016666666666666666,
+            "lostContactSeconds": 0.016666666666666666,
+            "lastKnownTarget": null,
+            "searchDirection": 1,
+            "coverId": null,
+            "coordinationEpoch": 0,
+            "alertedAllyIds": []
+          }
+        },
+        "scanNodes": [
+          {
+            "id": "trace-1",
+            "x": 924,
+            "y": 588,
+            "scanned": false
+          },
+          {
+            "id": "trace-2",
+            "x": 2016,
+            "y": 395,
+            "scanned": false
+          },
+          {
+            "id": "trace-3",
+            "x": 3108,
+            "y": 588,
+            "scanned": false
+          }
+        ],
+        "recoveryNodes": [
+          {
+            "id": "technology-1",
+            "x": 4157.999,
+            "y": 590,
+            "recovered": false
+          },
+          {
+            "id": "technology-2",
+            "x": 5202,
+            "y": 590,
+            "recovered": false
+          }
+        ],
+        "purgeConsoleNodes": [
+          {
+            "id": "purge-a",
+            "x": 6432,
+            "y": 578,
+            "recovered": false
+          },
+          {
+            "id": "purge-b",
+            "x": 6945,
+            "y": 578,
+            "recovered": false
+          },
+          {
+            "id": "purge-c",
+            "x": 7458,
+            "y": 578,
+            "recovered": false
+          }
+        ],
+        "regularTrophyDrops": [],
+        "regularTrophyDropId": null,
+        "spawnedWaves": [
+          "ruins-ancient-guardian-foragers"
+        ],
+        "ecologySpawnIndex": 5,
+        "completedObjectives": [],
+        "honorEvents": [],
+        "honor": 0,
+        "kills": 0,
+        "scans": 0,
+        "supportKills": 0,
+        "damageTaken": 0,
+        "secondWindUsed": false,
+        "boss": {
+          "id": "mission-boss",
+          "archetype": "acheron-sigma--ancient-guardian",
+          "kind": "beast",
+          "factionId": "coordination:automaton:ruins-ancient-guardian",
+          "x": 6910.8,
+          "y": 474,
+          "width": 156,
+          "height": 150,
+          "velocityX": 0,
+          "facing": -1,
+          "health": 1250,
+          "maxHealth": 1250,
+          "damage": 0,
+          "moveSpeed": 182,
+          "patrolLeft": 6120,
+          "patrolRight": 7614,
+          "attackCooldown": 1.5,
+          "telegraph": 0.8833333333333333,
+          "pendingAttackId": "guardian-blade",
+          "restrainedUntil": 0,
+          "hitFlash": 0,
+          "hitStunSeconds": 0,
+          "knockbackVelocityX": 0,
+          "knockbackVelocityY": 0,
+          "knockbackRestY": 474,
+          "scanned": false,
+          "alive": true,
+          "deathAnimation": 0,
+          "boss": true,
+          "active": true,
+          "waveActivationAt": null,
+          "lastTrackX": 6910.8,
+          "lastTrackAt": 0
+        },
+        "bossMechanics": {
+          "missionId": "ruins-ancient-guardian",
+          "elapsedSeconds": 0.016666666666666666,
+          "phaseId": "ruins-ancient-guardian-phase-1",
+          "phaseElapsedSeconds": 0.016666666666666666,
+          "attackCooldownSeconds": 1.3333333333333335,
+          "sequence": 0,
+          "guardianAdaptation": {
+            "energyUses": 0,
+            "observationSeconds": 0,
+            "warningSeconds": 0,
+            "fieldSeconds": 0
+          }
+        },
+        "bossVulnerabilityMultiplier": 1,
+        "bossThermalVisibility": 0.62,
+        "energyWeaponsLocked": false,
+        "brokenPillarIds": [],
+        "mud": {
+          "coating": 0,
+          "wetness": 0,
+          "thermalVisibility": 1,
+          "cloakShimmer": 0.08,
+          "footprintMultiplier": 0.15,
+          "scentMultiplier": 1
+        },
+        "bossHitPillar": false,
+        "disabledConsoleId": null,
+        "playerUsedRangedWeapon": false,
+        "playerUsedEnergyWeapon": false,
+        "bossDefeatedAt": null,
+        "trophyClaimedAt": null,
+        "trophyQuality": null,
+        "trophyClaim": null,
+        "trophyExtracting": false,
+        "trophyExtraction": 0,
+        "trophyCarried": false,
+        "retreatRequestedV1": false,
+        "preyFlightV1": null,
+        "preyEscapeCountV1": 0,
+        "preyReengagedV1": false,
+        "trophyRitual": null,
+        "trophyVictory": null,
+        "dropShip": null,
+        "rangedBossViolation": false,
+        "nextProjectileId": 1,
+        "nextSignalId": 3,
+        "arsenal": {
+          "schemaVersion": 1,
+          "difficultyId": "hunter",
+          "elapsedSeconds": 0.016667,
+          "sequence": 0,
+          "slots": [
+            {
+              "slotIndex": 0,
+              "gearId": "motion-sensor",
+              "upgradeLevel": 0,
+              "charges": 3,
+              "maxCharges": 3,
+              "cooldownRemainingSeconds": 0
+            },
+            {
+              "slotIndex": 1,
+              "gearId": "audio-decoy",
+              "upgradeLevel": 0,
+              "charges": 3,
+              "maxCharges": 3,
+              "cooldownRemainingSeconds": 0
+            }
+          ],
+          "activeEffects": []
+        },
+        "traps": [],
+        "mimicryProgramV275": {
+          "version": 1,
+          "audio-decoy": {
+            "clipId": "yautja-click",
+            "trigger": "proximity",
+            "placement": "throw"
+          },
+          "snare": {
+            "clipId": "yautja-click",
+            "trigger": "proximity",
+            "placement": "throw"
+          }
+        },
+        "motionSensorsV275": []
+      }
+    }
+  },
+  "returnedMedical": {
+    "version": 1,
+    "ownerCreatedAt": "2026-12-09T10:00:00.000Z",
+    "revision": 2,
+    "mode": "severe",
+    "limbs": {
+      "left-arm": {
+        "slot": "left-arm",
+        "condition": "sound",
+        "stabilized": true,
+        "prosthesis": null
+      },
+      "right-arm": {
+        "slot": "right-arm",
+        "condition": "missing",
+        "stabilized": false,
+        "prosthesis": null
+      },
+      "left-leg": {
+        "slot": "left-leg",
+        "condition": "sound",
+        "stabilized": true,
+        "prosthesis": null
+      },
+      "right-leg": {
+        "slot": "right-leg",
+        "condition": "sound",
+        "stabilized": true,
+        "prosthesis": null
+      },
+      "left-eye": {
+        "slot": "left-eye",
+        "condition": "sound",
+        "stabilized": true,
+        "prosthesis": null
+      },
+      "right-eye": {
+        "slot": "right-eye",
+        "condition": "sound",
+        "stabilized": true,
+        "prosthesis": null
+      },
+      "torso": {
+        "slot": "torso",
+        "condition": "sound",
+        "stabilized": true,
+        "prosthesis": null
+      }
+    },
+    "traumas": [
+      {
+        "id": "trauma:a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+        "sessionId": "a3df3a53-eeef-43cf-ba4b-5f051dbb82c9",
+        "missionId": "ruins-ancient-guardian",
+        "slot": "right-arm",
+        "source": "boss-finisher",
+        "severity": "severed",
+        "at": "2026-12-10T09:50:10.496Z"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "declared-risk-selection",
+        "revision": 1,
+        "action": "set-mode",
+        "slot": null,
+        "modelId": null,
+        "reason": null,
+        "mode": "severe",
+        "cost": 0,
+        "standingDelta": 0,
+        "at": "2026-12-09T10:00:00.000Z",
+        "locationId": "clan-lodge"
+      }
+    ],
+    "electiveSlots": [],
+    "traditionalistStanding": 0
+  },
+  "failure": "page.waitForFunction: Target crashed \n    at /workspace/scratch/aedbd76ecc0e/yautja-medical/scripts/qa-player-prosthetics-hunt-return-v1.mjs:235:16",
+  "bodyAtFailure": "",
+  "savedAtFailure": null,
+  "recipeSha256": {
+    "scripts/qa-player-prosthetics-hunt-return-v1.mjs": "699ae84039c011bf0848699a9b54393bf356e1ff3acc68ac0b5ebe6c7d4f9aa3",
+    "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs": "786fa6d3fcbf702ef922bde1d16af53bb444b2271c6dd79eeab56d905b55c98d"
+  }
+}

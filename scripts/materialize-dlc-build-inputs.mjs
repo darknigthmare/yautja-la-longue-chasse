@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -193,11 +194,31 @@ export async function verifyDlcBuildInputs(plan, root = projectRoot) {
   return { ...plan, entries, files: entries.length, bytes: entries.reduce((sum, entry) => sum + entry.bytes, 0) };
 }
 
-export async function materializeDlcBuildInputs(root = projectRoot) {
+function promisorConnectionReset(error) {
+  if (error?.status !== 128 || error.signal || error.code) return false;
+  const lines = String(error.stderr ?? "").trim().split(/\r?\n/);
+  return lines.length === 2 &&
+    /^fatal: unable to access 'https?:\/\/[^'\r\n]+': Recv failure: Connection reset by peer$/.test(lines[0]) &&
+    /^fatal: could not fetch [0-9a-f]{40}(?:[0-9a-f]{24})? from promisor remote$/.test(lines[1]);
+}
+
+export async function materializeDlcBuildInputs(root = projectRoot, { checkout = execFileSync, pause = delay } = {}) {
   const plan = planDlcBuildInputs(root);
-  execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
-    cwd: root, input: plan.entries.map(entry => "/" + entry.path).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
-  });
+  const input = plan.entries.map(entry => "/" + entry.path).join("\n") + "\n";
+  const delays = [1000, 3000];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      // Default execFileSync pipes keep stderr on the error and forward it to the caller.
+      const output = checkout("git", ["sparse-checkout", "add", "--stdin"], { cwd: root, input, maxBuffer: 32 * 1024 * 1024 });
+      if (output?.length) process.stdout.write(output);
+      break;
+    } catch (error) {
+      if (attempt >= delays.length || !promisorConnectionReset(error)) throw error;
+      console.warn("DLC sparse checkout lost its promisor connection. Retrying in %d ms.", delays[attempt]);
+      await pause(delays[attempt]);
+      assert.equal(git(root, ["rev-parse", "HEAD"]).toString().trim(), plan.sourceCommit, "DLC retry must keep the exact source commit");
+    }
+  }
   return verifyDlcBuildInputs(plan, root);
 }
 

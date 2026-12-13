@@ -10,7 +10,7 @@ function encode(opcode,payload){
   const header=body.length<126?Buffer.from([0x80|opcode,body.length]):Buffer.from([0x80|opcode,126,body.length>>8,body.length&255]);
   return Buffer.concat([header,body]);
 }
-export function attachIslesRealtimeRelayV269(server){
+export function attachIslesRealtimeRelayV269(server,{dropPresentation}={}){
   const clients=new Set(),messages=[];
   const send=(client,message)=>{if(!client.socket.destroyed)client.socket.write(encode(1,JSON.stringify(message)));};
   const members=topic=>[...clients].filter(client=>client.topic===topic&&client.meta);
@@ -44,6 +44,9 @@ export function attachIslesRealtimeRelayV269(server){
           for(const peer of members(client.topic))if(peer!==client)send(peer,{topic:client.topic,event:'presence_diff',payload:{joins:{[client.id]:{metas:[client.meta]}},leaves:{}}});
         }else if(value.event==='broadcast'&&client.meta&&value.topic===client.topic){
           messages.push({from:client.id,event:value.payload?.event,bytes:frame.payload.length,payload:value.payload?.payload});
+          // Loss is confined to this local test relay. Never alter, delay or
+          // replay any packet and keep presence, biomask and voice traffic live.
+          if(value.payload?.event==='presentation'&&dropPresentation?.(client.id))continue;
           for(const peer of members(client.topic))if(peer!==client)send(peer,{topic:client.topic,event:'broadcast',payload:value.payload});
         }else if(value.event==='heartbeat')send(client,{topic:'phoenix',event:'phx_reply',ref:value.ref,payload:{status:'ok',response:{}}});
       }

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "role": "Independent review of the native management browser recipe synchronization; not author of the QA edit",
+  "reviewedAtUtc": "2026-12-10T12:22:13.100698+00:00",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "decision": "APPROVED",
+  "blockingFindings": [],
+  "reviewedSources": {
+    "scripts/qa-hunt-mimicry-management-v276.mjs": "9ebacc8abc427631c07f865cfb82352f9010aa0925d251a9de76f391a585f026",
+    "tests/browser/hunt-mimicry-management-v276.fixture.jsx": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d"
+  },
+  "exactDelta": {
+    "addedLines": 3,
+    "removedLines": 0,
+    "scriptEqualsBaselineAfterRemovingOnlyAddedWaitAndComment": true,
+    "assertionCountPreserved": 72,
+    "markedCheckCountPreserved": 18
+  },
+  "lint": {
+    "command": "node node_modules/eslint/bin/eslint.js --max-warnings=0 scripts/qa-hunt-mimicry-management-v276.mjs",
+    "exitCode": 0,
+    "log": "independent-native-mimicry-wait-lint.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "originalAttempts": [
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v281/qualification/attempts/native-mimicry-first-crash/report.json",
+      "sha256": "654229f79a24dec1e2352144fa33d694c08b8be8d62089d96b7b6c5154f2eec8",
+      "passed": false,
+      "completedChecks": 11,
+      "failure": "Error: locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-mimicry-gear=\"audio-decoy\"]').getByRole('button', { name: 'Appels répétés', exact: true })\u001b[22m\n",
+      "sourceSha256": "a2beb8250749a8addc0df3d4fe7f815b58217f6851a0d6b4b5ccc28c0cc36624"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v281/qualification/attempts/native-mimicry-second-dom-race/report.json",
+      "sha256": "d4d094f9bb4e8b58556dac66834c0f879496612419326c23504f35366a898d20",
+      "passed": false,
+      "completedChecks": 8,
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n",
+      "sourceSha256": "a2beb8250749a8addc0df3d4fe7f815b58217f6851a0d6b4b5ccc28c0cc36624"
+    }
+  ],
+  "reviewConclusions": [
+    "The fixture admitWall(false) removes its real solid platform and invokes runtime.refresh; the injected native hook schedules setUi(snapshot(game,mission)). The previous immediate isEnabled observation could precede React committing the new snapshot.",
+    "Waiting for the already-present exact obstacle message to become hidden synchronizes with that DOM update. The original isEnabled === true assertion remains and still fails if the action stays unavailable for another reason.",
+    "The wait is bounded by the existing Playwright timeout. It introduces no fixed sleep, no forced button enablement, no weakened selector and no gameplay mutation.",
+    "Removing only the three added lines reproduces the exact HEAD script. All assertions and marked checks remain identical.",
+    "The first preserved attempt passed 11 checks before Chromium reported Target crashed; the second passed 8 checks then failed at the immediate enabled-state assertion. Both failed attempts remain honestly retained."
+  ],
+  "limits": [
+    "No browser was launched by this reviewer. The current rerun belongs to the root agent and its result is not claimed here.",
+    "This approves the synchronization edit and lint only; it does not convert the earlier attempts to successes or qualify the full browser route."
+  ]
+}

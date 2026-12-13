@@ -26,6 +26,7 @@ import HomeworldFaunaDisplayV77 from './HomeworldFaunaDisplayV77';
 import {homeworldFaunaSourceUrlsV77,homeworldFaunaDimensionsV77} from './systems/homeworldFaunaV77';
 import { userHunterVariantGroundPlacement } from "./userHunterVariants";
 import HomeworldModularHunter from './HomeworldModularHunter';
+import { playerProstheticsVisualV1 } from './playerProstheticsVisualV1';
 import { useHomeworldReducedMotionV77 } from './useHomeworldReducedMotionV77';
 import HomeworldRegionalWatchV86 from './HomeworldRegionalWatchV86';
 import HomeworldBibleCultureHostV86 from './HomeworldBibleCultureHostV86';
@@ -37,6 +38,7 @@ import { homeworldClanNpcSourceV115 } from './systems/homeworldClanCastingV115';
 import { homeworldNpcVariantV115 } from './systems/homeworldNpcCastingV115';
 import { HOMEWORLD_VILLAGE_SERVICE_NPCS_V115, HOMEWORLD_VILLAGE_SPECIALISTS_V115, homeworldVillageServiceNpcV115, nearestHomeworldVillageSpecialistV115, type VillageServiceNpcV115, type VillageSpecialistV115 } from './systems/homeworldVillageServiceNpcsV115';
 import HomeworldVillageLifeV69 from './HomeworldVillageLifeV69';
+import HomeworldVillageDutyV87 from './HomeworldVillageDutyV87';
 import { HOMEWORLD_VILLAGE_LIFE_V69, nearestHomeworldVillageResidentV69 } from './systems/homeworldVillageLifeV69';
 import { HOMEWORLD_VILLAGE_ACTIVITIES_V70, createVillageActivitySessionV70, nearestVillageActivityV70, stepVillageActivityV70 } from './systems/homeworldVillageActivitiesV70';
 import { villageDestinationsV70, villageGroundRouteV70, villageRouteRemainingV70 } from './systems/homeworldVillageRoutesV70';
@@ -45,6 +47,7 @@ import HomeworldVillageAtlasV70 from './HomeworldVillageAtlasV70';
 import { villageFacadeFadedV70, villagePaintOccludedV70 } from './systems/homeworldVillageOcclusionV70';
 import YautjaTranslationV67 from './YautjaTranslationV67';
 import { houseForBuildingV149 } from './systems/residenceV149';
+import HomeworldResidenceForgeV1 from './HomeworldResidenceForgeV1';
 import { createOriginV151 } from './systems/originsV151';
 import { trainingYardViewO6, type TrainingYardOrderO6 } from './systems/originTrainingYardO6';
 import { continuationViewO6, type ContinuationOrderO6 } from './systems/originContinuationO6';
@@ -90,6 +93,7 @@ function currentYard(save: SaveGame, state: HomeworldRegionStateV68) {
 export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const reducedMotion = useHomeworldReducedMotionV77();
   const { regionId, save, suspended = false } = props, definition = HOMEWORLD_REGIONS_V68[regionId];
+  const prostheticsVisualV1 = useMemo(() => playerProstheticsVisualV1(save.prostheticsV1, save.createdAt), [save.prostheticsV1, save.createdAt]);
   const lastLooksAvailable = useLastLooksAvailable();
   const names = homeworldRegionNames(regionId);
   const regionLabel = names ? yautjaLocalLabel(names.region) : definition.name;
@@ -143,12 +147,13 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if (!success) { freeze(); setError('Le relevé est conservé ici, mais sa remise n’a pas été enregistrée. Réessaie la même remise.'); return null; }
     setError(''); current.current = acknowledged; publishState(acknowledged); return acknowledged;
   }, [freeze, persist, publishState]);
+  // The compiler tracks the two panel setters as inputs of the callbacks below; naming them keeps its memoization and ours identical.
   const bibleAction=useCallback((action:BibleSceneActionV86):BibleSceneResultV86=>{
     const s=current.current,p=latest.current;
     const result=s&&p.onBibleSceneAction?p.onBibleSceneAction(action,structuredClone(s)):
       {ok:false,changed:false,ledger:p.save.homeworld.bibleScenesV86??defaultBibleSceneLedgerV86(p.save.createdAt),message:'Cette halte ne peut pas être enregistrée.'};
     setBibleMessage(result.message);return result;
-  },[]);
+  },[setBibleMessage]);
   const pause = useCallback(() => { freeze();
     if(bibleOpenRef.current){bibleAction({type:'interrupt'});return;}
     if (current.current?.status === 'walking' && !current.current.pendingFieldEvent) persist(current.current);
@@ -160,7 +165,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     const acknowledged = s.pendingFieldEvent ? field(s) : persist(s) ? s : null;
     if (!acknowledged) return;
     clear(); noticeRef.current = ''; setNotice(''); setNoticeFromGuide(false); setLocalPanel(null); setNavigationError(''); pauseRef.current = false; setPaused(false); requestAnimationFrame(() => viewport.current?.focus({ preventScroll: true }));
-  }, [clear, field, persist,bibleAction]);
+  }, [clear, field, persist, bibleAction, setLocalPanel]);
   const leave = useCallback((s: HomeworldRegionStateV68) => {
     if (exiting.current || latest.current.suspended) return;
     exiting.current = true; freeze();
@@ -172,7 +177,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     const s = current.current;
     if (!s || s.zone !== 'village' || s.status !== 'walking' || latest.current.suspended || !readyRef.current || s.pendingFieldEvent) return;
     freeze(); if (persist(s)) { noticeRef.current = ''; setNotice(''); setLocalPanel('atlas'); setNavigationError(''); }
-  }, [freeze, persist]);
+  }, [freeze, persist, setLocalPanel]);
   const commitDeparture = useCallback((order: DepartureOrderO6) => {
     const live = current.current, host = latest.current;
     if (!live || host.suspended || pauseRef.current || !readyRef.current || !host.onTrainingYardO6 ||
@@ -193,7 +198,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if (!houseId || (residence?.activeResidenceId !== houseId && residence?.transfer?.toHouseId !== houseId)) return;
     freeze();
     if (persist(live)) { noticeRef.current = ''; setNotice(''); setLocalPanel('residence-threshold'); }
-  }, [freeze, persist]);
+  }, [freeze, persist, setLocalPanel]);
   const chooseDestination = useCallback((id: string) => {
     const s = current.current;
     if (!s || s.zone !== 'village' || latest.current.suspended || !readyRef.current || !canEnterHomeworldRegionV68(latest.current.save, regionId).allowed || s.pendingFieldEvent) return;
@@ -208,7 +213,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     freeze();const stopped={...s,actor:{...s.actor,vx:0,vy:0}};
     current.current=stopped;publishState(stopped);
     if(persist(stopped)){bibleOpenRef.current=true;noticeRef.current='';setNotice('');setBibleMessage('');setLocalPanel('bible-v86');}
-  },[freeze,persist,publishState]);
+  },[freeze, persist, publishState, setBibleMessage, setLocalPanel]);
   useEffect(() => {
     const el = viewport.current; if (!el) return;
     const resize = new ResizeObserver(() => { const b = el.getBoundingClientRect(); if (b.width && b.height) setSize({ width: b.width, height: b.height }); });
@@ -224,7 +229,11 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       const source = clan ?? homeworldNpcVariantV115(npc.id, npc.role);
       return source ? [source] : [];
     });
-    const urls = [...new Set([definition.panorama, ...(youthWelcome ? cityAtlasSrc ? [cityAtlasSrc] : Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources).map(source => source.src) : []), HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...Array.from(scene.current?.querySelectorAll('img') ?? [], img => img.src)].filter((s): s is string => !!s))];
+    // The alternate watch uniform can appear during a live report or on a reload.
+    // Its owner verifies dimensions and restores the ordinary actor on failure.
+    const sceneImages = Array.from(scene.current?.querySelectorAll('img') ?? [])
+      .filter(img => !img.matches('[data-homeworld-regional-watch-v86][data-source-role-v86="guetteur"]'));
+    const urls = [...new Set([definition.panorama, ...(youthWelcome ? cityAtlasSrc ? [cityAtlasSrc] : Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources).map(source => source.src) : []), HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...sceneImages.map(img => img.src)].filter((s): s is string => !!s))];
     const preload = preloadSceneImagesV94({ urls, reload: artAttempt > 0,
       validateDimensions: (src, width, height) => {
         const pathname = new URL(src, 'https://local.invalid').pathname;
@@ -386,7 +395,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const cordage = continuation?.orders.includes('stow') ? 'folded' : continuation?.orders.includes('lift') ? 'raised'
     : continuation?.orders.includes('anchor') ? 'taut' : continuation?.orders.includes('welcome') ? 'loose' : null;
   const localAllowed = !suspended && !error && ready && gate.allowed && state.status === 'walking' && !state.pendingFieldEvent;
-  const playerPlacement = youthWelcome || hero.exactPreset ? homeworldPortraitPlacementV64(hero.plateId, hero.src, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.physicalHeight : 100) : userHunterVariantGroundPlacement(appearance, 100) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, appearance.headStyleId, 100);
+  const playerPlacement = youthWelcome || hero.exactPreset && !prostheticsVisualV1 ? homeworldPortraitPlacementV64(hero.plateId, hero.src, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.physicalHeight : 100) : userHunterVariantGroundPlacement(appearance, 100) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, appearance.headStyleId, 100);
   const hazard = regionHazardPhaseV68(state.tick), fauna = REGION_FAUNA_ART_V68[regionId], f = state.fauna;
   const interiorShell = state.zone === 'interior' ? homeworldInteriorShellV64({ buildingId: `v68-${regionId}-${state.buildingId}`, width: 710, depth: 650 }) : null;
   const bridge = HOMEWORLD_PASSAGE_BRIDGE_V67, bridgeScale = bridge.width / (bridge.deck.right - bridge.deck.left);
@@ -395,8 +404,12 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if (state.zone === 'village' && villagePaintOccludedV70(definition.buildings, { x, y }, state.actor, { actorHeight: youthWelcome ? 82 : 100 })) return null;
     const p = project({ x, y }), placement = homeworldModularPlacementV64(morph, 'reference', 100);
     const modular=<HomeworldModularHunter reducedMotion={reducedMotion} animated worldMorphology morphId={morph} dreadStyleId={dread} style={placement ?? { width: 100, height: 100, top: -100 }} motionPhase={state.tick / 60} speed={moving ? 38 : 0} />;
-    const original=<HomeworldNpcSpriteV84 reducedMotion={reducedMotion} npcId={id} seconds={state.tick / 60} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'}>{modular}</HomeworldNpcSpriteV84>;
-    return <span key={id} className={styles.actor} data-region-resident={id} style={{ left: p.x, top: p.y, zIndex: Math.round(y) }}><i className={styles.shadow} />{resident?<HomeworldRegionalWatchV86 seconds={state.tick / 60} reducedMotion={reducedMotion} query={{regionId,clanName:definition.clan,resident,moving}}>{original}</HomeworldRegionalWatchV86>:original}</span>;
+    // A guest on a route or seated at home no longer occupies the watch post.
+    const atPost = resident !== undefined && id === resident.id && state.zone === 'village';
+    const original=<HomeworldNpcSpriteV84 reducedMotion={reducedMotion} npcId={id} seconds={state.tick / 60} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'||!atPost}>{modular}</HomeworldNpcSpriteV84>;
+    return <span key={id} className={styles.actor} data-region-resident={id} style={{ left: p.x, top: p.y, zIndex: Math.round(y) }}><i className={styles.shadow} />{atPost?<HomeworldRegionalWatchV86 seconds={state.tick / 60} reducedMotion={reducedMotion}
+        query={{regionId,clanName:definition.clan,resident,moving,
+          reportReceived:state.reported && state.eventReceipts.includes('report')}}>{original}</HomeworldRegionalWatchV86>:original}</span>;
   };
   const drawSupplementalNpc = (npc: VillageServiceNpcV115 | VillageSpecialistV115) => {
     const { point } = npc;
@@ -456,6 +469,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         {state.zone === 'interior' && <>
           {interiorShell?.groups.map(group => <span key={group.side} className={styles.interiorPanels} data-region-interior-panels={group.side} style={{ ...group.clip, left: group.clip.left + 25, top: group.clip.top + 35 * d }}>{group.panels.map(panel => <HomeworldNativePropV64 key={panel.id} id={panel.id} artId={panel.artId} art={panel.art} x={panel.localPaintPivot.x} y={panel.localPaintPivot.y} depth={group.side === 'north' ? 0 : panel.groundPivot.y} />)}</span>)}
           {homeworldRegionInteriorPropsV68(state.buildingId).map(prop => { const p = project(prop); return <HomeworldNativePropV64 key={prop.id} id={prop.id} artId={prop.artId} art={HOMEWORLD_PROP_ART_V64[prop.artId]} x={p.x} y={p.y} depth={prop.y} />; })}
+          <HomeworldResidenceForgeV1 residence={save.residenceV149} regionId={regionId} buildingId={state.buildingId} project={project} />
           {serviceHost && drawSupplementalNpc(serviceHost)}
           {guests.filter(g => g.inside).map(g => { const n = definition.residents.find(r => r.id === g.residentId); return n ? <span key={`guest-${g.residentId}`} data-residence-guest-v150={g.residentId} data-guest-inside>{drawActor(`guest-${n.id}`, g.x, g.y, n.morphId, n.dreadStyleId, false, n)}</span> : null; })}
           {soloReturn && <>
@@ -516,7 +530,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
           <b>Signal de biomasque</b><small>Approcher pour examiner</small>
         </span>}
-        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{youthWelcome ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : hero.exactPreset && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter reducedMotion={reducedMotion} animated worldMorphology morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
+        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{youthWelcome ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : hero.exactPreset && !prostheticsVisualV1 && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter prostheticsVisualV1={prostheticsVisualV1} reducedMotion={reducedMotion} animated worldMorphology reducedGore={save.settings.reducedGore} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
       </div>
     </div>
     <aside className={styles.objective} inert={modal}>
@@ -580,7 +594,10 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             }
           } : undefined} /> : localPanel === 'atlas' ? <HomeworldVillageAtlasV70 regionId={regionId} actor={state.actor} disabled={!localAllowed} onChoose={chooseDestination} /> : selectedActivity ? <div data-village-service-v70={selectedActivity.id} data-service-progress={activityProgress}>
         {activityHost && <p data-region-specialist-dialogue={activityHost.id}><b>{activityHost.displayName}.</b> {activityHost.greeting}</p>}
-        <p>{selectedActivity.description}</p><p className={styles.serviceInstruction}>{activityProgress >= 3 ? selectedActivity.completion : `${activityProgress + 1}/3 · ${selectedActivity.steps[activityProgress]}`}</p>
+        <p>{selectedActivity.description}</p>
+        <div className={styles.serviceInstruction}>
+          <HomeworldVillageDutyV87 key={selectedActivity.id} regionId={regionId} activity={selectedActivity} progress={activityProgress} />
+        </div>
         {activityProgress < 3 && <div className={styles.serviceChoices}>{selectedActivity.choices.map((choice, i) => <button key={choice} data-village-activity-choice-v70={i} disabled={!localAllowed} onClick={() => setActivitySession(previous => stepVillageActivityV70(previous, current.current ?? state, selectedActivity.id, i, localAllowed))}>{choice}</button>)}</div>}
         {activityProgress < 3 && <p role="status">{activitySession.feedback[selectedActivity.id]}</p>}
         {activityProgress >= 3 && <button data-village-service-route-v70 disabled={!localAllowed} onClick={() => chooseDestination(selectedActivity.destinationId)}>Voir le chemin : {villageDestinationsV70(regionId).find(d => d.id === selectedActivity.destinationId)?.name}</button>}

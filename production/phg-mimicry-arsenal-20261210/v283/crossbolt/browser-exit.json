@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-12-10T14:07:40.038757+00:00",
+  "command": [
+    "node",
+    "scripts/qa-phg-crossbolt-v282.mjs"
+  ],
+  "output": "production/phg-mimicry-arsenal-20261210/v283/crossbolt/browser",
+  "exitCode": 0,
+  "finishedAt": "2026-12-10T14:07:45.852885+00:00"
+}

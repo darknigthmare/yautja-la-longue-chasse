@@ -1,0 +1,23 @@
+✔ real GameClient callbacks persist start, native checkpoints, terminal return and one intake settlement (8911.004605ms)
+✔ quota departure retains its exact candidate and signature, including customization, and blocks navigation (140.465188ms)
+✔ readback failure confirms a real checkpoint without another primary write or regenerated command (132.068934ms)
+✔ real terminal return survives quota with its original report and cannot settle before confirmation (140.444758ms)
+✔ real intake settlement survives quota without duplicating or admitting its individual (100.687055ms)
+✔ real terminal return survives readback with its original report and cannot settle before confirmation (114.937887ms)
+✔ real intake settlement survives readback without duplicating or admitting its individual (93.958713ms)
+✔ real active session owns navigation and refuses unproven menu/checkpoint exits (228.52384ms)
+✔ real terminal session owns navigation and refuses unproven menu/checkpoint exits (272.24506ms)
+✔ confirmed suspension uses its exact run, revision and checksum only after the retry render (144.057989ms)
+✔ capture programming uses the native writer while the real wrapper retains every bootstrap input (169.792401ms)
+✔ capture pre-writer candidate blocks the native programme route until its exact retry (124.007961ms)
+✔ capture quota candidate blocks the native programme route until its exact retry (139.082577ms)
+✔ a refused programme keeps its native receipt and confirms through the same capture callback (71.34046ms)
+✔ a capture checkpoint reconciles the exact accepted programme before writing its own source command (87.905249ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11462.561844

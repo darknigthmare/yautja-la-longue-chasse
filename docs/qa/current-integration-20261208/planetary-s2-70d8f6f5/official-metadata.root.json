@@ -1,0 +1,134 @@
+{
+  "source": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "tree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+  "artifact": {
+    "artifacts": [
+      {
+        "id": 16465446047,
+        "name": "ship-interior-25d-70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+        "size_in_bytes": 352707,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16465446047",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16465446047/zip",
+        "expired": false,
+        "created_at": "2026-12-10T22:47:16Z",
+        "expires_at": "2026-12-24T22:47:14Z",
+        "updated_at": "2026-12-10T22:47:16Z",
+        "digest": "sha256:a87ec67416cd0bfe4f2cf0cd6e3e737c0802e8c8b0fe2553de70e12b7109eda8",
+        "workflow_run": {
+          "id": 48659347368,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "70d8f6f58d964b885b858bd61bc6a830b9ae7904"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Materialize real service assets and every canonical runtime input",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Generate and verify the canonical runtime inventory with the official script",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6
+      },
+      {
+        "name": "Strictly lint the new scene, geometry, browser recipe and loading contract",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Exercise native ground motion, doors and asynchronous loading",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8
+      },
+      {
+        "name": "Materialize the current local DLC producer inputs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9
+      },
+      {
+        "name": "Build the actual production application including its TypeScript check",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10
+      },
+      {
+        "name": "Install the locked Chromium and native video support",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 11
+      },
+      {
+        "name": "Walk the ship through real Next, keyboard, touch, services and physical doors",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12
+      },
+      {
+        "name": "Preserve exact-source observations, captures, video and failures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 25
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      }
+    ]
+  },
+  "sourceGit": {
+    "sha": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+    "tree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+    "parents": [
+      "ea096803dab2b37b32d1e30ba968820dd75714da"
+    ]
+  }
+}

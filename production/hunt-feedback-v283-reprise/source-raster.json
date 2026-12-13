@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "scope": "native source-piece raster, exact separation pose only",
+  "sourceSha256": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+  "sourceHashes": {
+    "app/game/systems/anatomyCatalogueDataV282.ts": "3a152b45451edb02bff65a380e17ce2e031a0639c428eeeb9c088b3218625c32",
+    "app/game/systems/anatomyProfilesV282.ts": "24175fd7645b0d88c5077612f80b153b062829d6d8f2606efd952647556a11e4",
+    "app/game/systems/huntCorpseSourceMasksV282.ts": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+    "app/game/systems/huntCorpseSourceFallbackV283.ts": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+    "app/game/systems/huntCorpseSourceFragmentsV283.ts": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1"
+  },
+  "cases": [
+    {
+      "speciesId": "colonial-marine",
+      "partId": "head",
+      "exactInteriorPixels": 923,
+      "sourceSha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22"
+    },
+    {
+      "speciesId": "colonial-marine",
+      "partId": "limb",
+      "exactInteriorPixels": 412,
+      "sourceSha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22"
+    },
+    {
+      "speciesId": "weyland-synth",
+      "partId": "head",
+      "exactInteriorPixels": 818,
+      "sourceSha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752"
+    },
+    {
+      "speciesId": "weyland-synth",
+      "partId": "hand",
+      "exactInteriorPixels": 232,
+      "sourceSha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752"
+    },
+    {
+      "speciesId": "xeno-drone",
+      "partId": "head",
+      "exactInteriorPixels": 575,
+      "sourceSha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9"
+    },
+    {
+      "speciesId": "xeno-drone",
+      "partId": "bone",
+      "exactInteriorPixels": 36,
+      "sourceSha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9"
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "partId": "head",
+      "exactInteriorPixels": 1073,
+      "sourceSha256": "0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b"
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "partId": "hand",
+      "exactInteriorPixels": 103,
+      "sourceSha256": "0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b"
+    }
+  ],
+  "passed": 8,
+  "limits": [
+    "Not a mounted browser hunt or full animation review.",
+    "Does not reconstruct source pixels hidden by other body parts."
+  ]
+}

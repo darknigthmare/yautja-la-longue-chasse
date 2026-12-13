@@ -1,0 +1,24 @@
+{
+  "baseCommit": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "publishedCommit": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "baseJob": 149988267176,
+  "publishedJob": 150008063337,
+  "base": {
+    "stashDecodeFailures": 2,
+    "missingVictoryBindings": 23,
+    "failedTestFiles": [
+      "tests/hunt-field-stash-runtime-v112.test.mjs",
+      "tests/hunt-harvest-runtime-v111.test.mjs"
+    ]
+  },
+  "published": {
+    "stashDecodeFailures": 2,
+    "missingVictoryBindings": 23,
+    "failedTestFiles": [
+      "tests/hunt-field-stash-runtime-v112.test.mjs",
+      "tests/hunt-harvest-runtime-v111.test.mjs"
+    ]
+  },
+  "baseUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48786540479/job/149988267176",
+  "publishedUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792239023/job/150008063337"
+}

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the City PHG reference exposes only its exact existing wrist launcher and preserves its source identity
+ok 1 - the City PHG reference exposes only its exact existing wrist launcher and preserves its source identity
+  ---
+  duration_ms: 2.982276
+  type: 'test'
+  ...
+# Subtest: City selection restores appearance on three bodies without granting equipment or altering inventory
+ok 2 - City selection restores appearance on three bodies without granting equipment or altering inventory
+  ---
+  duration_ms: 11.786623
+  type: 'test'
+  ...
+# Subtest: City's sole master retains its bytes, native aperture and placement without becoming a modular kit
+ok 3 - City's sole master retains its bytes, native aperture and placement without becoming a modular kit
+  ---
+  duration_ms: 203.821164
+  type: 'test'
+  ...
+# Subtest: stale source registrations fail closed and one missing reference becomes one existing-model link
+ok 4 - stale source registrations fail closed and one missing reference becomes one existing-model link
+  ---
+  duration_ms: 5.378949
+  type: 'test'
+  ...
+# Subtest: tests/hunter-official-arsenal-references-v260.test.mjs
+not ok 2 - tests/hunter-official-arsenal-references-v260.test.mjs
+  ---
+  duration_ms: 2489.396166
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-references-v260.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/hunter-official-arsenal-v251.test.mjs
+not ok 3 - tests/hunter-official-arsenal-v251.test.mjs
+  ---
+  duration_ms: 1899.079074
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-v251.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6938.016194

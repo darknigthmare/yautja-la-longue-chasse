@@ -5,7 +5,7 @@ import {
  PHG_VISUAL_STUDIES_V125, getChromaticMaterialV113, chromaticAtlasBackgroundV125,
  chromaticOverlayStyleV113, normalizeHunterChromaticsV113,
 } from "../app/game/hunterChromaticsV113.ts";
-import {chromaticCanvasSourceV113} from "../app/game/hunterChromaticCanvasV113.ts";
+import {chromaticCanvasSourceV113} from "./helpers/chromatic-canvas-runtime-v113.mjs";
 import {PHG_RECENT_RELEASES_V125,PHG_FERAL_CORRECTION_V125} from "../app/game/phgRecentReleasesV125.ts";
 const atlasFile=new URL("../public/game/assets/v125/phg-studies/atlas.webp",import.meta.url);
 

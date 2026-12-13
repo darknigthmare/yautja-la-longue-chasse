@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-12T17:05:00Z",
+  "sourceCommit": "9e602917eec579bfcd5256eb066df1818a7f723f",
+  "sourceTree": "a4a016c4b76f047387a60d6bdd945ddc92dc7ab6",
+  "workflowRunId": 48999017818,
+  "jobId": 150710989194,
+  "artifactId": 16627890348,
+  "candidate": {
+    "files": 8993,
+    "entryBytes": 3613737045,
+    "bytes": 1739019,
+    "sha256": "44e4e635cf5cfdabbe7bfb1d45762d02bd077724a2f5e6bba11a2d15596a49cc",
+    "gitBlob": "c85043453b3c72619b75c929f2fde0e8a980de1a"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9e602917/generator-receipt.json"
+  },
+  "checks": [
+    {"name": "Candidate bytes and SHA-256 equal the values the committed-inventory gate reported as current in two separate jobs (150710989194, 150710987870)", "result": "PASS"},
+    {"name": "Row comparison against the previously admitted inventory: 16 changed, 2 added, 0 removed, 8975 identical", "result": "PASS"},
+    {"name": "Every changed or added path is in git diff 5562b974..9e602917", "result": "PASS"},
+    {"name": "Bytes and SHA-256 of the 18 changed or added files recomputed from a checkout of 9e602917", "result": "PASS"}
+  ],
+  "notCovered": [
+    "The 8975 unchanged rows were not re-hashed locally; they rely on the previous review and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "Four files of the git diff are outside the inventory scope: docs/BAD_BLOOD_CONTENU_RESERVE_20261212.md, tests/bad-blood-content-v1.test.mjs, tests/produced-arsenal-save.test.mjs, tests/produced-arsenal.test.mjs."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-1e6de52f/root-review.json"
+}

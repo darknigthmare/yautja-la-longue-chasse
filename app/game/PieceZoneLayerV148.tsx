@@ -100,6 +100,7 @@ function ColoredPlate({ src, colors, biomaskPalette, dreadChromatics, materialPa
   return <>
     {!ready && base}
     <canvas ref={ref} width={width} height={height} aria-hidden="true" data-piece-zones-v148={piece}
+      data-rig-canvas-source-v7={ready && slot ? src : undefined}
       data-biomask-finish-ready={biomask && ready ? true : undefined} data-rig-slot={ready ? slot : undefined} style={{ position: "absolute", inset: 0, width: "100%", height: "100%",
         pointerEvents: "none", ...style, display: ready ? style?.display : "none" }} />
   </>;

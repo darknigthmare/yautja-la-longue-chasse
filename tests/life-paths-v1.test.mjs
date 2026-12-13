@@ -296,7 +296,7 @@ test("each consenting cadet needs its own real training receipt; one apprentice 
   assert.deepEqual(sable.priorCourse, { stage: "Lecture de piste", trust: 60 }, "the earned older course remains visible alongside the new accord");
   const beforeRead = JSON.stringify(save);
   const living = qa.render("app/game/LifePathsPanelV1.tsx", { save, onAction() { throw Error("read-only SSR"); }, onNavigate() {}, onClose() {} });
-  assert.match(living, /Accord personnel · confiance : 50\/100/);
+  assert.match(living, /Accord personnel · confiance au dernier relevé : 50\/100/);
   assert.match(living, /Cadet de bord : Lecture de piste · confiance conservée : 60\/100/);
   const memory = qa.render("app/game/LifeMemoryV2.tsx", { save });
   assert.match(memory, /Accord personnel · confiance au dernier relevé : 50\/100/);

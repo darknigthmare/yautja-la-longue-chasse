@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SECONDARY_OFFICIAL_CANDIDATE_REVIEW",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "sourceTree": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+  "sourceAppTree": "bd2af478e1c57338e061749391c6b8347c7eddf6",
+  "parentCommit": "d0029e98450a982659b99e319528736cbfd984e3",
+  "previousAdmissionCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "startedAtUtc": "2026-12-11T14:35:15.003966+00:00",
+  "qualificationScope": "Independent official inventory provenance, byte identity, source coverage and expected deltas only.",
+  "admissionPerformed": false,
+  "runtimeGeneratorExecuted": false,
+  "candidateReserialized": false,
+  "remoteMutation": false,
+  "sourceBuildOrBrowserQualificationClaimed": false,
+  "archive": {
+    "artifactId": 16530656146,
+    "bytes": 1312444,
+    "sha256": "c0fcabbb4dfcc68fdda5bfeb122051370c53d7d78d50b388924768c681e748ab",
+    "memberCount": 11,
+    "crc": "PASS",
+    "officialMembersExact": true,
+    "memberSha256": {
+      "qa-asset-raccords-20261120/consolidation-regressions.log": "bd9ce6ee6972069a691738adc1c5bc5c081ed8fda7a95d408b3beda8b085d80f",
+      "qa-asset-raccords-20261120/catalogue-presence.json": "9cc3ac3045c94227959483ffa54b0936134dcd76cb116c5bd03e6e0097dcfe12",
+      "qa-asset-raccords-20261120/current-source-check.log": "3c067e5b6b44bde86801b9c2829edc3addcea3dfc634a54bdfbb26cc6a84ab8f",
+      "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json": "37cdd4d2034341cd0bc0b17c1686af6dc6d72ed8664a855e2005dcf763a15028",
+      "qa-asset-raccords-20261120/materialization-candidate.json": "82c093534cd2a02b1000120dc7031fe72ecc51fe431a32d44749593d8fe034a3",
+      "qa-asset-raccords-20261120/materialization-catalogue.json": "37cdd4d2034341cd0bc0b17c1686af6dc6d72ed8664a855e2005dcf763a15028",
+      "qa-asset-raccords-20261120/runtime-generator-receipt.json": "090fbb7e1c103fdc3d7336dd1284ffbfa2d48a25c8aa7d7a76cd9679b4164ccb",
+      "qa-asset-raccords-20261120/runtime-generator.log": "d8b99f476093b6aa6866007dbbd25a08e1ba5c70e9379b0098cd45e0313f0898",
+      "qa-asset-raccords-20261120/runtime-inputs.candidate.json": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+      "qa-asset-raccords-20261120/runtime-reproduction.log": "5cff88a2637b2d8f82607f224a2d9a5ffeb8acb9629cd2aa0c21eea26b8d37d5",
+      "qa-bible-final-20261203/runtime-materialization.json": "4cd0c7e84b93e5f8223808ac8e52361754825437bec8b6037aac87283e90a19b"
+    }
+  },
+  "candidate": {
+    "bytes": 1302358,
+    "sha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+    "gitBlob": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68",
+    "files": 6721,
+    "runtimeBytes": 2761388199
+  },
+  "provenance": {
+    "runId": 48798757627,
+    "attempt": 1,
+    "jobId": 150030798613,
+    "actualCheckoutFromLog": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "directSourceNotMerge": true,
+    "steps": {
+      "Set up job": "success",
+      "Checkout the exact source head and bounded current inputs": "success",
+      "Node 22": "success",
+      "Materialize exact official paths and preserve historical public bytes": "success",
+      "Install the unchanged dependency lock without lifecycle scripts": "success",
+      "Check bounded candidate receipts and input scope before production": "success",
+      "Check merged optics, voices, carcass transport and physical signatures": "success",
+      "Hydrate the exact current V19 pairs and original batch before the official snapshot": "success",
+      "Generate the candidate only through the official V113 program": "success",
+      "Reproduce the candidate and fingerprint the exact current source": "success",
+      "State the generation-only qualification boundary": "skipped",
+      "Preserve the official bytes, generator receipt and materialization pins": "success",
+      "Require the committed current inventory to match the official generator": "failure",
+      "Post Node 22": "skipped",
+      "Post Checkout the exact source head and bounded current inputs": "success",
+      "Complete job": "success"
+    },
+    "generatorExitCode": 0,
+    "producerJobConclusion": "failure",
+    "unchangedRequiredInventoryGuardFailedAfterSuccessfulProduction": true,
+    "generatorReceiptRawStatus": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "generatorReceiptRawAdmission": "pending-independent-review",
+    "generatorReceiptSha256": "090fbb7e1c103fdc3d7336dd1284ffbfa2d48a25c8aa7d7a76cd9679b4164ccb",
+    "logRawSha256": "6e736d3f0487bb94097166f0b9a5248ef5419a60b64f595fe8c9ba61f160e1f3",
+    "reproduction": {
+      "status": "PASS",
+      "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "bytes": 1302358,
+      "sha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514"
+    }
+  },
+  "schemaScope": {
+    "safeUniqueSortedPathsAndTotals": true,
+    "scopeAndBaselineUnchanged": true,
+    "admittedInventorySelfReference": false
+  },
+  "vs267": {
+    "baselineSha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+    "added": [
+      {
+        "path": "app/game/huntPlanetaryFaunaSpriteV4.ts",
+        "bytes": 5123,
+        "sha256": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e"
+      },
+      {
+        "path": "app/game/systems/planetaryExpeditionV4.ts",
+        "bytes": 37407,
+        "sha256": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d"
+      },
+      {
+        "path": "app/game/systems/planetaryFaunaV4.ts",
+        "bytes": 19373,
+        "sha256": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2"
+      },
+      {
+        "path": "app/game/systems/planetarySceneCheckpointV4.ts",
+        "bytes": 11336,
+        "sha256": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3"
+      }
+    ],
+    "modified": [
+      {
+        "path": "app/dev/recent-additions.ts",
+        "before": {
+          "path": "app/dev/recent-additions.ts",
+          "bytes": 16256,
+          "sha256": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f"
+        },
+        "after": {
+          "path": "app/dev/recent-additions.ts",
+          "bytes": 17626,
+          "sha256": "2193463dca7c6ce6c9f5dd43c2fd3e211c8f6dfe425e9c1b192b08f93d0f3c5d"
+        }
+      },
+      {
+        "path": "app/game/GameClient.tsx",
+        "before": {
+          "path": "app/game/GameClient.tsx",
+          "bytes": 731462,
+          "sha256": "18bdb9e686518d46e01d8539786316d39e75d8485ec1dc75be06c27e39854e39"
+        },
+        "after": {
+          "path": "app/game/GameClient.tsx",
+          "bytes": 731921,
+          "sha256": "561e2fb7d477eee4b6e726976cd52791a32517a69dd38ecbaab899b8ba6ecf83"
+        }
+      },
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "before": {
+          "path": "app/game/HuntCanvas.tsx",
+          "bytes": 1044877,
+          "sha256": "eddf2d475f9d666e42cbda018b67ba9a32ac3dc781ab0a0569f473fc1828d6f6"
+        },
+        "after": {
+          "path": "app/game/HuntCanvas.tsx",
+          "bytes": 1047746,
+          "sha256": "1db43369cd690b8b0ecb0c86c2bad7ca0702f44cdc5c7fa23c0871e9d5bd58c5"
+        }
+      },
+      {
+        "path": "app/game/PlanetaryExpeditionV1.tsx",
+        "before": {
+          "path": "app/game/PlanetaryExpeditionV1.tsx",
+          "bytes": 25573,
+          "sha256": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282"
+        },
+        "after": {
+          "path": "app/game/PlanetaryExpeditionV1.tsx",
+          "bytes": 29659,
+          "sha256": "e2b27b4409e857cadfadf3d59566561b3aa26d50897289c793ba065fc1a69c19"
+        }
+      },
+      {
+        "path": "app/game/save.ts",
+        "before": {
+          "path": "app/game/save.ts",
+          "bytes": 187004,
+          "sha256": "365c5fae0a9e5720c485d03b3a45ab4c07b6c737f2cdad1f6e550b41dc9deaad"
+        },
+        "after": {
+          "path": "app/game/save.ts",
+          "bytes": 187004,
+          "sha256": "8080c7f043c02101adfb8c17ca0d4e2ae4d214f0a62597c88bc03bbcabe8c26a"
+        }
+      },
+      {
+        "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+        "before": {
+          "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+          "bytes": 20277,
+          "sha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02"
+        },
+        "after": {
+          "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+          "bytes": 21242,
+          "sha256": "f2723120a8c20cebd695952839175117bc3295c71c8257b5d8465c53396d8556"
+        }
+      },
+      {
+        "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+        "before": {
+          "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+          "bytes": 39101,
+          "sha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc"
+        },
+        "after": {
+          "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+          "bytes": 39886,
+          "sha256": "2674370ad03a56cfc4f8419b507511d6716edf81cc086a33962cfb55005a0c81"
+        }
+      },
+      {
+        "path": "app/game/systems/planetaryCampCargoV1.ts",
+        "before": {
+          "path": "app/game/systems/planetaryCampCargoV1.ts",
+          "bytes": 34103,
+          "sha256": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a"
+        },
+        "after": {
+          "path": "app/game/systems/planetaryCampCargoV1.ts",
+          "bytes": 35458,
+          "sha256": "55e9f2d04d5871e6e331d92f77eec3bd5f4010b4156db061dd076f6fd582de99"
+        }
+      },
+      {
+        "path": "app/game/systems/planetaryJournalV2.ts",
+        "before": {
+          "path": "app/game/systems/planetaryJournalV2.ts",
+          "bytes": 1731,
+          "sha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8"
+        },
+        "after": {
+          "path": "app/game/systems/planetaryJournalV2.ts",
+          "bytes": 2317,
+          "sha256": "e44c6b1760f30d132071d3439d1406e83f3d0a1dbc068ab9272475c52348e80b"
+        }
+      },
+      {
+        "path": "app/game/systems/planetaryPersistenceV1.ts",
+        "before": {
+          "path": "app/game/systems/planetaryPersistenceV1.ts",
+          "bytes": 5888,
+          "sha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf"
+        },
+        "after": {
+          "path": "app/game/systems/planetaryPersistenceV1.ts",
+          "bytes": 6113,
+          "sha256": "933b5e96a9a146d076947cf97ab9b9f459545b382c8020ecb90b19ad7b3f2014"
+        }
+      },
+      {
+        "path": "app/game/types.ts",
+        "before": {
+          "path": "app/game/types.ts",
+          "bytes": 42282,
+          "sha256": "e08e26513a6324097e1ab21ecfda2986d83a3fc029e00987a619668a88c43682"
+        },
+        "after": {
+          "path": "app/game/types.ts",
+          "bytes": 42465,
+          "sha256": "e8bdaaad96b5b69033dd19175eff6500e48ab8d1a946f52286200dc13acc546e"
+        }
+      }
+    ],
+    "removed": [],
+    "unchanged": 6706,
+    "runtimeDeltaBytes": 86122,
+    "inventoryFileDeltaBytes": 704
+  },
+  "vsD002": {
+    "baselineSha256": "e97873540d0241373af2fa7a11011bb0b1b25784943ea86dccc8f773eaca7c78",
+    "added": [],
+    "removed": [],
+    "modified": [
+      {
+        "path": "app/game/systems/planetaryFaunaV4.ts",
+        "before": {
+          "path": "app/game/systems/planetaryFaunaV4.ts",
+          "bytes": 19106,
+          "sha256": "555b0c998622e3e8777357b765a6f8aaf1bf51d7e476bf72c9e47e6a49cac004"
+        },
+        "after": {
+          "path": "app/game/systems/planetaryFaunaV4.ts",
+          "bytes": 19373,
+          "sha256": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2"
+        }
+      }
+    ],
+    "unchanged": 6720,
+    "runtimeDeltaBytes": 267
+  },
+  "applicationSourceBytes": {
+    "filesVerified": 2847,
+    "bytesVerified": 71201942,
+    "allPathsMatchSourceGitTree": true,
+    "allSha256MatchCandidate": true,
+    "allGitBlobsMatchPublishedTree": true,
+    "orderedChecksSha256": "0a26d95e6178d3bb0389d982694ac0221051479f75d017e5cbd859c1b9b5dd3d",
+    "changedSourceBlobChecks": [
+      {
+        "path": "app/dev/recent-additions.ts",
+        "sha256": "2193463dca7c6ce6c9f5dd43c2fd3e211c8f6dfe425e9c1b192b08f93d0f3c5d",
+        "gitBlob": "1f66ea1d37de7556fa94f0c9c7f4816f8c428890"
+      },
+      {
+        "path": "app/game/GameClient.tsx",
+        "sha256": "561e2fb7d477eee4b6e726976cd52791a32517a69dd38ecbaab899b8ba6ecf83",
+        "gitBlob": "54bf0f859dfa7561acbb437074d6146ec6cf8b84"
+      },
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "sha256": "1db43369cd690b8b0ecb0c86c2bad7ca0702f44cdc5c7fa23c0871e9d5bd58c5",
+        "gitBlob": "519781213be558b568a560746b5aeecc2c157dde"
+      },
+      {
+        "path": "app/game/PlanetaryExpeditionV1.tsx",
+        "sha256": "e2b27b4409e857cadfadf3d59566561b3aa26d50897289c793ba065fc1a69c19",
+        "gitBlob": "b63c5b26e8ef4dfd5e0dc2e36075454bf7d6de73"
+      },
+      {
+        "path": "app/game/huntPlanetaryFaunaSpriteV4.ts",
+        "sha256": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e",
+        "gitBlob": "41377cb8c4726a8579ea69ddd477b4c4eaac0393"
+      },
+      {
+        "path": "app/game/save.ts",
+        "sha256": "8080c7f043c02101adfb8c17ca0d4e2ae4d214f0a62597c88bc03bbcabe8c26a",
+        "gitBlob": "4d030aa98a7c6f7a2dbedf022c29e1d87ff7e55f"
+      },
+      {
+        "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+        "sha256": "f2723120a8c20cebd695952839175117bc3295c71c8257b5d8465c53396d8556",
+        "gitBlob": "20e1b4b6abeb211dfda547f0e0d30081bb93ec36"
+      },
+      {
+        "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+        "sha256": "2674370ad03a56cfc4f8419b507511d6716edf81cc086a33962cfb55005a0c81",
+        "gitBlob": "a3805ff84984d881fea827f39066455ad5de03c5"
+      },
+      {
+        "path": "app/game/systems/planetaryCampCargoV1.ts",
+        "sha256": "55e9f2d04d5871e6e331d92f77eec3bd5f4010b4156db061dd076f6fd582de99",
+        "gitBlob": "6399334ececc8aeb663d044a727878cc2b0d0819"
+      },
+      {
+        "path": "app/game/systems/planetaryExpeditionV4.ts",
+        "sha256": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d",
+        "gitBlob": "0b33dd70c508b21eca874ac0f7498e8d38e2ca65"
+      },
+      {
+        "path": "app/game/systems/planetaryFaunaV4.ts",
+        "sha256": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2",
+        "gitBlob": "02d6c0b7425166ed8b08516b42fd807bf33fa23d"
+      },
+      {
+        "path": "app/game/systems/planetaryJournalV2.ts",
+        "sha256": "e44c6b1760f30d132071d3439d1406e83f3d0a1dbc068ab9272475c52348e80b",
+        "gitBlob": "0084c57eb43104dcce5601fe606d7a10bcf74790"
+      },
+      {
+        "path": "app/game/systems/planetaryPersistenceV1.ts",
+        "sha256": "933b5e96a9a146d076947cf97ab9b9f459545b382c8020ecb90b19ad7b3f2014",
+        "gitBlob": "61b67102015e595310a3d77ba3c25af37bf572c9"
+      },
+      {
+        "path": "app/game/systems/planetarySceneCheckpointV4.ts",
+        "sha256": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3",
+        "gitBlob": "0ed2799879a41410f6db721228d6915dbe8a47af"
+      },
+      {
+        "path": "app/game/types.ts",
+        "sha256": "e8bdaaad96b5b69033dd19175eff6500e48ab8d1a946f52286200dc13acc546e",
+        "gitBlob": "2aee25ca63ee628646fe892d20887d041243f255"
+      }
+    ]
+  },
+  "historicalSourceChecks": [
+    {
+      "path": "app/game/systems/planetaryExpeditionV1.ts",
+      "gitBlob": "c035cddd62eb787a51e09a016fdc6c6253a7bbda",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV2.ts",
+      "gitBlob": "9926fbd2c114c37cbe684aae7dbe233c1b4bef5f",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV3.ts",
+      "gitBlob": "158bb1b1f2405035c5a26f1392379e1965751e94",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/systems/planetaryFaunaV3.ts",
+      "gitBlob": "d6715cf884a1762a095da69fe68d30caa504f9da",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV1.ts",
+      "gitBlob": "94f07e67ec4be734b19b1d3d3bccc1c3f2d9c3f4",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+      "gitBlob": "e16dc65da2fcde607f61dbeb628697d67b0475f6",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "gitBlob": "2c014e5e247c2de93b3b66dc8ddc4ca79cccaeb2",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "app/game/systems/planetaryRegionsV2.ts",
+      "gitBlob": "f04e67ae3658e7307377d13aa7c8eec388cd94d7",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png",
+      "gitBlob": "d5ff834fb2add9b4ebaafecc4d7aecc664944b64",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/spore-tick-sheet.png",
+      "gitBlob": "74341e553192f6c8b7a0cea2711e9dad56087ef3",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+      "gitBlob": "2b9d7b9d8ad4caa5cd15475a8017574caf2b7cec",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png",
+      "gitBlob": "3f6afe7772e8c83df96d117703d0e4e1d6971894",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "gitBlob": "16322c007c9c4d467f95bc65244f78396b631fd7",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png",
+      "gitBlob": "d6cf2ac5af1cc3ab5b99a04bc497da1ec3d2b77d",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "scripts/snapshot-runtime-v105.mjs",
+      "gitBlob": "27ab1532e7b9cd9eaafecf1dc1562b5dc7047118",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "scripts/snapshot-runtime-v106.mjs",
+      "gitBlob": "aaba54ff6a74d8dab38a1750b94eaffbbd0fa4aa",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "scripts/snapshot-runtime-v107.mjs",
+      "gitBlob": "b1badce4e10938d2d529c305fcdb16041e876d8c",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v108.mjs",
+      "gitBlob": "ca97bab580846142291782061b01c38bb70e3f55",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v109.mjs",
+      "gitBlob": "1b472e56eab3451df932d6de2bf3f6ef52ef2c50",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v110.mjs",
+      "gitBlob": "290cb4518e307c6787066d02b344e6a6d5dffd9a",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v111.mjs",
+      "gitBlob": "ffbd517a9df821a9ccbbb4bca091dfb8531ee432",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/lib/excel-followup-evidence.mjs",
+      "gitBlob": "f2eb8b542eab6f9eed67299b79b9f570d5029c66",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa",
+      "sameAs267": true,
+      "localBytesVerified": false,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/publish-validation-v113.mjs",
+      "gitBlob": "b9d8c451cd4d452e0e80fb3ded0f408f440239b1",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "scripts/check-production-history-v113.mjs",
+      "gitBlob": "bfb9c58a2d7028f783062d38bfc49f1314944b05",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": ".github/workflows/pod-systems.yml",
+      "gitBlob": "f2ca608a536acff7bf2872775f0db610faebf1a9",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": ".github/workflows/audit-v94.yml",
+      "gitBlob": "621db76ea13070c2e262ec9211ee5b7cd5be1337",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": ".github/workflows/clan-quest-dialogue.yml",
+      "gitBlob": "6c4f8b9a375484e31569a6af1d83ed7d8fcd48af",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "tsconfig.json",
+      "gitBlob": "68d47ab7e92e05354c6c37a6ae71ece5ae33a879",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": true
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "gitBlob": "6857a09036712e6fdcff28fc0310cce57bdb9c7d",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "gitBlob": "1cd5aa4c067a20b626eca8135ccb5029682764e0",
+      "sameAs267": true,
+      "localBytesVerified": true,
+      "inInventory": false
+    }
+  ],
+  "packageChecks": {
+    "newRawDocsTsTsx": [],
+    "tsconfigSameAs267": true
+  },
+  "readOnlyEvidence": {
+    "headBeforeAndAfter": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "indexSha256BeforeAndAfter": "b4c7e963a0505a243c876e0c2b84f72d42b6c07ebf11709040468a7d39705167",
+    "repositoryCleanBeforeAndAfter": true,
+    "noLazyFetch": true,
+    "candidateAndRawReceiptUnchanged": true
+  },
+  "evidence": {
+    "independentApi": "secondary-api-evidence.json",
+    "independentApiSha256": "e0c58acaa251c9704668c60474d3aba3a1e82a6a1dfc46cc8de0ba5646b95390",
+    "script": "secondary-review-candidate.py",
+    "scriptSha256": "cd1f68f0217a943c0cfe4924938a3bd4352dde20fb9e5d68e29dd2d892422291"
+  },
+  "limits": [
+    "This review does not certify a production build, browser journey, deployment or admission.",
+    "Generation/reproduction succeed; the producer job fails on the unchanged committed-inventory guard.",
+    "Four common PNGs remain outside both declared inventories; their Git and local-byte checks are recorded separately.",
+    "Historical V1-V3 contracts and guarded inventory producers remain unchanged; d002 is only a comparison baseline."
+  ],
+  "finishedAtUtc": "2026-12-11T14:35:16.580235+00:00"
+}

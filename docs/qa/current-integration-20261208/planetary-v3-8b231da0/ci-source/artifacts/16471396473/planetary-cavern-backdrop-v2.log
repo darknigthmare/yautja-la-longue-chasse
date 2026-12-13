@@ -1,0 +1,11 @@
+✔ the twelve cavern families accept a bounded span without mutating a valid native level (8.850147ms)
+✔ malformed cave family, seed, panorama or extent cannot enter the level contract (0.894423ms)
+✔ historical backdrops remain valid and a decorative cave does not change collision identity (2.435538ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.52338

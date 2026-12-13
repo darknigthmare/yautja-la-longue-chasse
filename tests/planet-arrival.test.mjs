@@ -246,7 +246,16 @@ test('rendered arrival identifies real destination, hull, selected rig and spawn
   assert.match(html, /data-arrival-spawn="ice-cryostalker:spawn"/);
   assert.match(html, /Nivalis-K/);
   assert.match(html, /Passer l’arrivée/);
-  assert.doesNotMatch(html, /<canvas/);
+  assert.match(html, /<div\b[^>]*\bdata-arrival-stage="true"/);
+  for (const canvas of html.match(/<canvas\b[^>]*>/g) ?? []) {
+    assert.match(canvas, /\bdata-piece-zones-v148="skin"/);
+    assert.match(canvas, /\bwidth="256"/);
+    assert.match(canvas, /\bheight="384"/);
+    assert.match(canvas, /\baria-hidden="true"/);
+    assert.match(canvas, /\bpointer-events:none(?:;|")/);
+    assert.match(canvas, /\bdisplay:none(?:;|")/);
+    assert.doesNotMatch(canvas, /\b(?:tabindex|role)=/);
+  }
 });
 
 test('reduced-motion view keeps the same elapsed time and mission contract', () => {

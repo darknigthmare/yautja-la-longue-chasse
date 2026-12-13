@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "sourceTree": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+  "sourceAppTree": "bd2af478e1c57338e061749391c6b8347c7eddf6",
+  "sourceDirectParent": "d0029e98450a982659b99e319528736cbfd984e3",
+  "previousAdmissionCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "previousGenerationSource": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "expectedRuntimeFiles": 6721,
+  "expectedRuntimeBytes": 2761388199,
+  "expectedAppFiles": 2847,
+  "expectedPublicRows": 1796,
+  "expectedUnchangedRows": 6706,
+  "expectedAdded": [
+    "app/game/huntPlanetaryFaunaSpriteV4.ts",
+    "app/game/systems/planetaryExpeditionV4.ts",
+    "app/game/systems/planetaryFaunaV4.ts",
+    "app/game/systems/planetarySceneCheckpointV4.ts"
+  ],
+  "expectedModified": [
+    "app/dev/recent-additions.ts",
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/PlanetaryExpeditionV1.tsx",
+    "app/game/save.ts",
+    "app/game/systems/huntAuthoredObjectivesV1.ts",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+    "app/game/systems/planetaryCampCargoV1.ts",
+    "app/game/systems/planetaryJournalV2.ts",
+    "app/game/systems/planetaryPersistenceV1.ts",
+    "app/game/types.ts"
+  ],
+  "allowedProducers": {
+    "48798757627": {
+      "jobId": 150030798613,
+      "kind": "raccords",
+      "artifactPrefix": "asset-raccords-runtime-"
+    },
+    "48798758372": {
+      "jobId": 150030804009,
+      "kind": "interior",
+      "artifactPrefix": "ship-interior-25d-"
+    }
+  },
+  "expectedDeltaOnly": true,
+  "candidateNotCreated": true
+}

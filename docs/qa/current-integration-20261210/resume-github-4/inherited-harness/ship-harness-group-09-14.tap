@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: quota failure before the primary write leaves both mandate and balance available until a single successful retry
+ok 1 - quota failure before the primary write leaves both mandate and balance available until a single successful retry
+  ---
+  duration_ms: 1761.753097
+  type: 'test'
+  ...
+# Subtest: an uncertain mandate readback reconciles the exact atomic write without applying or writing the reward twice
+ok 2 - an uncertain mandate readback reconciles the exact atomic write without applying or writing the reward twice
+  ---
+  duration_ms: 1277.933254
+  type: 'test'
+  ...
+# Subtest: invalid clan-mark balances are refused before writing or consuming the victorious mandate
+ok 3 - invalid clan-mark balances are refused before writing or consuming the victorious mandate
+  ---
+  duration_ms: 7026.742426
+  type: 'test'
+  ...
+# Subtest: replaced campaigns, inactive screens and blocked writers refuse mandate settlement before touching storage
+ok 4 - replaced campaigns, inactive screens and blocked writers refuse mandate settlement before touching storage
+  ---
+  duration_ms: 15131.177624
+  type: 'test'
+  ...
+# Subtest: an uncertain mandate receipt cannot overwrite a replacement campaign on disk
+ok 5 - an uncertain mandate receipt cannot overwrite a replacement campaign on disk
+  ---
+  duration_ms: 1170.241775
+  type: 'test'
+  ...
+# Subtest: a different action after an uncertain mandate write first recovers the receipt and leaves the new request unapplied
+ok 6 - a different action after an uncertain mandate write first recovers the receipt and leaves the new request unapplied
+  ---
+  duration_ms: 1445.248195
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28824.603906

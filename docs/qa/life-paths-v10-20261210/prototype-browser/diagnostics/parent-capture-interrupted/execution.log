@@ -1,0 +1,26 @@
+{"status":"failed","checks":13,"captures":0,"output":"/tmp/yautja-v10-search-browser-parent-second"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+Call log:
+[2m  - taking element screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+[2m  - attempting scroll into view action[22m
+[2m    - waiting for element to be stable[22m
+
+    at capture (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/qa-warp-prototype-search-v10.mjs:109:64)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/qa-warp-prototype-search-v10.mjs:219:32 {
+  log: [
+    '  - taking element screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded',
+    '  - attempting scroll into view action',
+    '    - waiting for element to be stable'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.22.3

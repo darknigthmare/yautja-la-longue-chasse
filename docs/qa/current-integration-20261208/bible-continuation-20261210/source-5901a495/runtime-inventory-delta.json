@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "5901a49509bac56e81578660efd84534cc024da3",
+  "base": {
+    "sha256": "33564e82eb2179401988993c22c9fb4afa2243b2384af619b0da0451e1cac032",
+    "bytes": 1739019,
+    "files": 8993
+  },
+  "candidate": {
+    "sha256": "6e7724e6cd4ba2f9f9846ec0d8b6b448d62848a1d9315e89bcb1b904c6dfa5e0",
+    "gitBlob": "36173b980ffbaeb34232656aef081747a72f7bf3",
+    "bytes": 1739019,
+    "files": 8993,
+    "entryBytes": 3613737736
+  },
+  "unchangedCount": 8991,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "scripts/qa-isles-phg-v284.mjs",
+        "bytes": 41676,
+        "sha256": "9f23ef7d59ecd1ebed7c6bacb10a2c198f179e8da129a0f3650a43dc63420a61"
+      },
+      "after": {
+        "path": "scripts/qa-isles-phg-v284.mjs",
+        "bytes": 41860,
+        "sha256": "ac357b64521453dfebe2fb263d983e20e1906f5de1df799a2a451026fe1454bb"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
+        "bytes": 13934,
+        "sha256": "38ecec493bf8081756ebd861edff914840d830f33ceb68ea5b887061079c9138"
+      },
+      "after": {
+        "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
+        "bytes": 14184,
+        "sha256": "406aefd1b2a66a7d9e23e58b2d160ffb739b213205a58c909c150e5f84450696"
+      }
+    }
+  ],
+  "removed": []
+}

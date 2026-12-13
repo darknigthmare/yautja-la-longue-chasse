@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { attachGameClientPlanetaryWriteV1 } from "./helpers/game-client-planetary-write-v1.mjs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const qa = homeworldSceneSsrV78();
@@ -128,6 +129,7 @@ function fixture(initial = seed()) {
     writeSaveWithStatus(value) { observations.writes++; observations.updates.push(structuredClone(value)); return saves.writeSaveWithStatus(value, disk); },
     reconcileSaveWrite(attempt, owner) { return saves.reconcileSaveWrite(attempt, owner, disk); },
   };
+  attachGameClientPlanetaryWriteV1(environment);
   for (const name of ["reconcileMimicryAttemptV276", "writeCampaignAfterMimicryV276", "reserveIntakeStateChangedV1", "trackReserveCaptureWriteV1", "persistSocialProgress", "canCommitOpenTravelV229", "commitHomeworldRegionV68", "openHomeworldRegionV68", "onWildsReportV229"])
     environment[name] = callback(name, environment);
   return { disk, observations, environment, current: () => environment.saveRef.current };

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=3584",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": -9,
+  "durationSeconds": 56.53,
+  "finishedAt": "2026-12-10T23:40:24.796229+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-10",
+  "scope": "Actual PlanetaryBodySpriteV1 rendered alone in Chromium; not a full campaign playthrough",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "browser": "158.0.8127.0",
+  "nativeFrames": 26,
+  "renderedSizes": [
+    160,
+    44,
+    32
+  ],
+  "spriteInstances": 78,
+  "sourceImageLoading": "4 atlas PNGs loaded",
+  "historicalFallback": true,
+  "unknownIdentityFallback": true,
+  "forcedImageFailureFallback": {
+    "atlas": "A",
+    "instances": 24
+  },
+  "pageErrors": [],
+  "screenshots": [
+    "sprites-orbitaux-26-v1.png",
+    "aruun-nacre-cadrage-v1.png"
+  ],
+  "humanArtValidated": false
+}

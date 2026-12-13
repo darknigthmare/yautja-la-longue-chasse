@@ -1,0 +1,246 @@
+✔ Le HUD est déterministe, ne modifie pas le frame gelé et restaure le Canvas (4.79675ms)
+✔ Masque retiré : aucun dessin ; brouillage : alerte seule et aucune télémétrie (0.51234ms)
+✔ Les valeurs lisibles proviennent du frame ; aucune analyse de cible n'est fabriquée (1.704114ms)
+✔ Les limites et entrées invalides ne produisent ni NaN ni jauge négative ou débordante (1.713743ms)
+✔ Les familles suivent les identités attestées et ne reconnaissent pas un faux nom ressemblant (3.166252ms)
+✔ Bureau, portrait 390 et densité double : aucune surface de panneau ni texte sur les mains (6.670875ms)
+✔ Le réticule suit le point réel fourni dans les deux modes, sans recentrage ni acquisition fictive (3.455141ms)
+✔ Le Canvas est restauré même si le contexte refuse une mesure de texte (1.218469ms)
+✔ La réserve haute laisse commandes et mains libres sans déplacer le réticule ni les ancres X (8.050096ms)
+✔ Réserve saturée ou invalide : pas de débordement ; masque, brouillage et exceptions restent sûrs (1.76922ms)
+✔ native ports share the exact grip mapping and shoulder/wrist mounts stay independent of held-hand poses (7.512089ms)
+✔ closed model IDs cannot import a different weapon family, URL or ability (1.06526ms)
+✔ the shoulder presents a visible three-quarter native surface with its muzzle and pivot on the same transform (0.933104ms)
+✔ host-owned held=false hides only a thrown hand object, leaves empty hands open and preserves worn hardware (7.205166ms)
+✔ native V145 cannon, controller and shield use the anatomical left forearm while blade overrides retain their source wrist (1.428989ms)
+✔ portrait places open hands below the reticle without multiplying the authored image scale by viewport aspect (0.749634ms)
+✔ every native produced weapon resolves its own source and articulated kits draw parts without a duplicate master (52.011767ms)
+✔ preload includes both physical deployment states and is independent of animation seconds (1.084436ms)
+✔ the blade deployment flag does not fold unrelated gun assemblies and never shows an unsegmented extended blade while stowed (1.162832ms)
+✔ a real action moves the anatomical port while the legacy bow shares its nock, string and arrow origin (1.518589ms)
+✔ published complete native forearm cut segments lie beyond the actual canvas in every pose (0.73859ms)
+✔ the impact offset is bounded, continuous and changes only with simulation time or strength (3.297724ms)
+✔ reduced motion, absent strength and invalid clocks yield no camera displacement (0.276354ms)
+✔ an actual hit followed by native pause freezes the camera across repeated production renders (57.655895ms)
+✔ the production render suppresses residual impact displacement when reduced motion is selected (5.844776ms)
+✔ the native passage uses longitudinal depth and real height in both directions (1.047221ms)
+✔ reticle selection unprojects to the real native body and never to an occluded silhouette (1.791162ms)
+✔ near native bodies own selection ahead of overlapping distant drawings (0.231158ms)
+✔ fixed-post admission excludes motion and climbing; displacement only requests a view exit (0.21012ms)
+✔ the actual native fixed-post input guard blocks voluntary movement but preserves physical displacement and archive shape (3342.067715ms)
+✔ native aiming consumes the real unprojected point and the classic path retains its existing auto aim (5.982421ms)
+✔ subjective admission keeps unrepresented doors, water, flight, transport and special volumes on the native classic view (22.230305ms)
+✔ the production native frame includes real authored props, enabled neutral people and available sites with completed state (9.064305ms)
+✔ real native laser endpoints clip at the eye plane in both facing directions (0.945559ms)
+✔ the production frame projects operational devices, dated scout reports, field stock and permitted tracking using native painters (6.336146ms)
+✔ la bile de l’Hydre est signalée pendant le véritable télégraphe du jet acide (4267.174996ms)
+✔ cibler, interrompre, reprendre et vaincre les trois têtes de la matriarche (71.058433ms)
+✔ le terrain articule ses neuf mouvements, masque chaque cou sectionné et tire de la gueule de Bile (5.476709ms)
+✔ le rendu de la mission et le passage au trophée consomment l’atlas adulte (27.893608ms)
+✔ without the option the legacy state and attack remain unchanged, while selections are frozen and family checked (7.200911ms)
+✔ selected melee identities control real startup, range, impact and one hit per swing through cover (13.103777ms)
+✔ selected casters use their own charge, damage and heat without the historical global heat gate (7.089476ms)
+✔ energy magazines fire immediately and cannot refill through switching or interrupted reloads (14.979424ms)
+✔ spear-gun magazines preserve finite reserves, model identity and physical recovery (8.569131ms)
+✔ PHG crossbolts turn in three dimensions only toward a visible aim point while the NECA model stays ballistic (1.93312ms)
+✔ crossbolt penetration is model specific and stops at cover, while an exhausted reserve never refills on reload (26.181744ms)
+✔ the sonic model spends energy only on grounded cone attacks and cannot hit through walls or behind the hunter (1.972161ms)
+✔ the real sonic and targeting cones follow vertical FPS aim instead of striking ground targets beneath a skyward reticle (3.062856ms)
+✔ production scene switches to eye-level perspective and back while hiding only the local avatar (58.4691ms)
+✔ FPS keeps native canopy and underground geometry uncut while preserving underground lighting and material effects (14.505777ms)
+✔ refraction and texture admission use the active FPS camera without restoring its hidden self avatar (25.238756ms)
+✔ FPS basis and ground movement agree with a right-handed camera, without diagonal speed or pitch flight (2.622493ms)
+✔ the shared reticle ray matches actual Three PerspectiveCamera rays at zoomed landscape and portrait corners (33.015636ms)
+✔ non-finite view inputs are bounded without changing the owner actor or view object (0.409228ms)
+✔ switching presentation preserves the actor and enters first person in its actual facing (1.654257ms)
+✔ a fixed post rejects unsafe positions and suppresses no external motion by teleport (0.290608ms)
+✔ zoom keeps the reticle ray fixed and never mutates its target or actor (0.713898ms)
+✔ free aim follows the actual ray, not the closest target in the forward half-plane (1.357081ms)
+✔ opaque terrain stops the reticle before a target, without scanning through the wall (0.317785ms)
+✔ the fixed camera keeps its yaw and pitch while aiming moves independently inside the portrait optic (0.236937ms)
+✔ right-stick look has a dead zone and frame cap and shares the anchored camera in fixed mode (0.229523ms)
+✔ Verdant is generated from data: 1000 × 1000 tiles, deterministic, and every site and point reachable on foot (856.968324ms)
+✔ the main places stand 120 to 250 tiles or more apart, as in the level design metrics (0.291879ms)
+✔ the canopy trial runs over continuous trees, above the ground (0.372759ms)
+✔ the windowed path search crosses a ford and refuses windows that are too large (2.60069ms)
+✔ islesV1 profile: own key, migration from nothing or damage, JSON round trip (3.497209ms)
+✔ reputation follows the honor thresholds, less the levels lost to grave faults (0.246767ms)
+✔ the day lasts 24 minutes: 1 real minute is 1 hour; night falls at 20 h (1.244651ms)
+✔ the population appears around the hunter: four poachers at the camp, deterministic (33.451701ms)
+✔ contracts of the altar: read at the altar, filled by the matching kill (12.92956ms)
+✔ code: killing a non-combatant is a grave fault (honor − 100, reputation − 1) and raises the alert (6.138045ms)
+✔ an armed kill unseen at the blade, its trophy taken in 4 s, then delivered at the lair for + 20 % (7.200016ms)
+✔ death drops the carried trophies on the spot; the hunter rises at the lair and can take them back (4.336662ms)
+✔ alert: an armed poacher reports a visible hunter after 3 s; outside the search zone the marks fall back to 0 (18.579605ms)
+✔ rentrer vivant au repaire efface toutes les marques (2.917525ms)
+✔ mission I-MP-01 « L’appât »: altar, camp, three traces, the radio, the chief at the blade, the contract of H. (7.593487ms)
+✔ fragments of the altar are collected once each (2.745713ms)
+✔ the canopy trial: nine rings in order above 6 m, timed, with a medal once (79.700869ms)
+✔ the trial fails when the hunter touches the ground (9.996315ms)
+✔ bounty: Le Prédicateur patrols with two escorts; killing him claims the bounty once (6.966964ms)
+✔ legendary: the Roi-de-Verdant appears only on a moonless night, alert 0, near its territory (2.968188ms)
+✔ a session is deterministic for a seed and the same inputs (136.906891ms)
+✔ review: a resumed profile keeps the contracts accepted today, whatever the seed of the new session (2.155651ms)
+✔ review: the bounty leaves its first waypoint and walks its round (29.575326ms)
+✔ review: an animal on the ground cannot bite a hunter standing 7 m above it (1.447569ms)
+✔ the rack behind the waterfall equips the action carried back into Verdant (3.802127ms)
+✔ equipped wristblades reaches a real target with its shared weapon identity (4.833338ms)
+✔ equipped combistick reaches a real target with its shared weapon identity (1.121303ms)
+✔ equipped plasma-caster reaches a real target with its shared weapon identity (1.047214ms)
+✔ equipped yautja-bow reaches a real target with its shared weapon identity (0.893657ms)
+✔ equipped smart-disc reaches a real target with its shared weapon identity (1.590768ms)
+✔ equipped polearm reaches a real target with its shared weapon identity (1.067186ms)
+✔ equipped sword reaches a real target with its shared weapon identity (0.783028ms)
+✔ equipped heavy-melee reaches a real target with its shared weapon identity (0.824179ms)
+✔ equipped rifle reaches a real target with its shared weapon identity (0.689753ms)
+✔ equipped energy-rifle reaches a real target with its shared weapon identity (0.900624ms)
+✔ equipped spear-gun reaches a real target with its shared weapon identity (0.668084ms)
+✔ equipped shuriken reaches a real target with its shared weapon identity (0.574138ms)
+✔ equipped hook reaches a real target with its shared weapon identity (0.546332ms)
+✔ equipped grappling-hook reaches a real target with its shared weapon identity (0.544057ms)
+✔ equipped whip reaches a real target with its shared weapon identity (0.756857ms)
+✔ equipped wrist-cannon reaches a real target with its shared weapon identity (1.061423ms)
+✖ equipped wrist-gauntlet reaches a real target with its shared weapon identity (5.052572ms)
+✖ equipped wrist-shield reaches a real target with its shared weapon identity (1.230957ms)
+✖ equipped articulated-arm reaches a real target with its shared weapon identity (0.922449ms)
+✖ equipped recon-drone reaches a real target with its shared weapon identity (0.914938ms)
+✔ pause freezes charges, projectiles, defenses, heat, resources and medicomp time (0.485216ms)
+✔ melee hit boxes reject a target behind the hunter, cover, and duplicate damage within one swing (1.419193ms)
+✔ projectiles stop at actual cover and cannot hit a target behind it (0.424212ms)
+✔ smart disc uses bounded steering and returns ammunition to the hunter once recalled (1.117272ms)
+✔ recoverable combistick is picked up once and enables its melee again (1.019127ms)
+✔ medicomp channels, consumes one charge on completion and cancels on walking or damage (0.969684ms)
+✔ parry is consumed by one real hit; dodge has a finite invulnerability window (1.05406ms)
+✔ plasma overheat gates further energy shots and cools during simulation only (2.998039ms)
+✔ netgun and snare cause real restraint; sensor and decoy persist at deployed world positions (0.367958ms)
+✔ charged leap preview agrees with real movement and plants the landing without residual glide (3.443024ms)
+✔ leap requires a clear dry landing inside the map and cannot charge during healing (1.86858ms)
+✔ spectral signatures preserve cold vegetation, warm living bodies and warm wounded humans (0.877927ms)
+✔ shared save appearance and loadout are copied without changing campaign storage or ownership (3.089507ms)
+✔ real inventory upgrades carry through to armor, weapon damage, ammunition and gadget cooldowns (1.398559ms)
+✔ an absent or foreign ship sidecar never grants a companion habitat (0.505104ms)
+✔ controller uses saved button swaps; disconnected controllers and tiny drift cannot move or fire (0.523858ms)
+✔ explicit keyboard remapping replaces the Isles action and clears the old shortcut (0.274902ms)
+✔ real reverse hunt reducer still records surrender faults and rejects ranged duel hits (1.867565ms)
+✔ aiming at an elevated observed target changes the real projectile trajectory (0.953756ms)
+✔ a parried real attacker enables one wristblade riposte and expired opportunities do not persist (1.259147ms)
+✔ advanced techniques retain native projection impulses, execution damage and an aerial rebound (2.876169ms)
+✔ the same emport modifiers change both the leap preview and real landing (1.039884ms)
+✔ subject bridge preserves living downed humans and stops exposing a truly removed corpse (0.862174ms)
+✔ zone scopes release real instanced objects while all eight shared shapes survive until their final owner (17.803883ms)
+✔ skinned clones free private materials and bone textures without invalidating their sibling or cached template (3.025125ms)
+✔ texture maps and shader uniform arrays share one disposal despite repeated material references (0.427248ms)
+✔ shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap (0.318943ms)
+✔ a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity (0.910423ms)
+✔ closing a model cache before its queued load starts launches no new loader (0.176186ms)
+✔ late primary and run assets release every scene, texture and skeleton after scene closure (7.354482ms)
+✔ a rejected model keeps its fallback and is not fetched repeatedly in the same scene (0.517575ms)
+✔ production zone streaming preserves the four unit prop buffers through repeated unload and reload (399.270509ms)
+✔ production removal releases every fallback kind and hidden originals only once (65.692221ms)
+✔ merged LOD rebuilds retain night shapes and pool textures until scene closure (287.51036ms)
+✔ merged helicopter tints, kits and headlights keep private and shared ownership distinct (55.934294ms)
+✔ production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment (30.718543ms)
+✔ production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes (15.567774ms)
+✔ production native attachments release remote canvases while retaining the reusable local hunter texture (23.483499ms)
+✔ production native painter completing after scene closure is disposed without attaching (18.832687ms)
+✔ native optical emission owns separate actor textures and releases them across detach, reattach and exit (40.89526ms)
+✔ native optics upload only when sampled and refresh on every return to refraction (20.569014ms)
+✔ production marker stays technological through repeated material traversal and returns its authored colour (55.445087ms)
+✔ production marker respects an explicit material override on its next frame (21.901769ms)
+✔ production vehicle updates stopped to moving to stopped on the same materials without losing its custom paint (12.787739ms)
+✔ production scene leaves terrain and vegetation cold while updating nearby technological markers (11.289074ms)
+✔ production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion (17.27ms)
+ℹ tests 152
+ℹ suites 0
+ℹ pass 148
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24131.883247
+
+✖ failing tests:
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped wrist-gauntlet reaches a real target with its shared weapon identity (5.052572ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/yautja-fps-latest/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped wrist-shield reaches a real target with its shared weapon identity (1.230957ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/yautja-fps-latest/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped articulated-arm reaches a real target with its shared weapon identity (0.922449ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/yautja-fps-latest/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped recon-drone reaches a real target with its shared weapon identity (0.914938ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/yautja-fps-latest/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

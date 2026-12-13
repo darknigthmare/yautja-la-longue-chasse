@@ -1,0 +1,38 @@
+{
+  "version": 261,
+  "modelId": "grand_trophy_hauler",
+  "generator": "openai-imagegen-built-in",
+  "originId": "exec-54914e54-bfc8-409a-8488-34ddb7822912.png",
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "original-not-franchise-replica",
+  "sourceBytesPreserved": true,
+  "sourcePath": "art-source/mobility/utility-v261/grand-trophy-hauler-r1.png",
+  "publicPath": "/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+  "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+  "bytes": 2643919,
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "reference": {
+    "sourcePath": "art-source/mobilite/vehicules-montures/v0.2-individual-hd/20_grand_trophy_hauler__3q_left.png",
+    "sha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798"
+  },
+  "prompt": "Use case: precise-object-edit. Asset type: one transparent game vehicle sprite for the original fan-game Yautja — The Long Hunt. Input image 1 is the edit target, the existing Grand Trophy Hauler. Keep this same massive long ceremonial hover platform in its three-quarter LEFT-facing view. Preserve its long plated prow, broad EMPTY cargo deck, heavy lifting arches, real winches, hanging empty chain loops, red clan banners and worn dark gunmetal/bronze construction. Add a dedicated EMPTY DRIVER STATION on a low open forward platform between the armored prow and the cargo area, fully OUTSIDE the lifting arches and clearly separate from the winch-operator workspaces. This is a new original design addition. Show a clearly readable padded driver saddle/seat cushion and low backrest, TWO separate blunt cylindrical control handgrips on short telescoping articulated stems forward of the saddle, and TWO broad ribbed footrest plates on adjustable supports below and forward of the seat. The seat top, both grip ends and both footrest top surfaces are all clearly visible. A low protective bulkhead behind the seat separates the driver from the load, but does not hide their contact points. Leave generous empty space above the seat for a tall separately rendered modular pilot with clear head, arm and knee space. Keep the red banner masts alongside or behind the station, never through the driver's empty silhouette. Keep the large central cargo deck unobstructed for future loads. Winches remain lifting machinery and are NOT used as steering controls. No person, body parts, cargo, new trophy, new weapon, text, label, logo, UI or watermark. Real TRANSPARENT alpha background including gaps between arches and chains, no smoky atmosphere, dark backdrop, ground plane or ground shadow. Entire craft fits unclipped with modest transparent margin in a 3:2 landscape canvas. Detailed sharp hand-painted bitmap matching the source.",
+  "review": {
+    "method": "assistant-source-inspection-not-human-certification",
+    "observed": [
+      "Low forward driver station outside the lifting arches",
+      "Two articulated grips and two adjustable ribbed footrests",
+      "Seat bulkhead separates driver and lifting operators",
+      "Winches, central empty deck and banners remain cargo machinery and ceremony"
+    ],
+    "limits": [
+      "Static single view reflected for reverse heading",
+      "The station is a new original addition, not proof of hidden geometry",
+      "Adjustable support links are presentation extensions; no independent mechanical-parts animation is claimed."
+    ],
+    "canvasInspection": "Six native bodies and two modular bodies, both headings, without equipment; see production/freeroam-continuation-v261/utilities/visual-review.json",
+    "humanArtReviewCompleted": false
+  }
+}

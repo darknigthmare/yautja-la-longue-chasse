@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-11",
+  "executedAt": "2026-12-11T08:39:41.258Z",
+  "status": "failed",
+  "scope": "real-dossier-native-walk-pause-camp-transfers-writer-faults-reload-abandon-cross-route-revisit",
+  "fixturePreparation": "Blooded rank, two unlocked Wolf gadgets and a normalized historic camp/cache are explicit fixtures, not acquisition proof. Owned stock is initialized by campaignFieldSupplyStateV3. Ship acquisition and orbital survey use real reducers. After departure no actor placement, health, objective, cargo, checkpoint or result is injected.",
+  "limitations": [
+    "Isolated campaign host uses production components/reducers/writer; it is not the complete GameClient navigation.",
+    "No successful physical extraction is claimed by this recipe; abandonment is exercised natively.",
+    "Screenshots support interaction review, not artistic approval or performance certification."
+  ],
+  "reactBuild": "production-minified",
+  "canvasBackend": "software-2d (--disable-gpu --disable-accelerated-2d-canvas)",
+  "checks": [],
+  "errors": [],
+  "consoleErrors": [],
+  "requests": [],
+  "missingAssets": [],
+  "requestFailures": [],
+  "screenshots": [],
+  "sourceHashes": {},
+  "changedSources": [],
+  "steps": [],
+  "observations": [],
+  "traces": [],
+  "failure": "Error: ENOENT: no such file or directory, open '/workspace/scratch/24f872a9a2b1/yautja-planets/<define:process.env>'\n    at async open (node:internal/fs/promises:1345:25)\n    at async Object.readFile (node:internal/fs/promises:2003:14)\n    at async file:///workspace/scratch/24f872a9a2b1/yautja-planets/scripts/qa-planetary-camp-cargo-browser-v1.mjs:152:68",
+  "finishedAt": "2026-12-11T08:39:42.138Z"
+}

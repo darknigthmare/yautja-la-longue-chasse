@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCitySupportV261, includeCitySupportKitsV261 } from './lib/modular-city-support-v261.mjs';
 const sharp = (await import(process.env.YAUTJA_WEAPON_SHARP || 'sharp')).default;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const folder = 'production/modular-weapons-20261207';
@@ -12,6 +13,7 @@ const check = process.argv.includes('--check');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const specBytes=await readFile(path.join(root,folder,'spec.json'));
 const spec=JSON.parse(specBytes.toString('utf8'));
+const citySupport=await readCitySupportV261(root,sharp);
 const safeId = /^[a-z0-9][a-z0-9-]*$/;
 const finite = n => typeof n === 'number' && Number.isFinite(n);
 const anchors=new Set(['hand-grip','wrist-blades','wrist-cannon','shoulder-cannon','gear-mount','companion','wrist-gauntlet','wrist-shield','articulated-arm']);
@@ -248,9 +250,11 @@ for (const weapon of spec.weapons) {
     touchesImageEdge:minX===0||minY===0||maxX===width-1||maxY===height-1});
 }
 await json(folder+'/compiled-arsenal.json',{schemaVersion:1,assets,entries});
-await json('app/game/data/modularWeaponKits.json',{schemaVersion:1,kits});
+const installedKits=includeCitySupportKitsV261(kits,citySupport);
+await json('app/game/data/modularWeaponKits.json',{schemaVersion:1,kits:installedKits});
 await json(folder+'/verification.json',{schemaVersion:1,source:'spec.json',sourceSha256:digest(specBytes),
   weapons:entries.length,kits:kits.length,parts:kits.reduce((n,k)=>n+k.parts.length,0),
   meaning:'Pixel-identical reassembly and common source scale; does not certify canonical proportions or unseen surfaces.',items:report,
   ...(catalogueCache.size?{catalogueSources:[...catalogueCache].map(([source,value])=>({source,sha256:value.sha256}))}:{})});
-console.log(JSON.stringify({checked:check,weapons:entries.length,kits:kits.length,parts:kits.reduce((n,k)=>n+k.parts.length,0)}));
+console.log(JSON.stringify({checked:check,weapons:entries.length,kits:installedKits.length,
+  historicalKits:kits.length,parts:installedKits.reduce((n,k)=>n+k.parts.length,0),citySupport:citySupport.nativeVerification}));

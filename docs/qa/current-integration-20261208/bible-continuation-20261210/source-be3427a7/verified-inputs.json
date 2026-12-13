@@ -1,0 +1,681 @@
+{
+  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "comparedAgainst": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "rows": {
+    "app/dev/development-workstreams.ts": {
+      "path": "app/dev/development-workstreams.ts",
+      "bytes": 19632,
+      "sha256": "6d9ebb08d86e971e9710b594859d9e4c392878806a77660f6aede22221af5e45"
+    },
+    "app/dev/recent-additions.ts": {
+      "path": "app/dev/recent-additions.ts",
+      "bytes": 62229,
+      "sha256": "d8da2fb187565aa89f60f8147d9a9169dc8dcf4a1175006a382169f21ab71abc"
+    },
+    "tests/dev-travel-recent-additions-20261210.test.mjs": {
+      "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "bytes": 28599,
+      "sha256": "de3bd18951ccfa1ddad678f28e43dbd4c9cd5060d05096edd8f5dc6cb63321ae"
+    },
+    "scripts/qa-dev-catalogue-browser-20261210.mjs": {
+      "path": "scripts/qa-dev-catalogue-browser-20261210.mjs",
+      "bytes": 32020,
+      "sha256": "646fe7a64a999227a88905c517f604d4fdbe8e4c22b307384e9022109286ff35"
+    },
+    "app/game/IslesModeV1.tsx": {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 260665,
+      "sha256": "eae4682f4c8f350eb5061f662b981b89f7891231f5e885fe1272283d8c11969c"
+    },
+    "app/game/fps/fpsGripProfilesV1.ts": {
+      "path": "app/game/fps/fpsGripProfilesV1.ts",
+      "bytes": 26855,
+      "sha256": "3619aef1d8f50819a54bcb4f0e27eae19780e1d5f573912eff83d0e889dd3049"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 383786,
+      "sha256": "06091f26b109e4bcdbfa085073e327bcad7eb387626534dd30bc61835f7f84a2"
+    },
+    ".github/workflows/bible-continuation-20261210.yml": {
+      "path": ".github/workflows/bible-continuation-20261210.yml",
+      "bytes": 34679,
+      "sha256": "a0df368dbca4692fd1350b9b44f28fd8b720aec81f9c015c115c60197d420aeb"
+    },
+    ".github/workflows/spiderman-skinner-clinical-v1.yml": {
+      "path": ".github/workflows/spiderman-skinner-clinical-v1.yml",
+      "bytes": 13426,
+      "sha256": "406fcfc6dc0b3e509b540eacc78ccbfd0f9a053acad06baa443eab906bbfbf86"
+    },
+    "tests/isles-equipment-models-v1.test.mjs": {
+      "path": "tests/isles-equipment-models-v1.test.mjs",
+      "bytes": 21163,
+      "sha256": "a37a2e8f902a31207109839fe6de948b5c7e7aacbdc27301160c0148fe58ff62"
+    },
+    "tests/isles-parity-v268.test.mjs": {
+      "path": "tests/isles-parity-v268.test.mjs",
+      "bytes": 32413,
+      "sha256": "0ba02d41eb9d03cf7a98ddd64ebece8c1bbbeb6b49e10c531778bec8b0a3f976"
+    },
+    "tests/fps-isles-gear-pose-v1.test.mjs": {
+      "path": "tests/fps-isles-gear-pose-v1.test.mjs",
+      "bytes": 5270,
+      "sha256": "b781c9a36d9ae26b3b6d35d5013c3cab0a35ac428535be62547474b001ea68c9"
+    },
+    "tests/fps-field-v3.test.mjs": {
+      "path": "tests/fps-field-v3.test.mjs",
+      "bytes": 6230,
+      "sha256": "1346e30e0fafebe24c4dfa8febacb8ac80e9f53c92c58ed07f8501827296b84e"
+    },
+    "tests/fps-portrait-sweep-v3.test.mjs": {
+      "path": "tests/fps-portrait-sweep-v3.test.mjs",
+      "bytes": 3945,
+      "sha256": "0ba39f8f6070a0d4306dfdeea57f249371d56beadda340643dc8bc4c364b7e83"
+    },
+    "tests/fps-reference-art-v1.test.mjs": {
+      "path": "tests/fps-reference-art-v1.test.mjs",
+      "bytes": 5406,
+      "sha256": "24d8b3db5f329c4fb2917858bda356eb489d9ab00f0ae7588bebd77eb9f9b2ef"
+    },
+    "tests/fps-hands-v1.test.mjs": {
+      "path": "tests/fps-hands-v1.test.mjs",
+      "bytes": 38975,
+      "sha256": "4055654ce30d79a4028e1cc894e592d8627798cd09ffc355464d081be86c8813"
+    },
+    "production/fps-field-20261212/generated-assets.json": {
+      "path": "production/fps-field-20261212/generated-assets.json",
+      "bytes": 25485,
+      "sha256": "8e5d733fe8008b78c62ef2db2da3c630c5224c1ec96f9aa1716dd75dca6c543e"
+    },
+    "scripts/qa-fps-field-hosts-20261212.mjs": {
+      "path": "scripts/qa-fps-field-hosts-20261212.mjs",
+      "bytes": 21459,
+      "sha256": "73825a4f6186218eead6074493c8ba87b5756de357a9cbdcc1e4d29e17a5377f"
+    },
+    "tests/fps-worn-fallback-v3.test.mjs": {
+      "path": "tests/fps-worn-fallback-v3.test.mjs",
+      "bytes": 8884,
+      "sha256": "233af8566735bf0f9be3ee037c2a7f34e8b5340743136c22af2a2b32ae558e59"
+    },
+    "tests/fps-reference-framing-v2.test.mjs": {
+      "path": "tests/fps-reference-framing-v2.test.mjs",
+      "bytes": 10396,
+      "sha256": "ea3115367b91e77a138b84630026dd1f52910e7ee910289ed8100fd9c209a5e7"
+    },
+    "scripts/qa-fps-field-20261212.mjs": {
+      "path": "scripts/qa-fps-field-20261212.mjs",
+      "bytes": 24607,
+      "sha256": "07d2e59374db9409ef2123a2a284bf82e0fc9c9e7e604fd8f1d2f786e1c0cf34"
+    },
+    "app/game/fps/fpsArsenalV1.ts": {
+      "path": "app/game/fps/fpsArsenalV1.ts",
+      "bytes": 9838,
+      "sha256": "27037ec6cf4833d34afc17956a1c089982baf0a36beef5ed5216614638ee4863"
+    },
+    "app/game/data/fpsReferenceViewmodelsV1.json": {
+      "path": "app/game/data/fpsReferenceViewmodelsV1.json",
+      "bytes": 116668,
+      "sha256": "79dfcbbe4d2c85125cb31a8e6743c668bda1b273298e652f6d99b7ea159496c4"
+    },
+    "tests/browser/fps-field-20261212.fixture.tsx": {
+      "path": "tests/browser/fps-field-20261212.fixture.tsx",
+      "bytes": 3652,
+      "sha256": "3d8705543d191171901728f3dcd4dd5b41860d9c759c999dda17f27f7c256252"
+    },
+    "app/game/fps/fpsHandsV1.ts": {
+      "path": "app/game/fps/fpsHandsV1.ts",
+      "bytes": 65194,
+      "sha256": "e47bcac13143d4697419d04d455d556bb6d31f2715a7f6d6aadee84934e7d2c1"
+    },
+    "app/game/fps/fpsReferenceViewmodelsV1.ts": {
+      "path": "app/game/fps/fpsReferenceViewmodelsV1.ts",
+      "bytes": 24640,
+      "sha256": "77b9594854471bc61c369e70945bbc7204a17ecd9dc941b7e515ec2b163419b2"
+    },
+    "public/game/assets/fps/field-v3/classic-assassin.png": {
+      "path": "public/game/assets/fps/field-v3/classic-assassin.png",
+      "sha256": "033d0e0dba8bc28176eb5849076ed6c9635c5ef0622bc381e90bcbea74e6a4c7",
+      "bytes": 1656806
+    },
+    "public/game/assets/fps/field-v3/classic-city-launcher.png": {
+      "path": "public/game/assets/fps/field-v3/classic-city-launcher.png",
+      "sha256": "9727acce4d21cbfb1e908252a2f219d1ceb9f03aee80fbdbfe351793ed9f5e45",
+      "bytes": 1396235
+    },
+    "public/game/assets/fps/field-v3/classic-alpha.png": {
+      "path": "public/game/assets/fps/field-v3/classic-alpha.png",
+      "sha256": "f252189839ea0410dc22a8ce60ad7f36e807e6c5da6da362aca7811539e7ca60",
+      "bytes": 1610160
+    },
+    "public/game/assets/fps/field-v3/classic-shield-folded.png": {
+      "path": "public/game/assets/fps/field-v3/classic-shield-folded.png",
+      "sha256": "934eb288ad9436e1184561a5708a0c897a539768a986315329cd420cbbf83d7b",
+      "bytes": 1545685
+    },
+    "public/game/assets/fps/field-v3/classic-shield.png": {
+      "path": "public/game/assets/fps/field-v3/classic-shield.png",
+      "sha256": "46b6aeef11eed9c55ce37d6f0814616d61decfac56db9bf9fc350e31dca99266",
+      "bytes": 1994161
+    },
+    "public/game/assets/fps/field-v3/classic-jungle.png": {
+      "path": "public/game/assets/fps/field-v3/classic-jungle.png",
+      "sha256": "094c3f351d766b9d6558528a3ea77d69e479615c312e510ee8f093253612afad",
+      "bytes": 1673317
+    },
+    "public/game/assets/fps/field-v3/classic-jungle-open.png": {
+      "path": "public/game/assets/fps/field-v3/classic-jungle-open.png",
+      "sha256": "f1ef915609fe45185bd3458b8e1519d7c1f02f2928ce38d6c2d6314a0f8c5bbd",
+      "bytes": 1721879
+    },
+    "public/game/assets/fps/field-v3/classic-rest.png": {
+      "path": "public/game/assets/fps/field-v3/classic-rest.png",
+      "sha256": "9d99247cc6aae18e4cf30fa8119b26f80d737bb29da1bcbf42b8d722ad03a334",
+      "bytes": 1536589
+    },
+    "public/game/assets/fps/field-v3/classic-spear.png": {
+      "path": "public/game/assets/fps/field-v3/classic-spear.png",
+      "sha256": "0117c76a868740b68db4bbeac925e3a83ae9db48c78b51f67cb27657e0bb92f9",
+      "bytes": 1489982
+    },
+    "public/game/assets/fps/field-v3/classic-city-net.png": {
+      "path": "public/game/assets/fps/field-v3/classic-city-net.png",
+      "sha256": "3698358aad71760f59eb7f98475dcb937fbc339fc7eb1840240f3933fe9873ad",
+      "bytes": 1699598
+    },
+    "public/game/assets/fps/field-v3/classic-wolf-star.png": {
+      "path": "public/game/assets/fps/field-v3/classic-wolf-star.png",
+      "sha256": "e688337f27fb4c6668b9e0e733392c410e445a09761c403fc6f2729175866fca",
+      "bytes": 1822604
+    },
+    "public/game/assets/fps/field-v3/avp-assassin.png": {
+      "path": "public/game/assets/fps/field-v3/avp-assassin.png",
+      "sha256": "8f89e84941e205a76cf3c4e3ed0a0753c1454d7796555e61b97e37b23fc6d9f4",
+      "bytes": 1620934
+    },
+    "public/game/assets/fps/field-v3/avp-city-launcher.png": {
+      "path": "public/game/assets/fps/field-v3/avp-city-launcher.png",
+      "sha256": "21a8d38801bf1de00805ca9d209eca79d414d9c3f0ad230fe1f7134b36d3f250",
+      "bytes": 1606670
+    },
+    "public/game/assets/fps/field-v3/avp-alpha.png": {
+      "path": "public/game/assets/fps/field-v3/avp-alpha.png",
+      "sha256": "16b6d2bcb5a160e559e5b7790a324fc730589d7a0fc918a68cdbbdb6800c17fd",
+      "bytes": 1611611
+    },
+    "public/game/assets/fps/field-v3/avp-shield-folded.png": {
+      "path": "public/game/assets/fps/field-v3/avp-shield-folded.png",
+      "sha256": "f4536675fbd3dbc117347fb6fec5227d14834b5c7f0bcad2a57894ef023e6886",
+      "bytes": 1583282
+    },
+    "public/game/assets/fps/field-v3/avp-shield.png": {
+      "path": "public/game/assets/fps/field-v3/avp-shield.png",
+      "sha256": "a95d9721c94ae35b16df5f17379be5b4bf40da82c3f334aff901b93b58e908d3",
+      "bytes": 1967926
+    },
+    "public/game/assets/fps/field-v3/avp-jungle.png": {
+      "path": "public/game/assets/fps/field-v3/avp-jungle.png",
+      "sha256": "6e48803d72c93fbc86add98ae947ad48d0de52520a801a6f942a5d69bb539964",
+      "bytes": 1715204
+    },
+    "public/game/assets/fps/field-v3/avp-jungle-open.png": {
+      "path": "public/game/assets/fps/field-v3/avp-jungle-open.png",
+      "sha256": "2c23bb3b80d6e0d3cfa1775ac50c91dafe096e0e2faa35ce6a3aca66098fcd6f",
+      "bytes": 1688095
+    },
+    "public/game/assets/fps/field-v3/avp-rest.png": {
+      "path": "public/game/assets/fps/field-v3/avp-rest.png",
+      "sha256": "394c0bde8029467ab96c0c9a3fda24d3296ad4217135fea75f98a68522d3e805",
+      "bytes": 1477952
+    },
+    "public/game/assets/fps/field-v3/avp-spear.png": {
+      "path": "public/game/assets/fps/field-v3/avp-spear.png",
+      "sha256": "445cd9f92218dbb09a7a74511203c6d0b15903fca3bcf5c717a0567e232039e9",
+      "bytes": 1427266
+    },
+    "public/game/assets/fps/field-v3/avp-city-net.png": {
+      "path": "public/game/assets/fps/field-v3/avp-city-net.png",
+      "sha256": "d1aa663502b086f8abdcefd77ab438bf3e9f00d9851b4eeea8df5cc05d33a693",
+      "bytes": 1742177
+    },
+    "public/game/assets/fps/field-v3/avp-wolf-star.png": {
+      "path": "public/game/assets/fps/field-v3/avp-wolf-star.png",
+      "sha256": "55ce0b2da353d71c85f57f4a8fab11b921c05ce93cb8b4a32225cc219902892c",
+      "bytes": 1925409
+    },
+    "public/game/assets/fps/field-v3/feral-assassin.png": {
+      "path": "public/game/assets/fps/field-v3/feral-assassin.png",
+      "sha256": "75c603132d870b272b6680845923fafc50d6e1b6a25e4596bcd3b3c957622a51",
+      "bytes": 1743848
+    },
+    "public/game/assets/fps/field-v3/feral-city-launcher.png": {
+      "path": "public/game/assets/fps/field-v3/feral-city-launcher.png",
+      "sha256": "f8896d11a9ff3bc338c41a12328da9d8dd0612becbbec4a456d70cceb9daa5fe",
+      "bytes": 1499750
+    },
+    "public/game/assets/fps/field-v3/feral-alpha.png": {
+      "path": "public/game/assets/fps/field-v3/feral-alpha.png",
+      "sha256": "35240bd926290d4d947aa00af54e5fe6ba38583ea9617699b74b4bbca52069e0",
+      "bytes": 1619822
+    },
+    "public/game/assets/fps/field-v3/feral-shield-folded.png": {
+      "path": "public/game/assets/fps/field-v3/feral-shield-folded.png",
+      "sha256": "d7bf0c696f6eee4f7ef5bec3d1d4cf045810901e1c9418feb6b53f96c5bf4f5e",
+      "bytes": 1515250
+    },
+    "public/game/assets/fps/field-v3/feral-shield.png": {
+      "path": "public/game/assets/fps/field-v3/feral-shield.png",
+      "sha256": "97d6d3168daeb9305ca672beef889bb1777b1a425ec933a1594c012fc2802fc3",
+      "bytes": 1973150
+    },
+    "public/game/assets/fps/field-v3/feral-jungle.png": {
+      "path": "public/game/assets/fps/field-v3/feral-jungle.png",
+      "sha256": "95e83c39baa6588a9031dc07f6bb0150faf1b8946a14dca32b59e75ebd960da1",
+      "bytes": 1633625
+    },
+    "public/game/assets/fps/field-v3/feral-jungle-open.png": {
+      "path": "public/game/assets/fps/field-v3/feral-jungle-open.png",
+      "sha256": "47f59d30e055a228d0c0361dc7caea37433a7eb40fc41979550eafadca9e8173",
+      "bytes": 1751951
+    },
+    "public/game/assets/fps/field-v3/feral-rest.png": {
+      "path": "public/game/assets/fps/field-v3/feral-rest.png",
+      "sha256": "78430a7ba3041430509312b5d1b0ba26597e5fd6d666548e2c10a67c751aae73",
+      "bytes": 1495035
+    },
+    "public/game/assets/fps/field-v3/feral-spear.png": {
+      "path": "public/game/assets/fps/field-v3/feral-spear.png",
+      "sha256": "0b9f90b584fefd0958ba1203d2e7d1d8fc9372bf765eff0098eb89ab54258b9a",
+      "bytes": 1475446
+    },
+    "public/game/assets/fps/field-v3/feral-city-net.png": {
+      "path": "public/game/assets/fps/field-v3/feral-city-net.png",
+      "sha256": "93f71e86cf014e58e377baaa1154da217db1414233e3e384d664837f85644d81",
+      "bytes": 1749766
+    },
+    "public/game/assets/fps/field-v3/feral-wolf-star.png": {
+      "path": "public/game/assets/fps/field-v3/feral-wolf-star.png",
+      "sha256": "33a6c31f5cce62fbb83d7a6807a9a408f557191dfed09e51c93a4bf4bebdfa3e",
+      "bytes": 1853399
+    },
+    "tests/fixtures/phg-native-assets-v276.json": {
+      "path": "tests/fixtures/phg-native-assets-v276.json",
+      "bytes": 19961,
+      "sha256": "faff4b6b524f4f992713e7952708d4444a35513f2814c965982eb301e10c4759"
+    },
+    "tests/reserve-hunt-deployment-renderer-v1.test.mjs": {
+      "path": "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+      "bytes": 14179,
+      "sha256": "5db5b06bbc30ac107e4c51a2c2ae700fd408279f5ac869310b0570eb4450499b"
+    },
+    "tests/reserve-hunt-renderer-v2.test.mjs": {
+      "path": "tests/reserve-hunt-renderer-v2.test.mjs",
+      "bytes": 40589,
+      "sha256": "7f151ae59c1d5b60faab5b89259bac496c66b6236f35b66a213955135a45534f"
+    },
+    "tests/browser/reserve-hunt-v2.fixture.tsx": {
+      "path": "tests/browser/reserve-hunt-v2.fixture.tsx",
+      "bytes": 8864,
+      "sha256": "bd4885ac9f7ed1c74ae1bfc7d7634d2d8015f95758cffd1a2128497c09581106"
+    },
+    "scripts/qa-reserve-hybrid-browser.mjs": {
+      "path": "scripts/qa-reserve-hybrid-browser.mjs",
+      "bytes": 58731,
+      "sha256": "a89232c47bf0c826b867e11e16e6b8cc53825e4eafb35392babc3d71999031e1"
+    },
+    "scripts/qa-reserve-capture-browser-v2.mjs": {
+      "path": "scripts/qa-reserve-capture-browser-v2.mjs",
+      "bytes": 43157,
+      "sha256": "35b6af0fcd11bad5832c669ddca0be2ff7d2458b839f169e892f3dfd3536f583"
+    },
+    "scripts/qa-reserve-native-models-browser-v9.mjs": {
+      "path": "scripts/qa-reserve-native-models-browser-v9.mjs",
+      "bytes": 38070,
+      "sha256": "664db8e8951fb01d7c24d5cfb8d5fa40f9ec006556c4edd833f8206fd34a0a7e"
+    },
+    "tests/fixtures/wolf-arrival-browser-assets.json": {
+      "path": "tests/fixtures/wolf-arrival-browser-assets.json",
+      "bytes": 30557,
+      "sha256": "e59b48c94ec3d192e948676a59f05936f25a5e0d29fcf227579d72c322182ad8"
+    },
+    "app/game/PieceZoneLayerV148.tsx": {
+      "path": "app/game/PieceZoneLayerV148.tsx",
+      "bytes": 5539,
+      "sha256": "22bc8c0999e714b39d84902b914862056bd3ca70bdf2d67661e35fb91a944134"
+    },
+    "app/game/UserHunterPaintedSurfaceV251.tsx": {
+      "path": "app/game/UserHunterPaintedSurfaceV251.tsx",
+      "bytes": 4461,
+      "sha256": "2b42ff03df4ff0bc060b04d69f71aff2dc57ef8d79c0313221b8d78d38516e20"
+    },
+    "scripts/qa-reserve-endgame-hunter-browser-v7.mjs": {
+      "path": "scripts/qa-reserve-endgame-hunter-browser-v7.mjs",
+      "bytes": 49949,
+      "sha256": "ac79492b8cf6cfe1926f27e91d8f6a175fa5029e8d2e48a93392a2d13e9880e1"
+    },
+    "app/game/systems/reserveHuntDeploymentCompositionV2.ts": {
+      "path": "app/game/systems/reserveHuntDeploymentCompositionV2.ts",
+      "bytes": 11701,
+      "sha256": "ecd114ab9cab988731f838be79e37a9920b5f63dba2424ea043a21e0ccb916c2"
+    },
+    "tests/reserve-hunt-deployment-composition-v2.test.mjs": {
+      "path": "tests/reserve-hunt-deployment-composition-v2.test.mjs",
+      "bytes": 13064,
+      "sha256": "f5491da57c9104368f48747b278226bfc42630cd011e9603f0f455b44849c19b"
+    },
+    "app/game/data/yautjaColorLibrary.json": {
+      "path": "app/game/data/yautjaColorLibrary.json",
+      "bytes": 428349,
+      "sha256": "047a079c4f083a7abc183387c914419a98daae03c01708edfef9a462c2d86a30"
+    },
+    "app/game/data/yautjaExtendedPigments.json": {
+      "path": "app/game/data/yautjaExtendedPigments.json",
+      "bytes": 3152431,
+      "sha256": "e127e29399b8d7ad75696e1091d4a473a7c8a6aa40c2f46744f0400b1f7d1d8d"
+    },
+    "production/yautja-colors-20261207/sampling-receipt.json": {
+      "path": "production/yautja-colors-20261207/sampling-receipt.json",
+      "bytes": 221341,
+      "sha256": "78a1c0b027168d3c68ecfa2cf10200ca33abd8a8822c400f13b4d3adb70a7266"
+    },
+    "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": {
+      "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+      "bytes": 2171616,
+      "sha256": "0a818df69497ff32090c147d17543624a815ad3e0824b3ecfc15f542e959a498"
+    },
+    "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json": {
+      "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
+      "bytes": 663436,
+      "sha256": "91b7a839fb2c6ca889f149cdc2dd127c13e42c9d6a3162d0d5e92cc6c222cd18"
+    },
+    ".github/workflows/player-prosthetics-v1.yml": {
+      "path": ".github/workflows/player-prosthetics-v1.yml",
+      "bytes": 40144,
+      "sha256": "a52a15ef4dd790f8a054e603cdf6f48422c4e81956b94a2e71d8eefc03d96a0b"
+    },
+    ".github/workflows/planetary-regressions-v2.yml": {
+      "path": ".github/workflows/planetary-regressions-v2.yml",
+      "bytes": 20037,
+      "sha256": "da32a84f28a73ae55a1fca4cbac082c0a0d4c1844dd7c7f867ad223cc27da2c4"
+    },
+    "scripts/qa-planetary-camp-cargo-browser-v1.mjs": {
+      "path": "scripts/qa-planetary-camp-cargo-browser-v1.mjs",
+      "bytes": 35246,
+      "sha256": "d4b2d08dafc0df5eb262cb6f5a56710269bbfa64fc3e144a25b6fe76f8a80f38"
+    },
+    "scripts/qa-official-arsenal-v264.mjs": {
+      "path": "scripts/qa-official-arsenal-v264.mjs",
+      "bytes": 16424,
+      "sha256": "fd0445bb6e0eb5c6883006ff491c6abf47c2586b68bd652ffd202f251ac9dd5f"
+    },
+    "scripts/qa-official-arsenal-v265.mjs": {
+      "path": "scripts/qa-official-arsenal-v265.mjs",
+      "bytes": 16325,
+      "sha256": "809e48fc075a60c76ab5ef982c4c10556c9e894f1eb85fcc2edb151fca419cbc"
+    },
+    "scripts/qa-official-arsenal-v266.mjs": {
+      "path": "scripts/qa-official-arsenal-v266.mjs",
+      "bytes": 17630,
+      "sha256": "a0c80199c2943e5ceb4b5671d41319c4b1b46ba19f7b042662a0cfe319b127b0"
+    },
+    "docs/MODE_FPS_YAUTJA.md": {
+      "path": "docs/MODE_FPS_YAUTJA.md",
+      "bytes": 56911,
+      "sha256": "1fbf327a21ec5c01b26fb74481fafc5656784ed8aff19e7fb32677e08dbc19f1"
+    },
+    "public/assets/produced-arsenal/ahab-wrist-blades-neca.png": {
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "bytes": 758295,
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f"
+    },
+    "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png": {
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+      "bytes": 515732,
+      "sha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a"
+    },
+    "public/assets/produced-arsenal/alpha-wrist-blade-short.png": {
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-short.png",
+      "bytes": 1083881,
+      "sha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5"
+    },
+    "public/assets/produced-arsenal/assassin-wristblade-neca.png": {
+      "path": "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "bytes": 611674,
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116"
+    },
+    "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png": {
+      "path": "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+      "bytes": 879604,
+      "sha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98"
+    },
+    "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png": {
+      "path": "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+      "bytes": 403824,
+      "sha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb"
+    },
+    "public/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png": {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "bytes": 20835,
+      "sha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff"
+    },
+    "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "bytes": 71852,
+      "sha256": "cbb62bdda2772c3d65f941c645a737c42a435120b8d9d147654d9fce9a382428"
+    },
+    "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png",
+      "bytes": 55377,
+      "sha256": "0b653da24be063c750c21d06077638a846d7123fa35a90380f5a6e1e3063f575"
+    },
+    "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png",
+      "bytes": 55586,
+      "sha256": "ee1bd3092af485eb8b30226f7aff477ff5d84d4a3ac9d7632773297625b8517b"
+    },
+    "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "bytes": 14914,
+      "sha256": "71e68c25880e797eb36f16cfe48e80232b384813c6966acf8a0b6357791d8860"
+    },
+    "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "bytes": 15178,
+      "sha256": "40e88c2fe41d28b41d14a7067c92b2dd4e27bbfe9ac4e5fcd68cd0733d649a0e"
+    },
+    "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png",
+      "bytes": 28448,
+      "sha256": "6bf7f7ef7b4d33754c19b1de480333a12a9df264e509cc895b2c9654302762de"
+    },
+    "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png",
+      "bytes": 28893,
+      "sha256": "f0110397e11a89b8a0ddf0e3819d816ae53df01c239d5a0cbde18595bf09dc95"
+    },
+    "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "bytes": 6488,
+      "sha256": "f1d47b9b86b38e9396ca02f231e8113b67123cc3efcfd670d2c350ce6ee01f77"
+    },
+    "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png": {
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "bytes": 6596,
+      "sha256": "b6fbd7eba53094951237e57fcce8465cc9633203fe2d567c8809448cc88e8001"
+    },
+    "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png",
+      "bytes": 25288,
+      "sha256": "e60fdea27168bda0ea38dab8b42e19933f119f10b916b6ef6e1c26269d45b6e3"
+    },
+    "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "bytes": 28165,
+      "sha256": "aff2785c96eaa09969f7690cdca825cd54395903a5927af7057d5f0ee2022dff"
+    },
+    "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "bytes": 27486,
+      "sha256": "8148949b4c534b6c6c45464f4e6b161363dd731eb257a7aac759cbdf27559a8e"
+    },
+    "public/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png",
+      "bytes": 53768,
+      "sha256": "0240f8d0c8533843b60bd848857d1f4ae41819f85d6331bf268d28e8e614266b"
+    },
+    "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "bytes": 45429,
+      "sha256": "c39728b063b30ca0e26c5ffeec6d702f86428a667965e2059a9b0ec5c1479f7e"
+    },
+    "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png",
+      "bytes": 10502,
+      "sha256": "0517cc1d0e6d9d733601158aac93059ee21430d9ce03043398860b1007519e66"
+    },
+    "public/assets/produced-arsenal/user-ref16-phantom-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref16-phantom-weapon-2.png",
+      "bytes": 48204,
+      "sha256": "d9b3dd689427d1d0eedc6d278f550bbcd69e60cbcee3077551cada093393a719"
+    },
+    "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "bytes": 39203,
+      "sha256": "4c758f30245ae62905ef629a7f9b6c1382c7ed429fa1750fd7637db0d73d39aa"
+    },
+    "public/assets/produced-arsenal/user-ref19-blooded-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref19-blooded-weapon-2.png",
+      "bytes": 14111,
+      "sha256": "19ce7218831b41ece1f194b22ec212c869945dd2c0fbde8fb2a4629be7fbf28a"
+    },
+    "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "bytes": 33065,
+      "sha256": "aa241f4df56c64d3ea0c1850f56182c298fd4656c1412e072caa95441f23f0b0"
+    },
+    "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "bytes": 9499,
+      "sha256": "e8b4d4544ae73d21b373323e71b4c189deb7e63b6f9d23f8ed018fdd57aba6e8"
+    },
+    "public/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png",
+      "bytes": 28322,
+      "sha256": "30b53ed3d3025084d8cce0d1f40f5eb751a499cb5c3cec7d5aa103f60bbd8b1a"
+    },
+    "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "bytes": 13284,
+      "sha256": "12e390c343488d3e26fb3a3f1ca8295bf4284589f1750375656177228740234e"
+    },
+    "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png",
+      "bytes": 51657,
+      "sha256": "9e03fa82952f27be4ab31c3023a5a451b8f52150ef17a4e0ceffdbe78741a507"
+    },
+    "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png",
+      "bytes": 40215,
+      "sha256": "94a5c6c4a1d24cb5d4606c58d463be7bd37c554c75f3880a432a87572ff65d2f"
+    },
+    "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "bytes": 15253,
+      "sha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b"
+    },
+    "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+      "bytes": 22578,
+      "sha256": "6410d462540db81c9f6ada6999886c710dd5999ea2f3e86cc9526d56f311eb85"
+    },
+    "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "bytes": 22570,
+      "sha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4"
+    },
+    "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png",
+      "bytes": 14797,
+      "sha256": "4be4c4634672cb09e8b29241f331536ec1231e52bef1324b94e62a85bf80a37c"
+    },
+    "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png",
+      "bytes": 16241,
+      "sha256": "496af6226d482d67a4d4bfcf957bf8908d372ad72d22dd17bca265354a1abccc"
+    },
+    "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png",
+      "bytes": 14688,
+      "sha256": "c69cab65c83d00f2477ba6971ffa1481b0a23e482292822bb667ab859366d092"
+    },
+    "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png",
+      "bytes": 14788,
+      "sha256": "d63164f99cbbd6f391241d689eda963d3a12bb9f8c00d5ce290cf9c3f8377cf0"
+    },
+    "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png",
+      "bytes": 22683,
+      "sha256": "951778061591393bd4554cbe6e47e28dc1861c0a1da41bafa83196606b5458eb"
+    },
+    "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png",
+      "bytes": 25273,
+      "sha256": "55e1aae176207ed6c607aae2476acccd9793adee5cd27543d66fbba532a88ed3"
+    },
+    "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "bytes": 39924,
+      "sha256": "a4cf725617ce1e3818f7b112a0e147bbfc624dc3ca4c2f418d5f888d37089266"
+    },
+    "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+      "bytes": 45101,
+      "sha256": "842d9073759aeff965b97d3e022e533161f17853286dda7f9f567d6e58d32334"
+    },
+    "public/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png",
+      "bytes": 22673,
+      "sha256": "878e622420496b3575db4266973d3e7557cf7e6929b3063177010f1d8aebec72"
+    },
+    "public/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png",
+      "bytes": 24596,
+      "sha256": "6b35426181d131dee0b79363ba40f3e6c78238232728a6841a5734a5e6cf98f4"
+    },
+    "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+      "bytes": 24573,
+      "sha256": "4c617d5c53a1bf793b9c5f9c897017d8557a1114f511d7c51587688759371dee"
+    },
+    "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png": {
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+      "bytes": 23277,
+      "sha256": "e7f1831467af97e4a225f1c8727319b104042938b1da4f7ce7fa78bef343498e"
+    },
+    "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+      "bytes": 25999,
+      "sha256": "1c1c9afbf1de96ff74b73be42d1371a0c8d802167f8b002dc520d8ec2f0063f5"
+    },
+    "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png",
+      "bytes": 20050,
+      "sha256": "c781e34e2a02c0fc095c230e3034bab110b5950b6c9d679dc24a5270f2141cc1"
+    },
+    "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+      "bytes": 12227,
+      "sha256": "5ef9f34707d9c10ff97ca8f67a050ace44f5f0dda027554fa995835dfbc43fcd"
+    },
+    "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png": {
+      "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+      "bytes": 12708,
+      "sha256": "5e755e47e3dcd84a34a09c6f6f7dec017568df383597ee455256f86ba8e99e8b"
+    },
+    "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png": {
+      "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+      "bytes": 12709,
+      "sha256": "5773fd76f20d2ebd109fe81644e4683bd203317e34bd73a75699b588afb1845d"
+    }
+  }
+}

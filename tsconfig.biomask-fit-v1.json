@@ -18,6 +18,7 @@
     "app/game/HuntCanvas.tsx",
     "app/game/GameClient.tsx",
     "app/game/save.ts",
-    "app/dev/appearance-exercise.tsx"
+    "app/dev/appearance-exercise.tsx",
+    "app/dev/face-fx/lab.tsx"
   ]
 }

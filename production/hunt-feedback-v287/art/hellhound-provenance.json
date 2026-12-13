@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "version": "V287",
+  "originCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "createdAt": "2026-12-11 16:11:40 UTC",
+  "speciesId": "hell-hound-stalker",
+  "partId": "tooth",
+  "excludedPartIds": [],
+  "artStatus": "generated-review-draft",
+  "selection": {
+    "resourceId": "selected-tooth",
+    "catalogue": "app/game/systems/anatomyProfilesV282.ts",
+    "establishedBy": "production/hunt-feedback-v286/art/hellhound-provenance.json",
+    "identity": "The large anterior foreground canine near the centre-bottom of the lower jaw, removed in V286; neither the large opposite image-left canine nor another tooth.",
+    "verificationPointsInSource": [
+      {
+        "x": 438,
+        "y": 735
+      },
+      {
+        "x": 427,
+        "y": 783
+      }
+    ],
+    "sourceRoot": {
+      "x": 415,
+      "y": 943,
+      "meaning": "Authored anchor on the visible basal enamel surface immediately above the gum boundary, not the unseen anatomical root."
+    },
+    "sourceTip": {
+      "x": 464,
+      "y": 707,
+      "meaning": "Authored opaque point just inside the visible pointed apex."
+    },
+    "noHiddenRootModelled": true,
+    "mappingStatus": "The selected-tooth mapping is a documented local game-art choice, not a universal or canonical tooth number."
+  },
+  "method": {
+    "builtInReferencedImageGeneration": true,
+    "oneAssetPerCall": true,
+    "attemptsPerAsset": 3,
+    "deliveredAssets": 2,
+    "programmaticImageEdits": false,
+    "delivery": "Selected image-generation PNG bytes copied unchanged; all original generated files retained.",
+    "measurements": "Pillow/NumPy read-only alpha, dimensions, hashes and landmark samples; no PNG re-encoding, matte editing, resizing or recolouring.",
+    "runtimeFilesChanged": false,
+    "gitIndexOrRefsChanged": false,
+    "testsOrChromiumRun": false
+  },
+  "fidelity": {
+    "target": "1:1 referenced identity, crown silhouette and material, without unknown anatomy.",
+    "achieved": "Same selected visible canine, source-specific raw and cleaned appearance, isolated on transparency; physical root-to-tip length can be matched exactly using measured source/output anchors.",
+    "notClaimed": "Not a pixel-identical cutout or a lossless extraction. Image generation reinterprets fine fissures, shading and the basal contour.",
+    "remainingDeviations": [
+      "Selected outputs retain the 1254x1254 canvas but the crown is slightly wider/longer and its basal end shifts relative to the source before calibration.",
+      "RAW output occupied bounds are 92x268px; cleaned output bounds are 87x264px, compared with an approximately 83x249px visible source crown.",
+      "The final geometric pass improves alignment but does not reproduce every source pixel or exactly obey the requested lower y boundary.",
+      "No added jaw, gum, other tooth, blood or long concealed-root structure is visible. The basal closure is a generated interpretation of the visible crown edge."
+    ],
+    "artisticHumanApproval": false
+  },
+  "assets": [
+    {
+      "id": "raw-hell-hound-selected-tooth",
+      "stage": "raw",
+      "path": "public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+      "sha256": "701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94",
+      "gitBlobSha": "116fca986cd3f8d3ba1461834e598a3a6ef7e752",
+      "bytes": 97684,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-d872fb9b-3437-4f68-b949-8178e7ef4d2e.png",
+      "copiedByteForByte": true,
+      "source": {
+        "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+        "originCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+        "role": "Exact material and visible-shape source for this stage"
+      },
+      "selectionGuide": {
+        "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+        "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39",
+        "role": "Matching V286 jaw with the selected canine absent; identifies the removed part only"
+      },
+      "points": {
+        "sourceRoot": {
+          "x": 415,
+          "y": 943,
+          "alpha": 253,
+          "rgb": [
+            55,
+            39,
+            28
+          ]
+        },
+        "sourceTip": {
+          "x": 464,
+          "y": 707,
+          "alpha": 250,
+          "rgb": [
+            225,
+            207,
+            188
+          ]
+        },
+        "outputRoot": {
+          "x": 408,
+          "y": 959,
+          "alpha": 252,
+          "rgb": [
+            61,
+            41,
+            28
+          ]
+        },
+        "outputTip": {
+          "x": 464,
+          "y": 707,
+          "alpha": 252,
+          "rgb": [
+            213,
+            195,
+            174
+          ]
+        }
+      },
+      "calibration": {
+        "parentPixelWorldScaleAtSize62": 0.009329002551816951,
+        "sourceVisibleAxisLengthPixels": 241.03319273494262,
+        "outputVisibleAxisLengthPixels": 258.14724480420085,
+        "sourceVisibleAxisLengthWorldAtSize62": 2.2485992700968667,
+        "outputPixelWorldScaleAtSize62": 0.008710529805585883,
+        "uprightRotationRadians": 2.922923707715851,
+        "outputProjectedBoundsHeightPixels": 281.57573424861573,
+        "referenceHeightAtSize62": 2.452673825702297,
+        "physicalAxisResidual": 0
+      },
+      "visualReview": {
+        "correctSelectedTooth": true,
+        "singleObject": true,
+        "otherTeethAbsent": true,
+        "jawAndGumAbsent": true,
+        "visibleCrownOnly": true,
+        "transparentBackground": true,
+        "noTextOrShadow": true,
+        "rawAndCleanedKeepSamePiece": true,
+        "inspectedBeforeCopy": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "rejected-for-fidelity",
+          "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-78cd29c4-51cf-4c0a-84fa-bb881c34cc38.png",
+          "sha256": "5d4b1448bf5f8201a12371f1b34eace54dea96a2525342c056fdd44de6af21dc",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds": {
+            "left": 389,
+            "top": 696,
+            "width": 102,
+            "height": 285
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "superseded-for-closer-source-alignment",
+          "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-bd38a17d-fbcb-4e15-a58e-db47e43e93b5.png",
+          "sha256": "fd41d4d36ee6f285561fbdc501734b0457652556f0d2e0d388833d122b921a4f",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds": {
+            "left": 381,
+            "top": 700,
+            "width": 94,
+            "height": 270
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "selected-with-documented-generative-deviations",
+          "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-d872fb9b-3437-4f68-b949-8178e7ef4d2e.png",
+          "sha256": "701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds": {
+            "left": 383,
+            "top": 702,
+            "width": 92,
+            "height": 268
+          }
+        }
+      ]
+    },
+    {
+      "id": "cleaned-hell-hound-selected-tooth",
+      "stage": "cleaned",
+      "path": "public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+      "sha256": "04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0",
+      "gitBlobSha": "f681e497a8c6b44eadd8bdcfd828c0782099b163",
+      "bytes": 97189,
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c8bc6391-b2b3-488e-a6c2-144bafd9a702.png",
+      "copiedByteForByte": true,
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+        "originCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+        "role": "Exact material and visible-shape source for this stage"
+      },
+      "selectionGuide": {
+        "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+        "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1",
+        "role": "Matching V286 jaw with the selected canine absent; identifies the removed part only"
+      },
+      "points": {
+        "sourceRoot": {
+          "x": 415,
+          "y": 943,
+          "alpha": 252,
+          "rgb": [
+            51,
+            41,
+            31
+          ]
+        },
+        "sourceTip": {
+          "x": 464,
+          "y": 707,
+          "alpha": 250,
+          "rgb": [
+            207,
+            182,
+            147
+          ]
+        },
+        "outputRoot": {
+          "x": 406,
+          "y": 956,
+          "alpha": 252,
+          "rgb": [
+            94,
+            67,
+            48
+          ]
+        },
+        "outputTip": {
+          "x": 461,
+          "y": 708,
+          "alpha": 252,
+          "rgb": [
+            229,
+            214,
+            185
+          ]
+        }
+      },
+      "calibration": {
+        "parentPixelWorldScaleAtSize62": 0.00943837813107546,
+        "sourceVisibleAxisLengthPixels": 241.03319273494262,
+        "outputVisibleAxisLengthPixels": 254.02558926218438,
+        "sourceVisibleAxisLengthWorldAtSize62": 2.2749624151727788,
+        "outputPixelWorldScaleAtSize62": 0.0089556427042661,
+        "uprightRotationRadians": 2.923350693172396,
+        "outputProjectedBoundsHeightPixels": 276.5744986718109,
+        "referenceHeightAtSize62": 2.4769023912162575,
+        "physicalAxisResidual": 0
+      },
+      "visualReview": {
+        "correctSelectedTooth": true,
+        "singleObject": true,
+        "otherTeethAbsent": true,
+        "jawAndGumAbsent": true,
+        "visibleCrownOnly": true,
+        "transparentBackground": true,
+        "noTextOrShadow": true,
+        "rawAndCleanedKeepSamePiece": true,
+        "inspectedBeforeCopy": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "rejected-for-fidelity",
+          "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-a406b899-622a-4254-8a65-49c9ceb13780.png",
+          "sha256": "78777f825edd238e2cc86d2f2df04952991b3e7eca7b66e49e9996aa62ca59af",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds": {
+            "left": 360,
+            "top": 707,
+            "width": 118,
+            "height": 351
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "superseded-for-closer-source-alignment",
+          "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-b9cac90a-1eee-4e07-a6f2-f96ae17a2271.png",
+          "sha256": "632cb27c92d2ec28de301c25de9a7698b8460abe1f843d0d5412ff4150d37987",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds": {
+            "left": 379,
+            "top": 701,
+            "width": 91,
+            "height": 268
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "selected-with-documented-generative-deviations",
+          "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c8bc6391-b2b3-488e-a6c2-144bafd9a702.png",
+          "sha256": "04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds": {
+            "left": 382,
+            "top": 703,
+            "width": 87,
+            "height": 264
+          }
+        }
+      ]
+    }
+  ],
+  "scaleContract": {
+    "equation": "outputPixelWorldScale = parentPixelWorldScale * distance(sourceRoot, sourceTip) / distance(outputRoot, outputTip)",
+    "referenceHeightEquation": "referenceHeightAtSize62 = outputPixelWorldScale * rotatedHeight(outputAlphaBounds, outputRootToTipAxis)",
+    "sourceUnits": "Original parent PNG pixels; both source and output anchors are visible-crown landmarks.",
+    "noProceduralToothSizeUsed": true,
+    "parentStageDifference": "The existing raw and cleaned parent jaw registrations have slightly different pixel/world scales; measurements preserve each stage's own parent scale instead of silently changing either parent.",
+    "sourceMetadata": "production/hunt-feedback-v286/art/integration.json, parentPixelWorldScaleAtSize62 for the matching Hell-Hound jaw pair"
+  }
+}

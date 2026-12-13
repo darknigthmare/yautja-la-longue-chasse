@@ -1,0 +1,542 @@
+{
+  "scope": "Exact V9 files changed from the prepared two-parent merge; this manifest excludes its own bytes. Old published V6-V8 evidence remains in the parent history.",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 315,
+  "targetBranch": "feature/life-paths-v4-20261210",
+  "expectedRemoteHead": "f24ccb7398c66593f54a0d544f36fe1d0ad04fee",
+  "parentCommit": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "integratedMain": "47e43fe35612d761af98f25980b3b424db43290c",
+  "state": "prepared-for-publication",
+  "files": [
+    {
+      "path": ".github/workflows/life-paths-v3.yml",
+      "mode": "100644",
+      "bytes": 45731,
+      "sha256": "8e47c91dac21fc929692ee8a29e935abf680832153c9ef3c6d7b53226325ec2b",
+      "gitBlob": "db68777681e917ad84bfdef5f29d35a9f1c0958d"
+    },
+    {
+      "path": "app/game/CompanionResidencePanel.tsx",
+      "mode": "100644",
+      "bytes": 68841,
+      "sha256": "b079ea8c14edd6b32c75ddc5d8a665c27c1602c780cdd5d3f7b0293ca97be1d6",
+      "gitBlob": "1abaf97ba969b2e5fb45e19c6b69837bbced3e4d"
+    },
+    {
+      "path": "app/game/GalacticChronologyPanelV1.tsx",
+      "mode": "100644",
+      "bytes": 7789,
+      "sha256": "41e1b600e97107e8fd88df57f066c6aa712464a1538a9906f523d80bd8b1fbe7",
+      "gitBlob": "0d78faa4b6f77642b034e1fb07ac1a9f04a79bf4"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "mode": "100644",
+      "bytes": 733407,
+      "sha256": "5bdf8aa7c17227d739e37e3cad7ea43faa362f5693b1c70441bede9998201e65",
+      "gitBlob": "db569e4a7f0f6b668c1548402c657535bd5a35a3"
+    },
+    {
+      "path": "app/game/WarpEpochsPanelV165.tsx",
+      "mode": "100644",
+      "bytes": 29559,
+      "sha256": "883e5e471ceb7c324963a99259d9f504069a8564400fb824c6340038293b20ef",
+      "gitBlob": "af91a70954f68e45cd45bfb0f950e774ac6dd306"
+    },
+    {
+      "path": "app/game/WarpPrototypeLeadSceneV9.module.css",
+      "mode": "100644",
+      "bytes": 1323,
+      "sha256": "c248246fc243c700250842c26001aef7a4a621ab192de697517f1f5114116aab",
+      "gitBlob": "4b0d8528d30909b58c7f92d9f6c2e7c55cc89879"
+    },
+    {
+      "path": "app/game/WarpPrototypeLeadSceneV9.tsx",
+      "mode": "100644",
+      "bytes": 10071,
+      "sha256": "3ef9f163de66a16233647c11a31016837a3bfe1c721f154ea3c41fe1418f88f1",
+      "gitBlob": "2514bf689e1dcc4aa9f8c72128ce87752ca2adac"
+    },
+    {
+      "path": "app/game/save.ts",
+      "mode": "100644",
+      "bytes": 185689,
+      "sha256": "dda9fd8ccc641a58a2d7054a807f2d946b92da6d3a21a9b1ce8d260e19d42958",
+      "gitBlob": "083e816ea09059ac2ae993a56a9a519ca39f3ed9"
+    },
+    {
+      "path": "app/game/systems/historicalCompanionDeadlinesV13.ts",
+      "mode": "100644",
+      "bytes": 8090,
+      "sha256": "8dabc3a2b553ec197eef4dbf104e913a05e3acb95ea06eb4aedccd826e8e1aeb",
+      "gitBlob": "0073037da547949d1322307d30037069fa435fba"
+    },
+    {
+      "path": "app/game/systems/historicalDepartureV1.ts",
+      "mode": "100644",
+      "bytes": 5826,
+      "sha256": "f081d70cae1a19e39027ffc14f09194ae2a294aeafa2a0b1e34ace1d8a2d14b2",
+      "gitBlob": "8be2991c0575fbc8a4c6cc1beb52f22550c5e67d"
+    },
+    {
+      "path": "app/game/systems/temporalDepartureWarningV1.ts",
+      "mode": "100644",
+      "bytes": 9840,
+      "sha256": "b19278e8447e9d1d036a07876495acb48abe11a5ad0f1cc738a15f84aa22110b",
+      "gitBlob": "f3eb2e97eadd664a4eedefbc386e1fa2d0fddd66"
+    },
+    {
+      "path": "app/game/systems/warpEpochsV165.ts",
+      "mode": "100644",
+      "bytes": 95923,
+      "sha256": "ec1a1e619d2c6a3adbf2c12e1f5d9b16633eb639707c0061d53c92455d7bbabb",
+      "gitBlob": "7ab23ac9a1dc1bfd4f11712d6007a241221f8411"
+    },
+    {
+      "path": "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+      "mode": "100644",
+      "bytes": 3683,
+      "sha256": "433abc57130e0761e0d816ea99c0b34359957ee7e41a5263d187dd8d8f892ef1",
+      "gitBlob": "c6e68f26ceada17e5095f2f89022d484cea5f4f3"
+    },
+    {
+      "path": "app/game/systems/warpPrototypeLeadV9.ts",
+      "mode": "100644",
+      "bytes": 14846,
+      "sha256": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+      "gitBlob": "05f236f54f646293d3e90e361fcd7315ba722338"
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "mode": "100644",
+      "bytes": 428018,
+      "sha256": "7ea0fc0fba20ce46214a93e7c00976ee97be809a7b04cd99810599545e9205f5",
+      "gitBlob": "c9312959b9329d7d48cdbed5da6a6262750a0fbd"
+    },
+    {
+      "path": "docs/gameplay/life-paths-v9-20261210.md",
+      "mode": "100644",
+      "bytes": 8628,
+      "sha256": "eeeebed4d9554eb8aa2938984933583012094becc07345f4f2348c1fdfaa8e55",
+      "gitBlob": "ccf5e3ba9ef62c2cdb6606b8e111d9e3c7be780d"
+    },
+    {
+      "path": "docs/gameplay/prototype-investigation-v9.md",
+      "mode": "100644",
+      "bytes": 11600,
+      "sha256": "48710bc7ab11f0de0fa8908eaf980c43fef9f81fe2ef7cb4c80e91ed5eef69d1",
+      "gitBlob": "ebcc8cbb0dbe3129ea3c71bb1cfe9e93a5aef673"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "mode": "100644",
+      "bytes": 1312759,
+      "sha256": "471e6f8b47d4777f6673d42c906c47256abb419f2f00787fc358ed768efb99e7",
+      "gitBlob": "522d999c5dc858cd4d114f4b64abca7e27a5ce31"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/historical-casualties-lint.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/historical-casualties-review.md",
+      "mode": "100644",
+      "bytes": 5730,
+      "sha256": "60f2c3ffcded6c69e5e501d51809b8a3027bc015fae5117e1ed6cd586a564ca3",
+      "gitBlob": "556c0d48b1166afaec31b8b375a3a3cf5bfd4986"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/historical-casualties-tests.log",
+      "mode": "100644",
+      "bytes": 1946,
+      "sha256": "24a2d6659a9784559a393c448c9a77d9ea2d35df28325c506d991657bd98083c",
+      "gitBlob": "5720c49a002dc47194bc9b0eb1b957aada6d5a9e"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/historical-casualties-verification.json",
+      "mode": "100644",
+      "bytes": 1844,
+      "sha256": "ed1b709f2052620c0a5baada1dfad818b8e8b89a016fc65062bb7610d857d1a1",
+      "gitBlob": "e839cb81365ddc62c8423e7b41151115192d1bdc"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration-merge.md",
+      "mode": "100644",
+      "bytes": 14745,
+      "sha256": "5a49efff476c64c64f46c1d1a61f1c2129bfdf41e7c9c95e6c6911d4deaeafe1",
+      "gitBlob": "c5645247469c3e2f3c53b40178f192aea7ae6e2d"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/global-tsc-final-4096.json",
+      "mode": "100644",
+      "bytes": 7827,
+      "sha256": "f86e9ce593e4845279131ef8c73769a2287620be47403c17ac5a23c747009f7f",
+      "gitBlob": "a186424c5419c2cc4ede1da6bea05d8d2feff4bd"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/global-tsc-final-4096.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/global-tsc-final.json",
+      "mode": "100644",
+      "bytes": 7636,
+      "sha256": "e54f37fa400f3951f352460b2d11d0aeffa855f1fdab37785614e9d7dc3bcb94",
+      "gitBlob": "2cfd45dd3552a850b84f9c19b5091fe812f3a383"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/global-tsc-final.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/global-tsc-initial.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/inventory-check-final.log",
+      "mode": "100644",
+      "bytes": 176,
+      "sha256": "e6660d6889fb68dc81b8d31b8928f2374d5c179ad82844063a3c0bb4f663e525",
+      "gitBlob": "677c58969cdf29823e357b91a902d158621ec0b4"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/inventory-check-initial.log",
+      "mode": "100644",
+      "bytes": 176,
+      "sha256": "b38260a7e3ee3c24ea640683b4631ad1f433beefe6c52fa4a2dedb38fc4db863",
+      "gitBlob": "9d97c8ffa17c1c134f1019f9bb7d9c7394746659"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/inventory-review.json",
+      "mode": "100644",
+      "bytes": 1407,
+      "sha256": "2cc79b5142ccae02eef91912407d338c64beadb9fb8eec50ace9658ccd781a2c",
+      "gitBlob": "00c531aa023c4f8fa820dd35c0c9733fb960608d"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/inventory-write-final.log",
+      "mode": "100644",
+      "bytes": 188,
+      "sha256": "03d9127c48a7f577dc901dd059670311d201b155aa6bfa60a0f34df5cde4ef84",
+      "gitBlob": "d6be501a152075837ec0f0192e7e2e9d321b1c38"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/inventory-write-initial.log",
+      "mode": "100644",
+      "bytes": 188,
+      "sha256": "afec1f3835fa032bcbc4e30795235e0a77d3603bcf82ae529b78095edacfcb55",
+      "gitBlob": "aa4f0515e6c799bd183ed3b4ddb8dc8e22e1dd9a"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/proof-consistency-review.json",
+      "mode": "100644",
+      "bytes": 60809,
+      "sha256": "14bbe31d03c34308c2a693e44091100474f3b2c52b324df99a732ba4daf12784",
+      "gitBlob": "2fa0db51576551d5d008e1721fde5baaa92a7152"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/root-eslint-current.json",
+      "mode": "100644",
+      "bytes": 746,
+      "sha256": "121ff6dd95c5cf786eed9ac08f614e2020c6470d6a107105846c76af61cb9802",
+      "gitBlob": "41694b7a17b5ee884d11a87a2c3f43d8533bcda1"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/root-eslint-current.log",
+      "mode": "100644",
+      "bytes": 176,
+      "sha256": "7ab3ea1dd06f8b2f0d5f9bda91a65eb0a23136f1533606f710b9bfc746b43371",
+      "gitBlob": "6b397a88a3cc55f4defef0f9ebb22fcc52f2f9a6"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/root-eslint-final.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/root-eslint.log",
+      "mode": "100644",
+      "bytes": 854,
+      "sha256": "474aeea0e4bdff25d00f342f04dc906f233a3ce498a2fc1a71827a6c25c32531",
+      "gitBlob": "9413d3ffb840aeec9a85cab87d60540a2ba095bf"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/runtime-git-read.json",
+      "mode": "100644",
+      "bytes": 868054,
+      "sha256": "3e14f4e1a189a8458570821c9a1c60534e4ff6350ff1710224a865d5d1701386",
+      "gitBlob": "408a4de0d0a527afb3669e16e6e1246ead04bc6f"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/integration/workflow-check.json",
+      "mode": "100644",
+      "bytes": 3918,
+      "sha256": "779facaac18189775b716c224436a39077c35cbab8051c532fe8982c79b1620d",
+      "gitBlob": "8b9660211bf6b99ca43b780d5e43b1c98d5fd44f"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/assets.json",
+      "mode": "100644",
+      "bytes": 14517,
+      "sha256": "f4ae6755ddc56135e6432cd125e5867cb1f4b88d44383c9e70179e195ca646a8",
+      "gitBlob": "1d97d580c3db2654fa9cf7ad8ea51d4ea3078f6b"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/browser.log",
+      "mode": "100644",
+      "bytes": 152,
+      "sha256": "4e16b8ab2e7c8530b7dbc7e18e7fc18a0f34a44db5869e51ff38d214ab5429a4",
+      "gitBlob": "5d3bf33906928420339fc24d6f14a3b0ed944e27"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/desktop-first-observation.png",
+      "mode": "100644",
+      "bytes": 473115,
+      "sha256": "7a4a652a108aa9baf77f320b76bfef89a6b46e53c3af4b60daeda5247a0ed470",
+      "gitBlob": "a80ad021a093a5f50bd0ebf771f104a5aa2e3598"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/desktop-reported-dossier.png",
+      "mode": "100644",
+      "bytes": 82088,
+      "sha256": "e0d55782bddf88b296f47afbb4c428b5304e5124e21983ef23d8f6e380820fb9",
+      "gitBlob": "731148e3b717596f0f96f0aa1ef73fe409d6a12c"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/domain-tests.log",
+      "mode": "100644",
+      "bytes": 1326,
+      "sha256": "2fe120d5f710f03d9f4958399a5582db60b4e5fbb2fa7986618931c0362d4b9a",
+      "gitBlob": "145d638405ddcf6542e65fa6756fd3604357ea4d"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/lint.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/mobile-reported-dossier.png",
+      "mode": "100644",
+      "bytes": 83676,
+      "sha256": "979cf0287dcede3da644a81a17a5d3a63416ae2c7deb5baeec0006ef49c2b930",
+      "gitBlob": "6d556ec0b9f862cbd57933d5f6f8c2721e428ae7"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/mobile-third-observation.png",
+      "mode": "100644",
+      "bytes": 208425,
+      "sha256": "e33dfc688b740e895c39768325bfaba98e9054e5886d5fbd25c3a4a7eabd1d1e",
+      "gitBlob": "7d7b1d0fdc56580b743297796822e90069598a4c"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/report.json",
+      "mode": "100644",
+      "bytes": 48820,
+      "sha256": "abfbaa2a1ecd7af81122c6476bfa518af86a19b1c75977fe9ed4b3338bfa87a8",
+      "gitBlob": "c907de8b050128dc1cc5d4e8864917fdebee541e"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-browser/wiring-tests.log",
+      "mode": "100644",
+      "bytes": 391,
+      "sha256": "a0ed43be3b7b06a15fa04f43514746c1bd69d86b893250e271e50851acb19477",
+      "gitBlob": "b7cbd65a651472248da944172330213780a13760"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-17-tests.log",
+      "mode": "100644",
+      "bytes": 2049,
+      "sha256": "4442581f42287d26ed04571d7d671d07cf66da68eb9ba04a05f4e3bfa404b932",
+      "gitBlob": "6a93ec456df21f90148b04cc1b7e3bb00812e70f"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-amengi-before.log",
+      "mode": "100644",
+      "bytes": 1167,
+      "sha256": "cd7ade2dacaf952e9d9ccd3d2c5a8774bb1570bb8e6c50276655182692a485ae",
+      "gitBlob": "ab6b52722d08d9664c627af552373e054907706f"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-eslint.log",
+      "mode": "100644",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-expanded-initial.log",
+      "mode": "100644",
+      "bytes": 3110,
+      "sha256": "264057c4bf022c5cd52e13f9d67c7b466acfd010e6b196f55ff930b7a8a31945",
+      "gitBlob": "c256865d61dc76224bac91df947bf1f88540f385"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-final.log",
+      "mode": "100644",
+      "bytes": 2273,
+      "sha256": "9f499526e162073ba3fc86b5216072ccbba04625ac29cbe68aae9893be4f7f4d",
+      "gitBlob": "293203cc4e697243b12dc7b77ed26595d85372bf"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-initial.log",
+      "mode": "100644",
+      "bytes": 457,
+      "sha256": "954aaa96d2e6e93e081edfc719fbfaa18dff006de564691408013c79566aba74",
+      "gitBlob": "dabaa52e255d450c74cbdce725dcdcf66b3aa11d"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-verification.json",
+      "mode": "100644",
+      "bytes": 4110,
+      "sha256": "ed6ec818c402b33b207777abbac2cdd9403d0d07c1a1573727502322e11fc8f6",
+      "gitBlob": "10724933530526b343fe4e476dbb1bf6f5085f72"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/prototype-campaign.md",
+      "mode": "100644",
+      "bytes": 7297,
+      "sha256": "dc9719bdbf91cb813898f506213113eee6fa13187a44426286037a82bb1485c7",
+      "gitBlob": "032621c84b3fdc9635bbde9ef063291aba666d65"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/qualification.md",
+      "mode": "100644",
+      "bytes": 10517,
+      "sha256": "61ec51db57853e3143b848fea8d8f0b7bba2a7eb2f5fd576e9b64f6a327a02ca",
+      "gitBlob": "3ebfd182cdac416bd1a4fa76c08100fee9ad9217"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/chronology-arrivals-v8.log",
+      "mode": "100644",
+      "bytes": 2844,
+      "sha256": "ba42aa45ca79823b6b25be54323f84bb5baa1806b89e0735b048530af21f0561",
+      "gitBlob": "78004c67b250d09a995e22f8014466b85f9064de"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/chronology-campaign-v8.log",
+      "mode": "100644",
+      "bytes": 2755,
+      "sha256": "4cb82832784c85a76bf469b7ee63e762a40aca6f9d3bc169cac48deea0d1b4ac",
+      "gitBlob": "49d574661eccb7740a44c58d4d4850cb347d4b53"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/life-path-memory-v8.log",
+      "mode": "100644",
+      "bytes": 2019,
+      "sha256": "02cf46d12141f2dadcc019f25b17d7dad311029fc1e0356094880578a7bbb4ce",
+      "gitBlob": "0077d3d81c65dc05718425c91f9146447d4f27b5"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/regression-results.json",
+      "mode": "100644",
+      "bytes": 3345,
+      "sha256": "bc9fddeb09574f8ebbfd8c6328b88aeb33a63319d57d36f5fc94f97ebc7c9a5f",
+      "gitBlob": "b01d3a553b85bbf363550aa172a6b7deb1d96b3b"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/succession-claims-v6.log",
+      "mode": "100644",
+      "bytes": 3405,
+      "sha256": "2181be712cee6ea433498a425f65052b11c93545dcea7555aaa87ca04d1feb1a",
+      "gitBlob": "207d34e388caa3e63fd75960be194eb3a68a4682"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/succession-slots-v6.log",
+      "mode": "100644",
+      "bytes": 2790,
+      "sha256": "26e23469872349f44c48b6c49d78ae8692f9651c5f522a11413355a861b36748",
+      "gitBlob": "2c74d3cc48015747eedecc8a39740454933f620f"
+    },
+    {
+      "path": "docs/qa/life-paths-v9-20261210/regressions/succession-v6.log",
+      "mode": "100644",
+      "bytes": 2949,
+      "sha256": "63f2149f324e25cacaf9534a13f90d7835e6f87d61097830df953ad86a2d22be",
+      "gitBlob": "39fe8ce965063faa897d17e290d9fa7949659423"
+    },
+    {
+      "path": "scripts/qa-warp-prototype-v9.mjs",
+      "mode": "100644",
+      "bytes": 19191,
+      "sha256": "642f2b41e4c209c89595ad3fad6dc072c72852480089e388dcdb2bdc4a7cd991",
+      "gitBlob": "1088f36823b67571473eb851f7b89007ab1b5444"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "mode": "100644",
+      "bytes": 251874,
+      "sha256": "510841898d9b6f6319bec014bbb4df7d8e94db33e9aae18feb2531c719a25a70",
+      "gitBlob": "ade63b089a4efd21487e2627c8a6ab0995065b23"
+    },
+    {
+      "path": "tests/browser/warp-prototype-v9.fixture.tsx",
+      "mode": "100644",
+      "bytes": 4522,
+      "sha256": "0ca2c58919471a3b9bcc9ee9b915324908bba407f50f743702684737dde2bf90",
+      "gitBlob": "e45dce56e5c5c763eda01f03e54a5feffb49d1c0"
+    },
+    {
+      "path": "tests/chronology-deceased-v9.test.mjs",
+      "mode": "100644",
+      "bytes": 11603,
+      "sha256": "a615b0c50a34ec38ecdbd3d2fd3e07ab4dff0cb37989287e3c0009e0cd724854",
+      "gitBlob": "80b2d4558226ceb3c2c243cf4c92f62ce271f2ec"
+    },
+    {
+      "path": "tests/helpers/warp-prototype-campaign-v9.mjs",
+      "mode": "100644",
+      "bytes": 5532,
+      "sha256": "6491dbad62ea99df466eff0bc6f365adbe708612fe23210b89e86ab5fb021203",
+      "gitBlob": "024850ee9dc772c1d7d7308436e4531596057f31"
+    },
+    {
+      "path": "tests/warp-prototype-campaign-v9.test.mjs",
+      "mode": "100644",
+      "bytes": 21707,
+      "sha256": "e6b621a2714d8849bee7e3949bcde9ed9b886d3f108bb8923a09e16ec78191e7",
+      "gitBlob": "ff988f803ad0e3bcb451323b0f47af1a06165e5b"
+    },
+    {
+      "path": "tests/warp-prototype-lead-v9.test.mjs",
+      "mode": "100644",
+      "bytes": 10342,
+      "sha256": "bb488c7d05bdcbba64697e21cbce9aefcfdca781f65ba6d36e46ca1ca1864926",
+      "gitBlob": "4e078fc9fb9552b53ce444301e8608972f51d1c2"
+    },
+    {
+      "path": "tests/warp-prototype-wiring-v9.test.mjs",
+      "mode": "100644",
+      "bytes": 3305,
+      "sha256": "4f014b4e593af5e19ee3b5c6dffe6c36c80cf2dd02413fc08f737df1051201ed",
+      "gitBlob": "ec784736f30b6b40a0a36fe4b3432f84c7df857e"
+    }
+  ],
+  "totals": {
+    "files": 74,
+    "bytes": 5249716
+  },
+  "qualification": {
+    "targetedTestsPassed": 107,
+    "browserChecksPassed": 45,
+    "finalGlobalTypecheck": "local-interrupted-SIGKILL-CI-pending",
+    "localProductionBuild": "not-run",
+    "artisticValidation": "not-newly-claimed",
+    "runtimeInventorySha256": "471e6f8b47d4777f6673d42c906c47256abb419f2f00787fc358ed768efb99e7"
+  }
+}

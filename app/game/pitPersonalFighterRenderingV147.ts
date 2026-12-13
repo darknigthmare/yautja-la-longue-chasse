@@ -29,6 +29,7 @@ import { producedArsenalZoneColors } from "./hunterEquipmentColors";
 import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
 import { resolvePitFighterAnimation } from "./pitFighterAnimation";
 import { solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
+import { hunterDreadAdornmentLayersV264 } from "./hunterDreadAdornmentsV264";
 import { pitPersonalDecoratedSource, pitPersonalRigSource } from "./pitPersonalFighterDecorations";
 import type { HunterAppearance } from "./types";
 import { hunterLaserEmitter, hunterLaserHex } from "./hunterLaserOptics";
@@ -180,6 +181,7 @@ export async function preparePitPersonalFighterColors(appearance: PitPersonalApp
   const a = pitPersonalAppearance(appearance), jobs: Promise<void>[] = [];
   const prepared = new Set<string>();
   for (const layer of plan.layers) {
+    if (layer.dreadAdornment) continue;
     const descriptor = layer.part ? userHunterColorDescriptor(a, layer.part) : null;
     const channel = descriptor?.channel ?? layer.channel;
     const chromatics = descriptor ? descriptor.chromatics : pitPersonalLayerChromaticsV147(a, layer);
@@ -224,8 +226,9 @@ function layerMatrices(plan: PitPersonalArtPlan, appearance: HunterAppearance, o
     plan.renderedWeaponEntryIds).map(layer => [layer.part.id, layer.matrix] as const) : []);
   const dreads = plan.variantId ? [] : solveHunterDreadsV63(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId);
   const sideDreads = plan.variantId ? [] : solveHunterSideDreadsV145(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId);
+  const adornments = new Map(hunterDreadAdornmentLayersV264(appearance, frame).map(layer => [layer.id, layer.matrix] as const));
   return new Map(plan.layers.map(layer => {
-    let matrix = layer.part ? parts.get(layer.part.id)! : layer.dread
+    let matrix = layer.dreadAdornment ? adornments.get(layer.dreadAdornment) ?? bone(layer.bone) : layer.part ? parts.get(layer.part.id)! : layer.dread
       ? (layer.dread.side ? sideDreads : dreads)[layer.dread.index]?.matrix ?? bone(layer.bone) : bone(layer.bone);
     if (layer.fit) matrix = multiplyAffine(matrix, layer.fit);
     if (layer.blade) matrix = multiplyAffine(matrix, { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - bladeExtension), f: 0 });
@@ -316,7 +319,8 @@ export function drawPitPersonalFighterV147(
       if (layer.blade && pose.bladeExtension <= 0) continue;
       const image = bank.images.get(layer.src)!, matrix = pose.matrices.get(layer.id)!;
       let source: CanvasImageSource | null = null, nativeSize = false;
-      if (layer.part) { source = userHunterColorCanvasSource(image, a, layer.part); nativeSize = true; }
+      if (layer.dreadAdornment) { source = image; nativeSize = true; }
+      else if (layer.part) { source = userHunterColorCanvasSource(image, a, layer.part); nativeSize = true; }
       else if (layer.produced) {
         source = nativeHunterColorCanvasSource(image, { channel: layer.channel, chromatics: a.chromaticsV113,
           colors: producedArsenalZoneColors(a, layer.produced) }); nativeSize = true;

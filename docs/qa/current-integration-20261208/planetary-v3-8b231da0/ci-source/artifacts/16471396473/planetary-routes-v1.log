@@ -1,0 +1,12 @@
+✔ all eighteen systems are connected through twenty-four distinct real links and return paths (7.453711ms)
+✔ historical route identities, costs and shortest travel distances are unchanged (3.29815ms)
+✔ native journeys reach every system and return to Oseris with reloaded manifests at every step (40.971807ms)
+✔ frontier routes preserve acquisition, presence, owner and active-trip guards (6.548054ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1267.062999

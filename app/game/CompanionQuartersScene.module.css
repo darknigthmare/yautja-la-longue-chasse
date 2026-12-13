@@ -11,6 +11,9 @@
 .training .resident { left: 0; }
 .training .label { min-width: 140px; max-width: 155px; }
 .training .label span { white-space: normal; }
+.ceremony .resident { left: 0; }
+.ceremony .label { min-width: 150px; max-width: 180px; border-color: #b7a56c; }
+.ceremony .label span { white-space: normal; }
 .medical .label { box-sizing: border-box; width: 160px; min-width: 0; max-width: 160px; }
 .medical .label span { white-space: normal; }
 

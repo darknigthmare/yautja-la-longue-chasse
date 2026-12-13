@@ -1,0 +1,10 @@
+{
+  "result": "PASS_CURRENT_SOURCE_INPUTS",
+  "sourceRef": "89a63828f915246b960a3e23b9ac0fee985c8920",
+  "files": 6575,
+  "bytes": 205520774,
+  "inventorySha256": "5f968f60d7e4d915595c1b03c70bb26a1a6ec3a3d15535a1c8ea1c66c4710727",
+  "currentSourceCovered": true,
+  "runtimeExecuted": false,
+  "historicalInventoryRewritten": false
+}

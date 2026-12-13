@@ -29,7 +29,7 @@ export const MOBILITY_CATALOGUE: readonly MobilityDefinition[] = [...first,...se
     artStatus:n<=40?'source-review':'missing-hd',previewPath:mobilitySourceArt(item.id)?.src??null,
     sourcePath:n<=40?`art-source/mobilite/vehicules-montures/v0.2-individual-hd/${String(n).padStart(2,'0')}_${item.id}__3q_left.png`:null,
     artValidated:false,canonValidated:false,npcPolicy:n>=35?'species-biome':n>=29?'faction-enforcer':n>=25?'outlaw':[16,17,18,20,21,22].includes(n)?'clan-service':'licensed-route',
-    productionStatus:[3,5,8].includes(n)?'playable-yard':n===19?'playable-service-yard':'catalogue-only'} as MobilityDefinition;
+    productionStatus:[3,5,8].includes(n)?'playable-yard':n===19?'playable-service-yard':n===15?'playable-flight-training':'catalogue-only'} as MobilityDefinition;
 });
 export const mobilityDefinition = (id: unknown) => MOBILITY_CATALOGUE.find(d => d.id === id);
 export const MOBILITY_MODULES: readonly { id: MobilityModule; name: string; price: number; description: string }[] = [

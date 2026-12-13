@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "version": "V287",
+  "selection": {
+    "raw": 2,
+    "cleaned": 2
+  },
+  "records": [
+    {
+      "key": "v287-badblood-raw-selected-tooth",
+      "stage": "raw",
+      "references": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png"
+      ],
+      "prompt": "Use case: precise-object-edit / background-extraction. Asset type: a single transparent RAW selected-tooth inventory sprite for the SAME existing Bad Blood Yautja mandible.\nImage 1 is the exact edit target. Image 2 is ONLY an identity check: it is the same mandible after that one terminal tusk was removed. Isolate the exact ivory tusk that is present in image 1 and absent in image 2. Preserve that very tooth, not a generic fang.\nKeep ONLY the currently VISIBLE ivory crown below the scaly lower collar in image 1: approximately source x390..656, y880..1278, visible base center about (592,902), tip about (392,1272) on the 1024x1536 source. Remove ALL mandible skin, the scaly collar, support, tissues, and backdrop. The top boundary of the isolated crown must follow the existing visible ivory-to-collar occlusion contour. Do not invent, extend or model any root hidden behind the collar. Do not add a cut cross-section, gum, fleshy cap, hanging tissue, extra point, split root, ring, or decoration.\nMatch the existing tooth's exact asymmetric curved silhouette, thickness distribution, left-bending tip, ivory/beige material, brown age marks, narrow dark grooves and long worn striations. Keep the same viewing angle and light direction. Use only the RAW reference's existing tooth color and finish; do not add blood, fluids or gore to make it look raw.\nOutput a 1024x1536 portrait transparent canvas, the tooth alone, uniformly enlarged approximately 2.5 times from the visible source crown for useful sprite resolution. Preserve aspect ratio and original orientation: broad visible crown base upper-right, slender curved tip lower-left. Suggested placement for this uniform enlargement: visible base center near (700,300), tip near (200,1225), complete crown roughly x190..860,y245..1240. Do not stretch, straighten, mirror or rotate it. Keep all of the tip with transparent margins. Actual alpha transparency, no background, floor, shadow, glow, text, label, border or watermark. One tooth only.",
+      "attempt": 1,
+      "status": "rejected-for-final-use",
+      "reason": "The enlarged tooth is too slim after landmark alignment; unoccluded-shaft IoU is about 0.846.",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-0a8d0f07-5681-47d8-93ff-3190ee9718bf.png"
+    },
+    {
+      "key": "v287-badblood-cleaned-selected-tooth",
+      "stage": "cleaned",
+      "references": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png"
+      ],
+      "prompt": "Use case: precise-object-edit / background-extraction. Asset type: a single transparent CLEANED selected-tooth inventory sprite for the SAME existing Bad Blood Yautja mandible.\nImage 1 is the exact edit target. Image 2 is ONLY an identity check: it is the same mandible after that one terminal tusk was removed. Isolate the exact ivory tusk that is present in image 1 and absent in image 2. Preserve that very tooth, not a generic fang.\nKeep ONLY the currently VISIBLE ivory crown below the scaly lower collar in image 1: approximately source x390..656, y880..1278, visible base center about (592,902), tip about (392,1272) on the 1024x1536 source. Remove ALL mandible skin, the scaly collar, support, tissues, and backdrop. The top boundary of the isolated crown must follow the existing visible ivory-to-collar occlusion contour. Do not invent, extend or model any root hidden behind the collar. Do not add a cut cross-section, gum, fleshy cap, hanging tissue, extra point, split root, ring, or decoration.\nMatch the existing tooth's exact asymmetric curved silhouette, thickness distribution, left-bending tip, ivory/beige material, brown age marks, narrow dark grooves and long worn striations. Keep the same viewing angle and light direction. Use only the CLEANED reference's existing tooth color and finish; keep its ivory grain and marks, do not redesign or bleach it to pure white.\nOutput a 1024x1536 portrait transparent canvas, the tooth alone, uniformly enlarged approximately 2.5 times from the visible source crown for useful sprite resolution. Preserve aspect ratio and original orientation: broad visible crown base upper-right, slender curved tip lower-left. Suggested placement for this uniform enlargement: visible base center near (700,300), tip near (200,1225), complete crown roughly x190..860,y245..1240. Do not stretch, straighten, mirror or rotate it. Keep all of the tip with transparent margins. Actual alpha transparency, no background, floor, shadow, glow, text, label, border or watermark. One tooth only.",
+      "attempt": 1,
+      "status": "rejected-for-final-use",
+      "reason": "The enlarged tooth is too slim after landmark alignment; unoccluded-shaft IoU is about 0.846.",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-b070a4e2-00e3-43c7-b959-cafbad97eb33.png"
+    },
+    {
+      "key": "v287-badblood-raw-selected-tooth-attempt02",
+      "stage": "raw",
+      "references": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png"
+      ],
+      "prompt": "Use case: precise-object-edit / background-extraction. Exact surgical isolation of an existing sprite element, not a new tooth design.\nImage 1 is the exact RAW mandible source to edit. Image 2 is the same mandible WITHOUT its terminal tusk, provided only to identify which ONE tooth to retain. The result must keep only the visible ivory terminal crown from image 1.\nMANDATORY 1:1 FRAMING: keep the original 1024x1536 canvas and keep every part of the retained ivory tooth at the SAME original pixel position, SAME size and SAME orientation. DO NOT enlarge it, recenter it, crop the canvas, rescale it, straighten it, mirror it, rotate it, or make it thinner. Leave the now-empty upper canvas transparent. The visible crown remains approximately x386..660,y880..1279; visible attachment (592,902), tip (392,1272).\nMake ALL other elements fully transparent: remove the scaly support, collar, cut flesh, body and all backdrop/halo. Preserve the actual visible tooth exactly, including its original outer convex bulge, concave left contour, bluntly sharp leftward terminal point, worn ivory grain, dark grooves, brown marks and highlights. No smoothing, beautification or generic fang substitution. Reference source row extents for the visible shaft are approximately x529..646 at y1000, x523..628 at y1050, x508..603 at y1100, x485..570 at y1150, x453..528 at y1200, x408..464 at y1250. Preserve this thickness, do not slim the convex right edge.\nAt the upper crown boundary, retain only the ivory ALREADY VISIBLE below the original collar. Follow that existing occlusion edge. Do NOT invent a hidden root, a newly revealed top surface, gum, skin, collar, cut face, second tip or detached fragment. The tooth is the same physical tooth missing from image 2.\nKeep the exact raw source tooth's existing finish. Do not add blood, gore or green fluid.\nOne single tooth, genuine transparent alpha, no background, floor, added shadow, glow, text, label, border or watermark. Priority is fidelity to the existing crown over filling the canvas.",
+      "attempt": 2,
+      "status": "selected-generated-review-draft",
+      "reason": "Native canvas, coordinates and scale retained. Remaining contour and texture differences are documented; this is not pixel-identical.",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-103a98c8-244c-4b32-9e94-e86c4ac9ebcb.png"
+    },
+    {
+      "key": "v287-badblood-cleaned-selected-tooth-attempt02",
+      "stage": "cleaned",
+      "references": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png"
+      ],
+      "prompt": "Use case: precise-object-edit / background-extraction. Exact surgical isolation of an existing sprite element, not a new tooth design.\nImage 1 is the exact CLEANED mandible source to edit. Image 2 is the same mandible WITHOUT its terminal tusk, provided only to identify which ONE tooth to retain. The result must keep only the visible ivory terminal crown from image 1.\nMANDATORY 1:1 FRAMING: keep the original 1024x1536 canvas and keep every part of the retained ivory tooth at the SAME original pixel position, SAME size and SAME orientation. DO NOT enlarge it, recenter it, crop the canvas, rescale it, straighten it, mirror it, rotate it, or make it thinner. Leave the now-empty upper canvas transparent. The visible crown remains approximately x386..660,y880..1279; visible attachment (592,902), tip (392,1272).\nMake ALL other elements fully transparent: remove the scaly support, collar, cut flesh, body and all backdrop/halo. Preserve the actual visible tooth exactly, including its original outer convex bulge, concave left contour, bluntly sharp leftward terminal point, worn ivory grain, dark grooves, brown marks and highlights. No smoothing, beautification or generic fang substitution. Reference source row extents for the visible shaft are approximately x529..646 at y1000, x523..628 at y1050, x508..603 at y1100, x485..570 at y1150, x453..528 at y1200, x408..464 at y1250. Preserve this thickness, do not slim the convex right edge.\nAt the upper crown boundary, retain only the ivory ALREADY VISIBLE below the original collar. Follow that existing occlusion edge. Do NOT invent a hidden root, a newly revealed top surface, gum, skin, collar, cut face, second tip or detached fragment. The tooth is the same physical tooth missing from image 2.\nKeep the exact cleaned source tooth's existing finish and fine scratches. Do not bleach or redesign it.\nOne single tooth, genuine transparent alpha, no background, floor, added shadow, glow, text, label, border or watermark. Priority is fidelity to the existing crown over filling the canvas.",
+      "attempt": 2,
+      "status": "selected-generated-review-draft",
+      "reason": "Native canvas, coordinates and scale retained. Remaining contour and texture differences are documented; this is not pixel-identical.",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-131f4bdd-fc88-442b-b81b-e14ee8d7c30f.png"
+    },
+    {
+      "key": "v287-badblood-raw-selected-tooth-attempt03",
+      "stage": "raw",
+      "references": [
+        "/workspace/scratch/d052a02814c0/generated_images/exec-103a98c8-244c-4b32-9e94-e86c4ac9ebcb.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Image 1 is the isolated RAW tooth edit target, on its original 1024x1536 transparent canvas. Image 2 is the exact original RAW parent reference. Image 3 identifies the same removed tooth and is not a shape source. Correct ONLY the small upper boundary of the isolated crown in image 1: the previous isolation trimmed about 17 source pixels of ivory that are visibly present below the collar in image 2. Restore that already visible ivory crest from image 2, approximately in x534..655,y878..952. Follow the actual visible ivory/collar occlusion contour, with crown crest near (607,880) and neighboring contour around (579,893),(552,908),(534,934),(626,882),(643,897),(654,922). Do not reconstruct any hidden anatomical root or a newly exposed top face. Do not retain skin, gum or collar. The output is still ONLY the very same visible ivory tooth from image 2. Preserve everything else from image 1, especially the complete shaft below y950, its exact width, worn grain and curved tip. MANDATORY: same 1024x1536 canvas, original pixel scale and placement, same orientation, attachment near (592,902), tip near (392,1272); no recentering, enlargement, crop, mirror, rotation, slimming or generic redesign. No blood, tissue, extra fragment or decoration. Actual transparent alpha; no background, floor, shadow, glow, text or watermark. Priority is the precise small restoration of the known visible crown, with no invented hidden anatomy.",
+      "attempt": 3,
+      "status": "rejected-for-final-use",
+      "reason": "The localized upper-crown correction moved the tooth vertically and did not reliably restore the visible crown edge.",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-3560d414-1621-4dae-a402-920835ff004e.png"
+    }
+  ]
+}

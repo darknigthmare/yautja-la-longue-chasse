@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "scripts/qa-isles-biomask-combat-v3.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB",
+    "NODE_OPTIONS": "--max-old-space-size=512",
+    "ISLES_BIOMASK_COMBAT_OUTPUT": "production/biomask-lifecycle-v4/free-browser-final"
+  },
+  "exitCode": 0,
+  "seconds": 29.784,
+  "maxRssKiB": 545412,
+  "log": "production/biomask-lifecycle-v4/free-browser-final/free-browser.log"
+}

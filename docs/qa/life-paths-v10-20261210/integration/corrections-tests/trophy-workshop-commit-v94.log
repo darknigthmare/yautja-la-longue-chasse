@@ -1,0 +1,340 @@
+TAP version 13
+# Subtest: clean: one confirmed intent, original campaign unchanged, no second reward
+ok 1 - clean: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 186.127847
+  type: 'test'
+  ...
+# Subtest: prepare: one confirmed intent, original campaign unchanged, no second reward
+ok 2 - prepare: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 35.413849
+  type: 'test'
+  ...
+# Subtest: display: one confirmed intent, original campaign unchanged, no second reward
+ok 3 - display: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 7.579636
+  type: 'test'
+  ...
+# Subtest: rite: one confirmed intent, original campaign unchanged, no second reward
+ok 4 - rite: one confirmed intent, original campaign unchanged, no second reward
+  ---
+  duration_ms: 5.849598
+  type: 'test'
+  ...
+# Subtest: drop: retry persists the pinned result without replaying or changing its completion time
+ok 5 - drop: retry persists the pinned result without replaying or changing its completion time
+  ---
+  duration_ms: 7.75974
+  type: 'test'
+  ...
+# Subtest: quota: retry persists the pinned result without replaying or changing its completion time
+ok 6 - quota: retry persists the pinned result without replaying or changing its completion time
+  ---
+  duration_ms: 6.321516
+  type: 'test'
+  ...
+# Subtest: written-before-readback-failure is reconciled without a second primary write
+ok 7 - written-before-readback-failure is reconciled without a second primary write
+  ---
+  duration_ms: 5.371892
+  type: 'test'
+  ...
+# Subtest: reconciliation read refusal keeps the original receipt for a later attempt
+ok 8 - reconciliation read refusal keeps the original receipt for a later attempt
+  ---
+  duration_ms: 4.651572
+  type: 'test'
+  ...
+# Subtest: owner: external bytes are not overwritten on retry
+ok 9 - owner: external bytes are not overwritten on retry
+  ---
+  duration_ms: 4.74397
+  type: 'test'
+  ...
+# Subtest: progress: external bytes are not overwritten on retry
+ok 10 - progress: external bytes are not overwritten on retry
+  ---
+  duration_ms: 4.852904
+  type: 'test'
+  ...
+# Subtest: future: external bytes are not overwritten on retry
+ok 11 - future: external bytes are not overwritten on retry
+  ---
+  duration_ms: 4.299254
+  type: 'test'
+  ...
+# Subtest: an unrelated in-memory update cannot be lost through an old completed rite
+ok 12 - an unrelated in-memory update cannot be lost through an old completed rite
+  ---
+  duration_ms: 2.569336
+  type: 'test'
+  ...
+# Subtest: a temporarily blocked parent preserves the intent but performs no write
+ok 13 - a temporarily blocked parent preserves the intent but performs no write
+  ---
+  duration_ms: 6.462707
+  type: 'test'
+  ...
+# Subtest: candidate exports and original result objects cannot mutate the pinned intent
+ok 14 - candidate exports and original result objects cannot mutate the pinned intent
+  ---
+  duration_ms: 1.919036
+  type: 'test'
+  ...
+# Subtest: prerequisites, action mismatch, absent and duplicate trophies are refused
+ok 15 - prerequisites, action mismatch, absent and duplicate trophies are refused
+  ---
+  duration_ms: 1.645056
+  type: 'test'
+  ...
+# Subtest: nonfinite and out-of-contract result data never creates a write intent
+ok 16 - nonfinite and out-of-contract result data never creates a write intent
+  ---
+  duration_ms: 1.689041
+  type: 'test'
+  ...
+# Subtest: reentrant writer callbacks cannot submit a second primary
+ok 17 - reentrant writer callbacks cannot submit a second primary
+  ---
+  duration_ms: 3.674657
+  type: 'test'
+  ...
+# Subtest: a throwing custom writer without an authentic receipt remains uncertain, never replayed
+ok 18 - a throwing custom writer without an authentic receipt remains uncertain, never replayed
+  ---
+  duration_ms: 2.737053
+  type: 'test'
+  ...
+# Subtest: actual parent waits for recovery hydration before accepting a completed rite
+ok 19 - actual parent waits for recovery hydration before accepting a completed rite
+  ---
+  duration_ms: 11.526547
+  type: 'test'
+  ...
+# Subtest: actual parent backs up its pinned result and clears the same copy only after confirmation
+ok 20 - actual parent backs up its pinned result and clears the same copy only after confirmation
+  ---
+  duration_ms: 91.411792
+  type: 'test'
+  ...
+# Subtest: actual parent closes and plays its trophy sound only after a confirmed write
+ok 21 - actual parent closes and plays its trophy sound only after a confirmed write
+  ---
+  duration_ms: 9.047351
+  type: 'test'
+  ...
+# Subtest: actual parent preserves the panel and authoritative campaign when storage drops a write
+ok 22 - actual parent preserves the panel and authoritative campaign when storage drops a write
+  ---
+  duration_ms: 9.176995
+  type: 'test'
+  ...
+# Subtest: actual parent retries a closed workshop without replaying or losing its receipt
+ok 23 - actual parent retries a closed workshop without replaying or losing its receipt
+  ---
+  duration_ms: 11.687687
+  type: 'test'
+  ...
+# Subtest: actual parent reconciles successful bytes after readback failure with one write
+ok 24 - actual parent reconciles successful bytes after readback failure with one write
+  ---
+  duration_ms: 10.390325
+  type: 'test'
+  ...
+# Subtest: actual parent retains a blocked result until the transfer is finished
+ok 25 - actual parent retains a blocked result until the transfer is finished
+  ---
+  duration_ms: 8.684296
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting campaignOperationRef
+ok 26 - actual parent refuses the conflicting campaignOperationRef
+  ---
+  duration_ms: 6.227435
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting nurseryWriteAttemptRef
+ok 27 - actual parent refuses the conflicting nurseryWriteAttemptRef
+  ---
+  duration_ms: 6.094124
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting pendingSocialWriteRef
+ok 28 - actual parent refuses the conflicting pendingSocialWriteRef
+  ---
+  duration_ms: 6.507113
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting pendingTerminalRunRef
+ok 29 - actual parent refuses the conflicting pendingTerminalRunRef
+  ---
+  duration_ms: 6.432472
+  type: 'test'
+  ...
+# Subtest: actual parent refuses the conflicting activeHuntSessionRef
+ok 30 - actual parent refuses the conflicting activeHuntSessionRef
+  ---
+  duration_ms: 6.074124
+  type: 'test'
+  ...
+# Subtest: actual parent rejects a changed campaign rather than applying an older pending rite
+ok 31 - actual parent rejects a changed campaign rather than applying an older pending rite
+  ---
+  duration_ms: 8.557506
+  type: 'test'
+  ...
+# Subtest: actual parent lightweight export includes the pending result without claiming persistence
+ok 32 - actual parent lightweight export includes the pending result without claiming persistence
+  ---
+  duration_ms: 11.231394
+  type: 'test'
+  ...
+# Subtest: an ended parent session cannot create or retry a rite write
+ok 33 - an ended parent session cannot create or retry a rite write
+  ---
+  duration_ms: 7.697957
+  type: 'test'
+  ...
+# Subtest: actual persist cannot discard or overwrite an unconfirmed rite
+ok 34 - actual persist cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 47.301869
+  type: 'test'
+  ...
+# Subtest: actual persistNursery cannot discard or overwrite an unconfirmed rite
+ok 35 - actual persistNursery cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 40.059753
+  type: 'test'
+  ...
+# Subtest: actual persistSocialProgress cannot discard or overwrite an unconfirmed rite
+ok 36 - actual persistSocialProgress cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 42.164889
+  type: 'test'
+  ...
+# Subtest: actual go cannot discard or overwrite an unconfirmed rite
+ok 37 - actual go cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 38.714678
+  type: 'test'
+  ...
+# Subtest: actual launchMission cannot discard or overwrite an unconfirmed rite
+ok 38 - actual launchMission cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 40.678241
+  type: 'test'
+  ...
+# Subtest: actual resetProgress cannot discard or overwrite an unconfirmed rite
+ok 39 - actual resetProgress cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 35.075613
+  type: 'test'
+  ...
+# Subtest: actual confirmCompleteImport cannot discard or overwrite an unconfirmed rite
+ok 40 - actual confirmCompleteImport cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 36.666818
+  type: 'test'
+  ...
+# Subtest: actual confirmImport cannot discard or overwrite an unconfirmed rite
+ok 41 - actual confirmImport cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 40.366483
+  type: 'test'
+  ...
+# Subtest: actual saveManagedCheckpoint cannot discard or overwrite an unconfirmed rite
+ok 42 - actual saveManagedCheckpoint cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 32.494273
+  type: 'test'
+  ...
+# Subtest: actual returnToMainMenu cannot discard or overwrite an unconfirmed rite
+ok 43 - actual returnToMainMenu cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 33.25853
+  type: 'test'
+  ...
+# Subtest: actual persistExplorationProgress cannot discard or overwrite an unconfirmed rite
+ok 44 - actual persistExplorationProgress cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 27.740008
+  type: 'test'
+  ...
+# Subtest: actual completeMission cannot discard or overwrite an unconfirmed rite
+ok 45 - actual completeMission cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 31.926824
+  type: 'test'
+  ...
+# Subtest: actual exportComplete cannot discard or overwrite an unconfirmed rite
+ok 46 - actual exportComplete cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 34.870996
+  type: 'test'
+  ...
+# Subtest: actual readArchiveFile cannot discard or overwrite an unconfirmed rite
+ok 47 - actual readArchiveFile cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 31.966564
+  type: 'test'
+  ...
+# Subtest: actual openPit cannot discard or overwrite an unconfirmed rite
+ok 48 - actual openPit cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 26.791917
+  type: 'test'
+  ...
+# Subtest: actual openMap cannot discard or overwrite an unconfirmed rite
+ok 49 - actual openMap cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 24.571288
+  type: 'test'
+  ...
+# Subtest: actual openStationScreen cannot discard or overwrite an unconfirmed rite
+ok 50 - actual openStationScreen cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 26.592849
+  type: 'test'
+  ...
+# Subtest: actual openHomeworldService cannot discard or overwrite an unconfirmed rite
+ok 51 - actual openHomeworldService cannot discard or overwrite an unconfirmed rite
+  ---
+  duration_ms: 28.12776
+  type: 'test'
+  ...
+# Subtest: actual unload warning follows pending=false and removes its exact listener
+ok 52 - actual unload warning follows pending=false and removes its exact listener
+  ---
+  duration_ms: 1.529303
+  type: 'test'
+  ...
+# Subtest: actual unload warning follows pending=true and removes its exact listener
+ok 53 - actual unload warning follows pending=true and removes its exact listener
+  ---
+  duration_ms: 1.35432
+  type: 'test'
+  ...
+# Subtest: checkpoint and title import affordances explain that a trophy receipt blocks leaving
+ok 54 - checkpoint and title import affordances explain that a trophy receipt blocks leaving
+  ---
+  duration_ms: 11.260337
+  type: 'test'
+  ...
+# Subtest: ship acquisition has the same early guard before changing a room
+ok 55 - ship acquisition has the same early guard before changing a room
+  ---
+  duration_ms: 10.964034
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3639.750636

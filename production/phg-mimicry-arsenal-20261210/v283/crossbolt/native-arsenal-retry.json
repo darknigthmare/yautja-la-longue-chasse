@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-10T14:03:43.052598+00:00",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "f187251ad32c657174897abdc5a59d57e6b799fc3f87937e51d806efa7bdb41f",
+    "app/game/systems/phgCrossboltV282.ts": "9c4bce134d221a93613abab4f919b0ad11a87a2baed0dba1d42986057ef938ff",
+    "tests/phg-arsenal-native-v275.test.mjs": "c110b0629fcc037733ec5df268f8b3f6082b7a0c44477d9e46fb0f6d6c793be8"
+  },
+  "command": [
+    "node",
+    "--test",
+    "tests/phg-arsenal-native-v275.test.mjs"
+  ],
+  "reason": "Retry only the existing native regression file after esbuild stopped before any cases in the previous run.",
+  "exitCode": 0,
+  "sourcesStable": true
+}

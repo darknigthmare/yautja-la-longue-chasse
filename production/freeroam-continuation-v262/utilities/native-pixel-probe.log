@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+528 !== 0
+
+    at file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-utility-pixels-v262.mjs:65:51 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 528,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

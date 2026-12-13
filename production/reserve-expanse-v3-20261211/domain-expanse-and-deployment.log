@@ -1,0 +1,26 @@
+✔ one frozen manifest contains the actual individuals, support roster and existing loadout, with each transport phase (6.1155ms)
+✔ zero, fifteen and sixty seconds show all stages and simulate exactly the same world when skipped (1839.467397ms)
+✔ held combat, motion and rescue controls cannot affect the descent or its handoff tick (259.62198ms)
+✔ wild fauna is already on the ground, legacy sessions keep their own clocks and opt-in is closed after launch (14.206953ms)
+✔ imports reject changed clocks, cargo, identities, locations and future deployment payloads (3.079267ms)
+✔ all four Reserve worlds use their actual scene anchors and valid collision ground at the handoff (323.657752ms)
+✔ a real admitted capture launches, reloads and retries the exact skip after quota/readback refusal without charging twice (406.664793ms)
+✔ four current territories preserve the four historical world identities and enlarge each real sector (1.312758ms)
+✔ Vharuun: connected thresholds, mount passages and physical paths between every entry (38.668836ms)
+✔ Vharuun: art tops, useful cover and real canopy spans match the expanded physics (5.775117ms)
+✔ Avar’Kesh: connected thresholds, mount passages and physical paths between every entry (20.068923ms)
+✔ Avar’Kesh: art tops, useful cover and real canopy spans match the expanded physics (1.477365ms)
+✔ Khar-Duun: connected thresholds, mount passages and physical paths between every entry (27.513304ms)
+✔ Khar-Duun: art tops, useful cover and real canopy spans match the expanded physics (0.422182ms)
+✔ Iskhel: connected thresholds, mount passages and physical paths between every entry (22.274481ms)
+✔ Iskhel: art tops, useful cover and real canopy spans match the expanded physics (0.389655ms)
+✔ orbital release, freefall, canopy and arrival use the saved clock and replay without duplicate cargo (680.28558ms)
+✔ native human and heavy frames have distinct body scales while proportions and foot anchors stay intact (2.492516ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17624.290876

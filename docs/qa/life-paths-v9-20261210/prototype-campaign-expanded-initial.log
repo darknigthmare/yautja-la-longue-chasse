@@ -1,0 +1,49 @@
+✔ a genuinely importable appointment and ship start the enquiry without any Warp register (7725.422505ms)
+✔ normalization and key order cannot block the first real command or mutate unrelated campaign facts (27.737749ms)
+✔ every walked position and all three observations survive native writes, reload and export/import (621.565674ms)
+✔ start: quota retains the confirmed scene and reconciles the exact command without duplication (51.495709ms)
+✔ start: readback retains the confirmed scene and reconciles the exact command without duplication (51.153086ms)
+✔ report: quota retains the confirmed scene and reconciles the exact command without duplication (393.803059ms)
+✔ report: readback retains the confirmed scene and reconciles the exact command without duplication (49.293087ms)
+✔ a failed attempt cannot be reconciled by another owner, another disk or an invented receipt (22.718983ms)
+✔ out-of-range observation, stale revision and unsupported conclusions cannot produce a campaign write (28.926822ms)
+✔ ordinary writes reject an old revision, a removed journal and an unplayed two-command jump (98.320975ms)
+✔ wrong-owner, wrong-hull and impossible records fail actual import and cannot be written (37.457502ms)
+✔ a future prototype journal is protected rather than normalized away or replaced (25.04715ms)
+✖ a valid observation command cannot smuggle currency, honor, stock or a Warp branch change (77.420777ms)
+✔ ordinary playtime/settings changes coexist with one command and unrelated writes preserve the journal (59.551772ms)
+✔ explicit same-owner restore remains separate from an ordinary stale journal write (74.0682ms)
+✔ an empty supported Tantalus archive migrates in the same start write, without inventing a voyage or Echo-8 (58.147195ms)
+✔ a real active Tantalus trip blocks the enquiry; its real return and Echo-8 remain unchanged afterwards (141.517314ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21808.884871
+
+✖ failing tests:
+
+test at ../../../../tmp/yautja-prototype-campaign-v9/tests/warp-prototype-campaign-v9.test.mjs:193:1
+✖ a valid observation command cannot smuggle currency, honor, stock or a Warp branch change (77.420777ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///tmp/yautja-prototype-campaign-v9/tests/warp-prototype-campaign-v9.test.mjs:206:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

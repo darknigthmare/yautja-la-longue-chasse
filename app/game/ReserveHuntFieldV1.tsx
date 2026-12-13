@@ -7,6 +7,9 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type Ref } from "react";
 import type { SaveGame, WeaponId } from "./types";
 import HunterRigPreview from "./HunterRigPreview";
+import ReserveHuntActorArtV5 from "./ReserveHuntActorArtV5";
+import { reserveHuntRequiredAssetSourcesV9 } from "./systems/reserveHuntRequiredAssetsV9";
+import { reserveIslesNativeWorldSizeV9 } from "./systems/reserveIslesNativeArtV9";
 import { hunterAppearanceHasMask } from "./userHunterVariants";
 import { shipForId, shipProfileAssetPath } from "./shipCatalogue";
 import type { HunterRigPose } from "./hunterRig";
@@ -134,9 +137,13 @@ export default function ReserveHuntFieldV1(props: ReserveHuntFieldPropsV1) {
   useEffect(() => {
     let active = true;
     const current = initial;
-    const sources = [...new Set([reserveWorldV1(current.worldId)!.background, shipProfileAssetPath(current.shipId),
-      ...Array.from(viewRef.current?.querySelectorAll<HTMLImageElement>("img") ?? []).map(img => img.currentSrc || img.src),
-      ...current.prey.map(prey => reservePreyV1(prey.definitionId)!.art.src)])];
+    const sources = reserveHuntRequiredAssetSourcesV9({
+      preyArt: current.prey.map(prey => reservePreyV1(prey.definitionId)!.art),
+      baseUrl: document.baseURI,
+      requiredSources: [reserveWorldV1(current.worldId)!.background, shipProfileAssetPath(current.shipId),
+        ...current.supports.map(actor => supportArt(actor, latest.current.save)?.src).filter((src): src is string => !!src)],
+      observedSources: Array.from(viewRef.current?.querySelectorAll<HTMLImageElement>("img") ?? []).map(img => img.currentSrc || img.src),
+    });
     Promise.all(sources.map(src => new Promise<void>((resolve, reject) => {
       const image = new Image(); image.onload = () => image.naturalWidth ? resolve() : reject(new Error(src));
       image.onerror = () => reject(new Error(src)); image.src = src;
@@ -256,12 +263,16 @@ export default function ReserveHuntFieldV1(props: ReserveHuntFieldPropsV1) {
         {[700, 1450, 2260, 3200].map((x, index) => <div key={x} className={styles.marker} style={{ left: x }}><small>SECTEUR {String(index + 1).padStart(2, "0")}</small><i /></div>)}
         {snapshot.prey.filter(prey => prey.status !== "escaped").map(prey => {
           const definition = reservePreyV1(prey.definitionId)!;
-          const frame = prey.status === "dead" || prey.status === "stunned" ? 5 : prey.cooldown > 50 ? 3 : prey.status === "active" ? 1 + Math.floor(snapshot.tick / 5) % 2 : 0;
+          const nativeSize = reserveIslesNativeWorldSizeV9(definition.art);
+          const pose = prey.status === "dead" ? "dead" : prey.status === "stunned" ? "restrained"
+            : prey.status === "captured" ? "stasis" : prey.cooldown > 50 ? "attack" : prey.status === "active" ? "walk" : "idle";
           return <div key={prey.id} className={`${styles.actor} ${styles.prey}`} style={{ left: prey.x, top: prey.y }}
             data-prey-id={prey.id} data-prey-status={prey.status}>
             <i className={styles.shadow} />
             <div className={styles.actorArt} style={{ opacity: prey.status === "dead" ? .5 : 1 }}>
-              <FieldArt art={definition.art} frame={props.reducedMotion && prey.status === "active" ? 0 : frame} facing={prey.facing} width={definition.species === "human" ? 145 : 168} />
+              <ReserveHuntActorArtV5 art={definition.art} definitionId={definition.id} pose={pose} tick={snapshot.tick}
+                reducedMotion={props.reducedMotion} facing={prey.facing} view="side"
+                width={nativeSize?.width ?? (definition.species === "human" ? 145 : 168)} maxHeight={nativeSize?.maxHeight ?? 138} />
               <DropDevice transport={prey.transport} visible={prey.status === "descending"} />
               {prey.status === "captured" && <div className={styles.stasisCage}><span>STASE</span></div>}
             </div>

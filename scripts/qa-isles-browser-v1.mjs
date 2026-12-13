@@ -77,7 +77,7 @@ const hook = (page, body, arg) => page.evaluate(([source, value]) => new Functio
 /** Mean colour difference of two renders around a screen point. */
 async function regionDiff(page, cx, cy, half) {
   return page.evaluate(([x, y, h]) => {
-    const source = document.querySelector('canvas');
+    const source = document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]');
     const scale = source.width / source.clientWidth;
     const copy = document.createElement('canvas'); copy.width = source.width; copy.height = source.height;
     const ctx = copy.getContext('2d'); ctx.drawImage(source, 0, 0);

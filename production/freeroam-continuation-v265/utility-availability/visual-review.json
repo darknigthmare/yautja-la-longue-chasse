@@ -1,0 +1,46 @@
+{
+  "version": 265,
+  "status": "REVIEWED",
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/01-forge-card.jpg",
+      "sha256": "a3c584a62e0ead7c6ab8b0577f0df41d69a9f9bc0b3a7573bbce7bca87719078",
+      "note": "Forge card states owned-chassis services, price confirmation and the unavailable restoration/mobile acquisition."
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/02-hauler-card.jpg",
+      "sha256": "8946327a94f09f3dcccae0aca3d45fc87a42a349a0f35196b0bb7631e05fe0a0",
+      "note": "Hauler card states free empty inspection and unavailable service, travel, loading and giant-trophy extraction."
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/03-forge-paid-service.jpg",
+      "sha256": "0c6e01537003129b32c6b80f5d2f5e8690d5282276bd26e22db1fe2a6974e4d8",
+      "note": "Workshop retains the paid 67-mark repair, the selected secondary chassis, 100 percent condition and 27 percent energy."
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/04-hauler-empty-inspection.jpg",
+      "sha256": "c0e4b89618be7ebb5aed8e06813d25efcb2f544b968ac7f05144062599088e3d",
+      "note": "Hauler displays its two existing operators and empty rig; its text keeps Colossus extraction unavailable."
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-51-39.289Z/05-missing-source-keeps-service-closed.jpg",
+      "sha256": "ee47042b3266ea66472caa07d91eeb902923e319bdc0f95ff609e21a37ba900b",
+      "note": "Missing source leaves the actual unavailable canvas and disables the payable 70-mark module action without substitute art."
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-59-29.659Z/06-canopy-remembered-reference.jpg",
+      "sha256": "af9b89a27da0b2ba532a17363c86401bd058d29333b94dfd0e834ec607e32a98",
+      "note": "Canopy preflight retains the Jungle reference, shows a clear back and leaves departure enabled."
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-59-29.659Z/07-canopy-equipped-pack.jpg",
+      "sha256": "b3cc4f75a6ad77caf293e5606c28190bb63a104118a0560fbb3c8ad8eb7aa928",
+      "note": "Canopy preflight names the real field pack as a carry blocker, retains the Jungle reference and leaves harness departure enabled."
+    }
+  ],
+  "scope": "UI readability, prices, availability and preserved references in the seven actual screenshots.",
+  "limits": [
+    "No new image or anatomical pose was produced here.",
+    "Existing art remains generated-unvalidated; this is not human canonical 1:1 approval."
+  ]
+}

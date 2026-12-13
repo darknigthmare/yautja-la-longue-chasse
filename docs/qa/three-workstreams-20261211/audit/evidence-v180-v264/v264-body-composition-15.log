@@ -1,0 +1,20 @@
+test_changed_authority_pin_is_rejected (__main__.RegisteredBodiesV264.test_changed_authority_pin_is_rejected) ... ok
+test_changed_registered_proportions_are_rejected (__main__.RegisteredBodiesV264.test_changed_registered_proportions_are_rejected) ... ok
+test_duplicate_installed_part_is_rejected (__main__.RegisteredBodiesV264.test_duplicate_installed_part_is_rejected) ... ok
+test_exact_pinned_sources_compose_without_rewriting_history_or_granting_weapons (__main__.RegisteredBodiesV264.test_exact_pinned_sources_compose_without_rewriting_history_or_granting_weapons) ... ok
+test_fidelity_note_is_part_of_exact_runtime_equality (__main__.RegisteredBodiesV264.test_fidelity_note_is_part_of_exact_runtime_equality) ... ok
+test_foreign_registration_identity_is_rejected (__main__.RegisteredBodiesV264.test_foreign_registration_identity_is_rejected) ... ok
+test_future_installed_identity_still_requires_a_compiled_source (__main__.RegisteredBodiesV264.test_future_installed_identity_still_requires_a_compiled_source) ... ok
+test_future_schema_is_not_implicitly_admitted (__main__.RegisteredBodiesV264.test_future_schema_is_not_implicitly_admitted) ... ok
+test_missing_composition_cannot_hide_a_registered_body (__main__.RegisteredBodiesV264.test_missing_composition_cannot_hide_a_registered_body) ... ok
+test_missing_generation_source_is_rejected (__main__.RegisteredBodiesV264.test_missing_generation_source_is_rejected) ... ok
+test_missing_registered_png_is_rejected (__main__.RegisteredBodiesV264.test_missing_registered_png_is_rejected) ... ok
+test_modified_pivot_is_not_tolerated (__main__.RegisteredBodiesV264.test_modified_pivot_is_not_tolerated) ... ok
+test_reverting_to_the_old_installed_head_is_rejected (__main__.RegisteredBodiesV264.test_reverting_to_the_old_installed_head_is_rejected) ... ok
+test_semantically_identical_but_unpinned_historical_bytes_are_rejected (__main__.RegisteredBodiesV264.test_semantically_identical_but_unpinned_historical_bytes_are_rejected) ... ok
+test_wrong_png_bytes_are_rejected_before_any_admission (__main__.RegisteredBodiesV264.test_wrong_png_bytes_are_rejected_before_any_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.099s
+
+OK

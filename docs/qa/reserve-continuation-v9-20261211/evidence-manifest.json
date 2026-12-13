@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-11T11:01:45.875805Z",
+  "archive": {
+    "file": "reserve-v9-proofs.zip",
+    "bytes": 9510306,
+    "sha256": "d9014ab9b3481aac199cc487fb534e11bff1d0fd7ab6fd2258a99ed3d311ab31",
+    "archiveCrc32": "31957f1b",
+    "members": 70,
+    "uncompressedBytes": 13609499,
+    "allMemberCrcChecked": true,
+    "allMemberSha256Checked": true,
+    "badMember": null
+  },
+  "entries": [
+    {
+      "path": "app/game/data/reserveIslesNativeArtV9.json",
+      "originalSource": "app/game/data/reserveIslesNativeArtV9.json",
+      "bytes": 28841,
+      "sha256": "5898a10ef7e27452d9625454e1d7b09b5b2f7ab2209c6681cc87245926b6a2a2",
+      "crc32": "5f9501a9",
+      "compressedBytes": 5046
+    },
+    {
+      "path": "execution-logs/reserve-native-v9-attempt1.log",
+      "originalSource": "/workspace/scratch/a066ff818ccd/reserve-native-v9-attempt1.log",
+      "bytes": 587,
+      "sha256": "d553d2518e5edb2f62ebc4760fd60f39b40b4bf6fbd339a4d154794ae21f52fb",
+      "crc32": "4b2d40ae",
+      "compressedBytes": 358
+    },
+    {
+      "path": "execution-logs/reserve-native-v9-attempt2.log",
+      "originalSource": "/workspace/scratch/a066ff818ccd/reserve-native-v9-attempt2.log",
+      "bytes": 1127,
+      "sha256": "ae729160c5df5e0681179d561df380931205b112928ae19adea53f7a70500ed5",
+      "crc32": "9ba2c9f5",
+      "compressedBytes": 616
+    },
+    {
+      "path": "execution-logs/reserve-native-v9-attempt3.log",
+      "originalSource": "/workspace/scratch/a066ff818ccd/reserve-native-v9-attempt3.log",
+      "bytes": 2122,
+      "sha256": "63131eb1443e60204f777481bd264e7f0764387ba322069c33dfbb0e5c0a6454",
+      "crc32": "2d4307b5",
+      "compressedBytes": 962
+    },
+    {
+      "path": "execution-logs/reserve-native-v9-final.log",
+      "originalSource": "/workspace/scratch/a066ff818ccd/reserve-native-v9-final.log",
+      "bytes": 2119,
+      "sha256": "8fca3bb565e0ec7ca7e129b7e91926155da9633014f7269282bf80b8a9a5a7bb",
+      "crc32": "6f53e825",
+      "compressedBytes": 957
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt1/browser-receipts.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt1/browser-receipts.json",
+      "bytes": 350422,
+      "sha256": "2acf2172c968621c3d3425fe05933cc80f482d25afdff38dd1445fabc2da8d9a",
+      "crc32": "36fe3359",
+      "compressedBytes": 30544
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt1/failure.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt1/failure.jpg",
+      "bytes": 87461,
+      "sha256": "8bc5e8cc81936913da3185bc82c9ef81a8e59881946e560b3b52358af736a5fc",
+      "crc32": "14613700",
+      "compressedBytes": 66009
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt1/played-checkpoints.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt1/played-checkpoints.json",
+      "bytes": 52150,
+      "sha256": "44a1d7c113ee6367b383f6d6e34d5b1055f72a27902e5e340878939b450b4df0",
+      "crc32": "82d27271",
+      "compressedBytes": 5136
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt1/report.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt1/report.json",
+      "bytes": 144797,
+      "sha256": "d1a78d912eed50d2f482320784cab9b0c254c2383996e37e8132c42314deaaa1",
+      "crc32": "ba25811c",
+      "compressedBytes": 58257
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/browser-receipts.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/browser-receipts.json",
+      "bytes": 741091,
+      "sha256": "84c6ff1667d574724a4ff94f611a499f1e0e6bfb32f60fd28a30171bb5265ed4",
+      "crc32": "e2addf0e",
+      "compressedBytes": 69097
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/desktop-canvas-native-jaguar.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/desktop-canvas-native-jaguar.jpg",
+      "bytes": 107578,
+      "sha256": "e9950e84440cc61ace2221ca615f0e66dddfc1b318bd9ec471c3fc0b71499a42",
+      "crc32": "ef428bcd",
+      "compressedBytes": 97229
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/desktop-canvas-original-fallback.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/desktop-canvas-original-fallback.jpg",
+      "bytes": 107578,
+      "sha256": "e9950e84440cc61ace2221ca615f0e66dddfc1b318bd9ec471c3fc0b71499a42",
+      "crc32": "ef428bcd",
+      "compressedBytes": 97229
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/desktop-jaguar-secured.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/desktop-jaguar-secured.jpg",
+      "bytes": 107968,
+      "sha256": "ddbf573e69aeb05463e505c47ff8fb4d3ae7a4730829c4b8b0c74bc14dcee40c",
+      "crc32": "b6f81a18",
+      "compressedBytes": 97411
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/desktop-jaguar-stasis.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/desktop-jaguar-stasis.jpg",
+      "bytes": 111433,
+      "sha256": "6d5b0bc9be59c82ba41ec0b81e9be62d26bef1a451e08dd4d27e51c3ec9b8444",
+      "crc32": "cae42ffb",
+      "compressedBytes": 91769
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/failure.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/failure.jpg",
+      "bytes": 97634,
+      "sha256": "f81427bc4785fc8bcb5d5976cc170c0d83fc05aae6927f67c60c85ed51822b1e",
+      "crc32": "6ecfebc3",
+      "compressedBytes": 81608
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/played-checkpoints.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/played-checkpoints.json",
+      "bytes": 76953,
+      "sha256": "8bd8034fe071314a325ce8a698fc672b05c12cba55d632bc0a84acea02ba63c3",
+      "crc32": "5125fa54",
+      "compressedBytes": 10158
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt2/report.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt2/report.json",
+      "bytes": 151217,
+      "sha256": "c34014b1b6efc60016c67056e69d7f6fcc0ccd4d06065741db5f6fc98eab6dbb",
+      "crc32": "f7e95cc6",
+      "compressedBytes": 59861
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/browser-receipts.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/browser-receipts.json",
+      "bytes": 741501,
+      "sha256": "b96e038ae8b02ac7889fcfbfefc1225a7d4e12150d8a248fc9f3e23ca35c93d6",
+      "crc32": "e3b85a51",
+      "compressedBytes": 83941
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-canvas-native-jaguar.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-canvas-native-jaguar.jpg",
+      "bytes": 107578,
+      "sha256": "e9950e84440cc61ace2221ca615f0e66dddfc1b318bd9ec471c3fc0b71499a42",
+      "crc32": "ef428bcd",
+      "compressedBytes": 97229
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-canvas-original-fallback.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-canvas-original-fallback.jpg",
+      "bytes": 107578,
+      "sha256": "e9950e84440cc61ace2221ca615f0e66dddfc1b318bd9ec471c3fc0b71499a42",
+      "crc32": "ef428bcd",
+      "compressedBytes": 97229
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-deployment-missing-optional.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-deployment-missing-optional.jpg",
+      "bytes": 97490,
+      "sha256": "db254f6b3e3f82e6bf63133777f5f77dcccadf8d7907f08f27f37bf54ab9ef14",
+      "crc32": "3b7fba3b",
+      "compressedBytes": 81077
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-freefall.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-freefall.jpg",
+      "bytes": 187705,
+      "sha256": "f6cfc8e91c82cccf0f403a363f720c7db48dd808c78e2939d19d4d08f255e43f",
+      "crc32": "9e847b81",
+      "compressedBytes": 179615
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-recaptured.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-recaptured.jpg",
+      "bytes": 223909,
+      "sha256": "e2777955d5d6891fb644df6c7bf1804a25bec461bc582483387851ec10bfd5fc",
+      "crc32": "2ef401d3",
+      "compressedBytes": 213022
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-returned.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-returned.jpg",
+      "bytes": 103253,
+      "sha256": "ce49e278d92bfd6304a2a69ef2f8fe28741cf95999618be3a873f9871b4428c2",
+      "crc32": "070c35ed",
+      "compressedBytes": 82814
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-secured.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-secured.jpg",
+      "bytes": 107968,
+      "sha256": "ddbf573e69aeb05463e505c47ff8fb4d3ae7a4730829c4b8b0c74bc14dcee40c",
+      "crc32": "b6f81a18",
+      "compressedBytes": 97411
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-stasis.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-jaguar-stasis.jpg",
+      "bytes": 111433,
+      "sha256": "6d5b0bc9be59c82ba41ec0b81e9be62d26bef1a451e08dd4d27e51c3ec9b8444",
+      "crc32": "cae42ffb",
+      "compressedBytes": 91769
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-required-terrain-blocked.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-required-terrain-blocked.jpg",
+      "bytes": 95972,
+      "sha256": "9291fbad957ed27fa02c2bff348f4e27de0fbbb8d850d307d3288d3eed092c5b",
+      "crc32": "14ac47e7",
+      "compressedBytes": 78989
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/desktop-required-terrain-recovered.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/desktop-required-terrain-recovered.jpg",
+      "bytes": 99338,
+      "sha256": "306e08bf39297a982be4cab5fdd8149d1d888f58f1d246e0257d2b3b0c2bb74c",
+      "crc32": "ff95ef46",
+      "compressedBytes": 83760
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/mobile-deployment-delayed-source.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/mobile-deployment-delayed-source.jpg",
+      "bytes": 54633,
+      "sha256": "a574770327252aee62026b0a9233c7af5b26945b1b5084c1542e8da82ff51947",
+      "crc32": "6ea128da",
+      "compressedBytes": 48213
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/mobile-deployment-loaded-native.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/mobile-deployment-loaded-native.jpg",
+      "bytes": 54633,
+      "sha256": "a574770327252aee62026b0a9233c7af5b26945b1b5084c1542e8da82ff51947",
+      "crc32": "6ea128da",
+      "compressedBytes": 48213
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/mobile-stasis-delayed-source.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/mobile-stasis-delayed-source.jpg",
+      "bytes": 51187,
+      "sha256": "e24cb77ca8448fd0c0fd1e37ae54f7422ee325ab962ef21c1d243058fce2db77",
+      "crc32": "2561ea00",
+      "compressedBytes": 47424
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/played-checkpoints.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/played-checkpoints.json",
+      "bytes": 76952,
+      "sha256": "d28c0902d26d57aa6ae3bfaa9be021cf3fb85062625186ba1dcdf447a2601b11",
+      "crc32": "339e3d92",
+      "compressedBytes": 10159
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-attempt3/report.json",
+      "originalSource": "outputs/reserve-native-models-v9-attempt3/report.json",
+      "bytes": 154806,
+      "sha256": "06842d32045bb6e2bc73f954edb9e772ed232cd11e84d4c2a71be4713dce9dde",
+      "crc32": "53922e73",
+      "compressedBytes": 60496
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/browser-receipts.json",
+      "originalSource": "outputs/reserve-native-models-v9-final/browser-receipts.json",
+      "bytes": 742982,
+      "sha256": "900db6e7a76201d0f1e5f78c9fd3676bdd3109cecac04b26215bd24aeddcbd80",
+      "crc32": "87cc6264",
+      "compressedBytes": 83939
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-canvas-native-jaguar.png",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-canvas-native-jaguar.png",
+      "bytes": 1762197,
+      "sha256": "c4671407cea1aa0519b868094d0f4477769cbed3d74f95445b55a0c81f6b78cf",
+      "crc32": "6bdbb98b",
+      "compressedBytes": 1762027
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-canvas-original-fallback.png",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-canvas-original-fallback.png",
+      "bytes": 1753387,
+      "sha256": "4971bf2080e1ddbeebae22f8cb8746312a201ee0fdf55b5e727c5447f5f7b289",
+      "crc32": "3b69c28b",
+      "compressedBytes": 1753290
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-deployment-missing-optional.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-deployment-missing-optional.jpg",
+      "bytes": 97498,
+      "sha256": "d67e8b397e11249a263e95363999221875f467394000dca28ee3b8950aba8973",
+      "crc32": "20ef703c",
+      "compressedBytes": 81099
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-jaguar-freefall.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-jaguar-freefall.jpg",
+      "bytes": 185200,
+      "sha256": "87d26418e782f22e9dab4d8f57bea935a54223b8dcbbd87cbcbf5196f68fd140",
+      "crc32": "7d357314",
+      "compressedBytes": 177288
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-jaguar-recaptured.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-jaguar-recaptured.jpg",
+      "bytes": 223087,
+      "sha256": "24711dc3e69091bde4863fe447e912cf9a1d6d905343eae3e816fb2c7623dd14",
+      "crc32": "d72b2317",
+      "compressedBytes": 212260
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-jaguar-returned.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-jaguar-returned.jpg",
+      "bytes": 103252,
+      "sha256": "523f823298a61400c698b2c8adfda58ae14ed7eaa8e3d7d691b31ce8078effda",
+      "crc32": "ccd3e441",
+      "compressedBytes": 82787
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-jaguar-secured.png",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-jaguar-secured.png",
+      "bytes": 1793672,
+      "sha256": "a9c28cd134b522194dd0db8e1d89632d187780ca4d84e4c991f008e2271321ce",
+      "crc32": "22bcb2bb",
+      "compressedBytes": 1793644
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-jaguar-stasis.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-jaguar-stasis.jpg",
+      "bytes": 103331,
+      "sha256": "93cde77875ea7154f6f48ba18beb1d6fb714204ae461a0d67228eb835b56d5bf",
+      "crc32": "cccf04ce",
+      "compressedBytes": 85038
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-required-terrain-blocked.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-required-terrain-blocked.jpg",
+      "bytes": 95972,
+      "sha256": "9291fbad957ed27fa02c2bff348f4e27de0fbbb8d850d307d3288d3eed092c5b",
+      "crc32": "14ac47e7",
+      "compressedBytes": 78989
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/desktop-required-terrain-recovered.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/desktop-required-terrain-recovered.jpg",
+      "bytes": 99325,
+      "sha256": "74bc55c7fa9f3ea63ae59f3bd60e6e79dfcb03251f836decffc34f50d11823d0",
+      "crc32": "c65f4ed3",
+      "compressedBytes": 83756
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/mobile-deployment-delayed-source.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/mobile-deployment-delayed-source.jpg",
+      "bytes": 54641,
+      "sha256": "776a68ac1452bd714e3210d3bffa6865b6c23a2dfaefacffd085a6b8a9cd3824",
+      "crc32": "b69c8be5",
+      "compressedBytes": 48231
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/mobile-deployment-loaded-native.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/mobile-deployment-loaded-native.jpg",
+      "bytes": 54641,
+      "sha256": "776a68ac1452bd714e3210d3bffa6865b6c23a2dfaefacffd085a6b8a9cd3824",
+      "crc32": "b69c8be5",
+      "compressedBytes": 48231
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/mobile-stasis-delayed-source.jpg",
+      "originalSource": "outputs/reserve-native-models-v9-final/mobile-stasis-delayed-source.jpg",
+      "bytes": 41600,
+      "sha256": "a6dcb731aabc6541927a5e07a707f9246ec0f0054b2d6474cbbbe732f8e00c1f",
+      "crc32": "424885d4",
+      "compressedBytes": 39009
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/played-checkpoints.json",
+      "originalSource": "outputs/reserve-native-models-v9-final/played-checkpoints.json",
+      "bytes": 76952,
+      "sha256": "793efbd913f5ee9d17c3eb59061a7f61086298639d35914ff3bec306b6e3646b",
+      "crc32": "380938ea",
+      "compressedBytes": 10156
+    },
+    {
+      "path": "outputs/reserve-native-models-v9-final/report.json",
+      "originalSource": "outputs/reserve-native-models-v9-final/report.json",
+      "bytes": 156526,
+      "sha256": "9c38f509e0b31c298949540d16edc065e9cee81fb1f6898c1bec420098da61c8",
+      "crc32": "558a50fa",
+      "compressedBytes": 61023
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/browser-new-asset-inputs.json",
+      "originalSource": "outputs/reserve-native-v9-local/browser-new-asset-inputs.json",
+      "bytes": 303,
+      "sha256": "8b174c26ecac2a5149f89d50b59b1e313a36e6d011dfd58639b0a8207ec02ff7",
+      "crc32": "0bf38507",
+      "compressedBytes": 142
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/catalogue-tests.log",
+      "originalSource": "outputs/reserve-native-v9-local/catalogue-tests.log",
+      "bytes": 2857,
+      "sha256": "a4f6b52a7b15252b04fc22ce106c41dd5393a9bb00d9da02d558439998fb0ce7",
+      "crc32": "ed6b1e01",
+      "compressedBytes": 1375
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/declaration-additions.json",
+      "originalSource": "outputs/reserve-native-v9-local/declaration-additions.json",
+      "bytes": 4060,
+      "sha256": "410b55a1b4e4a77df27105a2be1d4eabf980efb3a72b0326b40da70af43246fb",
+      "crc32": "731363fc",
+      "compressedBytes": 813
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/field-tests.log",
+      "originalSource": "outputs/reserve-native-v9-local/field-tests.log",
+      "bytes": 6545,
+      "sha256": "9111a38e5781daf7bde219a6f4f92d382d4b4363587901746ded63001551d325",
+      "crc32": "93fa6a81",
+      "compressedBytes": 2856
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/lint-final-targets.txt",
+      "originalSource": "outputs/reserve-native-v9-local/lint-final-targets.txt",
+      "bytes": 1051,
+      "sha256": "af1d2460663791c197504a653261118b1e12d816a00b2a6f66dd6eefebcee23c",
+      "crc32": "1a2a2d8a",
+      "compressedBytes": 339
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/lint-final.log",
+      "originalSource": "outputs/reserve-native-v9-local/lint-final.log",
+      "bytes": 167,
+      "sha256": "3141af39e0eb86edd2033ccadfa3621e1dff32544c5c974a6f25555f3139e575",
+      "crc32": "0b63a5e4",
+      "compressedBytes": 142
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/lint-targets.txt",
+      "originalSource": "outputs/reserve-native-v9-local/lint-targets.txt",
+      "bytes": 902,
+      "sha256": "6a3f4e1d93075724a7228d06818e2880071cea7eabc6ce037a037f5573e96a70",
+      "crc32": "bbcefe98",
+      "compressedBytes": 307
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/lint.log",
+      "originalSource": "outputs/reserve-native-v9-local/lint.log",
+      "bytes": 167,
+      "sha256": "3141af39e0eb86edd2033ccadfa3621e1dff32544c5c974a6f25555f3139e575",
+      "crc32": "0b63a5e4",
+      "compressedBytes": 142
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/native-export-check.log",
+      "originalSource": "outputs/reserve-native-v9-local/native-export-check.log",
+      "bytes": 139,
+      "sha256": "6a8f419b6492eac02118af1f02497bdee05b9a2a71655cc52a5dc5b63e40204f",
+      "crc32": "01d0a7b0",
+      "compressedBytes": 118
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/regressions-final.log",
+      "originalSource": "outputs/reserve-native-v9-local/regressions-final.log",
+      "bytes": 12764,
+      "sha256": "b0ab8bc3e791c6fea94c3902c066d21320186e8e34f8c373df2e79dbbd4b9bc9",
+      "crc32": "294b5b00",
+      "compressedBytes": 5426
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/regressions.log",
+      "originalSource": "outputs/reserve-native-v9-local/regressions.log",
+      "bytes": 8862,
+      "sha256": "85e506d93498b4915ae05214a58dd4e554e0896745efd3f53d4cb8e69dca5117",
+      "crc32": "0ee84c84",
+      "compressedBytes": 3892
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/types-final.json",
+      "originalSource": "outputs/reserve-native-v9-local/types-final.json",
+      "bytes": 226364,
+      "sha256": "55df6bce614fbb1e43119cce2bba41766546c33b61b1c31ccd470be50fd26a14",
+      "crc32": "0145988d",
+      "compressedBytes": 83808
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/types-final.log",
+      "originalSource": "outputs/reserve-native-v9-local/types-final.log",
+      "bytes": 1279,
+      "sha256": "e1370f12c3440ff64380d13688c84f150d95751d39f51b1aa6634422f327b06f",
+      "crc32": "cd7b63e2",
+      "compressedBytes": 312
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/types.json",
+      "originalSource": "outputs/reserve-native-v9-local/types.json",
+      "bytes": 226980,
+      "sha256": "1f17f95feb364f0d58af6e528444ff90dfb6b68531a6d437362cf7d9f2ed147e",
+      "crc32": "432e2cc8",
+      "compressedBytes": 83968
+    },
+    {
+      "path": "outputs/reserve-native-v9-local/types.log",
+      "originalSource": "outputs/reserve-native-v9-local/types.log",
+      "bytes": 1903,
+      "sha256": "d2320923a0ed98c4a257b548c0d14f9fcdc24a600f8581836024c6e9c7a9f770",
+      "crc32": "399794c7",
+      "compressedBytes": 465
+    },
+    {
+      "path": "production/reserve-isles-v9-20261211/README.md",
+      "originalSource": "production/reserve-isles-v9-20261211/README.md",
+      "bytes": 5550,
+      "sha256": "907a891d3868fc65741768c2e910cd00bfc023217d077a8194db172105d19808",
+      "crc32": "054079c5",
+      "compressedBytes": 2660
+    },
+    {
+      "path": "production/reserve-isles-v9-20261211/contact-sheet.png",
+      "originalSource": "production/reserve-isles-v9-20261211/contact-sheet.png",
+      "bytes": 627970,
+      "sha256": "2d3a1a99dccb134bf171269bf7994282941f82286cfaa0732367a633aa87c0d9",
+      "crc32": "d51b61a2",
+      "compressedBytes": 619021
+    },
+    {
+      "path": "production/reserve-isles-v9-20261211/export-receipt.json",
+      "originalSource": "production/reserve-isles-v9-20261211/export-receipt.json",
+      "bytes": 9543,
+      "sha256": "451ccef1ff3156589581f21cd787b7575b929e31b8a1900f9a9783f361b701a5",
+      "crc32": "31b9bf8a",
+      "compressedBytes": 2391
+    },
+    {
+      "path": "verification/input-verification.json",
+      "originalSource": "new verification record: input-verification.json",
+      "bytes": 555439,
+      "sha256": "f3c9b04930e9c302edefab79e0eb0c345067f7f68a0c9d93d1034560f0a628dc",
+      "crc32": "d75563d9",
+      "compressedBytes": 108612
+    },
+    {
+      "path": "verification/native-and-quality-verification.json",
+      "originalSource": "new verification record: native-and-quality-verification.json",
+      "bytes": 21575,
+      "sha256": "c1cb3b1c846c39cac739022cfe3ea33f3b699b7432088e8a5952302a42df4f1f",
+      "crc32": "434e4a16",
+      "compressedBytes": 4210
+    },
+    {
+      "path": "verification/quality-execution-receipt.json",
+      "originalSource": "new verification record: quality-execution-receipt.json",
+      "bytes": 3802,
+      "sha256": "47fd723a40c75a4aafa072dc430811ab11a5936e703ff277c2caa3a27d15f6dd",
+      "crc32": "62d83e00",
+      "compressedBytes": 1114
+    }
+  ]
+}

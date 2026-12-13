@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10T12:20:58.428489+00:00",
+  "status": "domain-and-browser-passed",
+  "node": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-controls-v260.test.mjs tests/homeworld-traversal-profiles-v251.test.mjs tests/homeworld-traversal-supports-v258.test.mjs",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "log": "node-tests.tap",
+    "logSha256": "7c32d8e7ace1bf540019865aec085b5b77d68d6514bc45b89ca103c0c8d7a42a",
+    "note": "V258 renderer AST checks ran before the root Canopy renderer extension; root owns the final regression of those extracted-function mocks."
+  },
+  "anatomy": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/traversal-anatomy-inspection-v260.test.mjs",
+    "passed": 2,
+    "failed": 0,
+    "log": "anatomy-tests.tap",
+    "logSha256": "4f82f36886e1b788e1dc27d9ef15f8d108b545775a4a1ffd9056a626eccd5206"
+  },
+  "matrix": {
+    "configurations": 9630,
+    "appearanceRequests": 107,
+    "nativeMorphs": 6,
+    "modularVariants": 83,
+    "adjustedConfigurations": 4760,
+    "maximumPasses": 1,
+    "worstHandError": 9.99228254424098e-06,
+    "worstOriginalErrorAtZoom1": 10.146655253665264,
+    "maximumAdjustmentAtZoom1": 10.607431238938355,
+    "worstFootError": 5.1237965343830035e-14
+  },
+  "browser": {
+    "command": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-traversal-controls-v260.mjs",
+    "status": "passed",
+    "caseCount": 120,
+    "assetCount": 66,
+    "report": "browser/latest-report.json",
+    "reportSha256": "5bfbc8439ac15f6a1a7c3dfbb92f3e8a64de6ebdf6eb7bd1f1f6c3b9d84f83f8",
+    "sourceChangesDuringRun": [],
+    "visualReview": "visual-review.json"
+  },
+  "eslint": {
+    "productionAndTestsLog": "eslint.log",
+    "productionAndTestsLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "browserScriptFinalLog": "browser-lint-final.log",
+    "browserScriptFinalLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "errors": 0,
+    "warnings": 0,
+    "note": "The first recipe lint reported an unused destructuring binding; it was removed after browser execution. No bundled production source changed."
+  },
+  "sourceSha256": {
+    "app/game/homeworldTraversalGripFitV260.ts": "d20d9eaef2739360f92c4c70f5295198af94ac40826321fc07265d674cc1624c",
+    "app/game/homeworldTraversalRiderV246.ts": "4f0fd1716c4e53e186d91c281da4eebb704c4f9e3068c9d412793727c45dbef3",
+    "app/game/homeworldTraversalProfilesV252.ts": "dcc22d229e3365a92fa45cc7b36efe16356d64105174cd04e87e8256fba3dbd7",
+    "app/game/homeworldTraversalAvatarV246.ts": "f8d1ba07ac1e02f3d62213e7f2cebfa7bde209616cc5c142deb41d3ecb5c496c",
+    "app/game/data/homeworldTraversalProfilesV251.json": "0f4c20cda1cbfd1ab5a7df115adf8c3452c7860df950186fddf2565f9c2eb456",
+    "app/game/data/homeworldTraversalProfilesV252.json": "b7f1b417bd6d0a0338af355bd4e249fbd35763e65d99e21ee7b9249ae4144e67",
+    "tests/homeworld-traversal-controls-v260.test.mjs": "7b3246521b4b63666b130eb72c1af21b99076c1e85f40a9df2a5887757c1a911",
+    "tests/traversal-anatomy-inspection-v260.test.mjs": "2ca4a87261e02eeb2d1bcf56a1d7e0873034c800c0ec490f36b4537eed9c8e94",
+    "tests/homeworld-traversal-profiles-v251.test.mjs": "a9d33153d49478d4c4a02631adbef1069b2a96696cba3c622d2dad03180a06c9"
+  },
+  "limits": [
+    "No full Next build or campaign run claimed.",
+    "Art remains generated-unvalidated and not-certified-1-to-1.",
+    "The new Canopy harness is verified separately by the root task."
+  ]
+}

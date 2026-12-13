@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "scope": "V282 proof package, including raw intermediate failures; does not fingerprint itself.",
+  "files": [
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/generation-receipt.json",
+      "bytes": 2480,
+      "sha256": "5c3080ebc61aa63edb843d5c3aafdfe06e9350b3924616d541e1345d83eebd87"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/generation-request.json",
+      "bytes": 2253,
+      "sha256": "b50a57d8a27e24ef8537aac4c3c7fdffd5d130f400c270eb1bf3de8118468a88"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/independent-crossbolt-alpha-v282.json",
+      "bytes": 769,
+      "sha256": "9770929c8c84c0738f7c90eaa6c5a55cdc7ccb2a77c6d65e6c823698c90864b3"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/independent-crossbolt-visual-review-v282.json",
+      "bytes": 4392,
+      "sha256": "866947cea635f44f36d716d4b4f76e6cac1e05133c4548e2495a682df3df7d36"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/native-render/crossbolt-native.png",
+      "bytes": 1758482,
+      "sha256": "ded50b4807fd8ee9ab747737923bd2f4b2510e22dab80f31322dd3f919fb2f97"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/native-render/report.json",
+      "bytes": 158616,
+      "sha256": "63933cb77dd5c3d48098ce1ba5ee4225a98bb2ebbdb121e0d22b2f7239ddc3b3"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/native-render-initial/crossbolt-native.png",
+      "bytes": 1758482,
+      "sha256": "ded50b4807fd8ee9ab747737923bd2f4b2510e22dab80f31322dd3f919fb2f97"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/native-render-initial/report.json",
+      "bytes": 158616,
+      "sha256": "ff2371ae2165c1afa8790c30f0a5c2643c0960ca9638391a05d05fd69b6ff32c"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/art/native-render-interrupted/report.json",
+      "bytes": 98545,
+      "sha256": "d978967e52655b662ebd9e4379b2a0f72144bb8b77cb7fe1def60c7ccbe2e187"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-after.log",
+      "bytes": 5008,
+      "sha256": "ae606a96463ee2de59963e8dccb34cb714cb2a9c06315a0a320e754ad7275eb2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-before-initial.log",
+      "bytes": 2562,
+      "sha256": "57dd4cc7d527802c05a74fe639ea21e7d94c63e4b9f41835250f1edf1cd491f8"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-before.log",
+      "bytes": 5923,
+      "sha256": "1a69845c5a377103827f45d8121079efd0da896bf7811e9fcdfc59a4f55cf44d"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-review-v282.json",
+      "bytes": 4528,
+      "sha256": "0b99ecf9954dd234654050df0597216cd72ca54f659723a83a54fd162b114774"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-types.log",
+      "bytes": 198,
+      "sha256": "4f439fa58bd6c35f58f5672ce2478251e76dc1a806811a2501078f19d9785c6b"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/after-and-regression.log",
+      "bytes": 3506,
+      "sha256": "23a93141953607a358d5401da5c9ef2bd9cdb907c7db741e9310f897d46532a2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/attempts/anchor-only.log",
+      "bytes": 4014,
+      "sha256": "aa956ee1952fc022827d164710be255743985a9c8e7702a99e000997a4374eec"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/attempts/contact-return-type.log",
+      "bytes": 1891,
+      "sha256": "9b1ac1ddf945b5c725896bf9bc908c91904b31688b1c316130f82c60e76c37f6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/attempts/initial-three-after.log",
+      "bytes": 497,
+      "sha256": "e43b3a5d99e0e9c9e80da3a696330349aa54a9da46074470e7cebfd236702ea6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/attempts/initial-three-before.log",
+      "bytes": 3976,
+      "sha256": "c01db7bba3073988f9be04187fc7bee3926fac5e25641b3a2c332702eee8d309"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/baseline-carried-lure.test.mjs",
+      "bytes": 11834,
+      "sha256": "2877414e44554f1d6bf5e17766b5c9697a544c1d43940f4ebdbaf136b52968fb"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/before.log",
+      "bytes": 6334,
+      "sha256": "64e3fe51cccd29e619489b7a120de4cf7e31dc4cb7fd95b77962f073485c07d5"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/gameplay-functions.json",
+      "bytes": 7231,
+      "sha256": "81720aa937d27c58f2ceb2ac3428c3f2951f27621abe1602ff911946cbcfd87d"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/gameplay-corpse-lure/review.json",
+      "bytes": 6045,
+      "sha256": "2ce48efca56246e7ebe23aeae17abf844069d57d67f6ae687f67e0de693f143a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/crossbolt-cleanup-rejection.json",
+      "bytes": 395,
+      "sha256": "c82968510869d29e1b251f3756cc441c46db0256066a5d6ded8f262d3d7ace33"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/exact-ci-step-v282.log",
+      "bytes": 26804,
+      "sha256": "ec4dc9464bf861858ac43f391429360e6c308f38b4b113b5f7b526da3384e2bc"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/audio-interruption-v279.json",
+      "bytes": 3815,
+      "sha256": "5e1831fa093cb9a4954a6dabac9ad4dc4433d7d8a455ba487cdde1c2c764f9bd"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/isles-audio-v280.json",
+      "bytes": 4538,
+      "sha256": "1e2d669293e6227a787b785c09babec09fd866867855d82ce16970d3fef80f47"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/isles-vocal-occlusion-v281.json",
+      "bytes": 23858,
+      "sha256": "369901252303419e9aa679dfd5ae75fb0401c46edc8a669eab94b74810d2750d"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/oni-chain-v280/report.json",
+      "bytes": 10969,
+      "sha256": "1fa4bfcb15bb2f54c5f5ff3ddd357af144fa0164be55841f40e377decda4f42a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/phg-art-v280/report.json",
+      "bytes": 64846,
+      "sha256": "4d4efaf1bb760fd7de510cad55615acfc0782ec9ac816dc9694184d63051d9a3"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/preview-end-v279.json",
+      "bytes": 3563,
+      "sha256": "db710ba9aa6fb9d97bbcc18830fb4ec2ae8cd3f0d07f05ad8ee97c295c9d4237"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/report.json",
+      "bytes": 26243,
+      "sha256": "ca8fb5d4eba5ea8d0a132f4a398f5975708213bf26e98df66c97a1465719bf28"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/spatial-occlusion-v278.json",
+      "bytes": 2360,
+      "sha256": "4f4d09068897a1a2c2b122edca29e9f4ab509cd4cd8b49555be061edfbe4c3f8"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui/weapon-effects/verification.json",
+      "bytes": 5692,
+      "sha256": "dcb588ee60287eee58f66da44e74fc4ea821a77c43ff0a5c93bda91b85b00c5f"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/native-ui-artifact-receipt.json",
+      "bytes": 6819,
+      "sha256": "d359967f5cd1834a14101ff7c00a8c3b07d3af07a9a1dba59b6ca485318ac73a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/review.json",
+      "bytes": 5396,
+      "sha256": "5d0d6932e377f65c1b27ba3ad6333b03116f4aa58a777f2bfebcf26879629406"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/v282-ast-harness-before.log",
+      "bytes": 5632078,
+      "sha256": "30ed2360058fcaaf2a39525794485d894f6d0e7821420bb5fa59c07f8e32f97e"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/weapon-runtime-149149814545.log",
+      "bytes": 66491,
+      "sha256": "0cc3132fa7f7dfa8891d3bead72281c8ffee85e69f90e69c48242bdc27f78b91"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/world-collision-and-render-after.log",
+      "bytes": 10967,
+      "sha256": "4ad9d275b1662aad6f42a44cdc539a8cf1957c83055b0511ff57144552703443"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/ci-v281/world-collision-before.log",
+      "bytes": 1000,
+      "sha256": "7044ca4b85bf1f7c3a267adc9a9bcfe4a4d438da6df2a2f5cd90dcd3d5a2e133"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-browser-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-browser-initial-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-browser-initial.log",
+      "bytes": 1399,
+      "sha256": "e42aeb3a644a582abf077229e75c6589921559d0fcbd1dd52cbe1794be65acf1"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-browser-interrupted-exit.json",
+      "bytes": 16,
+      "sha256": "e153f5bd2ee7416d77570b30ba1de5bb9196c55f8d145e34df9dab12190ffe43"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-browser-interrupted.log",
+      "bytes": 723,
+      "sha256": "1a908482e3aef8b56f162df9a66928d221624616565768eb1df155c3e4488bec"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-browser.log",
+      "bytes": 1399,
+      "sha256": "e42aeb3a644a582abf077229e75c6589921559d0fcbd1dd52cbe1794be65acf1"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/crossbolt-integration-v282.json",
+      "bytes": 3974,
+      "sha256": "6448e9f52c2611e0be58b526206f0ed09d7f88807262d618187f17e2f98ff1af"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/final-browser-source-match.json",
+      "bytes": 258,
+      "sha256": "a08dc3a83419383f83a904188fd98a06f2ecdfde7dae0e225a6ec1792c08617b"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-cache-experiment.patch",
+      "bytes": 4496,
+      "sha256": "fd8b207a90683de8dd277a704d6458137fd303204e05133debd2342d58285a95"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-cached-memory.jsonl",
+      "bytes": 5156,
+      "sha256": "41ba02cb5cd57a0bd2d74076c96ba6b70d133f11498e16e850d89d8f93c077ca"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-cached-process.json",
+      "bytes": 1042,
+      "sha256": "c61847198eb2220492546e866b48a9e2e897c756c04032a6b1a3efb96b8041c2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-cached-tap.log",
+      "bytes": 502,
+      "sha256": "9ff5a21d23ce60c674dad5e2cfc68ce2d18854d09cb4e8244108c9188c982854"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-isolated-tap.log",
+      "bytes": 504,
+      "sha256": "4cec63aacebddc6256fc1a3983a0557ed7144fec7706de8a9a1fb8e0addcbe18"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-termination-review.json",
+      "bytes": 6725,
+      "sha256": "9a032aefbe19c286593d7604c6cd53e337467aff254283279ccb3359373a4e09"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/lint.json",
+      "bytes": 1123,
+      "sha256": "c2c296f1eef2eb8d5a34064ae089c7bd414ebe71141fcbc7463f719cb895b4ff"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/lint.log",
+      "bytes": 178,
+      "sha256": "04976c58b21ccbe43efcd3acc7ddf64602e673519b7cd0e1e6fdc12709a7f233"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-png-preservation.json",
+      "bytes": 361,
+      "sha256": "68521493edc1c297f847ae1cf9002501c5cd2beb9bee309456c064ffe61579a7"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/corpse-lure-mobile.png",
+      "bytes": 144563,
+      "sha256": "1c5a54a8bc79c893353bb41cb10e7334354e9ecd65623a7bba6fde3a3d7b913b"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/management-desktop.png",
+      "bytes": 392495,
+      "sha256": "fd37255519fa3609ecea35d761e4c1bb04a8d0eebaf8aa93469052fd80d3aea2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/management-mobile.png",
+      "bytes": 138810,
+      "sha256": "3e644b85812e8492f2cb3a625f42504322ecceffd2c93e10a42d213dc13dbbac"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/motion-sensor-native.png",
+      "bytes": 869838,
+      "sha256": "a0a484ba06b8f8fba882c4dfaa6ce166aae75e1547abf3a505032759b7aab7a6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/native-diagnostics-v282.jsonl",
+      "bytes": 10001,
+      "sha256": "e25ae9ffce1283b9f10e66ce974879159049f6e5f175491270c414ad3514f10f"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui/report.json",
+      "bytes": 54861,
+      "sha256": "b5e386dc3ae0ba4cb496ca942981dd62fa21abe3cd5368a84cf298a18801a193"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial/corpse-lure-mobile.png",
+      "bytes": 144563,
+      "sha256": "1c5a54a8bc79c893353bb41cb10e7334354e9ecd65623a7bba6fde3a3d7b913b"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial/management-desktop.png",
+      "bytes": 392495,
+      "sha256": "fd37255519fa3609ecea35d761e4c1bb04a8d0eebaf8aa93469052fd80d3aea2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial/management-mobile.png",
+      "bytes": 138810,
+      "sha256": "3e644b85812e8492f2cb3a625f42504322ecceffd2c93e10a42d213dc13dbbac"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial/motion-sensor-native.png",
+      "bytes": 869838,
+      "sha256": "a0a484ba06b8f8fba882c4dfaa6ce166aae75e1547abf3a505032759b7aab7a6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial/native-diagnostics-v282.jsonl",
+      "bytes": 9964,
+      "sha256": "fa61c5946f7c3798d0a96721cc93c93f86ce18bfcb97825c6a2588f7be7b524f"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial/report.json",
+      "bytes": 54702,
+      "sha256": "058d522ce878e8b60fc11750e93de46e554f9a7659c54b14601c438a45354e68"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial-exit.json",
+      "bytes": 16,
+      "sha256": "982b9e9bfb10ffe83cad665807abcfd3fa97b37822db5ab7831157a499548a9e"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-initial.log",
+      "bytes": 4475,
+      "sha256": "0b01537f697176e74df9abe6bab5905c47c2fd612fa114baeea291637ad49ef1"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-interrupted/native-diagnostics-v282.jsonl",
+      "bytes": 2614,
+      "sha256": "e731c1643de9c5e645b776a7ca55f661a4d24fa09d0acb4b24cf7441a8a2c275"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-interrupted/report.json",
+      "bytes": 23574,
+      "sha256": "1bea87e43b895fb6d48ffc4b1bbd9413aeed47f5347c3a9311b2decb713d0129"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-interrupted-exit.json",
+      "bytes": 16,
+      "sha256": "e153f5bd2ee7416d77570b30ba1de5bb9196c55f8d145e34df9dab12190ffe43"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui-interrupted.log",
+      "bytes": 1703,
+      "sha256": "da4d84ca5cba6c72d22fe5957dd32a6beed65d50fe15f87e0b22f96efc7e63b5"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/native-ui.log",
+      "bytes": 4475,
+      "sha256": "0b01537f697176e74df9abe6bab5905c47c2fd612fa114baeea291637ad49ef1"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-exit.json",
+      "bytes": 148,
+      "sha256": "e53082573c244d48b74823366172f4696f33fda4955f6f60be9d622dbe08e0a7"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-initial-exit.json",
+      "bytes": 72,
+      "sha256": "1c5f5d143f9f5b2a6d82454ec1338a5485562897879590c89c96c282e3e6f3b8"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-initial.log",
+      "bytes": 43942,
+      "sha256": "e130b2149a61006718836bd284df7eff380efbd63e2bfed25ff6143becd98221"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-interrupted-exit.json",
+      "bytes": 72,
+      "sha256": "cc2022eb717dee46a9d70bf9158f219e05b870d2f4ffcde605e9c40b261405ef"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-interrupted.log",
+      "bytes": 38411,
+      "sha256": "343f4686e2b0348adf0d38a3b735b66507ff622a56f6fa554ef90f94c29b45e7"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-standalone-incomplete-exit.json",
+      "bytes": 148,
+      "sha256": "e53082573c244d48b74823366172f4696f33fda4955f6f60be9d622dbe08e0a7"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-standalone-incomplete.log",
+      "bytes": 38416,
+      "sha256": "78895bfd63c6afca0a1c35ec37689e17b26c5fc82b12848db09ff21a7c89d227"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation.log",
+      "bytes": 38416,
+      "sha256": "78895bfd63c6afca0a1c35ec37689e17b26c5fc82b12848db09ff21a7c89d227"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/prepublication-addendum.json",
+      "bytes": 643,
+      "sha256": "937dd8eb96bb80c123658c3a09b512a4a9b0f5425b1a0b1d4405054ad5f0c4de"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/qualification.json",
+      "bytes": 11939,
+      "sha256": "29953d7b97af640812c121dac4454158542cbfc5212d409f882f03fcf0a2a90e"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/suite-investigation-state.json",
+      "bytes": 903,
+      "sha256": "27c9d0e3437480d433bdb1752ee0182ffd15bd8c2000fb05c3c0aae6a80767b6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/typecheck-targeted.json",
+      "bytes": 2011,
+      "sha256": "1e1e0877d3e55ba994c3910326852f2e27f3663c03b4424c7c52d04b9237a631"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-0.stderr.log",
+      "bytes": 106,
+      "sha256": "197221206edfd442ba8d2edc41ded57305cc029e015280a0a85212f0238cacc6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-0.stdout.json",
+      "bytes": 76,
+      "sha256": "5f8d8d0dfae6a22c761144feb894f9f60e5d117111d74d8021e7ca4c146a2b18"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-1.stderr.log",
+      "bytes": 151,
+      "sha256": "b04a54501424fc515c15e33c9488578fb6c80680733587e0968d66292f50a868"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-1.stdout.json",
+      "bytes": 121,
+      "sha256": "6a54987332dcb0fae50445cd230edef917edb6a8ce908c6092ed0288e67828ec"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-2.stderr.log",
+      "bytes": 197,
+      "sha256": "f39f5e2a5a2898ac3ec622045a085b32eb7f0d2797b9954555b83aca6fac80de"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-2.stdout.json",
+      "bytes": 167,
+      "sha256": "4096f506c4b2b3a5bc670ca5d79fe996c4a769fbcfef06d258f6e7e242f63bc6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-face.stderr.log",
+      "bytes": 114,
+      "sha256": "cf10fd87961c4c6771938e9b66c8cb744bf743d13ea46cf7251f3255a6cc3c29"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/types-face.stdout.json",
+      "bytes": 84,
+      "sha256": "98e27fc1a12f97ed4529ffbb83d987cb8e8c79d282d41c11c848fa629bba0fee"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/carried-mimicry-independent-review-v282.json",
+      "bytes": 3276,
+      "sha256": "a200be1ddd99d25988d98b616d431c2ebc413283799116bd4b6fad55e317dc0f"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/carried-mimicry-independent.log",
+      "bytes": 739,
+      "sha256": "9c04a385962cdf183d8dd219b227840f957bf060b52a79721626a786a428d0aa"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/crossbolt-independent-native.log",
+      "bytes": 1098,
+      "sha256": "64c32b3b41656e4ca2e977fd66052160ec5f529a51745c005f3928d13b2864b1"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/crossbolt-independent-review.json",
+      "bytes": 5034,
+      "sha256": "a5229dbc32126f6313841a3b0ea8f43e2da7c1ab67fa5c023aadf80cd57c806a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-before-death-rewind.txt",
+      "bytes": 10685,
+      "sha256": "6b99b156b210acc9a3ef4f3b59169e52cb30c972c3ccbc24c7b5633448e3a4ab"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-before-deferred-disposal.txt",
+      "bytes": 12116,
+      "sha256": "e5b72770ed21cea455c39a39a4ab70d8c479516f43fe770a3032c9619de9f71f"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-death-rewind-after.log",
+      "bytes": 3954,
+      "sha256": "e1e0aabccbd96cc5920414888c513cd797d44f1abbafd1eebb4bb9cfff566496"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-death-rewind-before.log",
+      "bytes": 4085,
+      "sha256": "8505069a12201b17112842a3b79b12ba79e08dca27fb431e6978213f74991ed3"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-death-rewind-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-deferred-disposal-after.log",
+      "bytes": 4272,
+      "sha256": "72cb69f6f44e3100fb5b56d963933e88d5028c5a09555783ac3c92ff651b8139"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-deferred-disposal-before.log",
+      "bytes": 5084,
+      "sha256": "036e6a6ab47c2b2690c53f2c43a7decfde73c887c2ba71b42bd65ea30c8a0cd5"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-deferred-disposal-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-deferred-independent-review-v282.json",
+      "bytes": 2740,
+      "sha256": "29bb5adb8f00a61fffae6288458d2a117781b0c8b0ed8d374a5c802d72b4c6d2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-deferred-independent.log",
+      "bytes": 1796,
+      "sha256": "71d7a1a91c1c4cb09f054c07175e2f6d64c8cfe84345d806340bbd705067fa83"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-deferred-receipt-disposal-repair.json",
+      "bytes": 4140,
+      "sha256": "04e4dfe975c1e66bfe0a2e99bcbd20e2d5a9625fceccaba1fbe6bb3c621bf469"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/face-rewind-review-and-repair.json",
+      "bytes": 4891,
+      "sha256": "72e41a2c5293a8a5ffcf17b2e392fd50cef33a0b077c424a7d0cc85fccae0b57"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/prepublication-runtime-ci-review.json",
+      "bytes": 9008,
+      "sha256": "a3548e7e9600054fb70c6a8056603f232ca78f4c306e5b58cfc3f03187acd2bc"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/qa-and-gameplay-preservation-v282.json",
+      "bytes": 1757,
+      "sha256": "07c9d653c700154ed1bd108434e51b9b24d12d0e4b953293cf06bcf340b4ab4c"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/qa-diagnostics-initial-review-v282.json",
+      "bytes": 1307,
+      "sha256": "9694ac0cabfe014d81b590a4d217ea6b1e35f0ed42726572ee5cf2dfd2f0da98"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/qa-diagnostics-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/qa-diagnostics-regression.log",
+      "bytes": 810,
+      "sha256": "469b4389c73b7df6b16225224c85012d5a30d842931ee707e90736944a4b0958"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/qa-diagnostics-review-v282.json",
+      "bytes": 5297,
+      "sha256": "cbbbe259de73e8ac57fa0e3c437d531cd8e0697734decf0dde7e2829a36320a4"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/ship-flow-harness-independent-comparison.json",
+      "bytes": 7949,
+      "sha256": "0e44ab04818fb86ded4dd395b6fa60e0225d6ced13124c579a9d66899fed3fb5"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/reviews/ship-flow-harness-independent-review.json",
+      "bytes": 3189,
+      "sha256": "8e7358ac359356aeb6130a245bba0545db9610c0a6b46a61350758625534c4ba"
+    }
+  ]
+}

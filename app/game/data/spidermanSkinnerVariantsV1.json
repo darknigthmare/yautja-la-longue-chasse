@@ -1,0 +1,4776 @@
+{
+  "schemaVersion": 1,
+  "project": "Yautja — La Longue Chasse",
+  "productionDate": "2026-12-11",
+  "sourcePack": "predator-vs-spider-man-user-photos",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "registrationStatus": "working-placement",
+  "sourcePixelsEdited": false,
+  "variants": [
+    {
+      "id": "spiderman-hunter-01",
+      "name": "Chasseur 01 — Predator vs Spider-Man",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "description": "Chasseur du trio, avec biomask, dreads, armure et accessoires séparés.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/hunter-01-full-v3.png",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Les trois chasseurs ont des équipements distincts ; leur anatomie commune et leurs visages démasqués sont des reconstructions techniques, non attestées par les vues masquées. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1.",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 171
+        },
+        "torso": {
+          "x": 128,
+          "y": 171
+        },
+        "head": {
+          "x": 128,
+          "y": 88
+        },
+        "armBackUpper": {
+          "x": 92,
+          "y": 100
+        },
+        "armBackLower": {
+          "x": 73,
+          "y": 151
+        },
+        "handBack": {
+          "x": 56,
+          "y": 201
+        },
+        "armFrontUpper": {
+          "x": 166,
+          "y": 100
+        },
+        "armFrontLower": {
+          "x": 183,
+          "y": 151
+        },
+        "handFront": {
+          "x": 201,
+          "y": 201
+        },
+        "legBackUpper": {
+          "x": 106,
+          "y": 201
+        },
+        "legBackLower": {
+          "x": 99,
+          "y": 281
+        },
+        "footBack": {
+          "x": 98,
+          "y": 338
+        },
+        "legFrontUpper": {
+          "x": 151,
+          "y": 201
+        },
+        "legFrontLower": {
+          "x": 157,
+          "y": 281
+        },
+        "footFront": {
+          "x": 157,
+          "y": 338
+        }
+      },
+      "defaultPartIds": [
+        "spiderman-hunter-01-head",
+        "spiderman-hunter-01-torso",
+        "spiderman-hunter-01-pelvis",
+        "spiderman-hunter-01-upper-arm-back",
+        "spiderman-hunter-01-upper-arm-front",
+        "spiderman-hunter-01-forearm-back",
+        "spiderman-hunter-01-forearm-front",
+        "spiderman-hunter-01-hand-back",
+        "spiderman-hunter-01-hand-front",
+        "spiderman-hunter-01-thigh-back",
+        "spiderman-hunter-01-thigh-front",
+        "spiderman-hunter-01-shin-back",
+        "spiderman-hunter-01-shin-front",
+        "spiderman-hunter-01-foot-back",
+        "spiderman-hunter-01-foot-front",
+        "spiderman-hunter-01-dreads",
+        "spiderman-hunter-01-shoulder-back",
+        "spiderman-hunter-01-shoulder-front",
+        "spiderman-hunter-01-gauntlet-back",
+        "spiderman-hunter-01-gauntlet-front",
+        "spiderman-hunter-01-chest",
+        "spiderman-hunter-01-torso-net",
+        "spiderman-hunter-01-belt",
+        "spiderman-hunter-01-loincloth",
+        "spiderman-hunter-01-greave-back",
+        "spiderman-hunter-01-greave-front",
+        "spiderman-hunter-01-mask",
+        "spiderman-hunter-01-trophies"
+      ],
+      "weaponEntryIds": [
+        "spiderman-hunter-01-wristblades"
+      ]
+    },
+    {
+      "id": "spiderman-hunter-02",
+      "name": "Chasseur 02 — Predator vs Spider-Man",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "description": "Chasseur du trio, avec biomask, dreads, armure et accessoires séparés.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/hunter-02-full-v2.png",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Les trois chasseurs ont des équipements distincts ; leur anatomie commune et leurs visages démasqués sont des reconstructions techniques, non attestées par les vues masquées. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1.",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 171
+        },
+        "torso": {
+          "x": 128,
+          "y": 171
+        },
+        "head": {
+          "x": 128,
+          "y": 88
+        },
+        "armBackUpper": {
+          "x": 92,
+          "y": 100
+        },
+        "armBackLower": {
+          "x": 73,
+          "y": 151
+        },
+        "handBack": {
+          "x": 56,
+          "y": 201
+        },
+        "armFrontUpper": {
+          "x": 166,
+          "y": 100
+        },
+        "armFrontLower": {
+          "x": 183,
+          "y": 151
+        },
+        "handFront": {
+          "x": 201,
+          "y": 201
+        },
+        "legBackUpper": {
+          "x": 106,
+          "y": 201
+        },
+        "legBackLower": {
+          "x": 99,
+          "y": 281
+        },
+        "footBack": {
+          "x": 98,
+          "y": 338
+        },
+        "legFrontUpper": {
+          "x": 151,
+          "y": 201
+        },
+        "legFrontLower": {
+          "x": 157,
+          "y": 281
+        },
+        "footFront": {
+          "x": 157,
+          "y": 338
+        }
+      },
+      "defaultPartIds": [
+        "spiderman-hunter-02-head",
+        "spiderman-hunter-02-torso",
+        "spiderman-hunter-02-pelvis",
+        "spiderman-hunter-02-upper-arm-back",
+        "spiderman-hunter-02-upper-arm-front",
+        "spiderman-hunter-02-forearm-back",
+        "spiderman-hunter-02-forearm-front",
+        "spiderman-hunter-02-hand-back",
+        "spiderman-hunter-02-hand-front",
+        "spiderman-hunter-02-thigh-back",
+        "spiderman-hunter-02-thigh-front",
+        "spiderman-hunter-02-shin-back",
+        "spiderman-hunter-02-shin-front",
+        "spiderman-hunter-02-foot-back",
+        "spiderman-hunter-02-foot-front",
+        "spiderman-hunter-02-dreads",
+        "spiderman-hunter-02-shoulder-back",
+        "spiderman-hunter-02-shoulder-front",
+        "spiderman-hunter-02-gauntlet-back",
+        "spiderman-hunter-02-gauntlet-front",
+        "spiderman-hunter-02-chest",
+        "spiderman-hunter-02-torso-net",
+        "spiderman-hunter-02-belt",
+        "spiderman-hunter-02-loincloth",
+        "spiderman-hunter-02-greave-back",
+        "spiderman-hunter-02-greave-front",
+        "spiderman-hunter-02-mask",
+        "spiderman-hunter-02-chest-accent"
+      ],
+      "weaponEntryIds": [
+        "spiderman-hunter-02-multiblade"
+      ]
+    },
+    {
+      "id": "spiderman-hunter-03",
+      "name": "Chasseur 03 — Predator vs Spider-Man",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "description": "Chasseur du trio, avec biomask, dreads, armure et accessoires séparés.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/hunter-03-full-v2.png",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Les trois chasseurs ont des équipements distincts ; leur anatomie commune et leurs visages démasqués sont des reconstructions techniques, non attestées par les vues masquées. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1.",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 171
+        },
+        "torso": {
+          "x": 128,
+          "y": 171
+        },
+        "head": {
+          "x": 128,
+          "y": 88
+        },
+        "armBackUpper": {
+          "x": 92,
+          "y": 100
+        },
+        "armBackLower": {
+          "x": 73,
+          "y": 151
+        },
+        "handBack": {
+          "x": 56,
+          "y": 201
+        },
+        "armFrontUpper": {
+          "x": 166,
+          "y": 100
+        },
+        "armFrontLower": {
+          "x": 183,
+          "y": 151
+        },
+        "handFront": {
+          "x": 201,
+          "y": 201
+        },
+        "legBackUpper": {
+          "x": 106,
+          "y": 201
+        },
+        "legBackLower": {
+          "x": 99,
+          "y": 281
+        },
+        "footBack": {
+          "x": 98,
+          "y": 338
+        },
+        "legFrontUpper": {
+          "x": 151,
+          "y": 201
+        },
+        "legFrontLower": {
+          "x": 157,
+          "y": 281
+        },
+        "footFront": {
+          "x": 157,
+          "y": 338
+        }
+      },
+      "defaultPartIds": [
+        "spiderman-hunter-03-head",
+        "spiderman-hunter-03-torso",
+        "spiderman-hunter-03-pelvis",
+        "spiderman-hunter-03-upper-arm-back",
+        "spiderman-hunter-03-upper-arm-front",
+        "spiderman-hunter-03-forearm-back",
+        "spiderman-hunter-03-forearm-front",
+        "spiderman-hunter-03-hand-back",
+        "spiderman-hunter-03-hand-front",
+        "spiderman-hunter-03-thigh-back",
+        "spiderman-hunter-03-thigh-front",
+        "spiderman-hunter-03-shin-back",
+        "spiderman-hunter-03-shin-front",
+        "spiderman-hunter-03-foot-back",
+        "spiderman-hunter-03-foot-front",
+        "spiderman-hunter-03-dreads",
+        "spiderman-hunter-03-shoulder-back",
+        "spiderman-hunter-03-shoulder-front",
+        "spiderman-hunter-03-gauntlet-back",
+        "spiderman-hunter-03-gauntlet-front",
+        "spiderman-hunter-03-chest",
+        "spiderman-hunter-03-torso-net",
+        "spiderman-hunter-03-belt",
+        "spiderman-hunter-03-loincloth",
+        "spiderman-hunter-03-greave-back",
+        "spiderman-hunter-03-greave-front",
+        "spiderman-hunter-03-mask",
+        "spiderman-hunter-03-trophies"
+      ],
+      "weaponEntryIds": [
+        "spiderman-hunter-03-polearm"
+      ]
+    },
+    {
+      "id": "spiderman-skinner",
+      "name": "Skinner — Bad Blood",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "description": "Bad Blood avec tresse, harnais, épaulière à pointes et pièces amovibles.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/skinner-full-v3.png",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête de Skinner corrigée d’après les nouvelles couvertures : calotte basse et crête centrale ; torse et jambes de l’atlas gardent un léger motif en losanges. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1.",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 171
+        },
+        "torso": {
+          "x": 128,
+          "y": 171
+        },
+        "head": {
+          "x": 128,
+          "y": 88
+        },
+        "armBackUpper": {
+          "x": 92,
+          "y": 100
+        },
+        "armBackLower": {
+          "x": 73,
+          "y": 151
+        },
+        "handBack": {
+          "x": 56,
+          "y": 201
+        },
+        "armFrontUpper": {
+          "x": 166,
+          "y": 100
+        },
+        "armFrontLower": {
+          "x": 183,
+          "y": 151
+        },
+        "handFront": {
+          "x": 201,
+          "y": 201
+        },
+        "legBackUpper": {
+          "x": 106,
+          "y": 201
+        },
+        "legBackLower": {
+          "x": 99,
+          "y": 281
+        },
+        "footBack": {
+          "x": 98,
+          "y": 338
+        },
+        "legFrontUpper": {
+          "x": 151,
+          "y": 201
+        },
+        "legFrontLower": {
+          "x": 157,
+          "y": 281
+        },
+        "footFront": {
+          "x": 157,
+          "y": 338
+        }
+      },
+      "defaultPartIds": [
+        "spiderman-skinner-head",
+        "spiderman-skinner-torso",
+        "spiderman-skinner-pelvis",
+        "spiderman-skinner-upper-arm-back",
+        "spiderman-skinner-upper-arm-front",
+        "spiderman-skinner-forearm-back",
+        "spiderman-skinner-forearm-front",
+        "spiderman-skinner-hand-back",
+        "spiderman-skinner-hand-front",
+        "spiderman-skinner-thigh-back",
+        "spiderman-skinner-thigh-front",
+        "spiderman-skinner-shin-back",
+        "spiderman-skinner-shin-front",
+        "spiderman-skinner-foot-back",
+        "spiderman-skinner-foot-front",
+        "spiderman-skinner-dreads",
+        "spiderman-skinner-shoulder-back",
+        "spiderman-skinner-shoulder-front",
+        "spiderman-skinner-gauntlet-back",
+        "spiderman-skinner-gauntlet-front",
+        "spiderman-skinner-chest",
+        "spiderman-skinner-torso-net",
+        "spiderman-skinner-belt",
+        "spiderman-skinner-loincloth",
+        "spiderman-skinner-greave-back",
+        "spiderman-skinner-greave-front",
+        "spiderman-skinner-mask",
+        "spiderman-skinner-trophies",
+        "spiderman-skinner-upper-arm-armor-back"
+      ],
+      "weaponEntryIds": [
+        "spiderman-skinner-sword",
+        "spiderman-skinner-wristblade",
+        "spiderman-skinner-curved-hand-blade"
+      ]
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit",
+      "name": "Skinner — tenue en peaux de rats",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "description": "Skinner avec plusieurs petites peaux de rats assemblées en coiffe et mantelet, une grande tresse et un couvre-bouche gris-violet en peaux cousues. Le biomask reste facultatif.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Tête de Skinner corrigée d’après les nouvelles couvertures : calotte basse et crête centrale ; torse et jambes de l’atlas gardent un léger motif en losanges. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1. Cette tenue est une configuration du même Skinner, pas un cinquième personnage. La tenue porte par défaut la coiffe et le couvre-bouche sans biomask métallique ; celui-ci reste sélectionnable séparément, comme l’objet distinct visible à la main dans IMG_5660. V2 : la tête de rat géante est rejetée ; la coiffe et le mantelet assemblent plusieurs petites peaux. V3 : le couvre-bouche en peaux cousues est remonté devant les mandibules inférieures. Le préréglage expose désormais le torse et ses sangles ; le vêtement de visages reste une couche optionnelle indépendante, d’après IMG_5658. Les attaches cachées et la longueur inférieure du mantelet restent interprétées. La grande épaulière à pointes est laissée hors de cette sélection par défaut, derrière le mantelet ; la pièce reste sélectionnable.",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 171
+        },
+        "torso": {
+          "x": 128,
+          "y": 171
+        },
+        "head": {
+          "x": 128,
+          "y": 88
+        },
+        "armBackUpper": {
+          "x": 92,
+          "y": 100
+        },
+        "armBackLower": {
+          "x": 73,
+          "y": 151
+        },
+        "handBack": {
+          "x": 56,
+          "y": 201
+        },
+        "armFrontUpper": {
+          "x": 166,
+          "y": 100
+        },
+        "armFrontLower": {
+          "x": 183,
+          "y": 151
+        },
+        "handFront": {
+          "x": 201,
+          "y": 201
+        },
+        "legBackUpper": {
+          "x": 106,
+          "y": 201
+        },
+        "legBackLower": {
+          "x": 99,
+          "y": 281
+        },
+        "footBack": {
+          "x": 98,
+          "y": 338
+        },
+        "legFrontUpper": {
+          "x": 151,
+          "y": 201
+        },
+        "legFrontLower": {
+          "x": 157,
+          "y": 281
+        },
+        "footFront": {
+          "x": 157,
+          "y": 338
+        }
+      },
+      "defaultPartIds": [
+        "spiderman-skinner-rat-outfit-head",
+        "spiderman-skinner-rat-outfit-torso",
+        "spiderman-skinner-rat-outfit-pelvis",
+        "spiderman-skinner-rat-outfit-upper-arm-back",
+        "spiderman-skinner-rat-outfit-upper-arm-front",
+        "spiderman-skinner-rat-outfit-forearm-back",
+        "spiderman-skinner-rat-outfit-forearm-front",
+        "spiderman-skinner-rat-outfit-hand-back",
+        "spiderman-skinner-rat-outfit-hand-front",
+        "spiderman-skinner-rat-outfit-thigh-back",
+        "spiderman-skinner-rat-outfit-thigh-front",
+        "spiderman-skinner-rat-outfit-shin-back",
+        "spiderman-skinner-rat-outfit-shin-front",
+        "spiderman-skinner-rat-outfit-foot-back",
+        "spiderman-skinner-rat-outfit-foot-front",
+        "spiderman-skinner-rat-outfit-dreads",
+        "spiderman-skinner-rat-outfit-shoulder-back",
+        "spiderman-skinner-rat-outfit-gauntlet-back",
+        "spiderman-skinner-rat-outfit-gauntlet-front",
+        "spiderman-skinner-rat-outfit-chest",
+        "spiderman-skinner-rat-outfit-torso-net",
+        "spiderman-skinner-rat-outfit-belt",
+        "spiderman-skinner-rat-outfit-loincloth",
+        "spiderman-skinner-rat-outfit-greave-back",
+        "spiderman-skinner-rat-outfit-greave-front",
+        "spiderman-skinner-rat-outfit-trophies",
+        "spiderman-skinner-rat-outfit-upper-arm-armor-back",
+        "spiderman-skinner-rat-outfit-cape",
+        "spiderman-skinner-rat-outfit-neck-wrap",
+        "spiderman-skinner-rat-outfit-head-crown"
+      ],
+      "weaponEntryIds": [
+        "spiderman-skinner-sword",
+        "spiderman-skinner-wristblade",
+        "spiderman-skinner-curved-hand-blade"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "spiderman-hunter-01-head",
+      "variantId": "spiderman-hunter-01",
+      "slot": "head",
+      "name": "Tête · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "head",
+      "z": 36,
+      "placement": {
+        "x": 102,
+        "y": 25,
+        "width": 52,
+        "height": 73
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 82,
+        "y": 23,
+        "width": 196,
+        "height": 274,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-torso",
+      "variantId": "spiderman-hunter-01",
+      "slot": "torso",
+      "name": "Torse · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "torso",
+      "z": 34,
+      "placement": {
+        "x": 86,
+        "y": 79,
+        "width": 84,
+        "height": 90
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 356,
+        "y": 23,
+        "width": 266,
+        "height": 278,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-pelvis",
+      "variantId": "spiderman-hunter-01",
+      "slot": "pelvis",
+      "name": "Bassin · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "pelvis",
+      "z": 32,
+      "placement": {
+        "x": 90,
+        "y": 161,
+        "width": 76,
+        "height": 63
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 678,
+        "y": 94,
+        "width": 242,
+        "height": 201,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-upper-arm-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armBackUpper",
+      "z": 26,
+      "placement": {
+        "x": 63,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1031,
+        "y": 25,
+        "width": 153,
+        "height": 266,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-upper-arm-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "upper-arm-front",
+      "name": "Bras avant · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armFrontUpper",
+      "z": 44,
+      "placement": {
+        "x": 152,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 108,
+        "y": 334,
+        "width": 148,
+        "height": 259,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-forearm-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armBackLower",
+      "z": 28,
+      "placement": {
+        "x": 50,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 412,
+        "y": 336,
+        "width": 135,
+        "height": 251,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-forearm-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armFrontLower",
+      "z": 46,
+      "placement": {
+        "x": 175,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 718,
+        "y": 336,
+        "width": 133,
+        "height": 251,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-hand-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "hand-back",
+      "name": "Main arrière · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "handBack",
+      "z": 30,
+      "placement": {
+        "x": 35,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1015,
+        "y": 339,
+        "width": 173,
+        "height": 241,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-hand-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "hand-front",
+      "name": "Main avant · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "handFront",
+      "z": 50,
+      "placement": {
+        "x": 180,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 86,
+        "y": 642,
+        "width": 173,
+        "height": 240,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-thigh-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legBackUpper",
+      "z": 20,
+      "placement": {
+        "x": 83,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 397,
+        "y": 629,
+        "width": 139,
+        "height": 265,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-thigh-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "thigh-front",
+      "name": "Cuisse avant · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 130,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 726,
+        "y": 629,
+        "width": 139,
+        "height": 265,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-shin-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "shin-back",
+      "name": "Jambe arrière · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legBackLower",
+      "z": 22,
+      "placement": {
+        "x": 85,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1041,
+        "y": 624,
+        "width": 101,
+        "height": 271,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-shin-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "shin-front",
+      "name": "Jambe avant · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legFrontLower",
+      "z": 40,
+      "placement": {
+        "x": 144,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 123,
+        "y": 925,
+        "width": 102,
+        "height": 277,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-foot-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "foot-back",
+      "name": "Pied arrière · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "footBack",
+      "z": 24,
+      "placement": {
+        "x": 72,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 388,
+        "y": 959,
+        "width": 167,
+        "height": 222,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-foot-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "foot-front",
+      "name": "Pied avant · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "footFront",
+      "z": 42,
+      "placement": {
+        "x": 137,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 704,
+        "y": 959,
+        "width": 173,
+        "height": 223,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-dreads",
+      "variantId": "spiderman-hunter-01",
+      "slot": "dreads",
+      "name": "Dreads",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 88,
+        "y": 23,
+        "width": 80,
+        "height": 112
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 331,
+        "y": 16,
+        "width": 282,
+        "height": 303,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-shoulder-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 68,
+        "y": 86,
+        "width": 43,
+        "height": 41
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 651,
+        "y": 41,
+        "width": 265,
+        "height": 254,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-shoulder-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "armFrontUpper",
+      "z": 54,
+      "placement": {
+        "x": 155,
+        "y": 88,
+        "width": 36,
+        "height": 31
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 975,
+        "y": 81,
+        "width": 231,
+        "height": 187,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-gauntlet-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "armBackLower",
+      "z": 31,
+      "placement": {
+        "x": 58,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 85,
+        "y": 326,
+        "width": 148,
+        "height": 284,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 19,
+        "pivot": {
+          "x": 73,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-gauntlet-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "armFrontLower",
+      "z": 52,
+      "placement": {
+        "x": 168,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 395,
+        "y": 323,
+        "width": 145,
+        "height": 287,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": -19,
+        "pivot": {
+          "x": 183,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-chest",
+      "variantId": "spiderman-hunter-01",
+      "slot": "chest",
+      "name": "Harnais",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "torso",
+      "z": 37,
+      "placement": {
+        "x": 88,
+        "y": 84,
+        "width": 80,
+        "height": 83
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 633,
+        "y": 330,
+        "width": 292,
+        "height": 283,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-torso-net",
+      "variantId": "spiderman-hunter-01",
+      "slot": "torso-net",
+      "name": "Filet du torse",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "torso",
+      "z": 35,
+      "placement": {
+        "x": 87,
+        "y": 81,
+        "width": 82,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 987,
+        "y": 323,
+        "width": 226,
+        "height": 294,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-belt",
+      "variantId": "spiderman-hunter-01",
+      "slot": "belt",
+      "name": "Ceinture",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "pelvis",
+      "z": 57,
+      "placement": {
+        "x": 87,
+        "y": 158,
+        "width": 82,
+        "height": 22
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 18,
+        "y": 710,
+        "width": 286,
+        "height": 116,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-loincloth",
+      "variantId": "spiderman-hunter-01",
+      "slot": "loincloth",
+      "name": "Pagne",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 90,
+        "y": 172,
+        "width": 76,
+        "height": 81
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 332,
+        "y": 632,
+        "width": 279,
+        "height": 307,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-thigh-armor-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "thigh-armor-back",
+      "name": "Protection de cuisse arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "legBackUpper",
+      "z": 25,
+      "placement": {
+        "x": 83,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 670,
+        "y": 667,
+        "width": 218,
+        "height": 236,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-thigh-armor-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "thigh-armor-front",
+      "name": "Protection de cuisse avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "legFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 131,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 995,
+        "y": 670,
+        "width": 216,
+        "height": 233,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-greave-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "greave-back",
+      "name": "Jambière arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "legBackLower",
+      "z": 29,
+      "placement": {
+        "x": 83,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 87,
+        "y": 945,
+        "width": 142,
+        "height": 297,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-greave-front",
+      "variantId": "spiderman-hunter-01",
+      "slot": "greave-front",
+      "name": "Jambière avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "legFrontLower",
+      "z": 45,
+      "placement": {
+        "x": 142,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 396,
+        "y": 945,
+        "width": 142,
+        "height": 296,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-mask",
+      "variantId": "spiderman-hunter-01",
+      "slot": "mask",
+      "name": "Biomask · Chasseur 01 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 101,
+        "y": 25,
+        "width": 55,
+        "height": 70
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 62,
+        "y": 41,
+        "width": 208,
+        "height": 251,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-trophies",
+      "variantId": "spiderman-hunter-01",
+      "slot": "trophies",
+      "name": "Pochette olive",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "pelvis",
+      "z": 59,
+      "placement": {
+        "x": 76,
+        "y": 164,
+        "width": 25,
+        "height": 27
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 680,
+        "y": 987,
+        "width": 204,
+        "height": 219,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-01-upper-arm-armor-back",
+      "variantId": "spiderman-hunter-01",
+      "slot": "upper-arm-armor-back",
+      "name": "Bande de tissu clair",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "bone": "armBackUpper",
+      "z": 43.5,
+      "placement": {
+        "x": 74,
+        "y": 124,
+        "width": 29,
+        "height": 17
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 996,
+        "y": 1021,
+        "width": 207,
+        "height": 128,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 18,
+        "pivot": {
+          "x": 92,
+          "y": 100
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-head",
+      "variantId": "spiderman-hunter-02",
+      "slot": "head",
+      "name": "Tête · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "head",
+      "z": 36,
+      "placement": {
+        "x": 102,
+        "y": 25,
+        "width": 52,
+        "height": 73
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 82,
+        "y": 23,
+        "width": 196,
+        "height": 274,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-torso",
+      "variantId": "spiderman-hunter-02",
+      "slot": "torso",
+      "name": "Torse · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "torso",
+      "z": 34,
+      "placement": {
+        "x": 86,
+        "y": 79,
+        "width": 84,
+        "height": 90
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 356,
+        "y": 23,
+        "width": 266,
+        "height": 278,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-pelvis",
+      "variantId": "spiderman-hunter-02",
+      "slot": "pelvis",
+      "name": "Bassin · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "pelvis",
+      "z": 32,
+      "placement": {
+        "x": 90,
+        "y": 161,
+        "width": 76,
+        "height": 63
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 678,
+        "y": 94,
+        "width": 242,
+        "height": 201,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-upper-arm-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armBackUpper",
+      "z": 26,
+      "placement": {
+        "x": 63,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1031,
+        "y": 25,
+        "width": 153,
+        "height": 266,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-upper-arm-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "upper-arm-front",
+      "name": "Bras avant · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armFrontUpper",
+      "z": 44,
+      "placement": {
+        "x": 152,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 108,
+        "y": 334,
+        "width": 148,
+        "height": 259,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-forearm-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armBackLower",
+      "z": 28,
+      "placement": {
+        "x": 50,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 412,
+        "y": 336,
+        "width": 135,
+        "height": 251,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-forearm-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armFrontLower",
+      "z": 46,
+      "placement": {
+        "x": 175,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 718,
+        "y": 336,
+        "width": 133,
+        "height": 251,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-hand-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "hand-back",
+      "name": "Main arrière · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "handBack",
+      "z": 30,
+      "placement": {
+        "x": 35,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1015,
+        "y": 339,
+        "width": 173,
+        "height": 241,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-hand-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "hand-front",
+      "name": "Main avant · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "handFront",
+      "z": 50,
+      "placement": {
+        "x": 180,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 86,
+        "y": 642,
+        "width": 173,
+        "height": 240,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-thigh-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legBackUpper",
+      "z": 20,
+      "placement": {
+        "x": 83,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 397,
+        "y": 629,
+        "width": 139,
+        "height": 265,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-thigh-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "thigh-front",
+      "name": "Cuisse avant · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 130,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 726,
+        "y": 629,
+        "width": 139,
+        "height": 265,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-shin-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "shin-back",
+      "name": "Jambe arrière · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legBackLower",
+      "z": 22,
+      "placement": {
+        "x": 85,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1041,
+        "y": 624,
+        "width": 101,
+        "height": 271,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-shin-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "shin-front",
+      "name": "Jambe avant · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legFrontLower",
+      "z": 40,
+      "placement": {
+        "x": 144,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 123,
+        "y": 925,
+        "width": 102,
+        "height": 277,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-foot-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "foot-back",
+      "name": "Pied arrière · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "footBack",
+      "z": 24,
+      "placement": {
+        "x": 72,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 388,
+        "y": 959,
+        "width": 167,
+        "height": 222,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-foot-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "foot-front",
+      "name": "Pied avant · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "footFront",
+      "z": 42,
+      "placement": {
+        "x": 137,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 704,
+        "y": 959,
+        "width": 173,
+        "height": 223,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-dreads",
+      "variantId": "spiderman-hunter-02",
+      "slot": "dreads",
+      "name": "Dreads",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 88,
+        "y": 23,
+        "width": 80,
+        "height": 112
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 327,
+        "y": 14,
+        "width": 286,
+        "height": 314,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-shoulder-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 68,
+        "y": 86,
+        "width": 43,
+        "height": 41
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 661,
+        "y": 48,
+        "width": 216,
+        "height": 232,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-shoulder-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "armFrontUpper",
+      "z": 54,
+      "placement": {
+        "x": 151,
+        "y": 86,
+        "width": 43,
+        "height": 41
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 1004,
+        "y": 48,
+        "width": 214,
+        "height": 232,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-gauntlet-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "armBackLower",
+      "z": 31,
+      "placement": {
+        "x": 58,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 80,
+        "y": 333,
+        "width": 163,
+        "height": 273,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 19,
+        "pivot": {
+          "x": 73,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-gauntlet-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "armFrontLower",
+      "z": 52,
+      "placement": {
+        "x": 168,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 384,
+        "y": 333,
+        "width": 164,
+        "height": 274,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": -19,
+        "pivot": {
+          "x": 183,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-chest",
+      "variantId": "spiderman-hunter-02",
+      "slot": "chest",
+      "name": "Harnais",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "torso",
+      "z": 37,
+      "placement": {
+        "x": 88,
+        "y": 84,
+        "width": 80,
+        "height": 83
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 640,
+        "y": 323,
+        "width": 285,
+        "height": 291,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-torso-net",
+      "variantId": "spiderman-hunter-02",
+      "slot": "torso-net",
+      "name": "Filet du torse",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "torso",
+      "z": 35,
+      "placement": {
+        "x": 87,
+        "y": 81,
+        "width": 82,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 979,
+        "y": 321,
+        "width": 236,
+        "height": 292,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-belt",
+      "variantId": "spiderman-hunter-02",
+      "slot": "belt",
+      "name": "Ceinture",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "pelvis",
+      "z": 57,
+      "placement": {
+        "x": 87,
+        "y": 158,
+        "width": 82,
+        "height": 22
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 10,
+        "y": 720,
+        "width": 298,
+        "height": 104,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-loincloth",
+      "variantId": "spiderman-hunter-02",
+      "slot": "loincloth",
+      "name": "Pagne",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 90,
+        "y": 172,
+        "width": 76,
+        "height": 81
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 340,
+        "y": 634,
+        "width": 264,
+        "height": 299,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-thigh-armor-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "thigh-armor-back",
+      "name": "Protection de cuisse arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "legBackUpper",
+      "z": 25,
+      "placement": {
+        "x": 83,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 665,
+        "y": 659,
+        "width": 238,
+        "height": 258,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-thigh-armor-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "thigh-armor-front",
+      "name": "Protection de cuisse avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "legFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 131,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 976,
+        "y": 660,
+        "width": 236,
+        "height": 257,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-greave-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "greave-back",
+      "name": "Jambière arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "legBackLower",
+      "z": 29,
+      "placement": {
+        "x": 83,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 93,
+        "y": 940,
+        "width": 131,
+        "height": 306,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-greave-front",
+      "variantId": "spiderman-hunter-02",
+      "slot": "greave-front",
+      "name": "Jambière avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "legFrontLower",
+      "z": 45,
+      "placement": {
+        "x": 142,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 403,
+        "y": 941,
+        "width": 131,
+        "height": 305,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-mask",
+      "variantId": "spiderman-hunter-02",
+      "slot": "mask",
+      "name": "Biomask · Chasseur 02 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 101,
+        "y": 25,
+        "width": 55,
+        "height": 70
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 50,
+        "y": 28,
+        "width": 230,
+        "height": 282,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-chest-accent",
+      "variantId": "spiderman-hunter-02",
+      "slot": "chest-accent",
+      "name": "Collier de trois crânes",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "torso",
+      "z": 62,
+      "placement": {
+        "x": 94,
+        "y": 98,
+        "width": 68,
+        "height": 46
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 651,
+        "y": 977,
+        "width": 263,
+        "height": 193,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-02-upper-arm-armor-back",
+      "variantId": "spiderman-hunter-02",
+      "slot": "upper-arm-armor-back",
+      "name": "Brassard de cuir",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "bone": "armBackUpper",
+      "z": 43.5,
+      "placement": {
+        "x": 74,
+        "y": 124,
+        "width": 29,
+        "height": 15
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 980,
+        "y": 1040,
+        "width": 232,
+        "height": 106,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 18,
+        "pivot": {
+          "x": 92,
+          "y": 100
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-head",
+      "variantId": "spiderman-hunter-03",
+      "slot": "head",
+      "name": "Tête · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "head",
+      "z": 36,
+      "placement": {
+        "x": 102,
+        "y": 25,
+        "width": 52,
+        "height": 73
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 82,
+        "y": 23,
+        "width": 196,
+        "height": 274,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-torso",
+      "variantId": "spiderman-hunter-03",
+      "slot": "torso",
+      "name": "Torse · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "torso",
+      "z": 34,
+      "placement": {
+        "x": 86,
+        "y": 79,
+        "width": 84,
+        "height": 90
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 356,
+        "y": 23,
+        "width": 266,
+        "height": 278,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-pelvis",
+      "variantId": "spiderman-hunter-03",
+      "slot": "pelvis",
+      "name": "Bassin · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "pelvis",
+      "z": 32,
+      "placement": {
+        "x": 90,
+        "y": 161,
+        "width": 76,
+        "height": 63
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 678,
+        "y": 94,
+        "width": 242,
+        "height": 201,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-upper-arm-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armBackUpper",
+      "z": 26,
+      "placement": {
+        "x": 63,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1031,
+        "y": 25,
+        "width": 153,
+        "height": 266,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-upper-arm-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "upper-arm-front",
+      "name": "Bras avant · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armFrontUpper",
+      "z": 44,
+      "placement": {
+        "x": 152,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 108,
+        "y": 334,
+        "width": 148,
+        "height": 259,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-forearm-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armBackLower",
+      "z": 28,
+      "placement": {
+        "x": 50,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 412,
+        "y": 336,
+        "width": 135,
+        "height": 251,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-forearm-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "armFrontLower",
+      "z": 46,
+      "placement": {
+        "x": 175,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 718,
+        "y": 336,
+        "width": 133,
+        "height": 251,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-hand-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "hand-back",
+      "name": "Main arrière · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "handBack",
+      "z": 30,
+      "placement": {
+        "x": 35,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1015,
+        "y": 339,
+        "width": 173,
+        "height": 241,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-hand-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "hand-front",
+      "name": "Main avant · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "handFront",
+      "z": 50,
+      "placement": {
+        "x": 180,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 86,
+        "y": 642,
+        "width": 173,
+        "height": 240,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-thigh-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legBackUpper",
+      "z": 20,
+      "placement": {
+        "x": 83,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 397,
+        "y": 629,
+        "width": 139,
+        "height": 265,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-thigh-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "thigh-front",
+      "name": "Cuisse avant · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 130,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 726,
+        "y": 629,
+        "width": 139,
+        "height": 265,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-shin-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "shin-back",
+      "name": "Jambe arrière · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legBackLower",
+      "z": 22,
+      "placement": {
+        "x": 85,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1041,
+        "y": 624,
+        "width": 101,
+        "height": 271,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-shin-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "shin-front",
+      "name": "Jambe avant · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "legFrontLower",
+      "z": 40,
+      "placement": {
+        "x": 144,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 123,
+        "y": 925,
+        "width": 102,
+        "height": 277,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-foot-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "foot-back",
+      "name": "Pied arrière · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "footBack",
+      "z": 24,
+      "placement": {
+        "x": 72,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 388,
+        "y": 959,
+        "width": 167,
+        "height": 222,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-foot-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "foot-front",
+      "name": "Pied avant · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "bone": "footFront",
+      "z": 42,
+      "placement": {
+        "x": 137,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 704,
+        "y": 959,
+        "width": 173,
+        "height": 223,
+        "imageWidth": 1265,
+        "imageHeight": 1243
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-dreads",
+      "variantId": "spiderman-hunter-03",
+      "slot": "dreads",
+      "name": "Dreads",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 88,
+        "y": 23,
+        "width": 80,
+        "height": 112
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 324,
+        "y": 12,
+        "width": 290,
+        "height": 299,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-shoulder-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 68,
+        "y": 86,
+        "width": 43,
+        "height": 41
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 653,
+        "y": 42,
+        "width": 261,
+        "height": 228,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-shoulder-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "armFrontUpper",
+      "z": 54,
+      "placement": {
+        "x": 151,
+        "y": 86,
+        "width": 43,
+        "height": 41
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 967,
+        "y": 42,
+        "width": 261,
+        "height": 229,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-gauntlet-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "armBackLower",
+      "z": 31,
+      "placement": {
+        "x": 58,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 74,
+        "y": 330,
+        "width": 169,
+        "height": 280,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 19,
+        "pivot": {
+          "x": 73,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-gauntlet-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "armFrontLower",
+      "z": 52,
+      "placement": {
+        "x": 168,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 384,
+        "y": 330,
+        "width": 166,
+        "height": 280,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": -19,
+        "pivot": {
+          "x": 183,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-chest",
+      "variantId": "spiderman-hunter-03",
+      "slot": "chest",
+      "name": "Harnais",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "torso",
+      "z": 37,
+      "placement": {
+        "x": 88,
+        "y": 84,
+        "width": 80,
+        "height": 83
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 669,
+        "y": 319,
+        "width": 222,
+        "height": 296,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-torso-net",
+      "variantId": "spiderman-hunter-03",
+      "slot": "torso-net",
+      "name": "Filet du torse",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "torso",
+      "z": 35,
+      "placement": {
+        "x": 87,
+        "y": 81,
+        "width": 82,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 978,
+        "y": 322,
+        "width": 239,
+        "height": 290,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-belt",
+      "variantId": "spiderman-hunter-03",
+      "slot": "belt",
+      "name": "Ceinture",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "pelvis",
+      "z": 57,
+      "placement": {
+        "x": 87,
+        "y": 158,
+        "width": 82,
+        "height": 22
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 11,
+        "y": 721,
+        "width": 293,
+        "height": 110,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-loincloth",
+      "variantId": "spiderman-hunter-03",
+      "slot": "loincloth",
+      "name": "Pagne",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 90,
+        "y": 172,
+        "width": 76,
+        "height": 81
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 351,
+        "y": 638,
+        "width": 240,
+        "height": 294,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-thigh-armor-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "thigh-armor-back",
+      "name": "Protection de cuisse arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "legBackUpper",
+      "z": 25,
+      "placement": {
+        "x": 83,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 693,
+        "y": 640,
+        "width": 177,
+        "height": 288,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-thigh-armor-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "thigh-armor-front",
+      "name": "Protection de cuisse avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "legFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 131,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 1011,
+        "y": 641,
+        "width": 178,
+        "height": 287,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-greave-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "greave-back",
+      "name": "Jambière arrière",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "legBackLower",
+      "z": 29,
+      "placement": {
+        "x": 83,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 86,
+        "y": 940,
+        "width": 142,
+        "height": 301,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-greave-front",
+      "variantId": "spiderman-hunter-03",
+      "slot": "greave-front",
+      "name": "Jambière avant",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "legFrontLower",
+      "z": 45,
+      "placement": {
+        "x": 142,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 400,
+        "y": 941,
+        "width": 141,
+        "height": 301,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-mask",
+      "variantId": "spiderman-hunter-03",
+      "slot": "mask",
+      "name": "Biomask · Chasseur 03 — Predator vs Spider-Man",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 101,
+        "y": 23,
+        "width": 55,
+        "height": 73
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 242,
+        "y": 101,
+        "width": 770,
+        "height": 1031,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-trophies",
+      "variantId": "spiderman-hunter-03",
+      "slot": "trophies",
+      "name": "Deux crânes à la ceinture",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "pelvis",
+      "z": 60,
+      "placement": {
+        "x": 145,
+        "y": 170,
+        "width": 24,
+        "height": 36
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 689,
+        "y": 954,
+        "width": 187,
+        "height": 273,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-hunter-03-upper-arm-armor-back",
+      "variantId": "spiderman-hunter-03",
+      "slot": "upper-arm-armor-back",
+      "name": "Brassard métallique",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "bone": "armBackUpper",
+      "z": 43.5,
+      "placement": {
+        "x": 74,
+        "y": 124,
+        "width": 29,
+        "height": 17
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 1004,
+        "y": 1038,
+        "width": 188,
+        "height": 112,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 18,
+        "pivot": {
+          "x": 92,
+          "y": 100
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-head",
+      "variantId": "spiderman-skinner",
+      "slot": "head",
+      "name": "Tête · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+      "bone": "head",
+      "z": 36,
+      "placement": {
+        "x": 102,
+        "y": 25,
+        "width": 52,
+        "height": 73
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 225,
+        "y": 99,
+        "width": 733,
+        "height": 1057,
+        "imageWidth": 1199,
+        "imageHeight": 1312
+      }
+    },
+    {
+      "id": "spiderman-skinner-torso",
+      "variantId": "spiderman-skinner",
+      "slot": "torso",
+      "name": "Torse · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "torso",
+      "z": 34,
+      "placement": {
+        "x": 86,
+        "y": 79,
+        "width": 84,
+        "height": 90
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 353,
+        "y": 18,
+        "width": 280,
+        "height": 291,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-pelvis",
+      "variantId": "spiderman-skinner",
+      "slot": "pelvis",
+      "name": "Bassin · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "pelvis",
+      "z": 32,
+      "placement": {
+        "x": 90,
+        "y": 161,
+        "width": 76,
+        "height": 63
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 680,
+        "y": 99,
+        "width": 233,
+        "height": 193,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-upper-arm-back",
+      "variantId": "spiderman-skinner",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armBackUpper",
+      "z": 26,
+      "placement": {
+        "x": 63,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1030,
+        "y": 28,
+        "width": 148,
+        "height": 276,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-upper-arm-front",
+      "variantId": "spiderman-skinner",
+      "slot": "upper-arm-front",
+      "name": "Bras avant · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armFrontUpper",
+      "z": 44,
+      "placement": {
+        "x": 152,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 103,
+        "y": 335,
+        "width": 146,
+        "height": 272,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-forearm-back",
+      "variantId": "spiderman-skinner",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armBackLower",
+      "z": 28,
+      "placement": {
+        "x": 50,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 411,
+        "y": 328,
+        "width": 112,
+        "height": 276,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-forearm-front",
+      "variantId": "spiderman-skinner",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armFrontLower",
+      "z": 46,
+      "placement": {
+        "x": 175,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 729,
+        "y": 329,
+        "width": 113,
+        "height": 275,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-hand-back",
+      "variantId": "spiderman-skinner",
+      "slot": "hand-back",
+      "name": "Main arrière · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "handBack",
+      "z": 30,
+      "placement": {
+        "x": 35,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 994,
+        "y": 345,
+        "width": 203,
+        "height": 263,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-hand-front",
+      "variantId": "spiderman-skinner",
+      "slot": "hand-front",
+      "name": "Main avant · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "handFront",
+      "z": 50,
+      "placement": {
+        "x": 180,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 78,
+        "y": 657,
+        "width": 200,
+        "height": 258,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-thigh-back",
+      "variantId": "spiderman-skinner",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legBackUpper",
+      "z": 20,
+      "placement": {
+        "x": 83,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 399,
+        "y": 631,
+        "width": 157,
+        "height": 296,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-thigh-front",
+      "variantId": "spiderman-skinner",
+      "slot": "thigh-front",
+      "name": "Cuisse avant · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 130,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 699,
+        "y": 633,
+        "width": 156,
+        "height": 296,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-shin-back",
+      "variantId": "spiderman-skinner",
+      "slot": "shin-back",
+      "name": "Jambe arrière · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legBackLower",
+      "z": 22,
+      "placement": {
+        "x": 85,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1031,
+        "y": 631,
+        "width": 109,
+        "height": 294,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-shin-front",
+      "variantId": "spiderman-skinner",
+      "slot": "shin-front",
+      "name": "Jambe avant · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legFrontLower",
+      "z": 40,
+      "placement": {
+        "x": 144,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 125,
+        "y": 947,
+        "width": 110,
+        "height": 290,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-foot-back",
+      "variantId": "spiderman-skinner",
+      "slot": "foot-back",
+      "name": "Pied arrière · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "footBack",
+      "z": 24,
+      "placement": {
+        "x": 72,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 354,
+        "y": 987,
+        "width": 209,
+        "height": 225,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-foot-front",
+      "variantId": "spiderman-skinner",
+      "slot": "foot-front",
+      "name": "Pied avant · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "footFront",
+      "z": 42,
+      "placement": {
+        "x": 137,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 691,
+        "y": 987,
+        "width": 210,
+        "height": 224,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-dreads",
+      "variantId": "spiderman-skinner",
+      "slot": "dreads",
+      "name": "Longue tresse isolée · Skinner",
+      "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 63,
+        "y": 48,
+        "width": 54,
+        "height": 195
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 288,
+        "y": 19,
+        "width": 495,
+        "height": 1500,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "sourceMirrorX": true
+    },
+    {
+      "id": "spiderman-skinner-dreads-equipment-study",
+      "variantId": "spiderman-skinner",
+      "slot": "dreads",
+      "name": "Doubles tresses · étude d’équipement",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 91,
+        "y": 24,
+        "width": 74,
+        "height": 108
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 361,
+        "y": 5,
+        "width": 218,
+        "height": 311,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-shoulder-back",
+      "variantId": "spiderman-skinner",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 67,
+        "y": 91,
+        "width": 46,
+        "height": 30
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 638,
+        "y": 91,
+        "width": 281,
+        "height": 201,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-shoulder-front",
+      "variantId": "spiderman-skinner",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armFrontUpper",
+      "z": 54,
+      "placement": {
+        "x": 148,
+        "y": 71,
+        "width": 55,
+        "height": 59
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 953,
+        "y": 8,
+        "width": 274,
+        "height": 298,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-gauntlet-back",
+      "variantId": "spiderman-skinner",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armBackLower",
+      "z": 31,
+      "placement": {
+        "x": 58,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 109,
+        "y": 319,
+        "width": 140,
+        "height": 302,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 19,
+        "pivot": {
+          "x": 73,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-gauntlet-front",
+      "variantId": "spiderman-skinner",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armFrontLower",
+      "z": 52,
+      "placement": {
+        "x": 168,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 402,
+        "y": 364,
+        "width": 136,
+        "height": 244,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": -19,
+        "pivot": {
+          "x": 183,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-chest",
+      "variantId": "spiderman-skinner",
+      "slot": "chest",
+      "name": "Harnais",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "torso",
+      "z": 37,
+      "placement": {
+        "x": 88,
+        "y": 84,
+        "width": 80,
+        "height": 83
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 645,
+        "y": 327,
+        "width": 271,
+        "height": 283,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-torso-net",
+      "variantId": "spiderman-skinner",
+      "slot": "torso-net",
+      "name": "Filet du torse",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "torso",
+      "z": 35,
+      "placement": {
+        "x": 87,
+        "y": 81,
+        "width": 82,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 991,
+        "y": 324,
+        "width": 213,
+        "height": 292,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-belt",
+      "variantId": "spiderman-skinner",
+      "slot": "belt",
+      "name": "Ceinture",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "pelvis",
+      "z": 57,
+      "placement": {
+        "x": 87,
+        "y": 158,
+        "width": 82,
+        "height": 32
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 22,
+        "y": 710,
+        "width": 281,
+        "height": 188,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-loincloth",
+      "variantId": "spiderman-skinner",
+      "slot": "loincloth",
+      "name": "Pagne",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 90,
+        "y": 172,
+        "width": 76,
+        "height": 81
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 357,
+        "y": 633,
+        "width": 234,
+        "height": 310,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-thigh-armor-back",
+      "variantId": "spiderman-skinner",
+      "slot": "thigh-armor-back",
+      "name": "Protection de cuisse arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legBackUpper",
+      "z": 25,
+      "placement": {
+        "x": 83,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 704,
+        "y": 651,
+        "width": 159,
+        "height": 257,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-thigh-armor-front",
+      "variantId": "spiderman-skinner",
+      "slot": "thigh-armor-front",
+      "name": "Protection de cuisse avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 131,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 1013,
+        "y": 654,
+        "width": 159,
+        "height": 252,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-greave-back",
+      "variantId": "spiderman-skinner",
+      "slot": "greave-back",
+      "name": "Jambière arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legBackLower",
+      "z": 29,
+      "placement": {
+        "x": 83,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 90,
+        "y": 944,
+        "width": 129,
+        "height": 301,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-greave-front",
+      "variantId": "spiderman-skinner",
+      "slot": "greave-front",
+      "name": "Jambière avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legFrontLower",
+      "z": 45,
+      "placement": {
+        "x": 142,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 412,
+        "y": 947,
+        "width": 130,
+        "height": 299,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-mask",
+      "variantId": "spiderman-skinner",
+      "slot": "mask",
+      "name": "Biomask · Skinner — Bad Blood",
+      "src": "/assets/comics/spiderman-skinner/skinner-mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 101,
+        "y": 18,
+        "width": 57,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 268,
+        "y": 5,
+        "width": 717,
+        "height": 1231,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-trophies",
+      "variantId": "spiderman-skinner",
+      "slot": "trophies",
+      "name": "Pochette de cuir",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "pelvis",
+      "z": 60,
+      "placement": {
+        "x": 77,
+        "y": 166,
+        "width": 25,
+        "height": 23
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 674,
+        "y": 999,
+        "width": 215,
+        "height": 195,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-upper-arm-armor-back",
+      "variantId": "spiderman-skinner",
+      "slot": "upper-arm-armor-back",
+      "name": "Brassard de petits os",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armBackUpper",
+      "z": 43.5,
+      "placement": {
+        "x": 72,
+        "y": 121,
+        "width": 31,
+        "height": 17
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 969,
+        "y": 1020,
+        "width": 251,
+        "height": 138,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 18,
+        "pivot": {
+          "x": 92,
+          "y": 100
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-chest-accent",
+      "variantId": "spiderman-skinner",
+      "slot": "chest-accent",
+      "name": "Vêtement en peaux de visages",
+      "src": "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
+      "bone": "torso",
+      "z": 63,
+      "placement": {
+        "x": 88,
+        "y": 88,
+        "width": 80,
+        "height": 139
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 100,
+        "y": 66,
+        "width": 807,
+        "height": 1417,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "goreLevel": "explicit"
+    },
+    {
+      "id": "spiderman-skinner-cape",
+      "variantId": "spiderman-skinner",
+      "slot": "cape",
+      "name": "Mantelet assemblé en peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+      "bone": "torso",
+      "z": 47,
+      "placement": {
+        "x": 50,
+        "y": 76,
+        "width": 156,
+        "height": 144
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 25,
+        "y": 10,
+        "width": 1273,
+        "height": 1175,
+        "imageWidth": 1312,
+        "imageHeight": 1199
+      },
+      "registrationNote": "Mantelet devant le torse et derrière le gantelet/la plaque d’épaule avant ; longueur de travail jusqu’au haut des cuisses."
+    },
+    {
+      "id": "spiderman-skinner-neck-wrap",
+      "variantId": "spiderman-skinner",
+      "slot": "neck-wrap",
+      "name": "Couvre-bouche en peaux de rats cousues",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "bone": "head",
+      "z": 64,
+      "placement": {
+        "x": 96,
+        "y": 56,
+        "width": 64,
+        "height": 56
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "registrationNote": "V3 : couvre la bouche et les mandibules inférieures ; suit la tête, sous la coiffe. Gris-violet, petites peaux cousues d’après IMG_5660 et la précision utilisateur ; coutures détaillées reconstruites."
+    },
+    {
+      "id": "spiderman-skinner-head-crown",
+      "variantId": "spiderman-skinner",
+      "slot": "head-crown",
+      "name": "Coiffe assemblée en plusieurs peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
+      "bone": "head",
+      "z": 74,
+      "placement": {
+        "x": 72,
+        "y": 2,
+        "width": 112,
+        "height": 107
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 74,
+        "y": 27,
+        "width": 1182,
+        "height": 1131,
+        "imageWidth": 1326,
+        "imageHeight": 1187
+      },
+      "registrationNote": "Plusieurs petites peaux ; ouverture du visage conservée. Placement de travail sur le rig, à valider dans les poses."
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-head",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "head",
+      "name": "Tête · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+      "bone": "head",
+      "z": 36,
+      "placement": {
+        "x": 102,
+        "y": 25,
+        "width": 52,
+        "height": 73
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 225,
+        "y": 99,
+        "width": 733,
+        "height": 1057,
+        "imageWidth": 1199,
+        "imageHeight": 1312
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-torso",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "torso",
+      "name": "Torse · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "torso",
+      "z": 34,
+      "placement": {
+        "x": 86,
+        "y": 79,
+        "width": 84,
+        "height": 90
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 353,
+        "y": 18,
+        "width": 280,
+        "height": 291,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-pelvis",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "pelvis",
+      "name": "Bassin · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "pelvis",
+      "z": 32,
+      "placement": {
+        "x": 90,
+        "y": 161,
+        "width": 76,
+        "height": 63
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 680,
+        "y": 99,
+        "width": 233,
+        "height": 193,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-upper-arm-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armBackUpper",
+      "z": 26,
+      "placement": {
+        "x": 63,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1030,
+        "y": 28,
+        "width": 148,
+        "height": 276,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-upper-arm-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "upper-arm-front",
+      "name": "Bras avant · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armFrontUpper",
+      "z": 44,
+      "placement": {
+        "x": 152,
+        "y": 88,
+        "width": 41,
+        "height": 70
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 103,
+        "y": 335,
+        "width": 146,
+        "height": 272,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-forearm-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armBackLower",
+      "z": 28,
+      "placement": {
+        "x": 50,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 411,
+        "y": 328,
+        "width": 112,
+        "height": 276,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-forearm-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "armFrontLower",
+      "z": 46,
+      "placement": {
+        "x": 175,
+        "y": 148,
+        "width": 31,
+        "height": 59
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 729,
+        "y": 329,
+        "width": 113,
+        "height": 275,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-hand-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "hand-back",
+      "name": "Main arrière · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "handBack",
+      "z": 30,
+      "placement": {
+        "x": 35,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 994,
+        "y": 345,
+        "width": 203,
+        "height": 263,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-hand-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "hand-front",
+      "name": "Main avant · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "handFront",
+      "z": 50,
+      "placement": {
+        "x": 180,
+        "y": 199,
+        "width": 41,
+        "height": 53
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 78,
+        "y": 657,
+        "width": 200,
+        "height": 258,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-thigh-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legBackUpper",
+      "z": 20,
+      "placement": {
+        "x": 83,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 399,
+        "y": 631,
+        "width": 157,
+        "height": 296,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-thigh-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "thigh-front",
+      "name": "Cuisse avant · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 130,
+        "y": 198,
+        "width": 43,
+        "height": 87
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 699,
+        "y": 633,
+        "width": 156,
+        "height": 296,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-shin-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "shin-back",
+      "name": "Jambe arrière · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legBackLower",
+      "z": 22,
+      "placement": {
+        "x": 85,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 1031,
+        "y": 631,
+        "width": 109,
+        "height": 294,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-shin-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "shin-front",
+      "name": "Jambe avant · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "legFrontLower",
+      "z": 40,
+      "placement": {
+        "x": 144,
+        "y": 275,
+        "width": 27,
+        "height": 71
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 125,
+        "y": 947,
+        "width": 110,
+        "height": 290,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-foot-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "foot-back",
+      "name": "Pied arrière · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "footBack",
+      "z": 24,
+      "placement": {
+        "x": 72,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 354,
+        "y": 987,
+        "width": 209,
+        "height": 225,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-foot-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "foot-front",
+      "name": "Pied avant · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "bone": "footFront",
+      "z": 42,
+      "placement": {
+        "x": 137,
+        "y": 330,
+        "width": 47,
+        "height": 36
+      },
+      "removable": false,
+      "sourceRect": {
+        "x": 691,
+        "y": 987,
+        "width": 210,
+        "height": 224,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-dreads",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "dreads",
+      "name": "Longue tresse isolée · Skinner",
+      "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 63,
+        "y": 48,
+        "width": 54,
+        "height": 195
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 288,
+        "y": 19,
+        "width": 495,
+        "height": 1500,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "sourceMirrorX": true
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-dreads-equipment-study",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "dreads",
+      "name": "Doubles tresses · étude d’équipement",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 91,
+        "y": 24,
+        "width": 74,
+        "height": 108
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 361,
+        "y": 5,
+        "width": 218,
+        "height": 311,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-shoulder-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 67,
+        "y": 91,
+        "width": 46,
+        "height": 30
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 638,
+        "y": 91,
+        "width": 281,
+        "height": 201,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-shoulder-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armFrontUpper",
+      "z": 54,
+      "placement": {
+        "x": 148,
+        "y": 71,
+        "width": 55,
+        "height": 59
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 953,
+        "y": 8,
+        "width": 274,
+        "height": 298,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-gauntlet-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armBackLower",
+      "z": 31,
+      "placement": {
+        "x": 58,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 109,
+        "y": 319,
+        "width": 140,
+        "height": 302,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 19,
+        "pivot": {
+          "x": 73,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-gauntlet-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armFrontLower",
+      "z": 52,
+      "placement": {
+        "x": 168,
+        "y": 145,
+        "width": 30,
+        "height": 55
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 402,
+        "y": 364,
+        "width": 136,
+        "height": 244,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": -19,
+        "pivot": {
+          "x": 183,
+          "y": 151
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-chest",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "chest",
+      "name": "Harnais",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "torso",
+      "z": 37,
+      "placement": {
+        "x": 88,
+        "y": 84,
+        "width": 80,
+        "height": 83
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 645,
+        "y": 327,
+        "width": 271,
+        "height": 283,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-torso-net",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "torso-net",
+      "name": "Filet du torse",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "torso",
+      "z": 35,
+      "placement": {
+        "x": 87,
+        "y": 81,
+        "width": 82,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 991,
+        "y": 324,
+        "width": 213,
+        "height": 292,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-belt",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "belt",
+      "name": "Ceinture",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "pelvis",
+      "z": 57,
+      "placement": {
+        "x": 87,
+        "y": 158,
+        "width": 82,
+        "height": 32
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 22,
+        "y": 710,
+        "width": 281,
+        "height": 188,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-loincloth",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "loincloth",
+      "name": "Pagne",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 90,
+        "y": 172,
+        "width": 76,
+        "height": 81
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 357,
+        "y": 633,
+        "width": 234,
+        "height": 310,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-thigh-armor-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "thigh-armor-back",
+      "name": "Protection de cuisse arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legBackUpper",
+      "z": 25,
+      "placement": {
+        "x": 83,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 704,
+        "y": 651,
+        "width": 159,
+        "height": 257,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-thigh-armor-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "thigh-armor-front",
+      "name": "Protection de cuisse avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 131,
+        "y": 216,
+        "width": 40,
+        "height": 44
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 1013,
+        "y": 654,
+        "width": 159,
+        "height": 252,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-greave-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "greave-back",
+      "name": "Jambière arrière",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legBackLower",
+      "z": 29,
+      "placement": {
+        "x": 83,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 90,
+        "y": 944,
+        "width": 129,
+        "height": 301,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-greave-front",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "greave-front",
+      "name": "Jambière avant",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "legFrontLower",
+      "z": 45,
+      "placement": {
+        "x": 142,
+        "y": 276,
+        "width": 31,
+        "height": 66
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 412,
+        "y": 947,
+        "width": 130,
+        "height": 299,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-mask",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "mask",
+      "name": "Biomask · Skinner — tenue de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 101,
+        "y": 18,
+        "width": 57,
+        "height": 88
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 268,
+        "y": 5,
+        "width": 717,
+        "height": 1231,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-trophies",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "trophies",
+      "name": "Pochette de cuir",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "pelvis",
+      "z": 60,
+      "placement": {
+        "x": 77,
+        "y": 166,
+        "width": 25,
+        "height": 23
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 674,
+        "y": 999,
+        "width": 215,
+        "height": 195,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-upper-arm-armor-back",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "upper-arm-armor-back",
+      "name": "Brassard de petits os",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "bone": "armBackUpper",
+      "z": 43.5,
+      "placement": {
+        "x": 72,
+        "y": 121,
+        "width": 31,
+        "height": 17
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 969,
+        "y": 1020,
+        "width": 251,
+        "height": 138,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "sourceRotation": {
+        "degrees": 18,
+        "pivot": {
+          "x": 92,
+          "y": 100
+        }
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-chest-accent",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "chest-accent",
+      "name": "Vêtement en peaux de visages",
+      "src": "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
+      "bone": "torso",
+      "z": 63,
+      "placement": {
+        "x": 88,
+        "y": 88,
+        "width": 80,
+        "height": 139
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 100,
+        "y": 66,
+        "width": 807,
+        "height": 1417,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "goreLevel": "explicit"
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-cape",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "cape",
+      "name": "Mantelet assemblé en peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+      "bone": "torso",
+      "z": 47,
+      "placement": {
+        "x": 50,
+        "y": 76,
+        "width": 156,
+        "height": 144
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 25,
+        "y": 10,
+        "width": 1273,
+        "height": 1175,
+        "imageWidth": 1312,
+        "imageHeight": 1199
+      },
+      "registrationNote": "Mantelet devant le torse et derrière le gantelet/la plaque d’épaule avant ; longueur de travail jusqu’au haut des cuisses."
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-neck-wrap",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "neck-wrap",
+      "name": "Couvre-bouche en peaux de rats cousues",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "bone": "head",
+      "z": 64,
+      "placement": {
+        "x": 96,
+        "y": 56,
+        "width": 64,
+        "height": 56
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "registrationNote": "V3 : couvre la bouche et les mandibules inférieures ; suit la tête, sous la coiffe. Gris-violet, petites peaux cousues d’après IMG_5660 et la précision utilisateur ; coutures détaillées reconstruites."
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-head-crown",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "slot": "head-crown",
+      "name": "Coiffe assemblée en plusieurs peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
+      "bone": "head",
+      "z": 74,
+      "placement": {
+        "x": 72,
+        "y": 2,
+        "width": 112,
+        "height": 107
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 74,
+        "y": 27,
+        "width": 1182,
+        "height": 1131,
+        "imageWidth": 1326,
+        "imageHeight": 1187
+      },
+      "registrationNote": "Plusieurs petites peaux ; ouverture du visage conservée. Placement de travail sur le rig, à valider dans les poses."
+    },
+    {
+      "id": "spiderman-skinner-head-mark",
+      "variantId": "spiderman-skinner",
+      "slot": "head-mark",
+      "name": "Motif visible sur le front de Kraven",
+      "src": "/assets/comics/spiderman-skinner/kraven-skinner-mark.png",
+      "bone": "head",
+      "z": 68,
+      "placement": {
+        "x": 119,
+        "y": 32,
+        "width": 17,
+        "height": 22
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 250,
+        "y": 183,
+        "width": 719,
+        "height": 917,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "registrationNote": "Motif relevé sur Kraven ; signification de clan non établie. Sous le biomask s’il est porté."
+    },
+    {
+      "id": "spiderman-skinner-human-face-cover",
+      "variantId": "spiderman-skinner",
+      "slot": "face-cover",
+      "name": "Peau de visage humain avec scalp",
+      "src": "/assets/comics/spiderman-skinner/human-face-mask-v2.png",
+      "bone": "head",
+      "z": 73,
+      "placement": {
+        "x": 98,
+        "y": 24,
+        "width": 60,
+        "height": 72
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 10,
+        "y": 6,
+        "width": 1185,
+        "height": 1293,
+        "imageWidth": 1200,
+        "imageHeight": 1310
+      },
+      "goreLevel": "explicit",
+      "registrationNote": "Version sèche non graphique ; le filtrage gore réduit de la couche est conservé."
+    },
+    {
+      "id": "spiderman-skinner-human-face-biomask",
+      "variantId": "spiderman-skinner",
+      "slot": "mask",
+      "name": "Biomask revêtu de peau humaine (vue oblique)",
+      "src": "/assets/comics/spiderman-skinner/human-face-biomask-v2.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 96,
+        "y": 21,
+        "width": 65,
+        "height": 69
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 189,
+        "y": 27,
+        "width": 989,
+        "height": 1045,
+        "imageWidth": 1290,
+        "imageHeight": 1219
+      },
+      "goreLevel": "explicit",
+      "registrationNote": "Dôme clair et pics corrigés ; adaptation sèche non graphique. Vue oblique sur rig frontal, placement de travail."
+    },
+    {
+      "id": "spiderman-skinner-dreads-opposite",
+      "variantId": "spiderman-skinner",
+      "slot": "dreads",
+      "name": "Longue tresse opposée",
+      "src": "/assets/comics/spiderman-skinner/skinner-dreads-atlas.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 147,
+        "y": 51,
+        "width": 24,
+        "height": 123
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 680,
+        "y": 600,
+        "width": 151,
+        "height": 610,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      }
+    },
+    {
+      "id": "spiderman-skinner-dreads-roots",
+      "variantId": "spiderman-skinner",
+      "slot": "dreads",
+      "name": "Implantation de nuque courte",
+      "src": "/assets/comics/spiderman-skinner/skinner-dreads-atlas.png",
+      "bone": "head",
+      "z": 10,
+      "placement": {
+        "x": 90,
+        "y": 28,
+        "width": 76,
+        "height": 61
+      },
+      "removable": true,
+      "sourceRect": {
+        "x": 578,
+        "y": 102,
+        "width": 356,
+        "height": 287,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      }
+    }
+  ],
+  "accessoryCollections": [],
+  "productionNotes": [
+    "Quatre identités jouables et une tenue alternative de Skinner ; cinq configurations et 170 pièces enregistrées dans le catalogue actif. Les personnages complets servent de références dans l’éditeur ; le jeu compose leurs pièces sur le rig existant.",
+    "Les anatomies des trois chasseurs partagent une base générée. Leurs visages démasqués, articulations cachées et dos sont des reconstructions non attestées par les photos, même si leurs équipements restent distincts.",
+    "Les masques des chasseurs 01 et 02 sont des fenêtres mesurées dans leurs atlas ; les masques du chasseur 03 et de Skinner sont des PNG dédiés. La première cellule du masque de Skinner avec dreads fusionnés reste exclue.",
+    "La coiffe frontale en rats et la longue tresse proviennent des deux nouveaux PNG isolés. Les anciennes cellules contaminées par des objets voisins ne sont pas utilisées pour ces pièces.",
+    "La marque personnalisable suit le motif visible sur Kraven dans la référence fournie ; aucun emblème de clan de Kraken n’est attesté par cette vue.",
+    "L’anatomie de Skinner conserve une texture résiduelle en losanges. Les sourceRects bornent les objets et le montage reste de travail ; aucun pixel de PNG source n’a été modifié.",
+    "Les revêtements de visage et le vêtement en peaux de visages sont masqués par le réglage gore réduit en chasse, dans le rig DOM et dans Homeworld à pied ou monté. Les quinze pièces anatomiques restent rendues.",
+    "Les tests automatiques de catalogues, sauvegarde, cadres source, boîtiers et gore réduit vérifient le raccord logiciel. Ils ne certifient ni la fidélité artistique 1:1, ni toutes les poses, ni les raccords à petite échelle.",
+    "V2 — Correction utilisateur du 11 décembre 2026 : coiffe et mantelet constitués de plusieurs peaux de rats attachées ; le dessin en grosse tête de rat est écarté. Cinq images corrigées et une lame de main ajoutée ; anciennes images conservées pour traçabilité, IDs de pièces et sauvegardes inchangés.",
+    "Historique V2 : la planche skinner-rat-hood.png fournissait encore son cadrage d’écharpe ; le vêtement de visages restait sélectionné dans la tenue de rats. Ces deux usages sont corrigés en V3.",
+    "V2, relecture en rig : la grande épaulière à pointes de Skinner ne dépasse plus de la tenue de rats par défaut. Son ID et la pièce restent disponibles comme option ; le sprite complet montre la même épaule recouverte de peaux.",
+    "V3 : les deux identifiants neck-wrap conservent leur emplacement de personnalisation et leurs couleurs, mais utilisent une source dédiée en peaux de rats cousues, attachée à la tête. L’ancien atlas skinner-rat-hood.png ne fournit plus aucune pièce active. Le vêtement de visages devient optionnel dans la seule tenue de rats ; les choix explicites de sauvegarde sont conservés."
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-12-10T12:06:12.871Z",
+  "revision": "5069cf3cd4231191987b3a8e9cf2762e39f55792",
+  "sourceHashes": {
+    "app/game/CampaignFrontEnd.tsx": "90d3401242db309bbecb09f69c8c167653aef795b9d962891c0549be0f0c809f",
+    "app/game/CampaignMainMenu.tsx": "42eccf3fef6bf639f7002d46913cb8cf12b664907db4ff3ab12bf856aa2b4f9d",
+    "app/game/CampaignMainMenu.module.css": "49897129672b7b31a472a5e609ce94f2151821f140d1876864018ea176910054",
+    "app/game/SuccessionReviewPanelV6.tsx": "091aa2ed7dfab087b9d488c1a05723690d9f4a334c8cbdd865714b1429e46da1",
+    "app/game/SuccessionReviewPanelV6.module.css": "c6c5620cf5c643baacfce66216399f8d718bdd319e41553a9e4a8092e8b9be6d",
+    "app/game/systems/campaignSlots.ts": "d8d15fff15331462c19c5dbe89d0a4af8e8c13b42211c3d1958acd93d919d890",
+    "app/game/systems/successionV6.ts": "b9a10cd45a2b80d12e9b62ed8678ae349263473f8dcd052591b3c1372d5f35fe",
+    "app/game/systems/heritageV152.ts": "a60bf5e225799eb886b7f6f832f6795873df534eb92001ee506542c287fc9215",
+    "app/game/systems/lifePathsV1.ts": "a60ad78c515e1497866dd7f61b5da03b04f99610bd33cbee160469fa3bcd9537",
+    "app/game/save.ts": "0340986b7605f50e3367cecc69d3c81c65ce8c1546638f0c1e57e120626b1f87",
+    "app/globals.css": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d",
+    "tests/browser/succession-v6.fixture.tsx": "adde707706443e632197c0aad21e521053e9a6babb2b3c800bc4e8b978ea1d7e",
+    "tests/helpers/succession-v6-fixture.mjs": "bbe6d5648235442f755114fef38336046e3b546529d500b78a27f53f023f789a",
+    "scripts/qa-succession-v6.mjs": "83c237a65783d9be5927737f46c84300618bb7826f69b50f21d84aea48f4fd18"
+  },
+  "changedSources": [],
+  "checks": [
+    {
+      "name": "Admitted living Elder remains Elder after real persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "Living Elder: sealed legacy disabled in the actual creation form",
+      "status": "PASS"
+    },
+    {
+      "name": "Living Elder: displayed reason explains an open life",
+      "status": "PASS",
+      "detail": "Descendant de Kha’ra (partie 1) · Wolf au mausolée, Combistick aux Archives des Lignées, +100 d’honneur · Le legs est préparé, mais cette vie reste active. Confirme sa clôture avant de créer le descendant."
+    },
+    {
+      "name": "Living Elder: form editing creates no storage write",
+      "status": "PASS"
+    },
+    {
+      "name": "Living Elder: navigation and editing call no storage setter",
+      "status": "PASS"
+    },
+    {
+      "name": "Review shows source slot 1 and new slot 2",
+      "status": "PASS"
+    },
+    {
+      "name": "Review confirmation waits for explicit acceptance",
+      "status": "PASS"
+    },
+    {
+      "name": "Preparing a complete review writes no storage",
+      "status": "PASS"
+    },
+    {
+      "name": "Review construction calls no storage setter",
+      "status": "PASS"
+    },
+    {
+      "name": "Review reverse Tab stays inside modal on Cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "Review Tab wraps to explicit acceptance",
+      "status": "PASS"
+    },
+    {
+      "name": "Explicit checkbox enables the confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape restores the exact review trigger",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape after acceptance has no storage side effect",
+      "status": "PASS"
+    },
+    {
+      "name": "Reopening review requests fresh explicit acceptance",
+      "status": "PASS"
+    },
+    {
+      "name": "Cancel restores the exact review trigger",
+      "status": "PASS"
+    },
+    {
+      "name": "Cancel after review remains read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "Review, explicit checkbox and both cancellations call no storage setter",
+      "status": "PASS"
+    },
+    {
+      "name": "Second browser tab writes through the actual checkpoint service",
+      "status": "PASS",
+      "detail": "{\"ok\":true,\"failure\":null}"
+    },
+    {
+      "name": "Other-tab source change disables confirmation and clears acceptance",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale review explains the changed archives",
+      "status": "PASS"
+    },
+    {
+      "name": "Other-tab invalidation does not create target",
+      "status": "PASS"
+    },
+    {
+      "name": "Retired source remains Elder after real persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "Quota refusal leaves every existing storage byte unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Quota refusal explains storage failure and leaves a retry control",
+      "status": "PASS"
+    },
+    {
+      "name": "Sha’ren: real activated owner is new",
+      "status": "PASS"
+    },
+    {
+      "name": "Sha’ren: form choices persist",
+      "status": "PASS"
+    },
+    {
+      "name": "Sha’ren: honor 100 once, actual nursery has not progressed",
+      "status": "PASS"
+    },
+    {
+      "name": "Sha’ren: real inheritance has source testament and new owner",
+      "status": "PASS"
+    },
+    {
+      "name": "Sha’ren: source offer consumed once and two slots only",
+      "status": "PASS"
+    },
+    {
+      "name": "Quota retry commits the target document exactly once",
+      "status": "PASS"
+    },
+    {
+      "name": "Return to menu keeps the heir as active campaign",
+      "status": "PASS"
+    },
+    {
+      "name": "Previous owner opens as a retired chronicle",
+      "status": "PASS"
+    },
+    {
+      "name": "Former hunter profile remains intact",
+      "status": "PASS"
+    },
+    {
+      "name": "Former testament remains intact",
+      "status": "PASS"
+    },
+    {
+      "name": "Former retirement journal remains intact",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile review stays read-only",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile review calls no storage setter",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile modal and page fit 390 CSS pixels",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile confirmation remains disabled before touch acceptance",
+      "status": "PASS"
+    },
+    {
+      "name": "Dha’khor: real activated owner is new",
+      "status": "PASS"
+    },
+    {
+      "name": "Dha’khor: form choices persist",
+      "status": "PASS"
+    },
+    {
+      "name": "Dha’khor: honor 100 once, actual nursery has not progressed",
+      "status": "PASS"
+    },
+    {
+      "name": "Dha’khor: real inheritance has source testament and new owner",
+      "status": "PASS"
+    },
+    {
+      "name": "Dha’khor: source offer consumed once and two slots only",
+      "status": "PASS"
+    },
+    {
+      "name": "Activation failure retains exactly one durable heir and the former workspace owner",
+      "status": "PASS"
+    },
+    {
+      "name": "Activation failure informs that creation already succeeded",
+      "status": "PASS"
+    },
+    {
+      "name": "Persisted heir cannot be confirmed again in stale review",
+      "status": "PASS"
+    },
+    {
+      "name": "Activation-failure guidance leads to the existing heir in Load slot 2",
+      "status": "PASS"
+    },
+    {
+      "name": "Reprise confirmée: real activated owner is new",
+      "status": "PASS"
+    },
+    {
+      "name": "Reprise confirmée: form choices persist",
+      "status": "PASS"
+    },
+    {
+      "name": "Reprise confirmée: honor 100 once, actual nursery has not progressed",
+      "status": "PASS"
+    },
+    {
+      "name": "Reprise confirmée: real inheritance has source testament and new owner",
+      "status": "PASS"
+    },
+    {
+      "name": "Reprise confirmée: source offer consumed once and two slots only",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading saved heir preserves exact owner after activation refusal",
+      "status": "PASS"
+    },
+    {
+      "name": "All native art requests decoded with no missing resource",
+      "status": "PASS",
+      "detail": "[\"/game/prologue/v47/village.png\",\"/game/prologue/v47/arena.png\",\"/game/training/v214/classic-balanced/portrait-right.png\",\"/game/training/v214/feral-balanced/portrait-right.png\",\"/game/training/v214/feral-powerful/portrait-right.png\",\"/game/training/v214/super-balanced/portrait-right.png\",\"/game/training/v214/super-colossal/portrait-right.png\"]"
+    },
+    {
+      "name": "Browser emitted no uncaught application error",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ],
+  "warnings": [],
+  "failure": null,
+  "errors": [],
+  "viewport": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "screenshots": [
+    "01-living-sealed-disabled.png",
+    "02-desktop-review.png",
+    "03-other-tab-invalidated-review.png",
+    "04-quota-refusal-retry.png",
+    "05-desktop-real-session-arrival.png",
+    "06-heir-returned-to-menu.png",
+    "07-source-chronicle-preserved.png",
+    "08-mobile-review-top.png",
+    "09-mobile-explicit-consent.png",
+    "10-mobile-real-session-arrival.png",
+    "11-creation-saved-activation-refused.png",
+    "12-recovered-existing-heir.png"
+  ],
+  "requestedAssets": [
+    "/game/prologue/v47/arena.png",
+    "/game/prologue/v47/village.png",
+    "/game/training/v214/classic-balanced/portrait-right.png",
+    "/game/training/v214/feral-balanced/portrait-right.png",
+    "/game/training/v214/feral-powerful/portrait-right.png",
+    "/game/training/v214/super-balanced/portrait-right.png",
+    "/game/training/v214/super-colossal/portrait-right.png"
+  ],
+  "missingRequests": [],
+  "observations": {
+    "otherTab": {
+      "mutation": {
+        "ok": true,
+        "failure": null
+      },
+      "targetAbsent": true,
+      "catalog": {
+        "status": "ready",
+        "failure": null,
+        "slots": [
+          {
+            "id": 1,
+            "status": "ready",
+            "revision": 2,
+            "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "hunterName": "Kha’ra",
+            "label": "Partie existante",
+            "checkpoints": [
+              {
+                "id": "auto-1",
+                "kind": "auto",
+                "index": 1,
+                "label": "Autosauvegarde 1",
+                "savedAt": "2026-12-10T12:06:00.364Z",
+                "hasActiveHunt": false,
+                "playTimeSeconds": 0,
+                "resumeLocation": "deck"
+              },
+              {
+                "id": "auto-2",
+                "kind": "auto",
+                "index": 2,
+                "label": "Autosauvegarde 2",
+                "savedAt": "2026-12-10T12:06:03.509Z",
+                "hasActiveHunt": false,
+                "playTimeSeconds": 0,
+                "resumeLocation": "deck"
+              }
+            ],
+            "lastCheckpointId": "auto-2",
+            "failure": null,
+            "recoveryAvailable": false,
+            "lifePathRetiredV1": true
+          },
+          {
+            "id": 2,
+            "status": "empty",
+            "revision": 0,
+            "ownerCreatedAt": null,
+            "hunterName": "",
+            "label": "Partie 2",
+            "checkpoints": [],
+            "lastCheckpointId": null,
+            "failure": null,
+            "recoveryAvailable": false
+          },
+          {
+            "id": 3,
+            "status": "empty",
+            "revision": 0,
+            "ownerCreatedAt": null,
+            "hunterName": "",
+            "label": "Partie 3",
+            "checkpoints": [],
+            "lastCheckpointId": null,
+            "failure": null,
+            "recoveryAvailable": false
+          },
+          {
+            "id": 4,
+            "status": "empty",
+            "revision": 0,
+            "ownerCreatedAt": null,
+            "hunterName": "",
+            "label": "Partie 4",
+            "checkpoints": [],
+            "lastCheckpointId": null,
+            "failure": null,
+            "recoveryAvailable": false
+          },
+          {
+            "id": 5,
+            "status": "empty",
+            "revision": 0,
+            "ownerCreatedAt": null,
+            "hunterName": "",
+            "label": "Partie 5",
+            "checkpoints": [],
+            "lastCheckpointId": null,
+            "failure": null,
+            "recoveryAvailable": false
+          }
+        ],
+        "activeSlotId": 1,
+        "legacy": "migrated",
+        "workspaceRecoveryAvailable": false,
+        "heritageOffers": [
+          {
+            "slotId": 1,
+            "testamentId": "testament:2026-12-01T10:00:00.000Z",
+            "hunterName": "Kha’ra",
+            "maskLabel": "Wolf",
+            "weaponLabel": "Combistick",
+            "claimed": false,
+            "claimedBySlotId": null,
+            "eligible": true,
+            "reason": "La clôture et le legs concordent. La nouvelle chronique peut recevoir cet héritage une seule fois.",
+            "sourceRevision": 2,
+            "sourceOwnerCreatedAt": "2026-12-01T10:00:00.000Z",
+            "sourceUpdatedAt": "2026-12-10T12:06:03.493Z"
+          }
+        ]
+      }
+    },
+    "quotaFailure": {
+      "message": "Stockage plein. Les sauvegardes précédentes restent intactes.",
+      "writes": [
+        {
+          "key": "yautja-long-hunt.campaign-slot.2",
+          "bytes": 13524,
+          "fault": true
+        }
+      ]
+    },
+    "desktopHeir": {
+      "owner": "2026-12-10T12:06:05.822Z",
+      "name": "Sha’ren",
+      "origin": "O3",
+      "body": "feral-powerful",
+      "honor": 100,
+      "prologue": {
+        "status": "active",
+        "phase": "loading",
+        "evidence": [],
+        "rites": []
+      },
+      "inheritance": {
+        "testament": {
+          "id": "testament:2026-12-01T10:00:00.000Z",
+          "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+          "sealedAt": "2026-12-02T10:00:00.000Z",
+          "trigger": "elder-retirement",
+          "maskId": "wolf",
+          "weaponId": "combistick",
+          "legend": {
+            "hunterName": "Kha’ra",
+            "rankId": "elder",
+            "chronicleRankId": null,
+            "honor": 8000,
+            "trophyCount": 0,
+            "missionsCompleted": 0,
+            "storyCompleted": false
+          }
+        },
+        "heirOwnerCreatedAt": "2026-12-10T12:06:05.822Z",
+        "receivedAt": "2026-12-10T12:06:05.822Z",
+        "bonusHonorApplied": 100,
+        "reputation": "descendant-de",
+        "weapon": {
+          "originalId": "legs:2026-12-01T10:00:00.000Z:combistick",
+          "weaponId": "combistick",
+          "ownerId": "2026-12-10T12:06:05.822Z",
+          "locationId": "archives-des-lignees"
+        }
+      },
+      "activeSlotId": 2
+    },
+    "mobileHeir": {
+      "owner": "2026-12-10T12:06:09.593Z",
+      "name": "Dha’khor",
+      "origin": "O5",
+      "body": "super-colossal",
+      "honor": 100,
+      "prologue": {
+        "status": "active",
+        "phase": "loading",
+        "evidence": [],
+        "rites": []
+      },
+      "inheritance": {
+        "testament": {
+          "id": "testament:2026-12-01T10:00:00.000Z",
+          "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+          "sealedAt": "2026-12-02T10:00:00.000Z",
+          "trigger": "elder-retirement",
+          "maskId": "wolf",
+          "weaponId": "combistick",
+          "legend": {
+            "hunterName": "Kha’ra",
+            "rankId": "elder",
+            "chronicleRankId": null,
+            "honor": 8000,
+            "trophyCount": 0,
+            "missionsCompleted": 0,
+            "storyCompleted": false
+          }
+        },
+        "heirOwnerCreatedAt": "2026-12-10T12:06:09.593Z",
+        "receivedAt": "2026-12-10T12:06:09.593Z",
+        "bonusHonorApplied": 100,
+        "reputation": "descendant-de",
+        "weapon": {
+          "originalId": "legs:2026-12-01T10:00:00.000Z:combistick",
+          "weaponId": "combistick",
+          "ownerId": "2026-12-10T12:06:09.593Z",
+          "locationId": "archives-des-lignees"
+        }
+      },
+      "activeSlotId": 2
+    },
+    "activationFailure": {
+      "message": "L’héritier est déjà conservé dans la partie 2, mais son ouverture n’est pas confirmée. Ouvrez « Charger une partie », choisissez la partie 2, puis son premier point de reprise. L’enregistrement a été refusé avant son démarrage (stockage plein ou inaccessible). Les archives existantes sont intactes.",
+      "activeSlotId": 1,
+      "persistedHeirOwner": "2026-12-10T12:06:11.936Z",
+      "writes": [
+        {
+          "key": "yautja-long-hunt.campaign-slot.2",
+          "bytes": 13542,
+          "fault": false
+        },
+        {
+          "key": "yautja-long-hunt.archive-transfer",
+          "bytes": 47702,
+          "fault": true
+        }
+      ]
+    },
+    "recoveredHeir": {
+      "owner": "2026-12-10T12:06:11.936Z",
+      "name": "Reprise confirmée",
+      "origin": "O3",
+      "body": "feral-powerful",
+      "honor": 100,
+      "prologue": {
+        "status": "active",
+        "phase": "loading",
+        "evidence": [],
+        "rites": []
+      },
+      "inheritance": {
+        "testament": {
+          "id": "testament:2026-12-01T10:00:00.000Z",
+          "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+          "sealedAt": "2026-12-02T10:00:00.000Z",
+          "trigger": "elder-retirement",
+          "maskId": "wolf",
+          "weaponId": "combistick",
+          "legend": {
+            "hunterName": "Kha’ra",
+            "rankId": "elder",
+            "chronicleRankId": null,
+            "honor": 8000,
+            "trophyCount": 0,
+            "missionsCompleted": 0,
+            "storyCompleted": false
+          }
+        },
+        "heirOwnerCreatedAt": "2026-12-10T12:06:11.936Z",
+        "receivedAt": "2026-12-10T12:06:11.936Z",
+        "bonusHonorApplied": 100,
+        "reputation": "descendant-de",
+        "weapon": {
+          "originalId": "legs:2026-12-01T10:00:00.000Z:combistick",
+          "weaponId": "combistick",
+          "ownerId": "2026-12-10T12:06:11.936Z",
+          "locationId": "archives-des-lignees"
+        }
+      },
+      "activeSlotId": 2
+    }
+  },
+  "scope": {
+    "actual": [
+      "CampaignFrontEnd",
+      "CampaignMainMenu",
+      "SuccessionReviewPanelV6",
+      "campaign slot services",
+      "localStorage",
+      "native source images",
+      "production CSS"
+    ],
+    "admitted": [
+      "Elder rank and honor as source precondition"
+    ],
+    "reduced": [
+      "The destination session reads the actual activated save; no nursery or adulthood traversal is played."
+    ],
+    "faults": [
+      "Quota refusal on target slot setItem",
+      "One refusal of activation transfer journal"
+    ],
+    "seed": "Real heritage seal and retirement reducers from successionFixturesV6"
+  }
+}

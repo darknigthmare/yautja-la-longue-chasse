@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ea096803dab2b37b32d1e30ba968820dd75714da",
+  "sourceTree": "3f9b54b40a63c14833a679cc41417adaba41ff50",
+  "typecheck": {
+    "jobId": 149547697252,
+    "conclusion": "failure",
+    "productionBuild": "skipped_after_typecheck_failure",
+    "diagnostics": [
+      "2026-12-10T22:01:20.1462636Z ##[error]app/game/systems/planetaryExpeditionV2.ts(107,5): error TS2322: Type '{ cycle: { phaseSeconds: number; periodSeconds: number; activeSeconds: number; } | undefined; kind: HazardKind; damagePerSecond: number; movementMultiplier: number; id: string; ... 8 more ...; y: number; }[]' is not assignable to type 'readonly WorldHazard[]'.",
+      "2026-12-10T22:01:20.1475547Z ##[error]app/game/systems/planetaryExpeditionV2.ts(122,27): error TS2339: Property 'push' does not exist on type 'readonly WorldPlatform[]'.",
+      "2026-12-10T22:01:20.1477243Z ##[error]app/game/systems/planetaryExpeditionV2.ts(132,26): error TS18047: 'region' is possibly 'null'.",
+      "2026-12-10T22:01:20.1479011Z ##[error]app/game/systems/planetaryExpeditionV2.ts(182,42): error TS18046: 'r.discoveredSiteIds' is of type 'unknown'.",
+      "2026-12-10T22:01:20.1480646Z ##[error]app/game/systems/planetaryExpeditionV2.ts(182,117): error TS18046: 'r.discoveredSiteIds' is of type 'unknown'."
+    ],
+    "rawLog": "source-ea096803-typecheck.log.gz",
+    "logDecodedBytes": 31622,
+    "logDecodedSha256": "760e045a153650ce41af291fe132615be8bae4ee48fc7678978e72b3420ee30b",
+    "logCompressedSha256": "acdc5e3c79b64f8daa3bd341b284462ca5620a718f80f48d2a3756bf477dfc97"
+  },
+  "runtimeInventory": {
+    "jobId": 149547699749,
+    "conclusion": "failure",
+    "reason": "Committed inventory predates planetary source; no admission performed on this superseded source.",
+    "error": "2026-12-10T22:00:43.9929642Z AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1297106 bytes sha256=2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de; current 1300420 bytes sha256=8ec7041befc6875e004cb7ea75358c71bb0c4144244aad6360179a881b0dae87"
+  },
+  "correctiveSource": "Separate subsequent source commit required. Neither failure is relabeled as a pass."
+}

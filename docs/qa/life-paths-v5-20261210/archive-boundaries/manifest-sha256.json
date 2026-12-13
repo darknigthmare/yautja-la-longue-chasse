@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "scope": "V5 archive boundaries after targeted 44-test pass; not a full GameClient/browser qualification.",
+  "files": [
+    {
+      "path": "app/game/CampaignFrontEnd.tsx",
+      "sha256": "d4d16326bd744d6c54dcc5d8dc0613287b2c15788eaaaab039d3a62c1fb36315",
+      "bytes": 12498
+    },
+    {
+      "path": "app/game/systems/campaignSlots.ts",
+      "sha256": "65c8ff2814f4b3d39267225ed06228b03114ced3d2e3a78b0de42f8188314d61",
+      "bytes": 72029
+    },
+    {
+      "path": "app/game/systems/completeArchive.ts",
+      "sha256": "0803bfaec449512ac3d0426d2bdf2a94fc8f09f1f70aa13a94089a70c1b5a2e6",
+      "bytes": 15904
+    },
+    {
+      "path": "tests/life-archive-v5.test.mjs",
+      "sha256": "83d0fdbc11980ca6db50e929f9838e64d7cf53022b65cbd07cf43ff5e8cd5e97",
+      "bytes": 12935
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/archive-boundaries/README.md",
+      "sha256": "44086e02b7fc27b6e53d1b55061fc8b76f88ea351166d507b257df2bb37a9d59",
+      "bytes": 4056
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/archive-boundaries/tests.log",
+      "sha256": "072153fa51c301f504ee91efdcaf7e2bdbcf5482fa552a92fcadea7cf1994471",
+      "bytes": 5007
+    }
+  ]
+}

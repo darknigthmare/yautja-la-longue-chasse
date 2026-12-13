@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION",
+  "reviewedAt": "2026-12-12 12:49:05 UTC",
+  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "sourceTree": "15eae2bccc4aa8fc533eb4560364b2fa8247e7d2",
+  "method": "Reconstruction from committed 0132e151 metadata with exact before-images. Source hashes and new FPS image hashes compared independently. The 51 older fallback paths are checked by header size and native Git identity in the integration tree.",
+  "admittedBase": {
+    "source": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+    "inventory": "812dbc51a2cb33c4379c35217123ed51beac3ea8",
+    "files": 8826
+  },
+  "reconstructed": {
+    "files": 8917,
+    "entryBytes": 3507618458,
+    "bytes": 1723077,
+    "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+    "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc"
+  },
+  "declared": {
+    "count": 5054,
+    "gitBlob": "0c3af1d67b52d32987247f9017d244b188bbba89",
+    "sha256": "06091f26b109e4bcdbfa085073e327bcad7eb387626534dd30bc61835f7f84a2"
+  },
+  "applicationFiles": 3101,
+  "delta": {
+    "header": {
+      "schemaVersion": 1,
+      "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+      "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+      "base": {
+        "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
+        "bytes": 1705072,
+        "files": 8826
+      },
+      "candidate": {
+        "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+        "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc",
+        "bytes": 1723077,
+        "files": 8917,
+        "entryBytes": 3507618458
+      },
+      "unchangedCount": 8782,
+      "addedCount": 91,
+      "changedCount": 44,
+      "removedCount": 0
+    },
+    "end": {
+      "schemaVersion": 1,
+      "rows": 135,
+      "reportBytes": 36431,
+      "reportSha256": "129f38cf038c4dbf10d66771fd17221fd0b7e528bc16b7d50c069c4428ae8638"
+    }
+  },
+  "independentChecks": {
+    "hashed": [
+      ".github/workflows/bible-continuation-20261210.yml",
+      ".github/workflows/planetary-regressions-v2.yml",
+      ".github/workflows/player-prosthetics-v1.yml",
+      ".github/workflows/spiderman-skinner-clinical-v1.yml",
+      "app/dev/development-workstreams.ts",
+      "app/dev/recent-additions.ts",
+      "app/game/IslesModeV1.tsx",
+      "app/game/PieceZoneLayerV148.tsx",
+      "app/game/UserHunterPaintedSurfaceV251.tsx",
+      "app/game/data/fpsReferenceViewmodelsV1.json",
+      "app/game/data/yautjaColorLibrary.json",
+      "app/game/data/yautjaExtendedPigments.json",
+      "app/game/fps/fpsArsenalV1.ts",
+      "app/game/fps/fpsGripProfilesV1.ts",
+      "app/game/fps/fpsHandsV1.ts",
+      "app/game/fps/fpsReferenceViewmodelsV1.ts",
+      "app/game/systems/reserveHuntDeploymentCompositionV2.ts",
+      "docs/MODE_FPS_YAUTJA.md",
+      "production/fps-field-20261212/generated-assets.json",
+      "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
+      "production/yautja-colors-20261207/sampling-receipt.json",
+      "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+      "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+      "public/assets/produced-arsenal/alpha-wrist-blade-short.png",
+      "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+      "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+      "public/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png",
+      "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref16-phantom-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref19-blooded-weapon-2.png",
+      "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "public/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png",
+      "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png",
+      "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png",
+      "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png",
+      "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png",
+      "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png",
+      "public/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png",
+      "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+      "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+      "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+      "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+      "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+      "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+      "public/game/assets/fps/field-v3/avp-alpha.png",
+      "public/game/assets/fps/field-v3/avp-assassin.png",
+      "public/game/assets/fps/field-v3/avp-city-launcher.png",
+      "public/game/assets/fps/field-v3/avp-city-net.png",
+      "public/game/assets/fps/field-v3/avp-jungle-open.png",
+      "public/game/assets/fps/field-v3/avp-jungle.png",
+      "public/game/assets/fps/field-v3/avp-rest.png",
+      "public/game/assets/fps/field-v3/avp-shield-folded.png",
+      "public/game/assets/fps/field-v3/avp-shield.png",
+      "public/game/assets/fps/field-v3/avp-spear.png",
+      "public/game/assets/fps/field-v3/avp-wolf-star.png",
+      "public/game/assets/fps/field-v3/classic-alpha.png",
+      "public/game/assets/fps/field-v3/classic-assassin.png",
+      "public/game/assets/fps/field-v3/classic-city-launcher.png",
+      "public/game/assets/fps/field-v3/classic-city-net.png",
+      "public/game/assets/fps/field-v3/classic-jungle-open.png",
+      "public/game/assets/fps/field-v3/classic-jungle.png",
+      "public/game/assets/fps/field-v3/classic-rest.png",
+      "public/game/assets/fps/field-v3/classic-shield-folded.png",
+      "public/game/assets/fps/field-v3/classic-shield.png",
+      "public/game/assets/fps/field-v3/classic-spear.png",
+      "public/game/assets/fps/field-v3/classic-wolf-star.png",
+      "public/game/assets/fps/field-v3/feral-alpha.png",
+      "public/game/assets/fps/field-v3/feral-assassin.png",
+      "public/game/assets/fps/field-v3/feral-city-launcher.png",
+      "public/game/assets/fps/field-v3/feral-city-net.png",
+      "public/game/assets/fps/field-v3/feral-jungle-open.png",
+      "public/game/assets/fps/field-v3/feral-jungle.png",
+      "public/game/assets/fps/field-v3/feral-rest.png",
+      "public/game/assets/fps/field-v3/feral-shield-folded.png",
+      "public/game/assets/fps/field-v3/feral-shield.png",
+      "public/game/assets/fps/field-v3/feral-spear.png",
+      "public/game/assets/fps/field-v3/feral-wolf-star.png",
+      "scripts/qa-dev-catalogue-browser-20261210.mjs",
+      "scripts/qa-fps-field-20261212.mjs",
+      "scripts/qa-fps-field-hosts-20261212.mjs",
+      "scripts/qa-official-arsenal-v264.mjs",
+      "scripts/qa-official-arsenal-v265.mjs",
+      "scripts/qa-official-arsenal-v266.mjs",
+      "scripts/qa-planetary-camp-cargo-browser-v1.mjs",
+      "scripts/qa-reserve-capture-browser-v2.mjs",
+      "scripts/qa-reserve-endgame-hunter-browser-v7.mjs",
+      "scripts/qa-reserve-hybrid-browser.mjs",
+      "scripts/qa-reserve-native-models-browser-v9.mjs",
+      "scripts/runtime-v113-inputs.json",
+      "tests/browser/fps-field-20261212.fixture.tsx",
+      "tests/browser/reserve-hunt-v2.fixture.tsx",
+      "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "tests/fixtures/phg-native-assets-v276.json",
+      "tests/fixtures/wolf-arrival-browser-assets.json",
+      "tests/fps-field-v3.test.mjs",
+      "tests/fps-hands-v1.test.mjs",
+      "tests/fps-isles-gear-pose-v1.test.mjs",
+      "tests/fps-portrait-sweep-v3.test.mjs",
+      "tests/fps-reference-art-v1.test.mjs",
+      "tests/fps-reference-framing-v2.test.mjs",
+      "tests/fps-worn-fallback-v3.test.mjs",
+      "tests/isles-equipment-models-v1.test.mjs",
+      "tests/isles-parity-v268.test.mjs",
+      "tests/reserve-hunt-deployment-composition-v2.test.mjs",
+      "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+      "tests/reserve-hunt-renderer-v2.test.mjs"
+    ],
+    "verifiedAssetIdentities": {
+      "public/assets/produced-arsenal/ahab-wrist-blades-neca.png": {
+        "gitBlob": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7",
+        "bytes": 758295
+      },
+      "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png": {
+        "gitBlob": "db109168b826d88fab65d1c1adebc126fe305f86",
+        "bytes": 515732
+      },
+      "public/assets/produced-arsenal/alpha-wrist-blade-short.png": {
+        "gitBlob": "b925c7476ebe3b81f17bc1adc8752d1ee840a7c1",
+        "bytes": 1083881
+      },
+      "public/assets/produced-arsenal/assassin-wristblade-neca.png": {
+        "gitBlob": "ce6589ee2b8541487aff1220dbe84cf290fa78bd",
+        "bytes": 611674
+      },
+      "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png": {
+        "gitBlob": "b4dcc17ed282ef6b0384eb892e3b4ff4c73f8957",
+        "bytes": 879604
+      },
+      "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png": {
+        "gitBlob": "18501446e31e606b2d63479d70cbd22c05526d73",
+        "bytes": 403824
+      },
+      "public/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png": {
+        "gitBlob": "11383e34c72b1c6a9f26b522ac4658c75286192e",
+        "bytes": 20835
+      },
+      "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png": {
+        "gitBlob": "20ee3eec87dc70e69aba416ba56a86bc60fe3058",
+        "bytes": 71852
+      },
+      "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png": {
+        "gitBlob": "6be5801c8ac249186210168e4dee35559bda1649",
+        "bytes": 55377
+      },
+      "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png": {
+        "gitBlob": "0d6d6c37a4485bdd6ef38b75cd4409a5260a310f",
+        "bytes": 55586
+      },
+      "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png": {
+        "gitBlob": "35f7d8480de6dfad9f90f66b72fb468802892ddb",
+        "bytes": 14914
+      },
+      "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png": {
+        "gitBlob": "616264278fd9c18c242e7fa315294a65acc4aa11",
+        "bytes": 15178
+      },
+      "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png": {
+        "gitBlob": "018aea66587be3caba6b975fc2e7d25654343a23",
+        "bytes": 28448
+      },
+      "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png": {
+        "gitBlob": "48a16423e750e493126cb719867a43f55fcdc0cc",
+        "bytes": 28893
+      },
+      "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png": {
+        "gitBlob": "70b76efba7ec19a02b3c56f1246133ec36ae2ab3",
+        "bytes": 6488
+      },
+      "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png": {
+        "gitBlob": "97a78fbc57c5059b12eb1c0763a1b6f3ddd2b793",
+        "bytes": 6596
+      },
+      "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png": {
+        "gitBlob": "8be374dd471bc42629fb0d55fc045906eda29bb2",
+        "bytes": 25288
+      },
+      "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png": {
+        "gitBlob": "76cf841f653c47e2578e860ba5945899aed02099",
+        "bytes": 28165
+      },
+      "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png": {
+        "gitBlob": "3c2c4c57147c8676f75213bf1f9503b458d1976a",
+        "bytes": 27486
+      },
+      "public/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png": {
+        "gitBlob": "c2ece7b1807a40dbf563e8d275c10cfefde88df7",
+        "bytes": 53768
+      },
+      "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png": {
+        "gitBlob": "b070d89e9db834244e6bbf5203a251cfefe47821",
+        "bytes": 45429
+      },
+      "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png": {
+        "gitBlob": "96699f3720a25491fd23d76a553d70a689092a89",
+        "bytes": 10502
+      },
+      "public/assets/produced-arsenal/user-ref16-phantom-weapon-2.png": {
+        "gitBlob": "f515aebcf9753a55dc96c25d47adce75a0b6e70a",
+        "bytes": 48204
+      },
+      "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png": {
+        "gitBlob": "e2914cfbc55fc7203105c9052cd63bd8293d51cc",
+        "bytes": 39203
+      },
+      "public/assets/produced-arsenal/user-ref19-blooded-weapon-2.png": {
+        "gitBlob": "7a1be49e727883c49806a838393d6630d1dd2c4e",
+        "bytes": 14111
+      },
+      "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png": {
+        "gitBlob": "23e3d8e83a8afdf0aff9a2a6b33012c09d6ff529",
+        "bytes": 33065
+      },
+      "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png": {
+        "gitBlob": "8855f4a965a988baa68fe22a329102cd09d4ab13",
+        "bytes": 9499
+      },
+      "public/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png": {
+        "gitBlob": "40bd4424445804eae79d8849c653e81d389cac8b",
+        "bytes": 28322
+      },
+      "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png": {
+        "gitBlob": "17958ce01cad9947fc0ce8363de1f048c59c9333",
+        "bytes": 13284
+      },
+      "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png": {
+        "gitBlob": "4d0813e46d396776d0b5daed407582e551c69753",
+        "bytes": 51657
+      },
+      "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png": {
+        "gitBlob": "db32d04de203d0be3e45d2da7681baaf53b54e2c",
+        "bytes": 40215
+      },
+      "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png": {
+        "gitBlob": "c081d8b9afe9048d7d7da12d982aad672f6d71b1",
+        "bytes": 15253
+      },
+      "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png": {
+        "gitBlob": "7f4270c796258d247c35d0eed054807125552dde",
+        "bytes": 22578
+      },
+      "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png": {
+        "gitBlob": "81de4f3a8ccd764f76fe4ae5f497a2f9821f12bf",
+        "bytes": 22570
+      },
+      "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png": {
+        "gitBlob": "22c157c40a72be8d2666c9c23da53bd4804c41de",
+        "bytes": 14797
+      },
+      "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png": {
+        "gitBlob": "84a484f5a4ad668ef153bf76ecb03abbd6443fee",
+        "bytes": 16241
+      },
+      "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png": {
+        "gitBlob": "8471002ca958f355ae8036d8946f4b4dafb7f10e",
+        "bytes": 14688
+      },
+      "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png": {
+        "gitBlob": "3ed564f3617b66c527b33c8a4164fbd789f20140",
+        "bytes": 14788
+      },
+      "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png": {
+        "gitBlob": "1bae1957d418c3fbccb0e9f037291792a3132875",
+        "bytes": 22683
+      },
+      "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png": {
+        "gitBlob": "297432ab794e409dbe639f5c995bc9b724704aa7",
+        "bytes": 25273
+      },
+      "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png": {
+        "gitBlob": "fc0d25f5343eecc4038e49f627a30f661f859bba",
+        "bytes": 39924
+      },
+      "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png": {
+        "gitBlob": "7a27a44196283e2dcca7bc5e1d6674d2089a78ea",
+        "bytes": 45101
+      },
+      "public/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png": {
+        "gitBlob": "dd7a8ff50d7c403297dd1c31b16539de25ba4cb2",
+        "bytes": 22673
+      },
+      "public/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png": {
+        "gitBlob": "a51fc1335aa636bdf96fe6a2c342862779898b6b",
+        "bytes": 24596
+      },
+      "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png": {
+        "gitBlob": "253d7584d7e2c2ec4f32a71c6bd76f4fc650897f",
+        "bytes": 24573
+      },
+      "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png": {
+        "gitBlob": "4a98dec0977583761d3a8d1aa9b964e24d884c3a",
+        "bytes": 23277
+      },
+      "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png": {
+        "gitBlob": "3db3861df600c055d11f84e2c2286d6ffcab7bdc",
+        "bytes": 25999
+      },
+      "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png": {
+        "gitBlob": "c84e6dfe9c2e97260fd4aefe08bbd2c258f80f62",
+        "bytes": 20050
+      },
+      "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png": {
+        "gitBlob": "c3be0e6ce589be5c6fd9385a8d7420ed55720286",
+        "bytes": 12227
+      },
+      "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png": {
+        "gitBlob": "8472eff06319315f643106b3c75c1b727f79b49e",
+        "bytes": 12708
+      },
+      "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png": {
+        "gitBlob": "4cdf3dd8725dcdc4f9f5ee5d07f33e93bebaa806",
+        "bytes": 12709
+      }
+    },
+    "allPathCount": 8917
+  },
+  "limits": "Metadata, source and exact Git byte checks only. No independent ZIP inspection, global gameplay, hardware or artistic validation."
+}

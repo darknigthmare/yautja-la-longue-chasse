@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/phg_remaining_review",
+  "reviewDate": "2026-12-10",
+  "method": "Direct visual inspection of both old native PNGs, both new native PNGs, all three original Elder JPGs and Ophion two-face War Club JPG. Read-only pixel and hash metadata. No generation or image mutation by reviewer.",
+  "result": "No blocking defect observed in isolated PNG comparison; meaningful source-grounded gains. Root-owned native placement report is now linked separately. No 1:1 or human art certification.",
+  "images": [
+    {
+      "modelId": "elder-sword-phg",
+      "newAsset": {
+        "path": "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+        "bytes": 626248,
+        "sha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138"
+      },
+      "priorAsset": {
+        "path": "public/assets/produced-arsenal/elder-sword-phg.png",
+        "bytes": 746180,
+        "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+        "unchangedFromBase": true
+      },
+      "dimensions": [
+        2172,
+        724
+      ],
+      "pivot": {
+        "x": 335,
+        "y": 340
+      },
+      "pivotAlpha": 253,
+      "gainsObserved": [
+        "Poignée en tissu beige et pommeau clair rapprochés des trois rendus originaux.",
+        "Bande de glyphes inventée supprimée ; acier clair usé sans ornement supplémentaire.",
+        "Encoche distale désormais asymétrique et fendue, avec petit crochet près de la poignée."
+      ],
+      "primaryReferences": [
+        "https://musaabalazawi.artstation.com/projects/e0OBaG",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185"
+      ],
+      "limits": [
+        "Rendus de présentation et reprojection 2D ; pas de dimensions physiques ni de certification du contour à 1:1.",
+        "Face masquée, épaisseur et déplacement autour de la main non prouvés par ce contrôle de PNG isolé.",
+        "Le contrôle navigateur de prise, orientation et occlusion est une preuve distincte."
+      ],
+      "isolatedPngBlockingFinding": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtReviewGranted": false
+    },
+    {
+      "modelId": "war-club-phg",
+      "newAsset": {
+        "path": "public/assets/produced-arsenal/war-club-phg-v280.png",
+        "bytes": 1105098,
+        "sha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381"
+      },
+      "priorAsset": {
+        "path": "public/assets/produced-arsenal/war-club-phg.png",
+        "bytes": 1194521,
+        "sha256": "635aec24fe2ca5727d5db2c1d3fedf1e5acd1af493cda8a6c5a81111d3bf92ac",
+        "unchangedFromBase": true
+      },
+      "dimensions": [
+        1774,
+        887
+      ],
+      "pivot": {
+        "x": 535,
+        "y": 650
+      },
+      "pivotAlpha": 253,
+      "gainsObserved": [
+        "Poignée organique gris vert conforme au matériau visible dans les deux faces de production.",
+        "Plaques de col superposées, double crochet et ouvertures ovales reprennent le modèle source.",
+        "Trois voyants rouges et ornementation de l’ancienne reconstruction supprimés ; pommeau corrigé."
+      ],
+      "primaryReferences": [
+        "https://ophionstudios.artstation.com/projects/ob43oB",
+        "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771"
+      ],
+      "limits": [
+        "Rendus de présentation et reprojection 2D ; pas de dimensions physiques ni de certification du contour à 1:1.",
+        "Face masquée, épaisseur et déplacement autour de la main non prouvés par ce contrôle de PNG isolé.",
+        "Le contrôle navigateur de prise, orientation et occlusion est une preuve distincte."
+      ],
+      "isolatedPngBlockingFinding": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtReviewGranted": false
+    }
+  ],
+  "edgeObservation": {
+    "description": "Small saturated red/yellow edge samples visible in raw inspection are restricted to alpha 1–7/255; no such pixel at alpha >=8.",
+    "elderPixelCountAlphaAtLeast1": 1006,
+    "warClubPixelCountAlphaAtLeast1": 68,
+    "countAlphaAtLeast8": 0,
+    "imageModificationApplied": false
+  },
+  "sourceCaveatWarClub": "Ophion identifies original 2018 production; this does not certify every later retail revision.",
+  "humanArtReviewGranted": false,
+  "nativePlacementEvidence": {
+    "owner": "/root",
+    "method": "Report read by this reviewer; native-art browser run belongs to root and is distinct from the direct isolated-PNG review.",
+    "report": {
+      "repositoryPath": "production/phg-mimicry-arsenal-20261210/v280/art/native-render/report.json",
+      "bytes": 64845,
+      "sha256": "e567341a7f664b5c7b47c5f4d910e1d7850ed339727936eda9fd97ecd3f2d0f5"
+    },
+    "totalCases": 26,
+    "crossboltCases": 8,
+    "servedAssets": 61,
+    "checks": [
+      {
+        "name": "all twenty-six native poses rendered",
+        "pass": true
+      },
+      {
+        "name": "every native body and equipment asset loaded",
+        "pass": true
+      },
+      {
+        "name": "revision selection paints the actual new native images",
+        "pass": true
+      },
+      {
+        "name": "Exalted paints each native piece once on each hand",
+        "pass": true
+      },
+      {
+        "name": "actual full hunters remain visible",
+        "pass": true
+      },
+      {
+        "name": "complete native silhouettes stay inside the shared hunter canvas",
+        "pass": true
+      },
+      {
+        "name": "Crossbolt padding preserves native scale and matching optical/foot anchors",
+        "pass": true
+      },
+      {
+        "name": "Crossbolt real painted muzzle follows production projectile registration",
+        "pass": true
+      },
+      {
+        "name": "no browser exception",
+        "pass": true
+      },
+      {
+        "name": "source remained stable during the proof",
+        "pass": true
+      }
+    ],
+    "passed": true,
+    "crossboltMaximumMuzzleErrorPx": 8.518634542036696e-06,
+    "humanArtReviewGranted": false
+  }
+}

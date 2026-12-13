@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10 22:43:16 UTC",
+  "kind": "recovered-v8-evidence-identity",
+  "status": "PASS_IDENTITY_ONLY",
+  "sourceMappings": [
+    {
+      "localCommit": "9694f96e683465c0820cdf1c6778359389abbac9",
+      "publishedCommit": "0b34f142fdd347ecc0581a5deea1c878b8e73a85",
+      "tree": "b820871bd4a3e3386c0e17037043f97f9edffa86",
+      "identicalTree": true
+    },
+    {
+      "localCommit": "4f13aea989ab62aa643058c4b2c8360aca3397f2",
+      "publishedCommit": "0b0434090580cd254c93ed10854362ab8e2dda37",
+      "tree": "3686a321fd53987c0073044a9c4043e32a49e93c",
+      "identicalTree": true
+    },
+    {
+      "localCommit": "5654cc1222b6d64a5d43d12d8906facbfd021d53",
+      "publishedCommit": "1a7567e47d121e011209b2cc1c13e927fc717739",
+      "tree": "f123495dbd7f32e4ce8e9bb2789aa9dbdd0b6e9a",
+      "identicalTree": true
+    }
+  ],
+  "officialInventory": {
+    "gitBlob": "94daa058531c8e9e49ba0531da5d844f5d06b331",
+    "sha256": "300fa98fe638680702a7dd7ddd4b625a441a05a0ad267ef27bd102ad633a3a1c",
+    "bytes": 1379172,
+    "entries": 7103
+  },
+  "preservedOriginalBlobs": [
+    {
+      "path": "docs/qa/current-integration-20261208/local-production-5654cc12.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff13c3a6b6e397d5f8eee22cc959ca29586dc0c8"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/current-source-check-5654cc12.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c0f8ccebc026944ca1048b9b0e180087f29837a"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0080df10c81addbb465ff8a4f3110f24b44f02af"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fef8c925dad29d5993d4a6f0449f2311206f9ca7"
+    },
+    {
+      "path": "docs/qa/reserve-continuation-v8-20261210/desktop-live-net-decision.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d43b32cbac158c82ea1126f92f0676d3b6a59d8"
+    },
+    {
+      "path": "docs/qa/reserve-continuation-v8-20261210/mobile-320-largest-body.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14800379f7c38d5166543ebd5ee41cc0193d1737"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5a5c7c32d41a74d56bdc0057bf1d7cca08de30e"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/materialization-5654cc12.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bca485e528b5fa0248d170466234fe6a1d73cd19"
+    }
+  ],
+  "browserArchive": {
+    "bytes": 28390019,
+    "gitBlob": "4db8e8e0d0ddb4e5ec2b837958d348bdc17e5f61",
+    "sha256": "eded6d64d83b1fa2bf3ab6c28cccb89daff8b796923aa07fdae8a5b0d1e6fcbe",
+    "pngCount": 76,
+    "zipMembers": 88,
+    "segments": 38
+  },
+  "qualityArchive": {
+    "gitBlob": "e2683f9d4c7f034c2b9285867cafa0acda607283",
+    "bytes": 2922743,
+    "sha256": "0cc749720892e5bc62c7286b36fababd6aded444f0114dec714b2b3cb7a7b865"
+  },
+  "recipeInputs": {
+    "distinctPaths": 1441,
+    "missing": 0,
+    "different": 0
+  },
+  "limits": {
+    "newBrowserRun": false,
+    "newOfficialGeneratorRun": false,
+    "fullFilesystemRehash": false,
+    "artisticValidation": false
+  },
+  "documentationRecovery": "Original final code, inventory, raw generation receipt/logs, materialization, quality archive and browser archive have exact identities. The publication/admission prose and this recovery review are newly authored, not reconstructed original review files."
+}

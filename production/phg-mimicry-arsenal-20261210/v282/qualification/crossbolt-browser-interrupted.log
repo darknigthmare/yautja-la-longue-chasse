@@ -1,0 +1,16 @@
+{"output":"/workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/production/phg-mimicry-arsenal-20261210/v282/art/native-render","passed":false,"cases":0,"assets":0,"missing":[],"failure":"Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:46711/\", waiting until \"load\"\u001b[22m\n"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Page crashed
+Call log:
+[2m  - navigating to "http://127.0.0.1:46711/", waiting until "load"[22m
+
+    at /workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/scripts/qa-phg-crossbolt-v282.mjs:76:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:46711/", waiting until "load"'
+  ]
+}
+
+Node.js v24.22.3

@@ -144,7 +144,10 @@ test('all eighteen can finish their own real recruitment, pay for an alcove and 
     const html = qa.render('app/game/ApprenticeMentorshipPanelV2.tsx', { save, onAction: () => false, onOpenCompanions() {}, onPrepareHunt() {} });
     assert.match(html, new RegExp(`data-apprentice-native-dossier="${id}"`));
     assert.match(html, /Choisis .* dans l’un des deux emplacements/);
-    assert.match(html, /Il reste Unblooded/);
+    assert.equal(dossier.apprenticeFieldDossierV3(save, id).rank, 'Unblooded',
+      'recruitment and an ordinary departure do not confer the personal trial rank');
+    assert.match(html, /Rang personnel :<\/strong> Unblooded/);
+    assert.match(html, /Sa propre épreuve reste à accomplir/);
     const presence = residence.companionResidencePresence(save, f.host).find(member => member.id === id);
     assert.ok(presence?.avatarVisible, `${id}: a recruited and installed person is visibly aboard`);
     const quarter = qa.render('app/game/CompanionQuartersScene.tsx',

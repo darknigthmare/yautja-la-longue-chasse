@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: failed replay preserves the debrief and its settled guard
+ok 1 - failed replay preserves the debrief and its settled guard
+  ---
+  duration_ms: 2246.377939
+  type: 'test'
+  ...
+# Subtest: a resumed or newer runtime cannot be settled by an obsolete tab
+ok 2 - a resumed or newer runtime cannot be settled by an obsolete tab
+  ---
+  duration_ms: 2713.734783
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6604.264731

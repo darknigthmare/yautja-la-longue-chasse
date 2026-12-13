@@ -1,0 +1,44 @@
+{
+  "provenance": "Selected Git commit metadata from responses already read.",
+  "commits": [
+    {
+      "endpoint": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/cff7519381aa55883a3db0fffa4922af47afe53b",
+      "sha": "cff7519381aa55883a3db0fffa4922af47afe53b",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/cff7519381aa55883a3db0fffa4922af47afe53b",
+      "tree": {
+        "sha": "7f03750a68d52ca5f27c5f041e3ab32ca15e2731",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/7f03750a68d52ca5f27c5f041e3ab32ca15e2731"
+      },
+      "parents": [
+        {
+          "sha": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+          "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/b897c8e2bb91bd59cf7956787c90b190a81ce984",
+          "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/b897c8e2bb91bd59cf7956787c90b190a81ce984"
+        },
+        {
+          "sha": "359cec2608c572e363d158f4eb7e42177fb87166",
+          "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/359cec2608c572e363d158f4eb7e42177fb87166",
+          "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/359cec2608c572e363d158f4eb7e42177fb87166"
+        }
+      ],
+      "message": "Merge 359cec2608c572e363d158f4eb7e42177fb87166 into b897c8e2bb91bd59cf7956787c90b190a81ce984"
+    },
+    {
+      "endpoint": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/359cec2608c572e363d158f4eb7e42177fb87166",
+      "sha": "359cec2608c572e363d158f4eb7e42177fb87166",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/359cec2608c572e363d158f4eb7e42177fb87166",
+      "tree": {
+        "sha": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/573c232f6075cb2fe12ad6651afbdddae23a7c33"
+      },
+      "parents": [
+        {
+          "sha": "b281d31fac0823dd44636b9988153128db9fb7dd",
+          "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/b281d31fac0823dd44636b9988153128db9fb7dd",
+          "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/b281d31fac0823dd44636b9988153128db9fb7dd"
+        }
+      ],
+      "message": "feat(planets): recharge carried Wolf tools from regional camps"
+    }
+  ]
+}

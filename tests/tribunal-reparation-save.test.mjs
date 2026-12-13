@@ -206,7 +206,7 @@ test("legacy pending reparations remain untouched on read and acquire proof only
   const legacy = sentence(); legacy.tribunalV147.version = 1; delete legacy.tribunalV147.reparation.orderedAt; delete legacy.tribunalV147.reparation.hunt;
   const storage = disk(legacy), beforeBytes = storage.getItem(api.SAVE_STORAGE_KEY);
   const before = api.loadSave(storage);
-  assert.equal(before.tribunalV147.version, 2);
+  assert.equal(before.tribunalV147.version, api.HONOR_TRIBUNAL_VERSION_V147);
   assert.equal(before.tribunalV147.reparation.hunt, null);
   assert.equal(storage.getItem(api.SAVE_STORAGE_KEY), beforeBytes);
   const bound = departure(before).save;

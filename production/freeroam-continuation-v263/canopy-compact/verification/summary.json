@@ -1,0 +1,200 @@
+{
+  "version": 263,
+  "status": "PASS_COMPACT_PRESENTATION_TARGETED_SCOPE",
+  "localBase": "062d30f021debca899d7c9244111a1809ca74f0f",
+  "modelId": "canopy_glider",
+  "sourceClass": "original-project-design",
+  "artStatus": "generated-unvalidated",
+  "humanArtisticValidation": false,
+  "selectionContract": "Only canopyFlightVersion === 263 selects drawCanopyCarriedV263; canopyCarryVersion remains 262. V262 source, pose, owner and replay remain unchanged.",
+  "runtime": [
+    "app/game/canopyCompactRigV263.ts",
+    "app/game/data/canopyCompactRigV263.json",
+    "app/game/homeworldCanopyCarryPresentationV263.ts"
+  ],
+  "documentation": "docs/canopy-compact-v263.md",
+  "sourceArt": [
+    {
+      "path": "public/game/mobility/canopy-v260/deployed.png",
+      "bytes": 2022347,
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70"
+    },
+    {
+      "path": "public/game/mobility/canopy-v263/compact-auxiliary.png",
+      "bytes": 2389973,
+      "sha256": "3ce302cd35007e614b73ccb39e1b3aaf4dd889d4e88d28d925fe2af21a9a65de"
+    }
+  ],
+  "provenance": {
+    "path": "art-source/mobility/canopy-v263/compact-auxiliary-r1.provenance.json",
+    "bytes": 3641,
+    "sha256": "7b8a2fa4a0fddec737d97610eab979d5c2db4333f5ca6bfd3f4e98110f1bd228"
+  },
+  "checks": {
+    "numeric": {
+      "distinctTests": 4,
+      "passed": 4,
+      "wingTriangles": 2828,
+      "phases": 101,
+      "record": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/verification/checks.json",
+        "bytes": 3593,
+        "sha256": "61c37b592dd95067194596d68f0eb26a5783df88639274953eb5c2d9976c295b"
+      }
+    },
+    "eslint": {
+      "uniqueFiles": 8,
+      "errors": 0,
+      "warnings": 0,
+      "currentPerFileHashes": "checks.json"
+    },
+    "browser": {
+      "status": "PASS",
+      "report": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-02-50.738Z/report.json",
+        "bytes": 343956,
+        "sha256": "2ebe8bcc72c3a330e774d3e44d7e064137dcd98d29a52a377b3c0f7998481c36"
+      },
+      "compositions": 48,
+      "captures": 8,
+      "sourceHashes": 776,
+      "assets": 134,
+      "javascriptErrors": 0,
+      "missingAssets": 0,
+      "contactErrorMax": 4.099037227506403e-13,
+      "fallbackCases": [
+        {
+          "failure": "auxiliary",
+          "fallbackPixelSha256": "b13a43c53286cd7983e3ee4573a0952ddfcec96c0d63c678a51ff942ae217706",
+          "exactV262Fallback": true,
+          "recovered": true
+        },
+        {
+          "failure": "master",
+          "fallbackPixelSha256": "ea4a7901ddc1d2ed566a9e12bd338d06bf7851172f8dc831fad1a79ab65797c1",
+          "exactV262Fallback": true,
+          "recovered": true
+        }
+      ],
+      "raster": {
+        "oldEqual": {
+          "lost": 0,
+          "added": 0,
+          "changed": 0
+        },
+        "start": {
+          "lost": 0,
+          "added": 0,
+          "changed": 1365
+        },
+        "end": {
+          "lost": 0,
+          "added": 0,
+          "changed": 0
+        },
+        "edgeStates": [],
+        "sampledStates": 101,
+        "repeatSameCanvas": true,
+        "ownersIndependent": true,
+        "visibleBounds": {
+          "alphaThreshold": 32,
+          "rasterWidth": 768,
+          "rasterBoundsInclusive": [
+            187,
+            245,
+            382,
+            497
+          ],
+          "sourceBoundsExclusive": [
+            374,
+            490,
+            766,
+            996
+          ],
+          "width": 56.145833333333336,
+          "projectedHeight": 72.47395833333333
+        }
+      },
+      "executionReconciliation": {
+        "originalAttempt": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/failure.json",
+        "originalExitCode": 1,
+        "originalFailure": "The fixture checked the newly selected Young layers immediately, before waiting for their images after the last fresh anatomy process.",
+        "preservedCompositions": 48,
+        "preservedCaptures": 8,
+        "repeatedCompositions": 0,
+        "completionScope": "two exact fallbacks, two recoveries and 101-state raster",
+        "browserSourceHashesIdentical": true,
+        "captureAndAssetHashesRechecked": true
+      }
+    },
+    "visual": {
+      "record": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/verification/visual-review.json",
+        "bytes": 3342,
+        "sha256": "bbb2257b09394bed65594c095c6a0c5187e706b63c8eb3eff195e66445dea30a"
+      },
+      "capturesInspected": 8,
+      "compositionsInspected": 48,
+      "classification": "assistant inspection, not human art certification"
+    }
+  },
+  "geometry": {
+    "originalFoldedVisibleWorld": [
+      192.78645833333334,
+      125.46875
+    ],
+    "packedVisibleWorld": [
+      56.145833333333336,
+      72.47395833333333
+    ],
+    "nativeVehicleScale": 0.14322916666666666,
+    "completeObjectScaleChanged": false,
+    "contactPixelsUnchanged": [
+      [
+        475,
+        790
+      ],
+      [
+        530,
+        830
+      ]
+    ],
+    "coordinateBounds": {
+      "alphaThreshold": 32,
+      "rasterWidth": 768,
+      "rasterBoundsInclusive": [
+        187,
+        245,
+        382,
+        497
+      ],
+      "sourceBoundsExclusive": [
+        374,
+        490,
+        766,
+        996
+      ],
+      "width": 56.145833333333336,
+      "projectedHeight": 72.47395833333333
+    },
+    "collisionEnvelope": "V262 retained. The reported image width/height do not create a new 3D footprint or instance permission."
+  },
+  "limits": [
+    "Generated original retaining kit; no franchise identity or human artistic approval is inferred.",
+    "Continuous native arm, wing and suspension movement; collar and pocket use two illustrated states.",
+    "Painted straps and presentation ties do not prove independent 3D mechanical surfaces.",
+    "Young retains the same equipment size and has low clearance in the displayed standing pose; the full walking cycle is not certified by this fixed gallery.",
+    "No performance/FPS claim from the image recipe.",
+    "No new canopy branch landing, light-weapon flight or foliage camouflage is supplied by this compact renderer.",
+    "Root separately consolidates interaction, owner, pause/reload, flight and campaign/save tests."
+  ],
+  "historicalEvidence": {
+    "preservedFailure": "production/freeroam-continuation-v263/canopy-compact/gallery/attempts/2026-12-10T22-00-31.095Z/failure.json",
+    "originalExitCode": 1,
+    "cause": "The fixture checked the newly selected Young layers immediately, before waiting for their images after the last fresh anatomy process.",
+    "completionExitCode": 0,
+    "compositionsRepeated": 0,
+    "prototypesStatus": "PROTOTYPE_NOT_FINAL"
+  },
+  "manifest": "production/freeroam-continuation-v263/canopy-compact/verification/manifest.json"
+}

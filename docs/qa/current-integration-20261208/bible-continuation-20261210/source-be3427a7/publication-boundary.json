@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "sourceTree": "15eae2bccc4aa8fc533eb4560364b2fa8247e7d2",
+  "allowedPrefixes": [
+    "docs/qa/current-integration-20261208/",
+    "docs/qa/three-workstreams-20261211/"
+  ],
+  "modifiedRuntimePaths": [],
+  "modifiedCurrentSources": [
+    "tests/regional-lifecycle-v94.test.mjs"
+  ],
+  "testFollowup": "e5e3251975fca52dc729fc5a5f08dffa7d209d90",
+  "priorAliases": {
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-0132e151/README.md": "caad813a042cb98e62abf1e7a994e04e0e77a402",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-0132e151/runtime-inputs.json": "812dbc51a2cb33c4379c35217123ed51beac3ea8",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-0132e151/root-review.json": "cfa87674fb7ee8aa226eae0ba586dc375e96ce09",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-0132e151/admission.json": "51ca5876e3eec92acafc092899a1662d2fa7f4e2"
+  },
+  "declared": {
+    "count": 5054,
+    "gitBlob": "0c3af1d67b52d32987247f9017d244b188bbba89",
+    "sha256": "06091f26b109e4bcdbfa085073e327bcad7eb387626534dd30bc61835f7f84a2"
+  },
+  "workbook": "64b8a9a6997090cc78aaeb3a1b4d7e9d5d4014a9",
+  "note": "The listed additional test change precedes a documentation-only publication. The publication must be verified on the pull request."
+}

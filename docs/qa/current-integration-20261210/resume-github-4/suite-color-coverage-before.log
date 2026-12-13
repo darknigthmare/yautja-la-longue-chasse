@@ -1,0 +1,729 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The current coverage report is stale
++ actual - expected
+... Skipped lines
+
+  '{\n' +
+    '  "schemaVersion": 2,\n' +
+    '  "reviewedOn": "2026-12-07",\n' +
+    '  "note": "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",\n' +
+    '  "totals": {\n' +
+    '    "palettes": 923,\n' +
++   '    "sourceSamples": 3866,\n' +
++   '    "distinctHexPigments": 25515,\n' +
++   '    "distinctTripletHexPigments": 9119,\n' +
++   '    "supplementaryPigmentSwatches": 20519,\n' +
+-   '    "sourceSamples": 3869,\n' +
+-   '    "distinctHexPigments": 25531,\n' +
+-   '    "distinctTripletHexPigments": 9126,\n' +
+-   '    "supplementaryPigmentSwatches": 20536,\n' +
+    '    "modularCharacters": 83,\n' +
+    '    "modularParts": 2460,\n' +
+    '    "colorSlotBindings": 57,\n' +
+    '    "producedArsenalModels": 235,\n' +
+    '    "documentedReferences": 357,\n' +
+...
+    '    "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",\n' +
++   '    "app/game/data/yautjaArsenalColorPalettes.json": "cf1c07cc665e10c02e6b86596cb73bbb3426e8802e80d4143628c9cbd300e19d",\n' +
+-   '    "app/game/data/yautjaArsenalColorPalettes.json": "03e6b543507e50f33d5441321a65a9519d7f8bedded68d67f6423f726fdc7d6d",\n' +
+    '    "app/game/data/yautjaColorSources.json": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",\n' +
++   '    "app/game/data/yautjaExtendedPigments.json": "95f138c5e3b11349e011f13d09a3e7d2089ee691c7fa17b9a42c2d08ab4e41d6",\n' +
+-   '    "app/game/data/yautjaExtendedPigments.json": "9833e9c6ea438c525ed90162d05171a850b65cd5c60189b3a2c6dbd848a2af70",\n' +
+    '    "app/game/data/yautjaPhgColorContinuation.json": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1",\n' +
+    '    "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",\n' +
+    '    "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",\n' +
+    '    "app/game/data/userHunterVariants.json": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",\n' +
++   '    "app/game/data/producedArsenal.json": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",\n' +
+-   '    "app/game/data/producedArsenal.json": "9a5a895a520c7435ba6b588c22bd0e6257eefa5a56a5d32337d9bcf12275bf9d",\n' +
+    '    "app/game/hunterColorCatalog.ts": "4b106575f47cb7efb19f2c99566590d7025e656b30497b9f02007a8ab01a7f51",\n' +
+    '    "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",\n' +
+    '    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26"\n' +
+    '  },\n' +
+    '  "palettes": [\n' +
+...
+    '      "referenceIds": [\n' +
++   '        "user-p'... 638596 more characters
+-   '        "user-p'... 638599 more characters
+
+    at file:///workspace/scratch/fc986ffe88ca/yautja-suite/scripts/audit-yautja-color-coverage.mjs:79:46
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '{\n' +
+    '  "schemaVersion": 2,\n' +
+    '  "reviewedOn": "2026-12-07",\n' +
+    '  "note": "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",\n' +
+    '  "totals": {\n' +
+    '    "palettes": 923,\n' +
+    '    "sourceSamples": 3866,\n' +
+    '    "distinctHexPigments": 25515,\n' +
+    '    "distinctTripletHexPigments": 9119,\n' +
+    '    "supplementaryPigmentSwatches": 20519,\n' +
+    '    "modularCharacters": 83,\n' +
+    '    "modularParts": 2460,\n' +
+    '    "colorSlotBindings": 57,\n' +
+    '    "producedArsenalModels": 235,\n' +
+    '    "documentedReferences": 357,\n' +
+    '    "documentedSources": 214,\n' +
+    '    "referencesWithPalette": 289,\n' +
+    '    "referencesWithoutReviewedPigment": 68\n' +
+    '  },\n' +
+    '  "byOrigin": {\n' +
+    '    "user-reference": 90,\n' +
+    '    "phg": 270,\n' +
+    '    "film": 52,\n' +
+    '    "animated-film": 9,\n' +
+    '    "video-game": 8,\n' +
+    '    "comic": 103,\n' +
+    '    "novel": 1,\n' +
+    '    "clan": 20,\n' +
+    '    "produced-arsenal": 242,\n' +
+    '    "project-archive": 102,\n' +
+    '    "licensed-fan-film": 3,\n' +
+    '    "licensed-figure": 14,\n' +
+    '    "licensed-game": 9\n' +
+    '  },\n' +
+    '  "inputSha256": {\n' +
+    '    "app/game/data/yautjaColorLibrary.json": "7aa9d9d93e1bcd7a98abbe7f4b1a7989c5deed207bcd9ce0a6693c397861808e",\n' +
+    '    "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",\n' +
+    '    "app/game/data/yautjaArsenalColorPalettes.json": "cf1c07cc665e10c02e6b86596cb73bbb3426e8802e80d4143628c9cbd300e19d",\n' +
+    '    "app/game/data/yautjaColorSources.json": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",\n' +
+    '    "app/game/data/yautjaExtendedPigments.json": "95f138c5e3b11349e011f13d09a3e7d2089ee691c7fa17b9a42c2d08ab4e41d6",\n' +
+    '    "app/game/data/yautjaPhgColorContinuation.json": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1",\n' +
+    '    "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",\n' +
+    '    "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",\n' +
+    '    "app/game/data/userHunterVariants.json": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",\n' +
+    '    "app/game/data/producedArsenal.json": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",\n' +
+    '    "app/game/hunterColorCatalog.ts": "4b106575f47cb7efb19f2c99566590d7025e656b30497b9f02007a8ab01a7f51",\n' +
+    '    "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",\n' +
+    '    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26"\n' +
+    '  },\n' +
+    '  "palettes": [\n' +
+    '    {\n' +
+    '      "id": "user-ref01-comic-blue-dreads",\n' +
+    '      "label": "Biomask à front bombé, dreadlocks bleues",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 30,\n' +
+    '      "supplementaryPigmentCount": 194,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref01-comic-blue-dreads"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref02-heavy-twin-cannon",\n' +
+    '      "label": "Armure mécanique sable à deux armes dorsales",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 29,\n' +
+    '      "supplementaryPigmentCount": 198,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref02-heavy-twin-cannon"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref03-crimson-horned-mask",\n' +
+    '      "label": "Masque à pointes et armure rouge/ardoise",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 29,\n' +
+    '      "supplementaryPigmentCount": 244,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref03-crimson-horned-mask"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref04-grayscale-heavy",\n' +
+    '      "label": "Armure lourde grise à grand canon",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 32,\n' +
+    '      "supplementaryPigmentCount": 125,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref04-grayscale-heavy"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref05-gold-mask-jungle",\n' +
+    '      "label": "Masque doré, armure olive et grande lame",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 236,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref05-gold-mask-jungle"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref06-dual-red-discs",\n' +
+    '      "label": "Chasseur aux deux armes rayonnantes rouges",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 179,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref06-dual-red-discs"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref06-polearm-partner",\n' +
+    '      "label": "Compagnon à grande arme d’hast",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 116,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref06-polearm-partner"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref07-blue-dreads-polearm",\n' +
+    '      "label": "Dreadlocks bleues et arme d’hast horizontale",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 214,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref07-blue-dreads-polearm"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref08-silver-bone-trophies",\n' +
+    '      "label": "Armure argentée et trophées osseux",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 188,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref08-silver-bone-trophies"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref09-black-harness-hunter",\n' +
+    '      "label": "Chasseur au harnais et pantalon noirs",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor",\n' +
+    '        "outfit"\n' +
+    '      ],\n' +
+    '      "sampleCount": 34,\n' +
+    '      "supplementaryPigmentCount": 68,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref09-black-harness-hunter"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref10-heavy-cannon-statue",\n' +
+    '      "label": "Chasseur découvert au très gros canon dorsal",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "armor",\n' +
+    '        "outfit"\n' +
+    '      ],\n' +
+    '      "sampleCount": 30,\n' +
+    '      "supplementaryPigmentCount": 246,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref10-heavy-cannon-statue"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref11-silver-reference-sheet",\n' +
+    '      "label": "Armure argentée, planche face et dos",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 31,\n' +
+    '      "supplementaryPigmentCount": 130,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref11-silver-reference-sheet"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref12-crowned-cyber-hunter",\n' +
+    '      "label": "Guerrier cybernétique à couronne de pointes",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 30,\n' +
+    '      "supplementaryPigmentCount": 115,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref12-crowned-cyber-hunter"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref13-silhouette-a",\n' +
+    '      "label": "Masque ovale argenté en saut",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 29,\n' +
+    '      "supplementaryPigmentCount": 179,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref13-silhouette-a"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref13-silhouette-b",\n' +
+    '      "label": "Masque allongé rougeâtre en bond",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 140,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref13-silhouette-b"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref13-silhouette-c",\n' +
+    '      "label": "Figure ramassée à deux émetteurs bleus",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 28,\n' +
+    '      "supplementaryPigmentCount": 156,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-p'... 638596 more characters,
+  expected: '{\n' +
+    '  "schemaVersion": 2,\n' +
+    '  "reviewedOn": "2026-12-07",\n' +
+    '  "note": "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",\n' +
+    '  "totals": {\n' +
+    '    "palettes": 923,\n' +
+    '    "sourceSamples": 3869,\n' +
+    '    "distinctHexPigments": 25531,\n' +
+    '    "distinctTripletHexPigments": 9126,\n' +
+    '    "supplementaryPigmentSwatches": 20536,\n' +
+    '    "modularCharacters": 83,\n' +
+    '    "modularParts": 2460,\n' +
+    '    "colorSlotBindings": 57,\n' +
+    '    "producedArsenalModels": 235,\n' +
+    '    "documentedReferences": 357,\n' +
+    '    "documentedSources": 214,\n' +
+    '    "referencesWithPalette": 289,\n' +
+    '    "referencesWithoutReviewedPigment": 68\n' +
+    '  },\n' +
+    '  "byOrigin": {\n' +
+    '    "user-reference": 90,\n' +
+    '    "phg": 270,\n' +
+    '    "film": 52,\n' +
+    '    "animated-film": 9,\n' +
+    '    "video-game": 8,\n' +
+    '    "comic": 103,\n' +
+    '    "novel": 1,\n' +
+    '    "clan": 20,\n' +
+    '    "produced-arsenal": 242,\n' +
+    '    "project-archive": 102,\n' +
+    '    "licensed-fan-film": 3,\n' +
+    '    "licensed-figure": 14,\n' +
+    '    "licensed-game": 9\n' +
+    '  },\n' +
+    '  "inputSha256": {\n' +
+    '    "app/game/data/yautjaColorLibrary.json": "7aa9d9d93e1bcd7a98abbe7f4b1a7989c5deed207bcd9ce0a6693c397861808e",\n' +
+    '    "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",\n' +
+    '    "app/game/data/yautjaArsenalColorPalettes.json": "03e6b543507e50f33d5441321a65a9519d7f8bedded68d67f6423f726fdc7d6d",\n' +
+    '    "app/game/data/yautjaColorSources.json": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",\n' +
+    '    "app/game/data/yautjaExtendedPigments.json": "9833e9c6ea438c525ed90162d05171a850b65cd5c60189b3a2c6dbd848a2af70",\n' +
+    '    "app/game/data/yautjaPhgColorContinuation.json": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1",\n' +
+    '    "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",\n' +
+    '    "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",\n' +
+    '    "app/game/data/userHunterVariants.json": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",\n' +
+    '    "app/game/data/producedArsenal.json": "9a5a895a520c7435ba6b588c22bd0e6257eefa5a56a5d32337d9bcf12275bf9d",\n' +
+    '    "app/game/hunterColorCatalog.ts": "4b106575f47cb7efb19f2c99566590d7025e656b30497b9f02007a8ab01a7f51",\n' +
+    '    "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",\n' +
+    '    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26"\n' +
+    '  },\n' +
+    '  "palettes": [\n' +
+    '    {\n' +
+    '      "id": "user-ref01-comic-blue-dreads",\n' +
+    '      "label": "Biomask à front bombé, dreadlocks bleues",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 30,\n' +
+    '      "supplementaryPigmentCount": 194,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref01-comic-blue-dreads"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref02-heavy-twin-cannon",\n' +
+    '      "label": "Armure mécanique sable à deux armes dorsales",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 29,\n' +
+    '      "supplementaryPigmentCount": 198,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref02-heavy-twin-cannon"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref03-crimson-horned-mask",\n' +
+    '      "label": "Masque à pointes et armure rouge/ardoise",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 29,\n' +
+    '      "supplementaryPigmentCount": 244,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref03-crimson-horned-mask"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref04-grayscale-heavy",\n' +
+    '      "label": "Armure lourde grise à grand canon",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 32,\n' +
+    '      "supplementaryPigmentCount": 125,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref04-grayscale-heavy"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref05-gold-mask-jungle",\n' +
+    '      "label": "Masque doré, armure olive et grande lame",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 236,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref05-gold-mask-jungle"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref06-dual-red-discs",\n' +
+    '      "label": "Chasseur aux deux armes rayonnantes rouges",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 179,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref06-dual-red-discs"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref06-polearm-partner",\n' +
+    '      "label": "Compagnon à grande arme d’hast",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 116,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref06-polearm-partner"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref07-blue-dreads-polearm",\n' +
+    '      "label": "Dreadlocks bleues et arme d’hast horizontale",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 214,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref07-blue-dreads-polearm"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref08-silver-bone-trophies",\n' +
+    '      "label": "Armure argentée et trophées osseux",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 188,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref08-silver-bone-trophies"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref09-black-harness-hunter",\n' +
+    '      "label": "Chasseur au harnais et pantalon noirs",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor",\n' +
+    '        "outfit"\n' +
+    '      ],\n' +
+    '      "sampleCount": 34,\n' +
+    '      "supplementaryPigmentCount": 68,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref09-black-harness-hunter"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref10-heavy-cannon-statue",\n' +
+    '      "label": "Chasseur découvert au très gros canon dorsal",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "armor",\n' +
+    '        "outfit"\n' +
+    '      ],\n' +
+    '      "sampleCount": 30,\n' +
+    '      "supplementaryPigmentCount": 246,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref10-heavy-cannon-statue"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref11-silver-reference-sheet",\n' +
+    '      "label": "Armure argentée, planche face et dos",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 31,\n' +
+    '      "supplementaryPigmentCount": 130,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref11-silver-reference-sheet"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref12-crowned-cyber-hunter",\n' +
+    '      "label": "Guerrier cybernétique à couronne de pointes",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 30,\n' +
+    '      "supplementaryPigmentCount": 115,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref12-crowned-cyber-hunter"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref13-silhouette-a",\n' +
+    '      "label": "Masque ovale argenté en saut",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 29,\n' +
+    '      "supplementaryPigmentCount": 179,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref13-silhouette-a"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref13-silhouette-b",\n' +
+    '      "label": "Masque allongé rougeâtre en bond",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "biomask",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 27,\n' +
+    '      "supplementaryPigmentCount": 140,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-palette-ref13-silhouette-b"\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    {\n' +
+    '      "id": "user-ref13-silhouette-c",\n' +
+    '      "label": "Figure ramassée à deux émetteurs bleus",\n' +
+    '      "origin": "user-reference",\n' +
+    '      "family": "Personnages et pièces créés",\n' +
+    '      "evidence": "sampled-game-art",\n' +
+    '      "channels": [\n' +
+    '        "skin",\n' +
+    '        "dreads",\n' +
+    '        "armor"\n' +
+    '      ],\n' +
+    '      "sampleCount": 28,\n' +
+    '      "supplementaryPigmentCount": 156,\n' +
+    '      "referenceIds": [\n' +
+    '        "user-p'... 638599 more characters,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,1025 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "source": "/game/assets/fps/reference-v1/classic-rifle.png",
+      "sourceSha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        366,
+        681
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.445,
+        0.486
+      ],
+      "segmentScaleInterval": [
+        0.445,
+        0.486
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.486,
+        "hands": {
+          "left": {
+            "grip": [
+              340.9052313658967,
+              352.477884630038
+            ],
+            "wrist": [
+              257.5971883054337,
+              388.26296170744604
+            ],
+            "cutBoundary": [
+              [
+                40.34073184611168,
+                513.3543074782015
+              ],
+              [
+                27.41467800674468,
+                555.1407255125555
+              ],
+              [
+                176.452902329274,
+                601.2436508729645
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              409.15116568005317,
+              472.2807540013007
+            ],
+            "wrist": [
+              449.1916572365284,
+              553.3441020688203
+            ],
+            "cutBoundary": [
+              [
+                378.4205894953184,
+                663.7195777632382
+              ],
+              [
+                502.38696299723523,
+                702.066870820027
+              ],
+              [
+                522.7814034993476,
+                636.1371890324906
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-rifle.png",
+      "sourceSha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        366,
+        681
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.667,
+        0.729
+      ],
+      "segmentScaleInterval": [
+        0.667,
+        0.729
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.729,
+        "hands": {
+          "left": {
+            "grip": [
+              671.3578470488451,
+              528.716826945057
+            ],
+            "wrist": [
+              546.3957824581505,
+              582.394442561169
+            ],
+            "cutBoundary": [
+              [
+                220.51109776916758,
+                770.0314612173024
+              ],
+              [
+                201.12201701011702,
+                832.7110882688335
+              ],
+              [
+                424.679353493911,
+                901.8654763094469
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              773.7267485200798,
+              708.4211310019512
+            ],
+            "wrist": [
+              833.7874858547926,
+              830.0161531032304
+            ],
+            "cutBoundary": [
+              [
+                727.6308842429776,
+                995.5793666448574
+              ],
+              [
+                913.5804444958528,
+                1053.1003062300406
+              ],
+              [
+                944.1721052490213,
+                954.205783548736
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-rifle.png",
+      "sourceSha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        366,
+        681
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.688,
+        0.864
+      ],
+      "segmentScaleInterval": [
+        0.608,
+        0.864
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.688,
+        "hands": {
+          "left": {
+            "grip": [
+              224.59423699534352,
+              571.3583222746217
+            ],
+            "wrist": [
+              106.66021718958514,
+              622.0170322113639
+            ],
+            "cutBoundary": [
+              [
+                -200.89624792155377,
+                799.101077253092
+              ],
+              [
+                -219.19485911802394,
+                858.2555126597495
+              ],
+              [
+                -8.210706167612102,
+                923.520559260493
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              321.2057654071535,
+              740.9557999030759
+            ],
+            "wrist": [
+              377.8886011908056,
+              855.7121444924863
+            ],
+            "cutBoundary": [
+              [
+                277.7023982978992,
+                1011.9638467100987
+              ],
+              [
+                453.19389000431653,
+                1066.24972659296
+              ],
+              [
+                482.06503211430277,
+                972.9171729513448
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-computer.png",
+      "sourceSha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.374,
+        0.39
+      ],
+      "segmentScaleInterval": [
+        0.374,
+        0.39
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.39,
+        "hands": {
+          "left": {
+            "grip": [
+              286.46,
+              281.4
+            ],
+            "wrist": [
+              235.37,
+              318.06
+            ],
+            "cutBoundary": [
+              [
+                120.32,
+                499.41
+              ],
+              [
+                120.32,
+                575.85
+              ],
+              [
+                219.38,
+                575.85
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              341.45,
+              472.5
+            ],
+            "wrist": [
+              419.06,
+              503.7
+            ],
+            "cutBoundary": [
+              [
+                387.08,
+                575.85
+              ],
+              [
+                519.29,
+                575.85
+              ],
+              [
+                519.29,
+                575.0699999999999
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-computer.png",
+      "sourceSha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.561,
+        0.585
+      ],
+      "segmentScaleInterval": [
+        0.561,
+        0.585
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.585,
+        "hands": {
+          "left": {
+            "grip": [
+              589.69,
+              422.1
+            ],
+            "wrist": [
+              513.0550000000001,
+              477.09000000000003
+            ],
+            "cutBoundary": [
+              [
+                340.48,
+                749.115
+              ],
+              [
+                340.48,
+                863.7750000000001
+              ],
+              [
+                489.07000000000005,
+                863.7750000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              672.175,
+              708.75
+            ],
+            "wrist": [
+              788.59,
+              755.55
+            ],
+            "cutBoundary": [
+              [
+                740.62,
+                863.7750000000001
+              ],
+              [
+                938.935,
+                863.7750000000001
+              ],
+              [
+                938.935,
+                862.605
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-computer.png",
+      "sourceSha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.651,
+        0.693
+      ],
+      "segmentScaleInterval": [
+        0.515,
+        0.693
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.651,
+        "hands": {
+          "left": {
+            "grip": [
+              139.014,
+              488.54
+            ],
+            "wrist": [
+              53.733000000000004,
+              549.734
+            ],
+            "cutBoundary": [
+              [
+                -138.312,
+                852.4490000000001
+              ],
+              [
+                -138.312,
+                980.0450000000001
+              ],
+              [
+                27.042,
+                980.0450000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              230.805,
+              807.53
+            ],
+            "wrist": [
+              360.35400000000004,
+              859.61
+            ],
+            "cutBoundary": [
+              [
+                306.972,
+                980.0450000000001
+              ],
+              [
+                527.6610000000001,
+                980.0450000000001
+              ],
+              [
+                527.6610000000001,
+                978.743
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-wristblades.png",
+      "sourceSha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.358,
+        0.768
+      ],
+      "segmentScaleInterval": [
+        0.358,
+        0.768
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              213.75,
+              423.7
+            ],
+            "wrist": [
+              144.375,
+              508.075
+            ],
+            "cutBoundary": [
+              [
+                38.75,
+                693.7
+              ],
+              [
+                38.75,
+                720.575
+              ],
+              [
+                184.375,
+                720.575
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              379.375,
+              392.45
+            ],
+            "wrist": [
+              451.25,
+              473.7
+            ],
+            "cutBoundary": [
+              [
+                478.125,
+                720.575
+              ],
+              [
+                678.125,
+                720.575
+              ],
+              [
+                678.125,
+                694.95
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-wristblades.png",
+      "sourceSha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.537,
+        1.153
+      ],
+      "segmentScaleInterval": [
+        0.537,
+        1.153
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 1.153,
+        "hands": {
+          "left": {
+            "grip": [
+              443.99,
+              708.8199999999999
+            ],
+            "wrist": [
+              316.007,
+              864.4750000000001
+            ],
+            "cutBoundary": [
+              [
+                121.14999999999998,
+                1206.916
+              ],
+              [
+                121.14999999999998,
+                1256.4950000000001
+              ],
+              [
+                389.799,
+                1256.4950000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              749.535,
+              651.1700000000001
+            ],
+            "wrist": [
+              882.13,
+              801.06
+            ],
+            "cutBoundary": [
+              [
+                931.7090000000001,
+                1256.4950000000001
+              ],
+              [
+                1300.6689999999999,
+                1256.4950000000001
+              ],
+              [
+                1300.6689999999999,
+                1209.222
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-wristblades.png",
+      "sourceSha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.623,
+        0.952
+      ],
+      "segmentScaleInterval": [
+        0.59,
+        0.952
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.623,
+        "hands": {
+          "left": {
+            "grip": [
+              89.09,
+              583.1800000000001
+            ],
+            "wrist": [
+              19.937000000000012,
+              667.2850000000001
+            ],
+            "cutBoundary": [
+              [
+                -85.35000000000002,
+                852.316
+              ],
+              [
+                -85.35000000000002,
+                879.105
+              ],
+              [
+                59.809,
+                879.105
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              254.185,
+              552.03
+            ],
+            "wrist": [
+              325.83000000000004,
+              633.02
+            ],
+            "cutBoundary": [
+              [
+                352.619,
+                879.105
+              ],
+              [
+                551.979,
+                879.105
+              ],
+              [
+                551.979,
+                853.562
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-medicomp.png",
+      "sourceSha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.298,
+        0.759
+      ],
+      "segmentScaleInterval": [
+        0.298,
+        0.759
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              232.5,
+              424.95
+            ],
+            "wrist": [
+              158.75,
+              516.2
+            ],
+            "cutBoundary": [
+              [
+                0.0,
+                795.575
+              ],
+              [
+                150.625,
+                795.575
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              405.625,
+              426.2
+            ],
+            "wrist": [
+              493.125,
+              517.45
+            ],
+            "cutBoundary": [
+              [
+                490.0,
+                795.575
+              ],
+              [
+                639.375,
+                795.575
+              ],
+              [
+                639.375,
+                791.2
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-medicomp.png",
+      "sourceSha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.447,
+        1.139
+      ],
+      "segmentScaleInterval": [
+        0.447,
+        1.139
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 1.139,
+        "hands": {
+          "left": {
+            "grip": [
+              480.53999999999996,
+              706.338
+            ],
+            "wrist": [
+              346.138,
+              872.6320000000001
+            ],
+            "cutBoundary": [
+              [
+                56.831999999999994,
+                1381.7649999999999
+              ],
+              [
+                331.331,
+                1381.7649999999999
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              796.043,
+              708.616
+            ],
+            "wrist": [
+              955.5029999999999,
+              874.9100000000001
+            ],
+            "cutBoundary": [
+              [
+                949.808,
+                1381.7649999999999
+              ],
+              [
+                1222.029,
+                1381.7649999999999
+              ],
+              [
+                1222.029,
+                1373.792
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/classic-medicomp.png",
+      "sourceSha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.518,
+        0.952
+      ],
+      "segmentScaleInterval": [
+        0.515,
+        0.952
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.518,
+        "hands": {
+          "left": {
+            "grip": [
+              122.48,
+              548.5160000000001
+            ],
+            "wrist": [
+              61.355999999999995,
+              624.144
+            ],
+            "cutBoundary": [
+              [
+                -70.21600000000001,
+                855.69
+              ],
+              [
+                54.621999999999986,
+                855.69
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              265.966,
+              549.552
+            ],
+            "wrist": [
+              338.486,
+              625.1800000000001
+            ],
+            "cutBoundary": [
+              [
+                335.896,
+                855.69
+              ],
+              [
+                459.69800000000004,
+                855.69
+              ],
+              [
+                459.69800000000004,
+                852.0640000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    }
+  ]
+}

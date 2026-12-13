@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromaticCanvasDescriptorV113,chromaticCanvasSourceV113 } from "../app/game/hunterChromaticCanvasV113.ts";
+import { chromaticCanvasDescriptorV113,chromaticCanvasSourceV113 } from "./helpers/chromatic-canvas-runtime-v113.mjs";
 
 test("Canvas descriptor never trusts arbitrary URLs from a save",()=>{
   assert.deepEqual(chromaticCanvasDescriptorV113({skinMaterialId:"https://evil.example/missing.png"},"skin"),

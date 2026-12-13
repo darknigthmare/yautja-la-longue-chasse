@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "results": [
+    {
+      "artifactId": 16471396473,
+      "file": "fauna-ui-v3/report.json",
+      "bindingKey": "sourceHashes",
+      "declaredFiles": 17,
+      "verifiedAgainstSourceGitObjectAndSha256": 17,
+      "mismatches": [],
+      "missingLocal": [],
+      "limitations": null
+    },
+    {
+      "artifactId": 16472831331,
+      "file": "player-prosthetics-v1/source-binding.json",
+      "bindingKey": "inputSha256",
+      "declaredFiles": 2619,
+      "verifiedAgainstSourceGitObjectAndSha256": 2619,
+      "mismatches": [],
+      "missingLocal": [],
+      "limitations": [
+        "No Next routing, server rendering or hydration is exercised.",
+        "The manual keyboard clan itinerary does not qualify Homeworld worker-driven navigation."
+      ]
+    },
+    {
+      "artifactId": 16472831331,
+      "file": "player-prosthetics-hunt-return-v1/source-binding.json",
+      "bindingKey": "inputSha256",
+      "declaredFiles": 2619,
+      "verifiedAgainstSourceGitObjectAndSha256": 2619,
+      "mismatches": [],
+      "missingLocal": [],
+      "limitations": [
+        "No Next routing, server rendering or hydration is exercised.",
+        "The manual keyboard clan itinerary does not qualify Homeworld worker-driven navigation."
+      ]
+    },
+    {
+      "artifactId": 16472831331,
+      "file": "player-prosthetics-v1/ci-context.json",
+      "bindingKey": "recipeInputSha256",
+      "declaredFiles": 13,
+      "verifiedAgainstSourceGitObjectAndSha256": 13,
+      "mismatches": [],
+      "missingLocal": [],
+      "limitations": null
+    },
+    {
+      "artifactId": 16472831331,
+      "file": "player-prosthetics-hunt-return-v1/ci-context.json",
+      "bindingKey": "recipeInputSha256",
+      "declaredFiles": 13,
+      "verifiedAgainstSourceGitObjectAndSha256": 13,
+      "mismatches": [],
+      "missingLocal": [],
+      "limitations": null
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -18,6 +19,8 @@ const chronology = qa.load("app/game/systems/galacticChronologyV1.ts");
 const source = fs.readFileSync("app/game/GameClient.tsx", "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   let declaration;
   const visit = node => {
     if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;

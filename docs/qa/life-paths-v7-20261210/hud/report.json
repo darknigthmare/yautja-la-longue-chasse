@@ -1,0 +1,478 @@
+{
+  "status": "passed",
+  "scope": "Five CPU-native field snapshots in the production HUD and actual HuntCanvas disclosure/CSS. Chromium checks rendering, responsive bounds and accessibility; it does not play combat or mount GameClient.",
+  "sourceHashes": {
+    "app/game/ApprenticeTrialFieldHudV7.tsx": "f428e79f368036dd1c1f68effded36ba47becf7298b1b87b40234584083326ed",
+    "app/game/ApprenticeTrialFieldHudV7.module.css": "667feb669643e164a52457cc3c4073405ff8129c4020fd91da7558478754998f",
+    "app/game/systems/apprenticeTrialGuidanceV7.ts": "ad7e37e04b9f5bfbc907ac407f962f417b74e2d10a9f7faedea3578d842530ac",
+    "app/game/systems/apprenticeTrialNativeV5.ts": "3e6d589cabd9f5534793345a3f0ddb866cb76b0e7a0dae172a7bb3ccb4e09fb1",
+    "app/game/systems/companionCloseCombatV27.ts": "008349d4a23b722c66a1741ca1dc7c3d13d0103010d302d123a108b759752182",
+    "app/game/systems/huntInsertion.ts": "19db6803f5b2b4688074d5400607f708af83ca4312d91d1efe60be102ed253b7",
+    "app/game/HuntCanvas.tsx": "b2a61f82b7e4b94ef13019c09a8f7e4f59fb40abf1f8887595460a7b5f0842a2",
+    "app/game/HuntCanvas.module.css": "aef29e0a485e2c7b981827a7f3c25f1d28dfdf9b85d65a7ac65a0dc32e429c62",
+    "app/globals.css": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d",
+    "scripts/qa-apprentice-guidance-v7.mjs": "196b3ea629f8e3e9317f972b25b1cd088f3c68c7bdbdc888f051c86d90c73371",
+    "tests/browser/apprentice-guidance-v7.fixture.tsx": "c3e13188bfdde67f1f9970b2dca3306e5b7a930fdf1527052508f21b7b058ad0",
+    "tests/helpers/apprentice-guidance-browser-v7.mjs": "3cc61da7ae6406592ead5d24d0b2ec82d2e1ed7009d0acea353bbdc5bb1ffafb",
+    "tests/helpers/apprentice-twenty-v7.mjs": "059f479d8399cf6bda782b8521fbae5ecf6338b7d6ac8bfb9cebf1f1cd41bc2c",
+    "tests/helpers/apprentice-trial-v5-fixture.mjs": "201761b9544a3bd3aa9dfb9c07ef4256dbc49752c30cd512073e4e56a2ae8b84"
+  },
+  "fixtureSha256": "c8eb6935440ce47c151d3ec4d1be523bac58239ec6c3f05b49c0fecdcd19a4cd",
+  "bundleSha256": "fdd5f27c0c08241609fb4985ae041daab0d8624964f97b64b5022702df35b9db",
+  "globalCssSha256": "bbbcd8b7800a1d2f1a3f99a3f378030e42a46d93c6f7860fcfc95be7932e3a77",
+  "cases": [
+    {
+      "id": "observe",
+      "code": "observe-before-strike",
+      "witness": "watching"
+    },
+    {
+      "id": "witness",
+      "code": "place-witness",
+      "witness": "out-of-sight"
+    },
+    {
+      "id": "contact",
+      "code": "place-witness",
+      "witness": "out-of-sight"
+    },
+    {
+      "id": "care",
+      "code": "care-needed",
+      "witness": "out-of-sight"
+    },
+    {
+      "id": "ready",
+      "code": "return-together",
+      "witness": "recorded"
+    }
+  ],
+  "pageErrors": [],
+  "missingRequests": [],
+  "checks": [
+    {
+      "name": "desktop/observe: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "desktop/observe: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "desktop/observe: named native progress",
+      "passed": true
+    },
+    {
+      "name": "desktop/observe: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "desktop/observe: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "desktop/observe: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 708,
+        "height": 308.734375,
+        "viewport": 1280,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/observe: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "desktop/witness: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "desktop/witness: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "desktop/witness: named native progress",
+      "passed": true
+    },
+    {
+      "name": "desktop/witness: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "desktop/witness: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "desktop/witness: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 708,
+        "height": 289.484375,
+        "viewport": 1280,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/witness: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "desktop/contact: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "desktop/contact: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "desktop/contact: named native progress",
+      "passed": true
+    },
+    {
+      "name": "desktop/contact: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "desktop/contact: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "desktop/contact: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 708,
+        "height": 269.5625,
+        "viewport": 1280,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/contact: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "desktop/care: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "desktop/care: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "desktop/care: named native progress",
+      "passed": true
+    },
+    {
+      "name": "desktop/care: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "desktop/care: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "desktop/care: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 708,
+        "height": 268.890625,
+        "viewport": 1280,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/care: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "desktop/ready: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "desktop/ready: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "desktop/ready: named native progress",
+      "passed": true
+    },
+    {
+      "name": "desktop/ready: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "desktop/ready: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "desktop/ready: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 708,
+        "height": 293.40625,
+        "viewport": 1280,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/ready: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "desktop: keyboard focus remains available",
+      "passed": true
+    },
+    {
+      "name": "mobile/observe: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "mobile/observe: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "mobile/observe: named native progress",
+      "passed": true
+    },
+    {
+      "name": "mobile/observe: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "mobile/observe: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "mobile/observe: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 330.8125,
+        "height": 433.359375,
+        "viewport": 390,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/observe: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "mobile/witness: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "mobile/witness: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "mobile/witness: named native progress",
+      "passed": true
+    },
+    {
+      "name": "mobile/witness: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "mobile/witness: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "mobile/witness: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 330.8125,
+        "height": 395.625,
+        "viewport": 390,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/witness: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "mobile/contact: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "mobile/contact: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "mobile/contact: named native progress",
+      "passed": true
+    },
+    {
+      "name": "mobile/contact: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "mobile/contact: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "mobile/contact: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 330.8125,
+        "height": 376.4375,
+        "viewport": 390,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/contact: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "mobile/care: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "mobile/care: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "mobile/care: named native progress",
+      "passed": true
+    },
+    {
+      "name": "mobile/care: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "mobile/care: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "mobile/care: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 330.8125,
+        "height": 394.34375,
+        "viewport": 390,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/care: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "mobile/ready: native diagnosis",
+      "passed": true
+    },
+    {
+      "name": "mobile/ready: separate witness state",
+      "passed": true
+    },
+    {
+      "name": "mobile/ready: named native progress",
+      "passed": true
+    },
+    {
+      "name": "mobile/ready: no frame-by-frame live announcement",
+      "passed": true
+    },
+    {
+      "name": "mobile/ready: read-only HUD",
+      "passed": true
+    },
+    {
+      "name": "mobile/ready: readable within viewport",
+      "passed": true,
+      "detail": {
+        "width": 330.8125,
+        "height": 353.859375,
+        "viewport": 390,
+        "pageOverflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/ready: no engine pixels in player copy",
+      "passed": true
+    },
+    {
+      "name": "mobile: keyboard focus remains available",
+      "passed": true
+    },
+    {
+      "name": "320 px: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "no page exception",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no missing resource",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-observe.png",
+      "bytes": 76634,
+      "sha256": "89bf9f83200b70d79821c9b0ce623cc50756df1fcc60fdb9d6ac5a3da3b6582e"
+    },
+    {
+      "path": "desktop-witness.png",
+      "bytes": 70948,
+      "sha256": "d27e8bf720cdd5b58d6e787dde7e0b523a2f3c1edaf0c69dc709a443061f19ab"
+    },
+    {
+      "path": "desktop-contact.png",
+      "bytes": 69118,
+      "sha256": "ba9fa2b7dc3c3be0e843e96e46831eff078161aeddf6f6245026b9b0a671b072"
+    },
+    {
+      "path": "desktop-care.png",
+      "bytes": 70810,
+      "sha256": "35f8c66993d0350d3450911cf947142459391bc91824a8eadf316db7cf13133c"
+    },
+    {
+      "path": "desktop-ready.png",
+      "bytes": 70046,
+      "sha256": "a2f1d7d452595f9b98d6eebc4f0bfc79b7133319e84fb48e72b52c24727b1c76"
+    },
+    {
+      "path": "mobile-observe.png",
+      "bytes": 68756,
+      "sha256": "14caaa84c8495813d4c4ffb4fee04dbb162a225f898f49039e4f1be6cb4c13f8"
+    },
+    {
+      "path": "mobile-witness.png",
+      "bytes": 64608,
+      "sha256": "44746bf292c3b80bab94e66c7b399d595b265f779375d8d66dd35b14a3401592"
+    },
+    {
+      "path": "mobile-contact.png",
+      "bytes": 62830,
+      "sha256": "84907c667a5158bc110a27e666cae635c6404c2057f4c9906686de9255cc042d"
+    },
+    {
+      "path": "mobile-care.png",
+      "bytes": 64525,
+      "sha256": "9e4def09554ebf289aba4dd459fc0071bc56e000c1cc2df6b78df5274c65d1a6"
+    },
+    {
+      "path": "mobile-ready.png",
+      "bytes": 62100,
+      "sha256": "0eddf9821447d8247092a37e540fc8c4f9c0b573d932af7e580783fe4ee34562"
+    }
+  ]
+}

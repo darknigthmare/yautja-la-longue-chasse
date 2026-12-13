@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+  "status": "EXACT_GIT_SOURCE_CLOSURE_RESOLVED",
+  "declarationInputs": 3496,
+  "entrypoints": 3498,
+  "resolvedPaths": 3688,
+  "parsedSourceGitObjects": 679,
+  "relativeImportEdges": 823,
+  "method": "TypeScript syntax walk of exact published Git blobs. Literal relative imports, exports and dynamic imports resolved against the same source tree. App imports are covered by the separate complete-app-tree inclusion check, matching the unchanged official generator boundary. No inventory generated or admitted."
+}

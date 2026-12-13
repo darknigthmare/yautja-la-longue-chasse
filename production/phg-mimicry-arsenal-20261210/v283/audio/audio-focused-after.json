@@ -1,0 +1,31 @@
+{
+  "recordedAtUtc": "2026-12-10T14:05:49.628159+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/yautja-live-mask-v283.test.mjs",
+    "tests/yautja-vocal-restoration.test.mjs",
+    "tests/yautja-spatial-vocal-v270.test.mjs",
+    "tests/isles-vocal-occlusion-v281.test.mjs",
+    "tests/isles-remote-audio-v270.test.mjs",
+    "tests/isles-audio-continuity-v280.test.mjs",
+    "tests/scene-audio.test.mjs",
+    "tests/mobility-scene-audio.test.mjs"
+  ],
+  "exitCode": 0,
+  "sources": {
+    "app/game/systems/sceneAudio.ts": "4d3be365bf86de3a81b8425f95a8251b9c5439d36ffc36193b8935d4c3d06c49",
+    "app/game/systems/yautjaVocalAudio.ts": "a449674f6ece43f4afe5bd18fae187def6442a8552a702e4532470bca6c47782",
+    "app/game/isles/islesRemoteAudioV270.ts": "4b847bed23ae53255a63a600ca672180b5ea0b12255e8b1c95edfcbe48a55f8b",
+    "tests/yautja-live-mask-v283.test.mjs": "9ddf1d5bdcd68e46c4de0d58a8a968f07f95ec7d77f807a82679a5d14e694002",
+    "tests/yautja-vocal-restoration.test.mjs": "9d226d74f217774a639f33e8f43908c9682a010daf2f6b5d8a793f61b02e627b",
+    "tests/yautja-spatial-vocal-v270.test.mjs": "4cc741161b5b891076d90ea7572cc0ae47a5c1a7f3827cd5e8a30ce76eab03a2",
+    "tests/isles-vocal-occlusion-v281.test.mjs": "04bae060ee360b3d221c5728d6f5ba7b333eb3c59f6564da622588177101c0b9",
+    "tests/isles-remote-audio-v270.test.mjs": "f30d364fb093f7abbead777f393fe867f0505e5f16784cdaf785a29ad3a16565",
+    "tests/isles-audio-continuity-v280.test.mjs": "7b891e6e05ba8ec3975ffb56aecdcc3c8e97bd92d25d75e0a78be67e43ce50f0",
+    "tests/scene-audio.test.mjs": "32407f41b1bc8f571daca37acaaec8b595e5ee550af414314385ce4043c7d852",
+    "tests/mobility-scene-audio.test.mjs": "f584142eec60055908c19d2e5a9fccb2f02a41dac7343144493c380c01e106a3"
+  }
+}

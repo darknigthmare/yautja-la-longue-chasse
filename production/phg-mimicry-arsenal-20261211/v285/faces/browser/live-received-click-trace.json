@@ -1,0 +1,351 @@
+{
+  "status": "done",
+  "trace": [
+    {
+      "audioAge": 0.020317460317460317,
+      "sceneTime": 1.0075,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.020317460317460317,
+      "sceneTime": 1.009,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.03192743764172336,
+      "sceneTime": 1.014800000000745,
+      "jawOpen": 0.296439288755314
+    },
+    {
+      "audioAge": 0.052244897959183675,
+      "sceneTime": 1.0315999999996275,
+      "jawOpen": 0.22506049854329652
+    },
+    {
+      "audioAge": 0.06095238095238095,
+      "sceneTime": 1.048300000000745,
+      "jawOpen": 0.1668996623749736
+    },
+    {
+      "audioAge": 0.08126984126984127,
+      "sceneTime": 1.065,
+      "jawOpen": 0.04722241848493815
+    },
+    {
+      "audioAge": 0.10158730158730159,
+      "sceneTime": 1.0815999999996275,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.11029478458049886,
+      "sceneTime": 1.0982000000011176,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.1306122448979592,
+      "sceneTime": 1.1149000000003726,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.1509297052154195,
+      "sceneTime": 1.1315999999996276,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.16253968253968254,
+      "sceneTime": 1.1482000000011177,
+      "jawOpen": 0.020559712277521132
+    },
+    {
+      "audioAge": 0.18285714285714286,
+      "sceneTime": 1.1649000000003724,
+      "jawOpen": 0.3777220026850298
+    },
+    {
+      "audioAge": 0.2002721088435374,
+      "sceneTime": 1.1815999999996274,
+      "jawOpen": 0.337461651764695
+    },
+    {
+      "audioAge": 0.21188208616780047,
+      "sceneTime": 1.198300000000745,
+      "jawOpen": 0.28982260235489193
+    },
+    {
+      "audioAge": 0.23219954648526078,
+      "sceneTime": 1.215,
+      "jawOpen": 0.18627365633622953
+    },
+    {
+      "audioAge": 0.2525170068027211,
+      "sceneTime": 1.231800000000745,
+      "jawOpen": 0.08379961246099375
+    },
+    {
+      "audioAge": 0.2612244897959184,
+      "sceneTime": 1.2485999999996276,
+      "jawOpen": 0.04794775320969894
+    },
+    {
+      "audioAge": 0.2815419501133787,
+      "sceneTime": 1.2649000000003725,
+      "jawOpen": 0.0011650389558024122
+    },
+    {
+      "audioAge": 0.301859410430839,
+      "sceneTime": 1.2817000000011176,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.31056689342403626,
+      "sceneTime": 1.298300000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.3308843537414966,
+      "sceneTime": 1.315,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.3512018140589569,
+      "sceneTime": 1.331800000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.36281179138321995,
+      "sceneTime": 1.348300000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.38022675736961453,
+      "sceneTime": 1.364800000000745,
+      "jawOpen": 0.2890513751323192
+    },
+    {
+      "audioAge": 0.4005442176870748,
+      "sceneTime": 1.3815999999996276,
+      "jawOpen": 0.3465234200131918
+    },
+    {
+      "audioAge": 0.4121541950113379,
+      "sceneTime": 1.399,
+      "jawOpen": 0.2884349152611753
+    },
+    {
+      "audioAge": 0.43247165532879817,
+      "sceneTime": 1.4159000000003725,
+      "jawOpen": 0.15681273997574371
+    },
+    {
+      "audioAge": 0.4527891156462585,
+      "sceneTime": 1.4320999999996276,
+      "jawOpen": 0.04042926466133401
+    },
+    {
+      "audioAge": 0.4614965986394558,
+      "sceneTime": 1.448300000000745,
+      "jawOpen": 0.010648212744833121
+    },
+    {
+      "audioAge": 0.4818140589569161,
+      "sceneTime": 1.465,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.5021315192743764,
+      "sceneTime": 1.481800000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.5108390022675737,
+      "sceneTime": 1.4984000000003725,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.531156462585034,
+      "sceneTime": 1.5149000000003725,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.5514739229024943,
+      "sceneTime": 1.5317000000011176,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.5601814058956917,
+      "sceneTime": 1.548300000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.5804988662131519,
+      "sceneTime": 1.5650999999996276,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.6008163265306122,
+      "sceneTime": 1.5815000000000001,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.6124263038548753,
+      "sceneTime": 1.598300000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.6327437641723356,
+      "sceneTime": 1.615,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.6501587301587302,
+      "sceneTime": 1.6317000000011177,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.6617687074829932,
+      "sceneTime": 1.6489000000003724,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.6704761904761904,
+      "sceneTime": 1.6649000000003724,
+      "jawOpen": 0.000783778575553499
+    },
+    {
+      "audioAge": 0.7024036281179138,
+      "sceneTime": 1.6818000000007451,
+      "jawOpen": 0.361196205770527
+    },
+    {
+      "audioAge": 0.7111111111111111,
+      "sceneTime": 1.6982000000011177,
+      "jawOpen": 0.33447441642783604
+    },
+    {
+      "audioAge": 0.7314285714285714,
+      "sceneTime": 1.7149000000003727,
+      "jawOpen": 0.2430177598168872
+    },
+    {
+      "audioAge": 0.7517460317460317,
+      "sceneTime": 1.7315999999996274,
+      "jawOpen": 0.1360856481977401
+    },
+    {
+      "audioAge": 0.7604535147392291,
+      "sceneTime": 1.7482000000011175,
+      "jawOpen": 0.0932567526220264
+    },
+    {
+      "audioAge": 0.7807709750566894,
+      "sceneTime": 1.7649000000003725,
+      "jawOpen": 0.01837260326475461
+    },
+    {
+      "audioAge": 0.8010884353741496,
+      "sceneTime": 1.7884000000003726,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.8126984126984127,
+      "sceneTime": 1.7985,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": 0.8301133786848073,
+      "sceneTime": 1.8184000000003726,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.8319000000003727,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.8482000000011176,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.8649000000003726,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.8815,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.8982000000011174,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.9149000000003724,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.9315999999996274,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.948300000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.9649000000003727,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 1.9839000000003724,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.0490999999996276,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.1220999999996275,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.1454000000003726,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.1580999999996275,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.1654000000003726,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.1820999999996276,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.198300000000745,
+      "jawOpen": 0
+    },
+    {
+      "audioAge": null,
+      "sceneTime": 2.214800000000745,
+      "jawOpen": 0
+    }
+  ],
+  "source": "synth"
+}

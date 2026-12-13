@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-10",
+  "baseline": "768d181085e2994785bda3c1940d8f994da8e996",
+  "fixture": "prototypeReadyCampaignV9 with its disclosed historical mission and honor admissions; native temple, ship and Adjutant commands retained",
+  "preflight": {
+    "nativeStationInspections": 8,
+    "ready": true,
+    "uiPlaythrough": false
+  },
+  "voyage": {
+    "nativeActions": [
+      {
+        "kind": "plan",
+        "route": "direct"
+      },
+      {
+        "kind": "walk",
+        "direction": 1
+      },
+      {
+        "kind": "walk",
+        "direction": 1
+      },
+      {
+        "kind": "walk",
+        "direction": 1
+      },
+      {
+        "kind": "walk",
+        "direction": 1
+      },
+      {
+        "kind": "launch"
+      }
+    ],
+    "everyActionPersistedAndImportable": true,
+    "phase": "travel",
+    "inFlight": true
+  },
+  "prototype": {
+    "accepted": true,
+    "changed": true,
+    "message": "Relevé ouvert. Rejoins la console du signal ; le dossier conservera chaque déplacement confirmé.",
+    "persisted": true,
+    "failure": null,
+    "revision": 1
+  },
+  "voyagePreserved": true,
+  "finalSaveImportable": true,
+  "reproduced": true
+}

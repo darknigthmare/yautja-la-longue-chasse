@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
+import { projectPlanetarySystemV1 } from './systems/planetaryOrbitV1';
 import {
   galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint,
 } from "./galaxyFlight";
@@ -27,7 +28,7 @@ const categories: readonly { id: SpaceHuntKindV4 | "all"; title: string }[] = [
 
 export default function SpaceHuntBoardV4({
   displayedSystemId, routes, selectedShipId, actualShipId, disabled,
-  flightPosition, aspect, confirmedYear, onApproach, onAction,
+  flightPosition, aspect, confirmedYear, elapsedGameMs, onApproach, onAction,
 }: {
   displayedSystemId: string | null;
   routes: SpaceRoutesStateV159 | null;
@@ -37,6 +38,7 @@ export default function SpaceHuntBoardV4({
   flightPosition: GalaxyFlightPoint;
   aspect: number;
   confirmedYear: number | null;
+  elapsedGameMs?: number;
   onApproach: (bodyId: string, label: string) => void;
   onAction: (action: SpaceRoutesActionV159) => SpaceRoutesResultV159;
 }) {
@@ -47,6 +49,7 @@ export default function SpaceHuntBoardV4({
     [displayedSystemId, filter]);
   if (!displayedSystemId || !routes) return null;
   const system = GALAXY_SYSTEM_REGISTRY.find(entry => entry.id === displayedSystemId);
+  const bodies = system && (elapsedGameMs === undefined ? system.bodies : projectPlanetarySystemV1(system.bodies, elapsedGameMs));
   const currentSystemId = routes.currentSystemId;
   const owned = actualShipId && actualShipId === selectedShipId;
   const completed = routes.spaceHuntsV4?.reports ?? [];
@@ -79,7 +82,7 @@ export default function SpaceHuntBoardV4({
     </div>
     <div className={styles.grid}>
       {local.map(site => {
-        const anchor = system?.bodies.find(body => body.id === site.anchorBodyId);
+        const anchor = bodies?.find(body => body.id === site.anchorBodyId);
         const access = spaceHuntAccessV4(site, {
           currentSystemId, shipId: actualShipId ?? "", confirmedYear,
           surveyRecords: routes.galaxySurveys ?? [], stationReceipts: routes.stationReconV3 ?? [],

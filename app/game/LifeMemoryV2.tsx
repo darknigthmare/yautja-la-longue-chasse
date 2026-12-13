@@ -2,29 +2,28 @@
 
 import { useId } from 'react';
 import type { SaveGame } from './types';
-import { getLifePathViewV1 } from './systems/lifePathsV1';
+import { successionReadoutV6 } from './systems/successionV6';
 import { getBadBloodPredationViewV2 } from './systems/badBloodPredationV2';
 import { getBadBloodNativeViewV3 } from './systems/badBloodNativeV3';
-import { inspectApprenticeMentorshipV2 } from './systems/apprenticeMentorshipV2';
 import styles from './LifePathsPanelV1.module.css';
 
 /** Read-only memory shared by retirement, Hardcore death and the sacrifice.
  * It neither advances an apprentice nor transfers a living person as loot. */
 export default function LifeMemoryV2({ save }: { save: SaveGame }) {
-  const uid = useId(), life = getLifePathViewV1(save), predation = getBadBloodPredationViewV2(save);
+  const uid = useId(), life = successionReadoutV6(save), predation = getBadBloodPredationViewV2(save);
   const nativePredation = getBadBloodNativeViewV3(save);
-  const mentorship = inspectApprenticeMentorshipV2(save.apprenticeMentorshipV2, save.createdAt);
-  const mentorshipNotice = mentorship.status === 'future-version' ? 'Le registre d’apprentissage provient d’une version plus récente. Il reste conservé dans cette chronique.'
-    : mentorship.status === 'invalid-save' ? 'Le registre d’apprentissage doit être récupéré avant que ses enseignements puissent être lus.' : null;
-  if (!life.identity.birthClan && !life.apprentices.length && !predation.state && !predation.lockedReason && !mentorshipNotice && !nativePredation.state && !nativePredation.lockedReason) return null;
+  const mentorshipNotice = life.memoryWarning;
+  if (!life.birthClan && !life.apprentices.length && !predation.state && !predation.lockedReason && !mentorshipNotice && !nativePredation.state && !nativePredation.lockedReason) return null;
   return <section className={styles.archiveSection} aria-labelledby={`${uid}-title`} data-life-memory-v2>
     <h3 id={`${uid}-title`}>Liens et actes conservés</h3>
-    {life.identity.birthClan && <p><strong>Foyer d’enfance :</strong> {life.identity.birthClan}</p>}
+    {life.birthClan && <p><strong>Foyer d’enfance :</strong> {life.birthClan}</p>}
     {mentorshipNotice && <p role="alert">{mentorshipNotice}</p>}
     {life.apprentices.length > 0 && <>
       <p>Les accords et les enseignements demeurent associés à ce chasseur.</p>
-      <ul className={styles.archiveOperations} data-life-memory-apprentices>{life.apprentices.map(pupil => <li key={pupil.id}>
+      <ul className={styles.archiveOperations} data-life-memory-apprentices>{life.apprentices.map(pupil => <li key={pupil.id} data-memory-rite-v6={pupil.personalRite}>
         <strong>{pupil.name}</strong><p>{pupil.stage} · confiance au dernier relevé : {pupil.trust}/100.</p>
+        {pupil.proof && <p>{pupil.proof.mission} · retour personnel enregistré le {pupil.proof.returnedAt.slice(0, 10)} · témoin : {pupil.proof.witness}{pupil.proof.ceremony ? ` · reconnaissance ${pupil.proof.ceremony === 'shared' ? 'partagée' : 'sobre'}` : ''}.</p>}
+        {pupil.availability && <p>{pupil.availability}.</p>}
         {pupil.priorCourse && <p>Parcours du cadet de bord conservé : {pupil.priorCourse.stage} · confiance : {pupil.priorCourse.trust}/100.</p>}
       </li>)}</ul>
     </>}

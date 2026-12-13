@@ -36,7 +36,7 @@ const state=()=>game.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor
 const active=cue=>game.waitForFunction(cue=>window.__islesV1.remoteAudio().peers.some(p=>p.cue===cue&&p.age!==null),cue);
 const idle=()=>game.waitForFunction(()=>window.__islesV1.remoteAudio().active===0&&window.__islesV1.hunterVisuals().filter(p=>p.id.startsWith('remote:')).every(p=>p.vocalCue===null));
 const start=async(cue='roar')=>{await game.waitForFunction(()=>window.__islesV1.remoteAudio().peers[0]?.ready&&window.__islesV1.remotePresentation().peers[0]?.view?.fresh);assert.equal(await peer.evaluate(cue=>window.islesVocalPeerQA.start(cue),cue),true);await active(cue);};
-const shot=async(name,nativeId)=>{const data=nativeId?await game.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await game.locator('[data-isles-play-v1] > canvas').evaluate(canvas=>canvas.toDataURL('image/png'));assert.ok(data);const bytes=Buffer.from(data.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes)});return bytes;};
+const shot=async(name,nativeId)=>{const data=nativeId?await game.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await game.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>canvas.toDataURL('image/png'));assert.ok(data);const bytes=Buffer.from(data.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes)});return bytes;};
 try{
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--in-process-gpu','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling']});report.browser=browser.version();
@@ -64,7 +64,7 @@ try{
   await peer.goto(origin+'/peer');await peer.waitForFunction(()=>window.islesVocalPeerQA?.state().status==='open');
   await game.goto(origin+'/?hunter=a');await game.locator('[data-isles-room-name]').fill('Observateur V270');await game.locator('[data-isles-room-code]').fill('K7M2QX');await game.locator('[data-isles-room-join]').click();
   await game.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.room()?.status==='open',null,{timeout:240000});
-  await game.bringToFront();if((await state()).paused)await game.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await game.locator('[data-isles-play-v1] > canvas').focus();
+  await game.bringToFront();if((await state()).paused)await game.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await game.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();
   const base=(await state()).actor;await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x+5,y:p.y,z:p.z}),base);
   await game.waitForFunction(()=>window.__islesV1.stats().nativeRemoteReady===1,null,{timeout:240000});
   await game.keyboard.press('KeyL');await game.waitForTimeout(1000);

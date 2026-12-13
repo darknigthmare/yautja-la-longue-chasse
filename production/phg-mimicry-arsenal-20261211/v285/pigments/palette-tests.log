@@ -1,0 +1,38 @@
+/tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 3 errors:
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:1748:15)
+    at /tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:1207:25
+    at /tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:1205:7)
+    at /tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/tmp/biomask-v5-runtime/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:575:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.24.0
+✖ tests/yautja-arsenal-colors.test.mjs (473.872795ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481.593118
+
+✖ failing tests:
+
+test at tests/yautja-arsenal-colors.test.mjs:1:1
+✖ tests/yautja-arsenal-colors.test.mjs (473.872795ms)
+  'test failed'

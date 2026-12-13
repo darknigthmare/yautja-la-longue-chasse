@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "createdOn": "2026-12-11",
+  "purpose": "Correction des écarts aux références utilisateur — plusieurs peaux de rats assemblées, jamais une tête de rat géante.",
+  "method": "built-in image_gen; copied generated PNG bytes without image processing",
+  "requests": [
+    {
+      "key": "rat_hood_v2",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Asset type: one isolated modular 2D game clothing sprite, detailed painted game art matching the provided Predator comic references. Recreate ONLY Skinner's hood/coif from the supplied two comic photos, prioritizing the actual construction visible around his head. It is an irregular assembly of MANY SMALL ORDINARY RAT PELTS attached and overlapping, with separate small pelt outlines, tiny individual rat snouts, small ears and a few thin curled tails visible in different directions. Each small prepared pelt remains recognizably separate. The assembled garment follows a broad Yautja head crown, with draped side flaps around temples, one large unobstructed face opening, and no wearer drawn. Front view, centered, full object uncropped, softly directional neutral light, muted grey-brown and taupe fur. It must NOT be a single giant rat head: no one large centered animal snout, no pair of large symmetrical upright ears, no oversized animal face, no sculpted rat helmet. Preserve the irregularity and proportions of the reference; do not make a decorative symmetrical costume. The small pelts are dry finished clothing, with no blood, wounds or exposed flesh. Do not copy the human face covering, torso, scarf, weapon, comic lettering or background. Only the fur hood component, with actual alpha transparency outside and through the open face area; no background rectangle or floor shadow. Show one front view, not a sheet of variants.",
+      "inputReferences": [
+        {
+          "file": "IMG_5660.jpeg",
+          "sha256": "e1e1bcdfd5b5da7c0efc361b62283763770ac943a1403f8d7a335987c6cbf3d5"
+        },
+        {
+          "file": "IMG_5659.jpeg",
+          "sha256": "8135bb561d0508eb742a889bbfa4a890eeb49fb26aa13bb61a852afbd04ff57d"
+        }
+      ]
+    },
+    {
+      "key": "rat_cape_v2",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Asset type: one separate modular 2D clothing sprite. Reconstruct only Skinner's ragged rat-pelt SHOULDER MANTLE from the first two comic reference photos. The third input is the corrected hood for matching the dry-fur painted texture and the small individual pelt construction; do NOT draw that hood again. One empty open-front shoulder garment viewed from the front, neutral light, actual transparent background. Match the compact thick irregular patchwork over shoulders visible in the comic: many ordinary small grey-brown rat pelts sewn and tied together, individual small pointed snouts hanging downward, small ears and thin tails scattered irregularly, rough overlapping fur edges and discreet stitches. Shoulder mass broad and irregular, sides unequal, interrupted ragged lower edge around upper-thigh length relative to an implied wearer, no long ankle-length cloak. Open neck area and an open central front through which a separate torso will be visible, alpha transparent there. The inner backing is nearly black worn material in the areas that the source leaves shadowed. Avoid a regular row pattern, luxury fur coat, symmetrical ceremonial cloak, shoulder armour, extra skulls or giant animal head. Preserve reference arrangement where visible; simplify occluded backing instead of inventing decoration. No body, wearer, hands, head, hoodie, face-skin covering, weapon, blood or fresh injury. Single entire wearable mantle component centered with margin, no variants or text. All empty area genuinely alpha-transparent, no gradient background, ground plane or shadow.",
+      "inputReferences": [
+        {
+          "file": "IMG_5659.jpeg",
+          "sha256": "8135bb561d0508eb742a889bbfa4a890eeb49fb26aa13bb61a852afbd04ff57d"
+        },
+        {
+          "file": "IMG_5660.jpeg",
+          "sha256": "e1e1bcdfd5b5da7c0efc361b62283763770ac943a1403f8d7a335987c6cbf3d5"
+        },
+        {
+          "file": "exec-35a069f6-5162-4358-a6a1-bd3692f7b4d3.png",
+          "sha256": "31f06077de1e378fe45d0a36d2c09b5dc9c9aee3a0bb415040e46d7e5199aa26"
+        }
+      ]
+    },
+    {
+      "key": "rat_outfit_v2",
+      "transparent_background": true,
+      "prompt": "Use case: precise-object-edit. Asset type: corrected full-body Skinner rat-pelt outfit sprite for the same 2D game. Image 1 is the base character to preserve: keep his exact muscular yellow-gold Yautja anatomy, full front standing pose, limb lengths, hands/claws, armour design and painted game art style. He has ONE thick long dark braided dreadlock, coming from one side of his head and curving down on the viewer's RIGHT. Keep that single braid; never add a second braid. Images 2 and 3 are the authoritative comic wardrobe references. Image 4 is the corrected construction of the hood. Dress the base character with the reference's irregular hood and shoulder mantle made from MANY SMALL separate rat pelts joined together. Individual small grey-brown furred pelt heads, ears and thin tails remain distinct, dangling downward or outward; absolutely no single giant rat-head helmet, large symmetric rat ears or oversized central rat snout. The garment's main mass is compact and thick around shoulders, with ragged asymmetric side/back flaps, no long symmetric cloak to the ankles. Add the dark charcoal cloth wrap around the lower face and neck as seen in comic photo 2, leaving the upper Yautja face and eyes visible in the hood opening. His metallic biomask is not worn and is not included in this sprite. Keep hands empty and keep existing integrated forearm equipment from image 1. No extra ornaments, no chest-face trophies, no blood or exposed injury. Preserve body, stance and skin color from image 1; change only hood, shoulder mantle and neck wrap, plus remove the old background. Show the entire character from hood top to all toes and braid tip, centered, ample margin, genuine transparent alpha background with no gradient or shadow.",
+      "inputReferences": [
+        {
+          "file": "skinner-full-v3.png",
+          "sha256": "47ace72be23284d0c74a9146c887d98e91248cad73f591d568d554bd853e7e6d"
+        },
+        {
+          "file": "IMG_5660.jpeg",
+          "sha256": "e1e1bcdfd5b5da7c0efc361b62283763770ac943a1403f8d7a335987c6cbf3d5"
+        },
+        {
+          "file": "IMG_5659.jpeg",
+          "sha256": "8135bb561d0508eb742a889bbfa4a890eeb49fb26aa13bb61a852afbd04ff57d"
+        },
+        {
+          "file": "exec-35a069f6-5162-4358-a6a1-bd3692f7b4d3.png",
+          "sha256": "31f06077de1e378fe45d0a36d2c09b5dc9c9aee3a0bb415040e46d7e5199aa26"
+        }
+      ]
+    },
+    {
+      "key": "curved_hand_blade_v1",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Asset type: one isolated 2D game inventory weapon sprite. The supplied comic cover photograph is a visual shape reference. Recreate ONLY the large curved handheld blade that Skinner holds in his LEFT hand on the RIGHT edge of the photograph. This is separate from the opposite arm's wrist blades and separate from any straight sword. Closely follow its visible silhouette: one broad elongated asymmetric tapering steel blade with a continuous convex back, subtly concave inner edge, a sharp lower tip, grey metallic broad face and a warm reflected highlight along the curved outside edge. The short plain dark hilt is mostly obscured by fingers in the reference; reconstruct this hidden small grip conservatively, with no ornamental crossguard. Do not invent extra prongs, serrations, engraving, glowing effects, skulls or elaborate fittings. Display the single entire blade and grip in an almost flat broadside view, vertical hilt at top and tip at bottom, full shape and margins uncropped. Detailed hand-painted game asset with clear silhouette and readable worn metal, neutral light matching the reference's form. No character, hand, blood, violence, lettering, scenery or other weapons. Real transparent background with no rectangle, no floor or drop shadow.",
+      "inputReferences": [
+        {
+          "file": "IMG_5666.jpeg",
+          "sha256": "f8cdfcf46e75ec336d514a757f81d6628b57d5d593990236a39a995308d7ec04"
+        }
+      ]
+    },
+    {
+      "key": "face_biomask_v2",
+      "transparent_background": true,
+      "prompt": "Use case: precise-object-edit. Asset type: isolated fictional horror costume biomask for a 2D game. Correct the second input prop using the FIRST comic photo as the authority for silhouette and metal construction. Show a single empty helmet in near-front three-quarter view. The crown in the comic is a rounded broad LIGHT SILVER smooth metal dome with a narrow rim and a ring of short triangular spikes along its visible perimeter. The face is broad, the cheek fins extend diagonally, and the lower face has a shorter tapered end. Remove the second image's invented dark ribbed oversized dome and excessively long thin pointed chin. Preserve the recognizable layered mask structure and the dry face-shaped leather covering with empty eye and mouth openings, but use a NON-GRAPHIC dry tan leather finish: no wet blood, no torn flesh, exposed tissue or injury. Treat it as an unoccupied costume prop; no person, head, corpse or anatomy behind the openings. The primary goal is correcting silhouette, crown spikes, light metal and short wide face according to photo 1. Do not copy the attack, splashes, comic characters or lettering. Detailed hand-painted game sprite, neutral lighting, whole helmet with margin, actual transparent alpha background and no cast shadow. This is a restrained non-graphic adaptation of the face covering; no claim to reproduce bloody details.",
+      "inputReferences": [
+        {
+          "file": "IMG_5644.jpeg",
+          "sha256": "502f71e3468fcc2dbc10deb28ccffd7810417ea694d93b934a717c0a0dc4c111"
+        },
+        {
+          "file": "human-face-biomask.png",
+          "sha256": "50738c1af80d85a73c4fdad2f774eb7fb1399fd7fe7147289363ebf14a87d11b"
+        }
+      ]
+    },
+    {
+      "key": "face_mask_v2",
+      "transparent_background": true,
+      "prompt": "Use case: precise-object-edit. Asset type: a separate wearable costume face-cover sprite for a 2D game. Correct the existing isolated prop in image 2 according to the shape visible in the comic photograph in image 1, but as a NON-GRAPHIC dry costume covering. Keep only the soft empty face-shaped covering, the swept short dark human hair attached at its top, the broad forehead, horizontally stretched empty eye holes and very wide open mouth. Make the surface read as thin flexible dry tan leather pulled unevenly sideways, with soft asymmetric wrinkles and folded edges; remove the invented skull-like rigid sculpted nose socket and overly symmetrical bony relief. A small softened nose flap replaces the hard skull cavity. Match the horizontal breadth and stressed draping apparent in photo 1 while leaving the eye and mouth openings genuinely transparent. No blood, wet flesh, muscles, injury, person, severed head, skull, Yautja face, teeth, horns or metal armour. This is an empty non-graphic horror costume prop, not an anatomical specimen. One straight-on front view, centered, full silhouette with generous margin and tidy painted game detail. Preserve the reference hair direction, loose bottom edge, left/right asymmetry; no decorative redesign. Only this object with alpha transparency around it and through its openings, no solid background, glow, floor or shadow. Do not copy the attack, splashes, comic panel or lettering.",
+      "inputReferences": [
+        {
+          "file": "IMG_5641.jpeg",
+          "sha256": "313be6311142ad49979f0fa83dc3e076f0f1024c5443564438fb620578e639c5"
+        },
+        {
+          "file": "human-face-mask.png",
+          "sha256": "8561780e0f810203da1b2c5ec23252d3b578d8bea299a57f9bdda489c6f823ae"
+        }
+      ]
+    },
+    {
+      "key": "rat_outfit_v2_shoulder",
+      "transparent_background": true,
+      "prompt": "Use case: precise-object-edit. Make ONE narrowly targeted wardrobe correction to image 1, using image 2 as the comic reference. The large silver plate with three big spikes on the character's LEFT shoulder (on the viewer's RIGHT) should be completely concealed by the irregular small rat-pelt shoulder mantle, as on the comic reference. Continue the same individual small grey-brown prepared rat pelts across that shoulder, with a few small tails and irregular fur edges, in the same scale as the existing mantle. No armour plate or big spikes should protrude on that shoulder. This is coverage by clothing, not removal of the arm. Keep EVERYTHING ELSE from image 1 unchanged: the single long braid on the viewer's right, the coiffe made of many small rat pelts, face, neck wrap, stance, golden Yautja anatomy, body proportions, hands and claws, forearm and shin equipment, one existing wrist blade, belt and loincloth, paint style. Do not add a new braid, animal-head helmet, face trophies, weapon or ornament. The whole figure remains centered fully in frame with all toes and braid tip present. Retain true transparent alpha outside the figure and between the legs, including zero alpha in the old hidden RGB halo; no background or shadow. Dry finished clothing only, no blood or exposed injury.",
+      "inputReferences": [
+        {
+          "file": "exec-04a2d221-3265-49d9-b6f8-9a61c1f854e3.png",
+          "sha256": "840aacf02e94768850574b836d907983c753c144b791250f1aa24a715ad2ad67"
+        },
+        {
+          "file": "IMG_5660.jpeg",
+          "sha256": "e1e1bcdfd5b5da7c0efc361b62283763770ac943a1403f8d7a335987c6cbf3d5"
+        }
+      ],
+      "supersedesGenerationKey": "rat_outfit_v2",
+      "retainedAssetId": "skinner-rat-outfit-full-v2"
+    }
+  ]
+}

@@ -5,10 +5,10 @@ import { YAUTJA_FACE_FAMILIES_V267, YAUTJA_FACE_CUES_V267, YAUTJA_FACE_REGISTRAT
 import { YAUTJA_CLOAK_PROFILES_V267, YAUTJA_OPTICAL_MASKS_V267, sampleYautjaCloakV267,
   yautjaMaskFlashV267, yautjaMaskHasLensesV267, yautjaCloakStyleForMaskV267 } from "../app/game/biomaskStealthEffectsV267.ts";
 
-test("four native families have independent registered facial anchors", () => {
-  assert.equal(YAUTJA_FACE_FAMILIES_V267.length, 4);
+test("six native families have independent registered facial anchors", () => {
+  assert.equal(YAUTJA_FACE_FAMILIES_V267.length, 6);
   const anchors = YAUTJA_FACE_FAMILIES_V267.map(family => YAUTJA_FACE_REGISTRATION_V267[family]);
-  assert.equal(new Set(anchors.map(x => x.spread)).size, 4);
+  assert.equal(new Set(anchors.map(x => JSON.stringify(x))).size, 6);
   for (const anchor of anchors) for (const key of ["forehead", "leftEye", "rightEye", "upperLeft", "upperRight", "lowerLeft", "lowerRight", "mouth"]) {
     assert.equal(anchor[key].length, 2);
     assert.ok(anchor[key].every(x => x >= 0 && x <= 1));

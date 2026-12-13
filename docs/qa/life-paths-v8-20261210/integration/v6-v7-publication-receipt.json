@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "authorization": "User: oui j autorise et continue a fond, in reply to the exact 202-file public publication request.",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "feature/life-paths-v4-20261210",
+  "pr": 315,
+  "previousHead": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+  "publishedHead": "c807c8a64dd3016e3e596387ca2c6bc56ce880c9",
+  "tree": "3578c17ab61d681883a436a43546c0d3cc894e71",
+  "localEquivalent": "f102ded1fb6d12bf8876bc1e2f7ac9c40b0af78a",
+  "preparedEquivalent": "e6a4a47c9c85bc9322d094cbfb326da36296107a",
+  "files": 202,
+  "bytes": 32197462,
+  "pngCaptures": 76,
+  "rawLogs": 30,
+  "method": "GitHub connector binary blobs, text tree entries, exact final tree comparison, commit with observed parent, update_ref expected_sha and force=false",
+  "remoteCommitReadbackMatches": true,
+  "prDescriptionUpdated": true,
+  "draft": true,
+  "merged": false,
+  "actionsAtFirstRead": {
+    "workflowState": "active",
+    "matchingRuns": 0
+  },
+  "note": "The Git CLI push lacked credentials. No content was lost or transformed; the authenticated connector published the complete approved tree. Earlier preparation documents retain their historical blocked status."
+}

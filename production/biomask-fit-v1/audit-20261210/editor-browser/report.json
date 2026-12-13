@@ -1,0 +1,325 @@
+{
+  "generatedAt": "2026-12-10T09:38:51.992Z",
+  "output": "production/biomask-fit-v1/audit-20261210/editor-browser",
+  "scope": "Real BiomaskFitEditorV1 with controlled appearance; no rendering, equipment assets or production calibration.",
+  "limitations": [
+    "This editor-only fixture does not test campaign persistence or artistic mask registration."
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "workingSources": [
+    {
+      "path": "app/game/BiomaskFitEditorV1.module.css",
+      "sha256": "e88c7e3c9f37b9429f5e88d28fadc7acc85b8046b0b30122e5a41a2d5583af9a"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.tsx",
+      "sha256": "e91961460bfa86e289986f17398eb9033493525fcc312c9f07ebfa67e7d4a8f7"
+    },
+    {
+      "path": "app/game/biomaskCatalogueV62.ts",
+      "sha256": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b"
+    },
+    {
+      "path": "app/game/biomaskEditions.ts",
+      "sha256": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "path": "app/game/conceptBiomasksV133.ts",
+      "sha256": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60"
+    },
+    {
+      "path": "app/game/conceptMaskFitV137.ts",
+      "sha256": "cd93ef3e19eb8d78b91bd06d0d2cd9b015f3ba57f7362f16caeb5cf1c737afc3"
+    },
+    {
+      "path": "app/game/data/biomaskEditions.json",
+      "sha256": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead"
+    },
+    {
+      "path": "app/game/data/biomaskEditionsArchives.json",
+      "sha256": "cf7eb9652ef6d2a8e97ce1303c6e2b5b7a85bfb562bb89d6336b7c0121880e21"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "path": "app/game/data/biomaskSocket.json",
+      "sha256": "f5309c1aaaef1e6001332badbba9b107db1191a31fe3e738a8cca3d9866f6840"
+    },
+    {
+      "path": "app/game/data/conceptBiomasksV133.json",
+      "sha256": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b"
+    },
+    {
+      "path": "app/game/data/decalCatalogV133.json",
+      "sha256": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e"
+    },
+    {
+      "path": "app/game/data/feralBackpackV253.json",
+      "sha256": "731c94afe8a290d86c22b933ef433626a3d5f330d9be509bcffb8ba7502de5ad"
+    },
+    {
+      "path": "app/game/data/phgBiomaskV132Catalog.json",
+      "sha256": "15be8e3a86cc4ecb94d654f427eb7ef5e46871ee30d02d18e637ea8b08f02c81"
+    },
+    {
+      "path": "app/game/data/phgBiomaskV132Installed.json",
+      "sha256": "af3296695e42490273a109be97d9daf4f0b72bfb4077cc2ccb3825cfbecb6dc8"
+    },
+    {
+      "path": "app/game/data/phgDriveV120Catalog.json",
+      "sha256": "57e2c6adc17e632287600392aabbcd6e477dd5ec39eda33ff4fb24bf54ad5e0f"
+    },
+    {
+      "path": "app/game/data/phgDriveV120Installed.json",
+      "sha256": "cdce8eb35001650de1739e6c275f3f121ed333dcdadb169fd48b982c4e4541eb"
+    },
+    {
+      "path": "app/game/data/phgPatchV129References.json",
+      "sha256": "3982538a2582241b68eef0e7f309431c51f34ddc118cd7894f786a519b06af25"
+    },
+    {
+      "path": "app/game/data/phgRecentV126Catalog.json",
+      "sha256": "6d1e2b5e5930ee384a52e2a69663aeefd5b3d2e744ca795f16ad978de18be9e7"
+    },
+    {
+      "path": "app/game/data/phgRecentV126Installed.json",
+      "sha256": "2d212ba3b24e253675c4b480c1382fc051e9b64aec39b3e6b05948ab7b10ab59"
+    },
+    {
+      "path": "app/game/data/userHunterVariants.json",
+      "sha256": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442"
+    },
+    {
+      "path": "app/game/hunterAppearanceControlsV178.ts",
+      "sha256": "9dd9885275679dfaaf6d3e87a29328003e87102394920f5d7bfc939861184731"
+    },
+    {
+      "path": "app/game/hunterBodyIdentityV253.ts",
+      "sha256": "0968f1a44426f3b81d6d77b9ce49e4648eba0fb41a3c3f44b365dcb1def0c1d7"
+    },
+    {
+      "path": "app/game/hunterChromaticsV113.ts",
+      "sha256": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4"
+    },
+    {
+      "path": "app/game/hunterCustomizationV180.ts",
+      "sha256": "44ae7da63ce972cb28a78f1cc3c5475c2f607581fcbf913cfe48323e533d6a80"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "sha256": "d1d226ca30a0bb50943508dbc6936b5e1f5bc18de9a47545706f35c57feeaee0"
+    },
+    {
+      "path": "app/game/hunterLookOptions.ts",
+      "sha256": "80a79ef6432bd0fd68766b40c7bfc03905e4d5143a31fb9b33dc626a433a6252"
+    },
+    {
+      "path": "app/game/hunterMaterialsV113.ts",
+      "sha256": "5349e6cded5287ca3ccded1b2a1935767152e651e7d1388c9595e2dcc81c5531"
+    },
+    {
+      "path": "app/game/hunterMorphologyAssetsV250.ts",
+      "sha256": "9193f9916ac6514716e5abc4a17135b340bc87252321de43c7efab2392ea867b"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV185.ts",
+      "sha256": "758b89fdc1d40a56939b2ff36c630906e2f34dc4ddf49a130d07f6ca4075e542"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV186.ts",
+      "sha256": "d1a3654856b96c84f1bdbfad686003897cbbefd0688b0497530c524ba260a184"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV249.ts",
+      "sha256": "3818a2aa705c2d24831bd39c89c4ae2782aefe489fb2bea8e6d3afbc583e3e48"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV250.ts",
+      "sha256": "1c6bab8a9c3831d65ae1f42b8b5d6671b2a3948f17169884cac8bf12f72d8370"
+    },
+    {
+      "path": "app/game/hunterPiecesV146.ts",
+      "sha256": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c"
+    },
+    {
+      "path": "app/game/phgBiomaskStudiesV132.ts",
+      "sha256": "e250e4a9d49607b5351e941c3aca4618e82d1072e192bee5f48873efc196141e"
+    },
+    {
+      "path": "app/game/phgBiomaskTintsV131.ts",
+      "sha256": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb"
+    },
+    {
+      "path": "app/game/phgHistoricalMaterialsV127.ts",
+      "sha256": "c7aebba801e5e74b2cc48f072ca62a1603bcf27d86fb3f88e9f256c21bf6d999"
+    },
+    {
+      "path": "app/game/phgPatchStudiesV129.ts",
+      "sha256": "22f7c329322412ca1f54b4cde9e20dfe990afb5973a3866418cd10d1d618f063"
+    },
+    {
+      "path": "app/game/phgPlatformStudiesV128.ts",
+      "sha256": "f0e271430f87b0975609fa1ff65814548ad5df6076e98c28ff2dd9174b3e5c89"
+    },
+    {
+      "path": "app/game/phgRecentMaterialsV126.ts",
+      "sha256": "cff95e2b5a506f09d7da72c8b9f804b3240236fc2a613c84c2d85278d3c8d4dc"
+    },
+    {
+      "path": "app/game/userHunterPartFitV251.ts",
+      "sha256": "435e6e82c0277f46b518e51f6bcf35f5d9bd02f38635090c2aa97fdceb601eb9"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    },
+    {
+      "path": "app/game/yautjaDecalsV133.ts",
+      "sha256": "42721b8ece6aec3047b9f9803847bebe0ce6725d005924ab1ced3ec091335f40"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+    },
+    {
+      "path": "scripts/qa-biomask-fit-editor-v1.mjs",
+      "sha256": "abcf7f6e5215fe6c7dcace965facc85be4f8d9a08d694f8afb4a80abbe92e886"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Default equal ratio exposes the complete 50–150 range",
+      "startedAt": "2026-12-10T09:38:52.953Z",
+      "finishedAt": "2026-12-10T09:38:52.962Z",
+      "passed": true
+    },
+    {
+      "name": "User creates a fixed 150/50 ratio; only general size disables with useful advice",
+      "startedAt": "2026-12-10T09:38:52.962Z",
+      "finishedAt": "2026-12-10T09:38:53.584Z",
+      "passed": true
+    },
+    {
+      "name": "Changing height deliberately restores the reachable general size interval",
+      "startedAt": "2026-12-10T09:38:53.584Z",
+      "finishedAt": "2026-12-10T09:38:53.646Z",
+      "passed": true
+    },
+    {
+      "name": "Keyboard Home/ArrowRight/End reaches both fractional bounds without changing the ratio",
+      "startedAt": "2026-12-10T09:38:53.646Z",
+      "finishedAt": "2026-12-10T09:38:53.716Z",
+      "passed": true
+    },
+    {
+      "name": "Typed size and out-of-range values preserve the same ratio and bounds",
+      "startedAt": "2026-12-10T09:38:53.716Z",
+      "finishedAt": "2026-12-10T09:38:53.799Z",
+      "passed": true
+    },
+    {
+      "name": "Reset restores equal dimensions and the full interval; mobile content fits",
+      "startedAt": "2026-12-10T09:38:53.800Z",
+      "finishedAt": "2026-12-10T09:38:53.841Z",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "locked.png",
+      "capturedAt": "2026-12-10T09:38:53.582Z",
+      "sha256": "a5c4e5a2f8bfa5786e105700fca33212745f8b551f75a80cce19a99e8cd16354",
+      "settings": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1.5,
+        "scaleY": 0.5,
+        "rotationDeg": 0,
+        "pivotU": 0.5,
+        "pivotV": 0.5,
+        "depthOffset": 0
+      }
+    },
+    {
+      "file": "available.png",
+      "capturedAt": "2026-12-10T09:38:53.643Z",
+      "sha256": "2b3c0fdc394d3708c96614ae7346179ebf159352671a3d6bd55ab467c0b238b6",
+      "settings": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1.5,
+        "scaleY": 0.75,
+        "rotationDeg": 0,
+        "pivotU": 0.5,
+        "pivotV": 0.5,
+        "depthOffset": 0
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "unexpectedRequests": [],
+  "passed": true,
+  "source": "38257758c6870b68e0a5063f4f77e03a44a5e851",
+  "launchConfigSha256": "5a8b2810ba8fff4ebb4e086a23af5285c207d6899472c989c2ac4b1850682986",
+  "browserLaunch": {
+    "executablePath": "/tmp/chromium",
+    "args": [
+      "--ash-no-nudges",
+      "--disable-domain-reliability",
+      "--disable-print-preview",
+      "--disk-cache-size=33554432",
+      "--no-default-browser-check",
+      "--no-pings",
+      "--font-render-hinting=none",
+      "--disable-features=AudioServiceOutOfProcess",
+      "--enable-features=SharedArrayBuffer",
+      "--ignore-gpu-blocklist",
+      "--in-process-gpu",
+      "--disable-webgl",
+      "--disable-setuid-sandbox",
+      "--headless='shell'",
+      "--no-sandbox",
+      "--no-zygote",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "fixtureSha256": "ea14864796fd226bc0d5bdf01cc17571a47d3b0cd4501a451a6a79c972fb17d5",
+  "bundleSha256": {
+    "javascript": "4c7451c07af9851674d59cdf0b2e75f5ee119fab784250f331d74d7a1addb9d7",
+    "css": "d237d8376db869860137658274ae8942ba4c010d345fd7fa577f1f3fd17ce1b1"
+  },
+  "browser": "158.0.8127.0",
+  "numericAtMax": {
+    "value": "106.066017177982",
+    "min": "70.71067811865474",
+    "max": "106.06601717798212",
+    "step": "any",
+    "valid": true,
+    "rangeOverflow": false,
+    "stepMismatch": false
+  },
+  "requests": [
+    "/",
+    "/fixture.css",
+    "/fixture.js"
+  ],
+  "finishedAt": "2026-12-10T09:38:53.866Z"
+}

@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "command": [
+    "node",
+    "scripts/snapshot-runtime-v113.mjs",
+    "--write",
+    "outputs/qa-ship-interior-25d/runtime-inputs.json"
+  ],
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "exitCode": 0,
+  "path": "outputs/qa-ship-interior-25d/runtime-inputs.json",
+  "workflowRunId": "48659347368",
+  "workflowJobId": "149555763461",
+  "artifactId": "16465446047",
+  "artifactSha256": "a87ec67416cd0bfe4f2cf0cd6e3e737c0802e8c8b0fe2553de70e12b7109eda8",
+  "receiptKind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
+  "rawReceiptInArtifact": false,
+  "producerSuccessEvidence": "SNAPSHOT_WRITTEN line at 2026-12-10T22:47:06.2283458Z",
+  "workflowJobConclusion": "failure",
+  "workflowFailure": "The following unchanged committed-inventory check recomputed this exact candidate, then rejected the preceding admitted inventory.",
+  "officialCheck": {
+    "command": [
+      "node",
+      "scripts/snapshot-runtime-v113.mjs",
+      "--check",
+      "docs/qa/current-integration-20261208/runtime-inputs.json"
+    ],
+    "exitCode": 1,
+    "expectedBytes": 1297106,
+    "expectedSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+    "currentBytes": 1300420,
+    "currentSha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+    "observedAt": "2026-12-10T22:47:14.6001814Z"
+  },
+  "standaloneCandidateCheckExecuted": false
+}

@@ -1,0 +1,33 @@
+✔ zone scopes release real instanced objects while all eight shared shapes survive until their final owner (8.47629ms)
+✔ skinned clones free private materials and bone textures without invalidating their sibling or cached template (3.700485ms)
+✔ texture maps and shader uniform arrays share one disposal despite repeated material references (0.548112ms)
+✔ shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap (0.304496ms)
+✔ a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity (1.016032ms)
+✔ closing a model cache before its queued load starts launches no new loader (0.17346ms)
+✔ late primary and run assets release every scene, texture and skeleton after scene closure (7.409432ms)
+✔ a rejected model keeps its fallback and is not fetched repeatedly in the same scene (0.438758ms)
+✔ production zone streaming preserves the four unit prop buffers through repeated unload and reload (148.364477ms)
+✔ production removal releases every fallback kind and hidden originals only once (18.657205ms)
+✔ merged LOD rebuilds retain night shapes and pool textures until scene closure (88.203151ms)
+✔ merged helicopter tints, kits and headlights keep private and shared ownership distinct (20.103943ms)
+✔ production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment (16.600813ms)
+✔ production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes (8.733497ms)
+✔ production native attachments release remote canvases while retaining the reusable local hunter texture (14.311297ms)
+✔ production native painter completing after scene closure is disposed without attaching (8.267557ms)
+✔ native optical emission owns separate actor textures and releases them across detach, reattach and exit (14.72945ms)
+✔ native optics upload only when sampled and refresh on every return to refraction (11.149384ms)
+✔ production marker stays technological through repeated material traversal and returns its authored colour (27.199474ms)
+✔ production marker respects an explicit material override on its next frame (12.355512ms)
+✔ production vehicle updates stopped to moving to stopped on the same materials without losing its custom paint (9.528207ms)
+✔ production scene leaves terrain and vegetation cold while updating nearby technological markers (7.691345ms)
+✔ production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion (11.324327ms)
+✔ native 384×512 hunter projection preserves body scale, foot contact and the optical UV plane (198.704555ms)
+✔ native 512×512 hunter projection preserves body scale, foot contact and the optical UV plane (22.148479ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2638.588587

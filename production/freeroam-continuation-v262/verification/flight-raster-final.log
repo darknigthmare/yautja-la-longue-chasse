@@ -1,0 +1,32 @@
+✔ launch uses actual drop, clear trajectory, ownership and opened wings; no flat-ground takeoff (1.58149ms)
+✔ launch and a complete safe glide consume no energy, move in altitude, and settle exactly once (7.815821ms)
+✔ held launch cannot trigger another flight; descent and remount need a full wing transition (2.001061ms)
+✔ braking can stall; a controlled dive restores airspeed while paying altitude (0.683198ms)
+✔ steering banks the complete glider and costs height; releasing levels it (1.63494ms)
+✔ an environmental current adds lift but boost never creates propulsion (4.740363ms)
+✔ solid collisions do not tunnel or teleport the actor; impact cooldown limits wear (0.779864ms)
+✔ hard ground landing applies bounded wear; an unlandable floor cannot become a safe parking point (0.432531ms)
+✔ old journeys and other models gain no flight state or action (0.466021ms)
+✔ recorded control sequence reproduces every flight field and resource (5.583141ms)
+✔ all 16 launch hints occupy real clear terrace rims with a sufficient physical drop (2047.052451ms)
+✔ the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable (984.909335ms)
+✔ a ground raider cannot bite or be rammed by a glider flying above its contact envelope (42.551569ms)
+✔ launch bit belongs only to its opted-in replay and all recording limits remain enforced (0.803476ms)
+✔ full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields (77.743436ms)
+✔ a real flight trajectory reproduces from its fixed exercise seed using only recorded commands (2193.120569ms)
+✔ wing-only obstacle blocks flight even when the centre and a perpendicular frame clear it (0.482705ms)
+✔ raster buckets cover the requested display pixels without changing source-space geometry (1.205471ms)
+✔ paused poses resize when their display bucket changes, while owners share only immutable source layers (3.747849ms)
+✔ server-side use and a failed canvas allocation keep the complete image as fallback (0.225128ms)
+{"meshStates":194,"triangles":2716,"maximumRadialError":3.410605131648481e-13,"maximumStep":13.488673901487514}
+✔ one unchanged original master supplies the continuous wings and only exact decoded dimensions activate it (5.166757ms)
+✔ both wing meshes remain finite, oriented and radially continuous throughout deployment without a second contour (19.36121ms)
+✔ composition reuses one surface per owner, shares source masks and invalidates when the decoded image changes (2.381684ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6944.308629

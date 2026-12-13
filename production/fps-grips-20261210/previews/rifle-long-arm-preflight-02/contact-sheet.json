@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-grips-20261210/previews/rifle-long-arm-preflight-02/grips.png",
+  "sha256": "c1bbe64b701c4a47ca887df49a051b9fa28c1ae4bb047c73df136aa2713c38d9",
+  "sourceReport": "production/fps-grips-20261210/rifle-long-arm-preflight-02/browser-report.json",
+  "sourceReportSha256": "bdca782746a3de9d0ce0ba6a9c6298816d86b7ce9c87314fb8261170564ca364",
+  "generator": "scripts/qa-fps-grips-contact-sheet-20261210.mjs",
+  "generatorSha256": "d36c65219ca1c28d5bf950dd0f9514d0a8bd5f6a019079cb229771c7d4160cda",
+  "sources": [
+    {
+      "file": "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "5ed37edeffd2c9bf0a056e6df7122abc658983d56901bcb9976aed55e29d77e5",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "66419b787bc3ca1eb3c07d6cb97e8adc742f5bb383e09efb011afa5ceebfc200",
+      "selected": "model:emissary-neca-rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "06d033a076c11cf967d1473391ff8fdb525952a3b30c2d848b1e150af5e42427",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/rifle-long-arm-preflight-02/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "660e8c34b4a397d1abb3d884a5c8979dbffa6484875ae4f3f950668bbac10704",
+      "selected": "model:emissary-neca-rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

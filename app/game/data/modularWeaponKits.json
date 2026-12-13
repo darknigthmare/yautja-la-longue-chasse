@@ -7284,6 +7284,99 @@
           "visiblePixels": 56576
         }
       ]
+    },
+    {
+      "id": "city-neca-short-mount-study-v261",
+      "modelId": "city-neca-short-mount-study-v261",
+      "visualId": "city-neca-short-mount-study-v261",
+      "width": 1536,
+      "height": 1024,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+      "masterSha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": true,
+      "includesHousing": false,
+      "sourceView": "generated-three-quarter-city-neca-short-mount-study",
+      "hiddenSurfaceStatus": "not-reconstructed-fixed-joints-only",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "mounting-foot",
+          "label": "Pied de montage court",
+          "parentId": null,
+          "src": "/assets/modular-weapons/city-neca-short-mount-study-v261/mounting-foot.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 744,
+            "width": 1536,
+            "height": 280
+          },
+          "pivot": {
+            "x": 512,
+            "y": 802
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 0,
+          "role": "mount",
+          "sha256": "abde3fd5b27ab1a3a401f16a5b8b844bbc6bc9ebef0dc4dc6856eaba6b058edb",
+          "bytes": 253783,
+          "visiblePixels": 15811
+        },
+        {
+          "id": "short-post",
+          "label": "Montant court nervuré",
+          "parentId": "mounting-foot",
+          "src": "/assets/modular-weapons/city-neca-short-mount-study-v261/short-post.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 642,
+            "width": 1536,
+            "height": 102
+          },
+          "pivot": {
+            "x": 512,
+            "y": 744
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "support",
+          "sha256": "2a0243442ba24e638110f5e96d4fd3d0a4d34c11eafad213068428166722432f",
+          "bytes": 172128,
+          "visiblePixels": 15197
+        },
+        {
+          "id": "cannon",
+          "label": "Canon et raccord supérieur",
+          "parentId": "short-post",
+          "src": "/assets/modular-weapons/city-neca-short-mount-study-v261/cannon.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1536,
+            "height": 642
+          },
+          "pivot": {
+            "x": 512,
+            "y": 642
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "barrel",
+          "sha256": "88e590596e38d3661d919ec68490f73d38f9c837f24a4789e73a2f727b2aa3f5",
+          "bytes": 1736968,
+          "visiblePixels": 390568
+        }
+      ]
     }
   ]
 }

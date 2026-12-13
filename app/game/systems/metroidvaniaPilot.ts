@@ -99,7 +99,12 @@ export function applyPilotWorld(baseWorld: WorldBlueprint, progress: Exploration
     ...baseWorld,
     minY: OSERIS_VERTICAL_BOUNDS.minY,
     platforms: [...baseWorld.platforms.filter((entry) => !authoredPilotGeometry(entry.id) && entry.routeId !== "canopy" && !replaced(entry)), ...pilotPlatforms(progress)],
-    climbables: [...baseWorld.climbables.filter((entry) => !authoredPilotGeometry(entry.id) && entry.routeId !== "canopy" && !replaced(entry)), ...pilotClimbables(progress)],
+    // The pilot replaces old canopy shortcuts, not the physical trunks beyond
+    // its sealed gallery. Those authored trees also own the carcass sockets.
+    // Keep their exact geometry; ropes/vines, replaced western trees and all
+    // old canopy platforms remain excluded from the new progression route.
+    climbables: [...baseWorld.climbables.filter((entry) => !authoredPilotGeometry(entry.id) &&
+      (entry.routeId !== "canopy" || entry.kind === "tree") && !replaced(entry)), ...pilotClimbables(progress)],
     routes: baseWorld.routes.map((route) => route.id === "canopy"
       ? { ...route, requirements: ["climb", "aerial-boost"] as const }
       : route),

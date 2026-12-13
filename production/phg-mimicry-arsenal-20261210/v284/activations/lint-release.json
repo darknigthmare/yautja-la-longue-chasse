@@ -1,0 +1,17 @@
+{
+  "recordedAtUtc": "2026-12-10T14:54:07.268099+00:00",
+  "command": [
+    "node_modules/.bin/eslint",
+    "app/game/isles/islesEquipmentV268.ts",
+    "app/game/isles/islesWeaponActivationsV284.ts",
+    "tests/isles-weapon-activations-v284.test.mjs",
+    "--max-warnings=0"
+  ],
+  "exitCode": 0,
+  "sourceSha256": {
+    "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+    "app/game/isles/islesWeaponActivationsV284.ts": "4bc8c680991211ebbe976b0a30231cbeb08bb258624c60602d43315007367ee0",
+    "tests/isles-weapon-activations-v284.test.mjs": "c643d5f5134c2171e1471e24c7066fec1c805c29365d1ea5079180f080b1b7da"
+  },
+  "changedDuringCheck": []
+}

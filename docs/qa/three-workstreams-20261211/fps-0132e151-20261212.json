@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "integratedCommit": "db2f62e9cf5d7e3929460803052d20fdfab2b028",
+  "scope": "Intégrité des sources FPS et continuité des fichiers Git. Aucune homologation artistique ni validation de jeu.",
+  "method": "SHA-256 sur les octets PNG de chaque commit source et contrôle des dimensions IHDR. Identité des blobs Git aux mêmes chemins dans le commit intégré. Chaque empreinte de lot est le SHA-256 des lignes ASCII triées par chemin, sans en-tête.",
+  "digestLine": "<sha256 PNG en minuscules>  <chemin public/…>\\n",
+  "batches": [
+    {
+      "sourceCommit": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+      "metadata": [
+        "production/fps-grips-20261210/generated-assets.json",
+        "production/fps-reference-20261212/generated-assets.json",
+        "app/game/data/fpsGripHandArtV1.json"
+      ],
+      "sourceCells": 98,
+      "gripImages": 14,
+      "originalViews": 12,
+      "pngMatched": 26,
+      "bytes": 51085434,
+      "batchSha256": "83f4cbd28160488e6a0b04a9b391e4767d512428370b2e2b9ffe95d558dafcd5",
+      "originalViewRegistry": "app/game/data/fpsReferenceViewmodelsV1.json",
+      "registryScope": "Les 12 vues originales sont contrôlées dans ce commit source. Le registre intégré en sélectionne 39."
+    },
+    {
+      "sourceCommit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+      "metadata": [
+        "production/fps-materials-20261212/generated-assets.json",
+        "production/fps-materials-20261212/terrain.json",
+        "app/game/data/fpsReferenceViewmodelsV1.json"
+      ],
+      "newViews": 30,
+      "terrain": 1,
+      "pngMatched": 31,
+      "bytes": 52620006,
+      "batchSha256": "4a1e28be69df6cd1a70e2af6673d086a6100569041f17a4e4892c68092833620"
+    },
+    {
+      "sourceCommit": "f6c2a6e512cf5d361515c3fd6f7f1b3d8bd53aa0",
+      "metadata": [
+        "app/game/data/spidermanSkinnerArsenalV1.json"
+      ],
+      "asset": "public/assets/produced-arsenal/spiderman-hunter-03-polearm.png",
+      "sha256": "ea92bde92370a1fcfb3445c7cda8bbcfa9490cd1d7924a5037526b9347b28175",
+      "gitBlob": "5921dcaf93ceeff9534612652e0baa696d65c8ef",
+      "opaqueSamples": [
+        {
+          "x": 262,
+          "y": 1150,
+          "alpha": 253
+        },
+        {
+          "x": 574,
+          "y": 650,
+          "alpha": 252
+        }
+      ],
+      "pngMatched": 1,
+      "bytes": 1125401,
+      "batchSha256": "5fb6299738c81023686c13700956bc8adb74ffe3fbc5d950a96d6100318221f2"
+    }
+  ],
+  "activeViews": {
+    "families": 3,
+    "perFamily": 13,
+    "total": 39,
+    "retainedFromFirstBatch": 9,
+    "replacementsAndAdditions": 30,
+    "archivedOriginalRifles": 3,
+    "artStatus": "generated-unvalidated"
+  },
+  "gitComparison": {
+    "matchingPng": 58,
+    "matchingMetadata": 7,
+    "mismatches": 0,
+    "bytesAcrossAllPng": 104830841
+  }
+}

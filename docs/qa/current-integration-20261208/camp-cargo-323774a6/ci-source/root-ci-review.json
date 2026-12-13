@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SOURCE_FUNCTIONAL_CI_WITH_DOCUMENTED_CONSOLE_LIMIT",
+  "reviewedAtUtc": "2026-12-11T09:20:11.233553+00:00",
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "runId": 48749883938,
+  "jobId": 149862731438,
+  "artifactId": 16504450791,
+  "originalArchive": {
+    "bytes": 5628070,
+    "sha256": "b6c4bf9a0cfa36a729f97de3d6cb6f9d9145fb8f21ee17097e5de28a19eab7eb",
+    "gitBlob": "2f243ed37a9ec044851c38cd5a5fc383877cd2bc"
+  },
+  "independentGithubApiRead": true,
+  "archiveDigestAndSizeMatchGithub": true,
+  "archiveCrcVerified": true,
+  "checkoutRecordedInArtifact": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "junitTotals": {
+    "tests": 472,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suiteCount": 23,
+  "suites": [
+    {
+      "file": "planetary-art-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-camp-cargo-v1.junit.xml",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-camp-level-v2.junit.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-campaign-access-v1.junit.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-catalogue-v1.junit.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-cavern-backdrop-v2.junit.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-clock-checkpoint-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-clock-session-v1.junit.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-expeditions-v1.junit.xml",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-fauna-sprites-v3.junit.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-fauna-v3.junit.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-journal-save-v2.junit.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-native-fauna-v3.junit.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-native-regions-v2.junit.xml",
+      "tests": 245,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-native-scene-v1.junit.xml",
+      "tests": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-navigation-live-v1.junit.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-orbits-v1.junit.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-pending-retry-v2.junit.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-persistence-v1.junit.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-regions-v2.junit.xml",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-replacement-guards-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-root-dispatch-v3.junit.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "planetary-routes-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "cargoBrowserChecks": 106,
+  "faunaBrowserChecks": 56,
+  "sourceHashesEqualToLocalFinal": 885,
+  "cargoPageExceptions": 0,
+  "cargoMissingObservedAssets": 0,
+  "cargoFailedRequests": 0,
+  "cargoConsoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "recordedHttpResponses": 262,
+  "allRecordedResponsesStatus200": true,
+  "console404Attribution": "NOT_IDENTIFIABLE_FROM_RECORDED_EVIDENCE",
+  "fullGameClientNavigationCoveredByBrowser": false,
+  "syntheticPagehideDeclared": true,
+  "globalChecks": {
+    "testedMergeCommit": "068da9229eec632002e8f5c223617245229e6170",
+    "mergeParents": [
+      "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "323774a60313772dfe65fc0eaafb34eeff3630ad"
+    ],
+    "gauntlet": {
+      "runId": 48749883398,
+      "jobId": 149862730522,
+      "conclusion": "success",
+      "typecheck": "tsc --noEmit",
+      "build": "vinext build",
+      "rawLog": {
+        "bytes": 349871,
+        "sha256": "c798419c0de8162718fd0d2498e9f906062decb18859755f176f977246800da3",
+        "gitBlob": "27cc7c048e7891fe2df59ff3bb7ba12a8d03eb63"
+      }
+    },
+    "reserveTypecheck": {
+      "runId": 48749883651,
+      "jobId": 149862731633,
+      "conclusion": "success",
+      "typecheck": "tsc --noEmit --pretty false",
+      "rawLog": {
+        "bytes": 24695,
+        "sha256": "03645d9f7bd8b09d485569ee56676f038a770dc93d77b05b91f2506873dc13a6",
+        "gitBlob": "b9fb9bf93ffe9a5db0b0f12da47d9ac400bb3823"
+      }
+    },
+    "actualNextProductionBuild": "PENDING_AFTER_INVENTORY_ADMISSION"
+  },
+  "humanArtReview": "NOT_GRANTED_BY_THIS_REVIEW"
+}

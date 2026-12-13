@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1300",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v4/typecheck/ts-save-fixtures.json",
+    "app/game/save.ts",
+    "app/game/ReserveCaptureExpeditionRunV2.tsx",
+    "tests/browser/isles-biomask-peer-v3.fixture.tsx"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 8.269,
+  "maxRssKiB": 1441304,
+  "log": "production/biomask-lifecycle-v4/typecheck/ts-save-fixtures.log"
+}

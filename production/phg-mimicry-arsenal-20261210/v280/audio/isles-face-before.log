@@ -1,0 +1,179 @@
+TAP version 13
+# Subtest: a legacy facial cue observed while paused is consumed and cannot reopen the mouth on return
+not ok 1 - a legacy facial cue observed while paused is consumed and cannot reopen the mouth on return
+  ---
+  duration_ms: 2.04475
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:20:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the already observed event cannot become a fresh native facial action
+    + actual - expected
+    
+    + {
+    +   at: 10,
+    +   cue: 'roar'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    cue: 'roar'
+    at: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:26:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: a legacy facial cue observed while dead is consumed and cannot reopen the mouth on return
+not ok 2 - a legacy facial cue observed while dead is consumed and cannot reopen the mouth on return
+  ---
+  duration_ms: 0.431249
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:20:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the already observed event cannot become a fresh native facial action
+    + actual - expected
+    
+    + {
+    +   at: 10,
+    +   cue: 'roar'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    cue: 'roar'
+    at: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:26:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: a legacy facial cue observed while stale is consumed and cannot reopen the mouth on return
+not ok 3 - a legacy facial cue observed while stale is consumed and cannot reopen the mouth on return
+  ---
+  duration_ms: 0.218239
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:20:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the already observed event cannot become a fresh native facial action
+    + actual - expected
+    
+    + {
+    +   at: 10,
+    +   cue: 'roar'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    cue: 'roar'
+    at: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:26:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pause interrupts an already visible legacy face permanently while fresh receipt-driven voices remain independent
+not ok 4 - pause interrupts an already visible legacy face permanently while fresh receipt-driven voices remain independent
+  ---
+  duration_ms: 0.332892
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   at: 10,
+    +   cue: 'roar'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    cue: 'roar'
+    at: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:44:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: an absent presentation or expired event cannot later restore its old facial anchor
+not ok 5 - an absent presentation or expired event cannot later restore its old facial anchor
+  ---
+  duration_ms: 0.315776
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   at: 10,
+    +   cue: 'roar'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    cue: 'roar'
+    at: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/isles-face-continuity-v280.test.mjs:57:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: normal frames retain one facial anchor across jitter, and a new session owns independent events
+ok 6 - normal frames retain one facial anchor across jitter, and a new session owns independent events
+  ---
+  duration_ms: 0.778342
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161.825704

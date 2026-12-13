@@ -1,0 +1,70 @@
+{
+  "status": "PASS for all 52 assigned test assertions across the cited runs; not a claim that the earlier combined processes all exited zero",
+  "tests": 52,
+  "passed": 52,
+  "checks": [
+    {
+      "suite": "hunt-opening-v78",
+      "tests": 5,
+      "passed": 5,
+      "log": "after-02.tap",
+      "scope": "Five named hunt-opening tests; other suites in this run were not yet all green"
+    },
+    {
+      "suite": "hunt-support-native-v4",
+      "tests": 15,
+      "passed": 15,
+      "log": "after-02.tap",
+      "scope": "Fifteen named hunt-support tests; other suites in this run were not yet all green"
+    },
+    {
+      "suite": "chronology-campaign-v8 + chronology-deceased-v9",
+      "tests": 17,
+      "passed": 17,
+      "log": "after-campaigns-03.tap",
+      "scope": "First 17 test assertions all pass; companion and life process interruption in the same log is superseded by later isolated runs"
+    },
+    {
+      "suite": "companion-death-campaign-v4",
+      "tests": 7,
+      "passed": 7,
+      "log": "after-companion-04.tap",
+      "exitCode": 0,
+      "runtime": "GOGC=25 GOMEMLIMIT=256MiB node --max-old-space-size=768 --experimental-strip-types --test --test-isolation=none --test-reporter=tap"
+    },
+    {
+      "suite": "life-campaign-v5",
+      "tests": 8,
+      "passed": 8,
+      "log": "after-life-05.tap",
+      "exitCode": 0,
+      "runtime": "GOGC=10 GOMEMLIMIT=128MiB node --max-old-space-size=512 --experimental-strip-types --test --test-isolation=none --test-reporter=tap"
+    }
+  ],
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "preexistingWarnings": 2,
+    "log": "lint-02.log"
+  },
+  "browserSelector": {
+    "status": "PASS",
+    "checks": 4,
+    "report": "isles-selector-report.json",
+    "scope": "Actual SSR DOM and native Chromium focus only"
+  },
+  "changedFiles": [
+    "scripts/qa-isles-vocal-v272.mjs",
+    "scripts/qa-isles-multiclient-v272.mjs",
+    "tests/hunt-opening-v78.test.mjs",
+    "tests/hunt-support-native-v4.test.mjs",
+    "tests/companion-death-campaign-v4.test.mjs",
+    "tests/helpers/game-client-life-v5.mjs",
+    "tests/helpers/chronology-campaign-v8.mjs"
+  ],
+  "sharedHelperUsedWithoutModification": "tests/helpers/game-client-planetary-write-v1.mjs",
+  "inputManifest": "final-inputs.json",
+  "appSourceHashesStable": true,
+  "gitMutations": false,
+  "productionSourceMutations": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Life paths V7 — twenty apprentices, field guidance and succession",
+  "steps": 21,
+  "globalTypecheckRetained": true,
+  "newNativeTests": true,
+  "newBrowserRecipe": true
+}

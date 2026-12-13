@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "node_modules/eslint/bin/eslint.js",
+    "scripts/qa-isles-biomask-peer-v3.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 2.399,
+  "maxRssKiB": 349092,
+  "log": "production/biomask-lifecycle-v4/lint/runner-lint-final.log"
+}

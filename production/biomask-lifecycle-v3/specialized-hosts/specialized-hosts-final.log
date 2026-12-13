@@ -1,0 +1,27 @@
+✔ legacy capture without snapshot against campaign37 refuses Canvas before mounting and preserves a real menu exit (362.778769ms)
+✔ legacy capture snapshot100 against campaign37 refuses Canvas before mounting and preserves a real menu exit (256.154018ms)
+✔ capture departure uses prior campaign wear and the next sortie keeps a returned carried mask at that exact integrity (271.834858ms)
+✔ capture uses one real departure and keeps head wear, ground object and frozen identity after a durable reload (162.395792ms)
+✔ capture quota refuses suspension until mask and checkpoint share the confirmed write (165.539056ms)
+✔ capture readback refuses suspension until mask and checkpoint share the confirmed write (170.369747ms)
+✔ abandoning a capture on the ground keeps loss and wear into the next real sortie without respawning the mask (429.363346ms)
+✔ capture writer/import refuse host erasure, detached ledgers, healing, foreign identities and future optional schema (158.229122ms)
+✔ an old flightless capture imports its actual worn mask once at return and keeps its wear for the next departure (381.326221ms)
+✔ boarding departure keeps an already broken carried shell unavailable instead of healing it (127.59094ms)
+✔ boarding briefing writes nothing, initial native checkpoint atomically owns the mask and later checkpoints restore its exact ground state (125.65087ms)
+✔ real boarding autosave key changes at mask action boundaries while time inside one gesture segment remains quiet (123.081992ms)
+✔ boarding quota keeps its native checkpoint unacknowledged and retries the same lease (113.729838ms)
+✔ boarding readback keeps its native checkpoint unacknowledged and retries the same lease (131.1873ms)
+✔ real boarding loss wrapper carries the terminal mask receipt through a refused writer, then closes route and ledger together (145.382115ms)
+✔ physical boarding withdrawal carries its mask through decision, hatch sealing and real terminal callback without changing the outcome (221.493434ms)
+✔ native boarding validators preserve absent legacy fields and reject corrupt/future contracts without migrating them (150.980338ms)
+✔ legacy boarding terminal closure imports the actual damaged object and refuses naked archive deletion (289.126527ms)
+✔ actual old V13 discard callback confirms wear and loss before deleting its archive and permits a fresh contact departure (375.340164ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14165.54956

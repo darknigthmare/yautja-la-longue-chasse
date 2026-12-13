@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-10T20:41:19.221Z",
+  "baseCommit": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+  "regressions": {
+    "tests": 334,
+    "pass": 334,
+    "fail": 0,
+    "skipped": 0,
+    "files": 30,
+    "exitCode": 0,
+    "result": "regressions-result.json"
+  },
+  "sourceChecks": {
+    "source-build": {
+      "exitCode": 0,
+      "changedInputs": [],
+      "result": "source-build-result.json"
+    },
+    "typegen": {
+      "exitCode": 0,
+      "changedInputs": [],
+      "result": "typegen-result.json"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "changedInputs": [],
+      "result": "typecheck-result.json"
+    },
+    "lint": {
+      "exitCode": 0,
+      "changedInputs": [],
+      "result": "lint-result.json"
+    },
+    "regressions": {
+      "exitCode": 0,
+      "changedInputs": [],
+      "result": "regressions-result.json"
+    }
+  },
+  "typecheckFinalFixtures": {
+    "command": "npm run typecheck",
+    "exitCode": 0,
+    "recordedAt": "2026-12-10T20:36:36.279Z",
+    "log": "typecheck-final-fixtures.log",
+    "qaSourceSha256": {
+      "scripts/qa-fps-lock-arsenal-20261210.mjs": "f1ff2e5d71b9b0468eddc879f47015ef637de3c79aa212d04181cc84c0e33ca7",
+      "scripts/qa-fps-lock-arsenal-harness-20261210.mjs": "87adb7089150641ddce30b0d16afc3ad2de0240a98d5a6ccb7676ee57d4c1dd6",
+      "scripts/qa-fps-lock-arsenal-materialize-20261210.mjs": "bfb1cdb496ced5b6748b428df2b4b36763439f765654e65d87ec56350ca91380",
+      "scripts/qa-fps-lock-arsenal-contact-sheet-20261210.mjs": "5b50f40acda6424afba8e6f0a03a2b9b2d1a514178d104d831ca53da90a3e470",
+      "tests/browser/fps-lock-native-20261210.fixture.tsx": "d3c08cd6e9be4cc4384f6d1e9906477424911bd5552538f503b220006dd15c50",
+      "tests/browser/fps-lock-arsenal-gallery-20261210.fixture.tsx": "4d501afb7d36f409c087fa4122f6d1f8090e25739c837625bd47632754b489e5"
+    },
+    "scope": "Project TypeScript after the six QA files were frozen; runtime sources retain the earlier build fingerprint"
+  },
+  "lintFinalFixtures": {
+    "command": "node_modules/.bin/eslint scripts/qa-fps-lock-arsenal-20261210.mjs scripts/qa-fps-lock-arsenal-harness-20261210.mjs scripts/qa-fps-lock-arsenal-materialize-20261210.mjs scripts/qa-fps-lock-arsenal-contact-sheet-20261210.mjs tests/browser/fps-lock-native-20261210.fixture.tsx tests/browser/fps-lock-arsenal-gallery-20261210.fixture.tsx",
+    "exitCode": 0,
+    "recordedAt": "2026-12-10T20:36:40.713Z",
+    "sourceSha256": {
+      "scripts/qa-fps-lock-arsenal-20261210.mjs": "f1ff2e5d71b9b0468eddc879f47015ef637de3c79aa212d04181cc84c0e33ca7",
+      "scripts/qa-fps-lock-arsenal-harness-20261210.mjs": "87adb7089150641ddce30b0d16afc3ad2de0240a98d5a6ccb7676ee57d4c1dd6",
+      "scripts/qa-fps-lock-arsenal-materialize-20261210.mjs": "bfb1cdb496ced5b6748b428df2b4b36763439f765654e65d87ec56350ca91380",
+      "scripts/qa-fps-lock-arsenal-contact-sheet-20261210.mjs": "5b50f40acda6424afba8e6f0a03a2b9b2d1a514178d104d831ca53da90a3e470",
+      "tests/browser/fps-lock-native-20261210.fixture.tsx": "d3c08cd6e9be4cc4384f6d1e9906477424911bd5552538f503b220006dd15c50",
+      "tests/browser/fps-lock-arsenal-gallery-20261210.fixture.tsx": "4d501afb7d36f409c087fa4122f6d1f8090e25739c837625bd47632754b489e5"
+    },
+    "changedInputs": []
+  },
+  "packageLockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "browser": {
+    "reports": [
+      {
+        "directory": "native-mobile-final",
+        "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+        "checks": 6,
+        "presentations": 0,
+        "sourceDrift": []
+      },
+      {
+        "directory": "native-fixed-final",
+        "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+        "checks": 6,
+        "presentations": 0,
+        "sourceDrift": []
+      },
+      {
+        "directory": "native-portrait-final",
+        "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+        "checks": 6,
+        "presentations": 0,
+        "sourceDrift": []
+      },
+      {
+        "directory": "isles-final",
+        "status": "PASS_SCOPED_UI_WITNESSES_VISUAL_REVIEW_SEPARATE",
+        "checks": 5,
+        "presentations": 0,
+        "sourceDrift": []
+      },
+      {
+        "directory": "gallery-measured-final",
+        "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+        "checks": 1,
+        "presentations": 12,
+        "sourceDrift": []
+      },
+      {
+        "directory": "gallery-families-final",
+        "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+        "checks": 1,
+        "presentations": 27,
+        "sourceDrift": []
+      },
+      {
+        "directory": "gallery-models-final",
+        "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+        "checks": 1,
+        "presentations": 248,
+        "sourceDrift": []
+      }
+    ],
+    "nativeTechnicalControls": 18,
+    "islesUiControls": 5,
+    "measuredPresentations": 12,
+    "familyEntries": 27,
+    "visibleFamilyItems": 26,
+    "explicitPreparedNull": 1,
+    "producedModels": 235,
+    "modelStatePresentations": 248,
+    "rawPngCount": 86,
+    "rawPngFiles": [
+      "native-mobile-final/native-acquisition-1-acquiring-canvas.png",
+      "native-mobile-final/native-acquisition-2-locked-canvas.png",
+      "native-mobile-final/native-locked-later-canvas.png",
+      "native-mobile-final/native-locked-later-viewport.png",
+      "native-mobile-final/native-owned-gear-0-canvas.png",
+      "native-mobile-final/native-owned-gear-0-viewport.png",
+      "native-mobile-final/native-owned-gear-1-canvas.png",
+      "native-mobile-final/native-owned-gear-1-viewport.png",
+      "native-mobile-final/native-rest-vp-canvas.png",
+      "native-mobile-final/native-rest-vp-viewport.png",
+      "native-mobile-final/native-search-1-searching-canvas.png",
+      "native-mobile-final/native-search-2-searching-canvas.png",
+      "native-fixed-final/native-acquisition-1-acquiring-canvas.png",
+      "native-fixed-final/native-acquisition-2-locked-canvas.png",
+      "native-fixed-final/native-locked-later-canvas.png",
+      "native-fixed-final/native-locked-later-viewport.png",
+      "native-fixed-final/native-owned-gear-0-canvas.png",
+      "native-fixed-final/native-owned-gear-0-viewport.png",
+      "native-fixed-final/native-owned-gear-1-canvas.png",
+      "native-fixed-final/native-owned-gear-1-viewport.png",
+      "native-fixed-final/native-rest-vp-canvas.png",
+      "native-fixed-final/native-rest-vp-viewport.png",
+      "native-fixed-final/native-search-1-searching-canvas.png",
+      "native-fixed-final/native-search-2-searching-canvas.png",
+      "native-portrait-final/native-acquisition-1-acquiring-canvas.png",
+      "native-portrait-final/native-acquisition-2-locked-canvas.png",
+      "native-portrait-final/native-locked-later-canvas.png",
+      "native-portrait-final/native-locked-later-viewport.png",
+      "native-portrait-final/native-owned-gear-0-canvas.png",
+      "native-portrait-final/native-owned-gear-0-viewport.png",
+      "native-portrait-final/native-owned-gear-1-canvas.png",
+      "native-portrait-final/native-owned-gear-1-viewport.png",
+      "native-portrait-final/native-rest-vp-canvas.png",
+      "native-portrait-final/native-rest-vp-viewport.png",
+      "native-portrait-final/native-search-1-searching-canvas.png",
+      "native-portrait-final/native-search-2-searching-canvas.png",
+      "isles-final/isles-fixed-offset-search-overlay.png",
+      "isles-final/isles-fixed-offset-search-viewport.png",
+      "isles-final/isles-owned-gear-0-overlay.png",
+      "isles-final/isles-owned-gear-0-viewport.png",
+      "isles-final/isles-owned-gear-1-overlay.png",
+      "isles-final/isles-owned-gear-1-viewport.png",
+      "isles-final/isles-rest-vp-overlay.png",
+      "isles-final/isles-rest-vp-viewport.png",
+      "isles-final/isles-search-1-searching-overlay.png",
+      "isles-final/isles-search-2-searching-overlay.png",
+      "isles-final/isles-search-later-overlay.png",
+      "isles-final/isles-search-later-viewport.png",
+      "gallery-measured-final/gallery-model-city-plasma-caster-desktop-manual.png",
+      "gallery-measured-final/gallery-model-city-plasma-caster-desktop-rest.png",
+      "gallery-measured-final/gallery-model-city-plasma-caster-portrait-manual.png",
+      "gallery-measured-final/gallery-model-city-plasma-caster-portrait-rest.png",
+      "gallery-measured-final/gallery-model-jungle-plasmacaster-desktop-manual.png",
+      "gallery-measured-final/gallery-model-jungle-plasmacaster-desktop-rest.png",
+      "gallery-measured-final/gallery-model-jungle-plasmacaster-portrait-manual.png",
+      "gallery-measured-final/gallery-model-jungle-plasmacaster-portrait-rest.png",
+      "gallery-measured-final/gallery-weapon-plasma-caster-desktop-manual.png",
+      "gallery-measured-final/gallery-weapon-plasma-caster-desktop-rest.png",
+      "gallery-measured-final/gallery-weapon-plasma-caster-portrait-manual.png",
+      "gallery-measured-final/gallery-weapon-plasma-caster-portrait-rest.png",
+      "gallery-families-final/gallery-gear-audio-decoy-desktop-rest.png",
+      "gallery-families-final/gallery-gear-motion-sensor-desktop-rest.png",
+      "gallery-families-final/gallery-gear-netgun-desktop-rest.png",
+      "gallery-families-final/gallery-gear-snare-desktop-rest.png",
+      "gallery-families-final/gallery-gear-wolf-cleaner-desktop-rest.png",
+      "gallery-families-final/gallery-gear-wolf-trace-syringe-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-articulated-arm-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-combistick-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-energy-rifle-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-grappling-hook-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-heavy-melee-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-hook-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-plasma-caster-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-polearm-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-recon-drone-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-rifle-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-shuriken-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-smart-disc-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-spear-gun-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-sword-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-whip-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-wrist-cannon-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-wrist-gauntlet-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-wrist-shield-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-wristblades-desktop-rest.png",
+      "gallery-families-final/gallery-weapon-yautja-bow-desktop-rest.png"
+    ],
+    "scope": "Native technical encounter and real Isles component inputs; technical gallery presentations are not attacks or campaign ownership; no full GameClient victory or visual1:1 certification"
+  },
+  "sourceDrift": []
+}

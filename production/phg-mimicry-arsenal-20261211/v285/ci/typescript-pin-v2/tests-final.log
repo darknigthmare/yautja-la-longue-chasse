@@ -1,0 +1,23 @@
+test_exact_current_files_accept_an_independently_evolving_current_inventory (__main__.RuntimeConfigurationPins.test_exact_current_files_accept_an_independently_evolving_current_inventory) ... ok
+test_matching_mutated_file_and_pin_cannot_replace_the_published_source (__main__.RuntimeConfigurationPins.test_matching_mutated_file_and_pin_cannot_replace_the_published_source) ... ok
+test_matching_mutated_typescript_and_pin_cannot_replace_the_published_source (__main__.RuntimeConfigurationPins.test_matching_mutated_typescript_and_pin_cannot_replace_the_published_source) ... ok
+test_rewritten_historical_admission_is_rejected (__main__.RuntimeConfigurationPins.test_rewritten_historical_admission_is_rejected) ... ok
+test_rewritten_historical_typescript_pin_is_rejected (__main__.RuntimeConfigurationPins.test_rewritten_historical_typescript_pin_is_rejected) ... ok
+test_same_size_corruption_is_rejected (__main__.RuntimeConfigurationPins.test_same_size_corruption_is_rejected) ... ok
+test_truncated_config_is_rejected (__main__.RuntimeConfigurationPins.test_truncated_config_is_rejected) ... ok
+test_tsconfig_retains_its_reviewed_exact_pin (__main__.RuntimeConfigurationPins.test_tsconfig_retains_its_reviewed_exact_pin) ... ok
+test_unreviewed_typescript_source_is_rejected (__main__.RuntimeConfigurationPins.test_unreviewed_typescript_source_is_rejected) ... ok
+test_v2_binds_exact_current_bytes_and_preserves_the_v1_chain (__main__.RuntimeConfigurationPins.test_v2_binds_exact_current_bytes_and_preserves_the_v1_chain) ... ok
+test_v2_cannot_repin_a_rewritten_v1_admission (__main__.RuntimeConfigurationPins.test_v2_cannot_repin_a_rewritten_v1_admission) ... ok
+test_v2_rejects_a_broader_declared_exclusion (__main__.RuntimeConfigurationPins.test_v2_rejects_a_broader_declared_exclusion) ... ok
+test_v2_rejects_a_truncated_mounted_config (__main__.RuntimeConfigurationPins.test_v2_rejects_a_truncated_mounted_config) ... ok
+test_v2_rejects_an_unreviewed_source_commit (__main__.RuntimeConfigurationPins.test_v2_rejects_an_unreviewed_source_commit) ... ok
+test_v2_rejects_matching_mutated_configs_and_pins (__main__.RuntimeConfigurationPins.test_v2_rejects_matching_mutated_configs_and_pins) ... ok
+test_v2_rejects_rewritten_v1_metadata_even_when_its_config_pin_is_unchanged (__main__.RuntimeConfigurationPins.test_v2_rejects_rewritten_v1_metadata_even_when_its_config_pin_is_unchanged) ... ok
+test_v2_rejects_symlinked_current_config (__main__.RuntimeConfigurationPins.test_v2_rejects_symlinked_current_config) ... ok
+test_v2_rejects_the_previous_config_as_a_current_fallback (__main__.RuntimeConfigurationPins.test_v2_rejects_the_previous_config_as_a_current_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.066s
+
+OK

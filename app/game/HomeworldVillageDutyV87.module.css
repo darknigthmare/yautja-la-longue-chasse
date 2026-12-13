@@ -1,0 +1,52 @@
+.duty {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.2vw, 22px);
+  color: #ebf4ec;
+}
+
+.portrait {
+  flex: none;
+  width: clamp(68px, 14vw, 112px);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 66%, #59796866, transparent 72%);
+}
+
+.orders {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.clan {
+  font-size: .73rem;
+  font-weight: 600;
+  color: #b7cfc2;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.marks {
+  display: flex;
+  gap: 5px;
+  margin: 4px 0;
+}
+
+.marks i {
+  width: 30px;
+  height: 4px;
+  background: #527264;
+  transform: skewX(-23deg);
+}
+
+.marks i[data-done="true"] { background: var(--region-accent, #d6bd82); }
+
+@media (max-width: 440px), (max-height: 480px) {
+  .portrait { width: 54px; }
+  .orders { gap: 3px; font-size: .92rem; }
+  .marks { margin: 2px 0; }
+}

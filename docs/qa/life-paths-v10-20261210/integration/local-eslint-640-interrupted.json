@@ -1,0 +1,17 @@
+{
+  "scope": "Initial local lint attempt; no success claimed",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/GameClient.tsx",
+    "app/game/WarpEpochsPanelV165.tsx",
+    "app/game/save.ts",
+    "app/game/systems/warpEpochsV165.ts",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+    "app/game/systems/warpPrototypeSearchCampaignV10.ts"
+  ],
+  "nodeOptions": "--max-old-space-size=640",
+  "exitCode": 134,
+  "termination": "V8 heap allocation failure",
+  "log": "local-eslint-640-interrupted.log"
+}

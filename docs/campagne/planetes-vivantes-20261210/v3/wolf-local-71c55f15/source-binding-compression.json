@@ -1,0 +1,9 @@
+{
+  "originalFile": "source-binding-before.json",
+  "originalBytes": 1167421,
+  "originalSha256": "1741a1e7547d4fb83b889c2f3842f8200b11e7c78f40284fe7c67f26f72cc2b4",
+  "compressedFile": "source-binding-before.json.gz",
+  "compressedBytes": 395914,
+  "compressedSha256": "bc02152f9de443d804c9e3f9284c2924423bcbd40ae263f885578f7678a5fc0e",
+  "decompressedExact": true
+}

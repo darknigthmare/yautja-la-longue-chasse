@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "release": "PHG-v281-device-lifecycle",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "recordedAtUtc": "2026-12-10T12:10:43.764998+00:00",
+  "qualifiedSourceHashes": {
+    "app/game/HuntCanvas.tsx": "1c6e1ab0ca5c47cfdb15be89a0fa28230dd8c3b68015b73093396de4266b3421",
+    "app/game/systems/huntDeviceRecoveryV276.ts": "7847ffd6169055fb26db451d92bae5cff3e1c22b098d1e1868e3514310d2fe4f",
+    "tests/phg-device-lifecycle-native-v281.test.mjs": "2399dc247fe9a2990d7cba8440996ec92b9762271c7d19d5d30017212aed5441",
+    "scripts/test-phg-continuation-v276.mjs": "54a5f4c588fc47d16c2b99a4d0ca0a93a14f2d3329dc0f5fb97b2dd55c1beb77"
+  },
+  "findings": [
+    {
+      "issue": "extinct-programmable-speaker-remained-audible-to-AI",
+      "before": "The removed device and queued audio were gone, while heardBossAudioDecoys still returned its continuing NoiseEvent. This could persist in an older archive.",
+      "after": "Current programmable signals are reconciled against the real surviving speaker and current pulse after manual neutralization, physical contact, trap update and archive restore. AI brain memory and unrelated/legacy sounds are preserved."
+    },
+    {
+      "issue": "moving-corpse-speaker-kept-old-AI-coordinate",
+      "before": "The physical trap and actual audio channel followed the available corpse anchor, while its noise signal retained the initial coordinate.",
+      "after": "Continuing noise follows the current speaker without changing createdAtSeconds, pulse serial or event identity."
+    },
+    {
+      "issue": "sensor-recovery-at-arming-boundary-invalidated-archive",
+      "before": "Native recovery refunded an active sensor with pulseSerial=0, but its resulting receipt was rejected by the recovery ledger and checkpoint decoder.",
+      "after": "The admissible sensor state includes active with zero emitted pulses and no pulse timer. Devices that emitted remain unrefundable."
+    }
+  ],
+  "checks": {
+    "newNativeRegression": {
+      "tests": 8,
+      "beforePassed": 0,
+      "beforeFailed": 8,
+      "afterPassed": 8,
+      "afterFailed": 0,
+      "command": "node --test --test-reporter=spec tests/phg-device-lifecycle-native-v281.test.mjs"
+    },
+    "existingRegression": {
+      "tests": 47,
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "tests/hunt-device-recovery-v276.test.mjs",
+        "tests/hunt-mimicry-native-v275.test.mjs",
+        "tests/hunt-mimicry-native-v276.test.mjs",
+        "tests/phg-device-contact-native-v279.test.mjs",
+        "tests/phg-device-flight-native-v278.test.mjs"
+      ]
+    },
+    "targetedLint": {
+      "exitCode": 0,
+      "files": [
+        "app/game/systems/huntDeviceRecoveryV276.ts",
+        "tests/phg-device-lifecycle-native-v281.test.mjs",
+        "scripts/test-phg-continuation-v276.mjs"
+      ],
+      "maximumWarnings": 0
+    }
+  },
+  "earlierAttempts": [
+    {
+      "path": "initial-fixture-attempt.log",
+      "note": "The first seven failures reproduce application defects. The sensor case initially advanced beyond arming and failed its setup assertion; its follow-up uses the actual native flight duration, then reproduces the real ledger defect. before.log is the corrected eight-case reproduction."
+    }
+  ],
+  "preserved": [
+    "AI perception memory and alert state",
+    "Legacy pulse identities",
+    "Other hunter/world noise",
+    "Device charge limits and single-refund contract",
+    "Existing queued-audio consumption contract",
+    "Existing checkpoints and file snapshots"
+  ],
+  "limits": [
+    "Controlled native function encounters, not a complete browser campaign.",
+    "Noise lifetime remains the existing authored simulation playback window; this change does not measure source recording duration.",
+    "No sprite, lore claim or weapon balancing change."
+  ],
+  "evidence": {
+    "initial-fixture-attempt.log": {
+      "sha256": "dfacad1e556315c80e7eea126b64d5c6b6dfef3408393e6a1046e45237de455d",
+      "bytes": 9315
+    },
+    "after.log": {
+      "sha256": "9351a7307c60b650ed848edf279ffb1f8b72f0e4137a49eaedf407325cff52d0",
+      "bytes": 1031
+    },
+    "before.log": {
+      "sha256": "322855d87f7c720d7b0d566eeb372d6121638b86f38a6733e36edfb5b2b2f14a",
+      "bytes": 9297
+    },
+    "regression.log": {
+      "sha256": "138c6a8c892b4426f7bdbaba850b6dea04f26bdac7204810622b7d72f77c6889",
+      "bytes": 5257
+    },
+    "lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

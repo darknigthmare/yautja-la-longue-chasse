@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_INDEPENDENT_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "sourceTree": "f1b1024f7d4e6dc73785a98c68fe8fe6d3060a75",
+  "decision": {
+    "reconstructionPassed": true,
+    "producerPassed": true,
+    "combinedBibleRecipePassed": true,
+    "originalReceiptPreserved": true,
+    "admitted": false,
+    "refMutationPerformed": false
+  },
+  "officialProducer": {
+    "runId": 48691757118,
+    "attempt": 1,
+    "jobId": 149668665072,
+    "conclusion": "success",
+    "officialGenerator": {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a"
+    },
+    "originalReceipt": {
+      "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "startedAt": "2026-12-11T02:21:53.315Z",
+      "finishedAt": "2026-12-11T02:22:02.261Z",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "scripts/snapshot-runtime-v113.mjs",
+        "--write",
+        "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+      ],
+      "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+      "exitCode": 0,
+      "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "protectedInventories": [
+        {
+          "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+          "bytes": 630955,
+          "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+        },
+        {
+          "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+          "bytes": 1358623,
+          "sha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9"
+        }
+      ],
+      "committedInventoryUnchanged": true,
+      "workflowRunId": "48691757118",
+      "workflowRunAttempt": "1",
+      "schemaVersion": 1,
+      "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+      "admission": "pending-independent-review",
+      "runtimeFiles": 7507,
+      "runtimeBytes": 2976931932,
+      "bytes": 1454379,
+      "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+      "gitBlob": "28036550379f787000772121f18248e99c2481fc",
+      "completeInventoryInArtifact": true,
+      "admittedInventorySelfReference": false
+    },
+    "reproduction": {
+      "status": "PASS",
+      "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "bytes": 1454379,
+      "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a"
+    },
+    "currentSourceFingerprint": {
+      "result": "PASS_CURRENT_SOURCE_INPUTS",
+      "sourceRef": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "files": 6602,
+      "bytes": 205841532,
+      "inventorySha256": "f80a563f14f688e9bd725702680549401da9e7999e611a688115e77a22a48d1a",
+      "currentSourceCovered": true,
+      "runtimeExecuted": false,
+      "historicalInventoryRewritten": false
+    },
+    "admissionStep": "skipped",
+    "equipmentBrowserJob": "skipped"
+  },
+  "bible": {
+    "runId": 48691746996,
+    "attempt": 1,
+    "jobId": 149668625380,
+    "conclusion": "success",
+    "allExecutedStepsSucceeded": true,
+    "trackedSourceChangeCheck": "success"
+  },
+  "baseline": {
+    "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+    "bytes": 1358623,
+    "files": 7033,
+    "entryBytes": 2800418827,
+    "sha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9",
+    "gitBlob": "f41e13ef721528ff442726d791f5eaa770825b6e",
+    "rawBytesIndependentlyRead": true
+  },
+  "reconstruction": {
+    "source": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "files": 7507,
+    "entryBytes": 2976931932,
+    "metadataBytes": 1454379,
+    "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+    "gitBlob": "28036550379f787000772121f18248e99c2481fc",
+    "baseFiles": 7033,
+    "unchanged": 7006,
+    "added": 474,
+    "changed": 27,
+    "removed": 0,
+    "deltaReportBytes": 107195,
+    "deltaReportSha256": "cd705a6128d7043e240eaa1df9e53c633a6ba68de5a3946ee0805e1eb5c1a733",
+    "maximumLineBytes": 548,
+    "method": "Read native G UTF8 blob and exact producer job logs; validate strict header/row/end schemas, compact/canonical JSON, contiguous stream, safe paths, limits, sorted unique rows, before-row identities, base/candidate counts and sums; apply 474 additions and 27 changes, canonical JSON.stringify(...,null,2)+LF; calculate SHA256 and GitSHA1 independently in a pure JavaScript implementation.",
+    "sha256KnownAnswer": "abc:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "sha1KnownAnswer": "abc:a9993e364706816aba3e25717850c26c9cd0d89d"
+  },
+  "delta": {
+    "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+    "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "headerCount": 1,
+    "rows": 501,
+    "endCount": 1,
+    "contiguous": true,
+    "added": 474,
+    "changed": 27,
+    "removed": 0,
+    "unchanged": 7006,
+    "bytes": 107195,
+    "sha256": "cd705a6128d7043e240eaa1df9e53c633a6ba68de5a3946ee0805e1eb5c1a733",
+    "emitter": {
+      "path": "scripts/emit-runtime-inventory-delta-v113.mjs",
+      "bytes": 12481,
+      "sha256": "16e72932c357e90808af762ca7aaab2beea324b0a2fc6d56705b843b5373cea2",
+      "gitBlob": "7c4a2a898439cfa266f08a440c9943332c3550ff"
+    },
+    "reportReconstructedAndHashed": true
+  },
+  "negativeCases": [
+    {
+      "case": "duplicate-row",
+      "refused": true,
+      "reason": "end count"
+    },
+    {
+      "case": "row-order",
+      "refused": true,
+      "reason": "delta order"
+    },
+    {
+      "case": "source-mismatch",
+      "refused": true,
+      "reason": "source"
+    },
+    {
+      "case": "traversal",
+      "refused": true,
+      "reason": "path"
+    },
+    {
+      "case": "extra-field",
+      "refused": true,
+      "reason": "delta schema"
+    },
+    {
+      "case": "sum-mismatch",
+      "refused": true,
+      "reason": "candidate count/sum"
+    },
+    {
+      "case": "removed-stream-end",
+      "refused": true,
+      "reason": "stream envelope"
+    },
+    {
+      "case": "wrong-report-digest",
+      "refused": true,
+      "reason": "report digest"
+    }
+  ],
+  "priorStaticAudit": {
+    "status": "INDEPENDENT_STATIC_SOURCE_AUDIT_NOT_ADMISSION",
+    "gitBlob": "f2dffcb6c78a21c2af8cadbd88344cdfc305b77a",
+    "sourceCommit": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
+    "sourceTree": "c8b72f4c69c65451b345591ecbd578b6c190ad91",
+    "sourceTextPins": 189,
+    "unchangedTextPinsCarried": 188,
+    "newTestPinIndependentlyRead": {
+      "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "bytes": 15946,
+      "sha256": "a7febaff908cac019c70ad13e1c8aade75e4fa8cebef8251febed67b528e9b2b",
+      "gitBlob": "eae940e65fced56a642464fa3c7304a108cc0d87"
+    },
+    "compare": {
+      "base": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
+      "head": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "totalCommits": 1,
+      "changedFiles": 1,
+      "onlyChangedPath": "tests/dev-travel-recent-additions-20261210.test.mjs"
+    },
+    "gitTreeCoverage": {
+      "sourceCommit": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
+      "candidateRows": 7507,
+      "regularGitFilesChecked": 7507,
+      "missing": [],
+      "byteMismatches": [],
+      "nonRegular": [],
+      "appTree": "5864fb2226fc1603a926394d9a3f094cba5da8bb",
+      "appFiles": 2921,
+      "declaredInputs": 3758,
+      "missingDeclared": [],
+      "treeTruncation": false,
+      "rawBinaryBytesIndependentlyRead": false
+    },
+    "pngManifestCrosscheck": {
+      "sourceCommit": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
+      "manifests": [
+        {
+          "path": "app/game/data/producedArsenal.json",
+          "gitBlob": "2b0fe97cb12d51e5d9e2118d27e89ee891da3627",
+          "bytes": 554354,
+          "sha256": "9a5a895a520c7435ba6b588c22bd0e6257eefa5a56a5d32337d9bcf12275bf9d"
+        },
+        {
+          "path": "app/game/data/modularWeaponKits.json",
+          "gitBlob": "99b56d136f872c7310cfeb94db9d3905eb89581d",
+          "bytes": 217254,
+          "sha256": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838"
+        }
+      ],
+      "publicNewPngs": 303,
+      "matched": 303,
+      "unmatched": [],
+      "rawPngBytesIndependentlyRead": false,
+      "otherHistoricalPNGNotManifestClaimed": 9
+    },
+    "scope": "Prior full static audit is carried through the exact one-file compare; all189 text pins match current candidate after replacing the one test pin. PNG manifests and binary trees are unchanged.",
+    "all189CurrentCandidatePinsMatch": true
+  },
+  "artifactApi": {
+    "id": 16479757394,
+    "name": "asset-raccords-runtime-5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "size_in_bytes": 1481996,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16479757394",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16479757394/zip",
+    "expired": false,
+    "created_at": "2026-12-11T02:22:22Z",
+    "expires_at": "2027-01-10T02:22:20Z",
+    "updated_at": "2026-12-11T02:22:22Z",
+    "digest": "sha256:691a4369675f3c40da40657c4c748da2340ffeb61bd7ce67caad55dbe9a11a3a",
+    "workflow_run": {
+      "id": 48691757118,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "head_sha": "5a4032f98a243af54e027cfc46b95e7204f9c915"
+    }
+  },
+  "limitations": {
+    "admitted": false,
+    "artifactZipDownloaded": false,
+    "artifactZipCrcVerified": false,
+    "artifactApiDigestOnly": true,
+    "rawPngBytesIndependentlyRead": false,
+    "artisticFidelityCertified": false,
+    "workbookOutputsAreRuntimeInputs": false,
+    "localGeneratorReexecuted": false
+  },
+  "excludedWorkbookOutputs": [
+    "production/BIBLE_CONTINUATION_20261210.json",
+    "production/BIBLE_CONTINUATION_20261210.xlsx"
+  ],
+  "publicationBoundary": {
+    "status": "PASS_22_METADATA_PATHS_DISJOINT_FROM_OFFICIAL_RUNTIME_INVENTORY_AND_DECLARED_INPUTS",
+    "files": 22,
+    "paths": [
+      "docs/qa/bible-continuation-20261210/README.md",
+      "docs/qa/current-integration-20261208/README.md",
+      "docs/qa/current-integration-20261208/admission.json",
+      "docs/qa/current-integration-20261208/root-review.json",
+      "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/README.md",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/admission.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/root-review.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-78fea91a/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/artifact-api-metadata.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/current-source-check.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/generator-receipt-from-log.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/github-pr-snapshot.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/independent-review.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/native-delta.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/publication-boundary.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/reproduction-stdout.log",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/targeted-evidence.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/workbook-reproduction.json",
+      "production/BIBLE_CONTINUATION_20261210.json",
+      "production/BIBLE_CONTINUATION_20261210.xlsx"
+    ],
+    "runtimeFiles": 7507,
+    "declaredSourceInputs": 3758,
+    "runtimeIntersection": [],
+    "declaredInputIntersection": [],
+    "currentSourceScopeRegexCheck": "Independently performed by publication reviewer; inventory reviewer checks the exact7507 and3758 sets here."
+  }
+}

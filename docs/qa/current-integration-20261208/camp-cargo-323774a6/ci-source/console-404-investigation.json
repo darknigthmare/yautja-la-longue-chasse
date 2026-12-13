@@ -1,0 +1,38 @@
+{
+  "examinedAtUtc": "2026-12-11T09:17:16.100478+00:00",
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "runId": 48749883938,
+  "jobId": 149862731438,
+  "evidenceScope": "Existing archived reports, logs and read-only inspection of the unchanged collectors; no rerun and no source change.",
+  "cargo": {
+    "consoleErrorCount": 1,
+    "consoleMessages": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "recordedResponses": 262,
+    "recordedHttpStatuses": [
+      200
+    ],
+    "missingAssets": [],
+    "requestFailures": [],
+    "collector": "Console listener stores message.text() only: no URL, location or timestamp. Response listener records path/status only for the local fixture origin. HTTP server has no request access log."
+  },
+  "fauna": {
+    "browser": "158.0.8127.88",
+    "consoleFieldPresent": false,
+    "pageErrors": [],
+    "missingAssets": [],
+    "recordedHttpStatuses": [
+      200
+    ],
+    "collector": "No console-event listener. The errors field contains pageerror events only. Successful response entries are limited to planetary-v1 and ecology-sprite paths; missingAssets records observed HTTP response failures."
+  },
+  "archivedLogMatches": {
+    "job-149862731438.log": [],
+    "artifact/camp-cargo-v1.log": [],
+    "artifact/fauna-ui-v3.log": []
+  },
+  "requestIdentityEstablished": false,
+  "conclusion": "One generic console HTTP 404 is recorded by the cargo recipe. Existing evidence cannot identify its URL or determine whether the fauna recipe emitted the same console message. No recorded response is 404. No favicon attribution is established. Do not claim zero console errors. The 106 assertions passed unchanged, with zero page errors, zero recorded missing assets and zero requestfailed events."
+}

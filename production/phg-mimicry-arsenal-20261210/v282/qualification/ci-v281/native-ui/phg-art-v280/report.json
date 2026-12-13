@@ -1,0 +1,2407 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-10T13:13:29.055Z",
+  "browser": "153.0.8010.12",
+  "cases": [
+    {
+      "modelId": "elder-sword-phg",
+      "visualId": "elder-sword-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/elder-sword-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/elder-sword-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "transform": [
+            0.3420201539993286,
+            -0.9396926164627075,
+            0.9396926164627075,
+            0.3420201539993286,
+            -7.75,
+            425.5303649902344
+          ],
+          "args": [
+            193.86455331412103,
+            204.5043227665706,
+            156.4841498559078,
+            52.16138328530259
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 37277,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 76,
+        "y": 88,
+        "width": 252,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "elder-sword-phg",
+      "visualId": "elder-sword-phg-v280",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/elder-sword-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/elder-sword-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "transform": [
+            0.24273966709897898,
+            -0.9700914733575221,
+            0.9700914733575221,
+            0.24273966709897898,
+            16.29817199953095,
+            446.4941855299239
+          ],
+          "args": [
+            193.86455331412103,
+            204.5043227665706,
+            156.4841498559078,
+            52.16138328530259
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 37760,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 72,
+        "y": 88,
+        "width": 254,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "elder-sword-phg",
+      "visualId": "elder-sword-phg-v280",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/elder-sword-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/elder-sword-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "transform": [
+            0.5831091305952434,
+            -0.8123938205922805,
+            0.8123938205922805,
+            0.5831091305952434,
+            -61.11257684385873,
+            351.15776999698573
+          ],
+          "args": [
+            193.86455331412103,
+            204.5043227665706,
+            156.4841498559078,
+            52.16138328530259
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 36703,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 64,
+        "y": 85,
+        "width": 262,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "elder-sword-phg",
+      "visualId": "elder-sword-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/elder-sword-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/elder-sword-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "transform": [
+            -0.3420201539993286,
+            -0.9396926164627075,
+            -0.9396926164627075,
+            0.3420201539993286,
+            391.75,
+            425.5303649902344
+          ],
+          "args": [
+            193.86455331412103,
+            204.5043227665706,
+            156.4841498559078,
+            52.16138328530259
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 37448,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 56,
+        "y": 88,
+        "width": 255,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "elder-sword-phg",
+      "visualId": "elder-sword-phg-v280",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/elder-sword-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/elder-sword-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "transform": [
+            -0.24273966709897898,
+            -0.9700914733575221,
+            -0.9700914733575221,
+            0.24273966709897898,
+            367.7018241857718,
+            446.4941855299239
+          ],
+          "args": [
+            193.86455331412103,
+            204.5043227665706,
+            156.4841498559078,
+            52.16138328530259
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 37933,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 58,
+        "y": 88,
+        "width": 257,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "elder-sword-phg",
+      "visualId": "elder-sword-phg-v280",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/elder-sword-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/elder-sword-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "transform": [
+            -0.5831091305952434,
+            -0.8123938205922805,
+            -0.8123938205922805,
+            0.5831091305952434,
+            445.11258447325326,
+            351.15776999698573
+          ],
+          "args": [
+            193.86455331412103,
+            204.5043227665706,
+            156.4841498559078,
+            52.16138328530259
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 36705,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 58,
+        "y": 85,
+        "width": 262,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "war-club-phg",
+      "visualId": "war-club-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/war-club-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/war-club-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "transform": [
+            0.3420201539993286,
+            -0.9396926164627075,
+            0.9396926164627075,
+            0.3420201539993286,
+            -7.75,
+            425.5303649902344
+          ],
+          "args": [
+            169.07669616519175,
+            169.56047197640117,
+            162.22418879056048,
+            81.11209439528024
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 39077,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 76,
+        "y": 88,
+        "width": 255,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "war-club-phg",
+      "visualId": "war-club-phg-v280",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/war-club-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/war-club-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "transform": [
+            0.24273966709897898,
+            -0.9700914733575221,
+            0.9700914733575221,
+            0.24273966709897898,
+            16.29817199953095,
+            446.4941855299239
+          ],
+          "args": [
+            169.07669616519175,
+            169.56047197640117,
+            162.22418879056048,
+            81.11209439528024
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 39605,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 72,
+        "y": 88,
+        "width": 258,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "war-club-phg",
+      "visualId": "war-club-phg-v280",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/war-club-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/war-club-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "transform": [
+            0.5831091305952434,
+            -0.8123938205922805,
+            0.8123938205922805,
+            0.5831091305952434,
+            -61.11257684385873,
+            351.15776999698573
+          ],
+          "args": [
+            169.07669616519175,
+            169.56047197640117,
+            162.22418879056048,
+            81.11209439528024
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 38462,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 64,
+        "y": 85,
+        "width": 262,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "war-club-phg",
+      "visualId": "war-club-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/war-club-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/war-club-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "transform": [
+            -0.3420201539993286,
+            -0.9396926164627075,
+            -0.9396926164627075,
+            0.3420201539993286,
+            391.75,
+            425.5303649902344
+          ],
+          "args": [
+            169.07669616519175,
+            169.56047197640117,
+            162.22418879056048,
+            81.11209439528024
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 39248,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 53,
+        "y": 88,
+        "width": 258,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "war-club-phg",
+      "visualId": "war-club-phg-v280",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/war-club-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/war-club-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "transform": [
+            -0.24273966709897898,
+            -0.9700914733575221,
+            -0.9700914733575221,
+            0.24273966709897898,
+            367.7018241857718,
+            446.4941855299239
+          ],
+          "args": [
+            169.07669616519175,
+            169.56047197640117,
+            162.22418879056048,
+            81.11209439528024
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 39778,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 54,
+        "y": 88,
+        "width": 261,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "war-club-phg",
+      "visualId": "war-club-phg-v280",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/war-club-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/war-club-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "transform": [
+            -0.5831091305952434,
+            -0.8123938205922805,
+            -0.8123938205922805,
+            0.5831091305952434,
+            445.11258447325326,
+            351.15776999698573
+          ],
+          "args": [
+            169.07669616519175,
+            169.56047197640117,
+            162.22418879056048,
+            81.11209439528024
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 38464,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 58,
+        "y": 85,
+        "width": 262,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "exalted-dual-swords-phg",
+      "visualId": "exalted-dual-swords-phg",
+      "pose": "idle",
+      "phase": 0,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png"
+      ],
+      "counts": {
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": 2
+      },
+      "draws": [
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            -0.031244227662682533,
+            -0.0858428105711937,
+            -0.0858428105711937,
+            0.031244227662682533,
+            159.018310546875,
+            313.27049255371094
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            -0.031244227662682533,
+            -0.0858428105711937,
+            -0.0858428105711937,
+            0.031244227662682533,
+            119.22040176391602,
+            281.38429260253906
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            -0.031244227662682533,
+            -0.0858428105711937,
+            -0.0858428105711937,
+            0.031244227662682533,
+            119.66002655029297,
+            290.0708312988281
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            0.031244227662682533,
+            -0.0858428105711937,
+            0.0858428105711937,
+            0.031244227662682533,
+            233.981689453125,
+            311.27049255371094
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            0.031244227662682533,
+            -0.0858428105711937,
+            0.0858428105711937,
+            0.031244227662682533,
+            273.77960205078125,
+            279.38429260253906
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            0.031244227662682533,
+            -0.0858428105711937,
+            0.0858428105711937,
+            0.031244227662682533,
+            273.3399658203125,
+            288.0708312988281
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 38838,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 74,
+        "y": 88,
+        "width": 245,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "exalted-dual-swords-phg",
+      "visualId": "exalted-dual-swords-phg",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png"
+      ],
+      "counts": {
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": 2
+      },
+      "draws": [
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            -0.026376967308612304,
+            -0.08746110836261872,
+            -0.08746110836261872,
+            0.026376967308612304,
+            148.49891548993884,
+            313.7383818111166
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            -0.026376967308612304,
+            -0.08746110836261872,
+            -0.08746110836261872,
+            0.026376967308612304,
+            110.55338383102315,
+            279.66874848067624
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            -0.026376967308612304,
+            -0.08746110836261872,
+            -0.08746110836261872,
+            0.026376967308612304,
+            110.50477533304581,
+            288.36626890957166
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            0.022174755503000965,
+            -0.08861980715360276,
+            0.08861980715360276,
+            0.022174755503000965,
+            244.8792192777471,
+            307.7850152327874
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            0.022174755503000965,
+            -0.08861980715360276,
+            0.08861980715360276,
+            0.022174755503000965,
+            281.1563221063227,
+            271.94404091708566
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            0.022174755503000965,
+            -0.08861980715360276,
+            0.08861980715360276,
+            0.022174755503000965,
+            281.6197642745251,
+            280.62934211591346
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 39331,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 70,
+        "y": 88,
+        "width": 248,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "exalted-dual-swords-phg",
+      "visualId": "exalted-dual-swords-phg",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png"
+      ],
+      "counts": {
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": 2
+      },
+      "draws": [
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            -0.04529536102506637,
+            -0.07933170710518408,
+            -0.07933170710518408,
+            0.04529536102506637,
+            185.97450603251286,
+            311.27696080189435
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            -0.04529536102506637,
+            -0.07933170710518408,
+            -0.07933170710518408,
+            0.04529536102506637,
+            141.36242569902333,
+            286.5713854696018
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            -0.04529536102506637,
+            -0.07933170710518408,
+            -0.07933170710518408,
+            0.04529536102506637,
+            143.2630153063792,
+            295.05884562770837
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            0.053268190640141766,
+            -0.07421380988426579,
+            0.07421380988426579,
+            0.053268190640141766,
+            202.49554041211513,
+            306.4332003261843
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            0.053268190640141766,
+            -0.07421380988426579,
+            0.07421380988426579,
+            0.053268190640141766,
+            249.42647455580163,
+            286.4809834173084
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            0.053268190640141766,
+            -0.07421380988426579,
+            0.07421380988426579,
+            0.053268190640141766,
+            246.65704482303136,
+            294.72595108762107
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 37918,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 64,
+        "y": 85,
+        "width": 251,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "exalted-dual-swords-phg",
+      "visualId": "exalted-dual-swords-phg",
+      "pose": "idle",
+      "phase": 0,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png"
+      ],
+      "counts": {
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": 2
+      },
+      "draws": [
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            0.031244227662682533,
+            -0.0858428105711937,
+            0.0858428105711937,
+            0.031244227662682533,
+            224.981689453125,
+            313.27049255371094
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            0.031244227662682533,
+            -0.0858428105711937,
+            0.0858428105711937,
+            0.031244227662682533,
+            264.779598236084,
+            281.38429260253906
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            0.031244227662682533,
+            -0.0858428105711937,
+            0.0858428105711937,
+            0.031244227662682533,
+            264.33997344970703,
+            290.0708312988281
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            -0.031244227662682533,
+            -0.0858428105711937,
+            -0.0858428105711937,
+            0.031244227662682533,
+            150.018310546875,
+            311.27049255371094
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            -0.031244227662682533,
+            -0.0858428105711937,
+            -0.0858428105711937,
+            0.031244227662682533,
+            110.22039794921875,
+            279.38429260253906
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            -0.031244227662682533,
+            -0.0858428105711937,
+            -0.0858428105711937,
+            0.031244227662682533,
+            110.6600341796875,
+            288.0708312988281
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 38993,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 65,
+        "y": 88,
+        "width": 246,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "exalted-dual-swords-phg",
+      "visualId": "exalted-dual-swords-phg",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png"
+      ],
+      "counts": {
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": 2
+      },
+      "draws": [
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            0.026376967308612304,
+            -0.08746110836261872,
+            0.08746110836261872,
+            0.026376967308612304,
+            235.50107688066663,
+            313.7383818111166
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            0.026376967308612304,
+            -0.08746110836261872,
+            0.08746110836261872,
+            0.026376967308612304,
+            273.4466085395823,
+            279.66874848067624
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            0.026376967308612304,
+            -0.08746110836261872,
+            0.08746110836261872,
+            0.026376967308612304,
+            273.49521703755966,
+            288.36626890957166
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            -0.022174755503000965,
+            -0.08861980715360276,
+            -0.08861980715360276,
+            0.022174755503000965,
+            139.12077690755564,
+            307.7850152327874
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            -0.022174755503000965,
+            -0.08861980715360276,
+            -0.08861980715360276,
+            0.022174755503000965,
+            102.84367407898003,
+            271.94404091708566
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            -0.022174755503000965,
+            -0.08861980715360276,
+            -0.08861980715360276,
+            0.022174755503000965,
+            102.38023191077764,
+            280.62934211591346
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 39489,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 66,
+        "y": 88,
+        "width": 249,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "exalted-dual-swords-phg",
+      "visualId": "exalted-dual-swords-phg",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        384,
+        512
+      ],
+      "optics": [
+        384,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png"
+      ],
+      "counts": {
+        "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": 2,
+        "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": 2
+      },
+      "draws": [
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            0.04529536102506637,
+            -0.07933170710518408,
+            0.07933170710518408,
+            0.04529536102506637,
+            198.02549015278987,
+            311.27696080189435
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            0.04529536102506637,
+            -0.07933170710518408,
+            0.07933170710518408,
+            0.04529536102506637,
+            242.6375704862794,
+            286.5713854696018
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            0.04529536102506637,
+            -0.07933170710518408,
+            0.07933170710518408,
+            0.04529536102506637,
+            240.73698087892353,
+            295.05884562770837
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+          "transform": [
+            -0.053268190640141766,
+            -0.07421380988426579,
+            -0.07421380988426579,
+            0.053268190640141766,
+            181.5044672172794,
+            306.4332003261843
+          ],
+          "args": [
+            0,
+            0,
+            1528,
+            826
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+          "transform": [
+            -0.053268190640141766,
+            -0.07421380988426579,
+            -0.07421380988426579,
+            0.053268190640141766,
+            134.5735330735929,
+            286.4809834173084
+          ],
+          "args": [
+            0,
+            0,
+            1214,
+            319
+          ]
+        },
+        {
+          "path": "/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+          "transform": [
+            -0.053268190640141766,
+            -0.07421380988426579,
+            -0.07421380988426579,
+            0.053268190640141766,
+            137.34296280636318,
+            294.72595108762107
+          ],
+          "args": [
+            0,
+            0,
+            325,
+            249
+          ]
+        }
+      ],
+      "muzzleRegistration": null,
+      "missingAssets": [],
+      "visiblePixels": 37927,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 69,
+        "y": 85,
+        "width": 251,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            128,
+            70
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 456.18698397280235,
+          "y": 290.500728508985
+        },
+        "actual": {
+          "x": 456.1869839728023,
+          "y": 290.50072850898493
+        },
+        "error": 8.038873388460929e-14
+      },
+      "missingAssets": [],
+      "visiblePixels": 37530,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 140,
+        "y": 88,
+        "width": 316,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            0.9946096539497375,
+            -0.10369016230106354,
+            0.10369016230106354,
+            0.9946096539497375,
+            114.79641342163086,
+            85.44048309326172
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 464.07810948576815,
+          "y": 270.7228709439138
+        },
+        "actual": {
+          "x": 464.0781123082272,
+          "y": 270.7228747380119
+        },
+        "error": 0.000004728790091239278
+      },
+      "missingAssets": [],
+      "visiblePixels": 38015,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 136,
+        "y": 88,
+        "width": 329,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            0.9628355503082275,
+            0.2700882852077484,
+            -0.2700882852077484,
+            0.9628355503082275,
+            167.9954605102539,
+            28.219329833984375
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 424.4308920502889,
+          "y": 329.1647338756909
+        },
+        "actual": {
+          "x": 424.4308921776534,
+          "y": 329.16472984001496
+        },
+        "error": 0.000004037685231803732
+      },
+      "missingAssets": [],
+      "visiblePixels": 36253,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 128,
+        "y": 85,
+        "width": 295,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": 1,
+      "weaponSlot": 1,
+      "aiming": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            128,
+            70
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 456.18698397280235,
+          "y": 290.500728508985
+        },
+        "actual": {
+          "x": 456.1869839728023,
+          "y": 290.50072850898493
+        },
+        "error": 8.038873388460929e-14
+      },
+      "missingAssets": [],
+      "visiblePixels": 37701,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 137,
+        "y": 88,
+        "width": 319,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            -1,
+            0,
+            0,
+            1,
+            384,
+            70
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 55.813016027197676,
+          "y": 290.500728508985
+        },
+        "actual": {
+          "x": 55.813016027197705,
+          "y": 290.50072850898493
+        },
+        "error": 6.355287432313019e-14
+      },
+      "missingAssets": [],
+      "visiblePixels": 37730,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 56,
+        "y": 88,
+        "width": 320,
+        "height": 346
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "walk",
+      "phase": 0.28,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            -0.9946096539497375,
+            -0.10369016230106354,
+            -0.10369016230106354,
+            0.9946096539497375,
+            397.2035827636719,
+            85.44048309326172
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 47.92189051423185,
+          "y": 270.7228709439138
+        },
+        "actual": {
+          "x": 47.921883877075516,
+          "y": 270.7228747380119
+        },
+        "error": 0.00000764506538374488
+      },
+      "missingAssets": [],
+      "visiblePixels": 38200,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 47,
+        "y": 88,
+        "width": 332,
+        "height": 350
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "run",
+      "phase": 0.63,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": false,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            -0.9628355503082275,
+            0.2700882852077484,
+            0.2700882852077484,
+            0.9628355503082275,
+            344.0045471191406,
+            28.219329833984375
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 87.56910794971114,
+          "y": 329.1647338756909
+        },
+        "actual": {
+          "x": 87.56911545174114,
+          "y": 329.16472984001496
+        },
+        "error": 0.000008518634542036696
+      },
+      "missingAssets": [],
+      "visiblePixels": 36248,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 89,
+        "y": 85,
+        "width": 295,
+        "height": 325
+      }
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "visualId": "feral-crossbolt-gun-phg-v280",
+      "pose": "idle",
+      "phase": 0,
+      "facing": -1,
+      "weaponSlot": 1,
+      "aiming": true,
+      "canvas": [
+        512,
+        512
+      ],
+      "optics": [
+        512,
+        512
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 0.8515625
+      },
+      "nativePixelScale": 1,
+      "expectedPaths": [
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png"
+      ],
+      "counts": {
+        "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": 1
+      },
+      "draws": [
+        {
+          "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "transform": [
+            -1,
+            1.2246468525851679e-16,
+            1.2246468525851679e-16,
+            1,
+            384,
+            69.99999999999997
+          ],
+          "args": [
+            199.7872753763963,
+            204.71636716852842,
+            131.86012627489072,
+            43.953375424963575
+          ]
+        }
+      ],
+      "muzzleRegistration": {
+        "expected": {
+          "x": 55.813016027197705,
+          "y": 290.500728508985
+        },
+        "actual": {
+          "x": 55.813016027197705,
+          "y": 290.50072850898493
+        },
+        "error": 5.684341886080802e-14
+      },
+      "missingAssets": [],
+      "visiblePixels": 37589,
+      "opaqueBorderPixels": 0,
+      "alpha128Bounds": {
+        "x": 56,
+        "y": 88,
+        "width": 317,
+        "height": 346
+      }
+    }
+  ],
+  "scope": "Native createModularHunterCanvasRenderer shared by hunt and Isles, full existing modular body and equipment, idle/walk/run both facings and Crossbolt aim. No image replacement or drawing function stub. No campaign, melee timing, hidden-side reconstruction or human art certification.",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "1c6e1ab0ca5c47cfdb15be89a0fa28230dd8c3b68015b73093396de4266b3421",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+    "app/game/HunterRigPreview.tsx": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6",
+    "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838",
+    "scripts/qa-phg-native-art-v280.mjs": "9bd8f00644cd9d317a0daeb5dba78cb4e0adf94186d54a808635d8364c9adfc5"
+  },
+  "bundleSha256": "38f881987f9e5884bea665828fceba6c85b65a5b9ca57e36caa7cb7c26fd2d20",
+  "served": {
+    "/assets/modular-weapons/exalted-dual-swords-phg/blade.png": {
+      "bytes": 360665,
+      "sha256": "3cd42e514c8fcc46a9f4b8c4866f32334e36caff00609d0fe09aff2a5aa77978"
+    },
+    "/assets/modular-weapons/exalted-dual-swords-phg/guard.png": {
+      "bytes": 118617,
+      "sha256": "12669d3c0c26e43b0365cca772205668e46ffcfdc3c20d630ff4c19cc9aa7dd4"
+    },
+    "/assets/modular-weapons/exalted-dual-swords-phg/hilt.png": {
+      "bytes": 194707,
+      "sha256": "c6a40b39fd419991cac47e55d143b0090dea50d02c8b691101389f9f7c535b48"
+    },
+    "/assets/produced-arsenal/elder-sword-phg-v280.png": {
+      "bytes": 626248,
+      "sha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138"
+    },
+    "/assets/produced-arsenal/exalted-dual-swords-phg.png": {
+      "bytes": 665445,
+      "sha256": "59baef8f6573f2575a5b27095686e023a2276d07e37f6d115a4d6ff780f4b684"
+    },
+    "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": {
+      "bytes": 913133,
+      "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4"
+    },
+    "/assets/produced-arsenal/war-club-phg-v280.png": {
+      "bytes": 1105098,
+      "sha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png": {
+      "bytes": 3345,
+      "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png": {
+      "bytes": 3314,
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png": {
+      "bytes": 1613,
+      "sha256": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png": {
+      "bytes": 4315,
+      "sha256": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png": {
+      "bytes": 2430,
+      "sha256": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png": {
+      "bytes": 4950,
+      "sha256": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png": {
+      "bytes": 751,
+      "sha256": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png": {
+      "bytes": 3150,
+      "sha256": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png": {
+      "bytes": 2761,
+      "sha256": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png": {
+      "bytes": 3037,
+      "sha256": "b87586db5aaa9edf9a5556cf71b08310beeac932850bbce97db20969df17e245"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png": {
+      "bytes": 1015,
+      "sha256": "c14bde01224d96354327256b1fdfb124004b2c65d1db34f32ad98e48992731d9"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp": {
+      "bytes": 80094,
+      "sha256": "82805f7c868f82cc619ca35217add18062911b541dd0882f9cd25ac5a56f751d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp": {
+      "bytes": 560,
+      "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp": {
+      "bytes": 2770,
+      "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp": {
+      "bytes": 4568,
+      "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp": {
+      "bytes": 6088,
+      "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp": {
+      "bytes": 8984,
+      "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp": {
+      "bytes": 3212,
+      "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp": {
+      "bytes": 3254,
+      "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp": {
+      "bytes": 4900,
+      "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp": {
+      "bytes": 4094,
+      "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp": {
+      "bytes": 15080,
+      "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp": {
+      "bytes": 7340,
+      "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp": {
+      "bytes": 6560,
+      "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp": {
+      "bytes": 2970,
+      "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp": {
+      "bytes": 2462,
+      "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp": {
+      "bytes": 2906,
+      "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp": {
+      "bytes": 3834,
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp": {
+      "bytes": 6562,
+      "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp": {
+      "bytes": 5770,
+      "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp": {
+      "bytes": 9576,
+      "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp": {
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp": {
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp": {
+      "bytes": 6402,
+      "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp": {
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp": {
+      "bytes": 14142,
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp": {
+      "bytes": 9632,
+      "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp": {
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7"
+    },
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp": {
+      "bytes": 6490,
+      "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp": {
+      "bytes": 3916,
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp": {
+      "bytes": 2598,
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png": {
+      "bytes": 11273,
+      "sha256": "247c046c81934731abff885e6e7e83d624a065b6f5b20f4da213dd2794d430a9"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png": {
+      "bytes": 5729,
+      "sha256": "39c224915183c5a2c9cb3d7e53fab87c1570bc5d1e540d3c0d519a0422b7e5d8"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png": {
+      "bytes": 19905,
+      "sha256": "06bce0d0732e02ee8bb7a2266ee7bc5a26c3460187252e97c42adbbcf14ecb10"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png": {
+      "bytes": 4622,
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png": {
+      "bytes": 5052,
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png": {
+      "bytes": 4994,
+      "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png": {
+      "bytes": 8871,
+      "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png": {
+      "bytes": 3445,
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png": {
+      "bytes": 3428,
+      "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png": {
+      "bytes": 4622,
+      "sha256": "81c16340186e56ded7499a9a69ac32a0d1ff1c726a940aba99d2b68aac8e65b1"
+    },
+    "/game/customisation/biomasks/rig-heads/classic-reference.webp": {
+      "bytes": 905282,
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206"
+    },
+    "/game/sprites/v62/heads/classic-head.png": {
+      "bytes": 1434487,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd"
+    },
+    "/game/sprites/v62/masks/jungle.png": {
+      "bytes": 2624929,
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+    }
+  },
+  "missing": [],
+  "errors": [],
+  "changedInputs": [],
+  "checks": [
+    {
+      "name": "all twenty-six native poses rendered",
+      "pass": true
+    },
+    {
+      "name": "every native body and equipment asset loaded",
+      "pass": true
+    },
+    {
+      "name": "revision selection paints the actual new native images",
+      "pass": true
+    },
+    {
+      "name": "Exalted paints each native piece once on each hand",
+      "pass": true
+    },
+    {
+      "name": "actual full hunters remain visible",
+      "pass": true
+    },
+    {
+      "name": "complete native silhouettes stay inside the shared hunter canvas",
+      "pass": true
+    },
+    {
+      "name": "Crossbolt padding preserves native scale and matching optical/foot anchors",
+      "pass": true
+    },
+    {
+      "name": "Crossbolt real painted muzzle follows production projectile registration",
+      "pass": true
+    },
+    {
+      "name": "no browser exception",
+      "pass": true
+    },
+    {
+      "name": "source remained stable during the proof",
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "humanArtReviewGranted": false
+}

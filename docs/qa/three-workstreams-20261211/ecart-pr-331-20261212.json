@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 331,
+  "sourceCommit": "3f132911b587346c148174a20d2a79a1cf47dc45",
+  "comparedWith": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "mergeBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "sourceOnlyCommits": 3,
+  "targetOnlyCommits": 203,
+  "scope": "Comparaison en lecture seule. Aucune fusion, homologation ou validation de jeu sur le résultat combiné.",
+  "fileComparison": {
+    "total": 155,
+    "absentAdditions": 111,
+    "baseUnchanged": 22,
+    "changedBoth": 22,
+    "identicalToSource": 0,
+    "contextCheck": "Blocs de diff dans les seuls fichiers modifiés des deux côtés. Recherche littérale du contexte avant modification, sans simulation de fusion Git.",
+    "unique": 44,
+    "nonUniqueOrAbsent": 54,
+    "filesToReconcile": [
+      "app/dev/appearance-exercise.tsx",
+      "app/game/GameClient.tsx",
+      "app/game/HomeworldExpedition.tsx",
+      "app/game/HomeworldHub.tsx",
+      "app/game/HomeworldPassageV67.tsx",
+      "app/game/HomeworldRegionV68.tsx",
+      "app/game/HuntCanvas.tsx",
+      "app/game/HunterPieceForgeV146.tsx",
+      "app/game/HunterRigPreview.tsx",
+      "app/game/MobilityGarage.tsx",
+      "app/game/pitPersonalFighterArt.ts",
+      "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "app/game/ReserveHuntFieldV1.tsx",
+      "app/game/ReserveHuntFieldV2.tsx",
+      "app/game/save.ts",
+      "app/game/types.ts",
+      "app/game/userHunterColors.ts",
+      "app/game/userHunterPartCanvasV251.ts",
+      "app/game/WarpEpochsPanelV165.tsx"
+    ]
+  },
+  "images": {
+    "registry": "app/game/hunterAppearanceViewsV3.ts",
+    "sourceDir": "public/game/assets/jh87-standard-v3/masters",
+    "matchedSourceSha256AndDimensions": 13,
+    "bytes": 27028315,
+    "flattenedStudyViews": 12,
+    "expectedViews": 17,
+    "missing": [
+      "F34R",
+      "B34R",
+      "B34L",
+      "PF",
+      "FPS-OBSERVED"
+    ],
+    "doubleRevision": "F",
+    "targetPublicBlobs": 20901,
+    "targetPng": 14024,
+    "matchingGitBlobsInTargetPublic": 0,
+    "knownSideError": "B",
+    "artisticallyCertified": 0
+  },
+  "existing": {
+    "canonicalViewContract": "app/game/hunterPartViewsV187.ts",
+    "canonicalViewCount": 15,
+    "layeredStudy": "app/game/JungleHunterLayeredV134.tsx",
+    "svgLayers": 7,
+    "fpsRegistry": "app/game/data/fpsReferenceViewmodelsV1.json",
+    "fpsViews": 39,
+    "sharedColors": "app/game/hunterEquipmentColors.ts",
+    "viewSelection": "app/game/systems/hunterModeAppearanceV147.ts"
+  },
+  "typing": {
+    "source": "app/game/systems/hunterAppearanceIdentityV3.ts",
+    "constraint": "VISUAL_FIELDS satisfies Record<keyof HunterAppearance, boolean>",
+    "declaration": "app/game/types.ts",
+    "sourceFields": 33,
+    "targetFields": 36,
+    "unionFields": 37,
+    "absentFromSource": [
+      "kneeGuardsV259",
+      "clanLeaderTentacleMountV264",
+      "clanLeaderTentacleMountV265",
+      "faceTusksIdV264"
+    ],
+    "absentFromTarget": [
+      "weaponSkinsV5"
+    ]
+  },
+  "sourceOnlyCI": {
+    "run": 48891306977,
+    "job": 150358279498,
+    "typecheck": "tsconfig.jh87-appearance-v5.json",
+    "passed": 153,
+    "failed": 0,
+    "skipped": 0,
+    "allSourceChecks": {
+      "success": 58,
+      "failure": 17
+    },
+    "checksObservedAt": "2026-12-12 11:25:05 UTC"
+  },
+  "references": [
+    "docs/jungle-hunter-appearance-v6.md",
+    "docs/jungle-hunter-v6/Jungle_Hunter_Suivi_V6_source.json",
+    "docs/jungle-hunter-v6/qa/projectile-browser.json"
+  ],
+  "recommendedChecks": [
+    "Revoir la clé visuelle avec les 37 champs et tester les migrations, tenues, départs et reprises de sauvegarde.",
+    "Comparer forge, rig, Canvas, Îles, PIT et les modes FPS. Vérifier les pigments manuels et la continuité des pièces détachées.",
+    "Conserver le statut d’étude des masters. Vérifier séparément le dos, les côtés anatomiques et la compatibilité des morphologies.",
+    "Relancer les tests ciblés de la PR et le typage complet sur le résultat de toute intégration."
+  ]
+}

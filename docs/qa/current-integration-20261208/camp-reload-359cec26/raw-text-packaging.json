@@ -1,0 +1,32 @@
+{
+  "reason": "Preserve original trailing whitespace without normalizing raw CI text or API outputs.",
+  "files": [
+    {
+      "originalPath": "ci-source/browser-version.txt",
+      "storedPath": "ci-source/browser-version.txt.gz",
+      "originalBytes": 29,
+      "originalSHA256": "ec201b0e6b5713f7b2b43222257726ba39a03b338dbfb39c986520cef09d6dd8",
+      "storedBytes": 49,
+      "storedSHA256": "c0848c0b7ee6ecf1cb8ae8a7e67d1ab29d01198fa4878baee2f416b1480e8410",
+      "lossless": true
+    },
+    {
+      "originalPath": "ci-source/v136-merge-cff75193/log-excerpts.txt",
+      "storedPath": "ci-source/v136-merge-cff75193/log-excerpts.txt.gz",
+      "originalBytes": 1945,
+      "originalSHA256": "8530df601929d816d0d3eba28941660c121aaffc3a6350b9cb3848968e32a7fe",
+      "storedBytes": 897,
+      "storedSHA256": "018651aba1351f7ca9e6890ee7b818d793f0058e4bb6559657a241e130f79f3d",
+      "lossless": true
+    },
+    {
+      "originalPath": "secondary-api-evidence.json",
+      "storedPath": "secondary-api-evidence.json.gz",
+      "originalBytes": 48825,
+      "originalSHA256": "ca8055bdc72b0c840ace379f26f8259e53891dc94016f10ec4f2e446ba7d48d0",
+      "storedBytes": 5349,
+      "storedSHA256": "aa142260513c8acc2bb45e05556a6b42f710f3ed98bc4b4dbf2ae7a2babf4221",
+      "lossless": true
+    }
+  ]
+}

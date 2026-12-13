@@ -1,0 +1,117 @@
+{
+  "status": "PASS_OFFICIAL_C_E_BYTE_REVIEW",
+  "reviewCommit": "a7abfda7429dbf8c60374ffeb0b96e93a1cecbe1",
+  "reviewRunId": "48648529115",
+  "C": {
+    "commit": "122f0b64e43063d34f9ae5e92dd07143694847d7",
+    "run": 48634489341,
+    "artifact": 16450064172,
+    "zipBytes": 1361854,
+    "zipSha256": "4b13d4f8427b8a31ff0f072cc303a0088f5813777d2c43857bd229bd587b2076",
+    "sha256": "324a930bdb1119c4c88d2eee1e7b7a6c1bba9bb503f0b191f3effb3baa85f8f0",
+    "runtimeBytes": 2800408784,
+    "candidateBytes": 1358623,
+    "zipMembers": 13
+  },
+  "E": {
+    "commit": "89a63828f915246b960a3e23b9ac0fee985c8920",
+    "run": 48643919870,
+    "artifact": 16455827151,
+    "zipBytes": 1361846,
+    "zipSha256": "ab9717321f44e25d510ff776980770f427839b465c5c024c2d50f5214814ee33",
+    "sha256": "dd232fcc281f534b8f89a97bb078e4b768fb831a74ba37de5bfcaad598f54649",
+    "gitBlob": "d150ac7175bb3a2efb8be8dc65723f6684df042d",
+    "runtimeBytes": 2800417903,
+    "candidateBytes": 1358623,
+    "zipMembers": 13
+  },
+  "records": 7033,
+  "unchangedRecords": 7027,
+  "changedRecords": 6,
+  "changedBytes": 9119,
+  "gitBlobReadsVerified": 12,
+  "independentReconstructionByteEqual": true,
+  "strictMetadataSchema": true,
+  "zipApiDigestsAndCrcVerified": true,
+  "applicationExecuted": false,
+  "changes": [
+    {
+      "path": "tests/current-prop-catalogue-20261203.test.mjs",
+      "C": {
+        "bytes": 7674,
+        "sha256": "e5c36ccbf1104deb34dd8dd5880c4abd0e50107269b2ccd6ea40cd855a65b339"
+      },
+      "E": {
+        "bytes": 8831,
+        "sha256": "58ae3b570dd0610c8b448c92938fc481b83a70f1a18157c130a88f566f2d09a3"
+      }
+    },
+    {
+      "path": "tests/modular-weapon-melee-render.test.mjs",
+      "C": {
+        "bytes": 15955,
+        "sha256": "ce71c2654d512b2fb2e29b290db733cf88264a8ffb47bf7b9076a05288bb98c6"
+      },
+      "E": {
+        "bytes": 16025,
+        "sha256": "a6994aa821734d38acabaa03929d8a94ffaf0e09843008bd1a7aec50ace2214b"
+      }
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "C": {
+        "bytes": 70509,
+        "sha256": "03e8f54d9a7365889734c4c37a8440a70eaa3e9a54e4751bbdbd43490faf7db0"
+      },
+      "E": {
+        "bytes": 70842,
+        "sha256": "0c77ddb25a74c2bf71b186ac19f8b897558ef88d1ce447ebdaf113f75911f3e5"
+      }
+    },
+    {
+      "path": "tests/produced-arsenal-render.test.mjs",
+      "C": {
+        "bytes": 16428,
+        "sha256": "82408a0e917d512c6e4815a4a5a1f857830aac3782344888a1fd819b30162341"
+      },
+      "E": {
+        "bytes": 18274,
+        "sha256": "de8e70c9308ecd059af451ff5e41639eb30fbefb6ba32cb16ee30844c692be40"
+      }
+    },
+    {
+      "path": "tests/produced-arsenal-wrist-side.test.mjs",
+      "C": {
+        "bytes": 23217,
+        "sha256": "6668fe9b3722d7e6b3f1799cbd0b79c5b86952a76fd132a46871462c78c338ca"
+      },
+      "E": {
+        "bytes": 24543,
+        "sha256": "d5bc8dfc57d0b015eff43ae018f3ede22a2a6d1370b7217c89740e5b7a9c1b8b"
+      }
+    },
+    {
+      "path": "tests/weapon-model-world-collision.test.mjs",
+      "C": {
+        "bytes": 19550,
+        "sha256": "9fbb54a37d730df59ccdbcb655539dd1aa27905589f6af62f3341ec3169f1010"
+      },
+      "E": {
+        "bytes": 23937,
+        "sha256": "052c4cee5b9f4a173d7296eb0678a6a67a53466e4c823ba8cda1eb743f71982b"
+      }
+    }
+  ],
+  "officialEMetadata": [
+    {
+      "basename": "runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "3527e39d008a05aa0ceba66469a9f9d67d1d43980c5e79d1be31123f8d470574"
+    },
+    {
+      "basename": "runtime-reproduction.log",
+      "bytes": 184,
+      "sha256": "4344ad4b9dc8b644113a1d8462ee5c9376b9affb9ecbb76c9e4ae3e56e49a687"
+    }
+  ]
+}

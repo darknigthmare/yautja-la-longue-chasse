@@ -1,5 +1,7 @@
 # V66 — Première expédition Game Reserve
 
+> Suite de la Réserve organisée du 11 décembre 2026 : [pupitre, grands secteurs et largage 2D](reserve-anatomie-etabli-v264-20261211.md). Le présent document conserve la description et les preuves historiques de la première expédition V66 ; la suite distingue les nouveaux terrains versionnés des anciennes sorties.
+
 Cette livraison rend jouable **une première sortie solo de Vharuun**, création originale du jeu. Elle ne déclare pas les dix réserves ou leurs quatre-vingts secteurs terminés.
 
 ## Contenu livré

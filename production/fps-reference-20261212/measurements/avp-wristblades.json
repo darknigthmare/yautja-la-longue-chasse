@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/avp-wristblades.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1644414,
+  "sha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+  "originalGenerationPath": "/workspace/generated_images/exec-0c5fc3e2-bb15-4ebc-9bdc-a9fda9cbff0f.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1218960,
+    "alphaGe200Pixels": 333123,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1490,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1499,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            239
+          ],
+          [
+            703,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1513,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1501,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            238
+          ],
+          [
+            704,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 642,
+    "unrepresentedBorderPixels": 0
+  },
+  "family": "avp",
+  "mode": "wristblades",
+  "sourceAim": [
+    450,
+    720
+  ],
+  "sourceAimMeaning": "Declared melee layout anchor in transparent space; the blades may extend above this point. It is not a firearm bore.",
+  "hands": {
+    "left": {
+      "grip": [
+        286,
+        1065
+      ],
+      "wrist": [
+        198,
+        1192
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1490
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          239,
+          1535
+        ]
+      ],
+      "contactMeaning": "Free extended left palm, not a held object; this pose differs from the curled Classic free hand.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        18,
+        227,
+        165
+      ]
+    },
+    "right": {
+      "grip": [
+        545,
+        1009
+      ],
+      "wrist": [
+        647,
+        1130
+      ],
+      "cutBoundary": [
+        [
+          703,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1499
+        ]
+      ],
+      "contactMeaning": "Closed right fist beyond a mounted two-blade housing; wrist location is estimated beneath attached gauntlet hardware.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        36,
+        246,
+        21
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 22,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

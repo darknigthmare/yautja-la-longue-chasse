@@ -1,0 +1,76 @@
+diff --git a/tests/game-client-ship-flow.test.mjs b/tests/game-client-ship-flow.test.mjs
+index a6c0050f..9f2d0300 100644
+--- a/tests/game-client-ship-flow.test.mjs
++++ b/tests/game-client-ship-flow.test.mjs
+@@ -1,7 +1,7 @@
+ import assert from "node:assert/strict";
+ import { readFile } from "node:fs/promises";
+ import { test } from "node:test";
+-import { runInNewContext } from "node:vm";
++import { runInNewContext, Script } from "node:vm";
+ import { fileURLToPath } from "node:url";
+ import { build } from "esbuild";
+ import ts from "typescript";
+@@ -61,7 +61,11 @@ const dependencies = await build({
+   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
+   bundle: true, write: false, format: 'iife', globalName: 'ShipFlowDependencies', platform: 'node', logLevel: 'silent',
+ });
+-const dependencyScript = dependencies.outputFiles[0].text;
++// Reuse compiled code only. Every fixture still executes the native catalogue
++// and save validators in its own new realm; no live dependency object is shared.
++const dependencyScript = new Script(`(() => { ${dependencies.outputFiles[0].text}; return ShipFlowDependencies; })()`,
++  { filename: "game-client-ship-flow-dependencies.js" });
++const callbackScripts = new Map(), functionScripts = new Map();
+ function findNode(predicate) {
+   let result;
+   const visit = (node) => { if (predicate(node)) result = node; else ts.forEachChild(node, visit); };
+@@ -70,19 +74,29 @@ function findNode(predicate) {
+   return result;
+ }
+ function callback(name, environment) {
+-  const declaration = findNode((node) => ts.isVariableDeclaration(node) && node.name.getText(ast) === name);
+-  const implementation = declaration.initializer.arguments[0];
+-  const compiled = ts.transpileModule(`const handler = ${implementation.getText(ast)};`, {
+-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+-  }).outputText;
+-  return runInNewContext(`(() => { ${compiled}; return handler; })()`, environment);
++  let script = callbackScripts.get(name);
++  if (!script) {
++    const declaration = findNode((node) => ts.isVariableDeclaration(node) && node.name.getText(ast) === name);
++    const implementation = declaration.initializer.arguments[0];
++    const compiled = ts.transpileModule(`const handler = ${implementation.getText(ast)};`, {
++      compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
++    }).outputText;
++    script = new Script(`(() => { ${compiled}; return handler; })()`, { filename: `GameClient.callback.${name}.js` });
++    callbackScripts.set(name, script);
++  }
++  return script.runInNewContext(environment);
+ }
+ function namedFunction(name, environment) {
+-  const declaration = findNode(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
+-  const compiled = ts.transpileModule(declaration.getText(ast), {
+-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+-  }).outputText;
+-  return runInNewContext(`(() => { ${compiled}; return ${name}; })()`, environment);
++  let script = functionScripts.get(name);
++  if (!script) {
++    const declaration = findNode(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
++    const compiled = ts.transpileModule(declaration.getText(ast), {
++      compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
++    }).outputText;
++    script = new Script(`(() => { ${compiled}; return ${name}; })()`, { filename: `GameClient.function.${name}.js` });
++    functionScripts.set(name, script);
++  }
++  return script.runInNewContext(environment);
+ }
+ function makeHuntResult(environment, outcome = "success") {
+   const session = environment.activeHuntSessionRef.current;
+@@ -159,7 +173,7 @@ function fixture() {
+     ACTIVE_HUNT_SAVE_VERSION: 1, ACTIVE_HUNT_RUNTIME_REVISION: 1,
+     writeActiveHuntSave(value) { observations.currentHunt = value; observations.sidecars.push(value); return { persisted: true, save: value, failure: null }; },
+   };
+-  Object.assign(environment, runInNewContext(`(() => { ${dependencyScript}; return ShipFlowDependencies; })()`, environment));
++  Object.assign(environment, dependencyScript.runInNewContext(environment));
+   // Node VM contexts omit the browser's structuredClone global. Use the native
+   // clone for these JSON DTOs, then reconstruct their prototypes in this realm.
+   runInNewContext('globalThis.structuredClone = value => JSON.parse(cloneJsonDto(value));', environment);

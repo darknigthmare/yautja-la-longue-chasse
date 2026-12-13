@@ -1,0 +1,3520 @@
+{
+  "schema": 1,
+  "partial": true,
+  "status": "running",
+  "startedAt": "2026-12-11T01:03:49.835Z",
+  "updatedAt": "2026-12-11T01:11:51.100Z",
+  "sourceCommit": "e50e74396db848d02850e6fceccf8decec92fc01",
+  "sourceHashes": {
+    ".github/workflows/pod-systems.yml": "eec69cb1bf952a5708821d72d10efc91c399f5cc117dcc98a398093940c51a73",
+    "app/dev/destinations.ts": "f93883bf90e2d8019972adde451bbbad266cc6d71d0e67aada7fd7ef9a0aa1dd",
+    "app/dev/session.tsx": "4026240e44a8d5e371c0930d9fb3f0945612c7d9d35385c18f14247010d71518",
+    "app/game/HuntCanvas.tsx": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+    "app/game/PlanetArrivalCinematic.module.css": "41476d5e4761d9cec9c39ca9ed8352a56efb9ec11b8a1a610a93dabebd3716c8",
+    "app/game/PlanetArrivalCinematic.tsx": "db756ea0eb472fba973a2d5e825887ef35833cde9423fef61065db3d4c531bf1",
+    "app/game/sound.ts": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+    "app/game/systems/controlBindings.ts": "b90d2019b6bd7cf4ad856d242314178c71ac532912c25f06a472bb1ce6d38904",
+    "app/game/systems/huntInsertion.ts": "2efa382121d21c4874886bf31ce0a64d9b8a1b1977e09aabc34caefa0aa10229",
+    "app/game/systems/huntPodRecovery.ts": "0d01e903b4628e3005c7eb4ea851dde118a8789aaa2af6f5ecd3e3053638a9b4",
+    "app/game/systems/planetArrival.ts": "5c1fd9cc0fd8cafea2a80a547113b9252b044d8cc0ae6a4e99f7504cbbf66521",
+    "app/game/systems/planetArrivalPodArt.ts": "d056258f7aef9421f8a6c777e6c657c1d3917be7d691bbbfe00a97a56889f5c7",
+    "app/game/systems/planetArrivalPodFlight.ts": "991ee6e31a3b0a25e59c7e89296a69e5073159e7fa98158c777ddb2c0f77d3dd",
+    "app/game/systems/planetInsertion.ts": "47b9799df6a4c9fe571cbeb047394184fd33bcee02e4152ca2b667e46ac58544",
+    "app/game/systems/worldBlueprints.ts": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949",
+    "scripts/qa-pod-systems.mjs": "00ee2fd344bd0dfa734e46c659a3c076000160b77dc04e26b63e0132bbee0e9e"
+  },
+  "workingTreeDirty": false,
+  "workingTreeStatus": "",
+  "url": "http://127.0.0.1:4199/dev",
+  "browserMode": "headed",
+  "browserVersion": "153.0.8010.12",
+  "runtime": "Production Next /dev, native arrival and HuntCanvas; no injected gameplay state or clock",
+  "scope": "Atmospheric shutters and heating, natural triad handoff, safe remote pod controls, native in-memory suspend/resume, single-pod and ship exclusions, isolated reset/reload. No campaign durability, art approval or performance qualification.",
+  "currentCheck": "Every requested game image loads and all native sessions remain free of runtime errors and storage writes",
+  "destinationId": "arrival-ship-jungle-vey",
+  "latestProgress": {
+    "at": "2026-12-11T01:11:51.100Z",
+    "elapsedWallMs": 481265.515246,
+    "check": "Every requested game image loads and all native sessions remain free of runtime errors and storage writes",
+    "phase": "check-pass"
+  },
+  "checks": [
+    {
+      "name": "Native triad arrival keeps the three shutters folded in space",
+      "passed": true
+    },
+    {
+      "name": "Actual atmospheric playback heats each pod and opens its panels before surface contact",
+      "passed": true
+    },
+    {
+      "name": "The complete 62-second arrival hands off once to three physical capsules",
+      "passed": true
+    },
+    {
+      "name": "X cannot arm beside the pods, or while one companion stays inside the safety radius",
+      "passed": true
+    },
+    {
+      "name": "Walking the whole triad away enables arming and a second X cancels",
+      "passed": true
+    },
+    {
+      "name": "Native pause and in-memory suspend/resume conserve the exact countdown",
+      "passed": true
+    },
+    {
+      "name": "Resume completes one destruction and the native checkpoint cannot rearm it",
+      "passed": true
+    },
+    {
+      "name": "Reset and reload deliberately create fresh isolated trials; a direct solo hunt has one pod",
+      "passed": true
+    },
+    {
+      "name": "A native landed-ship hunt never creates a pod or its remote control",
+      "passed": true
+    },
+    {
+      "name": "Every requested game image loads and all native sessions remain free of runtime errors and storage writes",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-space-shutters-closed.png",
+      "sha256": "5544b5d46283b6cc2e31373ce094bd472d87fb76cdd3b38c44e09a45e2a4c1dd",
+      "bytes": 243962,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": {
+        "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+        "elapsed": 31066,
+        "status": "paused",
+        "shot": "descent",
+        "method": "pod",
+        "team": "triad"
+      },
+      "after": {
+        "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+        "elapsed": 31066,
+        "status": "paused",
+        "shot": "descent",
+        "method": "pod",
+        "team": "triad"
+      }
+    },
+    {
+      "file": "02-atmosphere-shutters-open.png",
+      "sha256": "882368c2ff57c00d003c4fc349f05eedf656714f57fdb0a6c00f617cc750ac13",
+      "bytes": 232706,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": {
+        "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+        "elapsed": 44832,
+        "status": "paused",
+        "shot": "atmosphere",
+        "method": "pod",
+        "team": "triad"
+      },
+      "after": {
+        "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+        "elapsed": 44832,
+        "status": "paused",
+        "shot": "atmosphere",
+        "method": "pod",
+        "team": "triad"
+      }
+    },
+    {
+      "file": "03-triad-capsules-on-ground.png",
+      "sha256": "0dcb318d3ec58045fb6d8be0fbc66ca515d62b55ddfbaf6b03eab6beb6575011",
+      "bytes": 1148276,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "04-ally-safety-interlock.png",
+      "sha256": "53b6cbc67f03e24a551da0ce2ee23bc05eb22d10c97dd2cf25d71295eb65565f",
+      "bytes": 156326,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "05-countdown-paused.png",
+      "sha256": "52ec3b2822662f7a223150a9fde1a2209b6846045bfd80351df4041a949b78cf",
+      "bytes": 468831,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "06-countdown-restored.png",
+      "sha256": "904889883f3dc1f7bb0e4bdf4f732e842df0cdaf226b0d3e58598545d5b8a88e",
+      "bytes": 468832,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "07-destruction-native.png",
+      "sha256": "b551c57c92859b58a824aca17716870150abcea3f65020b86707eb029ad8a168",
+      "bytes": 1133326,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "08-direct-solo-pod.png",
+      "sha256": "b8bac127c63e734eeb8c284cee1087b5b17de6307e66c391a9daf5b1b0b39718",
+      "bytes": 1123579,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "before": null,
+      "after": null
+    }
+  ],
+  "movement": [
+    {
+      "label": "leave-held-companion-near-pod",
+      "target": "unsafe-companion",
+      "margin": 48,
+      "startedAt": "2026-12-11T01:05:52.602Z",
+      "limits": {
+        "observations": 140,
+        "heldMs": 91000
+      },
+      "budgetBefore": {
+        "remaining": 140,
+        "heldMs": 0
+      },
+      "observations": [
+        {
+          "observation": 1,
+          "at": "2026-12-11T01:06:01.914Z",
+          "readMs": 2801.845319999993,
+          "heldMs": 0,
+          "browserObservedAt": 127020.19999999995,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 0,
+          "radioDistance": 197,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 49.23182105524866,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.768178944751341
+            }
+          ],
+          "progressWriteMs": 1.0259040000091773
+        },
+        {
+          "observation": 2,
+          "at": "2026-12-11T01:06:05.688Z",
+          "readMs": 2669.151811000018,
+          "heldMs": 3772.22256200001,
+          "browserObservedAt": 130794.3999999999,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 0,
+          "radioDistance": 183,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 53.40726899811054,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 11.592731001889462
+            }
+          ],
+          "progressWriteMs": 1.428950999979861
+        },
+        {
+          "observation": 3,
+          "at": "2026-12-11T01:06:08.981Z",
+          "readMs": 2640.357219000027,
+          "heldMs": 7064.987944000022,
+          "browserObservedAt": 134087.09999999986,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 39,
+          "radioDistance": 242,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 92.69320994619001,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 0
+            }
+          ],
+          "progressWriteMs": 1.7173249999759719
+        },
+        {
+          "observation": 4,
+          "at": "2026-12-11T01:06:12.323Z",
+          "readMs": 2687.8494089999876,
+          "heldMs": 10407.480768000009,
+          "browserObservedAt": 137427.09999999986,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 0,
+          "radioDistance": 301,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 146.22218325937547,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 17.22218325937547
+            }
+          ],
+          "progressWriteMs": 3.6789779999817256
+        },
+        {
+          "observation": 5,
+          "at": "2026-12-11T01:06:15.634Z",
+          "readMs": 2656.4560029999993,
+          "heldMs": 13718.250256,
+          "browserObservedAt": 140741,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 0,
+          "radioDistance": 361,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 204.61183450979559,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 20.388165490204415
+            }
+          ],
+          "progressWriteMs": 1.19871399999829
+        },
+        {
+          "observation": 6,
+          "at": "2026-12-11T01:06:18.961Z",
+          "readMs": 2676.079840999999,
+          "heldMs": 17045.377067000023,
+          "browserObservedAt": 144067.5,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 98,
+          "radioDistance": 458,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 273.49851377665874,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 0
+            }
+          ],
+          "progressWriteMs": 1.405135999986669
+        },
+        {
+          "observation": 7,
+          "at": "2026-12-11T01:06:22.890Z",
+          "readMs": 3276.9539139999833,
+          "heldMs": 20974.684297,
+          "browserObservedAt": 147989.8999999999,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 203,
+          "radioDistance": 562,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 345.24851377665914,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 39.75148622334086
+            }
+          ],
+          "progressWriteMs": 1.4051200000103563
+        },
+        {
+          "observation": 8,
+          "at": "2026-12-11T01:06:26.720Z",
+          "readMs": 3176.8999379999877,
+          "heldMs": 24804.015725000005,
+          "browserObservedAt": 151826.5,
+          "reason": "unsafe-player",
+          "state": "ready",
+          "distance": 308,
+          "radioDistance": 666,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 416.99851377665954,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 0
+            }
+          ],
+          "progressWriteMs": 1.5922370000043884
+        },
+        {
+          "observation": 9,
+          "at": "2026-12-11T01:06:29.793Z",
+          "readMs": 2419.4101020000235,
+          "heldMs": 27876.847814000008,
+          "browserObservedAt": 154899.19999999995,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 413,
+          "radioDistance": 771,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 488.74851377665993,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 39.748513776659934
+            }
+          ]
+        }
+      ],
+      "start": {
+        "live": {
+          "observedAt": 127020.19999999995,
+          "state": "ready",
+          "reason": "unsafe-player",
+          "remaining": 0,
+          "count": 3,
+          "distance": 0,
+          "radioDistance": 197,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": false,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 100,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 15.51820426291033,
+                  "horizontal": 15.51820426291033
+                },
+                {
+                  "pod": "karhek",
+                  "body": 80.48179573708967,
+                  "horizontal": 80.48179573708967
+                },
+                {
+                  "pod": "saketh",
+                  "body": 240.48179573708967,
+                  "horizontal": 240.48179573708967
+                }
+              ],
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 49.23182105524866,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 120,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 15.768178944751341,
+                  "horizontal": 15.768178944751341
+                },
+                {
+                  "pod": "karhek",
+                  "body": 175.76817894475136,
+                  "horizontal": 175.76817894475136
+                },
+                {
+                  "pod": "saketh",
+                  "body": 335.76817894475136,
+                  "horizontal": 335.76817894475136
+                }
+              ],
+              "horizontalDistance": 15.768178944751341
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 3.949999999999991,
+          "x": 225,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 144.51820426291033,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 100,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 49.23182105524866,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 120,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "leave-held-companion-near-pod-0",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "finish": {
+        "live": {
+          "observedAt": 154899.19999999995,
+          "state": "ready",
+          "reason": "unsafe-companion",
+          "remaining": 0,
+          "count": 3,
+          "distance": 413,
+          "radioDistance": 771,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": false,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 144.51820426291033,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 100,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 15.51820426291033,
+                  "horizontal": 15.51820426291033
+                },
+                {
+                  "pod": "karhek",
+                  "body": 80.48179573708967,
+                  "horizontal": 80.48179573708967
+                },
+                {
+                  "pod": "saketh",
+                  "body": 240.48179573708967,
+                  "horizontal": 240.48179573708967
+                }
+              ],
+              "horizontalDistance": 15.51820426291033
+            },
+            {
+              "id": "saketh",
+              "x": 488.74851377665993,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 120,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 359.74851377665993,
+                  "horizontal": 359.74851377665993
+                },
+                {
+                  "pod": "karhek",
+                  "body": 199.74851377665993,
+                  "horizontal": 199.74851377665993
+                },
+                {
+                  "pod": "saketh",
+                  "body": 39.748513776659934,
+                  "horizontal": 39.748513776659934
+                }
+              ],
+              "horizontalDistance": 39.748513776659934
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 3.949999999999991,
+          "x": 225,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 144.51820426291033,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 100,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 49.23182105524866,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 120,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "leave-held-companion-near-pod-8",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "input": {
+        "downRequestedAt": "2026-12-11T01:06:01.916Z",
+        "downAcknowledgedAt": "2026-12-11T01:06:02.369Z",
+        "releaseReason": "condition-reached",
+        "upRequestedAt": "2026-12-11T01:06:29.793Z",
+        "holdUntilReleaseRequestMs": 27877.006102000014,
+        "upAcknowledgedAt": "2026-12-11T01:06:30.103Z",
+        "heldMs": 28186.73115400001,
+        "releaseLatencyMs": 309.7278159999987
+      },
+      "finishedAt": "2026-12-11T01:06:30.103Z",
+      "budgetAfter": {
+        "remaining": 131,
+        "heldMs": 28186.73115400001
+      }
+    },
+    {
+      "label": "first-arm-preparation-1-walk",
+      "target": "ready",
+      "margin": 48,
+      "startedAt": "2026-12-11T01:06:58.697Z",
+      "limits": {
+        "observations": 140,
+        "heldMs": 91000
+      },
+      "budgetBefore": {
+        "remaining": 140,
+        "heldMs": 0
+      },
+      "observations": [
+        {
+          "observation": 1,
+          "at": "2026-12-11T01:07:09.501Z",
+          "readMs": 3245.1800570000196,
+          "heldMs": 0,
+          "browserObservedAt": 194606.19999999995,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 454,
+          "radioDistance": 812,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 625.4656087063856,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 176.46560870638564
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 243.2155997669072
+            }
+          ],
+          "progressWriteMs": 1.554294999979902
+        },
+        {
+          "observation": 2,
+          "at": "2026-12-11T01:07:13.834Z",
+          "readMs": 3156.5458800000197,
+          "heldMs": 4331.970132999995,
+          "browserObservedAt": 198941.19999999995,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 526,
+          "radioDistance": 884,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 628.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 179.2155997669072
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 243.2155997669072
+            }
+          ],
+          "progressWriteMs": 1.4977650000073481
+        },
+        {
+          "observation": 3,
+          "at": "2026-12-11T01:07:17.638Z",
+          "readMs": 3152.4943450000137,
+          "heldMs": 8135.75417,
+          "browserObservedAt": 202744.8999999999,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 631,
+          "radioDistance": 989,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 628.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 179.2155997669072
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 243.2155997669072
+            }
+          ],
+          "progressWriteMs": 1.5078799999901094
+        },
+        {
+          "observation": 4,
+          "at": "2026-12-11T01:07:21.418Z",
+          "readMs": 3127.1213949999947,
+          "heldMs": 11915.172854000004,
+          "browserObservedAt": 206520.59999999986,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 736,
+          "radioDistance": 1094,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 628.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 179.2155997669072
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 243.2155997669072
+            }
+          ],
+          "progressWriteMs": 7.386341000004904
+        },
+        {
+          "observation": 5,
+          "at": "2026-12-11T01:07:25.031Z",
+          "readMs": 2955.9692699999723,
+          "heldMs": 15528.518693999999,
+          "browserObservedAt": 210137.69999999995,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 841,
+          "radioDistance": 1199,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 628.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 179.2155997669072
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 243.2155997669072
+            }
+          ],
+          "progressWriteMs": 1.7231139999930747
+        },
+        {
+          "observation": 6,
+          "at": "2026-12-11T01:07:27.132Z",
+          "readMs": 1448.9698750000098,
+          "heldMs": 17629.597068000003,
+          "browserObservedAt": 212238.30000000005,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 946,
+          "radioDistance": 1303,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 628.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 179.2155997669072
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 243.2155997669072
+            }
+          ],
+          "progressWriteMs": 1.1278379999857862
+        },
+        {
+          "observation": 7,
+          "at": "2026-12-11T01:07:28.771Z",
+          "readMs": 988.277052999998,
+          "heldMs": 19268.721908000007,
+          "browserObservedAt": 213877.3999999999,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 1076,
+          "radioDistance": 1433,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 663.4025105019497,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 214.40251050194968
+            },
+            {
+              "id": "saketh",
+              "x": 729.9143349768522,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 280.91433497685216
+            }
+          ],
+          "progressWriteMs": 1.2741779999923892
+        },
+        {
+          "observation": 8,
+          "at": "2026-12-11T01:07:30.334Z",
+          "readMs": 911.2320260000124,
+          "heldMs": 20831.618753999996,
+          "browserObservedAt": 215440.30000000005,
+          "reason": "unsafe-companion",
+          "state": "ready",
+          "distance": 1134,
+          "radioDistance": 1491,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 733.231350199867,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 284.23135019986705
+            },
+            {
+              "id": "saketh",
+              "x": 798.1418160232071,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 349.14181602320707
+            }
+          ],
+          "progressWriteMs": 1.2808979999972507
+        },
+        {
+          "observation": 9,
+          "at": "2026-12-11T01:07:31.894Z",
+          "readMs": 908.4138769999845,
+          "heldMs": 22391.524357999995,
+          "browserObservedAt": 217001,
+          "reason": "ready",
+          "state": "ready",
+          "distance": 1180,
+          "radioDistance": 1537,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 825.481350199866,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 376.48135019986603
+            },
+            {
+              "id": "saketh",
+              "x": 890.391816023206,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 441.39181602320605
+            }
+          ],
+          "progressWriteMs": 1.0363699999870732
+        },
+        {
+          "observation": 10,
+          "at": "2026-12-11T01:07:33.453Z",
+          "readMs": 907.1379669999878,
+          "heldMs": 23950.05324800001,
+          "browserObservedAt": 218559.3999999999,
+          "reason": "ready",
+          "state": "ready",
+          "distance": 1225,
+          "radioDistance": 1582,
+          "focused": true,
+          "canvasFocused": true,
+          "hidden": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 917.731350199865,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 468.731350199865
+            },
+            {
+              "id": "saketh",
+              "x": 982.641816023205,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "groundedOnFloor": true,
+              "horizontalDistance": 533.641816023205
+            }
+          ]
+        }
+      ],
+      "start": {
+        "live": {
+          "observedAt": 194606.19999999995,
+          "state": "ready",
+          "reason": "unsafe-companion",
+          "remaining": 0,
+          "count": 3,
+          "distance": 454,
+          "radioDistance": 812,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": false,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 625.4656087063856,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 100,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 496.46560870638564,
+                  "horizontal": 496.46560870638564
+                },
+                {
+                  "pod": "karhek",
+                  "body": 336.46560870638564,
+                  "horizontal": 336.46560870638564
+                },
+                {
+                  "pod": "saketh",
+                  "body": 176.46560870638564,
+                  "horizontal": 176.46560870638564
+                }
+              ],
+              "horizontalDistance": 176.46560870638564
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 112.48,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 563.2155997669072,
+                  "horizontal": 563.2155997669072
+                },
+                {
+                  "pod": "karhek",
+                  "body": 403.2155997669072,
+                  "horizontal": 403.2155997669072
+                },
+                {
+                  "pod": "saketh",
+                  "body": 243.2155997669072,
+                  "horizontal": 243.2155997669072
+                }
+              ],
+              "horizontalDistance": 243.2155997669072
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 11.450000000000149,
+          "x": 903.2464011802551,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 144.51820426291033,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 100,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 692.2155997669072,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 120,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": 1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 1.7500000000000002,
+                "attackFlash": 0.13,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-preparation-1-walk-0",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "finish": {
+        "live": {
+          "observedAt": 218559.3999999999,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1225,
+          "radioDistance": 1582,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 917.731350199865,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 100,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 788.731350199865,
+                  "horizontal": 788.731350199865
+                },
+                {
+                  "pod": "karhek",
+                  "body": 628.731350199865,
+                  "horizontal": 628.731350199865
+                },
+                {
+                  "pod": "saketh",
+                  "body": 468.731350199865,
+                  "horizontal": 468.731350199865
+                }
+              ],
+              "horizontalDistance": 468.731350199865
+            },
+            {
+              "id": "saketh",
+              "x": 982.641816023205,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 853.641816023205,
+                  "horizontal": 853.641816023205
+                },
+                {
+                  "pod": "karhek",
+                  "body": 693.641816023205,
+                  "horizontal": 693.641816023205
+                },
+                {
+                  "pod": "saketh",
+                  "body": 533.641816023205,
+                  "horizontal": 533.641816023205
+                }
+              ],
+              "horizontalDistance": 533.641816023205
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 11.450000000000149,
+          "x": 903.2464011802551,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 144.51820426291033,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 100,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 692.2155997669072,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 120,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": 1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 1.7500000000000002,
+                "attackFlash": 0.13,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-preparation-1-walk-9",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "input": {
+        "downRequestedAt": "2026-12-11T01:07:09.502Z",
+        "downAcknowledgedAt": "2026-12-11T01:07:10.028Z",
+        "releaseReason": "condition-reached",
+        "upRequestedAt": "2026-12-11T01:07:33.453Z",
+        "holdUntilReleaseRequestMs": 23950.079929,
+        "upAcknowledgedAt": "2026-12-11T01:07:33.624Z",
+        "heldMs": 24121.666586000007,
+        "releaseLatencyMs": 171.5881389999995
+      },
+      "finishedAt": "2026-12-11T01:07:33.624Z",
+      "budgetAfter": {
+        "remaining": 130,
+        "heldMs": 24121.666586000007
+      }
+    }
+  ],
+  "armingPreparations": [
+    {
+      "label": "first-arm",
+      "attempt": 1,
+      "margin": 48,
+      "initial": {
+        "live": {
+          "observedAt": 183802.5,
+          "state": "ready",
+          "reason": "unsafe-companion",
+          "remaining": 0,
+          "count": 3,
+          "distance": 454,
+          "radioDistance": 812,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": false,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 421.26820426291096,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 100,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 292.26820426291096,
+                  "horizontal": 292.26820426291096
+                },
+                {
+                  "pod": "karhek",
+                  "body": 132.26820426291096,
+                  "horizontal": 132.26820426291096
+                },
+                {
+                  "pod": "saketh",
+                  "body": 0,
+                  "horizontal": 0
+                }
+              ],
+              "horizontalDistance": 0
+            },
+            {
+              "id": "saketh",
+              "x": 692.2155997669072,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 112.48,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 563.2155997669072,
+                  "horizontal": 563.2155997669072
+                },
+                {
+                  "pod": "karhek",
+                  "body": 403.2155997669072,
+                  "horizontal": 403.2155997669072
+                },
+                {
+                  "pod": "saketh",
+                  "body": 243.2155997669072,
+                  "horizontal": 243.2155997669072
+                }
+              ],
+              "horizontalDistance": 243.2155997669072
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 11.450000000000149,
+          "x": 903.2464011802551,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 144.51820426291033,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 100,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 692.2155997669072,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 120,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": 1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 1.7500000000000002,
+                "attackFlash": 0.13,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-preparation-1-start",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "accepted": true,
+      "beforeHold": {
+        "live": {
+          "observedAt": 218559.3999999999,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1225,
+          "radioDistance": 1582,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 917.731350199865,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 100,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 788.731350199865,
+                  "horizontal": 788.731350199865
+                },
+                {
+                  "pod": "karhek",
+                  "body": 628.731350199865,
+                  "horizontal": 628.731350199865
+                },
+                {
+                  "pod": "saketh",
+                  "body": 468.731350199865,
+                  "horizontal": 468.731350199865
+                }
+              ],
+              "horizontalDistance": 468.731350199865
+            },
+            {
+              "id": "saketh",
+              "x": 982.641816023205,
+              "y": 512,
+              "order": "follow",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 853.641816023205,
+                  "horizontal": 853.641816023205
+                },
+                {
+                  "pod": "karhek",
+                  "body": 693.641816023205,
+                  "horizontal": 693.641816023205
+                },
+                {
+                  "pod": "saketh",
+                  "body": 533.641816023205,
+                  "horizontal": 533.641816023205
+                }
+              ],
+              "horizontalDistance": 533.641816023205
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 11.450000000000149,
+          "x": 903.2464011802551,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 144.51820426291033,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 100,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 692.2155997669072,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 120,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": 1,
+                "grounded": true,
+                "climbing": false,
+                "order": "follow",
+                "status": "active",
+                "attackCooldown": 1.7500000000000002,
+                "attackFlash": 0.13,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-preparation-1-walk-9",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "afterHold": {
+        "live": {
+          "observedAt": 265300,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 1093.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 77.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 964.2321549232972,
+                  "horizontal": 964.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 804.2321549232972,
+                  "horizontal": 804.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 644.2321549232972,
+                  "horizontal": 644.2321549232972
+                }
+              ],
+              "horizontalDistance": 644.2321549232972
+            },
+            {
+              "id": "saketh",
+              "x": 1157.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 1028.2321549232972,
+                  "horizontal": 1028.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 868.2321549232972,
+                  "horizontal": 868.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 708.2321549232972,
+                  "horizontal": 708.2321549232972
+                }
+              ],
+              "horizontalDistance": 708.2321549232972
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 20.95000000000009,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 84.96000000000001,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0.6000000000000008,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 2.4833333333333294,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-preparation-1-after-hold",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "settled": {
+        "live": {
+          "observedAt": 268342.59999999986,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": false,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 1093.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 77.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 964.2321549232972,
+                  "horizontal": 964.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 804.2321549232972,
+                  "horizontal": 804.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 644.2321549232972,
+                  "horizontal": 644.2321549232972
+                }
+              ],
+              "horizontalDistance": 644.2321549232972
+            },
+            {
+              "id": "saketh",
+              "x": 1157.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 1028.2321549232972,
+                  "horizontal": 1028.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 868.2321549232972,
+                  "horizontal": 868.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 708.2321549232972,
+                  "horizontal": 708.2321549232972
+                }
+              ],
+              "horizontalDistance": 708.2321549232972
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 20.95000000000009,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 84.96000000000001,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0.6000000000000008,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 2.4833333333333294,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-preparation-1-settled",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "observationsUsed": 10,
+      "heldMs": 24121.666586000007,
+      "stable": true
+    },
+    {
+      "label": "pause-arm",
+      "attempt": 1,
+      "margin": 48,
+      "initial": {
+        "live": {
+          "observedAt": 303237.09999999986,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 1093.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 62.40000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 964.2321549232972,
+                  "horizontal": 964.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 804.2321549232972,
+                  "horizontal": 804.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 644.2321549232972,
+                  "horizontal": 644.2321549232972
+                }
+              ],
+              "horizontalDistance": 644.2321549232972
+            },
+            {
+              "id": "saketh",
+              "x": 1157.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 1028.2321549232972,
+                  "horizontal": 1028.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 868.2321549232972,
+                  "horizontal": 868.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 708.2321549232972,
+                  "horizontal": 708.2321549232972
+                }
+              ],
+              "horizontalDistance": 708.2321549232972
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 25.19999999999985,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 69.92000000000002,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 1.0500000000000018,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "pause-arm-preparation-1-start",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "accepted": true,
+      "reusedHeldFormation": true
+    }
+  ],
+  "armingCommands": [
+    {
+      "label": "first-arm",
+      "before": {
+        "live": {
+          "observedAt": 287300.3999999999,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 1093.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 69.92000000000002,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 964.2321549232972,
+                  "horizontal": 964.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 804.2321549232972,
+                  "horizontal": 804.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 644.2321549232972,
+                  "horizontal": 644.2321549232972
+                }
+              ],
+              "horizontalDistance": 644.2321549232972
+            },
+            {
+              "id": "saketh",
+              "x": 1157.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 1028.2321549232972,
+                  "horizontal": 1028.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 868.2321549232972,
+                  "horizontal": 868.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 708.2321549232972,
+                  "horizontal": 708.2321549232972
+                }
+              ],
+              "horizontalDistance": 708.2321549232972
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 20.95000000000009,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 84.96000000000001,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0.6000000000000008,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 2.4833333333333294,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm-before-X",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "sent": true,
+      "after": {
+        "live": {
+          "observedAt": 292524.69999999995,
+          "state": "countdown",
+          "reason": "ready",
+          "remaining": 2.6000000000000014,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 1093.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 69.92000000000002,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 964.2321549232972,
+                  "horizontal": 964.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 804.2321549232972,
+                  "horizontal": 804.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 644.2321549232972,
+                  "horizontal": 644.2321549232972
+                }
+              ],
+              "horizontalDistance": 644.2321549232972
+            },
+            {
+              "id": "saketh",
+              "x": 1157.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 1028.2321549232972,
+                  "horizontal": 1028.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 868.2321549232972,
+                  "horizontal": 868.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 708.2321549232972,
+                  "horizontal": 708.2321549232972
+                }
+              ],
+              "horizontalDistance": 708.2321549232972
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 24.49999999999989,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 69.92000000000002,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0.18333333333333385,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "countdown",
+              "remainingSeconds": 2.95,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "first-arm",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      }
+    },
+    {
+      "label": "pause-arm",
+      "before": {
+        "live": {
+          "observedAt": 321680.30000000005,
+          "state": "ready",
+          "reason": "ready",
+          "remaining": 0,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": true,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": true,
+          "companions": [
+            {
+              "id": "karhek",
+              "x": 1093.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 62.40000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 964.2321549232972,
+                  "horizontal": 964.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 804.2321549232972,
+                  "horizontal": 804.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 644.2321549232972,
+                  "horizontal": 644.2321549232972
+                }
+              ],
+              "horizontalDistance": 644.2321549232972
+            },
+            {
+              "id": "saketh",
+              "x": 1157.2321549232972,
+              "y": 512,
+              "order": "hold",
+              "status": "active",
+              "health": 97.44000000000001,
+              "width": 64,
+              "height": 112,
+              "groundedOnFloor": true,
+              "distances": [
+                {
+                  "pod": "hunter",
+                  "body": 1028.2321549232972,
+                  "horizontal": 1028.2321549232972
+                },
+                {
+                  "pod": "karhek",
+                  "body": 868.2321549232972,
+                  "horizontal": 868.2321549232972
+                },
+                {
+                  "pod": "saketh",
+                  "body": 708.2321549232972,
+                  "horizontal": 708.2321549232972
+                }
+              ],
+              "horizontalDistance": 708.2321549232972
+            }
+          ]
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 25.19999999999985,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 69.92000000000002,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 1.0500000000000018,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "ready",
+              "remainingSeconds": 0,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "pause-arm-before-X",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      },
+      "sent": true,
+      "after": {
+        "live": {
+          "observedAt": 333059.69999999995,
+          "state": "countdown",
+          "reason": "unavailable",
+          "remaining": 2.450000000000002,
+          "count": 3,
+          "distance": 1239,
+          "radioDistance": 1596,
+          "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.056Z",
+          "method": "pod",
+          "team": "triad",
+          "assetsReady": "true",
+          "commandEnabled": false,
+          "focused": true,
+          "hidden": false,
+          "canvasFocused": false,
+          "companions": []
+        },
+        "checkpoint": {
+          "generation": 0,
+          "elapsed": 28.34999999999967,
+          "x": 1687.9321303284426,
+          "y": 508,
+          "insertion": {
+            "version": 1,
+            "runId": "jungle-vey:1",
+            "plan": {
+              "version": 1,
+              "method": "pod",
+              "team": "triad"
+            },
+            "origin": {
+              "x": 261,
+              "y": 624
+            },
+            "searchUntil": 10,
+            "patrolIds": [
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "alertedIds": [
+              "jungle-patrol-0",
+              "jungle-patrol-1",
+              "jungle-patrol-3",
+              "jungle-vey:1:insertion-patrol-0"
+            ],
+            "companions": [
+              {
+                "id": "karhek",
+                "x": 1093.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 54.88000000000001,
+                "maxHealth": 100,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 1.0333333333333352,
+                "attackFlash": 0,
+                "invulnerability": 0.11666666666666614,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              },
+              {
+                "id": "saketh",
+                "x": 1157.2321549232972,
+                "y": 512,
+                "width": 64,
+                "height": 112,
+                "health": 97.44000000000001,
+                "maxHealth": 120,
+                "velocityX": 0,
+                "velocityY": 0,
+                "facing": -1,
+                "grounded": true,
+                "climbing": false,
+                "order": "hold",
+                "status": "active",
+                "attackCooldown": 0,
+                "attackFlash": 0,
+                "invulnerability": 0,
+                "blockedSeconds": 0,
+                "jumpTargetX": null
+              }
+            ],
+            "podRecovery": {
+              "version": 1,
+              "phase": "countdown",
+              "remainingSeconds": 2.450000000000002,
+              "destroyedAt": null,
+              "alertedIds": []
+            }
+          }
+        },
+        "canvasMounts": 1,
+        "label": "armed-paused",
+        "podAnchors": [
+          {
+            "id": "hunter",
+            "x": 129,
+            "y": 624
+          },
+          {
+            "id": "karhek",
+            "x": 289,
+            "y": 624
+          },
+          {
+            "id": "saketh",
+            "x": 449,
+            "y": 624
+          }
+        ]
+      }
+    }
+  ],
+  "latestHuntObservation": {
+    "live": {
+      "observedAt": 5307.59999999986,
+      "state": "absent",
+      "reason": "unavailable",
+      "remaining": 0,
+      "count": 0,
+      "distance": 0,
+      "radioDistance": 0,
+      "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.055Z",
+      "method": "ship",
+      "team": "solo",
+      "assetsReady": "false",
+      "commandEnabled": false,
+      "focused": true,
+      "hidden": false,
+      "canvasFocused": true,
+      "companions": []
+    },
+    "checkpoint": {
+      "generation": 0,
+      "elapsed": 0,
+      "x": 225,
+      "y": 508,
+      "insertion": {
+        "version": 1,
+        "runId": "jungle-vey:1",
+        "plan": {
+          "version": 1,
+          "method": "ship",
+          "team": "solo"
+        },
+        "origin": {
+          "x": 261,
+          "y": 624
+        },
+        "searchUntil": 35,
+        "patrolIds": [
+          "jungle-vey:1:insertion-patrol-0",
+          "jungle-vey:1:insertion-patrol-2"
+        ],
+        "alertedIds": [
+          "jungle-patrol-0",
+          "jungle-patrol-1",
+          "jungle-patrol-3",
+          "jungle-vey:1:insertion-patrol-0",
+          "jungle-vey:1:insertion-patrol-2"
+        ],
+        "companions": []
+      }
+    },
+    "canvasMounts": 1,
+    "label": "landed-ship-after-X",
+    "podAnchors": []
+  },
+  "latestArrivalObservation": {
+    "label": "ready",
+    "run": "dev-arrival:jungle-vey:2000-01-01T00:00:00.055Z",
+    "elapsed": 100,
+    "status": "playing",
+    "shot": "orbit",
+    "method": "ship",
+    "team": "solo"
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "missingAssets": [],
+  "requestedAssets": [
+    "/audio/manifest.json",
+    "/audio/sfx/armor-repair/berceau.wav",
+    "/audio/sfx/ceremony-cohort-response/cohort-response.wav",
+    "/audio/sfx/ceremony-rack/threshold-metal.wav",
+    "/audio/sfx/cloak-off/v54.wav",
+    "/audio/sfx/cloak-on/v54.wav",
+    "/audio/sfx/defeat/v54.wav",
+    "/audio/sfx/enemy-alert/v54.wav",
+    "/audio/sfx/footstep/v54.wav",
+    "/audio/sfx/hit/v54.wav",
+    "/audio/sfx/jump/v54.wav",
+    "/audio/sfx/mask-off/v54.wav",
+    "/audio/sfx/mask-on/v54.wav",
+    "/audio/sfx/medicomp/v54.wav",
+    "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3",
+    "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3",
+    "/audio/sfx/mimicry-congo-releve/releve-voix.mp3",
+    "/audio/sfx/netgun/v54.wav",
+    "/audio/sfx/objective/v54.wav",
+    "/audio/sfx/plasma/v54.wav",
+    "/audio/sfx/scan/v54.wav",
+    "/audio/sfx/select/v54.wav",
+    "/audio/sfx/slash/v54.wav",
+    "/audio/sfx/snare/v54.wav",
+    "/audio/sfx/trophy/v54.wav",
+    "/audio/sfx/ui/v54.wav",
+    "/audio/sfx/victory/v54.wav",
+    "/audio/sfx/weapon-switch/v54.wav",
+    "/game/assets/v15/trophies/trophy-vey.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-balise-de-clan-profanee.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-glande-a-aiguillons.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-iris-thermosensible.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-n-ud-sensoriel.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-racinaire.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-rostre-fouisseur.webp",
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-vertebres-articulees.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-02-hooked.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-03-forked.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-04-interrupted.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-05-paired.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-field-ladder-04-interrupted.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-01-straight.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-02-hooked.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-03-forked.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-04-interrupted.webp",
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-05-paired.webp",
+    "/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-03-pierced.webp",
+    "/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-02-broad.webp",
+    "/game/assets/v19/biome-decor/jungle/haz/haz-collapsing-branch-04-cyclic.webp",
+    "/game/assets/v19/biome-decor/jungle/haz/haz-spectral-flare-tripwire-05-unstable.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-02-pair.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-03-cluster.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-04-fallen.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-05-evidence.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-03-cluster.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-04-fallen.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-05-evidence.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-02-pair.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-03-cluster.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-04-fallen.webp",
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-05-evidence.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-01-low-wide.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-05-tiered.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-02-high-narrow.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-04-broken.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-05-tiered.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-01-low-wide.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-02-high-narrow.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-04-broken.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-05-tiered.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-02-high-narrow.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-03-forked.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-04-broken.webp",
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-05-tiered.webp",
+    "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-02-trail.webp",
+    "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-04-crater.webp",
+    "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-02-trail.webp",
+    "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-03-ridge.webp",
+    "/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+    "/game/assets/v2/environments/jungle/layers/far-lake.webp",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/braided.webp",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/ringed.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+    "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+    "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+    "/game/backgrounds/jungle-multiscreen-v6.png",
+    "/game/cinematics/batch-01-20261105/arrival-foot-contact-jungle.webp",
+    "/game/cinematics/batch-01-20261105/arrival-fragment-jungle-a.webp",
+    "/game/cinematics/batch-01-20261105/arrival-fragment-jungle-b.webp",
+    "/game/cinematics/batch-01-20261105/arrival-impact-front-jungle.webp",
+    "/game/cinematics/batch-01-20261105/arrival-impact-settle-jungle.webp",
+    "/game/cinematics/batch-01-20261105/arrival-pod-flight-glow-reinforcement.webp",
+    "/game/cinematics/batch-01-20261105/arrival-pod-ground-glow-reinforcement.webp",
+    "/game/cinematics/batch-01-20261105/arrival-ship-ground-wash-jungle.webp",
+    "/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp",
+    "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+    "/game/hud/field/chronometer.webp",
+    "/game/hud/field/cloak-off.webp",
+    "/game/hud/field/endurance.webp",
+    "/game/hud/field/energy.webp",
+    "/game/hud/field/integrity.webp",
+    "/game/hud/v202/objective-scanner.webp",
+    "/game/interface/v213/biomasks/jungle.webp",
+    "/game/planet-arrival/pod-flight-rear-v2.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-bank-dorsal-shallow.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-bank-dorsal.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-bank-ventral-shallow.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-bank-ventral.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-engine-core.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-engine-plume.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-forward-quarter-shallow.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-forward-quarter.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-rear-quarter-shallow.webp",
+    "/game/planet-arrival/ship-motion-v1/classic-rear-quarter.webp",
+    "/game/planet-arrival/v1/atmosphere-clouds.webp",
+    "/game/planet-arrival/v1/heat-trail.webp",
+    "/game/planet-arrival/v1/pod-flight.webp",
+    "/game/planet-arrival/v1/pod-ground.webp",
+    "/game/planet-arrival/v1/release-jet.webp",
+    "/game/planet-arrival/v1/space.webp",
+    "/game/planet-arrival/v2/impact-fragment.webp",
+    "/game/planet-arrival/v2/pod-hatch-interior.webp",
+    "/game/planet-arrival/v2/pod-hatch.webp",
+    "/game/planet-arrival/v2/vent-vapor-thin.webp",
+    "/game/planet-arrival/v2/vent-vapor.webp",
+    "/game/planet-arrival/v200/descents/classic-predator-spaceship.webp",
+    "/game/planet-arrival/v200/horizons/jungle.webp",
+    "/game/planet-arrival/v3/pod-destruction-core.webp",
+    "/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+    "/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+    "/game/planet-arrival/v3/pod-destruction-scorch.webp",
+    "/game/planet-arrival/v3/pod-destruction-smoke.webp",
+    "/game/planet-arrival/v3/pod-entry-bow-shock.webp",
+    "/game/planet-arrival/v3/pod-entry-plasma-wake.webp",
+    "/game/planet-arrival/v3/pod-flight-core.webp",
+    "/game/planets/v10/planet-oseris-iv.webp",
+    "/game/props/v4/crown-platform.png",
+    "/game/props/v4/expedition-platform.png",
+    "/game/props/v4/foreground-ferns.png",
+    "/game/props/v4/root-platform.png",
+    "/game/props/v4/ruin-platform.png",
+    "/game/props/v4/tree-trunk.png",
+    "/game/rituals/v270/flayed-human.png",
+    "/game/rituals/v270/human-skull.png",
+    "/game/ships/v12/classic-predator-spaceship.webp",
+    "/game/sprites/bad-blood.webp",
+    "/game/sprites/cryostalker.webp",
+    "/game/sprites/hunter.webp",
+    "/game/sprites/mercenary.webp",
+    "/game/sprites/v4/bad-blood-initiate.png",
+    "/game/sprites/v4/commandante-vey.png",
+    "/game/sprites/v4/cryostalker-brute.png",
+    "/game/sprites/v4/cryostalker-runner.png",
+    "/game/sprites/v4/heavy.png",
+    "/game/sprites/v4/rifle-soldier.png",
+    "/game/sprites/v4/scout.png",
+    "/game/sprites/v6/masks-trophies-atlas.png",
+    "/game/sprites/v6/prey-atlas.png",
+    "/game/sprites/v6/ranks-lasers-atlas.png",
+    "/game/sprites/v6/ships-atlas.png",
+    "/game/sprites/v62/heads/classic-head.png",
+    "/game/sprites/v62/masks/jungle.png",
+    "/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png",
+    "/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/carnivore-vine-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/coil-serpent-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/needle-frog-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/root-burrower-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/sentinel-orchid-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/strangler-fig-sheet.png",
+    "/game/sprites/v8/ecology/oseris-iv/walking-mangrove-sheet.png",
+    "/game/vfx/v209/oseris-iv/ambiance.webp",
+    "/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+    "/game/vfx/v209/oseris-iv/extraction.webp",
+    "/game/vfx/v209/oseris-iv/impact.webp",
+    "/game/vfx/v209/oseris-iv/mort-boss.webp"
+  ],
+  "passed": null,
+  "failure": null
+}

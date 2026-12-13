@@ -1,0 +1,44 @@
+✔ projection uses the saved operation clock and identifies each physical transfer (3.196557ms)
+✔ optical faults stay on the borders and reduced motion freezes their pattern (0.762772ms)
+✔ only the referenced hose-equipped mask emits air release, including reduced motion (0.338497ms)
+✔ hands meet the fitted mask at detach and seat in both facings and at every output scale (5.066165ms)
+✔ all six production body fits and both head families retain real rim contact (108.228827ms)
+✔ carried texture follows the actual grip and the registered drawing adapter applies fitting exactly once (1.092917ms)
+✔ ground pickup has real palm contact, planted feet and a continuous texture transfer (2.674856ms)
+✔ legacy full-canvas masks use the face rim rather than a transparent atlas corner (0.187761ms)
+✔ dropping a stored mask starts at the belt and never returns it to the face (0.618727ms)
+✔ vapor and damage balance their canvas scopes and remain bounded without random particle clocks (0.730373ms)
+✔ mechanical events map to bounded original synthesis and unknown events do not produce sound (0.308242ms)
+✔ the unchanged Isles scene restores each persistent bed after the native pause/resume transport (23.291195ms)
+✔ the first successful user unlock starts the existing scene after its pre-gesture request was refused (4.829602ms)
+✔ pause ignores environment/one-shot updates and cannot defer a burst, alarm or footstep into resume (9.549949ms)
+✔ the real engine and rotor panners follow the listener and nearest source without restarting their loops (4.331906ms)
+✔ synthesized Isles music and beats follow the music bus while effects remain independently muted (3.473771ms)
+✔ scene channel bus selection preserves the default effects route, shared pause and disposal ownership (0.395843ms)
+✔ a pause/dispose while unlock is pending cannot bring an obsolete loop back (1.006537ms)
+✔ the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (149.551752ms)
+✔ the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (923.45497ms)
+✔ both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (1447.868867ms)
+✔ the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (3.482324ms)
+✔ a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (2933.638625ms)
+✔ the additive transition still rejects corruption in any of the original 38 recordings (1718.986866ms)
+✔ the atomic producer transition binds its exact source tree, parent and current HEAD producer (61.8407ms)
+✔ the atomic writer reproduces the exact same manifest and returns the historical receipt unchanged (1727.70158ms)
+✔ the atomic transition rejects the previous writer, changed code, stale HEAD and fabricated source provenance (23.123735ms)
+✔ the current atomic receipt still requires the historical producer and all original audio pins (1230.622781ms)
+✔ the exact V280 scene-bus sound source reproduces all 81 slots and returns every historical receipt unchanged (1810.302642ms)
+✔ the V280 continuation rejects altered sound, stale HEAD and fabricated commit provenance before reproduction (1.452315ms)
+✔ the V280 source continuation still requires the historical pins and every original or copied recording (1969.698535ms)
+✔ the published composition preserves V280 and all historical receipts while reproducing 81 recorded slots (1701.386032ms)
+✔ the composed continuation rejects a stale component source, altered sound and fabricated provenance (24.817941ms)
+✔ the composed continuation still rejects altered V280 history and missing or corrupted recordings (1485.011238ms)
+✔ all nine procedural biomask cues reach GameAudio with distinct bounded synthesis on its effects clock (1.136221ms)
+✔ procedural biomask cues keep suspended transport silent and never duplicate an available recording (0.215583ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18141.530197

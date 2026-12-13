@@ -1,0 +1,1328 @@
+{
+  "schema": 1,
+  "source": "public/game/assets/fps/grips-v2/classic-a.png",
+  "sha256": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+  "width": 1024,
+  "height": 1536,
+  "format": "2columns-by-4rows",
+  "measurements": "All coordinates are absolute source pixels. Source inspected with view_image; palms/fingers classified from the pixels, not prompt labels. Numeric contacts and masks are working estimates requiring composition review, not canonical weapon-specific validation.",
+  "alphaAudit": {
+    "maxAlpha": 254,
+    "totalPixels": 1572864,
+    "alphaZero": 1086854,
+    "alphaAtLeast200": 423910,
+    "alphaAtLeast240": 419093
+  },
+  "exitPolicy": "The full contiguous alpha>=200 lower forearm section is measured at rowEnd-2; rowEnd-1 in rows1–3 is nearly transparent edge antialiasing. ExitRowAudit also records alpha1/8 extents. Perceptible alpha8 extends only1–2pixels beyond the core; isolated alpha1 flecks are not anatomy. Both complete core endpoints must project below the viewport with padding; do not lengthen/paint the source.",
+  "status": "generated-unvalidated; geometry-measured; not-certified-1to1",
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "side": "left",
+      "role": "precision-c-wrap",
+      "suggestedPose": "precision",
+      "grip": [
+        337,
+        100
+      ],
+      "gripKind": "thumb-index-opening",
+      "wrist": [
+        236,
+        194
+      ],
+      "exit": [
+        [
+          72,
+          382
+        ],
+        [
+          245,
+          382
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            262,
+            20
+          ],
+          [
+            350,
+            15
+          ],
+          [
+            375,
+            47
+          ],
+          [
+            335,
+            65
+          ],
+          [
+            334,
+            124
+          ],
+          [
+            315,
+            146
+          ],
+          [
+            286,
+            139
+          ],
+          [
+            301,
+            103
+          ],
+          [
+            295,
+            70
+          ],
+          [
+            257,
+            59
+          ]
+        ],
+        [
+          [
+            291,
+            150
+          ],
+          [
+            330,
+            132
+          ],
+          [
+            354,
+            103
+          ],
+          [
+            375,
+            106
+          ],
+          [
+            380,
+            129
+          ],
+          [
+            363,
+            161
+          ],
+          [
+            334,
+            181
+          ],
+          [
+            298,
+            180
+          ]
+        ]
+      ],
+      "note": "C-shaped thumb/index aperture with three inner curled fingers. It may accept a narrow handle, but the source contains neither an actual pistol nor a trigger.",
+      "crop": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "gripAlpha": 0,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        228,
+        229
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 69,
+          "max": 254,
+          "count": 184,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 71,
+          "max": 246,
+          "count": 176,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 72,
+          "max": 245,
+          "count": 174,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 73,
+          "max": 244,
+          "count": 172,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "side": "right",
+      "role": "precision-c-wrap",
+      "suggestedPose": "precision",
+      "grip": [
+        687,
+        100
+      ],
+      "gripKind": "thumb-index-opening",
+      "wrist": [
+        788,
+        194
+      ],
+      "exit": [
+        [
+          780,
+          382
+        ],
+        [
+          952,
+          382
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            762,
+            21
+          ],
+          [
+            674,
+            16
+          ],
+          [
+            650,
+            48
+          ],
+          [
+            689,
+            65
+          ],
+          [
+            691,
+            123
+          ],
+          [
+            710,
+            145
+          ],
+          [
+            739,
+            139
+          ],
+          [
+            725,
+            103
+          ],
+          [
+            731,
+            69
+          ],
+          [
+            767,
+            60
+          ]
+        ],
+        [
+          [
+            733,
+            151
+          ],
+          [
+            692,
+            132
+          ],
+          [
+            669,
+            103
+          ],
+          [
+            648,
+            106
+          ],
+          [
+            644,
+            130
+          ],
+          [
+            661,
+            161
+          ],
+          [
+            690,
+            181
+          ],
+          [
+            727,
+            180
+          ]
+        ]
+      ],
+      "note": "Independently placed right-hand contacts and occlusion boundaries on the right source cell, not a runtime flip.",
+      "crop": [
+        512,
+        0,
+        512,
+        384
+      ],
+      "gripAlpha": 0,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        252,
+        239
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 775,
+          "max": 956,
+          "count": 181,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 779,
+          "max": 953,
+          "count": 175,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 780,
+          "max": 952,
+          "count": 173,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 780,
+          "max": 950,
+          "count": 171,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "side": "left",
+      "role": "angled-wrap-index-extended",
+      "suggestedPose": "angled",
+      "grip": [
+        325,
+        522
+      ],
+      "gripKind": "occluded-palm-socket",
+      "wrist": [
+        239,
+        558
+      ],
+      "exit": [
+        [
+          71,
+          766
+        ],
+        [
+          244,
+          766
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            260,
+            451
+          ],
+          [
+            307,
+            422
+          ],
+          [
+            368,
+            405
+          ],
+          [
+            402,
+            416
+          ],
+          [
+            404,
+            435
+          ],
+          [
+            360,
+            438
+          ],
+          [
+            326,
+            467
+          ],
+          [
+            305,
+            489
+          ],
+          [
+            265,
+            493
+          ]
+        ],
+        [
+          [
+            294,
+            479
+          ],
+          [
+            339,
+            474
+          ],
+          [
+            367,
+            489
+          ],
+          [
+            368,
+            522
+          ],
+          [
+            341,
+            533
+          ],
+          [
+            347,
+            551
+          ],
+          [
+            335,
+            576
+          ],
+          [
+            310,
+            588
+          ],
+          [
+            292,
+            577
+          ],
+          [
+            310,
+            550
+          ],
+          [
+            288,
+            541
+          ]
+        ]
+      ],
+      "note": "Index is extended along the upper silhouette; lower fingers curl under an angled grasp. This is not a source-attested finger pressing a trigger.",
+      "crop": [
+        0,
+        384,
+        512,
+        384
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        237,
+        228
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 66,
+          "max": 457,
+          "count": 198,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 69,
+          "max": 245,
+          "count": 177,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 71,
+          "max": 244,
+          "count": 174,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 72,
+          "max": 243,
+          "count": 172,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            333,
+            487
+          ],
+          [
+            315,
+            554
+          ]
+        ],
+        "widthPx": 36,
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "side": "right",
+      "role": "angled-wrap-index-extended",
+      "suggestedPose": "angled",
+      "grip": [
+        698,
+        522
+      ],
+      "gripKind": "occluded-palm-socket",
+      "wrist": [
+        784,
+        558
+      ],
+      "exit": [
+        [
+          779,
+          766
+        ],
+        [
+          954,
+          766
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            763,
+            452
+          ],
+          [
+            716,
+            423
+          ],
+          [
+            656,
+            405
+          ],
+          [
+            620,
+            416
+          ],
+          [
+            620,
+            436
+          ],
+          [
+            664,
+            439
+          ],
+          [
+            697,
+            468
+          ],
+          [
+            719,
+            490
+          ],
+          [
+            759,
+            493
+          ]
+        ],
+        [
+          [
+            730,
+            479
+          ],
+          [
+            685,
+            474
+          ],
+          [
+            657,
+            490
+          ],
+          [
+            656,
+            522
+          ],
+          [
+            684,
+            533
+          ],
+          [
+            676,
+            551
+          ],
+          [
+            688,
+            575
+          ],
+          [
+            713,
+            588
+          ],
+          [
+            733,
+            577
+          ],
+          [
+            714,
+            550
+          ],
+          [
+            736,
+            541
+          ]
+        ]
+      ],
+      "note": "Right source has its own wrist/grasp placement; curled underside fingers are preserved for foreground redraw.",
+      "crop": [
+        512,
+        384,
+        512,
+        384
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        242,
+        215
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 648,
+          "max": 957,
+          "count": 188,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 778,
+          "max": 955,
+          "count": 178,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 779,
+          "max": 954,
+          "count": 176,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 779,
+          "max": 953,
+          "count": 175,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            690,
+            487
+          ],
+          [
+            706,
+            554
+          ]
+        ],
+        "widthPx": 36,
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "side": "left",
+      "role": "underhand-open-cradle",
+      "suggestedPose": "underhand",
+      "grip": [
+        298,
+        901
+      ],
+      "gripKind": "palm-bed-support",
+      "wrist": [
+        246,
+        956
+      ],
+      "exit": [
+        [
+          72,
+          1150
+        ],
+        [
+          254,
+          1150
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            273,
+            835
+          ],
+          [
+            295,
+            811
+          ],
+          [
+            313,
+            823
+          ],
+          [
+            317,
+            850
+          ],
+          [
+            337,
+            812
+          ],
+          [
+            355,
+            816
+          ],
+          [
+            368,
+            858
+          ],
+          [
+            380,
+            830
+          ],
+          [
+            401,
+            833
+          ],
+          [
+            412,
+            867
+          ],
+          [
+            402,
+            892
+          ],
+          [
+            372,
+            916
+          ],
+          [
+            311,
+            926
+          ],
+          [
+            287,
+            906
+          ]
+        ],
+        [
+          [
+            199,
+            806
+          ],
+          [
+            230,
+            795
+          ],
+          [
+            258,
+            805
+          ],
+          [
+            260,
+            823
+          ],
+          [
+            240,
+            844
+          ],
+          [
+            228,
+            877
+          ],
+          [
+            245,
+            903
+          ],
+          [
+            228,
+            923
+          ],
+          [
+            202,
+            890
+          ],
+          [
+            192,
+            855
+          ]
+        ]
+      ],
+      "note": "Visible palm faces upward. Useful as a supporting cradle; not a closed cylindrical handle or a trigger grip.",
+      "crop": [
+        0,
+        768,
+        512,
+        384
+      ],
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        249,
+        220
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 68,
+          "max": 409,
+          "count": 190,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 71,
+          "max": 255,
+          "count": 185,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 72,
+          "max": 254,
+          "count": 183,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 72,
+          "max": 253,
+          "count": 182,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "side": "right",
+      "role": "underhand-open-cradle",
+      "suggestedPose": "underhand",
+      "grip": [
+        724,
+        901
+      ],
+      "gripKind": "palm-bed-support",
+      "wrist": [
+        778,
+        956
+      ],
+      "exit": [
+        [
+          772,
+          1150
+        ],
+        [
+          954,
+          1150
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            751,
+            835
+          ],
+          [
+            729,
+            811
+          ],
+          [
+            711,
+            823
+          ],
+          [
+            707,
+            850
+          ],
+          [
+            687,
+            812
+          ],
+          [
+            669,
+            816
+          ],
+          [
+            656,
+            858
+          ],
+          [
+            644,
+            830
+          ],
+          [
+            623,
+            833
+          ],
+          [
+            612,
+            867
+          ],
+          [
+            622,
+            892
+          ],
+          [
+            652,
+            916
+          ],
+          [
+            713,
+            926
+          ],
+          [
+            737,
+            906
+          ]
+        ],
+        [
+          [
+            825,
+            806
+          ],
+          [
+            794,
+            795
+          ],
+          [
+            766,
+            805
+          ],
+          [
+            764,
+            823
+          ],
+          [
+            784,
+            844
+          ],
+          [
+            796,
+            877
+          ],
+          [
+            779,
+            903
+          ],
+          [
+            796,
+            923
+          ],
+          [
+            822,
+            890
+          ],
+          [
+            832,
+            855
+          ]
+        ]
+      ],
+      "note": "Right palm cup; fingers and thumb supply separate foreground boundaries around a supported item.",
+      "crop": [
+        512,
+        768,
+        512,
+        384
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        249,
+        246
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 581,
+          "max": 957,
+          "count": 194,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 770,
+          "max": 955,
+          "count": 186,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 772,
+          "max": 954,
+          "count": 183,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 772,
+          "max": 954,
+          "count": 183,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "side": "left",
+      "role": "transverse-closed-wrap",
+      "suggestedPose": "horizontal",
+      "grip": [
+        345,
+        1250
+      ],
+      "gripKind": "occluded-palm-socket",
+      "wrist": [
+        245,
+        1325
+      ],
+      "exit": [
+        [
+          60,
+          1534
+        ],
+        [
+          250,
+          1534
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            262,
+            1198
+          ],
+          [
+            306,
+            1184
+          ],
+          [
+            350,
+            1193
+          ],
+          [
+            378,
+            1210
+          ],
+          [
+            391,
+            1231
+          ],
+          [
+            382,
+            1251
+          ],
+          [
+            347,
+            1243
+          ],
+          [
+            328,
+            1221
+          ],
+          [
+            286,
+            1223
+          ]
+        ],
+        [
+          [
+            325,
+            1233
+          ],
+          [
+            361,
+            1238
+          ],
+          [
+            391,
+            1255
+          ],
+          [
+            399,
+            1271
+          ],
+          [
+            379,
+            1293
+          ],
+          [
+            344,
+            1295
+          ],
+          [
+            318,
+            1278
+          ],
+          [
+            316,
+            1259
+          ]
+        ]
+      ],
+      "note": "Closed transverse fist. No transparent tunnel is painted; shaft must be drawn over the palm and under the source finger/thumb masks.",
+      "crop": [
+        0,
+        1152,
+        512,
+        384
+      ],
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        229,
+        250
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 49,
+          "max": 254,
+          "count": 204,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 59,
+          "max": 251,
+          "count": 193,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 60,
+          "max": 250,
+          "count": 191,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 62,
+          "max": 250,
+          "count": 189,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "side": "right",
+      "role": "transverse-closed-wrap",
+      "suggestedPose": "horizontal",
+      "grip": [
+        678,
+        1252
+      ],
+      "gripKind": "occluded-palm-socket",
+      "wrist": [
+        780,
+        1325
+      ],
+      "exit": [
+        [
+          776,
+          1534
+        ],
+        [
+          965,
+          1534
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            762,
+            1198
+          ],
+          [
+            718,
+            1184
+          ],
+          [
+            674,
+            1193
+          ],
+          [
+            646,
+            1210
+          ],
+          [
+            633,
+            1231
+          ],
+          [
+            642,
+            1251
+          ],
+          [
+            677,
+            1243
+          ],
+          [
+            696,
+            1221
+          ],
+          [
+            738,
+            1223
+          ]
+        ],
+        [
+          [
+            699,
+            1233
+          ],
+          [
+            663,
+            1238
+          ],
+          [
+            633,
+            1255
+          ],
+          [
+            625,
+            1271
+          ],
+          [
+            645,
+            1293
+          ],
+          [
+            680,
+            1295
+          ],
+          [
+            706,
+            1278
+          ],
+          [
+            708,
+            1259
+          ]
+        ]
+      ],
+      "note": "Closed right-hand transverse wrap; does not certify a weapon-specific grasp until actual handle alignment and occlusion are inspected.",
+      "crop": [
+        512,
+        1152,
+        512,
+        384
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        251,
+        247
+      ],
+      "exitRowAudit": [
+        {
+          "threshold": 1,
+          "min": 769,
+          "max": 968,
+          "count": 199,
+          "continuous": false
+        },
+        {
+          "threshold": 8,
+          "min": 774,
+          "max": 966,
+          "count": 193,
+          "continuous": true
+        },
+        {
+          "threshold": 200,
+          "min": 776,
+          "max": 965,
+          "count": 190,
+          "continuous": true
+        },
+        {
+          "threshold": 240,
+          "min": 776,
+          "max": 965,
+          "count": 190,
+          "continuous": true
+        }
+      ],
+      "coordinateUncertaintyPx": {
+        "grip": 8,
+        "wrist": 6,
+        "foreground": 8,
+        "exit": 0
+      }
+    }
+  ]
+}

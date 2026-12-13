@@ -1,0 +1,191 @@
+TAP version 13
+# Subtest: the actual arsenal section initially mounts twelve models with native defaults and bounded navigation
+ok 1 - the actual arsenal section initially mounts twelve models with native defaults and bounded navigation
+  ---
+  duration_ms: 44.484342
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 2 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 20.735277
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 3 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 15.842531
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear
+ok 4 - each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear
+  ---
+  duration_ms: 2154.929697
+  type: 'test'
+  ...
+# 241 equipped models; 62 modular visuals and all 228 component images checked
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 5 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 23.728093
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 6 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 5.778851
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 7 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 2.712013
+  type: 'test'
+  ...
+# Subtest: complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts
+ok 8 - complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts
+  ---
+  duration_ms: 109.986578
+  type: 'test'
+  ...
+# Subtest: independent articulated arms replace only the support and retain a complete legacy or selected native cannon
+ok 9 - independent articulated arms replace only the support and retain a complete legacy or selected native cannon
+  ---
+  duration_ms: 31.187408
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources
+ok 10 - the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources
+  ---
+  duration_ms: 1.02292
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 11 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 9.819735
+  type: 'test'
+  ...
+# Subtest: legacy appearances stay additive and malformed produced references disappear
+ok 12 - legacy appearances stay additive and malformed produced references disappear
+  ---
+  duration_ms: 11.473526
+  type: 'test'
+  ...
+# Subtest: an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+ok 13 - an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+  ---
+  duration_ms: 1.818798
+  type: 'test'
+  ...
+# Subtest: a reduced catalogue retains explicit choices and falls back within the correct family
+ok 14 - a reduced catalogue retains explicit choices and falls back within the correct family
+  ---
+  duration_ms: 0.39161
+  type: 'test'
+  ...
+# Subtest: LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+ok 15 - LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+  ---
+  duration_ms: 13.429991
+  type: 'test'
+  ...
+# Subtest: every model selection survives the real campaign serializer and reload
+ok 16 - every model selection survives the real campaign serializer and reload
+  ---
+  duration_ms: 198.004033
+  type: 'test'
+  ...
+# Subtest: LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+ok 17 - LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+  ---
+  duration_ms: 8.497263
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+ok 18 - LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+  ---
+  duration_ms: 7.432481
+  type: 'test'
+  ...
+# Subtest: existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+ok 19 - existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+  ---
+  duration_ms: 1.515612
+  type: 'test'
+  ...
+# Subtest: failed durable writes report failure even when a selection reducer succeeded
+ok 20 - failed durable writes report failure even when a selection reducer succeeded
+  ---
+  duration_ms: 0.958703
+  type: 'test'
+  ...
+# Subtest: the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+ok 21 - the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+  ---
+  duration_ms: 1.652949
+  type: 'test'
+  ...
+# Subtest: four identities and the named Skinner outfit use complete movable anatomy in the live catalogue
+ok 22 - four identities and the named Skinner outfit use complete movable anatomy in the live catalogue
+  ---
+  duration_ms: 31.424746
+  type: 'test'
+  ...
+# Subtest: out-of-atlas, fractional and mismatched source declarations fail closed
+ok 23 - out-of-atlas, fractional and mismatched source declarations fail closed
+  ---
+  duration_ms: 10.125175
+  type: 'test'
+  ...
+# Subtest: the rat outfit starts with its face, hood and scarf while its metal biomask stays optional
+ok 24 - the rat outfit starts with its face, hood and scarf while its metal biomask stays optional
+  ---
+  duration_ms: 94.950423
+  type: 'test'
+  ...
+# Subtest: marks and independent face coverings persist while reduced gore retains the anatomy
+ok 25 - marks and independent face coverings persist while reduced gore retains the anatomy
+  ---
+  duration_ms: 13.60801
+  type: 'test'
+  ...
+# Subtest: the six real arsenal models expose only their own native views and retain exact bytes
+ok 26 - the six real arsenal models expose only their own native views and retain exact bytes
+  ---
+  duration_ms: 25.008013
+  type: 'test'
+  ...
+# Subtest: the real DOM rig uses source viewports for selected parts instead of whole atlas sheets
+ok 27 - the real DOM rig uses source viewports for selected parts instead of whole atlas sheets
+  ---
+  duration_ms: 9.302236
+  type: 'test'
+  ...
+# Subtest: complete static wristblade housings replace borrowed gauntlets only while deployed
+ok 28 - complete static wristblade housings replace borrowed gauntlets only while deployed
+  ---
+  duration_ms: 53.449267
+  type: 'test'
+  ...
+# Subtest: Homeworld DOM and foot or mounted Canvas respect reduced gore without dropping anatomy
+ok 29 - Homeworld DOM and foot or mounted Canvas respect reduced gore without dropping anatomy
+  ---
+  duration_ms: 71.772436
+  type: 'test'
+  ...
+# Subtest: browser: DOM, hunting cutouts and Homeworld traversal share atlas cells, pigments and mirrored poses
+ok 30 - browser: DOM, hunting cutouts and Homeworld traversal share atlas cells, pigments and mirrored poses
+  ---
+  duration_ms: 4802.683172
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13301.777921

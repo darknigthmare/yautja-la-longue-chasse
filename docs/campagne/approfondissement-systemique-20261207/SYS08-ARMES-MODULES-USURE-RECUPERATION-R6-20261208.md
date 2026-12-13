@@ -178,3 +178,15 @@ Les effets doivent communiquer l’état sans masquer la cible : départ depuis 
 Les douze recettes contrôlent obtention, montage, plasma, mêlée, consommation, projectile, panne, forge, réception, reliquat, reprise et isolement des modes. Leurs préconditions et attendus ne sont pas des résultats joués. Les sources du catalogue renvoient uniquement aux symboles inspectés du parent ; les avancées de branches sont référencées séparément ci-dessus.
 
 **Aucun runtime, asset, build, scénario navigateur ou test de combat n’a été exécuté ou modifié par R6 SYS-08.** Les contrôles portent sur documents, identifiants, dépendances, graphes et références ; ils ne changent aucun statut artistique ou de gameplay historique.
+
+## Raccord partiel Flaying Tool — 11 décembre 2026
+
+`SYS08-R6-08` passe à `partially-implemented` pour le seul entretien du Flaying Tool, avec commande et remise au poste physique. La présence au poste, l’état attendu de l’outil et le devis courant sont revérifiés avant l’écriture native ; paiement et commande sont confirmés ensemble. Une reprise ou un accusé perdu ne déclenche pas un second paiement. Ce raccord ne soigne pas le porteur et ne rend ni munitions ni énergie.
+
+Les trois postes physiques couverts sont l’Atelier des parures (`deep-forge/forge-service`), l’Échoppe d’équipement (`market-armory/market-service`) et l’armurerie murale du vaisseau personnel actuellement possédé et sélectionné (`wall-armory`). Aucun poste de clan supplémentaire n’est créé par ce raccord.
+
+Preuves propres : [PR 326, source `8782a9898e3e9e8f8746c972a44dd0ea3d005c02`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/8782a9898e3e9e8f8746c972a44dd0ea3d005c02), qualification dédiée de 157 tests Node et parcours navigateur du [workflow de service](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48700772192). Le [raccord de code cumulé `11014c2db38928b0743f797b8121c793ac2b68f9`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/11014c2db38928b0743f797b8121c793ac2b68f9) réunit Forge V2 et le raccord V266 du poignet droit ; sa qualification commune dix lots reste **pending**. Les résultats propres d’un lot ne sont pas attribués à cette révision cumulée.
+
+Les priorités, dépendances et critères d’acceptation du suivi R7 sont conservés. Ce statut partiel ne déclare ni achèvement global de la forge ou du stock par lots, ni validation des douze recettes de ce chapitre, ni validation artistique.
+
+Les besoins de forge générale, de matières et de récupération demeurent ouverts, notamment `SYS08-R6-02`, `SYS08-R6-07` et `SYS09-R3-05`. L’acceptation complète de `SYS08-R6-08` reste à qualifier sur ce périmètre plus large.

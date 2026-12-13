@@ -207,16 +207,43 @@ test('a separate output volume with sufficient measured capacity does not reclai
  await fs.writeFile(path.join(root,'.git','objects','pack-copy'),'retained-clone');
  const result=await reclaimBuildFixtureV87({fixtureRoot:root,sameVolume:false,measure:async()=>1_000_000});
  assert.equal(result.sameVolume,false);assert.equal(result.ephemeralClone.files,0);
+ assert.equal(result.cache.files,0);
+ assert.equal(await fs.readFile(path.join(root,'.next','cache','keep.bin'),'utf8'),'cache-not-touched');
  assert.equal(result.freeBytesAfter,1_000_000);
  assert.equal(await fs.readFile(path.join(root,'.git','objects','pack-copy'),'utf8'),'retained-clone');
  assert.equal(await fs.readFile(files.source,'utf8'),'native');assert.equal(await fs.readFile(files.target,'utf8'),'native');
 });
 
-test('an insufficient separate output volume fails without deleting source clone objects or static assets',async t=>{
+test('different device IDs may share capacity: only measured destination space after compiler-cache cleanup permits the copy',async t=>{
  const root=await fixture(t),files=await pair(root,'sprite.png',Buffer.from('native'));
  await fs.mkdir(path.join(root,'.git','objects'),{recursive:true});
  await fs.writeFile(path.join(root,'.git','objects','pack-copy'),'retained-clone');
- await assert.rejects(reclaimBuildFixtureV87({fixtureRoot:root,sameVolume:false,measure:async()=>0}),/Final static copy requires 6 free bytes; available 0/);
+ const cachePath=path.join(root,'.next','cache','keep.bin');
+ const measure=async()=>{
+  try{await fs.stat(cachePath);return 0;}
+  catch(error){if(error.code!=='ENOENT')throw error;return 12;}
+ };
+ const result=await reclaimBuildFixtureV87({fixtureRoot:root,sameVolume:false,measure,reserveBytes:6});
+ assert.equal(result.sameVolume,false);assert.equal(result.cache.files,1);
+ assert.equal(result.freeBytesBefore,0);assert.equal(result.freeBytesAfterCache,12);assert.equal(result.freeBytesAfter,12);
+ assert.equal(result.requiredCopyBytes+result.reserveBytes,12);assert.equal(result.ephemeralClone.files,0);
+ await assert.rejects(fs.stat(path.join(root,'.next','cache')),error=>error.code==='ENOENT');
+ assert.equal(await fs.readFile(path.join(root,'.git','objects','pack-copy'),'utf8'),'retained-clone');
+ assert.equal(await fs.readFile(files.source,'utf8'),'native');assert.equal(await fs.readFile(files.target,'utf8'),'native');
+ assert.equal(await fs.readFile(path.join(root,'.next','output','config.json'),'utf8'),'unmodified-output-manifest');
+});
+
+test('independent destination capacity is never inferred from cache bytes and insufficient space still refuses the copy',async t=>{
+ const root=await fixture(t),files=await pair(root,'sprite.png',Buffer.from('native'));
+ await fs.mkdir(path.join(root,'.git','objects'),{recursive:true});
+ await fs.writeFile(path.join(root,'.git','objects','pack-copy'),'retained-clone');
+ await assert.rejects(reclaimBuildFixtureV87({fixtureRoot:root,sameVolume:false,measure:async()=>0}),error=>{
+  assert.match(error.message,/Final static copy requires 6 free bytes; available 0/);
+  assert.equal(error.reclamation.cache.files,1);assert(error.reclamation.cache.bytes>6);
+  assert.equal(error.reclamation.freeBytesAfterCache,0);assert.equal(error.reclamation.freeBytesAfter,0);
+  assert.equal(error.reclamation.ephemeralClone.files,0);
+  return true;
+ });
  assert.equal(await fs.readFile(path.join(root,'.git','objects','pack-copy'),'utf8'),'retained-clone');
  assert.equal(await fs.readFile(files.source,'utf8'),'native');assert.equal(await fs.readFile(files.target,'utf8'),'native');
 });

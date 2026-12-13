@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: Wolf departure and return remain atomic across before-setItem
+ok 1 - Wolf departure and return remain atomic across before-setItem
+  ---
+  duration_ms: 2270.84796
+  type: 'test'
+  ...
+# Subtest: Wolf departure and return remain atomic across after-setItem-before-confirmation
+ok 2 - Wolf departure and return remain atomic across after-setItem-before-confirmation
+  ---
+  duration_ms: 1538.832468
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5687.876912

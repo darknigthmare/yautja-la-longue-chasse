@@ -1,0 +1,581 @@
+{
+  "scope": "Counterfactual constant pistol physical stance; anatomical source .52 and actual attack +.18 depth unchanged. Includes all3planned formats and actualVP/offset. No actual code modification or production PNG.",
+  "results": [
+    {
+      "depth": 0.6,
+      "w": 1280,
+      "h": 720,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 1280,
+      "h": 720,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 77.53846153846155,
+        "y": 32.122076923076975
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 1280,
+      "h": 720,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 11.076923076923077,
+        "y": 11.076923076923077
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 1280,
+      "h": 720,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 44.30769230769231,
+        "y": 155.07692307692307
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 608,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 608,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 608,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 40
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 608,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 24,
+        "y": 56
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 844,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 844,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 844,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 72
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 844,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 88
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 1280,
+      "h": 720,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 1280,
+      "h": 720,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 44.30769230769231,
+        "y": 32.122076923076975
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 1280,
+      "h": 720,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 1280,
+      "h": 720,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 22.153846153846153,
+        "y": 144
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 608,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 608,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 608,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 40
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 608,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 24,
+        "y": 56
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 844,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 844,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 844,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 72
+      }
+    },
+    {
+      "depth": 0.62,
+      "w": 390,
+      "h": 844,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 32,
+        "y": 80
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 1280,
+      "h": 720,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 1280,
+      "h": 720,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 11.076923076923077,
+        "y": 22.153846153846153
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 1280,
+      "h": 720,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 1280,
+      "h": 720,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 22.153846153846153,
+        "y": 121.84615384615387
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 608,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 608,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 608,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 8,
+        "y": 40
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 608,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 24,
+        "y": 56
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 844,
+      "attack": 0,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 844,
+      "attack": 0,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 844,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 72
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 844,
+      "attack": 0.5,
+      "aim": {
+        "x": 0.72,
+        "y": 0.39
+      },
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 32,
+        "y": 80
+      }
+    }
+  ]
+}

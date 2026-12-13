@@ -1,0 +1,134 @@
+{
+  "nodeOptions": "--max-old-space-size=640",
+  "results": [
+    {
+      "suite": "warp-prototype-lead-v9",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/warp-prototype-lead-v9.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.632,
+      "summary": [
+        "# tests 13",
+        "# pass 13",
+        "# fail 0",
+        "# skipped 0"
+      ],
+      "log": "warp-prototype-lead-v9.log"
+    },
+    {
+      "suite": "warp-prototype-wiring-v9",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/warp-prototype-wiring-v9.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.896,
+      "summary": [
+        "# tests 3",
+        "# pass 3",
+        "# fail 0",
+        "# skipped 0"
+      ],
+      "log": "warp-prototype-wiring-v9.log"
+    },
+    {
+      "suite": "warp-prototype-campaign-v9",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/warp-prototype-campaign-v9.test.mjs"
+      ],
+      "exitCode": 1,
+      "seconds": 19.64,
+      "summary": [
+        "# tests 1",
+        "# pass 0",
+        "# fail 1",
+        "# skipped 0"
+      ],
+      "log": "warp-prototype-campaign-v9.log"
+    },
+    {
+      "suite": "galaxy-flight-v10",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/galaxy-flight-v10.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.571,
+      "summary": [
+        "# tests 14",
+        "# pass 14",
+        "# fail 0",
+        "# skipped 0"
+      ],
+      "log": "galaxy-flight-v10.log"
+    },
+    {
+      "suite": "first-interstellar-v173",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/first-interstellar-v173.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 8.313,
+      "summary": [
+        "# tests 8",
+        "# pass 8",
+        "# fail 0",
+        "# skipped 0"
+      ],
+      "log": "first-interstellar-v173.log"
+    }
+  ],
+  "before": {
+    "tests/warp-prototype-lead-v9.test.mjs": "bb488c7d05bdcbba64697e21cbce9aefcfdca781f65ba6d36e46ca1ca1864926",
+    "tests/warp-prototype-wiring-v9.test.mjs": "4f014b4e593af5e19ee3b5c6dffe6c36c80cf2dd02413fc08f737df1051201ed",
+    "tests/warp-prototype-campaign-v9.test.mjs": "e6b621a2714d8849bee7e3949bcde9ed9b886d3f108bb8923a09e16ec78191e7",
+    "tests/galaxy-flight-v10.test.mjs": "f3d9fd73984b309ed647f0fc7f9c29383fd548ffa6b9a47159ceeb0898522fb8",
+    "tests/first-interstellar-v173.test.mjs": "b6f2aa196b4c0b62bfe01980f72c21ac76f2e06579c79e1cee5b6388f96d327e",
+    "app/game/save.ts": "0e765058cff453b3405e9693b643d83dc31ed84ae2e414cfafab40d12daba775",
+    "app/game/systems/warpEpochsV165.ts": "0c647d5427667cb4ef02e8bed42a96c476f456903518eb77ff818f49c31b3069",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts": "94861d0baca46ca75a145a6bcba100b8f460e3bd9d8dabfa94ebe9a7349f8b44",
+    "app/game/systems/warpPrototypeSearchV10.ts": "0ab9a86cc8fcdde4914a51ab60d6cc858318fbb27f3cce486238a0059fb3277c",
+    "app/game/systems/warpPrototypeSearchCampaignV10.ts": "1be4340e6f6f2fc777fa0e01036fe825110f83e38b52b25d8b5c47f310e095f4",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/firstInterstellarV173.ts": "741f3d2d3b8353c647c1bc88bd0018d8e4181947fa3eb0b6940e635786bd0775",
+    "app/game/WarpEpochsPanelV165.tsx": "e00fc15aed7149ea59b913865d9da4c239730c72c5379c561d43a02d931fc446"
+  },
+  "after": {
+    "tests/warp-prototype-lead-v9.test.mjs": "bb488c7d05bdcbba64697e21cbce9aefcfdca781f65ba6d36e46ca1ca1864926",
+    "tests/warp-prototype-wiring-v9.test.mjs": "4f014b4e593af5e19ee3b5c6dffe6c36c80cf2dd02413fc08f737df1051201ed",
+    "tests/warp-prototype-campaign-v9.test.mjs": "e6b621a2714d8849bee7e3949bcde9ed9b886d3f108bb8923a09e16ec78191e7",
+    "tests/galaxy-flight-v10.test.mjs": "f3d9fd73984b309ed647f0fc7f9c29383fd548ffa6b9a47159ceeb0898522fb8",
+    "tests/first-interstellar-v173.test.mjs": "b6f2aa196b4c0b62bfe01980f72c21ac76f2e06579c79e1cee5b6388f96d327e",
+    "app/game/save.ts": "0e765058cff453b3405e9693b643d83dc31ed84ae2e414cfafab40d12daba775",
+    "app/game/systems/warpEpochsV165.ts": "0c647d5427667cb4ef02e8bed42a96c476f456903518eb77ff818f49c31b3069",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts": "94861d0baca46ca75a145a6bcba100b8f460e3bd9d8dabfa94ebe9a7349f8b44",
+    "app/game/systems/warpPrototypeSearchV10.ts": "0ab9a86cc8fcdde4914a51ab60d6cc858318fbb27f3cce486238a0059fb3277c",
+    "app/game/systems/warpPrototypeSearchCampaignV10.ts": "1be4340e6f6f2fc777fa0e01036fe825110f83e38b52b25d8b5c47f310e095f4",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/firstInterstellarV173.ts": "741f3d2d3b8353c647c1bc88bd0018d8e4181947fa3eb0b6940e635786bd0775",
+    "app/game/WarpEpochsPanelV165.tsx": "e00fc15aed7149ea59b913865d9da4c239730c72c5379c561d43a02d931fc446"
+  },
+  "sourcesUnchanged": true,
+  "passed": false
+}

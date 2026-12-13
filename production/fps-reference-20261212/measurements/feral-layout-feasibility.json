@@ -1,0 +1,1025 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "source": "/game/assets/fps/reference-v1/feral-rifle.png",
+      "sourceSha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        364,
+        524
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.418,
+        0.488
+      ],
+      "segmentScaleInterval": [
+        0.418,
+        0.488
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.488,
+        "hands": {
+          "left": {
+            "grip": [
+              341.9236695379907,
+              353.347702823468
+            ],
+            "wrist": [
+              258.88321309214797,
+              388.95805324671005
+            ],
+            "cutBoundary": [
+              [
+                34.20951077879977,
+                534.0005410384359
+              ],
+              [
+                4.501455443548593,
+                630.0386076172549
+              ],
+              [
+                129.44418283735183,
+                668.6879223252515
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              410.8830929010128,
+              472.24497549798934
+            ],
+            "wrist": [
+              450.4108168270794,
+              550.8782549744595
+            ],
+            "cutBoundary": [
+              [
+                353.6884062568271,
+                738.0547893944542
+              ],
+              [
+                481.42835889079004,
+                777.5693872675554
+              ],
+              [
+                519.0681765728316,
+                655.8900893206053
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-rifle.png",
+      "sourceSha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        364,
+        524
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.627,
+        0.733
+      ],
+      "segmentScaleInterval": [
+        0.627,
+        0.733
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.733,
+        "hands": {
+          "left": {
+            "grip": [
+              672.930429859318,
+              530.3128405114796
+            ],
+            "wrist": [
+              548.1995803207878,
+              583.8013381758985
+            ],
+            "cutBoundary": [
+              [
+                210.72862991979554,
+                801.6622880761754
+              ],
+              [
+                166.10566975434654,
+                945.9161872611635
+              ],
+              [
+                353.7757910241371,
+                1003.9693587385439
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              776.5108751976278,
+              708.9023914754634
+            ],
+            "wrist": [
+              835.8834605210025,
+              827.0134444595878
+            ],
+            "cutBoundary": [
+              [
+                690.6016430046193,
+                1108.1618045617522
+              ],
+              [
+                882.4733341535843,
+                1167.514673908029
+              ],
+              [
+                939.0101914505851,
+                984.7463841639419
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-rifle.png",
+      "sourceSha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        364,
+        524
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.528,
+        0.868
+      ],
+      "segmentScaleInterval": [
+        0.514,
+        0.868
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.528,
+        "hands": {
+          "left": {
+            "grip": [
+              218.72069163126864,
+              525.159153874572
+            ],
+            "wrist": [
+              128.87364039478305,
+              563.6883854800469
+            ],
+            "cutBoundary": [
+              [
+                -114.21593915736423,
+                720.6196017792914
+              ],
+              [
+                -146.35908099550483,
+                824.5296410285052
+              ],
+              [
+                -11.175146438275078,
+                866.3469323519116
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              293.3325267453581,
+              653.8021046371689
+            ],
+            "wrist": [
+              336.10022804241373,
+              738.8807348903988
+            ],
+            "cutBoundary": [
+              [
+                231.44975103197683,
+                941.3996081972786
+              ],
+              [
+                369.66019158675647,
+                984.1531075353879
+              ],
+              [
+                410.3852402263424,
+                852.5000966419664
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-computer.png",
+      "sourceSha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.334,
+        0.39
+      ],
+      "segmentScaleInterval": [
+        0.334,
+        0.39
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.39,
+        "hands": {
+          "left": {
+            "grip": [
+              285.29,
+              280.23
+            ],
+            "wrist": [
+              235.76,
+              319.23
+            ],
+            "cutBoundary": [
+              [
+                120.32,
+                534.51
+              ],
+              [
+                120.32,
+                575.85
+              ],
+              [
+                223.28,
+                575.85
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              341.84,
+              472.11
+            ],
+            "wrist": [
+              418.28,
+              505.26
+            ],
+            "cutBoundary": [
+              [
+                393.71000000000004,
+                575.85
+              ],
+              [
+                514.61,
+                575.85
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-computer.png",
+      "sourceSha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.5,
+        0.586
+      ],
+      "segmentScaleInterval": [
+        0.5,
+        0.586
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.586,
+        "hands": {
+          "left": {
+            "grip": [
+              587.846,
+              420.522
+            ],
+            "wrist": [
+              513.424,
+              479.122
+            ],
+            "cutBoundary": [
+              [
+                339.968,
+                802.594
+              ],
+              [
+                339.968,
+                864.71
+              ],
+              [
+                494.672,
+                864.71
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              672.816,
+              708.8340000000001
+            ],
+            "wrist": [
+              787.672,
+              758.644
+            ],
+            "cutBoundary": [
+              [
+                750.754,
+                864.71
+              ],
+              [
+                932.414,
+                864.71
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-computer.png",
+      "sourceSha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.58,
+        0.694
+      ],
+      "segmentScaleInterval": [
+        0.515,
+        0.694
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.58,
+        "hands": {
+          "left": {
+            "grip": [
+              143.38,
+              474.02
+            ],
+            "wrist": [
+              69.72000000000001,
+              532.02
+            ],
+            "cutBoundary": [
+              [
+                -101.95999999999998,
+                852.1800000000001
+              ],
+              [
+                -101.95999999999998,
+                913.66
+              ],
+              [
+                51.16,
+                913.66
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              227.48,
+              759.38
+            ],
+            "wrist": [
+              341.15999999999997,
+              808.6800000000001
+            ],
+            "cutBoundary": [
+              [
+                304.62,
+                913.66
+              ],
+              [
+                484.41999999999996,
+                913.66
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-wristblades.png",
+      "sourceSha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.361,
+        0.759
+      ],
+      "segmentScaleInterval": [
+        0.361,
+        0.759
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              217.5,
+              426.2
+            ],
+            "wrist": [
+              163.125,
+              502.45
+            ],
+            "cutBoundary": [
+              [
+                38.75,
+                690.575
+              ],
+              [
+                38.75,
+                720.575
+              ],
+              [
+                188.125,
+                720.575
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              380.0,
+              393.075
+            ],
+            "wrist": [
+              445.625,
+              471.825
+            ],
+            "cutBoundary": [
+              [
+                477.5,
+                720.575
+              ],
+              [
+                678.125,
+                720.575
+              ],
+              [
+                678.125,
+                691.2
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-wristblades.png",
+      "sourceSha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.541,
+        1.139
+      ],
+      "segmentScaleInterval": [
+        0.541,
+        1.139
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 1.139,
+        "hands": {
+          "left": {
+            "grip": [
+              453.204,
+              708.616
+            ],
+            "wrist": [
+              354.111,
+              847.5740000000001
+            ],
+            "cutBoundary": [
+              [
+                127.45000000000005,
+                1190.413
+              ],
+              [
+                127.45000000000005,
+                1245.085
+              ],
+              [
+                399.671,
+                1245.085
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              749.344,
+              648.249
+            ],
+            "wrist": [
+              868.939,
+              791.763
+            ],
+            "cutBoundary": [
+              [
+                927.028,
+                1245.085
+              ],
+              [
+                1292.647,
+                1245.085
+              ],
+              [
+                1292.647,
+                1191.552
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-wristblades.png",
+      "sourceSha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.627,
+        0.952
+      ],
+      "segmentScaleInterval": [
+        0.59,
+        0.952
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.627,
+        "hands": {
+          "left": {
+            "grip": [
+              92.172,
+              587.048
+            ],
+            "wrist": [
+              37.62299999999999,
+              663.542
+            ],
+            "cutBoundary": [
+              [
+                -87.14999999999998,
+                852.269
+              ],
+              [
+                -87.14999999999998,
+                882.365
+              ],
+              [
+                62.703,
+                882.365
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              255.192,
+              553.817
+            ],
+            "wrist": [
+              321.027,
+              632.819
+            ],
+            "cutBoundary": [
+              [
+                353.004,
+                882.365
+              ],
+              [
+                554.271,
+                882.365
+              ],
+              [
+                554.271,
+                852.896
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-medicomp.png",
+      "sourceSha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.304,
+        0.759
+      ],
+      "segmentScaleInterval": [
+        0.304,
+        0.759
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              232.5,
+              425.575
+            ],
+            "wrist": [
+              155.625,
+              516.2
+            ],
+            "cutBoundary": [
+              [
+                0.0,
+                789.325
+              ],
+              [
+                0.0,
+                795.575
+              ],
+              [
+                160.0,
+                795.575
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              406.25,
+              426.2
+            ],
+            "wrist": [
+              492.5,
+              514.95
+            ],
+            "cutBoundary": [
+              [
+                479.375,
+                795.575
+              ],
+              [
+                639.375,
+                795.575
+              ],
+              [
+                639.375,
+                779.325
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-medicomp.png",
+      "sourceSha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.456,
+        1.139
+      ],
+      "segmentScaleInterval": [
+        0.456,
+        1.139
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 1.139,
+        "hands": {
+          "left": {
+            "grip": [
+              480.53999999999996,
+              707.4770000000001
+            ],
+            "wrist": [
+              340.443,
+              872.6320000000001
+            ],
+            "cutBoundary": [
+              [
+                56.831999999999994,
+                1370.375
+              ],
+              [
+                56.831999999999994,
+                1381.7649999999999
+              ],
+              [
+                348.416,
+                1381.7649999999999
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              797.182,
+              708.616
+            ],
+            "wrist": [
+              954.364,
+              870.354
+            ],
+            "cutBoundary": [
+              [
+                930.4449999999999,
+                1381.7649999999999
+              ],
+              [
+                1222.029,
+                1381.7649999999999
+              ],
+              [
+                1222.029,
+                1352.151
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/feral-medicomp.png",
+      "sourceSha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.529,
+        0.952
+      ],
+      "segmentScaleInterval": [
+        0.515,
+        0.952
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.529,
+        "hands": {
+          "left": {
+            "grip": [
+              120.94,
+              552.807
+            ],
+            "wrist": [
+              55.87299999999999,
+              629.512
+            ],
+            "cutBoundary": [
+              [
+                -75.84800000000001,
+                860.6850000000001
+              ],
+              [
+                -75.84800000000001,
+                865.975
+              ],
+              [
+                59.57599999999999,
+                865.975
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              268.002,
+              553.336
+            ],
+            "wrist": [
+              341.004,
+              628.454
+            ],
+            "cutBoundary": [
+              [
+                329.895,
+                865.975
+              ],
+              [
+                465.319,
+                865.975
+              ],
+              [
+                465.319,
+                852.221
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    }
+  ]
+}

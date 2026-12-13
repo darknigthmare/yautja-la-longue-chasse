@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-11",
+  "reviewer": "audit_game_bible_excel",
+  "status": "read-only-code-review-complete-runtime-unobserved",
+  "source": "working tree; hashes below, not a published candidate claim",
+  "observedLocalHead": "e08dd3ff99a724f9fcc57643eebeb47dea7e44ac",
+  "files": [
+    {
+      "path": ".github/workflows/spiderman-skinner-clinical-v1.yml",
+      "bytes": 13086,
+      "sha256": "465ee217b7f88b0f66d53af79acc1bc34199b62cd27326335059ccdecb72ee77"
+    },
+    {
+      "path": "scripts/materialize-spiderman-skinner-v1.mjs",
+      "bytes": 2144,
+      "sha256": "dcd3ab7e26d6c42f233aa155ece677f9a4eaf943971c4fb3cee090400b44d539"
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "bytes": 4680,
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb"
+    },
+    {
+      "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
+      "bytes": 13764,
+      "sha256": "373bc139c67c65ebf2aa953bf058b5f67a0f6c5a8699f58648b7d82c96cfab0b"
+    },
+    {
+      "path": "tests/browser/spiderman-skinner-clinical-v1.fixture.tsx",
+      "bytes": 11714,
+      "sha256": "9c39021b77bd6117a069591bf8152e7f51d9d0a786c119621243f660c7925281"
+    },
+    {
+      "path": "tests/spiderman-skinner-clinical-atlas-v1.test.mjs",
+      "bytes": 16501,
+      "sha256": "485dd015186bc570dcf57f44d64de44fc64838516eb71e26faa739e006f089fa"
+    }
+  ],
+  "concreteBlockingRisksFound": [],
+  "reviewedGuarantees": [
+    "Compiled sources and served images hash to exact HEAD Git objects; admission rechecks source bytes, asset bytes, expected source and run identity.",
+    "Refusal is an injected setItem failure through real writeSaveWithStatus; storage remains byte-identical and no prosthetic appears; retry succeeds then reload retains it.",
+    "Seven Playwright PNG screenshots are written and independently checked by filename, signature and SHA256.",
+    "Unavailable Chromium, missing assets, runtime errors, wrong source, failed or skipped domain tests, incomplete observations and missing screenshots prevent successful admission."
+  ],
+  "expectedDomainTests": 76,
+  "expectedBrowserObservations": 9,
+  "expectedCaptures": 7,
+  "limitations": [
+    "No workflow or browser execution performed by this review.",
+    "Declared injury and clinical presence in fixture; not a played campaign/Earth journey or new native leg trauma.",
+    "Source art remains generated-unvalidated and working-placement; no human 1:1 certification.",
+    "Reduced-gore ground-mask addition is domain-tested, not a new browser capture.",
+    "Exact published candidate, run, artifact and image inspection remain pending."
+  ]
+}

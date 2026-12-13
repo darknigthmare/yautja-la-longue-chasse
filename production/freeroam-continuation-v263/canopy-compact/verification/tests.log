@@ -1,0 +1,12 @@
+✔ V263 native arm geometry has no global scale reduction (1.632827ms)
+✔ V263 wing joints retain every native radial rib length through the complete fold (10.090803ms)
+✔ V263 suspension folds retain their two half-lengths and seat endpoints (1.405677ms)
+✔ V263 readiness is atomic and invalid progress remains finite (0.313379ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.933614

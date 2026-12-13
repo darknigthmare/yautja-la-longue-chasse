@@ -458,7 +458,8 @@ test('existing veteran Ash-Scar earns a real six-hunt personal storyline without
   save=recruitTriad(save);
   save=refit(save,'karhek');
   const story=loyaltyRules.companionLoyaltyContractV1('ash-scar');
-  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,33);
+  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.filter(arc=>!nativeApprentices.isNativeApprenticeV3(arc.id)).length,33,
+    'eighteen V4 apprentice arcs extend the preserved thirty-three stories');
   assert.equal(story.chapters.length,6);
   save=perform(save,{type:'begin-loyalty',id:'ash-scar'});
   const incomplete=loyaltyRules.loyaltyCooperationLevelV1(save.companionResidence.loyalty[0]);

@@ -4,7 +4,7 @@ import type { NurseryState } from "./nurseryPrologue";
 import type { HunterAppearance } from '../types';
 import { birthClanIdentityV2, birthClanV2, normalizeBirthClanIdentityV2, sameBirthClanIdentityV2,
   type BirthClanIdentityV2, type BirthClanV2 } from './birthClansV2';
-import { createChildhoodChaptersV3, keepsChildhoodChaptersV3, normalizeChildhoodChaptersV3, replayChildhoodChaptersV3,
+import { createChildhoodChaptersV3, createChildhoodChaptersV5, keepsChildhoodChaptersV3, normalizeChildhoodChaptersV3, replayChildhoodChaptersV3,
   type ChildhoodChaptersV3 } from './childhoodChaptersV3';
 
 /** Original childhood scenes of the playable clan. A body preset is not a
@@ -91,12 +91,12 @@ export function birthOriginProfileV1(origin: unknown, trainingKey?: TrainingArch
 export const createBirthPreludeV1 = (): BirthPreludeV1 => ({ version: 1, journal: [] });
 /** Only a new loading checkpoint enters this scene. Mid-prologue and legacy
  * adult saves are never rewound to manufacture a childhood. */
-export function enableBirthPreludeV1(state: NurseryState, origin: unknown, appearance?: Partial<HunterAppearance>, extendedChildhood = false): NurseryState {
+export function enableBirthPreludeV1(state: NurseryState, origin: unknown, appearance?: Partial<HunterAppearance>, extendedChildhood: boolean | 'routes-v5' = false): NurseryState {
   if (!birthOriginProfileV1(origin) || !state.opening || state.opening.birthPreludeV1 ||
       state.phase !== "loading" || state.tick !== 0 || state.attempt !== 1) return state;
   return { ...state, opening: { ...state.opening, birthPreludeV1: appearance ? {
     version: 2, identity: birthClanIdentityV2(origin as OriginIdV151, appearance), journal: [],
-    ...(extendedChildhood ? { chaptersV3: createChildhoodChaptersV3() } : {}),
+    ...(extendedChildhood ? { chaptersV3: extendedChildhood === 'routes-v5' ? createChildhoodChaptersV5() : createChildhoodChaptersV3() } : {}),
   } : createBirthPreludeV1() } };
 }
 export function normalizeBirthPreludeV1(raw: unknown): BirthPreludeV1 | null {
