@@ -3,7 +3,7 @@
  * the view prototype on the test island, the reverse hunt on Verdant, solo against the AI,
  * and Verdant in free hunt (step 4). The free hunt keeps its progress in its own `islesV1`
  * profile; nothing here touches the campaign. */
-import {useEffect, useMemo, useRef, useState, type CSSProperties} from "react";
+import {useEffect, useMemo, useRef, useState, type CSSProperties, type Dispatch, type RefObject, type SetStateAction} from "react";
 import { GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import { defaultSave } from "./save";
 import { GameAudio } from "./sound";
@@ -604,7 +604,301 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
   const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
 
-  useEffect(() => {
+  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent}),
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
+    [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
+
+  const r = hud?.reverse, f = hud?.free, w = hud?.world;
+  const maskPresentation=hud?.biomask?sampleBiomaskPresentationV1(hud.biomask):null;
+  const placeLabel=kind==="reverse"?reverseDef.island:kind==="free"?"Verdant en chasse libre":kind==="world"?"Archipel entier":"Île de test";
+  const ariaLabel=`${placeLabel}, ${presentation==="isometric"?"vue isométrique":presentation==="fps-fixed"?"vue subjective au poste d’affût":"vue subjective mobile"}`;
+  return <div ref={playRootRef} className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
+    data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
+    data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
+    <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
+    <canvas ref={fpsOverlayRef} className={styles.fpsOverlay} data-isles-first-person-overlay aria-hidden="true"/>
+    {paused&&!photo&&<div className={styles.pauseOverlay} role="dialog" aria-modal="true" aria-label="Chasse en pause" onKeyDown={event=>{
+      if(event.key!=="Tab")return;
+      const buttons=event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),first=buttons[0],last=buttons[buttons.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+      if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+    }}><h2>Chasse en pause</h2><p>{room?"Pause locale. Les autres chasseurs poursuivent la salle.":"La chasse et le son sont suspendus."}</p>
+      <div className={styles.presentationControls} aria-label="Point de vue">{([["isometric","Vue isométrique"],["fps-mobile","FPS mobile"],["fps-fixed","Poste d’affût"]] as const).map(([mode,label])=><button type="button" key={mode} aria-pressed={presentation===mode} disabled={mode==="fps-fixed"&&!!room} onClick={()=>presentationRef.current(mode)}>{label}</button>)}</div>
+      {hud?.notice&&<p role="status">{hud.notice}</p>}
+      <button type="button" ref={resumeRef} onClick={()=>{setBlockedExitV3(null);pauseRef.current(false);}}>Reprendre la chasse</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button>
+      {blockedExitV3&&<div role="alert" data-isles-save-blocked><p>L’enregistrement n’a pas été confirmé. L’état actuel de la chasse et du biomask est conservé ici.</p>
+        <button type="button" onClick={()=>leaveIslesV3(blockedExitV3)}>Réessayer et {blockedExitV3==="restart"?"rejouer":"quitter"}</button>
+        <button type="button" onClick={()=>discardIslesExitV3(blockedExitV3)}>{blockedExitV3==="restart"?"Rejouer":"Quitter"} sans enregistrer</button>
+      </div>}
+    </div>}
+    {presentation!=="isometric"&&!paused&&<div className={styles.fpsLookControls} aria-label="Regard subjectif">
+      <button type="button" onClick={()=>lockPointerRef.current()}>Visée souris</button>
+      {[["Regarder à gauche","ArrowLeft"],["Regarder à droite","ArrowRight"],["Regarder en haut","ArrowUp"],["Regarder en bas","ArrowDown"]].map(([label,code])=><button type="button" key={code} data-isles-look={code} aria-label={label}
+        onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
+        onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
+        onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
+        onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
+        onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false,false);}}}
+        onBlur={()=>commandRef.current(code,false,false)}>{label.replace("Regarder ","")}</button>)}
+      <span>{presentation==="fps-fixed"?"Poste d’affût · visée libre":"WASD : déplacement · glisser : regard"} · V : zoom du biomask</span>
+    </div>}
+    {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
+    {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
+    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
+      style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
+    <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
+    {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
+    {w?.bible?.grayhaven?.scramble ? <div className={styles.scramble} data-isles-scramble-overlay={w.bible.grayhaven.scramble} aria-hidden="true" /> : null}
+    {r?.fog ? <div className={styles.weather} data-weather="brouillard" data-isles-reverse-fog aria-hidden="true" style={{"--isles-fog": String(1 - (rules.fog?.rangeFactor ?? 1))} as CSSProperties} /> : null}
+    {r?.jammed ? <div className={styles.jam} aria-hidden="true" /> : null}
+    {failure ? <p role="alert" className={styles.failure}>{failure}</p> : null}
+    {!hud && !failure ? <p role="status" className={styles.loading}>{kind === "free" ? "Génération de Verdant…" : kind === "world" ? "Ouverture de l’archipel…" : "Chargement…"}</p> : null}
+    {photo && <div className={styles.photoControls} aria-label="Mode photo">
+      <button type="button" onClick={() => {captureRequested.current = true; setPhotoNotice("");}}><IslesHudGlyph icon="photo-capture"/> Enregistrer l’image</button>
+      <button type="button" onClick={() => {setPhoto(false);pauseRef.current(photoWasPaused.current);canvasRef.current?.focus();}}>Revenir à la chasse</button>
+      <span role="status">{photoNotice}</span>
+    </div>}
+    <header ref={topbarRef} className={styles.topbar}>
+      <button type="button" className={styles.quit} onClick={()=>leaveIslesV3("quit")}>Quitter</button>
+      <button type="button" className={styles.quit} data-isles-pause onClick={()=>pauseRef.current(!paused)}>{paused?"Reprendre":"Pause"}</button>
+      {hud && !r?.outcome && <button type="button" className={styles.quit} aria-label="Mode photo" onClick={() => {setPhotoNotice("");photoWasPaused.current=paused;pauseRef.current(true);setPhoto(true);}}><IslesHudGlyph icon="photo-frame"/></button>}
+      {r ? <>
+        <span className={styles.chip} data-isles-timer><b>{clock(r.remaining)}</b> {r.phase}</span>
+        <span className={styles.chip} data-isles-reverse-map={reverseDef.id}>{reverseDef.island} · {r.night ? "nuit" : "jour"}{r.rain ? " · pluie" : ""}{r.fog ? " · brouillard" : ""}</span>
+        <span className={styles.chip}>Honneur <b>{r.honor}</b></span>
+        {r.alert ? <span className={styles.chip} data-isles-reverse-alert={r.alert.level} aria-label={"Alerte " + r.alert.level + " : " + r.alert.name}>
+          Alerte <b>{r.alert.level}</b> <span className={styles.glyphs}>{[1, 2, 3, 4, 5].map(level => <i key={level} data-on={r.alert!.level >= level} />)}</span> {r.alert.name}</span> : null}
+      </> : null}
+      {f ? <>
+        <span className={styles.chip} data-isles-clock>Jour {f.day} · <b>{hourText(f.hour)}</b>{f.night ? (f.moonless ? " · nuit sans lune" : " · nuit") : ""}</span>
+        <IslesAlertMarks level={f.alert} max={freeRules.alert.max}/>
+        <span className={styles.chip}>Réputation <b data-isles-reputation>{f.reputation}</b> · honneur {f.honor}</span>
+      </> : null}
+      {w ? <>
+        <IslesAlertMarks level={w.alert} max={livingJson.people.alert.max}/>
+        <span className={styles.chip} data-isles-place><b>{w.island}</b>{w.biome ? " · " + w.biome : ""}{w.zone ? " · " + w.zone : ""}</span>
+        <span className={styles.chip} data-isles-position>{w.east.toFixed(2)} km est · {w.south.toFixed(2)} km sud · carte de {w.sizeKm[0].toFixed(0)} × {w.sizeKm[1].toFixed(0)} km</span>
+      </> : null}
+      {hud ? <span className={styles.chip} data-isles-camera>{presentation==="isometric"?<>Vue {["N-E", "S-E", "S-O", "N-O"][hud.rotation]} · {cameraTuning.zoomNames[hud.zoom]}</>:presentation==="fps-fixed"?"Poste d’affût":"FPS mobile"}{" · "+biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</span> : null}
+    </header>
+    <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsNativeDetails} open={presentation === "isometric"}><summary>État du chasseur{hud ? ` · Médicomps ${hud.medicomps}` : ""}</summary>{hud ? <aside className={styles.status} aria-label="État du chasseur">
+      {(f || w) && presentation==="isometric" && <button type="button" className={styles.miniMap} onClick={() => setMapOpen(true)} aria-label="Agrandir la minicarte isométrique">
+        <canvas width={33} height={33} ref={localMapRef} aria-hidden="true" style={{transform:
+          `translate(-50%, -50%) scaleY(${Math.sin(cameraTuning.pitchDegrees * Math.PI / 180)}) rotate(${cameraTuning.baseYawDegrees + 90 * hud.rotation}deg)`}}/>
+        <IslesHudGlyph icon="map-player"/>
+      </button>}
+      {r ? <><label>Santé<meter min={0} max={1} value={r.health} /></label>
+        <label>Plasma{r.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={r.heat} high={0.8} /></label></> : null}
+      {f ? <><label>Santé<meter min={0} max={1} value={f.health} low={0.3} /></label>
+        <label>Plasma{f.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={f.heat} high={0.8} /></label></> : null}
+      {!r&&!f&&hud.heat>0&&<label>Plasma{hud.overheated?" (surchauffe)":""}<meter min={0} max={1} value={hud.heat} high={.8}/></label>}
+      <label>Endurance<meter min={0} max={hud.maxStamina} value={hud.stamina}/></label>
+      <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}</p>
+      {hud.magazine!==null&&<p className={styles.motion} data-isles-magazine>{hud.magazine}/{hud.magazineCapacity} tirs prêts{hud.reloading>0?" · réarmement "+hud.reloading.toFixed(1)+" s":hud.magazine===0&&hud.ammo!==0?" · Tir pour réarmer":""}</p>}
+      {hud.shieldSeconds>0&&<p className={styles.motion} data-isles-shield>Garde frontale · {hud.shieldSeconds.toFixed(1)} s</p>}
+      {hud.stabilizerSeconds>0&&<p className={styles.motion} data-isles-stabilizer>Visée stabilisée · {hud.stabilizerSeconds.toFixed(1)} s</p>}
+      {hud.plasmaLockProgress!==null&&<p className={styles.motion} data-isles-plasma-lock>{hud.plasmaLockProgress===1?"Cible verrouillée":"Acquisition · "+Math.round(hud.plasmaLockProgress*100)+" %"}</p>}
+      {hud.drone&&<div data-isles-recon aria-label="Éclaireur déployé">
+        <p className={styles.motion}>{({docked:"Au perchoir",deploying:"Déploiement",following:"Suit le chasseur",holding:"Observation",scouting:"Reconnaissance",patrolling:"Patrouille",returning:"Rappel",landed:"Au sol",damaged:"Endommagé",spent:"Épuisé"} as const)[hud.drone.phase]} · {Math.round(hud.drone.resource*100)} % · {hud.drone.charges} réserve(s)</p>
+        {([['recall','Rappeler'],['hold','Observer ici'],['follow','Me suivre'],['recover','Récupérer'],['scout','Explorer devant'],['patrol','Patrouiller devant']] as const).map(([command,label])=><button type="button" key={command} disabled={paused} onClick={()=>reconCommandRef.current(command)}>{label}</button>)}
+      </div>}
+      <p className={styles.motion}>Médicomps : {hud.medicomps}{hud.healing>0?" · soin "+hud.healing.toFixed(1)+" s":""}</p>
+      {hud.leap==="aim"&&<p className={styles.motion} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
+      {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}
+      <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
+      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
+      {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
+      {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
+      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
+      {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
+      {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
+      {w?.boss ? <p className={styles.motion} data-isles-boss>{w.boss}</p> : null}
+      {w?.cordon ? <details className={`${styles.motion} ${styles.cordonFold}`} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}><summary>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}{w.cordon.closedHere ? " · île fermée" : ""}</summary>
+        {w.cordon.closedHere ? "L’armée répond (alerte 4) · " : ""}{w.cordon.next}</details> : null}
+      {w?.cordon?.sabotage ? <p className={styles.motion} data-isles-sabotage>{w.cordon.sabotage.prompt} <meter min={0} max={1} value={w.cordon.sabotage.progress} /></p> : null}
+      {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
+      {w?.room && <div className={styles.motion} data-isles-room><IslesHudGlyph icon="room-channel"/> {w.room} · <kbd>1</kbd>–<kbd>8</kbd> phrases
+        {w.hunters.length > 0 && <p><IslesHudGlyph icon="room-group"/> {w.hunters.join(" · ")}</p>}
+        {room && <button type="button" onClick={async () => {
+          try { await navigator.clipboard.writeText(room.code); setInviteNotice("Code copié."); }
+          catch { setInviteNotice("Code à partager · " + room.code); }
+        }}><IslesHudGlyph icon="room-invite"/> Copier le code</button>}
+        <span role="status">{inviteNotice}</span>
+      </div>}
+      {w?.chat.length ? <ul className={styles.motion} data-isles-chat>{w.chat.map((line, i) => <li key={i}><b>{line.name}</b> : {line.text}</li>)}</ul> : null}
+      {w ? <p className={styles.motion} data-isles-hunt>Vie {Math.round(w.health * 100)} % · honneur {w.honor} · réputation {w.reputation} · {w.people} personnes · {w.animals} animaux · {w.vehicles} véhicules{w.log.length ? " · " + w.log[w.log.length - 1] : ""}</p> : null}
+      {w?.track ? <p className={styles.motion} data-isles-track>Piste : {w.track}</p> : null}
+      {w?.vieLines?.map((line, i) => <p key={i} className={styles.motion} data-isles-vie>{line}</p>)}
+      {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
+        {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
+      {w?.riding ? <p className={styles.motion} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
+        : w?.doorway ? <p className={styles.motion} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
+        : w?.boardable ? <p className={styles.motion} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p>
+        : w?.fragment ? <p className={styles.motion} data-isles-altar-pickup><kbd>G</kbd> Relever le fragment gravé</p> : null}
+      {w?.stop ? <p className={styles.motion} data-isles-stop>Arrêt {w.stop.label} à {Math.round(w.stop.distance)} m{w.stop.next.length ? " · " + w.stop.next.join(" · ") : ""}</p> : null}
+      {w ? <p className={styles.motion}>Zones calculées en mémoire : {w.cached} · <kbd>M</kbd> carte et voyage</p> : null}
+      {process.env.NODE_ENV==="development"&&kind !== "reverse" ? <details className={styles.tech}><summary>Diagnostic de rendu</summary><p data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p></details> : null}
+    </aside> : null}</details>
+    {w?.bible ? <IslesBiblePanel bible={w.bible} paused={paused} onCommand={command => bibleCommandRef.current(command)} /> : null}
+    {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
+    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw}
+      onQuit={()=>leaveIslesV3("quit")} onRestart={()=>leaveIslesV3("restart")} onRoom={command=>infestationRoomRef.current(command)}/> : null}
+    {(r || f || w?.hunt) && <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} open={presentation === "isometric"}><summary>Objectifs et rencontres</summary>{r ? <aside className={styles.team} aria-label="Équipe humaine">
+      <h3><IslesHudGlyph icon="hunt-human"/> Équipe ({r.humans.filter(h => h.status === "active" || h.status === "downed").length} en vie)</h3>
+      <ul>{r.humans.map(h => <li key={h.id} data-status={h.status}>
+        <IslesHudGlyph icon={`role-${h.role}`}/> <b>{h.name}</b> {rules.roles[h.role].name} · {STATUS_LABELS[h.status]}{h.surrendered ? " · rendu" : ""}{h.carrying ? " · porte " + h.carrying : ""}
+      </li>)}</ul>
+      <h3>Sortie</h3>
+      <ul>{r.pieces.map(p => <li key={p.id} data-found={p.found}>{(ISLES_HUD_ICONS.piece as readonly string[]).includes(p.id) && <IslesHudGlyph icon={`piece-${p.id}` as "piece-radio"}/>} {p.name} : {p.carried ? "portée" : p.found ? "au sol" : "introuvable"}</li>)}</ul>
+      <p data-isles-extraction={r.extraction}><IslesHudGlyph icon={`exit-${r.extraction}`}/> {r.extractionText}</p>
+    </aside> : null}
+    {f ? <aside className={styles.team} aria-label="Contrats et objectifs">
+      {f.atRack && <IslesVerdantRack weapon={f.readyWeapon} meleeLabel={hunter.loadout.weaponIds.filter(id=>hunterMeleeWeaponFor(id,Infinity)===id).map(id=>WEAPON_BY_ID[id].name)[0]??null} plasmaAvailable={hunter.loadout.weaponIds.includes("plasma-caster")} onPrepare={weapon => { prepareAtRack.current(weapon); canvasRef.current?.focus({preventScroll: true}); }} />}
+      {f.mission ? <><h3>Mission · L’appât</h3><p data-isles-mission>{f.mission}</p></> : null}
+      {f.trial ? <><h3>Épreuve</h3><p>{f.trial}</p></> : null}
+      <h3>Contrats de l’autel</h3>
+      <ul>{f.contracts.map(c => <li key={c.text} data-found={c.done}><IslesHudGlyph icon={c.done ? "altar-done" : c.accepted ? "altar-accepted" : "altar-offered"}/> {c.done ? "✓ " : c.accepted ? "" : "(à lire) "}{c.text} · {c.reward}</li>)}</ul>
+      <p><IslesHudGlyph icon="altar-fragment"/> Fragments de l’autel : {f.fragments}/{freeRules.fragments.length} · <kbd>M</kbd> carte</p>
+    </aside> : null}
+    {w?.hunt ? <aside className={styles.team} aria-label="Chasse libre : contrats et primes" data-isles-hunt-board={w.hunt.read ? "read" : "unread"}>
+      <h3>Contrats du jour{w.hunt.read ? " · " + w.hunt.boardName : ""}</h3>
+      {w.hunt.read ? <ul>{w.hunt.contracts.map(c => <li key={c.text} data-found={c.done} data-isles-contract={c.done ? "done" : "open"}>{c.done ? "✓ " : ""}{c.text}{c.count > 1 ? " " + c.progress + "/" + c.count : ""} · {c.reward}</li>)}</ul>
+        : <p>À lire à l’autel de Verdant ou au repaire d’une île.</p>}
+      {w.hunt.canRead ? <p data-isles-hunt-read><kbd>G</kbd> lire les contrats gravés ici</p> : null}
+      <h3>Prime</h3>
+      {w.hunt.bounty ? <p data-isles-bounty={w.hunt.bounty.id}>{w.hunt.bounty.name} · {w.hunt.bounty.zoneLabel}{w.hunt.bountyMeters !== null ? " · " + (w.hunt.bountyMeters >= 1000 ? (w.hunt.bountyMeters / 1000).toFixed(1) + " km" : w.hunt.bountyMeters + " m") : ""} · {w.hunt.bounty.reward}</p>
+        : <p data-isles-bounty="">Aucune prime à prendre sur cette île.</p>}
+      <p data-isles-bounties={w.hunt.bountiesTaken}>Primes prises : {w.hunt.bountiesTaken}/{w.hunt.bountiesTotal}</p>
+    </aside> : null}
+    </details>}
+    <footer ref={fpsFooterRef} className={styles.footer} data-isles-fps-footer>
+      {r ? <div className={styles.prompts} role="status">
+        {r.trophy !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={r.trophy} /></p> : r.canTrophy ? <p>Maintenir <kbd>T</kbd> : prendre le trophée</p> : null}
+        {r.selfDestruct === "offered" ? <p className={styles.alert}><kbd>Entrée</kbd> : déclencher l’autodestruction</p> : null}
+        {r.selfDestruct === "counting" ? <p className={styles.alert}>Autodestruction dans {Math.ceil(r.selfDestructTimer)} s</p> : null}
+        {r.duel === "offered" ? <p className={styles.alert}><kbd>Y</kbd> : accepter le duel (masque et armes à distance retirés)</p> : null}
+        {r.jammed ? <p className={styles.alert}>Biomask brouillé</p> : null}
+        {r.hazards.map(g => <p key={g.label} data-isles-reverse-hazard={g.label} className={g.alert ? styles.alert : undefined}>{g.label} <meter min={0} max={1} value={g.value} /></p>)}
+        <ul className={styles.log}>{r.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
+      </div> : null}
+      {f ? <div className={styles.prompts} role="status">
+        {f.dead ? <p className={styles.alert}>Le chasseur est tombé. Retour au {f.lair ? "repaire" : "pied de l’autel"}…</p> : null}
+        {f.trophyProgress !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={f.trophyProgress} /></p> : f.prompt ? <p data-isles-prompt>{f.prompt.startsWith("Maintenir") ? f.prompt : <><kbd>G</kbd> : {f.prompt}</>}</p> : null}
+        {f.saved ? <p className={styles.alert}>{f.saved}</p> : null}
+        <ul className={styles.log}>{f.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
+      </div> : null}
+      <div className={styles.fieldControls} aria-label="Commandes de chasse">
+        {hud?.biomaskUnavailable&&<p role="status" data-isles-biomask-unavailable>{hud.biomaskUnavailable}</p>}
+        {hud?.biomask&&<details data-isles-biomask-panel><summary>Biomask · {Math.ceil(hud.biomask.condition)}/100 · {hud.biomaskElsewhere?"sur un autre terrain":hud.biomask.location==="ground"?"au sol":hud.maskWorn?"connecté":hud.biomask.location==="worn"?"déconnecté":"rangé"}</summary>
+          <p role="status">{maskPresentation?.label??biomaskConditionLabelV1(hud.biomask)} · {biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</p>
+          {maskPresentation&&<progress aria-label={maskPresentation.label} max={maskPresentation.duration} value={maskPresentation.elapsed}/>}
+          <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomaskElsewhere||hud.biomask.condition===0&&hud.biomask.location==="stowed"}
+            onClick={()=>biomaskCommandRef.current({type:"toggle"})}>{hud.biomask.location==="ground"?"Récupérer le masque":hud.biomask.location==="worn"?"Retirer et ranger":"Remettre le masque"}</button>
+          <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomask.location==="ground"}
+            onClick={()=>biomaskCommandRef.current({type:"drop"})}>Déposer le masque</button>
+          {hud.biomask.condition===0&&<p>Capteurs hors service. Récupérer les pièces conserve leur état.</p>}
+        </details>}
+        {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
+          onChange={event=>fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1)}>
+          <option value="weapon">Arme équipée</option>
+          {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{GEAR_BY_ID[id].name} · équipement {index+1}</option>)}
+        </select></label>}
+        {[["Saut","Space"],["Bond","KeyB"],["Frappe","KeyE"],["Arme","KeyF"],["Viser","KeyK"],["Changer","KeyU"],["Camouflage","KeyC"],["Vision","KeyX"],["Masque","KeyO"],["Scan","KeyN"],["Soin","KeyH"],["Parade","KeyP"],["Esquive","AltLeft"],["Interagir","KeyG"],["Trophée","KeyT"],["Terrain","KeyI"],["Escouade","KeyQ"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"&&["Space","KeyB"].includes(code)}
+          data-isles-action={code} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
+          onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
+          onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
+          onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
+          onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false);}}}>{label}</button>)}
+        {hud?.gear.map((gear,index)=><button type="button" key={index} disabled={paused||gear.charges<=0} onClick={()=>{commandRef.current(index===0?"Digit9":"Digit0",true);commandRef.current(index===0?"Digit9":"Digit0",false);}}>{gear.label} · {gear.charges}</button>)}
+        <details><summary>Voix et optiques</summary>{[["Flash","KeyL"],["Cliquetis","Semicolon"],["Growl","Quote"],["Rugissement","Backslash"]].map(([label,code])=><button type="button" key={code} disabled={paused||label==="Flash"&&!hud?.maskWorn} onClick={()=>{commandRef.current(code,true);commandRef.current(code,false);}}>{label}</button>)}</details>
+      </div>
+      <div className={styles.touchMove} aria-label="Déplacement tactile">{[["↑","KeyW"],["←","KeyA"],["↓","KeyS"],["→","KeyD"],["Course","ShiftLeft"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"} aria-label={"Déplacement "+label}
+        onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
+        onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
+        onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
+      {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter (maintenu dans l’eau : plonger) · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
+    </footer>
+    <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
+      {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
+      <div className={styles.mapFrame} data-isles-map-frame onClick={kind === "world" ? event => {
+        const box = event.currentTarget.getBoundingClientRect();
+        travelRef.current((event.clientX - box.left) / box.width * mapExtent.x, (event.clientY - box.top) / box.height * mapExtent.z);
+      } : undefined}>
+        <canvas ref={mapRef} className={styles.mapCanvas} />
+        {mapMarks.map(mark => mark.radius && <span key={mark.tone} className={styles.searchArea}
+          aria-hidden="true" style={{left: `${mark.x / mapExtent.x * 100}%`, top: `${mark.z / mapExtent.z * 100}%`,
+            width: `${2 * mark.radius / mapExtent.x * 100}%`, height: `${2 * mark.radius / mapExtent.z * 100}%`}}/>)}
+        {mapMarks.map((mark, i) => <span key={i} className={styles.mapMark} data-tone={mark.tone}
+          style={{left: (mark.x / mapExtent.x * 100) + "%", top: (mark.z / mapExtent.z * 100) + "%"}}>{isGlyphMapTone(mark.tone) && <IslesHudGlyph icon={`map-${mark.tone}`}/>} {mark.label}</span>)}
+      </div>
+      <button type="button" onClick={() => setMapOpen(false)}>Fermer la carte <kbd>M</kbd></button>
+    </div>
+    {r?.outcome ? <div className={styles.outcome} role="dialog" aria-modal="true" aria-labelledby="isles-outcome-title" data-isles-outcome={r.outcome.kind}>
+      <h2 id="isles-outcome-title"><IslesHudGlyph icon={r.outcome.winner === "humans" ? "hunt-humanWin" : "hunt-hunterWin"}/> {r.outcome.winner === "humans" ? "Victoire des humains" : "Victoire du Yautja"}</h2>
+      <p>{OUTCOME_LABELS[r.outcome.kind]}</p>
+      <p>Honneur {r.outcome.honor} · humains partis {r.outcome.escaped} · en vie {r.outcome.alive} · score humain {r.outcome.humanScore}</p>
+      <div><button type="button" onClick={() => leaveIslesV3("restart")}>Rejouer</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button></div>
+    </div> : null}
+  </div>;
+}
+
+/** What the archipelago play loop reads from its component: props, derived rules, refs and state setters. */
+interface IslesPlayEffectEnvV1 {
+  kind: Exclude<PlayKind, "infestation">;
+  seed: number;
+  room: IslesRoomV1 | undefined;
+  readProfileStorage: () => IslesStorageV1 | null;
+  audioSettings: IslesAudioMixV1 | undefined;
+  hunter: IslesHunterLoadoutV268;
+  roomSocket: ((url: string) => IslesSocketV1) | undefined;
+  localRoom: {url: string; name: string} | undefined;
+  infestationChoice: IslesInfestationPlayV1 | null;
+  roomCode: string | undefined;
+  roomName: string;
+  armor: ReturnType<typeof effectiveArmorStats>;
+  movement: IslesMovementTuningV1;
+  cloak: IslesCloakTuningV1;
+  reverseDef: ReturnType<typeof reverseMapDefV1>;
+  rules: ReturnType<typeof reverseMapRulesV1>;
+  freeRules: FreeHuntRulesV1;
+  pauseRef: RefObject<(value: boolean) => void>;
+  presentationRef: RefObject<(mode: IslesPresentationV1) => void>;
+  lockPointerRef: RefObject<() => void>;
+  fpsHeldObjectRef: RefObject<(slot: "weapon" | 0 | 1) => void>;
+  fpsOverlayRef: RefObject<HTMLCanvasElement | null>;
+  commandRef: RefObject<(code: string, down: boolean, focusOnRelease?: boolean) => void>;
+  fieldCommandRef: RefObject<(command: IslesFieldcraftCommandV268) => void>;
+  supportCommandRef: RefObject<(command: IslesSupportCommandV268) => void>;
+  bibleCommandRef: RefObject<(command: IslesBibleCommandV1) => void>;
+  biomaskCommandRef: RefObject<(command: BiomaskCommandV1) => void>;
+  biomaskSessionRef: RefObject<unknown>;
+  infestationRoomRef: RefObject<(command: IslesInfestationRoomCommandV1) => void>;
+  reconCommandRef: RefObject<(command: "recall" | "hold" | "follow" | "recover" | "scout" | "patrol") => void>;
+  saveBeforeExitRef: RefObject<() => boolean>;
+  discardExitSaveRef: RefObject<boolean>;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
+  labelsRef: RefObject<HTMLDivElement | null>;
+  mapRef: RefObject<HTMLCanvasElement | null>;
+  localMapRef: RefObject<HTMLCanvasElement | null>;
+  captureRequested: RefObject<boolean>;
+  prepareAtRack: RefObject<(weapon: IslesReadyWeapon) => void>;
+  travelRef: RefObject<(x: number, z: number) => void>;
+  setPaused: Dispatch<SetStateAction<boolean>>;
+  setPresentation: Dispatch<SetStateAction<IslesPresentationV1>>;
+  setFpsHeldObject: Dispatch<SetStateAction<"weapon" | 0 | 1>>;
+  setFieldOpen: Dispatch<SetStateAction<boolean>>;
+  setSupportOpen: Dispatch<SetStateAction<boolean>>;
+  setHud: Dispatch<SetStateAction<HudV1 | null>>;
+  setFailure: Dispatch<SetStateAction<string>>;
+  setMapOpen: Dispatch<SetStateAction<boolean>>;
+  setPhotoNotice: Dispatch<SetStateAction<string>>;
+  setMapMarks: Dispatch<SetStateAction<IslesMapMark[]>>;
+  setMapExtent: Dispatch<SetStateAction<{x: number; z: number}>>;
+}
+
+/** The play loop of IslesPlayV1 (scene, input, simulation, network, save), set up when the mode opens; returns its teardown. */
+function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
+  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent} = env;
     const canvas = canvasRef.current, labelLayer = labelsRef.current;
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
@@ -3872,241 +4166,6 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       scene.dispose();
       delete window.__islesV1;
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
-  }, [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
-
-  const r = hud?.reverse, f = hud?.free, w = hud?.world;
-  const maskPresentation=hud?.biomask?sampleBiomaskPresentationV1(hud.biomask):null;
-  const placeLabel=kind==="reverse"?reverseDef.island:kind==="free"?"Verdant en chasse libre":kind==="world"?"Archipel entier":"Île de test";
-  const ariaLabel=`${placeLabel}, ${presentation==="isometric"?"vue isométrique":presentation==="fps-fixed"?"vue subjective au poste d’affût":"vue subjective mobile"}`;
-  return <div ref={playRootRef} className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
-    data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
-    data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
-    <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
-    <canvas ref={fpsOverlayRef} className={styles.fpsOverlay} data-isles-first-person-overlay aria-hidden="true"/>
-    {paused&&!photo&&<div className={styles.pauseOverlay} role="dialog" aria-modal="true" aria-label="Chasse en pause" onKeyDown={event=>{
-      if(event.key!=="Tab")return;
-      const buttons=event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),first=buttons[0],last=buttons[buttons.length-1];
-      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
-      if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
-    }}><h2>Chasse en pause</h2><p>{room?"Pause locale. Les autres chasseurs poursuivent la salle.":"La chasse et le son sont suspendus."}</p>
-      <div className={styles.presentationControls} aria-label="Point de vue">{([["isometric","Vue isométrique"],["fps-mobile","FPS mobile"],["fps-fixed","Poste d’affût"]] as const).map(([mode,label])=><button type="button" key={mode} aria-pressed={presentation===mode} disabled={mode==="fps-fixed"&&!!room} onClick={()=>presentationRef.current(mode)}>{label}</button>)}</div>
-      {hud?.notice&&<p role="status">{hud.notice}</p>}
-      <button type="button" ref={resumeRef} onClick={()=>{setBlockedExitV3(null);pauseRef.current(false);}}>Reprendre la chasse</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button>
-      {blockedExitV3&&<div role="alert" data-isles-save-blocked><p>L’enregistrement n’a pas été confirmé. L’état actuel de la chasse et du biomask est conservé ici.</p>
-        <button type="button" onClick={()=>leaveIslesV3(blockedExitV3)}>Réessayer et {blockedExitV3==="restart"?"rejouer":"quitter"}</button>
-        <button type="button" onClick={()=>discardIslesExitV3(blockedExitV3)}>{blockedExitV3==="restart"?"Rejouer":"Quitter"} sans enregistrer</button>
-      </div>}
-    </div>}
-    {presentation!=="isometric"&&!paused&&<div className={styles.fpsLookControls} aria-label="Regard subjectif">
-      <button type="button" onClick={()=>lockPointerRef.current()}>Visée souris</button>
-      {[["Regarder à gauche","ArrowLeft"],["Regarder à droite","ArrowRight"],["Regarder en haut","ArrowUp"],["Regarder en bas","ArrowDown"]].map(([label,code])=><button type="button" key={code} data-isles-look={code} aria-label={label}
-        onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
-        onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
-        onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
-        onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
-        onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false,false);}}}
-        onBlur={()=>commandRef.current(code,false,false)}>{label.replace("Regarder ","")}</button>)}
-      <span>{presentation==="fps-fixed"?"Poste d’affût · visée libre":"WASD : déplacement · glisser : regard"} · V : zoom du biomask</span>
-    </div>}
-    {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
-    {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
-    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
-      style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
-    <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
-    {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
-    {w?.bible?.grayhaven?.scramble ? <div className={styles.scramble} data-isles-scramble-overlay={w.bible.grayhaven.scramble} aria-hidden="true" /> : null}
-    {r?.fog ? <div className={styles.weather} data-weather="brouillard" data-isles-reverse-fog aria-hidden="true" style={{"--isles-fog": String(1 - (rules.fog?.rangeFactor ?? 1))} as CSSProperties} /> : null}
-    {r?.jammed ? <div className={styles.jam} aria-hidden="true" /> : null}
-    {failure ? <p role="alert" className={styles.failure}>{failure}</p> : null}
-    {!hud && !failure ? <p role="status" className={styles.loading}>{kind === "free" ? "Génération de Verdant…" : kind === "world" ? "Ouverture de l’archipel…" : "Chargement…"}</p> : null}
-    {photo && <div className={styles.photoControls} aria-label="Mode photo">
-      <button type="button" onClick={() => {captureRequested.current = true; setPhotoNotice("");}}><IslesHudGlyph icon="photo-capture"/> Enregistrer l’image</button>
-      <button type="button" onClick={() => {setPhoto(false);pauseRef.current(photoWasPaused.current);canvasRef.current?.focus();}}>Revenir à la chasse</button>
-      <span role="status">{photoNotice}</span>
-    </div>}
-    <header ref={topbarRef} className={styles.topbar}>
-      <button type="button" className={styles.quit} onClick={()=>leaveIslesV3("quit")}>Quitter</button>
-      <button type="button" className={styles.quit} data-isles-pause onClick={()=>pauseRef.current(!paused)}>{paused?"Reprendre":"Pause"}</button>
-      {hud && !r?.outcome && <button type="button" className={styles.quit} aria-label="Mode photo" onClick={() => {setPhotoNotice("");photoWasPaused.current=paused;pauseRef.current(true);setPhoto(true);}}><IslesHudGlyph icon="photo-frame"/></button>}
-      {r ? <>
-        <span className={styles.chip} data-isles-timer><b>{clock(r.remaining)}</b> {r.phase}</span>
-        <span className={styles.chip} data-isles-reverse-map={reverseDef.id}>{reverseDef.island} · {r.night ? "nuit" : "jour"}{r.rain ? " · pluie" : ""}{r.fog ? " · brouillard" : ""}</span>
-        <span className={styles.chip}>Honneur <b>{r.honor}</b></span>
-        {r.alert ? <span className={styles.chip} data-isles-reverse-alert={r.alert.level} aria-label={"Alerte " + r.alert.level + " : " + r.alert.name}>
-          Alerte <b>{r.alert.level}</b> <span className={styles.glyphs}>{[1, 2, 3, 4, 5].map(level => <i key={level} data-on={r.alert!.level >= level} />)}</span> {r.alert.name}</span> : null}
-      </> : null}
-      {f ? <>
-        <span className={styles.chip} data-isles-clock>Jour {f.day} · <b>{hourText(f.hour)}</b>{f.night ? (f.moonless ? " · nuit sans lune" : " · nuit") : ""}</span>
-        <IslesAlertMarks level={f.alert} max={freeRules.alert.max}/>
-        <span className={styles.chip}>Réputation <b data-isles-reputation>{f.reputation}</b> · honneur {f.honor}</span>
-      </> : null}
-      {w ? <>
-        <IslesAlertMarks level={w.alert} max={livingJson.people.alert.max}/>
-        <span className={styles.chip} data-isles-place><b>{w.island}</b>{w.biome ? " · " + w.biome : ""}{w.zone ? " · " + w.zone : ""}</span>
-        <span className={styles.chip} data-isles-position>{w.east.toFixed(2)} km est · {w.south.toFixed(2)} km sud · carte de {w.sizeKm[0].toFixed(0)} × {w.sizeKm[1].toFixed(0)} km</span>
-      </> : null}
-      {hud ? <span className={styles.chip} data-isles-camera>{presentation==="isometric"?<>Vue {["N-E", "S-E", "S-O", "N-O"][hud.rotation]} · {cameraTuning.zoomNames[hud.zoom]}</>:presentation==="fps-fixed"?"Poste d’affût":"FPS mobile"}{" · "+biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</span> : null}
-    </header>
-    <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsNativeDetails} open={presentation === "isometric"}><summary>État du chasseur{hud ? ` · Médicomps ${hud.medicomps}` : ""}</summary>{hud ? <aside className={styles.status} aria-label="État du chasseur">
-      {(f || w) && presentation==="isometric" && <button type="button" className={styles.miniMap} onClick={() => setMapOpen(true)} aria-label="Agrandir la minicarte isométrique">
-        <canvas width={33} height={33} ref={localMapRef} aria-hidden="true" style={{transform:
-          `translate(-50%, -50%) scaleY(${Math.sin(cameraTuning.pitchDegrees * Math.PI / 180)}) rotate(${cameraTuning.baseYawDegrees + 90 * hud.rotation}deg)`}}/>
-        <IslesHudGlyph icon="map-player"/>
-      </button>}
-      {r ? <><label>Santé<meter min={0} max={1} value={r.health} /></label>
-        <label>Plasma{r.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={r.heat} high={0.8} /></label></> : null}
-      {f ? <><label>Santé<meter min={0} max={1} value={f.health} low={0.3} /></label>
-        <label>Plasma{f.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={f.heat} high={0.8} /></label></> : null}
-      {!r&&!f&&hud.heat>0&&<label>Plasma{hud.overheated?" (surchauffe)":""}<meter min={0} max={1} value={hud.heat} high={.8}/></label>}
-      <label>Endurance<meter min={0} max={hud.maxStamina} value={hud.stamina}/></label>
-      <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}</p>
-      {hud.magazine!==null&&<p className={styles.motion} data-isles-magazine>{hud.magazine}/{hud.magazineCapacity} tirs prêts{hud.reloading>0?" · réarmement "+hud.reloading.toFixed(1)+" s":hud.magazine===0&&hud.ammo!==0?" · Tir pour réarmer":""}</p>}
-      {hud.shieldSeconds>0&&<p className={styles.motion} data-isles-shield>Garde frontale · {hud.shieldSeconds.toFixed(1)} s</p>}
-      {hud.stabilizerSeconds>0&&<p className={styles.motion} data-isles-stabilizer>Visée stabilisée · {hud.stabilizerSeconds.toFixed(1)} s</p>}
-      {hud.plasmaLockProgress!==null&&<p className={styles.motion} data-isles-plasma-lock>{hud.plasmaLockProgress===1?"Cible verrouillée":"Acquisition · "+Math.round(hud.plasmaLockProgress*100)+" %"}</p>}
-      {hud.drone&&<div data-isles-recon aria-label="Éclaireur déployé">
-        <p className={styles.motion}>{({docked:"Au perchoir",deploying:"Déploiement",following:"Suit le chasseur",holding:"Observation",scouting:"Reconnaissance",patrolling:"Patrouille",returning:"Rappel",landed:"Au sol",damaged:"Endommagé",spent:"Épuisé"} as const)[hud.drone.phase]} · {Math.round(hud.drone.resource*100)} % · {hud.drone.charges} réserve(s)</p>
-        {([['recall','Rappeler'],['hold','Observer ici'],['follow','Me suivre'],['recover','Récupérer'],['scout','Explorer devant'],['patrol','Patrouiller devant']] as const).map(([command,label])=><button type="button" key={command} disabled={paused} onClick={()=>reconCommandRef.current(command)}>{label}</button>)}
-      </div>}
-      <p className={styles.motion}>Médicomps : {hud.medicomps}{hud.healing>0?" · soin "+hud.healing.toFixed(1)+" s":""}</p>
-      {hud.leap==="aim"&&<p className={styles.motion} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
-      {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}
-      <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
-      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
-      {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
-      {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
-      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
-      {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
-      {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
-      {w?.boss ? <p className={styles.motion} data-isles-boss>{w.boss}</p> : null}
-      {w?.cordon ? <details className={`${styles.motion} ${styles.cordonFold}`} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}><summary>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}{w.cordon.closedHere ? " · île fermée" : ""}</summary>
-        {w.cordon.closedHere ? "L’armée répond (alerte 4) · " : ""}{w.cordon.next}</details> : null}
-      {w?.cordon?.sabotage ? <p className={styles.motion} data-isles-sabotage>{w.cordon.sabotage.prompt} <meter min={0} max={1} value={w.cordon.sabotage.progress} /></p> : null}
-      {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
-      {w?.room && <div className={styles.motion} data-isles-room><IslesHudGlyph icon="room-channel"/> {w.room} · <kbd>1</kbd>–<kbd>8</kbd> phrases
-        {w.hunters.length > 0 && <p><IslesHudGlyph icon="room-group"/> {w.hunters.join(" · ")}</p>}
-        {room && <button type="button" onClick={async () => {
-          try { await navigator.clipboard.writeText(room.code); setInviteNotice("Code copié."); }
-          catch { setInviteNotice("Code à partager · " + room.code); }
-        }}><IslesHudGlyph icon="room-invite"/> Copier le code</button>}
-        <span role="status">{inviteNotice}</span>
-      </div>}
-      {w?.chat.length ? <ul className={styles.motion} data-isles-chat>{w.chat.map((line, i) => <li key={i}><b>{line.name}</b> : {line.text}</li>)}</ul> : null}
-      {w ? <p className={styles.motion} data-isles-hunt>Vie {Math.round(w.health * 100)} % · honneur {w.honor} · réputation {w.reputation} · {w.people} personnes · {w.animals} animaux · {w.vehicles} véhicules{w.log.length ? " · " + w.log[w.log.length - 1] : ""}</p> : null}
-      {w?.track ? <p className={styles.motion} data-isles-track>Piste : {w.track}</p> : null}
-      {w?.vieLines?.map((line, i) => <p key={i} className={styles.motion} data-isles-vie>{line}</p>)}
-      {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
-        {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
-      {w?.riding ? <p className={styles.motion} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
-        : w?.doorway ? <p className={styles.motion} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
-        : w?.boardable ? <p className={styles.motion} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p>
-        : w?.fragment ? <p className={styles.motion} data-isles-altar-pickup><kbd>G</kbd> Relever le fragment gravé</p> : null}
-      {w?.stop ? <p className={styles.motion} data-isles-stop>Arrêt {w.stop.label} à {Math.round(w.stop.distance)} m{w.stop.next.length ? " · " + w.stop.next.join(" · ") : ""}</p> : null}
-      {w ? <p className={styles.motion}>Zones calculées en mémoire : {w.cached} · <kbd>M</kbd> carte et voyage</p> : null}
-      {process.env.NODE_ENV==="development"&&kind !== "reverse" ? <details className={styles.tech}><summary>Diagnostic de rendu</summary><p data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p></details> : null}
-    </aside> : null}</details>
-    {w?.bible ? <IslesBiblePanel bible={w.bible} paused={paused} onCommand={command => bibleCommandRef.current(command)} /> : null}
-    {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
-    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw}
-      onQuit={()=>leaveIslesV3("quit")} onRestart={()=>leaveIslesV3("restart")} onRoom={command=>infestationRoomRef.current(command)}/> : null}
-    {(r || f || w?.hunt) && <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} open={presentation === "isometric"}><summary>Objectifs et rencontres</summary>{r ? <aside className={styles.team} aria-label="Équipe humaine">
-      <h3><IslesHudGlyph icon="hunt-human"/> Équipe ({r.humans.filter(h => h.status === "active" || h.status === "downed").length} en vie)</h3>
-      <ul>{r.humans.map(h => <li key={h.id} data-status={h.status}>
-        <IslesHudGlyph icon={`role-${h.role}`}/> <b>{h.name}</b> {rules.roles[h.role].name} · {STATUS_LABELS[h.status]}{h.surrendered ? " · rendu" : ""}{h.carrying ? " · porte " + h.carrying : ""}
-      </li>)}</ul>
-      <h3>Sortie</h3>
-      <ul>{r.pieces.map(p => <li key={p.id} data-found={p.found}>{(ISLES_HUD_ICONS.piece as readonly string[]).includes(p.id) && <IslesHudGlyph icon={`piece-${p.id}` as "piece-radio"}/>} {p.name} : {p.carried ? "portée" : p.found ? "au sol" : "introuvable"}</li>)}</ul>
-      <p data-isles-extraction={r.extraction}><IslesHudGlyph icon={`exit-${r.extraction}`}/> {r.extractionText}</p>
-    </aside> : null}
-    {f ? <aside className={styles.team} aria-label="Contrats et objectifs">
-      {f.atRack && <IslesVerdantRack weapon={f.readyWeapon} meleeLabel={hunter.loadout.weaponIds.filter(id=>hunterMeleeWeaponFor(id,Infinity)===id).map(id=>WEAPON_BY_ID[id].name)[0]??null} plasmaAvailable={hunter.loadout.weaponIds.includes("plasma-caster")} onPrepare={weapon => { prepareAtRack.current(weapon); canvasRef.current?.focus({preventScroll: true}); }} />}
-      {f.mission ? <><h3>Mission · L’appât</h3><p data-isles-mission>{f.mission}</p></> : null}
-      {f.trial ? <><h3>Épreuve</h3><p>{f.trial}</p></> : null}
-      <h3>Contrats de l’autel</h3>
-      <ul>{f.contracts.map(c => <li key={c.text} data-found={c.done}><IslesHudGlyph icon={c.done ? "altar-done" : c.accepted ? "altar-accepted" : "altar-offered"}/> {c.done ? "✓ " : c.accepted ? "" : "(à lire) "}{c.text} · {c.reward}</li>)}</ul>
-      <p><IslesHudGlyph icon="altar-fragment"/> Fragments de l’autel : {f.fragments}/{freeRules.fragments.length} · <kbd>M</kbd> carte</p>
-    </aside> : null}
-    {w?.hunt ? <aside className={styles.team} aria-label="Chasse libre : contrats et primes" data-isles-hunt-board={w.hunt.read ? "read" : "unread"}>
-      <h3>Contrats du jour{w.hunt.read ? " · " + w.hunt.boardName : ""}</h3>
-      {w.hunt.read ? <ul>{w.hunt.contracts.map(c => <li key={c.text} data-found={c.done} data-isles-contract={c.done ? "done" : "open"}>{c.done ? "✓ " : ""}{c.text}{c.count > 1 ? " " + c.progress + "/" + c.count : ""} · {c.reward}</li>)}</ul>
-        : <p>À lire à l’autel de Verdant ou au repaire d’une île.</p>}
-      {w.hunt.canRead ? <p data-isles-hunt-read><kbd>G</kbd> lire les contrats gravés ici</p> : null}
-      <h3>Prime</h3>
-      {w.hunt.bounty ? <p data-isles-bounty={w.hunt.bounty.id}>{w.hunt.bounty.name} · {w.hunt.bounty.zoneLabel}{w.hunt.bountyMeters !== null ? " · " + (w.hunt.bountyMeters >= 1000 ? (w.hunt.bountyMeters / 1000).toFixed(1) + " km" : w.hunt.bountyMeters + " m") : ""} · {w.hunt.bounty.reward}</p>
-        : <p data-isles-bounty="">Aucune prime à prendre sur cette île.</p>}
-      <p data-isles-bounties={w.hunt.bountiesTaken}>Primes prises : {w.hunt.bountiesTaken}/{w.hunt.bountiesTotal}</p>
-    </aside> : null}
-    </details>}
-    <footer ref={fpsFooterRef} className={styles.footer} data-isles-fps-footer>
-      {r ? <div className={styles.prompts} role="status">
-        {r.trophy !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={r.trophy} /></p> : r.canTrophy ? <p>Maintenir <kbd>T</kbd> : prendre le trophée</p> : null}
-        {r.selfDestruct === "offered" ? <p className={styles.alert}><kbd>Entrée</kbd> : déclencher l’autodestruction</p> : null}
-        {r.selfDestruct === "counting" ? <p className={styles.alert}>Autodestruction dans {Math.ceil(r.selfDestructTimer)} s</p> : null}
-        {r.duel === "offered" ? <p className={styles.alert}><kbd>Y</kbd> : accepter le duel (masque et armes à distance retirés)</p> : null}
-        {r.jammed ? <p className={styles.alert}>Biomask brouillé</p> : null}
-        {r.hazards.map(g => <p key={g.label} data-isles-reverse-hazard={g.label} className={g.alert ? styles.alert : undefined}>{g.label} <meter min={0} max={1} value={g.value} /></p>)}
-        <ul className={styles.log}>{r.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
-      </div> : null}
-      {f ? <div className={styles.prompts} role="status">
-        {f.dead ? <p className={styles.alert}>Le chasseur est tombé. Retour au {f.lair ? "repaire" : "pied de l’autel"}…</p> : null}
-        {f.trophyProgress !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={f.trophyProgress} /></p> : f.prompt ? <p data-isles-prompt>{f.prompt.startsWith("Maintenir") ? f.prompt : <><kbd>G</kbd> : {f.prompt}</>}</p> : null}
-        {f.saved ? <p className={styles.alert}>{f.saved}</p> : null}
-        <ul className={styles.log}>{f.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
-      </div> : null}
-      <div className={styles.fieldControls} aria-label="Commandes de chasse">
-        {hud?.biomaskUnavailable&&<p role="status" data-isles-biomask-unavailable>{hud.biomaskUnavailable}</p>}
-        {hud?.biomask&&<details data-isles-biomask-panel><summary>Biomask · {Math.ceil(hud.biomask.condition)}/100 · {hud.biomaskElsewhere?"sur un autre terrain":hud.biomask.location==="ground"?"au sol":hud.maskWorn?"connecté":hud.biomask.location==="worn"?"déconnecté":"rangé"}</summary>
-          <p role="status">{maskPresentation?.label??biomaskConditionLabelV1(hud.biomask)} · {biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</p>
-          {maskPresentation&&<progress aria-label={maskPresentation.label} max={maskPresentation.duration} value={maskPresentation.elapsed}/>}
-          <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomaskElsewhere||hud.biomask.condition===0&&hud.biomask.location==="stowed"}
-            onClick={()=>biomaskCommandRef.current({type:"toggle"})}>{hud.biomask.location==="ground"?"Récupérer le masque":hud.biomask.location==="worn"?"Retirer et ranger":"Remettre le masque"}</button>
-          <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomask.location==="ground"}
-            onClick={()=>biomaskCommandRef.current({type:"drop"})}>Déposer le masque</button>
-          {hud.biomask.condition===0&&<p>Capteurs hors service. Récupérer les pièces conserve leur état.</p>}
-        </details>}
-        {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
-          onChange={event=>fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1)}>
-          <option value="weapon">Arme équipée</option>
-          {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{GEAR_BY_ID[id].name} · équipement {index+1}</option>)}
-        </select></label>}
-        {[["Saut","Space"],["Bond","KeyB"],["Frappe","KeyE"],["Arme","KeyF"],["Viser","KeyK"],["Changer","KeyU"],["Camouflage","KeyC"],["Vision","KeyX"],["Masque","KeyO"],["Scan","KeyN"],["Soin","KeyH"],["Parade","KeyP"],["Esquive","AltLeft"],["Interagir","KeyG"],["Trophée","KeyT"],["Terrain","KeyI"],["Escouade","KeyQ"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"&&["Space","KeyB"].includes(code)}
-          data-isles-action={code} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
-          onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
-          onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
-          onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
-          onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false);}}}>{label}</button>)}
-        {hud?.gear.map((gear,index)=><button type="button" key={index} disabled={paused||gear.charges<=0} onClick={()=>{commandRef.current(index===0?"Digit9":"Digit0",true);commandRef.current(index===0?"Digit9":"Digit0",false);}}>{gear.label} · {gear.charges}</button>)}
-        <details><summary>Voix et optiques</summary>{[["Flash","KeyL"],["Cliquetis","Semicolon"],["Growl","Quote"],["Rugissement","Backslash"]].map(([label,code])=><button type="button" key={code} disabled={paused||label==="Flash"&&!hud?.maskWorn} onClick={()=>{commandRef.current(code,true);commandRef.current(code,false);}}>{label}</button>)}</details>
-      </div>
-      <div className={styles.touchMove} aria-label="Déplacement tactile">{[["↑","KeyW"],["←","KeyA"],["↓","KeyS"],["→","KeyD"],["Course","ShiftLeft"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"} aria-label={"Déplacement "+label}
-        onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
-        onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
-        onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
-      {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter (maintenu dans l’eau : plonger) · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
-    </footer>
-    <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
-      {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
-      <div className={styles.mapFrame} data-isles-map-frame onClick={kind === "world" ? event => {
-        const box = event.currentTarget.getBoundingClientRect();
-        travelRef.current((event.clientX - box.left) / box.width * mapExtent.x, (event.clientY - box.top) / box.height * mapExtent.z);
-      } : undefined}>
-        <canvas ref={mapRef} className={styles.mapCanvas} />
-        {mapMarks.map(mark => mark.radius && <span key={mark.tone} className={styles.searchArea}
-          aria-hidden="true" style={{left: `${mark.x / mapExtent.x * 100}%`, top: `${mark.z / mapExtent.z * 100}%`,
-            width: `${2 * mark.radius / mapExtent.x * 100}%`, height: `${2 * mark.radius / mapExtent.z * 100}%`}}/>)}
-        {mapMarks.map((mark, i) => <span key={i} className={styles.mapMark} data-tone={mark.tone}
-          style={{left: (mark.x / mapExtent.x * 100) + "%", top: (mark.z / mapExtent.z * 100) + "%"}}>{isGlyphMapTone(mark.tone) && <IslesHudGlyph icon={`map-${mark.tone}`}/>} {mark.label}</span>)}
-      </div>
-      <button type="button" onClick={() => setMapOpen(false)}>Fermer la carte <kbd>M</kbd></button>
-    </div>
-    {r?.outcome ? <div className={styles.outcome} role="dialog" aria-modal="true" aria-labelledby="isles-outcome-title" data-isles-outcome={r.outcome.kind}>
-      <h2 id="isles-outcome-title"><IslesHudGlyph icon={r.outcome.winner === "humans" ? "hunt-humanWin" : "hunt-hunterWin"}/> {r.outcome.winner === "humans" ? "Victoire des humains" : "Victoire du Yautja"}</h2>
-      <p>{OUTCOME_LABELS[r.outcome.kind]}</p>
-      <p>Honneur {r.outcome.honor} · humains partis {r.outcome.escaped} · en vie {r.outcome.alive} · score humain {r.outcome.humanScore}</p>
-      <div><button type="button" onClick={() => leaveIslesV3("restart")}>Rejouer</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button></div>
-    </div> : null}
-  </div>;
 }
 
 /** Saved progress of the free hunt, shown on the hub. */
