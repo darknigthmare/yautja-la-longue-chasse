@@ -18,6 +18,8 @@ import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisio
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
+import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
 import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
@@ -91,6 +93,9 @@ export interface IslesViewEntityV1 {
   surrendered?: boolean;
   /** 0..1, used to fade out the dead and the far. */
   opacity?: number;
+  /** Body pose of a person, an animal or a boss (islesActorPoseV1): eased, then applied by islesPoseRigV1. Absent: the
+   * plain upright or lying body. */
+  pose?: IslesBodyPoseV1;
 }
 
 export interface IslesViewStateV1 {
@@ -675,16 +680,27 @@ function buildHuman(uniforms: Uniforms, vest: string, look?: IslesPersonLookV1):
   const group = new Group();
   const skin = lambert(look?.skin ?? "#c79a74", uniforms, true), cloth = lambert(look?.legs ?? "#4d5640", uniforms, true), coat = lambert(vest, uniforms, true);
   const gun = lambert("#22221f", uniforms, true);
-  const add = (geometry: BufferGeometry, material: MeshLambertMaterial, x: number, y: number, z: number, name?: string) => {
-    const mesh = new Mesh(geometry, material); mesh.position.set(x, y, z); mesh.castShadow = true; if (name) mesh.name = name; group.add(mesh);
+  const add = (parent: Group, geometry: BufferGeometry, material: MeshLambertMaterial, x: number, y: number, z: number, name?: string) => {
+    const mesh = new Mesh(geometry, material); mesh.position.set(x, y, z); mesh.castShadow = true; if (name) mesh.name = name; parent.add(mesh);
   };
-  add(new BoxGeometry(0.2, 0.8, 0.22), cloth, -0.12, 0.4, 0); add(new BoxGeometry(0.2, 0.8, 0.22), cloth, 0.12, 0.4, 0);
-  add(new BoxGeometry(0.5, 0.62, 0.3), coat, 0, 1.12, 0); add(new BoxGeometry(0.26, 0.26, 0.26), skin, 0, 1.58, 0);
-  add(new BoxGeometry(0.08, 0.08, 0.8), gun, 0.2, 1.15, 0.35, "gun");
+  /** A joint: a named group the poses turn (islesPoseRigV1), placed at the hip, the shoulder or the neck. */
+  const joint = (parent: Group, name: string, x: number, y: number, z: number) => {
+    const pivot = new Group(); pivot.name = name; pivot.position.set(x, y, z); parent.add(pivot); return pivot;
+  };
+  // Legs hang from the hips at 0.8 m; the body, the head, the arms and the weapon ride the upper part.
+  add(joint(group, "legL", -0.12, 0.8, 0), new BoxGeometry(0.2, 0.8, 0.22), cloth, 0, -0.4, 0);
+  add(joint(group, "legR", 0.12, 0.8, 0), new BoxGeometry(0.2, 0.8, 0.22), cloth, 0, -0.4, 0);
+  const upper = joint(group, "upper", 0, 0.8, 0);
+  add(upper, new BoxGeometry(0.5, 0.62, 0.3), coat, 0, 0.32, 0);
+  add(joint(upper, "armL", -0.31, 0.58, 0), new BoxGeometry(0.12, 0.56, 0.14), coat, 0, -0.26, 0);
+  add(joint(upper, "armR", 0.31, 0.58, 0), new BoxGeometry(0.12, 0.56, 0.14), coat, 0, -0.26, 0);
+  const head = joint(upper, "head", 0, 0.65, 0);
+  add(head, new BoxGeometry(0.26, 0.26, 0.26), skin, 0, 0.13, 0);
+  add(upper, new BoxGeometry(0.08, 0.08, 0.8), gun, 0.2, 0.35, 0.35, "gun");
   if (look) {
     // Hair, then the hat of a trade over it (cap, helmet, hard hat): what tells a person from the next one at a distance.
-    add(new BoxGeometry(0.28, 0.07, 0.28), lambert(look.hair, uniforms, true), 0, 1.74, -0.01);
-    if (look.hat) { const hat = lambert(look.hat, uniforms, true); add(new BoxGeometry(0.3, 0.1, 0.3), hat, 0, 1.79, 0); add(new BoxGeometry(0.34, 0.03, 0.16), hat, 0, 1.75, 0.2); }
+    add(head, new BoxGeometry(0.28, 0.07, 0.28), lambert(look.hair, uniforms, true), 0, 0.29, -0.01);
+    if (look.hat) { const hat = lambert(look.hat, uniforms, true); add(head, new BoxGeometry(0.3, 0.1, 0.3), hat, 0, 0.34, 0); add(head, new BoxGeometry(0.34, 0.03, 0.16), hat, 0, 0.3, 0.2); }
     group.scale.x = look.build;
   }
   return group;
@@ -718,9 +734,14 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
   const add = (w: number, h: number, l: number, x: number, y: number, z: number, roll = 0, material = hide, pitch = 0) => {
     const mesh = new Mesh(new BoxGeometry(w, h, l), material); mesh.position.set(x, y, z); mesh.rotation.z = roll; mesh.rotation.x = pitch; mesh.castShadow = true; group.add(mesh);
   };
-  /** Four legs under a body `wide` across, between `front` and `back` along it, `tall` high. */
+  /** Four legs under a body `wide` across, between `front` and `back` along it, `tall` high. Each hangs from a named joint
+   * (`leg0`…`leg3`) the poses swing (islesPoseRigV1). */
   const legs = (wide: number, front: number, back: number, tall: number, thick: number) => {
-    for (const x of [-wide, wide]) for (const z of [front, back]) add(thick, tall, thick, x, tall / 2, z);
+    let index = 0;
+    for (const x of [-wide, wide]) for (const z of [front, back]) {
+      const pivot = new Group(); pivot.name = "leg" + index++; pivot.position.set(x, tall, z); group.add(pivot);
+      const mesh = new Mesh(new BoxGeometry(thick, tall, thick), hide); mesh.position.y = -tall / 2; mesh.castShadow = true; pivot.add(mesh);
+    }
   };
   if (shape.kind === "bird") {
     const body = L * 0.3;
@@ -1251,7 +1272,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
   const updatePatrol = createIslesFpsPatrolsV1(sharedResources, (material, entity) =>
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
-  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284> }
+  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
+    /** Eased pose and phase of the legs (in cycles) of a posed body. */
+    poseV1?: IslesBodyPoseV1; strideV1?: number }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -1597,7 +1620,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         const moving = Boolean(entity.moving), running = Boolean(entity.running);
         if (slot.walk) slot.walk.weight = moving && !(running && slot.run) ? 1 : moving ? 0 : 1;
         if (slot.run) slot.run.weight = moving && running ? 1 : 0;
-        slot.mixer.timeScale = moving ? 1 : 0;
+        // A posed body sets the pace of its clip: a creeping predator, a cautious searcher move slower than the clip.
+        const cadence = running ? ISLES_POSE_TUNING_V1.runCadence : ISLES_POSE_TUNING_V1.walkCadence;
+        slot.mixer.timeScale = moving ? entity.pose ? Math.max(0.3, Math.min(1.6, entity.pose.stride / cadence || 0.3)) : 1 : 0;
         slot.mixer.update(Math.max(0, Math.min(0.1, state.seconds - lastSeconds)));
       }
       if (entity.kind === "piece") object.children[1].position.y = 1.6 + Math.sin(state.seconds * 3) * 0.15;
@@ -1609,6 +1634,15 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if (entity.kind === "human") {
         object.rotation.z = entity.downed ? Math.PI / 2 : 0;
         if (entity.downed) object.position.y += 0.3;
+      }
+      // A posed body (people, animals, bosses drawn as volumes or models): crouch, lean, limbs, a fall that takes its time.
+      if (entity.pose && !slot.modular && !slot.houndSprite && (entity.kind === "npc" || entity.kind === "human" || entity.kind === "animal")) {
+        const dt = Math.max(0, Math.min(0.1, state.seconds - lastSeconds));
+        slot.poseV1 = islesBlendPoseV1(slot.poseV1, entity.pose, ISLES_POSE_TUNING_V1.smoothing, dt);
+        slot.strideV1 = ((slot.strideV1 ?? 0) + dt * slot.poseV1.stride) % 1024;
+        object.rotation.set(0, entity.facing, 0);
+        object.position.y = entity.y + standingLift(entity.x, entity.y, entity.z);
+        applyIslesBodyPoseV1(object, slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", ISLES_POSE_TUNING_V1.crouchSquash);
       }
       if (entity.kind === "human" || entity.kind === "npc" || slot.patrol) {
         // An unarmed person of the archipelago (`surrendered`) carries nothing; a patrol keeps its weapon in the outside view.
