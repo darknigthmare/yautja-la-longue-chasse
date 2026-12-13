@@ -33,7 +33,7 @@
  "zones": {
   "15.1": {"island": "nihon", "role": "plan", "summary": "Minato : le quai du ferry, les maisons de bois des pêcheurs, la halle à marée, le pavillon de thé et l’entrepôt de la confrérie des Marées.", "props": ["barques de pêche", "filets qui sèchent", "lanternes de pierre", "casiers"],
    "people": {"day": {"pecheur": 3, "villageois": 3, "commercant": 1, "touriste": 1, "marin": 1}, "night": {"pecheur": 1, "contrebandier": 2}, "perCell": 0.6}, "places": [
-   {"id": "15.1-quai", "name": "Quai du ferry", "sub": "Port", "shape": "deck", "at": [-150, 0], "size": [8, 110], "sea": true, "light": "lamps", "point": "transport", "who": "pêcheurs, voyageurs (civils)", "play": "Arrivée du ferry de Calder."},
+   {"id": "15.1-quai", "name": "Quai du ferry", "sub": "Port", "shape": "deck", "at": [-505, 0], "size": [110, 8], "sea": true, "note": "perpendiculaire à la côte ouest de Minato (environ 460 m à l’ouest de l’ancre) : 10 m sur la grève, 100 m sur la mer ; il était à 150 m, au milieu des terres, sans contact avec l’eau.", "light": "lamps", "point": "transport", "who": "pêcheurs, voyageurs (civils)", "play": "Arrivée du ferry de Calder."},
    {"id": "15.1-halle", "name": "Halle à marée", "sub": "Port", "shape": "block", "at": [-100, -30], "size": [30, 16], "h": 6, "light": "lamps"},
    {"id": "15.1-maisons", "name": "Maisons des pêcheurs", "sub": "Village", "shape": "rows", "at": [10, -40], "size": [116, 50], "h": 5, "cell": [10, 8], "lane": 6, "ground": "road", "light": "lanterns", "who": "villageois (civils)", "play": "Village civil ; toits de tuile reliés."},
    {"id": "15.1-the", "name": "Pavillon de thé", "sub": "Village", "shape": "block", "at": [-20, 30], "size": [12, 10], "h": 4.5, "light": "lanterns"},

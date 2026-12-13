@@ -131,6 +131,9 @@ export interface IslesArchipelagoBibleV1 {
   tile(zoneId: string, u: number, v: number, onLand: boolean): IslesWorldTileV1 | null;
   /** Zones that stand at sea level because one of their places is built over the water (a quay, a pier). */
   seaLevel?: readonly string[];
+  /** Radius in tiles around each zone anchor within which its places are looked for over the sea (its places at sea
+   * included); `reach` when absent. Holds no land. */
+  seaReach?: Record<string, number>;
 }
 
 /** Builds the streamed world. `cacheZones` bounds the memory (a zone is 1 024 tiles). With `bible`, the zones of the
@@ -400,7 +403,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   function biblePlace(shape: Shape, x: number, z: number, onLand: boolean): IslesWorldTileV1 | null {
     if (!bible) return null;
     for (const anchor of shape.anchors) {
-      const reach = bible.reach[anchor.zone.id];
+      // Over the sea, out to the furthest place of the zone, a quay or a pier included.
+      const reach = onLand ? bible.reach[anchor.zone.id] : bible.seaReach?.[anchor.zone.id] ?? bible.reach[anchor.zone.id];
       if (reach === undefined || Math.abs(x - anchor.x) > reach + 4 || Math.abs(z - anchor.z) > reach + 4) continue;
       const built = bible.tile(anchor.zone.id, Math.floor(x - anchor.x), Math.floor(z - anchor.z), onLand);
       if (built) return lift(built, onLand ? altitudeOf(anchor) : 0);

@@ -185,7 +185,16 @@ try {
     await go('15.1', 'Nihon');
     const port = await hook(isles => ({place: document.querySelector('[data-isles-place]')?.textContent, bible: document.querySelector('[data-isles-bible-place]')?.textContent ?? null, actor: isles.actor?.()}));
     await shot('06-nihon-minato');
-    step('Nihon : le port de Minato', port);
+    // The ferry quay runs from the west shore into the sea: no water between its sea end and the land (the ground as walked).
+    await hook((isles, at) => { isles.calm?.(); isles.place(at.x - 470, at.z, 1); }, {x: port.actor.x, z: port.actor.z});
+    await page.waitForTimeout(2500);
+    const quay = await hook((isles, at) => { const kinds = [];
+      for (let dx = -556; dx <= -420; dx += 4) kinds.push(isles.mapTileAt(at.x + dx, at.z).kind);
+      return {kinds, seaAtEnd: isles.mapTileAt(at.x - 556, at.z + 10).kind}; }, {x: port.actor.x, z: port.actor.z});
+    assert.ok(!quay.kinds.includes('water'), 'le quai touche la côte');
+    assert.equal(quay.seaAtEnd, 'water', 'le bout du quai est en mer');
+    await shot('20-nihon-quai-de-minato');
+    step('Nihon : le port de Minato', {...port, quay});
   }
   if (stages.has('trophies')) {
     // The trophy room aboard: a few trophies brought home, the lair of the falls discovered, the ship called and boarded.

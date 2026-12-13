@@ -198,3 +198,19 @@ test('step B: with the Bible handed to the generator, every land place of the ex
   const park = F.islesBibleAnchorV1(mergedSource, mergedWorld, '2.6');
   assert.equal(world.placeAt(park.x, park.z)?.islandId, 'hollowpine');
 });
+
+test('step B: the quays and piers at sea are built, out to their full length; the ferry quay of Minato reaches the shore', () => {
+  const world = F.createArchipelagoWorldV1(mergedSource, 64, F.islesBibleLivingWithNihonV1(living, nihon), undefined, F.islesBibleGeneratorV1(mergedWorld, SEED, TILE));
+  const kind = (x, z) => world.tileAt(Math.floor(x / TILE), Math.floor(z / TILE)).kind, unbuilt = [];
+  for (const [id, zone] of Object.entries(mergedWorld.zones)) {
+    const anchor = F.islesBibleAnchorV1(mergedSource, mergedWorld, id);
+    for (const place of zone.places) if (place.sea && place.shape === 'deck' && kind(anchor.x + place.at[0], anchor.z + place.at[1]) === 'water') unbuilt.push(place.id);
+  }
+  assert.deepEqual(unbuilt, []);
+  const minato = F.islesBibleAnchorV1(mergedSource, mergedWorld, '15.1'), quay = mergedWorld.zones['15.1'].places.find(place => place.id === '15.1-quai');
+  const along = [];
+  for (let u = -quay.size[0] / 2 + 1; u <= quay.size[0] / 2 + 20; u += 2) along.push(kind(minato.x + quay.at[0] + u, minato.z + quay.at[1]));
+  assert.equal(along.indexOf('water'), -1, 'du bout du quai à la terre, pas d’eau : ' + along.join(' '));
+  assert.equal(kind(minato.x + quay.at[0] - quay.size[0] / 2 - 4, minato.z + quay.at[1]), 'water', 'le quai avance en mer');
+  assert.ok(along.slice(-12).some(item => item !== 'road'), 'il touche la terre');
+});
