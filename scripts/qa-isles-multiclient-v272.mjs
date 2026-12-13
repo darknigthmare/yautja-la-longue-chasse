@@ -123,7 +123,7 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
     'Each freshly mounted local WS scene receives an actual public canvas click to activate its audio through the normal gesture path; focus alone does not unlock the new GameAudio.',
     'Pulse observation latches telemetry after a completed production render without PNG encoding; captures are separate and timed. Every public transient after a capture waits for newly completed production renders.',
     'Local pause keeps broadcasting a frozen pose. After observing the paused biomask and a fresh pose, only presentation packets from the paused player are dropped until the remote animation settles. The relay then resumes live forwarding without replay.',
-    'The relay replays an actual earlier clock packet from the current eldest to verify backwards world-time correction; it never mutates simulation state.'],
+    'The relay replays an actual earlier clock packet from the current eldest right after forwarding its next live clock, so no newer clock supersedes it in the same receive batch, to verify backwards world-time correction; it never mutates simulation state.'],
   limitations:['Native avatars are depth-tested 2D modular CanvasTextures in the existing Three world.',
     'Both clients use the actual audio backend and receipt-driven native faces; this does not certify target speakers or franchise SFX fidelity.',
     'Realtime wire protocol is exercised over a loopback Phoenix relay; no external room or service is contacted.',
@@ -214,11 +214,21 @@ try{
   await shot(b,'06-remote-aim-and-lens',(await peerA()).id);check('public aim and manual mask flash reach the remote native compositor');
   await key(a,'up','KeyK');await key(a,'press','KeyC');
   await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.cloaked>.9));
-  await shot(b,'07-remote-optical-cloak');await b.evaluate(()=>window.__islesRuntimeTraceV272.armOptics('second-cloaked-flash','remote'));await key(a,'press','KeyL');
-  await b.waitForFunction(()=>window.__islesRuntimeTraceV272.observedOptics().includes('second-cloaked-flash'));
+  await shot(b,'07-remote-optical-cloak');
+  // The remote pulse lasts 0.56 s of observer wall time; frames of two SwiftShader scenes can
+  // be slower, so one public flash may be consumed before any completed render. Only after the
+  // witness proves that miss on a completed render, and the sender's own pulse has ended, is a
+  // new public KeyL edge issued. Same single 45 s budget; the latch condition is unchanged.
+  const opticsDeadline=Date.now()+45000,opticsLeft=()=>({timeout:Math.max(1,opticsDeadline-Date.now())});let opticsAttempts=0;
+  for(;;){
+    assert.equal(await b.evaluate(()=>window.__islesRuntimeTraceV272.armOptics('second-cloaked-flash','remote')),true);opticsAttempts++;await key(a,'press','KeyL');
+    await b.waitForFunction(misses=>{const t=window.__islesRuntimeTraceV272;return t.observedOptics().includes('second-cloaked-flash')||t.missedOptics('second-cloaked-flash')>misses;},opticsAttempts-1,opticsLeft());
+    if(await b.evaluate(()=>window.__islesRuntimeTraceV272.observedOptics().includes('second-cloaked-flash')))break;
+    await a.waitForFunction(()=>window.__islesV1.face().maskFlashAt<0,null,opticsLeft());
+  }
   const optics=await b.evaluate(()=>window.__islesRuntimeTraceV272.observations().find(item=>item.name==='second-cloaked-flash'));
   await shot(b,'07b-remote-cloaked-lenses');
-  check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,pulseObservedAt:optics.state,scope:'Active optical telemetry latched after a real update; the separately timed scene capture may follow the pulse. Not an isolated pixel-difference certification.'});
+  check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,pulseObservedAt:optics.state,publicFlashes:opticsAttempts,unrenderedFlashes:opticsAttempts-1,scope:'Active optical telemetry latched after a real update; the separately timed scene capture may follow the pulse. Not an isolated pixel-difference certification.'});
   await focus(b);await key(b,'press','KeyX');await b.waitForFunction(()=>window.__islesV1.vision()==='thermal');
   assert.equal((await state(a)).vision,'normal');await shot(b,'08-cloaked-hunter-in-observer-thermal');await shot(b,'09-native-thermal-pieces',(await peerA()).id);
   // Public edge inputs are consumed once per simulation update. Wait for each
@@ -301,9 +311,12 @@ try{
   const aBeforeClock=await state(a),host=aBeforeClock.room.eldest?a:b,observer=host===a?b:a;
   await focus(observer);if(!(await state(observer)).mask)await key(observer,'press','KeyO');
   await observer.waitForFunction(()=>window.__islesV1.mask());
-  const clockBefore=await state(observer),hostState=await state(host),replayed=relay.replayClock(hostState.room.id);
+  const clockBefore=await state(observer),hostState=await state(host),replayed=relay.replayClock(hostState.room.id,{afterNextLive:true});
   assert.ok(replayed,'a real earlier clock packet must exist');assert.ok(replayed.seconds<clockBefore.clock.worldSeconds-.5);
+  // The replay is queued behind the host's next live clock: applied in arrival order, the old
+  // value is last and the backwards world time persists until the following live clock.
   await observer.waitForFunction(previous=>window.__islesV1.roomClock().worldSeconds<previous-.5,clockBefore.clock.worldSeconds);
+  assert.ok(replayed.deliveredAt,'the earlier clock must have been delivered after a live host clock');
   const clockAfter=await state(observer);assert.ok(clockAfter.seconds>=clockBefore.seconds);
   assert.notEqual(clockAfter.equipment.message,'Temps de terrain invalide.');
   assert.equal(clockAfter.peers.peers[0].view.maskFlashAt,null);assert.equal(clockAfter.peers.peers[0].view.faceCue,null);
