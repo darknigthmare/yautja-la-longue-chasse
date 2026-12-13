@@ -206,3 +206,51 @@ test('a stored standing is read back, and damaged data gives a hunter of the cla
   const odd = B.normalizeIslesHunterBadBloodV1({status: 'clan', redemption: {minHonor: 5}, declaredAtSeconds: 9, enforcerAtSeconds: 9}, rules);
   assert.deepEqual([odd.redemption, odd.declaredAtSeconds, odd.enforcerAtSeconds], [null, null, null], 'un chasseur du clan n’a ni rachat ni traque');
 });
+
+test('the Enforcer fights by the engine of the bosses: his health, his damage on every attack, no trophy', async () => {
+  const bossBundle = await build({stdin: {contents: 'export * from "./app/game/isles/islesBossV1";', resolveDir: process.cwd(), loader: 'ts'},
+    bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
+  const Boss = await import('data:text/javascript;base64,' + Buffer.from(bossBundle.outputFiles[0].text).toString('base64'));
+  const spec = E.enforcer, def = B.islesHunterEnforcerBossV1(rules);
+  assert.equal(def.id, B.ISLES_HUNTER_ENFORCER_BOSS_V1);
+  assert.equal(def.health, spec.health);
+  assert.equal(def.phases.length, spec.phases.length);
+  for (const phase of def.phases) for (const attack of phase.attacks) assert.equal(attack.damage, spec.damage);
+  assert.equal(def.defeat.honor, 0, 'on ne gagne rien à abattre un frère du clan');
+  const bosses = B.islesHunterEnforcerBossRulesV1({bosses: {hale: {id: 'hale'}}, heat: {}}, rules);
+  assert.deepEqual(Object.keys(bosses.bosses).sort(), ['enforcer', 'hale']);
+  // He sees an uncamouflaged hunter in range, comes to his range and shoots; brought to nothing, he falls without a choice.
+  const at = {x: 0, y: 0, z: 0};
+  let fight = Boss.createIslesBossV1(bosses, 'enforcer', at, 7);
+  const input = hits => ({hunter: {x: 40, y: 0, z: 0}, cloaked: false, moving: false, hits, lineOfSight: true, canStand: () => true});
+  let damage = 0;
+  for (let i = 0; i < 40; i++) { const out = Boss.stepIslesBossV1(bosses, fight, input([]), 0.25); fight = out.state; damage += out.hunterDamage; }
+  assert.ok(damage > 0, 'il tire');
+  assert.ok(fight.x > 10, 'il avance vers le chasseur');
+  const events = [];
+  for (let i = 0; i < 30 && fight.status === 'fighting'; i++) { const out = Boss.stepIslesBossV1(bosses, fight, input([{target: 'body', weapon: 'blade', damage: 60}]), 0.25); fight = out.state; events.push(...out.events); }
+  assert.equal(fight.status, 'defeated');
+  assert.equal(events.find(event => event.type === 'defeated').text, spec.defeatText);
+  assert.ok(events.some(event => event.type === 'phase' && event.label === spec.phases[1].label), 'il passe aux lames');
+});
+
+test('the Enforcer comes from behind the hunter on standing ground, and leaves when the trail is lost or the hunter redeemed', () => {
+  const half = () => 0.5, spec = E.enforcer, mid = (spec.spawnMeters[0] + spec.spawnMeters[1]) / 2;
+  const behind = B.islesHunterEnforcerSpawnPointV1(rules, {x: 100, z: 100, facing: 0}, half, () => true);
+  assert.ok(Math.abs(behind.x - 100) < 1e-9 && Math.abs(behind.z - (100 - mid)) < 1e-9, 'derrière : à l’opposé du regard');
+  const aside = B.islesHunterEnforcerSpawnPointV1(rules, {x: 0, z: 0, facing: 0}, half, (x, z) => z > -mid + 1);
+  assert.ok(aside && Math.abs(Math.hypot(aside.x, aside.z) - mid) < 1e-9, 'un autre angle quand le sol derrière est impraticable');
+  assert.equal(B.islesHunterEnforcerSpawnPointV1(rules, {x: 0, z: 0, facing: 0}, half, () => false), null);
+  const bad = {...B.createIslesHunterBadBloodV1(), status: 'bad-blood'};
+  assert.equal(B.islesHunterEnforcerGoesV1(bad, rules, spec.loseMeters - 1), false);
+  assert.equal(B.islesHunterEnforcerGoesV1(bad, rules, spec.loseMeters + 1), true);
+  assert.equal(B.islesHunterEnforcerGoesV1(B.createIslesHunterBadBloodV1(), rules, 5), true, 'racheté : il repart');
+});
+
+test('the Enforcer follows the trail of a hunter he does not see, down to his range, on standing ground only', () => {
+  const step = (at, canStand = () => true) => B.islesHunterEnforcerTrailV1(at, {x: 0, z: 0}, {speed: 4, keepRange: 10, dt: 0.5}, canStand);
+  assert.deepEqual(step({x: 50, z: 0}), {x: 48, z: 0});
+  assert.deepEqual(step({x: 11, z: 0}), {x: 10, z: 0}, 'il s’arrête à sa distance');
+  assert.deepEqual(step({x: 8, z: 0}), {x: 8, z: 0});
+  assert.deepEqual(step({x: 50, z: 0}, () => false), {x: 50, z: 0}, 'pas sur un sol impraticable');
+});

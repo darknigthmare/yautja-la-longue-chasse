@@ -21,7 +21,7 @@ const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-20261213'));
 const [viewWidth, viewHeight] = option('--viewport', '1280x720').split('x').map(Number);
 const suffix = viewWidth === 1280 && viewHeight === 720 ? '' : '-' + viewWidth + 'x' + viewHeight;
-const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble')).split(','));
+const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble,enforcer')).split(','));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
 createRoot(document.getElementById("root")).render(<CampaignFrontEnd SessionComponent={() => null}/>);`;
@@ -300,6 +300,38 @@ try {
     const after = (await gray()).beasts.find(beast => beast.id === prey.id);
     assert.equal(after.mode, 'dead', 'la bête tombe');
     step('Grayhaven : la bête de la quarantaine sort la nuit et chasse au flair', {hunting, after, log: await hook(isles => isles.living().log)});
+  }
+  if (stages.has('enforcer')) {
+    // A Bad Blood of the Isles at the date of his Enforcer: one of the clan comes from behind, in heavy armour, and hunts him.
+    await hook(isles => { isles.calm?.(); isles.setHour?.(10); isles.forceWeather?.('clair'); });
+    await go('9.1', 'Verdant', [60, 60]);
+    await hook(isles => { const b = isles.bible().runtime.badBlood; isles.biblePatch({badBlood: {...b, status: 'bad-blood', declaredAtSeconds: 0, enforcerAtSeconds: 0, redemption: null}}); });
+    await page.waitForFunction(() => window.__islesV1.boss()?.boss === 'enforcer', null, {timeout: 20000});
+    const came = await hook(isles => { const b = isles.boss(), a = isles.actor(); return {x: b.x, z: b.z, health: b.health, meters: Math.hypot(b.x - a.x, b.z - a.z)}; });
+    assert.ok(came.meters > 30, 'il arrive de loin, derrière le chasseur');
+    // La traque: he keeps his range and shoots with the shoulder cannon.
+    await page.waitForFunction(() => window.__islesV1.living().health < 100, null, {timeout: 60000, polling: 200});
+    const shot1 = await hook(isles => ({boss: isles.boss(), health: isles.living().health}));
+    // Wounded by half, he cuts his cannon and comes to the blades.
+    await hook(isles => { isles.calm?.(); isles.bossHit(240); });
+    await page.waitForFunction(() => { const isles = window.__islesV1, b = isles.boss(), a = isles.actor(); return b && b.phase === 1 && Math.hypot(b.x - a.x, b.z - a.z) < 6; }, null, {timeout: 60000, polling: 100});
+    await hook(isles => isles.calm?.());
+    await shot('15-bad-blood-enforcer-du-clan');
+    const fight = await hook(isles => ({boss: isles.boss(), health: isles.living().health, log: isles.living().log, next: isles.bible().runtime.badBlood.enforcerAtSeconds}));
+    assert.ok(fight.next > 0, 'le prochain Enforcer est tiré');
+    // Fallen: no trophy, no step of a mission; another will come.
+    await hook(isles => { isles.calm?.(); isles.bossHit(400); });
+    await page.waitForFunction(() => window.__islesV1.boss()?.status === 'defeated', null, {timeout: 10000});
+    const fallen = await hook(isles => ({boss: isles.boss(), log: isles.living().log}));
+    assert.ok(!fallen.boss.defeated.includes('enforcer') && fallen.log.some(line => line.includes('Le clan en enverra un autre')), 'il tombe sans compter comme un boss de mission');
+    // A second one comes; the hunter redeemed, the Enforcer goes away.
+    await go('15.1', 'Nihon');
+    await page.waitForFunction(() => !window.__islesV1.boss(), null, {timeout: 10000});
+    await hook(isles => { const b = isles.bible().runtime.badBlood; isles.biblePatch({badBlood: {...b, enforcerAtSeconds: 0}}); });
+    await page.waitForFunction(() => window.__islesV1.boss()?.status === 'fighting', null, {timeout: 20000});
+    await hook(isles => { const b = isles.bible().runtime.badBlood; isles.biblePatch({badBlood: {...b, status: 'clan', declaredAtSeconds: null, enforcerAtSeconds: null}}); });
+    await page.waitForFunction(() => !window.__islesV1.boss(), null, {timeout: 10000});
+    step('Bad Blood : un Enforcer du clan vient de derrière, tire de loin puis vient aux lames ; il tombe sans trophée et repart si le chasseur est racheté', {came, shot1, fight, fallen: fallen.log});
   }
   if (stages.has('scramble')) {
     // The point zero, gauge high: the visions of the biomask drop by moments and the HUD troubles; full, the mask is blind.

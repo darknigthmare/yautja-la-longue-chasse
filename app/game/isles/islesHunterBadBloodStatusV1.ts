@@ -1,3 +1,5 @@
+import type {IslesBossAttackV1, IslesBossDefV1, IslesBossesRulesV1, IslesBossPhaseV1} from "./islesBossV1";
+
 /** The Isles V1 · the player's own standing before the clan: faults of the code of honour, the status of Bad Blood of the Isles
  * and the hunt of redemption (app/game/data/islesHunterBadBloodStatusV1.json).
  * Sources: BIBLE_DE_CAMPAGNE.md, « Honneur, Bad Blood et Enforcer » (offences and their gravity; the status follows established
@@ -31,7 +33,7 @@ export interface IslesHunterBadBloodRulesV1 {
   effects: {
     mark: string; markLabel: string; honorGainFactor: number; altarContracts: boolean; reputationRewards: boolean; groupHunts: boolean; pvpTarget: boolean;
     bounty: {honor: number; killerShare: number; rangeMeters: number; cooldownSeconds: number};
-    enforcer: {label: string; firstAfterSeconds: [number, number]; everySeconds: [number, number]; health: number; damage: number};
+    enforcer: IslesHunterEnforcerSpecV1;
   };
   redemption: {
     altarZone: string; judge: string; maxAlert: number;
@@ -43,6 +45,28 @@ export interface IslesHunterBadBloodRulesV1 {
     codex: string; achievement: string;
   };
 }
+
+/** An attack of the Enforcer: the boss attack of islesBossV1 without its damage, which is the `damage` of the Enforcer. */
+export type IslesHunterEnforcerAttackV1 = Omit<IslesBossAttackV1, "damage">;
+
+/** A phase of the Enforcer's fight: a phase of islesBossV1 whose attacks take the damage of the Enforcer. */
+export type IslesHunterEnforcerPhaseV1 = Omit<IslesBossPhaseV1, "attacks"> & {attacks: IslesHunterEnforcerAttackV1[]};
+
+/** The Enforcer sent after a Bad Blood: when he comes, his strength, and (optional, older data has none) how he fights, by
+ * the engine of the bosses. */
+export interface IslesHunterEnforcerSpecV1 {
+  label: string; firstAfterSeconds: [number, number]; everySeconds: [number, number]; health: number; damage: number;
+  /** Metres behind the hunter where he appears; metres at which he loses the trail; radius of his pursuit around that point. */
+  spawnMeters?: [number, number]; loseMeters?: number; leash?: number;
+  /** Height he clears in one leap, to come and to pursue. */
+  leapMeters?: number;
+  color?: string; scale?: number;
+  phases?: IslesHunterEnforcerPhaseV1[];
+  defeatText?: string; lostText?: string;
+}
+
+/** Id of the Enforcer among the bosses (islesHunterEnforcerBossRulesV1). */
+export const ISLES_HUNTER_ENFORCER_BOSS_V1 = "enforcer";
 
 /** One offence as it was written down, with its witnesses and its traces. */
 export interface IslesHunterFaultRecordV1 {
@@ -274,4 +298,50 @@ export function completeIslesHunterRedemptionV1(state: IslesHunterBadBloodStateV
   return {state: {...state, status: "clan", count: 0, blames: {}, redemptions: state.redemptions + 1, redemption: null, declaredAtSeconds: null, enforcerAtSeconds: null},
     redeemed: true, reputationLevels: r.restoresReputationLevels, codex: r.codex, achievement: r.achievement,
     message: r.judge + " prend le trophée et grave par-dessus la rayure de ton masque. Tu chasses de nouveau pour le clan."};
+}
+
+/** The Enforcer as a boss of islesBossV1: his health, his phases, every attack at his `damage`; no trophy (one does not take
+ * the skull of a brother of the clan). Without phases in the data, a single phase of plasma and blades. */
+export function islesHunterEnforcerBossV1(rules: IslesHunterBadBloodRulesV1): IslesBossDefV1 {
+  const spec = rules.effects.enforcer;
+  const phases: IslesHunterEnforcerPhaseV1[] = spec.phases?.length ? spec.phases : [{id: "traque", label: spec.label, until: {}, sight: {range: 70, cloakedRange: 24, cloakedMovingRange: 36},
+    speed: 4.5, keepRange: 12, damageTaken: {blade: 1, plasma: 1}, attacks: [{id: "plasma", label: "canon plasma", range: 50, cadence: 2.4, accuracy: 0.5, cloakedFactor: 0.7, movingFactor: 0.7}]}];
+  return {id: ISLES_HUNTER_ENFORCER_BOSS_V1, label: spec.label, mission: "bad-blood", health: spec.health, leash: spec.leash ?? 320, parts: [],
+    phases: phases.map(phase => ({...phase, attacks: phase.attacks.map(attack => ({...attack, damage: spec.damage}))})),
+    defeat: {honor: 0, trophy: {kind: "none", label: "aucun trophée", honor: 0}, text: spec.defeatText ?? spec.label + " tombe."}};
+}
+
+/** The bosses with the Enforcer among them. */
+export function islesHunterEnforcerBossRulesV1(bosses: IslesBossesRulesV1, rules: IslesHunterBadBloodRulesV1): IslesBossesRulesV1 {
+  return {...bosses, bosses: {...bosses.bosses, [ISLES_HUNTER_ENFORCER_BOSS_V1]: islesHunterEnforcerBossV1(rules)}};
+}
+
+/** Where the Enforcer comes from: behind the hunter (opposite `facing`, radians, 0 towards +z), between the two distances of
+ * the data, on the first ground `canStand` accepts among a fan of directions, nearer (three quarters, half) when none is;
+ * null when no ground is. Deterministic for a `random`. */
+export function islesHunterEnforcerSpawnPointV1(rules: IslesHunterBadBloodRulesV1, hunter: {x: number; z: number; facing: number}, random: () => number,
+  canStand: (x: number, z: number) => boolean): {x: number; z: number} | null {
+  const drawn = between(rules.effects.enforcer.spawnMeters ?? [45, 70], random);
+  for (const meters of [drawn, drawn * 0.75, drawn * 0.5]) for (const turn of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, Math.PI]) {
+    const angle = hunter.facing + Math.PI + turn, x = hunter.x + Math.sin(angle) * meters, z = hunter.z + Math.cos(angle) * meters;
+    if (canStand(x, z)) return {x, z};
+  }
+  return null;
+}
+
+/** Whether the Enforcer on the hunter's trail goes away: the hunter is no longer a Bad Blood, or is further than `loseMeters`. */
+export function islesHunterEnforcerGoesV1(state: IslesHunterBadBloodStateV1, rules: IslesHunterBadBloodRulesV1, distance: number): boolean {
+  return state.status !== "bad-blood" || distance > (rules.effects.enforcer.loseMeters ?? 360);
+}
+
+/** The Enforcer follows the trail of the Bad Blood he does not see (the engine of the bosses stands still then): a step of
+ * `speed` metres a second towards the hunter, stopping at `keepRange`, only onto ground `canStand` accepts. He shoots only
+ * once he sees him again. */
+export function islesHunterEnforcerTrailV1(at: {x: number; z: number}, hunter: {x: number; z: number}, input: {speed: number; keepRange: number; dt: number},
+  canStand: (x: number, z: number) => boolean): {x: number; z: number} {
+  const dx = hunter.x - at.x, dz = hunter.z - at.z, distance = Math.hypot(dx, dz);
+  const move = Math.min(Math.max(0, input.speed) * Math.max(0, input.dt), Math.max(0, distance - input.keepRange));
+  if (move <= 0) return {x: at.x, z: at.z};
+  const x = at.x + dx / distance * move, z = at.z + dz / distance * move;
+  return canStand(x, z) ? {x, z} : {x: at.x, z: at.z};
 }

@@ -29,7 +29,21 @@
   "groupHunts": false,
   "pvpTarget": true,
   "bounty": {"honor": 300, "killerShare": 0.75, "rangeMeters": 40, "cooldownSeconds": 1800},
-  "enforcer": {"label": "Enforcer du clan", "firstAfterSeconds": [600, 1200], "everySeconds": [900, 1800], "health": 432, "damage": 25}
+  "enforcer": {
+   "label": "Enforcer du clan", "firstAfterSeconds": [600, 1200], "everySeconds": [900, 1800], "health": 432, "damage": 25,
+   "note": "rencontre de traque (BIBLE_DE_CAMPAGNE.md, « La voie Bad Blood » : des Enforcers apparaissent pendant ses chasses ; production : Enforcer en variante d'armure lourde). Combat par le moteur des boss (islesBossV1) : `spawnMeters` distance d'apparition derrière le chasseur, `loseMeters` distance à laquelle il perd la piste et repart, `leash` rayon de poursuite autour du point d'apparition, `leapMeters` dénivelé qu'il franchit d'un bond (sol d'apparition et poursuite). `health` et `damage` ci-dessus font la vie et les dégâts de ses armes. Pas de trophée : on ne prend pas le crâne d'un frère du clan. Phases et chiffres proposés, à valider en jeu.",
+   "spawnMeters": [45, 70], "loseMeters": 360, "leash": 320, "leapMeters": 6, "color": "#2e3238", "scale": 1.12,
+   "phases": [
+    {"id": "traque", "label": "La traque", "text": "Un Enforcer du clan a pris ta piste : armure lourde, il vient seul.", "until": {"health": 0.5},
+     "sight": {"range": 80, "cloakedRange": 28, "cloakedMovingRange": 42}, "speed": 4.2, "keepRange": 22, "damageTaken": {"blade": 1, "plasma": 0.8},
+     "attacks": [{"id": "plasma", "label": "canon plasma d'épaule", "range": 60, "cadence": 2.6, "accuracy": 0.55, "cloakedFactor": 0.7, "movingFactor": 0.7}]},
+    {"id": "lames", "label": "Aux lames", "text": "L'Enforcer coupe son canon et vient au contact.", "until": {},
+     "sight": {"range": 60, "cloakedRange": 20, "cloakedMovingRange": 32}, "speed": 5.6, "keepRange": 2, "damageTaken": {"blade": 1, "plasma": 1},
+     "attacks": [{"id": "lames", "label": "lames de poignet", "range": 3, "cadence": 1.4, "accuracy": 0.7, "cloakedFactor": 0.85, "movingFactor": 0.9}]}
+   ],
+   "defeatText": "L'Enforcer tombe. Le clan en enverra un autre.",
+   "lostText": "L'Enforcer a perdu ta piste."
+  }
  },
  "redemption": {
   "altarZone": "9.1",

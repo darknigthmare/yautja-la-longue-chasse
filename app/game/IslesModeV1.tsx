@@ -152,6 +152,9 @@ import {islesSeasonAtV1, type IslesSeasonsRulesV1} from "./isles/islesSeasonsV1"
 import {createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunterRoomCombatV1, resolveIslesHunterHitV1, setIslesHunterRoomCombatV1, type IslesHunterPvpRulesV1} from "./isles/islesHunterPvpV1";
 import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
 import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
+import badBloodJson from "./data/islesHunterBadBloodStatusV1.json";
+import {ISLES_HUNTER_ENFORCER_BOSS_V1, islesHunterEnforcerBossRulesV1, islesHunterEnforcerGoesV1, islesHunterEnforcerSpawnPointV1, islesHunterEnforcerTrailV1, stepIslesHunterEnforcerV1,
+  type IslesHunterBadBloodRulesV1} from "./isles/islesHunterBadBloodStatusV1";
 import {islesGrayhavenCordonFallenV1, islesGrayhavenCordonMissionDoneV1, islesGrayhavenCordonProgressV1, islesGrayhavenCordonRulesV1, islesGrayhavenCordonTextV1, type IslesGrayhavenCordonRulesV1} from "./isles/islesGrayhavenCordonV1";
 import {islesGrayhavenBiomaskViewV1, islesGrayhavenCloakShowsV1, islesGrayhavenExposureV1, islesGrayhavenGaugeTextV1, stepIslesGrayhavenContaminationV1, type IslesGrayhavenContaminationRulesV1} from "./isles/islesGrayhavenContaminationV1";
 import {createIslesGrayhavenMaraV1, islesGrayhavenBossRulesV1, islesGrayhavenGiveItemV1, islesGrayhavenMaraOptionsV1, islesGrayhavenReadTraceV1, islesGrayhavenRetryV1, islesGrayhavenSentenceV1,
@@ -905,7 +908,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const huntAltar = zoneAt(huntRules.board.altarZone);
     // The bosses of the Hale arc and the commander of the siege (her health set for the room when her fight starts).
     // Mara la Grise joins the bosses (islesGrayhavenBossRulesV1): the engine of islesBossV1 draws and hits her like the others.
-    let bossRules = islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules), grayCampaign);
+    // The Enforcer of the clan too (islesHunterEnforcerBossRulesV1), sent after a Bad Blood.
+    const badBloodRules = badBloodJson as unknown as IslesHunterBadBloodRulesV1, enforcerSpec = badBloodRules.effects.enforcer;
+    let bossRules = islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules), grayCampaign), badBloodRules);
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
       const center = zoneAt(zone);
@@ -924,6 +929,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let grayChoice: NonNullable<IslesBibleHudV1["grayhaven"]>["choice"] = null, grayLines: string[] = [];
     let grayBeasts: IslesGrayhavenBeastStateV1[] = [], grayBeastDay = -1;
     const grayBeastHits: {id: string; damage: number; blade: boolean}[] = [], qaMaraHits: {damage: number; weapon: "blade" | "plasma"; target?: string}[] = [];
+    // Blows given to the boss of the moment by the QA hook bossHit (the Enforcer, Hale, Kost).
+    const qaBossHits: {damage: number; weapon: "blade" | "plasma"; target: string}[] = [];
     let grayScrambled = false, grayBlind = false, grayScramble = {visionOn: true, glitch: 0, minimap: true};
     const bibleEvents: IslesStoryEventV2[] = [], bibleKills: IslesBibleKillV1[] = [], bibleFaults: {kind: string; witnesses: number; place: string}[] = [];
     const bibleCommands: IslesBibleCommandV1[] = [];
@@ -1938,7 +1945,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if (worldProfile) {
           // The Hale arc first; else the duel of Grayhaven, when the campaign I-GH stands at Mara's step.
           const wanted = islesMissionBossV1(missionRules, living.mission) ?? (gray.phase === "active" ? islesMissionBossV1(grayCampaign.missions, gray.mission) : null);
-          if (!wanted) { living.boss = null; grayMara = null; }
+          if (!wanted) { if (living.boss?.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1) living.boss = null; grayMara = null; }
           else if (!living.boss || living.boss.boss !== wanted.boss) {
             if (wanted.kind === "boss" && !living.bossDefeated.includes(wanted.boss)) {
               const point = bossPoint(wanted);
@@ -1955,8 +1962,37 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                   }
                   grayMara = createIslesGrayhavenMaraV1(bossRules, grayCampaign, roof, hash); living.boss = grayMara.boss; bossStatusIncarnation++;
                 }
-                else if (wanted.boss === siegeRules.boss.id) bossRules = islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign);
+                else if (wanted.boss === siegeRules.boss.id) bossRules = islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules);
                 if (wanted.boss !== grayCampaign.mara.boss.id) { living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash); bossStatusIncarnation++; }
+              }
+            }
+          }
+          // The Enforcer of the clan (islesHunterBadBloodStatusV1): a Bad Blood is hunted. At the drawn date, out of interiors and of
+          // another boss fight, an Enforcer comes from behind; he fights by the engine of the bosses (below) and goes away when the
+          // trail is lost or the hunter redeemed; fallen, his body stays until the hunter has gone.
+          if (bible) {
+            const enforcing = living.boss?.boss === ISLES_HUNTER_ENFORCER_BOSS_V1, worldNow = worldClock.worldSeconds(seconds);
+            const draw = () => (Math.imul(seed ^ Math.floor(worldNow * 7), 2654435761) >>> 0) / 4294967296;
+            const stepped = stepIslesHunterEnforcerV1(bible.badBlood, badBloodRules, {worldSeconds: worldNow, calm: !!inside || living.deadFor > 0 || !!living.boss, random: draw});
+            if (stepped.state !== bible.badBlood && !stepped.spawn) bible = {...bible, badBlood: stepped.state};
+            if (stepped.spawn) {
+              const ground = heightAtV1(map, ...tileAtV1(map, actor.x, actor.z));
+              const point = islesHunterEnforcerSpawnPointV1(badBloodRules, {x: actor.x, z: actor.z, facing: actor.facing}, draw, (x, z) => {
+                const [tx, tz] = tileAtV1(map, x, z);
+                return isWalkableV1(map, tx, tz) && Math.abs(heightAtV1(map, tx, tz) - ground) <= (enforcerSpec.leapMeters ?? 6);
+              });
+              // No ground for him here: the date stays, he comes as soon as there is.
+              if (point) {
+                bible = {...bible, badBlood: stepped.state};
+                living.boss = createIslesBossV1(bossRules, ISLES_HUNTER_ENFORCER_BOSS_V1, {...point, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z))}, seed ^ Math.floor(worldNow));
+                bossStatusIncarnation++;
+                note(enforcerSpec.phases?.[0]?.text ?? enforcerSpec.label + " est sur ta piste.");
+              }
+            } else if (enforcing && living.boss) {
+              const away = Math.hypot(living.boss.x - actor.x, living.boss.z - actor.z), fallen = living.boss.status !== "fighting";
+              if (fallen ? away > 60 : islesHunterEnforcerGoesV1(bible.badBlood, badBloodRules, away)) {
+                if (!fallen) note(enforcerSpec.lostText ?? enforcerSpec.label + " repart.");
+                living.boss = null;
               }
             }
           }
@@ -1991,10 +2027,19 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 present: realtime?.hunters().map(item => item.id) ?? [], now: performance.now(), log: remoteHitLog});
               remoteHitLog = remote.log;
               const sameBoss=bossHitOwnerIdentity===liveBossIdentityV284();
-              const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...(sameBoss?bossHits:[]), ...remote.hits],
+              // The Enforcer pursues across the country: the ground under his feet, not the floor of an arena.
+              const roams = b.boss === ISLES_HUNTER_ENFORCER_BOSS_V1, groundAt = (x: number, z: number) => heightAtV1(map, ...tileAtV1(map, x, z));
+              const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...(sameBoss?bossHits:[]), ...remote.hits, ...qaBossHits.splice(0)],
                 lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
-                canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
-              living.boss = out.state;
+                canStand: roams ? (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)) && Math.abs(groundAt(x, z) - groundAt(b.x, b.z)) <= (enforcerSpec.leapMeters ?? 6)
+                  : (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
+              if (roams) {
+                // Unseen, the Enforcer follows the trail (islesHunterEnforcerTrailV1) until he sees the hunter, close if need be.
+                const phase = bossRules.bosses[b.boss]?.phases[out.state.phase], trail = out.state.status === "fighting" && !out.state.sees && phase
+                  ? islesHunterEnforcerTrailV1(out.state, actor, {speed: phase.speed, keepRange: Math.min(phase.keepRange, 4), dt}, (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)) && Math.abs(groundAt(x, z) - groundAt(out.state.x, out.state.z)) <= (enforcerSpec.leapMeters ?? 6))
+                  : out.state;
+                living.boss = {...out.state, x: trail.x, z: trail.z, y: groundAt(trail.x, trail.z)};
+              } else living.boss = out.state;
               for(const receipt of out.appliedHitsV284??[]){const impact=sameBoss?bossHitSources[receipt.index]:undefined;
                 if(impact&&receipt.target==="body"){
                   confirmIslesWeaponHitV268(equipment,impact,{accepted:true,healthBefore:receipt.healthBefore,healthAfter:receipt.healthAfter,
@@ -2013,7 +2058,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 else if (event.type === "gas") note(event.on ? "Du gaz monte : grimpez sur un socle." : "Le gaz se dissipe.");
                 else if (event.type === "partDestroyed") note("Détruite : " + event.label + ".");
                 else if (event.type === "defeated") {
-                  living.bossDefeated = [...living.bossDefeated, event.boss];
+                  // An Enforcer is not a step of a mission: another will come.
+                  if (event.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1) living.bossDefeated = [...living.bossDefeated, event.boss];
                   living.honor += event.honor;
                   if (isIslesBossSpoilKindV1(event.trophy.kind)) {
                     rememberIslesBossSpoilV1(worldProfile, event.trophy.kind, out.state);
@@ -2489,8 +2535,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // A boss of the Hale arc: Kost, or Hale in his armour (a person of a strong colour until their models exist).
       if (living?.boss && living.boss.status !== "resolved") {
         const b = living.boss;
-        list.push({id: "boss:" + b.boss, kind: "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
-          color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
+        const enforcer = b.boss === ISLES_HUNTER_ENFORCER_BOSS_V1;
+        list.push({id: "boss:" + b.boss, kind: enforcer ? "yautja" : "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
+          color: enforcer ? enforcerSpec.color ?? "#2e3238" : b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: enforcer ? enforcerSpec.scale ?? 1.1 : b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
           alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting")});
       }
       if (worldProfile) for (const f of visibleFragments(90)) {
@@ -3085,6 +3132,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           if (patch.beastHit) grayBeastHits.push({blade: false, ...patch.beastHit});
         },
         biblePatch: (patch: Partial<NonNullable<typeof bible>>) => { if (bible) bible = {...bible, ...patch}; },
+        bossHit: (damage: number, weapon: "blade" | "plasma" = "blade") => { qaBossHits.push({damage, weapon, target: "body"}); },
         profilePatch: (patch: Partial<IslesProfileV1>) => { if (worldProfile) Object.assign(worldProfile, patch); },
       };
     }
