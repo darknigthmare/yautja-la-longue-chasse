@@ -1,0 +1,135 @@
+/* In-play biomask HUD of The Isles (ISLES-HUD-AAA). Tokens: --ih-* on .play/.hub in IslesModeV1.module.css. */
+.root{position:absolute;inset:0;pointer-events:none;z-index:3;font-family:var(--ih-font-ui);color:var(--ih-ink);font-size:calc(var(--ih-text-sm) * var(--ih-scale,1));line-height:1.25}
+
+/* Lens: vignette, a faint ring of the eyepiece and the tint of the active vision. Purely visual. */
+.lens{position:absolute;inset:0;background:
+  radial-gradient(ellipse 78% 82% at 50% 50%,transparent 62%,var(--ih-lens-edge) 100%),
+  radial-gradient(ellipse 120% 70% at 50% -10%,var(--ih-lens-glare),transparent 55%);
+  mix-blend-mode:normal}
+.lens::after{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(0deg,transparent 0 3px,var(--ih-scanline) 3px 4px)}
+.lens[data-tint=thermal]{box-shadow:inset 0 0 0 100vmax var(--ih-tint-thermal)}
+.lens[data-tint=em]{box-shadow:inset 0 0 0 100vmax var(--ih-tint-em)}
+.lens[data-tint=uv]{box-shadow:inset 0 0 0 100vmax var(--ih-tint-uv)}
+.lens[data-jammed=true]::after{opacity:1;background:repeating-linear-gradient(0deg,transparent 0 2px,var(--ih-scanline-jam) 2px 4px)}
+.lens::before{content:"";position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(transparent,var(--ih-sweep),transparent);animation:ihSweep 7s var(--ih-ease) infinite}
+@keyframes ihSweep{0%,70%{top:-22%}100%{top:100%}}
+
+/* Edge warning: critical health keeps a steady border; an undirected hit pulses once. */
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 calc(90px * var(--ih-scale,1)) var(--ih-danger-veil)}
+.edge[data-critical=true]{box-shadow:inset 0 0 calc(110px * var(--ih-scale,1)) var(--ih-danger-veil),inset 0 0 0 2px var(--ih-danger-line)}
+.edge[data-pulse=true]{animation:ihPulse var(--ih-dur-slow) var(--ih-ease) both}
+@keyframes ihPulse{from{opacity:1}to{opacity:.55}}
+
+/* Navigation: compass tape, objective, engagement. Placed in the free band under the top bar. */
+.nav{position:absolute;top:calc(var(--ih-top-band) + 4px);left:50%;transform:translateX(-50%);width:min(calc(380px * var(--ih-scale,1)),calc(100% - 640px));min-width:min(300px,calc(100% - 24px));display:grid;justify-items:center;gap:4px;transition:opacity var(--ih-dur-fade) var(--ih-ease)}
+.root[data-isles-hud-v1=first-person] .nav{top:calc(var(--ih-top-band) + var(--ih-fps-look-band))}
+.compass{position:relative;width:100%;display:grid;justify-items:center}
+.tape{position:relative;width:100%;height:calc(26px * var(--ih-scale,1));overflow:hidden;border-bottom:1px solid var(--ih-line-strong);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  background:linear-gradient(var(--ih-surface-soft),transparent)}
+.tick,.tickMajor{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;text-shadow:var(--ih-text-shadow)}
+.tick::after,.tickMajor::after{content:"";width:1px;height:6px;background:var(--ih-ink-dim)}
+.tickMajor{font:600 calc(var(--ih-text-xs) * var(--ih-scale,1))/1 var(--ih-font-mono);letter-spacing:.06em;color:var(--ih-ink)}
+.tickMajor::after{height:9px;background:var(--ih-ink)}
+.lubber{position:absolute;left:50%;top:0;width:0;height:0;transform:translateX(-50%);border:5px solid transparent;border-top:6px solid var(--ih-accent)}
+.target{position:absolute;bottom:9px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--ih-objective);box-shadow:0 0 0 2px var(--ih-surface-strong)}
+.target[data-clamped=true]{opacity:.65}
+.heading{margin-top:2px;padding:0 6px;font:600 calc(var(--ih-text-xs) * var(--ih-scale,1))/1.4 var(--ih-font-mono);letter-spacing:.12em;color:var(--ih-ink);background:var(--ih-surface);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 100%,0 100%)}
+.objective{margin:2px 0 0;max-width:100%;padding:4px 10px 4px 8px;display:flex;align-items:center;gap:8px;background:var(--ih-surface);border-left:2px solid var(--ih-objective);
+  font-size:calc(var(--ih-text-sm) * var(--ih-scale,1));text-shadow:var(--ih-text-shadow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.objectiveMark{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--ih-objective)}
+.situation{margin:0;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;font:600 calc(var(--ih-text-xs) * var(--ih-scale,1))/1.5 var(--ih-font-ui);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ih-ink-dim);background:var(--ih-surface-soft);transition:color var(--ih-dur-base) var(--ih-ease),background var(--ih-dur-base) var(--ih-ease)}
+.situationMark{width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%}
+.situation[data-situation=active]{color:var(--ih-cyan)}
+.situation[data-situation=active] .situationMark{border-radius:0}
+.situation[data-situation=danger]{color:var(--ih-amber);background:var(--ih-surface)}
+.situation[data-situation=danger] .situationMark{border-radius:0;transform:rotate(45deg)}
+.situation[data-situation=combat]{color:var(--ih-ink);background:var(--ih-danger-fill)}
+.situation[data-situation=combat] .situationMark{border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid currentColor}
+
+/* Directional damage: an arc on a ring around the centre, pointing to the source. */
+.damage{position:absolute;inset:0}
+.arc{position:absolute;left:50%;top:50%;width:calc(min(36vmin,300px) * var(--ih-scale,1));aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a));opacity:calc(var(--life) * .95);border-radius:50%;
+  border:calc(5px * var(--ih-scale,1)) solid transparent;border-top-color:var(--ih-danger);filter:drop-shadow(0 0 3px var(--ih-danger-veil))}
+.arc::before{content:"";position:absolute;left:50%;top:calc(-22px * var(--ih-scale,1));transform:translateX(-50%);border:calc(9px * var(--ih-scale,1)) solid transparent;border-bottom:calc(13px * var(--ih-scale,1)) solid var(--ih-danger)}
+
+/* Hit marker: four ticks; a confirmed kill adds a ring and turns the ticks to an X (shape, not colour). */
+.hit{position:absolute;left:50%;top:50%;width:calc(32px * var(--ih-scale,1));height:calc(32px * var(--ih-scale,1));transform:translate(-50%,-50%) rotate(45deg);animation:ihHit var(--ih-dur-hit) var(--ih-ease) both}
+.hit i{position:absolute;width:2px;height:10px;background:var(--ih-ink);filter:drop-shadow(var(--ih-text-shadow))}
+.hit i:nth-child(1){left:calc(50% - 1px);top:0}.hit i:nth-child(2){left:calc(50% - 1px);bottom:0}
+.hit i:nth-child(3){top:calc(50% - 5px);left:4px;transform:rotate(90deg)}.hit i:nth-child(4){top:calc(50% - 5px);right:4px;transform:rotate(90deg)}
+.hit[data-kill=true]{transform:translate(-50%,-50%) rotate(0deg);border:2px solid var(--ih-accent);border-radius:50%}
+.hit[data-kill=true] i{background:var(--ih-accent);height:10px}
+@keyframes ihHit{from{opacity:1;scale:1.35}to{opacity:0;scale:1}}
+
+/* Vitals and weapon: chamfered clusters in the lower corners (isometric view). */
+.vitals,.weapon{position:absolute;bottom:var(--ih-bottom-band);display:grid;gap:5px;padding:8px 10px;background:linear-gradient(90deg,var(--ih-surface),var(--ih-surface-soft));
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:opacity var(--ih-dur-fade) var(--ih-ease);text-shadow:var(--ih-text-shadow)}
+.vitals{right:calc(12px + var(--ih-weapon-width) + 8px);width:calc(210px * var(--ih-scale,1))}
+.weapon{right:12px;width:var(--ih-weapon-width);background:linear-gradient(270deg,var(--ih-surface),var(--ih-surface-soft));justify-items:end;text-align:right}
+.gauge{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;width:100%}
+.gaugeLabel{font-size:calc(var(--ih-text-xs) * var(--ih-scale,1));letter-spacing:.1em;text-transform:uppercase;color:var(--ih-ink-dim);min-width:6.4em;text-align:left}
+.gaugeTrack{position:relative;height:calc(7px * var(--ih-scale,1));background:var(--ih-track);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.gaugeFill{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--v));background:var(--g,var(--ih-ink));transition:transform var(--ih-dur-base) var(--ih-ease);
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),transparent calc(10% - 2px) 10%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+.gaugeValue{font:600 calc(var(--ih-text-xs) * var(--ih-scale,1))/1 var(--ih-font-mono);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:right}
+.gauge[data-kind=health]{--g:var(--ih-health)}
+.gauge[data-kind=cloak]{--g:var(--ih-cyan)}
+.gauge[data-kind=stamina]{--g:var(--ih-stamina)}
+.gauge[data-kind=heat]{--g:var(--ih-amber)}
+.gauge[data-warn=true] .gaugeValue{color:var(--ih-danger-text)}
+.gauge[data-warn=true] .gaugeLabel::before{content:"▲ ";color:var(--ih-danger-text)}
+.gauge[data-kind=health][data-warn=true]{--g:var(--ih-danger)}
+.medi{display:flex;align-items:center;gap:6px;font:600 calc(var(--ih-text-xs) * var(--ih-scale,1))/1.2 var(--ih-font-mono);color:var(--ih-ink-dim)}
+.mediMark{width:10px;height:10px;background:linear-gradient(var(--ih-health),var(--ih-health)) center/100% 3px no-repeat,linear-gradient(var(--ih-health),var(--ih-health)) center/3px 100% no-repeat}
+.weaponName{font:600 calc(var(--ih-text-sm) * var(--ih-scale,1))/1.15 var(--ih-font-display);letter-spacing:.08em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.weaponCount{display:flex;align-items:baseline;gap:6px;font-family:var(--ih-font-mono);font-variant-numeric:tabular-nums}
+.weaponCount b{font-size:calc(var(--ih-text-xl) * var(--ih-scale,1));line-height:1;font-weight:600}
+.weaponCount small{font-size:calc(var(--ih-text-sm) * var(--ih-scale,1));color:var(--ih-ink-dim)}
+.weaponCount .reserve{padding-left:6px;border-left:1px solid var(--ih-line-strong)}
+.noCount{color:var(--ih-ink-faint)}
+.reload{font-size:calc(var(--ih-text-xs) * var(--ih-scale,1));letter-spacing:.08em;color:var(--ih-amber)}
+
+/* Contextual dimming: calm groups fade but stay readable. */
+.root[data-isles-hud-vitals=dimmed] .vitals,.root[data-isles-hud-weapon=dimmed] .weapon{opacity:var(--ih-dim)}
+.root[data-isles-hud-nav=dimmed] .nav{opacity:var(--ih-dim)}
+
+/* Subtitles of spoken room lines: centred, boxed, speaker first. */
+.caption{position:absolute;left:50%;bottom:calc(var(--ih-bottom-band) + 64px);transform:translateX(-50%);max-width:min(720px,calc(100% - 32px));margin:0;padding:6px 12px;
+  background:var(--ih-surface-strong);font-size:calc(var(--ih-text-md) * var(--ih-scale,1));line-height:1.4;text-align:center;animation:ihFade var(--ih-dur-base) var(--ih-ease) both}
+.caption b{color:var(--ih-cyan);margin-right:4px}
+.root[data-isles-hud-v1=first-person] .caption{bottom:calc(var(--ih-fps-bottom) + 24px)}
+
+/* Transition banner: mission, trial and medal. Shapes encode the kind and the medal rank. */
+.banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;min-width:min(420px,calc(100% - 32px));max-width:calc(100% - 32px);padding:14px 22px 14px 16px;
+  background:linear-gradient(90deg,var(--ih-surface-strong),var(--ih-surface) 80%,transparent);border-top:1px solid var(--ih-line-strong);border-bottom:1px solid var(--ih-line-strong);
+  animation:ihBanner var(--ih-dur-banner) var(--ih-ease) both}
+.bannerMark{position:relative;flex:none;width:calc(44px * var(--ih-scale,1));height:calc(44px * var(--ih-scale,1));border:2px solid var(--ih-accent);transform:rotate(45deg);display:grid;place-content:center;gap:3px}
+.bannerMark i{display:block;width:16px;height:3px;background:var(--ih-medal);transform:rotate(-45deg)}
+.banner[data-medal=argent] .bannerMark i:nth-child(3),.banner[data-medal=bronze] .bannerMark i:nth-child(n+2){visibility:hidden}
+.banner[data-medal=or]{--ih-medal:var(--ih-gold)}.banner[data-medal=argent]{--ih-medal:var(--ih-silver)}.banner[data-medal=bronze]{--ih-medal:var(--ih-bronze)}
+.banner[data-kind=mission-start] .bannerMark{border-color:var(--ih-objective);border-radius:50%}
+.banner[data-kind=mission-step] .bannerMark{border-color:var(--ih-objective);border-style:dashed}
+.banner[data-kind=mission-failed] .bannerMark{border-color:var(--ih-ink-dim);background:linear-gradient(45deg,transparent 46%,var(--ih-ink-dim) 46% 54%,transparent 54%)}
+.banner[data-kind=legend] .bannerMark{border-width:3px;outline:1px solid var(--ih-accent);outline-offset:3px}
+.bannerText{display:grid;gap:2px}
+.bannerText strong{font:700 calc(var(--ih-text-xl) * var(--ih-scale,1))/1 var(--ih-font-display);letter-spacing:.05em;text-transform:uppercase}
+.bannerText span{font-size:calc(var(--ih-text-md) * var(--ih-scale,1));color:var(--ih-ink)}
+.bannerText small{font:600 calc(var(--ih-text-xs) * var(--ih-scale,1))/1.4 var(--ih-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ih-amber)}
+@keyframes ihBanner{0%{opacity:0;translate:0 -8px}8%,86%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+@keyframes ihFade{from{opacity:0}to{opacity:1}}
+
+.root[data-isles-hud-paused=true] :is(.damage,.hit,.edge){display:none}
+
+@media(max-width:720px){
+  .nav{top:auto;bottom:calc(100% - 46svh);width:calc(100% - 24px)}
+  .vitals,.weapon{display:none}
+  .banner{top:22%}
+}
+@media(prefers-reduced-motion:reduce){
+  .lens::before{animation:none;display:none}
+  .edge[data-pulse=true],.hit,.banner,.caption{animation:none}
+  .nav,.vitals,.weapon,.gaugeFill,.situation{transition:none}
+}
+@media(forced-colors:active){.lens,.edge{display:none}.gaugeFill{background:CanvasText;forced-color-adjust:none}}
