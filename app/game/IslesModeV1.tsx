@@ -88,6 +88,8 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
+import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
+import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
 import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
 import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
@@ -239,8 +241,8 @@ type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
  * species of Nihon applied. The JSON files stay as they are; the rest of the mode reads these copies. */
 const bibleNihon = bibleNihonJson as unknown as IslesBibleNihonV1;
 const archipelagoJson = islesBibleSourceWithNihonV1(archipelagoBaseJson as unknown as IslesArchipelagoSourceV1, bibleNihon) as unknown as typeof archipelagoBaseJson;
-const livingJson = islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
-  bibleLifeJson as unknown as IslesBibleLifeV1) as unknown as typeof livingBaseJson;
+const livingJson = islesLieuxLivingV1(islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
+  bibleLifeJson as unknown as IslesBibleLifeV1), lieuxMobilierJson as unknown as IslesLieuxMobilierV1) as unknown as typeof livingBaseJson;
 const bibleWorld = islesBibleWorldWithNihonV1(bibleWorldJson as unknown as IslesBibleWorldV1, bibleNihon);
 /** Mode « Infestation » (islesInfestationPlayV1): the settings chosen in the menu, and whether the saved game is resumed. */
 interface IslesInfestationPlayV1 { settings: InfestationSettingsV1; resume: boolean }

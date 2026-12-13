@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "sites": [
+    {
+      "id": "2.5",
+      "label": "Zone du lycée",
+      "island": "Hollowpine",
+      "people": 29,
+      "animals": 27,
+      "vehicles": 1,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.5184999999999986,
+        "humanSight": 0.8271666666666673,
+        "thermalContrast": 1.1296249999999994,
+        "noiseCover": 0.2592499999999992,
+        "moveFactor": 1,
+        "fog": 0.21604166666666602,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.13583333333333591,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "3.3",
+      "label": "Le Vieux Port",
+      "island": "Ember",
+      "people": 15,
+      "animals": 38,
+      "vehicles": 0,
+      "weather": {
+        "type": "cendres",
+        "label": "pluie de cendres",
+        "cloakDrain": 1.7,
+        "humanSight": 0.6,
+        "thermalContrast": 0.6,
+        "noiseCover": 0.2,
+        "moveFactor": 0.95,
+        "fog": 0.6,
+        "cloakFlicker": true,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.1841666666666768,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "4.1",
+      "label": "Downtown, le centre d’affaires",
+      "island": "Calder",
+      "people": 41,
+      "animals": 31,
+      "vehicles": 2,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1,
+        "humanSight": 0.5251666666666608,
+        "thermalContrast": 1.0863333333333345,
+        "noiseCover": 0.0863333333333344,
+        "moveFactor": 1,
+        "fog": 0.6906666666666752,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.13666666666665606,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "4.4",
+      "label": "Commons Park",
+      "island": "Calder",
+      "people": 25,
+      "animals": 27,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1,
+        "humanSight": 0.5306666666666617,
+        "thermalContrast": 1.0853333333333344,
+        "noiseCover": 0.08533333333333425,
+        "moveFactor": 1,
+        "fog": 0.682666666666674,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.14666666666665762,
+        "nextChangeHours": 15
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "review-2.5.png",
+      "sha256": "31e453b1f9f800b02aec0af20fbdcb3c7685f16c2ab7eefd2279b5cf83529440"
+    },
+    {
+      "file": "review-3.3.png",
+      "sha256": "cb1faefa6d2ab0e13d5236ee406ce4e3ade4fa447e7f37679953ba5efad1813a"
+    },
+    {
+      "file": "review-4.1.png",
+      "sha256": "98d8ec2bd61b734e3da1c51b070660dc88e08881d644ebeec1a05d8e64c67eaa"
+    },
+    {
+      "file": "review-4.4.png",
+      "sha256": "2def7e38e91cd11248d00afc3a40e24dc8f382d0fa2bec4af1da3edd17bdfab6"
+    }
+  ],
+  "errors": []
+}

@@ -11,6 +11,7 @@ import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+import {islesLieuxLisierePropV1} from "./islesLieuxMobilierV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -580,6 +581,16 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     }
     return best;
   };
+  /** Kind of zone whose edge lies outside a wild tile, within `band` tiles of it (the nearest), or null (ISLES-LIEUX-MOBILIER). */
+  const zoneFringeAt = (shape: Shape, tx: number, tz: number, band: number): string | null => {
+    let best: string | null = null, nearest = Infinity;
+    for (const anchor of shape.anchors) {
+      if (anchor.zone.stamp === "none") continue;
+      const beyond = Math.hypot(tx - anchor.x, tz - anchor.z) - (anchor.zone.stamp === "city" ? CITY_REACH : anchor.r);
+      if (beyond > 0 && beyond <= band && beyond < nearest) { nearest = beyond; best = anchor.zone.stamp; }
+    }
+    return best;
+  };
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
   /** While a bay of a car park looks at its column and its neighbours: they answer with the island's own props. */
   let carParkProbe = false;
@@ -596,7 +607,9 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     // The open yard of a town is its car park: painted bays (ISLES-VIE-B).
     const parked = marked === t && t.kind === "road" && stamp !== null && living.props.carParkStamps?.includes(stamp) ? {...t, mark: 5 as IslesTileMarkV1} : marked;
     const context = {tx, tz, seed, islandId: baseId(shape.id), stamp, roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave, spot: last.spot, kerbside: last.kerbside, roadAlong: last.along, roadSide: last.side, kerbAlong: last.kerbAlong, kerbSide: last.kerbSide, ground: t.kind};
-    const prop = islesPropAtV1(living.props, context);
+    // The wild band around a zone carries some of its furniture: the edge of a town or a quay is not a cut (ISLES-LIEUX-MOBILIER).
+    const prop = islesPropAtV1(living.props, context) ?? (stamp === null && t.kind !== "road" && !living.props.islands[context.islandId]?.ownOnly
+      ? islesLieuxLisierePropV1(living.props.fringe, tx, tz, seed, band => zoneFringeAt(shape, tx, tz, band)) : null);
     if (parked !== marked) {
       if (carParkProbe) return prop ? {...parked, prop} : parked;
       // What the island parks: the vehicles of its own lists (wrecks at Grayhaven, cars elsewhere).
