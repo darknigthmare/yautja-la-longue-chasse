@@ -78,6 +78,9 @@ export interface IslesProfileV1 {
   /** The systems of the Bible (islesBibleSaveV1.ts): season, standing, reputation rewards, trophy room, ship, scenes, side
    * missions, tribunal, Grayhaven. Absent from the profiles written before it, and from those that never met them. */
   bibleV1?: IslesBibleSaveV1;
+  /** The Bible suite of the world (islesBibleSuiteHostV1.ts: rewards, trials, rivals, Thar-Kesh, Grayhaven, settings,
+   * onboarding, siege, island missions). Opaque here; only the host normalizes it. Absent from older profiles. */
+  bibleSuiteV1?: unknown;
 }
 
 /** What the profile keeps of the cordon. */
@@ -182,6 +185,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
     ...(cordon ? {cordon} : {}),
     ...(bible ? {bibleV1: bible} : {}),
+    ...(value.bibleSuiteV1 && typeof value.bibleSuiteV1 === "object" && !Array.isArray(value.bibleSuiteV1) ? {bibleSuiteV1: value.bibleSuiteV1} : {}),
   };
 }
 

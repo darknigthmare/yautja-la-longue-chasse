@@ -87,7 +87,7 @@ import livingBaseJson from "./data/islesLivingWorldV1.json";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
 import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
 import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
-import {islesBibleGeneratorV1, islesBibleLivingWithNihonV1, islesBiblePlaceAtV1, islesBibleSourceWithNihonV1, islesBibleWorldWithNihonV1, type IslesBibleNihonV1, type IslesBibleWorldV1} from "./isles/islesBibleWorldZonesV1";
+import {islesBibleAnchorV1, islesBibleGeneratorV1, islesBibleLivingWithNihonV1, islesBiblePlaceAtV1, islesBibleSourceWithNihonV1, islesBibleWorldWithNihonV1, type IslesBibleNihonV1, type IslesBibleWorldV1} from "./isles/islesBibleWorldZonesV1";
 import {islesBibleLivingWithLifeV1, type IslesBibleLifeV1} from "./isles/islesBibleWorldLifeV1";
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
@@ -169,7 +169,7 @@ import siegeJson from "./data/islesSiegeIronhookV1.json";
 import {createIslesCordonSabotageV1, islesCordonClosedV1, islesCordonEnterV1, islesCordonLastStageV1, islesCordonMissionsV1, islesCordonNextTextV1, islesCordonOpenedTextV1,
   islesCordonOpenV1, islesCordonRoomStageV1, islesCordonSabotagePointV1, islesCordonSabotagePropsV1, islesCordonSabotagesOpenV1, islesCordonSaveV1, islesCordonStageV1, stepIslesCordonSabotageV1,
   type IslesCordonRulesV1} from "./isles/islesCordonV1";
-import {islesSiegeAcceptHitsV1, islesSiegeAlertFloorV1, islesSiegeBossRulesV1, islesSiegeMissionRulesV1, islesSiegeWavesDueV1, type IslesSiegeRemoteHitV1,
+import {islesSiegeAcceptHitsV1, islesSiegeBossRulesV1, islesSiegeMissionRulesV1, type IslesSiegeRemoteHitV1,
   type IslesSiegeRulesV1} from "./isles/islesSiegeIronhookV1";
 import ambientJson from "./data/islesAmbientV1.json";
 import {islesHelicopterModelV1, islesNightFactorV1, islesTrafficShowsV1, type IslesHelicopterRulesV1, type IslesTrafficRulesV1} from "./isles/islesAmbientV1";
@@ -185,6 +185,22 @@ import swimGrappleJson from "./data/islesHunterSwimGrappleV1.json";
 import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeilingV1, islesBibleBoardShipV1, islesBibleCallShipV1, islesBibleFlagsV1, islesBibleHonorGainV1, islesBibleLairAtV1,
   islesBibleRuntimeSaveV1, islesBibleSeasonHonorV1, islesBibleShipDestinationsV1, islesBibleTrophyRoomV1, islesBibleViewV1, stepIslesBibleRuntimeV1,
   type IslesBibleKillV1} from "./isles/islesBibleRuntimeV1";
+// The Bible suite (phase 2b): rewards, trials, events, radio, rival hunters, Thar-Kesh, world infra, Grayhaven ruins,
+// settings, onboarding, siege of Ironhook and island missions, behind one host (islesBibleSuiteHostV1.ts).
+import {createIslesBibleSuiteV1, islesBibleSuiteFilterOldSiegeV1, islesBibleSuiteSaveV1, islesBibleSuiteTargetableV1, islesBibleSuiteZonesV1,
+  prepareIslesBibleSuiteWorldV1, startIslesBibleSuiteSiegeV1, stepIslesBibleSuiteV1, type IslesBibleSuiteKillV1, type IslesBibleSuiteOutV1,
+  type IslesBibleSuiteStateV1, type IslesBibleSuiteWorldV1} from "./isles/islesBibleSuiteHostV1";
+import {createIslesBibleSuiteUiV1, islesBibleSuiteEntitiesV1, islesBibleSuitePanelViewV1, islesBibleSuiteUiStepV1, islesSuiteQualityV1, type IslesBibleSuiteHudV1,
+  type IslesBibleSuitePanelViewV1, type IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
+import IslesBibleSuitePanel, {IslesBibleSuiteStrip, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
+import {ISLES_SUITE_SIEGE_RULES_V1, type IslesSuiteSiegeEventV1} from "./isles/islesBibleSuiteSiegeV1";
+import {ISLES_SUITE_GRAYHAVEN_RULES_V1} from "./isles/islesBibleSuiteGrayhavenV1";
+import type {IslesOnboardingEventV1} from "./isles/islesBibleSuiteOnboardingV1";
+import {changeIslesDifficultyV1, defaultIslesBindingsV1, islesActionKeyLabelV1, rebindIslesKeyV1} from "./isles/islesBibleSuiteSettingsV1";
+import {useIslesBibleSuiteLairServiceV1 as islesBibleSuiteLairServiceV1, upgradeIslesBibleSuiteLairV1, tradeIslesBibleSuiteMarketV1, startIslesBibleSuiteMissionV1, setIslesBibleSuiteSettingsV1} from "./isles/islesBibleSuiteHostV1";
+import suiteInfraJson from "./data/islesBibleWorldInfraV1.json";
+import suiteTravelJson from "./data/islesHunterTravelV1.json";
+import type {IslesBibleInfraV1} from "./isles/islesBibleWorldInfraV1";
 import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
 import {islesStoryPeopleRulesV2, type IslesStoryAnnexesRulesV2} from "./isles/islesStoryAnnexesV2";
 import annexBibleJson from "./data/islesStoryAnnexesV2.json";
@@ -247,6 +263,26 @@ const localLeaderboard = () => createIslesLeaderboardV1({rules: leaderboardRules
 const seasonKeyNow = () => { const now = islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()); return now.season.id + ":" + now.cycle; };
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
+// The Bible suite: the road kinds of the living lines traced by the infra file (sea and air lines have no road).
+/** Local key of the graphics quality of the suite's draw lists (a device preference, not a world's). */
+const SUITE_QUALITY_KEY = "islesV1.suiteQuality";
+const SUITE_ROUTE_OF_LINE: Readonly<Record<string, string>> = {bus: "road", camion: "road", pickup: "road", train: "rail", "train-fret": "rail", metro: "metro", motoneige: "track"};
+/** The world of the Bible suite, prepared once per load of the archipelago: infra draw lists, road traces between the stops
+ * of the living lines, zone points, and the places below to append to the underground registry (islesBibleSuiteHostV1). */
+function prepareSuiteWorldV1(seed: number): IslesBibleSuiteWorldV1 {
+  const source = archipelagoJson as unknown as IslesArchipelagoSourceV1;
+  const links: {id: string; type: string; from: [number, number]; to: [number, number]}[] = [];
+  for (const line of (livingJson as unknown as {lines: {id: string; kind: string; stops: string[]}[]}).lines) {
+    const type = SUITE_ROUTE_OF_LINE[line.kind];
+    if (!type) continue;
+    for (let i = 1; i < line.stops.length; i++) {
+      const a = islesBibleAnchorV1(source, bibleWorld, line.stops[i - 1]), b = islesBibleAnchorV1(source, bibleWorld, line.stops[i]);
+      if (a && b && a.island === b.island) links.push({id: line.id + ":" + i, type, from: [a.x, a.z], to: [b.x, b.z]});
+    }
+  }
+  return prepareIslesBibleSuiteWorldV1({source, world: bibleWorld, infra: suiteInfraJson as unknown as IslesBibleInfraV1, links, seed,
+    lairs: (suiteTravelJson as unknown as {lairs: {id: string; zone: string}[]}).lairs});
+}
 // The Bible (step B, 13 December 2026): the decisive prey of I-MP-02 (Hale's Pride), the named people of the side missions,
 // riding as a Yautja (he clings, he does not sit), the long swim and the grapple, the cable car of Mount Hollow.
 const storyHuntRules = storyBibleJson as unknown as IslesStoryHuntRulesV2;
@@ -360,7 +396,9 @@ interface HudV1 {
     hunt: (IslesHuntViewV1 & {boardName: string; bountyMeters: number | null; canRead: boolean}) | null;
     animals: number; people: number; alert: number; carried: number; kept: number; taking: number | null; trophyHere: boolean; honor: number; reputation: number; saved: string; health: number; log: string[];
     /** The systems of the Bible (islesBibleRuntimeV1): scene, side missions, judgement, standing, season, ship and trophy room, hold, swim, grapple. */
-    bible?: IslesBibleHudV1 | null};
+    bible?: IslesBibleHudV1 | null;
+    /** The Bible suite (islesBibleSuiteHostV1): its HUD strip, and the data of its sub-panel while that is open. */
+    suite?: {hud: IslesBibleSuiteHudV1; panel: IslesBibleSuitePanelViewV1 | null; quality: IslesSuiteQualityV1} | null};
 }
 
 declare global {
@@ -513,6 +551,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     if(action==="restart")setRestart(value=>value+1);else onQuit();
   };
   const [mapOpen, setMapOpen] = useState(false);
+  // The « Bible » sub-panel of the suite (lairs, market, trials, island missions, settings) and its commands.
+  const [suitePanelOpen, setSuitePanelOpen] = useState(false);
+  const suitePanelOpenRef = useRef(false);
+  const suiteCommandRef = useRef<(command: IslesBibleSuiteCommandV1) => void>(() => {});
+  useEffect(() => { suitePanelOpenRef.current = suitePanelOpen; }, [suitePanelOpen]);
   const [photo, setPhoto] = useState(false);
   const [photoNotice, setPhotoNotice] = useState("");
   const [inviteNotice, setInviteNotice] = useState("");
@@ -528,8 +571,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
     if (kind === "free") world = generateIslesWorldV1(verdantWorldJson as unknown as IslesWorldSourceV1, tuningJson.tileMeters);
+    // The Bible suite's world (prepared once): its interiors and infra places join the registry of places below.
+    const suiteWorld: IslesBibleSuiteWorldV1 | null = kind === "world" ? prepareSuiteWorldV1(seed) : null;
+    const basePlaces = islesUndergroundPlacesV1();
+    const places = suiteWorld ? {...basePlaces, list: [...basePlaces.list, ...suiteWorld.underground.filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles
+      && !basePlaces.list.some(known => known.id === place.id))]} : basePlaces;
     const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900, livingJson as unknown as IslesLivingSourceV1,
-      islesUndergroundPlacesV1(), islesBibleGeneratorV1(bibleWorld, archipelagoJson.seed, archipelagoJson.tileMeters)) : null;
+      places, islesBibleGeneratorV1(bibleWorld, archipelagoJson.seed, archipelagoJson.tileMeters)) : null;
     const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? REVERSE_MAP_SOURCES[reverseDef.mapData] : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
     queueMicrotask(() => setMapExtent({x: map.width * map.tileMeters, z: (archipelago?.surfaceDepth ?? map.depth) * map.tileMeters}));
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -651,7 +699,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
     const placeLabel = () => archipelago?.placeAt(actor.x, actor.z)?.zone ?? archipelago?.placeAt(actor.x, actor.z)?.island ?? "en mer";
     const eventsRules = livingJson.events as unknown as IslesEventsRulesV1;
-    const missionRules = islesStoryMissionRulesV2(islesSiegeMissionRulesV1(missionsJson as unknown as IslesMissionsRulesV1, siegeRules), storyHuntRules);
+    // The old siege I-SG-01 is replaced by the stage machine of the Bible suite (islesBibleSuiteSiegeV1): dropped from the list.
+    const missionRulesAll = islesStoryMissionRulesV2(islesSiegeMissionRulesV1(missionsJson as unknown as IslesMissionsRulesV1, siegeRules), storyHuntRules);
+    const missionRules = {...missionRulesAll, list: islesBibleSuiteFilterOldSiegeV1(missionRulesAll.list)};
     /** People rules with the populations of the events under way and of the mission (as one more event). */
     const peopleRulesFor = (events: IslesActiveEventV1[], mission: ReturnType<typeof createIslesMissionStateV1>) => {
       const extra = islesMissionPopulationV1(missionRules, mission);
@@ -922,6 +972,101 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let worldDirty = false;
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
+    // The Bible suite (islesBibleSuiteHostV1): created from the profile's `bibleSuiteV1`; a profile without it is an older save.
+    let suite: IslesBibleSuiteStateV1 | null = worldProfile && archipelago ? createIslesBibleSuiteV1(worldProfile.bibleSuiteV1, {worldSeed: seed,
+      zones: islesBibleSuiteZonesV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, bibleWorld),
+      legacy: {reputation: islesReputationV1(worldProfile, freeRules.reputation), missionsDone: worldProfile.missions}, hunters: 1}) : null;
+    let suiteOut: IslesBibleSuiteOutV1 | null = null, suiteSaved = "";
+    const suiteUi = createIslesBibleSuiteUiV1();
+    // What happened since the last suite step (the Bible block runs at most five times a second; the suite every frame).
+    const suiteKills: IslesBibleSuiteKillV1[] = [], suiteVehicles: {x: number; z: number}[] = [];
+    let suiteEffects: {fragments: number; components: number; lairs: string[]; trials: string[]; revealMap: string[]} | null = null;
+    let suiteCivil = false, suiteAttacked = false, suiteSpotted = false;
+    const suiteCommands: IslesBibleSuiteCommandV1[] = [];
+    /** People and animals the suite spawned as non-combatants (targetable false), and children: never a target. */
+    const suiteShielded = new Set<string>();
+    let suiteCombatForbidden: string | null = null;
+    // Islands seen this session (the suite's trials and unlocks), prey refreshed at 4 Hz, blows for the siege and Thar-Kesh,
+    // onboarding events, props and vehicles of the suite, its map marks, the bosses it started, the graphics quality.
+    const suiteVisited: string[] = [], suitePrey: {id: string; species: string; island: string; x: number; z: number; alive: boolean}[] = [];
+    let suitePreyAge = 1, suiteSaveAge = 0;
+    const suiteSiegeHits: IslesSuiteSiegeEventV1[] = [], suiteTharHits: {damage: number; weapon: IslesBossWeaponV1}[] = [];
+    const suiteOnboardingEvents: IslesOnboardingEventV1[] = [];
+    const suiteProps = new Map<string, {id: string; kind: string; type: string; x: number; z: number; label: string}>();
+    const suiteMapMarks: IslesMapMark[] = [];
+    const suiteBossIds = new Set<string>();
+    /** Grayhaven's square (the festival spot of the suite's rules), where the lanterns hang. */
+    const suiteSquare = (() => { const spot = ISLES_SUITE_GRAYHAVEN_RULES_V1.feast.spot, c = zoneAt(spot.zone); return c ? {x: c.x + spot.offset[0], z: c.z + spot.offset[1]} : null; })();
+    let suiteHudNow: IslesBibleSuiteHudV1 | null = null;
+    /** Lairs the ship may serve: those discovered, and those the suite opened (rewards of missions and trials). */
+    const suiteShipLairs = () => suiteOut?.openLairs.length ? [...new Set([...(worldProfile?.lairs ?? []), ...suiteOut.openLairs])] : worldProfile?.lairs ?? [];
+    const suiteLairNames: Record<string, string> = Object.fromEntries((suiteTravelJson as unknown as {lairs: {id: string; name: string}[]}).lairs.map(lair => [lair.id, lair.name]));
+    const suiteFlags = () => bible ? [...islesBibleFlagsV1(bible), ...gray.flags] : gray.flags;
+    const suiteStory = () => ({done: worldProfile?.missions ?? {}, flags: suiteFlags(), sentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null,
+      honor: worldProfile?.honor ?? 0, traces: gray.traces});
+    const suiteOpenIslands = () => archipelagoJson.islands.map(island => island.id).filter(id => islesCordonOpenV1(cordonRules, cordonStage, id));
+    /** The discovered lair the hunter stands at (its services and upgrades), or null. */
+    const suiteLairHere = () => { const lair = !worldProfile || inside ? null : islesBibleLairAtV1(actor, zoneAt, peopleRules.lairs.radiusMeters);
+      return lair && worldProfile?.lairs.includes(lair.id) ? lair.id : null; };
+    const suitePanelCtx = () => {
+      const hours = worldHour(), hourNow = hours % 24;
+      return {island: archipelago?.placeAt(actor.x, actor.z)?.islandId || null, lair: suiteLairHere(), discovered: worldProfile?.lairs ?? [], visited: suiteVisited,
+        reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 1, hour: hourNow, worldHour: hours,
+        night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo, weather: living?.weather?.type ?? null, missionsDone: worldProfile?.missions ?? {},
+        storyFlags: suiteFlags(), openIslands: suiteOpenIslands(), story: suiteStory(), trophies: worldProfile?.trophies.length ?? 0, lairNames: suiteLairNames,
+        islandName: (id: string) => islandNames.get(id) ?? id};
+    };
+    /** A command of the suite's panel, applied at the next frame of the archipelago (lair services, upgrades, market, missions, settings). */
+    const applySuiteCommand = (command: IslesBibleSuiteCommandV1, note: (text: string) => void) => {
+      if (!suite || !worldProfile || !living) return;
+      const lair = suiteLairHere();
+      if (command.type === "lairService" && lair) {
+        const used = islesBibleSuiteLairServiceV1(suite, lair, command.service, worldProfile.lairs);
+        if (used.heal > 0) living.health = Math.max(living.health, armor.maxHealth * used.heal);
+        if (used.recharge) { equipment.energy = equipment.maxEnergy; actor = {...actor, cloakEnergy: equipment.maxEnergy}; }
+        note(used.message);
+      } else if (command.type === "lairUpgrade" && lair) {
+        const up = upgradeIslesBibleSuiteLairV1(suite, lair, worldProfile.lairs); suite = up.state; note(up.message);
+      } else if (command.type === "market") {
+        const traded = tradeIslesBibleSuiteMarketV1(suite, command.offer, {worldHour: worldHour(), trophies: worldProfile.trophies.length, story: suiteStory()});
+        if (!traded.ok) { note(traded.reason ?? "Échange refusé."); return; }
+        suite = traded.state; worldProfile.trophies.splice(0, traded.cost);
+        const r = traded.reward;
+        if (r.honor) { worldProfile.honor = Math.max(0, worldProfile.honor + r.honor); living.honor += r.honor; }
+        for (const item of r.items) gray = islesGrayhavenGiveItemV1(gray, {id: item.id, label: item.label, kind: item.id});
+        for (const entry of r.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
+        if (r.flags.length) bibleEvents.push(...r.flags.map(flag => ({type: "flag" as const, flag})));
+        note("Mara · échange conclu (" + traded.cost + " trophée(s)).");
+      } else if (command.type === "mission") {
+        const started = startIslesBibleSuiteMissionV1(suite, command.id); suite = started.state;
+        for (const line of started.lines) suiteUi.queue.push({speaker: line.speaker, text: line.text, gesture: line.gesture ?? null, seconds: line.seconds});
+      } else if (command.type === "difficulty") {
+        const changed = changeIslesDifficultyV1(suite.settings.difficulty, command.id);
+        if (changed.ok) suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, difficulty: changed.choice}); else note(changed.reason ?? "");
+      } else if (command.type === "accessibility") suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, accessibility: {...suite.settings.accessibility, ...command.patch}});
+      else if (command.type === "onboarding") suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, onboarding: {...suite.settings.onboarding, ...command.patch}});
+      else if (command.type === "rebind") {
+        const rebound = rebindIslesKeyV1(suite.settings.bindings, command.action, command.code);
+        if (rebound.ok) suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, bindings: rebound.bindings}); else note(rebound.message ?? "Touche refusée.");
+      } else if (command.type === "resetBindings") suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, bindings: defaultIslesBindingsV1()});
+      else if (command.type === "quality") { suiteQuality = command.quality; try { window.localStorage.setItem(SUITE_QUALITY_KEY, command.quality); } catch { /* storage closed */ } }
+      worldDirty = true;
+    };
+    suiteCommandRef.current = command => { if (!pausedNow) suiteCommands.push(command); };
+    /** Boats (stage « chantier ») and the helicopter (stage « piste ») of the siege under way, with their health, in a row by the stage point. */
+    const suiteSiegeVehicles = (): {id: string; kind: string; label: string; x: number; z: number; health: number; max: number}[] => {
+      const siege = suite?.siege;
+      if (!siege || siege.status !== "running") return [];
+      const stage = ISLES_SUITE_SIEGE_RULES_V1.stages[siege.stage], c = zoneAt(stage.zone);
+      if (!c) return [];
+      const x0 = c.x + stage.offset[0], z0 = c.z + stage.offset[1];
+      if (stage.boats) return stage.boats.map((boat, i) => ({id: boat.id, kind: "vedette", label: "Vedette " + (i + 1), x: x0 + (i - 1) * 14, z: z0 + 30,
+        health: siege.boats[boat.id]?.state === "moored" || !siege.boats[boat.id] ? siege.boats[boat.id]?.health ?? boat.health : 0, max: boat.health}));
+      if (stage.helicopter) return siege.helicopter.state === "down" || siege.helicopter.state === "airborne" ? [] : [{id: "helicoptere", kind: "helicoptere", label: "Hélicoptère de la garnison",
+        x: x0, z: z0, health: siege.helicopter.health || stage.helicopter.health, max: stage.helicopter.health}];
+      return [];
+    };
+    let suiteQuality: IslesSuiteQualityV1 = islesSuiteQualityV1((() => { try { return window.localStorage.getItem(SUITE_QUALITY_KEY); } catch { return null; } })());
     // Grayhaven (step B): the campaign I-GH and the gauge of contamination, kept in the sub-document of the Bible.
     let gray = islesGrayhavenFromSaveV1(bible?.kept.grayhaven), contam = islesContaminationFromSaveV1(bible?.kept.contamination);
     let grayHud: IslesBibleHudV1["grayhaven"] = null;
@@ -982,7 +1127,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       cordonStage = next;
     };
     cordonUpdate();
-    let siegeStep = -1, siegeSeconds = 0, remoteHitLog: Record<string, number[]> = {};
+    let remoteHitLog: Record<string, number[]> = {};
     const remoteBossHits: IslesSiegeRemoteHitV1[] = [];
     const siegeChoppers: {id: string; x: number; z: number; until: number; services: string[]}[] = [];
     const siegeHunters = () => realtime?.status === "open" ? realtime.hunters().length : 1;
@@ -996,6 +1141,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       biomaskSessionRef.current=exportIslesBiomasksV1(biomask,biomaskInput());
       const profile=worldProfile??free?.profile;if(profile){profile.fieldcraftV268=exportIslesFieldcraftV268(fieldcraft);profile.biomasksV1=biomaskSessionRef.current;}
       if (worldProfile && bible) { const kept = islesBibleRuntimeSaveV1(bible); if (kept) worldProfile.bibleV1 = kept; else delete worldProfile.bibleV1; }
+      if (worldProfile && suite) worldProfile.bibleSuiteV1 = islesBibleSuiteSaveV1(suite);
       if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = !kept; lastSave = performance.now(); return kept; }
       if (!free) return true;
       const ok = saveIslesProfileV1(readProfileStorage(), free.profile);
@@ -1273,6 +1419,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       for(const item of annexActors){const type=annexActorRules.types[item.type];if(!type?.target||Math.hypot(item.x-actor.x,item.z-actor.z)>140)continue;
         entries.push({id:"annex:"+item.id,x:item.x,y:heightAtV1(map,...tileAtV1(map,item.x,item.z))+(type.depth??0),z:item.z,modelId:type.model,speciesId:item.type,label:type.label??item.type,kind:"beast",
           health:item.health,maxHealth:type.health??1,defeated:item.destroyed,active:true,worthy:true,protectedPrey:false,moving:type.motion!=="static",facing:item.facing,threatening:false,telegraphing:false,damage:type.bite?.damage??0});}
+      // The Bible suite: Thar-Kesh while he fights, the boats and the helicopter of the siege; its non-combatants and children are no targets.
+      if(suite&&suiteOut){
+        const fight=suite.thar.status==="fighting"?suiteOut.render.thar.fight:null;
+        if(fight)entries.push({id:"suite:thar",x:fight.x,y:heightAtV1(map,...tileAtV1(map,fight.x,fight.z)),z:fight.z,modelId:undefined,speciesId:"yautja",label:"Thar-Kesh",kind:"beast",
+          health:suite.thar.fight?.health??1,maxHealth:Math.max(1,suite.thar.fight?.health??1),defeated:false,active:true,worthy:true,protectedPrey:false,moving:true,facing:0,threatening:true,telegraphing:false,damage:0});
+        for(const vehicle of suiteSiegeVehicles())entries.push({id:"suite:veh:"+vehicle.id,x:vehicle.x,y:heightAtV1(map,...tileAtV1(map,vehicle.x,vehicle.z)),z:vehicle.z,modelId:undefined,speciesId:vehicle.kind,
+          label:vehicle.label,kind:"beast",health:vehicle.health,maxHealth:vehicle.max,defeated:vehicle.health<=0,active:true,worthy:true,protectedPrey:false,moving:false,facing:0,threatening:false,telegraphing:false,damage:0});
+      }
+      if(suiteShielded.size)for(let i=entries.length-1;i>=0;i--){const id=entries[i].id;if(id.startsWith("person:")&&suiteShielded.has(id.slice(7))||id.startsWith("animal:")&&suiteShielded.has(id.slice(7)))entries.splice(i,1);}
       if(match?.city)entries.push(...collectIslesSubjectsV268({map,reverseRules:rules,freeRules,people:match.city.people,peopleRules:reversePeople})
         .filter(subject=>!match.city!.people.people.find(person=>"person:"+person.id===subject.id)?.aboard));
       return entries.map(s=>{
@@ -1834,8 +1989,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           cordonIsland = islandId;
           // On a closed island every alert, even a new one after the last fell to 0, is answered by the army.
           living.people = islesPeopleForceServiceV1(living.people, islandId && !islesCordonOpenV1(cordonRules, cordonStage, islandId) ? cordonRules.responder : undefined);
-          const floor = living.deadFor <= 0 ? islesSiegeAlertFloorV1(siegeRules, {mission: living.mission.id, islandId, level: islesPeopleAlertV1(living.people).level}) : null;
-          if (floor !== null) living.people = islesPeopleTrespassV1(living.people, peopleRules, floor, actor.x, actor.z);
+          // The floor of the old siege (islesSiegeAlertFloorV1) is gone: the suite's siege asks its alert through `alertAtLeast`.
           // A sabotage of the cordon: hold G at its point.
           const sab = living.deadFor <= 0 ? stepIslesCordonSabotageV1(cordonRules, sabotage, {stage: cordonStage, done: worldProfile.cordon?.sabotages ?? [], hunter: actor,
             held: held("KeyG") && !living.riding, dt, pointOf: sabotagePoint}) : null;
@@ -1881,6 +2035,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           }
         }
         for(const impact of arsenal.hits){
+          // The Bible suite: no blow while combat is forbidden (the feast of the port), none on its non-combatants or children;
+          // blows on Thar-Kesh and on the siege's boats and helicopter go to the host.
+          if(suite){
+            if(suiteCombatForbidden&&impact.amount>0){equipment.message=suiteCombatForbidden;continue;}
+            if((impact.targetId.startsWith("person:")||impact.targetId.startsWith("animal:"))&&suiteShielded.has(impact.targetId.slice(7)))continue;
+            if(impact.targetId==="suite:thar"){suiteTharHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma"});continue;}
+            if(impact.targetId.startsWith("suite:veh:")){const id=impact.targetId.slice(10);
+              suiteSiegeHits.push(id==="helicoptere"?{type:"helicopterHit",damage:impact.amount}:{type:"boatHit",boat:id,damage:impact.amount});continue;}
+          }
           const before=subjects().find(target=>target.id===impact.targetId)?.health??NaN;
           if(!impact.status&&impact.contact!=="status")recordFieldDamage(impact);
           if(impact.targetId==="boss"&&living.boss){
@@ -1966,7 +2129,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if (worldProfile) {
           // The Hale arc first; else the duel of Grayhaven, when the campaign I-GH stands at Mara's step.
           const wanted = islesMissionBossV1(missionRules, living.mission) ?? (gray.phase === "active" ? islesMissionBossV1(grayCampaign.missions, gray.mission) : null);
-          if (!wanted) { if (living.boss?.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1) living.boss = null; grayMara = null; }
+          if (!wanted) { if (living.boss?.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1 && !suiteBossIds.has(living.boss?.boss ?? "")) living.boss = null; grayMara = null; }
           else if (!living.boss || living.boss.boss !== wanted.boss) {
             if (wanted.kind === "boss" && !living.bossDefeated.includes(wanted.boss)) {
               const point = bossPoint(wanted);
@@ -2199,17 +2362,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (zones.length) living.people = islesPeopleRepopulateZonesV1(living.people, zones);
           }
         }
-        // The siege of Ironhook, alone or by a room: helicopters drop the waves of each step (islesSiegeIronhookV1).
-        if (worldProfile && living.mission.id === siegeRules.mission.id) {
-          if (living.mission.step !== siegeStep) { siegeStep = living.mission.step; siegeSeconds = 0; }
-          const siegeAt = siegeRules.mission.steps[siegeStep], centre = siegeAt ? zoneAt(siegeAt.zone) : null;
-          for (const wave of islesSiegeWavesDueV1(siegeRules, {seed, step: siegeStep, from: siegeSeconds, to: siegeSeconds + dt, hunters: siegeHunters(), centre})) {
-            for (const person of wave.people) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, person);
-            siegeChoppers.push({id: wave.id, x: wave.at.x, z: wave.at.z, until: seconds + siegeRules.waves.hoverSeconds, services: [...new Set(wave.people.map(person => person.type))]});
-            note(wave.text);
-          }
-          siegeSeconds += dt;
-        } else siegeStep = -1;
+        // The waves of the old siege (islesSiegeWavesDueV1) are replaced by the suite's siege (islesBibleSuiteSiegeV1): its spawns come out of
+        // stepIslesBibleSuiteV1. The boss Varenne and the companions' blows (islesSiegeAcceptHitsV1) stay.
         while (siegeChoppers.length && siegeChoppers[0].until < seconds) siegeChoppers.shift();
         // Free hunt of the archipelago (islesArchipelagoHuntV1.ts): the contracts of the day, read with G at the altar of Verdant
         // or at a lair for the island under the hunter, and the bounty of that island.
@@ -2290,10 +2444,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (command.type === "choice") choice = {annex: command.annex, choice: command.choice};
             else if (command.type === "callShip") {
               const called = islesBibleCallShipV1(bible, {worldSeconds, x: actor.x, z: actor.z, island: islandId || null, openSky: !inside, alert: alertNow,
-                busy: living.deadFor > 0 || !!living.riding, level}, worldProfile.lairs);
+                busy: living.deadFor > 0 || !!living.riding, level}, suiteShipLairs());
               bible = called.runtime; eventLog(called.message);
             } else if (command.type === "board") {
-              const boarded = islesBibleBoardShipV1(bible, {worldSeconds, x: actor.x, z: actor.z, to: command.lair, discovered: worldProfile.lairs, zoneAt});
+              const boarded = islesBibleBoardShipV1(bible, {worldSeconds, x: actor.x, z: actor.z, to: command.lair, discovered: suiteShipLairs(), zoneAt});
               bible = boarded.runtime; eventLog(boarded.message);
             } else if (command.type === "gray" && command.kind === "mara") grayPick = command.choice;
             else if (command.type === "gray" && command.kind === "judgement" && (command.choice === "erase" || command.choice === "keep")) graySentence = command.choice;
@@ -2305,10 +2459,20 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             cast: [...living.people.people.filter(person => person.id.startsWith("an:")).map(person => ({id: person.id, x: person.x, z: person.z, dead: person.dead, fleeing: person.state === "flee"})),
               ...annexActors.map(item => ({id: item.id, x: item.x, z: item.z, dead: item.destroyed, fleeing: false}))],
             kills: bibleKills.splice(0), civilHurt: bibleCivil, faultsDone: bibleFaults.splice(0), interact: gFree, skip: first && pressed.has("Slash"), choice, events: bibleEvents.splice(0)});
-          bibleAcc = 0; bibleCivil = false;
+          bibleAcc = 0; suiteCivil ||= bibleCivil; bibleCivil = false;
           bible = out.runtime;
           for (const text of out.notes) eventLog(text);
           const e = out.effects;
+          // The Bible suite hears this step's kills and the rewards of the side missions (components, fragments, lairs, trials, maps).
+          suiteKills.push(...modeKills);
+          if (e.fragments || e.components || e.lairs.length || e.trials.length || e.revealMap.length) {
+            const acc = suiteEffects ?? (suiteEffects = {fragments: 0, components: 0, lairs: [], trials: [], revealMap: []});
+            acc.fragments += e.fragments; acc.components += e.components; acc.lairs.push(...e.lairs); acc.trials.push(...e.trials); acc.revealMap.push(...e.revealMap);
+          }
+          // Accepting the side mission I-AN-30 starts the siege of Ironhook of the suite (five stages).
+          if (suite && !suite.siege && islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds}).annexes.some(annex => annex.id === ISLES_SUITE_SIEGE_RULES_V1.annex)) {
+            suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); worldDirty = true;
+          }
           if (e.honor) { worldProfile.honor = Math.max(0, worldProfile.honor + e.honor); living.honor += e.honor; }
           if (e.reputation < 0) worldProfile.reputationPenalty = Math.min(9, worldProfile.reputationPenalty - e.reputation);
           else if (e.reputation > 0) worldProfile.reputationPenalty = Math.max(0, worldProfile.reputationPenalty - e.reputation);
@@ -2439,6 +2603,125 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             contamination: contam.gauge > 0 || contam.waterDay !== null ? {gauge: contam.gauge, waterDay: contam.waterDay} : undefined}};
           const saved = JSON.stringify(islesBibleRuntimeSaveV1(bible));
           if (saved !== bibleSaved || out.notes.length || e.honor || e.faults) { bibleSaved = saved; worldDirty = true; }
+        }
+        // The Bible suite (islesBibleSuiteHostV1), every frame after the runtime of the Bible: trials, events, radio, rival hunters,
+        // Thar-Kesh, zone points, Grayhaven ruins, onboarding, the siege of Ironhook and the island missions. One input, one output.
+        if (suite && worldProfile && suiteWorld) {
+          for (const command of suiteCommands.splice(0)) applySuiteCommand(command, note);
+          // G at a discovered lair or at Mara's stall (1N.4) opens the « Bible » sub-panel (services, upgrades, market).
+          if (gFree && !inside) {
+            const stall = ISLES_SUITE_GRAYHAVEN_RULES_V1.market.spot, c = zoneAt(stall.zone);
+            const atStall = !!c && Math.hypot(c.x + stall.offset[0] - actor.x, c.z + stall.offset[1] - actor.z) <= stall.radius;
+            if (atStall || suiteLairHere()) setSuitePanelOpen(true);
+          }
+          const worldSeconds = worldClock.worldSeconds(seconds), hours = worldHour(), hourNow = hours % 24, alertNow = islesPeopleAlertV1(living.people).level;
+          const level = islesReputationV1(worldProfile, freeRules.reputation), night = hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo;
+          const storyFlags = suiteFlags();
+          if (islandId && !suiteVisited.includes(islandId)) suiteVisited.push(islandId);
+          // Prey for the rivals (they step at 4 Hz): the fauna around, refreshed four times a second.
+          suitePreyAge += dt;
+          if (suitePreyAge >= 0.25) {
+            suitePreyAge = 0; suitePrey.length = 0;
+            for (const animal of living.fauna.animals) if (Math.abs(animal.x - actor.x) < 600 && Math.abs(animal.z - actor.z) < 600)
+              suitePrey.push({id: animal.id, species: animal.species, island: islandId, x: animal.x, z: animal.z, alive: !animal.dead});
+          }
+          // The siege of Ironhook: G held at the next searchlight or relic, blows on boats and helicopter, Varenne down, a wipe.
+          const siegeEvents: IslesSuiteSiegeEventV1[] = [];
+          const siegeNow = suite.siege?.status === "running" ? suite.siege : null;
+          if (siegeNow && islandId === ISLES_SUITE_SIEGE_RULES_V1.island) {
+            const stage = ISLES_SUITE_SIEGE_RULES_V1.stages[siegeNow.stage], centre = zoneAt(stage.zone);
+            const at = centre ? {x: centre.x + stage.offset[0], z: centre.z + stage.offset[1]} : null;
+            if (at && held("KeyG") && !living.riding && Math.hypot(at.x - actor.x, at.z - actor.z) <= stage.radius) {
+              const target = stage.lights?.find(light => !siegeNow.lightsCut.includes(light)) ?? stage.relics?.find(relic => !siegeNow.relics.includes(relic.id))?.id;
+              if (target) siegeEvents.push({type: "hold", target, seconds: dt});
+            }
+            siegeEvents.push(...suiteSiegeHits.splice(0));
+            if (living.boss?.boss === siegeRules.boss.id && living.boss.status !== "fighting" && !siegeNow.bossDown) siegeEvents.push({type: "bossDown", boss: siegeRules.boss.id});
+            if (living.health <= 0 && living.deadFor <= 0) siegeEvents.push({type: "wipe"});
+          } else suiteSiegeHits.length = 0;
+          const tharFighting = suite.thar.status === "fighting";
+          const r = stepIslesBibleSuiteV1(suite, {dt, nowSeconds: worldSeconds, worldHours: hours, hour: hourNow, night, weather: living.weather?.type ?? null,
+            alertOf: id => id === islandId ? alertNow : 0, island: islandId || null, zone: place?.zone ?? null, inside: inside?.placeId ?? null, zoneAt,
+            placeAt: placeId => placePoint(placeId),
+            hunter: {x: actor.x, y: actor.y, z: actor.z, grounded: actor.grounded, cloaked: actor.cloaked, health: Math.max(0, living.health) / armor.maxHealth},
+            honor: worldProfile.honor, badBlood: !!bible && islesBibleViewV1(bible, {nowMs: 0, worldSeconds}).standing.badBlood, reputation: level, visited: suiteVisited,
+            discoveredLairs: worldProfile.lairs, openIslands: suiteOpenIslands(),
+            missionsDone: worldProfile.missions, storyFlags, graySentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null, grayTraces: gray.traces,
+            kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree, holding: held("KeyG"),
+            attacked: suiteAttacked, spotted: suiteSpotted || alertNow >= 2, civilHurt: suiteCivil, vehiclesDestroyed: suiteVehicles.splice(0),
+            prey: suitePrey, markedPreyId: null, canStand: (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)), quality: suiteQuality, world: suiteWorld, freeHunt: !living.mission.id,
+            onboarding: {events: suiteOnboardingEvents.splice(0), keyLabel: action => islesActionKeyLabelV1(suite!.settings.bindings, action)},
+            siegeEvents, isAnimal: type => !!faunaRules.species[type],
+            tharFight: tharFighting ? {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
+              hits: suiteTharHits.splice(0)} : null});
+          if (!tharFighting) suiteTharHits.length = 0;
+          suiteEffects = null; suiteCivil = false; suiteAttacked = false; suiteSpotted = false;
+          suite = r.state; suiteOut = r.out;
+          const o = r.out;
+          suiteHudNow = islesBibleSuiteUiStepV1(suiteUi, suite, o, seconds, suiteQuality);
+          // Honour, standing and faults (same rules as the effects of the Bible).
+          if (o.honor) { worldProfile.honor = Math.max(0, worldProfile.honor + o.honor); living.honor += o.honor; }
+          if (o.reputation < 0) worldProfile.reputationPenalty = Math.min(9, worldProfile.reputationPenalty - o.reputation);
+          else if (o.reputation > 0) worldProfile.reputationPenalty = Math.max(0, worldProfile.reputationPenalty - o.reputation);
+          worldProfile.faults += o.faults;
+          for (const text of o.notes) note(text);
+          for (const entry of o.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
+          for (const trophy of o.trophies) worldProfile.trophies.push({id: "suite:" + trophy.kind + ":" + Math.round(worldSeconds), kind: trophy.kind, label: trophy.label, honor: trophy.honor,
+            takenAtSeconds: worldSeconds, place: placeLabel(), named: trophy.label});
+          for (const item of o.items) gray = islesGrayhavenGiveItemV1(gray, {id: item.id, label: item.label, kind: item.id});
+          if (o.flags.length) bibleEvents.push(...o.flags.map(flag => ({type: "flag" as const, flag})));
+          // Spawns: people (children never as targets; targetable false = a non-combatant), animals, props and vehicles.
+          for (const spawn of o.spawns) {
+            if (spawn.kind === "person") {
+              living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, spawn);
+              if (!spawn.targetable || !islesBibleSuiteTargetableV1(spawn.type)) suiteShielded.add(spawn.id);
+            } else if (spawn.kind === "animal") {
+              const species = faunaRules.species[spawn.type];
+              if (species) living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, {id: spawn.legendary ?? spawn.id.replace(/^leg:/, ""), species: spawn.type,
+                name: spawn.label ?? species.label ?? spawn.type, health: spawn.health ? spawn.health / Math.max(1, species.health) : 1, damage: 1, honor: 1, chance: 1} as unknown as IslesFaunaLegendaryV1,
+                {x: spawn.x, z: spawn.z});
+              if (!spawn.targetable) suiteShielded.add(spawn.legendary ? "leg:" + spawn.legendary : spawn.id);
+            } else suiteProps.set(spawn.id, {id: spawn.id, kind: spawn.kind, type: spawn.type, x: spawn.x, z: spawn.z, label: spawn.label ?? spawn.type});
+          }
+          for (const id of o.despawns) {
+            suiteProps.delete(id); suiteShielded.delete(id);
+            living.people = {...living.people, people: living.people.people.filter(person => person.id !== id)};
+            living.fauna = {...living.fauna, animals: living.fauna.animals.filter(animal => animal.id !== id && animal.id !== "leg:" + id)};
+          }
+          // A rival took the prey: it leaves the world, with no credit to the hunter.
+          for (const taken of o.preyTaken) living.fauna = {...living.fauna, animals: living.fauna.animals.filter(animal => animal.id !== taken.id)};
+          for (const reveal of o.mapReveals) {
+            const at = reveal.disc ?? (reveal.zone ? zoneAt(reveal.zone) : null);
+            if (at) suiteMapMarks.push({x: at.x, z: at.z, radius: reveal.disc?.radius, label: "Dévoilé" + (reveal.zone ? " · " + reveal.zone : ""), tone: "site"});
+            if (reveal.island) note("Carte dévoilée : " + (islandNames.get(reveal.island) ?? reveal.island) + ".");
+          }
+          for (const marker of o.mapMarkers) {
+            const at = marker.x !== undefined && marker.z !== undefined ? {x: marker.x, z: marker.z} : marker.zone ? zoneAt(marker.zone) : null;
+            const index = suiteMapMarks.findIndex(mark => mark.label === marker.label);
+            if (index >= 0) suiteMapMarks.splice(index, 1);
+            if (at) suiteMapMarks.push({x: at.x, z: at.z, label: marker.label, tone: "bounty"});
+          }
+          if (suiteMapMarks.length > 16) suiteMapMarks.splice(0, suiteMapMarks.length - 16);
+          const wantAlert = islandId ? o.alertAtLeast[islandId] ?? 0 : 0;
+          if (wantAlert > alertNow) living.people = islesPeopleTrespassV1(living.people, peopleRules, wantAlert, actor.x, actor.z);
+          // Bosses: Varenne (the siege boss of islesBossV1), or Thar-Kesh (fought inside the host, drawn at render.thar.fight).
+          if (o.bossStart && o.bossStart.id === siegeRules.boss.id && living.boss?.boss !== o.bossStart.id) {
+            bossRules = islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules);
+            living.boss = createIslesBossV1(bossRules, o.bossStart.id, {x: o.bossStart.x, y: heightAtV1(map, ...tileAtV1(map, o.bossStart.x, o.bossStart.z)), z: o.bossStart.z}, seed ^ 0x5e1e6e);
+            suiteBossIds.add(o.bossStart.id); bossStatusIncarnation++;
+          }
+          if (o.hunterDamage > 0 && living.deadFor <= 0) { living.health -= o.hunterDamage; living.hurtAt = seconds; }
+          if (o.heal > 0) living.health = Math.max(living.health, armor.maxHealth * Math.min(1, o.heal));
+          if (o.recharge) { equipment.energy = equipment.maxEnergy; actor = {...actor, cloakEnergy: equipment.maxEnergy}; }
+          if (o.nihonOpen) note("Le ferry de Calder à Nihon reprend la mer : Nihon est ouverte.");
+          suiteCombatForbidden = o.combatForbidden ? o.hud.combatForbidden ?? "Combat interdit ici." : null;
+          // The save of the suite is compared once a second (or at once when something was granted): no string per frame.
+          suiteSaveAge += dt;
+          if (suiteSaveAge >= 1 || o.notes.length || o.honor || o.trophies.length || o.items.length) {
+            suiteSaveAge = 0;
+            const savedSuite = JSON.stringify(islesBibleSuiteSaveV1(suite));
+            if (savedSuite !== suiteSaved) { suiteSaved = savedSuite; worldDirty = true; }
+          }
         }
         if (living.deadFor > 0) {
           living.deadFor -= dt;
@@ -2727,6 +3010,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if(status.bleed)list.push({id:"bleed:"+id,kind:"equipment-effect",x:target.x,y:target.y,z:target.z,facing:target.facing,
           weaponEffectV284:{kind:"bleed",radius:1,progress:1,opacity:1,bleed:status.bleed}});
       }
+      // The Bible suite: rival hunters, Thar-Kesh, trial rings, infra by quality, Grayhaven decor; then its props and siege vehicles.
+      if(suite&&suiteOut){
+        islesBibleSuiteEntitiesV1(suiteUi,suiteOut,list,{hunter:actor,heightAt:(x,z)=>heightAtV1(map,...tileAtV1(map,x,z)),quality:suiteQuality,square:suiteSquare,altar:huntAltar,inside:!!inside});
+        if(!inside){for(const prop of suiteProps.values())if(Math.abs(prop.x-actor.x)<260&&Math.abs(prop.z-actor.z)<260)list.push({id:"suite:prop:"+prop.id,kind:prop.kind==="vehicle"?"vehicle":"decor",x:prop.x,
+          y:heightAtV1(map,...tileAtV1(map,prop.x,prop.z)),z:prop.z,facing:0,size:prop.kind==="vehicle"?[5,2.2,2]:undefined});
+          for(const vehicle of suiteSiegeVehicles())if(vehicle.health>0)list.push({id:"suite:veh:"+vehicle.id,kind:"vehicle",x:vehicle.x,y:heightAtV1(map,...tileAtV1(map,vehicle.x,vehicle.z)),z:vehicle.z,facing:0,
+            size:vehicle.kind==="helicoptere"?[12,3,3.5]:[9,3,2.5],color:vehicle.kind==="helicoptere"?"#4a5240":"#8d949c"});}
+      }
       return list;
     };
 
@@ -2895,7 +3186,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               const level = islesReputationV1(worldProfile, freeRules.reputation), dayOf = (at: number) => (freeRules.clock.startHour + at / freeRules.clock.realSecondsPerHour) / 24;
               const vehicle = cling ? living.vehicles.find(v => v.id === cling?.vehicleId) : undefined;
               return {...view, shipOpen: open, shipMeters: pad ? Math.round(Math.hypot(pad.x - actor.x, pad.z - actor.z)) : null,
-                destinations: islesBibleShipDestinationsV1(worldProfile.lairs).map(lair => ({id: lair.id, name: lair.name})),
+                destinations: (suiteOut?.shipDestinations.length ? suiteOut.shipDestinations : islesBibleShipDestinationsV1(suiteShipLairs())).map(lair => ({id: lair.id, name: lair.name})),
                 room: open ? islesBibleTrophyRoomV1(bible, worldProfile.trophies, level, dayOf) : null,
                 cling: cling ? {anchor: clingRules.anchors[cling.anchor].label, pose: clingRules.anchors[cling.anchor].pose, grip: cling.grip,
                   vehicle: vehicle ? livingJson.transports[vehicle.kind as keyof typeof livingJson.transports]?.label ?? vehicle.kind : ""} : null,
@@ -2908,7 +3199,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                     (rank + 1) + ". " + (realtime?.hunters().find(h => h.id === item.id)?.name ?? item.id) + " " + item.score).join(" · "))
                   : bibleModes.modes[room.mode].label + " · " + (bibleModeWaiting || "en attente des chasseurs")) : null,
                 place: (() => { const at = islesBiblePlaceAtV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, bibleWorld, actor.x, actor.z); return at ? at.place.name + (at.place.sub ? " · " + at.place.sub : "") : null; })()};
-            })() : null};
+            })() : null,
+            suite: suite && worldProfile ? {hud: suiteHudNow ?? islesBibleSuiteUiStepV1(suiteUi, suite, null, seconds, suiteQuality), quality: suiteQuality,
+              panel: suitePanelOpenRef.current ? islesBibleSuitePanelViewV1(suite, suitePanelCtx()) : null} : null};
         })() : undefined});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
@@ -2932,7 +3225,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           ...(worldProfile ? islesHuntOpenBountiesV1(huntRules, worldProfile.bountiesClaimed).flatMap(bounty => {
             const at = zoneAt(islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour()));
             return at ? [{x: at.x, z: at.z, label: "Prime · " + bounty.name, tone: "bounty" as const}] : [];
-          }) : []), {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
+          }) : []), ...suiteMapMarks, {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
       }
       if (free && world) {
         const marks: IslesMapMark[] = world.sites
@@ -3051,7 +3344,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(!pausedNow)sound.update({seconds, yaw, surround, weather: living?.weather?.type ?? (match?.rain ? "pluie" : "clair"), night: nightFactor, altitude: Math.max(0, actor.y),
         underground: !!inside, biome: soundPlace?.biome ?? (archipelago ? "" : "jungle"),
         alert: living ? islesPeopleAlertV1(living.people).level : free ? free.alert.level : 0,
-        boss: Boolean(living?.boss && living.boss.status === "fighting") || siegeStep >= 0,
+        boss: Boolean(living?.boss && living.boss.status === "fighting") || suite?.siege?.status === "running",
         hunter: {x: actor.x, z: actor.z, moving: Math.hypot(actor.vx, actor.vz) > 0.6 && !living?.riding, running: actor.running, grounded: !actor.swimming},
         vehicles: living ? living.vehicles.filter(v => v.cls === "route" && Math.abs(v.x - actor.x) < 120 && Math.abs(v.z - actor.z) < 120) : [],
         helicopters: [...siegeChoppers, ...(living ? living.vehicles.filter(v => v.kind === "helicoptere") : [])]});
@@ -3162,10 +3455,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         cordon: () => ({stage: cordonStage, own: cordonOwn, host: realtime?.status === "open" ? roomCordon.stage : null, island: cordonIsland, sabotage: sabotageNear, saved: worldProfile?.cordon ?? null,
           points: Object.fromEntries(Object.keys(cordonRules.sabotages).map(id => [id, sabotagePoint(id)])), closed: islesCordonClosedV1(cordonRules, cordonStage)}),
         cordonRefresh: () => cordonUpdate(text => { if (living) { living.log.push(text); if (living.log.length > 4) living.log.shift(); } }),
-        siege: () => ({step: siegeStep, seconds: siegeSeconds, choppers: siegeChoppers.slice(), hunters: siegeHunters(), bossHealth: bossRules.bosses[siegeRules.boss.id]?.health,
+        siege: () => ({step: suite?.siege?.stage ?? -1, seconds: suite?.siege?.stageSeconds ?? 0, status: suite?.siege?.status ?? null, choppers: siegeChoppers.slice(), hunters: siegeHunters(), bossHealth: bossRules.bosses[siegeRules.boss.id]?.health,
           zones: Object.fromEntries(["I.1", "I.2", "I.3", "I.4"].map(id => [id, zoneAt(id)]))}),
         placeAt: (x: number, z: number) => archipelago?.placeAt(x, z) ?? null,
         // The Bible (islesBibleRuntimeV1): its runtime, an event or a command told to it, a patch of its state (QA recipe scripts/qa-isles-bible-v1.mjs).
+        // The Bible suite (QA): its state, its last output and HUD, its save; commands of its panel; start the siege; teleport to a zone.
+        suite: () => suite && {state: suite, out: suiteOut, hud: suiteHudNow, save: islesBibleSuiteSaveV1(suite), quality: suiteQuality, shielded: [...suiteShielded],
+          props: [...suiteProps.values()], marks: suiteMapMarks.slice(), siegeVehicles: suiteSiegeVehicles(), world: suiteWorld && {routes: suiteWorld.routes.length, points: suiteWorld.points.length,
+            underground: suiteWorld.underground.map(place => place.id)}},
+        suiteCommand: (command: IslesBibleSuiteCommandV1) => { suiteCommands.push(command); },
+        suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
+        suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },
+        suiteOnboarding: (event: IslesOnboardingEventV1) => { suiteOnboardingEvents.push(event); },
         bible: () => bible && {runtime: bible, gray, contam, grayHud, view: islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds: worldClock.worldSeconds(seconds)}), cling, swim, grapple, cable,
           cablePose: cableLine ? islesStoryCabinPoseV2(cableRules, cable, cableLine) : null, cableLine},
         bibleEvent: (event: IslesStoryEventV2) => { bibleEvents.push(event); },
@@ -3257,8 +3558,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     </div>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
-    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
-      style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
+    {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
+      style={{"--isles-fog": String(hud.world.fog), "--isles-flash": String(hud.world.suite?.hud.effects.flashes ?? 1)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
     {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
     {w?.bible?.grayhaven?.scramble ? <div className={styles.scramble} data-isles-scramble-overlay={w.bible.grayhaven.scramble} aria-hidden="true" /> : null}
@@ -3350,6 +3651,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {process.env.NODE_ENV==="development"&&kind !== "reverse" ? <details className={styles.tech}><summary>Diagnostic de rendu</summary><p data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p></details> : null}
     </aside> : null}</details>
     {w?.bible ? <IslesBiblePanel bible={w.bible} paused={paused} onCommand={command => bibleCommandRef.current(command)} /> : null}
+    {w?.suite ? <IslesBibleSuiteStrip hud={w.suite.hud} /> : null}
+    {w?.suite ? <button type="button" className={styles.suiteToggle} data-isles-suite-toggle aria-expanded={suitePanelOpen} onClick={() => setSuitePanelOpen(open => !open)}>Bible</button> : null}
+    {w?.suite?.panel && suitePanelOpen ? <IslesBibleSuitePanel view={w.suite.panel} quality={w.suite.quality} paused={paused} onCommand={command => suiteCommandRef.current(command)}
+      onClose={() => { setSuitePanelOpen(false); canvasRef.current?.focus({preventScroll: true}); }} /> : null}
     {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
     {(r || f || w?.hunt) && <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} open={presentation === "isometric"}><summary>Objectifs et rencontres</summary>{r ? <aside className={styles.team} aria-label="Équipe humaine">
       <h3><IslesHudGlyph icon="hunt-human"/> Équipe ({r.humans.filter(h => h.status === "active" || h.status === "downed").length} en vie)</h3>

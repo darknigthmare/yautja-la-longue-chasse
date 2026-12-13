@@ -92,7 +92,7 @@
 .weather[data-weather="canicule"] { background-color: rgb(255 214 150 / 0.08); }
 /* By night the fog and precipitation veil is a deep blue-black, not a pale grey wash. */
 .weather[data-night="1"] { background-color: rgb(14 20 34 / calc(var(--isles-fog, 0) * 0.6)); }
-.weather[data-flash="1"] { background-color: rgb(255 255 255 / 0.45); transition: none; }
+.weather[data-flash="1"] { background-color: rgb(255 255 255 / calc(0.45 * var(--isles-flash, 1))); transition: none; }
 @keyframes islesRain { to { background-position: -60px 220px; } }
 @keyframes islesSnow { to { background-position: 20px 46px; } }
 @media (prefers-reduced-motion: reduce) { .weather { animation: none !important; } }
@@ -205,3 +205,6 @@
 @keyframes islesScrambleRoll{to{background-position:0 18px,9px 0}}
 @keyframes islesHudJitter{50%{transform:translateX(1px);text-shadow:-1px 0 rgb(255 70 70 / .55),1px 0 rgb(80 255 160 / .45)}}
 @media(prefers-reduced-motion:reduce){.scramble,.play[data-isles-biomask-scramble] :is(.status,.team,.chip){animation:none}}
+
+/* The Bible suite: the button of its « Bible » sub-panel (IslesBibleSuitePanel.tsx). */
+.suiteToggle { position: absolute; right: 12px; bottom: 84px; z-index: 3; padding: 5px 12px !important; font-size: 12px; }

@@ -1,0 +1,37 @@
+/* The Isles V1 · the Bible suite on screen (IslesBibleSuitePanel.tsx): the radio banner, the subtitle strip, the objective and
+   the trial chrono, and the « Bible » sub-panel. Same palette as IslesBiblePanel.module.css (variables of .play). */
+.radio{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:min(720px,calc(100vw - 32px));margin:0;padding:5px 12px;border-radius:6px;
+  border:1px solid var(--line);border-left:3px solid #ffb547;background:rgba(6,10,8,.82);color:#efe6cf;font-size:calc(12px * var(--suite-text,1));pointer-events:none}
+.subtitle{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));margin:0;padding:8px 14px;border-radius:8px;
+  background:rgba(0,0,0,.78);color:#f2f2ee;text-align:center;line-height:1.45;font-size:calc(14px * var(--suite-text,1));pointer-events:none}
+.subtitle b{color:#eedbb6}
+.subtitle i{color:#b8c8c0}
+.objective{position:absolute;left:12px;top:120px;width:min(320px,calc(100vw - 24px));padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);
+  display:grid;gap:3px;font-size:calc(12px * var(--suite-text,1));pointer-events:none}
+.objective p{margin:0;color:#c3d0c9;line-height:1.4}
+.objective b{color:var(--cloak)}
+.hint{color:#e3e8a8!important}
+.forbidden{color:#ffb0a4!important}
+.chrono{position:absolute;left:50%;top:76px;transform:translateX(-50%);margin:0;padding:5px 12px;border-radius:6px;border:1px solid #7fe3ff;background:rgba(6,14,18,.86);color:#d8f6ff;
+  font-size:calc(13px * var(--suite-text,1));pointer-events:none}
+.chrono[data-medal="or"] b{color:#ffd36a}
+.chrono[data-medal="argent"] b{color:#d8dde0}
+.chrono[data-medal="bronze"] b{color:#d0905a}
+.chrono[data-medal="none"] b{color:#ff8a7a}
+.panel{position:absolute;z-index:4;left:50%;top:64px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 300px);overflow:auto;padding:12px 14px;
+  border-radius:10px;border:1px solid var(--line);background:rgba(8,13,11,.94);display:grid;gap:8px;color:#c3d0c9}
+.panel header{display:flex;justify-content:space-between;align-items:center}
+.panel h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cloak)}
+.panel h4{margin:6px 0 2px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#eedbb6}
+.panel nav{display:flex;flex-wrap:wrap;gap:4px}
+.panel nav button[aria-selected="true"]{border-color:var(--cloak);color:var(--cloak)}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.panel p{margin:0}
+.panel button{padding:5px 9px!important;font-size:12px}
+.materials{color:#eedbb6}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px}
+.settings{display:grid;gap:4px}
+.settings label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bindings{width:100%;border-collapse:collapse;font-size:12px}
+.bindings td{padding:2px 4px;border-bottom:1px solid rgba(127,227,255,.12)}
+@media (max-width:640px){.subtitle{bottom:170px}.objective{top:auto;bottom:220px}}
