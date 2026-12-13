@@ -115,8 +115,9 @@ export function islesBuiltFacingYawV1(facing: IslesBuiltFacingV1, spot: IslesBui
   if (facing === "fixed") return fixedDeg * Math.PI / 180;
   const reach = Math.hypot(spot.x - x, spot.z - z) || 1, tx = (spot.x - x) / reach, tz = (spot.z - z) / reach;
   if (facing === "toRoad") return Math.atan2(tx, tz);
-  // Along: the road on the left, as a car pulled over on its own side. Oncoming: the front looks back at those drivers.
-  return facing === "along" ? Math.atan2(tz, -tx) : Math.atan2(-tz, tx);
+  // Along: the road on the left, as a car pulled over on its own side (traffic keeps to the right; with y up the right of
+  // the front (sin, cos) is (-cos, sin), ISLES-VIE-B). Oncoming: the front looks back at those drivers.
+  return facing === "along" ? Math.atan2(-tz, tx) : Math.atan2(tz, -tx);
 }
 
 /** Junctions of a set of roads: where two axes cross, and where the end of a road meets another road. */

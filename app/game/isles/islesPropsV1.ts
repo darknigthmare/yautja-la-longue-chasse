@@ -197,8 +197,9 @@ export function islesPropIndexV1(prop: IslesPropKindV1 | null): number {
 export interface IslesFacingTileV1 { kind: string; mark?: number }
 /** Turn in radians that brings the front of a prop (drawn towards +z) to face the direction (dx, dz). */
 const frontTo = (dx: number, dz: number): number => Math.atan2(dx, dz);
-/** Turn in radians that brings the right-hand side of a prop to the direction (dx, dz). */
-const rightTo = (dx: number, dz: number): number => Math.atan2(-dz, dx);
+/** Turn in radians that brings the right-hand side of a prop to the direction (dx, dz). With y up and the front
+ * (sin, cos), the right-hand side is (-cos, sin) (ISLES-VIE-B: checked on screen, it was the left before). */
+const rightTo = (dx: number, dz: number): number => Math.atan2(dz, -dx);
 const SIDES: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 /** What counts as a wall for the props that line up on buildings, and how far they look for one. */
 const WALL_KINDS: ReadonlySet<string> = new Set(["building", "wall", "roof"]);
@@ -250,7 +251,7 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
     const east = reachOf(1, 0), west = reachOf(-1, 0), south = reachOf(0, 1), north = reachOf(0, -1);
     const jx = east && (!west || east <= west) ? 1 : west ? -1 : 0, jz = south && (!north || south <= north) ? 1 : north ? -1 : 0;
     // At the corner of a junction: the light of the approach whose near right-hand corner this is.
-    if (jx && jz) return -jx === -jz ? frontTo(-jx, 0) : frontTo(0, -jz);
+    if (jx && jz) return jx === jz ? frontTo(0, -jz) : frontTo(-jx, 0);
     // Along one street: the drivers of the near lane have this kerb on their right; the panel looks back at them.
     if (jx || jz) return rightTo(-jx, -jz) + Math.PI;
     return own;

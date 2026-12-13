@@ -137,14 +137,14 @@ test('two drawn props never stand on neighbouring tiles, and a long one keeps tw
   }
 });
 
-// Rules of the street (islesPropFacingV1): directions are read back from the turn, front = (sin, cos), right = (cos, -sin).
+// Rules of the street (islesPropFacingV1): directions are read back from the turn, front = (sin, cos), right = (-cos, sin) (y up).
 const FACING = RULES.facing, sampleAt = (x, z) => map.sample(x, z);
 const lane = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && (t.mark ?? 0) >= 2; };
 // Where a road of the network or the square of a named place cuts the grid, the street is still a street: any road tile but a pavement.
 const street = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && t.mark !== 1; };
 const turnOf = t => A.islesPropFacingV1(FACING, sampleAt, t.x, t.z, t.prop, 0.37, true);
 const front = angle => [Math.round(Math.sin(angle)), Math.round(Math.cos(angle))];
-const right = angle => [Math.round(Math.cos(angle)), Math.round(-Math.sin(angle))];
+const right = angle => [Math.round(-Math.cos(angle)), Math.round(Math.sin(angle))];
 const VEHICLES = new Set(['car', 'taxi', 'van', 'truck', 'bus', 'school-bus', 'motorbike']);
 
 test('the data of the facing rules: known props, each in one rule only', () => {
@@ -207,9 +207,9 @@ test('traffic lights: one per corner, each facing the drivers who reach the junc
     assert.ok(side, where + ' : pas de chaussée à côté');
     // A road of the network that runs against the corner puts carriageway on both sides: no single lane to check.
     if (sides.length > 1) { odd++; continue; }
-    // That driver moves along (bx, bz); the light must be on his right: right of a heading (hx, hz) is (hz, -hx)... in the scene's
-    // frame the right of the front (sin, cos) is (cos, -sin), so the right of heading (bx, bz) is (bz, -bx).
-    assert.deepEqual([-side[0], -side[1]], [bz, -bx], where + ' : du mauvais côté de sa voie');
+    // That driver moves along (bx, bz); the light must be on his right: with y up the right of the front (sin, cos) is
+    // (-cos, sin), so the right of heading (bx, bz) is (-bz, bx).
+    assert.deepEqual([-side[0], -side[1]], [-bz, bx], where + ' : du mauvais côté de sa voie');
     seen.add(fx + ':' + fz);
   }
   assert.equal(seen.size, 4, 'les quatre approches d’un carrefour ont leur feu');
