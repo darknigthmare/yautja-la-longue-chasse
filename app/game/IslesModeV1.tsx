@@ -937,6 +937,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let bibleCivil = false, bibleHonorSeen = worldProfile?.honor ?? 0, bibleLairAt = -1, bibleSaved = "", bibleAcc = 0;
     bibleCommandRef.current = command => { if (!pausedNow) bibleCommands.push(command); };
     let cling: IslesHunterClingStateV1 | null = null, swim = createIslesHunterSwimV1(swimRules), grapple = createIslesHunterGrappleV1(), swimFactor = 1;
+    // Under the surface (B held while swimming): the sight of the humans is multiplied by this (islesHunterSwimGrappleV1).
+    let swimExposure = 1;
     let cable = createIslesStoryCableCarV2(cableRules);
     const cableLine = archipelago ? islesStoryCableLineV2(cableRules, zoneAt, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).height) : null;
     if (living && worldProfile) {
@@ -1505,7 +1507,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       leapPreview=previewIslesLeapV268(actor,map,stepMovement,leap.charge,direction,fieldLoad);
       const posted=fpsControl.mode==="fps-fixed";
       if(posted)leap=suspendPredatorLeap(leap);
-      const leapt=stepPredatorLeap(leap,{deltaSeconds:dt,pressed:!posted&&first&&once("KeyB"),held:!posted&&held("KeyB"),grounded:actor.grounded,climbing:actor.climbing,stamina:equipment.stamina,
+      const leapt=stepPredatorLeap(leap,{deltaSeconds:dt,pressed:!posted&&!actor.swimming&&first&&once("KeyB"),held:!posted&&!actor.swimming&&held("KeyB"),grounded:actor.grounded,climbing:actor.climbing,stamina:equipment.stamina,
         actionLocked:actionLocked||fieldBusy||maskBusy||actor.swimming||actor.wading||equipment.healRemaining>0,landingValid:leapPreview.valid});
       leap=leapt.state;
       if(leapt.launch){equipment.stamina-=leapt.staminaCost;input.leap={speed:leapPreview.speed,up:leapPreview.up};}
@@ -1748,9 +1750,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             swimSpeed: stepMovement.swimSpeed * swimFactor},
             {...cloak, drainPerSecond: cloak.drainPerSecond * w.cloakDrain, runDrainPerSecond: cloak.runDrainPerSecond * w.cloakDrain}, dt).actor;
           // The long swim (islesHunterSwimGrappleV1): endurance and breath; an exhausted swimmer slows down, and drowns once out of breath.
-          const swum = stepIslesHunterSwimV1(swim, swimRules, {dt, swimming: actor.swimming, moving: Math.hypot(input.moveX, input.moveZ) > 0.1, sprint: input.run, dive: false,
+          const swum = stepIslesHunterSwimV1(swim, swimRules, {dt, swimming: actor.swimming, moving: Math.hypot(input.moveX, input.moveZ) > 0.1, sprint: input.run, dive: actor.swimming && held("KeyB"),
             masked: maskWorn, climate: climates.get(islandId) ?? "", weather: w.type, trophies: living.trophies.carried.length});
-          swim = swum.state; swimFactor = swum.speedFactor;
+          swim = swum.state; swimFactor = swum.speedFactor; swimExposure = actor.swimming ? swum.exposure : 1;
+          for (const event of swum.events) if (event === "dived" || event === "surfaced") rideNote(event === "dived" ? "Le chasseur plonge : sous l’eau, les humains le voient à peine." : "Le chasseur refait surface.");
           for (const event of swum.events) if (event === "tired" || event === "exhausted" || event === "drowning") rideNote(event === "tired" ? "La nage épuise le chasseur." : event === "exhausted" ? "À bout de forces dans l’eau : regagnez la rive." : "Le chasseur se noie.");
           if (swum.damage > 0 && living.deadFor <= 0) { living.health -= swum.damage; living.hurtAt = seconds; }
         }
@@ -1765,7 +1768,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if (fired) living.plasmaAt = seconds;
         const faunaFrom = nowMs();
         const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight}, dt);
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight}, dt);
         living.fauna = stepped.state;
         // The legendary of the island, on the days it is met, once the hunter comes near its zone (once per game).
         if (worldProfile) (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).forEach((legend, index) => {
@@ -1786,7 +1789,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         const lived = stepIslesPeopleV1(living.people, living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -2498,7 +2501,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(hunterDown){stopNetworkVocal();vocals.stop();faceCue=null;maskOptics.clear();maskFlashAt=-100;}
       // Under rain the cloak shimmers: the hunter shows for an instant several times a second.
       const shimmer = actor.cloaked && !!living?.weather?.cloakFlicker && Math.sin(seconds * 23) + Math.sin(seconds * 7.3) > 1.2;
-      list.push({id:"me",kind:"yautja",x:actor.x,y:actor.y,z:actor.z,facing:actor.facing,cloaked:actor.cloaked,opacity:hunterDown?.3:1,
+      // Dived, the hunter is drawn under the surface, half seen.
+      list.push({id:"me",kind:"yautja",x:actor.x,y:actor.y-(actor.swimming&&swim.submerged?1.3:0),z:actor.z,facing:actor.facing,cloaked:actor.cloaked,opacity:hunterDown?.3:actor.swimming&&swim.submerged?.45:1,
         cloakProfile,cloakChangedAt,cloakFromAmount,cloakRupture,signature:{material:"yautja",heat:shimmer?.8:undefined,alive:!hunterDown,deadFor:hunterDeadFor,mud:fieldcraft.mud.coating},
         hunterFrame:localHunterFrame()});
       const groundMask=islesGroundBiomaskV1(biomask);
@@ -2849,7 +2853,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 room: open ? islesBibleTrophyRoomV1(bible, worldProfile.trophies, level, dayOf) : null,
                 cling: cling ? {anchor: clingRules.anchors[cling.anchor].label, pose: clingRules.anchors[cling.anchor].pose, grip: cling.grip,
                   vehicle: vehicle ? livingJson.transports[vehicle.kind as keyof typeof livingJson.transports]?.label ?? vehicle.kind : ""} : null,
-                swim: actor.swimming || swim.endurance < swimRules.swim.max ? {endurance: swim.endurance / swimRules.swim.max, breath: swim.breath / swimRules.breath.max, tired: swim.tired} : null,
+                swim: actor.swimming || swim.endurance < swimRules.swim.max ? {endurance: swim.endurance / swimRules.swim.max, breath: swim.breath / (maskWorn ? swimRules.breath.max : swimRules.breath.noMaskMax),
+                  tired: swim.tired, under: actor.swimming && swim.submerged, swimming: actor.swimming} : null,
                 grapple: grapple.phase === "ready" ? null : grapple.phase === "flying" ? "Crochet lancé" : grapple.phase === "reeling" ? "Le treuil vous hisse · Espace lâcher" : "Treuil en réarmement",
                 altarOpen: islesBibleAltarOpenV1(bible), grayhaven: grayHud,
                 mode: room?.mode ? (bibleMode ? bibleModes.modes[bibleMode.mode].label + " · " + (bibleMode.phase === "ended" ? (bibleMode.outcome?.text ?? "terminée")
@@ -3369,7 +3374,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
         onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
         onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
-      {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
+      {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond (dans l’eau : plonger) · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
     </footer>
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}

@@ -21,7 +21,7 @@ const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-20261213'));
 const [viewWidth, viewHeight] = option('--viewport', '1280x720').split('x').map(Number);
 const suffix = viewWidth === 1280 && viewHeight === 720 ? '' : '-' + viewWidth + 'x' + viewHeight;
-const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble,enforcer')).split(','));
+const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble,enforcer,dive')).split(','));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
 createRoot(document.getElementById("root")).render(<CampaignFrontEnd SessionComponent={() => null}/>);`;
@@ -332,6 +332,27 @@ try {
     await hook(isles => { const b = isles.bible().runtime.badBlood; isles.biblePatch({badBlood: {...b, status: 'clan', declaredAtSeconds: null, enforcerAtSeconds: null}}); });
     await page.waitForFunction(() => !window.__islesV1.boss(), null, {timeout: 10000});
     step('Bad Blood : un Enforcer du clan vient de derrière, tire de loin puis vient aux lames ; il tombe sans trophée et repart si le chasseur est racheté', {came, shot1, fight, fallen: fallen.log});
+  }
+  if (stages.has('dive')) {
+    // The harbour of Minato: in the water off the quay, B held dives; the breath goes down; released, the hunter comes up.
+    await hook(isles => { isles.calm?.(); isles.setHour?.(11); isles.forceWeather?.('clair'); });
+    const port = await go('15.1', 'Nihon');
+    const water = await hook((isles, at) => { const g = isles.grayhaven();
+      for (let r = 20; r < 600; r += 10) for (let k = 0; k < 24; k++) { const angle = k * Math.PI / 12, x = at.x + Math.cos(angle) * r, z = at.z + Math.sin(angle) * r, t = g.tileAt(x, z);
+        if (t?.kind === 'water' && [[6, 0], [-6, 0], [0, 6], [0, -6]].every(([dx, dz]) => g.tileAt(x + dx, z + dz)?.kind === 'water')) { isles.place(x, z, 0); return {x, z, r}; } }
+      return null; }, {x: port.x, z: port.z});
+    assert.ok(water, 'de l’eau près du port');
+    await page.waitForFunction(() => window.__islesV1.actor().swimming, null, {timeout: 10000});
+    await page.keyboard.down('KeyB');
+    await page.waitForFunction(() => window.__islesV1.bible().swim.submerged, null, {timeout: 5000});
+    await page.waitForTimeout(2500);
+    const under = await hook(isles => ({swim: isles.bible().swim, actor: isles.actor(), hud: document.querySelector('[data-isles-swim]')?.textContent, log: isles.living().log}));
+    assert.ok(under.swim.breath < 60, 'le souffle baisse');
+    assert.equal(await page.locator('[data-isles-swim-under=yes]').count(), 1);
+    await shot('16-nihon-plongee');
+    await page.keyboard.up('KeyB');
+    await page.waitForFunction(() => !window.__islesV1.bible().swim.submerged, null, {timeout: 5000});
+    step('Plongée : B maintenu dans l’eau, le chasseur passe sous la surface et retient son souffle', {water, under});
   }
   if (stages.has('scramble')) {
     // The point zero, gauge high: the visions of the biomask drop by moments and the HUD troubles; full, the mask is blind.

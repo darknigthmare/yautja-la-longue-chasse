@@ -14,7 +14,8 @@ export interface IslesBibleHudV1 extends IslesBibleViewV1 {
   destinations: {id: string; name: string}[];
   room: {slots: IslesHunterTrophySlotV1[]; shown: IslesHunterTrophyShownV1[]; size: {length: number; width: number}} | null;
   cling: {anchor: string; pose: string; grip: number; vehicle: string} | null;
-  swim: {endurance: number; breath: number; tired: boolean} | null;
+  /** `under`: dived (B held); `swimming`: in the water, where B dives. Optional: older views have neither. */
+  swim: {endurance: number; breath: number; tired: boolean; under?: boolean; swimming?: boolean} | null;
   grapple: string | null;
   altarOpen: boolean;
   /** Grayhaven: the gauge of contamination, the lock or the trace within reach, the tiers on, the mission I-GH under way. */
@@ -88,7 +89,8 @@ export default function IslesBiblePanel({bible, paused, onCommand}: {bible: Isle
       </div> : null}
       {bible.cling ? <p data-isles-cling>Agrippé à {bible.cling.vehicle} · {bible.cling.anchor} ({bible.cling.pose}) · <kbd>,</kbd> changer de prise · <kbd>G</kbd> lâcher
         <meter min={0} max={1} low={0.25} value={bible.cling.grip} /></p> : null}
-      {bible.swim ? <p data-isles-swim>Nage · endurance {Math.round(bible.swim.endurance * 100)} %{bible.swim.tired ? " (épuisé)" : ""} · souffle {Math.round(bible.swim.breath * 100)} %</p> : null}
+      {bible.swim ? <p data-isles-swim data-isles-swim-under={bible.swim.under ? "yes" : "no"}>Nage · endurance {Math.round(bible.swim.endurance * 100)} %{bible.swim.tired ? " (épuisé)" : ""} · souffle {Math.round(bible.swim.breath * 100)} %
+        {bible.swim.under ? " · sous l’eau" : bible.swim.swimming ? " · maintenir B : plonger" : ""}</p> : null}
       {bible.mode ? <p data-isles-bible-mode>{bible.mode}</p> : null}
       {bible.place ? <p data-isles-bible-place>{bible.place}</p> : null}
       {bible.grayhaven ? <div data-isles-grayhaven className={styles.gray}>
