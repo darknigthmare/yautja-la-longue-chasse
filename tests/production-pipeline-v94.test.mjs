@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
-import {productionBuildStepsV94,runProductionBuildV94 as runNativeProductionBuildV94,probeProductionMemoryV94} from '../scripts/build-production-v94.mjs';
+import {productionBuildStepsV94,runProductionBuildV94 as runNativeProductionBuildV94,probeProductionMemoryV94,nextOldSpaceCapV94} from '../scripts/build-production-v94.mjs';
 const root='/tmp/yautja-fixture', nextCli='/tmp/yautja-fixture/node_modules/next/dist/bin/next';
 const memoryFixture=Object.freeze({nodeVersion:'v24.fixture',heapLimitMiB:2240,totalMemoryMiB:8192,constrainedMemoryMiB:8192,availableMemoryMiB:6000});
 const runProductionBuildV94=options=>runNativeProductionBuildV94({execArgv:[],probeMemory:()=>memoryFixture,...options});
@@ -54,6 +54,45 @@ test('a lower native heap is never raised to the proposed 4 GiB old-space budget
   assert.equal(result.ok,true);assert.equal(probes,1);assert.equal(calls.length,8);
   assert.ok(calls.every(call=>!Object.hasOwn(call.env,'NODE_OPTIONS')));
  }
+});
+test('the old-space cap follows the measured memory: 6144 MiB from 12 GiB, a smaller container limit wins',()=>{
+ assert.equal(nextOldSpaceCapV94({totalMemoryMiB:8192,constrainedMemoryMiB:8192}),4096);
+ assert.equal(nextOldSpaceCapV94({totalMemoryMiB:16384,constrainedMemoryMiB:0}),6144);
+ assert.equal(nextOldSpaceCapV94({totalMemoryMiB:12288,constrainedMemoryMiB:0}),6144);
+ assert.equal(nextOldSpaceCapV94({totalMemoryMiB:12287,constrainedMemoryMiB:0}),4096);
+ assert.equal(nextOldSpaceCapV94({totalMemoryMiB:16384,constrainedMemoryMiB:8192}),4096,'a container of 8 GiB on a large host');
+ assert.equal(nextOldSpaceCapV94({totalMemoryMiB:16384,constrainedMemoryMiB:1e9}),6144,'an unbounded constraint is ignored');
+ assert.equal(nextOldSpaceCapV94(null),4096);
+});
+const runner16=Object.freeze({...memoryFixture,totalMemoryMiB:16384,constrainedMemoryMiB:0});
+test('on a 16 GiB runner the native heap is raised to 6144 MiB only when a second probe proves it',()=>{
+ const env=Object.freeze({NODE_OPTIONS:'--trace-warnings'}),calls=[],logs=[];let probes=0;
+ const result=runProductionBuildV94({root,nextCli,env,log:line=>logs.push(line),
+  probeMemory:(childEnv)=>{probes++;return {...runner16,heapLimitMiB:/max-old-space-size=6144/.test(childEnv.NODE_OPTIONS??'')?6192:4144};},
+  spawn:(_command,args,options)=>{calls.push({args,options});return {status:0};}});
+ assert.equal(result.ok,true);assert.equal(probes,2);assert.equal(calls.length,8);
+ assert.equal(calls[4].options.env.NODE_OPTIONS,'--trace-warnings --max-old-space-size=6144');
+ assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.options.env===env));
+ assert.match(logs.join('\n'),/conditional-old-space-6144-raised/);
+});
+test('on a 16 GiB runner an explicit 8192 MiB heap is brought down to 6144 MiB, and a probe that does not rise keeps the native heap',()=>{
+ let probes=0;const calls=[],logs=[];
+ assert.equal(runProductionBuildV94({root,nextCli,env:{NODE_OPTIONS:'--max-old-space-size=8192'},log:line=>logs.push(line),
+  probeMemory:()=>({...runner16,heapLimitMiB:++probes===1?8240:6192}),
+  spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}}).ok,true);
+ assert.equal(probes,2);assert.equal(calls[4].env.NODE_OPTIONS,'--max-old-space-size=6144');
+ assert.match(logs.join('\n'),/conditional-old-space-6144-replaced-explicit/);
+ for(const candidate of [null,{...runner16,heapLimitMiB:4144},{...runner16,heapLimitMiB:4000}]){
+  let count=0;const seen=[];
+  assert.equal(runProductionBuildV94({root,nextCli,env:{},log:()=>{},probeMemory:()=>++count===1?{...runner16,heapLimitMiB:4144}:candidate,
+   spawn:(_command,_args,options)=>{seen.push(options);return {status:0};}}).ok,true);
+  assert.equal(count,2);assert.ok(seen.every(call=>!Object.hasOwn(call.env,'NODE_OPTIONS')),'native heap kept');
+ }
+ // An explicit lower budget is never raised, even on a large runner.
+ let low=0;const kept=[];
+ assert.equal(runProductionBuildV94({root,nextCli,env:{NODE_OPTIONS:'--max-old-space-size=2048'},log:()=>{},probeMemory:()=>{low++;return {...runner16,heapLimitMiB:2096};},
+  spawn:(_command,_args,options)=>{kept.push(options);return {status:0};}}).ok,true);
+ assert.equal(low,1);assert.equal(kept[4].env.NODE_OPTIONS,'--max-old-space-size=2048');
 });
 test('a non-reducing or unavailable candidate probe preserves the original heap policy and all stages',()=>{
  for(const candidate of [null,{...memoryFixture,heapLimitMiB:6144},{...memoryFixture,heapLimitMiB:6400}]){
@@ -266,14 +305,18 @@ test('the real pipeline probes and Next worker agree after replacing external me
      observed=JSON.parse(child.stdout.trim());return child;
     }});
    assert.equal(result.ok,true);assert.equal(calls.length,8);assert.ok(probes[0]);
+   // The cap of this machine, as the pipeline computes it from its own probe.
+   const cap=nextOldSpaceCapV94(probes[0]);
    const reduced=probes.length===2&&probes[1]?.heapLimitMiB<probes[0].heapLimitMiB;
+   const raised=fixture.name==='native default'&&probes.length===2&&probes[1]?.heapLimitMiB>probes[0].heapLimitMiB;
    if(fixture.name!=='native default'&&!fixture.selectedMemory)assert.equal(reduced,true,fixture.name);
    if(fixture.selectedMemory)assert.equal(reduced,false,fixture.name);
-   if(fixture.name==='native default'&&probes[0].heapLimitMiB<=4096)assert.equal(probes.length,1);
-   assert.equal(observed.heapLimitMiB,(reduced?probes[1]:probes[0]).heapLimitMiB);
+   if(fixture.name==='native default'&&probes[0].heapLimitMiB<=cap&&cap===4096)assert.equal(probes.length,1);
+   if(fixture.name==='native default'&&probes[0].heapLimitMiB<cap&&cap>4096)assert.equal(raised,true,'native heap raised to '+cap);
+   assert.equal(observed.heapLimitMiB,(reduced||raised?probes[1]:probes[0]).heapLimitMiB);
    assert.equal(observed.nodeVersion,process.version);assert.equal(observed.preload,'native-preload');
    assert.equal(observed.nativePool,'1');assert.equal(observed.rayonPool,'1');
-   const selectedMemory=reduced?'--max-old-space-size=4096':fixture.selectedMemory;
+   const selectedMemory=reduced||raised?`--max-old-space-size=${cap}`:fixture.selectedMemory;
    assert.equal(calls[4].options.env.NODE_OPTIONS,selectedMemory?`${retained} ${selectedMemory}`:env.NODE_OPTIONS);
    assert.deepEqual(calls[4].args,[nextCli,'build','--webpack']);
    assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.options.env===env));
