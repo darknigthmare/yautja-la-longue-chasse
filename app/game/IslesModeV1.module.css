@@ -197,11 +197,11 @@
   animation:islesScrambleRoll 1.6s steps(6) infinite}
 .scramble[data-isles-scramble-overlay=blind]{mix-blend-mode:normal;background:repeating-linear-gradient(0deg,rgb(200 210 200 / .12) 0 1px,transparent 1px 2px),rgb(10 14 12 / .55)}
 .play[data-isles-biomask-scramble=scrambled] .canvas{filter:contrast(1.2) saturate(.6) hue-rotate(-14deg)}
-.play[data-isles-biomask-scramble=blind] .canvas{filter:grayscale(1) contrast(1.5) brightness(.6) blur(1.4px)}
+.play[data-isles-biomask-scramble=blind] .canvas{filter:grayscale(1) contrast(1.5) brightness(.6) blur(calc(1.4px * var(--isles-blur, 1)))}
 .play[data-isles-biomask-scramble=scrambled] :is(.status,.team,.chip){animation:islesHudJitter .4s steps(2) infinite}
-.play[data-isles-biomask-scramble=scrambled] .miniMap canvas{filter:blur(1.5px) contrast(1.4)}
+.play[data-isles-biomask-scramble=scrambled] .miniMap canvas{filter:blur(calc(1.5px * var(--isles-blur, 1))) contrast(1.4)}
 .play[data-isles-biomask-scramble=blind] .miniMap{visibility:hidden}
-.play[data-isles-biomask-scramble=blind] :is(.status meter,.chip){filter:blur(1px);opacity:.6}
+.play[data-isles-biomask-scramble=blind] :is(.status meter,.chip){filter:blur(calc(1px * var(--isles-blur, 1)));opacity:.6}
 @keyframes islesScrambleRoll{to{background-position:0 18px,9px 0}}
 @keyframes islesHudJitter{50%{transform:translateX(1px);text-shadow:-1px 0 rgb(255 70 70 / .55),1px 0 rgb(80 255 160 / .45)}}
 @media(prefers-reduced-motion:reduce){.scramble,.play[data-isles-biomask-scramble] :is(.status,.team,.chip){animation:none}}

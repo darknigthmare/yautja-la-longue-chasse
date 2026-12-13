@@ -1,13 +1,13 @@
 import {useEffect, useState, type CSSProperties} from "react";
 import type {IslesBibleSuiteHudV1, IslesBibleSuitePanelViewV1, IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
-import {islesSuiteChronoTextV1} from "./isles/islesBibleSuiteUiV1";
+import {islesSuiteChronoTextV1, islesSuiteThermalTablesV1} from "./isles/islesBibleSuiteUiV1";
 import type {IslesDifficultyIdV1, IslesTextSizeV1, IslesColorModeV1} from "./isles/islesBibleSuiteSettingsV1";
 import styles from "./IslesBibleSuitePanel.module.css";
 
 /** What the player asks of the Bible suite from the screen (IslesModeV1 applies it at its next step). */
 export type IslesBibleSuiteCommandV1 =
   | {type: "lairUpgrade"} | {type: "lairService"; service: "heal" | "recharge"}
-  | {type: "market"; offer: string}
+  | {type: "market"; offer: string; trophies: string[]} | {type: "travel"; point: string}
   | {type: "mission"; id: string}
   | {type: "difficulty"; id: IslesDifficultyIdV1}
   | {type: "accessibility"; patch: Partial<{subtitles: boolean; textSize: IslesTextSizeV1; colorMode: IslesColorModeV1; strongOutlines: boolean; autoRotateCamera: boolean;
@@ -25,6 +25,25 @@ const TEXT_SIZES: {id: IslesTextSizeV1; label: string}[] = [{id: "petit", label:
 const COLOR_MODES: {id: IslesColorModeV1; label: string}[] = [{id: "standard", label: "Standard"}, {id: "protanopie", label: "Protanopie"}, {id: "deuteranopie", label: "Deutéranopie"},
   {id: "tritanopie", label: "Tritanopie"}, {id: "monochrome", label: "Monochrome"}];
 
+/** SVG filters remapping the canvas to each colour-blind thermal ramp (luminance → 5-stop ramp); used while thermal vision is on. */
+export function IslesSuiteThermalFilters() {
+  const modes = ["protanopie", "deuteranopie", "tritanopie", "monochrome"] as const;
+  return <svg width={0} height={0} style={{position: "absolute"}} aria-hidden="true"><defs>{modes.map(mode => { const t = islesSuiteThermalTablesV1(mode);
+    return <filter id={"isles-suite-thermal-" + mode} key={mode} colorInterpolationFilters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+      <feComponentTransfer><feFuncR type="table" tableValues={t.r} /><feFuncG type="table" tableValues={t.g} /><feFuncB type="table" tableValues={t.b} /></feComponentTransfer>
+    </filter>; })}</defs></svg>;
+}
+
+/** The gamepad radial menu (LB + Select held, right stick to pick, release to fire). */
+function Radial({radial}: {radial: NonNullable<IslesBibleSuiteHudV1["radial"]>}) {
+  const n = Math.max(1, radial.entries.length);
+  return <div className={styles.radial} role="menu" aria-label="Menu radial" data-isles-suite-radial={radial.pick ?? -1}>
+    {radial.entries.map((label, i) => { const a = i / n * Math.PI * 2;
+      return <span key={label} role="menuitem" aria-current={radial.pick === i} style={{left: 50 + Math.sin(a) * 38 + "%", top: 50 - Math.cos(a) * 38 + "%"}}>{label}</span>; })}
+  </div>;
+}
+
 /** The strip of the suite on the HUD: radio banner, subtitle (speaker, gesture, line), objective and hint, trial chrono. */
 export function IslesBibleSuiteStrip({hud}: {hud: IslesBibleSuiteHudV1}) {
   const scale = {"--suite-text": String(hud.textScale)} as CSSProperties;
@@ -38,6 +57,9 @@ export function IslesBibleSuiteStrip({hud}: {hud: IslesBibleSuiteHudV1}) {
       {hud.hint ? <p className={styles.hint}>{hud.hint}</p> : null}
       {hud.combatForbidden ? <p className={styles.forbidden} data-isles-suite-combat-forbidden>{hud.combatForbidden}</p> : null}
     </div> : null}
+    {hud.boss ? <p className={styles.boss} style={scale} data-isles-suite-boss={hud.boss.label}><b>{hud.boss.label}</b> · {hud.boss.phase}
+      <meter min={0} max={1} low={0.25} value={hud.boss.health01} /> {Math.round(hud.boss.health01 * 100)} %</p> : null}
+    {hud.radial ? <Radial radial={hud.radial} /> : null}
     {t ? <p className={styles.chrono} style={scale} data-isles-suite-trial={t.label} data-medal={t.seconds <= t.or ? "or" : t.seconds <= t.argent ? "argent" : t.seconds <= t.bronze ? "bronze" : "none"}>
       {t.label} · <b>{islesSuiteChronoTextV1(t.seconds)}</b> · anneau {Math.min(t.next + 1, t.rings)}/{t.rings} · or {islesSuiteChronoTextV1(t.or)} · argent {islesSuiteChronoTextV1(t.argent)} · bronze {islesSuiteChronoTextV1(t.bronze)}</p> : null}
   </>;
@@ -48,6 +70,7 @@ export default function IslesBibleSuitePanel({view, quality, paused, onCommand, 
   onCommand: (command: IslesBibleSuiteCommandV1) => void; onClose: () => void}) {
   const [tab, setTab] = useState<Tab>("repaires");
   const [capture, setCapture] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
   useEffect(() => {
     if (!capture) return;
     const onKey = (event: KeyboardEvent) => { event.preventDefault(); event.stopPropagation(); if (event.code !== "Escape") onCommand({type: "rebind", action: capture, code: event.code}); setCapture(null); };
@@ -69,13 +92,19 @@ export default function IslesBibleSuitePanel({view, quality, paused, onCommand, 
         {view.lair.upgrade.label ? <div className={styles.row}><button type="button" disabled={paused || !view.lair.upgrade.ok} data-isles-suite-upgrade onClick={() => onCommand({type: "lairUpgrade"})}>Améliorer</button>
           {view.lair.upgrade.ok ? null : <small>{view.lair.upgrade.reason}</small>}</div> : null}
       </> : <p>Rejoignez un repaire découvert pour ses services et ses améliorations.</p>}
+      {view.travel.length ? <><h4>Voies notées</h4><div className={styles.row}>{view.travel.map(point => <button type="button" key={point.id} disabled={paused} data-isles-suite-travel={point.id}
+        onClick={() => onCommand({type: "travel", point: point.id})}>{point.name}</button>)}</div></> : null}
     </div> : null}
     {tab === "marche" ? <div role="tabpanel">
-      {view.market.open ? <>
-        <p>Trophées à échanger : {view.market.trophies}</p>
-        <ul>{view.market.offers.map(offer => <li key={offer.id}><button type="button" disabled={paused || !offer.available} data-isles-suite-offer={offer.id}
-          onClick={() => onCommand({type: "market", offer: offer.id})}>{offer.label} · {offer.price} trophée(s)</button>{offer.reason ? <small> {offer.reason}</small> : null}</li>)}</ul>
-      </> : <p>Le marché noir de Mara n’est pas ouvert.</p>}
+      {!view.market.open ? <p>Le marché noir de Mara n’est pas ouvert.</p> : !view.market.atStall ? <p>Mara ne traite qu’à son étal, sur la place de Grayhaven.</p> : <>
+        <p>Choisissez les trophées à donner ({picked.length} choisi(s)). Les trophées exceptionnels (boss, légendaires, reliques) ne s’échangent jamais.</p>
+        <ul className={styles.picker}>{view.market.tradeable.map(trophy => <li key={trophy.id}><label><input type="checkbox" checked={picked.includes(trophy.id)} data-isles-suite-trophy={trophy.id}
+          onChange={event => setPicked(list => event.target.checked ? [...list, trophy.id] : list.filter(id => id !== trophy.id))} /> {trophy.label}</label></li>)}</ul>
+        {view.market.tradeable.length ? null : <p>Aucun trophée ordinaire à échanger.</p>}
+        <ul>{view.market.offers.map(offer => <li key={offer.id}><button type="button" disabled={paused || !offer.available || picked.length !== offer.price} data-isles-suite-offer={offer.id}
+          onClick={() => { onCommand({type: "market", offer: offer.id, trophies: picked}); setPicked([]); }}>{offer.label} · {offer.price} trophée(s)</button>
+          {offer.reason ? <small> {offer.reason}</small> : picked.length !== offer.price ? <small> choisir {offer.price} trophée(s)</small> : null}</li>)}</ul>
+      </>}
     </div> : null}
     {tab === "epreuves" ? <div role="tabpanel"><ul>{view.trials.map(trial => <li key={trial.id} data-isles-suite-trial-row={trial.id} data-unlocked={trial.unlocked ? "1" : "0"}>
       <b>{trial.label}</b> · {trial.island}{trial.unlocked ? (trial.inWindow ? "" : " · hors de sa fenêtre") : " · verrouillée"}

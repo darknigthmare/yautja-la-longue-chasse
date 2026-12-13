@@ -190,13 +190,18 @@ import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeiling
 import {createIslesBibleSuiteV1, islesBibleSuiteFilterOldSiegeV1, islesBibleSuiteSaveV1, islesBibleSuiteTargetableV1, islesBibleSuiteZonesV1,
   prepareIslesBibleSuiteWorldV1, startIslesBibleSuiteSiegeV1, stepIslesBibleSuiteV1, type IslesBibleSuiteKillV1, type IslesBibleSuiteOutV1,
   type IslesBibleSuiteStateV1, type IslesBibleSuiteWorldV1} from "./isles/islesBibleSuiteHostV1";
+import {ISLES_BIBLE_SUITE_UI_V1, islesSuiteCacheLootV1, islesSuiteMarkerColorV1, islesSuiteOutlineV1, islesSuiteTradeableTrophyV1} from "./isles/islesBibleSuiteUiV1";
+import {ISLES_SUITE_HUNTERS_RULES_V1, islesSuiteTharBossRulesV1} from "./isles/islesBibleSuiteHuntersV1";
+import {ISLES_SUITE_EVENTS_V1} from "./isles/islesBibleSuiteEventsV1";
+import {addIslesSuiteMaterialsV1} from "./isles/islesBibleSuiteRewardsV1";
 import {createIslesBibleSuiteUiV1, islesBibleSuiteEntitiesV1, islesBibleSuitePanelViewV1, islesBibleSuiteUiStepV1, islesSuiteQualityV1, type IslesBibleSuiteHudV1,
   type IslesBibleSuitePanelViewV1, type IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
-import IslesBibleSuitePanel, {IslesBibleSuiteStrip, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
+import IslesBibleSuitePanel, {IslesBibleSuiteStrip, IslesSuiteThermalFilters, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
 import {ISLES_SUITE_SIEGE_RULES_V1, type IslesSuiteSiegeEventV1} from "./isles/islesBibleSuiteSiegeV1";
 import {ISLES_SUITE_GRAYHAVEN_RULES_V1} from "./isles/islesBibleSuiteGrayhavenV1";
 import type {IslesOnboardingEventV1} from "./isles/islesBibleSuiteOnboardingV1";
-import {changeIslesDifficultyV1, defaultIslesBindingsV1, islesActionKeyLabelV1, rebindIslesKeyV1} from "./isles/islesBibleSuiteSettingsV1";
+import {ISLES_ACTIONS_V1, changeIslesDifficultyV1, defaultIslesBindingsV1, islesActionKeyLabelV1, islesKeyboardLogicalCodesV1, rebindIslesKeyV1} from "./isles/islesBibleSuiteSettingsV1";
+import {createIslesSuitePadV1, stepIslesSuitePadV1} from "./isles/islesBibleSuitePadV1";
 import {useIslesBibleSuiteLairServiceV1 as islesBibleSuiteLairServiceV1, upgradeIslesBibleSuiteLairV1, tradeIslesBibleSuiteMarketV1, startIslesBibleSuiteMissionV1, setIslesBibleSuiteSettingsV1} from "./isles/islesBibleSuiteHostV1";
 import suiteInfraJson from "./data/islesBibleWorldInfraV1.json";
 import suiteTravelJson from "./data/islesHunterTravelV1.json";
@@ -264,6 +269,8 @@ const seasonKeyNow = () => { const now = islesSeasonAtV1(seasonsRulesJson as unk
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
 // The Bible suite: the road kinds of the living lines traced by the infra file (sea and air lines have no road).
+/** Thar-Kesh as a boss of islesBossV1 (his real health and phases, for the boss bar). */
+const suiteTharDef = islesSuiteTharBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, ISLES_SUITE_HUNTERS_RULES_V1.thar).bosses[ISLES_SUITE_HUNTERS_RULES_V1.thar.id];
 /** Local key of the graphics quality of the suite's draw lists (a device preference, not a world's). */
 const SUITE_QUALITY_KEY = "islesV1.suiteQuality";
 const SUITE_ROUTE_OF_LINE: Readonly<Record<string, string>> = {bus: "road", camion: "road", pickup: "road", train: "rail", "train-fret": "rail", metro: "metro", motoneige: "track"};
@@ -998,6 +1005,26 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     /** Grayhaven's square (the festival spot of the suite's rules), where the lanterns hang. */
     const suiteSquare = (() => { const spot = ISLES_SUITE_GRAYHAVEN_RULES_V1.feast.spot, c = zoneAt(spot.zone); return c ? {x: c.x + spot.offset[0], z: c.z + spot.offset[1]} : null; })();
     let suiteHudNow: IslesBibleSuiteHudV1 | null = null;
+    // Gamepad layer and radial menu of the suite's bindings; what the frame tells the suite's onboarding and its world.
+    let suitePad = createIslesSuitePadV1(), suiteRadial: IslesBibleSuiteHudV1["radial"] = null;
+    let suiteHurt: string[] = [], suiteRestesHurt = false, suiteRescued = 0, suiteLastPos: {x: number; z: number} | null = null, suiteAlertWas = 0, suiteLevelWas = -1;
+    let suiteMaskWas = false, suiteRadioWas = "", suiteWasDown = false;
+    /** Event participants to free with G (rescue role), by id, with their label. */
+    const suiteRescue = new Map<string, string>();
+    /** Health of the suite's vehicles (scavenger trucks of Grayhaven, …) that can be destroyed. */
+    const suitePropHealth = new Map<string, number>();
+    /** Initial ammunition of the loadout, refilled by a lair's recharge. */
+    const suiteAmmoFull: Record<string, number> = {...equipment.ammo} as Record<string, number>;
+    /** A lair's recharge: battery and cloak, and the ammunition of the loadout (the plasma caster's included) back to full. */
+    const suiteRecharge = () => {
+      equipment.energy = equipment.maxEnergy; actor = {...actor, cloakEnergy: equipment.maxEnergy};
+      for (const [id, full] of Object.entries(suiteAmmoFull)) { const ammo = equipment.ammo as Record<string, number>; ammo[id] = Math.max(ammo[id] ?? 0, full); }
+    };
+    /** Whether the suite's keyboard bindings differ from the defaults (then they replace the mode's own mapping). */
+    const suiteKeysCustom = () => !!suite && JSON.stringify(suite.settings.bindings.keyboard) !== JSON.stringify(defaultIslesBindingsV1().keyboard);
+    /** Kinds of exceptional trophies never offered at Mara's: bosses, their spoils, legendaries. */
+    const suiteExceptional = new Set<string>(["kost", "hale-mask", ...Object.keys(bossRules.bosses), ISLES_SUITE_HUNTERS_RULES_V1.thar.id,
+      ...(livingJson.legendaries as unknown as {id: string; species: string}[]).map(legend => legend.id)]);
     /** Lairs the ship may serve: those discovered, and those the suite opened (rewards of missions and trials). */
     const suiteShipLairs = () => suiteOut?.openLairs.length ? [...new Set([...(worldProfile?.lairs ?? []), ...suiteOut.openLairs])] : worldProfile?.lairs ?? [];
     const suiteLairNames: Record<string, string> = Object.fromEntries((suiteTravelJson as unknown as {lairs: {id: string; name: string}[]}).lairs.map(lair => [lair.id, lair.name]));
@@ -1008,13 +1035,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     /** The discovered lair the hunter stands at (its services and upgrades), or null. */
     const suiteLairHere = () => { const lair = !worldProfile || inside ? null : islesBibleLairAtV1(actor, zoneAt, peopleRules.lairs.radiusMeters);
       return lair && worldProfile?.lairs.includes(lair.id) ? lair.id : null; };
+    /** Whether the hunter stands at Mara's stall (1N.4): her market trades only there. */
+    const suiteAtStall = () => { const stall = ISLES_SUITE_GRAYHAVEN_RULES_V1.market.spot, c = zoneAt(stall.zone);
+      return !inside && !!c && Math.hypot(c.x + stall.offset[0] - actor.x, c.z + stall.offset[1] - actor.z) <= stall.radius; };
     const suitePanelCtx = () => {
       const hours = worldHour(), hourNow = hours % 24;
       return {island: archipelago?.placeAt(actor.x, actor.z)?.islandId || null, lair: suiteLairHere(), discovered: worldProfile?.lairs ?? [], visited: suiteVisited,
         reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 1, hour: hourNow, worldHour: hours,
         night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo, weather: living?.weather?.type ?? null, missionsDone: worldProfile?.missions ?? {},
         storyFlags: suiteFlags(), openIslands: suiteOpenIslands(), story: suiteStory(), trophies: worldProfile?.trophies.length ?? 0, lairNames: suiteLairNames,
-        islandName: (id: string) => islandNames.get(id) ?? id};
+        islandName: (id: string) => islandNames.get(id) ?? id, atStall: suiteAtStall(),
+        tradeable: (worldProfile?.trophies ?? []).filter(trophy => islesSuiteTradeableTrophyV1(trophy, suiteExceptional)).map(trophy => ({id: trophy.id, label: trophy.label + " · " + trophy.place})),
+        travel: (suiteOut?.fastTravel ?? []).flatMap(id => { const point = suiteWorld?.points.find(item => item.id === id); return point ? [{id, name: point.name}] : []; })};
     };
     /** A command of the suite's panel, applied at the next frame of the archipelago (lair services, upgrades, market, missions, settings). */
     const applySuiteCommand = (command: IslesBibleSuiteCommandV1, note: (text: string) => void) => {
@@ -1023,14 +1055,24 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if (command.type === "lairService" && lair) {
         const used = islesBibleSuiteLairServiceV1(suite, lair, command.service, worldProfile.lairs);
         if (used.heal > 0) living.health = Math.max(living.health, armor.maxHealth * used.heal);
-        if (used.recharge) { equipment.energy = equipment.maxEnergy; actor = {...actor, cloakEnergy: equipment.maxEnergy}; }
+        if (used.recharge) suiteRecharge();
         note(used.message);
       } else if (command.type === "lairUpgrade" && lair) {
         const up = upgradeIslesBibleSuiteLairV1(suite, lair, worldProfile.lairs); suite = up.state; note(up.message);
+      } else if (command.type === "travel") {
+        // A way noted for the ship (fast travel): the same journey as the map's, to the point.
+        const point = suiteOut?.fastTravel.includes(command.point) ? suiteWorld?.points.find(item => item.id === command.point) : null;
+        if (!point) { note("Cette voie n’est pas encore notée."); return; }
+        inside = null; const to = landing(point.x, point.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.riding = null; cling = null;
+        bibleEvents.push({type: "travel", zone: point.zone}); note("Le vaisseau vous dépose : " + point.name + ".");
       } else if (command.type === "market") {
-        const traded = tradeIslesBibleSuiteMarketV1(suite, command.offer, {worldHour: worldHour(), trophies: worldProfile.trophies.length, story: suiteStory()});
+        // Only at Mara's stall, with the trophies the player picked (never an exceptional one).
+        if (!suiteAtStall()) { note("Mara ne traite qu’à son étal."); return; }
+        const given = worldProfile.trophies.filter(trophy => command.trophies.includes(trophy.id) && islesSuiteTradeableTrophyV1(trophy, suiteExceptional));
+        const traded = tradeIslesBibleSuiteMarketV1(suite, command.offer, {worldHour: worldHour(), trophies: given.length, story: suiteStory()});
         if (!traded.ok) { note(traded.reason ?? "Échange refusé."); return; }
-        suite = traded.state; worldProfile.trophies.splice(0, traded.cost);
+        if (given.length !== traded.cost) { note("Choisissez exactement " + traded.cost + " trophée(s)."); return; }
+        suite = traded.state; worldProfile.trophies = worldProfile.trophies.filter(trophy => !given.includes(trophy));
         const r = traded.reward;
         if (r.honor) { worldProfile.honor = Math.max(0, worldProfile.honor + r.honor); living.honor += r.honor; }
         for (const item of r.items) gray = islesGrayhavenGiveItemV1(gray, {id: item.id, label: item.label, kind: item.id});
@@ -1317,6 +1359,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(pausedNow)return;
       if(keys.has(code))return;
       keys.add(code);pressed.add(code);sound.gesture();void audio.unlock();
+      if(suite&&(code==="KeyR"||code==="KeyV"))suiteOnboardingEvents.push({type:code==="KeyR"?"rotate":"zoom"});
       if(code==="KeyR"){if(fpsControl.mode==="isometric")rotation=(rotation+(shift?3:1))%4;else lookFps(shift?-Math.PI/2:Math.PI/2,0);}
       if(code==="KeyV"){if(fpsControl.mode==="isometric")zoom=(zoom+1)%cameraTuning.zoomHalfHeights.length;else if(maskWorn){fpsControl={...fpsControl,zoom:fpsControl.zoom===1?2:fpsControl.zoom===2?4:1};lookFps(0,0);}}
       if(code==="KeyM"&&(world||archipelago))setMapOpen(open=>!open);
@@ -1327,7 +1370,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     commandRef.current=(code,down,focusOnRelease=true)=>{if(down)pressCode(code);else{keys.delete(code);if(focusOnRelease)canvas.focus({preventScroll:true});}};
     const down=(event:KeyboardEvent)=>{
       if((event.target as HTMLElement)?.closest?.("input,textarea,select,summary,a"))return;
-      const codes=islesKeyboardCodesV268(event.code,hunter.settings.controlBindings);
+      // The suite's bindings replace the mode's mapping once the player changed them (Réglages of the Bible panel).
+      const codes=suite&&suiteKeysCustom()?islesKeyboardLogicalCodesV1(event.code,suite.settings.bindings):islesKeyboardCodesV268(event.code,hunter.settings.controlBindings);
       if(codes.includes("Escape")){event.preventDefault();if(!event.repeat)pressCode("Escape");return;}
       if((event.target as HTMLElement)?.closest?.("button")||event.repeat)return;
       if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.code))event.preventDefault();
@@ -1341,7 +1385,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const pollGamepad=(lookDelta:number)=>{
       let pad:Gamepad|null=null;
       try{pad=Array.from(navigator.getGamepads?.()??[]).find(p=>p?.connected)??null;}catch{/* Unsupported browser. */}
-      const codes=islesGamepadCodesV268(pad,hunter.settings.huntAccessibility),pauseHeld=codes.has("Escape");
+      // In the archipelago: the player's own pad (hunt accessibility) until the suite's pad bindings are edited, plus the suite's
+      // LB layer and radial menu for the actions without a button; once edited, the suite's bindings (islesBibleSuitePadV1).
+      let codes:Set<string>;
+      if(suite){const stepped=stepIslesSuitePadV1(suitePad,pad,suite.settings.bindings,hunter.settings.huntAccessibility,lookDelta);suitePad=stepped.state;codes=stepped.codes;
+        suiteRadial=stepped.radial?{entries:stepped.radial.entries.map(entry=>ISLES_ACTIONS_V1.find(action=>action.id===entry.action)?.label??entry.action),pick:stepped.radial.pick}:null;}
+      else codes=islesGamepadCodesV268(pad,hunter.settings.huntAccessibility);
+      const pauseHeld=codes.has("Escape");
       if(pauseHeld&&!gamepadPauseWasHeld)setPause(!pausedNow);
       gamepadPauseWasHeld=pauseHeld;codes.delete("Escape");
       if(pausedNow||gamepadNeedsNeutral){
@@ -1356,7 +1406,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
       if(fpsControl.mode!=="isometric"){if(!pausedNow&&maskWorn){fpsControl={...fpsControl,zoom:event.deltaY>0?(fpsControl.zoom===4?2:1):(fpsControl.zoom===1?2:4)};lookFps(0,0);}}
-      else zoom = Math.min(cameraTuning.zoomHalfHeights.length - 1, Math.max(0, zoom + (event.deltaY > 0 ? 1 : -1)));
+      else { zoom = Math.min(cameraTuning.zoomHalfHeights.length - 1, Math.max(0, zoom + (event.deltaY > 0 ? 1 : -1))); if (suite) suiteOnboardingEvents.push({type: "zoom"}); }
     };
     let lookPointer:{id:number;x:number;y:number}|null=null,mouseAttack:string|null=null,mouseAim=false,pointerWasLocked=false;
     const primaryCode=()=>fpsHeldSlot!=="weapon"?(fpsHeldSlot===0?"Digit9":"Digit0")
@@ -1424,6 +1474,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         const fight=suite.thar.status==="fighting"?suiteOut.render.thar.fight:null;
         if(fight)entries.push({id:"suite:thar",x:fight.x,y:heightAtV1(map,...tileAtV1(map,fight.x,fight.z)),z:fight.z,modelId:undefined,speciesId:"yautja",label:"Thar-Kesh",kind:"beast",
           health:suite.thar.fight?.health??1,maxHealth:Math.max(1,suite.thar.fight?.health??1),defeated:false,active:true,worthy:true,protectedPrey:false,moving:true,facing:0,threatening:true,telegraphing:false,damage:0});
+        for(const prop of suiteProps.values())if(prop.kind==="vehicle"&&Math.hypot(prop.x-actor.x,prop.z-actor.z)<140)entries.push({id:"suite:prop:"+prop.id,x:prop.x,y:heightAtV1(map,...tileAtV1(map,prop.x,prop.z)),z:prop.z,
+          modelId:undefined,speciesId:prop.type,label:prop.label,kind:"beast",health:suitePropHealth.get(prop.id)??0,maxHealth:ISLES_BIBLE_SUITE_UI_V1.propVehicleHealth,defeated:false,active:true,worthy:true,protectedPrey:false,
+          moving:false,facing:0,threatening:false,telegraphing:false,damage:0});
         for(const vehicle of suiteSiegeVehicles())entries.push({id:"suite:veh:"+vehicle.id,x:vehicle.x,y:heightAtV1(map,...tileAtV1(map,vehicle.x,vehicle.z)),z:vehicle.z,modelId:undefined,speciesId:vehicle.kind,
           label:vehicle.label,kind:"beast",health:vehicle.health,maxHealth:vehicle.max,defeated:vehicle.health<=0,active:true,worthy:true,protectedPrey:false,moving:false,facing:0,threatening:false,telegraphing:false,damage:0});
       }
@@ -1543,7 +1596,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const runFieldCommand=(command:IslesFieldcraftCommandV268)=>{
       const result=commandIslesFieldcraftV268(fieldcraft,command,fieldInput());fieldResult(result);
       if(result.accepted&&(command.type==="scan"||command.type==="tracks")){audio.playSfx("scan");flashMask("scan");
-        if(command.type==="scan")for(const entry of fieldcraft.wristcomp.journal)if(entry.observedAt===seconds&&entry.id.startsWith("contact:"))equipment.marks[entry.id.slice(8)]=3;}
+        if(command.type==="scan")for(const entry of fieldcraft.wristcomp.journal)if(entry.observedAt===seconds&&entry.id.startsWith("contact:")){
+          const id=entry.id.slice(8),fresh=!equipment.marks[id];equipment.marks[id]=3;
+          // The guided hunt counts the marks by kind: the species of an animal, « braconnier-arme » for an armed person.
+          if(suite&&fresh&&living){const animal=id.startsWith("animal:")?living.fauna.animals.find(a=>a.id===id.slice(7)):undefined,person=id.startsWith("person:")?living.people.people.find(p=>p.id===id.slice(7)):undefined;
+            suiteOnboardingEvents.push({type:"mark",tag:animal?animal.species:person?(person.armed?"braconnier-arme":person.type):undefined});}
+        }}
     };
     const nativeTarget=(id:string)=>match?match.humans.find(t=>t.id===id)??match.wildlife.find(t=>t.id===id)??match.city?.people.people.find(t=>"person:"+t.id===id):free?free.npcs.find(t=>t.id===id):
       id.startsWith("person:")?living?.people.people.find(t=>t.id===id.slice(7)):id.startsWith("animal:")?living?.fauna.animals.find(t=>t.id===id.slice(7)):undefined;
@@ -2018,11 +2076,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
           if (taken.revealing && actor.cloaked) actor = {...actor, cloaked: false};
           for (const event of taken.events) {
-            if (event.type === "taken") { note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder."); sound.cue("trophy"); }
+            if (event.type === "taken") { note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder."); sound.cue("trophy"); suiteOnboardingEvents.push({type: "trophy"}); }
             if (event.type === "picked") note("Trophées retrouvés : " + event.count + ".");
             if (event.type === "lost") note("Trophées perdus : " + event.count + ".");
             if (event.type === "delivered") {
               const delivered = deliverIslesTrophiesV1(living.trophies);
+              if (delivered.trophies.length) suiteOnboardingEvents.push({type: "trophyStored", amount: delivered.trophies.length});
               living.trophies = delivered.state; living.honor += event.bonus;
               if (worldProfile) {
                 worldProfile.trophies.push(...delivered.trophies);
@@ -2041,6 +2100,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if(suiteCombatForbidden&&impact.amount>0){equipment.message=suiteCombatForbidden;continue;}
             if((impact.targetId.startsWith("person:")||impact.targetId.startsWith("animal:"))&&suiteShielded.has(impact.targetId.slice(7)))continue;
             if(impact.targetId==="suite:thar"){suiteTharHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma"});continue;}
+            if(impact.targetId.startsWith("suite:prop:")){const id=impact.targetId.slice(11),left=(suitePropHealth.get(id)??0)-impact.amount;suitePropHealth.set(id,left);
+              if(left<=0){const prop=suiteProps.get(id);if(prop)suiteVehicles.push({x:prop.x,z:prop.z});suiteProps.delete(id);suitePropHealth.delete(id);note("Véhicule détruit.");}continue;}
+            if(impact.targetId.startsWith("person:")&&impact.amount>0){const victim=living.people.people.find(person=>person.id===impact.targetId.slice(7));
+              suiteAttacked=true;if(victim){suiteHurt.push(victim.type);if(!victim.armed&&islandId===ISLES_SUITE_GRAYHAVEN_RULES_V1.island)suiteRestesHurt=true;}}
             if(impact.targetId.startsWith("suite:veh:")){const id=impact.targetId.slice(10);
               suiteSiegeHits.push(id==="helicoptere"?{type:"helicopterHit",damage:impact.amount}:{type:"boatHit",boat:id,damage:impact.amount});continue;}
           }
@@ -2378,6 +2441,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           else if (gFree && huntIsland && islesHuntBoardPlaceV1(huntRules, actor, inside ? null : huntAltar, lairSites, peopleRules.lairs.radiusMeters)) {
             const read = islesHuntReadV1(huntRules, huntSources, board, huntIsland);
             board = read.board;
+            if (read.changed && read.contracts.length) suiteOnboardingEvents.push({type: "contractAccepted"});
             note(!read.contracts.length ? "Aucun contrat gravé pour cette île aujourd’hui."
               : read.changed ? "Contrats du jour : " + read.contracts.map(contract => contract.text + " (" + contract.reward + ")").join(" · ") : "Contrats du jour déjà lus.");
           }
@@ -2502,7 +2566,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           if (Math.floor(seconds) !== bibleLairAt) {
             bibleLairAt = Math.floor(seconds);
             const lair = inside ? null : islesBibleLairAtV1(actor, zoneAt, peopleRules.lairs.radiusMeters);
-            if (lair && !worldProfile.lairs.includes(lair.id)) { worldProfile.lairs.push(lair.id); eventLog("Repaire découvert : " + lair.name + (lair.ship ? " · le vaisseau peut t’y porter." : ".")); worldDirty = true; }
+            if (lair && !worldProfile.lairs.includes(lair.id)) { worldProfile.lairs.push(lair.id); suiteOnboardingEvents.push({type: "lairOpened"}); eventLog("Repaire découvert : " + lair.name + (lair.ship ? " · le vaisseau peut t’y porter." : ".")); worldDirty = true; }
           }
           // Grayhaven: the gauge rises in the marked areas by zone, the lock of the wall and the water of Agnès lower it; the
           // missions I-GH run beside the others and the twenty traces of 2003 are read with G.
@@ -2617,7 +2681,46 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           const worldSeconds = worldClock.worldSeconds(seconds), hours = worldHour(), hourNow = hours % 24, alertNow = islesPeopleAlertV1(living.people).level;
           const level = islesReputationV1(worldProfile, freeRules.reputation), night = hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo;
           const storyFlags = suiteFlags();
-          if (islandId && !suiteVisited.includes(islandId)) suiteVisited.push(islandId);
+          if (islandId && !suiteVisited.includes(islandId)) { suiteVisited.push(islandId); if (suiteVisited.length > 1) suiteOnboardingEvents.push({type: "islandDiscovered", tag: islandId}); }
+          // The guided hunt and the tips (islesBibleSuiteOnboardingV1) hear what the hunter did this frame, and see where he stands.
+          const U = ISLES_BIBLE_SUITE_UI_V1, ground = heightAtV1(map, ...tileAtV1(map, actor.x, actor.z));
+          if (suiteLastPos) { const step = Math.hypot(actor.x - suiteLastPos.x, actor.z - suiteLastPos.z); if (step > 0.01 && step < 30) suiteOnboardingEvents.push({type: "moved", amount: step}); }
+          suiteLastPos = {x: actor.x, z: actor.z};
+          if (suiteAlertWas > 0 && alertNow === 0) suiteOnboardingEvents.push({type: "alertLost"});
+          suiteAlertWas = alertNow;
+          if (suiteLevelWas >= 0 && level > suiteLevelWas) suiteOnboardingEvents.push({type: "reputationUp"});
+          suiteLevelWas = level;
+          const down = living.health <= 0 || living.deadFor > 0;
+          if (down && !suiteWasDown) suiteOnboardingEvents.push({type: "death"});
+          suiteWasDown = down;
+          if (suiteMaskWas && !maskWorn) suiteOnboardingEvents.push({type: "maskLost"});
+          suiteMaskWas = maskWorn;
+          const radioText = suite.radioLine?.text ?? "";
+          if (radioText && radioText !== suiteRadioWas) suiteOnboardingEvents.push({type: "radioHeard"});
+          suiteRadioWas = radioText;
+          let unarmedInSight = false, seenByRestes = false;
+          for (const person of living.people.people) {
+            if (person.dead || person.armed) continue;
+            if (Math.abs(person.x - actor.x) < U.unarmedSightMeters && Math.abs(person.z - actor.z) < U.unarmedSightMeters) unarmedInSight = true;
+            if (person.seeing && islandId === ISLES_SUITE_GRAYHAVEN_RULES_V1.island) seenByRestes = true;
+          }
+          const snapshot = {atAltar: !!huntAltar && !inside && Math.hypot(huntAltar.x - actor.x, huntAltar.z - actor.z) <= U.altarMeters,
+            carriedFull: living.trophies.carried.length >= U.carriedFull, layer: inside ? "dessous" : actor.y - ground > U.heightLayerMeters ? "hauteur" : "sol",
+            swimming: actor.swimming, unarmedInSight};
+          // Rescue participants of an event: G beside one frees it (it leaves the world alive).
+          if (gFree && suiteRescue.size) for (const [id, label] of suiteRescue) {
+            const body = living.people.people.find(person => person.id === id) ?? living.fauna.animals.find(animal => animal.id === id);
+            if (body && !body.dead && Math.hypot(body.x - actor.x, body.z - actor.z) <= U.rescueMeters) {
+              suiteRescued++; suiteRescue.delete(id); suiteShielded.delete(id);
+              living.people = {...living.people, people: living.people.people.filter(person => person.id !== id)};
+              living.fauna = {...living.fauna, animals: living.fauna.animals.filter(animal => animal.id !== id)};
+              note((label || "Prisonnier") + " libéré.");
+              break;
+            }
+          }
+          // The prey the hunter marked last (scan), for the rivals who would take it.
+          let markedPreyId: string | null = null;
+          for (const id in equipment.marks) if (id.startsWith("animal:") && equipment.marks[id]) markedPreyId = id.slice(7);
           // Prey for the rivals (they step at 4 Hz): the fauna around, refreshed four times a second.
           suitePreyAge += dt;
           if (suitePreyAge >= 0.25) {
@@ -2649,16 +2752,30 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             missionsDone: worldProfile.missions, storyFlags, graySentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null, grayTraces: gray.traces,
             kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree, holding: held("KeyG"),
             attacked: suiteAttacked, spotted: suiteSpotted || alertNow >= 2, civilHurt: suiteCivil, vehiclesDestroyed: suiteVehicles.splice(0),
-            prey: suitePrey, markedPreyId: null, canStand: (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)), quality: suiteQuality, world: suiteWorld, freeHunt: !living.mission.id,
-            onboarding: {events: suiteOnboardingEvents.splice(0), keyLabel: action => islesActionKeyLabelV1(suite!.settings.bindings, action)},
+            hurt: suiteHurt, seenByRestes, restesHurt: suiteRestesHurt, rescued: suiteRescued,
+            prey: suitePrey, markedPreyId, canStand: (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)), quality: suiteQuality, world: suiteWorld, freeHunt: !living.mission.id,
+            onboarding: {snapshot, events: suiteOnboardingEvents.splice(0), keyLabel: action => islesActionKeyLabelV1(suite!.settings.bindings, action)},
             siegeEvents, isAnimal: type => !!faunaRules.species[type],
             tharFight: tharFighting ? {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
               hits: suiteTharHits.splice(0)} : null});
           if (!tharFighting) suiteTharHits.length = 0;
-          suiteEffects = null; suiteCivil = false; suiteAttacked = false; suiteSpotted = false;
+          suiteEffects = null; suiteCivil = false; suiteAttacked = false; suiteSpotted = false; suiteHurt = []; suiteRestesHurt = false; suiteRescued = 0;
           suite = r.state; suiteOut = r.out;
           const o = r.out;
           suiteHudNow = islesBibleSuiteUiStepV1(suiteUi, suite, o, seconds, suiteQuality);
+          suiteHudNow.radial = suiteRadial;
+          // Thar-Kesh's bar while he fights, from his boss rules (islesSuiteTharBossRulesV1).
+          const thar = suite.thar.status === "fighting" ? suite.thar.fight : null;
+          suiteHudNow.boss = thar && suiteTharDef ? {label: suiteTharDef.label, phase: suiteTharDef.phases[thar.phase]?.label ?? "", health01: Math.max(0, Math.min(1, thar.health / suiteTharDef.health))} : null;
+          // A rival took the marked prey: the mark goes; a cache gives components (and maybe a medicomp).
+          if (o.clearMark) for (const taken of o.preyTaken) delete equipment.marks["animal:" + taken.id];
+          if (o.clearMark && markedPreyId) delete equipment.marks["animal:" + markedPreyId];
+          for (const cache of o.loot) {
+            const loot = islesSuiteCacheLootV1(cache.seed);
+            suite = {...suite, rewards: addIslesSuiteMaterialsV1(suite.rewards, {components: loot.components})};
+            if (loot.medicomp) equipment.medicomps++;
+            note("Cache : " + loot.components + " composant(s)" + (loot.medicomp ? " et un médicomp" : "") + ".");
+          }
           // Honour, standing and faults (same rules as the effects of the Bible).
           if (o.honor) { worldProfile.honor = Math.max(0, worldProfile.honor + o.honor); living.honor += o.honor; }
           if (o.reputation < 0) worldProfile.reputationPenalty = Math.min(9, worldProfile.reputationPenalty - o.reputation);
@@ -2668,7 +2785,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           for (const entry of o.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
           for (const trophy of o.trophies) worldProfile.trophies.push({id: "suite:" + trophy.kind + ":" + Math.round(worldSeconds), kind: trophy.kind, label: trophy.label, honor: trophy.honor,
             takenAtSeconds: worldSeconds, place: placeLabel(), named: trophy.label});
-          for (const item of o.items) gray = islesGrayhavenGiveItemV1(gray, {id: item.id, label: item.label, kind: item.id});
+          // Items: a medicomp goes to the gear the hunter carries; the rest to the inventory of objects (Grayhaven's list, shown in the Bible panel).
+          for (const item of o.items) { if (/medicomp/i.test(item.id)) equipment.medicomps++; else gray = islesGrayhavenGiveItemV1(gray, {id: item.id, label: item.label, kind: item.id}); }
           if (o.flags.length) bibleEvents.push(...o.flags.map(flag => ({type: "flag" as const, flag})));
           // Spawns: people (children never as targets; targetable false = a non-combatant), animals, props and vehicles.
           for (const spawn of o.spawns) {
@@ -2681,10 +2799,19 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 name: spawn.label ?? species.label ?? spawn.type, health: spawn.health ? spawn.health / Math.max(1, species.health) : 1, damage: 1, honor: 1, chance: 1} as unknown as IslesFaunaLegendaryV1,
                 {x: spawn.x, z: spawn.z});
               if (!spawn.targetable) suiteShielded.add(spawn.legendary ? "leg:" + spawn.legendary : spawn.id);
-            } else suiteProps.set(spawn.id, {id: spawn.id, kind: spawn.kind, type: spawn.type, x: spawn.x, z: spawn.z, label: spawn.label ?? spawn.type});
+            } else {
+              suiteProps.set(spawn.id, {id: spawn.id, kind: spawn.kind, type: spawn.type, x: spawn.x, z: spawn.z, label: spawn.label ?? spawn.type});
+              if (spawn.kind === "vehicle") suitePropHealth.set(spawn.id, ISLES_BIBLE_SUITE_UI_V1.propVehicleHealth);
+            }
+            // A rescue participant of an event (role « rescue »): freed with G beside it.
+            if (spawn.source === "event") {
+              const [key, group] = spawn.id.slice(3).split(":"), event = ISLES_SUITE_EVENTS_V1.list.find(item => item.id === key?.split("@")[0]);
+              const role = event?.participants[Number(group)]?.role;
+              if (role === "rescue") { suiteRescue.set(spawn.id, spawn.label ?? ""); suiteShielded.add(spawn.id); }
+            }
           }
           for (const id of o.despawns) {
-            suiteProps.delete(id); suiteShielded.delete(id);
+            suiteProps.delete(id); suiteShielded.delete(id); suiteRescue.delete(id); suitePropHealth.delete(id);
             living.people = {...living.people, people: living.people.people.filter(person => person.id !== id)};
             living.fauna = {...living.fauna, animals: living.fauna.animals.filter(animal => animal.id !== id && animal.id !== "leg:" + id)};
           }
@@ -2712,7 +2839,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           }
           if (o.hunterDamage > 0 && living.deadFor <= 0) { living.health -= o.hunterDamage; living.hurtAt = seconds; }
           if (o.heal > 0) living.health = Math.max(living.health, armor.maxHealth * Math.min(1, o.heal));
-          if (o.recharge) { equipment.energy = equipment.maxEnergy; actor = {...actor, cloakEnergy: equipment.maxEnergy}; }
+          if (o.recharge) suiteRecharge();
           if (o.nihonOpen) note("Le ferry de Calder à Nihon reprend la mer : Nihon est ouverte.");
           suiteCombatForbidden = o.combatForbidden ? o.hud.combatForbidden ?? "Combat interdit ici." : null;
           // The save of the suite is compared once a second (or at once when something was granted): no string per frame.
@@ -2846,7 +2973,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const observed=islesObservedTargetsV284(equipment),observedIds=new Set(observed.map(mark=>mark.targetId));
       if(maskWorn&&!(match&&match.yautja.jammedFor>0))for(const mark of observed)list.push({id:"observed:"+mark.modelId+":"+mark.targetId,kind:"marker",x:mark.x,y:mark.y+2,z:mark.z,facing:0,color:"#d6f18c"});
       // Generic scan/support marks retain their existing contract, but never override a frozen model observation.
-      for(const t of arsenalTargets())if(maskWorn&&!(match&&match.yautja.jammedFor>0)&&equipment.marks[t.id]&&!observedIds.has(t.id))list.push({id:"scan:"+t.id,kind:"marker",x:t.x,y:t.y+2,z:t.z,facing:0,color:"#d6f18c"});
+      for(const t of arsenalTargets())if(maskWorn&&!(match&&match.yautja.jammedFor>0)&&equipment.marks[t.id]&&!observedIds.has(t.id))list.push({id:"scan:"+t.id,kind:"marker",x:t.x,y:t.y+2,z:t.z,facing:0,color:suite?islesSuiteMarkerColorV1(t.id.startsWith("person:")?(living?.people.people.find(p=>"person:"+p.id===t.id)?.armed&&!suiteShielded.has(t.id.slice(7))?"arme":"non-combattant"):"proie",suite.settings.accessibility.colorMode):"#d6f18c"});
       for(const sample of sampleIslesWeaponFeedbackV284(weaponFeedback,seconds,reducedMotion))list.push({id:sample.id,kind:"equipment-effect",x:sample.x,y:sample.y,z:sample.z,facing:sample.facing,weaponEffectV284:sample.effect});
       if(!hunterDown&&(equipment.weaponMechanics?.shieldRemainingSeconds??0)>0)list.push({id:"active-wrist-shield",kind:"equipment-effect",x:actor.x,y:actor.y,z:actor.z,facing:actor.facing,
         weaponEffectV284:{kind:"shield",radius:1,progress:1,opacity:.2,modelId:equipment.weaponMechanics?.shieldModelId??undefined}});
@@ -3012,7 +3139,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
       // The Bible suite: rival hunters, Thar-Kesh, trial rings, infra by quality, Grayhaven decor; then its props and siege vehicles.
       if(suite&&suiteOut){
-        islesBibleSuiteEntitiesV1(suiteUi,suiteOut,list,{hunter:actor,heightAt:(x,z)=>heightAtV1(map,...tileAtV1(map,x,z)),quality:suiteQuality,square:suiteSquare,altar:huntAltar,inside:!!inside});
+        const access=suite.settings.accessibility;
+        islesBibleSuiteEntitiesV1(suiteUi,suiteOut,list,{hunter:actor,heightAt:(x,z)=>heightAtV1(map,...tileAtV1(map,x,z)),quality:suiteQuality,square:suiteSquare,altar:huntAltar,inside:!!inside,colorMode:access.colorMode});
+        // Reinforced outlines (Bible §6): a ring under the hunter, the armed people and the non-combatants near him, in their marker colours.
+        if(access.strongOutlines&&living){
+          islesSuiteOutlineV1(suiteUi,list,"me",actor.x,actor.y+.05,actor.z,islesSuiteMarkerColorV1("allie",access.colorMode));
+          const reach=ISLES_BIBLE_SUITE_UI_V1.outlineMeters;
+          for(const person of living.people.people)if(!person.dead&&Math.abs(person.x-actor.x)<reach&&Math.abs(person.z-actor.z)<reach)
+            islesSuiteOutlineV1(suiteUi,list,person.id,person.x,person.y+.05,person.z,islesSuiteMarkerColorV1(person.armed&&!suiteShielded.has(person.id)?"arme":"non-combattant",access.colorMode));
+        }
         if(!inside){for(const prop of suiteProps.values())if(Math.abs(prop.x-actor.x)<260&&Math.abs(prop.z-actor.z)<260)list.push({id:"suite:prop:"+prop.id,kind:prop.kind==="vehicle"?"vehicle":"decor",x:prop.x,
           y:heightAtV1(map,...tileAtV1(map,prop.x,prop.z)),z:prop.z,facing:0,size:prop.kind==="vehicle"?[5,2.2,2]:undefined});
           for(const vehicle of suiteSiegeVehicles())if(vehicle.health>0)list.push({id:"suite:veh:"+vehicle.id,kind:"vehicle",x:vehicle.x,y:heightAtV1(map,...tileAtV1(map,vehicle.x,vehicle.z)),z:vehicle.z,facing:0,
@@ -3528,8 +3663,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const ariaLabel=`${placeLabel}, ${presentation==="isometric"?"vue isométrique":presentation==="fps-fixed"?"vue subjective au poste d’affût":"vue subjective mobile"}`;
   return <div ref={playRootRef} className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
     data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
+    style={hud?.world?.suite ? {"--isles-blur": String(hud.world.suite.hud.effects.blur)} as CSSProperties : undefined}
     data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
-    <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
+    <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel}
+      style={hud?.vision === "thermal" && hud.world?.suite && hud.world.suite.hud.colorMode !== "standard" ? {filter: "url(#isles-suite-thermal-" + hud.world.suite.hud.colorMode + ")"} : undefined} />
+    {hud?.world?.suite ? <IslesSuiteThermalFilters /> : null}
     <canvas ref={fpsOverlayRef} className={styles.fpsOverlay} data-isles-first-person-overlay aria-hidden="true"/>
     {paused&&!photo&&<div className={styles.pauseOverlay} role="dialog" aria-modal="true" aria-label="Chasse en pause" onKeyDown={event=>{
       if(event.key!=="Tab")return;

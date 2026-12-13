@@ -77,3 +77,17 @@ test('the suite interiors fit the slots of the underground registry and keep ids
     assert.equal(base.list.some(known => known.id === place.id), false, place.id);
   }
 });
+
+test('cache loot is repeatable from its seed; exceptional trophies are never tradeable; thermal ramps give one table value per stop', () => {
+  assert.deepEqual(U.islesSuiteCacheLootV1(42), U.islesSuiteCacheLootV1(42));
+  const [min, max] = U.ISLES_BIBLE_SUITE_UI_V1.cacheLoot.components;
+  for (let seed = 0; seed < 50; seed++) { const c = U.islesSuiteCacheLootV1(seed).components; assert.ok(c >= min && c <= max); }
+  const exceptional = new Set(['kost', 'varenne']);
+  assert.equal(U.islesSuiteTradeableTrophyV1({id: 't1', kind: 'sanglier'}, exceptional), true);
+  assert.equal(U.islesSuiteTradeableTrophyV1({id: 't2', kind: 'kost'}, exceptional), false, 'boss');
+  assert.equal(U.islesSuiteTradeableTrophyV1({id: 't3', kind: 'jaguar', named: 'Balafré'}, exceptional), false, 'legendary');
+  assert.equal(U.islesSuiteTradeableTrophyV1({id: 'suite:relique:x:1', kind: 'relique:x'}, exceptional), false, 'relic');
+  const t = U.islesSuiteThermalTablesV1('monochrome');
+  assert.equal(t.r.split(' ').length, 5);
+  assert.equal(t.r, '0.000 0.251 0.502 0.753 1.000');
+});

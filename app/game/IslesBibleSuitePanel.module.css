@@ -35,3 +35,10 @@
 .bindings{width:100%;border-collapse:collapse;font-size:12px}
 .bindings td{padding:2px 4px;border-bottom:1px solid rgba(127,227,255,.12)}
 @media (max-width:640px){.subtitle{bottom:170px}.objective{top:auto;bottom:220px}}
+.boss{position:absolute;left:50%;top:104px;transform:translateX(-50%);margin:0;padding:5px 12px;border-radius:6px;border:1px solid #c4453a;background:rgba(18,6,6,.86);color:#ffd8d0;
+  font-size:calc(13px * var(--suite-text,1));display:flex;gap:8px;align-items:center;pointer-events:none}
+.boss meter{width:160px;height:8px}
+.radial{position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--line);background:rgba(6,10,8,.72);pointer-events:none;z-index:5}
+.radial span{position:absolute;transform:translate(-50%,-50%);padding:4px 8px;border-radius:6px;font-size:12px;color:#c3d0c9;background:rgba(0,0,0,.5);white-space:nowrap}
+.radial span[aria-current="true"]{color:#081008;background:var(--cloak)}
+.picker{max-height:140px;overflow:auto}

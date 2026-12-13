@@ -16,8 +16,8 @@ import {
   type IslesBibleSuiteOutV1, type IslesBibleSuiteStateV1,
 } from "./islesBibleSuiteHostV1";
 import {
-  ISLES_ACTIONS_V1, ISLES_DIFFICULTIES_V1, islesActionKeyLabelV1, islesPadRadialEntriesV1, islesTextScaleV1,
-  type IslesAccessibilityV1, type IslesDifficultyIdV1, type IslesEffectScalesV1,
+  ISLES_ACTIONS_V1, ISLES_DIFFICULTIES_V1, ISLES_THERMAL_PALETTES_V1, islesActionKeyLabelV1, islesMarkerStyleV1, islesPadRadialEntriesV1, islesTextScaleV1,
+  type IslesAccessibilityV1, type IslesColorModeV1, type IslesDifficultyIdV1, type IslesEffectScalesV1, type IslesMarkerKindV1,
 } from "./islesBibleSuiteSettingsV1";
 import type {IslesSuiteGrayhavenStoryV1} from "./islesBibleSuiteGrayhavenV1";
 
@@ -40,7 +40,48 @@ export const ISLES_BIBLE_SUITE_UI_V1 = Object.freeze({
   ringScale: 4,
   /** Lanterns of the square of Grayhaven: a circle of this radius around the festival spot. */
   lanternRadius: 9,
+  /** A cache of a zone point (loot): components in [min, max] and the chance of a medicomp, rolled from the point's seed. */
+  cacheLoot: {components: [1, 3] as const, medicompChance: 0.3},
+  /** Metres around a rescue participant of an event where G frees it. */
+  rescueMeters: 3,
+  /** Reinforced outlines: a ring under each body within this many metres (player, armed people, non-combatants). */
+  outlineMeters: 60,
+  outlineScale: 1.6,
+  /** Onboarding snapshot: trophies carried that count as « mains pleines », metres to the altar, metres above the ground
+   * that count as « hauteur », metres within which an unarmed person is « en vue ». */
+  /** Health of a vehicle the suite places (scavenger trucks of Grayhaven's camps). */
+  propVehicleHealth: 120,
+  carriedFull: 3, altarMeters: 8, heightLayerMeters: 2.5, unarmedSightMeters: 25,
 });
+
+/** What a cache gives: components and maybe one medicomp. Deterministic from its seed. */
+export function islesSuiteCacheLootV1(seed: number): {components: number; medicomp: boolean} {
+  const [min, max] = ISLES_BIBLE_SUITE_UI_V1.cacheLoot.components;
+  let h = Math.imul(seed ^ 0x9e3779b1, 0x85ebca6b) >>> 0;
+  const components = min + (h % (max - min + 1));
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+  return {components, medicomp: h / 4294967296 < ISLES_BIBLE_SUITE_UI_V1.cacheLoot.medicompChance};
+}
+
+/**
+ * Whether a trophy of the profile may be traded at Mara's (decision of 13 December 2026): never an exceptional one —
+ * a boss (its kind is a boss id or a boss spoil), a legendary (a named trophy), a relic, or a reward of the Bible or the suite.
+ */
+export function islesSuiteTradeableTrophyV1(trophy: {id: string; kind: string; named?: string}, exceptionalKinds: ReadonlySet<string>): boolean {
+  return !trophy.named && !exceptionalKinds.has(trophy.kind) && !trophy.kind.startsWith("relique:") && !trophy.id.startsWith("bible:") && !trophy.id.startsWith("suite:");
+}
+
+/** Marker colour of a kind in the colour mode of the settings (islesMarkerStyleV1). */
+export function islesSuiteMarkerColorV1(kind: IslesMarkerKindV1, mode: IslesColorModeV1): string {
+  return islesMarkerStyleV1(kind, mode).color;
+}
+
+/** The thermal ramp of a colour mode as SVG feComponentTransfer tables (one per channel, cold to hot). */
+export function islesSuiteThermalTablesV1(mode: IslesColorModeV1): {r: string; g: string; b: string} {
+  const ramp = ISLES_THERMAL_PALETTES_V1[mode];
+  const channel = (offset: number) => ramp.map(hex => (parseInt(hex.slice(1 + offset, 3 + offset), 16) / 255).toFixed(3)).join(" ");
+  return {r: channel(0), g: channel(2), b: channel(4)};
+}
 
 /** The HUD strip of the suite (radio banner, subtitle, objective, hint, chrono) and the accessibility it applies. */
 export interface IslesBibleSuiteHudV1 {
@@ -57,6 +98,10 @@ export interface IslesBibleSuiteHudV1 {
   effects: IslesEffectScalesV1;
   colorMode: IslesAccessibilityV1["colorMode"];
   quality: IslesSuiteQualityV1;
+  /** Thar-Kesh while he fights: his name, phase and health (0..1) for the boss bar. */
+  boss?: {label: string; phase: string; health01: number} | null;
+  /** The gamepad radial menu while it is held open: entry labels and the highlighted one. */
+  radial?: {entries: string[]; pick: number | null} | null;
 }
 
 /** The screen memory of the suite: subtitle queue, entity pool. */
@@ -103,6 +148,14 @@ export interface IslesBibleSuiteSceneCtxV1 {
   altar: {x: number; z: number} | null;
   /** Whether the hunter is below or inside (nothing of the surface is drawn then). */
   inside: boolean;
+  /** Colour mode of the settings: the next ring takes the « objectif » marker colour of that mode. */
+  colorMode?: IslesColorModeV1;
+}
+
+/** A reinforced outline (accessibility): a pooled ring marker under a body, in the marker colour of its kind. */
+export function islesSuiteOutlineV1(ui: IslesBibleSuiteUiStateV1, list: IslesViewEntityV1[], id: string, x: number, y: number, z: number, color: string): void {
+  const e = pooled(ui, "suite:outline:" + id, "marker");
+  e.x = x; e.y = y; e.z = z; e.color = color; e.scale = ISLES_BIBLE_SUITE_UI_V1.outlineScale; list.push(e);
 }
 
 /** A pooled entity, reset to `kind` and placed; the same object is returned every frame for the same id. */
@@ -136,7 +189,7 @@ export function islesBibleSuiteEntitiesV1(ui: IslesBibleSuiteUiStateV1, out: Isl
     if (trial.start && rings.length) { const p = rings[0]; if (near(p.x, p.z)) put("suite:trial:" + trial.trialId + ":start", "marker", p.x, p.z, e => { e.color = C.start; e.scale = T.ringScale; }, p.y); continue; }
     const next = rings[trial.next], after = rings[trial.next + 1];
     if (next) {
-      put("suite:trial:next", "marker", next.x, next.z, e => { e.color = C.ringNext; e.scale = T.ringScale; }, next.y);
+      put("suite:trial:next", "marker", next.x, next.z, e => { e.color = ctx.colorMode && ctx.colorMode !== "standard" ? islesSuiteMarkerColorV1("objectif", ctx.colorMode) : C.ringNext; e.scale = T.ringScale; }, next.y);
       put("suite:trial:beacon", "beacon", next.x, next.z, () => undefined, next.y);
     }
     if (after) put("suite:trial:after", "marker", after.x, after.z, e => { e.color = C.ring; e.scale = T.ringScale * 0.8; }, after.y);
@@ -177,13 +230,19 @@ export interface IslesBibleSuitePanelCtxV1 {
   island: string | null; lair: string | null; discovered: readonly string[]; visited: readonly string[]; reputation: number; hour: number; worldHour: number;
   night: boolean; weather: string | null; missionsDone: Readonly<Record<string, string>>; storyFlags: readonly string[]; openIslands: readonly string[];
   story: IslesSuiteGrayhavenStoryV1; trophies: number; lairNames: Readonly<Record<string, string>>; islandName: (id: string) => string;
+  /** At Mara's stall (the market is offered only there), and the trophies of the profile that may be traded. */
+  atStall?: boolean;
+  tradeable?: readonly {id: string; label: string}[];
+  /** Ways noted for the ship (fast travel points found), with their place. */
+  travel?: readonly {id: string; name: string}[];
 }
 
 /** The data of the « Bible » sub-panel. */
 export interface IslesBibleSuitePanelViewV1 {
   materials: {bone: number; leather: number; components: number; fragments: number};
   lair: {id: string; name: string; level: number | null; labels: string[]; services: string[]; upgrade: {ok: boolean; label: string | null; cost: string | null; reason: string}} | null;
-  market: {open: boolean; trophies: number; offers: {id: string; label: string; price: number; available: boolean; reason: string | null}[]};
+  market: {open: boolean; atStall: boolean; trophies: number; tradeable: {id: string; label: string}[]; offers: {id: string; label: string; price: number; available: boolean; reason: string | null}[]};
+  travel: {id: string; name: string}[];
   trials: {id: string; label: string; island: string; brief: string; unlocked: boolean; inWindow: boolean; best: number | null; medals: string[]; times: {or: number; argent: number; bronze: number}}[];
   missions: {island: string | null; active: string | null; list: {id: string; title: string; giver: string; brief: string; available: boolean; done: boolean}[]; bounties: string[]};
   settings: {difficulty: IslesDifficultyIdV1; locked: boolean; rules: {id: IslesDifficultyIdV1; label: string; text: string}[]; accessibility: IslesAccessibilityV1;
@@ -214,7 +273,8 @@ export function islesBibleSuitePanelViewV1(suite: IslesBibleSuiteStateV1, ctx: I
   return {
     materials: {bone: m.bone, leather: m.leather, components: m.components, fragments: m.fragments},
     lair,
-    market: {open: market.open, trophies: ctx.trophies, offers: market.offers.map(o => ({id: o.id, label: o.label, price: o.price, available: o.available, reason: o.reason}))},
+    travel: [...(ctx.travel ?? [])],
+    market: {open: market.open, atStall: ctx.atStall ?? false, trophies: ctx.trophies, tradeable: [...(ctx.tradeable ?? [])], offers: market.offers.map(o => ({id: o.id, label: o.label, price: o.price, available: o.available, reason: o.reason}))},
     trials,
     missions: {island: ctx.island ? ctx.islandName(ctx.island) : null, active: suite.islands.active?.id ?? null,
       list: board.map(item => ({id: item.mission.id, title: item.mission.title, giver: item.mission.giver.name, brief: item.mission.brief, available: item.available, done: item.done})),
