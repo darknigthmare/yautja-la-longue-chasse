@@ -361,9 +361,16 @@ function stands(map: IslesMapV1, tx: number, tz: number): boolean {
 /** Whether traffic runs on a tile: the asphalt of a street or a road of the network (marks 3 and 4 of the streamed world).
  * People on foot keep off it; a crossing (mark 2) and a pavement (mark 1) are theirs. */
 function carriageway(map: IslesMapV1, tx: number, tz: number): boolean {
-  const mark = (map.sample?.(tx, tz) as {mark?: number} | undefined)?.mark;
-  return mark === 3 || mark === 4;
+  const at = (x: number, z: number) => (map.sample?.(x, z) as {mark?: number} | undefined)?.mark;
+  const mark = at(tx, tz);
+  if (mark !== 3 && mark !== 4) return false;
+  // A crossing is painted one tile in two: the bare tile between two stripes, or between a stripe and the
+  // pavement, belongs to the crossing and can be walked.
+  const walked = (a: number | undefined, b: number | undefined) => a === 2 && (b === 2 || b === 1) || b === 2 && a === 1;
+  return !walked(at(tx - 1, tz), at(tx + 1, tz)) && !walked(at(tx, tz - 1), at(tx, tz + 1));
 }
+/** Whether a tile is traffic ground for people on foot (the whole width of a crossing is not), for tests and tools. */
+export function islesCarriagewayV1(map: IslesMapV1, tx: number, tz: number): boolean { return carriageway(map, tx, tz); }
 /** How many goals a stroller considers before staying where it is. */
 const STROLL_TRIES = 4;
 /** Whether the straight walk from (x, z) to (gx, gz) stays off the carriageways, sampled every tile. */

@@ -589,7 +589,7 @@ test('a death from another hunter of the room: the person is dead here too, with
 
 test('people on foot keep off the traffic: nobody starts on a carriageway, and a calm minute in Midtown leaves the strollers on the pavements', () => {
   const midtown = siteOf('4.3'), CALM_SECONDS = 60, STRAY_SHARE = 0.03;
-  const onRoad = at => { const mark = tileOf(at.x, at.z).mark; return mark === 3 || mark === 4; };
+  const onRoad = at => F.islesCarriagewayV1(world.map, Math.floor(at.x / TILE), Math.floor(at.z / TILE));
   for (const id of ['4.3', '2.4']) {
     const members = membersAround(siteOf(id), 200, NOON);
     assert.ok(members.length > 10, id + ' : ' + members.length + ' personnes');
@@ -606,4 +606,33 @@ test('people on foot keep off the traffic: nobody starts on a carriageway, and a
   assert.ok(seen > 1000 && walked > 100, seen + ' relevés, ' + walked + ' en marche');
   if (process.env.ISLES_DEBUG) console.log('strays', strays, 'seen', seen, 'walked', walked);
   assert.ok(strays <= seen * STRAY_SHARE, strays + ' relevés sur la chaussée sur ' + seen);
+});
+
+test('a crossing can be walked from pavement to pavement: its bare tiles between the stripes are not traffic ground', () => {
+  const midtown = siteOf('4.3'), SPAN = 60, cx = Math.floor(midtown.x / TILE), cz = Math.floor(midtown.z / TILE);
+  const mark = (tx, tz) => world.tileAt(tx, tz).mark;
+  let crossings = 0, bare = 0, lanes = 0;
+  for (let tz = cz - SPAN; tz <= cz + SPAN; tz++) for (let tx = cx - SPAN; tx <= cx + SPAN; tx++) {
+    if (mark(tx, tz) !== 2) continue;
+    // Follow the crossing along each axis from this stripe until the pavement: no tile of it stops a walker.
+    for (const [dx, dz] of [[1, 0], [0, 1]]) {
+      if (mark(tx - dx, tz - dz) !== 1) continue;
+      let length = 0, walkable = true, bareHere = 0;
+      while (mark(tx + dx * length, tz + dz * length) === 2 || mark(tx + dx * length, tz + dz * length) === 3) {
+        if (mark(tx + dx * length, tz + dz * length) === 3) bareHere++;
+        if (F.islesCarriagewayV1(world.map, tx + dx * length, tz + dz * length)) walkable = false;
+        if (++length > 20) break;
+      }
+      if (length > 20 || mark(tx + dx * length, tz + dz * length) !== 1 || !bareHere) continue;
+      crossings++; bare += bareHere;
+      assert.ok(walkable, 'passage en ' + tx + ',' + tz + ' : une tuile nue arrête le piéton');
+    }
+  }
+  assert.ok(crossings > 4 && bare > crossings, crossings + ' passages, ' + bare + ' tuiles nues');
+  // The lanes away from a crossing stay traffic ground.
+  for (let tz = cz - SPAN; tz <= cz + SPAN; tz++) for (let tx = cx - SPAN; tx <= cx + SPAN; tx++)
+    if (mark(tx, tz) === 3 && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => mark(tx + dx, tz + dz) === 2)) {
+      lanes++; assert.ok(F.islesCarriagewayV1(world.map, tx, tz), 'chaussée en ' + tx + ',' + tz);
+    }
+  assert.ok(lanes > 100, lanes + ' tuiles de chaussée');
 });

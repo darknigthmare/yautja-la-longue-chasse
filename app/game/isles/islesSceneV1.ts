@@ -192,6 +192,9 @@ export interface IslesSceneV1 {
   hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;crossboltLoaded:boolean|null;cloaked:number;optics:number;opticsTexture:boolean;missing:number;aiming:boolean;facing:number;leapRig:boolean;vocalCue:string|null;vocalAge:number|null}[];
   nativeHunterCapture(id:string):string|null;
   weaponEffectsV284():{id:string;ready:boolean;x:number;y:number;z:number}[];
+  /** How far a body standing at a point is drawn above the rule height of its tile (metres): the drawn ground is
+   * softer than the tiles. Aiming uses it so that the reticle selects the body where it is seen. */
+  standingLift(x: number, y: number, z: number): number;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
   /** Turns the distant level of detail off (browser QA measures both). */
@@ -1696,6 +1699,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
 
   return {
     render,
+    standingLift,
     resize(width, height, pixelRatio) {
       if(disposed)return;
       cssWidth = Math.max(1, width); cssHeight = Math.max(1, height);

@@ -1287,7 +1287,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const fieldBusy=!!fieldcraft.rites.operation;
       if(fieldBusy){input.moveX=0;input.moveZ=0;input.run=false;input.jump=false;input.cloak=false;}
       const fpsActive=fpsControl.mode!=="isometric",fpsTargets=weaponTargets().filter(t=>!match||thermal||!match.humans.some(h=>h.id===t.id&&reverseHumanConcealedV1(match,map,rules,h)));
-      fpsAim=fpsActive?aimIslesFpsV1(fpsControl.post??actor,islesFpsAimViewV1(fpsControl,movement.bodyHeight*.85),fpsTargets,
+      // The eye and the bodies are drawn on the soft ground: each target is tested where it is seen from the eye.
+      const fpsFeet=fpsControl.post??actor,fpsEyeLift=fpsActive?scene.standingLift(fpsFeet.x,fpsFeet.y,fpsFeet.z):0;
+      fpsAim=fpsActive?aimIslesFpsV1(fpsFeet,islesFpsAimViewV1(fpsControl,movement.bodyHeight*.85),fpsTargets.map(t=>({...t,y:t.y+scene.standingLift(t.x,t.y,t.z)-fpsEyeLift})),
         (a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover)):null;
       aimTarget=fpsActive?fpsTargets.find(t=>t.id===fpsAim?.targetId):aiming&&maskWorn?weaponTargets().filter(t=>Math.hypot(t.x-actor.x,t.z-actor.z)<35&&((t.x-actor.x)*Math.sin(actor.facing)+(t.z-actor.z)*Math.cos(actor.facing)>0)&&eyeClear(actor,t)&&(!match||thermal||!match.humans.some(h=>h.id===t.id&&reverseHumanConcealedV1(match,map,rules,h))))
         .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y,a.z-actor.z)-Math.hypot(b.x-actor.x,b.y-actor.y,b.z-actor.z))[0]:undefined;

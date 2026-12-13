@@ -74,7 +74,7 @@ for (const width of [384, 512]) test(`native ${width}×512 hunter projection pre
       close(size.width / width, size.height / 512, "horizontal and vertical texels keep the same world size");
       close(size.width * 256 / width, 1.6, "the original 256 px rig never shrinks with extra margin");
       const foot = new THREE.Vector3((painter.footAnchor.x - .5) * size.width,
-        (.5 - painter.footAnchor.y) * size.height, 0).add(plane.position);
+        (.5 - painter.footAnchor.y) * size.height, 0).multiply(plane.scale).add(plane.position);
       close(foot.x, 0, "horizontal source padding keeps the world foot centred");
       close(foot.y, 0, "the unchanged authored vertical foot anchor stays on the actor ground");
       const shader = { uniforms: {}, vertexShader: "#include <project_vertex>", fragmentShader: "#include <tonemapping_fragment>" };
