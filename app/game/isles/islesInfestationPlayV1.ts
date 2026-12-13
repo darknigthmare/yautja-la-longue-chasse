@@ -413,9 +413,13 @@ export interface IslesInfestationBodyV1 {
   host?: {person: boolean};
   /** 0..1 : un œuf qui s'ouvre, une gestation avancée. */
   progress?: number;
+  /** Structure de la ruche : le cœur (chambre de la reine) ou un nid. */
+  structure?: "coeur" | "nid";
+  /** Hôte collé à la paroi de la ruche (debout, face au dehors), et non couché. */
+  cocoon?: boolean;
 }
-/** Une cellule de résine visible. */
-export interface IslesInfestationResinViewV1 { x: number; z: number; size: number; density: number; owner: number }
+/** Une cellule de résine visible. `hx`/`hz` : cœur de la ruche qui la possède ; `edge` : cellule de bord (moins de 4 voisines), d'où partent les vrilles. */
+export interface IslesInfestationResinViewV1 { x: number; z: number; size: number; density: number; owner: number; hx?: number; hz?: number; edge?: boolean }
 
 /** Ce que la scène dessine autour du chasseur : le Semeur, sa capsule, les œufs, parasites, créatures (formes ADN), reines, hôtes, nids et résine. */
 export function islesInfestationViewV1(session: IslesInfestationSessionV1, at: {x: number; z: number}, rules = ISLES_INFESTATION_PLAY_RULES_V1):
@@ -441,11 +445,21 @@ export function islesInfestationViewV1(session: IslesInfestationSessionV1, at: {
   for (const carrier of game.core.carriers) if (!carrier.hunter && !carrier.hostId.startsWith("live:") && near(carrier.x, carrier.z))
     bodies.push({id: "inf-host-" + carrier.hostId, x: carrier.x, z: carrier.z, facing: hashText(carrier.hostId) * 6.28, scale: 1, mesh: "larve",
       host: {person: (game.kinds[carrier.species] ?? carrier.kind) === "humain"}, progress: 1 - carrier.remaining / Math.max(1, carrier.total)});
-  for (const hive of game.hive.hives) if (hive.alive) for (const cocoon of hive.cocoons) if (near(cocoon.x, cocoon.z))
-    bodies.push({id: "inf-cocoon-" + cocoon.id, x: cocoon.x, z: cocoon.z, facing: 0, scale: 1, mesh: "larve", host: {person: cocoon.kind !== "faune"}, progress: cocoon.egg ? 0.5 : 0});
+  for (const hive of game.hive.hives) if (hive.alive) {
+    // La ruche elle-même : sa chambre au cœur et ses nids ; les hôtes sont collés debout aux parois, tournés vers le dehors.
+    if (near(hive.site.x, hive.site.z, radius * 1.5)) bodies.push({id: "inf-coeur-" + hive.id, x: hive.site.x, z: hive.site.z, facing: hashText(hive.id) * 6.28, scale: 1, mesh: "larve", structure: "coeur"});
+    for (const nest of hive.nests) if (near(nest.x, nest.z)) bodies.push({id: "inf-nid-" + hive.id + "-" + nest.id, x: nest.x, z: nest.z, facing: hashText(nest.id) * 6.28, scale: 1, mesh: "larve", structure: "nid"});
+    for (const cocoon of hive.cocoons) if (near(cocoon.x, cocoon.z))
+      bodies.push({id: "inf-cocoon-" + cocoon.id, x: cocoon.x, z: cocoon.z, facing: Math.atan2(cocoon.x - hive.site.x, cocoon.z - hive.site.z), scale: 1, mesh: "larve",
+        host: {person: cocoon.kind !== "faune"}, progress: cocoon.egg ? 0.5 : 0, cocoon: true});
+  }
   const resin = islesInfestationResinCellsV1(game.hive.resin, game.grid, at.x, at.z, rules.resinViewMeters)
     .sort((a, b) => far(a.x, a.z, at.x, at.z) - far(b.x, b.z, at.x, at.z)).slice(0, rules.maxResinCells)
-    .map(cell => ({x: cell.x, z: cell.z, size: game.grid.cellMeters, density: cell.density, owner: cell.owner}));
+    .map(cell => {
+      const hive = game.hive.hives.find(item => item.index === cell.owner), w = game.grid.width, owner = game.hive.resin.owner;
+      const around = [cell.index - 1, cell.index + 1, cell.index - w, cell.index + w].filter(index => index >= 0 && index < owner.length && owner[index] >= 0).length;
+      return {x: cell.x, z: cell.z, size: game.grid.cellMeters, density: cell.density, owner: cell.owner, edge: around < 4, ...(hive ? {hx: hive.site.x, hz: hive.site.z} : {})};
+    });
   return {bodies, resin};
 }
 

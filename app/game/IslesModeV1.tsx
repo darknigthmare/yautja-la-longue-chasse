@@ -2280,12 +2280,15 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
         const view = islesInfestationViewV1(infestation, actor);
         infestationResinView = view.resin;
         for (const body of view.bodies) list.push({id: body.id, kind: "infestation", x: body.x, y: groundHeight(body.x, body.z), z: body.z, facing: body.facing, scale: body.scale,
-          infestation: {mesh: body.mesh, ...(body.dna ? {dna: body.dna} : {}), ...(body.host ? {host: body.host} : {}), ...(body.progress !== undefined ? {progress: body.progress} : {})}});
+          infestation: {mesh: body.mesh, ...(body.dna ? {dna: body.dna} : {}), ...(body.host ? {host: body.host} : {}), ...(body.progress !== undefined ? {progress: body.progress} : {}),
+            ...(body.structure ? {structure: body.structure} : {}), ...(body.cocoon ? {cocoon: true} : {})}});
         // The clan follows the seeder: a high mark of the mask above it while it rolls.
         const seederBody = view.bodies.find(body => body.mesh === "semeur");
         if (seederBody) list.push({id: "inf-mark-semeur", kind: "marker", x: seederBody.x, y: groundHeight(seederBody.x, seederBody.z) + 3.4, z: seederBody.z, facing: 0, color: "#e9b24a"});
         for (const marker of infestationMarkers) list.push({id: "inf-mark-" + marker.id, kind: "marker", x: marker.x, y: groundHeight(marker.x, marker.z), z: marker.z, facing: 0,
-          color: marker.tone === "danger" || marker.tone === "urgent" ? "#ff5a3c" : marker.tone === "trail" ? "#b9d43a" : "#e9b24a"});
+          color: marker.tone === "danger" || marker.tone === "urgent" ? "#ff5a3c" : marker.tone === "trail" ? "#b9d43a" : "#e9b24a",
+          // The tracker's pulse shows an egg through the foliage, only while the tracker runs and within its range.
+          ...(marker.tone === "egg" || marker.tone === "danger" ? {xray: true} : {})});
       } else infestationResinView = [];
       return list;
     };

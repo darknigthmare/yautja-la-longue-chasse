@@ -6,13 +6,13 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Uint8BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
+  BackSide, DoubleSide, SphereGeometry, MeshPhongMaterial, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
 import {islesFirstPersonBasisV1, islesFirstPersonRayV1, normalizeIslesFirstPersonV1, type IslesFirstPersonViewV1} from "./islesFirstPersonV1";
-import {heightAtV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
+import {heightAtV1, isDeepWaterV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
 import { type VisionRenderMode, type VisionSignature } from "../visionMaterials";
 import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
@@ -25,9 +25,9 @@ import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
 import type {IslesWeaponEffectV284} from "./islesWeaponFeedbackV284";
 import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
-import {createIslesInfestationMeshKitV1, type IslesInfestationMeshKitV1} from "./islesInfestationDnaMeshV1";
+import {createIslesInfestationMeshKitV1, type IslesInfestationMeshInfoV1, type IslesInfestationMeshKitV1} from "./islesInfestationDnaMeshV1";
 import {islesInfestationDnaFormV1, ISLES_INFESTATION_DNA_CONTEXT_V1} from "./islesInfestationDnaV1";
-import type {IslesInfestationStandardKindV1} from "./islesInfestationDnaShapeV1";
+import type {IslesInfestationPartV1, IslesInfestationStandardKindV1} from "./islesInfestationDnaShapeV1";
 
 export type IslesNativeHunterKitV269 = Pick<IslesHunterLoadoutV268,"appearance"|"loadout"> & Partial<Pick<IslesHunterLoadoutV268,"gauntletVariantId"|"heavyWearV146">>;
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, type YautjaCloakStyleV267, type YautjaCloakRupture } from "../biomaskStealthEffectsV267";
@@ -58,7 +58,9 @@ export interface IslesViewEntityV1 {
   weaponEffectV284?: IslesWeaponEffectV284;
   /** Mode « Infestation » (islesInfestationPlayV1): a body of the mesh kit (islesInfestationDnaMeshV1), a standard kind or the form
    * inherited from a host (`dna`: DNA id of the host); `host`: a taken host drawn lying down with what it carries. */
-  infestation?: {mesh: IslesInfestationStandardKindV1; dna?: string; host?: {person: boolean}; progress?: number};
+  infestation?: {mesh: IslesInfestationStandardKindV1; dna?: string; host?: {person: boolean}; progress?: number; structure?: "coeur" | "nid"; cocoon?: boolean};
+  /** A marker seen through foliage and walls (the tracker's pulse on an egg). */
+  xray?: boolean;
   /** Length, width and height in metres of a vehicle (its simple volume until a model loads). */
   size?: [number, number, number];
   /** Runtime model id (app/game/data/islesModelsV1.json); the simple volume stands in until it loads. */
@@ -122,7 +124,7 @@ export interface IslesViewStateV1 {
    * that plane with a dark top, like a cut model. Absent or null on the surface. */
   underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number} | null;
   /** Mode « Infestation »: the resin cells around the hunter (centre, side in metres, density 0..1, owner hive). */
-  infestationResin?: {x: number; z: number; size: number; density: number; owner: number}[];
+  infestationResin?: {x: number; z: number; size: number; density: number; owner: number; hx?: number; hz?: number; edge?: boolean}[];
 }
 
 /** Light, fog and cut of one kind of place below or inside (app/game/data/islesUndergroundLookV1.json). */
@@ -196,7 +198,7 @@ export interface IslesSceneV1 {
   /** Screen position (CSS pixels) of a world point after the last render. */
   project(x: number, y: number, z: number): {x: number; y: number; visible: boolean};
   modelDimensions(modelId:string):{width:number;height:number;length:number}|null;
-  stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number; hunterReady: boolean; hunterMissing: number; nativeSupportReady:number; nativeSupportMissing:number; houndReady:boolean; nativeRemoteReady:number; nativeRemoteMissing:number; nativePool:ReturnType<ReturnType<typeof createIslesNativePoolV269>["stats"]>; resources:ReturnType<ReturnType<typeof createIslesRenderResourcesV270>["stats"]>};
+  stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number; hunterReady: boolean; hunterMissing: number; nativeSupportReady:number; nativeSupportMissing:number; houndReady:boolean; nativeRemoteReady:number; nativeRemoteMissing:number; nativePool:ReturnType<ReturnType<typeof createIslesNativePoolV269>["stats"]>; resources:ReturnType<ReturnType<typeof createIslesRenderResourcesV270>["stats"]>; infestationSlots?: number};
   hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;crossboltLoaded:boolean|null;cloaked:number;optics:number;opticsTexture:boolean;missing:number;aiming:boolean;facing:number;leapRig:boolean;vocalCue:string|null;vocalAge:number|null}[];
   nativeHunterCapture(id:string):string|null;
   weaponEffectsV284():{id:string;ready:boolean;x:number;y:number;z:number}[];
@@ -1412,6 +1414,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const glow = withCutaway(new MeshBasicMaterial({color: entity.color ?? "#7fe3ff", transparent: true, opacity: 0.85}),uniforms,false,false,false,false,{material:"technology",predtech:1});
       const glyph = new Mesh(new ConeGeometry(0.35, 0.8, 3), glow); glyph.position.y = 1.4; glyph.rotation.x = Math.PI; group.add(glyph);
       const ring = new Mesh(new CylinderGeometry(0.9, 0.9, 0.05, 16, 1, true), glow); ring.position.y = 0.1; group.add(ring);
+      if (entity.xray) {
+        // The tracker's pulse on an egg: a small, faint ring seen through the foliage, without the high glyph.
+        glow.depthTest = false; glow.depthWrite = false; glow.opacity = 0.7; glyph.visible = false;
+        ring.scale.set(0.8, 5, 0.8); ring.position.y = 0.4; ring.renderOrder = 20;
+      }
       return ownSlot({object: group, kind: entity.kind});
     }
     const group = new Group();
@@ -1422,14 +1429,50 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
 
   /** Mode « Infestation »: the kit's bodies share their geometry and material (one per kind or form); only the host's
-   * own simple volume belongs to the slot. The kit is made at the first body and freed with the scene. */
-  let infestationKit: IslesInfestationMeshKitV1 | null = null;
+   * own simple volume belongs to the slot. The kit is made at the first body and freed with the scene. Creatures are
+   * rigged (their limbs swing as they walk), drawn at a readable size and edged by a pale back-face rim. */
+  let infestationKit: IslesInfestationMeshKitV1 | null = null, infestationRim: MeshBasicMaterial | null = null, infestationHiveMaterial: MeshLambertMaterial | null = null;
+  const INFESTATION_MIN_HEIGHT: Partial<Record<IslesInfestationStandardKindV1, number>> = {ouvrier: 1.15, guerrier: 1.4, reine: 2.6};
+  /** The volumes of the hive: its heart (the queen's chamber, ribbed like a ribcage) or a nest. */
+  const hiveParts = (heart: boolean): IslesInfestationPartV1[] => {
+    const ribs = heart ? 11 : 6, reach = heart ? 2.6 : 1.5, tall = heart ? 4.2 : 2.2, parts: IslesInfestationPartV1[] = [
+      {shape: "orb", slot: "resin", size: heart ? [5, 2, 5] : [2.6, 1, 2.6], at: [0, heart ? 0.6 : 0.3, 0], tag: "body"},
+      {shape: "orb", slot: "dark", size: heart ? [2.8, 2.6, 2.8] : [1.3, 1.1, 1.3], at: [0, heart ? 1.4 : 0.65, 0], tag: "body"},
+    ];
+    for (let i = 0; i < ribs; i++) {
+      const a = i / ribs * Math.PI * 2 + (i % 2) * 0.12, t = 0.42 + (i % 3) * 0.06, len = tall * (0.82 + (i % 4) * 0.08);
+      parts.push({shape: "cylinder", slot: i % 2 ? "bone" : "copper", size: [0.4, len, 0.4], at: [Math.cos(a) * reach, len / 2 - 0.1, Math.sin(a) * reach], rot: [-t * Math.sin(a), 0, t * Math.cos(a)], tag: "body"});
+      parts.push({shape: "spike", slot: "acid", size: [0.3, 0.9, 0.3], at: [Math.cos(a) * (reach + 0.25), 0.35, Math.sin(a) * (reach + 0.25)], rot: [-0.9 * Math.sin(a), 0, 0.9 * Math.cos(a)], tag: "body"});
+    }
+    if (heart) parts.push({shape: "orb", slot: "glow", size: [1.2, 1.2, 1.2], at: [0, 2.7, 0], tag: "body"}, {shape: "orb", slot: "amber", size: [0.7, 0.7, 0.7], at: [1.0, 2.0, 0.5], tag: "body"});
+    return parts;
+  };
+  /** The slab of resin a taken host is glued to, and the shell over its chest. */
+  const COCOON_PARTS: IslesInfestationPartV1[] = [
+    {shape: "box", slot: "resin", size: [1.5, 2.7, 0.55], at: [0, 1.35, -0.42], tag: "body"},
+    {shape: "orb", slot: "resin", size: [1.05, 1.3, 0.75], at: [0, 1.05, 0.02], tag: "body"},
+    {shape: "orb", slot: "dark", size: [1.7, 0.7, 0.9], at: [0, 2.55, -0.3], tag: "body"},
+  ];
   const makeInfestation = (entity: IslesViewEntityV1): Slot => {
     const spec = entity.infestation ?? {mesh: "oeuf" as const}, group = new Group();
     infestationKit ??= createIslesInfestationMeshKitV1(ISLES_INFESTATION_DNA_CONTEXT_V1.rules, {
       material: () => withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, false, false, false, {material: "xenomorph", heat: 0.05})});
+    infestationRim ??= new MeshBasicMaterial({color: "#cfe0b8", side: BackSide});
     let slot: Slot;
-    if (spec.host) {
+    if (spec.structure) {
+      slot = ownSlot({object: group, kind: entity.kind});
+      const hive = infestationKit.parts(spec.structure === "coeur" ? "ruche-coeur" : "ruche-nid", hiveParts(spec.structure === "coeur"));
+      infestationHiveMaterial ??= withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, false, false, false, {material: "xenomorph", heat: 0.08});
+      hive.traverse(node => { if ((node as Mesh).isMesh) (node as Mesh).material = infestationHiveMaterial as MeshLambertMaterial; });
+      group.add(hive);
+    } else if (spec.host && spec.cocoon) {
+      // A host of the hive stands glued to its wall, facing out; only its head and limbs show out of the resin.
+      const body = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58");
+      if (!spec.host.person) { body.rotation.x = -Math.PI / 2; body.position.set(0, 0.9, 0); }
+      group.add(body);
+      slot = ownSlot({object: group, kind: entity.kind});
+      group.add(infestationKit.parts("ruche-cocon", COCOON_PARTS));
+    } else if (spec.host) {
       // A taken host lies on its back; the resin holds it and the larva shows on its chest.
       const body = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58");
       body.rotation.z = Math.PI / 2; body.position.y = 0.35; group.add(body);
@@ -1438,35 +1481,117 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     } else {
       slot = ownSlot({object: group, kind: entity.kind});
       const form = spec.dna ? islesInfestationDnaFormV1(spec.dna) : null;
-      group.add(form ? infestationKit.dna(form) : infestationKit.standard(spec.mesh));
+      const creature = spec.mesh === "ouvrier" || spec.mesh === "guerrier" || spec.mesh === "reine" || !!form;
+      const body = form ? infestationKit.dna(form, true) : infestationKit.standard(spec.mesh, creature || spec.mesh === "parasite");
+      if (creature) {
+        // A readable size: a form keeps its host's build, but an adult is never smaller than a crouching man.
+        const height = new Box3().setFromObject(body).getSize(new Vector3()).y, least = INFESTATION_MIN_HEIGHT[spec.mesh] ?? 1.15;
+        if (height > 0.01 && height < least) body.scale.setScalar(least / height);
+        for (const limb of Object.values((body.userData.infestation as IslesInfestationMeshInfoV1 | undefined)?.limbs ?? {})) {
+          const rim = new Mesh(limb.geometry, infestationRim); rim.scale.setScalar(1.07); rim.castShadow = false; limb.add(rim);
+        }
+      }
+      group.add(body);
+      group.userData.infestationBody = body;
     }
     return slot;
   };
-  // The resin of the hive: one instanced flat cell per visible cell of the grid.
-  const RESIN_MAX = 400;
+  /** Walk of a creature: legs and arms swing in turn, the tail sways, the body bobs; still when it does not move. */
+  const animateInfestation = (object: Object3D, x: number, z: number, dt: number) => {
+    const body = object.userData.infestationBody as Group | undefined, limbs = (body?.userData.infestation as IslesInfestationMeshInfoV1 | undefined)?.limbs;
+    if (!body || !limbs) return;
+    const last = object.userData.infestationLast as {x: number; z: number; phase: number; base: number} | undefined;
+    const memo = last ?? {x, z, phase: 0, base: body.position.y};
+    const speed = dt > 0 ? Math.hypot(x - memo.x, z - memo.z) / dt : 0, moving = speed > 0.25 && speed < 40;
+    memo.phase += moving ? dt * (5 + Math.min(10, speed) * 1.2) : 0; memo.x = x; memo.z = z; object.userData.infestationLast = memo;
+    const swing = moving ? 0.6 : 0, p = memo.phase;
+    for (const [name, limb] of Object.entries(limbs)) {
+      if (name.startsWith("leg")) limb.rotation.x = Math.sin(p + (Number(name.slice(3)) % 2) * Math.PI) * swing;
+      else if (name === "armL" || name === "armR") limb.rotation.x = Math.sin(p + (name === "armL" ? Math.PI : 0)) * swing * 0.7;
+      else if (name === "tail") limb.rotation.y = Math.sin(p * 0.5 + 1) * (moving ? 0.35 : 0.12);
+      else if (name === "head") limb.rotation.x = Math.sin(p * 2) * (moving ? 0.06 : 0.02);
+      else if (name === "wingL" || name === "wingR") limb.rotation.z = Math.sin(p * 1.5) * (moving ? 0.4 : 0.05) * (name === "wingL" ? 1 : -1);
+    }
+    body.position.y = memo.base + (moving ? Math.abs(Math.sin(p)) * 0.07 : 0);
+  };
+  /** The resin of the hive, instanced: organic plates with ragged outlines laid on the ground, roofs and walls under
+   * each cell, thicker and denser towards the heart, and tendrils reaching out of the edge cells. */
+  const RESIN_MAX = 4000;
   let resinMesh: InstancedMesh | null = null;
-  const resinMatrix = new Matrix4(), resinColor = new Color(), resinColors = ["#1c2b2e", "#2a1d33", "#14262a", "#2e2a1a"], resinScale = new Vector3();
+  const resinMatrix = new Matrix4(), resinColor = new Color(), resinScale = new Vector3(), resinAt = new Vector3(), resinTurn = new Quaternion(), resinTilt = new Quaternion(), resinUp = new Vector3(0, 1, 0), resinSide = new Vector3(1, 0, 0);
+  const resinPlate = (): BufferGeometry => {
+    // A flattened sphere whose outline is pushed in and out by a fixed hash: a ragged plate with a soft, wet-looking top.
+    const geometry = new SphereGeometry(0.5, 24, 6), position = geometry.getAttribute("position");
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i), y = position.getY(i), z = position.getZ(i), a = Math.atan2(z, x);
+      const r = 0.78 + 0.16 * Math.sin(a * 3 + 1.3) + 0.1 * Math.sin(a * 7 + 0.4) + 0.06 * Math.sin(a * 11);
+      position.setXYZ(i, x * r, Math.max(0, y) * 0.5, z * r);
+    }
+    geometry.computeVertexNormals();
+    return geometry;
+  };
   const drawResin = (cells: IslesViewStateV1["infestationResin"]) => {
     if (!cells?.length) { if (resinMesh) resinMesh.count = 0; return; }
     if (!resinMesh) {
-      const material = withCutaway(new MeshLambertMaterial({color: "#ffffff", transparent: true, opacity: 0.86}), uniforms, false, false, false, false, {material: "xenomorph", heat: 0.02});
-      resinMesh = new InstancedMesh(new BoxGeometry(1, 0.22, 1), material, RESIN_MAX); resinMesh.receiveShadow = true; resinMesh.frustumCulled = false;
+      const material = withCutaway(new MeshPhongMaterial({color: "#ffffff", shininess: 70, specular: "#6f939b"}), uniforms, false, false, false, false, {material: "xenomorph", heat: 0.02});
+      resinMesh = new InstancedMesh(resinPlate(), material, RESIN_MAX); resinMesh.receiveShadow = true; resinMesh.frustumCulled = false;
       sharedResources.tree(resinMesh); scene.add(resinMesh);
     }
+    const mesh = resinMesh, tile = map.tileMeters, top = (x: number, z: number) => groundOfV1(map, Math.floor(x / tile), Math.floor(z / tile)).top;
+    // Resin holds on ground, walls and roofs, never on water nor under the sea.
+    const wet = (x: number, z: number) => { const ground = groundOfV1(map, Math.floor(x / tile), Math.floor(z / tile)); return isDeepWaterV1(ground.kind) || ground.kind === "ford" || ground.top < 0; };
     let count = 0;
+    const put = (x: number, y: number, z: number, yaw: number, wall: boolean, sx: number, sy: number, sz: number, light: number, owner: number) => {
+      if (count >= RESIN_MAX) return;
+      resinTurn.setFromAxisAngle(resinUp, yaw);
+      if (wall) resinTurn.multiply(resinTilt.setFromAxisAngle(resinSide, Math.PI / 2));
+      resinMatrix.compose(resinAt.set(x, y, z), resinTurn, resinScale.set(sx, sy, sz));
+      mesh.setMatrixAt(count, resinMatrix);
+      // Blue-black chitin of the resin, a little lighter and warmer close to the heart; each hive keeps its own hue.
+      mesh.setColorAt(count, resinColor.setHSL((0.5 + 0.06 * (Math.abs(owner) % 3)) % 1, 0.3, 0.025 + 0.045 * Math.min(1.5, light)));
+      count++;
+    };
     for (const cell of cells) {
       if (count >= RESIN_MAX) break;
-      const side = cell.size * (0.55 + 0.45 * Math.min(1, Math.max(0, cell.density))), y = groundOfV1(map, Math.floor(cell.x / map.tileMeters), Math.floor(cell.z / map.tileMeters)).top;
-      // A fixed yaw and swell per cell break the grid, so the resin reads as a grown crust rather than paving.
-      const grain = Math.abs(Math.sin(cell.x * 12.9898 + cell.z * 78.233) * 43758.5453) % 1;
-      resinScale.set(side * (0.9 + 0.25 * grain), (1 + cell.density) * (0.8 + 1.4 * grain), side * (1.1 - 0.25 * grain));
-      resinMatrix.makeRotationY(grain * Math.PI).scale(resinScale); resinMatrix.setPosition(cell.x, y + 0.06, cell.z);
-      resinMesh.setMatrixAt(count, resinMatrix);
-      resinMesh.setColorAt(count, resinColor.set(resinColors[Math.abs(cell.owner) % resinColors.length]));
-      count++;
+      const rnd = (k: number) => Math.abs(Math.sin(cell.x * 12.9898 + cell.z * 78.233 + k * 37.719) * 43758.5453) % 1;
+      const density = Math.min(1, Math.max(0, cell.density)), heart = cell.hx !== undefined && cell.hz !== undefined ? Math.hypot(cell.x - cell.hx, cell.z - cell.hz) : 80;
+      // Many small plates rather than one sheet per cell: few and scattered at the edge (the ground shows between them),
+      // packed and thick around the heart, where knots of resin swell out of them.
+      const core = Math.max(0, 1 - heart / 56), mix = Math.min(1, 0.45 * density + 0.65 * core), size = cell.size;
+      const plates = Math.max(3, Math.round((5 + 19 * mix) * (cell.edge ? 0.55 : 1)));
+      for (let k = 0; k < plates; k++) {
+        const px = cell.x + (rnd(k) - 0.5) * size * 0.95, pz = cell.z + (rnd(k + 9) - 0.5) * size * 0.95, y = top(px, pz);
+        if (wet(px, pz)) continue;
+        const knot = rnd(k + 11) < 0.12 + 0.35 * core;
+        const span = knot ? 0.5 + 0.6 * rnd(k + 3) : (0.9 + 1.7 * rnd(k + 3)) * (0.75 + 0.55 * mix);
+        const thick = knot ? 0.35 + 0.6 * rnd(k + 5) * (0.5 + core) : 0.07 + 0.14 * mix + 0.12 * rnd(k + 5);
+        put(px, y + 0.02, pz, rnd(k + 7) * Math.PI * 2, false, span * (0.7 + 0.6 * rnd(k + 2)), thick, span * (0.6 + 0.5 * rnd(k + 4)), mix + (knot ? 0.4 : 0) + 0.5 * rnd(k + 6), cell.owner);
+        // On a wall that rises beside the plate, the resin climbs: a plate stood against its face.
+        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const rise = top(px + dx * tile, pz + dz * tile) - y;
+          if (rise < 1.2 || rnd(k + dx * 3 + dz * 5 + 20) > 0.15 + 0.45 * mix) continue;
+          const high = Math.min(rise, 1.2 + 2.2 * density + 3 * core) * (0.6 + 0.4 * rnd(k + 23)), fx = (Math.floor(px / tile) + 0.5 + dx * 0.5) * tile, fz = (Math.floor(pz / tile) + 0.5 + dz * 0.5) * tile;
+          put(dx ? fx - dx * 0.04 : px, y + high / 2, dz ? fz - dz * 0.04 : pz, Math.atan2(dx, dz), true, span * 0.9, 0.22, high, mix + 0.3 * rnd(k + 24), cell.owner);
+        }
+      }
+      // Tendrils: thin runners creeping outwards from the edge of the resin, away from the heart, in two bent segments.
+      if (cell.edge && cell.hx !== undefined && cell.hz !== undefined && heart > 1) {
+        const ux = (cell.x - cell.hx) / heart, uz = (cell.z - cell.hz) / heart;
+        for (let k = 0; k < 5; k++) {
+          const side = (rnd(k + 36) - 0.5) * size * 0.8;
+          let turn = (rnd(k + 30) - 0.5) * 1.3, reach = size * 0.3;
+          for (let part = 0; part < 2; part++) {
+            const dx = ux * Math.cos(turn) - uz * Math.sin(turn), dz = ux * Math.sin(turn) + uz * Math.cos(turn), length = size * (0.18 + 0.22 * rnd(k + 33 + part));
+            const mx = cell.x + dx * (reach + length / 2) - dz * side, mz = cell.z + dz * (reach + length / 2) + dx * side;
+            if (wet(mx, mz)) break;
+            put(mx, top(mx, mz) + 0.02, mz, Math.atan2(dx, dz), false, (0.45 + 0.3 * rnd(k + 39)) * (1 - part * 0.4), 0.1, length, 0.3 + 0.4 * rnd(k + 40), cell.owner);
+            reach += length * 0.9; turn += (rnd(k + 42 + part) - 0.5) * 0.8;
+          }
+        }
+      }
     }
-    resinMesh.count = count; resinMesh.instanceMatrix.needsUpdate = true;
-    if (resinMesh.instanceColor) resinMesh.instanceColor.needsUpdate = true;
+    mesh.count = count; mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   };
 
   // Every slot releases its private resources and its references to shared GLTF
@@ -1658,6 +1783,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         slot.mixer.update(Math.max(0, Math.min(0.1, state.seconds - lastSeconds)));
       }
       if (entity.kind === "piece") object.children[1].position.y = 1.6 + Math.sin(state.seconds * 3) * 0.15;
+      if (entity.kind === "infestation") animateInfestation(object, entity.x, entity.z, Math.max(0, Math.min(0.1, state.seconds - lastSeconds)));
       if ((entity.kind === "npc" || entity.kind === "animal") && entity.downed) {
         // Bodies lie on their side.
         object.rotation.set(0, entity.facing, Math.PI / 2);
@@ -1782,7 +1908,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       return {zones: loaded.size, terrainTriangles: triangles, instances, drawCalls: renderer.info.render.calls, modelsReady,lodZones,loadedTriangles,renderTriangles:renderer.info.render.triangles,nightLights,hunterReady:!!modularPainter,hunterMissing,nativeSupportReady:[...pool.entries()].filter(([id,s])=>id.startsWith("support:")&&!!s.painter).length,
         nativeSupportMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("support:")?(slot.painter?.missingAssets.length??0):0),0),houndReady:[...pool.values()].some(s=>!!s.houndSprite),
         nativeRemoteReady:[...pool.entries()].filter(([id,s])=>id.startsWith("remote:")&&!!s.painter).length,
-        nativeRemoteMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("remote:")?(slot.painter?.missingAssets.length??0):0),0),nativePool:nativePool.stats(),resources:renderResources.stats()};
+        nativeRemoteMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("remote:")?(slot.painter?.missingAssets.length??0):0),0),nativePool:nativePool.stats(),resources:renderResources.stats(),
+        infestationSlots:[...pool.values()].filter(slot=>slot.kind==="infestation").length};
     },
     hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,crossboltLoaded:slot.frame?.crossboltLoaded??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
     nativeHunterCapture(id){const slot=pool.get(id),canvas=slot?.maskCanvas??(id==="me"?modularPainter:slot?.painter)?.canvas;return canvas?.toDataURL("image/png")??null;},
@@ -1791,7 +1918,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if(disposed)return;
       disposed = true;
       for(const slot of pool.values())removeSlot(slot);pool.clear();nativePool.dispose();
-      infestationKit?.dispose();infestationKit=null;
+      infestationKit?.dispose();infestationKit=null;infestationRim?.dispose();infestationRim=null;infestationHiveMaterial?.dispose();infestationHiveMaterial=null;
       for(const zone of loaded.values())dropZone(zone);loaded.clear();
       modelCache.dispose();modelLoading.abort();modelDimensions.clear();
       renderResources.dispose();propMaterials.clear();scene.clear();

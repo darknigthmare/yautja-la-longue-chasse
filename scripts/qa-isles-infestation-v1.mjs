@@ -21,7 +21,7 @@ const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-
 const ISLAND = option('--island', 'halcyon-cay');
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import IslesModeV1 from "./app/game/IslesModeV1";
-createRoot(document.getElementById("root")).render(<IslesModeV1 onExit={() => {}} initialSeed={1213}/>);`;
+createRoot(document.getElementById("root")).render(<IslesModeV1 onExit={() => {}} initialSeed={${Number(option('--seed', '1213'))}}/>);`;
 const bundle = await build({stdin: {contents: entry, resolveDir: root, loader: 'tsx'}, bundle: true, write: false, format: 'esm',
   platform: 'browser', jsx: 'automatic', outfile: 'isles.js', logLevel: 'silent', external: ['/game/*'], loader: {'.module.css': 'local-css'},
   define: {'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_ISLES_V1_QA': '"1"'}});
@@ -44,15 +44,33 @@ const launch = {args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshade
 if (option('--chromium')) launch.executablePath = option('--chromium');
 const browser = await chromium.launch(launch);
 const step = (name, data = {}) => { report.steps.push({step: name, ...data}); process.stdout.write('✓ ' + name + ' ' + JSON.stringify(data).slice(0, 220) + (errors.length ? ' · erreurs : ' + errors.slice(-2).join(' | ').slice(0, 300) : '') + '\n');
-  if (process.env.QA_STOP && report.steps.length >= Number(process.env.QA_STOP)) throw new Error('arrêt demandé'); };
+  if (process.env.QA_STOP && report.steps.length >= Number(process.env.QA_STOP)) { if (process.env.QA_STACK) console.log(errors.join('\n')); throw new Error('arrêt demandé'); } };
 const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 1})).newPage();
 const errors = [];
-page.on('pageerror', error => errors.push(String(error)));
+page.on('pageerror', error => errors.push(String(error) + (process.env.QA_STACK ? ' ' + error.stack : '')));
 page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
 const shot = async name => { const buffer = await page.screenshot(); await writeFile(path.join(out, name + '.png'), buffer);
   report.captures.push({file: name + '.png', sha256: createHash('sha256').update(buffer).digest('hex')}); };
 const hook = (body, arg) => page.evaluate(([source, value]) => new Function('isles', 'arg', 'return (' + source + ')(isles, arg)')(window.__islesV1, value), [body.toString(), arg]);
 const settle = ms => page.waitForTimeout(ms);
+/** Hides the overlays above the 3D view for one capture of the scene alone, then shows them again. */
+const bare = async name => {
+  await page.evaluate(() => { const canvas = document.querySelector('canvas');
+    // Every branch of the page that does not lead to the 3D view is hidden: panels, buttons, help line.
+    for (let node = canvas; node && node.parentElement; node = node.parentElement) for (const other of node.parentElement.children)
+      if (other !== node && other.tagName !== 'SCRIPT') { other.dataset.qaHidden = '1'; other.style.visibility = 'hidden'; } });
+  await shot(name);
+  await page.evaluate(() => { for (const node of document.querySelectorAll('[data-qa-hidden]')) { node.style.visibility = ''; delete node.dataset.qaHidden; } });
+};
+/** The same scene-alone frame, returned instead of written. */
+const bareBuffer = async () => {
+  await page.evaluate(() => { const canvas = document.querySelector('canvas');
+    for (let node = canvas; node && node.parentElement; node = node.parentElement) for (const other of node.parentElement.children)
+      if (other !== node && other.tagName !== 'SCRIPT') { other.dataset.qaHidden = '1'; other.style.visibility = 'hidden'; } });
+  const buffer = await page.screenshot();
+  await page.evaluate(() => { for (const node of document.querySelectorAll('[data-qa-hidden]')) { node.style.visibility = ''; delete node.dataset.qaHidden; } });
+  return buffer;
+};
 /** Puts the hunter at a point and lets the scene draw it. */
 const goTo = async (x, z, ms = 2500) => { await hook((isles, p) => isles.infestation.goto(p.x, p.z), {x, z}); await settle(ms); };
 
@@ -88,6 +106,12 @@ try {
   await goTo(seeder.x + 7, seeder.z + 7, 3500);
   await shot('03-largage-semeur-oeufs');
   step('le Semeur a atterri et pondu', {phase: seeder.phase, eggs: state.eggs.length, time: state.time});
+  // Le pisteur du masque relève les œufs sous les arbres : un anneau discret, vu à travers le feuillage, à sa portée seulement.
+  await page.keyboard.press('Comma');
+  await settle(3200);
+  await shot('03b-pisteur-oeufs');
+  step('pisteur : œufs repérés sous le couvert', {markers: (await hook(isles => isles.infestation.hud())).tracker});
+  await page.keyboard.press('Comma');
 
   // Un œuf s'ouvre devant le chasseur.
   const egg = state.eggs.find(item => item.state === 'dormant') ?? state.eggs[0];
@@ -124,13 +148,49 @@ try {
   await settle(3500);
   state = await hook(isles => isles.infestation.state());
   const view = await hook(isles => isles.infestation.view());
-  await shot('05-ruche-resine');
+  await bare('05b-resine-etendue');
+  // Le cœur de la ruche : sa chambre, ses nids, les hôtes collés aux parois, la reine si elle est née.
+  // Halcyon Cay : la ruche s’est logée dans la cour du manoir ; le chasseur se tient juste derrière son cœur, que la découpe
+  // de la vue dégage, et la caméra se rapproche d’un cran.
+  await goTo(hive.x - 2, hive.z - 2.5, 300);
+  await page.mouse.move(640, 360); await page.mouse.wheel(0, -120);
+  await settle(2500);
+  report.hiveFrame = await hook(isles => { const actor = isles.actor(); return {actor: {x: actor.x, y: actor.y, z: actor.z},
+    structures: isles.infestation.view().bodies.filter(body => body.structure).map(body => ({id: body.id, x: body.x, z: body.z}))}; });
+  await bare('05-ruche-resine');
   step('ruche et résine', {hive: hive.id, resin: view.resin.length, bodies: view.bodies.length, dna: view.bodies.filter(body => body.dna).length});
   assert.ok(view.resin.length > 0, 'de la résine autour de la ruche');
 
-  const form = state.creatures.find(item => item.form && item.stage === 'adulte') ?? state.creatures.find(item => item.stage === 'adulte');
-  if (form) { await goTo(form.x + 4, form.z + 4, 300); await settle(2500); }
-  await shot('06-forme-adn');
+  // Une forme ADN au centre du cadre : le chasseur se pose juste derrière elle, au moment de la prise.
+  // Les adultes dessinés autour de la ruche ; une forme posée hors du manoir où elle loge (sur un autre niveau que le cœur,
+  // puis la plus éloignée de lui) est essayée d’abord.
+  await hook(isles => isles.infestation.fast(4, 0.5, true)); await settle(1500);
+  const drawn = await hook(isles => isles.infestation.view().bodies.filter(body => body.id.startsWith('inf-cre-') && body.mesh !== 'larve')
+    .map(body => ({id: body.id.slice('inf-cre-'.length), x: body.x, z: body.z, form: body.dna ?? null, mesh: body.mesh})));
+  const adults = drawn.sort((a, b) => Math.hypot(b.x - hive.x, b.z - hive.z) - Math.hypot(a.x - hive.x, a.z - hive.z));
+  const levels = await hook((isles, p) => { const back = isles.actor(), heart = isles.infestation.goto(p.hive.x, p.hive.z).y;
+    const out = p.adults.map(item => Math.abs(isles.infestation.goto(item.x, item.z).y - heart)); isles.infestation.goto(back.x, back.z); return out; }, {hive, adults});
+  const outside = adults.filter((item, i) => levels[i] > 1);
+  // Jusqu’à quatre formes essayées ; on garde le cadre où le liseré pâle des créatures occupe le plus le centre de l’image
+  // (une forme cachée sous un toit ou un arbre n’en montre presque pas).
+  const candidates = [...outside.filter(item => item.form), ...adults.filter(item => item.form && !outside.includes(item)), ...adults.filter(item => !item.form)].slice(0, 4);
+  let form = null, best = null;
+  for (const item of candidates) {
+    await goTo(item.x - 1.5, item.z - 1.5, 200);
+    const now = await hook((isles, id) => isles.infestation.state().creatures.find(creature => creature.id === id), item.id);
+    if (now) await goTo(now.x - 1.5, now.z - 1.5, 700);
+    const buffer = await bareBuffer();
+    const score = await page.evaluate(async data => { const image = new Image(); image.src = 'data:image/png;base64,' + data; await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height; const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(440, 180, 400, 360).data; let count = 0;
+      for (let i = 0; i < pixels.length; i += 4) if (Math.abs(pixels[i] - 207) + Math.abs(pixels[i + 1] - 224) + Math.abs(pixels[i + 2] - 184) < 45 && pixels[i + 1] > pixels[i] + 8 && pixels[i + 1] > pixels[i + 2] + 25) count++;
+      return count; }, buffer.toString('base64'));
+    if (!best || score > best.score) { best = {score, buffer}; form = {...item, rimPixels: score}; }
+  }
+  if (best) { await writeFile(path.join(out, '06-forme-adn.png'), best.buffer);
+    report.captures.push({file: '06-forme-adn.png', sha256: createHash('sha256').update(best.buffer).digest('hex')}); }
+  else await bare('06-forme-adn');
+  await page.mouse.wheel(0, 120); await settle(300);
   step('forme ADN près du chasseur', {creature: form ?? null});
 
   // Le pisteur du masque et le HUD.

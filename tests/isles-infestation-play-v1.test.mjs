@@ -6,6 +6,7 @@ import {build} from 'esbuild';
 
 const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesInfestationPlayV1";
 export {islesPeopleCellV1} from "./app/game/isles/islesPeopleV1";
+export {islesInfestationGridCellV1} from "./app/game/isles/islesInfestationResinV1";
 export {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./app/game/isles/islesFaunaV1";
 export {createArchipelagoWorldV1} from "./app/game/isles/islesArchipelagoGenV1";
 export {createIslesTransportNetworkV1} from "./app/game/isles/islesTransportV1";
@@ -113,4 +114,27 @@ test('le chasseur pris s’arrache à force de touches ; une issue a un texte', 
   for (let i = 0; i < 20 && !torn; i++) torn = P.islesInfestationStruggleV1(session, 'h').some(event => event.type === 'torn-off');
   assert.ok(torn);
   for (const reason of ['purge', 'chasseur-mort', 'chasseur-eclos', 'ile-submergee']) assert.ok(rules.texts['outcome-' + reason]);
+});
+
+test('la vue dessine la ruche : cœur, nids, hôtes collés tournés vers le dehors, résine avec bord et cœur', () => {
+  const session = P.createIslesInfestationSessionV1(spec({islandId: 'halcyon-cay', difficulty: 'apprenti', seederPace: 'rapide'}));
+  const at = P.islesInfestationStartV1(session, world.sites), grid = session.game.grid, resin = session.game.hive.resin;
+  const site = {x: at.x, z: at.z}, index = 0;
+  const castes = {ouvrier: 0, guerrier: 0};
+  session.game.hive.hives.push({id: 'ruche-test', index, kind: 'mother', parent: null, alive: true, bornAt: 0, site, nests: [{id: 'nid-a', x: at.x + 4, z: at.z}],
+    pool: {...castes}, out: {...castes}, species: {}, eggs: 0, cocoons: [{id: 'cocon-a', x: at.x, z: at.z + 6, kind: 'humain', egg: false}],
+    queen: {state: 'none', health: 0, timer: 0, calm: 0, cooldown: 0, lay: 0}, boost: 0, hostsBrought: 0, abductCarry: 0, eggCarry: 0, nestTimer: 0, rivalCooldown: 0});
+  // Trois cellules en ligne autour du cœur : celle du milieu est entourée sur deux côtés seulement, donc au bord.
+  const middle = P.islesInfestationGridCellV1(grid, at.x, at.z);
+  for (const cell of [middle - 1, middle, middle + 1]) { resin.owner[cell] = index; resin.density[cell] = 0.6; }
+  const view = P.islesInfestationViewV1(session, at);
+  const heart = view.bodies.find(body => body.structure === 'coeur'), nest = view.bodies.find(body => body.structure === 'nid');
+  const cocoon = view.bodies.find(body => body.cocoon);
+  assert.ok(heart && Math.hypot(heart.x - site.x, heart.z - site.z) < 1e-6, 'le cœur est au site de la ruche');
+  assert.ok(nest, 'un nid est dessiné');
+  assert.ok(cocoon && cocoon.host?.person === true, 'un hôte humain est collé à la paroi');
+  assert.ok(Math.abs(cocoon.facing - Math.atan2(0, 6)) < 1e-6, 'l’hôte regarde vers le dehors, à l’opposé du cœur');
+  const cells = view.resin.filter(cell => cell.owner === index);
+  assert.ok(cells.length >= 3, 'la résine de la ruche est vue');
+  assert.ok(cells.every(cell => cell.edge === true && cell.hx === site.x && cell.hz === site.z), 'chaque cellule connaît son bord et le cœur de sa ruche');
 });
