@@ -20,7 +20,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-suite-20261213'));
-const stages = new Set(option('--stages', 'load,panel,a11y,quality,trial,siege,save').split(','));
+const stages = new Set(option('--stages', 'load,panel,a11y,quality,trial,siege,sets,shake,palette,save').split(','));
 const perfSeconds = Number(option('--perf-seconds', '10'));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
@@ -356,6 +356,61 @@ try {
     return {digueTile: digue, before, after: after.siege, island: after.island, hud: after.hud, actor: JSON.parse(await diag()).actor};
   });
 
+  // ISLES-BIBLE-SUITE-2: the three sets given back their relief, the shake under its setting, the colour-blind thermal ramp.
+  await stage('sets', '9. Décors des épreuves : grande roue, téléphérique, stade', async () => {
+    const seen = {};
+    // Zoomed out (V) so that a 40 m wheel and a 48 m mast fit in the isometric view.
+    const zoom = async () => { await page.locator('[data-isles-play-v1] canvas').first().focus(); for (let i = 0; i < 3; i++) { await page.keyboard.press('KeyV'); await page.waitForTimeout(300); } };
+    for (const [name, zone, at] of [['grande-roue', '1N.4', [-184, -118]], ['telepherique', '2.2', [-100, 52]], ['stade', '4.17', [-300, -84]]]) {
+      const site = await go(zone, at, 3500);
+      const s = await hook(isles => { const x = isles.suite(); return {sets: x.sets}; });
+      assert.ok(s.sets > 50, 'pièces de décor préparées');
+      const probe = {'grande-roue': [-190, -131], telepherique: [-91, 1], stade: [-312, -94]}[name];
+      const tile = await hook((isles, at) => isles.mapTileAt(at.x, at.z), {x: site.x + probe[0], z: site.z + probe[1]});
+      seen[name] = {kind: tile.kind, height: tile.height};
+      if (name === 'grande-roue') await zoom();
+      await page.waitForTimeout(800);
+      assert.equal(tile.kind, 'pillar', name + ' : colonne générée');
+      await shot('09-decor-' + name);
+    }
+    return {seen};
+  });
+  await stage('shake', '10. Secousse : 0 % sans effet, 100 % sur un coup reçu', async () => {
+    const hit = async setting => {
+      await hook((isles, v) => isles.suiteCommand({type: 'accessibility', patch: {effects: {shake: v, flashes: 1, blur: 1}}}), setting);
+      await page.waitForTimeout(400);
+      // The trauma is read on every animation frame for a second after the blow: its peak is kept.
+      return page.evaluate(() => new Promise(resolve => { let peak = 0; const end = performance.now() + 1000;
+        window.__islesV1.hurtHunter(25);
+        const tick = () => { peak = Math.max(peak, window.__islesV1.suite().shake); if (performance.now() < end) requestAnimationFrame(tick); else resolve(peak); };
+        requestAnimationFrame(tick); }));
+    };
+    const off = await hit(0), on = await hit(1);
+    assert.equal(off, 0, 'secousse à 0 %');
+    assert.ok(on > 0, 'secousse à 100 %');
+    return {off, on};
+  });
+  await stage('palette', '11. Palette daltonienne : vision thermique seulement', async () => {
+    await hook(isles => isles.suiteCommand({type: 'accessibility', patch: {colorMode: 'protanopie'}}));
+    await page.waitForTimeout(500);
+    await shot('11a-protanopie-vision-normale');
+    const normal = await page.evaluate(() => ({filter: getComputedStyle(document.querySelector('[data-isles-play-v1] canvas')).filter,
+      ramp: document.querySelector('[data-isles-play-v1] canvas')?.getAttribute('data-isles-thermal-ramp')}));
+    assert.equal(normal.ramp, 'standard', 'pas de rampe hors vision thermique');
+    const canvas = page.locator('[data-isles-play-v1] canvas').first();
+    await canvas.focus();
+    if ((await page.locator('[data-isles-biomask-online=true]').count()) === 0) { await page.keyboard.press('KeyO'); await page.waitForTimeout(1500); }
+    for (let i = 0; i < 5 && (await page.locator('[data-isles-vision=thermal]').count()) === 0; i++) { await page.keyboard.press('KeyX'); await page.waitForTimeout(700); }
+    const thermal = await page.evaluate(() => ({vision: document.querySelector('[data-isles-vision]')?.getAttribute('data-isles-vision'),
+      filter: getComputedStyle(document.querySelector('[data-isles-play-v1] canvas')).filter, ramp: document.querySelector('[data-isles-play-v1] canvas')?.getAttribute('data-isles-thermal-ramp')}));
+    await shot('11b-protanopie-vision-thermique');
+    assert.equal(thermal.vision, 'thermal', 'vision thermique atteinte');
+    assert.equal(thermal.ramp, 'protanopie', 'rampe protanopie en vision thermique');
+    assert.equal(thermal.filter, 'none', 'aucun filtre sur tout le canvas');
+    for (let i = 0; i < 5 && (await page.locator('[data-isles-vision=normal]').count()) === 0; i++) { await page.keyboard.press('KeyX'); await page.waitForTimeout(500); }
+    await hook(isles => isles.suiteCommand({type: 'accessibility', patch: {colorMode: 'standard'}}));
+    return {normal, thermal};
+  });
   await stage('save', '7. Sauvegarde : persister, recharger, bibleSuiteV1 restauré', async () => {
     const saved = await hook(isles => { isles.calm?.(); const ok = isles.save(); return {ok, suite: isles.profile().bibleSuiteV1}; });
     assert.equal(saved.ok, true, 'persist()');

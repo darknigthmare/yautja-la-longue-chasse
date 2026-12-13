@@ -4551,6 +4551,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           props: [...suiteProps.values()], marks: suiteMapMarks.slice(), siegeVehicles: suiteSiegeVehicles(), world: suiteWorld && {routes: suiteWorld.routes.length, points: suiteWorld.points.length,
             underground: suiteWorld.underground.map(place => place.id)}},
         suiteCommand: (command: IslesBibleSuiteCommandV1) => { suiteCommands.push(command); },
+        /** QA: a blow taken by the hunter, through the same path as the game's (health lost, then the shake reads it). */
+        hurtHunter: (damage: number) => { if (living && living.deadFor <= 0) { living.health = Math.max(1, living.health - damage); living.hurtAt = seconds; } },
         suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
         suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },
         suiteOnboarding: (event: IslesOnboardingEventV1) => { suiteOnboardingEvents.push(event); },
