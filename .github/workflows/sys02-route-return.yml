@@ -320,7 +320,7 @@ jobs:
       - name: Generate Next.js route types
         run: node node_modules/next/dist/bin/next typegen
       - name: TypeScript project contract
-        run: node node_modules/typescript/bin/tsc --noEmit
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
