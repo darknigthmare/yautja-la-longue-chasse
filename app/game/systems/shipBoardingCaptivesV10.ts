@@ -1,5 +1,8 @@
 import { resolvePlatformMotion, overlapsSolidPlatform } from "./platformCollision";
-import { huntInsertionLineOfSight } from "./huntInsertion";
+// Keep geometry independent of huntInsertion, which loads expedition members
+// and their campaign definitions during module initialization.
+import { huntStructuralBarrierV94 } from "./huntStructuralBarrierV94";
+import { calculateLineOfSightOcclusion } from "./huntSystems";
 import type { PlatformMotionTraceSegmentV13 } from "./platformMotionTraceV13";
 import { stepBoardingCaptiveNavigationV11, blockBoardingCaptiveByHostilesV11 } from "./shipBoardingCaptiveNavigationV11";
 import { isHazardActive, type WorldBlueprint } from "./worldBlueprints";
@@ -106,8 +109,9 @@ export function freeBoardingCaptiveV10(
     // live visibility rules as picking up a passenger on the return journey.
     if(Math.abs(from.x-to.x)>95||
        Math.abs(player.y+player.height-prisoner.y-prisoner.height)>24||
-       !huntInsertionLineOfSight(from,to,world,
-         (world.covers??[]).filter(cover=>!brokenCoverIds?.has(cover.id))))continue;
+       huntStructuralBarrierV94(from,to,world.platforms) ||
+       !(calculateLineOfSightOcclusion(from,to,
+         (world.covers??[]).filter(cover=>!brokenCoverIds?.has(cover.id))) < .9))continue;
     prisoner.status="freed";
     return prisoner.id;
   }

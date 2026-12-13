@@ -149,7 +149,12 @@ test("the clan order mounts the real seeded boarding briefing with the hunter's 
       mission, hunter, suspended: true, onExit: assert.fail, onComplete: assert.fail,
     }));
     const target = createSpaceBattleStateV1(mission.seed).enemy.classId;
-    assert.ok(html.includes('data-level-id="ship-boarding-attack-' + target + '-2a-'));
+    const { createIntegratedShipBoardingV14 } = runtime.load("app/game/systems/shipBoardingLayoutV14.ts");
+    const expected = createIntegratedShipBoardingV14({
+      direction: "attack", shipClassId: target, seed: mission.seed, approach: "assault",
+    });
+    assert.deepEqual(expected.errors, []);
+    assert.ok(html.includes('data-level-id="' + expected.level.id + '"'));
     assert.ok(html.includes('data-direct-boarding="' + kind + '"'));
     assert.match(html, /data-ship-boarding-v1="briefing"/);
     assert.match(html, /data-boarding-contract/);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ShipBoardingV1 from "../game/ShipBoardingV1";
 import { DEFAULT_SHIP_ID } from "../game/shipCatalogue";
 import type { GameSfxId } from "../game/sound";
@@ -30,6 +30,11 @@ interface Props {
 export default function DevBoardingExercise({ save, suspended, onSound }: Props) {
   const [direction, setDirection] = useState<ShipBoardingDirectionV1>("attack");
   const [stage, setStage] = useState<"setup" | "running" | ShipBoardingResultV1>("setup");
+  const openRef = useRef<HTMLButtonElement>(null);
+  const returnToSetup = (next: "setup" | ShipBoardingResultV1) => {
+    setStage(next);
+    requestAnimationFrame(() => openRef.current?.focus({ preventScroll: true }));
+  };
   const reducedMotion = useHomeworldReducedMotionV77();
   const { settings } = save;
   return <section data-dev-space-boarding inert={suspended}>
@@ -39,7 +44,7 @@ export default function DevBoardingExercise({ save, suspended, onSound }: Props)
       controlBindings={settings.controlBindings} huntAccessibility={settings.huntAccessibility}
       reducedGore={settings.reducedGore} screenShake={settings.screenShake}
       highContrastVision={settings.highContrastVision} reducedMotion={reducedMotion}
-      suspended={suspended} onSound={onSound} onExit={() => setStage("setup")} onComplete={setStage} /> :
+      suspended={suspended} onSound={onSound} onExit={() => returnToSetup("setup")} onComplete={returnToSetup} /> :
       <div className={styles.campaignLab}>
         {stage !== "setup" && <p role="status" data-dev-boarding-result={stage.outcome}
           data-dev-boarding-returned={stage.returnedToAirlock}>
@@ -59,7 +64,7 @@ export default function DevBoardingExercise({ save, suspended, onSound }: Props)
           ? "Choisis ton approche au briefing. Cherche le captif dans la soute. Pour tester un repli, ouvre la pause et choisis de décrocher. Regagne le sas à pied, règle le sort du captif puis maintiens le bouton Interagir pour fermer le sas. Maintiens la poussée pour quitter l’amarrage."
           : "Pars des quartiers du clan. Relève trois traces, reprends les râteliers et repousse les intrus jusqu’à la dernière brèche."}</p>
         <p>Chasse 2D en temps réel, en solo. La rencontre et son bilan restent dans cet essai. Aucune sauvegarde ni récompense de campagne.</p>
-        <button type="button" data-dev-boarding-open data-dev-boarding-reset={stage !== "setup" || undefined}
+        <button ref={openRef} type="button" data-dev-boarding-open data-dev-boarding-reset={stage !== "setup" || undefined}
           disabled={suspended} onClick={() => setStage("running")}>
           {stage === "setup" ? "Ouvrir le briefing" : "Recommencer l’abordage"}
         </button>

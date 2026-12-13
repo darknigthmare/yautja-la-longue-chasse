@@ -136,7 +136,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
     {label ?? `Rejoindre : ${CLAN_SHIP_INTERIOR_ROOMS[target].label}`}
   </button>;
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.defaultPrevented || suspended || piloting) return;
+    if (event.defaultPrevented || suspended || (piloting && event.key !== 'Tab')) return;
     if (event.key === 'Escape' && !event.repeat) { event.preventDefault(); event.stopPropagation(); onClose(); return; }
     if (event.key !== 'Tab') return;
     const buttons = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],[tabindex="0"]') ?? [])

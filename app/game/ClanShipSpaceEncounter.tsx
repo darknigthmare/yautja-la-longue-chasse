@@ -214,16 +214,23 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
       }
       node = node.parentElement;
     }
-    sceneRef.current.focus({ preventScroll: true });
+    if (!sceneRef.current.contains(document.activeElement)) sceneRef.current.focus({ preventScroll: true });
     return () => { for (const element of disabled) element.inert = false; };
   }, [aboard]);
   const finishDirect = (message = '') => {
+    const dialog = sceneRef.current?.closest('[data-clan-operations]');
     activeMission.current = null;
     setBoardingMission(null);
     setPendingReceipt(false);
     setBoardingNotice(message);
     onPilotingChange?.(false);
-    requestAnimationFrame(() => orderRef.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      const next = orderRef.current && !orderRef.current.disabled ? orderRef.current :
+        dialog?.querySelector<HTMLButtonElement>('[data-clan-space-order="extract"]:enabled') ??
+        dialog?.querySelector<HTMLButtonElement>('[data-clan-space-order="brace"]:enabled') ??
+        dialog?.querySelector<HTMLButtonElement>('[data-clan-operations-close]:enabled');
+      if (next && !next.closest('[inert]')) next.focus({ preventScroll: true });
+    });
   };
   const stale = !!boardingMission && direct?.key !== boardingMission.key;
   const confirmDirect = () => {
@@ -258,9 +265,9 @@ export default function ClanShipSpaceEncounter({ encounter, onCommand, suspended
     {stale || pendingReceipt ? <div className={styles.outcome} role="alert">
       <p>{stale ? 'Le contact ou l’ordre a changé. Ce rapport ne peut plus être transmis.'
         : 'La sauvegarde du rapport a échoué. La prise attend ta confirmation.'}</p>
-      {!stale && <button type="button" className={styles.back} disabled={suspended}
+      {!stale && <button type="button" className={styles.back} disabled={suspended} autoFocus
         onClick={confirmDirect}>Renvoyer le rapport</button>}
-      <button type="button" className={styles.back} disabled={suspended}
+      <button type="button" className={styles.back} disabled={suspended} autoFocus={stale}
         onClick={() => finishDirect('Rapport écarté. Aucun ordre transmis.')}>Écarter le rapport</button>
     </div> : <Suspense fallback={<p role="status">Les grappins se tendent…</p>}>
       {boardingMission && boardingHunter && <SpaceBoardingV216 mission={boardingMission} hunter={boardingHunter}
