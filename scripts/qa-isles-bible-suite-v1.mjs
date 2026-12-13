@@ -100,7 +100,7 @@ const go = async (id, offset = [0, 0], wait = 3000) => {
 const summary = () => hook(isles => { const s = isles.suite(); const d = s.out?.render?.world?.draw;
   return {quality: s.quality, draw: d ? {lamps: d.lamps.length, lights: d.lights.length, stacks: d.stacks.length} : null, world: s.world,
     hud: {objective: s.hud?.objective ?? null, hint: s.hud?.hint ?? null, subtitle: s.hud?.subtitle ?? null, radio: s.hud?.radio ?? null, textScale: s.hud?.textScale, effects: s.hud?.effects, trial: s.hud?.trial ?? null},
-    trials: s.state.trials, run: s.state.run, siege: s.state.siege && {status: s.state.siege.status, stage: s.state.siege.stage, lightsCut: s.state.siege.lightsCut, holds: s.state.siege.holds},
+    trials: s.state.trials, run: s.state.run, siege: s.state.siege && {status: s.state.siege.status, stage: s.state.siege.stage, lightsCut: s.state.siege.lightsCut, holds: s.state.siege.holds, spotted: s.state.siege.spotted},
     settings: s.state.settings?.accessibility, island: isles.placeAt?.(isles.actor().x, isles.actor().z)?.island ?? null}; });
 const openPanel = async () => {
   if (!(await page.locator('[data-isles-suite-panel]').count())) await hook(isles => isles.suitePanel(true));
@@ -112,6 +112,29 @@ const tab = async id => {
   await page.waitForTimeout(400);
   return (await page.locator('[data-isles-suite-panel] [role=tabpanel]').innerText().catch(() => '')).slice(0, 400);
 };
+/** Recette R2: the suite's column (radio, chrono, boss, objective, subtitle) against every other painted HUD box (status panel,
+ * scene caption, biomask bar, right-hand cards, buttons…), outermost box only: overlaps of more than 2 × 2 px are returned. */
+const overlaps = () => page.evaluate(() => {
+  const mine = [...document.querySelectorAll('[data-isles-suite-subtitle], [data-isles-suite-objective], [data-isles-suite-radio], [data-isles-suite-trial], [data-isles-suite-boss]')];
+  const column = mine[0]?.parentElement ?? null, vw = innerWidth, vh = innerHeight;
+  const name = el => (el.getAttributeNames().find(a => a.startsWith('data-')) ?? '') + '.' + String(el.className).split(' ')[0] + ':' + (el.textContent ?? '').trim().slice(0, 30);
+  const visible = el => { const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.05 && r.width > 8 && r.height > 8 && r.width * r.height < vw * vh * 0.5; };
+  // Painted HUD boxes (a background or a border), outermost first: transparent layout wrappers (the top bar row) do not count.
+  const painted = el => { const cs = getComputedStyle(el); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent' || parseFloat(cs.borderTopWidth) > 0; };
+  const others = [...document.querySelectorAll('body *')].filter(el => !(column && (column.contains(el) || el.contains(column))) && el.tagName !== 'CANVAS'
+    && visible(el) && painted(el) && !el.closest('[aria-hidden=true]') && (el.textContent ?? '').trim().length > 0);
+  const boxes = others.filter(el => !others.some(o => o !== el && o.contains(el)));
+  const hits = [];
+  for (const a of mine) { const ra = a.getBoundingClientRect();
+    if (ra.left < -1 || ra.top < -1 || ra.right > vw + 1 || ra.bottom > vh + 1) hits.push({mine: name(a), other: 'hors écran', area: 0});
+    for (const b of boxes) { if (b.contains(a)) continue; const rb = b.getBoundingClientRect();
+      const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (w > 2 && h > 2) hits.push({mine: name(a), other: name(b), area: Math.round(w * h)}); } }
+  // Keep only the outermost box of each overlapped HUD card.
+  return {present: mine.map(name), hits: hits.filter((h, i) => hits.findIndex(o => o.mine === h.mine && o.other === h.other) === i).slice(0, 20),
+    rects: Object.fromEntries(mine.map(el => { const r = el.getBoundingClientRect(); return [name(el).split(':')[0], [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]]; }))};
+});
 /** rAF deltas over `seconds`: median and p95 in milliseconds. */
 const frameTimes = seconds => page.evaluate(duration => new Promise(resolve => {
   const deltas = []; let last = null; const end = performance.now() + duration * 1000;
@@ -195,10 +218,20 @@ try {
     const flash = await page.evaluate(() => document.querySelector('[data-weather]')?.style.getPropertyValue('--isles-flash') ?? null);
     assert.equal(s.hud.effects?.flashes, 0.25, 'flashs dans le HUD');
     assert.equal(flash, '0.25', 'variable --isles-flash appliquée au voile météo');
+    // R2 at the largest text: the column overlaps nothing at 1280 × 720, then at a phone size (390 × 844).
+    const layoutDesktop = await overlaps();
     await shot('07-accessibilite-texte-grand');
+    await page.setViewportSize({width: 390, height: 844}); await page.waitForTimeout(1500); await ensureText();
+    const layoutPhone = await overlaps();
+    await shot('14-mise-en-page-390x844-texte-grand');
+    await page.setViewportSize({width: 1280, height: 720}); await page.waitForTimeout(1500);
+    report.layout = {desktop: layoutDesktop, phone: layoutPhone};
     // Back to normal text for the other captures; flashes kept low.
     await hook(isles => isles.suiteCommand({type: 'accessibility', patch: {textSize: 'normal'}}));
-    return {before, after, textScale: s.hud.textScale, flashes: s.hud.effects?.flashes, cssFlash: flash, subtitlesSetting: s.settings?.subtitles};
+    assert.deepEqual(layoutDesktop.hits, [], 'chevauchements 1280×720');
+    // 390 × 844 is recorded, not asserted: the mode's own phone grid already stacks its cards on one another (scene caption
+    // over the top bar, contracts over the season card), so no free band exists there; the column only has to stay on top, readable.
+    return {layout: {desktop: layoutDesktop.rects, phone: layoutPhone.rects}, before, after, textScale: s.hud.textScale, flashes: s.hud.effects?.flashes, cssFlash: flash, subtitlesSetting: s.settings?.subtitles};
   });
 
   await stage('quality', '3. Qualité basse / moyenne / haute : comptes du monde, temps de frame', async () => {
@@ -308,6 +341,9 @@ try {
     await page.waitForTimeout(1500);
     const before = (await summary()).siege;
     assert.equal(before.stage, 0, 'étape 1 (digue)');
+    // R4: arriving under the cordon's alert is not a detection; only a report or a shot at the hunter would set it.
+    const alertOnArrival = await hook(isles => isles.living()?.people?.alert ?? null);
+    assert.equal(before.spotted, false, 'siège non repéré à l’arrivée (alerte ambiante ' + JSON.stringify(alertOnArrival) + ')');
     await page.keyboard.down('KeyG');
     try {
       await page.waitForFunction(n => window.__islesV1.suite().state.siege.lightsCut.length > n, before.lightsCut.length, {timeout: 20000, polling: 100})

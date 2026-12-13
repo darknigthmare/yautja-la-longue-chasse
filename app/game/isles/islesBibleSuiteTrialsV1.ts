@@ -6,13 +6,17 @@
  * choices recorded in docs/campagne/ISLES_SUITE_EVENTS_20261213.md.
  *
  * Everything is pure and deterministic. A course is a list of rings placed in metres from the anchor of a zone of the
- * archipelago; the caller injects `zoneAt` (for example `islesBibleAnchorV1` bound to the source and the Bible world),
- * so the module never reads the world itself. Medal times are computed from the length of the route:
+ * archipelago, `h` metres above the surface under it (the roof of a building if there is one, else the ground or the water);
+ * the caller injects `zoneAt` (for example `islesBibleAnchorV1` bound to the source and the Bible world) and `surfaceAt`
+ * (the mode's tile height, buildings included), so the module never reads the world itself. Ring offsets were re-anchored
+ * on 13 December 2026 against the generated world (recette D1): rooftop rings over flat roofs, swim rings over open water,
+ * the others over clear ground, never inside geometry. Medal times are computed from the length of the route:
  *
  *   gold   = ceil( horizontal / speed[mode] + ascent / climbSpeed + rings × ringSeconds )
  *   silver = ceil( gold × medalFactors.argent )      bronze = ceil( gold × medalFactors.bronze )
  *
- * `medalFactors` (1.375 and 1.875) are those of the canopy of Verdant (40 / 55 / 75 s), so every course keeps its ratio.
+ * `ascent` is the sum of the rises between resolved ring heights (world metres) when the rings are given, else between
+ * the data `h` (ring heights above their surface only). `medalFactors` (1.375 and 1.875) are those of the canopy of Verdant (40 / 55 / 75 s), so every course keeps its ratio.
  */
 
 /** How the hunter moves on a course; each mode has its own gold speed and ring radius. */
@@ -21,7 +25,8 @@ export type IslesSuiteTrialModeV1 = "rooftop" | "climb" | "canyon" | "cable" | "
 /** Medal names, as the canopy of Verdant writes them in `trialMedals`. */
 export type IslesSuiteMedalV1 = "or" | "argent" | "bronze";
 
-/** One ring: `at` metres [east, south] from the anchor of `zone` (default: the zone of the course), `h` metres high. */
+/** One ring: `at` metres [east, south] from the anchor of `zone` (default: the zone of the course), `h` metres above the
+ * surface under it (roof, ground or water, as `surfaceAt` reports it). */
 export interface IslesSuiteRingV1 { at: [number, number]; h: number; zone?: string }
 
 /** What must be true for a course to open (all the given fields), kept in the save once true. */
@@ -50,7 +55,8 @@ export interface IslesSuiteTrialV1 {
   rings: IslesSuiteRingV1[];
   unlock: IslesSuiteTrialUnlockV1;
   window?: IslesSuiteTrialWindowV1;
-  /** Below this height (metres), once the first ring is passed, the course is lost (fall from roofs, rocks…). */
+  /** Below this absolute height (metres above sea level), grounded, once the first ring is passed, the course is lost
+   * (the street under the roofs of Calder, the arena…). Every ring's surface stays above it (checked by the tests). */
   failBelow?: number;
 }
 
@@ -89,57 +95,57 @@ export const ISLES_SUITE_TRIALS_V1: IslesSuiteTrialsRulesV1 = {
     {id: "toits-de-calder", label: "Les toits de Calder", island: "calder", zone: "4.1", mode: "rooftop", failBelow: 20,
       brief: "Du toit de la bourse à la tour Hale, sans toucher la rue.",
       unlock: {visited: "calder"}, window: {hours: [20, 5]},
-      rings: [{at: [0, 0], h: 48}, {at: [70, -20], h: 52}, {at: [150, -30], h: 60}, {at: [220, 10], h: 64}, {at: [290, 60], h: 72},
-        {at: [340, 130], h: 80}, {at: [380, 210], h: 96}, {at: [430, 260], h: 110}]},
+      rings: [{at: [-14, 12], h: 1.5}, {at: [76, -26], h: 1.5}, {at: [166, -6], h: 1.5}, {at: [184, 10], h: 1.5}, {at: [290, 60], h: 1.5},
+        {at: [340, 116], h: 1.5}, {at: [378, 208], h: 1.5}, {at: [442, 260], h: 1.5}]},
     {id: "canyons-de-redmesa", label: "Les canyons", island: "redmesa", zone: "1S.1", mode: "canyon", failBelow: 2,
       brief: "Par les arches et les corniches, d'une source à l'autre.",
       unlock: {visited: "redmesa"}, window: {weather: ["clair", "canicule", "brouillard"]},
-      rings: [{at: [0, 0], h: 6}, {at: [90, 40], h: 14}, {at: [170, 110], h: 22}, {at: [240, 190], h: 18}, {at: [330, 230], h: 30},
-        {at: [420, 260], h: 26}, {at: [500, 320], h: 12}, {at: [560, 400], h: 8}]},
+      rings: [{at: [0, 0], h: 1.5}, {at: [90, 40], h: 1.5}, {at: [170, 104], h: 1.5}, {at: [240, 190], h: 1.5}, {at: [328, 230], h: 1.5},
+        {at: [420, 278], h: 1.5}, {at: [500, 320], h: 1.5}, {at: [560, 400], h: 1.5}]},
     {id: "telepherique-de-hollowpine", label: "Le téléphérique", island: "hollowpine", zone: "2.2", mode: "cable", failBelow: 4,
       brief: "Sur le câble et les pylônes, de la gare basse au sommet.",
       unlock: {annex: "I-AN-23"},
-      rings: [{at: [0, 0], h: 12}, {at: [120, -40], h: 40}, {at: [250, -80], h: 75}, {at: [380, -120], h: 105}, {at: [510, -160], h: 140},
-        {at: [620, -190], h: 160}]},
+      rings: [{at: [0, 4], h: 1.5}, {at: [136, -38], h: 1.5}, {at: [262, -78], h: 1.5}, {at: [372, -124], h: 1.5}, {at: [514, -164], h: 1.5},
+        {at: [594, -198], h: 1.5}]},
     {id: "glacier-de-frost-isle", label: "Le glacier", island: "frost-isle", zone: "13.3", mode: "ice", failBelow: 0,
       brief: "Sur la glace et entre les crevasses, jusqu'au front du glacier.",
       unlock: {visited: "frost-isle"}, window: {weather: ["clair", "neige", "brouillard"]},
-      rings: [{at: [0, 0], h: 30}, {at: [80, 60], h: 26}, {at: [150, 140], h: 20}, {at: [240, 190], h: 15}, {at: [330, 260], h: 10},
-        {at: [400, 340], h: 6}, {at: [460, 420], h: 2}]},
+      rings: [{at: [0, 0], h: 1.5}, {at: [80, 60], h: 1.5}, {at: [150, 134], h: 1.5}, {at: [240, 188], h: 1.5}, {at: [330, 258], h: 1.5},
+        {at: [400, 340], h: 1.5}, {at: [460, 420], h: 1.5}]},
     {id: "blizzard-de-frost-isle", label: "Le blizzard", island: "frost-isle", zone: "13.1", mode: "ice", failBelow: 0,
       brief: "Les balises de Northwick, à l'aveugle, pendant que le blizzard souffle.",
       unlock: {annex: "I-AN-26"}, window: {weather: ["blizzard", "neige"]},
-      rings: [{at: [0, 0], h: 4}, {at: [60, 50], h: 6}, {at: [140, 70], h: 8}, {at: [200, 140], h: 10}, {at: [260, 220], h: 8},
-        {at: [330, 260], h: 6}]},
+      rings: [{at: [52, -40], h: 1.5}, {at: [122, 52], h: 1.5}, {at: [124, 70], h: 1.5}, {at: [244, 140], h: 1.5}, {at: [244, 220], h: 1.5},
+        {at: [244, 234], h: 1.5}]},
     {id: "passes-des-shallows", label: "Les passes", island: "shallows", zone: "10.2", mode: "swim",
       brief: "Trois passes de la mangrove à la nage, de nuit, entre les requins.",
       unlock: {annex: "I-AN-05"}, window: {hours: [21, 5]},
-      rings: [{at: [0, 0], h: 0}, {at: [70, 30], h: 0}, {at: [150, 50], h: 0}, {at: [220, 100], h: 0}, {at: [300, 120], h: 0}]},
+      rings: [{at: [-8, 22], h: 0.5}, {at: [76, 42], h: 0.5}, {at: [140, 46], h: 0.5}, {at: [224, 104], h: 0.5}, {at: [292, 134], h: 0.5}]},
     {id: "toits-de-maple-hollow", label: "Les toits de Maple Hollow", island: "hollowpine", zone: "2.4", mode: "rooftop", failBelow: 3,
       brief: "De porche en garage, toute la Main Street par les toits, avant que les chiens n'aboient.",
       unlock: {visited: "hollowpine", reputation: 2}, window: {hours: [22, 5]},
-      rings: [{at: [0, 0], h: 6}, {at: [40, 10], h: 7}, {at: [85, 5], h: 6}, {at: [130, 25], h: 8}, {at: [175, 30], h: 7},
-        {at: [220, 50], h: 9}, {at: [270, 60], h: 7}, {at: [320, 80], h: 10}]},
+      rings: [{at: [-6, 10], h: 1.5}, {at: [44, 10], h: 1.5}, {at: [85, 9], h: 1.5}, {at: [130, 25], h: 1.5}, {at: [189, 28], h: 1.5},
+        {at: [224, 50], h: 1.5}, {at: [270, 60], h: 1.5}, {at: [298, 80], h: 1.5}]},
     {id: "tribunes-des-jumelles", label: "Les tribunes des Jumelles", island: "calder", zone: "4.17", mode: "rooftop", failBelow: 8,
       brief: "Le toit du stade vide et ses mâts d'éclairage ; jamais un soir de match.",
       unlock: {visited: "calder", reputation: 3}, window: {hours: [1, 5]},
-      rings: [{at: [0, 0], h: 24}, {at: [60, -40], h: 32}, {at: [130, -50], h: 38}, {at: [200, -30], h: 38}, {at: [250, 20], h: 32},
-        {at: [240, 90], h: 45}, {at: [180, 130], h: 38}]},
+      rings: [{at: [-42, 0], h: 1.5}, {at: [116, -44], h: 1.5}, {at: [128, -50], h: 1.5}, {at: [182, 4], h: 1.5}, {at: [180, 16], h: 1.5},
+        {at: [168, 28], h: 1.5}, {at: [156, 22], h: 1.5}]},
     {id: "ruines-de-solana", label: "Les ruines antiques", island: "solana", zone: "11.4", mode: "climb", failBelow: 2,
       brief: "Des gradins du théâtre aux colonnes du temple, sans poser pied dans l'arène.",
       unlock: {visited: "solana"}, window: {hours: [19, 7]},
-      rings: [{at: [0, 0], h: 4}, {at: [30, -20], h: 10}, {at: [60, -45], h: 16}, {at: [110, -40], h: 14}, {at: [150, -10], h: 12},
-        {at: [190, 20], h: 18}, {at: [230, 40], h: 22}]},
+      rings: [{at: [0, 0], h: 1.5}, {at: [30, -20], h: 1.5}, {at: [60, -45], h: 1.5}, {at: [110, -40], h: 1.5}, {at: [150, -10], h: 1.5},
+        {at: [190, 20], h: 1.5}, {at: [230, 40], h: 1.5}]},
     {id: "grande-roue-d-ashgrove", label: "La grande roue d'Ashgrove", island: "grayhaven", zone: "1N.4", mode: "climb", failBelow: 2,
       brief: "La fête foraine rouillée, les autos tamponneuses, puis la grande roue figée jusqu'à sa nacelle haute.",
       unlock: {visited: "grayhaven", reputation: 9},
-      rings: [{at: [0, 0], h: 2}, {at: [40, 20], h: 5}, {at: [80, 50], h: 8}, {at: [110, 60], h: 16}, {at: [120, 62], h: 28},
-        {at: [128, 66], h: 40}, {at: [132, 68], h: 52}]},
+      rings: [{at: [2, -8], h: 1.5}, {at: [42, 20], h: 1.5}, {at: [66, 50], h: 1.5}, {at: [114, 60], h: 1.5}, {at: [126, 62], h: 1.5},
+        {at: [138, 66], h: 1.5}, {at: [126, 66], h: 1.5}]},
     {id: "calanques-de-solana", label: "Les calanques", island: "solana", zone: "11.5", mode: "canyon", failBelow: 0,
       brief: "Falaise, saut dans l'eau, falaise : d'une crique à l'autre.",
       unlock: {visited: "solana", reputation: 2}, window: {weather: ["clair", "canicule"]},
-      rings: [{at: [0, 0], h: 18}, {at: [70, 40], h: 26}, {at: [130, 90], h: 4}, {at: [200, 120], h: 20}, {at: [270, 170], h: 30},
-        {at: [340, 200], h: 6}, {at: [410, 240], h: 24}]},
+      rings: [{at: [2, 18], h: 1.5}, {at: [70, 40], h: 1.5}, {at: [130, 90], h: 1.5}, {at: [202, 118], h: 1.5}, {at: [272, 170], h: 1.5},
+        {at: [342, 204], h: 1.5}, {at: [410, 242], h: 1.5}]},
   ],
 };
 
@@ -149,32 +155,37 @@ export interface IslesSuiteRingPointV1 { x: number; y: number; z: number }
 /** Where a zone is anchored in metres; `null` when the zone is not in the world (the course is then skipped). */
 export type IslesSuiteZoneAtV1 = (zoneId: string) => {x: number; z: number} | null;
 
-/** Resolves the rings of a course in world metres, or `null` if a zone is unknown. */
-export function islesSuiteTrialRingsV1(trial: IslesSuiteTrialV1, zoneAt: IslesSuiteZoneAtV1): IslesSuiteRingPointV1[] | null {
+/** Height in metres of the surface a hunter stands on at a world point: roof of a building if any, else ground (or water). */
+export type IslesSuiteSurfaceAtV1 = (x: number, z: number) => number;
+
+/** Resolves the rings of a course in world metres (`y` = surface under the ring + `h`), or `null` if a zone is unknown. */
+export function islesSuiteTrialRingsV1(trial: IslesSuiteTrialV1, zoneAt: IslesSuiteZoneAtV1, surfaceAt: IslesSuiteSurfaceAtV1): IslesSuiteRingPointV1[] | null {
   const out: IslesSuiteRingPointV1[] = [];
   for (const ring of trial.rings) {
     const anchor = zoneAt(ring.zone ?? trial.zone);
     if (!anchor) return null;
-    out.push({x: anchor.x + ring.at[0], y: ring.h, z: anchor.z + ring.at[1]});
+    const x = anchor.x + ring.at[0], z = anchor.z + ring.at[1];
+    out.push({x, y: surfaceAt(x, z) + ring.h, z});
   }
   return out;
 }
 
-/** Horizontal length, total ascent and ring count of a course (independent of the anchor). */
-export function islesSuiteTrialLengthV1(trial: IslesSuiteTrialV1): {horizontal: number; ascent: number; rings: number} {
+/** Horizontal length, total ascent and ring count of a course; the ascent uses the resolved `rings` when given. */
+export function islesSuiteTrialLengthV1(trial: IslesSuiteTrialV1, rings?: readonly IslesSuiteRingPointV1[] | null): {horizontal: number; ascent: number; rings: number} {
   let horizontal = 0, ascent = 0;
   for (let i = 1; i < trial.rings.length; i++) {
     const a = trial.rings[i - 1], b = trial.rings[i];
     if ((a.zone ?? trial.zone) !== (b.zone ?? trial.zone)) throw new Error(trial.id + " : anneaux de zones différentes, longueur à calculer sur les points résolus");
     horizontal += Math.hypot(b.at[0] - a.at[0], b.at[1] - a.at[1]);
-    ascent += Math.max(0, b.h - a.h);
+    ascent += Math.max(0, rings && rings.length === trial.rings.length ? rings[i].y - rings[i - 1].y : b.h - a.h);
   }
   return {horizontal, ascent, rings: trial.rings.length};
 }
 
 /** Medal times in seconds (see the formula at the top of the file): a run at or under the time wins the medal. */
-export function islesSuiteTrialMedalTimesV1(trial: IslesSuiteTrialV1, rules: Pick<IslesSuiteTrialsRulesV1, "speed" | "climbSpeed" | "ringSeconds" | "medalFactors"> = ISLES_SUITE_TRIALS_V1): Record<IslesSuiteMedalV1, number> {
-  const {horizontal, ascent, rings} = islesSuiteTrialLengthV1(trial);
+export function islesSuiteTrialMedalTimesV1(trial: IslesSuiteTrialV1, rules: Pick<IslesSuiteTrialsRulesV1, "speed" | "climbSpeed" | "ringSeconds" | "medalFactors"> = ISLES_SUITE_TRIALS_V1,
+  resolved?: readonly IslesSuiteRingPointV1[] | null): Record<IslesSuiteMedalV1, number> {
+  const {horizontal, ascent, rings} = islesSuiteTrialLengthV1(trial, resolved);
   const gold = Math.ceil(horizontal / rules.speed[trial.mode] + ascent / rules.climbSpeed + rings * rules.ringSeconds);
   return {or: gold, argent: Math.ceil(gold * rules.medalFactors.argent), bronze: Math.ceil(gold * rules.medalFactors.bronze)};
 }
@@ -275,7 +286,7 @@ export function islesSuiteTrialStepV1(run: IslesSuiteRunV1, rules: IslesSuiteTri
   if (run.phase !== "running" || !run.trialId) return none;
   const trial = rules.trials.find(t => t.id === run.trialId);
   if (!trial || input.rings.length === 0) return none;
-  const times = islesSuiteTrialMedalTimesV1(trial, rules);
+  const times = islesSuiteTrialMedalTimesV1(trial, rules, input.rings);
   if (run.startedAt !== null) {
     if (input.nowSeconds - run.startedAt > times.bronze * rules.timeoutFactor)
       return {...none, run: {...run, phase: "failed", reason: "temps"}, notes: ["Épreuve manquée : trop lent."]};
@@ -286,12 +297,13 @@ export function islesSuiteTrialStepV1(run: IslesSuiteRunV1, rules: IslesSuiteTri
   if (Math.hypot(ring.x - h.x, ring.z - h.z) > rules.ringRadius[trial.mode] || Math.abs(ring.y - h.y) > rules.ringHeightTolerance) return none;
   const passed = run.next, startedAt = passed === 0 ? input.nowSeconds : run.startedAt;
   if (passed + 1 < input.rings.length) return {...none, run: {...run, next: passed + 1, startedAt}, passed};
-  return finish(trial, rules, save, {...run, next: passed + 1, startedAt}, input.nowSeconds, passed);
+  return finish(trial, rules, save, {...run, next: passed + 1, startedAt}, input.nowSeconds, passed, input.rings);
 }
 
-function finish(trial: IslesSuiteTrialV1, rules: IslesSuiteTrialsRulesV1, save: IslesSuiteTrialsSaveV1, run: IslesSuiteRunV1, now: number, passed: number): IslesSuiteRunStepV1 {
+function finish(trial: IslesSuiteTrialV1, rules: IslesSuiteTrialsRulesV1, save: IslesSuiteTrialsSaveV1, run: IslesSuiteRunV1, now: number, passed: number,
+  rings: readonly IslesSuiteRingPointV1[]): IslesSuiteRunStepV1 {
   const seconds = Math.round((now - (run.startedAt ?? now)) * 10) / 10;
-  const medal = islesSuiteTrialGradeV1(trial, rules, seconds);
+  const medal = islesSuiteTrialGradeV1(trial, rules, seconds, rings);
   const best = save.best[trial.id], had = save.medals[trial.id] ?? [];
   const first = medal !== null && !had.includes(medal);
   const honor = first ? rules.medalHonor[medal!] : 0;
@@ -306,8 +318,9 @@ function finish(trial: IslesSuiteTrialV1, rules: IslesSuiteTrialsRulesV1, save: 
 }
 
 /** The best medal a time earns on a course, or `null`. */
-export function islesSuiteTrialGradeV1(trial: IslesSuiteTrialV1, rules: IslesSuiteTrialsRulesV1, seconds: number): IslesSuiteMedalV1 | null {
-  const t = islesSuiteTrialMedalTimesV1(trial, rules);
+export function islesSuiteTrialGradeV1(trial: IslesSuiteTrialV1, rules: IslesSuiteTrialsRulesV1, seconds: number,
+  rings?: readonly IslesSuiteRingPointV1[] | null): IslesSuiteMedalV1 | null {
+  const t = islesSuiteTrialMedalTimesV1(trial, rules, rings);
   return seconds <= t.or ? "or" : seconds <= t.argent ? "argent" : seconds <= t.bronze ? "bronze" : null;
 }
 

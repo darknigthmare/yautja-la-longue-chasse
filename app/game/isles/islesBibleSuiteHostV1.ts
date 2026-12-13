@@ -109,6 +109,15 @@ export interface IslesBibleSuiteIslandsStateV1 {
   active: IslesSuiteMissionProgressV1 | null;
 }
 
+/**
+ * Whether people really detected the hunter this frame (recette R4, 13 December 2026): a person gave the alarm after
+ * watching him (`report`, islesPeopleV1) or fired at him (`shot` without a secondary `targetId`). The ambient alert of
+ * an island (the ARGOS cordon keeps Ironhook at 5) is not a detection, so `spotted` is fed from these events only.
+ */
+export function islesBibleSuiteSpottedV1(events: readonly {type: string; targetId?: string}[]): boolean {
+  return events.some(e => e.type === "report" || e.type === "shot" && !e.targetId);
+}
+
 /** Everything the suite holds for one world. Transient parts (run, events, radio line, caches) are not saved. */
 export interface IslesBibleSuiteStateV1 {
   v: 1;
@@ -117,6 +126,8 @@ export interface IslesBibleSuiteStateV1 {
   trials: IslesSuiteTrialsSaveV1;
   run: IslesSuiteRunV1;
   runRings: IslesSuiteRingPointV1[] | null;
+  /** Resolved rings of each course (the world does not move), filled the first time a course is resolved. Not saved. */
+  trialRings: Record<string, IslesSuiteRingPointV1[]>;
   events: IslesSuiteActiveEventV1[];
   /** Game hour of the last events draw (-1: never). */
   eventsHour: number;
@@ -237,7 +248,7 @@ export function createIslesBibleSuiteV1(saved: unknown, ctx: IslesBibleSuiteCont
   return {
     v: 1, seed,
     rewards: normalizeIslesSuiteRewardsV1(s?.rewards),
-    trials, run: createIslesSuiteRunV1(), runRings: null,
+    trials, run: createIslesSuiteRunV1(), runRings: null, trialRings: {},
     events: [], eventsHour: -1, eventsDone: strings(s?.eventsDone), eventTally: {},
     radio: createIslesSuiteRadioV1(), radioLine: null,
     rivals: normalizeIslesSuiteRivalsV1(s?.rivals, HUNTERS.rivals, seed, ctx.zones), rivalsView: [],
@@ -350,6 +361,8 @@ export interface IslesBibleSuiteInputV1 {
   zone?: string | null;
   inside?: string | null;
   zoneAt: (zoneId: string) => {x: number; z: number} | null;
+  /** Height of the surface a hunter stands on (roof of a building, else ground); trial rings sit `h` above it. 0 when omitted. */
+  surfaceAt?: (x: number, z: number) => number;
   placeAt?: (placeId: string) => {x: number; z: number} | null;
   hunter: {x: number; y: number; z: number; grounded: boolean; cloaked: boolean; health: number};
   honor: number;
@@ -552,14 +565,15 @@ export function stepIslesBibleSuiteV1(state: IslesBibleSuiteStateV1, input: Isle
     }
   }
   if (s.run.phase === "running" && s.run.trialId && s.runRings) {
-    const trial = ISLES_SUITE_TRIALS_V1.trials.find(t => t.id === s.run.trialId)!, times = islesSuiteTrialMedalTimesV1(trial);
+    const trial = ISLES_SUITE_TRIALS_V1.trials.find(t => t.id === s.run.trialId)!, times = islesSuiteTrialMedalTimesV1(trial, ISLES_SUITE_TRIALS_V1, s.runRings);
     out.hud.trial = {label: trial.label, seconds: s.run.startedAt === null ? 0 : now - s.run.startedAt, next: s.run.next, rings: s.runRings.length, ...times};
     out.render.trialRings.push({trialId: trial.id, rings: s.runRings, next: s.run.next, start: false});
   } else if (island && !input.inside) {
     for (const trial of ISLES_SUITE_TRIALS_V1.trials) {
       if (trial.island !== island || !islesSuiteTrialUnlockedV1(trial, s.trials, trialCtx) || !islesSuiteTrialInWindowV1(trial, trialCtx)) continue;
-      const rings = islesSuiteTrialRingsV1(trial, input.zoneAt);
+      const rings = s.trialRings[trial.id] ?? islesSuiteTrialRingsV1(trial, input.zoneAt, input.surfaceAt ?? (() => 0));
       if (!rings) continue;
+      if (input.surfaceAt) s.trialRings[trial.id] = rings;
       out.render.trialRings.push({trialId: trial.id, rings: rings.slice(0, 1), next: 0, start: true});
       if (Math.hypot(rings[0].x - input.hunter.x, rings[0].z - input.hunter.z) > ISLES_BIBLE_SUITE_HOST_V1.trialStartMeters) continue;
       out.hud.hint = "G : commencer l’épreuve « " + trial.label + " » — " + trial.brief;
@@ -896,7 +910,8 @@ export function islesBibleSuiteTrialListV1(state: IslesBibleSuiteStateV1, ctx: {
   times: Record<IslesSuiteMedalV1, number>}[] {
   const c = {visited: [...ctx.visited], reputation: ctx.reputation, hour: ctx.hour, weather: ctx.weather ?? ""};
   return ISLES_SUITE_TRIALS_V1.trials.map(t => ({id: t.id, label: t.label, island: t.island, brief: t.brief, unlocked: islesSuiteTrialUnlockedV1(t, state.trials, c),
-    inWindow: islesSuiteTrialInWindowV1(t, c), best: state.trials.best[t.id] ?? null, medals: state.trials.medals[t.id] ?? [], times: islesSuiteTrialMedalTimesV1(t)}));
+    inWindow: islesSuiteTrialInWindowV1(t, c), best: state.trials.best[t.id] ?? null, medals: state.trials.medals[t.id] ?? [],
+    times: islesSuiteTrialMedalTimesV1(t, ISLES_SUITE_TRIALS_V1, state.trialRings?.[t.id])}));
 }
 
 /** Whether a person type may ever be a spawn target (children never). */

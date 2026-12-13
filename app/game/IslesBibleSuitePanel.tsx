@@ -48,8 +48,11 @@ function Radial({radial}: {radial: NonNullable<IslesBibleSuiteHudV1["radial"]>})
 export function IslesBibleSuiteStrip({hud}: {hud: IslesBibleSuiteHudV1}) {
   const scale = {"--suite-text": String(hud.textScale)} as CSSProperties;
   const t = hud.trial;
+  // Recette R2 (13 December 2026): radio, chrono, boss, objective and subtitle stack in one top-centre column between the
+  // status panel (left) and the right-hand cards, above the scene caption and the biomask bar, so none covers another.
   return <>
-    {hud.radio ? <p className={styles.radio} style={scale} aria-live="polite" data-isles-suite-radio>Radio des Îles · {hud.radio}</p> : null}
+    <div className={styles.stack}>
+    {hud.radio ? <p className={styles.radio} style={scale} aria-live="polite" data-isles-suite-radio>{hud.radio}</p> : null}
     {hud.subtitles && hud.subtitle ? <p className={styles.subtitle} style={scale} aria-live="polite" data-isles-suite-subtitle={hud.subtitle.speaker}>
       <b>{hud.subtitle.speaker}</b>{hud.subtitle.gesture ? <i> ({hud.subtitle.gesture})</i> : null} : {hud.subtitle.text}</p> : null}
     {hud.objective || hud.hint || hud.combatForbidden ? <div className={styles.objective} style={scale} data-isles-suite-objective>
@@ -59,9 +62,10 @@ export function IslesBibleSuiteStrip({hud}: {hud: IslesBibleSuiteHudV1}) {
     </div> : null}
     {hud.boss ? <p className={styles.boss} style={scale} data-isles-suite-boss={hud.boss.label}><b>{hud.boss.label}</b> · {hud.boss.phase}
       <meter min={0} max={1} low={0.25} value={hud.boss.health01} /> {Math.round(hud.boss.health01 * 100)} %</p> : null}
-    {hud.radial ? <Radial radial={hud.radial} /> : null}
     {t ? <p className={styles.chrono} style={scale} data-isles-suite-trial={t.label} data-medal={t.seconds <= t.or ? "or" : t.seconds <= t.argent ? "argent" : t.seconds <= t.bronze ? "bronze" : "none"}>
       {t.label} · <b>{islesSuiteChronoTextV1(t.seconds)}</b> · anneau {Math.min(t.next + 1, t.rings)}/{t.rings} · or {islesSuiteChronoTextV1(t.or)} · argent {islesSuiteChronoTextV1(t.argent)} · bronze {islesSuiteChronoTextV1(t.bronze)}</p> : null}
+    </div>
+    {hud.radial ? <Radial radial={hud.radial} /> : null}
   </>;
 }
 

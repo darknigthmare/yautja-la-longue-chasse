@@ -170,3 +170,20 @@ test('lair panel, upgrade and ship destinations use the rewards', () => {
   assert.equal(H.islesBibleSuiteLairPanelV1(up.state, lair, [lair]).level, 1);
   assert.equal(H.useIslesBibleSuiteLairServiceV1(up.state, lair, 'heal', [lair]).heal, 1);
 });
+
+test('recette R4: the siege is spotted only by a real detection after it starts, never by the ambient alert of Ironhook', () => {
+  // The feed: a report or a shot at the hunter is a detection; a shot at a secondary target, a panic or reinforcements are not.
+  assert.equal(H.islesBibleSuiteSpottedV1([]), false);
+  assert.equal(H.islesBibleSuiteSpottedV1([{type: 'panic'}, {type: 'reinforcements'}, {type: 'shot', targetId: 'drone'}]), false);
+  assert.equal(H.islesBibleSuiteSpottedV1([{type: 'report'}]), true);
+  assert.equal(H.islesBibleSuiteSpottedV1([{type: 'shot'}]), true);
+  // Arrival on Ironhook under the cordon's alert: running siege, not spotted.
+  let s = H.startIslesBibleSuiteSiegeV1(fresh(11), {hunters: 1});
+  const at = {island: 'ironhook', visited: ['ironhook'], openIslands: ['ironhook'], alertOf: () => 5};
+  for (let i = 0; i < 5; i++) s = H.stepIslesBibleSuiteV1(s, input({...at, dt: 0.5, nowSeconds: 1000 + i, spotted: false})).state;
+  assert.equal(s.siege.status, 'running');
+  assert.equal(s.siege.spotted, false);
+  // A real detection at the digue then counts.
+  s = H.stepIslesBibleSuiteV1(s, input({...at, dt: 0.5, nowSeconds: 1010, spotted: true})).state;
+  assert.equal(s.siege.spotted, true);
+});

@@ -189,7 +189,7 @@ import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeiling
 // settings, onboarding, siege of Ironhook and island missions, behind one host (islesBibleSuiteHostV1.ts).
 import {ISLES_BIBLE_SUITE_HOST_V1, createIslesBibleSuiteV1, islesBibleSuiteFilterOldSiegeV1, islesBibleSuiteSaveV1, islesBibleSuiteTargetableV1, islesBibleSuiteZonesV1,
   prepareIslesBibleSuiteWorldV1, startIslesBibleSuiteSiegeV1, stepIslesBibleSuiteV1, type IslesBibleSuiteKillV1, type IslesBibleSuiteOutV1,
-  type IslesBibleSuiteStateV1, type IslesBibleSuiteWorldV1} from "./isles/islesBibleSuiteHostV1";
+  islesBibleSuiteSpottedV1, type IslesBibleSuiteStateV1, type IslesBibleSuiteWorldV1} from "./isles/islesBibleSuiteHostV1";
 import {ISLES_BIBLE_SUITE_UI_V1, islesSuiteCacheLootV1, islesSuiteMarkerColorV1, islesSuiteOutlineV1, islesSuiteTradeableTrophyV1} from "./isles/islesBibleSuiteUiV1";
 import {ISLES_SUITE_HUNTERS_RULES_V1, islesSuiteTharBossRulesV1} from "./isles/islesBibleSuiteHuntersV1";
 import {ISLES_SUITE_EVENTS_V1} from "./isles/islesBibleSuiteEventsV1";
@@ -274,17 +274,22 @@ const suiteTharDef = islesSuiteTharBossRulesV1(bossesJson as unknown as IslesBos
 /** Local key of the graphics quality of the suite's draw lists (a device preference, not a world's). */
 const SUITE_QUALITY_KEY = "islesV1.suiteQuality";
 const SUITE_ROUTE_OF_LINE: Readonly<Record<string, string>> = {bus: "road", camion: "road", pickup: "road", train: "rail", "train-fret": "rail", metro: "metro", motoneige: "track"};
+/** Recette R1 (13 December 2026): a road link between two urban zones (stamp of islesArchipelagoV1.json) is traced as a
+ * street, so it carries the street lamps of islesBibleWorldInfraV1.json (`lampEvery`); country roads stay unlit. */
+const SUITE_URBAN_STAMPS: ReadonlySet<string> = new Set(["city", "town", "suburb"]);
 /** The world of the Bible suite, prepared once per load of the archipelago: infra draw lists, road traces between the stops
  * of the living lines, zone points, and the places below to append to the underground registry (islesBibleSuiteHostV1). */
 function prepareSuiteWorldV1(seed: number): IslesBibleSuiteWorldV1 {
   const source = archipelagoJson as unknown as IslesArchipelagoSourceV1;
   const links: {id: string; type: string; from: [number, number]; to: [number, number]}[] = [];
+  const stampOf = new Map<string, string>(source.islands.flatMap(island => island.zones.map(zone => [zone.id, (zone as {stamp?: string}).stamp ?? ""] as [string, string])));
   for (const line of (livingJson as unknown as {lines: {id: string; kind: string; stops: string[]}[]}).lines) {
     const type = SUITE_ROUTE_OF_LINE[line.kind];
     if (!type) continue;
     for (let i = 1; i < line.stops.length; i++) {
       const a = islesBibleAnchorV1(source, bibleWorld, line.stops[i - 1]), b = islesBibleAnchorV1(source, bibleWorld, line.stops[i]);
-      if (a && b && a.island === b.island) links.push({id: line.id + ":" + i, type, from: [a.x, a.z], to: [b.x, b.z]});
+      const urban = type === "road" && [line.stops[i - 1], line.stops[i]].every(id => SUITE_URBAN_STAMPS.has(stampOf.get(id) ?? ""));
+      if (a && b && a.island === b.island) links.push({id: line.id + ":" + i, type: urban ? "street" : type, from: [a.x, a.z], to: [b.x, b.z]});
     }
   }
   return prepareIslesBibleSuiteWorldV1({source, world: bibleWorld, infra: suiteInfraJson as unknown as IslesBibleInfraV1, links, seed,
@@ -2024,6 +2029,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3); living.hurtAt = seconds;} }
           if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; }
+          if (islesBibleSuiteSpottedV1([event])) suiteSpotted = true;
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
           if (event.type === "armed") {
@@ -2747,14 +2753,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           } else suiteSiegeHits.length = 0;
           const tharFighting = suite.thar.status === "fighting";
           const r = stepIslesBibleSuiteV1(suite, {dt, nowSeconds: worldSeconds, worldHours: hours, hour: hourNow, night, weather: living.weather?.type ?? null,
-            alertOf: id => id === islandId ? alertNow : 0, island: islandId || null, zone: place?.zone ?? null, inside: inside?.placeId ?? null, zoneAt,
+            alertOf: id => id === islandId ? alertNow : 0, island: islandId || null, zone: place?.zone ?? null, inside: inside?.placeId ?? null, zoneAt, surfaceAt: (x, z) => heightAtV1(map, ...tileAtV1(map, x, z)),
             placeAt: placeId => placePoint(placeId),
             hunter: {x: actor.x, y: actor.y, z: actor.z, grounded: actor.grounded, cloaked: actor.cloaked, health: Math.max(0, living.health) / armor.maxHealth},
             honor: worldProfile.honor, badBlood: !!bible && islesBibleViewV1(bible, {nowMs: 0, worldSeconds}).standing.badBlood, reputation: level, visited: suiteVisited,
             discoveredLairs: worldProfile.lairs, openIslands: suiteOpenIslands(),
             missionsDone: worldProfile.missions, storyFlags, graySentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null, grayTraces: gray.traces,
             kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree, holding: held("KeyG"),
-            attacked: suiteAttacked, spotted: suiteSpotted || alertNow >= 2, civilHurt: suiteCivil, vehiclesDestroyed: suiteVehicles.splice(0),
+            attacked: suiteAttacked, spotted: suiteSpotted, civilHurt: suiteCivil, vehiclesDestroyed: suiteVehicles.splice(0),
             hurt: suiteHurt, seenByRestes, restesHurt: suiteRestesHurt, rescued: suiteRescued,
             prey: suitePrey, markedPreyId, canStand: (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)), quality: suiteQuality, world: suiteWorld, freeHunt: !living.mission.id,
             onboarding: {snapshot, events: suiteOnboardingEvents.splice(0), keyLabel: action => islesActionKeyLabelV1(suite!.settings.bindings, action)},
@@ -3143,7 +3149,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // The Bible suite: rival hunters, Thar-Kesh, trial rings, infra by quality, Grayhaven decor; then its props and siege vehicles.
       if(suite&&suiteOut){
         const access=suite.settings.accessibility;
-        islesBibleSuiteEntitiesV1(suiteUi,suiteOut,list,{hunter:actor,heightAt:(x,z)=>heightAtV1(map,...tileAtV1(map,x,z)),quality:suiteQuality,square:suiteSquare,altar:huntAltar,inside:!!inside,colorMode:access.colorMode});
+        islesBibleSuiteEntitiesV1(suiteUi,suiteOut,list,{hunter:actor,heightAt:(x,z)=>heightAtV1(map,...tileAtV1(map,x,z)),
+          lampOk:(x,z)=>{const [tx,tz]=tileAtV1(map,x,z),k=kindAtV1(map,tx,tz);return isWalkableV1(map,tx,tz)&&k!=="water"&&k!=="building";},quality:suiteQuality,square:suiteSquare,altar:huntAltar,inside:!!inside,colorMode:access.colorMode});
         // Reinforced outlines (Bible §6): a ring under the hunter, the armed people and the non-combatants near him, in their marker colours.
         if(access.strongOutlines&&living){
           islesSuiteOutlineV1(suiteUi,list,"me",actor.x,actor.y+.05,actor.z,islesSuiteMarkerColorV1("allie",access.colorMode));

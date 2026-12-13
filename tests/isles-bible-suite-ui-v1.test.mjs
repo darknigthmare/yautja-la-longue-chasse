@@ -57,6 +57,19 @@ test('entities are pooled (same objects frame after frame) and the lamps follow 
   assert.equal(inside.length, 0);
 });
 
+test('recette R1: a lamp post on a roof or in the water moves to open ground nearby, or is not drawn', () => {
+  const ui = U.createIslesBibleSuiteUiV1();
+  // Open ground only where x >= 104 (a 4 m step from the lamp at x = 100); the lamp at x = 40 has none within reach.
+  const lampOk = x => x >= 104;
+  const out = emptyOut({render: {rivals: [], thar: {status: 'dormant', island: null, zone: null, cluesFound: 0, victims: [], fight: null}, trialRings: [],
+    world: {budget: {}, draw: {lamps: [[100, 0], [40, 0], [150, 0]], lights: [], landmarks: [], stacks: []}, collide: {stacks: []}}, grayhaven: null}});
+  const list = []; U.islesBibleSuiteEntitiesV1(ui, out, list, {hunter: {x: 100, z: 0}, heightAt: () => 0, quality: 'medium', square: null, altar: null, inside: false, lampOk});
+  const posts = list.filter(e => e.id.startsWith('suite:lamp:'));
+  assert.equal(posts.length, 2);
+  assert.ok(posts.every(e => lampOk(e.x)), JSON.stringify(posts.map(e => e.x)));
+  assert.ok(posts.some(e => Math.abs(e.x - 104) < 1e-9), 'moved by one 4 m step');
+});
+
 test('the panel lists the trials, the settings rules and the bindings; a lair shows its upgrade cost', () => {
   const suite = fresh();
   const view = U.islesBibleSuitePanelViewV1(suite, {island: 'verdant', lair: null, discovered: [], visited: ['verdant'], reputation: 1, hour: 12, worldHour: 12, night: false,

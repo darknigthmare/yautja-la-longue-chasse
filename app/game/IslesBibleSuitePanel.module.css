@@ -1,18 +1,23 @@
 /* The Isles V1 · the Bible suite on screen (IslesBibleSuitePanel.tsx): the radio banner, the subtitle strip, the objective and
    the trial chrono, and the « Bible » sub-panel. Same palette as IslesBiblePanel.module.css (variables of .play). */
-.radio{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:min(720px,calc(100vw - 32px));margin:0;padding:5px 12px;border-radius:6px;
+/* R2: one column at the top centre, between the status panel (left, 12 + 260 px) and the right-hand cards (from 100vw - 312 px);
+   its children flow, so the radio, chrono, boss, objective and subtitle never overlap one another nor sit under a card. */
+.stack{position:absolute;z-index:3;left:50%;top:52px;transform:translateX(-50%);width:min(620px,calc(100vw - 600px));min-width:min(380px,calc(100vw - 24px));
+  display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.stack>*{box-sizing:border-box;max-width:100%}
+.radio{margin:0;padding:5px 12px;border-radius:6px;
   border:1px solid var(--line);border-left:3px solid #ffb547;background:rgba(6,10,8,.82);color:#efe6cf;font-size:calc(12px * var(--suite-text,1));pointer-events:none}
-.subtitle{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));margin:0;padding:8px 14px;border-radius:8px;
+.subtitle{width:100%;margin:0;padding:8px 14px;border-radius:8px;
   background:rgba(0,0,0,.78);color:#f2f2ee;text-align:center;line-height:1.45;font-size:calc(14px * var(--suite-text,1));pointer-events:none}
 .subtitle b{color:#eedbb6}
 .subtitle i{color:#b8c8c0}
-.objective{position:absolute;left:12px;top:120px;width:min(320px,calc(100vw - 24px));padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);
+.objective{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);
   display:grid;gap:3px;font-size:calc(12px * var(--suite-text,1));pointer-events:none}
 .objective p{margin:0;color:#c3d0c9;line-height:1.4}
 .objective b{color:var(--cloak)}
 .hint{color:#e3e8a8!important}
 .forbidden{color:#ffb0a4!important}
-.chrono{position:absolute;left:50%;top:76px;transform:translateX(-50%);margin:0;padding:5px 12px;border-radius:6px;border:1px solid #7fe3ff;background:rgba(6,14,18,.86);color:#d8f6ff;
+.chrono{margin:0;padding:5px 12px;border-radius:6px;border:1px solid #7fe3ff;background:rgba(6,14,18,.86);color:#d8f6ff;
   font-size:calc(13px * var(--suite-text,1));pointer-events:none}
 .chrono[data-medal="or"] b{color:#ffd36a}
 .chrono[data-medal="argent"] b{color:#d8dde0}
@@ -34,8 +39,9 @@
 .settings label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .bindings{width:100%;border-collapse:collapse;font-size:12px}
 .bindings td{padding:2px 4px;border-bottom:1px solid rgba(127,227,255,.12)}
-@media (max-width:640px){.subtitle{bottom:170px}.objective{top:auto;bottom:220px}}
-.boss{position:absolute;left:50%;top:104px;transform:translateX(-50%);margin:0;padding:5px 12px;border-radius:6px;border:1px solid #c4453a;background:rgba(18,6,6,.86);color:#ffd8d0;
+/* Phone (the mode's grid layout under 720 px): the column sits low in the scene row, above the team card and the footer. */
+@media (max-width:720px){.stack{top:auto;bottom:calc(41svh + 14px);width:calc(100vw - 20px);min-width:0}}
+.boss{margin:0;padding:5px 12px;border-radius:6px;border:1px solid #c4453a;background:rgba(18,6,6,.86);color:#ffd8d0;
   font-size:calc(13px * var(--suite-text,1));display:flex;gap:8px;align-items:center;pointer-events:none}
 .boss meter{width:160px;height:8px}
 .radial{position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--line);background:rgba(6,10,8,.72);pointer-events:none;z-index:5}

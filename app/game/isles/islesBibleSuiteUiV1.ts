@@ -36,6 +36,8 @@ export const ISLES_BIBLE_SUITE_UI_V1 = Object.freeze({
     altarMark: "#c4453a", mask: "#d8cfb8", lanternLit: "#ffb547", lanternDark: "#5a4a3a", vashtar: "#ffdf8a", victim: "#7a2a22"},
   /** Scale of the Thar-Kesh body against a rival's (he is larger: a Bad Blood veteran). */
   tharScale: 1.25,
+  /** A lamp post that falls on a roof, a wall or the water moves at most this far (2 m steps) to open ground, else is not drawn. */
+  lampSnapMeters: 6,
   /** Ring marker scale (the scene's marker is a 0.9 m ring). */
   ringScale: 4,
   /** Lanterns of the square of Grayhaven: a circle of this radius around the festival spot. */
@@ -142,6 +144,8 @@ export function islesBibleSuiteUiStepV1(ui: IslesBibleSuiteUiStateV1, suite: Isl
 export interface IslesBibleSuiteSceneCtxV1 {
   hunter: {x: number; z: number};
   heightAt: (x: number, z: number) => number;
+  /** Whether a lamp post may stand at a point (open walkable ground, not a roof, the water or a wall); all when omitted. */
+  lampOk?: (x: number, z: number) => boolean;
   quality: IslesSuiteQualityV1;
   /** The festival spot of Grayhaven's square and the altar of the judgement, when known. */
   square: {x: number; z: number} | null;
@@ -198,7 +202,17 @@ export function islesBibleSuiteEntitiesV1(ui: IslesBibleSuiteUiStateV1, out: Isl
   if (world) {
     let n = 0;
     for (const lamp of world.draw.lamps) { if (n >= cap.lamps) break; if (!near(lamp[0], lamp[1])) continue;
-      put("suite:lamp:" + n, "decor", lamp[0], lamp[1], e => { e.size = [0.25, 0.25, 6]; e.color = C.lampPost; }); n++; }
+      // A post that falls on a roof, a wall or the water moves to the nearest open ground within `lampSnapMeters`, else is dropped.
+      let lx = lamp[0], lz = lamp[1];
+      if (ctx.lampOk && !ctx.lampOk(lx, lz)) {
+        let found = false;
+        for (let r = 2; r <= T.lampSnapMeters && !found; r += 2) for (let k = 0; k < 8 && !found; k++) {
+          const x = lamp[0] + Math.cos(k * Math.PI / 4) * r, z = lamp[1] + Math.sin(k * Math.PI / 4) * r;
+          if (ctx.lampOk(x, z)) { lx = x; lz = z; found = true; }
+        }
+        if (!found) continue;
+      }
+      put("suite:lamp:" + n, "decor", lx, lz, e => { e.size = [0.25, 0.25, 6]; e.color = C.lampPost; }); n++; }
     n = 0;
     for (const light of world.draw.lights) { if (n >= cap.lights) break; if (light.level <= 0 || !near(light.x, light.z)) continue;
       put("suite:light:" + light.id, "decor", light.x, light.z, e => { e.size = [0.6, 0.6, 0.6]; e.color = light.color; }, ctx.heightAt(light.x, light.z) + light.y); n++; }

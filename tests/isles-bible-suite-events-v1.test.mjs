@@ -18,6 +18,8 @@ const SEASON = JSON.parse(readFileSync('app/game/data/islesSeasonEventsV1.json',
 const ANNEXES = JSON.parse(readFileSync('app/game/data/islesStoryAnnexesV2.json', 'utf8'));
 const FREEHUNT = JSON.parse(readFileSync('app/game/data/islesFreeHuntV1.json', 'utf8'));
 const zoneAt = id => S.islesBibleAnchorV1(SOURCE, WORLD, id);
+/** Flat sea-level surface: the pure module only adds `h` to what the caller reports (real world: isles-bible-suite-trial-rings-v1). */
+const FLAT = () => 0;
 const T = S.ISLES_SUITE_TRIALS_V1, E = S.ISLES_SUITE_EVENTS_V1, R = S.ISLES_SUITE_RADIO_V1;
 const CTX_OPEN = {visited: ['calder', 'redmesa', 'hollowpine', 'frost-isle', 'shallows', 'solana', 'grayhaven'], reputation: 10, hour: 2, weather: 'clair'};
 
@@ -31,7 +33,7 @@ test('eleven new courses, valid, none repeating the canopy of Verdant', () => {
 
 test('every course resolves on the real archipelago, on its own island', () => {
   for (const t of T.trials) {
-    const rings = S.islesSuiteTrialRingsV1(t, zoneAt);
+    const rings = S.islesSuiteTrialRingsV1(t, zoneAt, FLAT);
     assert.ok(rings, t.id + ' : zone ' + t.zone + ' inconnue');
     assert.equal(zoneAt(t.zone).island, t.island, t.id);
     assert.equal(rings.length, t.rings.length);
@@ -63,6 +65,22 @@ test('medal times follow the length formula and the ratios of the canopy', () =>
   assert.ok(S.islesSuiteTrialMedalTimesV1(a).or > S.islesSuiteTrialMedalTimesV1(b).or);
 });
 
+test('rings sit h above the surface under them, and the ascent of the medal times follows the resolved heights', () => {
+  const t = T.trials.find(x => x.id === 'toits-de-calder');
+  const roof = x => 100 + Math.max(0, x - zoneAt(t.zone).x) / 10;
+  const rings = S.islesSuiteTrialRingsV1(t, zoneAt, roof);
+  rings.forEach((r, i) => assert.equal(r.y, roof(r.x, r.z) + t.rings[i].h));
+  let rise = 0;
+  for (let i = 1; i < rings.length; i++) rise += Math.max(0, rings[i].y - rings[i - 1].y);
+  const {horizontal, ascent} = S.islesSuiteTrialLengthV1(t, rings);
+  assert.equal(ascent, rise);
+  assert.ok(ascent > S.islesSuiteTrialLengthV1(t).ascent);
+  const gold = Math.ceil(horizontal / T.speed.rooftop + rise / T.climbSpeed + rings.length * T.ringSeconds);
+  assert.equal(S.islesSuiteTrialMedalTimesV1(t, T, rings).or, gold);
+  // The run grades against the same resolved times.
+  assert.equal(S.islesSuiteTrialGradeV1(t, T, gold, rings), 'or');
+});
+
 test('unlock and window: island, reputation, hour past midnight, weather', () => {
   const save = S.createIslesSuiteTrialsSaveV1();
   const roofs = T.trials.find(x => x.id === 'toits-de-calder'), ash = T.trials.find(x => x.id === 'grande-roue-d-ashgrove');
@@ -81,7 +99,7 @@ test('unlock and window: island, reputation, hour past midnight, weather', () =>
 
 /** Flies the hunter through every ring, `secondsPerRing` apart. */
 function fly(trial, secondsPerRing, save = S.createIslesSuiteTrialsSaveV1()) {
-  const rings = S.islesSuiteTrialRingsV1(trial, zoneAt);
+  const rings = S.islesSuiteTrialRingsV1(trial, zoneAt, FLAT);
   let run = S.islesSuiteTrialStartV1(S.createIslesSuiteRunV1(), trial, save, CTX_OPEN), out = null, honor = 0;
   assert.equal(run.phase, 'running', run.reason ?? '');
   rings.forEach((r, i) => {
@@ -110,7 +128,7 @@ test('start → rings → finish gives the medal, honour once per medal, and the
 });
 
 test('a run fails on a fall, on time, and refuses a closed course', () => {
-  const t = T.trials.find(x => x.id === 'toits-de-calder'), rings = S.islesSuiteTrialRingsV1(t, zoneAt), save = S.createIslesSuiteTrialsSaveV1();
+  const t = T.trials.find(x => x.id === 'toits-de-calder'), rings = S.islesSuiteTrialRingsV1(t, zoneAt, FLAT), save = S.createIslesSuiteTrialsSaveV1();
   let run = S.islesSuiteTrialStartV1(S.createIslesSuiteRunV1(), t, save, CTX_OPEN);
   run = S.islesSuiteTrialStepV1(run, T, save, {rings, hunter: {...rings[0], grounded: false}, nowSeconds: 0}).run;
   const fall = S.islesSuiteTrialStepV1(run, T, save, {rings, hunter: {x: rings[0].x, y: 0, z: rings[0].z, grounded: true}, nowSeconds: 3});
