@@ -1,0 +1,368 @@
+{
+  "asOf": "2026-12-14",
+  "main": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
+  "basis": "631fafb16eeeabc5fd8926ede0f139461fa25a48",
+  "prs": [
+    {
+      "id": 342,
+      "name": "Isles : mobilier par type de lieu, mesures réelles, lisières des zones et sol des parcs",
+      "branch": "claude/isles-lieux-1797196184",
+      "sha": "6c598aa97c1f1a0b7c463d107ba684689a4dc839",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 341,
+      "name": "Abordage du clan en chasse 2D, secours au sas et essais jouables sur /dev",
+      "branch": "codex/boarding-realtime-20261213",
+      "sha": "631fafb16eeeabc5fd8926ede0f139461fa25a48",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 340,
+      "name": "Carte stellaire : plein écran dans le jeu, tiroirs HUD contextuels et fiche de cible",
+      "branch": "claude/atlas-stellaire-1797191572",
+      "sha": "3ee560430358499e102614c68d0cb2ede78af837",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 339,
+      "name": "Isles : IA et animations, lot 2 (couvert, recherche en équipe, sens de la faune, télégraphe, silhouettes)",
+      "branch": "claude/isles-ia2-1797192205",
+      "sha": "0decdffcda92ec2cbbd2953b9b1ba6b70cebfdc8",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 336,
+      "name": "The Isles : suite de la Bible (récompenses, épreuves, chasseurs IA, monde, Grayhaven, accueil, îles et siège)",
+      "branch": "claude/isles-bible-suite-1797164398",
+      "sha": "b197953729761ee0536c5cc6ea0683108286e97a",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 331,
+      "name": "Jungle Hunter V6 : apparence partagée, skins d’armes et raccords morphologiques",
+      "branch": "feature/jh87-shared-appearance-v4-20261211",
+      "sha": "3f132911b587346c148174a20d2a79a1cf47dc45",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "id": 330,
+      "name": "Plasmacasters V2 : double Wolf, articulations et atelier",
+      "branch": "feat/plasmacaster-articulation-20261211",
+      "sha": "49a6733e11155d0ae594ad9444ca34349ef499c6",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 327,
+      "name": "Clan Leader : poignet droit exclusif, chargement complet et occlusion arrière (V266)",
+      "branch": "codex/official-arsenal-v266-20261211",
+      "sha": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "base": "codex/bible-continuation-phase2-20261210",
+      "draft": true
+    },
+    {
+      "id": 326,
+      "name": "Forge : dépôt et remise du Flaying Tool au poste physique",
+      "branch": "feature/field-tool-post-v2-20261211",
+      "sha": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "base": "codex/bible-continuation-phase2-20261210",
+      "draft": true
+    },
+    {
+      "id": 324,
+      "name": "Réserve : grands secteurs et largage 2D ; anatomie et établi corrigés",
+      "branch": "fix/reserve-anatomie-etabli-20261211",
+      "sha": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "base": "integration/resume-github-3-20261210",
+      "draft": true
+    },
+    {
+      "id": 323,
+      "name": "FPS fixe et mobile · Duels, gestes, passages, optiques et mémoire du biomask",
+      "branch": "feature/fps-continuation-20261210",
+      "sha": "8514df207b70322758e99a7c1e5422982b70aa2a",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "id": 319,
+      "name": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "branch": "feature/biomask-lifecycle-v1-20261210",
+      "sha": "d30d20b3003cce3eb67387a4041019618ee1e897",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "id": 318,
+      "name": "Personnages modulaires V258–V266 : Young, guidage Canopy et entretien Forge",
+      "branch": "fix/modular-characters-recovery-v258-20261210",
+      "sha": "b8d8109c47959e554095170f6f77a6c7ee30eaa2",
+      "base": "main",
+      "draft": true
+    }
+  ],
+  "mainPartial": [
+    "SYS03-R1-05",
+    "SYS06-R1-01",
+    "SYS06-R1-02",
+    "SYS06-R1-03",
+    "SYS06-R1-04",
+    "SYS06-R1-05",
+    "SYS06-R1-06",
+    "SYS06-R1-07",
+    "SYS17-R2-01",
+    "SYS17-R2-02",
+    "SYS17-R2-03",
+    "SYS17-R2-04",
+    "SYS17-R2-05",
+    "SYS17-R2-10",
+    "SYS09-R3-03",
+    "SYS14-R4-01",
+    "SYS14-R4-02",
+    "SYS14-R4-03",
+    "SYS14-R4-04",
+    "SYS14-R4-05",
+    "SYS14-R4-12",
+    "SYS08-R6-08"
+  ],
+  "newEvidence": [
+    {
+      "id": "SYS02-R1-QA-001",
+      "note": "Les droits remis au chantier ne permettent pas encore un départ",
+      "kind": "Modèle",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-011",
+      "note": "Pour atteindre Tempest, chaque liaison doit être réellement parcourue",
+      "kind": "Modèle",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-017",
+      "note": "Le tirage initial, même absent, survit à un export et une reprise",
+      "kind": "Modèle",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-018",
+      "note": "Incident en attente, progression et repli bloqués dans le modèle et le panneau",
+      "kind": "Modèle et rendu serveur",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-019",
+      "note": "Deux commandes A et une reprise ne produisent qu’un retard et un reçu",
+      "kind": "Commandes et stockage",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-035",
+      "note": "Un carnet futur bloque le repli sur la copie de secours et la réécriture",
+      "kind": "Import et stockage",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-036",
+      "note": "Une autre campagne propriétaire du même modèle ne peut reprendre le voyage",
+      "kind": "Import et identité",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    }
+  ],
+  "families": {
+    "Contrats terrestres": [
+      "T-CT-01A",
+      "T-CT-01B",
+      "T-CT-01C",
+      "T-CT-02A",
+      "T-CT-02B",
+      "T-CT-02C",
+      "T-CT-03A",
+      "T-CT-03B",
+      "T-CT-03C",
+      "T-CT-04A",
+      "T-CT-04B",
+      "T-CT-04C",
+      "T-CT-05A",
+      "T-CT-05B",
+      "T-CT-05C",
+      "T-CT-06A",
+      "T-CT-06B",
+      "T-CT-06C",
+      "T-CT-07A",
+      "T-CT-07B",
+      "T-CT-07C",
+      "T-CT-08A",
+      "T-CT-08B",
+      "T-CT-08C",
+      "T-CT-09A",
+      "T-CT-09B",
+      "T-CT-09C",
+      "T-CT-10A",
+      "T-CT-10B",
+      "T-CT-10C",
+      "T-CT-11A",
+      "T-CT-11B",
+      "T-CT-11C",
+      "T-CT-12A",
+      "T-CT-12B",
+      "T-CT-12C",
+      "T-CT-13A",
+      "T-CT-13B",
+      "T-CT-13C",
+      "T-CT-14A",
+      "T-CT-14B",
+      "T-CT-14C",
+      "T-CT-15A",
+      "T-CT-15B",
+      "T-CT-15C",
+      "T-CT-16A",
+      "T-CT-16B",
+      "T-CT-16C",
+      "T-CT-17A",
+      "T-CT-17B",
+      "T-CT-17C",
+      "T-CT-18A",
+      "T-CT-18B",
+      "T-CT-18C",
+      "T-CT-19A",
+      "T-CT-20A",
+      "T-CT-20B",
+      "T-CT-20C",
+      "T-CT-20D",
+      "T-CT-20E"
+    ],
+    "Rites, héritage et fin de voie": [
+      "L-02_L-03_L-04",
+      "FIN_DE_VOIE",
+      "TEMPLE_RAPPORT_M017_20261128",
+      "LOT_XVIII_QUETES_LIGNEE"
+    ],
+    "Origines et formation": [
+      "O6_M01_PREMIER_CHOC",
+      "O6_M02_SACS_COHORTE",
+      "O6_M03_ATELIERS_COHORTE",
+      "O6_M30_PREMIERE_LECON_E1",
+      "O6_M04_RIVALITE",
+      "O6_M05_PETITE_PISTE",
+      "STORY5_TR_O6_06_DEPART",
+      "O6_M06_QUATRE_OMBRES",
+      "O6_ELITE_ATELIER_M29_20261128"
+    ],
+    "Chasses et exploration": [
+      "CHASSES_4_8_ENTREES_ET_BOSS",
+      "LEURRE_BOSS",
+      "ACHERON_VIDE",
+      "LOT_XVI_DESCENTE",
+      "LOT_XVI_SUNDARBANS",
+      "LOT_XVI_ROCHE_VOILEE",
+      "LOT_XVI_PANTANAL",
+      "LOT_XVIII_THAR_KESH",
+      "LOT_XVIII_ARGOS_EVASION"
+    ],
+    "The Isles, PIT et campagnes annexes": [
+      "PIT_MASQUES_BRISES",
+      "TERRE_ISLES",
+      "ISLES_VERDANT_ARCHIPEL_20261128",
+      "L20_CAMPAGNES_MAUSOLEE"
+    ],
+    "Warp et autres époques": [
+      "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
+      "WARP_W01_GUET_20261128",
+      "WARP_W03_PORT_20261129",
+      "LOT_XVI_W04",
+      "LOT_XVII_WARP_W05",
+      "LOT_XVII_WARP_GREYBACK",
+      "LOT_XVIII_WARP_W04",
+      "L20_WARP_REJOUABLES"
+    ],
+    "Carte stellaire et vaisseaux": [
+      "LOT_XVI_LIVREE",
+      "LOT_XVI_ANCRAGE",
+      "LOT_XIX_SIGNAUX_ORBITAUX",
+      "L20_ORBITE_DOUZE_SYSTEMES"
+    ],
+    "Équipement de chasse": [
+      "PLASMACASTER_VERROU_20261128",
+      "LAMES_POIGNET_RIPOSTE_20261128",
+      "SMART_DISC_GUIDAGE_RAPPEL_20261128",
+      "WRISTCOMP_RELEVE_PISTE_20261128",
+      "BACKPACK_MEDICOMP_CHASSE_20261128"
+    ],
+    "Atelier, récolte, canopée et galerie": [
+      "FORGE_CARTE_RECOLTE_CANOPEE",
+      "LOT_XVI_GALERIE"
+    ],
+    "Personnalisation et optique": [
+      "PERSONNALISATION_BRASSARD_V139_20261128",
+      "PERSONNALISATION_DREADS_20261129",
+      "PERSONNALISATION_PEAU_20261129",
+      "PERSONNALISATION_BIOMASQUE_20261129",
+      "PERSONNALISATION_ARMURE_20261129",
+      "PERSONNALISATION_CHOIX_ATELIER_20261129",
+      "OPTIQUE_LASER_BIOMASQUE_20261129",
+      "L20_PERSONNALISATION_180_214"
+    ],
+    "Montures et véhicules": [
+      "MOBILITE_MOTO_LIVRAISON_FORGES",
+      "MOBILITE_ADOPTION_KHA_RHA",
+      "MOBILITE_SKIMMER_PORTEUR_20261128",
+      "MOBILITE_QUATRE_MONTURES_20261128",
+      "LOT_XVI_MONTURES",
+      "MONT-SWAMP-STRIDER",
+      "MONT-NIGHT-STALKER",
+      "MONT-BLOOD-BEAST",
+      "MONT-GRANDE-BETE",
+      "MONT-BONE-BISON",
+      "MONT-RAZORWING",
+      "MONT-CLIFF-LEAPER",
+      "MONT-BURROW-WYRM",
+      "MONT-ASH-HORN",
+      "MONT-STORM-RUNNER"
+    ],
+    "Chenil, compagnons et équipiers": [
+      "CHENIL_COMPAGNONS_ADOPTION",
+      "CHENIL_APTITUDES_BRECHE_20261128",
+      "EQUIPIERS_TRIADE_YAUTJA_20261128",
+      "CHENIL_SILEX_RHAZOR_20261128",
+      "LOT_XVI_CHENIL"
+    ],
+    "Langue, noms et glossaire": [
+      "GLOSSAIRE_V147",
+      "NOMS_YAUTJA_20261128",
+      "LANGUE_YAUTJA_ATTESTEE_20261128"
+    ],
+    "Sons, décors et effets": [
+      "SON_AMBIANCES_PLANETAIRES",
+      "SON_MUSIQUES",
+      "VFX_DANGERS",
+      "DECORS_V19"
+    ],
+    "Sprites et fidélité visuelle": [
+      "L20_SPRITES_CHARGEMENT",
+      "L20_ART_FIDELITE"
+    ],
+    "Coopération en campagne": [
+      "COOP_DE_CAMPAGNE"
+    ],
+    "Page de développement": [
+      "BANC_DEVELOPPEUR_20261128",
+      "L20_BANC_DEV"
+    ]
+  },
+  "earthCommit": "df922ee59386d7f7d0a37b3f30c25993513f5721"
+}
