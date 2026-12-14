@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "source": "docs/campagne/MODE_THE_ISLES_20261121.md, sections 11.4, 18.1 et 18.2 ; audit docs/isles/bible-couverture-suite2.md",
+  "note": "Suite 2 de la Bible des Îles (islesBibleSuite2V1.ts). `seasonEvents` : l'événement de monde de la saison réelle (islesSeasonEventsV1.json) est ajouté aux événements de l'archipel ; `holdTransports` : les transports que l'événement arrête attendent à quai. `seasonLegendaries` : les légendaires animaux de la saison (islesSeasonsV1.json, `legendaries` avec `species`) apparaissent comme ceux des îles : `chance` par jour de jeu, `approachMeters` autour de leur zone, `health` et `damage` en facteurs de l'espèce, l'honneur est le facteur `honor` de la saison ; `dayIndexOffset` sépare leur tirage de celui des légendaires d'île. Les légendaires humains de saison (sans `species`) ne sont pas posés par ce module. `respawn` : après une mort, le chasseur se relève au dernier repaire de surface visité (sinon à son point d'arrivée) ; `graceLeaveFactor` : il doit s'éloigner de ce facteur × le rayon du repaire avant qu'un retour au repaire efface les marques (réapparaître n'est pas rentrer vivant). Valeurs de départ, à valider en jeu.",
+  "seasonEvents": {"enabled": true, "holdTransports": true},
+  "seasonLegendaries": {"enabled": true, "chance": 0.5, "approachMeters": 300, "health": 2.5, "damage": 1.5, "dayIndexOffset": 100},
+  "respawn": {"enabled": true, "graceLeaveFactor": 1.5, "fallbackText": "point d'arrivée", "text": "Le chasseur tombe. Il se relève au repaire : {lair}."}
+}

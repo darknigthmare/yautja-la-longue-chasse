@@ -236,6 +236,12 @@ import {ISLES_ACTIONS_V1, changeIslesDifficultyV1, defaultIslesBindingsV1, isles
 import {createIslesSuitePadV1, stepIslesSuitePadV1} from "./isles/islesBibleSuitePadV1";
 import {useIslesBibleSuiteLairServiceV1 as islesBibleSuiteLairServiceV1, upgradeIslesBibleSuiteLairV1, tradeIslesBibleSuiteMarketV1, startIslesBibleSuiteMissionV1, setIslesBibleSuiteSettingsV1} from "./isles/islesBibleSuiteHostV1";
 import suiteInfraJson from "./data/islesBibleWorldInfraV1.json";
+// Suite 2 of the Bible (docs/isles/bible-couverture-suite2.md): world event and legendaries of the season, rise at the last lair.
+import seasonEventsJson from "./data/islesSeasonEventsV1.json";
+import {ISLES_SUITE2_RULES_V1, createIslesSuite2RespawnV1, islesSuite2IsSeasonFacetV1, islesSuite2LairClearsAlertV1, islesSuite2LegendDueV1, islesSuite2RespawnV1,
+  islesSuite2SeasonEventsV1, islesSuite2SeasonLegendsV1, islesSuite2SeasonLogV1, stepIslesSuite2RespawnV1, type IslesSuite2LairV1,
+  type IslesSuite2SeasonEventsV1} from "./isles/islesBibleSuite2V1";
+import type {IslesSeasonEventsRulesV1} from "./isles/islesSeasonEventsV1";
 import suiteTravelJson from "./data/islesHunterTravelV1.json";
 import type {IslesBibleInfraV1} from "./isles/islesBibleWorldInfraV1";
 import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
@@ -1204,6 +1210,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const at = placePoint(placeId, lair.tile);
       return at ? [{...at, text: lair.text}] : [];
     })) : [];
+    // Suite 2 (islesBibleSuite2V1): the lairs of the surface the hunter can rise at (11.4), where he rises, the season events
+    // under way (18.2) with the season forced by the recipe, and the season legendaries of this step (18.1).
+    const suite2Lairs: IslesSuite2LairV1[] = archipelago ? Object.entries(peopleRules.lairs.zones).flatMap(([id, text]) => {
+      const site = archipelago.sites.find(item => item.id === id);
+      return site ? [{...landing(site.x, site.z), text}] : [];
+    }) : [];
+    let suite2Respawn = createIslesSuite2RespawnV1();
+    let suite2SeasonForced: string | null = null, suite2SeasonForcedAt: Record<string, number> = {};
+    let suite2Season: IslesSuite2SeasonEventsV1 = {active: [], facets: [], key: "", stops: []};
+    let suite2Legends: IslesFaunaLegendaryV1[] = [];
+    const suite2SeasonNow = () => islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()).season;
     const worldClock=createIslesWorldClockV269();
     let scentNoteAt = -Infinity;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
@@ -2487,11 +2504,18 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
         const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
         const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
-        const events = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents), eventsKey = islesEventsKeyV1(events);
+        // The world event of the season (islesBibleSuite2V1, Bible 18.2) joins them as facets: its lines are told by its own log.
+        const baseEvents = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents);
+        const seasonEvents = islesSuite2SeasonEventsV1(ISLES_SUITE2_RULES_V1, seasonEventsJson as unknown as IslesSeasonEventsRulesV1,
+          suite2SeasonForced ?? suite2SeasonNow().id, worldHour(), seed, suite2SeasonForcedAt);
+        if (seasonEvents.key !== suite2Season.key) for (const line of islesSuite2SeasonLogV1(suite2Season.active, seasonEvents.active)) eventLog(line);
+        suite2Season = seasonEvents;
+        const events = [...baseEvents, ...seasonEvents.facets], eventsKey = islesEventsKeyV1(events);
         if (eventsKey !== living.eventsKey) {
           const was = new Set(living.events.map(event => event.rule.id)), now = new Set(events.map(event => event.rule.id));
-          for (const event of events) if (!was.has(event.rule.id)) eventLog(event.rule.start);
-          for (const event of living.events) if (!now.has(event.rule.id)) eventLog(event.rule.end);
+          const told = (id: string) => !islesSuite2IsSeasonFacetV1(id, seasonEventsJson as unknown as IslesSeasonEventsRulesV1);
+          for (const event of events) if (!was.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.start);
+          for (const event of living.events) if (!now.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.end);
           // The zones of the events that start or end are peopled again with their new tables (their calm people leave).
           const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
           const zones = changed.flatMap(event => Object.keys(event.rule.zones ?? {}));
@@ -2509,7 +2533,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
         for (const v of before) if (v.cls === "air" && reactions[v.id] === "stop") delete reactions[v.id];
         // Weather: a boat or an aircraft under way goes on to its next stop, then waits there until it clears (it never jumps).
-        for (const v of before) if (islesWeatherStopsV1(w, v.kind) && v.stopped && v.stopId) reactions[v.id] = "hold";
+        for (const v of before) if ((islesWeatherStopsV1(w, v.kind) || suite2Season.stops.includes(v.kind)) && v.stopped && v.stopId) reactions[v.id] = "hold";
         for (const [id, reaction] of Object.entries(reactions)) if (living.reacting[id] !== reaction) {
           const v = before.find(item => item.id === id), name = v ? livingJson.transports[v.kind as keyof typeof livingJson.transports]?.label ?? v.kind : "véhicule";
           if (reaction === "hold" && id !== living.riding) continue;
@@ -2666,6 +2690,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             note("Une présence rôde : " + legend.name + ".");
           }
         });
+        // The legendaries of the season (islesBibleSuite2V1, Bible 18.1): the same engine, drawn apart from those of the islands.
+        suite2Legends = islesSuite2SeasonLegendsV1(ISLES_SUITE2_RULES_V1, (seasonsRulesJson as unknown as IslesSeasonsRulesV1).list.find(item => item.id === (suite2SeasonForced ?? suite2SeasonNow().id)) ?? null,
+          bible?.scenes.flags ?? []);
+        if (worldProfile) suite2Legends.forEach((legend, index) => {
+          const metToday = islesFaunaLegendaryDayV1(legend, ISLES_SUITE2_RULES_V1.seasonLegendaries.dayIndexOffset + index, Math.floor(worldHour() / 24), seed);
+          const at = zoneAt(legend.zone);
+          if (!islesSuite2LegendDueV1(ISLES_SUITE2_RULES_V1, legend, {island: islandId, taken: worldProfile.legendariesTaken, metToday, zone: at, hunter: actor,
+            present: living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)}) || !at) return;
+          living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+          note("La saison amène un grand animal : " + legend.name + ".");
+        });
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
@@ -2772,8 +2807,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             cordonUpdate(note);
           }
         }
-        // Back alive at a lair: every mark of the alert is cleared, level 5 included.
-        if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0) {
+        // The last lair of the surface visited, where the hunter rises after a death (islesBibleSuite2V1, Bible 11.4).
+        if (living.deadFor <= 0) suite2Respawn = stepIslesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, suite2Lairs, actor, peopleRules.lairs.radiusMeters);
+        // Back alive at a lair: every mark of the alert is cleared, level 5 included. Rising there after a death is not coming back alive.
+        if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0 && islesSuite2LairClearsAlertV1(suite2Respawn)) {
           const lair = lairSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
           if (lair) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); note("Rentré vivant au repaire : " + lair.text + ". Les marques s’effacent."); }
         }
@@ -2916,7 +2953,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const hit = damageIslesFaunaV1(living.fauna, target.id, impact.amount);
             living.fauna = hit.state;
             confirmWeaponContact(impact,healthBefore,true);
-            const legend = target.id.startsWith("leg:") ? (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).find(item => "leg:" + item.id === target?.id) : undefined;
+            const legend = target.id.startsWith("leg:") ? (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).find(item => "leg:" + item.id === target?.id)
+              ?? suite2Legends.find(item => "leg:" + item.id === target?.id) : undefined;
             const name = legend ? legend.name : hit.species ? islesVieLabelV1(vieRules, hit.species) : "";
             // The ecosystem loses the animal; a young, a mother with young or a protected species cost honour.
             const struck = living.fauna.animals.find(animal => animal.id === target.id);
@@ -3728,14 +3766,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (infestationRoom && infestationRoomFrame && infestationRoomHost) infestationRoom.afterStep(infestationRoomFrame, roomStep ?? {});
         if (living.deadFor > 0) {
           living.deadFor -= dt;
-          if (living.deadFor <= 0) { const to = landing(actor.x, actor.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; }
+          if (living.deadFor <= 0) {
+            // At the last lair visited, else at the arrival point (islesBibleSuite2V1, Bible 11.4); the trophies stay where he fell.
+            const rose = islesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, spawn);
+            suite2Respawn = rose.state; inside = null; living.riding = null; cling = null;
+            const to = landing(rose.at.x, rose.at.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; note(rose.text);
+          }
         } else if (living.health <= 0) {
           living.deadFor = h.respawnSeconds; living.people = islesPeopleAfterDeathV1(living.people, peopleRules);
           // A boss fight lost starts again from its first phase.
           if (living.boss && living.boss.status === "fighting") living.boss = null;
           if (living.trophies.carried.length) note("Trophées tombés sur place : allez les reprendre.");
           living.trophies = dropIslesTrophiesV1(living.trophies, trophyRules, actor.x, actor.z, seconds);
-          note("Le chasseur tombe. Il se relève plus loin" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
+          note("Le chasseur tombe" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
         }
         else if (seconds - living.hurtAt > h.regenDelay) living.health = Math.min(h.health, living.health + h.regenPerSecond * dt);
       } else {
@@ -4601,6 +4644,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             underground: suiteWorld.underground.map(place => place.id)}},
         suiteCommand: (command: IslesBibleSuiteCommandV1) => { suiteCommands.push(command); },
         /** QA: a blow taken by the hunter, through the same path as the game's (health lost, then the shake reads it). */
+        // Suite 2 (recipe): the season events and legendaries under way, where the hunter would rise; force a season and its strong time; fall.
+        suite2: () => ({season: suite2SeasonForced ?? suite2SeasonNow().id, events: suite2Season.active.map(event => ({id: event.rule.id, standing: event.standing,
+          phase: event.surge?.phase.id ?? null})), stops: [...suite2Season.stops], facets: suite2Season.facets.map(facet => facet.rule.id),
+          legends: suite2Legends.map(legend => ({...legend, at: zoneAt(legend.zone)})), respawn: {...suite2Respawn}, lairs: suite2Lairs}),
+        suite2Season: (id: string | null, surge?: string) => { suite2SeasonForced = id; if (surge) suite2SeasonForcedAt = {...suite2SeasonForcedAt, [surge]: worldHour()}; },
+        suite2Fall: () => { if (living && living.deadFor <= 0) living.health = 0; },
         hurtHunter: (damage: number) => { if (living && living.deadFor <= 0) { living.health = Math.max(1, living.health - damage); living.hurtAt = seconds; } },
         suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
         suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },
