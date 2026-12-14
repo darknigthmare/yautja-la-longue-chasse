@@ -875,6 +875,7 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
   const marked = shape.mark ? lambert(shape.mark, uniforms, true) : hide;
   const add = (w: number, h: number, l: number, x: number, y: number, z: number, roll = 0, material = hide, pitch = 0) => {
     const mesh = new Mesh(new BoxGeometry(w, h, l), material); mesh.position.set(x, y, z); mesh.rotation.z = roll; mesh.rotation.x = pitch; mesh.castShadow = true; group.add(mesh);
+    return mesh;
   };
   /** Four legs under a body `wide` across, between `front` and `back` along it, `tall` high. Each hangs from a named joint
    * (`leg0`…`leg3`) the poses swing (islesPoseRigV1). */
@@ -940,7 +941,8 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
     add(wide * 0.8, L * 0.13, L * 0.14, 0, headY, headZ);
     add(wide * 0.4, L * 0.07, L * 0.1, 0, headY - L * 0.02, headZ + L * 0.1, 0, marked);
     const earH = L * (rabbit ? 0.2 : d === "rodent" || armadillo ? 0.05 : 0.09), earW = L * (d === "rodent" ? 0.07 : 0.04);
-    for (const side of [-1, 1]) add(earW, earH, L * 0.03, side * wide * 0.28, headY + L * 0.065 + earH / 2, headZ - L * 0.02, side * (d === "fox" ? -0.15 : -0.05));
+    // Named ears: the poses prick them up when the animal catches a smell (islesPoseRigV1).
+    for (const side of [-1, 1]) add(earW, earH, L * 0.03, side * wide * 0.28, headY + L * 0.065 + earH / 2, headZ - L * 0.02, side * (d === "fox" ? -0.15 : -0.05)).name = side < 0 ? "earL" : "earR";
     if (d === "fox" || d === "squirrel") add(L * 0.1, L * 0.1, L * 0.34, 0, tall + deep * (d === "squirrel" ? 1.4 : 0.7), -trunk * 0.5 - L * 0.12, 0, marked, d === "squirrel" ? -1.1 : -0.35);
     else if (d === "rabbit") add(L * 0.08, L * 0.08, L * 0.06, 0, tall + deep * 0.7, -trunk * 0.5 - L * 0.03, 0, marked);
     else if (armadillo) { for (let i = 0; i < 4; i++) add(wide * 1.06, deep * 1.05, trunk * 0.08, 0, tall + deep / 2, (i - 1.5) * trunk * 0.2, 0, marked); add(L * 0.05, L * 0.05, L * 0.3, 0, tall + deep * 0.3, -trunk * 0.5 - L * 0.14, 0, hide, 0.25); }

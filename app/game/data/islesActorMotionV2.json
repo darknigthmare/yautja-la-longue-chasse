@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "source": "Story ISLES-IA-ANIM-2 (13 décembre 2026) : deuxième passe sur l'IA et les animations des Isles. Couvert et dégâts, recherche en équipe, sens de la faune (bruit des pas, odeur portée par le vent, traces), télégraphe des boss (anneau et signal synthétisé). Branchement de l'odeur sur le vent du monde (rafales, pluie) le 14 décembre 2026. Valeurs de réglage seulement ; les règles restent dans app/game/isles/.",
+  "source": "Story ISLES-IA-ANIM-2 (13 décembre 2026) : deuxième passe sur l'IA et les animations des Isles. Couvert et dégâts, recherche en équipe, sens de la faune (bruit des pas, odeur portée par le vent, traces), télégraphe des boss (anneau et signal synthétisé). Branchement de l'odeur sur le vent du monde (rafales, pluie) le 14 décembre 2026. Réaction lisible à l'odeur (arrêt, flairage, puis fuite, approche ou tenue selon le tempérament) le 15 décembre 2026. Valeurs de réglage seulement ; les règles restent dans app/game/isles/.",
   "people": {
     "coverDamage": {"hide": 0.35, "peek": 0.65, "cover": 0.85},
     "teamSearch": {"meters": 25, "max": 6}
@@ -29,6 +29,24 @@
       "gustReach": 1.3,
       "weather": {"pluie": 0.6, "orage": 0.5, "neige": 0.8, "blizzard": 0.4, "tempete": 0.3, "tempete-de-sable": 0.3, "cendres": 0.5, "canicule": 1.15, "brouillard": 1.1},
       "noteSeconds": 20
+    },
+    "scentReaction": {
+      "note": "Réaction lisible à l'odeur (Story ISLES-IA-ANIM-V3). L'animal qui sent le chasseur sans le voir s'arrête net `freezeSeconds` s (tête levée, oreilles dressées), puis flaire l'air jusqu'à `sniffSeconds` s, face au vent (d'où vient l'odeur), le museau qui pompe (`bobHz`, amplitude `bobLean` rad). Ensuite, selon son tempérament (`outcome`, remplaçable par espèce dans `species`) : `flee` (la proie fuit, comportement existant), `approach` (le prédateur remonte le vent prudemment `approachSeconds` s à `approachFactor` de sa vitesse, puis chasse s'il garde l'alerte), `stand` (tient tête, campé, `standSeconds` s). `poses` : surcharge des canaux de pose (islesActorPoseV1) pour chaque phase ; `ears` 0..1 dresse les oreilles des silhouettes qui en ont ; `strideFactor` ralentit le pas.",
+      "freezeSeconds": 0.6,
+      "sniffSeconds": 2,
+      "bobHz": 2.4,
+      "bobLean": 0.06,
+      "outcome": {"flee": "flee", "hunter": "approach", "pack": "approach", "tracker": "approach", "charge-when-hurt": "stand", "ambush": "stand"},
+      "species": {},
+      "approachSeconds": 5,
+      "approachFactor": 0.4,
+      "standSeconds": 3,
+      "poses": {
+        "freeze": {"lean": -0.26, "crouch": 0.02, "tilt": 0.05, "ears": 1},
+        "sniff": {"lean": -0.2, "crouch": 0.08, "tilt": 0, "ears": 0.85},
+        "approach": {"lean": -0.08, "crouch": 0.32, "ears": 1, "strideFactor": 0.55},
+        "stand": {"lean": 0.2, "crouch": 0.22, "tilt": 0, "ears": 0.35}
+      }
     }
   },
   "telegraph": {
