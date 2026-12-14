@@ -1074,6 +1074,21 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "En chasse, choisis puis confirme un point pour l’éclaireur. Pour le chien, compare Pister sur une preuve observée et les limites imposées par les obstacles ou la laisse."
     ],
     "scope": "Machines, animal et doses Wolf gardent leurs registres distincts. L’éclaireur Witch reste consommable ; une sélection de point seule n’envoie pas d’ordre. Ces services ne sont pas préremplis par l’essai d’équipement.",
+    "trial": {
+      "destinationId": "clan-voliere",
+      "label": "Essayer la volière du clan",
+      "summary": "Accueille un éclaireur ailé ou prépare un drone et remplis la mallette Wolf. Les deux salles partagent les marques de cet essai.",
+      "steps": [
+        "Ouvre le registre de la volière puis, si nécessaire, choisis « Rejoindre le poste à pied ». Accueille l’éclaireur et sélectionne « Préparer et équiper ».",
+        "Pour conserver tes achats, rejoins la baie de reconnaissance à pied dans le vaisseau. Dans son atelier, obtiens un drone Witch et complète sa réserve en restant au poste.",
+        "Ajoute une dose de dissolvant dans la mallette Wolf, puis compare le stock et les marques disponibles."
+      ],
+      "scope": "Tu commences avec 1 000 marques, des postes vides et aucun départ en chasse. Réinitialiser, quitter ou choisir une autre destination dans /dev efface les préparatifs."
+    },
+    "alternateSession": {
+      "destinationId": "clan-reconnaissance",
+      "label": "Essayer les drones et la mallette Wolf"
+    },
     "source": "docs/gameplay/hunt-support-continuation-v4.md",
     "action": {
       "href": "/",

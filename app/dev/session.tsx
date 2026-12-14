@@ -28,6 +28,7 @@ import { createDevArrival, createDevSave, createMemoryStorage, resolveDevDestina
 import { createBuriedCradleProgress, type BuriedCradleProgress, type CradleRoomId } from '../game/systems/buriedCradle';
 import DevServices, { type DevService } from "./services";
 import { prepareDevExercise } from "./exercise-fixtures";
+import { devSupportFacilities, prepareDevSupportFacilities } from "./support-facilities";
 import styles from "./session.module.css";
 
 const ShipInterior25D = lazy(() => import("../game/ShipInterior25D"));
@@ -74,7 +75,10 @@ const WarpModuleBay = lazy(() => import("../game/WarpModuleBay"));
 const DevExerciseScene = lazy(() => import("./exercise"));
 
 export default function DevTravelSession({ destination, onTravel, onExit }: DevTravelSessionProps) {
-  const [save, setSave] = useState(() => prepareDevExercise(createDevSave(destination), destination.id));
+  const [save, setSave] = useState(() => {
+    const initial = prepareDevExercise(createDevSave(destination), destination.id);
+    return destination.kind === "clan" ? prepareDevSupportFacilities(initial) : initial;
+  });
   const saveRef = useRef(save);
   const [trophyGarage, setTrophyGarage] = useState(false);
   const trophyHallExercise = destination.id === "dev-trophy-hall";
@@ -256,6 +260,8 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
     onTravel(target.id);
     return true;
   }, [onTravel]);
+  const supportPostActive = useCallback(() => sessionAliveRef.current && serviceRef.current === null &&
+    saveRef.current.createdAt === ownerRef.current && readGameFocus(), []);
   const actClanShip = useCallback((action: ClanShipDockingAction) => {
     const current = saveRef.current;
     const state = current.clanShipDocking;
@@ -505,8 +511,9 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
               state={save.clanShipDocking}
               save={save}
               selectedShipId={selectedShipId}
-              suspended={service !== null}
+              suspended={nativeSceneSuspended}
               temporarySession
+              supportFacilities={devSupportFacilities(save, readSave, replaceSave, supportPostActive)}
               onAction={actClanShip}
               onOperations={actClanOperations}
               onService={openService}

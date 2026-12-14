@@ -160,18 +160,21 @@ try {
   assert.equal(await page.locator("[data-dev-recent-card]").count(), 50);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 23);
   report.checks.push("50 available entries and 23 dated source or composed checkpoints");
-  for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4",
+  for (const id of ["amengi-campaigns", "arsenal-articulated", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4",
     "planetary-medicomp", "pack-justice", "pit-career", "village-duties-v87", "life-saal", "trophy-conservation", "canopy-guidance", "ocular-relay", "prosthetics"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
     assert.equal(await card.locator('a[href="/"]').count(), 1);
     assert.equal(await card.locator("[data-dev-recent-launch]").count(), 0);
   }
+  const support = page.locator('[data-dev-recent-card="hunt-support-facilities"]');
+  assert.equal(await support.locator('a[href="/"]').count(), 1);
+  assert.equal(await support.locator('[data-dev-recent-launch="clan-voliere"]').count(), 1);
   const post = page.locator('[data-dev-recent-card="regional-watch"]');
   const compare = post.locator('[data-dev-recent-launch="dev-regional-watch"]');
   assert.equal(await post.locator('a[href="/"]').count(), 1);
   assert.equal(await compare.count(), 1);
-  report.checks.push("Sixteen campaign guides and one dual-access guide keep a distinct campaign menu link");
+  report.checks.push("Fifteen campaign guides and two dual-access guides keep a distinct campaign menu link");
 
   const cycleLab = page.locator('[data-dev-recent-card="biomask-cycle-lab"]');
   assert.equal(await cycleLab.locator('[data-access="lab"]').count(), 1);
@@ -370,6 +373,14 @@ try {
 
   const accessFilter = page.locator("[data-dev-recent-access]");
   const searchFilter = page.locator("[data-dev-recent-search]");
+  await searchFilter.fill("voliere drone");
+  assert.equal(await support.locator('a[href="/"]').count(), 0);
+  for (const id of ["clan-voliere", "clan-reconnaissance"]) {
+    assert.equal(await support.locator(`[data-dev-recent-launch="${id}"]`).count(), 1);
+  }
+  await accessFilter.selectOption("campaign");
+  assert.equal(await support.locator('a[href="/"]').count(), 1);
+  assert.equal(await support.locator("[data-dev-recent-launch]").count(), 0);
   await searchFilter.fill("guetteur pisteur");
   await accessFilter.selectOption("campaign");
   assert.equal(await post.locator('a[href="/"]').count(), 1);

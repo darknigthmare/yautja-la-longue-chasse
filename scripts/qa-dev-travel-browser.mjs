@@ -38,6 +38,8 @@ const sourceFiles = [
   'app/game/HomeworldHub.tsx', 'app/game/HomeworldRegionV68.tsx',
   'app/game/ShipInterior25D.tsx', 'app/game/ShipInterior25D.module.css', 'app/game/systems/shipInterior25d.ts',
   'app/game/ClanShipHub.tsx', 'app/game/ClanShipInterior.tsx', 'app/game/HuntCanvas.tsx', 'app/game/ShipHub.tsx',
+  'app/game/HuntSupportFacilityPanelV2.tsx', 'app/game/HuntSupportFacilitySceneV2.tsx', 'app/game/FieldSupplyPanelV3.tsx',
+  'app/game/systems/huntSupportFacilitiesV2.ts', 'app/game/systems/fieldSupplyV3.ts', 'app/game/systems/clanShipInterior.ts',
   'app/game/WolfCastleScene.tsx', 'app/game/PlanetArrivalCinematic.tsx',
   'app/game/systems/wolfCastle.ts', 'app/game/systems/planetArrival.ts', 'app/game/systems/planetArrivalRun.ts',
   'app/game/systems/planetInsertion.ts', 'app/game/systems/shipInsertionEnergy.ts', 'app/game/systems/huntInsertion.ts',
@@ -72,9 +74,9 @@ const report = {
   url: route.href,
   runtime: 'actual Next /dev route and production scene components',
   browserMode: headless ? 'headless' : 'headed',
-  scope: 'Direct travel, real movement and mission startup, Wolf castle rooms and approach, eight destination arrivals and four explicit insertion variants including a paid cloaked approach, natural and skipped handoffs, reset, URL entry, keyboard and touch, and campaign storage isolation. No complete campaign, art approval or performance qualification.',
+  scope: 'Direct travel, nine Clan Ship rooms, temporary scout preparation and Wolf supplies, real movement and mission startup, Wolf castle rooms and approach, eight destination arrivals and four explicit insertion variants including a paid cloaked approach, natural and skipped handoffs, reset, URL entry, keyboard and touch, and campaign storage isolation. No complete campaign, art approval or performance qualification.',
   checks: [], captures: [], errors: [], consoleErrors: [], storageOperations: [], databaseOpens: [],
-  storageChecks: [], roomVisits: [], movement: [], huntObservations: [], missingAssets: [],
+  storageChecks: [], roomVisits: [], supportVisits: [], movement: [], huntObservations: [], missingAssets: [],
   castleVisits: [], arrivalVisits: [], arrivalTransitions: [], arrivalResets: [], arrivalPauses: [], requestedAssets: [],
 };
 const missing = new Set();
@@ -189,7 +191,7 @@ async function observeContext(context, name) {
     target.setDefaultTimeout(30000);
     target.on('pageerror', error => report.errors.push({ check: currentCheck, context: name, message: error.message }));
     target.on('console', message => {
-      if (message.type() === 'error') report.consoleErrors.push({ check: currentCheck, context: name, message: message.text() });
+      if (message.type() === 'error') report.consoleErrors.push({ check: currentCheck, context: name, url: message.location().url, message: message.text() });
     });
     target.on('request', request => {
       const pathname = new URL(request.url()).pathname;
@@ -287,7 +289,10 @@ async function clanReady(room, target = page) {
   assert.ok(info.imageWidth > 0, 'The active Clan Ship backdrop must decode to nonempty pixels.');
   assert.ok(Number.isFinite(info.x) && Number.isFinite(info.y), 'Clan Ship actor coordinates must be finite.');
   assert.deepEqual(info.unavailable, [], `Missing visible Clan Ship props in ${room}.`);
-  assert.equal(info.image, `/game/clan-ship/interiors/${room}-v1.webp`, 'Each arrival must display its real room backdrop.');
+  const background = room === 'voliere' ? '/assets/hunt-support-facilities-v2/aviary-room.png'
+    : room === 'reconnaissance' ? '/assets/hunt-support-facilities-v2/drone-bay-room.png'
+    : `/game/clan-ship/interiors/${room}-v1.webp`;
+  assert.equal(info.image, background, 'Each arrival must display its real room backdrop.');
   report.roomVisits.push(info);
   return info;
 }
@@ -311,6 +316,51 @@ async function decodeRenderedImages(target, selector) {
   });
   assert.ok(images.length > 0 && images.every(image => image.width > 0 && image.height > 0), `${selector}: native scene images must decode to nonempty pixels.`);
   return images;
+}
+
+async function trySupportPost(room) {
+  const aviary = room === 'voliere';
+  const kind = aviary ? 'clan-wing-scout-original' : 'witch-scout-drone-phg';
+  const clan = clanRegion();
+  const panel = clan.locator('[data-hunt-support-facility-panel]');
+  const unit = panel.locator(`[data-support-facility-unit="${kind}"]`);
+  const action = type => unit.locator(`[data-support-facility-action="${type}"]`);
+  const balance = marks => panel.getByText(String(marks), { exact: true }).waitFor();
+  await panel.locator('summary').click();
+  await balance(1000);
+  if (await panel.getAttribute('data-support-facility-near') !== 'true') {
+    assert.equal(await action('obtain').isDisabled(), true);
+    await panel.locator('[data-support-facility-approach]').click();
+  }
+  await panel.and(page.locator('[data-support-facility-near="true"]')).waitFor();
+  await action('obtain').click();
+  await balance(aviary ? 982 : 992);
+  const occupant = clan.locator(`[data-support-facility-occupant="${kind}"]`);
+  await decodeRenderedImages(page, occupant);
+  if (!aviary) {
+    await action('restock').click();
+    await panel.locator('[data-support-operation="restock"]').waitFor();
+    await unit.getByText('3 unités', { exact: true }).waitFor();
+    await panel.locator('[data-field-supply-restock="wolf-cleaner"][data-field-supply-quantity="1"]').first().click();
+    await panel.locator('[data-field-supply="wolf-cleaner"][data-field-supply-stock="1"]').waitFor();
+    await decodeRenderedImages(page, clan.locator('[data-field-supply-case="open"][data-field-supply-cleaner="1"]'));
+  }
+  await action('assign').click();
+  await unit.getByText('Préparé pour la chasse', { exact: true }).waitFor();
+  const remaining = aviary ? 982 : 985;
+  await balance(remaining);
+  const images = await decodeRenderedImages(page, panel);
+  await noHorizontalOverflow(page, room);
+  await capture('clan-' + room + '-support');
+
+  await page.locator('[data-dev-reset]').click();
+  await occupant.waitFor({ state: 'detached' });
+  await clanReady(room);
+  await panel.locator('summary').click();
+  await balance(1000);
+  await action('obtain').waitFor();
+  if (!aviary) await panel.locator('[data-field-supply="wolf-cleaner"][data-field-supply-stock="0"]').waitFor();
+  report.supportVisits.push({ room, kind, remaining, decodedPanelImages: images.length, reset: true });
 }
 
 const activeCastleSelector = '[data-wolf-castle-status]:not([inert]):not([aria-hidden="true"])';
@@ -640,10 +690,15 @@ try {
     await page.locator('[data-dev-service-back]').click();
   });
 
-  await check('All seven Clan Ship room arrivals mount the real interior and their authored scenery', async () => {
-    for (const room of ['hangar', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins']) {
-      await jump('clan-' + room);
+  await check('All nine Clan Ship rooms, their authored scenery and both temporary support posts', async () => {
+    const rooms = seeded.destinations.filter(entry => entry.kind === 'clan' && entry.id !== 'clan-docking');
+    assert.equal(rooms.length, 9);
+    assert.deepEqual(rooms.map(entry => entry.roomId).sort(),
+      ['archives', 'armurerie', 'conseil', 'entrainement', 'hangar', 'reconnaissance', 'soins', 'trophees', 'voliere']);
+    for (const { id, roomId: room } of rooms) {
+      await jump(id);
       await clanReady(room);
+      if (room === 'voliere' || room === 'reconnaissance') await trySupportPost(room);
       await assertStorageUnchanged(page, protectedState, 'direct-clan-' + room);
     }
     await jump('clan-hangar');
@@ -1025,7 +1080,7 @@ try {
   // Duplicate compact, existing evidence after the browser has closed so a
   // remote review can inspect CI output without changing any native capture.
   if (process.env.GITHUB_ACTIONS === 'true') {
-    const review = JSON.stringify(Object.fromEntries(["schema","startedAt","finishedAt","sourceCommit","checkoutCommit","workingTreeDirty","sourceHashes","browserVersion","passed","passedChecks","failedChecks","checks","arrivalVisits","arrivalPauses","arrivalResets","arrivalTransitions","huntObservations","storageChecks","storageOperations","databaseOpens","errors","consoleErrors","missingAssets","failure","failureState","failureStateError"]
+    const review = JSON.stringify(Object.fromEntries(["schema","startedAt","finishedAt","sourceCommit","checkoutCommit","workingTreeDirty","sourceHashes","browserVersion","passed","passedChecks","failedChecks","checks","roomVisits","supportVisits","arrivalVisits","arrivalPauses","arrivalResets","arrivalTransitions","huntObservations","storageChecks","storageOperations","databaseOpens","errors","consoleErrors","missingAssets","failure","failureState","failureStateError"]
       .filter(key => report[key] !== undefined).map(key => [key, report[key]])));
     const chunkSize = 12_000, parts = Math.ceil(review.length / chunkSize);
     for (let part = 0; part < parts; part++) console.log('QA_REVIEW_JSON ' + JSON.stringify({

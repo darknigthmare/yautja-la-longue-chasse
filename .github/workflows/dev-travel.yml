@@ -90,6 +90,14 @@ jobs:
             /public/audio/
             /public/game/homeworld/
             /public/game/the-pit/campaign-rivals/
+            /public/assets/hunt-support-facilities-v2/
+            /public/assets/field-supply-v3/
+            /public/assets/hunt-support-v1/clan-wing-scout-perched-right.png
+            /public/assets/hunt-support-v1/wolf-trace-syringe.png
+            /public/assets/hunt-support-v1/wolf-cleaner.png
+            /public/assets/produced-arsenal/clan-wing-scout-original.png
+            /public/assets/produced-arsenal/falconer-drone.png
+            /public/assets/produced-arsenal/witch-scout-drone-phg.png
             /public/game/clan-ship/
             /public/game/ship-interior/
             /public/game/planet-arrival/

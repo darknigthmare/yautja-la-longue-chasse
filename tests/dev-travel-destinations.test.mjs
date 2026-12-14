@@ -97,8 +97,9 @@ test('every Homeworld start restores its exact floor and position, with a real w
   }
 });
 
-test('all seven Clan Ship room fixtures use valid clan state and a safe spawn distinct from the personal ship', () => {
+test('all nine Clan Ship room fixtures use valid clan state and a safe spawn distinct from the personal ship', () => {
   const rooms = api.DEV_DESTINATIONS.filter(destination => destination.kind === 'clan' && destination.status === 'aboard');
+  assert.equal(rooms.length, 9);
   assert.deepEqual(rooms.map(destination => destination.roomId).sort(), [...api.CLAN_SHIP_ROOM_IDS].sort());
   for (const destination of api.DEV_DESTINATIONS.filter(entry => entry.kind === 'clan')) {
     const save = api.createDevSave(destination), state = save.clanShipDocking;
