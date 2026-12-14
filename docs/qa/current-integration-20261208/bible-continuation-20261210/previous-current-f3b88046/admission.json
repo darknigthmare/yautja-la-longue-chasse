@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-14T14:52:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "f3b88046bd9321d0ed2c2cb1ea72d8817b79943a",
+  "sourceTree": "73a958249e62bab860d7cc2805dfcc19b90ca6ac",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9178,
+    "entryBytes": 3617545508,
+    "bytes": 1771325,
+    "sha256": "69d017aa1b93b4a98f94b0cb54e98d6e672eb7d5f7b5a90a22b7e16c477583a8",
+    "gitBlob": "6f238a7e4c44c51696c86c2666ca21d68cbf7171"
+  },
+  "officialProduction": {
+    "workflowRunId": 49304536364,
+    "jobId": 151705356321,
+    "artifactId": 16766835664,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-f3b88046/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a290a9ef"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
+    "inventoryGitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2",
+    "changedRows": 5,
+    "unchangedRows": 9170,
+    "added": 3,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a290a9ef/",
+  "sourceChanges": "On top of the admitted main inventory: the star chart is framed outside the in-game HUD, the Sensors drawer becomes an instrument readout and the Corridors drawer is compact with an Enlarge button; QA scripts retargeted to the new hooks; main (#336) merged into the branch. 3 inventory rows are new, 5 change, 0 are removed.",
+  "targetedGameplayEvidence": {
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
+  },
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}

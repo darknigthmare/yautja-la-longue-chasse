@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9178,
-  "bytes": 3617545508,
+  "bytes": 3617545536,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -4885,8 +4885,8 @@
     },
     {
       "path": "app/game/StellarAtlasHudV1.module.css",
-      "bytes": 24181,
-      "sha256": "a9d22abecdb2d94831b748f96bb358351a88de1564d18c1f64ab07a11eb5bbd2"
+      "bytes": 24209,
+      "sha256": "8a4f96b01c6380f478b149b7db39a30c15528a9d8c8714b464f4d9792dc9846e"
     },
     {
       "path": "app/game/SuccessionReviewPanelV6.module.css",
