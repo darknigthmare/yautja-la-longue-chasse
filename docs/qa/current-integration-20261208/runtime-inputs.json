@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9184,
-  "bytes": 3617645021,
+  "files": 9186,
+  "bytes": 3617658964,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3470,8 +3470,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 474652,
-      "sha256": "4570007f21b00e6449c9443a4c2e2dd50e4d6384057d10fe2b5c239fc39fb616"
+      "bytes": 479809,
+      "sha256": "7057d7802da105e063624423d0cd521d2b9ccc60ede9f9c993e0f0d6f436a6c2"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6569,6 +6569,11 @@
       "sha256": "92b3263ec8b97cbe03afd670a8b70074cc76924ed5a82cd4a02217b2ae9d44be"
     },
     {
+      "path": "app/game/data/islesBibleSuite2V1.json",
+      "bytes": 1579,
+      "sha256": "e210e6756159d6a219f688e29861d768789abe4d1dad5c9c12d441ac9ef445e8"
+    },
+    {
       "path": "app/game/data/islesBibleSuiteFeelV1.json",
       "bytes": 661,
       "sha256": "884b3bfb6da3f1f0657e4a1df1cd60274a19b546a1caa91012fbd4fc8bd27e29"
@@ -8867,6 +8872,11 @@
       "path": "app/game/isles/islesBibleSaveV1.ts",
       "bytes": 10643,
       "sha256": "eedb9760508a79ceaf45b582f92321288a942ace0d6bbcb3f4fa39274f17b34d"
+    },
+    {
+      "path": "app/game/isles/islesBibleSuite2V1.ts",
+      "bytes": 7207,
+      "sha256": "21674150e62ddcd255bed1afcf79589247243d127f390a2a4f78a03da1d82cb4"
     },
     {
       "path": "app/game/isles/islesBibleSuiteEventsV1.ts",
