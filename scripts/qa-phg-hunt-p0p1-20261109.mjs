@@ -132,7 +132,7 @@ try {
   await page.getByRole('button', { name: /^NAVIGATION.*Ouvrir l’interface/ }).first().click();
   const routes = new Map(api.GALAXY_NAVIGATION.sectors.flatMap(sector => sector.systems.flatMap(system => system.bodies.flatMap(body => body.missions.map(mission => [mission.id, { sector, system, body, mission }])))));
   const route = routes.get('jungle-vey'); assert.ok(route);
-  const galaxyRoot = page.locator('.galaxy-v10-breadcrumbs button').first(); if (await galaxyRoot.isEnabled()) await galaxyRoot.click();
+  const galaxyRoot = page.locator('nav[aria-label="Position galactique"] button').first(); if (await galaxyRoot.isEnabled()) await galaxyRoot.click();
   for (const label of [route.sector.name, route.system.name, route.body.name]) {
     console.log('NAVIGATE', label);
     await page.locator('.galaxy-v10-spatial-map button').filter({ hasText: label }).first().click();

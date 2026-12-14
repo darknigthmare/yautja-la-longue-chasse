@@ -7,6 +7,7 @@
  * The mix itself is pure (islesAudioV1.ts, rules in app/game/data/islesAmbientV1.json). */
 import {GameAudio, type GameAudioBiome, type GameMusicContext, type GameSfxId} from "../sound";
 import type {GameSceneAudio, SceneAudioSound} from "../systems/sceneAudio";
+import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {islesAudioAmbienceV1, islesAudioBedsV1, islesAudioGunfireDelayV1, islesAudioLoopGainV1, islesAudioMusicLayerV1, islesAudioMusicV1,
   islesAudioPanV1, islesAudioStepV1, type IslesAudioRulesV1, type IslesAudioSurroundV1} from "./islesAudioV1";
 
@@ -52,6 +53,7 @@ export class IslesAudioV1 {
   private readonly voices = new Map<LoopName, GameSceneAudio>();
   private readonly oneShots: GameSceneAudio;
   private readonly musicShots: GameSceneAudio;
+  private readonly telegraphShots: GameSceneAudio;
   private readonly keys = new Map<LoopName, string>();
   private mix: IslesAudioMixV1;
   private ambience: string | null = null;
@@ -74,6 +76,19 @@ export class IslesAudioV1 {
     for (const name of LOOPS) this.voices.set(name, this.audio.createSceneAudio({bus: name === "pad" ? "music" : "effects"}));
     this.oneShots = this.audio.createSceneAudio();
     this.musicShots = this.audio.createSceneAudio({bus: "music"});
+    this.telegraphShots = this.audio.createSceneAudio();
+  }
+
+  /** The telegraph of a boss attack (Story ISLES-IA-ANIM-2): a synthesized tone that rises toward the blow, with a breath of
+   * noise, panned toward the boss (`dx`, `dz` from the hunter, camera `yaw`). No recording. */
+  telegraph(dx: number, dz: number, yaw: number, gain: number): void {
+    if (this.disposed || this.paused || !(gain > 0)) return;
+    const s = ISLES_BOSS_TELEGRAPH_V2.sound, pan = islesAudioPanV1(dx, dz, yaw);
+    this.telegraphShots.setSpatial(1, pan);
+    if (this.telegraphShots.play({tones: [{frequency: s.frequency, endFrequency: s.endFrequency, duration: s.duration, gain, type: "sawtooth", filterFrequency: s.filterFrequency},
+      {frequency: s.frequency * 1.5, endFrequency: s.endFrequency * 1.5, duration: s.duration, gain: gain * 0.4, type: "square", filterFrequency: s.filterFrequency}],
+    noises: [{duration: s.duration * 0.6, gain: s.noiseGain, filterType: "bandpass", filterFrequency: s.filterFrequency}]})) this.count("telegraph");
+    this.pans.telegraph = pan;
   }
 
   /** From a key or a pointer event only: the browser lets audio start inside a user gesture. */
@@ -205,6 +220,7 @@ export class IslesAudioV1 {
     for (const voice of this.voices.values()) voice.dispose();
     this.oneShots.dispose();
     this.musicShots.dispose();
+    this.telegraphShots.dispose();
     this.audio.dispose();
   }
 }

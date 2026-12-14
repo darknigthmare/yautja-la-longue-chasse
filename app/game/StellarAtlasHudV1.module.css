@@ -1,0 +1,617 @@
+/* Stellar atlas HUD V1 — the star chart lives inside the game view.
+   Tokens come from systems/stellarAtlasHudV1.ts (copied from the Isles
+   biomask HUD `--ih-*` family) and are injected on `.root` as `--sah-*`.
+   Overrides of the legacy `galaxy-v10-*` globals use two-class selectors so
+   the global map rules (and their tests) stay untouched. */
+
+.root:global(.galaxy-v10-screen) {
+  position: relative;
+  z-index: 0;
+  height: 100svh;
+  min-height: 0;
+  /* clip, not hidden: closed drawers sit off-screen and must never become
+     scrollable overflow (focus or scrollIntoView would shift the whole view). */
+  overflow: clip;
+  isolation: isolate;
+  color: var(--sah-ink);
+  font-size: var(--sah-text-sm);
+}
+
+.root :global(.galaxy-v10-shell) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+}
+
+/* The flight surface is the whole view; HUD layers float above it. */
+.root :global(.galaxy-v10-stage) {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+  box-shadow: inset 0 0 160px rgba(0, 0, 0, .78);
+}
+.root :global(.galaxy-v10-stage):focus-visible { outline: 2px solid var(--sah-focus); outline-offset: -6px; }
+.root[data-level="planet"] :global(.galaxy-v10-stage),
+.root[data-level="mission"] :global(.galaxy-v10-stage) {
+  overflow: auto;
+  padding: calc(var(--sah-top-band) + 84px) clamp(12px, 3vw, 40px) var(--sah-space-6);
+}
+
+/* Lens vignette shared with the biomask HUD. */
+.root :global(.galaxy-v10-stage)::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 6, 5, .58) 100%);
+}
+
+/* ---- Top HUD band: back, place, breadcrumbs, rail ---------------------- */
+.bar {
+  position: absolute;
+  z-index: 40;
+  top: var(--sah-top-band);
+  right: var(--sah-space-3);
+  left: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sah-space-3);
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+
+.place {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--sah-space-2);
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--sah-line);
+  border-left: 2px solid var(--sah-amber);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-surface);
+  backdrop-filter: blur(6px);
+  text-shadow: var(--sah-text-shadow);
+}
+.place > div { min-width: 0; }
+.place p {
+  margin: 0;
+  color: var(--sah-ink-faint);
+  font-size: var(--sah-text-xs);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.place h1 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--sah-objective);
+  font-family: var(--font-display, "Arial Narrow", sans-serif);
+  font-size: var(--sah-text-lg);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(36vw, 420px);
+}
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
+.crumbs button {
+  min-height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--sah-ink-dim);
+  font: inherit;
+  font-size: var(--sah-text-xs);
+  cursor: pointer;
+}
+.crumbs button + button::before { content: "›"; margin-right: 6px; color: var(--sah-ink-faint); }
+.crumbs button[aria-current="page"] { color: var(--sah-ink); cursor: default; }
+.crumbs button:hover:not(:disabled) { color: var(--sah-objective); }
+
+.iconButton, .railButton, .close, .actions button, .destinations button {
+  min-width: var(--sah-target);
+  min-height: var(--sah-target);
+  border: 1px solid var(--sah-line);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-surface-strong);
+  color: var(--sah-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--sah-dur-fast) var(--sah-ease), background var(--sah-dur-fast) var(--sah-ease);
+}
+.iconButton { display: grid; place-items: center; font-size: 1.1rem; }
+.iconButton:hover:not(:disabled), .railButton:hover:not(:disabled), .close:hover,
+.actions button:hover:not(:disabled), .destinations button:hover:not(:disabled) {
+  border-color: var(--sah-line-strong);
+  background: var(--sah-menu-selected);
+}
+.iconButton:disabled { opacity: .4; cursor: default; }
+.iconButton:focus-visible, .railButton:focus-visible, .close:focus-visible, .crumbs button:focus-visible,
+.actions button:focus-visible, .destinations button:focus-visible, .drawer h2:focus-visible {
+  outline: 2px solid var(--sah-focus);
+  outline-offset: 2px;
+}
+
+.rail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sah-space-1);
+  padding: 4px;
+  border: 1px solid var(--sah-line);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-surface);
+  backdrop-filter: blur(6px);
+}
+.railButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--sah-ink-dim);
+  font-size: var(--sah-text-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.railButton > span:first-child { color: var(--sah-menu-accent); font-size: 1rem; letter-spacing: 0; }
+.railButton[aria-expanded="true"] {
+  border-color: var(--sah-amber);
+  background: rgba(255, 181, 71, .12);
+  color: var(--sah-ink);
+}
+.railButton[data-attention="true"]::after {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sah-accent);
+  box-shadow: 0 0 8px var(--sah-accent);
+  content: "";
+}
+.kbd {
+  padding: 0 4px;
+  border: 1px solid var(--sah-line);
+  border-radius: 3px;
+  color: var(--sah-ink-faint);
+  font-family: ui-monospace, monospace;
+  font-size: .62rem;
+}
+
+/* ---- Drawers ------------------------------------------------------------ */
+.drawer {
+  position: absolute;
+  z-index: 50;
+  top: calc(var(--sah-top-band) + 88px);
+  bottom: var(--sah-space-3);
+  display: flex;
+  flex-direction: column;
+  width: var(--sah-side-width);
+  max-width: calc(100% - 24px);
+  border: 1px solid var(--sah-line);
+  border-radius: var(--sah-radius-menu);
+  background:
+    linear-gradient(180deg, rgba(209, 233, 171, .04), transparent 120px),
+    var(--sah-surface-strong);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .6);
+  backdrop-filter: blur(10px);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform var(--sah-dur-base) var(--sah-ease),
+    opacity var(--sah-dur-base) var(--sah-ease),
+    visibility 0s linear 0s;
+}
+.drawer[data-edge="right"] { right: var(--sah-space-3); border-right: 2px solid var(--sah-amber); }
+.drawer[data-edge="left"] { left: var(--sah-space-3); border-left: 2px solid var(--sah-amber); }
+.drawer[data-wide] { width: var(--sah-wide-width); }
+.drawer[data-edge="bottom"] {
+  top: auto;
+  right: var(--sah-space-3);
+  bottom: var(--sah-space-3);
+  left: var(--sah-space-3);
+  width: auto;
+  height: var(--sah-bottom-height);
+  border-top: 2px solid var(--sah-amber);
+}
+/* Side and bottom drawers share the screen without stacking: the side drawer
+   keeps its full height and the bottom drawer takes the remaining width. */
+.root[data-side-edge="right"] .drawer[data-edge="bottom"] { right: calc(var(--sah-side-width) + var(--sah-space-6)); }
+.root[data-side-edge="left"] .drawer[data-edge="bottom"] { left: calc(var(--sah-side-width) + var(--sah-space-6)); }
+.root[data-side-edge="left"][data-side-wide="true"] .drawer[data-edge="bottom"] { left: calc(var(--sah-wide-width) + var(--sah-space-6)); }
+/* "Agrandir": the tall height applies to the drawer and to the layers above it. */
+.root:has(.drawer[data-edge="bottom"][data-open="true"][data-expanded="true"]) :global(.galaxy-v10-shell) {
+  --sah-bottom-height: var(--sah-bottom-height-tall);
+}
+.drawer[data-edge="bottom"] { transition: height var(--sah-dur-base) var(--sah-ease), transform var(--sah-dur-base) var(--sah-ease), opacity var(--sah-dur-base) var(--sah-ease), visibility 0s linear 0s; }
+.drawer[data-open="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--sah-dur-base) var(--sah-ease),
+    opacity var(--sah-dur-base) var(--sah-ease),
+    visibility 0s linear var(--sah-dur-base);
+}
+.drawer[data-open="false"][data-edge="right"] { transform: translateX(calc(100% + 24px)); }
+.drawer[data-open="false"][data-edge="left"] { transform: translateX(calc(-100% - 24px)); }
+.drawer[data-open="false"][data-edge="bottom"] { transform: translateY(calc(100% + 24px)); }
+
+.drawerHeader {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: var(--sah-space-3);
+  padding: var(--sah-space-3) var(--sah-space-3) var(--sah-space-2) var(--sah-space-4);
+  border-bottom: 1px solid var(--sah-line);
+}
+.drawerHeader h2 {
+  margin: 0;
+  color: var(--sah-objective);
+  font-family: var(--font-display, "Arial Narrow", sans-serif);
+  font-size: var(--sah-text-lg);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.drawerHeader p { margin: 2px 0 0; color: var(--sah-ink-dim); font-size: var(--sah-text-xs); line-height: 1.4; }
+.glyph {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 181, 71, .45);
+  clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%);
+  background: rgba(255, 181, 71, .1);
+  color: var(--sah-amber);
+  font-size: 1rem;
+}
+.close { display: grid; place-items: center; }
+.drawerBody {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: var(--sah-space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--sah-space-3) var(--sah-space-4) var(--sah-space-4);
+  scrollbar-color: rgba(238, 244, 239, .25) transparent;
+  scrollbar-width: thin;
+}
+.drawerBody > * { min-width: 0; max-width: 100%; margin: 0; }
+/* Panels designed as page sections become drawer sections. */
+.drawerBody > section, .drawerBody > div, .drawerBody > aside {
+  position: static;
+  inset: auto;
+  width: auto;
+  border-radius: var(--sah-radius-control);
+}
+
+/* The strategic panel was a two-column page block: one column in a drawer. */
+.drawerBody > section[aria-label] { grid-template-columns: minmax(0, 1fr); padding: var(--sah-space-3); }
+
+.section { display: grid; gap: var(--sah-space-2); }
+.section > h3 {
+  margin: 0;
+  color: var(--sah-ink-faint);
+  font-size: var(--sah-text-xs);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lead { margin: 0; color: var(--sah-ink-dim); line-height: 1.5; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; margin: 0; }
+.facts > div { padding: 8px 10px; background: var(--sah-menu-raised); }
+.facts dt { color: var(--sah-ink-faint); font-size: var(--sah-text-xs); text-transform: uppercase; letter-spacing: .08em; }
+.facts dd { margin: 2px 0 0; color: var(--sah-ink); font-size: var(--sah-text-sm); }
+
+.destinations { display: grid; gap: var(--sah-space-2); }
+.destinations button {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.destinations button small { color: var(--sah-ink-faint); font-size: var(--sah-text-xs); }
+.destinations button:disabled { opacity: .4; cursor: default; }
+
+/* ---- Compact target card ------------------------------------------------ */
+.contextCard {
+  position: absolute;
+  z-index: 30;
+  bottom: var(--sah-space-4);
+  left: 50%;
+  display: grid;
+  width: min(460px, calc(100% - 24px));
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--sah-line);
+  border-top: 2px solid var(--sah-amber);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-surface);
+  backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+  text-shadow: var(--sah-text-shadow);
+  animation: sahRise var(--sah-dur-base) var(--sah-ease) both;
+}
+.contextCard[data-preview="true"] { border-top-color: var(--sah-cyan); }
+.root[data-bottom-open="true"] .contextCard { bottom: calc(var(--sah-bottom-height) + var(--sah-space-6)); }
+.contextCard header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sah-space-3); }
+.contextCard header p { margin: 0; color: var(--sah-ink-faint); font-size: var(--sah-text-xs); letter-spacing: .1em; text-transform: uppercase; }
+.contextCard h2 { margin: 0; color: var(--sah-ink); font-size: var(--sah-text-md); }
+.contextCard dl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: var(--sah-text-xs); }
+.contextCard dl div { display: flex; gap: 6px; }
+.contextCard dt { color: var(--sah-ink-faint); }
+.contextCard dd { margin: 0; color: var(--sah-ink); }
+.status { margin: 0; color: var(--sah-ink-dim); font-size: var(--sah-text-xs); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sah-space-2); }
+.actions button { padding: 0 14px; }
+.actions button[data-primary="true"] { border-color: var(--sah-amber); background: rgba(255, 181, 71, .16); color: var(--sah-objective); }
+
+@keyframes sahRise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+/* With a side drawer open the card moves to the free side of the chart. */
+.root[data-side-edge="right"] .contextCard {
+  left: var(--sah-space-3);
+  width: min(460px, calc(100% - var(--sah-side-width) - 36px));
+  transform: none;
+}
+.root[data-side-edge="left"] .contextCard {
+  right: var(--sah-space-3);
+  left: auto;
+  width: min(460px, calc(100% - var(--sah-side-width) - 36px));
+  transform: none;
+}
+.root[data-side-edge="left"][data-side-wide="true"] .contextCard { display: none; }
+
+/* ---- Flight layer: quieter, contextual ---------------------------------- */
+.root :global(.galaxy-v10-flight-controls) {
+  position: absolute;
+  z-index: 25;
+  bottom: var(--sah-space-4);
+  left: var(--sah-space-3);
+  width: auto;
+  max-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--sah-line);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-surface-soft);
+}
+.root :global(.galaxy-v10-flight-controls) > p { margin: 0 0 4px; color: var(--sah-ink-dim); font-size: var(--sah-text-xs); }
+.root :global(.galaxy-v10-travel-button) { display: none; }
+.root[data-bottom-open="true"] :global(.galaxy-v10-flight-controls) { bottom: calc(var(--sah-bottom-height) + var(--sah-space-6)); }
+@media (pointer: fine) {
+  .root :global(.galaxy-v10-dpad) { display: none; }
+  .root :global(.galaxy-v10-flight-controls) { background: transparent; border-color: transparent; }
+}
+/* Shortcut help only while the chart has keyboard focus. */
+.root :global(.galaxy-v10-control-hint) {
+  position: absolute;
+  z-index: 26;
+  right: var(--sah-space-3);
+  bottom: var(--sah-space-4);
+  left: auto;
+  max-width: min(340px, 26%);
+  opacity: 0;
+  transition: opacity var(--sah-dur-base) var(--sah-ease);
+}
+.root :global(.galaxy-v10-stage):focus-visible :global(.galaxy-v10-control-hint) { opacity: 1; }
+/* Map scale sits under the place panel, clear of the compact card. */
+.root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] {
+  top: calc(var(--sah-top-band) + 88px);
+  left: var(--sah-space-3);
+}
+
+/* ---- Chart framing ------------------------------------------------------ */
+/* Nodes, signal markers and the ship share one layer; stellarChartFramingV1
+   scales/pans it only when a selectable point would sit under the HUD. */
+.chartFrame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform var(--sah-dur-slow) var(--sah-ease);
+}
+
+/* ---- Bottom drawer: compact route post ---------------------------------- */
+.drawer[data-edge="bottom"] .drawerHeader { padding-block: var(--sah-space-2) 6px; }
+.drawer[data-edge="bottom"] .drawerHeader > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sah-space-3); }
+.drawer[data-edge="bottom"] .drawerHeader h2 { font-size: var(--sah-text-md); }
+.drawer[data-edge="bottom"] .glyph { width: 28px; height: 28px; }
+.drawer[data-edge="bottom"] .drawerBody { padding: var(--sah-space-2) var(--sah-space-3) var(--sah-space-3); }
+/* The post's blocks become columns: width is cheap, height is not. */
+.drawer[data-edge="bottom"] [data-space-routes-v159] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  align-items: start;
+  gap: var(--sah-space-2) var(--sah-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--sah-text-sm);
+}
+.drawer[data-edge="bottom"] [data-space-routes-v159] > header {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: 2px var(--sah-space-3);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sah-line);
+}
+.drawer[data-edge="bottom"] [data-space-routes-v159] > header h2 { margin: 0; font-size: var(--sah-text-sm); }
+.drawer[data-edge="bottom"] [data-space-routes-v159] > header p { margin: 0; color: var(--sah-ink-dim); font-size: var(--sah-text-xs); }
+.drawer[data-edge="bottom"] [data-space-routes-v159] > section,
+.drawer[data-edge="bottom"] [data-space-routes-v159] > div,
+.drawer[data-edge="bottom"] [data-space-routes-v159] > p {
+  margin: 0;
+  padding: var(--sah-space-2) 10px;
+  border: 1px solid var(--sah-line);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-menu-raised);
+}
+.drawer[data-edge="bottom"] [data-space-routes-v159] > ul {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 6px;
+}
+.drawer[data-edge="bottom"] [data-space-routes-v159] li { gap: 4px 8px; padding: 6px 8px; font-size: var(--sah-text-xs); }
+.drawer[data-edge="bottom"] [data-space-routes-v159] li button { min-height: 36px; }
+
+/* ---- Capteurs: an instrument readout, not a form ------------------------ */
+.drawerBody > section.sensor[aria-label] { display: grid; gap: var(--sah-space-2); padding: 0; border: 0; background: none; box-shadow: none; }
+.sensor > div { display: grid; gap: var(--sah-space-2); padding: 0; border: 0; background: none; }
+.sensorGroup {
+  display: grid;
+  gap: 6px;
+  padding: var(--sah-space-2) 10px;
+  border: 1px solid var(--sah-line);
+  border-left: 2px solid rgba(209, 233, 171, .45);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-menu-raised);
+}
+.sensorHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--sah-menu-accent);
+  font-size: var(--sah-text-xs);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.sensorHead > span:first-child { width: 1.1em; color: var(--sah-amber); font-size: .95rem; letter-spacing: 0; text-align: center; }
+.sensorChip {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--sah-line);
+  border-radius: 3px;
+  color: var(--sah-ink-dim);
+  font-weight: 400;
+  letter-spacing: .06em;
+  text-transform: none;
+}
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 1px; margin: 0; }
+.readout > div { display: grid; gap: 1px; padding: 4px 8px; background: rgba(0, 0, 0, .28); }
+.readout dt { color: var(--sah-ink-faint); font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; }
+.readout dd { margin: 0; color: var(--sah-ink); font-family: ui-monospace, "SFMono-Regular", monospace; font-size: var(--sah-text-md); font-variant-numeric: tabular-nums; }
+.readout dd small { color: var(--sah-ink-faint); font-size: var(--sah-text-xs); }
+.gauge { display: grid; gap: 3px; }
+.gauge label { color: var(--sah-ink-dim); font-size: var(--sah-text-xs); letter-spacing: .04em; }
+.gauge progress {
+  width: 100%;
+  height: 8px;
+  border: 1px solid var(--sah-line);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, .4);
+  appearance: none;
+  -webkit-appearance: none;
+}
+/* Segmented emission bar: ten cells, colour by threshold. */
+.gauge progress::-webkit-progress-bar { background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(0, 0, 0, .7) calc(10% - 2px) 10%); }
+.gauge progress::-webkit-progress-value { background: var(--sah-menu-accent); }
+.gauge progress::-moz-progress-bar { background: var(--sah-menu-accent); }
+.gauge[data-level="mid"] progress::-webkit-progress-value { background: var(--sah-amber); }
+.gauge[data-level="mid"] progress::-moz-progress-bar { background: var(--sah-amber); }
+.gauge[data-level="high"] progress::-webkit-progress-value { background: var(--sah-danger); }
+.gauge[data-level="high"] progress::-moz-progress-bar { background: var(--sah-danger); }
+.sensorNote { margin: 0; color: var(--sah-ink-faint); font-size: var(--sah-text-xs); line-height: 1.4; }
+.sensorCommands { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px; }
+.sensorCommands button {
+  display: flex;
+  min-height: var(--sah-target);
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--sah-line);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-surface-strong);
+  color: var(--sah-ink);
+  font-size: var(--sah-text-xs);
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-align: left;
+}
+.sensorCommands button > span[aria-hidden] { color: var(--sah-amber); font-size: 1rem; }
+.sensorCommands button:hover:not(:disabled) { border-color: var(--sah-line-strong); background: var(--sah-menu-selected); }
+.sensorCommands button:focus-visible { outline: 2px solid var(--sah-focus); outline-offset: 2px; }
+.sensorCommands button:disabled { opacity: .45; }
+.sensorLog {
+  margin: 0;
+  padding: 4px 8px;
+  border-left: 2px solid var(--sah-amber);
+  color: var(--sah-ink-dim);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: var(--sah-text-xs);
+}
+/* Radar and orbital signals sections, made instrument-like inside the drawer. */
+.drawer[data-stellar-drawer="capteurs"] [data-galaxy-operations-v4],
+.drawer[data-stellar-drawer="capteurs"] section[aria-label="Signaux orbitaux"] {
+  padding: var(--sah-space-2) 10px;
+  border: 1px solid var(--sah-line);
+  border-left: 2px solid rgba(209, 233, 171, .45);
+  border-radius: var(--sah-radius-control);
+  background: var(--sah-menu-raised);
+  font-size: var(--sah-text-xs);
+}
+.drawer[data-stellar-drawer="capteurs"] [data-galaxy-operations-v4] h2,
+.drawer[data-stellar-drawer="capteurs"] section[aria-label="Signaux orbitaux"] > h2 {
+  margin: 0;
+  color: var(--sah-menu-accent);
+  font-size: var(--sah-text-xs);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ---- Viewports ---------------------------------------------------------- */
+@media (max-width: 900px), (max-height: 560px) {
+  .railButton > span:nth-child(2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .railButton { padding: 0; justify-content: center; }
+  .place h1 { max-width: 40vw; }
+}
+@media (max-height: 560px) {
+  .bar { flex-direction: row; }
+  .place { flex: 1 1 auto; max-width: calc(100% - 300px); padding-block: 2px; }
+  .place p { display: none; }
+  .place h1 { font-size: var(--sah-text-md); }
+  .crumbs { flex-wrap: nowrap; overflow: hidden; }
+  .crumbs button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rail { flex-wrap: nowrap; }
+  .drawer { top: calc(var(--sah-top-band) + 60px); }
+  .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] { top: calc(var(--sah-top-band) + 60px); }
+  .contextCard { width: min(360px, calc(100% - 24px)); gap: 4px; padding: 6px 10px; }
+  .contextCard dl { display: none; }
+  .root :global(.galaxy-v10-control-hint) { display: none; }
+}
+@media (max-width: 640px) {
+  .bar { flex-direction: column; }
+  .drawer[data-edge="left"], .drawer[data-edge="right"] { right: 8px; left: 8px; width: auto; }
+  .root[data-side-edge] .drawer[data-edge="bottom"] { right: var(--sah-space-3); left: var(--sah-space-3); }
+  .root[data-bottom-open="true"] .drawer:not([data-edge="bottom"]) { bottom: calc(var(--sah-bottom-height) + var(--sah-space-6)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Tokens are inline on .root, so descendants re-declare them. */
+  .root * { --sah-dur-fast: 1ms; --sah-dur-base: 1ms; --sah-dur-slow: 1ms; }
+  .contextCard { animation: none; }
+}
+@media (prefers-contrast: more) {
+  .root * { --sah-surface: rgba(3, 6, 5, .92); --sah-surface-soft: rgba(3, 6, 5, .8); --sah-ink-dim: #d6e0da; --sah-line: rgba(238, 244, 239, .4); }
+}

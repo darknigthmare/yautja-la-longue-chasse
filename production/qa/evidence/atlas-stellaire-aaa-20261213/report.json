@@ -1,0 +1,218 @@
+{
+  "startedAt": "2026-12-13T20:21:53.832Z",
+  "publicRoot": "/home/user/yautja-la-longue-chasse/public",
+  "runs": [
+    {
+      "name": "1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            85,
+            44
+          ],
+          [
+            "capteurs",
+            101,
+            44
+          ],
+          [
+            "chasses",
+            100,
+            44
+          ],
+          [
+            "theatres",
+            104,
+            44
+          ],
+          [
+            "cap",
+            66,
+            44
+          ],
+          [
+            "couloirs",
+            103,
+            44
+          ]
+        ],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "noScrollWithDrawers": true,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "focusReturnedTo": "BUTTON#capteurs",
+        "noScrollWithTheatres": true,
+        "theatresOpenAfterOutsideClick": "false"
+      },
+      "shots": [
+        "1280x720-01-carte-systeme.png",
+        "1280x720-02-survol-fiche.png",
+        "1280x720-03-tiroir-releve.png",
+        "1280x720-04-releve-et-couloirs.png",
+        "1280x720-05-tiroir-capteurs-clavier.png",
+        "1280x720-06-tiroir-theatres.png",
+        "1280x720-07-tiroir-cap.png",
+        "1280x720-08-carte-galaxie.png"
+      ]
+    },
+    {
+      "name": "1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            85,
+            44
+          ],
+          [
+            "capteurs",
+            101,
+            44
+          ],
+          [
+            "chasses",
+            100,
+            44
+          ],
+          [
+            "theatres",
+            104,
+            44
+          ],
+          [
+            "cap",
+            66,
+            44
+          ],
+          [
+            "couloirs",
+            103,
+            44
+          ]
+        ],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "noScrollWithDrawers": true,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "focusReturnedTo": "BUTTON#capteurs",
+        "noScrollWithTheatres": true,
+        "theatresOpenAfterOutsideClick": "false"
+      },
+      "shots": [
+        "1920x1080-01-carte-systeme.png",
+        "1920x1080-02-survol-fiche.png",
+        "1920x1080-03-tiroir-releve.png",
+        "1920x1080-04-releve-et-couloirs.png",
+        "1920x1080-05-tiroir-capteurs-clavier.png",
+        "1920x1080-06-tiroir-theatres.png",
+        "1920x1080-07-tiroir-cap.png",
+        "1920x1080-08-carte-galaxie.png"
+      ]
+    },
+    {
+      "name": "mobile-paysage-844x390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            44,
+            44
+          ],
+          [
+            "capteurs",
+            44,
+            44
+          ],
+          [
+            "chasses",
+            44,
+            44
+          ],
+          [
+            "theatres",
+            44,
+            44
+          ],
+          [
+            "cap",
+            44,
+            44
+          ],
+          [
+            "couloirs",
+            44,
+            44
+          ]
+        ],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "noScrollWithDrawers": true,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "focusReturnedTo": "BUTTON#capteurs"
+      },
+      "shots": [
+        "mobile-paysage-844x390-01-carte-systeme.png",
+        "mobile-paysage-844x390-03-tiroir-releve.png",
+        "mobile-paysage-844x390-04-releve-et-couloirs.png",
+        "mobile-paysage-844x390-05-tiroir-capteurs-clavier.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "missingAssets": [
+    "/game/planetary-v1/planetary-new-worlds-a-v1.png"
+  ],
+  "missingAssetCount": 1
+}

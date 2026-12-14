@@ -1,0 +1,390 @@
+{
+  "startedAt": "2026-12-14T13:59:14.299Z",
+  "publicRoot": "/home/user/yautja-la-longue-chasse/public",
+  "runs": [
+    {
+      "name": "1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            85,
+            44
+          ],
+          [
+            "capteurs",
+            101,
+            44
+          ],
+          [
+            "chasses",
+            100,
+            44
+          ],
+          [
+            "theatres",
+            104,
+            44
+          ],
+          [
+            "cap",
+            66,
+            44
+          ],
+          [
+            "couloirs",
+            103,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "transform": "translate(0px, 0px) scale(1)"
+        },
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [],
+        "framingWithReleve": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "transform": "translate(-96px, 0px) scale(1)"
+        },
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [
+          "Oseris-IVPlanète · Jungl ← H1",
+          "Lune KhepriLune · Lune-t ← P"
+        ],
+        "framingWithTwoDrawers": {
+          "fits": "false",
+          "hidden": "2",
+          "scale": "1",
+          "transform": "translate(-72px, -204px) scale(1)"
+        },
+        "drawerBoxes": [
+          [
+            "releve",
+            884,
+            158,
+            384,
+            550
+          ],
+          [
+            "couloirs",
+            12,
+            449,
+            860,
+            259
+          ]
+        ],
+        "couloirsTallPressed": "true",
+        "couloirsTallHeight": 446,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs",
+        "noScrollWithTheatres": true,
+        "theatresOpenAfterOutsideClick": "false",
+        "hiddenNodesGalaxy": [],
+        "framingGalaxy": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.82",
+          "transform": "translate(115px, 65px) scale(0.82)"
+        }
+      },
+      "shots": [
+        "1280x720-01-carte-systeme.jpg",
+        "1280x720-02-survol-fiche.jpg",
+        "1280x720-03-tiroir-releve.jpg",
+        "1280x720-04-releve-et-couloirs.jpg",
+        "1280x720-04b-couloirs-agrandi.jpg",
+        "1280x720-05-tiroir-capteurs-clavier.jpg",
+        "1280x720-06-tiroir-theatres.jpg",
+        "1280x720-07-tiroir-cap.jpg",
+        "1280x720-08-carte-galaxie.jpg"
+      ]
+    },
+    {
+      "name": "1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            85,
+            44
+          ],
+          [
+            "capteurs",
+            101,
+            44
+          ],
+          [
+            "chasses",
+            100,
+            44
+          ],
+          [
+            "theatres",
+            104,
+            44
+          ],
+          [
+            "cap",
+            66,
+            44
+          ],
+          [
+            "couloirs",
+            103,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "transform": "translate(0px, 0px) scale(1)"
+        },
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [],
+        "framingWithReleve": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "transform": "translate(0px, 0px) scale(1)"
+        },
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [],
+        "framingWithTwoDrawers": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "transform": "translate(0px, -204px) scale(1)"
+        },
+        "drawerBoxes": [
+          [
+            "releve",
+            1468,
+            158,
+            440,
+            910
+          ],
+          [
+            "couloirs",
+            12,
+            688,
+            1444,
+            380
+          ]
+        ],
+        "couloirsTallPressed": "true",
+        "couloirsTallHeight": 670,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs",
+        "noScrollWithTheatres": true,
+        "theatresOpenAfterOutsideClick": "false",
+        "hiddenNodesGalaxy": [],
+        "framingGalaxy": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "transform": "translate(-96px, 12px) scale(1)"
+        }
+      },
+      "shots": [
+        "1920x1080-01-carte-systeme.jpg",
+        "1920x1080-02-survol-fiche.jpg",
+        "1920x1080-03-tiroir-releve.jpg",
+        "1920x1080-04-releve-et-couloirs.jpg",
+        "1920x1080-04b-couloirs-agrandi.jpg",
+        "1920x1080-05-tiroir-capteurs-clavier.jpg",
+        "1920x1080-06-tiroir-theatres.jpg",
+        "1920x1080-07-tiroir-cap.jpg",
+        "1920x1080-08-carte-galaxie.jpg"
+      ]
+    },
+    {
+      "name": "mobile-paysage-844x390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            44,
+            44
+          ],
+          [
+            "capteurs",
+            44,
+            44
+          ],
+          [
+            "chasses",
+            44,
+            44
+          ],
+          [
+            "theatres",
+            44,
+            44
+          ],
+          [
+            "cap",
+            44,
+            44
+          ],
+          [
+            "couloirs",
+            44,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "false",
+          "hidden": "1",
+          "scale": "0.88",
+          "transform": "translate(183px, 35px) scale(0.88)"
+        },
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [
+          "Oseris-IVPlanète · Jungl ← DIV",
+          "Lune KhepriLune · Lune-t ← DIV"
+        ],
+        "framingWithReleve": {
+          "fits": "false",
+          "hidden": "3",
+          "scale": "0.82",
+          "transform": "translate(-56px, 11px) scale(0.82)"
+        },
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [
+          "Oseris-IVPlanète · Jungl ← H1",
+          "Oseris-IIPlanète · Savan ← BUTTON",
+          "Ceinture SaalCeinture ·  ← couloirs",
+          "Oseris-VIPlanète · Mesas ← BUTTON",
+          "Lune des Crêtes de SaalL ← BUTTON"
+        ],
+        "framingWithTwoDrawers": {
+          "fits": "false",
+          "hidden": "8",
+          "scale": "0.82",
+          "transform": "translate(76px, -85px) scale(0.82)"
+        },
+        "drawerBoxes": [
+          [
+            "releve",
+            532,
+            130,
+            300,
+            248
+          ],
+          [
+            "couloirs",
+            12,
+            198,
+            508,
+            180
+          ]
+        ],
+        "couloirsTallPressed": "true",
+        "couloirsTallHeight": 180,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs"
+      },
+      "shots": [
+        "mobile-paysage-844x390-01-carte-systeme.jpg",
+        "mobile-paysage-844x390-03-tiroir-releve.jpg",
+        "mobile-paysage-844x390-04-releve-et-couloirs.jpg",
+        "mobile-paysage-844x390-05-tiroir-capteurs-clavier.jpg"
+      ]
+    }
+  ],
+  "errors": [],
+  "missingAssets": [
+    "/game/planetary-v1/planetary-new-worlds-a-v1.png"
+  ],
+  "missingAssetCount": 1
+}
