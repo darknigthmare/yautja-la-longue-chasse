@@ -28,7 +28,7 @@ import { createDevArrival, createDevSave, createMemoryStorage, resolveDevDestina
 import { createBuriedCradleProgress, type BuriedCradleProgress, type CradleRoomId } from '../game/systems/buriedCradle';
 import DevServices, { type DevService } from "./services";
 import { prepareDevExercise } from "./exercise-fixtures";
-import { devSupportFacilities, prepareDevSupportFacilities } from "./support-facilities";
+import { actDevSupport, advanceDevSupport, devSupportView, prepareDevSupportFacilities, restockDevSupplies } from "./support-facilities";
 import styles from "./session.module.css";
 
 const ShipInterior25D = lazy(() => import("../game/ShipInterior25D"));
@@ -260,8 +260,12 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
     onTravel(target.id);
     return true;
   }, [onTravel]);
-  const supportPostActive = useCallback(() => sessionAliveRef.current && serviceRef.current === null &&
-    saveRef.current.createdAt === ownerRef.current && readGameFocus(), []);
+  const supportView = destination.kind === "clan" ? devSupportView(save) : undefined;
+  const readSupportSave = useCallback(() => {
+    if (destination.kind !== "clan" || !sessionAliveRef.current || serviceRef.current !== null || !readGameFocus()) return null;
+    const current = saveRef.current;
+    return current.createdAt === ownerRef.current && current.createdAt === save.createdAt ? current : null;
+  }, [destination.kind, save.createdAt]);
   const actClanShip = useCallback((action: ClanShipDockingAction) => {
     const current = saveRef.current;
     const state = current.clanShipDocking;
@@ -513,7 +517,15 @@ export default function DevTravelSession({ destination, onTravel, onExit }: DevT
               selectedShipId={selectedShipId}
               suspended={nativeSceneSuspended}
               temporarySession
-              supportFacilities={devSupportFacilities(save, readSave, replaceSave, supportPostActive)}
+              supportFacilities={supportView && {
+                ...supportView,
+                onAction: (command, observation) => actDevSupport(readSupportSave(), replaceSave, command, observation),
+                onAdvance: (seconds, observation) => advanceDevSupport(readSupportSave(), replaceSave, seconds, observation),
+                fieldSupplies: {
+                  ...supportView.fieldSupplies,
+                  onRestock: (command, observation) => restockDevSupplies(readSupportSave(), replaceSave, command, observation),
+                },
+              }}
               onAction={actClanShip}
               onOperations={actClanOperations}
               onService={openService}

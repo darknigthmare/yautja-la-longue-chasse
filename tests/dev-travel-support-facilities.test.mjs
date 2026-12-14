@@ -13,7 +13,18 @@ function trial(roomId) {
   const destination = api.resolveDevDestination('clan-' + roomId);
   const base = api.createDevSave(destination);
   const state = { save: api.prepareDevSupportFacilities(base), active: true };
-  const controls = api.devSupportFacilities(state.save, () => state.save, next => { state.save = next; }, () => state.active);
+  const view = api.devSupportView(state.save);
+  const read = () => state.active ? state.save : null;
+  const publish = next => { state.save = next; };
+  const controls = {
+    ...view,
+    onAction: (command, post) => api.actDevSupport(read(), publish, command, post),
+    onAdvance: (seconds, post) => api.advanceDevSupport(read(), publish, seconds, post),
+    fieldSupplies: {
+      ...view.fieldSupplies,
+      onRestock: (command, post) => api.restockDevSupplies(read(), publish, command, post),
+    },
+  };
   const observe = id => api.observeClanShipSupportFacilityV2(id, api.CLAN_SHIP_INTERIOR_ROOMS[id].servicePoint, base.createdAt, true);
   return { state, controls, observe, post: observe(roomId) };
 }
