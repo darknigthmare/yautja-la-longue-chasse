@@ -1,0 +1,15 @@
+{
+  "note": "Décor fin des parcours d'épreuve rendus à leur relief (ISLES-BIBLE-SUITE-2, I-AN-44) : jante, rayons, nacelles et pieds de la grande roue d'Ashgrove (colonnes des nacelles : forme `wheel` de 1N.4-roue), câble de la ligne haute du téléphérique entre ses pylônes et ses gares (fire-tower de 2.2), projecteurs des mâts du stade des Jumelles (4.17). Positions en mètres depuis l'ancre de la zone ; hauteurs au-dessus de la surface lue sous le point. Seuls les éléments à moins de `drawMeters` du chasseur sont dessinés.",
+  "drawMeters": 260,
+  "wheels": [
+    {"id": "ashgrove-roue", "zone": "1N.4", "at": [-190, -131], "groundAt": [-190, -120], "radius": 18, "hub": 22, "spokes": 12, "legSpread": [7, 8],
+      "color": "#6b3d26", "nacelleColor": "#8a5a3a", "beam": 0.35}
+  ],
+  "cables": [
+    {"id": "hollow-ligne-haute", "zone": "2.2", "points": [[-139, 161], [-127, 121], [-115, 81], [-103, 41], [-91, 1], [-79, -39]], "above": 0.6, "sag": 1.5,
+      "spanMeters": 10, "color": "#1d1f22", "armColor": "#5c6168", "armLength": 5}
+  ],
+  "masts": [
+    {"id": "jumelles-mats", "zone": "4.17", "points": [[-312, -94], [-68, -94], [-68, 94], [-312, 94]], "headSize": [5, 2.2, 0.8], "color": "#d8d4c4"}
+  ]
+}
