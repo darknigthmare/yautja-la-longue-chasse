@@ -6,6 +6,7 @@
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import {islesAnimalPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
 import {islesFlankPointV1, islesHerdFleeDirectionV1, islesMemberRankV1, type IslesFaunaBehaviourV1} from "./islesFaunaTacticsV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
@@ -100,6 +101,9 @@ export interface IslesFaunaRulesV1 {
   /** Behaviour of Story ISLES-IA-ANIM (stalk, pounce, threat, territory, herd flight, pack flanking); off when absent
    * (islesFaunaWithBehaviourV1 of islesFaunaTacticsV1 switches it on). */
   behaviourV1?: IslesFaunaBehaviourV1;
+  /** Senses of Story ISLES-IA-ANIM-2 (steps heard, smell on the wind, trail of the hunter); off when absent
+   * (islesFaunaWithSensesV2 of islesActorSensesV2 switches them on). */
+  sensesV2?: IslesFaunaSensesV2;
   /** Whether a group of a cell shows up (the populations of islesVieFaunaV1); every group when absent. */
   presentV1?: (group: IslesFaunaGroupV1) => boolean;
 }
@@ -129,7 +133,10 @@ export interface IslesFaunaWorldV1 {
 export interface IslesFaunaClockV1 { hour: number; day?: number }
 /** `humanSight` scales how far eyes carry (animals included); `noiseCover` (0..1) is the share of a noise the weather drowns. */
 /** `cloakSight` multiplies the distance a cloaked hunter is seen from when the rain makes the cloak shimmer (default 1). */
-export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number }
+export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number;
+  /** The air for the smell (senses only, islesActorSensesV2): unit vector of where the wind blows, its speed, gust and
+   * weather type (islesScentAirV2 from the wind of the world); none: still air. */
+  wind?: IslesScentAirV2 | null }
 /** The hunter as the animals perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot). */
 export interface IslesFaunaPlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; decoys?: {x:number;y:number;z:number;range:number}[] }
 
@@ -205,6 +212,9 @@ export interface IslesFaunaAnimalV1 {
   threatened?: boolean; stalking?: boolean;
   /** Clock of the state (`seconds`) at its last bite and at its death. */
   bitAt?: number; diedAt?: number;
+  /** Senses (only with `rules.sensesV2`): seconds left of sniffing the air, of following the trail, the point it heads for,
+   * and the clock of the newest trail point already followed. */
+  sniff?: number; track?: number; trackX?: number; trackZ?: number; trackedAt?: number;
 }
 
 /** Everything the fauna remembers. Plain data: it can be saved or sent as it is. */
@@ -224,6 +234,8 @@ export interface IslesFaunaStateV1 {
   animals: IslesFaunaAnimalV1[];
   /** Seconds of steps since the state was created (poses: the age of a bite or of a death). Optional for older states. */
   seconds?: number;
+  /** Trail of the hunter (senses only). */
+  trailV2?: IslesTrailPointV2[];
 }
 
 export type IslesFaunaEventV1 =
@@ -232,7 +244,10 @@ export type IslesFaunaEventV1 =
   | {type: "flushed"; species: string; x: number; z: number}
   | {type: "spooked"; species: string}
   /** A predator killed an animal: a body on the ground, a meal to come. */
-  | {type: "preyKilled"; predator: string; prey: string; x: number; z: number};
+  | {type: "preyKilled"; predator: string; prey: string; x: number; z: number}
+  /** Senses of the second pass: an animal out of sight starts sniffing the hunter's smell (not his steps); `drift` is how
+   * straight the wind carries it (1 downwind of him, 0 across or calm). */
+  | {type: "scented"; animalId: string; species: string; drift: number};
 
 /** One animal as the renderer needs it. `model` is the species id. */
 export interface IslesFaunaViewV1 {
@@ -463,6 +478,8 @@ export function createIslesFaunaV1(seed: number): IslesFaunaStateV1 {
 
 interface StepContext {
   targetId?:string;
+  /** Senses of the second pass and the trail of the hunter; null when off. */
+  sv?: IslesFaunaSensesV2 | null; trail?: readonly IslesTrailPointV2[];
   t: IslesFaunaTuningV1; map: IslesMapV1; player: IslesFaunaPlayerV1; clock: IslesFaunaClockV1; weather: IslesFaunaWeatherV1; dt: number;
   random: () => number; events: IslesFaunaEventV1[];
   animals: IslesFaunaAnimalV1[];
@@ -703,6 +720,43 @@ function pursue(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d
   if (d > t.contactMeters * 0.8) walk(c, a, aim.x - a.x, aim.z - a.z, a.speed); else face();
 }
 
+/** Senses of the second pass (islesActorSensesV2): the steps and the smell of the hunter alarm the animal, which first stops
+ * to sniff the air toward him; a fresh trail is followed by a predator and frightens a prey. True when the step is taken. */
+function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, resting: boolean): boolean {
+  const sv = c.sv!, {t, player} = c;
+  if (!sees && !a.hurt) {
+    const steps = islesFaunaStepsReachV2(sv, player, c.weather.noiseCover), smell = islesFaunaSmellReachV2(sv, player, a, c.weather.wind);
+    const heard = steps > 0 && d <= steps, smelled = smell > 0 && d <= smell;
+    if (heard || smelled) {
+      if (a.alarm <= 0) {
+        a.sniff = sv.sniffSeconds;
+        if (!heard) c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+      }
+      a.alarm = Math.max(a.alarm, t.alarmSeconds);
+    }
+  }
+  if ((a.sniff ?? 0) > 0) {
+    a.sniff = Math.max(0, (a.sniff ?? 0) - c.dt);
+    if (!sees && !a.hurt) { a.state = "alert"; a.act = "sniff"; a.yaw = Math.atan2(player.x - a.x, player.z - a.z); return true; }
+    a.sniff = 0;
+  }
+  if (sees || a.alarm > 0 || resting || a.hurt) { a.track = 0; return false; }
+  const predator = a.temper === "hunter" || a.temper === "pack" || a.temper === "tracker";
+  const under = islesTrailUnderV2(c.trail, a, sv);
+  if (under && under.found.at > (a.trackedAt ?? -Infinity)) {
+    a.trackedAt = under.head.at;
+    if (predator) { a.track = sv.trackFollowSeconds; a.trackX = under.head.x; a.trackZ = under.head.z; }
+    else { a.alarm = t.alarmSeconds; a.sniff = sv.sniffSeconds; a.act = "sniff"; a.state = "alert"; return true; }
+  }
+  if (predator && (a.track ?? 0) > 0 && a.trackX !== undefined && a.trackZ !== undefined) {
+    a.track = Math.max(0, (a.track ?? 0) - c.dt);
+    const gx = a.trackX - a.x, gz = a.trackZ - a.z;
+    if (Math.hypot(gx, gz) > 1) { a.state = "wander"; a.act = "track"; walk(c, a, gx, gz, a.speed * t.walkFactor * 1.5); return true; }
+    a.track = 0;
+  }
+  return false;
+}
+
 /** One animal, one step: perception, then the behaviour of its temper. */
 function think(c: StepContext, a: IslesFaunaAnimalV1): void {
   const {t, player} = c, dx = player.x - a.x, dz = player.z - a.z, d = Math.hypot(dx, dz);
@@ -722,6 +776,7 @@ function think(c: StepContext, a: IslesFaunaAnimalV1): void {
   const resting = !islesFaunaActiveV1(a.active, c.clock.hour) && a.alarm <= 0;
   const sight = islesFaunaSightV1(a, c.clock, c.weather, player, resting, t), sees = d <= sight;
   if (sees) a.alarm = Math.max(a.alarm, t.forgetSeconds);
+  if (c.sv && sense(c, a, d, sees, resting)) return;
   const lure=player.decoys?.find(d=>Math.hypot(d.x-a.x,d.z-a.z)<d.range);
   if(lure&&!sees&&!a.hurt){a.state="alert";walk(c,a,lure.x-a.x,lure.z-a.z,a.speed*.5);return;}
   const aware = sees || (a.alarm > 0 && d <= t.chaseMeters);
@@ -838,8 +893,10 @@ export function stepIslesFaunaV1(state: IslesFaunaStateV1, rules: IslesFaunaRule
     }
     for (const [group, sum] of sums) if (sum.n > 1) centres.set(group, {x: sum.x / sum.n, z: sum.z / sum.n});
   }
+  const sv = rules.sensesV2 ?? null;
+  if (sv) next.trailV2 = player.moving ? islesTrailStepV2(state.trailV2, player, stepNow, sv) : (state.trailV2 ?? []).filter(point => stepNow - point.at <= sv.trailSeconds);
   const context: StepContext = {t, map: world.map, player, clock, weather, dt: seconds, random: () => draw(holder), events, animals: next.animals, alive, told: new Set(),
-    predation: rules.predation ?? null, migration: rules.migration ?? null, bx, now: stepNow, centres};
+    predation: rules.predation ?? null, migration: rules.migration ?? null, bx, now: stepNow, centres, sv, trail: next.trailV2 ?? []};
   const deadBefore = new Set(next.animals.filter(animal => animal.dead).map(animal => animal.id));
   const tile = world.map.tileMeters;
   for (const animal of next.animals) {

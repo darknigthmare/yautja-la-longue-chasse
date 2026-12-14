@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T16:06:00Z",
+  "admittedAtUtc": "2026-12-14T14:31:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "d65c1ad0f63c1aef1e07663db9957591e201e45e",
-  "sourceTree": "d282ee056366a75771f724cc5c93b3d41e7dd7f2",
+  "sourceCommit": "6b36fcde771ea14ff47ad96c96be613652ccfa40",
+  "sourceTree": "4fac8f77266ebfb96812b8957a0423cf3c591485",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9178,
-    "entryBytes": 3617545536,
-    "bytes": 1771325,
-    "sha256": "91a6afd9ebbb6f9b67d706c8b6dd0ff0bd2ae50ffbd11ca75b471c46cd4de3dc",
-    "gitBlob": "8f6da3ee4ec1ed62528c49cad0f91721f31df38f"
+    "files": 9177,
+    "entryBytes": 3617514347,
+    "bytes": 1771154,
+    "sha256": "2e98bba3252742d158360f0260a8c58374ff9188a53438769c5f441392e95735",
+    "gitBlob": "d597f178b3ad09ccb64aa3e7fe26c10a1e03c997"
   },
   "officialProduction": {
-    "workflowRunId": 49321133760,
-    "jobId": 151764440787,
-    "artifactId": 16777571207,
+    "workflowRunId": 49301479911,
+    "jobId": 151694842027,
+    "artifactId": 16761209971,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d65c1ad0/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described f3b88046"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-6b36fcde/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a290a9ef"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "f3b88046bd9321d0ed2c2cb1ea72d8817b79943a",
-    "inventoryGitBlob": "6f238a7e4c44c51696c86c2666ca21d68cbf7171",
-    "changedRows": 1,
-    "unchangedRows": 9177,
-    "added": 0,
+    "admittedSource": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
+    "inventoryGitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2",
+    "changedRows": 9,
+    "unchangedRows": 9166,
+    "added": 2,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-f3b88046/",
-  "sourceChanges": "On top of f3b88046: the Sensors drawer selectors of the star chart HUD are anchored on the drawer's local class so the CSS module is pure, as the Next production build requires, with a test that runs Next's plugin in pure mode. 0 inventory rows are new, 1 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a290a9ef/",
+  "sourceChanges": "On top of the admitted main inventory: the hunter's scent is carried by the world wind (downwind range doubled, upwind reduced, rain and storm dampen it), with a journal message when an animal scents the hunter; main (#336) merged into the branch. 2 inventory rows are new, 9 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
