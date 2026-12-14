@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9180,
-  "bytes": 3617377163,
+  "files": 9183,
+  "bytes": 3617469997,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -150,8 +150,8 @@
     },
     {
       "path": ".github/workflows/dev-travel.yml",
-      "bytes": 10603,
-      "sha256": "1f22c388cf4b3680c5dd43e2a978f4f3f0a79fc6129e58487a5d28807c36002e"
+      "bytes": 10875,
+      "sha256": "f8a5120384e82d24c0b72d58fa95a1acdd3b28ae42e8d62e6af5b7d2fc9038f6"
     },
     {
       "path": ".github/workflows/field-tool-service-v1.yml",
@@ -585,18 +585,18 @@
     },
     {
       "path": "app/dev/progress-20261214.json",
-      "bytes": 54932,
-      "sha256": "e77e5fc9f59e0a916317b051f0509b29e980911850f4095a1357f929dcf78ee3"
+      "bytes": 86986,
+      "sha256": "0e166a7aff03a38fc0b1130d39c6a5cf23e213cd3b6642dd35331b6502e6278b"
     },
     {
       "path": "app/dev/progress-panel.tsx",
-      "bytes": 4513,
-      "sha256": "84078c1624e30ca82ec475f15b63adb0b299cc14d5b2c2665475b65dc1174f8f"
+      "bytes": 5876,
+      "sha256": "f92fde98ef25d6a3c438b07a6f5ec7c3cd7cac6cf1af0abb0d634116da3b1a0b"
     },
     {
       "path": "app/dev/progress.module.css",
-      "bytes": 3049,
-      "sha256": "fd689a9dfb7c331c04fe4b82504e57a5eeea6c28793beefd44f7d0671d5f6641"
+      "bytes": 3733,
+      "sha256": "a8015cda3f4679f99c0709fe826bd681add2467618549e7195f8298d17d146cd"
     },
     {
       "path": "app/dev/recent-additions-panel.tsx",
@@ -1545,13 +1545,13 @@
     },
     {
       "path": "app/game/ClanWarRts25dV234.module.css",
-      "bytes": 28500,
-      "sha256": "831761a9845489450188b63e9b7688532e8a5540af72a8883b57ac8665eef01f"
+      "bytes": 28991,
+      "sha256": "b638890e9c684be8bf2b251d048e01bb215614834d4d2f3f01c3912f6402d355"
     },
     {
       "path": "app/game/ClanWarRts25dV234.tsx",
-      "bytes": 76631,
-      "sha256": "2b13441f1fcc0a07cb15690d0286a9bcad3e918644fb2220ccb1d27ae79aef81"
+      "bytes": 78560,
+      "sha256": "e2eefa1defe5764c40fd4ddb43c16ba8934bf59878e5d4aa67b95f4c5240f833"
     },
     {
       "path": "app/game/ClanWarRtsGroupOrders.module.css",
@@ -3595,13 +3595,13 @@
     },
     {
       "path": "app/game/LastLooksPanel.module.css",
-      "bytes": 3546,
-      "sha256": "da7539087e4cae88b663d01bc293a842ce74d14e8b924b945f8d476e709ecf8a"
+      "bytes": 5216,
+      "sha256": "2f90cae0c651ab24d5cf718b1d82590e940e5891f2cdb0640c1c7199b7ef034e"
     },
     {
       "path": "app/game/LastLooksPanel.tsx",
-      "bytes": 17633,
-      "sha256": "954bd59f15cfc5e279f9ef043026da446bf130f8bef942ebf49ac584e29a4a67"
+      "bytes": 20459,
+      "sha256": "a84fdaf3cac9865874a663f6b256d35ebffcb8e3ee4654e453e9eb7e9820bff2"
     },
     {
       "path": "app/game/LastLooksPreyHunt.module.css",
@@ -4310,8 +4310,8 @@
     },
     {
       "path": "app/game/PlanetaryExpeditionV1.tsx",
-      "bytes": 30139,
-      "sha256": "5c29c579da141bbac21dbc4c1896de34d9342b6477aa19999cc0aedf06944c47"
+      "bytes": 31633,
+      "sha256": "d48a2e72a9df52d7e765125c4fca4fbd69a7f2da4d00406b072c74939d7beb24"
     },
     {
       "path": "app/game/PlayerAnchorage.module.css",
@@ -39700,8 +39700,8 @@
     },
     {
       "path": "scripts/qa-amengi-native-v1.mjs",
-      "bytes": 38984,
-      "sha256": "95b7d2547c7d94e1947e8289741012553cffde7ab13fe2412dd3c2ddaea123bb"
+      "bytes": 42493,
+      "sha256": "d11e34c150c23bd6c3deb24a4a45960809cf343c1116edf38ed631a6b8ff8e99"
     },
     {
       "path": "scripts/qa-apprentice-guidance-v7.mjs",
@@ -39927,6 +39927,11 @@
       "path": "scripts/qa-clan-leader-wrist-v264.mjs",
       "bytes": 13756,
       "sha256": "99bda9bef02aa9f4202be56793f40771980ede931f8e55b335b3d093383eb88f"
+    },
+    {
+      "path": "scripts/qa-clan-mandates-20261214.mjs",
+      "bytes": 8712,
+      "sha256": "c1198730dbd8fa8d28d0c76aad7f082eda6985a900526e8d4eb952b2efbdd093"
     },
     {
       "path": "scripts/qa-clan-ship-crew-dialogue-20261109.mjs",
@@ -40507,6 +40512,11 @@
       "path": "scripts/qa-knee-depth-v259-probe.mjs",
       "bytes": 15184,
       "sha256": "a2e6e016062a5de1cac7683c95b18419b342b982e7f4743f3b523733aab1271c"
+    },
+    {
+      "path": "scripts/qa-last-looks-archive-20261214.mjs",
+      "bytes": 6564,
+      "sha256": "d63f720f5a5a0ff1a50d370dc71d2c3f401d8926e7b39c41b5db3a1feba53ee3"
     },
     {
       "path": "scripts/qa-life-memory-v8.mjs",
@@ -41175,8 +41185,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 390880,
-      "sha256": "cd919432f5fbd2b866855946daf42a4fbd3c665e601ce5c9ff776f08ee8b35e8"
+      "bytes": 391026,
+      "sha256": "df13af02adef18c0028e9aceef4e12c9af7d94831321dd9f7605748d3920dcd5"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -42294,6 +42304,11 @@
       "sha256": "de850bd81e95583cfea0666ff39f53d4dda4fe3a5bf435b95dd96e2fc179e424"
     },
     {
+      "path": "tests/clan-war-rts-mandate-preview.test.mjs",
+      "bytes": 3295,
+      "sha256": "96bc884af014d8b45222b0d88cb2c2fc6b902eadffa29ea120fef20e90ad0bc6"
+    },
+    {
       "path": "tests/clan-war-v115-multitab-v148.test.mjs",
       "bytes": 3668,
       "sha256": "5b2baa05513acb579ff1092bba271b08b25d5180dbd02e62f8408f5c0dd15d7a"
@@ -42415,8 +42430,8 @@
     },
     {
       "path": "tests/earth-evidence-native-v1.test.mjs",
-      "bytes": 7299,
-      "sha256": "2166b24a4049d1465d3912955ac7619af64756a87d144444e79a11d4a0e09e52"
+      "bytes": 10843,
+      "sha256": "697b76abddf3c854f9596153b61fae27d9de0fd1a8589b2cdfa982dab1bfedc1"
     },
     {
       "path": "tests/earth-hunt-tribunal.test.mjs",
@@ -43215,8 +43230,8 @@
     },
     {
       "path": "tests/helpers/homeworld-scene-ssr-v78.mjs",
-      "bytes": 2367,
-      "sha256": "ea697f288730834a90e4c4b4ba9a8a055455969fe19081ec3197fc4f506c1399"
+      "bytes": 2392,
+      "sha256": "2f4694295cdea07001448709196d346f0d58a6c99b11d6e87ce62a71d1c508ac"
     },
     {
       "path": "tests/helpers/huntTrophyConservationV285.mjs",
@@ -43310,8 +43325,8 @@
     },
     {
       "path": "tests/helpers/planetary-native-v4.mjs",
-      "bytes": 2916,
-      "sha256": "7dd2b86f0a49189ff8c58b9138903208972bc4cb0df09794f098e0ee51d67519"
+      "bytes": 2995,
+      "sha256": "030ddca75851cdf7964e0367e1e9dbe73be480bcbe12bf7fab50d96ac350ce1f"
     },
     {
       "path": "tests/helpers/preserve-historical-v6.mjs",
@@ -44990,8 +45005,8 @@
     },
     {
       "path": "tests/planetary-campaign-access-v1.test.mjs",
-      "bytes": 8039,
-      "sha256": "a76de4f78a163c59222b1a99f5357fbc9e1929214857b83c6ebeed62bd491e94"
+      "bytes": 11332,
+      "sha256": "397b8e77970c66b0fdd2c0e1561839533a014f1f7011c7334f877a76f5d6b2ca"
     },
     {
       "path": "tests/planetary-catalogue-v1.test.mjs",
@@ -45050,8 +45065,8 @@
     },
     {
       "path": "tests/planetary-native-fauna-v4.test.mjs",
-      "bytes": 19176,
-      "sha256": "4b001aacdc39f4512cd3249621012da02cd2d462cac80a558d569440bc564a4f"
+      "bytes": 24176,
+      "sha256": "952c8e73ac8dcf969dd3ac99c7a19de646ce5fb1c3dcd7263ee21920aa07e573"
     },
     {
       "path": "tests/planetary-native-regions-v2.test.mjs",
@@ -45595,8 +45610,8 @@
     },
     {
       "path": "tests/space-route-progress-sys02.test.mjs",
-      "bytes": 9339,
-      "sha256": "e993d5841eeba07ee94e4232c8b695bffc6cec60173025cc88219180b0982cb9"
+      "bytes": 25223,
+      "sha256": "72aefda29956195b71a374941798ccf10b1ab11e12763d3fde87d5433109c09f"
     },
     {
       "path": "tests/space-route-return-sys02.test.mjs",

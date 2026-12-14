@@ -1,0 +1,112 @@
+{
+  "sourceCommit": "b425a5ae18753e9fe9b1a0f2747b0b97d98bef15",
+  "sourceTree": "fd37aaaf4040bad72108ab4471879f1580791e78",
+  "pathsInGitDiff": 26,
+  "checkedRuntimeFiles": 20,
+  "unchanged": 9163,
+  "changed": {
+    ".github/workflows/dev-travel.yml": {
+      "bytes": 10875,
+      "sha256": "f8a5120384e82d24c0b72d58fa95a1acdd3b28ae42e8d62e6af5b7d2fc9038f6",
+      "gitBlob": "f9806807e81e6c6f56c5aefdb89a4563f804ad8a"
+    },
+    "app/dev/progress-20261214.json": {
+      "bytes": 86986,
+      "sha256": "0e166a7aff03a38fc0b1130d39c6a5cf23e213cd3b6642dd35331b6502e6278b",
+      "gitBlob": "2addbc87baa229d6b8875c2f65bbd4261cdc2f41"
+    },
+    "app/dev/progress-panel.tsx": {
+      "bytes": 5876,
+      "sha256": "f92fde98ef25d6a3c438b07a6f5ec7c3cd7cac6cf1af0abb0d634116da3b1a0b",
+      "gitBlob": "3469e4b47019f06be6654601a54cd01e9f969453"
+    },
+    "app/dev/progress.module.css": {
+      "bytes": 3733,
+      "sha256": "a8015cda3f4679f99c0709fe826bd681add2467618549e7195f8298d17d146cd",
+      "gitBlob": "f866345867ad773eda94bf3b4f984139c575d56a"
+    },
+    "app/game/ClanWarRts25dV234.module.css": {
+      "bytes": 28991,
+      "sha256": "b638890e9c684be8bf2b251d048e01bb215614834d4d2f3f01c3912f6402d355",
+      "gitBlob": "43024947801fd8e9cac7ffeadfc9a9a177071b42"
+    },
+    "app/game/ClanWarRts25dV234.tsx": {
+      "bytes": 78560,
+      "sha256": "e2eefa1defe5764c40fd4ddb43c16ba8934bf59878e5d4aa67b95f4c5240f833",
+      "gitBlob": "0d678704efcbc229185273d01a579250619963dd"
+    },
+    "app/game/LastLooksPanel.module.css": {
+      "bytes": 5216,
+      "sha256": "2f90cae0c651ab24d5cf718b1d82590e940e5891f2cdb0640c1c7199b7ef034e",
+      "gitBlob": "87d2fd9d7a88022909aca2be43faf138a55f6856"
+    },
+    "app/game/LastLooksPanel.tsx": {
+      "bytes": 20459,
+      "sha256": "a84fdaf3cac9865874a663f6b256d35ebffcb8e3ee4654e453e9eb7e9820bff2",
+      "gitBlob": "1894a7a99803b3ae51143c8c3334a15f0e47a602"
+    },
+    "app/game/PlanetaryExpeditionV1.tsx": {
+      "bytes": 31633,
+      "sha256": "d48a2e72a9df52d7e765125c4fca4fbd69a7f2da4d00406b072c74939d7beb24",
+      "gitBlob": "5fb0d933e23ef5258c69bd08454703f61bff2d49"
+    },
+    "scripts/qa-amengi-native-v1.mjs": {
+      "bytes": 42493,
+      "sha256": "d11e34c150c23bd6c3deb24a4a45960809cf343c1116edf38ed631a6b8ff8e99",
+      "gitBlob": "e0b9680cb187a254bfadb1d5fa7f6ce047535786"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "bytes": 391026,
+      "sha256": "df13af02adef18c0028e9aceef4e12c9af7d94831321dd9f7605748d3920dcd5",
+      "gitBlob": "f0dbc811f76f6c18fc1e2655928192e7f838b25d"
+    },
+    "tests/earth-evidence-native-v1.test.mjs": {
+      "bytes": 10843,
+      "sha256": "697b76abddf3c854f9596153b61fae27d9de0fd1a8589b2cdfa982dab1bfedc1",
+      "gitBlob": "0377b9602ec7000200723411c1af4f8671ac593c"
+    },
+    "tests/helpers/homeworld-scene-ssr-v78.mjs": {
+      "bytes": 2392,
+      "sha256": "2f4694295cdea07001448709196d346f0d58a6c99b11d6e87ce62a71d1c508ac",
+      "gitBlob": "f16054ee2844174f62b5e0251eca0af326756371"
+    },
+    "tests/helpers/planetary-native-v4.mjs": {
+      "bytes": 2995,
+      "sha256": "030ddca75851cdf7964e0367e1e9dbe73be480bcbe12bf7fab50d96ac350ce1f",
+      "gitBlob": "59c3644060ca9f02a5dcd6628b7251da898e441a"
+    },
+    "tests/planetary-campaign-access-v1.test.mjs": {
+      "bytes": 11332,
+      "sha256": "397b8e77970c66b0fdd2c0e1561839533a014f1f7011c7334f877a76f5d6b2ca",
+      "gitBlob": "2636f9d0cb8f7d3ebd5a4bae66790615c35dba37"
+    },
+    "tests/planetary-native-fauna-v4.test.mjs": {
+      "bytes": 24176,
+      "sha256": "952c8e73ac8dcf969dd3ac99c7a19de646ce5fb1c3dcd7263ee21920aa07e573",
+      "gitBlob": "6fc224fe15cc039c4f61a6e6e1a9aa8a7e58d603"
+    },
+    "tests/space-route-progress-sys02.test.mjs": {
+      "bytes": 25223,
+      "sha256": "72aefda29956195b71a374941798ccf10b1ab11e12763d3fde87d5433109c09f",
+      "gitBlob": "0c9b0963bef62557729312374a4abdffdcaed7f5"
+    }
+  },
+  "added": {
+    "scripts/qa-clan-mandates-20261214.mjs": {
+      "bytes": 8712,
+      "sha256": "c1198730dbd8fa8d28d0c76aad7f082eda6985a900526e8d4eb952b2efbdd093",
+      "gitBlob": "69a35e8a1f4f3dfeb2a8a5f877eb13bad7862df8"
+    },
+    "scripts/qa-last-looks-archive-20261214.mjs": {
+      "bytes": 6564,
+      "sha256": "d63f720f5a5a0ff1a50d370dc71d2c3f401d8926e7b39c41b5db3a1feba53ee3",
+      "gitBlob": "3a81109699a9f11d304fe7768412256999703d8c"
+    },
+    "tests/clan-war-rts-mandate-preview.test.mjs": {
+      "bytes": 3295,
+      "sha256": "96bc884af014d8b45222b0d88cb2c2fc6b902eadffa29ea120fef20e90ad0bc6",
+      "gitBlob": "391ebf8c09f4061c9d588de559b5a5a095914dc9"
+    }
+  },
+  "removed": 0
+}
