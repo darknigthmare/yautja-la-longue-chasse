@@ -29,9 +29,10 @@ import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
-import {islesPeopleWithReactionsV1} from "./isles/islesPeopleTacticsV1";
+import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesWindGustV2} from "./isles/islesActorSensesV2";
+import {islesEcosystemWindV1} from "./isles/islesEcosystemSensesV1";
 import {islesFaunaWithBehaviourV1} from "./isles/islesFaunaTacticsV1";
-import {islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
+import {ISLES_BOSS_TACTICS_V1, islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
 import {createIslesHunterMotionV1, islesHunterRigFrameV1, stepIslesHunterMotionV1} from "./isles/islesHunterMotionV1";
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267";
 import { islesHunterLoadoutV268, type IslesHunterLoadoutV268 } from "./isles/islesHunterLoadoutV268";
@@ -296,7 +297,8 @@ const REVERSE_MAP_SOURCES: Record<string, unknown> = {islesMapVerdantV1: verdant
   islesMapSaltmarshV1: saltmarshMapJson, islesMapHollowpineV1: hollowpineMapJson, islesMapCalderDocksV1: calderDocksMapJson, islesMapDustwaterV1: dustwaterMapJson,
   islesReverseHuntV2MapFrostIsle: frostIsleReverseJson, islesReverseHuntV2MapGullPier: gullPierReverseJson, islesReverseHuntV2MapAshgrove: ashgroveReverseJson};
 // The city maps (rules.city) run the people and the alert of the archipelago inside the match.
-const reversePeople = livingJson.people as unknown as IslesPeopleRulesV1;
+// ISLES-IA-ANIM-2: the people of the cities of the reverse hunt react like those of the archipelago (flinch, cries, cover).
+const reversePeople = islesPeopleWithReactionsV2(livingJson.people as unknown as IslesPeopleRulesV1);
 /** Coat, size and clothes by id (islesLivingLookV1): the same body looks the same on every client. */
 // The ecosystem of the archipelago (islesVieFaunaV1): 162 species, their populations, families and tracks; their looks too.
 const vieRules = createIslesVieRulesV1(livingJson as unknown as IslesEcosystemLivingV1, ecosystemJson as unknown as IslesEcosystemDataV1, livingLookJson as IslesLivingLookRulesV1);
@@ -1153,7 +1155,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
     // Every species of the ecosystem; the groups show up as the populations of their island allow (set at each step).
     // On Grayhaven the beast of the quarantine is played by islesGrayhavenBeastV1 (dens, night, charge), not by the common fauna.
-    const withoutGrayBeast = (rules: unknown) => islesFaunaWithBehaviourV1(islesGrayhavenFaunaWithoutBeastV1(rules as {islands: Record<string, {fauna?: string[]}>}, grayBeastRules, grayContamination.island) as unknown as IslesFaunaRulesV1);
+    const withoutGrayBeast = (rules: unknown) => islesFaunaWithSensesV2(islesFaunaWithBehaviourV1(islesGrayhavenFaunaWithoutBeastV1(rules as {islands: Record<string, {fauna?: string[]}>}, grayBeastRules, grayContamination.island) as unknown as IslesFaunaRulesV1));
     let faunaRules = withoutGrayBeast(vieRules.fauna);
     // Trophies of the archipelago follow the rules of the free hunt of Verdant.
     const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
@@ -1180,7 +1182,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
     // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1).
-    const peopleRules = islesPeopleWithReactionsV1(islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+    const peopleRules = islesPeopleWithReactionsV2(islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
       restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
@@ -1196,6 +1198,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return at ? [{...at, text: lair.text}] : [];
     })) : [];
     const worldClock=createIslesWorldClockV269();
+    let scentNoteAt = -Infinity;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
@@ -2639,8 +2642,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (fired) living.plasmaAt = seconds;
         const faunaFrom = nowMs();
         faunaRules = withoutGrayBeast(islesVieFaunaRulesV1(vieRules, living.vie, worldHour() / 24));
+        // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
+        const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
+        const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
         const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight}, dt);
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
         living.fauna = stepped.state;
         // The legendary of the island, on the days it is met, once the hunter comes near its zone (once per game).
         if (worldProfile) (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).forEach((legend, index) => {
@@ -2656,6 +2662,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         for (const event of stepped.events) {
           if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
+          if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note("Le vent porte votre odeur : " + islesVieLabelV1(vieRules, event.species) + " flaire l’air."); }
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
         }
         // The ecosystem: the populations reach the game day, the animals near the hunter lay their tracks.
@@ -3776,7 +3783,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Chasse inversée: flat maps keep every body at sea level; a map with its own grounds (islesMapV1 `bases`) gives the level under it.
     const standY = (x: number, z: number) => map.bases ? groundAtV1(map, ...tileAtV1(map, x, z)) : 0;
     // Gait, landing, blade attacks and wound recoil of the local billboard (islesHunterMotionV1); live only, never saved.
-    let hunterMotion=createIslesHunterMotionV1(),hunterMotionAt=-1,hunterMotionHurt=-99;
+    let hunterMotion=createIslesHunterMotionV1(),hunterMotionAt=-1,hunterMotionHurt=-99,bossTelegraphWas:string|null=null;
     const localHunterFrame=():ModularHunterCanvasFrame=>{
       bindMask();
       const motionInput={speed:Math.hypot(actor.vx,actor.vz),vy:actor.vy,grounded:actor.grounded,climbing:actor.climbing,
@@ -3855,7 +3862,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         list.push({id: "boss:" + b.boss, kind: enforcer ? "yautja" : "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
           color: enforcer ? enforcerSpec.color ?? "#2e3238" : b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: enforcer ? enforcerSpec.scale ?? 1.1 : b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
           alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting"),
-          pose: islesBossFightPoseV1(b)});
+          pose: islesBossFightPoseV1(b), telegraph: islesBossTelegraphV2(b.windup, b.windup ? b.cooldowns[b.windup] : undefined, ISLES_BOSS_TACTICS_V1[b.boss]?.telegraphSeconds ?? 0)});
       }
       if (worldProfile) for (const f of visibleFragments(90)) {
         list.push({id: "altar-" + f.id, kind: "piece", x: f.x, z: f.z,
@@ -4423,7 +4430,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         }
         surround = {water: water / n, forest: forest / n, built: built / n};
       }
-      const soundPlace = archipelago && !inside ? archipelago.placeAt(actor.x, actor.z) : null;
+      const soundPlace = archipelago && !inside ? archipelago.placeAt(actor.x, actor.z) : null, teleBoss = living?.boss?.status === "fighting" ? living.boss : null;
+      // ISLES-IA-ANIM-2: a synthesized rising tone when a boss starts to wind up an attack, panned toward it.
+      if (teleBoss?.windup && teleBoss.windup !== bossTelegraphWas && !pausedNow) sound.telegraph(teleBoss.x - actor.x, teleBoss.z - actor.z, yaw, islesBossTelegraphGainV2(Math.hypot(teleBoss.x - actor.x, teleBoss.z - actor.z)));
+      bossTelegraphWas = teleBoss?.windup ?? null;
       if(!pausedNow)sound.update({seconds, yaw, surround, weather: living?.weather?.type ?? (match?.rain ? "pluie" : "clair"), night: nightFactor, altitude: Math.max(0, actor.y),
         underground: !!inside, biome: soundPlace?.biome ?? (archipelago ? "" : "jungle"),
         alert: living ? islesPeopleAlertV1(living.people).level : free ? free.alert.level : 0,

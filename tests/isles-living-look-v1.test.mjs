@@ -16,7 +16,7 @@ const mod = {exports: {}};
 new Function("module", "exports", "require", bundle.outputFiles[0].text)(mod, mod.exports, createRequire(import.meta.url));
 const {islesAnimalLookV1, islesPersonLookV1, islesLookHashV1, createIslesLookCacheV1} = mod.exports;
 
-const HEX = /^#[0-9a-f]{6}$/, SHAPES = ["bird", "serpent", "seal", "flat", "small", "horse", "cattle"];
+const HEX = /^#[0-9a-f]{6}$/, SHAPES = ["bird", "serpent", "seal", "flat", "small", "horse", "cattle", "quadruped", "lizard", "primate", "turtle", "crab", "ray"];
 const ids = Array.from({length: 240}, (_, i) => "p" + i + ":" + (i * 7919 % 97));
 
 test("the hash is stable, inside 0–1 and spread over its range", () => {

@@ -1,0 +1,133 @@
+{
+  "story": "ISLES-IA-ANIM-2",
+  "date": "2026-12-13",
+  "scenes": [
+    {
+      "name": "silhouettes",
+      "labels": [
+        "renard:trot:quadruped",
+        "renard-arctique:flaire:quadruped",
+        "chat:piste:quadruped",
+        "rat:trot:quadruped",
+        "ragondin:repos:quadruped",
+        "ecureuil:trot:quadruped",
+        "lapin:flaire:quadruped",
+        "tatou:trot:quadruped",
+        "salamandre:trot:lizard",
+        "iguane:repos:lizard",
+        "singe:trot:primate",
+        "tortue:trot:turtle",
+        "crabe:repos:crab",
+        "raie:repos:ray"
+      ],
+      "log": null,
+      "stats": 280,
+      "medianFrameMsSwiftShader": 3.3
+    },
+    {
+      "name": "telegraphe",
+      "labels": [
+        "boss:kost:telegraph=0.27",
+        "boss:hale:telegraph=0.97"
+      ],
+      "log": null,
+      "stats": 41,
+      "medianFrameMsSwiftShader": 0.9
+    },
+    {
+      "name": "couvert",
+      "labels": [
+        "agent-cache:combat:-",
+        "agent-decouvert:combat:-",
+        "s1:search:-",
+        "s2:search:-",
+        "s3:search:-",
+        "eleve:idle:-"
+      ],
+      "log": {
+        "damage": {
+          "agent-cache": 7,
+          "agent-decouvert": 20,
+          "eleve": 0
+        },
+        "minorKilled": false,
+        "searchGoals": [
+          {
+            "id": "s1",
+            "angleDeg": 18
+          },
+          {
+            "id": "s2",
+            "angleDeg": 224
+          },
+          {
+            "id": "s3",
+            "angleDeg": 292
+          }
+        ]
+      },
+      "stats": 133,
+      "medianFrameMsSwiftShader": 1.1
+    },
+    {
+      "name": "chasseur",
+      "labels": [
+        "repos:idle",
+        "marche:walk",
+        "course-maj:run",
+        "course-maj:run",
+        "course-maj:run",
+        "relache-maj:walk",
+        "saut:jump",
+        "vol:walk",
+        "arret:idle",
+        "melee-preparation:idle",
+        "melee-coup:idle",
+        "melee-recuperation:idle"
+      ],
+      "log": {
+        "poses": {
+          "repos": [
+            "idle"
+          ],
+          "marche": [
+            "walk"
+          ],
+          "course-maj": [
+            "walk",
+            "run"
+          ],
+          "relache-maj": [
+            "run",
+            "walk"
+          ],
+          "saut": [
+            "jump"
+          ],
+          "vol": [
+            "jump",
+            "fall",
+            "walk"
+          ],
+          "arret": [
+            "walk",
+            "idle"
+          ],
+          "melee-preparation": [
+            "idle"
+          ],
+          "melee-coup": [
+            "idle"
+          ],
+          "melee-recuperation": [
+            "idle"
+          ]
+        },
+        "maxSpeed": 8.6,
+        "landings": 11
+      }
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (software) frame times: not player performance."
+}
