@@ -1,0 +1,212 @@
+name: Boarding checks 680d366dd
+on:
+  push:
+    branches: ['codex/check-deck-control-680d366dd']
+    paths: ['.github/workflows/check-deck-control-680d366dd.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '680d366dd6e1bacf4a3b1003966eea7f8c80b9e9'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  runtime-candidate:
+    name: Official inventory for 680d366dd
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the exact source head and bounded current inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 680d366dd6e1bacf4a3b1003966eea7f8c80b9e9
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
+            /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/the-pit/campaign-rivals/
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize exact official paths and preserve historical public bytes
+        run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Verify and materialize the declared regular HEAD source inputs
+        run: |
+          set -o pipefail
+          node --test tests/materialize-declared-runtime-inputs-v113.test.mjs
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node scripts/materialize-declared-runtime-inputs-v113.mjs | tee outputs/qa-asset-raccords-20261120/declared-source-materialization.json
+      - name: Install the unchanged dependency lock without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check bounded candidate receipts and input scope before production
+        run: node --test tests/runtime-candidate-receipt-20261208.test.mjs tests/runtime-fingerprint-bounds-v113.test.mjs
+      - name: Check merged optics, voices, carcass transport and physical signatures
+        env:
+          NODE_OPTIONS: --max-old-space-size=1024
+        run: |
+          set -o pipefail
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
+            tests/isles-optics-clock-v272.test.mjs \
+            tests/isles-vocal-onset-v272.test.mjs \
+            tests/isles-remote-audio-dispatch-v272.test.mjs \
+            tests/isles-vision-render-v272.test.mjs \
+            tests/isles-presentation-v269.test.mjs \
+            tests/isles-remote-hunter-v269.test.mjs \
+            tests/isles-shadow-reuse-v274.test.mjs \
+            tests/hunt-carcass-transport-v277.test.mjs \
+            tests/hunt-ritual-visibility-v277.test.mjs \
+            tests/hunt-blood-motion-preference-v277.test.mjs \
+            tests/hunt-physical-signatures-integration-v1.test.mjs \
+            2>&1 | tee outputs/qa-asset-raccords-20261120/consolidation-regressions.log
+      - name: Hydrate the exact current V19 pairs and original batch before the official snapshot
+        run: node scripts/materialize-current-prop-catalogue-20261203.mjs
+      - name: Generate the candidate only through the official V113 program
+        id: candidate
+        run: node scripts/materialize-asset-raccords-20261120.mjs candidate
+      - name: Reproduce the candidate and fingerprint the exact current source
+        shell: bash
+        run: |
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
+          node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: Emit only the validated bounded public inventory metadata delta
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/runtime-inventory-delta-v113.test.mjs
+          node scripts/emit-runtime-inventory-delta-v113.mjs docs/qa/current-integration-20261208/runtime-inputs.json outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json outputs/qa-asset-raccords-20261120/runtime-inventory-delta.json | tee outputs/qa-asset-raccords-20261120/runtime-inventory-delta.jsonl
+      - name: State the generation-only qualification boundary
+        if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
+        run: >-
+          echo 'CANDIDATE ONLY: the official inventory was generated and reproduced on this exact commit.
+          Its artifact still requires independent review and admission. No browser, build, gameplay, artistic or global PR qualification is claimed.'
+      - name: Preserve the official bytes, generator receipt and materialization pins
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asset-raccords-runtime-680d366dd6e1bacf4a3b1003966eea7f8c80b9e9
+          path: |
+            outputs/qa-asset-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
+            outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
+          if-no-files-found: error
+          retention-days: 30
+  docking:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CLAN_SHIP_SOURCE_COMMIT: 680d366dd6e1bacf4a3b1003966eea7f8c80b9e9
+      CLAN_SHIP_HEADLESS: '0'
+      CLAN_OPERATIONS_SOURCE_COMMIT: 680d366dd6e1bacf4a3b1003966eea7f8c80b9e9
+      CLAN_OPERATIONS_HEADED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 680d366dd6e1bacf4a3b1003966eea7f8c80b9e9
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /content/the-pit/les-masques-brises/
+            /scripts/
+            /tests/
+            /desktop/
+            /build/
+            /.openai/hosting.json
+            /public/**/manifest.json
+            /public/game/prologue/v47/village.png
+            /public/game/prologue/v47/arena.png
+            /public/game/ships/v14/avp-predator-mothership.webp
+            /public/game/ships/v12/classic-predator-spaceship.webp
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/backgrounds/ship-hub-v4.webp
+            /public/game/ship-interior/
+            /public/game/p0-sprites-20261113/props/medical-empty.png
+            /public/game/p0-sprites-20261113/structures/s01-s06.png
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
+            /public/game/portraits/v200/
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - name: Include the interior artwork and shared ship services
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { existsSync, readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const { paths } = JSON.parse(readFileSync('tests/fixtures/clan-ship-browser-assets.json', 'utf8'));
+          assert.equal(new Set(paths).size, paths.length);
+          for (const file of paths) {
+            assert.match(file, /^public\/game\/[A-Za-z0-9._/-]+$/);
+            assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));
+          }
+          execFileSync('git', ['sparse-checkout', 'add', '--stdin'], { input: paths.map(file => '/' + file).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'] });
+          assert.deepEqual(paths.filter(file => !existsSync(file)), [], 'Every declared route asset must exist in this exact checkout');
+          console.log('Interior and shared service assets included:', paths.length);
+          NODE
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check direct embarkation and the periodic campaign timer
+        run: node --test tests/space-boarding-v216.test.mjs
+      - name: Install the pinned Chromium browser
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Earn the mandate, recruit crew and command the three tactical operations
+        run: xvfb-run -a --server-args="-screen 0 1920x1200x24" node scripts/qa-clan-ship-operations.mjs
+      - name: Summarize observations in case of an interruption
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          base=pathlib.Path("outputs/qa-clan-ship-operations")
+          if (base/"report.json").is_file():
+              doc=json.loads((base/"report.json").read_text())
+              sc=doc.get('lastScene') or {}
+              print('FOCUS',json.dumps({k:sc.get(k) for k in ['documentFocused','hidden','focused']},ensure_ascii=False)[:700])
+              print('ERRORS',json.dumps([str(o.get('message'))[:160] for o in (doc.get('errors') or [])[:5] if isinstance(o,dict)],ensure_ascii=False))
+          if (base/"failure-page.txt").is_file():print('VISIBLE',json.dumps((base/"failure-page.txt").read_text()[-1250:],ensure_ascii=False))
+          PY
+      - name: Store the browser report and captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clan-operations-680d366dd6e1bacf4a3b1003966eea7f8c80b9e9
+          path: outputs/qa-clan-ship-operations/
+          retention-days: 10
