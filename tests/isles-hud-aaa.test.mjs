@@ -186,9 +186,9 @@ test("compass ticks centre on the heading and a target beyond the tape is clampe
 });
 
 test("stored preferences are normalised and never trusted raw", () => {
-  assert.deepEqual(H.normalizeIslesHudPrefsV1(null), {visibility: "contextual", scale: 1, lens: true});
-  assert.deepEqual(H.normalizeIslesHudPrefsV1({visibility: "always", scale: 9, lens: false}), {visibility: "always", scale: 1.4, lens: false});
-  assert.deepEqual(H.normalizeIslesHudPrefsV1({visibility: "nope", scale: "big"}), {visibility: "contextual", scale: 1, lens: true});
+  assert.deepEqual(H.normalizeIslesHudPrefsV1(null), {visibility: "contextual", scale: 1, lens: true, layout: "biomask"});
+  assert.deepEqual(H.normalizeIslesHudPrefsV1({visibility: "always", scale: 9, lens: false}), {visibility: "always", scale: 1.4, lens: false, layout: "biomask"});
+  assert.deepEqual(H.normalizeIslesHudPrefsV1({visibility: "nope", scale: "big"}), {visibility: "contextual", scale: 1, lens: true, layout: "biomask"});
 });
 
 const hudFrame = (change = {}) => ({aiming: false, thermal: false, vision: "normal", maskWorn: true, paused: false,

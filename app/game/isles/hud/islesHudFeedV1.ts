@@ -154,3 +154,18 @@ export function islesHudFeedSnapshotV1(feed: IslesHudFeedV1, input: {at: number;
     engaged, searching,
   };
 }
+
+/** One notification of the Bio-mask HUD (ISLES-HUD-BIOMASK-V2): a journal line or a mask notice, faded after its life. */
+export interface IslesHudNoticeV2 { id: number; at: number; text: string }
+
+/**
+ * Notification feed of the Bio-mask layout: adds the new lines at `at`, drops
+ * the ones older than `life` seconds (or from a later time, after a reset) and
+ * keeps the `max` most recent. Pure; ids continue from `serial`.
+ */
+export function stepIslesHudNoticesV2(notices: readonly IslesHudNoticeV2[], lines: readonly string[], at: number, serial: number,
+  tuning: {toastSeconds: number; toastMax: number}): {notices: IslesHudNoticeV2[]; serial: number} {
+  let next = notices.filter(item => at >= item.at && at - item.at < tuning.toastSeconds);
+  for (const text of lines) if (text && !next.some(item => item.text === text)) next = [...next, {id: ++serial, at, text}];
+  return {notices: next.slice(-Math.max(0, tuning.toastMax)), serial};
+}
