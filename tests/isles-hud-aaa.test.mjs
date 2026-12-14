@@ -220,7 +220,8 @@ test("the HUD settings are native, labelled controls", () => {
   const html = renderToStaticMarkup(createElement(H.IslesHudSettingsV1));
   assert.match(html, /<fieldset[^>]*data-isles-hud-settings/);
   assert.match(html, /<legend>Interface en chasse<\/legend>/);
-  assert.equal((html.match(/type="radio"/g) ?? []).length, 2);
+  assert.equal((html.match(/type="radio"/g) ?? []).length, 4, "two choices of layout (ISLES-HUD-BIOMASK-V2) and two of visibility");
+  assert.match(html, /name="isles-hud-layout" value="full"/);
   assert.match(html, /<select[^>]*>.*100 %.*<\/select>/s);
   assert.match(html, /type="checkbox"/);
 });

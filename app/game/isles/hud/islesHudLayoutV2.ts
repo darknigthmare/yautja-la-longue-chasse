@@ -123,3 +123,8 @@ export function islesHudOverlapsV2<T extends {left: number; top: number; width: 
   }
   return out;
 }
+
+const VISION_TINT_V2: Readonly<Record<string, string>> = Object.freeze({thermal: "thermal", infrared: "thermal", heat: "thermal", em: "em", electromagnetic: "em", tech: "em", ultraviolet: "uv", prey: "uv", neuro: "uv"});
+
+/** Tint of the HUD for the active vision mode: "thermal", "em", "uv" or "normal". */
+export const islesHudTintV2 = (vision: string | undefined, thermal: boolean | undefined): string => thermal ? "thermal" : VISION_TINT_V2[vision ?? ""] ?? "normal";
