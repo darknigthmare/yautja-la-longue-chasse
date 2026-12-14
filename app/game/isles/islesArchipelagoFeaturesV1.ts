@@ -146,7 +146,8 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
       if (pond >= 1.16 && pond < 1.24) return g("road");
       if (d < 5) return g("roof", 3.5);
       if (d < 13) return g("road");
-      if (Math.abs(u) < 2 || Math.abs(v) < 2 || Math.abs(d - R * 0.8) < 2 || Math.abs(d - R * 0.42) < 1.5) return g("road");
+      // Allées of about 5 m in stabilised sand, not asphalt carriageways (ISLES-LIEUX-MOBILIER: real park paths are 3 to 5 m).
+      if (Math.abs(u) < 1.25 || Math.abs(v) < 1.25 || Math.abs(d - R * 0.8) < 1.25 || Math.abs(d - R * 0.42) < 1) return g("sand");
       if ((Math.abs(u) === 5 && mod(v, 5) === 0) || (Math.abs(v) === 5 && mod(u, 5) === 0)) return d < R * 0.8 ? tree("tree", "grass") : g("grass");
       if (box(u, v, -98, -70, 48, 68)) return g("sand");
       if (box(u, v, -120, -60, -110, -60)) {

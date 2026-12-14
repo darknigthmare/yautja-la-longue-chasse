@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T19:49:00Z",
+  "admittedAtUtc": "2026-12-14T21:08:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "665785af138541260f9790597565bec9fb4af760",
-  "sourceTree": "61fdde7fd70cfd88b1a816fa6bebe76c3434c19b",
+  "sourceCommit": "df121f530b6038738f62f4627bc1f86a10b883b2",
+  "sourceTree": "0c97523eaec47ff8204f9245453c683bd1b3fb25",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9180,
-    "entryBytes": 3617587767,
-    "bytes": 1771669,
-    "sha256": "7438eed7521d7d3c4cd6a1d4484e5c73fb825c62430540f52af8d82718374f5e",
-    "gitBlob": "97d5a39d64d15d7b0983101d7729745ed437c559"
+    "files": 9184,
+    "entryBytes": 3617645021,
+    "bytes": 1772361,
+    "sha256": "489e91e7adaae893f54430c078903609d6954248b82083557592a6d9dfb14a86",
+    "gitBlob": "11c5690065da0f43bca14d0ec20379f418b91d93"
   },
   "officialProduction": {
-    "workflowRunId": 49375518859,
-    "jobId": 151959638777,
-    "artifactId": 16801998233,
+    "workflowRunId": 49385825542,
+    "jobId": 151996476040,
+    "artifactId": 16810280431,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-665785af/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d8657c08"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-df121f53/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d217bfb7"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "d8657c085db0c029bac4d3662c49f80cafdab9a6",
-    "inventoryGitBlob": "7c5a050f61253ca78860bf696818c0e3b4773b3e",
-    "changedRows": 7,
-    "unchangedRows": 9173,
-    "added": 0,
+    "admittedSource": "d217bfb78236613425cde5aa7dca4a32741799ce",
+    "inventoryGitBlob": "04997cef3bdcc126e4bc1f9bc33497e2ae952f96",
+    "changedRows": 6,
+    "unchangedRows": 9174,
+    "added": 4,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d8657c08/",
-  "sourceChanges": "Isles AI lot 3: fauna reacts to wind-borne scent 0 inventory rows are new, 7 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d217bfb7/",
+  "sourceChanges": "Isles places: furniture, real measurements, verticality 4 inventory rows are new, 6 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."

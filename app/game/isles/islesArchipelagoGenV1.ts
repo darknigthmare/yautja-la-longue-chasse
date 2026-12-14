@@ -11,6 +11,8 @@ import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+import {islesLieuxLisierePropV1, type IslesLieuxParkPathsV1} from "./islesLieuxMobilierV1";
+import {islesVerticaliteTileV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -52,6 +54,10 @@ export interface IslesLivingSourceV1 {
   floraBelts?: IslesTerrainFloraRulesV1;
   /** Field systems of the farm zones (`farmland` of islesTerrainNatureV1.json, ISLES-VIE-B): lanes, hedges, walls, crops. */
   farmland?: IslesTerrainFarmRulesV1;
+  /** Roads that end at a park become its allées inside it (islesLieuxMobilierV1.json `parcs`, ISLES-LIEUX-MOBILIER). */
+  parkPaths?: IslesLieuxParkPathsV1;
+  /** Perches of the places (islesVerticaliteV1.json, ISLES-VERTICALITE). */
+  verticalite?: IslesVerticaliteV1;
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -71,6 +77,8 @@ export interface IslesArchipelagoWorldV1 {
   /** One tile without touching the cache (maps, tests); `prop` names the small object standing on it, if any. */
   tileAt(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1};
   cachedZones(): number;
+  /** The columns of the Bible generator (`IslesArchipelagoBibleV1.columns`), resolved on first use; empty without any. */
+  columns(): readonly IslesWorldColumnV1[];
 }
 
 interface Shape {
@@ -82,7 +90,9 @@ interface Shape {
 interface Anchor { x: number; z: number; r: number; hold: number; cos: number; sin: number; zone: IslesArchipelagoZoneV1; shape?: Shape; alt?: number }
 interface RoadNode { x: number; z: number; zone?: string; anchor?: Anchor }
 interface Road {
-  a: RoadNode; b: RoadNode; len: number; amp: number; half: number; surface: IslesTileKindV1; ford: boolean; phase: number;
+  a: RoadNode; b: RoadNode; len: number; amp: number; half: number;
+  /** Tiles from each end that are an allée of a park, not a carriageway. */
+  pathA: number; pathB: number; surface: IslesTileKindV1; ford: boolean; phase: number;
   minX: number; minZ: number; maxX: number; maxZ: number; ha?: number; hb?: number;
 }
 
@@ -145,7 +155,16 @@ export interface IslesArchipelagoBibleV1 {
   /** Radius in tiles around each zone anchor within which its places are looked for over the sea (its places at sea
    * included); `reach` when absent. Holds no land. */
   seaReach?: Record<string, number>;
+  /** Columns stood on the natural ground anywhere in the world, away from any zone (the pylons of a cable car line,
+   * islesStoryCableCarV2): asked once, lazily, with the bare terrain (`bare`, tiles without any column) and the zone sites in
+   * metres. Their tops are absolute altitudes. */
+  columns?: (bare: (x: number, z: number) => IslesWorldTileV1, zoneAt: (zoneId: string) => {x: number; z: number} | null) => readonly IslesWorldColumnV1[];
 }
+
+/** A column of the world on the natural ground: a rectangle centred at (`x`, `z`) metres, `halfAlong` × `halfAcross` metres
+ * turned by `heading` (radians, 0 toward +x), standing up to the absolute altitude `top`. A tile belongs to it when its
+ * centre is inside. */
+export interface IslesWorldColumnV1 { id: string; x: number; z: number; halfAlong: number; halfAcross: number; heading: number; top: number; kind: "pillar" | "building" }
 
 /** Builds the streamed world. `cacheZones` bounds the memory (a zone is 1 024 tiles). With `bible`, the zones of the
  * Bible keep their land out to their furthest place and draw their places (roads still run through them). */
@@ -202,6 +221,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const anchors = list.flatMap(shape => shape.anchors.map(anchor => ({x: anchor.x, z: anchor.z, zone: anchor.zone.id, anchor})));
     return anchors.length ? anchors : list.map(shape => ({x: shape.cx, z: shape.cz}));
   };
+  /** Tiles of a road, from its end at this node, inside a park: an allée there (ISLES-LIEUX-MOBILIER). */
+  const parkPathOf = (node: RoadNode): number => node.anchor && living?.parkPaths?.stamps.includes(node.anchor.zone.stamp) ? node.anchor.r * living.parkPaths.reachShare : 0;
   const addRoad = (a: RoadNode, b: RoadNode, type: string, straight = false): Road | null => {
     const len = Math.hypot(b.x - a.x, b.z - a.z);
     if (len < 8) return null;
@@ -209,7 +230,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const known = roadKeys.get(key) ?? roadKeys.get(back);
     if (known) return known;
     const {halfWidth, surface} = typeOf(type), amp = straight ? 0 : Math.min(90, len * 0.08), pad = amp + halfWidth + ROAD_SHOULDER + 2;
-    const road: Road = {a, b, len, amp, half: halfWidth, surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
+    const road: Road = {a, b, len, amp, half: halfWidth, pathA: parkPathOf(a), pathB: parkPathOf(b), surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
       // The bend comes from the two ends alone: a zone added on one island does not move the roads of the others.
       phase: (hash2(Math.round(a.x) + Math.round(b.x), Math.round(a.z) + Math.round(b.z), seed + 263) * 1000 + Math.abs(Math.round(a.x - b.x)) * 0.013) % 1000,
       minX: Math.min(a.x, b.x) - pad, minZ: Math.min(a.z, b.z) - pad, maxX: Math.max(a.x, b.x) + pad, maxZ: Math.max(a.z, b.z) + pad};
@@ -268,17 +289,26 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   /** Nearest road at a tile: distance to its edge in tiles (0 or less on the road, 99 beyond the shoulder), with its
    * height there and its surface. */
   const near = {edge: 99, height: 0, surface: "road" as IslesTileKindV1, ford: false, along: 0, side: 1};
+  /** Centres and reaches of the parks, where every road is an allée (ISLES-LIEUX-MOBILIER), built at the first call. */
+  let parkReaches: [number, number, number][] | null = null;
+  const inParkAt = (x: number, z: number): boolean => {
+    if (!living?.parkPaths) return false;
+    parkReaches ??= shapes.flatMap(shape => shape.anchors.filter(a => living.parkPaths!.stamps.includes(a.zone.stamp)).map(a => [a.x, a.z, a.r * living.parkPaths!.reachShare] as [number, number, number]));
+    return parkReaches.some(([px, pz, r]) => Math.abs(x - px) < r && Math.abs(z - pz) < r && Math.hypot(x - px, z - pz) < r);
+  };
   const roadNear = (x: number, z: number): number => {
     near.edge = 99;
+    const inPark = inParkAt(x, z);
     for (const road of roads) {
       if (x < road.minX || x > road.maxX || z < road.minZ || z > road.maxZ) continue;
       const dx = (road.b.x - road.a.x) / road.len, dz = (road.b.z - road.a.z) / road.len, t = ((x - road.a.x) * dx + (z - road.a.z) * dz) / road.len;
       if (t < 0 || t > 1) continue;
-      const across = (x - road.a.x) * dz - (z - road.a.z) * dx - bendOf(road, t), edge = Math.abs(across) - road.half;
+      const fromA = t * road.len, allee = road.surface !== "rail" && (inPark || fromA < road.pathA || road.len - fromA < road.pathB);
+      const across = (x - road.a.x) * dz - (z - road.a.z) * dx - bendOf(road, t), edge = Math.abs(across) - (allee ? living!.parkPaths!.halfTiles : road.half);
       // Rails keep their bed where a road runs over them: the train never leaves its track.
       if ((edge < near.edge || (edge <= 0 && road.surface === "rail" && near.surface !== "rail")) && edge <= ROAD_SHOULDER && !(near.edge <= 0 && near.surface === "rail")) {
         if (road.ha === undefined) { road.ha = road.a.anchor ? altitudeOf(road.a.anchor) : 0; road.hb = road.b.anchor ? altitudeOf(road.b.anchor) : 0; }
-        near.edge = edge; near.ford = road.ford; near.surface = road.surface;
+        near.edge = edge; near.ford = road.ford; near.surface = allee ? living!.parkPaths!.surface as IslesTileKindV1 : road.surface;
         // Where the tile stands along the road and on which side: lamp posts keep one line and a steady step.
         near.along = t * road.len; near.side = across < 0 ? -1 : 1;
         // A road climbs at a steady grade between its two ends, in half-metre steps a walker takes without climbing.
@@ -580,23 +610,77 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     }
     return best;
   };
+  /** Kind of zone whose edge lies outside a wild tile, within `band` tiles of it (the nearest), or null (ISLES-LIEUX-MOBILIER). */
+  const zoneFringeAt = (shape: Shape, tx: number, tz: number, band: number): string | null => {
+    let best: string | null = null, nearest = Infinity;
+    for (const anchor of shape.anchors) {
+      if (anchor.zone.stamp === "none") continue;
+      const beyond = Math.hypot(tx - anchor.x, tz - anchor.z) - (anchor.zone.stamp === "city" ? CITY_REACH : anchor.r);
+      if (beyond > 0 && beyond <= band && beyond < nearest) { nearest = beyond; best = anchor.zone.stamp; }
+    }
+    return best;
+  };
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
   /** While a bay of a car park looks at its column and its neighbours: they answer with the island's own props. */
   let carParkProbe = false;
   function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
+    const bare = computeBareTile(tx, tz), list = columnsOf();
+    if (!list.length || tz >= surfaceDepth) return bare;
+    const x = (tx + 0.5) * tile, z = (tz + 0.5) * tile;
+    if (x < columnBox[0] || x > columnBox[2] || z < columnBox[1] || z > columnBox[3]) return bare;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i], dx = x - c.x, dz = z - c.z, [cos, sin, reach] = columnTurns[i];
+      if (Math.abs(dx) > reach || Math.abs(dz) > reach) continue;
+      if (Math.abs(dx * cos + dz * sin) <= c.halfAlong && Math.abs(-dx * sin + dz * cos) <= c.halfAcross) return {kind: c.kind, height: c.top, base: c.top, ground: bare.ground};
+    }
+    return bare;
+  }
+  /** Columns of the Bible generator, asked once; while they are being placed the terrain answers bare. */
+  let columnList: readonly IslesWorldColumnV1[] | null = null, columnsPlacing = false;
+  const columnBox = [Infinity, Infinity, -Infinity, -Infinity];
+  let columnTurns: [number, number, number][] = [];
+  function columnsOf(): readonly IslesWorldColumnV1[] {
+    if (columnList) return columnList;
+    if (columnsPlacing || !bible?.columns) return [];
+    columnsPlacing = true;
+    try {
+      columnList = bible.columns((x, z) => computeBareTile(Math.floor(x / tile), Math.floor(z / tile)), id => { const site = sites.find(item => item.id === id); return site ? {x: site.x, z: site.z} : null; });
+    } finally { columnsPlacing = false; }
+    columnTurns = columnList.map(c => [Math.cos(c.heading), Math.sin(c.heading), Math.hypot(c.halfAlong, c.halfAcross)]);
+    for (const c of columnList) {
+      const reach = Math.hypot(c.halfAlong, c.halfAcross);
+      columnBox[0] = Math.min(columnBox[0], c.x - reach); columnBox[1] = Math.min(columnBox[1], c.z - reach);
+      columnBox[2] = Math.max(columnBox[2], c.x + reach); columnBox[3] = Math.max(columnBox[3], c.z + reach);
+    }
+    return columnList;
+  }
+  function computeBareTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
     if (underground && tz >= surfaceDepth) return tx < 0 || tx >= width || tz >= depth ? water : islesUndergroundTileV1(underground, tx, tz, seed);
     last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false; last.lane = false; last.spot = undefined; last.kerbside = undefined; last.kerbAlong = undefined; last.kerbSide = undefined;
     const t = compute(tx, tz);
     const shape = last.shape as Shape | null, pave = t.kind === "road" ? last.pave as IslesPaveV1 | undefined : undefined;
+    // A perch of the place (ISLES-VERTICALITE): its footprint and its ring are read as generated, then `last` is put back.
+    if (living?.verticalite && shape && !carParkProbe) {
+      const kept = {...last};
+      const perch = islesVerticaliteTileV1(living.verticalite, tx, tz, seed, (x, z) => zoneStampAt(shape, x, z), (x, z) => {
+        last.shape = null; last.edge = 99; last.pave = undefined; last.lane = false;
+        const g = compute(x, z), flat = g.height === g.base && !BUILT_KINDS.has(g.kind) && g.kind !== "water" && g.kind !== "ford";
+        return {kind: g.kind, height: g.height, base: g.base, ground: g.ground, free: flat && last.shape === shape && !last.lane && !last.pave && last.edge > 0};
+      });
+      Object.assign(last, kept);
+      if (perch) return perch as IslesWorldTileV1 & {prop?: IslesPropKindV1};
+    }
     // A road of the network is a carriageway too (mark 4): what stands beside it turns to it.
-    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || last.edge <= 0) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
+    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || (last.edge <= 0 && !inParkAt(tx, tz))) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
     // A prop the ground itself carries (the fences of the fields) is kept as it is.
     if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base || (t as {prop?: string}).prop) return marked;
     const stamp = zoneStampAt(shape, tx, tz);
     // The open yard of a town is its car park: painted bays (ISLES-VIE-B).
     const parked = marked === t && t.kind === "road" && stamp !== null && living.props.carParkStamps?.includes(stamp) ? {...t, mark: 5 as IslesTileMarkV1} : marked;
     const context = {tx, tz, seed, islandId: baseId(shape.id), stamp, roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave, spot: last.spot, kerbside: last.kerbside, roadAlong: last.along, roadSide: last.side, kerbAlong: last.kerbAlong, kerbSide: last.kerbSide, ground: t.kind};
-    const prop = islesPropAtV1(living.props, context);
+    // The wild band around a zone carries some of its furniture: the edge of a town or a quay is not a cut (ISLES-LIEUX-MOBILIER).
+    const prop = islesPropAtV1(living.props, context) ?? (stamp === null && t.kind !== "road" && !living.props.islands[context.islandId]?.ownOnly
+      ? islesLieuxLisierePropV1(living.props.fringe, tx, tz, seed, band => zoneFringeAt(shape, tx, tz, band)) : null);
     if (parked !== marked) {
       if (carParkProbe) return prop ? {...parked, prop} : parked;
       // What the island parks: the vehicles of its own lists (wrecks at Grayhaven, cars elsewhere).
@@ -894,6 +978,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     siteAltitude: id => { const anchor = siteAnchors.get(id); return anchor ? altitudeOf(anchor) : 0; },
     tileAt: computeTile,
     cachedZones: () => cache.size,
+    columns: columnsOf,
     surfaceDepth, underground,
     placeAt(x, z) {
       if (underground && z / tile >= surfaceDepth) {
