@@ -6,7 +6,7 @@
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import {islesAnimalPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
-import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesTrailPointV2} from "./islesActorSensesV2";
+import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
 import {islesFlankPointV1, islesHerdFleeDirectionV1, islesMemberRankV1, type IslesFaunaBehaviourV1} from "./islesFaunaTacticsV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
@@ -134,8 +134,9 @@ export interface IslesFaunaClockV1 { hour: number; day?: number }
 /** `humanSight` scales how far eyes carry (animals included); `noiseCover` (0..1) is the share of a noise the weather drowns. */
 /** `cloakSight` multiplies the distance a cloaked hunter is seen from when the rain makes the cloak shimmer (default 1). */
 export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number;
-  /** Unit vector of where the wind blows (senses only, islesActorSensesV2); none: still air. */
-  wind?: {x: number; z: number} | null }
+  /** The air for the smell (senses only, islesActorSensesV2): unit vector of where the wind blows, its speed, gust and
+   * weather type (islesScentAirV2 from the wind of the world); none: still air. */
+  wind?: IslesScentAirV2 | null }
 /** The hunter as the animals perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot). */
 export interface IslesFaunaPlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; decoys?: {x:number;y:number;z:number;range:number}[] }
 
@@ -243,7 +244,10 @@ export type IslesFaunaEventV1 =
   | {type: "flushed"; species: string; x: number; z: number}
   | {type: "spooked"; species: string}
   /** A predator killed an animal: a body on the ground, a meal to come. */
-  | {type: "preyKilled"; predator: string; prey: string; x: number; z: number};
+  | {type: "preyKilled"; predator: string; prey: string; x: number; z: number}
+  /** Senses of the second pass: an animal out of sight starts sniffing the hunter's smell (not his steps); `drift` is how
+   * straight the wind carries it (1 downwind of him, 0 across or calm). */
+  | {type: "scented"; animalId: string; species: string; drift: number};
 
 /** One animal as the renderer needs it. `model` is the species id. */
 export interface IslesFaunaViewV1 {
@@ -722,7 +726,14 @@ function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, 
   const sv = c.sv!, {t, player} = c;
   if (!sees && !a.hurt) {
     const steps = islesFaunaStepsReachV2(sv, player, c.weather.noiseCover), smell = islesFaunaSmellReachV2(sv, player, a, c.weather.wind);
-    if ((steps > 0 && d <= steps) || (smell > 0 && d <= smell)) { if (a.alarm <= 0) a.sniff = sv.sniffSeconds; a.alarm = Math.max(a.alarm, t.alarmSeconds); }
+    const heard = steps > 0 && d <= steps, smelled = smell > 0 && d <= smell;
+    if (heard || smelled) {
+      if (a.alarm <= 0) {
+        a.sniff = sv.sniffSeconds;
+        if (!heard) c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+      }
+      a.alarm = Math.max(a.alarm, t.alarmSeconds);
+    }
   }
   if ((a.sniff ?? 0) > 0) {
     a.sniff = Math.max(0, (a.sniff ?? 0) - c.dt);

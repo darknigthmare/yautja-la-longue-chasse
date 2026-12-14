@@ -4,6 +4,7 @@
  * Pure and deterministic; tuning in app/game/data/islesActorMotionV2.json. The behaviours are only switched on when the rules
  * carry `reactionsV2` (people) or `sensesV2` (fauna), so older rules and states behave exactly as before. */
 import motionJson from "../data/islesActorMotionV2.json";
+import {islesLookHashV1} from "./islesLivingLookV1";
 import {islesPeopleWithReactionsV1, type IslesPeopleReactionsV1} from "./islesPeopleTacticsV1";
 
 /** Share of a ranged blow that still reaches a person, by what its body is doing (`react`): crouched behind cover, peeking
@@ -33,7 +34,28 @@ export interface IslesFaunaSensesV2 {
   /** An animal that comes within `trackMeters` of a fresh point picks up the trail: a predator follows it for
    * `trackFollowSeconds`, a prey takes fright. It first sniffs for `sniffSeconds`. */
   trackMeters: number; trackFollowSeconds: number; sniffSeconds: number;
+  /** How the wind of the world, its gusts and the weather shape the smell (absent: a unit wind vector acts in full). */
+  wind?: IslesScentWindTuningV2;
 }
+
+/** Smell and the wind of the world (`fauna.wind` of islesActorMotionV2.json). */
+export interface IslesScentWindTuningV2 {
+  /** Below this speed (m/s) the smell spreads round; the wind acts in full from `fullSpeed`. */
+  calmSpeed: number; fullSpeed: number;
+  /** Reach factor across the wind (between the downwind and upwind factors). */
+  crosswindFactor: number;
+  /** Gusts: world time cut in slots of `gustSeconds`, a share `gustChance` of them carry a gust that rises and falls, the wind
+   * `gustSpeedFactor` times harder at its peak, the smell carried `gustReach` times farther downwind. */
+  gustSeconds: number; gustChance: number; gustSpeedFactor: number; gustReach: number;
+  /** Smell washed (rain) or sharpened (heat) by weather type; 1 when absent. */
+  weather: Record<string, number>;
+  /** Least seconds between two notes "the wind carries your smell". */
+  noteSeconds: number;
+}
+
+/** The air an animal smells in: where the wind blows (unit vector, or zero in still air), how hard (m/s; absent: in full),
+ * the gust multiplier on its speed (1: none) and the weather type. */
+export interface IslesScentAirV2 { x: number; z: number; speed?: number; gust?: number; weather?: string }
 
 /** Ring and tone of the telegraph of a boss (`telegraph` of islesActorMotionV2.json). */
 export interface IslesBossTelegraphTuningV2 {
@@ -80,16 +102,49 @@ export function islesTeamSearchAngleV2(slot: {index: number; count: number}, rol
   return (slot.index + Math.max(0, Math.min(1, roll))) / Math.max(1, slot.count) * Math.PI * 2;
 }
 
-/** Reach of the smell of the hunter for an animal at `nose`, with the wind (unit vector of where it blows) or none. */
-export function islesFaunaSmellReachV2(senses: IslesFaunaSensesV2, hunter: {x: number; z: number; cloaked: boolean}, nose: {x: number; z: number},
-  wind?: {x: number; z: number} | null): number {
-  if (hunter.cloaked && !senses.smellCloaked) return 0;
-  if (!wind || Math.hypot(wind.x, wind.z) < 1e-6) return senses.smellMeters;
+/** Gust multiplier (≥ 1) on the speed of the wind at `worldSeconds`: the same for every client of a room, drawn from the shared
+ * `key` (seed and island) and the slot of world time; within a gusty slot it rises and falls as a half sine. */
+export function islesWindGustV2(tuning: IslesScentWindTuningV2 | undefined, key: string, worldSeconds: number): number {
+  if (!tuning) return 1;
+  const span = Math.max(0.5, tuning.gustSeconds), slot = Math.floor(worldSeconds / span), phase = worldSeconds / span - slot;
+  if (!Number.isFinite(phase) || islesLookHashV1(key + "|" + slot, 43) >= tuning.gustChance) return 1;
+  return 1 + (Math.max(1, tuning.gustSpeedFactor) - 1) * Math.sin(Math.PI * phase);
+}
+
+/** The air of the senses from the wind of the world (islesEcosystemWindV1) or none (underground, inside: still air). */
+export function islesScentAirV2(wind: {x: number; z: number; speed: number} | null | undefined, weatherType: string | undefined, gust = 1): IslesScentAirV2 {
+  return wind ? {x: wind.x, z: wind.z, speed: wind.speed, gust, weather: weatherType} : {x: 0, z: 0, speed: 0, gust: 1, weather: weatherType};
+}
+
+/** How well the wind carries the smell from `hunter` to `nose`: 1 straight downwind of him, −1 straight upwind, 0 across
+ * the wind (or calm, or same place). `strength` 0..1 is how much the wind acts (0 below calm, 1 from `fullSpeed`). */
+export function islesScentDriftV2(senses: IslesFaunaSensesV2, hunter: {x: number; z: number}, nose: {x: number; z: number},
+  wind?: IslesScentAirV2 | null): {drift: number; strength: number; gust: number} {
+  const length = wind ? Math.hypot(wind.x, wind.z) : 0;
+  if (!wind || length < 1e-6) return {drift: 0, strength: 0, gust: 1};
   const dx = nose.x - hunter.x, dz = nose.z - hunter.z, d = Math.hypot(dx, dz);
-  const drift = d > 1e-6 ? (dx * wind.x + dz * wind.z) / (d * Math.hypot(wind.x, wind.z)) : 0;
-  // Downwind of him (drift 1): carried far; upwind (drift −1): almost nothing.
-  const factor = drift >= 0 ? 1 + (senses.smellUpwindFactor - 1) * drift : 1 + (senses.smellDownwindFactor - 1) * -drift;
-  return senses.smellMeters * Math.max(0, factor);
+  const drift = d > 1e-6 ? Math.max(-1, Math.min(1, (dx * wind.x + dz * wind.z) / (d * length))) : 0;
+  const gust = Math.max(1, wind.gust ?? 1), w = senses.wind;
+  if (wind.speed === undefined || !w) return {drift, strength: 1, gust};
+  const speed = Math.max(0, wind.speed) * gust, span = Math.max(1e-6, w.fullSpeed - w.calmSpeed);
+  return {drift, strength: speed < w.calmSpeed ? 0 : Math.min(1, (speed - w.calmSpeed) / span), gust};
+}
+
+/** Reach of the smell of the hunter for an animal at `nose`, in the air `wind` (or none: still air).
+ * reach = smellMeters × (1 + (dir(drift) − 1) × strength) × gustLobe × weather, where dir runs from `smellDownwindFactor`
+ * (upwind of him, drift −1) through `crosswindFactor` (drift 0) to `smellUpwindFactor` (downwind of him, drift 1), the gust
+ * lobe is 1 + (gustReach − 1) × drift × (gust − 1) / (gustSpeedFactor − 1) on the downwind side, and the weather factor
+ * comes from `wind.weather`. The cloak hides the body, not its smell, unless `smellCloaked` is false. */
+export function islesFaunaSmellReachV2(senses: IslesFaunaSensesV2, hunter: {x: number; z: number; cloaked: boolean}, nose: {x: number; z: number},
+  wind?: IslesScentAirV2 | null): number {
+  if (hunter.cloaked && !senses.smellCloaked) return 0;
+  const w = senses.wind, wash = w && wind?.weather ? w.weather[wind.weather] ?? 1 : 1;
+  const {drift, strength, gust} = islesScentDriftV2(senses, hunter, nose, wind);
+  const cross = w ? w.crosswindFactor : 1;
+  const directional = drift >= 0 ? cross + (senses.smellUpwindFactor - cross) * drift : cross + (senses.smellDownwindFactor - cross) * -drift;
+  const factor = 1 + (directional - 1) * strength;
+  const lobe = w && gust > 1 && drift > 0 ? 1 + (w.gustReach - 1) * drift * Math.min(1, (gust - 1) / Math.max(1e-6, w.gustSpeedFactor - 1)) : 1;
+  return senses.smellMeters * Math.max(0, factor) * lobe * Math.max(0, wash);
 }
 
 /** Reach of the steps of the hunter (0 when he stands still). */
