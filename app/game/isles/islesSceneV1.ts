@@ -42,6 +42,8 @@ import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
 import archipelagoData from "../data/islesArchipelagoV1.json";
+import verticaliteData from "../data/islesVerticaliteV1.json";
+import {islesVerticalitePropShapesV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
@@ -408,6 +410,8 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
     B([2, 0.1, 2], ["#c8302a"], [0, 3.55, 0]), B([0.6, 2, 0.08], WOOD, [0, 0, 1.15])]},
   "ev-charger": {parts: [B([0.5, 1.5, 0.3], ["#e8e8e4", "#3a4a5a"]), B([0.3, 0.3, 0.02], ["#2a6a9a"], [0, 1, 0.16]), B([0.5, 0.06, 0.4], CONCRETE)]},
 };
+// Perches of ISLES-VERTICALITE: their shapes come from the data; the marker of a footprint draws nothing (so no crate).
+Object.assign(PROP_SHAPES, islesVerticalitePropShapesV1(verticaliteData as unknown as IslesVerticaliteV1));
 
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
   water: "#3a5a52", ford: "#5d7a5e", sand: "#d8c48a", grass: "#6f9a4a", jungle: "#3f6b34", mud: "#7a6345",

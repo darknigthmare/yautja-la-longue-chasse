@@ -12,6 +12,7 @@ import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFlor
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 import {islesLieuxLisierePropV1, type IslesLieuxParkPathsV1} from "./islesLieuxMobilierV1";
+import {islesVerticaliteTileV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -55,6 +56,8 @@ export interface IslesLivingSourceV1 {
   farmland?: IslesTerrainFarmRulesV1;
   /** Roads that end at a park become its allées inside it (islesLieuxMobilierV1.json `parcs`, ISLES-LIEUX-MOBILIER). */
   parkPaths?: IslesLieuxParkPathsV1;
+  /** Perches of the places (islesVerticaliteV1.json, ISLES-VERTICALITE). */
+  verticalite?: IslesVerticaliteV1;
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -614,6 +617,17 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false; last.lane = false; last.spot = undefined; last.kerbside = undefined; last.kerbAlong = undefined; last.kerbSide = undefined;
     const t = compute(tx, tz);
     const shape = last.shape as Shape | null, pave = t.kind === "road" ? last.pave as IslesPaveV1 | undefined : undefined;
+    // A perch of the place (ISLES-VERTICALITE): its footprint and its ring are read as generated, then `last` is put back.
+    if (living?.verticalite && shape && !carParkProbe) {
+      const kept = {...last};
+      const perch = islesVerticaliteTileV1(living.verticalite, tx, tz, seed, (x, z) => zoneStampAt(shape, x, z), (x, z) => {
+        last.shape = null; last.edge = 99; last.pave = undefined; last.lane = false;
+        const g = compute(x, z), flat = g.height === g.base && !BUILT_KINDS.has(g.kind) && g.kind !== "water" && g.kind !== "ford";
+        return {kind: g.kind, height: g.height, base: g.base, ground: g.ground, free: flat && last.shape === shape && !last.lane && !last.pave && last.edge > 0};
+      });
+      Object.assign(last, kept);
+      if (perch) return perch as IslesWorldTileV1 & {prop?: IslesPropKindV1};
+    }
     // A road of the network is a carriageway too (mark 4): what stands beside it turns to it.
     const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || (last.edge <= 0 && !inParkAt(tx, tz))) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
     // A prop the ground itself carries (the fences of the fields) is kept as it is.

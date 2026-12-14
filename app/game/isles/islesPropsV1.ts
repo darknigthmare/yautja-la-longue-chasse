@@ -22,6 +22,10 @@ export const ISLES_PROP_KINDS_V1 = ["car", "wreck-car", "barrel", "lamp", "bench
  * insides, so that the indexes of the older props do not move. */
 export const ISLES_LIEUX_PROP_KINDS_V1 = ["manhole", "bike-rack", "recycling-bin", "metro-entrance", "lifeguard-tower", "ev-charger"] as const;
 
+/** Perches of ISLES-VERTICALITE (islesVerticaliteV1.json): drawn on the anchor of a perch, never drawn by lot; `perch-part`
+ * marks the other tiles of a footprint and draws nothing. Stored last, so no older index moves. */
+export const ISLES_VERTICALITE_PROP_KINDS_V1 = ["water-tower", "tower-crane", "hunting-stand", "billboard", "perch-part"] as const;
+
 /** Furniture of the insides of buildings (islesBuiltInteriorsV1.json `p`, ISLES-VIE-B): drawn by the scene, never drawn
  * by lot outdoors, so outside the rulebook of the streets. */
 export const ISLES_INTERIOR_PROP_KINDS_V1 = ["school-desk", "blackboard", "locker", "bed", "sofa", "dining-table", "kitchen-counter", "bathtub", "reception-desk", "office-desk",
@@ -29,8 +33,9 @@ export const ISLES_INTERIOR_PROP_KINDS_V1 = ["school-desk", "blackboard", "locke
   "platform-edge", "fire-truck", "machine", "conveyor", "shelf", "checkout", "filing-cabinet", "wardrobe", "locker-bench"] as const;
 
 /** Every prop a tile may carry, in the order of their storage index (world props first, then the furniture of the insides). */
-export const ISLES_STORED_PROP_KINDS_V1: readonly string[] = [...ISLES_PROP_KINDS_V1, ...ISLES_INTERIOR_PROP_KINDS_V1, ...ISLES_LIEUX_PROP_KINDS_V1];
-export type IslesPropKindV1 = typeof ISLES_PROP_KINDS_V1[number] | typeof ISLES_LIEUX_PROP_KINDS_V1[number];
+export const ISLES_STORED_PROP_KINDS_V1: readonly string[] = [...ISLES_PROP_KINDS_V1, ...ISLES_INTERIOR_PROP_KINDS_V1, ...ISLES_LIEUX_PROP_KINDS_V1,
+  ...ISLES_VERTICALITE_PROP_KINDS_V1];
+export type IslesPropKindV1 = typeof ISLES_PROP_KINDS_V1[number] | typeof ISLES_LIEUX_PROP_KINDS_V1[number] | typeof ISLES_VERTICALITE_PROP_KINDS_V1[number];
 
 /** Props of one island: those of its zones, those of its wild land, and those along its roads. */
 export interface IslesPropSetV1 {
