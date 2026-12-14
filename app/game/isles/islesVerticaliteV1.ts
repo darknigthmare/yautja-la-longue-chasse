@@ -14,14 +14,26 @@
 import type {IslesTileKindV1} from "./islesMapV1";
 
 /** A part of a drawn prop, as the scene reads it. */
-export interface IslesVerticalitePartV1 { shape: "box" | "cylinder" | "cone" | "rock"; size: [number, number, number]; colors: string[]; at?: [number, number, number] }
+export interface IslesVerticalitePartV1 {
+  shape: "box" | "cylinder" | "cone" | "rock"; size: [number, number, number]; colors: string[]; at?: [number, number, number];
+  /** What the part is, for the checks of the data (the face of a billboard is `affiche`); the scene ignores it. */
+  role?: string;
+}
+/** A rectangle of tiles around the anchor, bounds included (offsets in tiles, `x` to the right, `z` forward). */
+export interface IslesVerticaliteRectV1 { x: [number, number]; z: [number, number] }
 /** One kind of perch. */
 export interface IslesVerticaliteStructureV1 {
   label: string;
   /** Prop drawn on the anchor tile (the middle of the footprint). */
   prop: string;
-  /** Footprint: a square of `2 r + 1` tiles around the anchor. */
+  /** Footprint: a square of `2 r + 1` tiles around the anchor, unless `emprise` gives it. */
   rayonTuiles: number;
+  /** Footprint as a rectangle of tiles around the anchor (a billboard's 4 m panel needs two tiles abreast). */
+  emprise?: IslesVerticaliteRectV1 & {why?: string};
+  /** Columns of the footprint whose height differs from `hauteur` (the panel standing behind the walkway). */
+  colonnes?: (IslesVerticaliteRectV1 & {hauteur: number; why?: string})[];
+  /** Fixed turn of the drawing (degrees), carried by the anchor tile: the drawing then matches the footprint. */
+  orientationDeg?: number;
   /** Height of the top the hunter stands on, above its ground (metres). */
   hauteur: number;
   /** Real bounds of the height and where they come from. */
@@ -34,8 +46,6 @@ export interface IslesVerticaliteStructureV1 {
   sols: string[];
   /** A lattice gives holds all the way up: climbed from the ground to the top whatever the usual climb. */
   treillis: boolean;
-  /** What the drawing raises above the top where the hunter stands, when more than a rail or a cab (a billboard's panel). */
-  dessinAuDessus?: {metres: number; why: string};
   parts: IslesVerticalitePartV1[];
 }
 /** The data file. */
@@ -54,7 +64,23 @@ export interface IslesVerticaliteRegardV1 { minEcartMetres: number; minAngleDeg:
 /** A tile as the generator knows it before any perch. `free`: open flat ground, no carriageway, no pavement, nothing built. */
 export interface IslesVerticaliteGroundV1 { kind: IslesTileKindV1; height: number; base: number; ground: IslesTileKindV1; free: boolean }
 /** A tile of a perch. */
-export interface IslesVerticaliteTileV1 { kind: IslesTileKindV1; height: number; base: number; ground: IslesTileKindV1; prop: string; perch: string }
+export interface IslesVerticaliteTileV1 { kind: IslesTileKindV1; height: number; base: number; ground: IslesTileKindV1; prop: string; perch: string; facing?: number }
+
+/** The footprint of a perch, in tiles around its anchor (bounds included). */
+export function islesVerticaliteFootprintV1(spec: IslesVerticaliteStructureV1): IslesVerticaliteRectV1 {
+  const r = spec.rayonTuiles;
+  return spec.emprise ? {x: spec.emprise.x, z: spec.emprise.z} : {x: [-r, r], z: [-r, r]};
+}
+/** Height above its ground of the column (`dx`, `dz`) of a perch's footprint: `hauteur`, or that of the `colonnes` covering it. */
+export function islesVerticaliteColumnV1(spec: IslesVerticaliteStructureV1, dx: number, dz: number): number {
+  const over = spec.colonnes?.find(c => dx >= c.x[0] && dx <= c.x[1] && dz >= c.z[0] && dz <= c.z[1]);
+  return over ? over.hauteur : spec.hauteur;
+}
+/** How far the footprint reaches from the anchor, in tiles. */
+function reachOf(spec: IslesVerticaliteStructureV1): number {
+  const f = islesVerticaliteFootprintV1(spec);
+  return Math.max(Math.abs(f.x[0]), Math.abs(f.x[1]), Math.abs(f.z[0]), Math.abs(f.z[1]));
+}
 
 /** The living world with the perches laid over it (a copy): the archipelago generator reads `verticalite`. */
 export function islesVerticaliteLivingV1<T>(living: T, data: IslesVerticaliteV1): T {
@@ -72,7 +98,7 @@ export function islesVerticaliteAnchorV1(spec: IslesVerticaliteStructureV1, inde
   const c = spec.celluleTuiles, cx = Math.floor(tx / c), cz = Math.floor(tz / c), s = seed + (index + 1) * 977;
   if (hash(cx, cz, s) >= spec.part) return null;
   // The anchor stays inside the middle window of its cell: two perches never touch across a cell border.
-  const m = spec.rayonTuiles + 2, span = Math.max(1, c - 2 * m);
+  const m = reachOf(spec) + 2, span = Math.max(1, c - 2 * m);
   return [cx * c + m + Math.floor(hash(cz, cx, s + 1) * span), cz * c + m + Math.floor(hash(cx + 7, cz - 3, s + 2) * span)];
 }
 
@@ -91,19 +117,23 @@ export function islesVerticaliteTileV1(data: IslesVerticaliteV1 | undefined, tx:
     index++;
     const anchor = islesVerticaliteAnchorV1(spec, index, tx, tz, seed);
     if (!anchor) continue;
-    const [ax, az] = anchor, r = spec.rayonTuiles;
-    if (Math.abs(tx - ax) > r || Math.abs(tz - az) > r) continue;
+    const [ax, az] = anchor, f = islesVerticaliteFootprintV1(spec);
+    const inFootprint = (dx: number, dz: number): boolean => dx >= f.x[0] && dx <= f.x[1] && dz >= f.z[0] && dz <= f.z[1];
+    if (!inFootprint(tx - ax, tz - az)) continue;
     const stamp = stampAt(ax, az);
     if (!stamp || banned.has(stamp) || !spec.stamps.includes(stamp)) continue;
     const centre = groundAt(ax, az);
     let ok = true;
-    for (let dz = -r - 1; dz <= r + 1 && ok; dz++) for (let dx = -r - 1; dx <= r + 1 && ok; dx++) {
-      const g = dx === 0 && dz === 0 ? centre : groundAt(ax + dx, az + dz), inside = Math.abs(dx) <= r && Math.abs(dz) <= r;
+    for (let dz = f.z[0] - 1; dz <= f.z[1] + 1 && ok; dz++) for (let dx = f.x[0] - 1; dx <= f.x[1] + 1 && ok; dx++) {
+      const g = dx === 0 && dz === 0 ? centre : groundAt(ax + dx, az + dz), inside = inFootprint(dx, dz);
       if (!g.free || Math.abs(g.base - centre.base) > 0.01 || (inside && !spec.sols.includes(g.kind)) || stampAt(ax + dx, az + dz) !== stamp) ok = false;
     }
     if (!ok) continue;
-    return {kind: "crate", height: centre.base + spec.hauteur, base: centre.base, ground: centre.ground,
-      prop: tx === ax && tz === az ? spec.prop : data.marqueur, perch: id};
+    const anchorTile = tx === ax && tz === az;
+    const tile: IslesVerticaliteTileV1 = {kind: "crate", height: centre.base + islesVerticaliteColumnV1(spec, tx - ax, tz - az), base: centre.base, ground: centre.ground,
+      prop: anchorTile ? spec.prop : data.marqueur, perch: id};
+    if (anchorTile && typeof spec.orientationDeg === "number") tile.facing = spec.orientationDeg * Math.PI / 180;
+    return tile;
   }
   return null;
 }
@@ -118,16 +148,22 @@ export function islesVerticalitePropShapesV1(data: IslesVerticaliteV1): Record<s
 /** Reads the prop of a tile (a streamed world answers it; a stored map has none). */
 export type IslesVerticalitePropAtV1 = (tx: number, tz: number) => string | undefined;
 
-/** The perch whose footprint (or the ring around it) holds the point, with the top of its anchor, or null. */
+/** The perch whose footprint (or the ring around it) holds the point, with its highest top, or null. */
 export function islesVerticaliteNearV1(data: IslesVerticaliteV1, propAt: IslesVerticalitePropAtV1, heightAt: (tx: number, tz: number) => number,
   x: number, z: number): {id: string; spec: IslesVerticaliteStructureV1; top: number} | null {
   const t = data.tileMeters, cx = Math.floor(x / t), cz = Math.floor(z / t);
-  const reach = Math.max(0, ...Object.values(data.structures).map(spec => spec.rayonTuiles)) + 1;
+  const reach = Math.max(0, ...Object.values(data.structures).map(reachOf)) + 1;
   for (let dz = -reach; dz <= reach; dz++) for (let dx = -reach; dx <= reach; dx++) {
     const prop = propAt(cx + dx, cz + dz);
     if (!prop || prop === data.marqueur) continue;
     for (const [id, spec] of Object.entries(data.structures)) {
-      if (spec.prop === prop && Math.abs(dx) <= spec.rayonTuiles + 1 && Math.abs(dz) <= spec.rayonTuiles + 1) return {id, spec, top: heightAt(cx + dx, cz + dz)};
+      if (spec.prop !== prop) continue;
+      // The point seen from the anchor (cx + dx, cz + dz): inside the footprint or its ring.
+      const f = islesVerticaliteFootprintV1(spec), px = -dx, pz = -dz;
+      if (px < f.x[0] - 1 || px > f.x[1] + 1 || pz < f.z[0] - 1 || pz > f.z[1] + 1) continue;
+      let top = -Infinity;
+      for (let fz = f.z[0]; fz <= f.z[1]; fz++) for (let fx = f.x[0]; fx <= f.x[1]; fx++) top = Math.max(top, heightAt(cx + dx + fx, cz + dz + fz));
+      return {id, spec, top};
     }
   }
   return null;
