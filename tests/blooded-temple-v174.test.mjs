@@ -183,6 +183,70 @@ test("six rooms, three hunter proofs and two matching marks produce one durable 
   assert.equal(saves.parseSaveImport(JSON.stringify({ ...prepared, prologue: { ...prepared.prologue, chronicle: forgery.state } })).failure, "invalid-save");
 });
 
+test("M017 live challenge is lane-bound, replayable, interruptible and never awards a proof", () => {
+  let save = bloodedTempleAdmissionV174();
+  let at = Date.parse(save.createdAt) + 100;
+  const view = () => temple.inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt).view;
+  const revision = () => save.bloodedTempleV174?.events.length ?? 0;
+  const attempt = (action, expectedRevision = revision()) =>
+    temple.advanceBloodedTempleV174(save, { action, expectedRevision }, at);
+  function play(action) {
+    const result = attempt(action);
+    assert.ok(result.ok, result.notice);
+    save = { ...save, ...result.update };
+  }
+  for (const action of ["present", "lane", "right", "right", "interact", "interact", "lane",
+    "right", "right", "right", "next", "right", "right", "interact", "right"]) play(action);
+  const delay = temple.bloodedAttackDelayM017(view(), 2);
+  assert.equal(delay, 6000);
+  assert.equal(temple.bloodedAttackDelayM017(view(), 1), null);
+  assert.equal(temple.bloodedAttackDelayM017({ ...view(), lane: 1 }, 2), null);
+  at += delay - 1;
+  assert.equal(attempt("xeno-impact").ok, false);
+  const journal = save.bloodedTempleV174;
+  const endedAt = time => ({ ...journal, events: [...journal.events, { action: "xeno-impact", at: time }] });
+  assert.equal(temple.inspectBloodedTempleV174(endedAt(at), save.createdAt).status, "invalid-save");
+  at++;
+  assert.equal(temple.inspectBloodedTempleV174({ ...endedAt(at), version: 1 }, save.createdAt).status, "invalid-save");
+  const before = revision();
+  play("xeno-impact");
+  assert.equal(attempt("xeno-impact").ok, false, "same time");
+  assert.equal(view().vitality, 2);
+  const imported = saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(imported.save, imported.failure);
+  save = imported.save;
+  at += delay * 3;
+  assert.equal(attempt("xeno-impact", before).ok, false, "stale warning");
+  assert.equal(view().vitality, 2, "closing the Temple does no offline damage");
+  play("left");
+  at += delay;
+  assert.equal(attempt("xeno-impact").ok, false);
+  play("right");
+  play("guard");
+  at += delay;
+  assert.equal(attempt("xeno-impact").ok, false);
+  play("signal");
+  at += delay;
+  assert.equal(attempt("xeno-impact").ok, false);
+  play("strike");
+  assert.equal(temple.bloodedEncounterV174(view()).attack, "sweep");
+  assert.equal(attempt("xeno-impact").ok, false);
+  for (let i = 0; i < 2; i++) {
+    at += delay;
+    play("xeno-impact");
+  }
+  assert.equal(view().vitality, 0);
+  assert.deepEqual(view().proofs, []);
+  at += delay;
+  assert.equal(attempt("xeno-impact").ok, false);
+  play("retry");
+  assert.equal(view().room, 1);
+  assert.equal(view().vitality, 3);
+  assert.equal(view().column, 0);
+  assert.equal(view().enemy, 2);
+  assert.equal(temple.bloodedAttackDelayM017(view(), 2), null);
+});
+
 test("a legacy journal resumes its original combat and cannot acquire a coordinated proof by import", () => {
   const seed = bloodedTempleAdmissionV174();
   const route = ["present", "lane", "right", "right", "interact", "interact", "lane",

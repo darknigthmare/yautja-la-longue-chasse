@@ -24,6 +24,11 @@
 .xeno[data-attack="charge"] .xenoBody { transform: translateY(6px) scaleY(.88); filter: drop-shadow(0 0 6px #e4472f); }
 .xeno[data-attack="sweep"] .tail { transform: rotate(-28deg); filter: drop-shadow(0 0 6px #e4472f); }
 .xeno[data-opening="covered"] .xenoBody { filter: none; }
+.xeno[data-attack="sweep"][data-opening="telegraph"] .xenoBody { filter: drop-shadow(0 0 6px #e4472f); }
+.xeno[data-impact="true"][data-attack] .xenoBody { animation: pressure .36s ease-out; filter: drop-shadow(0 0 10px #ffc373); }
+.xeno[data-impact="true"][data-attack="sweep"] .xenoBody { animation-name: sweep; }
+@keyframes pressure { 40% { transform: translateX(-68px); } }
+@keyframes sweep { 40% { transform: translateX(-45px) rotate(-13deg); } }
 .opening { fill: none; stroke: #e4472f; stroke-width: 2; stroke-dasharray: 4 6; animation: spin 2s linear infinite; transform-origin: 10px -26px; }
 .purgeLight { fill: #e4472f; opacity: .12; animation: purge 1s ease-in-out infinite alternate; }
 @keyframes breathe { 50% { transform: translateY(-1.5px); } }
