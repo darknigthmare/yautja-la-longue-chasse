@@ -244,6 +244,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
   return <div className={styles.backdrop}>
     <section ref={rootRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="clan-operations-title"
       className={styles.terminal} onKeyDown={onKeyDown} inert={suspended} data-clan-operations
+      data-clan-realtime={piloting ? "active" : undefined}
       data-clan-operations-room={roomId} data-clan-operations-phase={phase} data-clan-operations-revision={state.revision}>
       <header className={styles.header}>
         <div><span className={styles.eyebrow}>CLAN SHIP · {atCouncil ? 'TABLE HOLOGRAPHIQUE DE GUERRE' : CLAN_SHIP_INTERIOR_ROOMS[roomId].label}</span>

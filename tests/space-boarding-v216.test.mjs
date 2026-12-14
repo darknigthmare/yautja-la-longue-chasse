@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
@@ -163,4 +165,33 @@ test("the clan order mounts the real seeded boarding briefing with the hunter's 
     assert.match(html, /<section[^>]* inert/);
     assert.doesNotMatch(html, /gridcell|data-space-boarding-turn/);
   }
+});
+
+test("the periodic slot rotation yields to live clan input and resumes at the table", () => {
+  const source = readFileSync(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
+  const call = source.indexOf('void saveManagedCheckpoint("auto")');
+  const start = source.lastIndexOf("window.setInterval(", call);
+  const end = source.indexOf("}, 30000);", call);
+  assert.ok(start >= 0 && end > call);
+  let tick;
+  const writes = [];
+  const context = {
+    screen: "clan-ship", saveRef: { current: {} }, activeWarpPrototypeSearchV10: () => false,
+    window: { setInterval: fn => { tick = fn; } }, saveManagedCheckpoint: kind => writes.push(kind),
+    document: { hidden: false, querySelector: selector => {
+      assert.equal(selector, "[data-clan-operations][data-clan-realtime]");
+      return controlling ? {} : null;
+    } },
+  };
+  let controlling = false;
+  runInNewContext(source.slice(start, end + "}, 30000);".length), context);
+  tick();
+  controlling = true;
+  tick(); tick();
+  assert.deepEqual(writes, ["auto"]);
+  controlling = false;
+  tick();
+  context.document.hidden = true;
+  tick();
+  assert.deepEqual(writes, ["auto", "auto"]);
 });

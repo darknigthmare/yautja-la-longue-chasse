@@ -8028,6 +8028,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   useEffect(() => {
     if (!hydrated || !sessionAliveRef.current) return;
     const timer = window.setInterval(() => {
+      // The clan journals orders at the table. Rotating a slot during flight or
+      // boarding would suspend the host and reopen the hunt pause every 30s.
+      // Read the current owner at tick time, including the lazy scene hand-off.
+      if (screen === "clan-ship" && document.querySelector("[data-clan-operations][data-clan-realtime]")) return;
       // Driving and the Saal sortie already confirm their canonical inputs.
       // Rotating a slot here would suspend those controllers and interrupt
       // their next command. Continue keeps the current campaign; manual saves

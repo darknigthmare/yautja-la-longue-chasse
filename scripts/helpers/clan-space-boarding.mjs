@@ -209,11 +209,14 @@ export async function playClanBoarding({ page, domain, stored, touch = false, on
   assert.ok(await board.isEnabled());
   await activate(board);
   await briefing.waitFor({ timeout: 90_000 });
+  const liveController = page.locator('[data-clan-operations][data-clan-realtime]');
+  assert.equal(await liveController.count(), 1, 'The clan must yield menu and checkpoint control while aboard');
   assert.ok((await briefing.getAttribute('data-level-id')).startsWith(expected));
   assert.equal(await page.locator('[data-space-boarding-turn],[data-space-boarding-action]').count(), 0);
   await unchanged();
   await activate(briefing.locator('[data-ship-boarding-exit]'));
   await scene.waitFor({ state: 'detached' });
+  assert.equal(await liveController.count(), 0, 'Closing the briefing must restore periodic checkpoints');
   await unchanged();
   await page.waitForFunction(() => document.activeElement?.getAttribute('data-clan-space-order') === 'board');
 
@@ -230,6 +233,7 @@ export async function playClanBoarding({ page, domain, stored, touch = false, on
   await activate(start);
   const canvas = await hunt.locator('canvas.hunt-canvas').elementHandle();
   await waitForBoardingInput(page, canvas);
+  assert.equal(await liveController.count(), 1, 'The hunt must retain controls after the briefing');
   assert.equal(await hunt.locator('[data-hunt-native-x]').getAttribute('data-hunt-first-person-v1'), 'classic');
   await unchanged();
   const { journey, debrief } = await completeBoardingAttack({ page, scene, canvas, unchanged, touch });
