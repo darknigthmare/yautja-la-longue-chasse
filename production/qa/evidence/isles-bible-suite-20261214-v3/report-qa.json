@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-SUITE",
+  "viewport": "1280x720",
+  "deviceScaleFactor": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "id": "load",
+      "label": "1. Suite présente au chargement, bande HUD",
+      "ok": true,
+      "seconds": 1.19,
+      "world": {
+        "routes": 59,
+        "points": 134,
+        "underground": [
+          "highland-crypt",
+          "solana-cistern",
+          "grayhaven-cellar",
+          "redmesa-bunker",
+          "verdant-chutes",
+          "shallows-meridian",
+          "tallgrass-lodge-cave",
+          "saltmarsh-cabane",
+          "hollowpine-mine",
+          "calder-toit",
+          "steelwater-cale",
+          "eastbank-roue",
+          "frost-baleiniere",
+          "nihon-poudriere",
+          "petite-ember-cratere",
+          "redmesa-argos",
+          "calder-egouts",
+          "calder-banque",
+          "calder-ring",
+          "ashgrove-metro",
+          "grayhaven-argos-parking",
+          "hollowpine-egouts",
+          "hollowpine-commissariat",
+          "eastbank-egouts",
+          "highland-grotte-marine",
+          "solana-calanques",
+          "frost-grotte-bleue"
+        ]
+      },
+      "strip": {
+        "objective": "Objectif · Tourner la vue et changer le zoom",
+        "subtitle": "Sœur-de-Pierre : Sœur-de-Pierre attend au sommet de la pyramide. Glyphe : « Terrain commun. Viens à la pierre. »",
+        "radio": null
+      }
+    },
+    {
+      "id": "k1",
+      "label": "9b. Téléphérique K1 posé sur le relief : pylônes, cabine en portée",
+      "ok": true,
+      "seconds": 6.412,
+      "pylons": 33,
+      "pylon": {
+        "id": "K1#pylon3",
+        "top": 31.042339958430418,
+        "legs": [
+          {
+            "kind": "pillar",
+            "height": 31.042339324951172
+          },
+          {
+            "kind": "pillar",
+            "height": 31.042339324951172
+          }
+        ]
+      },
+      "pose": {
+        "x": 19241.434553862164,
+        "z": 16538.810495394,
+        "y": 25.31187734587504,
+        "heading": -1.299401967521449,
+        "docked": false,
+        "stopped": false
+      }
+    },
+    {
+      "id": "children",
+      "label": "8b. Enfants jamais ciblables",
+      "ok": true,
+      "spawnsSeen": 0,
+      "childSpawns": 0,
+      "targetableChildren": [],
+      "childTargetsInSubjects": []
+    },
+    {
+      "id": "errors",
+      "label": "8a. Aucune erreur de page ni de console",
+      "ok": true,
+      "count": 0
+    }
+  ],
+  "failures": [],
+  "captures": [
+    {
+      "file": "01-chargement-bande-hud.png",
+      "sha256": "fdfbd607adde8e76ea6fb4f810ce2afacfc1fea945ca580eeee125aac385f1ba"
+    },
+    {
+      "file": "09b-k1-cabine-en-portee.png",
+      "sha256": "076d6ec644b94cdf5f597693c26ecfcbcf19b28209ea087d8c894aaa98cca7dc"
+    }
+  ],
+  "perf": null,
+  "errors": []
+}

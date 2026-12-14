@@ -32,8 +32,9 @@ export interface IslesSuiteSetPieceV1 { id: string; x: number; y: number; z: num
 
 type V3 = {x: number; y: number; z: number};
 
-/** A beam from `a` to `b`, `thick` metres square, as the cable spans of islesStoryCableCarV2 are drawn. */
-function beam(id: string, a: V3, b: V3, thick: number, color: string): IslesSuiteSetPieceV1 {
+/** A beam from `a` to `b`, `thick` metres square, as the cable spans of islesStoryCableCarV2 are drawn (also the crossbeams
+ * of the pylons of K1, islesStoryCableRouteV2). */
+export function islesSuiteBeamV1(id: string, a: V3, b: V3, thick: number, color: string): IslesSuiteSetPieceV1 {
   const ground = Math.hypot(b.x - a.x, b.z - a.z);
   return {id, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, facing: ground > 1e-6 ? Math.atan2(b.x - a.x, b.z - a.z) : Math.PI / 2,
     pitch: Math.atan2(b.y - a.y, ground), size: [Math.hypot(ground, b.y - a.y), thick, thick], color};
@@ -53,11 +54,11 @@ export function islesSuiteSetPiecesV1(rules: IslesSuiteSetsRulesV1, zoneAt: (zon
     const rim = (i: number): V3 => { const a = i / w.spokes * Math.PI * 2; return {x: cx + w.radius * Math.cos(a), y: hub.y + w.radius * Math.sin(a), z: cz}; };
     for (let i = 0; i < w.spokes; i++) {
       const p = rim(i), q = rim(i + 1);
-      out.push(beam(w.id + "#rim" + i, p, q, w.beam, w.color), beam(w.id + "#spoke" + i, hub, p, w.beam * 0.6, w.color));
+      out.push(islesSuiteBeamV1(w.id + "#rim" + i, p, q, w.beam, w.color), islesSuiteBeamV1(w.id + "#spoke" + i, hub, p, w.beam * 0.6, w.color));
       out.push({id: w.id + "#nacelle" + i, x: p.x, y: p.y - 1.1, z: p.z, facing: 0, pitch: 0, size: [2, 1.6, 1.6], color: w.nacelleColor});
     }
     for (const sx of [-1, 1]) for (const sz of [-1, 1])
-      out.push(beam(w.id + "#leg" + sx + sz, hub, {x: cx + sx * w.legSpread[0], y: ground, z: cz + sz * w.legSpread[1]}, w.beam * 1.4, w.color));
+      out.push(islesSuiteBeamV1(w.id + "#leg" + sx + sz, hub, {x: cx + sx * w.legSpread[0], y: ground, z: cz + sz * w.legSpread[1]}, w.beam * 1.4, w.color));
   }
   for (const k of rules.cables) {
     const c = zoneAt(k.zone);
@@ -70,7 +71,7 @@ export function islesSuiteSetPiecesV1(rules: IslesSuiteSetsRulesV1, zoneAt: (zon
     for (let i = 1; i < tops.length; i++) {
       const a = tops[i - 1], b = tops[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / k.spanMeters));
       const at = (t: number): V3 => ({x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: a.y + (b.y - a.y) * t - k.sag * 4 * t * (1 - t)});
-      for (let j = 0; j < n; j++) out.push(beam(k.id + "#" + i + ":" + j, at(j / n), at((j + 1) / n), 0.14, k.color));
+      for (let j = 0; j < n; j++) out.push(islesSuiteBeamV1(k.id + "#" + i + ":" + j, at(j / n), at((j + 1) / n), 0.14, k.color));
     }
   }
   for (const m of rules.masts) {
