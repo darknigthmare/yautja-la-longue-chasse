@@ -34,6 +34,7 @@ if (process.env.DEV_TRAVEL_QA_SOURCE_COMMIT) {
   assert.equal(sourceCommit, process.env.DEV_TRAVEL_QA_SOURCE_COMMIT, 'Requested source commit differs from the checkout.');
 }
 const sourceFiles = [
+  'app/dev/progress-20261214.json',
   ...(await fs.readdir(path.join(root, 'app/dev'))).filter(file => /\.(tsx?|css)$/.test(file)).map(file => `app/dev/${file}`),
   'app/game/HomeworldHub.tsx', 'app/game/HomeworldRegionV68.tsx',
   'app/game/ShipInterior25D.tsx', 'app/game/ShipInterior25D.module.css', 'app/game/systems/shipInterior25d.ts',
@@ -634,7 +635,7 @@ try {
 
   await check('Hidden /dev route opens directly with noindex and a complete destination catalogue', async () => {
     await page.goto(route.href, { waitUntil: 'domcontentloaded', timeout: 120000 });
-    await page.locator('[data-dev-catalogue]').waitFor({ timeout: 120000 });
+    await page.locator('[data-dev-interactive="true"] [data-dev-catalogue]').waitFor({ timeout: 120000 });
     assert.ok((await page.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex'));
     assert.equal(await page.locator('[data-dev-launch]').count(), seeded.destinations.length);
     for (const id of ['ship', 'clan-hangar', 'homeworld-port', 'mission-jungle-vey', 'wolf-approach', 'wolf-royal-audience', 'arrival-jungle-vey']) {
@@ -647,6 +648,12 @@ try {
     await progress.locator('[data-progress-report]').waitFor();
     const total = progress.locator('[data-progress-count]');
     assert.match(await total.innerText(), /^246 résultats/);
+    const search = progress.locator('[data-progress-search]');
+    await search.fill('SYS-19');
+    assert.match(await total.innerText(), /^12 résultats/);
+    await search.fill('INT-01');
+    assert.match(await total.innerText(), /^6 résultats/);
+    await search.clear();
     await progress.locator('[data-progress-system]').selectOption("SYS-19");
     await progress.locator('[data-progress-priority]').selectOption("P0");
     assert.match(await total.innerText(), /6 en cours/);

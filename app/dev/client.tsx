@@ -191,7 +191,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </aside>
       </section>
       {notice && <p className={styles.notice} role="status" data-dev-notice>{notice}</p>}
-      <details className={progressStyles.report} data-dev-progress open={showProgress}
+      <details className={progressStyles.report} data-dev-progress inert={!interactive} open={showProgress}
         onToggle={e=>setShowProgress(e.currentTarget.open)}>
         <summary>Suivi de production · campagne, systèmes et tests</summary>
         {showProgress && <Suspense fallback={<p role="status">Lecture des registres…</p>}><ProgressPanel /></Suspense>}

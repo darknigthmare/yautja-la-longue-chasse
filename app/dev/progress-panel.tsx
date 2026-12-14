@@ -16,9 +16,11 @@ export default function ProgressPanel() {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(sliceSize);
   const domains = [...new Set(report.indicators.map(i => i.group))];
+  const totals = new Map<string, number>();
+  for (const [, key] of report.tasks) totals.set(key, (totals.get(key) ?? 0) + 1);
   const results = report.tasks.filter(([id, key, level, status, work, gate]) =>
     (!system || system === key) && (!priority || level === priority) && (!state || state === status) &&
-    devSearchMatches(query, [id, report.systems.find(s=>s.key === key)?.name, work, gate].join(" ")));
+    devSearchMatches(query, [id, key, report.systems.find(s=>s.key === key)?.name, work, gate].join(" ")));
   const partial = results.filter(r=>r[3] === "Partiel").length;
   const reset = () => {
     setPriority(""); setState(""); setSystem(""); setQuery(""); setLimit(sliceSize);
@@ -40,13 +42,14 @@ export default function ProgressPanel() {
         <p>{i.meaning}</p>
       </article>)}
     </div>
+    <p>Chaque taux a son propre périmètre. Un raccordement peut encore demander des essais ou une relecture artistique.</p>
     <h3>Les {report.tasks.length} exigences d’approfondissement</h3>
     <p>Les filtres portent sur le registre R7 avec l’abordage de la PR #341. « À démarrer » concerne le travail supplémentaire décrit ici. Le jeu peut déjà comporter une première version du système.</p>
     <div className={styles.filters}>
       <label>Système ou intégration
         <select value={system} data-progress-system onChange={e => { setSystem(e.target.value); setLimit(sliceSize); }}>
           <option value="">Tous les systèmes</option>
-          {report.systems.map(s=><option key={s.key} value={s.key}>{s.key} · {s.name}</option>)}
+          {report.systems.map(s=><option key={s.key} value={s.key}>{s.key} · {s.name} ({totals.get(s.key)})</option>)}
         </select>
       </label>
       <label>Priorité<select value={priority} data-progress-priority onChange={e=>{ setPriority(e.target.value); setLimit(sliceSize); }}>
@@ -56,17 +59,17 @@ export default function ProgressPanel() {
       <label>État<select value={state} data-progress-state onChange={e=>{ setState(e.target.value); setLimit(sliceSize); }}>
         <option value="">Tous</option><option>Partiel</option><option>À démarrer</option>
       </select></label>
-      <label>Rechercher<input type="search" value={query} placeholder="Sas, triade, SYS19…" data-progress-search
+      <label>Rechercher<input type="search" value={query} placeholder="Sas, portage, SYS-19…" data-progress-search
         onChange={e=>{ setQuery(e.target.value); setLimit(sliceSize); }} /></label>
       <button type="button" onClick={reset} data-progress-reset>Effacer les filtres</button>
     </div>
     <div className={styles.count} role="status" data-progress-count>
       {results.length ? results.length + (results.length === 1 ? " résultat · " : " résultats · ") + partial + " en cours · " + (results.length-partial) + " à démarrer" : "Aucune exigence ne correspond. Élargis les filtres."}
     </div>
-    {results.slice(0,limit).map(([id,,level,status,work,gate])=>
+    {results.slice(0,limit).map(([id,key,level,status,work,gate])=>
       <details key={id} className={styles.task} data-progress-task={id}>
         <summary><span>{level} · {id} · {status}</span>{work}</summary>
-        <p><strong>Critère de validation</strong> {gate}</p>
+        <p><strong>{key} · {report.systems.find(s => s.key === key)?.name}</strong>Critère de validation ·  {gate}</p>
       </details>)}
     {limit < results.length && <button type="button" className={styles.more} onClick={()=>setLimit(limit+sliceSize)}>Afficher la suite ({results.length-limit})</button>}
   </div>;
