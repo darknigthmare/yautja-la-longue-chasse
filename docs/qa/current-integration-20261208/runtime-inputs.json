@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9180,
-  "bytes": 3617596195,
+  "files": 9182,
+  "bytes": 3617641224,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3450,13 +3450,13 @@
     },
     {
       "path": "app/game/IslesBibleSuitePanel.module.css",
-      "bytes": 4164,
-      "sha256": "6da2b940ad336b99e08f36d2e89ad9371b63badceddaa8eac881193f1d3b85c3"
+      "bytes": 4187,
+      "sha256": "9a5dd3535ce45bb333c13d85a546949563005e707ca531a6b86185181947554e"
     },
     {
       "path": "app/game/IslesBibleSuitePanel.tsx",
-      "bytes": 15758,
-      "sha256": "d09c90b33a2fe3505e420cfd771566ae3b2d21cc343f5eac19482931b6e7b017"
+      "bytes": 15781,
+      "sha256": "fece01c1e028dcf5b440a98cdd7defd02af2524d683ba81edfb735b4f9179eb2"
     },
     {
       "path": "app/game/IslesHudGlyph.tsx",
@@ -3465,13 +3465,13 @@
     },
     {
       "path": "app/game/IslesModeV1.module.css",
-      "bytes": 33216,
-      "sha256": "a4057023eb338a150c91ce493aad9d08d087e5981803431c53405f93ad23fc7a"
+      "bytes": 45878,
+      "sha256": "d7d37aa190e49584a75c79af821a80b6f49e0cad9b8e5447c5882b8f1297290c"
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 473446,
-      "sha256": "d578997cdfefd71659f3d1970916ef7ac2f8c1690a414964aa51dddcf27e7a46"
+      "bytes": 480213,
+      "sha256": "2a38415fc322c9832f17018c37b9498166935300f7fbb10ff246c4b858e0ff3c"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -8740,13 +8740,13 @@
     },
     {
       "path": "app/game/isles/hud/IslesBiomaskHudV1.module.css",
-      "bytes": 13694,
-      "sha256": "f4826ee73103bf2355b5993e349c1a4e38ec94e7ba4fe1b6e3cea94e2807ab98"
+      "bytes": 18609,
+      "sha256": "ac3a3237eb309c803fb5ca2442a6b2875fee462cfab1bf48f30a8782ebcc4576"
     },
     {
       "path": "app/game/isles/hud/IslesBiomaskHudV1.tsx",
-      "bytes": 11605,
-      "sha256": "9a066e222a457cedbe9cf0b4fcf4f682e9fda8e14810081c897acae82b36d0f2"
+      "bytes": 13161,
+      "sha256": "4291271af020e3e4bd30c1bd5ef10c61018320c878d0815475879c187ad9ba93"
     },
     {
       "path": "app/game/isles/hud/IslesHudSettingsV1.module.css",
@@ -8755,8 +8755,8 @@
     },
     {
       "path": "app/game/isles/hud/IslesHudSettingsV1.tsx",
-      "bytes": 1864,
-      "sha256": "7b34b027cbf306cb92c95ad833fa179042eb9008a007290f64a844da6173b98f"
+      "bytes": 2507,
+      "sha256": "642b6e1ab25951cac79d8c645c1eb8dcec968a88872df29651fd0385dd90850a"
     },
     {
       "path": "app/game/isles/hud/islesHudBannersV1.ts",
@@ -8774,24 +8774,34 @@
       "sha256": "e7caaf434f0166657cf994349b09baff9c0b316e20f9716f71390864fe92d84e"
     },
     {
+      "path": "app/game/isles/hud/islesHudDeviceV2.ts",
+      "bytes": 2289,
+      "sha256": "c72fba5959cb2145a2e1c4eb3785868308feddff205fd5c6d1c6537a547b0d1a"
+    },
+    {
       "path": "app/game/isles/hud/islesHudFeedV1.ts",
-      "bytes": 8668,
-      "sha256": "89d91df9df38c65be615fd24ed7b7dd097ed7a3a7de8d8eb10551cd6f3692350"
+      "bytes": 9619,
+      "sha256": "1fc5ccefcf523610d29ced2e1433ed99d0e80326bff7dedfeb19ac16dacdf9d6"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudLayoutV2.ts",
+      "bytes": 12082,
+      "sha256": "86d3e079d4a92bc3ce317a4fe65f2d19fd8d0d3d42b95988fa5955f768cda21f"
     },
     {
       "path": "app/game/isles/hud/islesHudPrefsV1.ts",
-      "bytes": 2617,
-      "sha256": "16e20842f5e1bf6e6dcd9d6b540ce044d6a236d5ab26eff21b94a88efc5f7f36"
+      "bytes": 2894,
+      "sha256": "509d4ffd8ea64b217609266eb4bead6b7acdf210120915c1a4406342fc643e1d"
     },
     {
       "path": "app/game/isles/hud/islesHudStateV1.ts",
-      "bytes": 5185,
-      "sha256": "0c35ec69f0dc2028a75ad099a7fb696516214389771a23a32769c4403cbe2563"
+      "bytes": 5864,
+      "sha256": "23c66e82862004418d13e3206879861c38cddc5535429cb917f0554cd5c76a33"
     },
     {
       "path": "app/game/isles/hud/islesHudTokensV1.ts",
-      "bytes": 1015,
-      "sha256": "a3280545da467661f089e5436ace239ad686156390b3570984247c0173e5e50c"
+      "bytes": 2200,
+      "sha256": "2e03167adb16009d89c8c5d3f718b074bf645da0eb31d93bc276b505d4bbdec8"
     },
     {
       "path": "app/game/isles/islesActorPoseV1.ts",
@@ -40485,13 +40495,13 @@
     },
     {
       "path": "scripts/qa-isles-biomask-lifecycle-v1.mjs",
-      "bytes": 11621,
-      "sha256": "1bd37cdf16ef0d9382994506ccd000ad2dfae5576f61024175483e0a48505d21"
+      "bytes": 12111,
+      "sha256": "ea953835ee613a69d334b3476386b7a6215cdd3cddef07911cf46c3ce652f9d6"
     },
     {
       "path": "scripts/qa-isles-biomask-peer-v3.mjs",
-      "bytes": 37105,
-      "sha256": "847b53133d35fdfc7dc34258a7ff115eaf181525ab7db625184435e5d6770fe4"
+      "bytes": 37592,
+      "sha256": "b744379ead942089e0ed3500f0b41e1c04a94e9a40a5f664de09741c0e94c8ba"
     },
     {
       "path": "scripts/qa-isles-browser-barrier-v272.mjs",
