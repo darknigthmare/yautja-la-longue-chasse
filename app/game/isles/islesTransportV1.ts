@@ -91,6 +91,9 @@ export interface IslesTransportLineV1 {
   path: IslesPathPointV1[];
   legs: IslesTransportLegV1[];
   spec: IslesTransportSpecV1;
+  /** A cable line laid on its pylons (withIslesLinePathV1 with a height at every point): the cabin floor follows the path,
+   * sag included, instead of the straight line between the stations. */
+  laid?: boolean;
 }
 
 /** A stop, shared by every line that serves it. `y` is street level there; `top` is the top of the tile column
@@ -296,6 +299,7 @@ export function withIslesLinePathV1(network: IslesTransportNetworkV1, lineId: st
   });
   const source = {id: line.id, kind: line.kind, name: line.name, loop: line.loop, everyMinutes: line.everyMinutes, stops: line.stopIds};
   const rebuilt = buildLine(source, line.spec, path, stopAt, line.stopY, network.tuning);
+  if (line.cls === "câble" && points.every(point => point.y !== undefined)) rebuilt.laid = true;
   return {...network, lines: network.lines.map(item => item === line ? rebuilt : item)};
 }
 
@@ -314,7 +318,7 @@ function floorHeight(tuning: IslesTransportTuningV1, line: IslesTransportLineV1,
   if (line.cls !== "air" && line.cls !== "câble") return onPath;
   const distance = Math.abs(leg.s1 - leg.s0), f = distance > 0 ? done / distance : 1;
   const between = line.stopY[leg.from] + (line.stopY[leg.to] - line.stopY[leg.from]) * f;
-  if (line.cls === "câble") return between + tuning.cableClearance;
+  if (line.cls === "câble") return line.laid ? onPath : between + tuning.cableClearance;
   const lift = smooth(Math.min(f, 1 - f) / tuning.climbShare);
   return between * (1 - lift) + (line.spec.cruiseAltitude ?? 0) * lift;
 }

@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T19:16:00Z",
+  "admittedAtUtc": "2026-12-14T19:29:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "6f2c1e148a7a96a2116fc7ffea454566ad757c30",
-  "sourceTree": "6cb395e431757d773a2b7f2d42b84983e1d7790a",
+  "sourceCommit": "d217bfb78236613425cde5aa7dca4a32741799ce",
+  "sourceTree": "adef8f35311033f273e327e26276ee451bf8187c",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9184,
-    "entryBytes": 3617626076,
-    "bytes": 1772361,
-    "sha256": "f207ba9dbd8e1e9bd01c9c3063c17530f0867e8c68042f0d70da9ce903444168",
-    "gitBlob": "0eff2a1b8684e772068618d97ac692ad30949bdc"
+    "files": 9180,
+    "entryBytes": 3617596195,
+    "bytes": 1771669,
+    "sha256": "47d8d0879af1b2d37e842ea4f0131c19e420afdda1bd712c731c4b4ec292c544",
+    "gitBlob": "04997cef3bdcc126e4bc1f9bc33497e2ae952f96"
   },
   "officialProduction": {
-    "workflowRunId": 49368835602,
-    "jobId": 151935804938,
-    "artifactId": 16796899969,
+    "workflowRunId": 49370774464,
+    "jobId": 151942653551,
+    "artifactId": 16799397188,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-6f2c1e14/generator-receipt.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d217bfb7/generator-receipt.json",
     "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d8657c08"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
     "admittedSource": "d8657c085db0c029bac4d3662c49f80cafdab9a6",
     "inventoryGitBlob": "7c5a050f61253ca78860bf696818c0e3b4773b3e",
-    "changedRows": 6,
-    "unchangedRows": 9174,
-    "added": 4,
+    "changedRows": 7,
+    "unchangedRows": 9173,
+    "added": 0,
     "removed": 0
   },
   "previousCurrentArchive": "bible-continuation-20261210/previous-current-d8657c08/",
-  "sourceChanges": "On top of the admitted main inventory (#339 and #340 merged): The Isles billboard perch gets its real size (4 m x 3 m double-sided poster on a lattice gantry with a 6 m walkway), a footprint consistent with its drawing so the hunter no longer walks through it, and new tests; main merged into the branch. 4 inventory rows are new, 6 change, 0 are removed.",
+  "sourceChanges": "Isles bible suite: K1 cabins follow the laid route 0 inventory rows are new, 7 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."

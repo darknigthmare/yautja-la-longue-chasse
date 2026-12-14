@@ -77,6 +77,8 @@ export interface IslesArchipelagoWorldV1 {
   /** One tile without touching the cache (maps, tests); `prop` names the small object standing on it, if any. */
   tileAt(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1};
   cachedZones(): number;
+  /** The columns of the Bible generator (`IslesArchipelagoBibleV1.columns`), resolved on first use; empty without any. */
+  columns(): readonly IslesWorldColumnV1[];
 }
 
 interface Shape {
@@ -153,7 +155,16 @@ export interface IslesArchipelagoBibleV1 {
   /** Radius in tiles around each zone anchor within which its places are looked for over the sea (its places at sea
    * included); `reach` when absent. Holds no land. */
   seaReach?: Record<string, number>;
+  /** Columns stood on the natural ground anywhere in the world, away from any zone (the pylons of a cable car line,
+   * islesStoryCableCarV2): asked once, lazily, with the bare terrain (`bare`, tiles without any column) and the zone sites in
+   * metres. Their tops are absolute altitudes. */
+  columns?: (bare: (x: number, z: number) => IslesWorldTileV1, zoneAt: (zoneId: string) => {x: number; z: number} | null) => readonly IslesWorldColumnV1[];
 }
+
+/** A column of the world on the natural ground: a rectangle centred at (`x`, `z`) metres, `halfAlong` × `halfAcross` metres
+ * turned by `heading` (radians, 0 toward +x), standing up to the absolute altitude `top`. A tile belongs to it when its
+ * centre is inside. */
+export interface IslesWorldColumnV1 { id: string; x: number; z: number; halfAlong: number; halfAcross: number; heading: number; top: number; kind: "pillar" | "building" }
 
 /** Builds the streamed world. `cacheZones` bounds the memory (a zone is 1 024 tiles). With `bible`, the zones of the
  * Bible keep their land out to their furthest place and draw their places (roads still run through them). */
@@ -613,6 +624,37 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   /** While a bay of a car park looks at its column and its neighbours: they answer with the island's own props. */
   let carParkProbe = false;
   function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
+    const bare = computeBareTile(tx, tz), list = columnsOf();
+    if (!list.length || tz >= surfaceDepth) return bare;
+    const x = (tx + 0.5) * tile, z = (tz + 0.5) * tile;
+    if (x < columnBox[0] || x > columnBox[2] || z < columnBox[1] || z > columnBox[3]) return bare;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i], dx = x - c.x, dz = z - c.z, [cos, sin, reach] = columnTurns[i];
+      if (Math.abs(dx) > reach || Math.abs(dz) > reach) continue;
+      if (Math.abs(dx * cos + dz * sin) <= c.halfAlong && Math.abs(-dx * sin + dz * cos) <= c.halfAcross) return {kind: c.kind, height: c.top, base: c.top, ground: bare.ground};
+    }
+    return bare;
+  }
+  /** Columns of the Bible generator, asked once; while they are being placed the terrain answers bare. */
+  let columnList: readonly IslesWorldColumnV1[] | null = null, columnsPlacing = false;
+  const columnBox = [Infinity, Infinity, -Infinity, -Infinity];
+  let columnTurns: [number, number, number][] = [];
+  function columnsOf(): readonly IslesWorldColumnV1[] {
+    if (columnList) return columnList;
+    if (columnsPlacing || !bible?.columns) return [];
+    columnsPlacing = true;
+    try {
+      columnList = bible.columns((x, z) => computeBareTile(Math.floor(x / tile), Math.floor(z / tile)), id => { const site = sites.find(item => item.id === id); return site ? {x: site.x, z: site.z} : null; });
+    } finally { columnsPlacing = false; }
+    columnTurns = columnList.map(c => [Math.cos(c.heading), Math.sin(c.heading), Math.hypot(c.halfAlong, c.halfAcross)]);
+    for (const c of columnList) {
+      const reach = Math.hypot(c.halfAlong, c.halfAcross);
+      columnBox[0] = Math.min(columnBox[0], c.x - reach); columnBox[1] = Math.min(columnBox[1], c.z - reach);
+      columnBox[2] = Math.max(columnBox[2], c.x + reach); columnBox[3] = Math.max(columnBox[3], c.z + reach);
+    }
+    return columnList;
+  }
+  function computeBareTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
     if (underground && tz >= surfaceDepth) return tx < 0 || tx >= width || tz >= depth ? water : islesUndergroundTileV1(underground, tx, tz, seed);
     last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false; last.lane = false; last.spot = undefined; last.kerbside = undefined; last.kerbAlong = undefined; last.kerbSide = undefined;
     const t = compute(tx, tz);
@@ -936,6 +978,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     siteAltitude: id => { const anchor = siteAnchors.get(id); return anchor ? altitudeOf(anchor) : 0; },
     tileAt: computeTile,
     cachedZones: () => cache.size,
+    columns: columnsOf,
     surfaceDepth, underground,
     placeAt(x, z) {
       if (underground && z / tile >= surfaceDepth) {

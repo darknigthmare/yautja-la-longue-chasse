@@ -20,7 +20,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-suite-20261213'));
-const stages = new Set(option('--stages', 'load,panel,a11y,quality,trial,siege,sets,shake,palette,save').split(','));
+const stages = new Set(option('--stages', 'load,panel,a11y,quality,trial,siege,sets,k1,shake,palette,save').split(','));
 const perfSeconds = Number(option('--perf-seconds', '10'));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
@@ -45,12 +45,13 @@ const server = createServer(async (request, response) => {
 });
 server.listen(0, '127.0.0.1'); await once(server, 'listening');
 const base = 'http://127.0.0.1:' + server.address().port;
-const report = {schema: 1, date: '2026-12-13', story: 'ISLES-BIBLE-SUITE', viewport: '1280x720', deviceScaleFactor: 1,
+const scale = Number(option('--scale', '1'));
+const report = {schema: 1, date: '2026-12-13', story: 'ISLES-BIBLE-SUITE', viewport: '1280x720', deviceScaleFactor: scale,
   renderer: 'Chromium headless, WebGL2 via SwiftShader (software)', steps: [], failures: [], captures: [], perf: null};
 const executablePath = option('--chromium', null);
 const browser = await chromium.launch({...(executablePath ? {executablePath} : {}),
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
-const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 1})).newPage();
+const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: scale})).newPage();
 const errors = [];
 page.on('pageerror', error => errors.push('pageerror: ' + String(error) + (process.env.QA_STACK ? ' ' + error.stack : '')));
 page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push('console: ' + message.text()); });
@@ -374,6 +375,94 @@ try {
       await shot('09-decor-' + name);
     }
     return {seen};
+  });
+  await stage('k1', '9b. Téléphérique K1 posé sur le relief : pylônes, cabine en portée', async () => {
+    const k1 = await hook(isles => { const b = isles.bible(); return b && {pylons: b.cablePylons, line: b.cableLine}; });
+    assert.ok(k1 && k1.pylons.length >= 10, 'pylônes de K1');
+    // The recipe's framing (this capture only, the game camera is untouched): a short portal pylon whose next span is long, so
+    // that the whole portal, the sagging cable and the cabin under way fit in the widest zoom (repérage, ±24 m).
+    const lineStops = [k1.line.from, ...k1.line.via, k1.line.to];
+    // The first pylon on level ground (legs within 3 m: no slope in front to hide it) whose span is gentle (the cabin 18 m on
+    // stays near the height of the pylon) keeps the portal and the cabin in the same frame.
+    const pick = k1.pylons.map((p, i) => ({p, i, q: lineStops[i + 2], tall: p.top - Math.min(...p.legs.map(leg => leg.ground))}))
+      .map(item => ({...item, rise: item.q ? Math.abs(item.q.y - lineStops[item.i + 1].y) / Math.max(1, Math.hypot(item.q.x - item.p.x, item.q.z - item.p.z)) * 18 : 99}))
+      .filter(item => item.i > 0 && item.q && Math.hypot(item.q.x - item.p.x, item.q.z - item.p.z) > 120 && item.tall > 14 && item.tall < 30 && item.rise < 8
+        && Math.abs(item.p.legs[0].ground - item.p.legs[1].ground) < 3)[0];
+    assert.ok(pick, 'un pylône de taille moyenne suivi d’une longue portée');
+    const {p, q} = pick, legs = [];
+    await hook((isles, at) => { isles.calm?.(); isles.travel(at.x, at.z); }, {x: p.x + 30, z: p.z});
+    await page.waitForTimeout(2500);
+    for (const leg of p.legs) legs.push(await hook((isles, at) => isles.mapTileAt(at.x, at.z), leg));
+    assert.ok(legs.every(tile => tile.kind === 'pillar' && Math.abs(tile.height - p.top) < 0.01), 'jambes du pylône en colonnes jusqu’au sommet');
+    // The cabin 18 m past the pylon, under way on the span (its share of the whole line).
+    const total = (() => { let s = 0; for (let i = 1; i < lineStops.length; i++) s += Math.hypot(lineStops[i].x - lineStops[i - 1].x, lineStops[i].z - lineStops[i - 1].z); return s; })();
+    let along = 0; for (let i = 1; i <= pick.i + 1; i++) along += Math.hypot(lineStops[i].x - lineStops[i - 1].x, lineStops[i].z - lineStops[i - 1].z);
+    await hook((isles, t) => isles.cableAt(t), (along + 18) / total);
+    // The quarter turn that shows the cable at about 45° on screen (portal legs apart, sag visible), then the widest zoom.
+    const dir = {x: (q.x - p.x), z: (q.z - p.z)}, dl = Math.hypot(dir.x, dir.z);
+    const turnOf = k => { const yaw = (45 + 90 * k) * Math.PI / 180; return Math.abs(Math.abs((dir.x * Math.cos(yaw) - dir.z * Math.sin(yaw)) / dl) - 0.6); };
+    const want = [0, 1, 2, 3].sort((a, b) => turnOf(a) - turnOf(b) || a - b)[0];
+    const canvas = page.locator('[data-isles-play-v1] canvas').first();
+    await canvas.focus();
+    for (let i = 0; i < 4 && (await hook(isles => isles.rotation())) !== want; i++) { await page.keyboard.press('KeyR'); await page.waitForTimeout(250); }
+    await page.mouse.move(640, 360);
+    for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 240); await page.waitForTimeout(200); }
+    const rotation = await hook(isles => isles.rotation());
+    // The hunter stands where the camera, aimed at him, puts the set in the middle of the screen: solved on the view basis, then corrected twice from the projected points.
+    const yaw = (45 + 90 * rotation) * Math.PI / 180, pitch = 35 * Math.PI / 180, c = Math.cos(yaw), s = Math.sin(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+    const set = async () => { const pose = await hook(isles => isles.bible().cablePose);
+      return [...p.legs.map(leg => ({x: leg.x, y: leg.ground, z: leg.z})), ...p.legs.map(leg => ({x: leg.x, y: p.top, z: leg.z})), {x: pose.x, y: pose.y, z: pose.z}, {x: pose.x, y: pose.y + 3, z: pose.z}]; };
+    const points = await set();
+    const focus = {x: points.reduce((a, b) => a + b.x, 0) / points.length, z: points.reduce((a, b) => a + b.z, 0) / points.length,
+      y: (Math.min(...points.map(b => b.y)) + Math.max(...points.map(b => b.y))) / 2};
+    const ox = -10, oy = 0;
+    let target = {x: focus.x, z: focus.z, y: focus.y};
+    for (let i = 0; i < 6; i++) {
+      const ground = await hook((isles, at) => isles.mapTileAt(at.x, at.z), target);
+      const qy = ((focus.y - ground.height) * cp - oy) / sp, u = ox * c + qy * s, w = -ox * s + qy * c;
+      target = {x: focus.x - u, z: focus.z - w, y: ground.height};
+    }
+    await hook((isles, at) => isles.place(at.x, at.z, isles.mapTileAt(at.x, at.z).height), target);
+    await page.waitForTimeout(1500);
+    let box = null; const trace = [];
+    for (let pass = 0; pass < 6; pass++) {
+      // The cabin rolls on while the hunter is moved: it is put back 18 m past the pylon before every measure.
+      await hook((isles, t) => isles.cableAt(t), (along + 18) / total);
+      await page.waitForTimeout(150);
+      const shown = await hook((isles, list) => list.map(b => isles.project(b.x, b.y, b.z)), await set());
+      box = {left: Math.min(...shown.map(b => b.x)), right: Math.max(...shown.map(b => b.x)), top: Math.min(...shown.map(b => b.y)), bottom: Math.max(...shown.map(b => b.y))};
+      const size = {w: 1280, h: 720};
+      const ex = size.w * 0.5 - (box.left + box.right) / 2, ey = size.h * 0.52 - (box.top + box.bottom) / 2;
+      if (Math.abs(ex) < 20 && Math.abs(ey) < 20) break;
+      // The set moves on screen opposite to the target: the two ground directions of the view (right, away from the camera) are
+      // measured as screen shifts, and the move of the hunter that brings the set to its place is solved from them.
+      const [o, r, f] = await hook((isles, list) => list.map(b => isles.project(b.x, b.y, b.z)),
+        [target, {x: target.x + 10 * c, y: target.y, z: target.z - 10 * s}, {x: target.x - 10 * s, y: target.y, z: target.z - 10 * c}]);
+      trace.push({o: [Math.round(o.x), Math.round(o.y)], r: [Math.round(r.x), Math.round(r.y)], f: [Math.round(f.x), Math.round(f.y)], ex: Math.round(ex), ey: Math.round(ey), actor: await hook(isles => { const a = isles.actor(); return [Math.round(a.x), Math.round(a.y), Math.round(a.z)]; }), target: [Math.round(target.x), Math.round(target.y), Math.round(target.z)]});
+      const a11 = r.x - o.x, a21 = r.y - o.y, a12 = f.x - o.x, a22 = f.y - o.y, det = a11 * a22 - a12 * a21;
+      // Moving the target by (mr, mf) × 10 m shifts the set by −(mr·R + mf·F) on screen.
+      const mr = (-ex * a22 + ey * a12) / det, mf = (-ey * a11 + ex * a21) / det;
+      const ground = await hook((isles, at) => isles.mapTileAt(at.x, at.z), target);
+      target = {x: target.x + 10 * (mr * c - mf * s), z: target.z + 10 * (-mr * s - mf * c), y: ground.height};
+      await hook((isles, at) => isles.place(at.x, at.z, isles.mapTileAt(at.x, at.z).height), target);
+      await page.waitForTimeout(1200);
+    }
+    await hook((isles, t) => isles.cableAt(t), (along + 18) / total);
+    await page.waitForTimeout(150);
+    const pose = await hook(isles => isles.bible().cablePose);
+    assert.ok(!pose.docked && pose.y > 0, 'cabine en route');
+    const shown = await hook((isles, list) => list.map(b => isles.project(b.x, b.y, b.z)), await set());
+    const inside = shown.every(b => b.x > 0 && b.x < 1280 && b.y > 0 && b.y < 720);
+    assert.ok(inside, 'portique entier et cabine dans le cadre : ' + JSON.stringify(shown.map(b => [Math.round(b.x), Math.round(b.y)])) + JSON.stringify(trace));
+    await shot('09b-k1-cabine-en-portee');
+    await hook((isles, t) => isles.cableAt(t), (along + 18) / total);
+    await page.waitForTimeout(150);
+    // The same frame without the HUD panels, for the art review of the set (the canvas only; the HUD comes back right after).
+    const bare = await page.addStyleTag({content: '[data-isles-play-v1] * {visibility: hidden !important} [data-isles-play-v1] canvas {visibility: visible !important}'});
+    await page.waitForTimeout(200);
+    await shot('09c-k1-portique-sans-hud');
+    await bare.evaluate(node => node.remove());
+    return {pylons: k1.pylons.length, pylon: {id: p.id, top: p.top, tall: pick.tall, rise: pick.rise, legs}, rotation, hunter: target, pose, frame: shown.map(b => [Math.round(b.x), Math.round(b.y)])};
   });
   await stage('shake', '10. Secousse : 0 % sans effet, 100 % sur un coup reçu', async () => {
     const hit = async setting => {
