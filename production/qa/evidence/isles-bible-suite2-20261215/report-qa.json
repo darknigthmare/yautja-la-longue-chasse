@@ -9,8 +9,8 @@
    "id": "saison",
    "label": "1. Événement de saison : l’ouragan, puis son mur forcé sur Saltmarsh",
    "ok": true,
-   "seconds": 9.046,
-   "fell": true,
+   "seconds": 9.061,
+   "fell": false,
    "island": "Saltmarsh",
    "weather": "tempete",
    "phase": "mur",
@@ -35,15 +35,16 @@
     "Repaire découvert : La cabane de chasse sur pilotis · le vaisseau peut t’y porter.",
     "Le mur de l’ouragan arrive : tout ce qui vole ou flotte reste à l’abri.",
     "Le mur de l’ouragan frappe Saltmarsh : débris dans l’air, l’eau monte encore.",
-    "Le chasseur tombe."
+    "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc."
    ]
   },
   {
    "id": "legendaire",
    "label": "2. Légendaire de saison : Mère-Bayou enragée dans les bayous de Saltmarsh",
    "ok": true,
-   "seconds": 5.572,
-   "days": 1,
+   "seconds": 19.838,
+   "days": 3,
+   "gapMeters": 9,
    "animal": {
     "id": "leg:mere-bayou-enragee",
     "species": "alligator",
@@ -52,14 +53,14 @@
     "z": 35593
    },
    "screen": {
-    "x": 640.0000000000467,
-    "y": 350.9066895546857,
+    "x": 926.378246380682,
+    "y": 180.99544919528853,
     "visible": true
    },
    "log": [
-    "Repaire découvert : La cabane de chasse sur pilotis · le vaisseau peut t’y porter.",
-    "Le mur de l’ouragan arrive : tout ce qui vole ou flotte reste à l’abri.",
-    "Le mur de l’ouragan frappe Saltmarsh : débris dans l’air, l’eau monte encore.",
+    "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+    "Battue du ranch : éleveurs et chasseurs contre les lions de la savane.",
+    "La saison amène un grand animal : Mère-Bayou enragée.",
     "Le chasseur tombe."
    ]
   },
@@ -67,7 +68,7 @@
    "id": "repaire",
    "label": "3. Mort loin du repaire : réapparition au dernier repaire visité",
    "ok": true,
-   "seconds": 14.023,
+   "seconds": 14.159,
    "lair": {
     "x": 7189,
     "z": 22109,
@@ -84,8 +85,8 @@
    "distance": 0,
    "grace": true,
    "log": [
-    "Repaire découvert : La cave de la station-service · le vaisseau peut t’y porter.",
     "Scène I-SC-02 · Le cordon",
+    "Repaire découvert : La cave de la station-service · le vaisseau peut t’y porter.",
     "Le chasseur tombe.",
     "Le chasseur tombe. Il se relève au repaire : la cave d’une station-service de la banlieue figée."
    ]
@@ -95,15 +96,25 @@
  "captures": [
   {
    "file": "01-ouragan-mur-saltmarsh.jpg",
-   "sha256": "fc64da19cd4496d47bda882021d1fe90d800c12f1662d03140a96e25d2057ecd"
+   "sha256": "6c29e948e4de9c29a8eb588b1b65378ece00ed2516fef9ab1518845fd770895a"
   },
   {
    "file": "02-legendaire-mere-bayou.jpg",
-   "sha256": "31f98187924092c257ad720ef28997751cffdf43a8b6fd800cfe372ac69cd618"
+   "sha256": "c1d5effc78a3dab83d8265c4e60b1fbceaff091f99e63233a514e14e29a74f1c"
+  },
+  {
+   "file": "02b-legendaire-mere-bayou-gros-plan.jpg",
+   "sha256": "110d194d1fc93b9e0f470bbb58576cadeaf1bcb795ed75464271aa907bc31454",
+   "clip": {
+    "x": 746,
+    "y": 61,
+    "width": 360,
+    "height": 240
+   }
   },
   {
    "file": "03-releve-au-repaire.jpg",
-   "sha256": "1c4f7d04afd9318fb6a9226aa86f16017267373e574dbaac9e2a5e120caaf984"
+   "sha256": "2f372e03774c7d8700ff6e90fe6dcb41a4282c9fa4eba0794b172e2c7432dfa4"
   }
  ],
  "errors": []

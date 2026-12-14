@@ -124,15 +124,40 @@ try {
       if (!animal) { const h = await hook(isles => isles.living().hour); await hook((isles, hh) => isles.setHour(hh), (h + 23.9) % 24); await page.waitForTimeout(600); }
     }
     assert.ok(animal, 'Mère-Bayou posée dans le monde');
-    // The hunter a few metres from it, to see it.
+    // The hunter 9 m south of it (+z): in the N-E view a (+x, +z) offset runs along the depth and would hide it behind the hunter,
+    // a pure +z offset puts it up and to the right of him on the screen, clear of the HUD. Zoomed in:
+    // the capture is taken at once, before the beast closes in, and only once no HUD element covers its projected point.
     await hook(isles => isles.forceWeather('clair'));
-    await hook((isles, a) => { isles.calm?.(); isles.place(a.x + 7, a.z + 7, isles.mapTileAt(a.x + 7, a.z + 7).height); }, animal);
-    await page.waitForTimeout(1500);
-    const now = await hook(isles => isles.fauna().find(a => a.id === 'leg:mere-bayou-enragee') ?? null);
-    const screen = await hook((isles, a) => isles.project?.(a.x, 0.5, a.z) ?? null, now);
+    await page.mouse.move(640, 300);
+    for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -240); await page.waitForTimeout(120); }
+    let now = null, screen = null, cover = null, gap = null;
+    for (let tries = 0; tries < 6; tries++) {
+      const here = await hook(isles => isles.fauna().find(a => a.id === 'leg:mere-bayou-enragee') ?? null);
+      await hook((isles, a) => { isles.calm?.(); isles.place(a.x, a.z + 9, isles.mapTileAt(a.x, a.z + 9).height); }, here);
+      // Photo mode of the game (button « Mode photo »): the hunt pauses at once and the HUD steps aside; the camera settles on the hunter.
+      await page.locator('button[aria-label="Mode photo"]').click();
+      await page.waitForTimeout(1800);
+      now = await hook(isles => isles.fauna().find(a => a.id === 'leg:mere-bayou-enragee') ?? null);
+      const hunter = await hook(isles => isles.actor());
+      gap = Math.hypot(now.x - hunter.x, now.z - hunter.z);
+      screen = await hook((isles, a) => isles.project?.(a.x, 0.4, a.z) ?? null, now);
+      cover = screen ? await page.evaluate(([x, y]) => [-24, 0, 24].flatMap(dx => [-16, 0, 16].map(dy => document.elementsFromPoint(x + dx, y + dy)
+        .filter(el => el.tagName !== 'CANVAS' && el.id !== 'root' && !['HTML', 'BODY'].includes(el.tagName) && getComputedStyle(el).pointerEvents !== 'none'
+          && el.getBoundingClientRect().width < innerWidth * 0.9).map(el => el.tagName + '.' + String(el.className).split(' ')[0]))).flat(), [screen.x, screen.y]) : null;
+      if (screen?.visible && gap >= 8 && gap <= 12 && cover && !cover.length) break;
+      await page.getByRole('button', {name: 'Revenir à la chasse'}).click();
+    }
+    assert.ok(gap >= 8 && gap <= 12, 'chasseur à 8–12 m de Mère-Bayou (' + gap?.toFixed(1) + ' m)');
+    assert.ok(screen?.visible, 'Mère-Bayou dans le champ');
+    assert.deepEqual(cover, [], 'aucun élément d’interface sur Mère-Bayou');
     await shot('02-legendaire-mere-bayou');
+    const w = 360, h = 240, x = Math.max(0, Math.min(1280 - w, Math.round(screen.x - w / 2))), y = Math.max(0, Math.min(720 - h, Math.round(screen.y - h / 2)));
+    const crop = await page.screenshot({type: 'jpeg', quality: 80, clip: {x, y, width: w, height: h}});
+    await writeFile(path.join(out, '02b-legendaire-mere-bayou-gros-plan.jpg'), crop);
+    report.captures.push({file: '02b-legendaire-mere-bayou-gros-plan.jpg', sha256: createHash('sha256').update(crop).digest('hex'), clip: {x, y, width: w, height: h}});
+    await page.getByRole('button', {name: 'Revenir à la chasse'}).click();
     await hook(isles => isles.forceWeather(null));
-    return {days, animal: now && {id: now.id, species: now.species, state: now.state, x: Math.round(now.x), z: Math.round(now.z)}, screen, log: (await state()).log};
+    return {days, gapMeters: Math.round(gap * 10) / 10, animal: now && {id: now.id, species: now.species, state: now.state, x: Math.round(now.x), z: Math.round(now.z)}, screen, log: (await state()).log};
   });
 
   await stage('repaire', '3. Mort loin du repaire : réapparition au dernier repaire visité', async () => {
