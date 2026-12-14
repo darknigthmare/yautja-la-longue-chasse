@@ -15,7 +15,7 @@ const bundle = await build({
   stdin: { contents: source.replace('export default function HuntCanvas', 'function HuntCanvas') + `
 export { makeGameState, stepGame };
 export { defaultSave } from './save';
-export { createEarthContractActionV1, earthContractActionOutcomeV1 } from './systems/earthRealtimeV1';
+export { createEarthContractActionV1, earthContractActionOutcomeV1, earthRealtimeDebriefV1 } from './systems/earthRealtimeV1';
 `, resolveDir: root + 'app/game', loader: 'tsx' },
   bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic',
   loader: { '.module.css': 'empty' }, external: ['react', 'react/jsx-runtime', 'react-dom'], logLevel: 'silent',
@@ -125,6 +125,8 @@ for (const [id, scanCount, opensAt] of [['T-CT-09C', 2, 4.5], ['T-CT-15B', 1, 3]
     assert.equal(result.outcome, 'success');
     assert.deepEqual([...result.completedObjectiveIds].sort(), Object.values(objectives).sort());
     assert.ok(result.trophyClaim == null);
-    assert.equal(r.earthContractActionOutcomeV1(result, id).stage, 'archived');
+    const receipt = r.earthContractActionOutcomeV1(result, id);
+    assert.equal(receipt.stage, 'archived');
+    assert.match(r.earthRealtimeDebriefV1(receipt).body, id === 'T-CT-09C' ? /terminal d’ARGOS reste intact/ : /Hanne Lund a gardé ses notes/);
   });
 }

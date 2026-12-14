@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useSyncExternalStore, useMemo, useRef, useState } from "react";
 import styles from "./EarthRealtimeV1.module.css";
 import type { PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import type { PlayerInjuryModeV1 } from "./systems/playerProstheticsV1";
@@ -60,6 +60,33 @@ export interface EarthRealtimeV1Props {
 
 type Phase = "plan" | "hunt" | "receipt";
 
+const noResume: EarthRealtimeResumeReadV1 = { save: null, compatible: false, issue: null };
+const serverResume = () => noResume;
+
+// Inspection deserializes a new object. Keep a stable snapshot between
+// notifications and never touch browser storage during render or SSR.
+function makeResumeStore(session: EarthRealtimeSessionV1 | null) {
+  let current = noResume;
+  const listeners = new Set<() => void>();
+  const setResume = (read: EarthRealtimeResumeReadV1) => {
+    current = read;
+    for (const listener of listeners) listener();
+  };
+  const refresh = () => setResume(session?.inspect() ?? noResume);
+  const subscribe = (listener: () => void) => {
+    listeners.add(listener);
+    window.addEventListener("storage", refresh);
+    window.addEventListener("focus", refresh);
+    refresh();
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("focus", refresh);
+      listeners.delete(listener);
+    };
+  };
+  return { subscribe, snapshot: () => current, setResume };
+}
+
 /** See {@link EarthRealtimeV1Props}. */
 export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
   const { request, onComplete, onExit } = props;
@@ -76,7 +103,6 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
   const [persistenceBlocked, setPersistenceBlocked] = useState(false);
   const latestPersistence = useRef<HuntPersistencePayload | null>(null);
   const [launchedSession, setLaunchedSession] = useState<EarthRealtimeSessionV1 | null>(null);
-  const [resume, setResume] = useState<EarthRealtimeResumeReadV1>({ save: null, compatible: false, issue: null });
   const [resumeNotice, setResumeNotice] = useState<string | null>(null);
   const configurationJson = JSON.stringify({ level: built ? huntCustomLevelBindingV1(built.level) : null, loadout: props.loadout,
     inventory: props.inventory, appearance: props.appearance, choices,
@@ -91,20 +117,16 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
       configuration: JSON.parse(configurationJson) as JsonObject, settlementContextV1: JSON.parse(settlementJson) as EarthRealtimeSettlementContextV1 | null }) : null,
   [built, props.ownerSaveCreatedAt, props.difficulty, configurationJson, settlementJson]);
   const session = phase === "plan" ? plannedSession : launchedSession;
-  const resumeSnapshot = useRef<JsonObject | null>(null);
-  const resumeRetryCheckpoint = useRef<JsonObject | null>(null);
-  useEffect(() => {
-    if (!plannedSession) return;
-    // The effect only reads this campaign's authored-level sidecar. No launch or claim occurs here.
-    const read = plannedSession.inspect();
-    setResume(read);
-  }, [plannedSession]);
+  const { subscribe, snapshot, setResume } = useMemo(() => makeResumeStore(plannedSession), [plannedSession]);
+  const resume = useSyncExternalStore(subscribe, snapshot, serverResume);
+  const [launchPoint, setLaunchPoint] = useState<{ snapshot: JsonObject | null; retry: JsonObject | null }>({
+    snapshot: null, retry: null,
+  });
   const begin = (saved: ActiveHuntSaveV1 | null = null, restart = false) => {
     const result = session ? restart && saved ? session.restart(saved) : session.start(saved) : { ok: true, message: null };
     setResumeNotice(result.message);
     if (!result.ok) { if (session) setResume(session.inspect()); return; }
-    resumeSnapshot.current = session?.resumeSnapshot ?? null;
-    resumeRetryCheckpoint.current = session?.resumeRetryCheckpoint ?? null;
+    setLaunchPoint({ snapshot: session?.resumeSnapshot ?? null, retry: session?.resumeRetryCheckpoint ?? null });
     setLaunchedSession(session);
     reported.current = false; reporting.current = false; latestPersistence.current = null; setPersistenceBlocked(false);
     const pending = session?.pendingReceipt;
@@ -137,7 +159,7 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
     settled.current = true;
     setReceipt(session?.pendingReceipt ?? outcome);
     setPhase("receipt");
-  }, [request, choices, session]);
+  }, [request, choices, session, setResume]);
   const reportReceipt = useCallback(() => {
     if (!receipt || reported.current || reporting.current) return;
     reporting.current = true;
@@ -177,7 +199,7 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
             playerInjuryModeV1={props.playerInjuryModeV1} externallyPaused={persistenceBlocked}
             reducedGore={props.reducedGore ?? false} screenShake={props.screenShake ?? true}
             highContrastVision={props.highContrastVision ?? false}
-            resumeSnapshot={resumeSnapshot.current} resumeRetryCheckpoint={resumeRetryCheckpoint.current}
+            resumeSnapshot={launchPoint.snapshot} resumeRetryCheckpoint={launchPoint.retry}
             onPersistHunt={session ? persist : undefined}
             onSuspendHunt={session ? (payload) => {
               if (!persist(payload)) return false;

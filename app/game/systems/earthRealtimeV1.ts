@@ -773,6 +773,12 @@ export function settleEarthRealtimeV1(value: unknown, access: EarthOkavangoAcces
 export function earthRealtimeDebriefV1(receipt: EarthRealtimeResultV1): DebriefText {
   if (receipt.mission === "okavango") return D.okavango.text.debrief[receipt.outcome];
   if (receipt.mission === "argos") return D.argos.text.debrief[receipt.outcome];
+  if (receipt.stage === "archived" && receipt.contractId === "T-CT-09C") {
+    return { title: "Le feuillet du Patient", body: "La copie est revenue avec toi. Le terminal d’ARGOS reste intact. Confie le feuillet au registre du clan." };
+  }
+  if (receipt.stage === "archived" && receipt.contractId === "T-CT-15B") {
+    return { title: "Les gravures du Mustang", body: "Les copies des pilleurs ont disparu. La paroi sacrée demeure. Hanne Lund a gardé ses notes." };
+  }
   return D.contracts.text.debrief[receipt.stage];
 }
 
