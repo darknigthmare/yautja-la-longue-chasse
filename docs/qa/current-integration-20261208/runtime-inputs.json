@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9175,
-  "bytes": 3617482633,
+  "bytes": 3617499483,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3470,8 +3470,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 470209,
-      "sha256": "9f65a516adfe64a89a6339cec9020821db9ee042521c79c02305fd940f012890"
+      "bytes": 471394,
+      "sha256": "66cc0d43137c5549aff584267c7856176ec8bf636aef0bd1287e10b733db2075"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6585,8 +6585,8 @@
     },
     {
       "path": "app/game/data/islesBibleWorldV1.json",
-      "bytes": 98736,
-      "sha256": "b5c4404b5a0b040cfea8b8e70829d9519d7d3d5abd87524bd7e97870b1201521"
+      "bytes": 98754,
+      "sha256": "5aa6702c7ab881cbe9124ebcf5cc627aefe1dbf7cc64fc50ccb9e64bb521c9a3"
     },
     {
       "path": "app/game/data/islesBossesV1.json",
@@ -6875,8 +6875,8 @@
     },
     {
       "path": "app/game/data/islesStoryV2.json",
-      "bytes": 15023,
-      "sha256": "acdf26ee87143ccfc9511c4077e33510f0bb90320977621a634f4677ccb9cf3c"
+      "bytes": 16635,
+      "sha256": "6425ae8fd2fa36c96eca5d0a334f23229ae82e4d260b4c9b9519c5b727c4bfb9"
     },
     {
       "path": "app/game/data/islesSurvivorV1.json",
@@ -8800,8 +8800,8 @@
     },
     {
       "path": "app/game/isles/islesArchipelagoGenV1.ts",
-      "bytes": 67978,
-      "sha256": "6e59653d8d901a4c9f54a982623288a8e9e83c3212ddd89e9b2e9d2e181a0cba"
+      "bytes": 71079,
+      "sha256": "faa095bbdfdfcb7a116c505057c6f9a178df3895f28776799db0eaa278fa6be6"
     },
     {
       "path": "app/game/isles/islesArchipelagoHuntV1.ts",
@@ -8900,8 +8900,8 @@
     },
     {
       "path": "app/game/isles/islesBibleSuiteSetsV1.ts",
-      "bytes": 6197,
-      "sha256": "e3de4d9b67065a6ce9495885c2a9470733a69ef9f7132c3efec056c809952a1b"
+      "bytes": 6333,
+      "sha256": "07f4c916e690415babb77571656dc009d7e08bb126964aef62087597973ff668"
     },
     {
       "path": "app/game/isles/islesBibleSuiteSettingsV1.ts",
@@ -9510,8 +9510,8 @@
     },
     {
       "path": "app/game/isles/islesStoryCableCarV2.ts",
-      "bytes": 12424,
-      "sha256": "7387eec05a7f5a34c9f70e682d2bcd351f3a3bc8e837535ea88d29bf8bb86b7b"
+      "bytes": 23222,
+      "sha256": "93172dfc8bf9cea2f775ddf38d00b7a6b2cf3801a19c7523d3884c12f3b19c65"
     },
     {
       "path": "app/game/isles/islesStoryEventsV2.ts",

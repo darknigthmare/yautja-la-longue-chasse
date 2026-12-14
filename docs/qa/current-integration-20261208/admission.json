@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T22:48:00Z",
+  "admittedAtUtc": "2026-12-14T14:31:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
-  "sourceTree": "5463ae413b120abd7461b9e2e4a8f2aa0f7cd6d4",
+  "sourceCommit": "9f3a168a182fb9ba7dcccc0f8dabb2fda3c87c56",
+  "sourceTree": "7dbc3ad1796b0b2bf412c59612247c943bcd5fb8",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 9175,
-    "entryBytes": 3617482633,
+    "entryBytes": 3617499483,
     "bytes": 1770810,
-    "sha256": "40e16d85148374171b36848969060b4ff309ad5bac0dcbaacf16f4f1b7e35adb",
-    "gitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2"
+    "sha256": "3025aee7ac138ec3beb463800ef016feb14f8c8f666be82bce41b7f86d32ba50",
+    "gitBlob": "965c2567edb498b7bf18e21e81e68174779324f3"
   },
   "officialProduction": {
-    "workflowRunId": 49171855419,
-    "jobId": 151264253453,
-    "artifactId": 16701860718,
+    "workflowRunId": 49302694961,
+    "jobId": 151698878272,
+    "artifactId": 16761834033,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-a290a9ef/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 3ffa3e14"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9f3a168a/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a290a9ef"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "3ffa3e145bc8a074a785652b0d44e32b5ed9e066",
-    "inventoryGitBlob": "d2a76363ad535f2e59a71e29eda2d4a6a5f130bd",
-    "changedRows": 13,
-    "unchangedRows": 9139,
-    "added": 23,
+    "admittedSource": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
+    "inventoryGitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2",
+    "changedRows": 6,
+    "unchangedRows": 9169,
+    "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-3ffa3e14/",
-  "sourceChanges": "Official runtime inventory admitted after merging main into the Bible suite. 23 inventory rows are new, 13 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a290a9ef/",
+  "sourceChanges": "On top of the admitted main inventory: the K1 cable car follows the terrain on lattice pylons along a waypoint route, with a per-span sag and the cabin moving from pylon to pylon; main (#336) merged into the branch. 0 inventory rows are new, 6 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
