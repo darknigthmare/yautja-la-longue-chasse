@@ -82,6 +82,8 @@ const report = {
 };
 const missing = new Set();
 const requested = new Set();
+// Some campaign items use public/assets rather than public/game.
+const isSceneAsset = pathname => pathname.startsWith('/game/') || pathname.startsWith('/assets/');
 const loaded = new Set();
 let browser, page, protectedState, emptyContext, server, diagnosticPage;
 let serverExit = null;
@@ -196,11 +198,11 @@ async function observeContext(context, name) {
     });
     target.on('request', request => {
       const pathname = new URL(request.url()).pathname;
-      if (pathname.startsWith('/game/')) requested.add(pathname);
+      if (isSceneAsset(pathname)) requested.add(pathname);
     });
     target.on('response', response => {
-      if (!response.url().includes('/game/')) return;
       const pathname = new URL(response.url()).pathname;
+      if (!isSceneAsset(pathname)) return;
       if (response.status() >= 400 || (response.request().resourceType() === 'image' && response.headers()['content-type']?.includes('text/html'))) {
         missing.add(pathname);
       } else if (response.status() >= 200 && response.status() < 400) loaded.add(pathname);

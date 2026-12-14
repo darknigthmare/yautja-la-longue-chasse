@@ -34,6 +34,8 @@ on:
       - 'tests/hunt-trophy-teeth-art-v288.test.mjs'
       - 'tests/fixtures/clan-ship-browser-assets.json'
       - 'tests/fixtures/wolf-arrival-browser-assets.json'
+      - 'public/assets/modular-weapons/witch-scout-drone-phg/**'
+      - 'public/assets/comics/spiderman-skinner/human-face-mask.png'
       - 'public/game/wolf-castle/**'
       - 'public/game/planet-arrival/**'
       - 'public/game/cinematics/batch-01-20261105/**'
@@ -97,6 +99,8 @@ jobs:
             /public/assets/hunt-support-v1/wolf-cleaner.png
             /public/assets/produced-arsenal/clan-wing-scout-original.png
             /public/assets/produced-arsenal/falconer-drone.png
+            /public/assets/modular-weapons/witch-scout-drone-phg/
+            /public/assets/comics/spiderman-skinner/human-face-mask.png
             /public/assets/produced-arsenal/witch-scout-drone-phg.png
             /public/game/clan-ship/
             /public/game/ship-interior/
