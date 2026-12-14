@@ -4501,6 +4501,7 @@
     "tests/discovery-signals-hud-v112.test.mjs",
     "tests/dlc-build-inputs.test.mjs",
     "tests/earth-city-native-v1.test.mjs",
+    "tests/earth-evidence-native-v1.test.mjs",
     "tests/earth-hunt-tribunal.test.mjs",
     "tests/earth-new-york-skinner-v1.test.mjs",
     "tests/earth-okavango-v171.test.mjs",

@@ -641,7 +641,17 @@ export interface MissionDebriefDefinition {
   nextLead: string | null;
 }
 
+/** Two Earth investigations reuse native scan, recovery and extraction slots.
+ * Marker coordinates are in the physical world, not the register's grid. */
+export interface EarthEvidenceV1 {
+  scans: { x: number; y: number; label: string }[];
+  interaction: { x: number; y: number; label: string };
+  window: { period: number; open: readonly number[]; label: string; secondsPerTurn: number };
+  report: string;
+}
+
 export interface MissionDefinition {
+  earthEvidenceV1?: EarthEvidenceV1;
   id: MissionId;
   order: number;
   title: string;

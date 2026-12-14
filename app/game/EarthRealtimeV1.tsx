@@ -235,7 +235,7 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
           <h3>Sur le terrain</h3>
           <dl className={styles.ledger}>
             <div><dt>Présences</dt><dd>{briefing.enemies.join(", ")}</dd></div>
-            <div><dt>Cible</dt><dd>{mission.boss.name}</dd></div>
+            <div><dt>{mission.earthEvidenceV1 ? "Preuve" : "Cible"}</dt><dd>{mission.boss.name}</dd></div>
           </dl>
           {choiceSpecs.map((spec) => <label key={spec.goalId} className={styles.choice}>
             <span>{spec.label} · décision retenue pour le débrief</span>
