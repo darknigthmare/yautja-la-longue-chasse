@@ -562,8 +562,8 @@
   font-size: var(--sah-text-xs);
 }
 /* Radar and orbital signals sections, made instrument-like inside the drawer. */
-[data-stellar-drawer="capteurs"] [data-galaxy-operations-v4],
-[data-stellar-drawer="capteurs"] section[aria-label="Signaux orbitaux"] {
+.drawer[data-stellar-drawer="capteurs"] [data-galaxy-operations-v4],
+.drawer[data-stellar-drawer="capteurs"] section[aria-label="Signaux orbitaux"] {
   padding: var(--sah-space-2) 10px;
   border: 1px solid var(--sah-line);
   border-left: 2px solid rgba(209, 233, 171, .45);
@@ -571,8 +571,8 @@
   background: var(--sah-menu-raised);
   font-size: var(--sah-text-xs);
 }
-[data-stellar-drawer="capteurs"] [data-galaxy-operations-v4] h2,
-[data-stellar-drawer="capteurs"] section[aria-label="Signaux orbitaux"] > h2 {
+.drawer[data-stellar-drawer="capteurs"] [data-galaxy-operations-v4] h2,
+.drawer[data-stellar-drawer="capteurs"] section[aria-label="Signaux orbitaux"] > h2 {
   margin: 0;
   color: var(--sah-menu-accent);
   font-size: var(--sah-text-xs);

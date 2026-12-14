@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const qa = homeworldSceneSsrV78();
@@ -186,4 +187,12 @@ test("chart framing helpers: zoomed points and the map wiring", () => {
   assert.match(map, /\[data-stellar-drawer\]\[data-open="true"\]/, "open drawers are measured as insets");
   const drawer = fs.readFileSync("app/game/StellarAtlasDrawerV1.tsx", "utf8");
   assert.match(drawer, /aria-pressed=\{expanded\}/, "the bottom drawer height toggle is a pressed button");
+});
+
+test("the HUD stylesheet is a pure CSS module, as the Next production build requires", async () => {
+  const require = createRequire(import.meta.url);
+  const postcss = require("postcss");
+  const localByDefault = require("next/dist/compiled/postcss-modules-local-by-default");
+  const file = "app/game/StellarAtlasHudV1.module.css";
+  await postcss([localByDefault({ mode: "pure" })]).process(fs.readFileSync(file, "utf8"), { from: file });
 });
