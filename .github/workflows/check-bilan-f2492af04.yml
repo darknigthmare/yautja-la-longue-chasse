@@ -1,0 +1,92 @@
+name: Progression du jeu f2492af04
+on:
+  push:
+    branches: ['codex/check-bilan-f2492af04']
+    paths: ['.github/workflows/check-bilan-f2492af04.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'f2492af04e6a25d2100b6e7c2808a7b9f9bdc4aa'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  rapport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f2492af04e6a25d2100b6e7c2808a7b9f9bdc4aa
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /production/INVENTAIRE_BIBLE_20261203.json
+            /production/INVENTAIRE_BIBLE_20261122.json
+            /production/INVENTAIRE_BIBLE_20261127.json
+            /docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv
+            /docs/campagne/approfondissement-systemique-20261207/COUVERTURE-INTEGRATION-19-SYSTEMES-R7-20261208.csv
+            /docs/campagne/approfondissement-systemique-20261207/SYS02-MATRICE-QA-R1-20261208.csv
+            /docs/campagne/amengi/campaigns.json
+            /docs/campagne/planetes-vivantes-20261210/catalogue-planetaire-v1.json
+            /docs/campagne/planetes-vivantes-20261210/catalogue-regions-v2.json
+            /public/audio/manifest.json
+            /app/game/data/recentSpriteLibraryV85.json
+            /app/game/data/loreCoverageCandidatesV5.json
+            /app/game/data/shipBoardingArtV16.json
+            /app/game/data/shipBoardingArtV17.json
+            /tests/clan-war-rts-ice-missions-v243.test.mjs
+            /app/game/systems/homeworldQuestCatalogueV245.ts
+            /docs/audit-global-20261209/PRIORITES_YAUTJA_20261209.csv
+            /app/game/data/islesMissionsV1.json
+            /app/game/data/islesGrayhavenCampaignV1.json
+            /app/game/data/islesStoryAnnexesV2.json
+            /app/game/data/reserveIslesNativeArtV9.json
+            /docs/campagne/derniers-regards/README.md
+            /app/game/data/pitWorkbookAnimationsV100.json
+            /app/game/data/userHunterMountAnimations.json
+            /app/game/systems/pitDlcCatalogue.generated.json
+            /tests/clan-war-source-dossiers-v117.test.mjs
+            /docs/campagne/ISLES_FICHES_MISSIONS_20261122.md
+            /tests/reserve-hunt-habitat-all-sectors-v3.test.mjs
+            /app/dev/updates.ts
+            /app/game/systems/earthFieldHuntsFichesV208.ts
+            /app/game/systems/earthFieldHunts.ts
+            /docs/campagne/TERRE_FICHES_MISSIONS_20261122.md
+            /scripts/lib/workbook-ooxml.mjs
+            /app/game/data/quests-v245/
+            /app/dev/progress-20261214.json
+            /production/progression-20261214/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Rebuild and compare the Markdown, dashboard and Excel bytes
+        run: node production/progression-20261214/rebuild.mjs --check
+      - name: Check ZIP, XML, table sizes and sources
+        run: |
+          python3 - <<'PY'
+          import zipfile, json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root=Path("production/progression-20261214")
+          with zipfile.ZipFile(root/"PROGRESSION.xlsx") as book:
+              assert book.testzip() is None
+              xml={k:ET.fromstring(book.read(k)) for k in book.namelist()}
+              sheets=xml["xl/workbook.xml"].find("{*}sheets")
+              assert len(sheets)==20
+              for i,expected in enumerate([20,12,9,4,22,246,68,145,146,20,10,18,81,48,10,3,13,32,17,60],1):
+                  sheet=xml[f"xl/worksheets/sheet{i}.xml"]
+                  assert len(sheet.find("{*}sheetData"))==4+expected,(i,expected)
+                  assert sheet.find("{*}autoFilter") is not None
+                  assert sheet.find(".//{*}pane").get("state")=="frozen"
+                  assert sheet.find(".//{*}f") is None
+                  print(sheets[i-1].get("name"),expected)
+              rels=[e for k,rs in xml.items() if k.endswith(".rels") for e in rs if e.get("TargetMode")=="External"]
+              assert len(rels)>=850 and all(e.get("Target").startswith("https://github.com/darknigthmare/yautja-la-longue-chasse/") for e in rels)
+              print("Verified links",len(rels))
+          report=json.loads(Path("app/dev/progress-20261214.json").read_text())
+          assert len(set(r[0] for r in report["tasks"]))==246
+          assert sum(r[3]=="Partiel" for r in report["tasks"])==29
+          assert len(report["indicators"])==20
+          assert any(r["value"]==100 and r["total"]==146 for r in report["indicators"])
+          PY
