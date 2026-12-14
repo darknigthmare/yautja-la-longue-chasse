@@ -583,6 +583,58 @@ try {
     }
     finally { await context.close(); }
   }, 'route');
+  // Keep the longer two-sortie qualification separately selectable from the single-route jobs.
+  await run('P02 chain from a fresh journal through the workshop to the cisterns', async () => {
+    const { page, context } = await pageFor('', { width: 1100, height: 900 });
+    const workshop = page.locator('[data-amengi-select="AME-P-M02"]');
+    const cisterns = page.locator('[data-amengi-select="AME-P-M03"]');
+    try {
+      await page.locator('[data-amengi-start="AME-P-M01"]').waitFor();
+      const baseline = await saved(page);
+      assert.deepEqual(baseline.amengiCampaignV1?.completedMissionIds ?? [], []);
+      assert.equal(await workshop.getAttribute('data-amengi-unlocked'), 'false');
+      assert.equal(await cisterns.getAttribute('data-amengi-unlocked'), 'false');
+
+      const prerequisite = await playRoute(page, 'AME-P-M01', '11-p02-prerequisite');
+      const first = (await saved(page)).amengiCampaignV1;
+      assert.deepEqual(first.completedMissionIds, ['AME-P-M01']);
+      assert.equal(await workshop.getAttribute('data-amengi-unlocked'), 'true');
+      assert.equal(await cisterns.getAttribute('data-amengi-unlocked'), 'false');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('[data-amengi-start="AME-P-M02"]').waitFor();
+      assert.deepEqual((await saved(page)).amengiCampaignV1, first);
+
+      const evidence = await playRoute(page, 'AME-P-M02', '12-p02');
+      const after = await saved(page), progress = after.amengiCampaignV1;
+      const steps = ['AME-P-M02-step-01', 'AME-P-M02-step-02', 'AME-P-M02-step-03', 'AME-P-M02-step-04', 'AME-P-M02-step-05'];
+      assert.deepEqual(evidence.observations.map(item => item.id), steps);
+      assert(Math.abs(evidence.observations[1].position.feet - 396) <= 24, 'Workshop must be reached on its raised platform');
+      assert.equal(evidence.receipt.report.outcome, 'success');
+      assert.deepEqual(evidence.receipt.report.completedObjectiveIds, [...steps, 'AME-P-M02-extract']);
+      assert.equal(progress.ownerCreatedAt, baseline.createdAt);
+      assert.equal(progress.activeRun, null);
+      assert.equal(progress.runSequence, 2);
+      assert.deepEqual(progress.completedMissionIds, ['AME-P-M01', 'AME-P-M02']);
+      assert.deepEqual(progress.receipts.map(item => [item.missionKey, item.sequence]), [['AME-P-M01', 1], ['AME-P-M02', 2]]);
+      assert.deepEqual(progress.receipts[0], prerequisite.receipt);
+      assert.notEqual(prerequisite.receipt.runId, evidence.receipt.runId);
+      assert.equal(progress.records['AME-P-M02'].attempts, 1);
+      for (const field of ['profile', 'appearance', 'loadout', 'inventory', 'settings', 'spaceRoutesV159']) assert.deepEqual(after[field], baseline[field], field);
+
+      assert.equal(await cisterns.getAttribute('data-amengi-unlocked'), 'true');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      const next = page.locator('[data-amengi-start="AME-P-M03"]');
+      await next.waitFor();
+      assert.equal(await next.isEnabled(), true);
+      assert.deepEqual((await saved(page)).amengiCampaignV1, progress);
+      await capture(page, '13-p03-unlocked', true);
+      return { ...evidence, prerequisite, seededPresentMissions: 0, reloadedNextMission: 'AME-P-M03' };
+    } catch (error) {
+      console.log('P02 chain final observation:', await field(page).catch(() => null));
+      await capture(page, 'p02-chain-failure', true).catch(() => {}); throw error;
+    }
+    finally { await context.close(); }
+  }, 'continuation');
 } finally {
   report.missingAssets = [...new Set(report.missingAssets)];
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2));
