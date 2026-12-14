@@ -10,6 +10,7 @@ import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from
 import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
   type IslesShotContactV3, type IslesShotTargetV3 } from "./islesShotContactV3";
 import {islesPersonPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {islesCoverDamageFactorV2, islesTeamSearchAngleV2, islesTeamSearchSlotV2, type IslesPeopleReactionsV2} from "./islesActorSensesV2";
 import {islesFindCoverV1, islesSearchLeadV1, islesShoutHeardV1, type IslesPeopleReactionsV1, type IslesPeopleShoutV1} from "./islesPeopleTacticsV1";
 
 /** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
@@ -180,6 +181,9 @@ export interface IslesPeopleRulesV1 {
   /** Reactions of Story ISLES-IA-ANIM (flinch, cover, cries, cowering, search lead, rival tactics); off when absent
    * (islesPeopleWithReactionsV1 of islesPeopleTacticsV1 switches them on). */
   reactionsV1?: IslesPeopleReactionsV1;
+  /** Second pass (Story ISLES-IA-ANIM-2): cover takes part of a ranged blow, armed searchers share the ground by sectors;
+   * off when absent (islesPeopleWithReactionsV2 of islesActorSensesV2). */
+  reactionsV2?: IslesPeopleReactionsV2;
 }
 
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
@@ -692,7 +696,9 @@ function searching(c: StepContext, p: IslesPersonV1, speed: number): void {
     return;
   }
   const centerX = called ? alert.x : p.lastX, centerZ = called ? alert.z : p.lastZ;
-  const angle = c.random() * Math.PI * 2, far = Math.sqrt(c.random()) * (called ? Math.max(t.searchMeters, alert.searchRadius * t.responderSearchShare) : t.searchMeters);
+  // Second pass: armed searchers around the same point each take their own sector (the same draw of the generator).
+  const team = c.rules.reactionsV2 && p.armed && !called ? islesTeamSearchSlotV2(c.living, p, c.rules.reactionsV2.teamSearch) : null;
+  const angle = team ? islesTeamSearchAngleV2(team, c.random()) : c.random() * Math.PI * 2, far = Math.sqrt(c.random()) * (called ? Math.max(t.searchMeters, alert.searchRadius * t.responderSearchShare) : t.searchMeters);
   p.goalX = centerX + Math.sin(angle) * far; p.goalZ = centerZ + Math.cos(angle) * far; p.timer = t.searchLegSeconds;
 }
 
@@ -1166,7 +1172,9 @@ export function damageIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopl
   if (!target || target.dead) return {state, killed: false, honor: 0, fault: false, type: target?.type ?? null, label: target?.label ?? null};
   // A minor or a child is never wounded, whatever reaches it.
   if (rules.types[target.type]?.minor || islesPeopleChildV1(rules, target.type)) return {state, killed: false, honor: 0, fault: false, type: target.type, label: target.label};
-  const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, amount)), killed = health <= 0;
+  // Second pass: a body behind cover takes only part of a ranged blow.
+  const taken = rules.reactionsV2 ? Math.max(0, amount) * islesCoverDamageFactorV2(target.react, rules.reactionsV2.coverDamage, context.blade) : amount;
+  const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, taken)), killed = health <= 0;
   if (!killed) {
     const hit: IslesPersonV1 = {...target, health, struck: true};
     return {state: {...state, people: state.people.map(person => person === target ? hit : person)}, killed, honor: 0, fault: false, type: target.type, label: target.label};

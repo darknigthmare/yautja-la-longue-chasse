@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T14:39:00Z",
+  "admittedAtUtc": "2026-12-14T17:07:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "139e1ed4ee3cb042b97fa33394bcf915bb74833b",
-  "sourceTree": "67bdb23a47c2646bc67335bec0fda496aaeb7a22",
+  "sourceCommit": "d8657c085db0c029bac4d3662c49f80cafdab9a6",
+  "sourceTree": "e70f5c873dca371e638e6e0c2d54ac461a10cf1f",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9179,
-    "entryBytes": 3617524973,
-    "bytes": 1771501,
-    "sha256": "589c56401e3a52d2923b7e03588b482b58e6b01caa86e51ae00d4e556de82dc5",
-    "gitBlob": "3534c64cf0aa4e8ef62e4bb4494b6aad5aa98d48"
+    "files": 9180,
+    "entryBytes": 3617577250,
+    "bytes": 1771669,
+    "sha256": "0c3f60860133035a21c60137075dfeb9f352ac11c07723af22de9ca9436c101e",
+    "gitBlob": "7c5a050f61253ca78860bf696818c0e3b4773b3e"
   },
   "officialProduction": {
-    "workflowRunId": 49303978913,
-    "jobId": 151703388730,
-    "artifactId": 16763906420,
+    "workflowRunId": 49340809338,
+    "jobId": 151835250488,
+    "artifactId": 16785097638,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-139e1ed4/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a290a9ef"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d8657c08/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 6b36fcde"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
-    "inventoryGitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2",
-    "changedRows": 6,
-    "unchangedRows": 9169,
-    "added": 4,
+    "admittedSource": "6b36fcde771ea14ff47ad96c96be613652ccfa40",
+    "inventoryGitBlob": "d597f178b3ad09ccb64aa3e7fe26c10a1e03c997",
+    "changedRows": 5,
+    "unchangedRows": 9172,
+    "added": 3,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a290a9ef/",
-  "sourceChanges": "On top of the admitted main inventory: real perches by kind of place in The Isles (water tower, tower crane, hunting stand, billboard), lattice climbing holds above the usual climb height, a reduced look-up detection range for people below, and a 'perched' HUD line; main (#336) merged into the branch. 4 inventory rows are new, 6 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-6b36fcde/",
+  "sourceChanges": "On top of the admitted main inventory (#339 merged): the star chart lot 2 (map framed outside the HUD, Sensors drawer as an instrument readout, compact Corridors drawer) and the pure CSS module fix for the Next production build; main merged into the branch. 3 inventory rows are new, 5 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."

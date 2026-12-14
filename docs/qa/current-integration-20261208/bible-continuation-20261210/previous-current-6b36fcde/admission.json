@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-14T14:31:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "6b36fcde771ea14ff47ad96c96be613652ccfa40",
+  "sourceTree": "4fac8f77266ebfb96812b8957a0423cf3c591485",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9177,
+    "entryBytes": 3617514347,
+    "bytes": 1771154,
+    "sha256": "2e98bba3252742d158360f0260a8c58374ff9188a53438769c5f441392e95735",
+    "gitBlob": "d597f178b3ad09ccb64aa3e7fe26c10a1e03c997"
+  },
+  "officialProduction": {
+    "workflowRunId": 49301479911,
+    "jobId": 151694842027,
+    "artifactId": 16761209971,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-6b36fcde/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a290a9ef"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
+    "inventoryGitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2",
+    "changedRows": 9,
+    "unchangedRows": 9166,
+    "added": 2,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a290a9ef/",
+  "sourceChanges": "On top of the admitted main inventory: the hunter's scent is carried by the world wind (downwind range doubled, upwind reduced, rain and storm dampen it), with a journal message when an animal scents the hunter; main (#336) merged into the branch. 2 inventory rows are new, 9 change, 0 are removed.",
+  "targetedGameplayEvidence": {
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
+  },
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}

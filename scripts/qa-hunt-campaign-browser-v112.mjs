@@ -371,7 +371,7 @@ try{
     await openDirect('galaxy-map');
     await writeFile(path.join(out,'shortcuts-visible-buttons.json'),JSON.stringify(await page.getByRole('button').allTextContents(),null,2)+'\n');
     await captureHunt('02-galaxy-map');
-    const galaxyRoot=page.locator('.galaxy-v10-breadcrumbs button').first();if(await galaxyRoot.isEnabled())await galaxyRoot.click();
+    const galaxyRoot=page.locator('nav[aria-label="Position galactique"] button').first();if(await galaxyRoot.isEnabled())await galaxyRoot.click();
     await writeFile(path.join(out,'map-visible-buttons.json'),JSON.stringify(await page.getByRole('button').allTextContents(),null,2)+'\n');
     // Each native autopilot leg must physically arrive before the Entrer button
     // appears. Read-only content data supplies labels, never navigation state.

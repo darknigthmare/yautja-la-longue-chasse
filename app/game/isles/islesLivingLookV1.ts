@@ -5,7 +5,9 @@
  */
 
 /** Simple silhouettes of a species that has no model of its own. */
-export type IslesAnimalShapeV1 = "bird" | "serpent" | "seal" | "flat" | "small" | "horse" | "cattle";
+export type IslesAnimalShapeV1 = "bird" | "serpent" | "seal" | "flat" | "small" | "horse" | "cattle"
+  /** ISLES-IA-ANIM-2: silhouettes with legs and ears for the animals that were only blocks. */
+  | "quadruped" | "lizard" | "primate" | "turtle" | "crab" | "ray";
 
 /** One species in the look data: size against its model, coat(s), or a simple silhouette with its length in metres. */
 export interface IslesAnimalLookSpecV1 {
@@ -39,7 +41,7 @@ export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind
 /** Look of one person: clothes, skin, hair, optional hat, height (uniform scale) and build (width only). */
 export interface IslesPersonLookV1 { coat: string; legs: string; skin: string; hair: string; hat?: string; scale: number; build: number; hunter?: true }
 
-const SHAPES: readonly string[] = ["bird", "serpent", "seal", "flat", "small", "horse", "cattle"];
+const SHAPES: readonly string[] = ["bird", "serpent", "seal", "flat", "small", "horse", "cattle", "quadruped", "lizard", "primate", "turtle", "crab", "ray"];
 
 /** 0–1 hash of an id on one channel (FNV-1a, then an avalanche): stable across clients and sessions. */
 export function islesLookHashV1(id: string, channel = 0): number {
