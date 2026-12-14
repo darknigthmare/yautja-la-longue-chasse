@@ -108,6 +108,10 @@ const hiddenNodes = (page) => page.locator(".galaxy-v10-node").evaluateAll(nodes
 }));
 /** Pairs of chart glyphs (node boxes, the star, signal markers) overlapping by more than 2 px. */
 const glyphOverlaps = (page) => page.evaluate(() => {
+  const stage = document.querySelector(".galaxy-v10-stage").getBoundingClientRect();
+  const outside = [...document.querySelectorAll("[data-stellar-chart-frame] .galaxy-v10-node")].filter(el => {
+    const b = el.getBoundingClientRect(); return b.left < stage.left - 1 || b.right > stage.right + 1 || b.top < stage.top - 1 || b.bottom > stage.bottom + 1;
+  }).map(el => { const b = el.getBoundingClientRect(); return el.dataset.nodeId + " hors carte [" + [b.left, b.top, b.right, b.bottom, stage.left, stage.right].map(Math.round) + "] w=" + el.offsetWidth; });
   const glyphs = [...document.querySelectorAll("[data-stellar-chart-frame] .galaxy-v10-node, [data-stellar-chart-frame] .galaxy-v10-star, [data-stellar-chart-frame] [data-orbital-marker]")]
     .map(el => ({ id: el.dataset.nodeId ?? el.dataset.orbitalMarker ?? "étoile", box: el.getBoundingClientRect() }));
   const pairs = [];
@@ -116,7 +120,7 @@ const glyphOverlaps = (page) => page.evaluate(() => {
     const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     if (w > 2 && h > 2) pairs.push(glyphs[i].id + " × " + glyphs[j].id + " (" + Math.round(w) + "×" + Math.round(h) + ")");
   }
-  return pairs;
+  return [...outside, ...pairs];
 });
 const framing = (page) => page.locator("[data-stellar-chart-frame]").evaluate(el => ({ fits: el.dataset.fits, hidden: el.dataset.hiddenPoints, scale: el.dataset.framingScale, hiddenNodes: el.dataset.hiddenNodes, labelCollisions: el.dataset.labelCollisions, placements: [...el.querySelectorAll(".galaxy-v10-node")].map(n => [n.dataset.nodeId, n.dataset.labelSide, n.dataset.labelCompact ?? "", n.style.getPropertyValue("--node-nudge-x"), n.style.getPropertyValue("--node-nudge-y"), Math.round(n.getBoundingClientRect().top), Math.round(n.getBoundingClientRect().bottom)]).join(" "), transform: el.style.transform }));
 
@@ -195,7 +199,6 @@ async function run(name, viewport, full) {
     if (!compact) checks.foldedCard = { floating: await card.count(), actions: await page.locator('[data-stellar-drawer="releve"] [data-stellar-folded-card] [data-stellar-card-action]').evaluateAll(n => n.map(b => b.dataset.stellarCardAction)) };
     if (!compact) assert.equal(checks.foldedCard.floating, 0, "the card folds into Relevé");
     if (!compact) assert.ok(checks.foldedCard.actions.length >= 1, "Relevé offers the locked target's action");
-    checks.hiddenNodesWithTwoDrawersStrict = checks.hiddenNodesWithTwoDrawers;
     assert.deepEqual(checks.hiddenNodesWithTwoDrawers, [], "no body under Relevé + Couloirs " + JSON.stringify(checks.framingWithTwoDrawers));
     checks.drawerBoxes = await page.locator('[data-stellar-drawer][data-open="true"]').evaluateAll(n => n.map(d => { const b = d.getBoundingClientRect(); return [d.dataset.stellarDrawer, Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; }));
     await shot("04-releve-et-couloirs");
@@ -266,8 +269,7 @@ async function run(name, viewport, full) {
       assert.deepEqual(checks.hiddenNodesGalaxy, [], "no sector node under the HUD on the galaxy chart");
       await shot("08-carte-galaxie");
     }
-    // Recorded, not asserted: a crowded chart keeps a best effort (see labelCollisions).
-    for (const key of []) assert.deepEqual(checks[key], [], name + " " + key + " " + JSON.stringify(key === "overlapsWithTwoDrawers" ? checks.framingWithTwoDrawers : key === "overlapsWithReleve" ? checks.framingWithReleve : checks.framingAtStart));
+    for (const key of ["overlapsAtStart", "overlapsWithReleve", "overlapsWithTwoDrawers"]) assert.deepEqual(checks[key], [], name + " " + key + " " + JSON.stringify(key === "overlapsWithTwoDrawers" ? checks.framingWithTwoDrawers : key === "overlapsWithReleve" ? checks.framingWithReleve : checks.framingAtStart));
     report.runs.push({ name, viewport, checks, shots });
   } finally { await context.close(); }
 }

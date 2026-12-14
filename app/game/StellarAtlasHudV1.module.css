@@ -460,6 +460,23 @@
 }
 .chartFrame :global(.galaxy-v10-node)[data-label-compact="true"] { width: auto; min-width: 0; }
 .chartFrame :global(.galaxy-v10-node)[data-label-compact="true"] :global(.galaxy-v10-node-label) small { display: none; }
+.chartFrame :global(.galaxy-v10-node)[data-label-bare="true"] :global(.galaxy-v10-node-label),
+.chartFrame :global(.galaxy-v10-node)[data-label-bare="true"]::after {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+/* A displaced disc keeps a fine leader to its true orbit position. */
+.leader {
+  position: absolute;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 181, 71, .7), rgba(255, 181, 71, .25));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
 .chartFrame [data-orbital-marker][data-label-compact="true"] { justify-content: center; min-width: 44px; padding-inline: 0; }
 .chartFrame [data-orbital-marker][data-label-compact="true"] > span + span {
   position: absolute;

@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-14T19:28:03.570Z",
+  "startedAt": "2026-12-14T19:35:29.149Z",
   "publicRoot": "/home/user/yautja-la-longue-chasse/public",
   "runs": [
     {
@@ -68,7 +68,7 @@
           "scale": "1",
           "hiddenNodes": "0",
           "labelCollisions": "0",
-          "placements": "planet-oseris-iv,left,,0px,0px,257,333 planet-oseris-ii,right,,0px,0px,341,421 moon-khepri,right,,61px,-61px,165,241 belt-saal,right,,0px,0px,523,599 planet-oseris-vi,right,,0px,0px,423,499 moon-saal-ridge,right,,0px,70px,510,586",
+          "placements": "planet-oseris-iv,left,,0px,0px,259,335 planet-oseris-ii,right,,0px,0px,343,423 moon-khepri,right,,61px,-61px,167,243 belt-saal,right,,0px,0px,524,600 planet-oseris-vi,right,,0px,0px,424,500 moon-saal-ridge,right,,0px,70px,512,588",
           "transform": "translate(-84px, 0px) scale(1)"
         },
         "overlapsWithReleve": [],
@@ -80,20 +80,17 @@
           "hidden": "0",
           "scale": "0.82",
           "hiddenNodes": "0",
-          "labelCollisions": "1",
-          "placements": "planet-oseris-iv,right,,-11px,0px,161,227 planet-oseris-ii,right,,0px,0px,230,299 moon-khepri,left,,-85px,85px,224,289 belt-saal,right,,0px,0px,379,444 planet-oseris-vi,right,,0px,0px,297,362 moon-saal-ridge,left,,-32px,0px,303,368",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,true,0px,0px,161,227 planet-oseris-ii,right,true,0px,0px,230,299 moon-khepri,right,true,53px,53px,193,259 belt-saal,right,true,0px,0px,379,444 planet-oseris-vi,right,true,0px,0px,297,362 moon-saal-ridge,left,true,-32px,0px,303,368",
           "transform": "translate(103px, -55px) scale(0.82)"
         },
-        "overlapsWithTwoDrawers": [
-          "planet-oseris-iv × moon-khepri (19×3)"
-        ],
+        "overlapsWithTwoDrawers": [],
         "foldedCard": {
           "floating": 0,
           "actions": [
             "enter"
           ]
         },
-        "hiddenNodesWithTwoDrawersStrict": [],
         "drawerBoxes": [
           [
             "releve",
@@ -138,7 +135,7 @@
           "scale": "0.82",
           "hiddenNodes": "0",
           "labelCollisions": "0",
-          "placements": "sector-oseris-crown,right,,0px,11px,162,241 sector-naraka-rift,right,,0px,0px,79,154 sector-pelagos-cluster,right,,0px,0px,330,405 sector-acheron-marches,right,,0px,0px,493,568 sector-tempest-veil,right,,0px,0px,445,521 sector-eryndor-reaches,right,,0px,0px,289,364 sector-aruun-horizon,left,,0px,-42px,250,325",
+          "placements": "sector-oseris-crown,right,,0px,0px,151,231 sector-naraka-rift,right,,0px,0px,79,154 sector-pelagos-cluster,right,,0px,0px,330,405 sector-acheron-marches,right,,0px,0px,493,568 sector-tempest-veil,right,,0px,0px,445,521 sector-eryndor-reaches,right,,0px,0px,289,364 sector-aruun-horizon,left,,0px,-42px,250,325",
           "transform": "translate(115px, 65px) scale(0.82)"
         }
       },
@@ -220,7 +217,7 @@
           "scale": "1",
           "hiddenNodes": "0",
           "labelCollisions": "0",
-          "placements": "planet-oseris-iv,right,,0px,0px,398,474 planet-oseris-ii,right,,0px,0px,525,605 moon-khepri,right,,0px,-43px,316,392 belt-saal,right,,0px,0px,796,872 planet-oseris-vi,right,,0px,0px,646,722 moon-saal-ridge,left,,-9px,0px,657,733",
+          "placements": "planet-oseris-iv,right,,0px,0px,399,475 planet-oseris-ii,right,,0px,0px,526,606 moon-khepri,right,,0px,-43px,317,393 belt-saal,right,,0px,0px,797,873 planet-oseris-vi,right,,0px,0px,647,723 moon-saal-ridge,left,,-9px,0px,658,734",
           "transform": "translate(0px, 0px) scale(1)"
         },
         "overlapsWithReleve": [],
@@ -232,20 +229,17 @@
           "hidden": "0",
           "scale": "1",
           "hiddenNodes": "0",
-          "labelCollisions": "1",
-          "placements": "planet-oseris-iv,right,,0px,0px,213,289 planet-oseris-ii,right,,0px,0px,339,420 moon-khepri,left,,-70px,70px,261,337 belt-saal,right,,0px,-9px,601,677 planet-oseris-vi,right,,0px,0px,461,537 moon-saal-ridge,left,,-9px,0px,472,548",
-          "transform": "translate(0px, -204px) scale(1)"
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,,0px,0px,213,289 planet-oseris-ii,right,,0px,0px,340,420 moon-khepri,right,,70px,-70px,100,176 belt-saal,right,,0px,0px,611,687 planet-oseris-vi,right,,0px,0px,461,537 moon-saal-ridge,left,,-9px,0px,472,548",
+          "transform": "translate(48px, -204px) scale(1)"
         },
-        "overlapsWithTwoDrawers": [
-          "planet-oseris-iv × moon-khepri (38×28)"
-        ],
+        "overlapsWithTwoDrawers": [],
         "foldedCard": {
           "floating": 0,
           "actions": [
             "enter"
           ]
         },
-        "hiddenNodesWithTwoDrawersStrict": [],
         "drawerBoxes": [
           [
             "releve",
@@ -263,7 +257,7 @@
           ]
         ],
         "couloirsTallPressed": "true",
-        "couloirsTallHeight": 670,
+        "couloirsTallHeight": 669,
         "afterFirstEscape": {
           "releve": "true",
           "couloirs": "false"
@@ -290,7 +284,7 @@
           "scale": "1",
           "hiddenNodes": "0",
           "labelCollisions": "0",
-          "placements": "sector-oseris-crown,right,,0px,17px,216,308 sector-naraka-rift,right,,0px,0px,62,150 sector-pelagos-cluster,right,,0px,0px,522,609 sector-acheron-marches,right,,0px,0px,820,907 sector-tempest-veil,right,,0px,0px,733,820 sector-eryndor-reaches,right,,0px,0px,447,535 sector-aruun-horizon,left,,0px,-17px,428,515",
+          "placements": "sector-oseris-crown,right,,0px,9px,207,299 sector-naraka-rift,right,,0px,0px,62,150 sector-pelagos-cluster,right,,0px,0px,522,609 sector-acheron-marches,right,,0px,0px,820,907 sector-tempest-veil,right,,0px,0px,733,820 sector-eryndor-reaches,right,,0px,0px,447,535 sector-aruun-horizon,left,,0px,-17px,428,515",
           "transform": "translate(-96px, 12px) scale(1)"
         }
       },
@@ -304,6 +298,123 @@
         "1920x1080-06-tiroir-theatres-etiquettes.jpg",
         "1920x1080-07-tiroir-cap-etiquettes.jpg",
         "1920x1080-08-carte-galaxie-etiquettes.jpg"
+      ]
+    },
+    {
+      "name": "mobile-paysage-844x390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            44,
+            44
+          ],
+          [
+            "capteurs",
+            44,
+            44
+          ],
+          [
+            "chasses",
+            44,
+            44
+          ],
+          [
+            "theatres",
+            44,
+            44
+          ],
+          [
+            "cap",
+            44,
+            44
+          ],
+          [
+            "couloirs",
+            44,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.7",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,left,true,0px,62px,174,230 planet-oseris-ii,right,true,12px,0px,158,211 moon-khepri,right,true,25px,0px,118,171 belt-saal,right,true,0px,0px,226,280 planet-oseris-vi,left,true,-62px,62px,238,291 moon-saal-ridge,right,true,50px,50px,231,285",
+          "transform": "translate(127px, 47px) scale(0.7)"
+        },
+        "overlapsAtStart": [],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [],
+        "framingWithReleve": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.52",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,left,true,0px,0px,184,242 planet-oseris-ii,right,true,33px,0px,207,268 moon-khepri,right,true,100px,-100px,118,176 belt-saal,right,true,0px,33px,279,336 planet-oseris-vi,left,true,0px,33px,251,308 moon-saal-ridge,right,true,134px,134px,313,371",
+          "transform": "translate(119px, 130px) scale(0.52)"
+        },
+        "overlapsWithReleve": [],
+        "compactSingleDrawer": true,
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [],
+        "framingWithTwoDrawers": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.64",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,true,0px,0px,137,189 planet-oseris-ii,right,true,27px,0px,166,220 moon-khepri,right,true,0px,95px,200,251 belt-saal,right,true,0px,0px,229,281 planet-oseris-vi,right,true,-27px,27px,214,266 moon-saal-ridge,right,true,0px,109px,277,329",
+          "transform": "translate(380px, 58px) scale(0.64)"
+        },
+        "overlapsWithTwoDrawers": [],
+        "drawerBoxes": [
+          [
+            "couloirs",
+            12,
+            122,
+            405,
+            260
+          ]
+        ],
+        "afterFirstEscape": {
+          "releve": "false",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs"
+      },
+      "shots": [
+        "mobile-paysage-844x390-01-carte-systeme-etiquettes.jpg",
+        "mobile-paysage-844x390-03-tiroir-releve-etiquettes.jpg",
+        "mobile-paysage-844x390-04-releve-et-couloirs-etiquettes.jpg",
+        "mobile-paysage-844x390-05-tiroir-capteurs-clavier-etiquettes.jpg"
       ]
     }
   ],
