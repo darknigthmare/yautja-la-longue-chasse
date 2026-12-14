@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "chateau-eau gravi par KeyS jusqu’à 38.0 m · Marche · hauteur 38.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+    },
+    {
+      "step": "grue gravi par KeyS jusqu’à 51.0 m · Marche · hauteur 51.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+    },
+    {
+      "step": "mirador gravi par KeyS jusqu’à 4.0 m · Marche · hauteur 4.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+    },
+    {
+      "step": "panneau gravi par KeyS jusqu’à 6.0 m · Marche · hauteur 6.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+    }
+  ],
+  "metrics": {},
+  "captures": [
+    {
+      "file": "perche-chateau-eau.png",
+      "sha256": "a8e99064bdb6f0e3c657de2b1a62616bb5251af63c9c605c3ec54358a6f24a9d",
+      "perch": {
+        "id": "chateau-eau",
+        "tx": 4876,
+        "tz": 8845,
+        "top": 38,
+        "base": 18,
+        "r": 1,
+        "climbed": {
+          "key": "KeyS",
+          "y": 38
+        },
+        "actor": {
+          "x": 9754.141977451625,
+          "y": 38,
+          "z": 17688.640122954337,
+          "grounded": true
+        },
+        "hud": "Marche · hauteur 38.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      }
+    },
+    {
+      "file": "perche-grue.png",
+      "sha256": "313f432f2adb802e212e80fdb0ebe6406d05c14fdd2060dd6e4f04fce4a64a38",
+      "perch": {
+        "id": "grue",
+        "tx": 18523,
+        "tz": 10044,
+        "top": 51,
+        "base": 21,
+        "r": 0,
+        "climbed": {
+          "key": "KeyS",
+          "y": 51
+        },
+        "actor": {
+          "x": 37048.289762768894,
+          "y": 51,
+          "z": 20088.79050099647,
+          "grounded": true
+        },
+        "hud": "Marche · hauteur 51.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      }
+    },
+    {
+      "file": "perche-mirador.png",
+      "sha256": "2fc5f2639bfdd3f2e949dbf8e1b37d923137fed176106f94afc03bda187a30b5",
+      "perch": {
+        "id": "mirador",
+        "tx": 7505,
+        "tz": 18255,
+        "top": 4,
+        "base": 0,
+        "r": 0,
+        "climbed": {
+          "key": "KeyS",
+          "y": 4
+        },
+        "actor": {
+          "x": 15012.090122954338,
+          "y": 4,
+          "z": 36510.58826845705,
+          "grounded": true
+        },
+        "hud": "Marche · hauteur 4.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      }
+    },
+    {
+      "file": "perche-panneau.png",
+      "sha256": "78757c0e3f3845f04a347cad207e8b9390ba9354b0ec1c09f7f8824551c86c02",
+      "perch": {
+        "id": "panneau",
+        "tx": 18705,
+        "tz": 17294,
+        "top": 6,
+        "base": 0,
+        "r": 0,
+        "climbed": {
+          "key": "KeyS",
+          "y": 6
+        },
+        "actor": {
+          "x": 37412.19383194891,
+          "y": 6,
+          "z": 34588.69197745163,
+          "grounded": true
+        },
+        "hud": "Marche · hauteur 6.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      }
+    }
+  ],
+  "errors": []
+}

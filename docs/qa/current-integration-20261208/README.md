@@ -1,11 +1,11 @@
-# Inventaire du jeu · ef33ecc3
+# Inventaire du jeu · df121f53
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49390465808) a produit puis reproduit **9182 fichiers** pour la source `ef33ecc3f5331aad2fe8f5dd180f76bbc642c843`. Les entrées représentent 3617610138 octets. L’inventaire pèse 1772012 octets. Son empreinte SHA-256 est `6307271cdcc7745f841926bf136411fd15dcb9334621d1df7f62ee066cecfc6e`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49385825542) a produit puis reproduit **9184 fichiers** pour la source `df121f530b6038738f62f4627bc1f86a10b883b2`. Les entrées représentent 3617645021 octets. L’inventaire pèse 1772361 octets. Son empreinte SHA-256 est `489e91e7adaae893f54430c078903609d6954248b82083557592a6d9dfb14a86`.
 
-La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`d217bfb7`) ligne par ligne. Sur les 9182 entrées, 9179 sont identiques, 1 ont changé, 2 sont nouvelles et 0 ont disparu. Les 3 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9179 lignes identiques n’ont pas été hachées de nouveau.
+La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`d217bfb7`) ligne par ligne. Sur les 9184 entrées, 9174 sont identiques, 6 ont changé, 4 sont nouvelles et 0 ont disparu. Les 10 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9174 lignes identiques n’ont pas été hachées de nouveau.
 
-Bible suite 2 : ouragan, légendaires de saison, relève au repaire
+Lieux des Isles : mobilier, mesures réelles, verticalité
 
-Le [reçu du producteur](bible-continuation-20261210/source-ef33ecc3/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-ef33ecc3/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
+Le [reçu du producteur](bible-continuation-20261210/source-df121f53/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-df121f53/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
 
 Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-d217bfb7/) sont conservés sans changement.
