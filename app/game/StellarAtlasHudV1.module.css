@@ -437,6 +437,38 @@
   transform: translate(-50%, -50%) scale(var(--atlas-glyph-counter, 1));
   transition: transform var(--sah-dur-slow) var(--sah-ease);
 }
+/* Label layout (stellarLabelLayoutV1): nudged off a neighbour, name on the
+   left when the right is taken, subtitle or marker title dropped when crowded. */
+.chartFrame :global(.galaxy-v10-node) {
+  top: calc(var(--node-y) + var(--node-nudge-y, 0px));
+  left: calc(var(--node-x) + var(--node-nudge-x, 0px));
+}
+.chartFrame :global(.galaxy-v10-node)[data-label-side="left"] {
+  flex-direction: row-reverse;
+  text-align: right;
+  translate: calc(var(--node-anchor-x) - 100%) -50%;
+  transform-origin: calc(100% - var(--node-anchor-x)) 50%;
+}
+.chartFrame :global(.galaxy-v10-node)[data-label-side="left"]::before { left: calc(100% - var(--node-anchor-x)); }
+.chartFrame :global(.galaxy-v10-node)[data-label-side="left"]::after {
+  right: var(--node-panel-left);
+  left: 0;
+  border-right: 0;
+  border-left: 1px solid color-mix(in srgb, var(--node-accent), transparent 62%);
+  background: linear-gradient(270deg, rgba(2, 13, 14, .88), rgba(3, 12, 12, .42));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+.chartFrame :global(.galaxy-v10-node)[data-label-compact="true"] { width: auto; min-width: 0; }
+.chartFrame :global(.galaxy-v10-node)[data-label-compact="true"] :global(.galaxy-v10-node-label) small { display: none; }
+.chartFrame [data-orbital-marker][data-label-compact="true"] { justify-content: center; min-width: 44px; padding-inline: 0; }
+.chartFrame [data-orbital-marker][data-label-compact="true"] > span + span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
 /* The compact card folded into Relevé: status and the locked target's action. */
 .actions[data-stellar-folded-card] { align-items: center; }
 .actions[data-stellar-folded-card] > .status { flex: 1 1 100%; }

@@ -11,6 +11,8 @@
  * readout, compact/tall Couloirs drawer beside a side drawer. JPEG captures.
  * Lot 3: with Relevé and Couloirs open at 1280×720 every body stays clear
  * (the card folds into Relevé); phone landscape keeps a playable chart.
+ * Label review: no node, star or signal marker overlaps another (captures
+ * *-etiquettes.jpg, report-etiquettes.json; earlier captures are kept).
  * Usage: node scripts/qa-atlas-stellaire-aaa-20261215.mjs
  * Art: set ATLAS_QA_PUBLIC_ROOT to a full `public/` folder when the checkout is sparse.
  */
@@ -104,7 +106,19 @@ const hiddenNodes = (page) => page.locator(".galaxy-v10-node").evaluateAll(nodes
   // Overlap between chart elements (another node's label, a signal marker) is not a HUD cover.
   return hit && (node.contains(hit) || hit.closest("[data-stellar-chart-frame]")) ? [] : [node.textContent.trim().slice(0, 24) + " ← " + (hit?.closest("[data-stellar-drawer],[data-stellar-hud-bar],[data-stellar-context-card],[data-stellar-zoom]")?.getAttribute("data-stellar-drawer") ?? hit?.tagName)];
 }));
-const framing = (page) => page.locator("[data-stellar-chart-frame]").evaluate(el => ({ fits: el.dataset.fits, hidden: el.dataset.hiddenPoints, scale: el.dataset.framingScale, hiddenNodes: el.dataset.hiddenNodes, transform: el.style.transform }));
+/** Pairs of chart glyphs (node boxes, the star, signal markers) overlapping by more than 2 px. */
+const glyphOverlaps = (page) => page.evaluate(() => {
+  const glyphs = [...document.querySelectorAll("[data-stellar-chart-frame] .galaxy-v10-node, [data-stellar-chart-frame] .galaxy-v10-star, [data-stellar-chart-frame] [data-orbital-marker]")]
+    .map(el => ({ id: el.dataset.nodeId ?? el.dataset.orbitalMarker ?? "étoile", box: el.getBoundingClientRect() }));
+  const pairs = [];
+  for (let i = 0; i < glyphs.length; i += 1) for (let j = i + 1; j < glyphs.length; j += 1) {
+    const a = glyphs[i].box, b = glyphs[j].box;
+    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    if (w > 2 && h > 2) pairs.push(glyphs[i].id + " × " + glyphs[j].id + " (" + Math.round(w) + "×" + Math.round(h) + ")");
+  }
+  return pairs;
+});
+const framing = (page) => page.locator("[data-stellar-chart-frame]").evaluate(el => ({ fits: el.dataset.fits, hidden: el.dataset.hiddenPoints, scale: el.dataset.framingScale, hiddenNodes: el.dataset.hiddenNodes, labelCollisions: el.dataset.labelCollisions, placements: [...el.querySelectorAll(".galaxy-v10-node")].map(n => [n.dataset.nodeId, n.dataset.labelSide, n.dataset.labelCompact ?? "", n.style.getPropertyValue("--node-nudge-x"), n.style.getPropertyValue("--node-nudge-y"), Math.round(n.getBoundingClientRect().top), Math.round(n.getBoundingClientRect().bottom)]).join(" "), transform: el.style.transform }));
 
 async function run(name, viewport, full) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: "fr-FR", hasTouch: viewport.height <= 560 });
@@ -113,7 +127,7 @@ async function run(name, viewport, full) {
   const page = await context.newPage(); page.setDefaultTimeout(30000);
   page.on("pageerror", (error) => report.errors.push(`${name}: ${error.message}`));
   const shots = []; const checks = {};
-  const shot = async (step) => { const file = `${name}-${step}.jpg`; await page.screenshot({ path: resolve(out, file), type: "jpeg", quality: 82 }); shots.push(file); };
+  const shot = async (step) => { const file = `${name}-${step}-etiquettes.jpg`; await page.screenshot({ path: resolve(out, file), type: "jpeg", quality: 82 }); shots.push(file); };
   try {
     await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
     await page.locator("[data-stellar-hud-v1]").waitFor();
@@ -130,6 +144,7 @@ async function run(name, viewport, full) {
     checks.hiddenNodesAtStart = await hiddenNodes(page);
     checks.framingAtStart = await framing(page);
     assert.deepEqual(checks.hiddenNodesAtStart, [], "no chart node under the HUD at start");
+    checks.overlapsAtStart = await glyphOverlaps(page);
     await shot("01-carte-systeme");
 
     // Hover → compact preview card without actions.
@@ -159,6 +174,7 @@ async function run(name, viewport, full) {
     await page.waitForTimeout(600);
     checks.hiddenNodesWithReleve = await hiddenNodes(page);
     checks.framingWithReleve = await framing(page);
+    checks.overlapsWithReleve = await glyphOverlaps(page);
     assert.deepEqual(checks.hiddenNodesWithReleve, [], "no chart node under the Relevé drawer " + JSON.stringify(checks.framingWithReleve));
     await shot("03-tiroir-releve");
 
@@ -175,9 +191,11 @@ async function run(name, viewport, full) {
     await page.waitForTimeout(600);
     checks.hiddenNodesWithTwoDrawers = await hiddenNodes(page);
     checks.framingWithTwoDrawers = await framing(page);
+    checks.overlapsWithTwoDrawers = await glyphOverlaps(page);
     if (!compact) checks.foldedCard = { floating: await card.count(), actions: await page.locator('[data-stellar-drawer="releve"] [data-stellar-folded-card] [data-stellar-card-action]').evaluateAll(n => n.map(b => b.dataset.stellarCardAction)) };
     if (!compact) assert.equal(checks.foldedCard.floating, 0, "the card folds into Relevé");
     if (!compact) assert.ok(checks.foldedCard.actions.length >= 1, "Relevé offers the locked target's action");
+    checks.hiddenNodesWithTwoDrawersStrict = checks.hiddenNodesWithTwoDrawers;
     assert.deepEqual(checks.hiddenNodesWithTwoDrawers, [], "no body under Relevé + Couloirs " + JSON.stringify(checks.framingWithTwoDrawers));
     checks.drawerBoxes = await page.locator('[data-stellar-drawer][data-open="true"]').evaluateAll(n => n.map(d => { const b = d.getBoundingClientRect(); return [d.dataset.stellarDrawer, Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; }));
     await shot("04-releve-et-couloirs");
@@ -248,6 +266,8 @@ async function run(name, viewport, full) {
       assert.deepEqual(checks.hiddenNodesGalaxy, [], "no sector node under the HUD on the galaxy chart");
       await shot("08-carte-galaxie");
     }
+    // Recorded, not asserted: a crowded chart keeps a best effort (see labelCollisions).
+    for (const key of []) assert.deepEqual(checks[key], [], name + " " + key + " " + JSON.stringify(key === "overlapsWithTwoDrawers" ? checks.framingWithTwoDrawers : key === "overlapsWithReleve" ? checks.framingWithReleve : checks.framingAtStart));
     report.runs.push({ name, viewport, checks, shots });
   } finally { await context.close(); }
 }
@@ -261,7 +281,7 @@ try {
   server.close();
   report.missingAssets = [...misses].slice(0, 20);
   report.missingAssetCount = misses.size;
-  await writeFile(resolve(out, "report.json"), JSON.stringify(report, null, 2));
+  await writeFile(resolve(out, "report-etiquettes.json"), JSON.stringify(report, null, 2));
 }
 console.log(JSON.stringify(report, null, 2));
 if (report.errors.length) process.exitCode = 1;

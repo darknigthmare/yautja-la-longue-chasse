@@ -240,6 +240,52 @@ test("chart framing: a best effort never hides a body to keep a marker or the sh
   assert.deepEqual(hud.stellarChartFramingV1({ stage, points: [], secondary: [{ x: 50, y: 50 }], occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
 });
 
+// Crowded Oseris chart (lot 3 review, capture 844×390-04): Lune Khepri on
+// Oseris-IV, the belt probe marker on a moon, a body next to the star.
+function crowdedOseris(stage, nodeWidth, framing) {
+  const node = (id, x, y, title, locked = false) => ({ id, x, y, width: nodeWidth, compactWidth: Math.min(nodeWidth, 75 + title * 8), height: 64, anchor: 33, locked });
+  return {
+    stage, framing, zoom: 1.15,
+    star: { id: "star", x: 50, y: 50, width: 120, height: 104 },
+    nodes: [node("khepri", 44, 41, 11), node("oseris-iv", 42, 43, 10), node("oseris-ii", 57, 51, 9, true),
+      node("lune-brumes", 31, 58, 11), node("saal", 60, 69, 12)],
+    markers: [{ id: "sonde", x: 31.5, y: 58, width: 150, height: 44, compactWidth: 44 }, { id: "relais", x: 67, y: 63, width: 140, height: 44, compactWidth: 44 }],
+  };
+}
+const labelCases = [
+  ["1920×1080", crowdedOseris({ width: 1920, height: 1080 }, 196, { scale: 1, x: 0, y: -192 })],
+  ["1280×720", crowdedOseris({ width: 1280, height: 720 }, 166, { scale: 0.82, x: 103, y: -55 })],
+  ["844×390", { ...crowdedOseris({ width: 844, height: 390 }, 132, { scale: 0.64, x: 380, y: 58 }), preferCompact: true }],
+];
+
+test("chart labels: no pair of node, name or marker rectangles overlaps at the three sizes", () => {
+  for (const [name, input] of labelCases) {
+    const layout = hud.stellarLabelLayoutV1(input);
+    assert.equal(layout.collisions, 0, name);
+    const { rects } = layout;
+    assert.equal(rects.length, 1 + input.nodes.length + input.markers.length, name + ": every glyph is placed");
+    for (let i = 0; i < rects.length; i += 1) {
+      for (let j = i + 1; j < rects.length; j += 1) {
+        const a = rects[i].rect, b = rects[j].rect;
+        const overlap = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        assert.equal(overlap, false, name + ": " + rects[i].id + " × " + rects[j].id);
+      }
+    }
+    // The star and the locked target are never displaced, nor covered.
+    assert.deepEqual(layout.placements.star, { side: "right", compact: false, dx: 0, dy: 0 });
+    assert.equal(rects[0].id, "star");
+    assert.equal(rects[1].id, "oseris-ii", name + ": the locked target is placed right after the star");
+    assert.deepEqual(hud.stellarLabelLayoutV1(input), layout, name + ": deterministic");
+  }
+  // Phone-sized HUD: names first, subtitles dropped.
+  const phone = hud.stellarLabelLayoutV1(labelCases[2][1]);
+  assert.ok(Object.entries(phone.placements).filter(([id]) => id !== "star").every(([, p]) => p.compact));
+  // An uncrowded chart is left untouched.
+  const calm = hud.stellarLabelLayoutV1({ stage: { width: 1280, height: 720 }, framing: { scale: 1, x: 0, y: 0 }, zoom: 1,
+    nodes: [{ id: "a", x: 20, y: 30, width: 166, compactWidth: 140, height: 64, anchor: 33 }, { id: "b", x: 60, y: 70, width: 166, compactWidth: 140, height: 64, anchor: 33 }] });
+  assert.deepEqual(calm.placements, { a: { side: "right", compact: false, dx: 0, dy: 0 }, b: { side: "right", compact: false, dx: 0, dy: 0 } });
+});
+
 test("chart framing helpers: zoomed points and the map wiring", () => {
   assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1.5), { x: -10, y: 5 });
   assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1), { x: 10, y: 20 });

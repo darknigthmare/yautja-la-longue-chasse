@@ -80,6 +80,8 @@ import {
   stellarZoomedPointV1,
   stellarGlyphCounterScaleV1,
   stellarCompactHudV1,
+  stellarLabelLayoutCachedV1,
+  type StellarLabelPlacementV1,
   type StellarChartPointV1,
   type StellarContextCardV1,
   type StellarRectV1,
@@ -1132,6 +1134,10 @@ export default function GalaxyMapPanel({
   // Drawers that no longer apply (level change, undock) close at render time.
   const [hudLayout, setHudLayout] = useState<{ width: number; height: number; occluders: readonly StellarRectV1[] }>(
     { width: 0, height: 0, occluders: [] });
+  // Glyph sizes in layout pixels (nodes, star, markers), for the label layout.
+  const [glyphSizes, setGlyphSizes] = useState<GlyphSizesV1>({ nodes: {}, star: null, markers: {} });
+  const nodeFullWidthsRef = useRef<Map<string, number>>(new Map());
+  const glyphSizesRef = useRef<GlyphSizesV1>({ nodes: {}, star: null, markers: {} });
   // Phone in landscape: one drawer at a time, the chart keeps the rest of the view.
   const compactHud = stellarCompactHudV1(hudLayout.height);
   const reconciledDrawers = reduceStellarDrawersV1(drawers, { type: "reconcile", context: hudContext });
@@ -1209,6 +1215,31 @@ export default function GalaxyMapPanel({
     if (lockedCardRectRef.current) occluders.push(lockedCardRectRef.current);
     const next = { width: stage.clientWidth, height: stage.clientHeight, occluders };
     setHudLayout(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+    const sizes: GlyphSizesV1 = { nodes: {}, star: null, markers: {} };
+    stage.querySelectorAll<HTMLElement>(".galaxy-v10-node[data-node-id]").forEach(node => {
+      const id = node.dataset.nodeId ?? "";
+      // Full width is read while the subtitle shows; the compact width from the name alone.
+      if (node.dataset.labelCompact !== "true") nodeFullWidthsRef.current.set(id, node.offsetWidth);
+      const full = nodeFullWidthsRef.current.get(id) ?? node.offsetWidth;
+      const visual = node.querySelector<HTMLElement>(".galaxy-v10-node-visual");
+      const title = node.querySelector<HTMLElement>(".galaxy-v10-node-label strong");
+      const compact = Math.min(full, (visual?.offsetWidth ?? 58) + 9 + (title?.scrollWidth ?? full) + 10);
+      const anchor = Number.parseFloat(getComputedStyle(node).getPropertyValue("--node-anchor-x")) || 33;
+      sizes.nodes[id] = { width: full, compactWidth: compact, height: node.offsetHeight, anchor };
+    });
+    const star = stage.querySelector<HTMLElement>(".galaxy-v10-star");
+    // The star is centred on its layout position (translate −50 %): offsetLeft/Top are its centre in the node layer.
+    const layer = star?.offsetParent as HTMLElement | null | undefined;
+    if (star && layer && layer.offsetWidth > 0 && layer.offsetHeight > 0) {
+      sizes.star = { width: star.offsetWidth, height: star.offsetHeight,
+        x: Math.round(star.offsetLeft / layer.offsetWidth * 1000) / 10, y: Math.round(star.offsetTop / layer.offsetHeight * 1000) / 10 };
+    }
+    stage.querySelectorAll<HTMLElement>("[data-orbital-marker]").forEach(marker => {
+      if (marker.dataset.labelCompact !== "true") sizes.markers[marker.dataset.orbitalMarker ?? ""] = { width: marker.offsetWidth, height: marker.offsetHeight };
+      else sizes.markers[marker.dataset.orbitalMarker ?? ""] = glyphSizesRef.current.markers[marker.dataset.orbitalMarker ?? ""] ?? { width: 150, height: marker.offsetHeight };
+    });
+    glyphSizesRef.current = sizes;
+    setGlyphSizes(previous => JSON.stringify(previous) === JSON.stringify(sizes) ? previous : sizes);
   }, []);
   const cardLayoutKey = contextCard
     ? [contextCard.title, contextCard.actions.length, contextCard.facts.length, contextCard.status].join("|") + (contextCard.actions.length ? "" : "~")
@@ -1241,6 +1272,25 @@ export default function GalaxyMapPanel({
   const chartFraming = supportsFlight && hudLayout.width > 0
     ? stellarChartFramingCachedV1({ stage: hudLayout, points: fitPoints, secondary: fitSecondary, occluders: hudLayout.occluders })
     : STELLAR_CHART_FRAMING_IDENTITY_V1;
+  // Label layout: no node, name or marker over another; the star and the locked target stay put.
+  const labelLayout = supportsFlight && hudLayout.width > 0 ? stellarLabelLayoutCachedV1({
+    stage: { width: hudLayout.width, height: hudLayout.height },
+    framing: { scale: chartFraming.scale, x: chartFraming.x, y: chartFraming.y },
+    zoom: mapZoom,
+    occluders: hudLayout.occluders,
+    star: state.level === "system" && glyphSizes.star ? { id: "star", width: glyphSizes.star.width, height: glyphSizes.star.height, ...zoomedPosition(glyphSizes.star) } : null,
+    nodes: items.flatMap(item => {
+      const size = glyphSizes.nodes[item.id];
+      const position = itemPositions.get(item.id);
+      return size && position ? [{ id: item.id, ...zoomedPosition(position), ...size, locked: activeItem?.id === item.id }] : [];
+    }),
+    markers: orbitalDenial ? [] : orbitalEntries.flatMap(({ signal, step }) => {
+      const size = glyphSizes.markers[signal.id];
+      return step && size ? [{ id: signal.id, ...zoomedPosition(step.position), ...size, compactWidth: Math.min(size.width, 44) }] : [];
+    }),
+    preferCompact: compactHud,
+  }) : null;
+  const labelPlacements = labelLayout?.placements ?? {};
 
   return (
     <section ref={rootRef} className={`screen panel-screen galaxy-v10-screen ${orbitalStyles.frame} ${hudStyles.root}`}
@@ -1304,9 +1354,12 @@ export default function GalaxyMapPanel({
             <div className={hudStyles.chartFrame} data-stellar-chart-frame
               data-fits={chartFraming.fits} data-hidden-points={chartFraming.hidden}
               data-framing-scale={chartFraming.scale} data-hidden-nodes={chartFraming.hiddenNodes}
+              data-label-collisions={labelLayout?.collisions ?? 0}
               style={{ transform: "translate(" + chartFraming.x + "px, " + chartFraming.y + "px) scale(" + chartFraming.scale + ")",
                 "--atlas-glyph-counter": stellarGlyphCounterScaleV1(chartFraming.scale) } as CSSProperties}>
               <SpatialMap
+                labelPlacements={labelPlacements}
+                labelScale={mapZoom * chartFraming.scale}
                 level={state.level}
                 items={items}
                 activeItem={activeItem}
@@ -1343,7 +1396,9 @@ export default function GalaxyMapPanel({
                 <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
                   data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
                   aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
-                  style={{ left: zoomedPosition(step.position).x + "%", top: zoomedPosition(step.position).y + "%" }}
+                  data-label-compact={labelPlacements[signal.id]?.compact || undefined}
+                  style={{ left: "calc(" + zoomedPosition(step.position).x + "% + " + Math.round((labelPlacements[signal.id]?.dx ?? 0) / chartFraming.scale) + "px)",
+                    top: "calc(" + zoomedPosition(step.position).y + "% + " + Math.round((labelPlacements[signal.id]?.dy ?? 0) / chartFraming.scale) + "px)" }}
                   onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
                   <span aria-hidden="true">◇</span>
                   <span>{signal.title}</span>
@@ -1893,7 +1948,16 @@ export default function GalaxyMapPanel({
   );
 }
 
+/** Layout-pixel sizes of the chart glyphs, measured for {@link stellarLabelLayoutCachedV1}. */
+interface GlyphSizesV1 {
+  nodes: Record<string, { width: number; compactWidth: number; height: number; anchor: number }>;
+  star: { width: number; height: number; x: number; y: number } | null;
+  markers: Record<string, { width: number; height: number }>;
+}
+
 function SpatialMap({
+  labelPlacements,
+  labelScale,
   level,
   items,
   activeItem,
@@ -1912,6 +1976,10 @@ function SpatialMap({
   interceptPrediction,
   onPreview,
 }: {
+  /** Collision-free label placements (stellarLabelLayoutV1), by node id. */
+  labelPlacements: Readonly<Record<string, StellarLabelPlacementV1>>;
+  /** Stage pixels per node-layer pixel (user zoom × framing scale). */
+  labelScale: number;
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
   activeItem: GalaxyNavigationItem | null;
@@ -2079,9 +2147,14 @@ function SpatialMap({
             data-radar-security={bodyIntel.some(contact=>contact.kind==="security")}
             data-radar-era-locked={bodyIntel.some(contact=>
               contact.era==="outside-era"||contact.era==="unconfirmed")}
+            data-node-id={item.id}
+            data-label-side={labelPlacements[item.id]?.side}
+            data-label-compact={labelPlacements[item.id]?.compact || undefined}
             style={{
               "--node-x": `${position.x}%`,
               "--node-y": `${position.y}%`,
+              "--node-nudge-x": Math.round((labelPlacements[item.id]?.dx ?? 0) / labelScale) + "px",
+              "--node-nudge-y": Math.round((labelPlacements[item.id]?.dy ?? 0) / labelScale) + "px",
               "--node-accent": accent,
             } as CSSProperties}
             key={item.id}

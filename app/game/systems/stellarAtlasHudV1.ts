@@ -518,3 +518,186 @@ export function stellarChartFramingCachedV1(input: StellarChartFitInputV1): Stel
 export function stellarZoomedPointV1(point: StellarChartPointV1, anchor: StellarChartPointV1, zoom: number): StellarChartPointV1 {
   return { x: anchor.x + (point.x - anchor.x) * zoom, y: anchor.y + (point.y - anchor.y) * zoom };
 }
+
+/* ---- Chart labels: no node, name or marker over another ---------------- */
+
+/** A chart node as measured in layout pixels (before zoom and framing). */
+export interface StellarLabelNodeV1 {
+  readonly id: string;
+  /** Anchor (disc centre) in percent of the stage, user zoom applied. */
+  readonly x: number;
+  readonly y: number;
+  /** Full node box width (disc, name and subtitle). */
+  readonly width: number;
+  /** Node box width with the subtitle hidden (disc and name only). */
+  readonly compactWidth: number;
+  readonly height: number;
+  /** Distance from the box's left edge to the disc centre. */
+  readonly anchor: number;
+  /** The locked target: placed right after the star, never displaced by another node. */
+  readonly locked?: boolean;
+}
+
+/** A centred chart glyph (the star, a signal marker) in layout pixels. */
+export interface StellarLabelGlyphV1 {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  /** Marker width with its title hidden (glyph only, the name stays its accessible label). */
+  readonly compactWidth?: number;
+}
+
+/** Input of {@link stellarLabelLayoutV1}. */
+export interface StellarLabelInputV1 {
+  readonly stage: { readonly width: number; readonly height: number };
+  readonly framing: Pick<StellarChartFramingV1, "scale" | "x" | "y">;
+  /** User zoom of the node layer (nodes and star are drawn inside it). */
+  readonly zoom: number;
+  /** HUD surfaces a displaced glyph must not slide under. */
+  readonly occluders?: readonly StellarRectV1[];
+  /** The system's star: fixed, never moved nor covered. */
+  readonly star?: StellarLabelGlyphV1 | null;
+  readonly nodes: readonly StellarLabelNodeV1[];
+  /** Signal markers: lowest priority, placed last. */
+  readonly markers?: readonly StellarLabelGlyphV1[];
+  /** Phone-sized HUD: names without subtitles first. */
+  readonly preferCompact?: boolean;
+}
+
+/** Placement of one glyph: label side, subtitle hidden, displacement in stage pixels. */
+export interface StellarLabelPlacementV1 {
+  readonly side: "right" | "left";
+  readonly compact: boolean;
+  readonly dx: number;
+  readonly dy: number;
+}
+
+/** Result of {@link stellarLabelLayoutV1}: placements and the rectangles they occupy on stage. */
+export interface StellarLabelLayoutV1 {
+  readonly placements: Readonly<Record<string, StellarLabelPlacementV1>>;
+  readonly rects: readonly { readonly id: string; readonly rect: StellarRectV1 }[];
+  /** Pairs still overlapping (0 when every glyph found a free place). */
+  readonly collisions: number;
+}
+
+/** Label layout tuning: displacement rings and the gap kept between glyphs. */
+export const STELLAR_LABEL_LAYOUT_V1 = Object.freeze({ ringStep: 10, rings: 8, gap: 8, margin: 4,
+  /** The locked node is drawn 5.5 % larger (`.galaxy-v10-node.selected`); its box is reserved at that size. */
+  lockedScale: 1.06 });
+
+const LABEL_DIRECTIONS: readonly (readonly [number, number])[] = Object.freeze([
+  [0, -1], [0, 1], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1],
+]);
+
+function overlapArea(a: StellarRectV1, b: StellarRectV1): number {
+  const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+
+/**
+ * Resolves label/node collisions on the framed chart. The star stays put;
+ * the locked target is placed next, then the other nodes in input order,
+ * then the signal markers. Each tries, nearest first, a label on the right
+ * or on the left, with or without its subtitle, then small displacements in
+ * rings around its orbit position, and keeps the first spot that overlaps
+ * nothing already placed, no HUD surface and no stage edge. Pure and
+ * deterministic.
+ */
+export function stellarLabelLayoutV1(input: StellarLabelInputV1): StellarLabelLayoutV1 {
+  const layout = labelLayoutPass(input);
+  if (layout.collisions === 0 || input.preferCompact) return layout;
+  // Still crowded: names without subtitles first, kept only if it frees more glyphs.
+  const compact = labelLayoutPass({ ...input, preferCompact: true });
+  return compact.collisions < layout.collisions ? compact : layout;
+}
+
+function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
+  const { width, height } = input.stage;
+  const { scale, x: offsetX, y: offsetY } = input.framing;
+  const { ringStep, rings, gap, margin } = STELLAR_LABEL_LAYOUT_V1;
+  const nodeSize = input.zoom * stellarGlyphScaleV1(scale);
+  const markerSize = stellarGlyphScaleV1(scale);
+  const toStage = (px: number, py: number) => ({ x: (px / 100) * width * scale + offsetX, y: (py / 100) * height * scale + offsetY });
+  const placed: { id: string; rect: StellarRectV1 }[] = [];
+  const placements: Record<string, StellarLabelPlacementV1> = {};
+  const obstacles = input.occluders ?? [];
+  let collisions = 0;
+  const cost = (rect: StellarRectV1) => {
+    let area = 0;
+    for (const other of placed) area += overlapArea(rect, other.rect);
+    for (const other of obstacles) area += overlapArea(rect, other);
+    if (rect.left < margin || rect.top < margin || rect.right > width - margin || rect.bottom > height - margin) area += 1;
+    return area;
+  };
+  const inflate = (rect: StellarRectV1): StellarRectV1 =>
+    ({ left: rect.left - gap / 2, top: rect.top - gap / 2, right: rect.right + gap / 2, bottom: rect.bottom + gap / 2 });
+  const offsets: [number, number][] = [[0, 0]];
+  for (let ring = 1; ring <= rings; ring += 1) {
+    for (const [ux, uy] of LABEL_DIRECTIONS) offsets.push([ux * ring * ringStep, uy * ring * ringStep]);
+  }
+  type Candidate = { placement: StellarLabelPlacementV1; rect: StellarRectV1 };
+  const choose = (id: string, candidates: (dx: number, dy: number) => Candidate[]) => {
+    let best: (Candidate & { area: number }) | null = null;
+    for (const [dx, dy] of offsets) {
+      for (const candidate of candidates(dx, dy)) {
+        const area = cost(inflate(candidate.rect));
+        if (area === 0) { placements[id] = candidate.placement; placed.push({ id, rect: candidate.rect }); return; }
+        if (!best || area < best.area) best = { ...candidate, area };
+      }
+    }
+    if (best) {
+      collisions += placed.filter(other => overlapArea(best.rect, other.rect) > 0).length;
+      placements[id] = best.placement;
+      placed.push({ id, rect: best.rect });
+    }
+  };
+  if (input.star) {
+    const centre = toStage(input.star.x, input.star.y);
+    const w = input.star.width * input.zoom * scale / 2, h = input.star.height * input.zoom * scale / 2;
+    placed.push({ id: input.star.id, rect: { left: centre.x - w, top: centre.y - h, right: centre.x + w, bottom: centre.y + h } });
+    placements[input.star.id] = { side: "right", compact: false, dx: 0, dy: 0 };
+  }
+  const nodes = [...input.nodes.filter(node => node.locked), ...input.nodes.filter(node => !node.locked)];
+  for (const node of nodes) {
+    const centre = toStage(node.x, node.y);
+    const size = nodeSize * (node.locked ? STELLAR_LABEL_LAYOUT_V1.lockedScale : 1);
+    const a = node.anchor * size, h = node.height * size / 2;
+    const variants: (readonly ["right" | "left", boolean])[] = input.preferCompact
+      ? [["right", true], ["left", true], ["right", false], ["left", false]]
+      : [["right", false], ["left", false], ["right", true], ["left", true]];
+    choose(node.id, (dx, dy) => variants.map(([side, compact]) => {
+      const w = (compact ? node.compactWidth : node.width) * size;
+      const cx = centre.x + dx, cy = centre.y + dy;
+      const rect = side === "right"
+        ? { left: cx - a, right: cx - a + w, top: cy - h, bottom: cy + h }
+        : { left: cx + a - w, right: cx + a, top: cy - h, bottom: cy + h };
+      return { placement: { side, compact, dx, dy }, rect };
+    }));
+  }
+  for (const marker of input.markers ?? []) {
+    const centre = toStage(marker.x, marker.y);
+    const w = marker.width * markerSize / 2, h = marker.height * markerSize / 2;
+    const narrow = (marker.compactWidth ?? marker.width) * markerSize / 2;
+    const variants: (readonly [boolean, number])[] = marker.compactWidth === undefined ? [[false, w]]
+      : input.preferCompact ? [[true, narrow], [false, w]] : [[false, w], [true, narrow]];
+    choose(marker.id, (dx, dy) => variants.map(([compact, half]) => ({ placement: { side: "right" as const, compact, dx, dy },
+      rect: { left: centre.x + dx - half, right: centre.x + dx + half, top: centre.y + dy - h, bottom: centre.y + dy + h } })));
+  }
+  return { placements, rects: placed, collisions };
+}
+
+let lastLabelKey = "";
+let lastLabelLayout: StellarLabelLayoutV1 = { placements: {}, rects: [], collisions: 0 };
+
+/** {@link stellarLabelLayoutV1} with a one-entry cache keyed by value, for render-time calls. */
+export function stellarLabelLayoutCachedV1(input: StellarLabelInputV1): StellarLabelLayoutV1 {
+  const key = JSON.stringify(input);
+  if (key !== lastLabelKey) {
+    lastLabelLayout = stellarLabelLayoutV1(input);
+    lastLabelKey = key;
+  }
+  return lastLabelLayout;
+}
