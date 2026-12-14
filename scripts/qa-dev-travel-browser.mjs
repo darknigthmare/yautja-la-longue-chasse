@@ -642,6 +642,24 @@ try {
     }
     await noHorizontalOverflow(page, 'Desktop catalogue');
     await capture('01-desktop-catalogue');
+    const progress = page.locator('[data-dev-progress]');
+    await progress.locator('summary').first().click();
+    await progress.locator('[data-progress-report]').waitFor();
+    const total = progress.locator('[data-progress-count]');
+    assert.match(await total.innerText(), /^246 résultats/);
+    await progress.locator('[data-progress-system]').selectOption("SYS-19");
+    await progress.locator('[data-progress-priority]').selectOption("P0");
+    assert.match(await total.innerText(), /6 en cours/);
+    await progress.locator('[data-progress-search]').fill('sys19-r6-06');
+    const rescue = progress.locator('[data-progress-task="SYS19-R6-06"]');
+    await rescue.locator('summary').click();
+    assert.match(await rescue.locator('p').innerText(), /Un seul corps porté/);
+    await progress.locator('[data-progress-reset]').click();
+    await progress.locator('[data-progress-domain]').selectOption('Voyages');
+    assert.match(await progress.innerText(), /100 \/ 146/);
+    await noHorizontalOverflow(page, 'Desktop progress');
+    await capture('01b-progress');
+    await progress.locator('summary').first().click();
   });
 
   await check('Category and accent-insensitive search filter actual destination buttons', async () => {
@@ -1014,6 +1032,13 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await noHorizontalOverflow(page, 'Mobile catalogue');
     await capture('07-mobile-catalogue');
+    const progress = page.locator('[data-dev-progress]');
+    await progress.locator('summary').first().tap();
+    await progress.locator('[data-progress-state]').selectOption("Partiel");
+    assert.match(await progress.locator('[data-progress-count]').innerText(), /^29 résultats/);
+    await noHorizontalOverflow(page, 'Mobile progress');
+    await capture('07b-progress');
+    await progress.locator('summary').first().tap();
     await page.locator('[data-dev-launch="clan-hangar"]').tap();
     await clanReady('hangar');
     await noHorizontalOverflow(page, 'Mobile Clan Ship');

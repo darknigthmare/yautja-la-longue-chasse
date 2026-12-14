@@ -5,11 +5,13 @@ import Link from "next/link";
 import GameVersionBadge from "../game/GameVersionBadge";
 import { DEV_DESTINATIONS, resolveDevDestination, type DevDestination } from "./destinations";
 import styles from "./dev-travel.module.css";
+import progressStyles from "./progress.module.css";
 import NativePaths from "./native-paths";
 import RecentAdditionsPanel from "./recent-additions-panel";
 import type { DevRecentFilters } from "./recent-additions";
 import { devSearchMatches } from "./search";
 
+const ProgressPanel = lazy(() => import("./progress-panel"));
 const DevTravelSession = lazy(() => import("./session"));
 const IslesDevSession = lazy(() => import("./isles-session"));
 const LoreCoverageInventoryV5 = lazy(() => import("./lore-inventory"));
@@ -59,6 +61,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
   const [query, setQuery] = useState("");
   // Keep the catalogue filters above the scene switch. Returning with F8 or
   // Lieux restores the filtered cards without touching any campaign storage.
+  const [showProgress, setShowProgress] = useState(false);
   const [recentFilters, setRecentFilters] = useState<DevRecentFilters>({ query: "", access: "all" });
   const [notice, setNotice] = useState(() => initialDestinationId && !resolveDevDestination(initialDestinationId)
     ? "Ce point d’arrivée est inconnu. Choisis un lieu dans la liste." : "");
@@ -188,6 +191,11 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </aside>
       </section>
       {notice && <p className={styles.notice} role="status" data-dev-notice>{notice}</p>}
+      <details className={progressStyles.report} data-dev-progress open={showProgress}
+        onToggle={e=>setShowProgress(e.currentTarget.open)}>
+        <summary>Suivi de production · campagne, systèmes et tests</summary>
+        {showProgress && <Suspense fallback={<p role="status">Lecture des registres…</p>}><ProgressPanel /></Suspense>}
+      </details>
       <RecentAdditionsPanel onSelect={launch} disabled={!interactive} filters={recentFilters} onFiltersChange={setRecentFilters} />
       <NativePaths onSelect={launch} disabled={!interactive} />
       <section className={styles.filters} aria-label="Trouver un lieu">

@@ -1,0 +1,73 @@
+"use client";
+
+import { useState } from "react";
+import { devSearchMatches } from "./search";
+import report from "./progress-20261214.json";
+import styles from "./progress.module.css";
+
+const priorities = ["P0", "P1", "P2"];
+const sliceSize = 8;
+
+export default function ProgressPanel() {
+  const [group, setGroup] = useState("Inventaire");
+  const [system, setSystem] = useState("");
+  const [priority, setPriority] = useState("");
+  const [state, setState] = useState("");
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(sliceSize);
+  const domains = [...new Set(report.indicators.map(i => i.group))];
+  const results = report.tasks.filter(([id, key, level, status, work, gate]) =>
+    (!system || system === key) && (!priority || level === priority) && (!state || state === status) &&
+    devSearchMatches(query, [id, report.systems.find(s=>s.key === key)?.name, work, gate].join(" ")));
+  const partial = results.filter(r=>r[3] === "Partiel").length;
+  const reset = () => {
+    setPriority(""); setState(""); setSystem(""); setQuery(""); setLimit(sliceSize);
+  };
+  return <div className={styles.panel} data-progress-report>
+    <div className={styles.top}>
+      <p>Relevé du 14 décembre 2026 · main {report.main} · avec la PR #341 {report.basis}</p>
+      <label>Indicateurs
+        <select value={group} onChange={e => setGroup(e.target.value)} data-progress-domain>
+          {domains.map(name => <option key={name}>{name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div className={styles.metrics}>
+      {report.indicators.filter(i => i.group === group).map(i => <article key={i.name}>
+        <h3>{i.name}</h3>
+        <div className={styles.stat}><strong>{i.value} / {i.total}</strong><span>{i.rate}</span></div>
+        <progress max={i.total} value={i.value} aria-label={i.name} />
+        <p>{i.meaning}</p>
+      </article>)}
+    </div>
+    <h3>Les {report.tasks.length} exigences d’approfondissement</h3>
+    <p>Les filtres portent sur le registre R7 avec l’abordage de la PR #341. « À démarrer » concerne le travail supplémentaire décrit ici. Le jeu peut déjà comporter une première version du système.</p>
+    <div className={styles.filters}>
+      <label>Système ou intégration
+        <select value={system} data-progress-system onChange={e => { setSystem(e.target.value); setLimit(sliceSize); }}>
+          <option value="">Tous les systèmes</option>
+          {report.systems.map(s=><option key={s.key} value={s.key}>{s.key} · {s.name}</option>)}
+        </select>
+      </label>
+      <label>Priorité<select value={priority} data-progress-priority onChange={e=>{ setPriority(e.target.value); setLimit(sliceSize); }}>
+        <option value="">Toutes</option>
+        {priorities.map(p=><option key={p}>{p}</option>)}
+      </select></label>
+      <label>État<select value={state} data-progress-state onChange={e=>{ setState(e.target.value); setLimit(sliceSize); }}>
+        <option value="">Tous</option><option>Partiel</option><option>À démarrer</option>
+      </select></label>
+      <label>Rechercher<input type="search" value={query} placeholder="Sas, triade, SYS19…" data-progress-search
+        onChange={e=>{ setQuery(e.target.value); setLimit(sliceSize); }} /></label>
+      <button type="button" onClick={reset} data-progress-reset>Effacer les filtres</button>
+    </div>
+    <div className={styles.count} role="status" data-progress-count>
+      {results.length ? results.length + (results.length === 1 ? " résultat · " : " résultats · ") + partial + " en cours · " + (results.length-partial) + " à démarrer" : "Aucune exigence ne correspond. Élargis les filtres."}
+    </div>
+    {results.slice(0,limit).map(([id,,level,status,work,gate])=>
+      <details key={id} className={styles.task} data-progress-task={id}>
+        <summary><span>{level} · {id} · {status}</span>{work}</summary>
+        <p><strong>Critère de validation</strong> {gate}</p>
+      </details>)}
+    {limit < results.length && <button type="button" className={styles.more} onClick={()=>setLimit(limit+sliceSize)}>Afficher la suite ({results.length-limit})</button>}
+  </div>;
+}
