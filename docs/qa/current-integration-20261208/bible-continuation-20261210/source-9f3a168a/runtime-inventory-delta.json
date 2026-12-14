@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "9f3a168a182fb9ba7dcccc0f8dabb2fda3c87c56",
+  "base": {
+    "sha256": "40e16d85148374171b36848969060b4ff309ad5bac0dcbaacf16f4f1b7e35adb",
+    "bytes": 1770810,
+    "files": 9175
+  },
+  "candidate": {
+    "sha256": "3025aee7ac138ec3beb463800ef016feb14f8c8f666be82bce41b7f86d32ba50",
+    "gitBlob": "965c2567edb498b7bf18e21e81e68174779324f3",
+    "bytes": 1770810,
+    "files": 9175,
+    "entryBytes": 3617499483
+  },
+  "unchangedCount": 9169,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 470209,
+        "sha256": "9f65a516adfe64a89a6339cec9020821db9ee042521c79c02305fd940f012890"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 471394,
+        "sha256": "66cc0d43137c5549aff584267c7856176ec8bf636aef0bd1287e10b733db2075"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/data/islesBibleWorldV1.json",
+        "bytes": 98736,
+        "sha256": "b5c4404b5a0b040cfea8b8e70829d9519d7d3d5abd87524bd7e97870b1201521"
+      },
+      "after": {
+        "path": "app/game/data/islesBibleWorldV1.json",
+        "bytes": 98754,
+        "sha256": "5aa6702c7ab881cbe9124ebcf5cc627aefe1dbf7cc64fc50ccb9e64bb521c9a3"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/data/islesStoryV2.json",
+        "bytes": 15023,
+        "sha256": "acdf26ee87143ccfc9511c4077e33510f0bb90320977621a634f4677ccb9cf3c"
+      },
+      "after": {
+        "path": "app/game/data/islesStoryV2.json",
+        "bytes": 16635,
+        "sha256": "6425ae8fd2fa36c96eca5d0a334f23229ae82e4d260b4c9b9519c5b727c4bfb9"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesArchipelagoGenV1.ts",
+        "bytes": 67978,
+        "sha256": "6e59653d8d901a4c9f54a982623288a8e9e83c3212ddd89e9b2e9d2e181a0cba"
+      },
+      "after": {
+        "path": "app/game/isles/islesArchipelagoGenV1.ts",
+        "bytes": 71079,
+        "sha256": "faa095bbdfdfcb7a116c505057c6f9a178df3895f28776799db0eaa278fa6be6"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesBibleSuiteSetsV1.ts",
+        "bytes": 6197,
+        "sha256": "e3de4d9b67065a6ce9495885c2a9470733a69ef9f7132c3efec056c809952a1b"
+      },
+      "after": {
+        "path": "app/game/isles/islesBibleSuiteSetsV1.ts",
+        "bytes": 6333,
+        "sha256": "07f4c916e690415babb77571656dc009d7e08bb126964aef62087597973ff668"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesStoryCableCarV2.ts",
+        "bytes": 12424,
+        "sha256": "7387eec05a7f5a34c9f70e682d2bcd351f3a3bc8e837535ea88d29bf8bb86b7b"
+      },
+      "after": {
+        "path": "app/game/isles/islesStoryCableCarV2.ts",
+        "bytes": 23222,
+        "sha256": "93172dfc8bf9cea2f775ddf38d00b7a6b2cf3801a19c7523d3884c12f3b19c65"
+      }
+    }
+  ],
+  "removed": []
+}
