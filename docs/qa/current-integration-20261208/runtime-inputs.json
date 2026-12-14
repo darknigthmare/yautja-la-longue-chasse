@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9184,
-  "bytes": 3617645021,
+  "files": 9186,
+  "bytes": 3617672005,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3470,8 +3470,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 474652,
-      "sha256": "4570007f21b00e6449c9443a4c2e2dd50e4d6384057d10fe2b5c239fc39fb616"
+      "bytes": 474876,
+      "sha256": "06a87e4f151b6d6fb26e3a3b44d87d4a03f90ab27dc37297abb3699fa15052bf"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6754,6 +6754,11 @@
       "sha256": "4fb8151c4cad3077d44eae7b98e73b0dbdb39e206d497264b8884deca4697aab"
     },
     {
+      "path": "app/game/data/islesLieuxMondeV1.json",
+      "bytes": 8641,
+      "sha256": "9d1745f82414946490595258e4a97378573d025d51e422a9c07c2de5e8703420"
+    },
+    {
       "path": "app/game/data/islesLivingLookV1.json",
       "bytes": 11673,
       "sha256": "971b2acca04ed4b517f7ed61970f5ab6248803606f356aa7fc57bd5dac1ead0a"
@@ -8830,8 +8835,8 @@
     },
     {
       "path": "app/game/isles/islesArchipelagoGenV1.ts",
-      "bytes": 74688,
-      "sha256": "63d68bf237e25fa40d81be979719902ebe86f0bb59ec92bda8f14a0554e0885e"
+      "bytes": 81312,
+      "sha256": "c6d6e08b65cdef19c9339c9d2e47ef5d6a808d67e8b1b1497023530da983c0c9"
     },
     {
       "path": "app/game/isles/islesArchipelagoHuntV1.ts",
@@ -9327,6 +9332,11 @@
       "path": "app/game/isles/islesLieuxMobilierV1.ts",
       "bytes": 7050,
       "sha256": "7f9d15f3b5042ba90b42bbb69e15a1f7a491f27de1e08fdbc746a0be5cae1413"
+    },
+    {
+      "path": "app/game/isles/islesLieuxMondeV1.ts",
+      "bytes": 11495,
+      "sha256": "4580556d74a29baa57c9b8161d4545ea44771adecd63b875c181a7f82e17d770"
     },
     {
       "path": "app/game/isles/islesLivingLookV1.ts",

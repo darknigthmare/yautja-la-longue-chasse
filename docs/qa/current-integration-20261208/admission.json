@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T21:08:00Z",
+  "admittedAtUtc": "2026-12-14T22:55:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "df121f530b6038738f62f4627bc1f86a10b883b2",
-  "sourceTree": "0c97523eaec47ff8204f9245453c683bd1b3fb25",
+  "sourceCommit": "b64b340842104760f0eee4e850b3dd56c50ab27a",
+  "sourceTree": "b3f14a2800a24418e17dcb5e8c6c23ddbf49e20f",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9184,
-    "entryBytes": 3617645021,
-    "bytes": 1772361,
-    "sha256": "489e91e7adaae893f54430c078903609d6954248b82083557592a6d9dfb14a86",
-    "gitBlob": "11c5690065da0f43bca14d0ec20379f418b91d93"
+    "files": 9186,
+    "entryBytes": 3617672005,
+    "bytes": 1772703,
+    "sha256": "83ca59d86f736b27998e8e408dbb90f53bc1d6fef2392dfbde76e3803b0f6c94",
+    "gitBlob": "d69354cabc295b8f876ad08ec6aeab44c4a41531"
   },
   "officialProduction": {
-    "workflowRunId": 49385825542,
-    "jobId": 151996476040,
-    "artifactId": 16810280431,
+    "workflowRunId": 49412641621,
+    "jobId": 152091795342,
+    "artifactId": 16818348089,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-df121f53/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d217bfb7"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b64b3408/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described df121f53"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "d217bfb78236613425cde5aa7dca4a32741799ce",
-    "inventoryGitBlob": "04997cef3bdcc126e4bc1f9bc33497e2ae952f96",
-    "changedRows": 6,
-    "unchangedRows": 9174,
-    "added": 4,
+    "admittedSource": "df121f530b6038738f62f4627bc1f86a10b883b2",
+    "inventoryGitBlob": "11c5690065da0f43bca14d0ec20379f418b91d93",
+    "changedRows": 2,
+    "unchangedRows": 9182,
+    "added": 2,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d217bfb7/",
-  "sourceChanges": "Isles places: furniture, real measurements, verticality 4 inventory rows are new, 6 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-df121f53/",
+  "sourceChanges": "Isles places and world: town squares, real rural roads, zone edges 2 inventory rows are new, 2 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
