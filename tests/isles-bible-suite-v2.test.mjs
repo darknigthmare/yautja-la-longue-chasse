@@ -13,7 +13,8 @@ const bundled = await build({stdin: {contents: [
   'export * from "./app/game/isles/islesMapV1";',
   'export * from "./app/game/isles/islesBibleSuiteTrialsV1";',
   'export * from "./app/game/isles/islesBibleSuiteSetsV1";',
-  'export * from "./app/game/isles/islesStoryCableCarV2";'].join('\n'), resolveDir: process.cwd(), loader: 'ts'},
+  'export * from "./app/game/isles/islesStoryCableCarV2";',
+  'export * from "./app/game/isles/islesTransportV1";'].join('\n'), resolveDir: process.cwd(), loader: 'ts'},
   bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
 const A = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const json = name => JSON.parse(readFileSync(`app/game/data/${name}.json`, 'utf8'));
@@ -144,6 +145,29 @@ test('K1: the cabin rolls the laid line station to station, docks and comes back
   }
   assert.deepEqual(docked.slice(0, 2), ['to', 'from']);
   assert.ok(last >= 0 && last <= 1);
+});
+
+test('K1: every timetable cabin of the living world runs on the laid line, at any distance and any hour', () => {
+  const ground = (x, z) => k1Tile(x, z);
+  const straight = A.createIslesTransportNetworkV1(living, source, ground);
+  const network = A.islesStoryCableNetworkV2(straight, cableRules, k1.line);
+  const line = network.lines.find(item => item.id === cableRules.line);
+  assert.ok(line && line.vehicles >= 1, 'K1 reste en service');
+  // The laid line, every half metre on the ground (cabin floor under the sag of its span).
+  const total = A.islesStoryCableLengthV2(k1.line), samples = [];
+  for (let i = 0, n = Math.ceil(total / 0.5); i <= n; i++) samples.push(k1Pose(i / n));
+  const off = vehicle => { let best = Infinity;
+    for (const p of samples) { const d = (p.x - vehicle.x) ** 2 + (p.y - vehicle.y) ** 2 + (p.z - vehicle.z) ** 2; if (d < best) best = d; }
+    return Math.sqrt(best); };
+  let worst = 0, seen = 0, oldWorst = 0;
+  for (let time = 0; time < line.roundSeconds; time += line.roundSeconds / 40) {
+    for (const vehicle of A.islesVehiclesAtV1(network, time)) if (vehicle.lineId === cableRules.line) { worst = Math.max(worst, off(vehicle)); seen++; }
+    for (const vehicle of A.islesVehiclesAtV1(straight, time)) if (vehicle.lineId === cableRules.line) oldWorst = Math.max(oldWorst, off(vehicle));
+  }
+  assert.ok(seen >= 40, 'cabines horaires vues');
+  assert.ok(worst < 1, 'cabine horaire hors du tracé posé : ' + worst.toFixed(1) + ' m');
+  // The timetable alone (straight between the stations) was far off the laid line.
+  assert.ok(oldWorst > 50);
 });
 
 test('the per-frame filter stays cheap', () => {

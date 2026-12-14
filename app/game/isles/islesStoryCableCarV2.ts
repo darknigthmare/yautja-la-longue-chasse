@@ -17,6 +17,7 @@
  */
 import type {IslesWorldColumnV1, IslesWorldTileV1} from "./islesArchipelagoGenV1";
 import {islesSuiteBeamV1, type IslesSuiteSetPieceV1} from "./islesBibleSuiteSetsV1";
+import {withIslesLinePathV1, type IslesTransportNetworkV1} from "./islesTransportV1";
 
 export interface IslesStoryCableCarRulesV2 {
   line: string;
@@ -196,6 +197,27 @@ export function islesStoryCabinPoseV2(rules: IslesStoryCableCarRulesV2, state: I
     y: leg.a.y + (leg.b.y - leg.a.y) * u - leg.sag * 4 * u * (1 - u),
     heading, docked: state.dwell > 0, stopped,
   };
+}
+
+/** The cabin floor along the whole line, every `stepMeters` on the ground at most, under the sag of each span: the same
+ * height as `islesStoryCabinPoseV2` (without the sway), the stations and the pylons included once each. */
+export function islesStoryCablePathV2(rules: IslesStoryCableCarRulesV2, line: IslesStoryCableLineV2, stepMeters = 4): {x: number; y: number; z: number}[] {
+  const points: {x: number; y: number; z: number}[] = [{...line.from}];
+  for (const leg of legsOf(rules, line)) {
+    const count = Math.max(1, Math.ceil(leg.length / Math.max(0.5, stepMeters)));
+    for (let i = 1; i <= count; i++) {
+      const u = i / count;
+      points.push({x: leg.a.x + (leg.b.x - leg.a.x) * u, y: leg.a.y + (leg.b.y - leg.a.y) * u - leg.sag * 4 * u * (1 - u), z: leg.a.z + (leg.b.z - leg.a.z) * u});
+    }
+  }
+  return points;
+}
+
+/** The timetable cabins of the living world (islesTransportV1, line `rules.line`) moved onto the laid line: they keep their
+ * service and their timetable, rebuilt on its length, and run under the sag like the cabin of the Bible, at any distance. */
+export function islesStoryCableNetworkV2(network: IslesTransportNetworkV1, rules: IslesStoryCableCarRulesV2, line: IslesStoryCableLineV2): IslesTransportNetworkV1 {
+  if (!network.lines.some(item => item.id === rules.line)) return network;
+  return withIslesLinePathV1(network, rules.line, islesStoryCablePathV2(rules, line));
 }
 
 /** One portal pylon of a laid line: its two legs (tile centres, ground under each), the cable and the top of the legs. */
