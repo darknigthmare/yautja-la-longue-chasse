@@ -1199,6 +1199,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     })) : [];
     const worldClock=createIslesWorldClockV269();
     let scentNoteAt = -Infinity;
+    /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
+    let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
@@ -2645,6 +2647,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
+        qaScentAir = scentAir;
         const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
         living.fauna = stepped.state;
@@ -4509,6 +4512,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The faces and roof signs of the visited buildings (ISLES-VIE-B recipe).
         facades: () => facades.map(part => ({id: part.id, x: part.x, z: part.z, yaw: part.yaw, roof: part.roof})),
         fauna: () => living ? islesFaunaViewV1(living.fauna) : [],
+        // Read-only (ISLES-IA-ANIM-V3 recipe): the air of the smell, the journal, and the senses of the animals within `radius` m.
+        scent: (radius = 120) => { if (!living) return null; const poses = new Map(islesFaunaViewV1(living.fauna, {poses: true}).map(view => [view.id, view.pose]));
+          return {air: qaScentAir && {...qaScentAir}, log: living.log.slice(), animals: living.fauna.animals.filter(a => !a.dead && Math.hypot(a.x - actor.x, a.z - actor.z) <= radius)
+            .map(a => ({id: a.id, species: a.species, temper: a.temper, flies: a.flies, airborne: a.airborne, state: a.state, act: a.act ?? null, alarm: a.alarm, sniff: a.sniff ?? 0,
+              approach: a.approach ?? 0, stand: a.stand ?? 0, x: a.x, y: a.y, z: a.z, yaw: a.yaw, pose: poses.get(a.id) ?? null}))}; },
         // The ecosystem (islesVieFaunaV1): the game day of the populations, the tracks, and the family part of every animal near (recipe).
         road: () => living ? {vehicles: islesVieRoadViewV1(living.road, vieRoadRules, actor), signals: islesVieRoadSignalsV1(living.road, vieRoadRules, actor),
           segments: living.road.graph?.edges.length ?? 0, oblique: living.road.graph?.edges.filter(e => e.street.startsWith("route-oblique")).length ?? 0,

@@ -1,0 +1,554 @@
+{
+  "story": "ISLES-IA-ANIM-V3",
+  "startedAt": "2026-12-14T19:15:38.997Z",
+  "viewport": "1280x720@1",
+  "meters": 32,
+  "scenarios": [
+    {
+      "label": "proie, chasseur sous le vent",
+      "side": "chasseur sous le vent de l'animal",
+      "animal": {
+        "id": "249:339:0:0",
+        "species": "lezard",
+        "temper": "flee"
+      },
+      "newLog": [],
+      "hudLine": "Vie 100 % · honneur 0 · réputation 1 · 0 personnes · 24 animaux · 0 véhicules · chasseur en danger : vous êtes parti avant la fin.",
+      "acts": [],
+      "states": [
+        "wander"
+      ],
+      "maxEars": 0,
+      "frames": [
+        {
+          "t": 0.38,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 31,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 0.7,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 30.7,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 1,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 30.4,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 1.33,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 30.1,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 1.63,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 29.8,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 1.93,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 29.5,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 2.19,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 29.2,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 2.45,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 28.9,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 2.71,
+          "state": "wander",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 28.6,
+          "ears": 0,
+          "lean": 0
+        }
+      ]
+    },
+    {
+      "label": "proie, chasseur au vent",
+      "side": "chasseur au vent de l'animal",
+      "animal": {
+        "id": "249:339:0:0",
+        "species": "lezard",
+        "temper": "flee"
+      },
+      "newLog": [
+        "Le vent porte votre odeur : lézards flaire l’air."
+      ],
+      "hudLine": "Vie 100 % · honneur 0 · réputation 1 · 0 personnes · 24 animaux · 0 véhicules · Le vent porte votre odeur : lézards flaire l’air.",
+      "acts": [
+        "sniff"
+      ],
+      "states": [
+        "alert",
+        "flee",
+        "idle"
+      ],
+      "maxEars": 1,
+      "frames": [
+        {
+          "t": 0.26,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 1.83,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 1,
+          "lean": -0.26
+        },
+        {
+          "t": 3.6,
+          "state": "flee",
+          "act": null,
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 39.5,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 3.84,
+          "state": "flee",
+          "act": null,
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 40.5,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 4.08,
+          "state": "flee",
+          "act": null,
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 41.5,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 4.31,
+          "state": "flee",
+          "act": null,
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 42.6,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 4.55,
+          "state": "flee",
+          "act": null,
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 43.8,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 4.79,
+          "state": "flee",
+          "act": null,
+          "alarm": 19.8,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 45.1,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 5.04,
+          "state": "flee",
+          "act": null,
+          "alarm": 19.6,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 46.2,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 5.29,
+          "state": "flee",
+          "act": null,
+          "alarm": 19.4,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 47,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 5.53,
+          "state": "flee",
+          "act": null,
+          "alarm": 19.1,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 47.7,
+          "ears": 0,
+          "lean": 0.08
+        },
+        {
+          "t": 5.77,
+          "state": "idle",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 48.1,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 6,
+          "state": "idle",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 48.1,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 6.22,
+          "state": "idle",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 48.1,
+          "ears": 0,
+          "lean": 0
+        },
+        {
+          "t": 6.49,
+          "state": "idle",
+          "act": null,
+          "alarm": 0,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 48.1,
+          "ears": 0,
+          "lean": 0
+        }
+      ]
+    },
+    {
+      "label": "prédateur, chasseur au vent",
+      "side": "chasseur au vent de l'animal",
+      "animal": {
+        "id": "249:340:1:0",
+        "species": "jaguar",
+        "temper": "hunter"
+      },
+      "newLog": [],
+      "hudLine": "Vie 100 % · honneur 0 · réputation 1 · 0 personnes · 21 animaux · 0 véhicules · Le vent porte votre odeur : lézards flaire l’air.",
+      "acts": [
+        "sniff",
+        "approach"
+      ],
+      "states": [
+        "alert",
+        "wander"
+      ],
+      "maxEars": 1,
+      "frames": [
+        {
+          "t": 0.43,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 1.75,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 1,
+          "lean": -0.26
+        },
+        {
+          "t": 0.79,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 1.5,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 1,
+          "lean": -0.26
+        },
+        {
+          "t": 1.11,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 1.25,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 0.85,
+          "lean": -0.146
+        },
+        {
+          "t": 1.45,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 1,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 0.85,
+          "lean": -0.229
+        },
+        {
+          "t": 1.81,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 0.75,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 0.85,
+          "lean": -0.208
+        },
+        {
+          "t": 2.11,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 0.5,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 0.85,
+          "lean": -0.159
+        },
+        {
+          "t": 2.4,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 0.25,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 0.85,
+          "lean": -0.259
+        },
+        {
+          "t": 2.7,
+          "state": "alert",
+          "act": "sniff",
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 0,
+          "stand": 0,
+          "d": 32,
+          "ears": 0.85,
+          "lean": -0.146
+        },
+        {
+          "t": 3.03,
+          "state": "wander",
+          "act": "approach",
+          "alarm": 20,
+          "sniff": 0,
+          "approach": 4.75,
+          "stand": 0,
+          "d": 31.4,
+          "ears": 1,
+          "lean": -0.08
+        }
+      ]
+    },
+    {
+      "label": "bête qui charge blessée, chasseur au vent",
+      "skipped": "no calm animal of charge-when-hurt near"
+    }
+  ],
+  "captures": [
+    "01-sous-le-vent.png",
+    "01-sous-le-vent-gros-plan.png",
+    "02-au-vent-arret.png",
+    "02-au-vent-arret-gros-plan.png",
+    "03-au-vent-flairage-tardive.png",
+    "04-au-vent-fuite-tardive.png",
+    "05-predateur-remonte-le-vent.png",
+    "05-predateur-remonte-le-vent-gros-plan.png"
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance joueur.",
+  "air": {
+    "x": -0.7705367422173838,
+    "z": 0.6373955827372991,
+    "speed": 4.927135375328362,
+    "gust": 1.7979275930699035,
+    "weather": "clair"
+  },
+  "search": {
+    "tries": 39,
+    "near": 1,
+    "loaded": [
+      "lezard:flee:wander",
+      "lezard:flee:idle",
+      "jaguar:hunter:rest",
+      "lezard:flee:idle",
+      "lezard:flee:idle",
+      "lezard:flee:idle",
+      "agouti:flee:idle",
+      "agouti:flee:idle"
+    ]
+  },
+  "crops": [
+    {
+      "name": "01-sous-le-vent",
+      "project": {
+        "x": 1068.7659014588553,
+        "y": 478.44162657947885,
+        "visible": true
+      },
+      "clip": {
+        "x": 908.7659014588553,
+        "y": 378.44162657947885
+      }
+    },
+    {
+      "name": "02-au-vent-arret",
+      "project": {
+        "x": 162.13192267499835,
+        "y": 327.93666533547366,
+        "visible": true
+      },
+      "clip": {
+        "x": 2.13192267499835,
+        "y": 227.93666533547366
+      }
+    },
+    {
+      "name": "05-predateur-remonte-le-vent",
+      "project": {
+        "x": 171.39061667304304,
+        "y": 365.3007014065406,
+        "visible": true
+      },
+      "clip": {
+        "x": 11.390616673043041,
+        "y": 265.3007014065406
+      }
+    }
+  ],
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}
