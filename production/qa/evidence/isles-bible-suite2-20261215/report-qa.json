@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "story": "ISLES-BIBLE-SUITE2",
+ "viewport": "1280x720",
+ "renderer": "Chromium headless (playwright, launch sans options)",
+ "steps": [
+  {
+   "id": "saison",
+   "label": "1. Événement de saison : l’ouragan, puis son mur forcé sur Saltmarsh",
+   "ok": true,
+   "seconds": 9.046,
+   "fell": true,
+   "island": "Saltmarsh",
+   "weather": "tempete",
+   "phase": "mur",
+   "stops": [
+    "ferry",
+    "bateau",
+    "barge",
+    "cargo",
+    "avion",
+    "avion-brousse",
+    "helicoptere"
+   ],
+   "facets": [
+    "ouragan:saltmarsh:mur",
+    "ouragan:verdant:mur",
+    "ouragan:halcyon-cay:mur",
+    "ouragan:steelwater:mur",
+    "ouragan:calder:mur",
+    "ouragan:eastbank:mur"
+   ],
+   "log": [
+    "Repaire découvert : La cabane de chasse sur pilotis · le vaisseau peut t’y porter.",
+    "Le mur de l’ouragan arrive : tout ce qui vole ou flotte reste à l’abri.",
+    "Le mur de l’ouragan frappe Saltmarsh : débris dans l’air, l’eau monte encore.",
+    "Le chasseur tombe."
+   ]
+  },
+  {
+   "id": "legendaire",
+   "label": "2. Légendaire de saison : Mère-Bayou enragée dans les bayous de Saltmarsh",
+   "ok": true,
+   "seconds": 5.572,
+   "days": 1,
+   "animal": {
+    "id": "leg:mere-bayou-enragee",
+    "species": "alligator",
+    "state": "alert",
+    "x": 19537,
+    "z": 35593
+   },
+   "screen": {
+    "x": 640.0000000000467,
+    "y": 350.9066895546857,
+    "visible": true
+   },
+   "log": [
+    "Repaire découvert : La cabane de chasse sur pilotis · le vaisseau peut t’y porter.",
+    "Le mur de l’ouragan arrive : tout ce qui vole ou flotte reste à l’abri.",
+    "Le mur de l’ouragan frappe Saltmarsh : débris dans l’air, l’eau monte encore.",
+    "Le chasseur tombe."
+   ]
+  },
+  {
+   "id": "repaire",
+   "label": "3. Mort loin du repaire : réapparition au dernier repaire visité",
+   "ok": true,
+   "seconds": 14.023,
+   "lair": {
+    "x": 7189,
+    "z": 22109,
+    "text": "la cave d’une station-service de la banlieue figée"
+   },
+   "deathAt": {
+    "x": 7589,
+    "z": 22109
+   },
+   "roseAt": {
+    "x": 7189,
+    "z": 22109
+   },
+   "distance": 0,
+   "grace": true,
+   "log": [
+    "Repaire découvert : La cave de la station-service · le vaisseau peut t’y porter.",
+    "Scène I-SC-02 · Le cordon",
+    "Le chasseur tombe.",
+    "Le chasseur tombe. Il se relève au repaire : la cave d’une station-service de la banlieue figée."
+   ]
+  }
+ ],
+ "failures": [],
+ "captures": [
+  {
+   "file": "01-ouragan-mur-saltmarsh.jpg",
+   "sha256": "fc64da19cd4496d47bda882021d1fe90d800c12f1662d03140a96e25d2057ecd"
+  },
+  {
+   "file": "02-legendaire-mere-bayou.jpg",
+   "sha256": "31f98187924092c257ad720ef28997751cffdf43a8b6fd800cfe372ac69cd618"
+  },
+  {
+   "file": "03-releve-au-repaire.jpg",
+   "sha256": "1c4f7d04afd9318fb6a9226aa86f16017267373e574dbaac9e2a5e120caaf984"
+  }
+ ],
+ "errors": []
+}
