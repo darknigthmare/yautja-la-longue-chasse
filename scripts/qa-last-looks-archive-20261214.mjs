@@ -21,7 +21,7 @@ function prepare(rows, finish) {
 }
 
 const output = await build({
-  bundle: true, write: false, jsx: "automatic", outdir: "out", platform: "browser",
+  bundle: true, external: ["/game/*"], write: false, jsx: "automatic", outdir: "out", platform: "browser",
   define: { "process.env.NODE_ENV": '"production"' },
   stdin: { loader: "tsx", resolveDir: resolve("app/game"), contents: `
     import { createRoot } from "react-dom/client";
