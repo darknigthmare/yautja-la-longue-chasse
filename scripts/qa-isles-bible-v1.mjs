@@ -52,6 +52,9 @@ const browser = await chromium.launch({executablePath: option('--chromium', '/op
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 const step = (name, data = {}) => { report.steps.push({step: name, ...data}); process.stdout.write('✓ ' + name + '\n'); };
 const page = await (await browser.newContext({viewport: {width: viewWidth, height: viewHeight}, deviceScaleFactor: 1})).newPage();
+// ISLES-HUD-BIOMASK-V2: this recipe checks the Bible systems and the detailed panels side by side (overlaps, cordon fold, ship,
+// Grayhaven box), so it plays with the « HUD complet » preference, where those panels stay open as before.
+await page.addInitScript(() => { try { localStorage.setItem('yautja.isles.hud.v1', JSON.stringify({layout: 'full'})); } catch { /* storage closed */ } });
 const errors = [];
 page.on('pageerror', error => errors.push(String(error) + (process.env.QA_STACK ? ' ' + error.stack : '')));
 page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
