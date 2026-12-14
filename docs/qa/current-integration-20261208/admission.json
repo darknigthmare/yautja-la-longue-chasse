@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T19:29:00Z",
+  "admittedAtUtc": "2026-12-14T21:02:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "d217bfb78236613425cde5aa7dca4a32741799ce",
-  "sourceTree": "adef8f35311033f273e327e26276ee451bf8187c",
+  "sourceCommit": "ef33ecc3f5331aad2fe8f5dd180f76bbc642c843",
+  "sourceTree": "a7ac03e375dfbdab8dbabef421f5e95911f34b0b",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9180,
-    "entryBytes": 3617596195,
-    "bytes": 1771669,
-    "sha256": "47d8d0879af1b2d37e842ea4f0131c19e420afdda1bd712c731c4b4ec292c544",
-    "gitBlob": "04997cef3bdcc126e4bc1f9bc33497e2ae952f96"
+    "files": 9182,
+    "entryBytes": 3617610138,
+    "bytes": 1772012,
+    "sha256": "6307271cdcc7745f841926bf136411fd15dcb9334621d1df7f62ee066cecfc6e",
+    "gitBlob": "a5186117bcd0f7898cdfd6d1e5a5aa220ce32b86"
   },
   "officialProduction": {
-    "workflowRunId": 49370774464,
-    "jobId": 151942653551,
-    "artifactId": 16799397188,
+    "workflowRunId": 49390465808,
+    "jobId": 152012971914,
+    "artifactId": 16808464113,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d217bfb7/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d8657c08"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-ef33ecc3/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d217bfb7"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "d8657c085db0c029bac4d3662c49f80cafdab9a6",
-    "inventoryGitBlob": "7c5a050f61253ca78860bf696818c0e3b4773b3e",
-    "changedRows": 7,
-    "unchangedRows": 9173,
-    "added": 0,
+    "admittedSource": "d217bfb78236613425cde5aa7dca4a32741799ce",
+    "inventoryGitBlob": "04997cef3bdcc126e4bc1f9bc33497e2ae952f96",
+    "changedRows": 1,
+    "unchangedRows": 9179,
+    "added": 2,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d8657c08/",
-  "sourceChanges": "Isles bible suite: K1 cabins follow the laid route 0 inventory rows are new, 7 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d217bfb7/",
+  "sourceChanges": "Bible suite 2: hurricane, season legendaries, den respawn 2 inventory rows are new, 1 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."

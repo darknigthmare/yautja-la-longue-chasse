@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "ef33ecc3f5331aad2fe8f5dd180f76bbc642c843",
+  "base": {
+    "sha256": "47d8d0879af1b2d37e842ea4f0131c19e420afdda1bd712c731c4b4ec292c544",
+    "bytes": 1771669,
+    "files": 9180
+  },
+  "candidate": {
+    "sha256": "6307271cdcc7745f841926bf136411fd15dcb9334621d1df7f62ee066cecfc6e",
+    "gitBlob": "a5186117bcd0f7898cdfd6d1e5a5aa220ce32b86",
+    "bytes": 1772012,
+    "files": 9182,
+    "entryBytes": 3617610138
+  },
+  "unchangedCount": 9179,
+  "added": [
+    {
+      "path": "app/game/data/islesBibleSuite2V1.json",
+      "bytes": 1579,
+      "sha256": "e210e6756159d6a219f688e29861d768789abe4d1dad5c9c12d441ac9ef445e8"
+    },
+    {
+      "path": "app/game/isles/islesBibleSuite2V1.ts",
+      "bytes": 7207,
+      "sha256": "21674150e62ddcd255bed1afcf79589247243d127f390a2a4f78a03da1d82cb4"
+    }
+  ],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 473446,
+        "sha256": "d578997cdfefd71659f3d1970916ef7ac2f8c1690a414964aa51dddcf27e7a46"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 478603,
+        "sha256": "cdf7a5699d95f2ba7259937c66e03facbb3a4ae86113c1f68dd1f8b3ead9aa95"
+      }
+    }
+  ],
+  "removed": []
+}
