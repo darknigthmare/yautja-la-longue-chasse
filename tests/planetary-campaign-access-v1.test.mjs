@@ -138,7 +138,7 @@ test('Le dossier du monde ne livre ni les lieux fermés ni une extraction après
   const regions = planetaryRegionsV2(BODY);
   const escaped = value => renderToStaticMarkup(createElement('i', null, value)).slice(3, -4);
   function render(journal) {
-    const save = { ...ready, planetaryExpeditionsV1: journal && JSON.parse(JSON.stringify(journal)) };
+    const save = { ...ready, inventory: { unlockedGearIds: [] }, planetaryExpeditionsV1: journal && JSON.parse(JSON.stringify(journal)) };
     const before = JSON.stringify(save);
     const html = renderToStaticMarkup(createElement(PlanetaryDestinationDossierV1,
       { body, save, approach, elapsedGameMs: TIME, suspended: false, onBegin: () => assert.fail('Unexpected departure') }));
