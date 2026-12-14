@@ -427,6 +427,19 @@
   transform-origin: 0 0;
   transition: transform var(--sah-dur-slow) var(--sah-ease);
 }
+/* Below the glyph floor positions keep shrinking, discs, names and markers do
+   not (stellarGlyphCounterScaleV1): the chart reads at every framing. */
+.chartFrame :global(.galaxy-v10-node) {
+  transform: scale(var(--atlas-glyph-counter, 1));
+  transition: filter 180ms ease, scale 180ms ease, transform var(--sah-dur-slow) var(--sah-ease);
+}
+.chartFrame [data-orbital-marker] {
+  transform: translate(-50%, -50%) scale(var(--atlas-glyph-counter, 1));
+  transition: transform var(--sah-dur-slow) var(--sah-ease);
+}
+/* The compact card folded into Relevé: status and the locked target's action. */
+.actions[data-stellar-folded-card] { align-items: center; }
+.actions[data-stellar-folded-card] > .status { flex: 1 1 100%; }
 
 /* ---- Bottom drawer: compact route post ---------------------------------- */
 .drawer[data-edge="bottom"] .drawerHeader { padding-block: var(--sah-space-2) 6px; }

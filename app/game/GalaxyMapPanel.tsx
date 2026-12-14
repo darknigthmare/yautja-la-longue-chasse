@@ -78,6 +78,7 @@ import {
   stellarHudCssVarsV1,
   stellarTopDrawerV1,
   stellarZoomedPointV1,
+  stellarGlyphCounterScaleV1,
   type StellarChartPointV1,
   type StellarContextCardV1,
   type StellarRectV1,
@@ -1140,7 +1141,9 @@ export default function GalaxyMapPanel({
     chasses: portDockedV6,
     capteurs: orbitalEntries.some(entry => entry.near && !!entry.step),
   };
-  const previewItem = previewItemId ? items.find(item => item.id === previewItemId) ?? null : null;
+  // With Relevé open the card folds into the drawer: no hover preview, the locked target's actions only.
+  const cardFolded = drawerOpen("releve");
+  const previewItem = previewItemId && !cardFolded ? items.find(item => item.id === previewItemId) ?? null : null;
   const cardItem = previewItem ?? activeItem;
   const cardSector = state.level === "galaxy" ? GALAXY_NAVIGATION.sectors.find(({ id }) => id === cardItem?.id) ?? null : null;
   const cardSystem = state.level === "sector" ? selection.sector?.systems.find(({ id }) => id === cardItem?.id) ?? null : null;
@@ -1219,15 +1222,17 @@ export default function GalaxyMapPanel({
   const fitAnchorX = Math.round(mapAnchor.x / 2) * 2;
   const fitAnchorY = Math.round(mapAnchor.y / 2) * 2;
   const fitAnchor = { x: fitAnchorX, y: fitAnchorY };
-  const fitPoints: StellarChartPointV1[] = supportsFlight ? [
-    ...[...itemPositions.values()].map(point => stellarZoomedPointV1(point, fitAnchor, fitZoom)),
+  // Essential: the chart's nodes. Secondary: signal markers and the ship, never kept at a node's expense.
+  const fitPoints: StellarChartPointV1[] = supportsFlight
+    ? [...itemPositions.values()].map(point => stellarZoomedPointV1(point, fitAnchor, fitZoom)) : [];
+  const fitSecondary: StellarChartPointV1[] = supportsFlight ? [
     ...(orbitalDenial ? [] : orbitalEntries.flatMap(({ step }) => step ? [stellarZoomedPointV1(step.position, fitAnchor, fitZoom)] : [])),
     // The ship is drawn without the user zoom, at its own anchor.
     fitAnchor,
   ] : [];
   // Memoised by value inside the HUD module: the search only reruns when the inputs change.
   const chartFraming = supportsFlight && hudLayout.width > 0
-    ? stellarChartFramingCachedV1({ stage: hudLayout, points: fitPoints, occluders: hudLayout.occluders })
+    ? stellarChartFramingCachedV1({ stage: hudLayout, points: fitPoints, secondary: fitSecondary, occluders: hudLayout.occluders })
     : STELLAR_CHART_FRAMING_IDENTITY_V1;
 
   return (
@@ -1290,8 +1295,9 @@ export default function GalaxyMapPanel({
           {supportsFlight ? (
             <div className={hudStyles.chartFrame} data-stellar-chart-frame
               data-fits={chartFraming.fits} data-hidden-points={chartFraming.hidden}
-              data-framing-scale={chartFraming.scale}
-              style={{ transform: "translate(" + chartFraming.x + "px, " + chartFraming.y + "px) scale(" + chartFraming.scale + ")" }}>
+              data-framing-scale={chartFraming.scale} data-hidden-nodes={chartFraming.hiddenNodes}
+              style={{ transform: "translate(" + chartFraming.x + "px, " + chartFraming.y + "px) scale(" + chartFraming.scale + ")",
+                "--atlas-glyph-counter": stellarGlyphCounterScaleV1(chartFraming.scale) } as CSSProperties}>
               <SpatialMap
                 level={state.level}
                 items={items}
@@ -1520,7 +1526,7 @@ export default function GalaxyMapPanel({
           </nav>
         </header>
 
-        {contextCard && (
+        {contextCard && !cardFolded && (
           <MapSelectionCard card={contextCard} preview={contextCard.actions.length === 0}
             onAction={(action) => {
               if (suspendedRef.current) return;
@@ -1541,6 +1547,17 @@ export default function GalaxyMapPanel({
                   {previewSystem && !previewBody ? <><div><dt>Corps</dt><dd>{previewSystem.bodies.length}</dd></div><div><dt>Étoile</dt><dd>{previewSystem.starClass}</dd></div></> : null}
                   {previewBody ? <><div><dt>Statut</dt><dd>{GALAXY_BODY_STATUS_LABELS[previewBody.status]}</dd></div><div><dt>Danger</dt><dd>{previewBody.hazard}</dd></div></> : null}
                 </dl>
+                {cardFolded && contextCard && contextCard.actions.some(action => action.id !== "details") && (
+                  <div className={hudStyles.actions} data-stellar-folded-card>
+                    <p className={hudStyles.status} aria-live="polite">{contextCard.status}</p>
+                    {contextCard.actions.filter(action => action.id !== "details").map(action => (
+                      <button type="button" key={action.id} data-stellar-card-action={action.id} data-primary
+                        onClick={() => { if (!suspendedRef.current) launchActive(); }}>
+                        {action.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
             {dossierBody && renderPlanetaryDossier?.(dossierBody, {

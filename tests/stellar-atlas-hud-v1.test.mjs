@@ -176,12 +176,60 @@ test("chart framing: open drawers are insets, the stage edge counts, and the bes
   assert.ok(crowded.hidden <= hud.stellarHiddenPointCountV1({ stage, points, occluders: [top, side, bottom] }));
 });
 
+// Lot 3 fixture: the 1280×720 Oseris system with Relevé (right) and Couloirs
+// (bottom, beside it) open, measured in the browser (lot 2 capture 04).
+const oseris1280 = Object.freeze({
+  stage: { width: 1280, height: 720 },
+  occluders: [
+    { left: 12, top: 70, right: 528, bottom: 150 }, // place panel
+    { left: 680, top: 70, right: 1268, bottom: 122 }, // drawer rail
+    { left: 12, top: 158, right: 256, bottom: 204 }, // map scale
+    { left: 884, top: 158, right: 1268, bottom: 708 }, // Relevé
+    { left: 12, top: 450, right: 872, bottom: 708 }, // Couloirs
+  ],
+  // Lune Khepri, Oseris, Oseris-II, Ceinture Saal, the belt probe's world.
+  points: [{ x: 17.6, y: 37.5 }, { x: 33, y: 49.2 }, { x: 43, y: 54.2 }, { x: 6.6, y: 66 }, { x: 50.6, y: 78.5 }],
+  // Two signal markers and the ship.
+  secondary: [{ x: 14.8, y: 65.4 }, { x: 60.5, y: 72.4 }, { x: 45, y: 58 }],
+});
+
+test("chart framing: with a side and the bottom drawer open at 1280×720 every body stays clear", () => {
+  const before = hud.stellarHiddenPointCountV1(oseris1280);
+  assert.ok(before >= 3, "the lot 2 layout hides several bodies at identity");
+  const framing = hud.stellarChartFramingV1(oseris1280);
+  assert.equal(framing.fits, true, JSON.stringify(framing));
+  assert.equal(framing.hiddenNodes, 0);
+  assert.equal(hud.stellarHiddenPointCountV1(oseris1280, framing), 0);
+  assert.ok(framing.scale >= hud.STELLAR_CHART_FIT_V1.minScale && framing.scale < 1);
+  // Glyphs keep a readable floor while positions shrink.
+  const glyph = hud.stellarGlyphScaleV1(framing.scale);
+  assert.ok(glyph >= hud.STELLAR_CHART_FIT_V1.glyphFloor);
+  assert.ok(Math.abs(framing.scale * hud.stellarGlyphCounterScaleV1(framing.scale) - glyph) < 0.002);
+  assert.equal(hud.stellarGlyphCounterScaleV1(1), 1);
+  assert.equal(hud.stellarGlyphScaleV1(0.52), hud.STELLAR_CHART_FIT_V1.glyphFloor);
+});
+
+test("chart framing: a best effort never hides a body to keep a marker or the ship clear", () => {
+  const stage = { width: 800, height: 400 };
+  // Room for one column only: the body on the left, a marker on the right edge band.
+  const wall = { left: 220, top: 0, right: 800, bottom: 400 };
+  const points = [{ x: 12, y: 50 }];
+  const secondary = [{ x: 80, y: 50 }];
+  const framing = hud.stellarChartFramingV1({ stage, points, secondary, occluders: [wall], minScale: 0.94 });
+  assert.equal(framing.fits, false);
+  assert.equal(framing.hiddenNodes, 0, "the body is kept");
+  assert.equal(framing.hidden, 1, "only the marker is sacrificed");
+  // Secondary points count in the hidden total and do not alone disturb identity when clear.
+  assert.equal(hud.stellarHiddenPointCountV1({ stage, points, secondary, occluders: [] }), 0);
+  assert.deepEqual(hud.stellarChartFramingV1({ stage, points: [], secondary: [{ x: 50, y: 50 }], occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
+});
+
 test("chart framing helpers: zoomed points and the map wiring", () => {
   assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1.5), { x: -10, y: 5 });
   assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1), { x: 10, y: 20 });
   const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
   assert.match(map, /data-stellar-chart-frame/);
-  assert.match(map, /stellarChartFramingCachedV1\(\{ stage: hudLayout, points: fitPoints, occluders: hudLayout\.occluders \}\)/);
+  assert.match(map, /stellarChartFramingCachedV1\(\{ stage: hudLayout, points: fitPoints, secondary: fitSecondary, occluders: hudLayout\.occluders \}\)/);
   assert.equal(hud.stellarChartFramingCachedV1({ stage: { width: 100, height: 100 }, points: [], occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
   assert.match(map, /\[data-stellar-hud-bar\] > \*/, "the bar panels are measured as insets");
   assert.match(map, /\[data-stellar-drawer\]\[data-open="true"\]/, "open drawers are measured as insets");

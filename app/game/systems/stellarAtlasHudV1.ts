@@ -336,8 +336,13 @@ export interface StellarFootprintV1 {
 export interface StellarChartFitInputV1 {
   /** Stage size in pixels. */
   readonly stage: { readonly width: number; readonly height: number };
-  /** Selectable points (nodes, signal markers, the ship) in percent of the stage. */
+  /** Essential points (the chart's nodes: bodies, systems, sectors) in percent of the stage. */
   readonly points: readonly StellarChartPointV1[];
+  /**
+   * Secondary points (signal markers, the ship): kept clear when possible, but
+   * a best effort never hides an essential node to save one of them.
+   */
+  readonly secondary?: readonly StellarChartPointV1[];
   /** HUD surfaces that hide the chart (bar panels, open drawers, locked card…). */
   readonly occluders: readonly StellarRectV1[];
   readonly footprint?: StellarFootprintV1;
@@ -360,44 +365,62 @@ export interface StellarChartFramingV1 {
   readonly y: number;
   readonly fits: boolean;
   readonly hidden: number;
+  /** Essential points (nodes) still covered; 0 whenever `fits`. */
+  readonly hiddenNodes: number;
 }
 
 /** Framing that leaves the chart untouched. */
-export const STELLAR_CHART_FRAMING_IDENTITY_V1: StellarChartFramingV1 = Object.freeze({ scale: 1, x: 0, y: 0, fits: true, hidden: 0 });
+export const STELLAR_CHART_FRAMING_IDENTITY_V1: StellarChartFramingV1 = Object.freeze({ scale: 1, x: 0, y: 0, fits: true, hidden: 0, hiddenNodes: 0 });
 
 /**
  * Framing tuning. The footprint covers a node's celestial disc (58 px, anchored
  * 33 px from its left edge) and the start of its name; a label tail may run
  * under a drawer, the disc and the name's first letters never do.
+ * Below `glyphFloor` the chart's positions keep shrinking but its glyphs
+ * (discs, names, markers) stop at that size: the layer is counter-scaled by
+ * {@link stellarGlyphCounterScaleV1} so names stay readable.
  */
 export const STELLAR_CHART_FIT_V1 = Object.freeze({
   footprint: Object.freeze({ left: 34, right: 96, top: 30, bottom: 30 }),
   margin: 8,
-  minScale: 0.62,
+  minScale: 0.52,
   step: 12,
   /** Scales tried, from untouched to the most zoomed-out. */
-  scales: Object.freeze([1, 0.94, 0.88, 0.82, 0.76, 0.7, 0.62]),
+  scales: Object.freeze([1, 0.94, 0.88, 0.82, 0.76, 0.7, 0.64, 0.58, 0.52]),
+  /** Smallest rendered size of a glyph, relative to its design size. */
+  glyphFloor: 0.86,
   /** The fit ignores user zoom beyond the default chart zoom: zooming in is a choice. */
   maxFitZoom: 1.15,
 });
+
+/** Rendered size of a chart glyph (disc, name, marker) at a framing scale. */
+export function stellarGlyphScaleV1(scale: number): number {
+  return Math.max(scale, STELLAR_CHART_FIT_V1.glyphFloor);
+}
+
+/** Scale a glyph applies inside a layer framed at `scale` so it renders at {@link stellarGlyphScaleV1}. */
+export function stellarGlyphCounterScaleV1(scale: number): number {
+  return scale > 0 ? Math.round(stellarGlyphScaleV1(scale) / scale * 1000) / 1000 : 1;
+}
 
 function overlaps(a: StellarRectV1, b: StellarRectV1): boolean {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
-/** Number of points whose footprint is off-stage or under a HUD surface. */
-export function stellarHiddenPointCountV1(
+function hiddenIn(
   input: StellarChartFitInputV1,
-  framing: Pick<StellarChartFramingV1, "scale" | "x" | "y"> = STELLAR_CHART_FRAMING_IDENTITY_V1,
+  points: readonly StellarChartPointV1[],
+  framing: Pick<StellarChartFramingV1, "scale" | "x" | "y">,
 ): number {
-  const footprint = input.footprint ?? STELLAR_CHART_FIT_V1.footprint;
+  const base = input.footprint ?? STELLAR_CHART_FIT_V1.footprint;
+  const glyph = stellarGlyphScaleV1(framing.scale);
   const margin = input.margin ?? STELLAR_CHART_FIT_V1.margin;
   const { width, height } = input.stage;
   let hidden = 0;
-  for (const point of input.points) {
+  for (const point of points) {
     const cx = (point.x / 100) * width * framing.scale + framing.x;
     const cy = (point.y / 100) * height * framing.scale + framing.y;
-    const box = { left: cx - footprint.left, right: cx + footprint.right, top: cy - footprint.top, bottom: cy + footprint.bottom };
+    const box = { left: cx - base.left * glyph, right: cx + base.right * glyph, top: cy - base.top * glyph, bottom: cy + base.bottom * glyph };
     const offStage = box.left < margin || box.top < margin || box.right > width - margin || box.bottom > height - margin;
     if (offStage || input.occluders.some(rect => overlaps(box, rect))) hidden += 1;
   }
@@ -405,15 +428,28 @@ export function stellarHiddenPointCountV1(
 }
 
 /**
+ * Number of points (essential and secondary) whose footprint is off-stage or
+ * under a HUD surface. The footprint shrinks with the glyphs
+ * ({@link stellarGlyphScaleV1}).
+ */
+export function stellarHiddenPointCountV1(
+  input: StellarChartFitInputV1,
+  framing: Pick<StellarChartFramingV1, "scale" | "x" | "y"> = STELLAR_CHART_FRAMING_IDENTITY_V1,
+): number {
+  return hiddenIn(input, input.points, framing) + hiddenIn(input, input.secondary ?? [], framing);
+}
+
+/**
  * Smallest change of framing that keeps every selectable point clear of the
  * HUD: identity when nothing is covered; otherwise the largest scale (closest
  * to 1) and, at that scale, the translation closest to a centred zoom-out.
  * When no framing clears every point, returns the one hiding the fewest
- * (`fits: false`). Pure and deterministic.
+ * essential nodes, then the fewest secondary points (`fits: false`). Pure and
+ * deterministic.
  */
 export function stellarChartFramingV1(input: StellarChartFitInputV1): StellarChartFramingV1 {
   const { width, height } = input.stage;
-  if (!(width > 0 && height > 0) || input.points.length === 0) return STELLAR_CHART_FRAMING_IDENTITY_V1;
+  if (!(width > 0 && height > 0) || input.points.length + (input.secondary?.length ?? 0) === 0) return STELLAR_CHART_FRAMING_IDENTITY_V1;
   if (stellarHiddenPointCountV1(input) === 0) return STELLAR_CHART_FRAMING_IDENTITY_V1;
   const minScale = input.minScale ?? STELLAR_CHART_FIT_V1.minScale;
   const step = Math.max(2, input.step ?? STELLAR_CHART_FIT_V1.step);
@@ -426,15 +462,18 @@ export function stellarChartFramingV1(input: StellarChartFitInputV1): StellarCha
     for (let j = -reachY; j <= reachY; j += 1) offsets.push([i * step, j * step]);
   }
   offsets.sort((a, b) => (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1]) || a[1] - b[1] || a[0] - b[0]);
+  const secondary = input.secondary ?? [];
   let best: StellarChartFramingV1 | null = null;
   for (const scale of scales) {
     const baseX = (1 - scale) * width / 2;
     const baseY = (1 - scale) * height / 2;
     for (const [dx, dy] of offsets) {
       const candidate = { scale, x: Math.round(baseX + dx), y: Math.round(baseY + dy) };
-      const hidden = stellarHiddenPointCountV1(input, candidate);
-      if (hidden === 0) return { ...candidate, fits: true, hidden: 0 };
-      if (!best || hidden < best.hidden) best = { ...candidate, fits: false, hidden };
+      const hiddenNodes = hiddenIn(input, input.points, candidate);
+      if (best && hiddenNodes > best.hiddenNodes) continue;
+      const hidden = hiddenNodes + hiddenIn(input, secondary, candidate);
+      if (hidden === 0) return { ...candidate, fits: true, hidden: 0, hiddenNodes: 0 };
+      if (!best || hiddenNodes < best.hiddenNodes || hidden < best.hidden) best = { ...candidate, fits: false, hidden, hiddenNodes };
     }
   }
   return best ?? STELLAR_CHART_FRAMING_IDENTITY_V1;
