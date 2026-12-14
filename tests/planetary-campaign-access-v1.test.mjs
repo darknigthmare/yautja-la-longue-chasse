@@ -162,7 +162,7 @@ test('Le dossier du monde ne livre ni les lieux fermés ni une extraction après
   assert.equal((initial.match(/Région non révélée/g) ?? []).length, 2);
   assert.ok(!initial.includes(escaped(regions[0].ecology)));
   for (const region of regions.slice(1)) assert.ok(!initial.includes(escaped(region.name)));
-  const retreat = visit(null, 0, 'low', 'abandoned');
+  const retreat = visit(undefined, 0, 'low', 'abandoned');
   const partial = render(retreat);
   assert.match(partial, /repli sans extraction/);
   assert.match(partial, /Voie déjà reconnue/);
