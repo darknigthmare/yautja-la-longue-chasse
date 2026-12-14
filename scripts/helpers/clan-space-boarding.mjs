@@ -42,7 +42,46 @@ async function waitForBoardingInput(page, canvas) {
   }, canvas);
   const pause = page.locator('[role="dialog"][aria-labelledby="hunt-pause-title"]');
   if (await pause.isVisible()) {
+    const watch = await canvas.evaluateHandle(node => {
+      const lines = [];
+      let last = '';
+      const emit = event => {
+        const s = node.__huntQaState;
+        const obj = [s?.paused, s?.elapsed, s?.phase, s?.message?.slice?.(0, 95), s?.boardingCheckpointBlockedV13, s?.boardingReturnV13?.phase, node.isConnected,
+          document.hasFocus(), document.hidden, document.activeElement?.tagName,
+          !!document.querySelector('[aria-labelledby="hunt-pause-title"]'),
+          node.closest('[data-hunt-host-paused]')?.dataset.huntHostPaused];
+        const key = JSON.stringify(obj);
+        if (key !== last || event) lines.push([Math.round(performance.now()),event,...obj]);
+        last = key;
+      };
+      const clicks = e => emit(e.type+' '+String(e.target.innerText).slice(0,14));
+      const focus = e => emit(e.type);
+      const now = performance.now();
+      let frame;
+      const observe = () => { emit('');if (performance.now()-now<5000)frame = requestAnimationFrame(observe); };
+      observe();
+      window.addEventListener('click', clicks, true);
+      window.addEventListener('blur', focus);
+      window.addEventListener('focus', focus);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener('click', clicks, true);
+        window.removeEventListener('blur', focus);
+        window.removeEventListener('focus', focus);
+        return lines.slice(0,14);
+      };
+    });
     await pause.getByRole('button', { name: 'Reprendre', exact: true }).click();
+    await page.waitForTimeout(1300);
+    console.log('BOARDING TRACE',JSON.stringify(await watch.evaluate(f=>f())));
+    await watch.dispose();
+    if (await pause.isVisible()) {
+      console.log('BOARDING Pause still visible, testing Escape');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(900);
+      console.log('BOARDING POST ESCAPE',await canvas.evaluate(node=>JSON.stringify([node.__huntQaState?.paused,node.__huntQaState?.elapsed,node.__huntQaState?.message,document.hasFocus()])));
+    }
     await pause.waitFor({ state: 'hidden' });
   }
   await page.waitForFunction(node => node.__huntQaState?.elapsed > 0 && !node.__huntQaState.paused, canvas);
