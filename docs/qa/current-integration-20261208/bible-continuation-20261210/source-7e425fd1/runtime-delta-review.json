@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "7e425fd11dce16fafb4af14da7de2787b3cddf27",
+  "sourceTree": "9d9509df7b28a8c38f5f1236d3f67cc5b0edf69a",
+  "pathsInGitDiff": 2,
+  "checkedRuntimeFiles": 1,
+  "unchanged": 9172,
+  "changed": {
+    "scripts/helpers/clan-space-boarding.mjs": {
+      "bytes": 17135,
+      "sha256": "819797c976758cc81cdb136d57e85c92858508e2abb091a19f82f92cd8070366",
+      "gitBlob": "427d7f5f13ec559630db99fd6e3b5f93d382b9a9"
+    }
+  },
+  "added": {},
+  "removed": 0
+}

@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T21:54:08Z",
-  "baseCommit": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
-  "sourceCommit": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
-  "sourceTree": "7739f5d5cd4a4f2a4b7cbcf12ee21e1a23d4b3f2",
+  "admittedAtUtc": "2026-12-14T00:19:35Z",
+  "baseCommit": "48f32c6fcf2fc7230fbd7f1ecd69b12e26f3f0a0",
+  "sourceCommit": "7e425fd11dce16fafb4af14da7de2787b3cddf27",
+  "sourceTree": "9d9509df7b28a8c38f5f1236d3f67cc5b0edf69a",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 9173,
-    "entryBytes": 3617253649,
+    "entryBytes": 3617254885,
     "bytes": 1770418,
-    "sha256": "24d4813f244e6721f05665c851f3f5e0ac13b868d5e4176ca54fef4c1e64ed17",
-    "gitBlob": "47a6b550059cd3e4d17d6bf09ef59f549ceeb4c3"
+    "sha256": "07b1ba95eec026617e3a8833f4ae90aed907e4f3317ccccf0b1e221206d16682",
+    "gitBlob": "709f35d8d699371309e8dd89d30a1e2473114267"
   },
   "officialProduction": {
-    "workflowRunId": 49167816973,
-    "jobId": 151251350024,
-    "artifactId": 16699465778,
+    "workflowRunId": 49181605505,
+    "jobId": 151295570916,
+    "artifactId": 16705367625,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0320d1c7/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-7e425fd1/generator-receipt.json"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "3ffa3e145bc8a074a785652b0d44e32b5ed9e066",
-    "inventoryGitBlob": "d2a76363ad535f2e59a71e29eda2d4a6a5f130bd",
-    "changedRows": 29,
-    "unchangedRows": 9123,
-    "added": 21,
+    "admittedSource": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
+    "inventoryGitBlob": "47a6b550059cd3e4d17d6bf09ef59f549ceeb4c3",
+    "changedRows": 1,
+    "unchangedRows": 9172,
+    "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-3ffa3e14/",
-  "sourceChanges": "Direct and pilot boarding, native passenger return, deck HUD, ship structures, route outcomes, temporary dev exercises and regression coverage.",
-  "publicationChanges": "Workbook, review and inventory only. No change to the reviewed inputs.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-0320d1c7/",
+  "sourceChanges": "Playwright uses the native resume button when the opening has preserved an interrupted session. Pod keyboard fixture tests do not enter the runtime inventory.",
+  "publicationChanges": "Review and inventory only. No change to the reviewed inputs.",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,
