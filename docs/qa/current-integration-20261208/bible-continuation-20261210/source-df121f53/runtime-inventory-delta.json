@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "df121f530b6038738f62f4627bc1f86a10b883b2",
+  "base": {
+    "sha256": "47d8d0879af1b2d37e842ea4f0131c19e420afdda1bd712c731c4b4ec292c544",
+    "bytes": 1771669,
+    "files": 9180
+  },
+  "candidate": {
+    "sha256": "489e91e7adaae893f54430c078903609d6954248b82083557592a6d9dfb14a86",
+    "gitBlob": "11c5690065da0f43bca14d0ec20379f418b91d93",
+    "bytes": 1772361,
+    "files": 9184,
+    "entryBytes": 3617645021
+  },
+  "unchangedCount": 9174,
+  "added": [
+    {
+      "path": "app/game/data/islesLieuxMobilierV1.json",
+      "bytes": 9423,
+      "sha256": "4fb8151c4cad3077d44eae7b98e73b0dbdb39e206d497264b8884deca4697aab"
+    },
+    {
+      "path": "app/game/data/islesVerticaliteV1.json",
+      "bytes": 11423,
+      "sha256": "e19e23589d017e29c8e6d3efffcde191f5bab3e9222ddb870fd074f768f106ce"
+    },
+    {
+      "path": "app/game/isles/islesLieuxMobilierV1.ts",
+      "bytes": 7050,
+      "sha256": "7f9d15f3b5042ba90b42bbb69e15a1f7a491f27de1e08fdbc746a0be5cae1413"
+    },
+    {
+      "path": "app/game/isles/islesVerticaliteV1.ts",
+      "bytes": 12553,
+      "sha256": "9dfe6851fe68362363113f1fdc05b58628aa3c5d9ea866649aec813eee63db0b"
+    }
+  ],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 473446,
+        "sha256": "d578997cdfefd71659f3d1970916ef7ac2f8c1690a414964aa51dddcf27e7a46"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 474652,
+        "sha256": "4570007f21b00e6449c9443a4c2e2dd50e4d6384057d10fe2b5c239fc39fb616"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesArchipelagoFeaturesV1.ts",
+        "bytes": 37932,
+        "sha256": "78304b25b1d555892ec918a7a044111050398cec3c697c091cc770b9d874d047"
+      },
+      "after": {
+        "path": "app/game/isles/islesArchipelagoFeaturesV1.ts",
+        "bytes": 38068,
+        "sha256": "b0d8c29affa24cb6c65d54ebde5671e6fc0146bb9d2ff62874606a1864794d15"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesArchipelagoGenV1.ts",
+        "bytes": 71079,
+        "sha256": "faa095bbdfdfcb7a116c505057c6f9a178df3895f28776799db0eaa278fa6be6"
+      },
+      "after": {
+        "path": "app/game/isles/islesArchipelagoGenV1.ts",
+        "bytes": 74688,
+        "sha256": "63d68bf237e25fa40d81be979719902ebe86f0bb59ec92bda8f14a0554e0885e"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesPeopleV1.ts",
+        "bytes": 87339,
+        "sha256": "d71260ef7d57f5f94f98f6de08b5afbd11c619485ac03334f096e909fc3d4384"
+      },
+      "after": {
+        "path": "app/game/isles/islesPeopleV1.ts",
+        "bytes": 87800,
+        "sha256": "c508e31baf8258b29eecc13a04b89d7ec8506b9038a82828cc0ecab2e41de93d"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesPropsV1.ts",
+        "bytes": 23159,
+        "sha256": "413ab0898a01c32cc3e9cae1689e6df39858abe6fa47f80cc18ed51e3922ca9e"
+      },
+      "after": {
+        "path": "app/game/isles/islesPropsV1.ts",
+        "bytes": 24233,
+        "sha256": "30cc0e0b377009021e67554bedaf7c485a5c8c0faebaa979a94d761e97ec7264"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "bytes": 192400,
+        "sha256": "b0deb71fb2eae82072e5545cf92341e0fae3d65fe2b21baa1c2040ab61516eeb"
+      },
+      "after": {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "bytes": 194291,
+        "sha256": "1f21ddc972017101616943d378f7fcf49c94347784c9a56173faaa056ac492ef"
+      }
+    }
+  ],
+  "removed": []
+}
