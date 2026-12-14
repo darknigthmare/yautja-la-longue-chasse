@@ -60,9 +60,10 @@ const measure = target => target.evaluate(() => {
     ...document.querySelectorAll("[data-isles-hud-v1] [data-group]"),
     ...document.querySelectorAll("[data-isles-hud-rail]"),
     ...document.querySelectorAll("[data-isles-hud-context-stack] > *"),
-    ...document.querySelectorAll("[data-isles-fps-footer] > :not([data-isles-hud-context-stack])"),
+    ...document.querySelectorAll("[data-isles-fps-footer] > :not([data-isles-hud-context-stack]):not([aria-label='Commandes de chasse'])"),
+    ...document.querySelectorAll("[data-isles-fps-footer] > [aria-label='Commandes de chasse'] > :not([data-isles-hud-ability-bar])"),
     ...document.querySelectorAll("[data-isles-fps-footer] [data-isles-hud-ability-bar], [data-isles-fps-footer] [data-isles-biomask-panel]"),
-    ...document.querySelectorAll("[data-isles-play-v1] details[data-isles-hud-drawer-panel], [data-isles-bible], [data-isles-suite-toggle], [data-isles-suite-objective], [data-isles-suite-radio], [data-isles-hud-notices]"),
+    ...document.querySelectorAll("[data-isles-play-v1] details[data-isles-hud-drawer-panel], [data-isles-bible], [data-isles-suite-toggle], [data-isles-suite-objective], [data-isles-suite-radio], [data-isles-suite-subtitle], [data-isles-suite-boss], [data-isles-suite-trial], [data-isles-scene], [data-isles-hud-caption], [data-isles-hud-banner], [data-isles-hud-notices], [data-isles-hud-abilities-toggle]"),
   ];
   const seen = new Set(), rects = [];
   for (const el of pick) {
@@ -81,8 +82,11 @@ const measure = target => target.evaluate(() => {
     const a = rects[i], b = rects[j];
     if (a.left < b.left + b.width - 1 && b.left < a.left + a.width - 1 && a.top < b.top + b.height - 1 && b.top < a.top + a.height - 1) overlaps.push([a.name, b.name]);
   }
+  // Centre of the screen around the hunter (40 % × 40 %): no HUD box may cross it (the visor reticle is decoration, not listed).
+  const zone = {left: vw * 0.3, top: vh * 0.3, right: vw * 0.7, bottom: vh * 0.7};
+  const centre = rects.filter(r => r.left < zone.right && zone.left < r.left + r.width && r.top < zone.bottom && zone.top < r.top + r.height).map(r => r.name);
   const play = document.querySelector("[data-isles-play-v1]");
-  return {viewport: vw + "x" + vh, clear: Math.round((1 - used / (vw * vh)) * 1000) / 10, rects: rects.map(r => r.name + " @" + [r.left, r.top, r.width, r.height].map(Math.round).join(",")), overlaps,
+  return {viewport: vw + "x" + vh, centre, clear: Math.round((1 - used / (vw * vh)) * 1000) / 10, rects: rects.map(r => r.name + " @" + [r.left, r.top, r.width, r.height].map(Math.round).join(",")), overlaps,
     layout: play?.dataset.islesHudLayout, drawer: play?.dataset.islesHudDrawer, abilities: play?.dataset.islesHudAbilities, device: play?.dataset.islesHudDevice};
 });
 
@@ -109,6 +113,7 @@ try {
     assert.equal(m.layout, "biomask"); assert.equal(m.drawer, "none"); assert.equal(m.abilities, "hidden");
     assert.deepEqual(m.overlaps, [], "default elements do not overlap");
     assert.ok(m.clear >= 70, "clear " + m.clear + " %");
+    assert.deepEqual(m.centre, [], "centre of the screen free of HUD boxes");
     assert.equal(await page.locator("[data-isles-action]").first().isVisible(), false, "ability buttons hidden on keyboard");
     assert.equal(await page.locator("aside[aria-label='État du chasseur']").isVisible(), false, "État drawer closed");
     await capture(page, "1280-01-defaut");
@@ -186,8 +191,9 @@ try {
     await settle(page, 1200);
     const m = await measure(page);
     assert.deepEqual(m.overlaps, []);
+    assert.deepEqual(m.centre, [], "centre of the screen free of HUD boxes");
     await capture(page, "1920-01-defaut");
-    return {clear: m.clear, overlaps: m.overlaps};
+    return {clear: m.clear, overlaps: m.overlaps, centre: m.centre};
   });
 
   await check("full HUD preference from the pause menu", async () => {
@@ -218,14 +224,23 @@ try {
     await settle(p, 800);
     const m = await measure(p);
     assert.equal(m.device, "touch"); assert.equal(m.abilities, "shown");
-    assert.ok(await p.locator("[data-isles-action=KeyE]").isVisible());
+    assert.deepEqual(m.overlaps, [], "no overlap at 844×390");
+    assert.ok(m.clear >= 60, "clear " + m.clear + " %");
+    assert.ok(await p.locator("[data-isles-hud-abilities-toggle]").isVisible(), "folded ability bar has its button");
+    assert.equal(await p.locator("[data-isles-action=KeyE]").isVisible(), false, "ability bar folded by default");
+    assert.ok(await p.getByRole("button", {name: "Déplacement ↑", exact: true}).isVisible());
     await capture(p, "844-01-defaut-tactile");
+    await p.locator("[data-isles-hud-abilities-toggle]").tap();
+    await p.locator("[data-isles-action=KeyE]").waitFor({timeout: 3000});
+    await settle(p, 250);
+    await capture(p, "844-03-aptitudes-ouvertes");
+    await p.locator("[data-isles-hud-abilities-toggle]").tap();
     await p.locator("[data-isles-hud-drawer-toggle=etat]").tap();
     await p.locator("aside[aria-label='État du chasseur']").waitFor({timeout: 5000});
     await settle(p, 300);
     await capture(p, "844-02-tiroir-etat");
     await touch.close();
-    return {clear: m.clear, overlaps: m.overlaps, rects: m.rects};
+    return {clear: m.clear, overlaps: m.overlaps};
   });
   assert.deepEqual(report.errors, []);
 } catch (error) { failure = error; report.failure = String(error?.stack ?? error); console.error(report.failure); await capture(page, "zz-echec").catch(() => {}); }

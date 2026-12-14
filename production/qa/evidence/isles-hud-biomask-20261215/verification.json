@@ -1,13 +1,14 @@
 {
   "story": "ISLES-HUD-BIOMASK-V2",
-  "startedAt": "2026-12-14T19:57:39.785Z",
+  "startedAt": "2026-12-14T20:10:38.198Z",
   "checks": [
     {
       "name": "1280×720 default Bio-mask screen: no overlap, ≥ 70 % clear",
       "status": "PASS",
       "evidence": {
         "viewport": "1280x720",
-        "clear": 85.6,
+        "centre": [],
+        "clear": 81.9,
         "rects": [
           "BUTTON:Quitter @12,12,79,28",
           "islesPause:Pause @97,12,65,28",
@@ -18,9 +19,10 @@
           "group:Santé100 %Énergie100 %En @850,623,210,85",
           "group:Combistick1 @1068,646,200,62",
           "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai @1204,274,68,172",
-          "islesHuntRead:G lire les contrats grav @12,660,440,28",
-          "islesSuiteRadio:Radio des Îles — Acciden @356,128,569,27",
-          "islesSuiteObjective:Objectif · Tourner la vu @330,224,620,33",
+          "islesHuntRead:G lire les contrats grav @12,660,260,28",
+          "islesScene:I-SC-01 · Arrivée aux Îl @320,528,640,88",
+          "islesSuiteRadio:Radio des Îles — Acciden @12,50,360,38",
+          "islesSuiteObjective:Objectif · Tourner la vu @515,128,250,19",
           "islesSuiteToggle:Bible @1211,608,57,28"
         ],
         "overlaps": [],
@@ -79,15 +81,16 @@
       "name": "1920×1080 default screen",
       "status": "PASS",
       "evidence": {
-        "clear": 94.3,
-        "overlaps": []
+        "clear": 93.5,
+        "overlaps": [],
+        "centre": []
       }
     },
     {
       "name": "full HUD preference from the pause menu",
       "status": "PASS",
       "evidence": {
-        "clear": 58,
+        "clear": 67.2,
         "stored": "{\"visibility\":\"contextual\",\"scale\":1,\"lens\":true,\"layout\":\"full\"}"
       }
     },
@@ -95,68 +98,8 @@
       "name": "844×390 touch: ability bar and move pad visible, drawers by the rail",
       "status": "PASS",
       "evidence": {
-        "clear": 34.8,
-        "overlaps": [
-          [
-            "group:Santé100 %Énergie100 %En",
-            "Déplacement tactile:↑←↓→Course"
-          ],
-          [
-            "group:Combistick1",
-            "Déplacement tactile:↑←↓→Course"
-          ],
-          [
-            "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai",
-            "islesSuiteToggle:Bible"
-          ],
-          [
-            "islesHuntRead:G lire les contrats grav",
-            "islesHudNotices:Saison : L’ouragan (Salt"
-          ],
-          [
-            "Commandes de chasse:Biomask · 100/100 · conn",
-            "Aptitudes:SautEspaceBondBFrappeEAr"
-          ],
-          [
-            "Commandes de chasse:Biomask · 100/100 · conn",
-            "islesHudNotices:Saison : L’ouragan (Salt"
-          ],
-          [
-            "Commandes de chasse:Biomask · 100/100 · conn",
-            "islesSuiteObjective:Objectif · Tourner la vu"
-          ],
-          [
-            "Aptitudes:SautEspaceBondBFrappeEAr",
-            "islesHudNotices:Saison : L’ouragan (Salt"
-          ],
-          [
-            "Aptitudes:SautEspaceBondBFrappeEAr",
-            "islesSuiteObjective:Objectif · Tourner la vu"
-          ],
-          [
-            "islesHudNotices:Saison : L’ouragan (Salt",
-            "islesSuiteObjective:Objectif · Tourner la vu"
-          ]
-        ],
-        "rects": [
-          "BUTTON:Quitter @12,12,79,28",
-          "islesPause:Pause @97,12,65,28",
-          "Mode photo: @168,10,43,31",
-          "Alerte 0 sur 5 · Aucune recherche:Alerte 0 @217,12,159,27",
-          "islesPlace:Verdant · jungle · 9.1 L @382,13,223,25",
-          "group:ONON315Calme @272,53,300,69",
-          "group:Santé100 %Énergie100 %En @464,316,160,62",
-          "group:Combistick1 @632,335,200,43",
-          "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai @768,109,68,172",
-          "islesHuntRead:G lire les contrats grav @12,218,350,28",
-          "Commandes de chasse:Biomask · 100/100 · conn @12,260,350,64",
-          "Déplacement tactile:↑←↓→Course @12,338,820,42",
-          "Aptitudes:SautEspaceBondBFrappeEAr @12,260,350,64",
-          "islesHudNotices:Saison : L’ouragan (Salt @142,214,560,53",
-          "islesSuiteRadio:Radio des Îles — Acciden @232,128,380,42",
-          "islesSuiteObjective:Objectif · Tourner la vu @232,259,380,33",
-          "islesSuiteToggle:Bible @775,278,57,28"
-        ]
+        "clear": 67.4,
+        "overlaps": []
       }
     }
   ],
@@ -170,6 +113,7 @@
     "1920-01-defaut.jpg",
     "1280-07-hud-complet.jpg",
     "844-01-defaut-tactile.jpg",
+    "844-03-aptitudes-ouvertes.jpg",
     "844-02-tiroir-etat.jpg"
   ],
   "errors": [],
@@ -197,5 +141,5 @@
     "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
   ],
   "status": "PASS",
-  "finishedAt": "2026-12-14T19:58:19.028Z"
+  "finishedAt": "2026-12-14T20:11:22.149Z"
 }

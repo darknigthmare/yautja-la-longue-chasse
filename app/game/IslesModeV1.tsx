@@ -602,7 +602,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [paused,setPaused]=useState(false);
   // ISLES-HUD-BIOMASK-V2: Bio-mask layout, one drawer at a time (F1–F4), ability bar on touch/gamepad or while ² is held.
   const hudPrefs=useIslesHudPrefsV1(),hudLayout=hudPrefs.layout,hudDevice=useIslesHudDeviceV2();
-  const [hudDrawer,setHudDrawer]=useState<IslesHudDrawerV2|null>(null),[abilitiesHeld,setAbilitiesHeld]=useState(false);
+  const [hudDrawer,setHudDrawer]=useState<IslesHudDrawerV2|null>(null),[abilitiesHeld,setAbilitiesHeld]=useState(false),[abilitiesOpen,setAbilitiesOpen]=useState(false);
   const hudDrawerRef=useRef<IslesHudDrawerV2|null>(null),hudPausedRef=useRef(false);
   useEffect(()=>{hudDrawerRef.current=hudDrawer;},[hudDrawer]);
   useEffect(()=>{hudPausedRef.current=paused;},[paused]);
@@ -723,7 +723,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
     style={hud?.world?.suite ? {"--isles-blur": String(hud.world.suite.hud.effects.blur)} as CSSProperties : undefined}
     data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}
-    data-isles-hud-layout={hudLayout} data-isles-hud-drawer={hudDrawer??"none"} data-isles-hud-abilities={abilitiesShown?"shown":"hidden"} data-isles-hud-device={hudDevice} data-isles-hud-tint={islesHudTintV2(hud?.vision,hud?.thermal)}>
+    data-isles-hud-layout={hudLayout} data-isles-hud-drawer={hudDrawer??"none"} data-isles-hud-abilities={abilitiesShown?"shown":"hidden"} data-isles-hud-abilities-open={abilitiesOpen?"true":"false"} data-isles-hud-device={hudDevice} data-isles-hud-tint={islesHudTintV2(hud?.vision,hud?.thermal)}>
     {/* The colour-blind ramp of the thermal vision is applied in the scene's shaders (islesBibleSuiteFeelV1), not to the whole canvas. */}
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel}
       data-isles-thermal-ramp={hud?.vision === "thermal" && hud.world?.suite ? hud.world.suite.hud.colorMode : "standard"} />
@@ -930,6 +930,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           <option value="weapon">Arme équipée</option>
           {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{GEAR_BY_ID[id].name} · équipement {index+1}</option>)}
         </select></label>}
+        <button type="button" className={styles.abilityToggle} data-isles-hud-abilities-toggle aria-expanded={abilitiesOpen} disabled={paused}
+          onClick={()=>setAbilitiesOpen(open=>!open)}>Aptitudes</button>
         <div className={styles.abilityBar} data-isles-hud-ability-bar aria-label="Aptitudes">
         {[["Saut","Space"],["Bond","KeyB"],["Frappe","KeyE"],["Arme","KeyF"],["Viser","KeyK"],["Changer","KeyU"],["Camouflage","KeyC"],["Vision","KeyX"],["Masque","KeyO"],["Scan","KeyN"],["Soin","KeyH"],["Parade","KeyP"],["Esquive","AltLeft"],["Interagir","KeyG"],["Trophée","KeyT"],["Terrain","KeyI"],["Escouade","KeyQ"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"&&["Space","KeyB"].includes(code)}
           data-isles-action={code} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
@@ -951,7 +953,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {hud&&!photo&&<nav className={styles.rail} data-isles-hud-rail aria-label="Tiroirs du biomask">
       {ISLES_HUD_DRAWERS_V2.filter(item => item.id !== "clan" || !!w?.bible).filter(item => item.id !== "contrats" || !!(r || f || w?.hunt)).map(item =>
         <button type="button" key={item.id} data-isles-hud-drawer-toggle={item.id} aria-expanded={hudDrawer === item.id} disabled={paused}
-          aria-label={item.label + " (" + item.code + ")"} onClick={() => { setHudDrawer(open => toggleIslesHudDrawerV2(open, item.id)); }}><span>{item.short}</span><kbd aria-hidden="true">{item.code}</kbd></button>)}
+          aria-label={item.label + " (" + item.code + ")"} onClick={() => { setHudDrawer(open => toggleIslesHudDrawerV2(open, item.id)); }}><i className={styles.railIcon} data-drawer={item.id} aria-hidden="true"/><span>{item.short}</span><kbd aria-hidden="true">{item.code}</kbd></button>)}
     </nav>}
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}

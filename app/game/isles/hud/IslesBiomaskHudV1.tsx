@@ -84,6 +84,15 @@ export function IslesBiomaskHudV1({hud, presentation, cloakMax, accessibility}: 
     const observer = new ResizeObserver(place); observer.observe(bar); observer.observe(root); place();
     return () => observer.disconnect();
   }, []);
+  // ISLES-HUD-BIOMASK-V2: publish the bottom of the compass block on the play root, so the story lines settle under it.
+  const navRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const nav = navRef.current, host = rootRef.current?.parentElement;
+    if (!nav || !host || typeof ResizeObserver === "undefined") return;
+    const place = () => host.style.setProperty("--ih-nav-bottom", Math.ceil(nav.getBoundingClientRect().bottom - host.getBoundingClientRect().top) + "px");
+    const observer = new ResizeObserver(place); observer.observe(nav); observer.observe(host); place();
+    return () => { observer.disconnect(); host.style.removeProperty("--ih-nav-bottom"); };
+  }, []);
   const [track, setTrack] = useState(() => ({key: null as IslesBiomaskHudInputV1 | null, state: createIslesHudStateV1()}));
   // Derived state, advanced once per published frame (React's "adjust state on prop change" pattern).
   if (track.key !== hud) setTrack({key: hud, state: advanceIslesHudStateV1(track.state, frameInput(hud, cloakMax, prefs.visibility))});
@@ -116,7 +125,7 @@ export function IslesBiomaskHudV1({hud, presentation, cloakMax, accessibility}: 
       <span className={styles.reticle} data-mode={iso ? "ring" : "fine"}><i/><i/><i/><i/></span>
     </div>}
     {(critical || pulse) && <div className={styles.edge} data-critical={critical ? "true" : "false"} data-pulse={pulse ? "true" : "false"} aria-hidden="true"/>}
-    <div className={styles.nav} data-group="nav">
+    <div ref={navRef} className={styles.nav} data-group="nav">
       {feed && <div className={styles.compass} aria-hidden="true">
         <div className={styles.tape}>
           {ticks.map(tick => <span key={tick.bearing} className={tick.major ? styles.tickMajor : styles.tick} style={{left: 50 + tick.offset * 50 + "%"}}>{tick.label}</span>)}

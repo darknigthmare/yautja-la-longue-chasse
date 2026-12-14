@@ -177,3 +177,15 @@
   .weaponCount b{font-size:calc(var(--ih-text-lg) * var(--ih-scale,1))}
   .corner{width:20px;height:20px}
 }
+
+/* ISLES-HUD-BIOMASK-V2, 2nd pass: the notification feed sits top-left under the bar (below the radio toast), the spoken
+   line at the bottom centre; nothing of the HUD crosses the centre of the screen around the hunter. */
+.root[data-isles-hud-layout=biomask] .toasts{left:12px;bottom:auto;top:calc(var(--ih-top-band) + var(--ih-feed-offset));transform:none;justify-items:start;width:min(360px,30%)}
+.root[data-isles-hud-layout=biomask] .toast{font-size:calc(var(--ih-text-xs) * var(--ih-scale,1))}
+.root[data-isles-hud-layout=biomask] .caption{bottom:var(--ih-subtitle-bottom);max-width:min(60%,760px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.root[data-isles-hud-layout=biomask] .banner{top:calc(var(--ih-top-band) + 120px)}
+@media(max-height:480px){
+  .root[data-isles-hud-layout=biomask] .toasts{display:grid}
+  .root[data-isles-hud-layout=biomask] .toasts{width:calc(50% - 170px);top:calc(var(--ih-top-band) + 30px)}
+  .root[data-isles-hud-layout=biomask] .caption{max-width:280px;display:block;white-space:nowrap;text-overflow:ellipsis;bottom:var(--ih-subtitle-bottom-compact)}
+}
