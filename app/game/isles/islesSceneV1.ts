@@ -128,6 +128,11 @@ export interface IslesViewStateV1 {
   thermal: boolean;
   /** Preferred shared spectral mode; thermal remains a compatibility input for old fixtures. */
   vision?: VisionRenderMode;
+  /** Colour-blind ramp of the thermal vision: five RGB stops (0–1) flattened, from cold to hot; null or absent: the usual
+   * thermal colours. Applied in the shaders to the thermal response only (islesBibleSuiteFeelV1 islesSuiteThermalRampV1). */
+  thermalRamp?: readonly number[] | null;
+  /** Camera shake of the impacts and explosions, metres added to the eye (islesBibleSuiteFeelV1); absent or null: none. */
+  cameraShake?: {x: number; y: number; z: number} | null;
   /** Night lowers the light (the reverse hunt draws day or night at the start). */
   night?: boolean;
   /** 0 day … 1 night, with the twilights (islesAmbientV1.islesNightFactorV1); `night` alone stands for 0 or 1. */
@@ -427,6 +432,9 @@ function createCutawayUniforms(): Uniforms {
     uIslesCut: {value: [2.6, 0.35, 0.25, 1]},
     uIslesPitch: {value: [Math.sin(0.61), Math.cos(0.61)]},
     uIslesVision: {value: 0},
+    // Colour-blind ramp of the thermal vision only (ISLES-BIBLE-SUITE-2): five stops, on when uIslesThermalRampOn > 0.5.
+    uIslesThermalRamp: {value: [0, 1, 2, 3, 4].map(() => new Vector3())},
+    uIslesThermalRampOn: {value: 0},
     uIslesCanopy: {value: [0, 0]},
     // Below or inside: on (x), cut plane (y), self-light of the lava (z), surface hidden north of this z in metres (w, 0: none);
     // colour of the cut tops.
@@ -461,9 +469,19 @@ float islesAccent(vec3 w, float wall) {
 `;
 
 
+/** The colour-blind ramp (state.thermalRamp) remaps the luminance of the thermal response, and only in thermal vision:
+ * normal sight, the other visions, the sky and the HUD keep their colours (ISLES-BIBLE-SUITE-2). */
+const THERMAL_RAMP_APPLY = "\nif (uIslesThermalRampOn > 0.5 && uIslesVision > 0.5 && uIslesVision < 1.5) gl_FragColor.rgb = islesThermalRamp(dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722)));";
+
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
 uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesVision; uniform vec3 uIslesVisionPalette[8]; uniform vec2 uIslesCanopy;
+uniform vec3 uIslesThermalRamp[5]; uniform float uIslesThermalRampOn;
+vec3 islesThermalRamp(float l) {
+  float t = clamp(l, 0.0, 1.0) * 4.0; int i = int(min(floor(t), 3.0)); float f = t - float(i);
+  return i == 0 ? mix(uIslesThermalRamp[0], uIslesThermalRamp[1], f) : i == 1 ? mix(uIslesThermalRamp[1], uIslesThermalRamp[2], f)
+    : i == 2 ? mix(uIslesThermalRamp[2], uIslesThermalRamp[3], f) : mix(uIslesThermalRamp[3], uIslesThermalRamp[4], f);
+}
 uniform vec4 uIslesUnder; uniform float uIslesUnderCut; uniform vec3 uIslesUnderCap;
 varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
@@ -536,7 +554,7 @@ if (uIslesVision > 0.5) {
   float textureLight = clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
   int band = uIslesVision < 1.5 ? 0 : uIslesVision < 2.5 ? 2 : uIslesVision < 3.5 ? 4 : 6;
   gl_FragColor.rgb = mix(uIslesVisionPalette[band], uIslesVisionPalette[band + 1], textureLight);
-}`) + "\n#include <tonemapping_fragment>");
+}`) + THERMAL_RAMP_APPLY + "\n#include <tonemapping_fragment>");
   };
   material.customProgramCacheKey = () => (hot ? "isles-hot" : "isles-cold") + (cut ? "-cut" : "") + (canopy ? "-canopy" : "") + (terrain ? "-terrain" : "") + (nativePalette ? "-native-palette" : "");
   return material;
@@ -2034,6 +2052,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const eyeY = ray.origin.y + standingLift(state.feet.x, state.feet.y, state.feet.z);
       firstPersonView.position.set(ray.origin.x, eyeY, ray.origin.z); firstPersonView.up.set(0, 1, 0);
       firstPersonView.lookAt(ray.origin.x + basis.forward.x, eyeY + basis.forward.y, ray.origin.z + basis.forward.z);
+      if (state.cameraShake) firstPersonView.position.set(ray.origin.x + state.cameraShake.x, eyeY + state.cameraShake.y, ray.origin.z + state.cameraShake.z);
       toCam.set(-basis.forward.x, -basis.forward.y, -basis.forward.z);
       right.set(basis.right.x, basis.right.y, basis.right.z); screenUp.set(basis.up.x, basis.up.y, basis.up.z);
     } else {
@@ -2043,6 +2062,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       view.updateProjectionMatrix();
       view.position.set(state.target.x + toCam.x * camera.distance, state.target.y + toCam.y * camera.distance, state.target.z + toCam.z * camera.distance);
       view.up.set(0, 1, 0); view.lookAt(state.target.x, state.target.y, state.target.z);
+      // The shake moves the eye without turning it (the cut-away and the light keep following the hunter).
+      if (state.cameraShake) view.position.set(view.position.x + state.cameraShake.x, view.position.y + state.cameraShake.y, view.position.z + state.cameraShake.z);
     }
     sun.position.set(state.target.x - 30, state.target.y + 60, state.target.z + 20);
     sun.target.position.set(state.target.x, state.target.y, state.target.z);
@@ -2055,6 +2076,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     uniforms.uIslesPitch.value = [sp, cp];
     const vision = state.vision ?? (state.thermal ? "thermal" : "normal");
     uniforms.uIslesVision.value = ISLES_VISION_INDEX_V268[vision];
+    const ramp = state.thermalRamp;
+    uniforms.uIslesThermalRampOn.value = ramp && ramp.length >= 15 ? 1 : 0;
+    if (ramp && ramp.length >= 15) (uniforms.uIslesThermalRamp.value as Vector3[]).forEach((stop, i) => stop.set(ramp[i * 3], ramp[i * 3 + 1], ramp[i * 3 + 2]));
     // On the ground the canopy opens in a 14 m circle; on the canopy itself it stays whole.
     uniforms.uIslesCanopy.value = !firstPerson && state.feet.y < 4 ? [14, 3] : [0, 0];
     sea.material.color.set("#2a6f86");

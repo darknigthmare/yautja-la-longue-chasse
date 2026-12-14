@@ -70,3 +70,14 @@ test('damaged parts fall back to fresh states and never throw; the rest of the p
   const partly = V.migrateIslesProfileV1({...OLD, bibleV1: {contamination: {gauge: 7, waterDay: 1.5}, travel: {phase: 'orbit'}, cordonDone: ['ok', 'ok', 3]}});
   assert.deepEqual(partly.bibleV1, {contamination: {gauge: 1, waterDay: null}, cordonDone: ['ok']});
 });
+
+test('the Bible suite sub-document (bibleSuiteV1) survives a save and a load, stays opaque, and junk is dropped', () => {
+  const bibleSuiteV1 = {v: 1, rewards: {materials: {bone: 2, leather: 1, components: 3, fragments: 0}, lairs: {}}, flags: ['nihon-open'], unknownFuture: {a: 1}};
+  const store = memory();
+  assert.equal(V.saveIslesProfileV1(store, {...V.migrateIslesProfileV1(OLD), bibleSuiteV1}), true);
+  const {profile} = V.loadIslesProfileV1(store);
+  assert.deepEqual(profile.bibleSuiteV1, bibleSuiteV1, 'passed through untouched (the host normalizes it)');
+  assert.deepEqual(V.migrateIslesProfileV1(profile), profile, 'idempotent');
+  assert.equal('bibleSuiteV1' in V.migrateIslesProfileV1(OLD), false, 'older profiles have no field');
+  for (const junk of [null, 7, 'x', [1, 2]]) assert.equal('bibleSuiteV1' in V.migrateIslesProfileV1({...OLD, bibleSuiteV1: junk}), false, JSON.stringify(junk));
+});

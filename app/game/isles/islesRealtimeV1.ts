@@ -2,6 +2,7 @@ import {buildIslesHunterAppearanceV269, createIslesPresentationStoreV269, islesP
   parseIslesAppearancePacketV269, parseIslesPresentationFrameV269, parseIslesPresentationPacketV269, ISLES_PRESENTATION_LIMITS_V269,
   type IslesHunterAppearanceV269, type IslesHunterPresentationFrameV269, type IslesHunterPresentationViewV269,
   type IslesAppearancePacketV269, type IslesPresentationPacketV269} from "./islesHunterPresentationV269";
+import {parseIslesBibleSuiteRoomSnapV1, type IslesBibleSuiteRoomSnapV1} from "./islesBibleSuiteRoomV1";
 import {createIslesVocalSenderV270, createIslesVocalStoreV270, parseIslesVocalPacketV270,
   type IslesVocalEventV270, type IslesVocalPacketV270, type IslesVocalViewV270} from "./islesVocalProtocolV270";
 import {ISLES_BIOMASK_NETWORK_LIMITS_V3, parseIslesBiomaskPacketV3, parseIslesBiomaskSnapshotV3,
@@ -90,7 +91,9 @@ export type IslesRealtimeMessageV1 =
   /** A blow of a hunter on another (islesHunterPvpV1): the target checks it again with its own state before taking it. */
   | {type: "hunterHit"; from: string; to: string; damage: number; weapon: string}
   /** The friendly fire of the room, set by the eldest (islesHunterPvpV1 setIslesHunterRoomCombatV1). */
-  | {type: "roomCombat"; from: string; friendlyFire: boolean};
+  | {type: "roomCombat"; from: string; friendlyFire: boolean}
+  /** The host's snapshot of the Bible suite (trials, events, siege), followed by the others (islesBibleSuiteRoomV1). */
+  | {type: "bibleSuite"; from: string; snap: IslesBibleSuiteRoomSnapV1};
 
 export type IslesRoomMissionStatusV1 = "started" | "step" | "done" | "failed";
 const MISSION_STATUSES: readonly IslesRoomMissionStatusV1[] = ["started", "step", "done", "failed"];
@@ -154,6 +157,11 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
   }
   if (event === "cordon" && Number.isInteger(payload.stage) && (payload.stage as number) >= 1 && (payload.stage as number) <= ISLES_ROOM_MAX_CORDON_STAGE_V1) {
     return {type: "cordon", from, stage: payload.stage as number};
+  }
+  if (event === "bibleSuite") {
+    if (Object.keys(payload).some(key => key !== "from" && key !== "snap")) return null;
+    const snap = parseIslesBibleSuiteRoomSnapV1(payload.snap);
+    return snap ? {type: "bibleSuite", from, snap} : null;
   }
   if (event === "hunterHit" || event === "roomCombat") {
     const pvp = islesHunterPvpParseV1(event, payload, pvpJson as unknown as IslesHunterPvpRulesV1);

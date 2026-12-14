@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T00:04:00Z",
+  "admittedAtUtc": "2026-12-13T22:48:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "9a63e1945f81baff99f1982dc958de95e8633063",
-  "sourceTree": "6dd71e76ab27932dd7bd963d64f999d85045c773",
+  "sourceCommit": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
+  "sourceTree": "5463ae413b120abd7461b9e2e4a8f2aa0f7cd6d4",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9154,
-    "entryBytes": 3616922266,
-    "bytes": 1767103,
-    "sha256": "75556a69fea5edc7576de95139aefa3ef77993f14abd749e1b2c09729e4abd1a",
-    "gitBlob": "6199fc54b6d65be8294441eaf3370acec5283045"
+    "files": 9175,
+    "entryBytes": 3617482633,
+    "bytes": 1770810,
+    "sha256": "40e16d85148374171b36848969060b4ff309ad5bac0dcbaacf16f4f1b7e35adb",
+    "gitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2"
   },
   "officialProduction": {
-    "workflowRunId": 49171859918,
-    "jobId": 151264268522,
-    "artifactId": 16704384280,
+    "workflowRunId": 49171855419,
+    "jobId": 151264253453,
+    "artifactId": 16701860718,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9a63e194/generator-receipt.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-a290a9ef/generator-receipt.json",
     "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 3ffa3e14"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
     "admittedSource": "3ffa3e145bc8a074a785652b0d44e32b5ed9e066",
     "inventoryGitBlob": "d2a76363ad535f2e59a71e29eda2d4a6a5f130bd",
-    "changedRows": 9,
-    "unchangedRows": 9143,
-    "added": 2,
+    "changedRows": 13,
+    "unchangedRows": 9139,
+    "added": 23,
     "removed": 0
   },
   "previousCurrentArchive": "bible-continuation-20261210/previous-current-3ffa3e14/",
-  "sourceChanges": "Official runtime inventory admitted after merging main into the AI and animation lot 2. 2 inventory rows are new, 9 change, 0 are removed.",
+  "sourceChanges": "Official runtime inventory admitted after merging main into the Bible suite. 23 inventory rows are new, 13 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
