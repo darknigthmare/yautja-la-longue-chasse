@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T17:07:00Z",
+  "admittedAtUtc": "2026-12-14T19:16:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "d8657c085db0c029bac4d3662c49f80cafdab9a6",
-  "sourceTree": "e70f5c873dca371e638e6e0c2d54ac461a10cf1f",
+  "sourceCommit": "6f2c1e148a7a96a2116fc7ffea454566ad757c30",
+  "sourceTree": "6cb395e431757d773a2b7f2d42b84983e1d7790a",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9180,
-    "entryBytes": 3617577250,
-    "bytes": 1771669,
-    "sha256": "0c3f60860133035a21c60137075dfeb9f352ac11c07723af22de9ca9436c101e",
-    "gitBlob": "7c5a050f61253ca78860bf696818c0e3b4773b3e"
+    "files": 9184,
+    "entryBytes": 3617626076,
+    "bytes": 1772361,
+    "sha256": "f207ba9dbd8e1e9bd01c9c3063c17530f0867e8c68042f0d70da9ce903444168",
+    "gitBlob": "0eff2a1b8684e772068618d97ac692ad30949bdc"
   },
   "officialProduction": {
-    "workflowRunId": 49340809338,
-    "jobId": 151835250488,
-    "artifactId": 16785097638,
+    "workflowRunId": 49368835602,
+    "jobId": 151935804938,
+    "artifactId": 16796899969,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d8657c08/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 6b36fcde"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-6f2c1e14/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d8657c08"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "6b36fcde771ea14ff47ad96c96be613652ccfa40",
-    "inventoryGitBlob": "d597f178b3ad09ccb64aa3e7fe26c10a1e03c997",
-    "changedRows": 5,
-    "unchangedRows": 9172,
-    "added": 3,
+    "admittedSource": "d8657c085db0c029bac4d3662c49f80cafdab9a6",
+    "inventoryGitBlob": "7c5a050f61253ca78860bf696818c0e3b4773b3e",
+    "changedRows": 6,
+    "unchangedRows": 9174,
+    "added": 4,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-6b36fcde/",
-  "sourceChanges": "On top of the admitted main inventory (#339 merged): the star chart lot 2 (map framed outside the HUD, Sensors drawer as an instrument readout, compact Corridors drawer) and the pure CSS module fix for the Next production build; main merged into the branch. 3 inventory rows are new, 5 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d8657c08/",
+  "sourceChanges": "On top of the admitted main inventory (#339 and #340 merged): The Isles billboard perch gets its real size (4 m x 3 m double-sided poster on a lattice gantry with a 6 m walkway), a footprint consistent with its drawing so the hunter no longer walks through it, and new tests; main merged into the branch. 4 inventory rows are new, 6 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
