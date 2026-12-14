@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9175,
-  "bytes": 3617482633,
+  "files": 9178,
+  "bytes": 3617545508,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -2215,8 +2215,8 @@
     },
     {
       "path": "app/game/GalaxyMapPanel.tsx",
-      "bytes": 94906,
-      "sha256": "32d25d54aabcd6461ef9b41fcfe0b1e5839d2a9627553c99fe6bda9a2dd4ab50"
+      "bytes": 111027,
+      "sha256": "ec0d211e7564ad09aa409e77ca7e597568e1f75958b6796bced4116c38768b00"
     },
     {
       "path": "app/game/GalaxyOperationalRadarV4.module.css",
@@ -4877,6 +4877,16 @@
       "path": "app/game/StationReadouts.module.css",
       "bytes": 2526,
       "sha256": "5b5137a48500e527c2d7acd61a5557b25ec15d76dab18647038e16efa2e70995"
+    },
+    {
+      "path": "app/game/StellarAtlasDrawerV1.tsx",
+      "bytes": 2970,
+      "sha256": "9312a07b7893cd2e20805d20ff47e0be4a950327b4d57e1ea4b594b1f2fee0a3"
+    },
+    {
+      "path": "app/game/StellarAtlasHudV1.module.css",
+      "bytes": 24181,
+      "sha256": "a9d22abecdb2d94831b748f96bb358351a88de1564d18c1f64ab07a11eb5bbd2"
     },
     {
       "path": "app/game/SuccessionReviewPanelV6.module.css",
@@ -16062,6 +16072,11 @@
       "path": "app/game/systems/stationRoomServicesV7.ts",
       "bytes": 5805,
       "sha256": "f6c812a80924dd434f0be68e9ffb0eca75388025e08b066b4aaba9d8ef3b7bf1"
+    },
+    {
+      "path": "app/game/systems/stellarAtlasHudV1.ts",
+      "bytes": 19547,
+      "sha256": "b75f6a12135a4faa25f361e4f299022c2000f3656004652dbf70d9b222ce1bda"
     },
     {
       "path": "app/game/systems/successionV6.ts",
@@ -40300,8 +40315,8 @@
     },
     {
       "path": "scripts/qa-hunt-campaign-browser-v112.mjs",
-      "bytes": 56211,
-      "sha256": "a8bcafa30a8569b74dde705ad338d37ac9d6edbca6f638c4149c954bb3f04909"
+      "bytes": 56225,
+      "sha256": "84a6915d67aa45db817f50419106cbf311eb331efbf27a667d6a522a70191a53"
     },
     {
       "path": "scripts/qa-hunt-carry-visibility-v278.mjs",
@@ -40720,8 +40735,8 @@
     },
     {
       "path": "scripts/qa-oseris-trophy-return-20261128.mjs",
-      "bytes": 53684,
-      "sha256": "9df6390cb803892cdd09b6222c17046795cb217eb1629943b9226fcf277a1be7"
+      "bytes": 53698,
+      "sha256": "88900717facfe8a94292d9eecd3c031ef72f6653343208edb3f54b8edbeb3551"
     },
     {
       "path": "scripts/qa-outer-inspection-browser.mjs",
@@ -40750,8 +40765,8 @@
     },
     {
       "path": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
-      "bytes": 26613,
-      "sha256": "937bd65899df833502a14eb7b7353534aa8a2f5477d14595f59dcf157efaddb2"
+      "bytes": 26627,
+      "sha256": "095a05f47774302a623c846096e16b596c7f092b32c73187393acc71224e8064"
     },
     {
       "path": "scripts/qa-phg-native-art-v280.mjs",
@@ -40995,8 +41010,8 @@
     },
     {
       "path": "scripts/qa-skinning-canopy-durable-browser-20261109.mjs",
-      "bytes": 64061,
-      "sha256": "6455226d6c0894b7c1b54a23740f42ce429568379f869975c7cbebf18e29e5e5"
+      "bytes": 64075,
+      "sha256": "8bc69340cd6914123a5ac351ce281131c4bdc9cb61878912b6a0ed33360d474d"
     },
     {
       "path": "scripts/qa-space-itinerary-v159.mjs",
