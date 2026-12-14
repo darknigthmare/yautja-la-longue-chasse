@@ -65,7 +65,7 @@
 
 /* Vitals and weapon: chamfered clusters in the lower corners (isometric view). */
 .vitals,.weapon{position:absolute;bottom:var(--ih-bottom-band);display:grid;gap:5px;padding:8px 10px;background:linear-gradient(90deg,var(--ih-surface),var(--ih-surface-soft));
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:opacity var(--ih-dur-fade) var(--ih-ease);text-shadow:var(--ih-text-shadow)}
+  box-sizing:border-box;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:opacity var(--ih-dur-fade) var(--ih-ease);text-shadow:var(--ih-text-shadow)}
 .vitals{right:calc(12px + var(--ih-weapon-width) + 8px);width:calc(210px * var(--ih-scale,1))}
 .weapon{right:12px;width:var(--ih-weapon-width);background:linear-gradient(270deg,var(--ih-surface),var(--ih-surface-soft));justify-items:end;text-align:right}
 .gauge{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;width:100%}
@@ -169,3 +169,11 @@
 @media(max-width:720px){.glyphRow{display:none}.toasts{bottom:auto;top:calc(var(--ih-top-band) + 92px)}}
 @media(prefers-reduced-motion:reduce){.toast{animation:none}}
 @media(forced-colors:active){.visor{display:none}}
+/* Short landscape screens (phones): compact vitals and weapon clusters. */
+@media(max-height:480px){
+  .vitals{width:calc(160px * var(--ih-scale,1));gap:2px;padding:4px 8px}
+  .gaugeLabel{min-width:0;font-size:calc(var(--ih-text-xs) * .85 * var(--ih-scale,1))}
+  .weapon{gap:2px;padding:4px 8px}
+  .weaponCount b{font-size:calc(var(--ih-text-lg) * var(--ih-scale,1))}
+  .corner{width:20px;height:20px}
+}

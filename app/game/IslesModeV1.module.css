@@ -349,14 +349,15 @@
 .play[data-isles-hud-layout=biomask] .drawer:not([open]),.play[data-isles-hud-layout=biomask] .drawer>summary{display:none}
 .play[data-isles-hud-layout=biomask] .drawer>:is(.status,.team){opacity:1;border-left:2px solid var(--ih-line-strong);animation:islesHudCardIn var(--ih-dur-base) var(--ih-ease) both}
 .play[data-isles-hud-layout=biomask] .drawer>.team{border-left:0;border-right:2px solid var(--ih-line-strong)}
-.play[data-isles-hud-layout=biomask]:not([data-isles-presentation^=fps]) .drawer>.team{right:60px}
+.play[data-isles-hud-layout=biomask]:not([data-isles-presentation^=fps]) .drawer>.team{right:76px}
 .play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .drawer{top:var(--isles-hud-top,60px)}
-.play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .fpsObjectiveDetails.drawer{right:60px}
+.play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .fpsObjectiveDetails.drawer{right:76px}
 .play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=etat]) .chipDetail{display:none}
 .play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=etat]) .biomaskPanel{display:none}
 .play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=clan]) .clanDrawer [data-isles-bible]{display:none}
-.play[data-isles-hud-layout=biomask] .clanDrawer [data-isles-bible]{right:60px}
+.play[data-isles-hud-layout=biomask] .clanDrawer [data-isles-bible]{right:76px}
 .play[data-isles-hud-layout=biomask] .footer .log{display:none}
+.play[data-isles-hud-layout=biomask]{--isles-suite-top:calc(var(--isles-hud-top,60px) + 78px)}
 .play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=aide]) .keys{display:none}
 .play[data-isles-hud-drawer=aide] :is(.keys,.hudKeys){display:block;max-width:min(760px,calc(100% - 470px));padding:8px 12px;background:var(--ih-surface-strong);border-left:2px solid var(--ih-objective);color:var(--ih-ink);line-height:1.7;pointer-events:auto}
 .play[data-isles-hud-drawer=aide] .hudKeys{color:var(--ih-objective);font-size:var(--ih-text-xs);letter-spacing:.04em}
@@ -367,9 +368,9 @@
 .play[data-isles-hud-layout=biomask] .abilityKey{display:inline-block;min-width:1.2em;text-align:center;font-family:var(--ih-font-mono);font-size:.62rem;color:var(--ih-objective);border-color:var(--ih-line-strong)}
 .play[data-isles-hud-layout=biomask][data-isles-hud-device=touch] .abilityBar button{min-height:42px}
 .play[data-isles-hud-layout=biomask] .rail{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:4px;pointer-events:auto}
-.rail button{display:grid;justify-items:center;gap:1px;min-width:44px;min-height:40px;padding:4px 5px;border:0;border-right:2px solid var(--ih-line-strong);border-radius:0;background:var(--ih-surface-soft);color:var(--ih-ink-dim);
+.rail button{display:grid;justify-items:center;gap:1px;min-width:60px;min-height:40px;padding:4px 5px;border:0;border-right:2px solid var(--ih-line-strong);border-radius:0;background:var(--ih-surface-soft);color:var(--ih-ink-dim);
   font:600 .58rem/1.1 var(--ih-font-ui);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background var(--ih-dur-fast) var(--ih-ease),color var(--ih-dur-fast) var(--ih-ease)}
-.rail button span{max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail button span{white-space:nowrap}
 .rail button kbd{font-family:var(--ih-font-mono);font-size:.56rem;border:0;color:var(--ih-ink-faint)}
 .rail button:hover:not(:disabled),.rail button[aria-expanded=true]{background:var(--ih-surface);color:var(--ih-ink);border-right-color:var(--ih-accent)}
 .rail button:focus-visible{outline:2px solid var(--ih-focus);outline-offset:2px}
@@ -380,3 +381,4 @@
 .play[data-isles-hud-tint=uv] :is(.topbar,.footer,.rail,.drawer){--ih-ink:var(--ih-tint-ink-uv);--ih-line-strong:var(--ih-tint-line-uv)}
 @media(max-width:760px){.contextStack{max-width:calc(100% - 70px)}.play[data-isles-hud-drawer=aide] :is(.keys,.hudKeys){max-width:calc(100% - 70px)}}
 @media(prefers-reduced-motion:reduce){.contextCard,.play[data-isles-hud-layout=biomask] .drawer>:is(.status,.team),.play[data-isles-hud-layout=biomask] .abilityBar{animation:none}}
+.play[data-isles-hud-layout=biomask] :is(.touchMove,.fieldControls,.contextStack){justify-self:start}

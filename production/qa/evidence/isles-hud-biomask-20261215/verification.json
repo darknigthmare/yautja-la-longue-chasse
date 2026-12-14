@@ -1,0 +1,201 @@
+{
+  "story": "ISLES-HUD-BIOMASK-V2",
+  "startedAt": "2026-12-14T19:57:39.785Z",
+  "checks": [
+    {
+      "name": "1280×720 default Bio-mask screen: no overlap, ≥ 70 % clear",
+      "status": "PASS",
+      "evidence": {
+        "viewport": "1280x720",
+        "clear": 85.6,
+        "rects": [
+          "BUTTON:Quitter @12,12,79,28",
+          "islesPause:Pause @97,12,65,28",
+          "Mode photo: @168,10,43,31",
+          "Alerte 0 sur 5 · Aucune recherche:Alerte 0 @217,12,159,27",
+          "islesPlace:Verdant · jungle · 9.1 L @382,13,223,25",
+          "group:ONON315Calme @450,53,380,69",
+          "group:Santé100 %Énergie100 %En @850,623,210,85",
+          "group:Combistick1 @1068,646,200,62",
+          "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai @1204,274,68,172",
+          "islesHuntRead:G lire les contrats grav @12,660,440,28",
+          "islesSuiteRadio:Radio des Îles — Acciden @356,128,569,27",
+          "islesSuiteObjective:Objectif · Tourner la vu @330,224,620,33",
+          "islesSuiteToggle:Bible @1211,608,57,28"
+        ],
+        "overlaps": [],
+        "layout": "biomask",
+        "drawer": "none",
+        "abilities": "hidden",
+        "device": "keyboard"
+      }
+    },
+    {
+      "name": "contextual card or prompt appears while it serves",
+      "status": "PASS",
+      "evidence": {
+        "texts": [
+          "G lire les contrats gravés ici"
+        ]
+      }
+    },
+    {
+      "name": "État drawer (F2) shows the detailed status, then closes with Escape",
+      "status": "PASS",
+      "evidence": {
+        "drawer": "etat",
+        "after": {
+          "drawer": "none",
+          "paused": "false"
+        }
+      }
+    },
+    {
+      "name": "Contrats drawer (F3) and the rail button",
+      "status": "PASS",
+      "evidence": {
+        "board": "Contrats du jourÀ lire à l’autel de Verdant ou au repaire d’une île.PrimeLe Prédicateur · Piste cachée · 2.4 km · 300Pri"
+      }
+    },
+    {
+      "name": "ability bar shows while ² (Backquote) is held, and its buttons act",
+      "status": "PASS",
+      "evidence": {
+        "visibleButtons": 19,
+        "vision": [
+          "normal",
+          "thermal"
+        ]
+      }
+    },
+    {
+      "name": "key help (F1)",
+      "status": "PASS",
+      "evidence": {
+        "help": "Interface du biomask · F2 État F3 Contrats F4 Saison et clan F1 Aide · maintenir ² aptitudes · Échap ferme le tiroir"
+      }
+    },
+    {
+      "name": "1920×1080 default screen",
+      "status": "PASS",
+      "evidence": {
+        "clear": 94.3,
+        "overlaps": []
+      }
+    },
+    {
+      "name": "full HUD preference from the pause menu",
+      "status": "PASS",
+      "evidence": {
+        "clear": 58,
+        "stored": "{\"visibility\":\"contextual\",\"scale\":1,\"lens\":true,\"layout\":\"full\"}"
+      }
+    },
+    {
+      "name": "844×390 touch: ability bar and move pad visible, drawers by the rail",
+      "status": "PASS",
+      "evidence": {
+        "clear": 34.8,
+        "overlaps": [
+          [
+            "group:Santé100 %Énergie100 %En",
+            "Déplacement tactile:↑←↓→Course"
+          ],
+          [
+            "group:Combistick1",
+            "Déplacement tactile:↑←↓→Course"
+          ],
+          [
+            "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai",
+            "islesSuiteToggle:Bible"
+          ],
+          [
+            "islesHuntRead:G lire les contrats grav",
+            "islesHudNotices:Saison : L’ouragan (Salt"
+          ],
+          [
+            "Commandes de chasse:Biomask · 100/100 · conn",
+            "Aptitudes:SautEspaceBondBFrappeEAr"
+          ],
+          [
+            "Commandes de chasse:Biomask · 100/100 · conn",
+            "islesHudNotices:Saison : L’ouragan (Salt"
+          ],
+          [
+            "Commandes de chasse:Biomask · 100/100 · conn",
+            "islesSuiteObjective:Objectif · Tourner la vu"
+          ],
+          [
+            "Aptitudes:SautEspaceBondBFrappeEAr",
+            "islesHudNotices:Saison : L’ouragan (Salt"
+          ],
+          [
+            "Aptitudes:SautEspaceBondBFrappeEAr",
+            "islesSuiteObjective:Objectif · Tourner la vu"
+          ],
+          [
+            "islesHudNotices:Saison : L’ouragan (Salt",
+            "islesSuiteObjective:Objectif · Tourner la vu"
+          ]
+        ],
+        "rects": [
+          "BUTTON:Quitter @12,12,79,28",
+          "islesPause:Pause @97,12,65,28",
+          "Mode photo: @168,10,43,31",
+          "Alerte 0 sur 5 · Aucune recherche:Alerte 0 @217,12,159,27",
+          "islesPlace:Verdant · jungle · 9.1 L @382,13,223,25",
+          "group:ONON315Calme @272,53,300,69",
+          "group:Santé100 %Énergie100 %En @464,316,160,62",
+          "group:Combistick1 @632,335,200,43",
+          "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai @768,109,68,172",
+          "islesHuntRead:G lire les contrats grav @12,218,350,28",
+          "Commandes de chasse:Biomask · 100/100 · conn @12,260,350,64",
+          "Déplacement tactile:↑←↓→Course @12,338,820,42",
+          "Aptitudes:SautEspaceBondBFrappeEAr @12,260,350,64",
+          "islesHudNotices:Saison : L’ouragan (Salt @142,214,560,53",
+          "islesSuiteRadio:Radio des Îles — Acciden @232,128,380,42",
+          "islesSuiteObjective:Objectif · Tourner la vu @232,259,380,33",
+          "islesSuiteToggle:Bible @775,278,57,28"
+        ]
+      }
+    }
+  ],
+  "captures": [
+    "1280-01-defaut.jpg",
+    "1280-02-contextuel.jpg",
+    "1280-03-tiroir-etat.jpg",
+    "1280-04-tiroir-contrats.jpg",
+    "1280-05-aptitudes.jpg",
+    "1280-06-aide-touches.jpg",
+    "1920-01-defaut.jpg",
+    "1280-07-hud-complet.jpg",
+    "844-01-defaut-tactile.jpg",
+    "844-02-tiroir-etat.jpg"
+  ],
+  "errors": [],
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-14T19:58:19.028Z"
+}

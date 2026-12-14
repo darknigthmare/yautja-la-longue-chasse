@@ -55,11 +55,11 @@ export const ISLES_HUD_ELEMENTS_V2: readonly IslesHudElementV2[] = Object.freeze
 export const islesHudTierV2 = (id: string): IslesHudTierV2 | null => ISLES_HUD_ELEMENTS_V2.find(item => item.id === id)?.tier ?? null;
 
 /** Drawers in rail order, with their French label and key. */
-export const ISLES_HUD_DRAWERS_V2: readonly {id: IslesHudDrawerV2; label: string; code: string}[] = Object.freeze([
-  {id: "etat", label: "État", code: ISLES_HUD_KEYS_V2.etat},
-  {id: "contrats", label: "Contrats", code: ISLES_HUD_KEYS_V2.contrats},
-  {id: "clan", label: "Saison et clan", code: ISLES_HUD_KEYS_V2.clan},
-  {id: "aide", label: "Aide", code: ISLES_HUD_KEYS_V2.help},
+export const ISLES_HUD_DRAWERS_V2: readonly {id: IslesHudDrawerV2; label: string; short: string; code: string}[] = Object.freeze([
+  {id: "etat", label: "État", short: "État", code: ISLES_HUD_KEYS_V2.etat},
+  {id: "contrats", label: "Contrats", short: "Contrats", code: ISLES_HUD_KEYS_V2.contrats},
+  {id: "clan", label: "Saison et clan", short: "Clan", code: ISLES_HUD_KEYS_V2.clan},
+  {id: "aide", label: "Aide", short: "Aide", code: ISLES_HUD_KEYS_V2.help},
 ]);
 
 /** The drawer a key opens, or null. */

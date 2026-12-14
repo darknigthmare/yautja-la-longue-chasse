@@ -951,7 +951,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {hud&&!photo&&<nav className={styles.rail} data-isles-hud-rail aria-label="Tiroirs du biomask">
       {ISLES_HUD_DRAWERS_V2.filter(item => item.id !== "clan" || !!w?.bible).filter(item => item.id !== "contrats" || !!(r || f || w?.hunt)).map(item =>
         <button type="button" key={item.id} data-isles-hud-drawer-toggle={item.id} aria-expanded={hudDrawer === item.id} disabled={paused}
-          onClick={() => { setHudDrawer(open => toggleIslesHudDrawerV2(open, item.id)); }}><span>{item.label}</span><kbd aria-hidden="true">{item.code}</kbd></button>)}
+          aria-label={item.label + " (" + item.code + ")"} onClick={() => { setHudDrawer(open => toggleIslesHudDrawerV2(open, item.id)); }}><span>{item.short}</span><kbd aria-hidden="true">{item.code}</kbd></button>)}
     </nav>}
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
