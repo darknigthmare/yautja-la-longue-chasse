@@ -588,6 +588,10 @@ Depuis le 28 novembre, l’îlot a quatre zones (`islesArchipelagoV1.json`) et s
 | I.3 Laboratoire d’ARGOS | industrie | 4 agents d’ARGOS, 2 chercheurs | 4 agents d’ARGOS | vue thermique : le camouflage ne protège qu’à distance |
 | I.4 Piste d’Ironhook | aérodrome | 3 soldats, 1 pilote | 2 soldats | la piste est à découvert ; les hangars cachent |
 
+**Hors de l'îlot : le sergent Malek (I-PNJ-18).** Ce sergent de la garnison vend des fusils aux contrebandiers, de nuit, à la cabane du Rocher aux Mouettes (GR.1). Il est armé : c'est une proie digne, comme les deux contrebandiers qui l'accompagnent. Le pêcheur de la cabane reste interdit. Le joueur apprend son nom par la radio de la garnison : « Sergent Malek, vous n'êtes pas à votre poste. » Le carnet pris sur lui donne la ronde de la digue d'Ironhook (mission SU-MOU-01, drapeau `intel-mouettes`). Ajouté le 13 décembre 2026.
+
+**Nihon : l'étape du cordon.** C'est la mission SU-NIH-02 « Le dernier cordon » (décision du 13 décembre 2026, 2e série). ARGOS y garde son dernier relais au phare du sud (15.7), avec des agents armés ; les chercheurs restent interdits. Le drapeau `nihon-cordon-down` lève la surveillance de l'île, puis la légendaire Lune-Fendue peut apparaître de nuit.
+
 ### 7.18 Entrées interdites
 
 Entrer dans ces zones met l’alerte au moins à ce niveau, sans témoin (`people.restricted`, rayon 180 m autour de l’ancre ; une alerte plus haute n’est jamais baissée).

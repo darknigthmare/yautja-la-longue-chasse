@@ -66,6 +66,15 @@ const POLAR_MODULES = [-60, 0, 60];
 /** The wreck lies askew, 25° off the axis of its place. */
 const WRECK_COS = Math.cos(25 * Math.PI / 180), WRECK_SIN = Math.sin(25 * Math.PI / 180);
 
+/** Roof band of the stadium bowl (bowl ratio from which the roof starts, its height) and height of its floodlight masts. */
+const STADIUM_ROOF = {from: 0.9, height: 33, mast: 48};
+/** Floodlight masts of the stadium, in tiles, at the diagonals of the bowl (centre −95, 0; half-axes 78 × 60) × 1.1. */
+const STADIUM_MASTS: readonly [number, number][] = [[-34, -47], [-156, -47], [-34, 47], [-156, 47]];
+/** Upper line of the cable car of Mount Hollow, on the plateau of the lookout (2.2), in tiles: lower station, four pylons,
+ * upper station. Its own short line (K1 itself is left as it is); heights above the terrace of the zone (ISLES-BIBLE-SUITE-2). */
+const SUMMIT_CABLE = {lower: {u: -70, v: 80, half: [5, 4] as const, height: 6}, pylons: [[-64, 60, 12], [-58, 40, 18], [-52, 20, 24], [-46, 0, 30]] as const,
+  upper: {u: -40, v: -20, half: [5, 4] as const, height: 36}};
+
 /** Tile of a feature at local coordinates, or null where the natural ground stays. `onLand` is false over the sea. */
 export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: number, seed: number, onLand: boolean): IslesWorldTileV1 | null {
   const u = Math.round(uf), v = Math.round(vf), d = Math.hypot(u, v), R = ISLES_FEATURE_RADIUS_V1[kind];
@@ -94,7 +103,11 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
       // An American-football bowl, a baseball park with its diamond, and their car parks.
       const bowl = Math.hypot((u + 95) / 78, v / 60), park = Math.hypot((u - 110) / 56, (v + 30) / 56);
       if (bowl < 0.52) return mod(u + 95, 12) === 0 ? g("road") : g("grass");
+      // The roof of the stands (« le toit du stade », I-AN-44): a flat band over the outer tier, and four floodlight masts at
+      // its diagonals, outside the bowl (ISLES-BIBLE-SUITE-2).
+      if (bowl >= STADIUM_ROOF.from && bowl < 1) return g("building", STADIUM_ROOF.height);
       if (bowl < 1) return g("building", step3(6 + (bowl - 0.52) / 0.48 * 24));
+      if (STADIUM_MASTS.some(([mu, mv]) => Math.abs(u - mu) <= 1 && Math.abs(v - mv) <= 1)) return g("pillar", STADIUM_ROOF.mast);
       if (park < 0.6) return Math.abs(u - 110) + Math.abs(v + 30) < 14 ? g("sand") : g("grass");
       if (park < 1) return u - 110 + v + 30 > 20 ? g("grass") : g("building", step3(6 + (park - 0.6) / 0.4 * 15));
       // A small ground beside the big ones (« petit terrain de base ball »).
@@ -350,6 +363,10 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
         if (u > 0 && u < 60 && v > -48 && v < -6 && Math.abs(v + 6 - (u / 60) * -42) < 1.5) return g("mud");
       }
       if (Math.abs(u) < 2 && Math.abs(v) < 2) return g("pillar", 21);
+      // The upper line of the cable car: stations and pylons a hunter climbs (trial « Le téléphérique »).
+      for (const station of [SUMMIT_CABLE.lower, SUMMIT_CABLE.upper])
+        if (Math.abs(u - station.u) <= station.half[0] && Math.abs(v - station.v) <= station.half[1]) return g("building", station.height);
+      for (const [pu, pv, ph] of SUMMIT_CABLE.pylons) if (Math.abs(u - pu) <= 1 && Math.abs(v - pv) <= 1) return g("pillar", ph);
       if (box(u, v, 6, 20, -10, 3)) return g("roof", 6);
       if (box(u, v, -30, -24, 14, 18) || box(u, v, -16, -10, 22, 26) || box(u, v, -30, -24, 28, 32)) return g("roof", 3.5);
       if (Math.hypot(u + 20, v - 24) < 3) return g("rock", 0.5);
