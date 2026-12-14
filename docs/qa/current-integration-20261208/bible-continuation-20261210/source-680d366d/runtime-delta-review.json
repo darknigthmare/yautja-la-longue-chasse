@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "680d366dd6e1bacf4a3b1003966eea7f8c80b9e9",
+  "sourceTree": "afd369f44b402a0e9d6b22fab785f0c38abd4698",
+  "pathsInGitDiff": 5,
+  "checkedRuntimeFiles": 5,
+  "unchanged": 9168,
+  "changed": {
+    "tests/space-boarding-v216.test.mjs": {
+      "bytes": 10203,
+      "sha256": "4ac1d3286e3ac5588033a4fea76dd461febd2dd79618898537dd10b891d567e8",
+      "gitBlob": "b4c0702f18dca81c5a61069bee397520db4b1796"
+    },
+    "app/game/GameClient.tsx": {
+      "bytes": 780064,
+      "sha256": "901845a7fd3680bf64192bdd2932dc447b0e4c3d5e9655848607c517887d91f3",
+      "gitBlob": "ee9cfe36ce659dec6dfb70a86429b6108aeb66c3"
+    },
+    "app/game/ClanShipOperationsPanel.tsx": {
+      "bytes": 41692,
+      "sha256": "9aef7b83f98a60ff22ab2cf3cee9b2129c08c8e427e316001013544c2bb3e2fe",
+      "gitBlob": "3f61c7b6ef897181b6d150fe895003684de0cef0"
+    },
+    "scripts/helpers/clan-space-boarding.mjs": {
+      "bytes": 20066,
+      "sha256": "43e4d0e1cd3c6ef58d96cc32044a684e727a54988691b0fa05e9080c930eba28",
+      "gitBlob": "375d62308db22c501aff474e088d36a5084759d8"
+    },
+    ".github/workflows/clan-ship-docking.yml": {
+      "bytes": 10554,
+      "sha256": "e1b3d29a0274f5f78f209fa446c7fa25856bf9e9b2b13e65427f0aa6d296451d",
+      "gitBlob": "123a5ade2b9cef16da0cf5ff57d1b944ece7eebf"
+    }
+  },
+  "added": {},
+  "removed": 0
+}

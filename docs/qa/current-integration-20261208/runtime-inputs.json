@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9173,
-  "bytes": 3617254885,
+  "bytes": 3617259688,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -65,8 +65,8 @@
     },
     {
       "path": ".github/workflows/clan-ship-docking.yml",
-      "bytes": 10345,
-      "sha256": "35ea1f052f55cdd2aa7c89e2e9b58a9c302001768ca0ea1374caaf85d4407fe3"
+      "bytes": 10554,
+      "sha256": "e1b3d29a0274f5f78f209fa446c7fa25856bf9e9b2b13e65427f0aa6d296451d"
     },
     {
       "path": ".github/workflows/clan-war-geo-ai-v126.yml",
@@ -1145,8 +1145,8 @@
     },
     {
       "path": "app/game/ClanShipOperationsPanel.tsx",
-      "bytes": 41633,
-      "sha256": "489c6c5a892d825fc83e0483e89b9a30159337f9bbfdef3f03e05f4fd4374409"
+      "bytes": 41692,
+      "sha256": "9aef7b83f98a60ff22ab2cf3cee9b2129c08c8e427e316001013544c2bb3e2fe"
     },
     {
       "path": "app/game/ClanShipReturnEscortScene.module.css",
@@ -2245,8 +2245,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 779710,
-      "sha256": "48d833a8781010ab096b4a5f17189359ed28dbefb75255376c3799207772f6eb"
+      "bytes": 780064,
+      "sha256": "901845a7fd3680bf64192bdd2932dc447b0e4c3d5e9655848607c517887d91f3"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -39335,8 +39335,8 @@
     },
     {
       "path": "scripts/helpers/clan-space-boarding.mjs",
-      "bytes": 17135,
-      "sha256": "819797c976758cc81cdb136d57e85c92858508e2abb091a19f82f92cd8070366"
+      "bytes": 20066,
+      "sha256": "43e4d0e1cd3c6ef58d96cc32044a684e727a54988691b0fa05e9080c930eba28"
     },
     {
       "path": "scripts/helpers/npc-medical-fixture-v115.mjs",
@@ -45550,8 +45550,8 @@
     },
     {
       "path": "tests/space-boarding-v216.test.mjs",
-      "bytes": 8953,
-      "sha256": "a6d09f0c7ba0a70ee9f244e576ab110872b72560b67ff3f2f76a8928db419b27"
+      "bytes": 10203,
+      "sha256": "4ac1d3286e3ac5588033a4fea76dd461febd2dd79618898537dd10b891d567e8"
     },
     {
       "path": "tests/space-itineraries-v3.test.mjs",

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-14T00:19:35Z",
+  "baseCommit": "48f32c6fcf2fc7230fbd7f1ecd69b12e26f3f0a0",
+  "sourceCommit": "7e425fd11dce16fafb4af14da7de2787b3cddf27",
+  "sourceTree": "9d9509df7b28a8c38f5f1236d3f67cc5b0edf69a",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9173,
+    "entryBytes": 3617254885,
+    "bytes": 1770418,
+    "sha256": "07b1ba95eec026617e3a8833f4ae90aed907e4f3317ccccf0b1e221206d16682",
+    "gitBlob": "709f35d8d699371309e8dd89d30a1e2473114267"
+  },
+  "officialProduction": {
+    "workflowRunId": 49181605505,
+    "jobId": 151295570916,
+    "artifactId": 16705367625,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-7e425fd1/generator-receipt.json"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
+    "inventoryGitBlob": "47a6b550059cd3e4d17d6bf09ef59f549ceeb4c3",
+    "changedRows": 1,
+    "unchangedRows": 9172,
+    "added": 0,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-0320d1c7/",
+  "sourceChanges": "Playwright uses the native resume button when the opening has preserved an interrupted session. Pod keyboard fixture tests do not enter the runtime inventory.",
+  "publicationChanges": "Review and inventory only. No change to the reviewed inputs.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}
