@@ -31,6 +31,22 @@ test("drawers: one side and one bottom at a time, Escape closes the latest first
   assert.equal(reduce(state, { type: "escape" }), state, "Escape with nothing open is a no-op");
 });
 
+test("drawers: a short screen keeps only the latest drawer", () => {
+  assert.equal(hud.stellarCompactHudV1(390), true);
+  assert.equal(hud.stellarCompactHudV1(hud.STELLAR_COMPACT_HEIGHT_V1), true);
+  assert.equal(hud.stellarCompactHudV1(720), false);
+  assert.equal(hud.stellarCompactHudV1(0), false, "an unmeasured stage is not compact");
+  const both = reduce(closed, { type: "open", id: "releve" }, { type: "open", id: "couloirs" });
+  const single = reduce(both, { type: "single" });
+  assert.deepEqual(single, { side: null, bottom: "couloirs", order: ["couloirs"] });
+  assert.equal(reduce(single, { type: "single" }), single, "unchanged identity");
+  const sideLast = reduce(closed, { type: "open", id: "couloirs" }, { type: "open", id: "capteurs" }, { type: "single" });
+  assert.deepEqual(sideLast, { side: "capteurs", bottom: null, order: ["capteurs"] });
+  assert.equal(reduce(closed, { type: "single" }), closed);
+  const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
+  assert.match(map, /stellarCompactHudV1\(hudLayout\.height\)/, "the map applies the compact rule to its measured stage");
+});
+
 test("drawers: toggle, close, outside click and unchanged identity", () => {
   let state = reduce(closed, { type: "toggle", id: "theatres" });
   assert.equal(state.side, "theatres");

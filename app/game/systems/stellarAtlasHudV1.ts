@@ -91,7 +91,17 @@ export type StellarDrawerActionV1 =
   | { readonly type: "close"; readonly id: StellarDrawerIdV1 }
   | { readonly type: "escape" }
   | { readonly type: "outside" }
-  | { readonly type: "reconcile"; readonly context: StellarHudContextV1 };
+  | { readonly type: "reconcile"; readonly context: StellarHudContextV1 }
+  /** Short screens (phone in landscape): keep only the latest drawer. */
+  | { readonly type: "single" };
+
+/** Below this stage height the chart keeps a single drawer open (phone in landscape). */
+export const STELLAR_COMPACT_HEIGHT_V1 = 560;
+
+/** True when a stage of this height uses the compact HUD (one drawer at a time). */
+export function stellarCompactHudV1(stageHeight: number): boolean {
+  return stageHeight > 0 && stageHeight <= STELLAR_COMPACT_HEIGHT_V1;
+}
 
 /** True when the drawer has something to show in this chart context. */
 export function stellarDrawerAvailableV1(id: StellarDrawerIdV1, context: StellarHudContextV1): boolean {
@@ -153,6 +163,12 @@ export function reduceStellarDrawersV1(
     }
     case "outside":
       return state.order.length ? STELLAR_DRAWERS_CLOSED_V1 : state;
+    case "single": {
+      const latest = state.order[state.order.length - 1];
+      return state.order.length > 1 && latest
+        ? { side: state.side === latest ? latest : null, bottom: state.bottom === latest ? latest : null, order: [latest] }
+        : state;
+    }
     case "reconcile": {
       let next = state;
       for (const id of state.order) {

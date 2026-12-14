@@ -79,6 +79,7 @@ import {
   stellarTopDrawerV1,
   stellarZoomedPointV1,
   stellarGlyphCounterScaleV1,
+  stellarCompactHudV1,
   type StellarChartPointV1,
   type StellarContextCardV1,
   type StellarRectV1,
@@ -1129,7 +1130,15 @@ export default function GalaxyMapPanel({
     portActive: portDockedV6,
   };
   // Drawers that no longer apply (level change, undock) close at render time.
-  const shownDrawers = reduceStellarDrawersV1(drawers, { type: "reconcile", context: hudContext });
+  const [hudLayout, setHudLayout] = useState<{ width: number; height: number; occluders: readonly StellarRectV1[] }>(
+    { width: 0, height: 0, occluders: [] });
+  // Phone in landscape: one drawer at a time, the chart keeps the rest of the view.
+  const compactHud = stellarCompactHudV1(hudLayout.height);
+  const reconciledDrawers = reduceStellarDrawersV1(drawers, { type: "reconcile", context: hudContext });
+  const shownDrawers = compactHud ? reduceStellarDrawersV1(reconciledDrawers, { type: "single" }) : reconciledDrawers;
+  useEffect(() => {
+    if (compactHud) dispatchDrawer({ type: "single" });
+  }, [compactHud, drawers]);
   const drawerOpen = (id: StellarDrawerIdV1) => stellarDrawerOpenV1(shownDrawers, id);
   const toggleDrawer = (id: StellarDrawerIdV1) => {
     if (suspendedRef.current) return;
@@ -1168,8 +1177,6 @@ export default function GalaxyMapPanel({
   // Chart framing: HUD surfaces (bar panels, map scale, open drawers, locked
   // card) are measured in stage pixels; the chart layer is then scaled/panned
   // just enough that no selectable point sits under them.
-  const [hudLayout, setHudLayout] = useState<{ width: number; height: number; occluders: readonly StellarRectV1[] }>(
-    { width: 0, height: 0, occluders: [] });
   const lockedCardRectRef = useRef<StellarRectV1 | null>(null);
   const measureHudLayout = useCallback(() => {
     const root = rootRef.current;
@@ -1241,6 +1248,7 @@ export default function GalaxyMapPanel({
       aria-hidden={suspended || undefined} data-suspended={suspended}
       data-stellar-hud-v1 data-level={state.level}
       data-bottom-open={shownDrawers.bottom !== null}
+      data-compact-hud={compactHud || undefined}
       data-side-edge={shownDrawers.side ? STELLAR_DRAWERS_V1.find(({ id }) => id === shownDrawers.side)?.edge : undefined}
       data-side-wide={shownDrawers.side === "theatres" || undefined}
       style={stellarHudCssVarsV1() as CSSProperties}
