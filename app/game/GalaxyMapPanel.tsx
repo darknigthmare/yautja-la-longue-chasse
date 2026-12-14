@@ -72,9 +72,15 @@ import {
   stellarContextCardV1,
   stellarDrawerAvailableV1,
   stellarDrawerOpenV1,
+  STELLAR_CHART_FIT_V1,
+  STELLAR_CHART_FRAMING_IDENTITY_V1,
+  stellarChartFramingCachedV1,
   stellarHudCssVarsV1,
   stellarTopDrawerV1,
+  stellarZoomedPointV1,
+  type StellarChartPointV1,
   type StellarContextCardV1,
+  type StellarRectV1,
   type StellarDrawerIdV1,
   type StellarHudContextV1,
 } from "./systems/stellarAtlasHudV1";
@@ -1156,6 +1162,74 @@ export default function GalaxyMapPanel({
   const lockedTitle = previewBody?.name ?? previewSystem?.name ?? previewSector?.name ?? activeItem?.label ?? null;
   const lockedDescription = previewBody?.summary ?? previewSystem?.description ?? previewSector?.description ?? activeItem?.detail ?? null;
 
+  // Chart framing: HUD surfaces (bar panels, map scale, open drawers, locked
+  // card) are measured in stage pixels; the chart layer is then scaled/panned
+  // just enough that no selectable point sits under them.
+  const [hudLayout, setHudLayout] = useState<{ width: number; height: number; occluders: readonly StellarRectV1[] }>(
+    { width: 0, height: 0, occluders: [] });
+  const lockedCardRectRef = useRef<StellarRectV1 | null>(null);
+  const measureHudLayout = useCallback(() => {
+    const root = rootRef.current;
+    const stage = stageRef.current;
+    if (!root || !stage) return;
+    const origin = stage.getBoundingClientRect();
+    const relative = (box: DOMRect): StellarRectV1 => ({
+      left: Math.round(box.left - origin.left), top: Math.round(box.top - origin.top),
+      right: Math.round(box.right - origin.left), bottom: Math.round(box.bottom - origin.top),
+    });
+    const occluders: StellarRectV1[] = [];
+    root.querySelectorAll("[data-stellar-hud-bar] > *, [data-stellar-zoom], .galaxy-v10-flight-controls").forEach(element => {
+      const box = element.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) occluders.push(relative(box));
+    });
+    // Drawers slide with a transform: use their resting layout box.
+    root.querySelectorAll<HTMLElement>('[data-stellar-drawer][data-open="true"]').forEach(drawer => {
+      const parent = drawer.offsetParent?.getBoundingClientRect();
+      if (!parent) return;
+      const left = parent.left - origin.left + drawer.offsetLeft;
+      const top = parent.top - origin.top + drawer.offsetTop;
+      occluders.push({ left: Math.round(left), top: Math.round(top),
+        right: Math.round(left + drawer.offsetWidth), bottom: Math.round(top + drawer.offsetHeight) });
+    });
+    // The locked card stays put while a hover preview replaces it: reserve its
+    // box, never the preview's, so hovering a node never moves the chart.
+    const card = root.querySelector<HTMLElement>("[data-stellar-context-card]");
+    if (!card) lockedCardRectRef.current = null;
+    else if (card.dataset.preview !== "true") lockedCardRectRef.current = relative(card.getBoundingClientRect());
+    if (lockedCardRectRef.current) occluders.push(lockedCardRectRef.current);
+    const next = { width: stage.clientWidth, height: stage.clientHeight, occluders };
+    setHudLayout(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+  }, []);
+  const cardLayoutKey = contextCard
+    ? [contextCard.title, contextCard.actions.length, contextCard.facts.length, contextCard.status].join("|") + (contextCard.actions.length ? "" : "~")
+    : "none";
+  useLayoutEffect(() => {
+    measureHudLayout();
+  }, [measureHudLayout, shownDrawers.side, shownDrawers.bottom, state.level, cardLayoutKey, stagePixelWidth, stageAspect, breadcrumbs.length]);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => measureHudLayout());
+    root.querySelectorAll("[data-stellar-hud-bar], [data-stellar-drawer]").forEach(element => observer.observe(element));
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [measureHudLayout]);
+  const fitZoom = Math.min(mapZoom, STELLAR_CHART_FIT_V1.maxFitZoom);
+  // Quantised anchor: the framing follows the ship in small steps, not every frame.
+  const fitAnchorX = Math.round(mapAnchor.x / 2) * 2;
+  const fitAnchorY = Math.round(mapAnchor.y / 2) * 2;
+  const fitAnchor = { x: fitAnchorX, y: fitAnchorY };
+  const fitPoints: StellarChartPointV1[] = supportsFlight ? [
+    ...[...itemPositions.values()].map(point => stellarZoomedPointV1(point, fitAnchor, fitZoom)),
+    ...(orbitalDenial ? [] : orbitalEntries.flatMap(({ step }) => step ? [stellarZoomedPointV1(step.position, fitAnchor, fitZoom)] : [])),
+    // The ship is drawn without the user zoom, at its own anchor.
+    fitAnchor,
+  ] : [];
+  // Memoised by value inside the HUD module: the search only reruns when the inputs change.
+  const chartFraming = supportsFlight && hudLayout.width > 0
+    ? stellarChartFramingCachedV1({ stage: hudLayout, points: fitPoints, occluders: hudLayout.occluders })
+    : STELLAR_CHART_FRAMING_IDENTITY_V1;
+
   return (
     <section ref={rootRef} className={`screen panel-screen galaxy-v10-screen ${orbitalStyles.frame} ${hudStyles.root}`}
       aria-labelledby="galaxy-map-title" inert={suspended}
@@ -1203,7 +1277,7 @@ export default function GalaxyMapPanel({
           <img className="galaxy-v10-stage-art" src={mapBackground} alt="" aria-hidden="true" />
           <div className="galaxy-v10-stage-vignette" aria-hidden="true" />
           {supportsFlight && (
-            <div className={strategicStyles.zoomControls} aria-label="Échelle de la carte">
+            <div className={strategicStyles.zoomControls} aria-label="Échelle de la carte" data-stellar-zoom>
               <button type="button" disabled={mapZoom <= 1} aria-label="Dézoomer la carte"
                 onClick={() => setMapZoom(zoom => Math.max(1, Math.round((zoom - 0.15) * 100) / 100))}>−</button>
               <span>Carte ×{mapZoom.toFixed(2)}</span>
@@ -1214,66 +1288,54 @@ export default function GalaxyMapPanel({
           )}
 
           {supportsFlight ? (
-            <SpatialMap
-              level={state.level}
-              items={items}
-              activeItem={activeItem}
-              positions={itemPositions}
-              selection={selection}
-              onSelect={traceRouteToItem}
-              surveyedBodies={new Set(survey?.bodyIds ?? [])}
-              zoom={mapZoom}
-              zoomAnchor={mapAnchor}
-              traffic={traffic}
-              selectedTrafficId={selectedTrafficId}
-              onTrafficSelect={traceTraffic}
-              preferredRoutes={new Set(itinerary?.segments.map(segment => segment.route.id) ?? [])}
-              radarContacts={radarContactsV4}
-              stagePixelWidth={stagePixelWidth}
-              interceptPrediction={fleetPredictionV14}
-              onPreview={setPreviewItemId}
-            />
-          ) : previewBody ? (
-            <PlanetDossier
-              body={previewBody}
-              activeMission={activeMission}
-              missionProgress={missionProgress}
-              siblingItems={items}
-              activeItem={activeItem}
-              onOpenItem={openItem}
-              onChooseMission={(mission) => {
-                if (!suspendedRef.current) onChooseMission(mission);
-              }}
-            />
-          ) : null}
+            <div className={hudStyles.chartFrame} data-stellar-chart-frame
+              data-fits={chartFraming.fits} data-hidden-points={chartFraming.hidden}
+              data-framing-scale={chartFraming.scale}
+              style={{ transform: "translate(" + chartFraming.x + "px, " + chartFraming.y + "px) scale(" + chartFraming.scale + ")" }}>
+              <SpatialMap
+                level={state.level}
+                items={items}
+                activeItem={activeItem}
+                positions={itemPositions}
+                selection={selection}
+                onSelect={traceRouteToItem}
+                surveyedBodies={new Set(survey?.bodyIds ?? [])}
+                zoom={mapZoom}
+                zoomAnchor={mapAnchor}
+                traffic={traffic}
+                selectedTrafficId={selectedTrafficId}
+                onTrafficSelect={traceTraffic}
+                preferredRoutes={new Set(itinerary?.segments.map(segment => segment.route.id) ?? [])}
+                radarContacts={radarContactsV4}
+                stagePixelWidth={stagePixelWidth}
+                interceptPrediction={fleetPredictionV14}
+                onPreview={setPreviewItemId}
+              />
+              {supportsFlight && state.level === "system" && lastSurveyPulse !== null && lastSurveyPulse.systemId === displayedSystemId && (
+                <span
+                  key={lastSurveyPulse.sequence}
+                  className={strategicStyles.radarEcho}
+                  aria-hidden="true"
+                  style={{
+                    "--scan-x": lastSurveyPulse.x + "%",
+                    "--scan-y": lastSurveyPulse.y + "%",
+                    "--scan-width": (2 * GALAXY_SURVEY_RADIUS_V1 * mapZoom / lastSurveyPulse.aspect) + "%",
+                    "--scan-height": (2 * GALAXY_SURVEY_RADIUS_V1 * mapZoom) + "%",
+                  } as CSSProperties}
+                />
+              )}
 
-          {supportsFlight && state.level === "system" && lastSurveyPulse !== null && lastSurveyPulse.systemId === displayedSystemId && (
-            <span
-              key={lastSurveyPulse.sequence}
-              className={strategicStyles.radarEcho}
-              aria-hidden="true"
-              style={{
-                "--scan-x": lastSurveyPulse.x + "%",
-                "--scan-y": lastSurveyPulse.y + "%",
-                "--scan-width": (2 * GALAXY_SURVEY_RADIUS_V1 * mapZoom / lastSurveyPulse.aspect) + "%",
-                "--scan-height": (2 * GALAXY_SURVEY_RADIUS_V1 * mapZoom) + "%",
-              } as CSSProperties}
-            />
-          )}
+              {!orbitalDenial && orbitalEntries.map(({ signal, step, near }) => step && (
+                <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
+                  data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
+                  aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
+                  style={{ left: zoomedPosition(step.position).x + "%", top: zoomedPosition(step.position).y + "%" }}
+                  onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
+                  <span aria-hidden="true">◇</span>
+                  <span>{signal.title}</span>
+                </button>
+              ))}
 
-          {!orbitalDenial && orbitalEntries.map(({ signal, step, near }) => step && (
-            <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
-              data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
-              aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
-              style={{ left: zoomedPosition(step.position).x + "%", top: zoomedPosition(step.position).y + "%" }}
-              onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
-              <span aria-hidden="true">◇</span>
-              <span>{signal.title}</span>
-            </button>
-          ))}
-
-          {supportsFlight ? (
-            <>
               <div
                 className={`galaxy-v10-ship${flight.mode === "autopilot" ? " autopilot" : ""}`}
                 data-flight-x={flight.position.x}
@@ -1295,6 +1357,23 @@ export default function GalaxyMapPanel({
                 <ShipHullImage src={shipTopAssetPath(selectedShip.id)} alt="" paint={shipHullPaint} />
                 <span aria-hidden="true" />
               </div>
+            </div>
+          ) : previewBody ? (
+            <PlanetDossier
+              body={previewBody}
+              activeMission={activeMission}
+              missionProgress={missionProgress}
+              siblingItems={items}
+              activeItem={activeItem}
+              onOpenItem={openItem}
+              onChooseMission={(mission) => {
+                if (!suspendedRef.current) onChooseMission(mission);
+              }}
+            />
+          ) : null}
+
+          {supportsFlight ? (
+            <>
 
               {selectedTraffic && (
                 <aside className={strategicStyles.trafficDetail} aria-label="Contact spatial sélectionné" data-traffic-dossier={selectedTraffic.id}>
@@ -1553,41 +1632,52 @@ export default function GalaxyMapPanel({
 
         <div id="stellar-drawer-capteurs">
           <StellarAtlasDrawerV1 id="capteurs" open={drawerOpen("capteurs")} onClose={closeDrawerRestoringFocus}>
-            <section className={strategicStyles.strategicPanel} aria-label="Balayage et veille">
+            <section className={`${strategicStyles.strategicPanel} ${hudStyles.sensor}`} aria-label="Balayage et veille"
+              data-stellar-sensor-readout>
               <div className={strategicStyles.surveyControls} data-galaxy-survey-drawer>
                 {selection.system && state.level === "system" ? (
                   <>
-                    <p className={strategicStyles.eyebrow}>Balayage de proximité · portée {GALAXY_SURVEY_RADIUS_V1} unités</p>
-                    <div className={strategicStyles.statRow}>
-                      <span className={strategicStyles.stat}>Repères affinés : {surveyDiscovered}/{surveyTotal} ({surveyCoverage} %)</span>
-                      <span className={strategicStyles.stat}>Impulsions : {survey?.pulses ?? 0}</span>
+                    <div className={hudStyles.sensorGroup} data-sensor-group="balayage">
+                      <p className={hudStyles.sensorHead}>
+                        <span aria-hidden="true">⌖</span>Balayage de proximité
+                        <span className={hudStyles.sensorChip}>portée {GALAXY_SURVEY_RADIUS_V1} unités</span>
+                      </p>
+                      <dl className={hudStyles.readout}>
+                        <div><dt>Repères affinés</dt><dd>{surveyDiscovered}/{surveyTotal} <small>({surveyCoverage} %)</small></dd></div>
+                        <div><dt>Impulsions</dt><dd>{survey?.pulses ?? 0}</dd></div>
+                      </dl>
+                      <div className={hudStyles.gauge} data-level={(survey?.exposure ?? 0) >= 70 ? "high" : (survey?.exposure ?? 0) >= 35 ? "mid" : "low"}>
+                        <label htmlFor="galaxy-scan-exposure">Signature d’émission : {survey?.exposure ?? 0}/100</label>
+                        <progress id="galaxy-scan-exposure" className={strategicStyles.surveyMeter}
+                          max={100} value={survey?.exposure ?? 0} />
+                      </div>
+                      <p className={hudStyles.sensorNote}>
+                        {surveyExposureCost > 16
+                          ? "Couloir interdit proche : les impulsions augmentent fortement la signature."
+                          : "Impulsion directionnelle : révèle les corps et signaux proches de la coque."}
+                      </p>
                     </div>
-                    <label htmlFor="galaxy-scan-exposure">Signature d’émission : {survey?.exposure ?? 0}/100</label>
-                    <progress id="galaxy-scan-exposure" className={strategicStyles.surveyMeter}
-                      max={100} value={survey?.exposure ?? 0} />
-                    <p className={strategicStyles.description}>
-                      {surveyExposureCost > 16
-                        ? "Couloir interdit proche : les impulsions augmentent fortement la signature."
-                        : "Impulsion directionnelle : révèle les corps et signaux proches de la coque."}
-                    </p>
-                    <div className={strategicStyles.statRow}>
-                      <span className={strategicStyles.stat}>Patrouilles : {traffic.length}</span>
-                      <span className={strategicStyles.stat}>Veille : {patrolWatch?.tick ?? 0}</span>
-                      <span className={strategicStyles.stat}>Contacts identifiés : {patrolWatch?.reports.length ?? 0}</span>
+                    <div className={hudStyles.sensorGroup} data-sensor-group="veille">
+                      <p className={hudStyles.sensorHead}><span aria-hidden="true">◌</span>Veille des patrouilles</p>
+                      <dl className={hudStyles.readout}>
+                        <div><dt>Patrouilles</dt><dd>{traffic.length}</dd></div>
+                        <div><dt>Veille</dt><dd>{patrolWatch?.tick ?? 0}</dd></div>
+                        <div><dt>Contacts identifiés</dt><dd>{patrolWatch?.reports.length ?? 0}</dd></div>
+                      </dl>
                     </div>
-                    <div className={strategicStyles.surveyButtons}>
+                    <div className={`${strategicStyles.surveyButtons} ${hudStyles.sensorCommands}`} data-sensor-group="commandes">
                       <button type="button" className={strategicStyles.surveyButton}
                         data-galaxy-patrol-watch disabled={trafficControlsDisabled}
-                        onClick={advanceTrafficWatch}>Avancer la veille des patrouilles</button>
+                        onClick={advanceTrafficWatch}><span aria-hidden="true">◌</span>Avancer la veille des patrouilles</button>
                       <button type="button" className={strategicStyles.surveyButton}
                         data-galaxy-survey-pulse disabled={surveyControlsDisabled}
-                        onClick={runSurveyPulse}>Émettre un balayage (+{surveyExposureCost})</button>
+                        onClick={runSurveyPulse}><span aria-hidden="true">⌖</span>Émettre un balayage (+{surveyExposureCost})</button>
                       <button type="button" className={strategicStyles.surveyButton}
                         data-galaxy-survey-silence
                         disabled={surveyControlsDisabled || !survey?.exposure}
-                        onClick={runSilentSensors}>Silence radar (−40)</button>
+                        onClick={runSilentSensors}><span aria-hidden="true">◍</span>Silence radar (−40)</button>
                     </div>
-                    <p className={strategicStyles.surveyNotice} role="status">{surveyMessage ?? orbitalDenial ??
+                    <p className={`${strategicStyles.surveyNotice} ${hudStyles.sensorLog}`} role="status">{surveyMessage ?? orbitalDenial ??
                       "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."}</p>
                   </>
                 ) : (
@@ -1767,7 +1857,7 @@ export default function GalaxyMapPanel({
         </div>
 
         <div id="stellar-drawer-couloirs">
-          <StellarAtlasDrawerV1 id="couloirs" open={drawerOpen("couloirs")} onClose={closeDrawerRestoringFocus}>
+          <StellarAtlasDrawerV1 id="couloirs" open={drawerOpen("couloirs")} onClose={closeDrawerRestoringFocus} resizable>
             <GalaxyRouteDestinationContext.Provider value={previewSystem?.id ?? null}>
               {routesPanel}
             </GalaxyRouteDestinationContext.Provider>

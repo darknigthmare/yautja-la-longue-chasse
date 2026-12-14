@@ -128,3 +128,62 @@ test("the galaxy map mounts its panels inside HUD drawers instead of a scrolling
   assert.match(map, /onPreview=\{setPreviewItemId\}/);
   assert.doesNotMatch(map, /atlasToggleRow|href="#space-routes-v159-title"/);
 });
+
+test("chart framing: untouched when nothing is covered, panned/scaled when the HUD bar hides a node", () => {
+  const stage = { width: 1280, height: 720 };
+  const bar = { left: 12, top: 70, right: 528, bottom: 150 };
+  const rail = { left: 680, top: 70, right: 1268, bottom: 124 };
+  const free = [{ x: 50, y: 50 }, { x: 30, y: 70 }];
+  assert.deepEqual(hud.stellarChartFramingV1({ stage, points: free, occluders: [bar, rail] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
+  assert.deepEqual(hud.stellarChartFramingV1({ stage: { width: 0, height: 0 }, points: free, occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
+
+  // A sector node at (18 %, 15 %) sits under the place panel.
+  const points = [...free, { x: 18, y: 15 }, { x: 88, y: 55 }];
+  assert.equal(hud.stellarHiddenPointCountV1({ stage, points, occluders: [bar, rail] }), 1);
+  const framing = hud.stellarChartFramingV1({ stage, points, occluders: [bar, rail] });
+  assert.equal(framing.fits, true);
+  assert.equal(framing.hidden, 0);
+  assert.ok(framing.scale <= 1 && framing.scale >= hud.STELLAR_CHART_FIT_V1.minScale);
+  assert.equal(hud.stellarHiddenPointCountV1({ stage, points, occluders: [bar, rail] }, framing), 0, "every point is clear after framing");
+  assert.deepEqual(hud.stellarChartFramingV1({ stage, points, occluders: [bar, rail] }), framing, "deterministic");
+  // Prefers a pan at full scale when one is enough.
+  assert.equal(framing.scale, 1);
+  assert.ok(framing.y > 0, "the chart moves down, away from the bar");
+});
+
+test("chart framing: open drawers are insets, the stage edge counts, and the best effort is reported", () => {
+  const stage = { width: 1280, height: 720 };
+  const top = { left: 0, top: 0, right: 1280, bottom: 150 };
+  const side = { left: 884, top: 158, right: 1268, bottom: 708 };
+  const bottom = { left: 12, top: 418, right: 872, bottom: 708 };
+  const points = [{ x: 20, y: 30 }, { x: 50, y: 50 }, { x: 80, y: 60 }, { x: 40, y: 85 }];
+  const withSide = hud.stellarChartFramingV1({ stage, points, occluders: [top, side] });
+  assert.equal(withSide.fits, true);
+  assert.ok(withSide.scale < 1, "a right drawer pulls the chart into the free width");
+  assert.equal(hud.stellarHiddenPointCountV1({ stage, points, occluders: [top, side] }, withSide), 0);
+
+  // A node beyond the right edge is not selectable either.
+  const offEdge = hud.stellarChartFramingV1({ stage, points: [{ x: 99, y: 50 }], occluders: [] });
+  assert.equal(offEdge.fits, true);
+  assert.ok(offEdge.x < 0 || offEdge.scale < 1);
+
+  // Side + bottom + bar leave too little room: best effort, never below minScale.
+  const crowded = hud.stellarChartFramingV1({ stage, points, occluders: [top, side, bottom], minScale: 0.94 });
+  assert.equal(crowded.fits, false);
+  assert.ok(crowded.scale >= 0.94);
+  assert.equal(crowded.hidden, hud.stellarHiddenPointCountV1({ stage, points, occluders: [top, side, bottom] }, crowded));
+  assert.ok(crowded.hidden <= hud.stellarHiddenPointCountV1({ stage, points, occluders: [top, side, bottom] }));
+});
+
+test("chart framing helpers: zoomed points and the map wiring", () => {
+  assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1.5), { x: -10, y: 5 });
+  assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1), { x: 10, y: 20 });
+  const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
+  assert.match(map, /data-stellar-chart-frame/);
+  assert.match(map, /stellarChartFramingCachedV1\(\{ stage: hudLayout, points: fitPoints, occluders: hudLayout\.occluders \}\)/);
+  assert.equal(hud.stellarChartFramingCachedV1({ stage: { width: 100, height: 100 }, points: [], occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
+  assert.match(map, /\[data-stellar-hud-bar\] > \*/, "the bar panels are measured as insets");
+  assert.match(map, /\[data-stellar-drawer\]\[data-open="true"\]/, "open drawers are measured as insets");
+  const drawer = fs.readFileSync("app/game/StellarAtlasDrawerV1.tsx", "utf8");
+  assert.match(drawer, /aria-pressed=\{expanded\}/, "the bottom drawer height toggle is a pressed button");
+});
