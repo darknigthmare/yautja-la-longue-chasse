@@ -43,6 +43,8 @@ import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
 import archipelagoData from "../data/islesArchipelagoV1.json";
+import verticaliteData from "../data/islesVerticaliteV1.json";
+import {islesVerticalitePropShapesV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
@@ -404,7 +406,20 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
   wardrobe: {parts: [B([1.6, 2, 0.6], ["#6b4a2f", "#e8e4dc", "#8a6a4a"], [0, 0, -0.65]), B([0.03, 1.8, 0.02], ["#2a2a2e"], [0, 0.1, -0.34])]},
   "locker-bench": {parts: [B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [-0.6, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0.6, 0, -0.65]),
     B([1.8, 0.06, 0.4], ["#8a5a2f"], [0, 0.45, 0.1]), B([0.06, 0.45, 0.35], STEEL, [0.75, 0, 0.1]), B([0.06, 0.45, 0.35], STEEL, [-0.75, 0, 0.1]), B([0.5, 0.5, 0.4], ["#f2d020"], [0.6, 1.92, -0.65])]},
+  // ISLES-LIEUX-MOBILIER, at true size: a 65 cm manhole cover, a 2 m bike rack of three hoops, a 1.6 m recycling bank,
+  // a stair down to the metro behind its railing and its sign, a lifeguard tower on legs, a 1.5 m charging post.
+  manhole: {parts: [C([0.65, 0.03, 0.65], ["#3a3a3c", "#4a4640"])]},
+  "bike-rack": {align: true, parts: [B([0.06, 0.8, 0.7], STEEL, [0, 0, -0.8]), B([0.06, 0.8, 0.7], STEEL, [0, 0, 0]), B([0.06, 0.8, 0.7], STEEL, [0, 0, 0.8]), B([0.04, 0.04, 2], STEEL, [0, 0.02, 0])]},
+  "recycling-bin": {align: true, parts: [B([1.3, 1.6, 1.3], ["#3a7a3a", "#2f5f9a", "#d8b020"]), B([0.5, 0.12, 0.25], ["#26282b"], [0, 1.3, 0.62])]},
+  "metro-entrance": {align: true, parts: [B([1.6, 0.04, 3], ["#26282b"]), B([0.06, 1, 3], ["#4a5a52"], [0.85, 0, 0]), B([0.06, 1, 3], ["#4a5a52"], [-0.85, 0, 0]),
+    B([1.76, 1, 0.06], ["#4a5a52"], [0, 0, -1.5]), C([0.12, 3, 0.12], ["#4a5a52"], [0.9, 0, 1.4]), B([0.6, 0.6, 0.1], ["#2f5f9a"], [0.9, 2.5, 1.4])]},
+  "lifeguard-tower": {parts: [C([0.12, 2, 0.12], WOOD, [0.7, 0, 0.7]), C([0.12, 2, 0.12], WOOD, [-0.7, 0, 0.7]), C([0.12, 2, 0.12], WOOD, [0.7, 0, -0.7]),
+    C([0.12, 2, 0.12], WOOD, [-0.7, 0, -0.7]), B([1.8, 0.12, 1.8], WOOD, [0, 2, 0]), B([1.5, 1.4, 1.5], ["#e8e4dc", "#c8302a"], [0, 2.12, -0.1]),
+    B([2, 0.1, 2], ["#c8302a"], [0, 3.55, 0]), B([0.6, 2, 0.08], WOOD, [0, 0, 1.15])]},
+  "ev-charger": {parts: [B([0.5, 1.5, 0.3], ["#e8e8e4", "#3a4a5a"]), B([0.3, 0.3, 0.02], ["#2a6a9a"], [0, 1, 0.16]), B([0.5, 0.06, 0.4], CONCRETE)]},
 };
+// Perches of ISLES-VERTICALITE: their shapes come from the data; the marker of a footprint draws nothing (so no crate).
+Object.assign(PROP_SHAPES, islesVerticalitePropShapesV1(verticaliteData as unknown as IslesVerticaliteV1));
 
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
   water: "#3a5a52", ford: "#5d7a5e", sand: "#d8c48a", grass: "#6f9a4a", jungle: "#3f6b34", mud: "#7a6345",

@@ -5,6 +5,7 @@
  * the hunter come alive; who was killed is remembered for twenty game minutes, everything else is forgotten.
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
 import {visibleIslesCompanionTargetV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
+import {islesVerticaliteRegardFactorV1, type IslesVerticaliteRegardV1} from "./islesVerticaliteV1";
 import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
   type IslesShotContactV3, type IslesShotTargetV3 } from "./islesShotContactV3";
@@ -209,7 +210,9 @@ export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanio
    * admits a generic health contact, never a guessed head/biomask contact. */
   shotTargetV3?: IslesShotTargetV3;
   /** Id of the vehicle the hunter stands on: from inside a closed vehicle nobody sees its roof. */
-  riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[] }
+  riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[];
+  /** How people look upwards at a perched hunter (islesVerticaliteV1.json `regardHaut`, ISLES-VERTICALITE); absent: as on the ground. */
+  regardHaut?: IslesVerticaliteRegardV1 }
 
 export type IslesPeopleRoleV1 = "civil" | "armed";
 export type IslesPeoplePeriodV1 = "day" | "night";
@@ -616,10 +619,11 @@ function stroll(c: StepContext, p: IslesPersonV1, reach: number, speed: number):
  * (somebody on their guard looks all around), and with a clear line between the eyes and the body. */
 function perceives(c: StepContext, p: IslesPersonV1, range: number, dx: number, dz: number, d: number): boolean {
   const {t, player} = c;
-  if (d > range) return false;
+  const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
+  // Somebody who suspects nothing seldom looks up at a perched hunter (ISLES-VERTICALITE).
+  if (d > range * islesVerticaliteRegardFactorV1(player.regardHaut, p.y + t.eyeHeight, player.y, d, wary)) return false;
   // From inside a closed vehicle, its own roof is out of sight.
   if (p.aboard && !p.aboardOpen && player.riding === p.aboard) return false;
-  const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
   if (d > t.nearMeters && !wary && (Math.sin(p.yaw) * dx + Math.cos(p.yaw) * dz) / d < c.rules.perception.coneDot) return false;
   return clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, player.x, player.y + (player.aimHeight ?? t.targetHeight), player.z);
 }

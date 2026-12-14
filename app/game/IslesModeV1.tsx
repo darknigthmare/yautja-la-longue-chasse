@@ -89,6 +89,10 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
+import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
+import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
+import verticaliteJson from "./data/islesVerticaliteV1.json";
+import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./isles/islesVerticaliteV1";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
 import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
 import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
@@ -245,7 +249,7 @@ import {grabIslesHunterClingV1, islesHunterClingAnchorsV1, islesHunterClingPoint
 import {createIslesHunterGrappleV1, createIslesHunterSwimV1, fireIslesHunterGrappleV1, stepIslesHunterGrappleV1, stepIslesHunterSwimV1,
   type IslesHunterSwimGrappleRulesV1} from "./isles/islesHunterSwimGrappleV1";
 import type {IslesStoryEventV2} from "./isles/islesStoryEventsV2";
-import {createIslesStoryCableCarV2, islesStoryCabinPoseV2, islesStoryCableLineV2, islesStoryCableSpansV2, stepIslesStoryCableCarV2, type IslesStoryCableCarRulesV2} from "./isles/islesStoryCableCarV2";
+import {createIslesStoryCableCarV2, islesStoryCabinPoseV2, islesStoryCableLineV2, islesStoryCableNetworkV2, islesStoryCableRouteV2, islesStoryCableSpansV2, stepIslesStoryCableCarV2, type IslesStoryCableCarRulesV2, type IslesStoryCableRouteV2} from "./isles/islesStoryCableCarV2";
 import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
 import {IslesBiomaskHudV1} from "./isles/hud/IslesBiomaskHudV1";
@@ -269,8 +273,10 @@ type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
  * species of Nihon applied. The JSON files stay as they are; the rest of the mode reads these copies. */
 const bibleNihon = bibleNihonJson as unknown as IslesBibleNihonV1;
 const archipelagoJson = islesBibleSourceWithNihonV1(archipelagoBaseJson as unknown as IslesArchipelagoSourceV1, bibleNihon) as unknown as typeof archipelagoBaseJson;
-const livingJson = islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
-  bibleLifeJson as unknown as IslesBibleLifeV1) as unknown as typeof livingBaseJson;
+/** Perches, holds and the look upwards of ISLES-VERTICALITE. */
+const verticalite = verticaliteJson as unknown as IslesVerticaliteV1;
+const livingJson = islesVerticaliteLivingV1(islesLieuxLivingV1(islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
+  bibleLifeJson as unknown as IslesBibleLifeV1), lieuxMobilierJson as unknown as IslesLieuxMobilierV1), verticalite) as unknown as typeof livingBaseJson;
 const bibleWorld = islesBibleWorldWithNihonV1(bibleWorldJson as unknown as IslesBibleWorldV1, bibleNihon);
 /** Mode « Infestation » (islesInfestationPlayV1): the settings chosen in the menu, and whether the saved game is resumed. */
 interface IslesInfestationPlayV1 { settings: InfestationSettingsV1; resume: boolean }
@@ -438,7 +444,7 @@ interface HudV1 {
   support:{hound:{id:string;name:string;health:number;maxHealth:number;order:string;dead:boolean;wounded:boolean}|null;companions:{id:string;name:string;health:number;maxHealth:number;order:string;status:string}[];message:string};
   aiming:boolean;
   fps: number;
-  actor: Pick<IslesActorV1, "cloaked" | "cloakEnergy" | "climbing" | "swimming" | "wading" | "running" | "y">;
+  actor: Pick<IslesActorV1, "cloaked" | "cloakEnergy" | "climbing" | "swimming" | "wading" | "running" | "y"> & {perched?: boolean};
   /** The dive under way (ISLES-VIE-B): depth, bed, floor, light and visibility; null at the surface. */
   dive?: ReturnType<typeof islesVieDiveReadingV1> | null;
   rotation: number;
@@ -785,7 +791,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {hud.leap==="aim"&&<p className={styles.motion} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
       {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
-      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
+      <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m{hud.actor.perched && !hud.actor.climbing ? " · perché : hors d’atteinte, les passants lèvent rarement les yeux" : ""}</p>
       {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
       {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
@@ -994,10 +1000,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const basePlaces = islesUndergroundPlacesV1();
     const places = suiteWorld ? {...basePlaces, list: [...basePlaces.list, ...suiteWorld.underground.filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles
       && !basePlaces.list.some(known => known.id === place.id))]} : basePlaces;
+    // Filled by the generator when it asks for its columns (below); typed by assertion so that the callback assignment is seen.
+    let cableRoute = null as IslesStoryCableRouteV2 | null;
     const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900,
       // Vegetation belts and field systems of islesTerrainNatureV1.json (ISLES-VIE-B).
       {...livingJson, floraBelts: natureJson.flora, farmland: natureJson.farmland} as unknown as IslesLivingSourceV1,
-      places, islesBibleGeneratorV1(bibleWorld, archipelagoJson.seed, archipelagoJson.tileMeters)) : null;
+      places, {...islesBibleGeneratorV1(bibleWorld, archipelagoJson.seed, archipelagoJson.tileMeters), columns: (bare, zoneAt) => {
+        // K1 laid on the relief (islesStoryCableRouteV2): the legs of its pylons are columns of the world.
+        cableRoute = islesStoryCableRouteV2(cableRules, zoneAt, bare, archipelagoJson.tileMeters);
+        return cableRoute?.columns ?? [];
+      }}) : null;
+    archipelago?.columns();
     const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? REVERSE_MAP_SOURCES[reverseDef.mapData] : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
     queueMicrotask(() => setMapExtent({x: map.width * map.tileMeters, z: (archipelago?.surfaceDepth ?? map.depth) * map.tileMeters}));
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1212,6 +1225,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         let level = 0;
         network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => { const t = ground(x, z); if (t.kind !== "building") level = Math.max(0, t.height); return {x, z, y: level}; }));
       }
+      // The timetable cabins of K1 run on the line laid on its pylons, under its sag, at any distance (islesStoryCableNetworkV2).
+      if (cableRoute) network = islesStoryCableNetworkV2(network, cableRules, cableRoute.line);
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
@@ -1662,7 +1677,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let swimExposure = 1;
     let cable = createIslesStoryCableCarV2(cableRules);
     const suiteSetPieces = archipelago ? islesSuiteSetPiecesV1(suiteSetsJson as unknown as IslesSuiteSetsRulesV1, zoneAt, (x, z) => heightAtV1(map, ...tileAtV1(map, x, z))) : [];
-    const cableLine = archipelago ? islesStoryCableLineV2(cableRules, zoneAt, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).height) : null;
+    const cableLine = archipelago ? cableRoute?.line ?? islesStoryCableLineV2(cableRules, zoneAt, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).height) : null;
     if (living && worldProfile) {
       worldDirty = restoreIslesBossSpoilsV1(worldProfile, (mission, boss) => {
         const step = missionRules.list.find(item => item.id === mission)?.steps.find(item => item.kind === "boss" && item.boss === boss);
@@ -2249,7 +2264,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const input = moveInput();
       const fieldLoad=islesFieldcraftViewV268(fieldcraft,fieldInput()).load;
       const stepMovement={...movement,walkSpeed:movement.walkSpeed*fieldLoad.movementMultiplier,runSpeed:movement.runSpeed*fieldLoad.movementMultiplier,
-        climbSpeed:movement.climbSpeed*fieldLoad.movementMultiplier,jumpSpeed:movement.jumpSpeed*fieldLoad.jumpMultiplier};
+        climbSpeed:movement.climbSpeed*fieldLoad.movementMultiplier,jumpSpeed:movement.jumpSpeed*fieldLoad.jumpMultiplier,
+        // At the foot of a lattice perch (a water tower, a crane, a billboard), its holds lead to the top (ISLES-VERTICALITE).
+        climbMaxHeight:islesVerticaliteClimbMaxV1(verticalite,map.sample?(x,z)=>(map.sample!(x,z) as {prop?:string}).prop:null,(x,z)=>heightAtV1(map,x,z),actor,movement.climbMaxHeight)};
       if (!first) { input.jump = false; input.cloak = false; }
       const beforeActor=actor,beforeHealth=health();
       const dead=beforeHealth<=0||!!free?.player.dead||!!match?.outcome;
@@ -2681,7 +2698,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
         const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -3945,6 +3962,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         piece => ({id: piece.id, kind: "decor" as const, x: piece.x, y: piece.y, z: piece.z, facing: piece.facing, pitch: piece.pitch, size: piece.size, color: piece.color}));
       // The cable of Mount Hollow (islesStoryCableSpansV2): straight spans near the hunter, and the hanger from the cabin roof to the cable.
       if (cableLine) {
+        // The crossbeams of the pylons of K1, built once with the route.
+        if (cableRoute && !inside) islesSuiteSetNearV1(cableRoute.pieces, actor, 260, list, piece => ({id: piece.id, kind: "decor" as const, x: piece.x, y: piece.y, z: piece.z, facing: piece.facing, pitch: piece.pitch, size: piece.size, color: piece.color}));
         for (const span of islesStoryCableSpansV2(cableRules, cableLine, actor, 260)) list.push({id: span.id, kind: "decor", x: span.x, y: span.y - 0.07, z: span.z, facing: span.facing, pitch: span.pitch, size: [span.length + 0.2, 0.14, 0.14], color: "#1d1f22"});
         const hung = islesStoryCabinPoseV2(cableRules, cable, cableLine);
         if (Math.hypot(hung.x - actor.x, hung.z - actor.z) < 260) list.push({id: cableRules.line + "#hanger", kind: "decor", x: hung.x, y: hung.y + cableRules.cabin.height, z: hung.z, facing: 0, size: [0.12, 0.12, 1.2], color: "#2b2d31"});
@@ -4183,7 +4202,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       setHud({field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
         order:houndOrdersV147(support.hound.field.aptitude).find(order=>order.id===support.hound!.field.order)?.label??"Revenir",dead:support.hound.field.dead,wounded:support.hound.field.wounded}:null,
         companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
-        wading: actor.wading, running: actor.running, y: actor.y}, dive: diveReading(), rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
+        wading: actor.wading, running: actor.running, y: actor.y, perched: islesVerticalitePercheV1(verticalite, (x, z) => heightAtV1(map, x, z), actor).perche}, dive: diveReading(), rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
         biomaskElsewhere:biomask.item?.mask.location==="ground"&&biomask.item.world!==biomask.world,
         biomaskUnavailable:biomask.unavailable?biomask.message:null,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
         weapon:selectedProducedArsenal(hunter.appearance,activeWeapon)?.label??WEAPON_BY_ID[activeWeapon].name,
@@ -4594,8 +4613,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
         suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },
         suiteOnboarding: (event: IslesOnboardingEventV1) => { suiteOnboardingEvents.push(event); },
+        /** QA: the cabin of K1 under way at share `t` of its line (ISLES-BIBLE-SUITE, capture of the cabin mid-span). */
+        cableAt: (t: number) => { cable = {...cable, t: Math.min(1, Math.max(0, t)), dwell: 0, stop: 0}; },
         bible: () => bible && {runtime: bible, gray, contam, grayHud, view: islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds: worldClock.worldSeconds(seconds)}), cling, swim, grapple, cable,
-          cablePose: cableLine ? islesStoryCabinPoseV2(cableRules, cable, cableLine) : null, cableLine},
+          cablePose: cableLine ? islesStoryCabinPoseV2(cableRules, cable, cableLine) : null, cableLine, cablePylons: cableRoute?.pylons ?? []},
         bibleEvent: (event: IslesStoryEventV2) => { bibleEvents.push(event); },
         bibleCommand: (command: IslesBibleCommandV1) => { bibleCommands.push(command); },
         /** Grayhaven for the browser recipe: the campaign, the duel, the beasts, the gauge and the scrambled biomask. */

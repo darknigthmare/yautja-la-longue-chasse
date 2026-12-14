@@ -12,7 +12,9 @@ const bundled = await build({stdin: {contents: [
   'export * from "./app/game/isles/islesUndergroundRegistryV1";',
   'export * from "./app/game/isles/islesMapV1";',
   'export * from "./app/game/isles/islesBibleSuiteTrialsV1";',
-  'export * from "./app/game/isles/islesBibleSuiteSetsV1";'].join('\n'), resolveDir: process.cwd(), loader: 'ts'},
+  'export * from "./app/game/isles/islesBibleSuiteSetsV1";',
+  'export * from "./app/game/isles/islesStoryCableCarV2";',
+  'export * from "./app/game/isles/islesTransportV1";'].join('\n'), resolveDir: process.cwd(), loader: 'ts'},
   bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
 const A = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const json = name => JSON.parse(readFileSync(`app/game/data/${name}.json`, 'utf8'));
@@ -64,6 +66,108 @@ test('the decor of the sets is built once and drawn only near the hunter', () =>
   assert.ok(near.length > 0 && near.every(id => id.startsWith(wheel.id)));
   const far = []; A.islesSuiteSetNearV1(pieces, {x: 0, z: 0}, rules.drawMeters, far, p => p.id);
   assert.equal(far.length, 0);
+});
+
+// ISLES-BIBLE-SUITE, K1: the cable car of Mount Hollow laid on the relief, on portal pylons, between its two stations.
+const cableRules = json('islesStoryV2').cableCar;
+let k1 = null;
+const k1World = A.createArchipelagoWorldV1(source, 900, living, A.islesUndergroundPlacesV1(), {...A.islesBibleGeneratorV1(bible, source.seed, source.tileMeters),
+  columns: (bare, at) => (k1 = A.islesStoryCableRouteV2(cableRules, at, bare, source.tileMeters))?.columns ?? []});
+k1World.columns();
+const k1Tile = (x, z) => k1World.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
+const k1Pose = t => A.islesStoryCabinPoseV2(cableRules, {t, direction: 1, dwell: 0, stop: 0, stopUsed: false, seconds: 0}, k1.line);
+
+test('K1 runs from the roof of the park station to the roof of the plateau station, over pylons', () => {
+  assert.ok(k1, 'la ligne est posée');
+  const r = cableRules.route;
+  assert.equal(k1.line.from.y, k1Tile(zoneAt('2.6').x + r.from.platform[0], zoneAt('2.6').z + r.from.platform[1]).height);
+  assert.equal(k1Tile(zoneAt('2.6').x + r.from.platform[0], zoneAt('2.6').z + r.from.platform[1]).kind, 'building');
+  assert.equal(k1.line.to.y, world.siteAltitude('2.2') + cableRules.to.height, 'quai de la gare basse de la ligne haute');
+  assert.ok(k1.pylons.length >= 10, String(k1.pylons.length));
+  assert.equal(k1.line.via.length, k1.pylons.length);
+  // The pylon the Bible names in the park (2.6-pylone) is the first one.
+  assert.ok(Math.hypot(k1.pylons[0].x - zoneAt('2.6').x - r.via[0].at[0], k1.pylons[0].z - zoneAt('2.6').z - r.via[0].at[1]) < 1e-6);
+  const legs = [], spans = [k1.line.from, ...k1.line.via, k1.line.to];
+  for (let i = 1; i < spans.length; i++) assert.ok(Math.hypot(spans[i].x - spans[i - 1].x, spans[i].z - spans[i - 1].z) <= r.maxSpanMeters + 1e-6);
+  for (const p of k1.pylons) for (const leg of p.legs) legs.push([p, leg]);
+  // Grounded: every leg is a column of the world from the natural ground up to the top of its pylon.
+  for (const [p, leg] of legs) {
+    const tile = k1Tile(leg.x, leg.z);
+    assert.equal(tile.kind, 'pillar', p.id);
+    assert.equal(tile.height, p.top, p.id);
+    assert.ok(p.top - leg.ground >= r.pylon.minMeters - 1e-6 && p.top - leg.ground <= r.pylon.maxLegMeters + 1e-6, p.id);
+    assert.ok(r.grounds.includes(world.tileAt(Math.floor(leg.x / map.tileMeters), Math.floor(leg.z / map.tileMeters)).kind), p.id + ' sur sol ouvert');
+  }
+  // Without the columns the world is as before: the generator alone does not stand them.
+  const [, leg0] = legs[3];
+  assert.notEqual(world.tileAt(Math.floor(leg0.x / map.tileMeters), Math.floor(leg0.z / map.tileMeters)).kind, 'pillar');
+});
+
+test('K1: the cabin passes between the legs and keeps its clearance over the ground and the trees', () => {
+  const r = cableRules.route, total = A.islesStoryCableLengthV2(k1.line);
+  let worst = Infinity;
+  for (let s = 0; s <= total; s += 2) {
+    const pose = k1Pose(s / total);
+    if (Math.hypot(pose.x - k1.line.from.x, pose.z - k1.line.from.z) <= r.stationMeters || Math.hypot(pose.x - k1.line.to.x, pose.z - k1.line.to.z) <= r.stationMeters) continue;
+    worst = Math.min(worst, pose.y - Math.max(0, k1Tile(pose.x, pose.z).height));
+  }
+  // Sampled at the tile, between the samples of the placer: at least 5 m of room everywhere (10 m asked at the samples).
+  assert.ok(worst >= 5, 'garde au sol ' + worst);
+  for (const p of k1.pylons) {
+    const half = cableRules.cabin.width / 2;
+    for (const leg of p.legs) {
+      const across = Math.abs(-(leg.x - p.x) * Math.sin(Math.atan2(k1.line.to.z - k1.line.from.z, k1.line.to.x - k1.line.from.x)) + (leg.z - p.z) * Math.cos(Math.atan2(k1.line.to.z - k1.line.from.z, k1.line.to.x - k1.line.from.x)));
+      assert.ok(across - r.pylon.legHalfMeters > half - 0.5, p.id + ' jambe hors du passage');
+    }
+  }
+  // The fight stops the cabin over the void, far above the ground.
+  const stop = k1Pose(cableRules.fight.stopAtFraction);
+  assert.ok(stop.y - k1Tile(stop.x, stop.z).height > 40, 'au-dessus du vide');
+  // The cable rides at the crossbeam of each pylon, cabin hanging below.
+  const pose = k1Pose(0.5), spans = A.islesStoryCableSpansV2(cableRules, k1.line, pose, 30, 10);
+  assert.ok(spans.length > 0);
+  const hang = cableRules.cabin.height + r.hangerMeters;
+  for (let i = 0; i < k1.pylons.length; i++) assert.ok(Math.abs(k1.line.via[i].y + hang + r.pylon.capMeters - k1.pylons[i].top) < 1e-6);
+  assert.equal(k1.pieces.length, k1.pylons.length);
+});
+
+test('K1: the cabin rolls the laid line station to station, docks and comes back', () => {
+  let state = A.createIslesStoryCableCarV2(cableRules), docked = [], last = 0, prev = k1Pose(0);
+  const total = A.islesStoryCableLengthV2(k1.line);
+  for (let t = 0; t < 2 * (cableRules.dwellSeconds + total / cableRules.speed) + 10; t += 0.5) {
+    const out = A.stepIslesStoryCableCarV2(cableRules, state, k1.line, {fight: false}, 0.5);
+    state = out.state;
+    for (const e of out.events) if (e.type === 'docked') docked.push(e.station);
+    const pose = A.islesStoryCabinPoseV2(cableRules, state, k1.line);
+    // No jump along the line: at most one step of travel on the ground between two steps.
+    assert.ok(Math.hypot(pose.x - prev.x, pose.z - prev.z) <= cableRules.speed * 0.5 + 1e-6);
+    prev = pose; last = state.t;
+  }
+  assert.deepEqual(docked.slice(0, 2), ['to', 'from']);
+  assert.ok(last >= 0 && last <= 1);
+});
+
+test('K1: every timetable cabin of the living world runs on the laid line, at any distance and any hour', () => {
+  const ground = (x, z) => k1Tile(x, z);
+  const straight = A.createIslesTransportNetworkV1(living, source, ground);
+  const network = A.islesStoryCableNetworkV2(straight, cableRules, k1.line);
+  const line = network.lines.find(item => item.id === cableRules.line);
+  assert.ok(line && line.vehicles >= 1, 'K1 reste en service');
+  // The laid line, every half metre on the ground (cabin floor under the sag of its span).
+  const total = A.islesStoryCableLengthV2(k1.line), samples = [];
+  for (let i = 0, n = Math.ceil(total / 0.5); i <= n; i++) samples.push(k1Pose(i / n));
+  const off = vehicle => { let best = Infinity;
+    for (const p of samples) { const d = (p.x - vehicle.x) ** 2 + (p.y - vehicle.y) ** 2 + (p.z - vehicle.z) ** 2; if (d < best) best = d; }
+    return Math.sqrt(best); };
+  let worst = 0, seen = 0, oldWorst = 0;
+  for (let time = 0; time < line.roundSeconds; time += line.roundSeconds / 40) {
+    for (const vehicle of A.islesVehiclesAtV1(network, time)) if (vehicle.lineId === cableRules.line) { worst = Math.max(worst, off(vehicle)); seen++; }
+    for (const vehicle of A.islesVehiclesAtV1(straight, time)) if (vehicle.lineId === cableRules.line) oldWorst = Math.max(oldWorst, off(vehicle));
+  }
+  assert.ok(seen >= 40, 'cabines horaires vues');
+  assert.ok(worst < 1, 'cabine horaire hors du tracé posé : ' + worst.toFixed(1) + ' m');
+  // The timetable alone (straight between the stations) was far off the laid line.
+  assert.ok(oldWorst > 50);
 });
 
 test('the per-frame filter stays cheap', () => {
