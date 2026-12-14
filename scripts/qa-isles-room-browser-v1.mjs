@@ -14,6 +14,8 @@ import {chromium} from 'playwright-core';
 import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
 
+/** ISLES-HUD-BIOMASK-V2: on-demand panels live in drawers; open one through its rail button (no-op when already open or in the full HUD). */
+const openHudDrawer = async (target, id) => { if (await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-drawer') !== id && await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-layout') === 'biomask') await target.locator(`[data-isles-hud-drawer-toggle=${id}]`).click(); };
 const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
@@ -127,6 +129,7 @@ try {
 
   // A phrase of the closed list: key 2 in Alpha's page, shown in Bravo's with its author.
   await alpha.keyboard.press('Digit2');
+  await openHudDrawer(bravo, 'etat');
   await bravo.locator('[data-isles-chat]').waitFor({timeout: 15000});
   const chat = await bravo.locator('[data-isles-chat]').innerText();
   assert.match(chat, /Alpha : Proie en vue/);

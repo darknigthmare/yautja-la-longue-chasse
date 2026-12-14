@@ -15,6 +15,8 @@ import {chromium} from 'playwright-core';
 import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
 
+/** ISLES-HUD-BIOMASK-V2: on-demand panels live in drawers; open one through its rail button (no-op when already open or in the full HUD). */
+const openHudDrawer = async (target, id) => { if (await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-drawer') !== id && await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-layout') === 'biomask') await target.locator(`[data-isles-hud-drawer-toggle=${id}]`).click(); };
 const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
@@ -56,14 +58,14 @@ page.on('console', message => { if (message.type() === 'error' && !/Failed to lo
 const shot = async name => { name += suffix; const buffer = await page.screenshot(); await writeFile(path.join(out, name + '.png'), buffer);
   report.captures.push({file: name + '.png', sha256: createHash('sha256').update(buffer).digest('hex')}); };
 /** Overlaps between the left status panel and the rest of the HUD (top bar chips, bottom buttons, Bible panel): must be none. */
-const hudOverlaps = () => page.evaluate(() => {
+const hudOverlaps = async () => { await openHudDrawer(page, 'etat'); return page.evaluate(() => {
   const status = document.querySelector('aside[aria-label="État du chasseur"]')?.getBoundingClientRect();
   if (!status) return ['panneau absent'];
   const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
   const others = [...document.querySelectorAll('header > *'), ...document.querySelectorAll('[data-isles-fps-footer] button, [data-isles-fps-footer] summary, [data-isles-fps-footer] p')]
     .filter(el => el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility !== 'hidden');
   return others.filter(el => hit(status, el.getBoundingClientRect())).map(el => (el.textContent ?? '').trim().slice(0, 40));
-});
+}); };
 const hook = (body, arg) => page.evaluate(([source, value]) => new Function('isles', 'arg', 'return (' + source + ')(isles, arg)')(window.__islesV1, value), [body.toString(), arg]);
 const openHub = async () => {
   await page.locator('[data-menu-section=modes]').click();

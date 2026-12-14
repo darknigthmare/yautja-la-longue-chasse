@@ -382,3 +382,5 @@
 @media(max-width:760px){.contextStack{max-width:calc(100% - 70px)}.play[data-isles-hud-drawer=aide] :is(.keys,.hudKeys){max-width:calc(100% - 70px)}}
 @media(prefers-reduced-motion:reduce){.contextCard,.play[data-isles-hud-layout=biomask] .drawer>:is(.status,.team),.play[data-isles-hud-layout=biomask] .abilityBar{animation:none}}
 .play[data-isles-hud-layout=biomask] :is(.touchMove,.fieldControls,.contextStack){justify-self:start}
+.play[data-isles-hud-layout=biomask] .fpsNotice{display:none}
+.play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .rail{top:auto;bottom:var(--ih-fps-bottom);transform:none}
