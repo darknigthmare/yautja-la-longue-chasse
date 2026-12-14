@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-SUITE",
+  "viewport": "1280x720",
+  "deviceScaleFactor": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "id": "load",
+      "label": "1. Suite présente au chargement, bande HUD",
+      "ok": true,
+      "seconds": 1.137,
+      "world": {
+        "routes": 59,
+        "points": 134,
+        "underground": [
+          "highland-crypt",
+          "solana-cistern",
+          "grayhaven-cellar",
+          "redmesa-bunker",
+          "verdant-chutes",
+          "shallows-meridian",
+          "tallgrass-lodge-cave",
+          "saltmarsh-cabane",
+          "hollowpine-mine",
+          "calder-toit",
+          "steelwater-cale",
+          "eastbank-roue",
+          "frost-baleiniere",
+          "nihon-poudriere",
+          "petite-ember-cratere",
+          "redmesa-argos",
+          "calder-egouts",
+          "calder-banque",
+          "calder-ring",
+          "ashgrove-metro",
+          "grayhaven-argos-parking",
+          "hollowpine-egouts",
+          "hollowpine-commissariat",
+          "eastbank-egouts",
+          "highland-grotte-marine",
+          "solana-calanques",
+          "frost-grotte-bleue"
+        ]
+      },
+      "strip": {
+        "objective": "Objectif · Tourner la vue et changer le zoom",
+        "subtitle": "Sœur-de-Pierre : Sœur-de-Pierre attend au sommet de la pyramide. Glyphe : « Terrain commun. Viens à la pierre. »",
+        "radio": "Radio des Îles — Accident sur la route de Steelwater : un camion en travers, circulation coupée."
+      }
+    },
+    {
+      "id": "sets",
+      "label": "9. Décors des épreuves : grande roue, téléphérique, stade",
+      "ok": true,
+      "seconds": 24.778,
+      "seen": {
+        "grande-roue": {
+          "kind": "pillar",
+          "height": 40
+        },
+        "telepherique": {
+          "kind": "pillar",
+          "height": 294
+        },
+        "stade": {
+          "kind": "pillar",
+          "height": 48
+        }
+      }
+    },
+    {
+      "id": "shake",
+      "label": "10. Secousse : 0 % sans effet, 100 % sur un coup reçu",
+      "ok": true,
+      "seconds": 3.563,
+      "off": 0,
+      "on": 0.20729166666667706
+    },
+    {
+      "id": "palette",
+      "label": "11. Palette daltonienne : vision thermique seulement",
+      "ok": true,
+      "seconds": 8.378,
+      "normal": {
+        "filter": "none",
+        "ramp": "standard"
+      },
+      "thermal": {
+        "vision": "thermal",
+        "filter": "none",
+        "ramp": "protanopie"
+      }
+    },
+    {
+      "id": "children",
+      "label": "8b. Enfants jamais ciblables",
+      "ok": true,
+      "spawnsSeen": 0,
+      "childSpawns": 0,
+      "targetableChildren": [],
+      "childTargetsInSubjects": []
+    },
+    {
+      "id": "errors",
+      "label": "8a. Aucune erreur de page ni de console",
+      "ok": true,
+      "count": 0
+    }
+  ],
+  "failures": [],
+  "captures": [
+    {
+      "file": "01-chargement-bande-hud.png",
+      "sha256": "39a4a29d3200d244858a03ae592dab9c353a6d8332ff34403c0a4ad8f03b8d8c"
+    },
+    {
+      "file": "09-decor-grande-roue.png",
+      "sha256": "f9ecfbc46d2bbf774a2f8650c54427ba948de9382bd9649b1a07ec43c8f941c1"
+    },
+    {
+      "file": "09-decor-telepherique.png",
+      "sha256": "d86992d2d6abfd75d2f6dd6c6c0a18fd890a4daa28150428848b50f1b74eb84f"
+    },
+    {
+      "file": "09-decor-stade.png",
+      "sha256": "92a22e9a28bea1ab6792e6f3fbd51024d7b27821c786c7c154ef4029f84b6ae4"
+    },
+    {
+      "file": "11a-protanopie-vision-normale.png",
+      "sha256": "8c787914ca96c3df7931826662052ad9b76712c06c563e456543709569f0e689"
+    },
+    {
+      "file": "11b-protanopie-vision-thermique.png",
+      "sha256": "6059bb2979bb560a47a498f00751ac9fbaae9fcde5a565fe2978a3fbf7f11511"
+    }
+  ],
+  "perf": null,
+  "errors": []
+}

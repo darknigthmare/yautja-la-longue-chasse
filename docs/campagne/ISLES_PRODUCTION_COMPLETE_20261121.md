@@ -232,6 +232,7 @@ Les effets de la boucle Terre (scan, marques, dissolvant, témoins, voix enregis
 | I-PNJ-15 | **Kazimir « Kaz » Lenk** | Blackrock | meneur de la mutinerie (saison 5) |
 | I-PNJ-16 | **Thar-Kesh** | partout | Yautja renégat ; Bad Blood en IA |
 | I-PNJ-17 | **Sœur-de-Pierre** | autel | vieille Yautja gardienne de l'autel, donne les contrats (non combattante) |
+| I-PNJ-18 | **Sergent Malek** | Rocher aux Mouettes (garnison d'Ironhook) | sergent de la garnison de Petrov qui vend des fusils aux contrebandiers, la nuit, à la cabane du Rocher ; proie armée de la mission SU-MOU-01 « Le rendez-vous des Mouettes ». Son carnet donne la ronde de la digue d'Ironhook (`intel-mouettes`, utile au siège). Le joueur l'entend seulement par la radio de Petrov. Ajouté le 13 décembre 2026 (suite de la Bible). |
 
 ### 6.1 Légendaires
 | ID | Nom | Île | Espèce ou humain | Condition d'apparition |
