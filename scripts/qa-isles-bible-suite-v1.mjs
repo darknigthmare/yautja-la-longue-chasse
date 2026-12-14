@@ -20,7 +20,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-suite-20261213'));
-const stages = new Set(option('--stages', 'load,panel,a11y,quality,trial,siege,sets,shake,palette,save').split(','));
+const stages = new Set(option('--stages', 'load,panel,a11y,quality,trial,siege,sets,k1,shake,palette,save').split(','));
 const perfSeconds = Number(option('--perf-seconds', '10'));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
@@ -374,6 +374,28 @@ try {
       await shot('09-decor-' + name);
     }
     return {seen};
+  });
+  await stage('k1', '9b. Téléphérique K1 posé sur le relief : pylônes, cabine en portée', async () => {
+    const k1 = await hook(isles => { const b = isles.bible(); return b && {pylons: b.cablePylons, line: b.cableLine}; });
+    assert.ok(k1 && k1.pylons.length >= 10, 'pylônes de K1');
+    const p = k1.pylons[2], q = k1.pylons[3], legs = [];
+    await hook((isles, at) => { isles.calm?.(); isles.travel(at.x, at.z); }, {x: p.x + 30, z: p.z});
+    await page.waitForTimeout(2500);
+    for (const leg of p.legs) legs.push(await hook((isles, at) => isles.mapTileAt(at.x, at.z), leg));
+    assert.ok(legs.every(tile => tile.kind === 'pillar' && Math.abs(tile.height - p.top) < 0.01), 'jambes du pylône en colonnes jusqu’au sommet');
+    // The hunter on the ground beside the span, the cabin just past the pylon, under way.
+    const total = (() => { let s = 0, a = k1.line.from; for (const b of [...k1.line.via, k1.line.to]) { s += Math.hypot(b.x - a.x, b.z - a.z); a = b; } return s; })();
+    let along = 0, a = k1.line.from; for (const b of k1.line.via.slice(0, 3)) { along += Math.hypot(b.x - a.x, b.z - a.z); a = b; }
+    const span = Math.hypot(q.x - p.x, q.z - p.z);
+    await hook((isles, at) => isles.place(at.x, at.z, isles.mapTileAt(at.x, at.z).height), {x: p.x + (q.x - p.x) * 0.06 - 10, z: p.z + (q.z - p.z) * 0.06 + 40});
+    await page.locator('[data-isles-play-v1] canvas').first().focus();
+    for (let i = 0; i < 3; i++) { await page.keyboard.press('KeyV'); await page.waitForTimeout(300); }
+    await hook((isles, t) => isles.cableAt(t), (along + span * 0.04) / total);
+    await page.waitForTimeout(900);
+    const pose = await hook(isles => isles.bible().cablePose);
+    assert.ok(!pose.docked && pose.y > 0, 'cabine en route');
+    await shot('09b-k1-cabine-en-portee');
+    return {pylons: k1.pylons.length, pylon: {id: p.id, top: p.top, legs}, pose};
   });
   await stage('shake', '10. Secousse : 0 % sans effet, 100 % sur un coup reçu', async () => {
     const hit = async setting => {
