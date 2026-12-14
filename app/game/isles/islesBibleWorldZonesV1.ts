@@ -16,7 +16,7 @@ import type {IslesArchipelagoBibleV1, IslesArchipelagoSourceV1, IslesArchipelago
 type Point = [number, number];
 
 /** How a place is drawn. See `shapes` in the data for the meaning of each one. */
-export type IslesBibleShapeV1 = "block" | "mast" | "ruin" | "court" | "pad" | "pool" | "deep" | "grove" | "field" | "deck"
+export type IslesBibleShapeV1 = "block" | "mast" | "wheel" | "ruin" | "court" | "pad" | "pool" | "deep" | "grove" | "field" | "deck"
   | "rows" | "mound" | "stack" | "scatter" | "terrace" | "marker";
 
 /** One place of a zone. */
@@ -103,7 +103,7 @@ export interface IslesBibleNihonV1 {
   plans: Record<string, IslesBiblePlanV1>;
 }
 
-const SHAPES: readonly IslesBibleShapeV1[] = ["block", "mast", "ruin", "court", "pad", "pool", "deep", "grove", "field", "deck",
+const SHAPES: readonly IslesBibleShapeV1[] = ["block", "mast", "wheel", "ruin", "court", "pad", "pool", "deep", "grove", "field", "deck",
   "rows", "mound", "stack", "scatter", "terrace", "marker"];
 const TREES: readonly string[] = ["tree", "pine", "palm", "cactus", "deadtree"];
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
@@ -199,6 +199,17 @@ export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: nu
   const edge = iu <= 0 || iv <= 0 || iu >= nu - 1 || iv >= nv - 1, r = hash(iu, iv, seed);
   switch (place.shape) {
     case "block": return flat("building", h);
+    case "wheel": {
+      // A stopped Ferris wheel in the plane of `u` (ISLES-BIBLE-SUITE-2): the columns of its upper nacelles, every 30° from one
+      // side to the top and down the other (hub at `h` − radius, radius = size[0] / 2 − 4), on a paved pad. The rim and the
+      // spokes are drawn as decor (islesBibleSuiteSetsV1); in a world of columns the lower nacelles are under the upper ones.
+      const radius = place.size[0] / 2 - 4, hub = h - radius;
+      if (Math.abs(v) <= T / 2) for (let a = 0; a <= 180; a += 30) {
+        const nu = radius * Math.cos(a * Math.PI / 180);
+        if (Math.abs(u - nu) <= T / 2) return flat("pillar", Math.round((hub + radius * Math.sin(a * Math.PI / 180)) * 2) / 2);
+      }
+      return flat(ground === "grass" ? "road" : ground);
+    }
     case "mast": return Math.hypot(u, v) < T ? flat("pillar", h) : Math.hypot(u, v) < rules.mastPadMeters ? flat(ground === "grass" ? "road" : ground) : flat(ground);
     case "ruin":
       if (!edge) return flat(ground);

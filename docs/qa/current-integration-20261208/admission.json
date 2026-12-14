@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T22:12:00Z",
+  "admittedAtUtc": "2026-12-13T22:48:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "a7d42d7bed54c281c5cd8f2f03c27744c20ab79b",
-  "sourceTree": "4308c86309fa06d263c55d77f5945bd0f27400b9",
+  "sourceCommit": "a290a9ef81d7513ecf7cac64a4774b64b8b9c9e7",
+  "sourceTree": "5463ae413b120abd7461b9e2e4a8f2aa0f7cd6d4",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9155,
-    "entryBytes": 3616938639,
-    "bytes": 1767275,
-    "sha256": "c216eb18ef86e9600357c99b933e658296bb5e0ba500c958003e2832cf37e863",
-    "gitBlob": "5648de4d88081653a176c11e37c9009568302aba"
+    "files": 9175,
+    "entryBytes": 3617482633,
+    "bytes": 1770810,
+    "sha256": "40e16d85148374171b36848969060b4ff309ad5bac0dcbaacf16f4f1b7e35adb",
+    "gitBlob": "e79eda60dea9849a6690ca04f6d6f1171bafd2d2"
   },
   "officialProduction": {
-    "workflowRunId": 49168126637,
-    "jobId": 151252332185,
-    "artifactId": 16699113584,
+    "workflowRunId": 49171855419,
+    "jobId": 151264253453,
+    "artifactId": 16701860718,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-a7d42d7b/generator-receipt.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-a290a9ef/generator-receipt.json",
     "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 3ffa3e14"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
     "admittedSource": "3ffa3e145bc8a074a785652b0d44e32b5ed9e066",
     "inventoryGitBlob": "d2a76363ad535f2e59a71e29eda2d4a6a5f130bd",
-    "changedRows": 5,
-    "unchangedRows": 9147,
-    "added": 3,
+    "changedRows": 13,
+    "unchangedRows": 9139,
+    "added": 23,
     "removed": 0
   },
   "previousCurrentArchive": "bible-continuation-20261210/previous-current-3ffa3e14/",
-  "sourceChanges": "Merge of main (IA #337, HUD #338) into the stellar map branch: full-screen HUD map with contextual drawers on top of the current Isles runtime. 3 inventory rows are new, 5 change, 0 are removed.",
+  "sourceChanges": "Official runtime inventory admitted after merging main into the Bible suite. 23 inventory rows are new, 13 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
