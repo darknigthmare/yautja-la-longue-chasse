@@ -241,8 +241,8 @@ function LookList({ rows, archive }: { rows: LookQuest[]; archive: boolean }) {
   const quest = visible.find(q => q.id === selected);
   if (!context || !rows.length) return null;
   return <div className={styles.list}>
-    {visible.map(q => <button type="button" className={styles.entry} key={q.id} onClick={e => { opener.current = e.currentTarget; setSelected(q.id); }}>
-      <strong>{q.title}</strong><small>{phaseLabel(context.ledger?.records[q.id])} · {q.site}</small>
+    {visible.map(q => <button type="button" className={styles.entry} key={q.id} data-memory-entry={archive ? q.id : undefined} onClick={e => { opener.current = e.currentTarget; setSelected(q.id); }}>
+      <strong>{q.title}</strong>{archive && <span>{q.owner}</span>}<small>{phaseLabel(context.ledger?.records[q.id])} · {q.site}</small>
     </button>)}
     {quest && <LookReader key={quest.id} quest={quest} archive={archive} onClose={() => {
       setSelected("");
@@ -264,15 +264,59 @@ export function LastLooksPanel({ sector, site }: { sector?: LastLooksSector; sit
 
 export function LastLooksArchive() {
   const context = useContext(LastLooksContext);
+  const [sector, setSector] = useState<LastLooksSector | null>(null);
+  const [openOnly, setOpenOnly] = useState(false);
+  const [search, setSearch] = useState("");
   if (!context) return null;
-  const rows = quests.filter(q => !!context.ledger?.records[q.id]);
-  const sealed = rows.filter(q => endingIndex(context.ledger?.records[q.id]) >= 0);
+  const { ledger } = context;
+  const rows = quests.filter(q => !!ledger?.records[q.id])
+    .map(q => encounterForSave(q, ledger, originalEncounters));
+  const finished = (q: LookQuest) => endingIndex(ledger?.records[q.id]) >= 0;
+  const sealed = rows.filter(finished);
   const sectors = new Set(sealed.map(q => q.sector)).size;
-  return <details className={styles.panel}><summary>Les Derniers Regards · chronique du clan ({sealed.length}/40)</summary>
+  const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
+  const terms = fold(search.trim()).split(/\s+/).filter(Boolean);
+  const matching = rows.filter(q => {
+    if ((sector && sector !== q.sector) || (openOnly && finished(q))) return false;
+    const known = fold([q.owner, q.site, q.title, sectorNames[q.sector]].join(" "));
+    return terms.every(term => known.includes(term));
+  });
+  const reset = () => { setOpenOnly(false); setSector(null); setSearch(""); };
+  return <details className={styles.panel} data-last-looks-archive>
+    <summary>Les Derniers Regards · chronique du clan ({sealed.length}/{quests.length})</summary>
     {rows.length === 0 && <p>La chronique attend son premier témoin. Dans les Marches de Cendre, gagnez la Corniche des convoyeurs et examinez la trace près de la halte.</p>}
-    {rows.length > 0 && <p>{rows.length} trace{rows.length > 1 ? "s" : ""} retrouvée{rows.length > 1 ? "s" : ""} · {sectors} secteur{sectors > 1 ? "s" : ""} représenté{sectors > 1 ? "s" : ""} au mémorial.</p>}
+    {rows.length > 0 && <>
+      <p>{rows.length} trace{rows.length > 1 ? "s" : ""} retrouvée{rows.length > 1 ? "s" : ""} · {sectors} secteur{sectors > 1 ? "s" : ""} représenté{sectors > 1 ? "s" : ""} au mémorial.</p>
+      <div className={styles.hearths} role="group" aria-label="Les huit feux du mémorial">
+        {(Object.keys(sectorNames) as LastLooksSector[]).map(area => {
+          const known = rows.filter(q => q.sector === area);
+          const count = known.filter(finished).length;
+          const total = quests.filter(q => q.sector === area).length;
+          return <button type="button" key={area} data-memory-sector={area} disabled={!known.length}
+            aria-pressed={sector === area} onClick={() => setSector(sector === area ? null : area)}>
+            <span>{sectorNames[area]}</span>
+            <strong>{count} / {total}<span className={styles.sr}> témoignages scellés, {known.length - count} à poursuivre</span></strong>
+            <span className={styles.tallies} aria-hidden="true">{Array.from({ length: total }, (_, i) =>
+              <i key={i} data-mark={i < count ? "sealed" : i < known.length ? "found" : "hidden"} />)}</span>
+          </button>;
+        })}
+      </div>
+      <div className={styles.traces}>
+        <label>Retrouver une trace
+          <input type="search" value={search} placeholder="Porteur, lieu, souvenir…" onChange={event => setSearch(event.currentTarget.value)}
+            onKeyDown={event => { if (event.key !== "Tab" && event.key !== "Escape") event.stopPropagation(); }} />
+        </label>
+        <button type="button" aria-pressed={openOnly} data-memory-pending onClick={() => setOpenOnly(!openOnly)}>
+          À poursuivre · {rows.length - sealed.length}
+        </button>
+        <button type="button" onClick={reset} data-memory-reset>Tout afficher</button>
+      </div>
+      <p role="status" data-memory-count>{sector ? sectorNames[sector] + " · " : ""}
+        {matching.length ? matching.length + (matching.length === 1 ? " trace" : " traces") : "Aucune trace ne correspond à ce choix."}</p>
+    </>}
     {sectors === 8 && <blockquote>« Huit feux brûlent dans la salle. Des guerriers, des passeurs, des témoins. Le clan prononce leurs noms avant celui de leurs proies. »</blockquote>}
-    {sealed.length === 40 && <section className={styles.clue}><h3>La veillée des quarante</h3>
+    {sealed.length === quests.length && <section className={styles.clue}><h3>La veillée des quarante</h3>
       <p>Le gardien dégage le sol devant les jeunes. Une novice y frappe les trois coups de la Corniche. Un autre reproduit le salut de Ser. Chacun doit montrer à quel instant il aurait gardé ses lames au poignet ou les aurait tirées. Les témoins encore vivants peuvent le corriger.</p></section>}
-    <LookList rows={rows} archive /></details>;
+    <LookList rows={matching} archive />
+  </details>;
 }

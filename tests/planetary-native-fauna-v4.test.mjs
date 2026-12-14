@@ -156,7 +156,7 @@ function scenario(campaign, { bodyId = BODY, index = 1, routeId = 'low' } = {}) 
     frame, wait, press, walk, neutral, toCamp, scan, enterInterior, approach, enemy, captureAndResume, fight, receive, metrics };
 }
 
-function finishRoute(s) {
+function finishRoute(s, recordRegression = true) {
   for (const objective of s.level.authoredScene.objectives.slice(2)) {
     if (s.game.completedObjectives.has(objective.id)) continue;
     if (objective.id.endsWith('-evidence') && s.identity.routeId === 'high') {
@@ -178,7 +178,7 @@ function finishRoute(s) {
   assert.equal(s.results.length, 1); assert.equal(s.results[0].outcome, 'success');
   assert.equal(s.game.dropShip.phase, 'complete'); assert.deepEqual(s.results[0].trophyClaims, []);
   const returned = s.receive('success');
-  reports.push({ case: 'physical-regional-return', writerConfirmed: true, ...s.metrics() });
+  if (recordRegression) reports.push({ case: 'physical-regional-return', writerConfirmed: true, ...s.metrics() });
   return returned;
 }
 
@@ -247,11 +247,72 @@ for (const [bodyId, rosterId] of [['planet-ferrum-6', 'common--weyland-security-
   reports.push({ case: 'regional-common-native-contact', writerConfirmed: true, ...s.metrics() });
 });
 
+// Opt in to fresh campaigns. Each route earns the next region through the previous
+// extraction. A failed prerequisite blocks only its descendants on the same route.
+const coverage = process.env.YAUTJA_PLANETARY_V4_WORLDS;
+const worldResults = [], worldFailures = [], blocked = [];
+const destinations = api.PLANETARY_DESTINATIONS_V1.filter(item => item.access === 'survey-expedition');
+const allCases = coverage === 'all';
+const expectedPerWorld = allCases ? 6 : 1;
+if (coverage) {
+  assert.ok(['first-low', 'all'].includes(coverage), 'YAUTJA_PLANETARY_V4_WORLDS must be first-low or all');
+  assert.equal(destinations.length, 40);
+  assert.equal(new Set(destinations.map(item => item.bodyId)).size, destinations.length);
+  for (const { bodyId, surface } of destinations) nodeTest(`native V4 extraction ${bodyId} (${coverage})`, () => {
+    const confirmed = [], failed = [], skipped = [];
+    for (const routeId of allCases ? ['low', 'high'] : ['low']) {
+      let isolated, prerequisite;
+      for (const index of allCases ? [1, 2, 3] : [1]) {
+        const regionId = `${bodyId}-region-${index}`, key = index + '-' + routeId;
+        if (prerequisite) {
+          blocked.push({ bodyId, regionId, routeId, prerequisite });
+          skipped.push(key);
+          continue;
+        }
+        let s, stage = 'departure';
+        try {
+          isolated ??= campaignFixture(bodyId + '-' + routeId);
+          s = scenario(isolated, { bodyId, index, routeId });
+          assert.equal(s.identity.regionId, regionId);
+          stage = 'camp';
+          s.toCamp();
+          if (index === 3) { stage = 'entry'; s.enterInterior(); }
+          stage = 'objectives-and-extraction';
+          const returned = finishRoute(s, false);
+          stage = 'receipt';
+          assert.equal(returned.active, null);
+          assert.equal(returned.lastReturn.runId, s.identity.runId);
+          const body = returned.bodies[bodyId], progress = body.regions[regionId];
+          assert.equal(progress.extractions, 1);
+          assert.equal(progress.lastOutcome, 'success');
+          assert.deepEqual(progress.completedRouteIds, [routeId]);
+          assert.ok(body.claimedCacheRegionIds.includes(regionId));
+          const metrics = s.metrics();
+          if (routeId === 'high') assert.ok(metrics.climbedFrames > 0);
+          worldResults.push({ ...metrics, terrain: surface.terrain, runId: s.identity.runId,
+            extraction: s.game.dropShip.phase, writerConfirmed: true });
+          confirmed.push(key);
+        } catch (error) {
+          prerequisite = regionId;
+          const detail = { bodyId, regionId, routeId, stage, phase: s?.game.phase,
+            x: s?.game.player.x, y: s?.game.player.y, message: String(error.message).slice(0, 360) };
+          worldFailures.push(detail);
+          failed.push(detail);
+        }
+      }
+    }
+    console.log('PLANETARY_V4_WORLD:' + JSON.stringify({ bodyId, confirmed, failed, skipped }));
+    assert.equal(confirmed.length, expectedPerWorld, 'see PLANETARY_V4_WORLD for failed and blocked approaches');
+  });
+}
+
 after(async () => {
   const paths = { huntCanvas: 'app/game/HuntCanvas.tsx', domain: 'app/game/systems/planetaryExpeditionV4.ts',
     contacts: 'app/game/systems/planetaryFaunaV4.ts', codec: 'app/game/systems/planetarySceneCheckpointV4.ts',
     nativeDecoder: 'app/game/systems/huntCaptureCheckpointCodecV2.ts', sprites: 'app/game/huntPlanetaryFaunaSpriteV4.ts',
     helper: 'tests/helpers/planetary-native-v4.mjs', test: 'tests/planetary-native-fauna-v4.test.mjs' };
+  if (coverage) Object.assign(paths, { destinations: 'app/game/systems/planetaryDestinationsV1.ts',
+    regions: 'app/game/systems/planetaryRegionsV2.ts', geometry: 'app/game/systems/planetaryExpeditionV2.ts' });
   const sourceSha256 = {};
   for (const [key, path] of Object.entries(paths)) sourceSha256[key] = createHash('sha256')
     .update(await readFile(new URL('../' + path, import.meta.url))).digest('hex');
@@ -264,10 +325,32 @@ after(async () => {
     limits: ['representative native journeys, not 240 full native traversals', 'in-memory compilation and real campaign writer with memory storage',
       'fixed random seed and frozen departure conditions', 'existing common sprites; no new species or film-fidelity validation'],
     results: reports, failures };
+  if (coverage) {
+    // De-duplicate the three regression cases against the optional fresh campaigns.
+    const distinct = rows => new Set(rows.map(r => r.regionId + ':' + r.routeId)).size;
+    const regression = reports.filter(row => row.case === 'physical-regional-return');
+    const expected = destinations.length * expectedPerWorld;
+    const confirmed = distinct(worldResults);
+    const summary = { coverage, expectedWorlds: destinations.length,
+      worldsWithExtraction: new Set(worldResults.map(row => row.bodyId)).size,
+      worldsWithAllRequestedRoutes: destinations.filter(({ bodyId }) =>
+        distinct(worldResults.filter(row => row.bodyId === bodyId)) === expectedPerWorld).length,
+      expectedApproaches: expected, completedApproaches: confirmed,
+      failedApproaches: worldFailures.length, blockedApproaches: blocked.length,
+      unaccountedApproaches: expected - confirmed - worldFailures.length - blocked.length,
+      distinctApproachesIncludingRegression: distinct([...regression, ...worldResults]),
+      totalCatalogueApproaches: destinations.length * 6,
+      status: confirmed === expected && !worldFailures.length && !blocked.length ? 'complete' : 'partial' };
+    report.date = new Date().toISOString().slice(0, 10);
+    report.success &&= summary.status === 'complete';
+    report.worldCoverage = { ...summary, results: worldResults, failures: worldFailures, blocked };
+    report.limits[0] = 'Native commands and memory storage only. No orbital UI, manual play or browser coverage.';
+    console.log('PLANETARY_V4_WORLD_SUMMARY:' + JSON.stringify({ ...summary, success: report.success, sourceSha256 }));
+  }
   const reportPath = process.env.YAUTJA_PLANETARY_NATIVE_V4_REPORT ?? process.env.YAUTJA_PLANETARY_NATIVE_REPORT;
   if (reportPath) {
     await mkdir(dirname(reportPath), { recursive: true });
     await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
   }
-  console.log('PLANETARY_NATIVE_FAUNA_V4_REPORT:' + JSON.stringify({ ...report, results: undefined }));
+  console.log('PLANETARY_NATIVE_FAUNA_V4_REPORT:' + JSON.stringify({ ...report, results: undefined, worldCoverage: undefined }));
 });
