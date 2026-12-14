@@ -1,35 +1,35 @@
 {
   "schemaVersion": 2,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-14T01:20:43Z",
-  "sourceCommit": "680d366dd6e1bacf4a3b1003966eea7f8c80b9e9",
-  "sourceTree": "afd369f44b402a0e9d6b22fab785f0c38abd4698",
-  "workflowRunId": 49190049373,
-  "jobId": 151322800597,
-  "artifactId": 16707852397,
+  "reviewedAtUtc": "2026-12-14T03:46:56Z",
+  "sourceCommit": "1c51d484fe65416a88549dccb06e089e8e311275",
+  "sourceTree": "66d47ae0240361c28be2c84c2f2a886f3e5915bd",
+  "workflowRunId": 49206931140,
+  "jobId": 151377396655,
+  "artifactId": 16715800227,
   "candidate": {
-    "files": 9173,
-    "entryBytes": 3617259688,
-    "bytes": 1770419,
-    "sha256": "9f113a0065559741ee39462cb498c6c530c5fed015e624fae733328fc392fd60",
-    "gitBlob": "48719e5dd309195347d48ac9418d73cabec0b624"
+    "files": 9180,
+    "entryBytes": 3617377163,
+    "bytes": 1771601,
+    "sha256": "554bef866c92cf62200b4bbbf7bfdff75db604d0eca6cae12fbd44cb3d162b7c",
+    "gitBlob": "55ae4eacc2269362f2ea40278bed94f1b03ea63b"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-680d366d/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1c51d484/generator-receipt.json"
   },
   "incrementalBase": {
-    "admittedSource": "7e425fd11dce16fafb4af14da7de2787b3cddf27",
-    "inventoryGitBlob": "709f35d8d699371309e8dd89d30a1e2473114267",
-    "changedRows": 5,
-    "unchangedRows": 9168,
-    "added": 0,
+    "admittedSource": "680d366dd6e1bacf4a3b1003966eea7f8c80b9e9",
+    "inventoryGitBlob": "48719e5dd309195347d48ac9418d73cabec0b624",
+    "changedRows": 24,
+    "unchangedRows": 9149,
+    "added": 7,
     "removed": 0
   },
-  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-680d366d/runtime-delta-review.json",
+  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1c51d484/runtime-delta-review.json",
   "checks": [
     {
       "name": "Read the source tree and compare each path in the Git diff with the intended blob",

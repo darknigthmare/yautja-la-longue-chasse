@@ -1,0 +1,167 @@
+{
+  "sourceCommit": "1c51d484fe65416a88549dccb06e089e8e311275",
+  "sourceTree": "66d47ae0240361c28be2c84c2f2a886f3e5915bd",
+  "pathsInGitDiff": 39,
+  "checkedRuntimeFiles": 31,
+  "unchanged": 9149,
+  "changed": {
+    ".github/workflows/dev-travel.yml": {
+      "bytes": 10603,
+      "sha256": "1f22c388cf4b3680c5dd43e2a978f4f3f0a79fc6129e58487a5d28807c36002e",
+      "gitBlob": "a7736c873949abbd8c2522f31ce512eceb65109d"
+    },
+    ".github/workflows/sys02-route-return.yml": {
+      "bytes": 24377,
+      "sha256": "0cd45ec5bbb7cd2c15eac9626d288443fe6b4315a20b75fd4c834eb02583cd68",
+      "gitBlob": "81458807f292f4bc0874211cfd5824c66072ef17"
+    },
+    "app/dev/client.tsx": {
+      "bytes": 13379,
+      "sha256": "463222c4f18d3305e05c6a65ddc7345c739e6e065e2903a8fa816c72cf8c3704",
+      "gitBlob": "d8acdfd0c1649cad1e0ce8e5d62f108142c8baa8"
+    },
+    "app/dev/recent-additions.ts": {
+      "bytes": 69992,
+      "sha256": "3a444362fd3fad98e6b2a274f3a759684001251e83124946d430df8615430e31",
+      "gitBlob": "e237e374f6caed200f315742dad751af1186f1ca"
+    },
+    "app/dev/session.tsx": {
+      "bytes": 38847,
+      "sha256": "058a5e5732e51dcacc1ddbb218637247161667fd30ef57f6ffa03183dcb9ff49",
+      "gitBlob": "5ca1521466ea7b070f7231e27b6bbf81f243892a"
+    },
+    "app/game/BloodedTempleV174.tsx": {
+      "bytes": 18320,
+      "sha256": "d00ba37ffe75f145bb55212c3ad76aa7bc0e829f3bb0abb588dfb81de50ba73f",
+      "gitBlob": "b9b3091f2201f1fc55f0d708ccabce809eb1bc46"
+    },
+    "app/game/EarthRealtimeV1.tsx": {
+      "bytes": 16369,
+      "sha256": "289bc5e0c70ab01221f333e701baf8e993620e451cad07dde9afccf31e28b234",
+      "gitBlob": "2ea27f3780d2b55ff63b820d8f61267a86a8dbfe"
+    },
+    "app/game/HuntCanvas.tsx": {
+      "bytes": 1256990,
+      "sha256": "ed4c67330e81fede94af0e9e430f3a7e3dee035f0888b1da8d852c16404033ca",
+      "gitBlob": "68bd1fb06fb3cacb0094aecf301fb40eb4b956ff"
+    },
+    "app/game/HuntSupportFacilityPanelV2.tsx": {
+      "bytes": 12864,
+      "sha256": "29d98a48a59bc112efefcb118a442675e82e97703d080cd22269aa39ad2995d0",
+      "gitBlob": "4c6575cbd4549c7b4bde523226674cd876cd2224"
+    },
+    "app/game/ShipBoardingNativeHudV13.tsx": {
+      "bytes": 17464,
+      "sha256": "54ce39f70f58f512a64f23e0b7eb5dc4549f2d2f4269f22dd9208eb44bb1b208",
+      "gitBlob": "ca8f5585b47090797efd301a10b9eb647f9b4db7"
+    },
+    "app/game/TempleArenaV205.module.css": {
+      "bytes": 3005,
+      "sha256": "f0d0c7f1f0659c83a6e275a2113280510d8710df195033e147344141cbc79344",
+      "gitBlob": "2857570b1856af5d37fd4cf202b096abf2a6ad08"
+    },
+    "app/game/TempleArenaV205.tsx": {
+      "bytes": 6503,
+      "sha256": "63d7877f2727409a7c6f216baf6b2bd3eee07144ad658321b9e1a3c065dfaff2",
+      "gitBlob": "d54c4450bfd1d307c7f306d26826a1537d106cfa"
+    },
+    "app/game/systems/bloodedTempleV174.ts": {
+      "bytes": 19182,
+      "sha256": "976c43ead6c626b56b8c75a8fd81457b9f71530e624937150cb97452fd0290e8",
+      "gitBlob": "fc621f23fe7d01327ff46d3a8016421e1cb25e60"
+    },
+    "app/game/systems/earthRealtimeV1.ts": {
+      "bytes": 50812,
+      "sha256": "93bb586c823345b0aca50ef8957bc13f8f6e06ac9cc35a22bc545ab2b6f96e4f",
+      "gitBlob": "5e8d6c007daaa96cb7b6afba7951f5d3d43e8663"
+    },
+    "app/game/systems/shipBoardingNativeSessionV13.ts": {
+      "bytes": 14238,
+      "sha256": "e373acab6c7bdcf17c3fd366b66be506aa31362ccb2839160b80786db25534f3",
+      "gitBlob": "e4bb0e8c054d399309acf33a0750cd2092b4c715"
+    },
+    "app/game/types.ts": {
+      "bytes": 44819,
+      "sha256": "0edacee0956375076ec1165fadddf4ef93c1b2861f4ca6483dbf88986f018b09",
+      "gitBlob": "5d701542b5d9d6be5942f11e1036659eee7db411"
+    },
+    "scripts/qa-blooded-temple-v174.mjs": {
+      "bytes": 12649,
+      "sha256": "a1a749cb347d726f727816317e589e8dbdc3f251a9d9f0f6328270b2c4dac679",
+      "gitBlob": "f8fc1b68404ebbed48ce530952e60262ee289bab"
+    },
+    "scripts/qa-dev-catalogue-browser-20261210.mjs": {
+      "bytes": 38161,
+      "sha256": "c5b5ce2d61501eb0a2f0f58589b3b988806ca9f1c524bc16d63385fcb9f88474",
+      "gitBlob": "cc9dde47344eaa43729cdffceec984bd2d416c27"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "bytes": 390880,
+      "sha256": "cd919432f5fbd2b866855946daf42a4fbd3c665e601ce5c9ff776f08ee8b35e8",
+      "gitBlob": "7a41ec648538d980c4234499e2a71b6ef0e79cd6"
+    },
+    "tests/blooded-temple-v174.test.mjs": {
+      "bytes": 14744,
+      "sha256": "da48356857d522d590b60f769d9c16e2879875584f4c1fb631318039c4fe41df",
+      "gitBlob": "d6259cdf2b606987afa926772ec0ca2ffec4ae16"
+    },
+    "tests/dev-travel-recent-additions-20261210.test.mjs": {
+      "bytes": 33095,
+      "sha256": "f721f69f2adcec6c8623bb41f3666572c6ba9765e9e73a22cb5128c9c9d153c4",
+      "gitBlob": "3f62e6f66d20313aaeb45e165e3e0206156a53fc"
+    },
+    "tests/ship-boarding-native-hud-v13.test.mjs": {
+      "bytes": 7186,
+      "sha256": "c04c9d20d75690a5b10d2fb4ec14309ace406931ef756cdb6e79d55af9b13a25",
+      "gitBlob": "d6865ca031ac6efa8cd3a42d1d7e75551dcbbdd8"
+    },
+    "tests/ship-boarding-native-resume-v13.test.mjs": {
+      "bytes": 24228,
+      "sha256": "ec278581e4b2b102931c9f34a471b28ba5c52119feaaa26d843f0586c5ea3632",
+      "gitBlob": "a19557ada3dbe8ca31dacf0a0b2e2e0d8bc988a8"
+    },
+    "tests/ship-boarding-native-session-v13.test.mjs": {
+      "bytes": 24144,
+      "sha256": "9e6285b3d6ebca28b7907403d6a6e57dcc727ff7bc1f4fafec484352ba325383",
+      "gitBlob": "dd549a1e8014b55adb48d3509b2af5dd399c681f"
+    }
+  },
+  "added": {
+    "app/dev/progress-20261214.json": {
+      "bytes": 54932,
+      "sha256": "e77e5fc9f59e0a916317b051f0509b29e980911850f4095a1357f929dcf78ee3",
+      "gitBlob": "dcf7899b9c2a3e7940beb92c956054c193e63fbe"
+    },
+    "app/dev/progress-panel.tsx": {
+      "bytes": 4513,
+      "sha256": "84078c1624e30ca82ec475f15b63adb0b299cc14d5b2c2665475b65dc1174f8f",
+      "gitBlob": "b6651de511f57c2c26bd37c086838f12c8b821ef"
+    },
+    "app/dev/progress.module.css": {
+      "bytes": 3049,
+      "sha256": "fd689a9dfb7c331c04fe4b82504e57a5eeea6c28793beefd44f7d0671d5f6641",
+      "gitBlob": "60f81d05cafd964c08a7296f56ed2fe601949c76"
+    },
+    "app/dev/support-facilities.ts": {
+      "bytes": 5043,
+      "sha256": "e61521ca332e367627b83c8933baf911d700021bb77efcf77fa41cdcf9bdf1dc",
+      "gitBlob": "d11a4eba673af6cfa4878f2386c5464cc878e226"
+    },
+    "tests/dev-travel-support-facilities.test.mjs": {
+      "bytes": 5140,
+      "sha256": "8ed47a83545cf9ee0ac833d483692b6f4e8cebadacd21883afec5ce3a299cd6e",
+      "gitBlob": "e07fbf214921b87efe0c899484f9c73ee7ff8d8e"
+    },
+    "tests/earth-evidence-native-v1.test.mjs": {
+      "bytes": 7299,
+      "sha256": "2166b24a4049d1465d3912955ac7619af64756a87d144444e79a11d4a0e09e52",
+      "gitBlob": "2987ce087f4650719d89e7bc3ba632a0dbcc0387"
+    },
+    "tests/space-route-progress-sys02.test.mjs": {
+      "bytes": 9339,
+      "sha256": "e993d5841eeba07ee94e4232c8b695bffc6cec60173025cc88219180b0982cb9",
+      "gitBlob": "858f55032cc901f36fa5059dee4f76a30578a9a2"
+    }
+  },
+  "removed": 0
+}

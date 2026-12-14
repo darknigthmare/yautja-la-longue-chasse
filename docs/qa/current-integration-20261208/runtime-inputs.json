@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9173,
-  "bytes": 3617259688,
+  "files": 9180,
+  "bytes": 3617377163,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -150,8 +150,8 @@
     },
     {
       "path": ".github/workflows/dev-travel.yml",
-      "bytes": 10095,
-      "sha256": "07235b0854a922125a4bc5fee430201ed6d6c048f90afa6dc6ee0386953a7d96"
+      "bytes": 10603,
+      "sha256": "1f22c388cf4b3680c5dd43e2a978f4f3f0a79fc6129e58487a5d28807c36002e"
     },
     {
       "path": ".github/workflows/field-tool-service-v1.yml",
@@ -330,8 +330,8 @@
     },
     {
       "path": ".github/workflows/sys02-route-return.yml",
-      "bytes": 24273,
-      "sha256": "a402909233397f592b599350795d7ec7c2789b745dcbc50874cd7b1660fb7055"
+      "bytes": 24377,
+      "sha256": "0cd45ec5bbb7cd2c15eac9626d288443fe6b4315a20b75fd4c834eb02583cd68"
     },
     {
       "path": ".github/workflows/sys17-contact-radio-v1.yml",
@@ -510,8 +510,8 @@
     },
     {
       "path": "app/dev/client.tsx",
-      "bytes": 12819,
-      "sha256": "42803643f765e876921daede6ae0237315bad1187ac05fc4d3cfc2ea7fa3cee4"
+      "bytes": 13379,
+      "sha256": "463222c4f18d3305e05c6a65ddc7345c739e6e065e2903a8fa816c72cf8c3704"
     },
     {
       "path": "app/dev/customization-production-v22.tsx",
@@ -584,6 +584,21 @@
       "sha256": "d5d70598faf63d77755ed6c82e82459451132bf43202a2d95baa4194743c9b91"
     },
     {
+      "path": "app/dev/progress-20261214.json",
+      "bytes": 54932,
+      "sha256": "e77e5fc9f59e0a916317b051f0509b29e980911850f4095a1357f929dcf78ee3"
+    },
+    {
+      "path": "app/dev/progress-panel.tsx",
+      "bytes": 4513,
+      "sha256": "84078c1624e30ca82ec475f15b63adb0b299cc14d5b2c2665475b65dc1174f8f"
+    },
+    {
+      "path": "app/dev/progress.module.css",
+      "bytes": 3049,
+      "sha256": "fd689a9dfb7c331c04fe4b82504e57a5eeea6c28793beefd44f7d0671d5f6641"
+    },
+    {
       "path": "app/dev/recent-additions-panel.tsx",
       "bytes": 7695,
       "sha256": "fe09be289f6bfbbdb3af380927a56089af133bdd7b2c560e2fc26182d3322ea9"
@@ -595,8 +610,8 @@
     },
     {
       "path": "app/dev/recent-additions.ts",
-      "bytes": 68909,
-      "sha256": "9b0b0fdc97104a66bc8311daed2c3bd440eef518d6fc0dc55920f870fa43417f"
+      "bytes": 69992,
+      "sha256": "3a444362fd3fad98e6b2a274f3a759684001251e83124946d430df8615430e31"
     },
     {
       "path": "app/dev/reference-parts-exercise.module.css",
@@ -645,8 +660,8 @@
     },
     {
       "path": "app/dev/session.tsx",
-      "bytes": 37566,
-      "sha256": "4026240e44a8d5e371c0930d9fb3f0945612c7d9d35385c18f14247010d71518"
+      "bytes": 38847,
+      "sha256": "058a5e5732e51dcacc1ddbb218637247161667fd30ef57f6ffa03183dcb9ff49"
     },
     {
       "path": "app/dev/strategic-exercise.tsx",
@@ -657,6 +672,11 @@
       "path": "app/dev/strategic-fixtures.ts",
       "bytes": 1586,
       "sha256": "7abc6c351924051c45ccc0994b3b54d1cedf408f150b6c704f385a75089bf9e7"
+    },
+    {
+      "path": "app/dev/support-facilities.ts",
+      "bytes": 5043,
+      "sha256": "e61521ca332e367627b83c8933baf911d700021bb77efcf77fa41cdcf9bdf1dc"
     },
     {
       "path": "app/dev/updates.ts",
@@ -930,8 +950,8 @@
     },
     {
       "path": "app/game/BloodedTempleV174.tsx",
-      "bytes": 16082,
-      "sha256": "a4cb5d9092e86ffd6bd11454a9d16a92c1469a610dec9ee80fe4e54b9d78156d"
+      "bytes": 18320,
+      "sha256": "d00ba37ffe75f145bb55212c3ad76aa7bc0e829f3bb0abb588dfb81de50ba73f"
     },
     {
       "path": "app/game/BuriedCradleApproach.module.css",
@@ -1970,8 +1990,8 @@
     },
     {
       "path": "app/game/EarthRealtimeV1.tsx",
-      "bytes": 15458,
-      "sha256": "6ca43fa513586ddf279939f9b76286e7623cbf00a81fd8fed846677a4b4436f6"
+      "bytes": 16369,
+      "sha256": "289bc5e0c70ab01221f333e701baf8e993620e451cad07dde9afccf31e28b234"
     },
     {
       "path": "app/game/EarthTraceList.tsx",
@@ -3140,8 +3160,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1254958,
-      "sha256": "f5d82d8774bd45072258d50fb5a70ee0d7895281a78ca2d46fde250253ca98d2"
+      "bytes": 1256990,
+      "sha256": "ed4c67330e81fede94af0e9e430f3a7e3dee035f0888b1da8d852c16404033ca"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3205,8 +3225,8 @@
     },
     {
       "path": "app/game/HuntSupportFacilityPanelV2.tsx",
-      "bytes": 12688,
-      "sha256": "edbc4a2f6c20fd6067d45eef95ec2b4c07f84b7cd62f3608ae01a84bff4fb0ab"
+      "bytes": 12864,
+      "sha256": "29d98a48a59bc112efefcb118a442675e82e97703d080cd22269aa39ad2995d0"
     },
     {
       "path": "app/game/HuntSupportFacilitySceneV2.module.css",
@@ -4600,8 +4620,8 @@
     },
     {
       "path": "app/game/ShipBoardingNativeHudV13.tsx",
-      "bytes": 17235,
-      "sha256": "c0821fd120880b015ce9d64aab61ddf340cae303ba41e7d2fadb4ff29b2fe01c"
+      "bytes": 17464,
+      "sha256": "54ce39f70f58f512a64f23e0b7eb5dc4549f2d2f4269f22dd9208eb44bb1b208"
     },
     {
       "path": "app/game/ShipBoardingV1.module.css",
@@ -4920,13 +4940,13 @@
     },
     {
       "path": "app/game/TempleArenaV205.module.css",
-      "bytes": 2553,
-      "sha256": "8f25a04fcd7fdb9609502586262f94e0af7b376be2725cbd1b9012ac593c9b7d"
+      "bytes": 3005,
+      "sha256": "f0d0c7f1f0659c83a6e275a2113280510d8710df195033e147344141cbc79344"
     },
     {
       "path": "app/game/TempleArenaV205.tsx",
-      "bytes": 6426,
-      "sha256": "2ebf3b6b0387cf9c7a4cf57ae3f71564122192f087001b5ad5b52139a3f794af"
+      "bytes": 6503,
+      "sha256": "63d7877f2727409a7c6f216baf6b2bd3eee07144ad658321b9e1a3c065dfaff2"
     },
     {
       "path": "app/game/TemporalDepartureDialogV1.tsx",
@@ -10485,8 +10505,8 @@
     },
     {
       "path": "app/game/systems/bloodedTempleV174.ts",
-      "bytes": 17990,
-      "sha256": "cf230ad83c33aa08664a06ebe26a38aa707443b088f6459e28892e58b509b388"
+      "bytes": 19182,
+      "sha256": "976c43ead6c626b56b8c75a8fd81457b9f71530e624937150cb97452fd0290e8"
     },
     {
       "path": "app/game/systems/buriedCradle.ts",
@@ -11920,8 +11940,8 @@
     },
     {
       "path": "app/game/systems/earthRealtimeV1.ts",
-      "bytes": 47131,
-      "sha256": "c4aef175187e7c8279dd2db334f02ea21f1a1373781b4ffaa62e5456795921c3"
+      "bytes": 50812,
+      "sha256": "93bb586c823345b0aca50ef8957bc13f8f6e06ac9cc35a22bc545ab2b6f96e4f"
     },
     {
       "path": "app/game/systems/earthSundarbans.ts",
@@ -15650,8 +15670,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
-      "bytes": 13010,
-      "sha256": "fbe6234e08215235d51a07200ac38aa04a71d8fa64681dfd2612a9ef11e67929"
+      "bytes": 14238,
+      "sha256": "e373acab6c7bdcf17c3fd366b66be506aa31362ccb2839160b80786db25534f3"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSystemsV13.ts",
@@ -16390,8 +16410,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 44368,
-      "sha256": "49dc1b2efa819e14c9e3d7b345fbcd0ebf00e1945409ce8e786ad8cb773b5455"
+      "bytes": 44819,
+      "sha256": "0edacee0956375076ec1165fadddf4ef93c1b2861f4ca6483dbf88986f018b09"
     },
     {
       "path": "app/game/useEarthDuelNetGestureV7.ts",
@@ -39775,8 +39795,8 @@
     },
     {
       "path": "scripts/qa-blooded-temple-v174.mjs",
-      "bytes": 11134,
-      "sha256": "2f60f406458b9c1e44d6c76f377978ad0820be69df1aecfb35b17eda11fe4f64"
+      "bytes": 12649,
+      "sha256": "a1a749cb347d726f727816317e589e8dbdc3f251a9d9f0f6328270b2c4dac679"
     },
     {
       "path": "scripts/qa-campaign-coop-lobby.mjs",
@@ -39990,8 +40010,8 @@
     },
     {
       "path": "scripts/qa-dev-catalogue-browser-20261210.mjs",
-      "bytes": 37492,
-      "sha256": "2bf1c22be46f247f4e897e0d946bad017107c29eee7a2a4e54b80d5549e033b9"
+      "bytes": 38161,
+      "sha256": "c5b5ce2d61501eb0a2f0f58589b3b988806ca9f1c524bc16d63385fcb9f88474"
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
@@ -41155,8 +41175,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 390732,
-      "sha256": "fa113a736b822e3e5cc471e896bd7daf7fe92a2ca8d99248dd0bb2215f1930c9"
+      "bytes": 390880,
+      "sha256": "cd919432f5fbd2b866855946daf42a4fbd3c665e601ce5c9ff776f08ee8b35e8"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -41500,8 +41520,8 @@
     },
     {
       "path": "tests/blooded-temple-v174.test.mjs",
-      "bytes": 11931,
-      "sha256": "dd8b04290cb17d9e3d90a7e4ebe2ce5c12ea58f62ffc476391ee78fe01b50631"
+      "bytes": 14744,
+      "sha256": "da48356857d522d590b60f769d9c16e2879875584f4c1fb631318039c4fe41df"
     },
     {
       "path": "tests/browser/amengi-campaign-v1.fixture.tsx",
@@ -42370,8 +42390,13 @@
     },
     {
       "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
-      "bytes": 31982,
-      "sha256": "f0561ab2aa8493aae89e149bd2077ec29281c2b34c8201bf01d38fa0f3b9fb47"
+      "bytes": 33095,
+      "sha256": "f721f69f2adcec6c8623bb41f3666572c6ba9765e9e73a22cb5128c9c9d153c4"
+    },
+    {
+      "path": "tests/dev-travel-support-facilities.test.mjs",
+      "bytes": 5140,
+      "sha256": "8ed47a83545cf9ee0ac833d483692b6f4e8cebadacd21883afec5ce3a299cd6e"
     },
     {
       "path": "tests/discovery-signals-hud-v112.test.mjs",
@@ -42387,6 +42412,11 @@
       "path": "tests/earth-city-native-v1.test.mjs",
       "bytes": 6461,
       "sha256": "c06b508e2f6b438d0aad036bc1dc074732e941108c1c5aea31a146bf94654de2"
+    },
+    {
+      "path": "tests/earth-evidence-native-v1.test.mjs",
+      "bytes": 7299,
+      "sha256": "2166b24a4049d1465d3912955ac7619af64756a87d144444e79a11d4a0e09e52"
     },
     {
       "path": "tests/earth-hunt-tribunal.test.mjs",
@@ -45515,13 +45545,13 @@
     },
     {
       "path": "tests/ship-boarding-native-hud-v13.test.mjs",
-      "bytes": 6200,
-      "sha256": "a55176c02d1ab1ee7964683a0d034be3456533d413bc8662af3540331f22bd3c"
+      "bytes": 7186,
+      "sha256": "c04c9d20d75690a5b10d2fb4ec14309ace406931ef756cdb6e79d55af9b13a25"
     },
     {
       "path": "tests/ship-boarding-native-resume-v13.test.mjs",
-      "bytes": 22592,
-      "sha256": "360ead077f24d915b8a21bc1dfa61f35609def0b53b9dba7fa6cdaf2d6dc23f6"
+      "bytes": 24228,
+      "sha256": "ec278581e4b2b102931c9f34a471b28ba5c52119feaaa26d843f0586c5ea3632"
     },
     {
       "path": "tests/ship-boarding-native-resume-v14.test.mjs",
@@ -45530,8 +45560,8 @@
     },
     {
       "path": "tests/ship-boarding-native-session-v13.test.mjs",
-      "bytes": 21067,
-      "sha256": "61026941c5602a1246fbde32f88129b314c5c2d33c810973eca8e8a76a42b9f4"
+      "bytes": 24144,
+      "sha256": "9e6285b3d6ebca28b7907403d6a6e57dcc727ff7bc1f4fafec484352ba325383"
     },
     {
       "path": "tests/ship-boarding-native-supports-v14.test.mjs",
@@ -45562,6 +45592,11 @@
       "path": "tests/space-route-incident-battle-v1.test.mjs",
       "bytes": 18842,
       "sha256": "cf6927e9c19cfa1dd647618fa9158a900466a8278e8004cbbfd9dfe41b29291c"
+    },
+    {
+      "path": "tests/space-route-progress-sys02.test.mjs",
+      "bytes": 9339,
+      "sha256": "e993d5841eeba07ee94e4232c8b695bffc6cec60173025cc88219180b0982cb9"
     },
     {
       "path": "tests/space-route-return-sys02.test.mjs",
