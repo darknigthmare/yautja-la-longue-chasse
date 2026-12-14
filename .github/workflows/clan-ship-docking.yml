@@ -41,6 +41,9 @@ on:
       - 'tests/fixtures/clan-ship-browser-assets.json'
       - 'scripts/qa-clan-ship-browser.mjs'
       - 'scripts/qa-clan-ship-operations.mjs'
+      - 'scripts/helpers/clan-space-boarding.mjs'
+      - 'app/game/SpaceBoardingV216.tsx'
+      - 'app/game/ShipBoardingV1.tsx'
       - 'scripts/qa-clan-trophy-hearing-browser-20261108.mjs'
       - 'scripts/qa-clan-return-escort-browser-20261109.mjs'
       - '.github/workflows/clan-ship-docking.yml'
@@ -56,7 +59,8 @@ concurrency:
 jobs:
   docking:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    # The recovery contract plays the full hunt and walks back to the hatch.
+    timeout-minutes: 55
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
@@ -168,7 +172,7 @@ jobs:
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Walk the real interior and restore its clan berth
         run: xvfb-run -a --server-args="-screen 0 1920x1200x24" node scripts/qa-clan-ship-browser.mjs
-      - name: Earn the mandate, recruit crew and command the three tactical operations
+      - name: Earn the mandate, recruit crew and complete the real-time recovery boarding
         run: xvfb-run -a --server-args="-screen 0 1920x1200x24" node scripts/qa-clan-ship-operations.mjs
       - name: Present C-37 to both witnesses and restore the hearing
         run: node scripts/qa-clan-trophy-hearing-browser-20261108.mjs

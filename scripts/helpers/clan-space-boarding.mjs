@@ -11,22 +11,43 @@ function observeHunt(canvas) {
   const distance = actor => Math.abs(center(actor) - x);
   const enemies = [...state.enemies, boss].filter(actor => actor.active && actor.alive)
     .sort((a, b) => distance(a) - distance(b));
-  const purge = state.bossMechanics.purgeSeconds != null && !state.bossMechanics.purgeResolved;
+  const purge = state.bossMechanics.missionId === 'volcano-bad-blood' &&
+    state.bossMechanics.purgeSeconds != null && !state.bossMechanics.purgeResolved;
   const interact = purge ? state.purgeConsoleNodes.find(node => !node.recovered)
     : state.phase === 'target' ? state.recoveryNodes.find(node => !node.recovered) : null;
   const target = state.scanNodes.find(node => !node.scanned);
   const returning = boarding?.phase === 'return';
-  const destination = returning ? state.insertion.origin.x
+  let destination = returning ? state.insertion.origin.x
     : interact?.x ?? target?.x ?? (state.phase === 'extraction' ? world.extraction.x :
       state.phase === 'trophy' || boss.active ? center(boss) : center(enemies[0] ?? boss));
+  // A jump can miss a floor switch. Backtrack to its plate instead of
+  // jumping indefinitely against the sealed bulkhead.
+  const terrain = state.customLevel?.terrain?.primitives ?? [];
+  const sealed = terrain.filter(p => p.kind === 'sealed-door' &&
+    state.customTerrainV1?.state.openedAt[p.id] === undefined &&
+    (center(p) - x) * (center(p) - destination) <= 0)
+    .sort((a, b) => distance(a) - distance(b))[0];
+  const plate = sealed && terrain.find(p => p.kind === 'pressure-plate' && p.id === sealed.plateId);
+  if (plate) destination = center(plate);
+  const withinReach = (node, radius) => Math.hypot(x - node.x, player.y + player.height / 2 - node.y) <= radius;
+  const ready = !plate && !returning && interact && withinReach(interact, purge ? 110 : 105);
   const enemy = enemies.find(actor => Math.abs(actor.y + actor.height - player.y - player.height) < 115);
   const ritual = trophyRitual?.phase === 'cue' && trophyRitual.status === 'active' ? trophyRitual : null;
   return {
     phase: boarding?.phase ?? state.phase, elapsed: state.elapsed, x, destination,
     floor: player.grounded && !player.climbing && Math.abs(player.y + player.height - world.floorY) <= 3,
-    health: player.health, maximum: player.maxHealth, medicomps: player.medicomps, facing: player.facing,
-    enemy: enemy && center(enemy), paused: state.paused, scan: !!target, interact: !!interact,
-    ritual: !!state.trophyExtracting, cue: ritual?.sequence[ritual.cueIndex], index: ritual?.cueIndex, cueSeconds: ritual?.cueElapsedSeconds,
+    stationary: Math.abs(player.velocityX) < 1 && Math.abs(player.velocityY) < 1,
+    health: player.health, maximum: player.maxHealth, facing: player.facing,
+    healing: !!player.medicompTreatment && !player.medicompTreatment.interrupted,
+    canHeal: player.grounded && !player.climbing && player.melee.phase === 'idle' &&
+      player.melee.defensePhase === 'neutral' && (player.medicompTreatment?.phase === 'application' ||
+        player.medicomps > 0 && player.healCooldown <= 0),
+    enemy: enemy && center(enemy), enemyId: enemy?.id, enemyHealth: enemy?.health,
+    unstudied: enemy === boss && !boss.scanned,
+    paused: state.paused, plate: plate?.id, purge, ready: !!ready,
+    scan: state.scanNodes.some(n => !n.scanned && withinReach(n, 430)) ||
+      enemies.some(e => !e.scanned && withinReach({ x: center(e), y: e.y + e.height / 2 }, 470)),
+    ritual: !!state.trophyExtracting, cue: ritual?.sequence[ritual.cueIndex], index: ritual && [ritual.cueIndex, ritual.mistakes].join('/'), cueSeconds: ritual?.cueElapsedSeconds,
     captive: returning && state.boardingCaptivesV10?.some(actor => actor.status === 'restrained' && distance(actor) < 80),
   };
 }
@@ -34,7 +55,7 @@ function observeHunt(canvas) {
 // The opening preserves a focus-loss pause. Wait for either a simulation
 // tick or the real pause dialog, and use the same explicit resume as a player.
 async function waitForBoardingInput(page, canvas) {
-  await page.bringToFront();
+  if (!await page.evaluate(() => document.hasFocus())) await page.bringToFront();
   await page.waitForFunction(node => {
     const state = node.__huntQaState;
     return (state?.elapsed > 0 && !state.paused) ||
@@ -59,9 +80,11 @@ async function driveHunt(page, scene, beforeDecision) {
   };
   const release = async () => { for (const code of held) await hold(code, false); };
   const controls = { left: 'KeyQ', right: 'KeyD', interact: 'KeyE', melee: 'KeyJ' };
-  const phases = [], deadline = Date.now() + 600_000;
+  // Headed software rendering can take four wall seconds for one second
+  // on deck. Allow the same three checkpoint retries and physical walk back.
+  const phases = [], deadline = Date.now() + 16 * 60_000;
   let nextScan = 0, nextUse = 0, nextHit = 0, nextHeal = 0, cue, previous, retries = 0;
-  let lastMovement = 0;
+  let lastMovement = 0, lastContact = 0;
   if (!await scene.locator('[data-ship-boarding-v1="decision"]').count()) await hunt.focus();
   try {
     while (Date.now() < deadline) {
@@ -83,7 +106,8 @@ async function driveHunt(page, scene, beforeDecision) {
         await release();
         await scene.getByRole('button', { name: /^(Réessayer|Reprendre au relais)$/ }).click();
         retries++;
-        nextScan = nextUse = nextHit = nextHeal = lastMovement = 0;
+        previous = cue = undefined;
+        nextScan = nextUse = nextHit = nextHeal = lastMovement = lastContact = 0;
         await hunt.focus();
         continue;
       }
@@ -101,7 +125,7 @@ async function driveHunt(page, scene, beforeDecision) {
       }
       if (s.ritual) {
         await release();
-        if (s.cue && s.index !== cue && s.cueSeconds >= .25) {
+        if (s.cue && s.index !== cue && s.cueSeconds >= .45) {
           await page.keyboard.press(controls[s.cue]);
           cue = s.index;
         }
@@ -110,30 +134,41 @@ async function driveHunt(page, scene, beforeDecision) {
       }
       cue = undefined;
       const gap = s.destination - s.x;
-      if (s.phase === 'return' && Math.abs(gap) < 45 && s.floor) {
+      if (s.phase === 'return' && !s.plate && Math.abs(gap) <= 95 && s.floor) {
+        await release();
+        if (!s.stationary) { await page.waitForTimeout(45); continue; }
         assert.ok(phases.some(item => item.phase === 'decision'), 'Boarding decision never observed');
         return { phases, retries };
       }
       const close = s.enemy != null && Math.abs(s.enemy - s.x) < 95;
-      const direction = close ? (Math.sign(s.enemy - s.x) === s.facing ? 0 : Math.sign(s.enemy - s.x))
-        : Math.abs(gap) < 25 ? 0 : Math.sign(gap);
+      // A treatment needs neutral input until it finishes or is interrupted.
+      if (s.healing || (!close && !s.purge && s.canHeal && s.health < s.maximum * .55 && s.elapsed >= nextHeal)) {
+        await release();
+        if (!s.healing) { await page.keyboard.press('KeyH'); nextHeal = s.elapsed + .5; }
+        await page.waitForTimeout(75);
+        continue;
+      }
+      if (!close || s.enemyId !== previous?.enemyId || s.enemyHealth !== previous?.enemyHealth) lastContact = s.elapsed;
+      const blocked = close && s.elapsed - lastContact > 1.4;
+      const pursue = close && !s.plate && !s.purge && !s.ready;
+      const direction = pursue
+        ? (!blocked && Math.sign(s.enemy - s.x) === s.facing ? 0 : Math.sign(s.enemy - s.x))
+        : s.ready || Math.abs(gap) < 25 ? 0 : Math.sign(gap);
       await hold('KeyD', direction > 0);
       await hold('KeyQ', direction < 0);
       if (!direction || !previous || Math.abs(s.x - previous.x) > 2) lastMovement = s.elapsed;
-      if (direction && s.elapsed - lastMovement > .65) {
+      if (direction && (s.elapsed - lastMovement > .65 || (pursue && blocked))) {
+        lastContact = s.elapsed;
         await page.keyboard.press('Space', { delay: 240 });
         lastMovement = s.elapsed;
       }
-      if (s.health < s.maximum * .55 && s.medicomps && s.elapsed >= nextHeal) {
-        await page.keyboard.press('KeyH'); nextHeal = s.elapsed + 4;
-      }
-      if ((s.scan || s.enemy != null) && s.elapsed >= nextScan) {
+      if (s.scan && s.elapsed >= nextScan) {
         await page.keyboard.press('KeyV'); nextScan = s.elapsed + 1;
       }
-      if (close && s.elapsed >= nextHit) {
+      if (close && !s.unstudied && s.elapsed >= nextHit) {
         await page.keyboard.press('KeyJ'); nextHit = s.elapsed + .25;
       }
-      if ((s.captive || (s.interact || ['trophy', 'extraction'].includes(s.phase)) && Math.abs(gap) < 68)
+      if ((s.captive || s.ready || !s.plate && ['trophy', 'extraction'].includes(s.phase) && Math.abs(gap) < 68)
           && s.elapsed >= nextUse) {
         await page.keyboard.press('KeyE'); nextUse = s.elapsed + .3;
       }
@@ -158,6 +193,7 @@ export async function completeBoardingAttack({ page, scene, canvas, unchanged, t
   assert.ok(await canvas.evaluate(node => node.isConnected), 'Return must keep the outbound HuntCanvas');
   await canvas.dispose();
   const hud = scene.locator('[data-boarding-native-hud-v13]');
+  await hud.locator('[data-bearing="here"]').waitFor();
   const passengers = hud.locator('details');
   if (await passengers.count()) {
     if (!await passengers.evaluate(node => node.open)) await passengers.locator('summary').click();
