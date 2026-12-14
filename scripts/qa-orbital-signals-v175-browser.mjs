@@ -67,7 +67,7 @@ try {
     const routes = () => page.locator("[data-space-routes-v159]");
     const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey);
     const receipt = id => page.locator('[data-orbital-receipt="' + id + '"]');
-    const marker = id => page.locator('[data-orbital-marker="' + id + '"]');
+    const marker = id => page.locator('[data-orbital-marker="' + id + '"]'); const openDrawer = async id => { if (await page.locator('[data-stellar-drawer="' + id + '"]').getAttribute("data-open") !== "true") await page.locator('[data-stellar-rail="' + id + '"]').click(); }; const closeDrawers = async () => { for (const close of await page.locator('[data-stellar-drawer][data-open="true"] [data-stellar-drawer-close]').all()) await close.click(); };
 
     async function continueToMap() {
       await page.locator("[data-campaign-menu]").waitFor({ timeout: 90000 });
@@ -83,17 +83,17 @@ try {
       await stage().waitFor();
     }
     async function selectDestination(name, nextLevel) {
-      const target = stage().locator(".galaxy-v10-node").filter({ has: page.getByText(name, { exact: true }) });
+      await closeDrawers(); const target = stage().locator(".galaxy-v10-node").filter({ has: page.getByText(name, { exact: true }) });
       await target.scrollIntoViewIfNeeded();
       report.navigationHits.push({ viewport, name, nextLevel, ...await target.evaluate(element => {
         const { x, y, width, height } = element.getBoundingClientRect();
         const hit = document.elementFromPoint(x + width / 2, y + height / 2);
-        const drawer = document.querySelector(".galaxy-v10-selection-card");
+        const drawer = document.querySelector("[data-stellar-context-card]");
         return { target: { x, y, width, height }, hit: hit ? { tag: hit.tagName, className: hit.className, text: hit.textContent?.slice(0, 120) } : null,
           drawer: drawer ? { pointerEvents: getComputedStyle(drawer).pointerEvents } : null };
       }) });
       await target.click();
-      await stage().locator(".galaxy-v10-travel-button").filter({ hasText: "Entrer dans la destination" }).click();
+      await page.locator('[data-stellar-context-card] [data-stellar-card-action="enter"]').click();
       await page.locator('[data-galaxy-v10-level="' + nextLevel + '"]').waitFor();
     }
     async function openSystem(id) {
@@ -111,7 +111,7 @@ try {
       const before = (await read()).spaceRoutesV159;
       const origin = before?.currentSystemId ?? "system-oseris";
       const plan = planSpaceRouteV159(origin, systemId);
-      assert.ok(plan, systemId);
+      assert.ok(plan, systemId); await openDrawer("couloirs");
       for (const { route } of plan.segments) {
         const row = routes().locator('[data-route-id="' + route.id + '"]');
         await row.getByRole("button", { name: "Engager la route", exact: true }).click();
@@ -146,7 +146,7 @@ try {
         return { receipt: rect(element), controls: [...element.querySelectorAll("button")].map(node => ({ text: node.textContent, ...rect(node) })),
           ancestors, frame: frame ? box(frame) : null,
           shellChildren: shell ? [...shell.children].map(box) : [],
-          headerChildren: shell ? [...shell.querySelectorAll(".galaxy-v10-header > *, .galaxy-v10-header-tools > *")].map(box) : [],
+          headerChildren: shell ? [...shell.querySelectorAll("[data-stellar-hud-bar] > *")].map(box) : [],
           documentWidth: document.documentElement.scrollWidth, scrollX: window.scrollX };
       });
       const measured = { signalId: signal.id, viewport, ...geometry };
@@ -172,18 +172,18 @@ try {
         assert(control.x >= -1 && control.x + control.width <= viewport.width + 1, signal.id + ": commande entière visible horizontalement.");
       }
     }
-    async function playStep(signal, index) {
+    async function playStep(signal, index) { await openDrawer("capteurs");
       const action = receipt(signal.id).locator('[data-orbital-order="' + signal.steps[index].order + '"]');
       assert(await action.isDisabled(), signal.id + ": geste impossible avant de rejoindre le repère.");
       await inspectLayout(signal);
-      if (index === 0) await marker(signal.id).click();
+      if (index === 0) { await closeDrawers(); await marker(signal.id).click(); }
       else await receipt(signal.id).locator("[data-orbital-course]").click();
       assert(await stage().evaluate(element => element === document.activeElement), "Le pilote conserve le focus de la carte.");
       await stage().locator('[data-flight-mode="manual"]').waitFor();
       await page.waitForFunction(({ id, order }) =>
         document.querySelector('[data-orbital-receipt="' + id + '"] [data-orbital-order="' + order + '"]')?.disabled === false,
       { id: signal.id, order: signal.steps[index].order });
-      await action.click();
+      await openDrawer("capteurs"); await action.click();
       await page.locator('[data-orbital-receipt="' + signal.id + '"][data-orbital-progress="' + (index + 1) + '"]').waitFor();
       const durable = (await read()).spaceRoutesV159.orbitalSignals.find(entry => entry.signalId === signal.id);
       assert.equal(durable.observations.length, index + 1);
@@ -209,30 +209,30 @@ try {
       if ((before?.currentSystemId ?? "system-oseris") !== system.id) {
         await openSystem(system.id);
         assert.equal(await page.locator("[data-orbital-marker]").count(), 0, "Inspection distante sans geste de vol.");
-        await page.getByText("Rejoins ce système avec le registre des routes.", { exact: true }).waitFor();
+        await openDrawer("capteurs"); await page.getByText("Rejoins ce système avec le registre des routes.", { exact: true }).first().waitFor();
         assert.deepEqual((await read()).spaceRoutesV159, before, "Inspecter une carte distante n’écrit pas de rencontre.");
       }
       await travelTo(system.id);
       await openSystem(system.id);
       if (trace.systems.length === 0) {
         const frame = page.locator(".galaxy-v10-screen");
-        const selection = frame.locator(".galaxy-v10-selection-card");
-        const readout = selection.locator("details");
-        const summary = readout.locator("summary");
+        const selection = frame.locator("[data-stellar-context-card]");
+        const readout = page.locator('[data-stellar-drawer="releve"]');
+        const summary = selection.locator('[data-stellar-card-action="details"]');
         const separation = await selection.evaluate(element => {
           const map = element.closest(".galaxy-v10-shell")?.querySelector("[data-galaxy-v10-level]");
           if (!map) throw new Error("Missing actual flight surface");
           const bounds = node => { const { x, y, width, height } = node.getBoundingClientRect(); return { x, y, width, height }; };
-          return { card: bounds(element), map: bounds(map), insideFlightSurface: map.contains(element) };
+          return { card: bounds(element), map: bounds(map), insideFlightSurface: map.contains(element), coveredNodes: [...map.querySelectorAll(".galaxy-v10-node-visual")].filter(node => { const box = node.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && element.contains(hit); }).length };
         });
         assert.equal(separation.insideFlightSurface, false, "Le relevé garde ses commandes hors du plan de vol.");
-        assert(separation.card.y >= separation.map.y + separation.map.height - 1, "Le relevé n’empiète pas sur les points de la carte.");
+        assert.equal(separation.coveredNodes, 0, "Le relevé n’empiète pas sur les points de la carte.");
         assert(separation.card.x >= -1 && separation.card.x + separation.card.width <= viewport.width + 1, "Le relevé entier tient dans sa station.");
         await summary.click();
-        assert.equal(await readout.getAttribute("open"), "", "Le relevé garde sa vraie commande d’ouverture.");
-        await summary.click();
-        assert.equal(await readout.getAttribute("open"), null, "Le relevé se referme sans bloquer la carte.");
-        report.readoutControls.push({ viewport, separation, opened: true, closed: true, input: "Native summary click", orbitalGesturesAdded: 0 });
+        assert.equal(await readout.getAttribute("data-open"), "true", "Le relevé garde sa vraie commande d’ouverture.");
+        await readout.locator("[data-stellar-drawer-close]").click();
+        assert.equal(await readout.getAttribute("data-open"), "false", "Le relevé se referme sans bloquer la carte.");
+        report.readoutControls.push({ viewport, separation, opened: true, closed: true, input: "Card Détails, then drawer close button", orbitalGesturesAdded: 0 });
       }
       for (const signal of local) {
         for (let index = 0; index < signal.steps.length; index += 1) {

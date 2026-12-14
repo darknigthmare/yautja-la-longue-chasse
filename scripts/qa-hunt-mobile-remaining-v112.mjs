@@ -100,7 +100,7 @@ try {
     system.bodies.flatMap(body => body.missions.map(mission => ({ sector, system, body, mission })))));
   const hunt = routes.find(item => item.mission.id === "jungle-vey");
   assert(hunt);
-  const galaxyRoot = page.locator(".galaxy-v10-breadcrumbs button").first();
+  const galaxyRoot = page.locator('nav[aria-label="Position galactique"] button').first();
   if (await galaxyRoot.isEnabled()) await galaxyRoot.tap();
   for (const destination of [hunt.sector, hunt.system, hunt.body]) {
     await page.locator(".galaxy-v10-spatial-map button").filter({ hasText: destination.name }).first().tap();

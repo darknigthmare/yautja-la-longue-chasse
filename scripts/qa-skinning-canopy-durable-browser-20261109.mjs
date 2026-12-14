@@ -270,7 +270,7 @@ async function launch(){
   const direct=page.getByText(/^Accès direct aux interfaces(?: · sans déplacement du chasseur)?$/);
   if(await direct.locator('..').getAttribute('open')===null)await direct.click();
   await page.getByRole('button',{name:/^NAVIGATION.*Ouvrir l’interface/}).first().click();
-  const galaxy=page.locator('.galaxy-v10-breadcrumbs button').first();
+  const galaxy=page.locator('nav[aria-label="Position galactique"] button').first();
   if(await galaxy.isEnabled())await galaxy.click();
   for(const label of[route.sector.name,route.system.name,route.body.name]){
     await page.locator('.galaxy-v10-spatial-map button').filter({hasText:label}).first().click();
