@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { nativeLifeCallbackV5 } from './helpers/game-client-life-v5.mjs';
+import {
+  CHRONOLOGY_HERO_V8, chronologyCampaignApiV8, chronologyCampaignInitialV8,
+  chronologyCampaignSessionV8, chronologyNextRouteV8, chronologyActV8, chronologySailV8,
+} from './helpers/chronology-campaign-v8.mjs';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 import { playShipAcquisitionV161 } from './helpers/ship-receipt-v161.mjs';
 
@@ -261,7 +268,7 @@ function preflight({ fuel = 5, extraGuest = false, secured = true } = {}) {
   let saved = JSON.stringify({ fuel });
   const read = () => JSON.parse(saved);
   const debits = [];
-  function dispatch(type) {
+  function dispatch(type, action) {
     const availableFuel = read().fuel;
     return createShipCampaignTransactionV87({
       read: () => read().ledger,
@@ -275,7 +282,7 @@ function preflight({ fuel = 5, extraGuest = false, secured = true } = {}) {
         debits.push(fuelDelta);
         return { persisted: true };
       },
-    })({ type });
+    })(type === 'flight' ? { type, action } : { type });
   }
   return { manifest, departureContext, facts, read, debits, dispatch };
 }
@@ -409,16 +416,22 @@ function combatInTransit() {
   assert.fail('Aucun incident de combat sur les routes de départ.');
 }
 
-test('SYS02-R1-QA-024 · À propulsion nulle, la balise survit à la reprise sans arrivée automatique', () => {
-  const pendingBattle = combatInTransit();
-  const pilot = battle.pendingSpaceRouteIncidentPilotV1(pendingBattle, ctx.ship);
+
+function losePropulsion() {
+  const state = combatInTransit();
+  const pilot = battle.pendingSpaceRouteIncidentPilotV1(state, ctx.ship);
   assert.ok(pilot);
   const report = battle.spaceRouteIncidentBattleReportV1(
     { outcome: 'victory', dishonour: 0, hullLeft: 0 }, null, { observeHull: true });
-  const result = battle.resolveSpaceRouteIncidentBattleV1(pendingBattle,
+  const result = battle.resolveSpaceRouteIncidentBattleV1(state,
     { incidentId: pilot.incidentId, tripId: pilot.tripId, report }, ctx);
   assert.equal(result.accepted, true, result.message);
-  const signal = step(result.state, { kind: 'send-distress' });
+  return { state, pilot, broken: result.state };
+}
+
+test('SYS02-R1-QA-024 · À propulsion nulle, la balise survit à la reprise sans arrivée automatique', () => {
+  const { state: pendingBattle, pilot, broken } = losePropulsion();
+  const signal = step(broken, { kind: 'send-distress' });
   const resumed = checkpoint({ ...campaign, spaceRoutesV159: signal }).spaceRoutesV159;
   assert.equal(routes.spaceHullForPersonalShipV159(resumed, ctx.ship).integrityPercent, 0);
   assert.equal(resumed.trip.tripId, pilot.tripId);
@@ -519,3 +532,511 @@ test('SYS02-R1-QA-034 · Une écriture refusée ne valide ni choix en transit ni
     assert.equal(committed.profile.clanMarks, next.profile.clanMarks);
   }
 });
+
+function approachDock() {
+  const operation = preflight({ fuel: 7 });
+  assert.equal(operation.dispatch('reserve').ok, true);
+  const read = () => operation.read().ledger.operations[0].flight;
+  function act(action) {
+    const result = operation.dispatch('flight', action);
+    assert.equal(result.ok, true, result.message);
+    assert.equal(result.changed, true, result.message);
+  }
+  for (let tick = 0; tick < 40 && read().phase !== 'locks'; tick++) {
+    const { phase, lateral, speed } = read();
+    if (phase === 'alignment') act(lateral ? { type: 'lateral', direction: lateral > 0 ? -1 : 1 } : { type: 'align' });
+    else act(speed > 1 ? { type: 'speed', direction: -1 } : { type: 'advance' });
+  }
+  assert.equal(read().phase, 'locks');
+  return { operation, read, act };
+}
+
+test('SYS02-R1-QA-009 · Après mouvement, ni une panne ni une reprise ne recréent la réserve', () => {
+  // The V87 fuel book and the V159 campaign route are distinct systems. Do
+  // not manufacture a shared fuel field or inject a receipt into the save.
+  const { operation } = approachDock();
+  const before = operation.read();
+  for (let i = 0; i < 2; i++) {
+    assert.equal(operation.dispatch('cancel-before-movement').ok, false);
+    assert.deepEqual(operation.read(), before);
+  }
+  assert.deepEqual(operation.debits.filter(Boolean), [5]);
+  assert.equal(before.fuel, 2);
+  assert.equal(before.ledger.operations[0].fuelReturned, 0);
+  const { state, broken } = losePropulsion();
+  const db = storage();
+  const saved = checkpoint({ ...campaign, spaceRoutesV159: broken }, db);
+  assert.ok(state.trip.legsDone > 0);
+  assert.equal(health(saved), 0);
+  assert.equal(saved.spaceRoutesV159.trip.tripId, state.trip.tripId);
+  assert.equal(saved.spaceRoutesV159.trip.legsDone, state.trip.legsDone);
+  const bytes = db.snapshot();
+  assert.deepEqual(refused(saved.spaceRoutesV159, { kind: 'cancel-before-movement' }), saved.spaceRoutesV159);
+  assert.deepEqual(db.snapshot(), bytes);
+  const reload = saves.loadSaveWithStatus(db, key).save;
+  assert.deepEqual(reload.spaceRoutesV159, saved.spaceRoutesV159);
+  assert.equal(reload.profile.clanMarks, campaign.profile.clanMarks);
+  assert.deepEqual(reload.inventory, saved.inventory);
+});
+
+test('SYS02-R1-QA-013 · Une ou deux attaches engagées interdisent le mouvement au poste de manœuvre', () => {
+  const { operation, read, act } = approachDock();
+  for (const index of [0, 1]) {
+    act({ type: 'lock', index });
+    const snapshot = operation.read();
+    const html = qa.render('app/game/ShipFlightDrillV87.tsx', {
+      ownerSaveCreatedAt: campaign.createdAt, shipId: ctx.ship.shipId,
+      controlled: { state: read(), route: operation.facts.route, onAction: assert.fail },
+    });
+    assert.match(html, /Attache gauche/);
+    assert.match(html, /Attache droite/);
+    assert.ok(html.includes('Attaches ' + (index + 1) + ' sur 2'));
+    assert.doesNotMatch(html, /Freiner d’un cran|Préparer la route de retour/);
+    for (const action of [{ type: 'advance' }, { type: 'retreat' }, { type: 'return-route' }]) {
+      assert.equal(operation.dispatch('flight', action).ok, false);
+      assert.deepEqual(operation.read(), snapshot);
+    }
+  }
+  for (const action of [{ type: 'ring', direction: 1 }, { type: 'ring', direction: 1 }, { type: 'berth' }]) act(action);
+  assert.equal(read().phase, 'berthed');
+  const berth = read();
+  assert.deepEqual(berth.locks, [true, true]);
+  assert.equal(operation.dispatch('flight', { type: 'advance' }).ok, false);
+  assert.deepEqual(read(), berth);
+});
+
+test('SYS02-R1-QA-016 · Les géantes gazeuses restent en orbite, sans faux terrain ni option de départ', () => {
+  const api = qa.load('app/game/systems/planetaryCampaignV1.ts');
+  const { PLANETARY_DESTINATIONS_V1 } = qa.load('app/game/systems/planetaryDestinationsV1.ts');
+  const { beginPlanetaryExpeditionV2 } = qa.load('app/game/systems/planetaryExpeditionV2.ts');
+  const { PlanetaryDestinationDossierV1 } = qa.load('app/game/PlanetaryExpeditionV1.tsx');
+  const byId = new Map(qa.load('app/game/galaxyRegistry.ts').GALAXY_SYSTEM_REGISTRY
+    .flatMap(system => system.bodies.map(body => [body.id, body])));
+  const giants = PLANETARY_DESTINATIONS_V1.filter(d => d.bodyType === 'gas-giant');
+  assert.ok(giants.length >= 4);
+  for (const body of [...giants, PLANETARY_DESTINATIONS_V1.find(d => d.access === 'survey-expedition')]) {
+    const entry = byId.get(body.bodyId);
+    assert.ok(entry);
+    const approach = { position: entry.position, selectedShipId: ctx.ship.shipId, aspect: 1, displayedSystemId: body.systemId };
+    const html = renderToStaticMarkup(createElement(PlanetaryDestinationDossierV1, {
+      body: entry, save: campaign, approach, elapsedGameMs: 0, suspended: false, onBegin: assert.fail,
+    }));
+    if (body.access === 'survey-expedition') {
+      assert.match(html, /data-planetary-route-v1="low"/);
+      continue;
+    }
+    assert.equal(body.access, 'orbital-only');
+    assert.ok(!body.surface && !body.missionId);
+    assert.match(api.planetaryExpeditionAccessV1(campaign, body.bodyId, approach, 0).reason, /site de reconnaissance/);
+    assert.equal(html, '');
+    for (const routeId of ['low', 'high']) {
+      const result = beginPlanetaryExpeditionV2(undefined, campaign.createdAt, {
+        bodyId: body.bodyId, regionId: body.bodyId + '-region-1', routeId,
+      });
+      assert.equal(result.accepted, false);
+      assert.equal(result.state.active, null);
+    }
+  }
+});
+
+// Travel to Serekh with real route orders. The orbital proximity samples
+// below are fixture inputs, not a free-flight or a distress diversion.
+const campaignApi = chronologyCampaignApiV8(qa);
+const pilgrim = 'station-pilgrim-relay';
+const relay = qa.load('app/game/systems/spaceStationOpsV3.ts');
+const relayPort = qa.load('app/game/systems/spaceStationPortV6.ts').stationPortSpecV6(pilgrim);
+const { stationRoomDoorsV7 } = qa.load('app/game/systems/stationInteriorTraversalV7.ts');
+
+function visitRelay() {
+  const { station, systemId } = relay.stationLocationV3(pilgrim, 0);
+  const flightHull = ctx.ship.shipId, aspect = 16 / 9;
+  let state = routes.createSpaceRoutesV159(campaign.createdAt);
+  for (const { route } of routes.planSpaceRouteV159(state.currentSystemId, systemId).segments) {
+    state = step(state, engage(route.id));
+    for (let i = 0; state.trip && i < route.legs + 2; i++) {
+      state = step(state, advance);
+      if (routes.pendingSpaceIncidentV159(state)) state = step(state, choiceA);
+    }
+    assert.equal(state.trip, null);
+  }
+  assert.equal(state.currentSystemId, systemId);
+  assert.ok(state.arrivals.length);
+  const save = { ...campaign, spaceRoutesV159: state, profile: { ...campaign.profile, clanMarks: 150 } };
+  const session = chronologyCampaignSessionV8(campaignApi, save);
+  const request = { kind: 'station-dock', stationId: pilgrim, flightHull, position: station.position, aspect };
+  const before = session.bytes();
+  assert.equal(session.act(request).accepted, false);
+  assert.equal(session.bytes(), before);
+  for (const { order, position } of relay.stationReconStepsV3(pilgrim, 0)) {
+    chronologyActV8(session, { kind: order, stationId: pilgrim, flightHull, position, systemId, aspect });
+  }
+  return { session, request };
+}
+
+test('SYS02-R1-QA-025 · Au relais neutre du Pèlerin, le sas et le prix de l’escale survivent au rechargement', () => {
+  const { session, request } = visitRelay();
+  const receipts = structuredClone(session.save.spaceRoutesV159.arrivals);
+  chronologyActV8(session, request);
+  const walk = (pilot, roomId) => {
+    const current = pilot.save.spaceRoutesV159.stationPortV6.active.roomId;
+    const room = relayPort.rooms.find(r => r.id === current);
+    const { x, y } = stationRoomDoorsV7(room, relayPort.rooms).find(d => d.target === roomId);
+    chronologyActV8(pilot, { kind: 'station-move', roomId, flightHull: request.flightHull, position: { x, y } });
+  };
+  walk(session, 'concourse');
+  walk(session, 'market');
+  const order = { kind: 'station-purchase', gearId: 'motion-sensor', flightHull: request.flightHull, position: { x: 360, y: 261 } };
+  const price = chronologyActV8(session, order).stationPurchaseV6;
+  assert.equal(price.cost, 150);
+  const resumed = chronologyCampaignSessionV8(campaignApi, null, { storage: session.storage, resume: true });
+  assert.equal(resumed.save.profile.clanMarks, 0);
+  assert.equal(resumed.save.inventory.gearUpgrades[order.gearId], 1);
+  const paid = resumed.bytes();
+  assert.equal(resumed.act(order).accepted, false);
+  assert.equal(resumed.bytes(), paid);
+  walk(resumed, 'concourse');
+  walk(resumed, 'airlock');
+  chronologyActV8(resumed, { kind: 'station-undock', flightHull: request.flightHull });
+  const final = saves.loadSaveWithStatus(resumed.storage, resumed.key).save;
+  assert.equal(final.spaceRoutesV159.stationPortV6.active, null);
+  assert.deepEqual(final.spaceRoutesV159.stationPortV6.receipts.map(row => row.cost), [150]);
+  assert.deepEqual(final.spaceRoutesV159.arrivals, receipts);
+  assert.equal(final.profile.clanMarks, 0);
+});
+
+// Reuse production campaign callbacks. Only the contact and berth are
+// supplied by the historical fixture. Trips, date changes and saves are real.
+function lastVoyageBefore1987() {
+  const initial = chronologyCampaignInitialV8(qa, campaignApi);
+  const session = chronologyCampaignSessionV8(campaignApi, initial);
+  for (let count = 0; count < 3; count++) {
+    chronologyActV8(session, chronologyNextRouteV8(session));
+    chronologySailV8(session);
+  }
+  assert.equal(campaignApi.confirmedMainlineYearV1(session.save), 1986);
+  return session;
+}
+
+test('SYS02-R1-QA-031 · Avertissement de loyauté avant validation du voyage, sans divulguer le dénouement', () => {
+  const pilot = lastVoyageBefore1987(), before = pilot.bytes();
+  assert.equal(pilot.act(chronologyNextRouteV8(pilot)).accepted, false);
+  const { warning, trigger } = pilot.scope.pendingTemporalRouteRefV1.current;
+  const hero = warning.companions.find(p => p.id === CHRONOLOGY_HERO_V8);
+  assert.ok(hero.loyaltyTotal > hero.loyaltyCompleted);
+  const html = qa.render('app/game/TemporalDepartureDialogV1.tsx', {
+    warning, trigger, onCancel: assert.fail, onConfirm: assert.fail,
+  });
+  assert.match(html, /role="alertdialog"/);
+  assert.ok(html.includes('data-temporal-loyalty-progress="' + hero.id + '"'));
+  assert.match(html, /Les chapitres restants ne pourront plus être joués/);
+  assert.doesNotMatch(html, /meurt|trouve la mort|est tué|mort du chasseur/i);
+  assert.ok(html.indexOf('data-temporal-cancel') < html.indexOf('data-temporal-confirm'));
+  pilot.scope.cancelTemporalDepartureV1();
+  assert.equal(pilot.bytes(), before);
+});
+
+test('SYS02-R1-QA-033 · Après quatre arrivées, le mémorial ouvre une identité distincte sans ressusciter le porteur', () => {
+  const historic = qa.load('app/game/systems/historicalYoungBloodsV1.ts');
+  const heirs = qa.load('app/game/systems/knownYoungBloodCompanionsV1.ts');
+  const hero = CHRONOLOGY_HERO_V8, heir = campaignApi.historicalFilmFateV1(hero).successorId;
+  const successor = heirs.knownYoungBloodProfileV1(heir);
+  assert.notEqual(successor.id, hero);
+  assert.ok(successor.sourceStatus.startsWith('original-memorial'));
+  const pilot = lastVoyageBefore1987();
+  assert.match(heirs.knownYoungBloodGateV1(pilot.save, heir), /encore vivant/);
+  assert.equal(pilot.act(chronologyNextRouteV8(pilot)).accepted, false);
+  pilot.scope.confirmTemporalDepartureV1();
+  assert.match(heirs.knownYoungBloodGateV1(pilot.save, heir), /encore vivant/);
+  chronologySailV8(pilot);
+  const after = saves.loadSaveWithStatus(pilot.storage, pilot.key).save;
+  assert.equal(campaignApi.confirmedMainlineYearV1(after), 1987);
+  assert.match(historic.historicalYoungBloodGateV1(after, hero), /est parti/);
+  assert.doesNotMatch(heirs.knownYoungBloodGateV1(after, heir) || '', /encore vivant/);
+  assert.deepEqual(after.companionResidence.members.filter(m => m.id === hero).map(m => m.relation), ['suspended']);
+  assert.ok(!after.companionResidence.members.some(m => m.id === heir));
+  assert.ok(!after.expeditionRoster.members.some(m => [hero, heir].includes(m.id)));
+});
+
+// No currently authored rank ceremony advances the year. This is a
+// prospective integration check of the rank-or-mission confirmation gate.
+test('SYS02-R1-QA-032 · Une projection de rang avec saut d’époque précise quel recrutement expirera', () => {
+  const pilot = lastVoyageBefore1987();
+  const source = structuredClone(pilot.save);
+  const contact = source.companionResidence.contacts.find(c => c.id === CHRONOLOGY_HERO_V8);
+  Object.assign(contact, { stage: 'accepted', step: 0, proof: null });
+  source.companionResidence.members = [];
+  delete source.expeditionRoster;
+  const reviewed = chronologyCampaignSessionV8(campaignApi, source);
+  const base = reviewed.bytes();
+  assert.equal(pilot.act(chronologyNextRouteV8(pilot)).accepted, false);
+  pilot.scope.confirmTemporalDepartureV1();
+  chronologySailV8(pilot);
+  const future = { ...source.profile, rankId: 'elder' };
+  assert.equal(reviewed.scope.persistSocialProgress({
+    profile: future, spaceRoutesV159: pilot.save.spaceRoutesV159,
+  }), false);
+  assert.equal(reviewed.bytes(), base);
+  const { warning } = reviewed.scope.pendingTemporalProgressionRefV1.current;
+  assert.deepEqual(warning.contacts.map(c => c.id), [CHRONOLOGY_HERO_V8]);
+  assert.deepEqual(warning.companions, []);
+  const html = qa.render('app/game/TemporalDepartureDialogV1.tsx', {
+    warning, trigger: 'rank-or-mission', onCancel: assert.fail, onConfirm: assert.fail,
+  });
+  assert.ok(html.includes('data-temporal-expiring-id="' + CHRONOLOGY_HERO_V8 + '"'));
+  assert.match(html, /appel personnel inachevé expirera/);
+  reviewed.scope.cancelTemporalDepartureV1();
+  assert.equal(reviewed.scope.pendingTemporalProgressionRefV1.current, null);
+  assert.equal(reviewed.bytes(), base);
+});
+
+const arrival = qa.load('app/game/systems/planetArrival.ts');
+function landing() {
+  const { captureHuntGauntletV142 } = qa.load('app/game/systems/huntGauntletIdentityV142.ts');
+  const { normalizeHuntAccessibilityV112 } = qa.load('app/game/systems/huntAccessibilityV112.ts');
+  const { createdAt, inventory, loadout, appearance, settings, profile } = campaign;
+  const missionId = 'jungle-vey';
+  const state = arrival.createPlanetArrival({
+    ownerCreatedAt: createdAt, runId: 'sys02-arrival-replay', missionId,
+    encounterRun: campaign.missionProgress[missionId].attempts,
+    personalShipId: ctx.ship.shipId, hunterPresetId: appearance.presetId,
+  });
+  const run = { version: 1, ownerCreatedAt: createdAt, runId: state.runId, startedAt: createdAt,
+    difficultyId: settings.difficultyId,
+    configuration: structuredClone({ inventory, loadout, appearance, elapsedSeconds: 0,
+      gauntletVariantId: captureHuntGauntletV142(undefined, profile.rankId, campaign.gauntletV134?.claimedStudies ?? []),
+      visualOptions: { screenShake: settings.screenShake, reducedGore: settings.reducedGore,
+        highContrastVision: settings.highContrastVision,
+        huntAccessibility: normalizeHuntAccessibilityV112(settings.huntAccessibility) },
+    }),
+  };
+  return { state, run };
+}
+
+function naturalEnding(state) {
+  let active = arrival.startPlanetArrival(state);
+  for (let ms = 0; ms < arrival.PLANET_ARRIVAL_DURATION_MS; ms += 100) active = arrival.advancePlanetArrival(active, 100);
+  assert.equal(active.status, 'handoff-pending');
+  assert.equal(active.completedBy, 'natural');
+  return active;
+}
+
+function arrivalTransfer(state, run, pending) {
+  const pilot = chronologyCampaignSessionV8(campaignApi, {
+    ...campaign, spaceRoutesV159: damagedHangar().spaceRoutesV159, planetArrival: state, planetArrivalRun: run,
+  });
+  const history = [];
+  // Real GameClient callback and save writer, observed at the Canvas boundary.
+  const scope = Object.assign(pilot.scope, arrival, qa.load('app/game/systems/planetArrivalRun.ts'), {
+    screen: 'planet-arrival',
+    loadActiveHuntSave: () => ({ save: null, failure: null }),
+    mountArrivalHunt(completed, frozen) {
+      history.push({ completed, frozen });
+      return true;
+    },
+  });
+  const finish = nativeLifeCallbackV5('finishPlanetArrival', scope);
+  assert.equal(finish(pending), true, pilot.trace.toast);
+  assert.equal(history.length, 1);
+  const loaded = saves.loadSaveWithStatus(pilot.storage, pilot.key).save;
+  assert.equal(loaded.planetArrival.status, 'complete');
+  assert.deepEqual(history[0].frozen, loaded.planetArrivalRun);
+  return { pilot, finish, history, loaded };
+}
+
+test('SYS02-R1-QA-038 · La deuxième lecture du même transfert ne crédite ni prime ni deuxième coût', () => {
+  const { state, run } = landing();
+  const pending = naturalEnding(state);
+  const { pilot, finish, history, loaded } = arrivalTransfer(state, run, pending);
+  assert.equal(arrival.startPlanetArrival(loaded.planetArrival).status, 'complete');
+  assert.equal(arrival.requestPlanetArrivalHandoff(loaded.planetArrival).status, 'complete');
+  const bytes = pilot.bytes();
+  // The first real hunt save, when present, owns the session.
+  pilot.scope.loadActiveHuntSave = () => ({ save: { runId: state.runId }, failure: null });
+  assert.equal(finish(pending), false);
+  assert.equal(history.length, 1);
+  assert.equal(pilot.bytes(), bytes);
+  const after = saves.loadSaveWithStatus(pilot.storage, pilot.key).save;
+  assert.equal(after.profile.clanMarks, campaign.profile.clanMarks);
+  assert.equal(after.profile.honor, campaign.profile.honor);
+  assert.deepEqual(after.missionProgress, loaded.missionProgress);
+  assert.deepEqual(after.inventory, loaded.inventory);
+  assert.deepEqual(after.trophies, loaded.trophies);
+});
+
+// Run QA_SYS02_BROWSER=1 node --test tests/space-route-progress-sys02.test.mjs
+// after installing the Playwright Chromium build. No browser is downloaded
+// or launched by the standard Node suite. Each scene gets a fresh context.
+if (process.env.QA_SYS02_BROWSER === '1') {
+  const { build } = await import('esbuild');
+  const { chromium } = await import('playwright-core');
+  const { resolve } = await import('node:path');
+
+  async function scene(payload, contents, exercise) {
+    const output = await build({
+      bundle: true, write: false, jsx: 'automatic', platform: 'browser',
+      format: 'iife', outdir: 'out', external: ['/game/*', '/assets/*'],
+      define: { 'process.env.NODE_ENV': '"production"' },
+      stdin: { loader: 'tsx', resolveDir: resolve('app/game'), contents: `
+        import { createRoot } from 'react-dom/client';
+        const root = createRoot(document.querySelector('main'));
+        const input = window.payload;
+        ${contents}
+      ` },
+    });
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({ viewport: { width: 1100, height: 820 } });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.setDefaultTimeout(8000);
+      // Media is deliberately offline. No game response, trigger or save is mocked.
+      await page.route('**/*', route => route.request().isNavigationRequest()
+        ? route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><main></main>' })
+        : route.abort());
+      await page.goto('http://space.test/');
+      await page.evaluate(payload => { window.payload = payload; }, payload);
+      const style = output.outputFiles.find(f => f.path.endsWith('.css'));
+      if (style) await page.addStyleTag({ content: style.text });
+      await page.addScriptTag({ content: output.outputFiles.find(f => f.path.endsWith('.js')).text });
+      await exercise(page);
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser.close();
+    }
+  }
+
+  test('SYS02-R1-QA-003 · Le manifeste signé ne transporte pas le compagnon absent du sas', async () => {
+    const flight = preflight();
+    const { manifest, departureContext } = flight;
+    // Consent and availability remain true throughout. Only the external
+    // presence observation changes between the two browser confirmations.
+    flight.facts.boardedPersonIds = ['hunter'];
+    await scene({ save: campaign, manifest, context: departureContext }, `
+      import Manifest from './ShipOperationsPanelV85';
+      const operation = { manifest: input.manifest, context: input.context,
+        onPrepared: departure => { window.prepared = departure; } };
+      root.render(<Manifest save={input.save} shipId={input.manifest.shipId} operation={operation} />);
+    `, async page => {
+      const confirm = page.getByRole('button', { name: 'Confirmer ce manifeste', exact: true });
+      async function reserve() {
+        await page.evaluate(() => { window.prepared = null; });
+        await confirm.click();
+        const departure = await page.evaluate(() => window.prepared);
+        assert.deepEqual(departure.manifest, manifest);
+        flight.facts.manifest = departure.manifest;
+        return flight.dispatch('reserve');
+      }
+      const before = flight.read();
+      const rejected = await reserve();
+      assert.equal(rejected.ok, false);
+      assert.equal(rejected.changed, false);
+      assert.deepEqual(flight.read(), before);
+      assert.deepEqual(flight.debits, []);
+      flight.facts.boardedPersonIds = ['hunter', 'medic'];
+      assert.equal((await reserve()).ok, true);
+      assert.deepEqual(flight.debits, [5]);
+      assert.deepEqual(flight.read().ledger.operations[0].departure.manifest.travellers.map(t => t.id), ['hunter', 'medic']);
+    });
+  });
+
+  test('SYS02-R1-QA-015 · La station ouvre un sas et se désamarre sans atterrissage terrestre', async () => {
+    const { session, request } = visitRelay();
+    await scene({ routes: session.save.spaceRoutesV159, shipId: request.flightHull,
+      aspect: request.aspect, flightPosition: request.position, displayedSystemId: session.save.spaceRoutesV159.currentSystemId,
+      elapsedGameMs: 0, marks: session.save.profile.clanMarks, confirmedYear: 1986, disabled: false,
+      gearUpgrades: session.save.inventory.gearUpgrades, unlockedGearIds: session.save.inventory.unlockedGearIds,
+    }, `
+      import Port from './SpaceStationPortV6';
+      // Queue the real control's order for the host campaign callback. Only
+      // its persisted state is ever returned to the React component.
+      window.renderPort = routes => root.render(<Port {...input} routes={routes}
+        onAction={action => { window.stationOrder = action; return { message: '' }; }} />);
+      window.renderPort(input.routes);
+    `, async page => {
+      async function command(button, type) {
+        await button.click();
+        const action = await page.evaluate(() => window.stationOrder);
+        assert.equal(action.kind, type);
+        chronologyActV8(session, action);
+        assert.ok(!session.save.planetArrival && !session.save.planetaryExpeditionsV1?.active);
+        await page.evaluate(state => window.renderPort(state), session.save.spaceRoutesV159);
+      }
+      await command(page.locator('[data-dock-station="' + pilgrim + '"]'), 'station-dock');
+      const inside = page.locator('[data-station-port-v6="interior"]');
+      assert.match(await inside.innerText(), /Sas de transbordement/i);
+      assert.equal(session.save.spaceRoutesV159.stationPortV6.active.roomId, 'airlock');
+      await command(inside.getByRole('button', { name: 'Désamarrer' }), 'station-undock');
+      await page.locator('[data-station-port-v6="approach"]').waitFor();
+      assert.equal(session.save.spaceRoutesV159.stationPortV6.active, null);
+    });
+  });
+
+  test('SYS02-R1-QA-030 · Dix minutes masquées ne font pas avancer l’horloge orbitale', async () => {
+    await scene({ owner: campaign.createdAt }, `
+      import { flushSync } from 'react-dom';
+      import { usePlanetaryClockV1 } from './usePlanetaryClockV1';
+      let visible = true, serial = 0;
+      const queue = new Map(), clockRef = { current: null };
+      window.requestAnimationFrame = fn => { queue.set(++serial, fn); return serial; };
+      window.cancelAnimationFrame = id => queue.delete(id);
+      Object.defineProperty(document, 'visibilityState', { get: () => visible ? 'visible' : 'hidden' });
+      Object.defineProperty(document, 'hasFocus', { value: () => true });
+      function Clock() {
+        const time = usePlanetaryClockV1({
+          ownerCreatedAt: input.owner, clockRef, enabled: true, paused: false, onCheckpoint: () => true,
+        });
+        return <output>{time}</output>;
+      }
+      window.setVisible = flag => { visible = flag; document.dispatchEvent(new Event('visibilitychange')); };
+      window.step = now => {
+        const batch = [...queue.values()];
+        queue.clear();
+        flushSync(() => batch.forEach(fn => fn(now)));
+        return clockRef.current.elapsedGameMs;
+      };
+      flushSync(() => root.render(<Clock />));
+    `, async page => {
+      const observed = await page.evaluate(() => {
+        window.step(100);
+        const active = window.step(1100);
+        window.setVisible(false);
+        const hidden = [];
+        // Many short frames prevent the long-gap safeguard masking a broken visibility guard.
+        for (let second = 1; second <= 600; second++) hidden.push(window.step(1100 + 1000 * second));
+        window.setVisible(true);
+        return [active, Math.min(...hidden), Math.max(...hidden), window.step(601200), window.step(602200)];
+      });
+      assert.deepEqual(observed, [1000, 1000, 1000, 1000, 2000]);
+    });
+  });
+
+  test('SYS02-R1-QA-039 · Passer l’arrivée rappelle le même pilote, la même coque et le même terrain', async () => {
+    const { state, run } = landing();
+    await scene({ state, appearance: run.configuration.appearance, loadout: run.configuration.loadout,
+      gauntletVariantId: run.configuration.gauntletVariantId }, `
+      import Arrival from './PlanetArrivalCinematic';
+      window.requests = [];
+      root.render(<Arrival {...input} onCheckpoint={() => true}
+        onHandoff={state => { window.requests.push(state); return true; }} />);
+    `, async page => {
+      const skip = page.getByRole('button', { name: /Passer l’arrivée/ });
+      await skip.click();
+      await page.waitForFunction(() => window.requests.length > 0);
+      const requests = await page.evaluate(() => window.requests);
+      assert.equal(requests.length, 1);
+      assert.equal(requests[0].completedBy, 'skipped');
+      const skipped = arrivalTransfer(state, run, requests[0]).loaded;
+      const natural = arrivalTransfer(state, run, naturalEnding(state)).loaded;
+      const physical = save => {
+        const receipt = { ...save.planetArrival };
+        delete receipt.elapsedMs;
+        delete receipt.completedBy;
+        return { receipt, run: save.planetArrivalRun, roster: save.expeditionRoster,
+          cargo: save.inventory, passengers: save.companionResidence, hull: save.spaceRoutesV159?.hullConditionsR1C };
+      };
+      assert.equal(health(skipped), 45);
+      assert.deepEqual(physical(skipped), physical(natural));
+      assert.equal(skipped.profile.clanMarks, natural.profile.clanMarks);
+    });
+  });
+}

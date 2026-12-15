@@ -22,12 +22,11 @@ import { createServer } from "node:http";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
 import { build } from "esbuild";
 import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
 import { playShipAcquisitionV161 } from "../tests/helpers/ship-receipt-v161.mjs";
 
-const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(process.env.ATLAS_QA_PUBLIC_ROOT ?? resolve(root, "public"));
 const out = resolve(root, "production/qa/evidence/atlas-stellaire-aaa-20261215");
@@ -286,4 +285,4 @@ try {
   await writeFile(resolve(out, "report-etiquettes.json"), JSON.stringify(report, null, 2));
 }
 console.log(JSON.stringify(report, null, 2));
-if (report.errors.length) process.exitCode = 1;
+if (report.errors.length || report.missingAssetCount) process.exitCode = 1;

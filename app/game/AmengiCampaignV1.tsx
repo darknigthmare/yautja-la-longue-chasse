@@ -51,7 +51,10 @@ interface Sortie {
  * briefing have no "complete objective" or synthetic-success command. */
 export default function AmengiCampaignV1(props: AmengiCampaignV1Props) {
   const progress = normalizeAmengiCampaignProgressV1(props.save.amengiCampaignV1, props.save.createdAt);
-  const [era, setEra] = useState<AmengiCampaignEraV1>(props.memoryOnly ? 'ancestral' : 'present');
+  const briefing = useRef<HTMLElement>(null);
+  const [era, setEra] = useState<AmengiCampaignEraV1>(() => progress?.activeRun
+    ? amengiCampaignMissionV1(progress.activeRun.missionKey)!.era
+    : props.memoryOnly ? 'ancestral' : 'present');
   const [selectedId, setSelectedId] = useState<AmengiCampaignMissionIdV1>(() => {
     if (progress?.activeRun) return progress.activeRun.missionKey;
     const list = AMENGI_CAMPAIGN_MISSIONS_V1.filter(item => item.era === (props.memoryOnly ? 'ancestral' : 'present'));
@@ -138,26 +141,49 @@ export default function AmengiCampaignV1(props: AmengiCampaignV1Props) {
       }}>Conserver le rapport</button>
     </div>
   </section>;
-  const arc = AMENGI_CAMPAIGN_ARCS_V1.find(item => item.era === era)!;
-  const list = AMENGI_CAMPAIGN_MISSIONS_V1.filter(item => item.era === era);
-  const available = amengiMissionAvailableV1(progress, props.save.createdAt, selectedId);
-  const completed = progress?.completedMissionIds.includes(selectedId) ?? false;
+  if (props.save.amengiCampaignV1 !== undefined && !progress) return <section className={styles.shell}>
+    <p className={styles.notice} role="alert">Ce journal ne peut pas être lu dans cette campagne.</p>
+    <button type="button" className={styles.secondary} disabled={props.suspended} onClick={props.onExit}>Revenir {props.returnLabel ?? 'au seuil du Désert de Verre'}</button>
+  </section>;
+  // The journal retains only the last 64 receipts. A successful passage
+  // certifies all its objectives, even if its receipt has since expired.
+  const completedIds = new Set(progress?.completedMissionIds);
+  const summaries = AMENGI_CAMPAIGN_ARCS_V1.map(item => {
+    const entries = AMENGI_CAMPAIGN_MISSIONS_V1.filter(m => m.era === item.era);
+    const done = entries.filter(m => completedIds.has(m.id));
+    const count = (missions: typeof entries) => missions.reduce((n, m) => n + m.runtimeObjectives.length, 0);
+    return { item, entries, done: done.length, earned: count(done), total: count(entries) };
+  });
+  const { item: arc, entries: list } = summaries.find(row => row.item.era === era)!;
+  const unlockedIds = new Set(list.filter(m => amengiMissionAvailableV1(progress, props.save.createdAt, m.id)).map(m => m.id));
+  const next = list.find(m => !completedIds.has(m.id) && unlockedIds.has(m.id));
+  const available = unlockedIds.has(selectedId);
+  const record = progress?.records[selectedId];
+  const lastReport = progress?.receipts.slice().reverse().find(r => r.missionKey === selectedId)?.report;
+  const completed = completedIds.has(selectedId);
   const active = progress?.activeRun;
-  const selectedKit = amengiPlayerKitV1(props.save, selectedId);
+  const selectedKit = available ? amengiPlayerKitV1(props.save, selectedId) : null;
   const lastReturn = progress?.receipts.at(-1);
   return <section className={styles.shell} data-amengi-campaign="journal" data-amengi-completed={progress?.completedMissionIds.length ?? 0}>
     <header className={styles.header}>
-      <div><p className={styles.eyebrow}>Yautja Prime · Rive des Idoles</p><h1>{arc.title}</h1><p>{arc.summary}</p></div>
+      <div><p className={styles.eyebrow}>Yautja Prime · Rive des Idoles</p><h1>{arc.title}</h1>{(era !== 'ancestral' || memoryUnlocked) && <p>{arc.summary}</p>}</div>
       <button className={styles.secondary} type="button" disabled={props.suspended || !!active} onClick={props.onExit}>Revenir {props.returnLabel ?? 'au seuil du Désert de Verre'}</button>
     </header>
     <nav className={styles.tabs} aria-label="Choisir un récit Amengi">
-      {AMENGI_CAMPAIGN_ARCS_V1.map(item => <button key={item.id} type="button" aria-pressed={era === item.era}
-        disabled={props.suspended || !!active || props.memoryOnly && item.era === 'present'} onClick={() => {
+      {summaries.map(({ item, entries, done, earned, total }) => <button key={item.id} type="button"
+        data-amengi-tally={item.era} data-passages={done} data-objectives={earned} data-total-objectives={total}
+        aria-pressed={era === item.era} disabled={props.suspended || !!active || props.memoryOnly && item.era === 'present'}
+        onClick={() => {
           setEra(item.era);
-          const entries = AMENGI_CAMPAIGN_MISSIONS_V1.filter(mission => mission.era === item.era);
-          setSelectedId(entries.find(mission => !progress?.completedMissionIds.includes(mission.id) && amengiMissionAvailableV1(progress, props.save.createdAt, mission.id))?.id ?? entries[0].id);
+          setSelectedId(entries.find(m => !completedIds.has(m.id) && amengiMissionAvailableV1(progress, props.save.createdAt, m.id))?.id ?? entries[0].id);
           setNotice('');
-        }}><span>{item.title}</span><small>{progress?.completedMissionIds.filter(id => id.startsWith(item.era === 'present' ? 'AME-P-' : 'AME-A-')).length ?? 0} / 10 passages</small></button>)}
+        }}>
+        <span>{item.title}</span>
+        <small>{done} / {entries.length} passages · {earned} / {total} objectifs</small>
+        <span className={styles.trail} aria-hidden="true">{entries.map(m =>
+          <i key={m.id} data-trace={active?.missionKey === m.id ? 'active' : completedIds.has(m.id) ? 'returned' : 'empty'} />
+        )}</span>
+      </button>)}
     </nav>
     {notice && <p role="status" className={styles.notice}>{notice}</p>}
     {lastReturn && amengiCampaignMissionV1(lastReturn.missionKey)?.era === 'present' &&
@@ -169,45 +195,66 @@ export default function AmengiCampaignV1(props: AmengiCampaignV1Props) {
       <button type="button" className={styles.primary} disabled={props.suspended} data-amengi-resume-start onClick={() => start(active.missionKey, true)}>Reprendre ce parcours au début</button>
     </aside>}
     {era === 'ancestral' && !memoryUnlocked && <aside className={styles.sealed} data-amengi-memory-locked>
-      <h2>Le souvenir attend son reliquaire</h2><p>Le visage sous la pierre, septième passage de « Sous les idoles », mène au biomask ancestral. Rapporte le reliquaire pour ouvrir cette mémoire.</p>
+      <h2>Le souvenir attend son reliquaire</h2><p>Rapporte le reliquaire au terme du septième passage de « Sous les idoles » pour ouvrir cette mémoire.</p>
+    </aside>}
+    {!active && (next || list.every(m => completedIds.has(m.id))) && <aside className={styles.direction} data-amengi-direction={next?.id ?? 'complete'}>
+      <div>
+        <strong>{next ? 'Prochaine piste · ' + next.title : 'Tous les passages de ce récit sont conservés.'}</strong>
+        <small>Seuls les objectifs des passages accomplis restent acquis. Rejouer un passage ne les compte pas deux fois.</small>
+      </div>
+      {next && <button type="button" className={styles.secondary} disabled={props.suspended} onClick={() => {
+        setSelectedId(next.id); setNotice('');
+        requestAnimationFrame(() => briefing.current?.focus());
+      }}>Consulter la piste</button>}
     </aside>}
     <div className={styles.layout}>
       <nav className={styles.missions} aria-label={`Passages de ${arc.title}`}>
         {list.map(item => {
-          const done = progress?.completedMissionIds.includes(item.id) ?? false;
-          const unlocked = amengiMissionAvailableV1(progress, props.save.createdAt, item.id);
+          const done = completedIds.has(item.id);
+          const unlocked = unlockedIds.has(item.id);
           return <button key={item.id} type="button" data-amengi-select={item.id} data-amengi-unlocked={unlocked}
             aria-current={selectedId === item.id ? 'step' : undefined} disabled={props.suspended || !!active}
             onClick={() => { setSelectedId(item.id); setNotice(''); }}>
             <span className={styles.number}>{String(item.order).padStart(2, '0')}</span>
-            <span>{item.title}<small>{done ? 'Accompli · rejouable' : unlocked ? 'Piste ouverte' : 'Passage encore fermé'}</small></span>
+            <span>{unlocked ? item.title : 'Passage fermé'}<small>{active?.missionKey === item.id ? 'Départ engagé' :
+              done ? 'Accompli · rejouable' : unlocked ? 'Piste ouverte' : 'Passage précédent requis'}</small></span>
           </button>;
         })}
       </nav>
-      <article className={styles.briefing} data-amengi-briefing={selectedId}>
-        <p className={styles.eyebrow}>{selected.location}</p><h2>{selected.title}</h2><p>{selected.story}</p>
-        <div className={styles.roster} aria-label="Silhouettes liées à ce passage">
-          {selected.rosterIds.slice(0, 4).map(id => <figure key={id}>
-            <Image src={`/game/amengi-v1/runtime/${id}.webp`} width={192} height={288} unoptimized alt={names[id] ?? id} />
-            <figcaption>{names[id] ?? id}{id === 'AME-P07' || id === 'AME-P09' ? ' · interlocuteur' : ''}</figcaption>
-          </figure>)}
-        </div>
-        <h3>Sur le terrain</h3><ol className={styles.objectives}>{hunt.mission.objectives.map(objective => <li key={objective.id}>{objective.label}</li>)}</ol>
-        <aside className={styles.kit}><strong>{selectedKit.name}</strong><p>{selectedKit.description}</p>
-          {selected.era === 'ancestral' && <p>Ton chasseur reste dans le présent. Le souvenir ne fait pas avancer son époque.</p>}
-        </aside>
-        <p className={styles.controls}>Déplacement {controlActionShortcut('hunt.moveLeft', props.save.settings.controlBindings)} / {controlActionShortcut('hunt.moveRight', props.save.settings.controlBindings)} ·
-          Interagir {controlActionShortcut('hunt.interact', props.save.settings.controlBindings)} ·
-          {selected.era === 'ancestral' ? ' Observer ' : ' Scanner '}{controlActionShortcut('hunt.scan', props.save.settings.controlBindings)} ·
-          Pause {controlActionShortcut('hunt.pause', props.save.settings.controlBindings)}</p>
-        <p className={styles.controls}>Pour un repère en hauteur, rejoins la prise, grimpe avec {controlActionShortcut('hunt.moveUp', props.save.settings.controlBindings)}, puis saute vers le rebord avec {controlActionShortcut('hunt.jump', props.save.settings.controlBindings)} et une direction.</p>
-        {!available && <p className={styles.notice}>{selected.era === 'ancestral' && !memoryUnlocked
-          ? 'Retrouve le reliquaire dans « Le visage sous la pierre ».'
-          : `Termine d’abord « ${amengiCampaignMissionV1(selected.prerequisiteMissionIds[0])?.title ?? 'le passage précédent'} ».`}</p>}
-        {hunt.errors.length > 0 && <p role="alert">Ce passage est momentanément indisponible.</p>}
+      <article className={styles.briefing} data-amengi-briefing={selectedId} ref={briefing} tabIndex={-1}
+        aria-label={available ? selected.title : 'Passage fermé'}>
+        {selectedKit ? <>
+          <p className={styles.eyebrow}>{selected.location}</p><h2>{selected.title}</h2><p>{selected.story}</p>
+          {record && <div className={styles.history} data-amengi-history={selectedId}>
+            <strong>{record.attempts} tentative{record.attempts > 1 ? 's' : ''} · {record.completions} retour{record.completions > 1 ? 's' : ''} réussi{record.completions > 1 ? 's' : ''}</strong>
+            <p>Dernière tentative · {record.lastOutcome === 'success' ? 'passage accompli' : record.lastOutcome === 'abandoned' ? 'piste interrompue' : 'échec'}
+              {lastReport && <> · {lastReport.completedObjectiveIds.length} / {selected.runtimeObjectives.length} objectifs sur le terrain</>}</p>
+          </div>}
+          <div className={styles.roster} aria-label="Silhouettes liées à ce passage">
+            {selected.rosterIds.slice(0, 4).map(id => <figure key={id}>
+              <Image src={`/game/amengi-v1/runtime/${id}.webp`} width={192} height={288} unoptimized alt={names[id] ?? id} />
+              <figcaption>{names[id] ?? id}{id === 'AME-P07' || id === 'AME-P09' ? ' · interlocuteur' : ''}</figcaption>
+            </figure>)}
+          </div>
+          <h3>Sur le terrain</h3><ol className={styles.objectives}>{hunt.mission.objectives.map(objective => <li key={objective.id}>{objective.label}</li>)}</ol>
+          <aside className={styles.kit}><strong>{selectedKit.name}</strong><p>{selectedKit.description}</p>
+            {selected.era === 'ancestral' && <p>Ton chasseur reste dans le présent. Le souvenir ne fait pas avancer son époque.</p>}
+          </aside>
+          <p className={styles.controls}>Déplacement {controlActionShortcut('hunt.moveLeft', props.save.settings.controlBindings)} / {controlActionShortcut('hunt.moveRight', props.save.settings.controlBindings)} ·
+            Interagir {controlActionShortcut('hunt.interact', props.save.settings.controlBindings)} ·
+            {selected.era === 'ancestral' ? ' Observer ' : ' Scanner '}{controlActionShortcut('hunt.scan', props.save.settings.controlBindings)} ·
+            Pause {controlActionShortcut('hunt.pause', props.save.settings.controlBindings)}</p>
+          <p className={styles.controls}>Pour un repère en hauteur, rejoins la prise, grimpe avec {controlActionShortcut('hunt.moveUp', props.save.settings.controlBindings)}, puis saute vers le rebord avec {controlActionShortcut('hunt.jump', props.save.settings.controlBindings)} et une direction.</p>
+          {hunt.errors.length > 0 && <p role="alert">Ce passage est momentanément indisponible.</p>}
+        </> : <>
+          <h2>Passage {selected.order} · accès fermé</h2>
+          <p>{selected.era === 'ancestral' && !memoryUnlocked
+            ? 'Le souvenir reste scellé tant que le reliquaire n’a pas été retrouvé.'
+            : "Accomplis d’abord le passage précédent."}</p>
+        </>}
         <button type="button" className={styles.primary} data-amengi-start={selectedId}
           disabled={props.suspended || !!active || !available || hunt.errors.length > 0 || props.memoryOnly && selected.era === 'present'}
-          onClick={() => start(selectedId)}>{completed ? 'Reprendre ce passage' : selected.era === 'ancestral' ? 'Entrer dans le souvenir' : 'Prendre la piste'}</button>
+          onClick={() => start(selectedId)}>{!available ? 'Passage fermé' : completed ? 'Reprendre ce passage' : selected.era === 'ancestral' ? 'Entrer dans le souvenir' : 'Prendre la piste'}</button>
         <p className={styles.restart}>{AMENGI_CAMPAIGN_RESTART_NOTICE_V1}</p>
       </article>
     </div>
