@@ -421,11 +421,10 @@ jobs:
           if (field.length !== 26 || new Set(extra).size !== 26 || !field.every((row,i) =>
             /^[/]audio[/]sfx[/][a-z0-9-]+[/]field[.]wav$/.test(extra[i]) && row.mime === 'audio/wav' && row.bytes > 44 &&
             row.url === extra[i] + '?v=' + row.sha256.slice(0,16))) throw new Error('Invalid field audio declarations');
-          for (const path of extra) if (!assets.includes(path)) assets.push(path);
           const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json',
             'tests/fixtures/phg-crossbolt-assets-v282.json', 'tests/fixtures/isles-native-assets-v277.json',
             'tests/fixtures/isles-phg-assets-v284.json']
-            .flatMap(file => JSON.parse(readFileSync(file, 'utf8')).assets))];
+            .flatMap(file => JSON.parse(readFileSync(file, 'utf8')).assets).concat(extra))];
           if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
             throw new Error('Invalid bounded native asset list');
           execFileSync('git',['sparse-checkout','add','--stdin'],{input:assets.map(path=>'/public'+path).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
