@@ -1,0 +1,274 @@
+name: Progression du jeu 0eedc0e50
+on:
+  push:
+    branches: ['codex/audit-progression-0eedc0e50']
+    paths: ['.github/workflows/audit-progression-0eedc0e50.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '0eedc0e506f9af3e48534cc88a32129030767ca1'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  temple:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0eedc0e506f9af3e48534cc88a32129030767ca1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /desktop/
+            /scripts/
+            /public/**/manifest.json
+            /art-source/temple-crawler-m017-v1/provenance.json
+            /public/game/sprites/temple/
+            /public/game/homeworld/v70/
+            /public/game/temple/
+            /public/game/homeworld/v7[245678]/
+            /public/game/homeworld/v8[0-4]/
+            /public/game/homeworld/v109/
+            /public/game/homeworld/v111/
+            /public/game/training/v214/*/city.png
+            /public/game/interface/v200/
+            /public/game/solo-v70/
+            /public/game/hud/
+            /public/game/portraits/
+            /public/game/prologue/v47/
+            /public/game/clan-ship/props/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/the-pit/campaign-rivals/
+            /public/game/homeworld/temple*/
+            /public/game/companions/actors-v1/
+            /public/game/customisation/biomasks/rig-heads/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
+            /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
+            /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
+            /content/the-pit/les-masques-brises/
+            /public/game/ship-interior/
+            /public/game/ships/v12/
+            /public/game/ships/v13/
+            /public/game/ships/v14/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - run: node --test --test-concurrency=1 tests/temple-actors-m017.test.mjs tests/temple-depths-m017.test.mjs tests/temple-full-depths-m017.test.mjs
+      - run: npm run typecheck
+        if: always()
+      - run: node scripts/qa-temple-mobile-m017.mjs
+        if: always()
+      - name: Archiver le résultat tactile
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: temple
+          path: outputs/qa-temple-mobile-m017/
+          retention-days: 14
+  amengi:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        chapter: [A03]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0eedc0e506f9af3e48534cc88a32129030767ca1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /desktop/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/badlands-codex-20261209/amber-cave.png
+            /public/game/amengi-v1/
+            /public/game/badlands-expansion-20261209/
+            /public/game/assets/
+            /public/game/interface/
+            /public/game/sprites/
+            /public/game/backgrounds/
+            /public/game/props/
+            /public/game/prologue/
+            /public/game/dialogues/
+            /public/game/ui/
+            /public/game/vehicles/
+            /public/audio/
+            /public/game/temple/
+            /public/game/homeworld/v7[245678]/
+            /public/game/homeworld/v8[0-4]/
+            /public/game/homeworld/v109/
+            /public/game/homeworld/v111/
+            /public/game/training/v214/*/city.png
+            /public/game/interface/v200/
+            /public/game/solo-v70/
+            /public/game/hud/
+            /public/game/portraits/
+            /public/game/prologue/v47/
+            /public/game/clan-ship/props/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/the-pit/campaign-rivals/
+            /public/game/homeworld/temple*/
+            /public/game/companions/actors-v1/
+            /public/game/customisation/biomasks/rig-heads/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
+            /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
+            /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
+            /content/the-pit/les-masques-brises/
+            /public/game/ship-interior/
+            /public/game/ships/v12/
+            /public/game/ships/v13/
+            /public/game/ships/v14/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - run: QA_AMENGI_GROUP=chapter QA_AMENGI_CHAPTER=${{ matrix.chapter }} node scripts/qa-amengi-native-v1.mjs
+      - name: Preserve the route and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: amengi-route-${{ matrix.chapter }}
+          path: outputs/qa-amengi-native-v1/
+          retention-days: 14
+  orbites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0eedc0e506f9af3e48534cc88a32129030767ca1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /desktop/
+            /scripts/
+            /build/
+            /content/
+            /.openai/
+            /types/
+            /public/*
+            !/public/*/
+            /public/audio/
+            /public/dlc/
+            /public/aide/
+            /public/fonts/
+            /public/assets/
+            /public/game/
+            !/public/game/imports/
+            !/public/game/isles*/
+            !/public/game/the-pit/
+            /public/**/manifest.json
+            /public/game/imports/v85/library/9e0307785b151ef569f02344983f755fb55bb9a4f871636b6a5b2a22a05a1187.png
+            /public/game/imports/v85/library/fef76897a4b581bae4bd91b49961638fcd01d97ab7b6de2470aa88df226f6e9d.png
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - run: node --test tests/orbital-signals-v175.test.mjs
+      - run: node scripts/qa-orbital-signals-v175-browser.mjs
+      - name: Preuves orbitales
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: orbites
+          path: outputs/qa-orbital-signals-v175/
+          retention-days: 14
