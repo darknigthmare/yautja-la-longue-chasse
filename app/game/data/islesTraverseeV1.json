@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "story": "ISLES-LOT-B",
+  "source": "LD5, traversée (décision de design approuvée, 15 décembre 2026) : le chasseur va où il veut ; des couloirs naturels (cours d’eau, canopée, lignes électriques) offrent des trajets plus rapides ou plus discrets. Aucun marqueur permanent : le Bio-mask porté nomme le couloir quand le chasseur y est, et seulement alors. Valeurs de départ, à valider en jeu.",
+  "tileMeters": 2,
+  "priorite": ["canopee", "ligne", "riviere"],
+  "couloirs": {
+    "canopee": {
+      "label": "ligne de canopée",
+      "indice": "Bio-mask · canopée continue : le feuillage vous couvre, bondissez de cime en cime.",
+      "kinds": ["tree", "pine", "palm"],
+      "rayonTuiles": 4,
+      "ecartMetres": 6,
+      "minCimes": 3,
+      "vitesse": 1,
+      "vue": 0.7,
+      "bruit": 0.1,
+      "odeur": 1,
+      "why": "Perché sur une cime avec au moins deux autres à portée de bond (8 m, 6 m de dénivelé), le chasseur est dans le feuillage : on le voit à 70 % de la portée ordinaire, en plus du regard rarement levé des passants (islesVerticaliteV1.json, regardHaut). Les feuilles couvrent un peu le bruit. Predator (1987) : le chasseur traverse la jungle par les arbres."
+    },
+    "ligne": {
+      "label": "ligne électrique",
+      "indice": "Bio-mask · ligne à haute tension : son bourdonnement couvre vos pas, la saignée file droit.",
+      "structure": "pylone",
+      "demiLargeurTuiles": 6,
+      "vitesse": 1.12,
+      "vue": 1,
+      "bruit": 0.3,
+      "odeur": 1,
+      "why": "Sous une ligne tendue entre deux pylônes, à 12 m au plus de l’axe : la saignée déboisée file droit (pas 12 % plus vif) et l’effet couronne des câbles bourdonne, couvrant 30 % des bruits."
+    },
+    "riviere": {
+      "label": "cours d’eau",
+      "indice": "Bio-mask · eau courante : le murmure couvre vos pas, le courant emporte votre odeur.",
+      "kinds": ["ford", "reed"],
+      "rayonTuiles": 1,
+      "minTuiles": 3,
+      "vitesse": 1,
+      "vue": 1,
+      "bruit": 0.35,
+      "odeur": 0.4,
+      "why": "Dans un gué, un chenal ou sur sa berge (au moins 3 tuiles d’eau peu profonde à 2 m) : le murmure de l’eau couvre 35 % des bruits et le courant ne garde que 40 % de l’odeur pour les chiens et les bêtes. L’eau trahit toujours le camouflage (islesMovementV1) : c’est le prix du couloir."
+    }
+  }
+}
