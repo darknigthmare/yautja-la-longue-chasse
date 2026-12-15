@@ -262,8 +262,8 @@ test('the twelve bounties of the Bible: the seven in place and the five added', 
   const bible = fiches.split('### 4.1 Primes (12)')[1].split('**Prime du clan')[0].split('\n').filter(line => line.startsWith('| ') && !line.startsWith('| Prime') && !line.startsWith('| ---')).map(line => line.split('|')[1].trim());
   assert.equal(bible.length, 12);
   const all = S.islesStoryHuntRulesV2(hunt, story, {reputation: 10, day: 0, night: true, flags: ['ironhookOpen']}).bounties.list;
-  assert.deepEqual(all.filter(item => !item.outsider).map(item => item.name).sort(), [...bible].sort());
-  assert.deepEqual(story.bounties.list.map(item => item.name), ['Le Dentiste', 'Doc', 'Skov', 'Spark', 'Le Lieutenant']);
+  assert.deepEqual(all.filter(item => !item.outsider && !item.clan).map(item => item.name).sort(), [...bible].sort());
+  assert.deepEqual(story.bounties.list.filter(item => !item.clan).map(item => item.name), ['Le Dentiste', 'Doc', 'Skov', 'Spark', 'Le Lieutenant']);
   for (const bounty of story.bounties.list) {
     const type = living.people.types[bounty.type];
     assert.ok(type?.armed, bounty.id + ' est armé');
