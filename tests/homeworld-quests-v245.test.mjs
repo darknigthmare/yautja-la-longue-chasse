@@ -118,9 +118,10 @@ function clearNearQuarry(run, radius = 680) {
 function walk(run, points, combat = false) {
   for (const target of points) {
     let remaining = 15000, stalled = 0;
+    const exact = run.surfacePilot && !combat;
     // Close local waypoints before changing direction at a corridor corner.
     // Exterior road markers tolerate the wider arrival radius.
-    while (distance(run.state, target) > (combat ? 12 : 46) && remaining-- > 0) {
+    while (distance(run.state, target) > (combat ? 12 : exact ? 9 : 46) && remaining-- > 0) {
       if (combat && run.state.tick % 60 === 0) {
         const before = { x: run.state.x, y: run.state.y }; clearNearQuarry(run);
         if (distance(before, run.state) > 30) {
@@ -132,7 +133,8 @@ function walk(run, points, combat = false) {
       }
       const desired = Math.atan2(target.y - run.state.y, target.x - run.state.x);
       const error = Math.atan2(Math.sin(desired - run.state.heading), Math.cos(desired - run.state.heading));
-      const aligned = Math.abs(error) < .15;
+      const stopping = exact && distance(run.state, target) <= 5 + run.state.speed ** 2 / (2 * 240);
+      const aligned = Math.abs(error) < .15 && !stopping;
       // One moving turn is about .07 rad. A smaller deadband would alternate
       // steering every tick and exhaust the command budget unnaturally.
       run.step({ ...idle, throttle: aligned ? 1 : 0, steer: Math.abs(error) > .06 ? Math.sign(error) : 0,
@@ -160,11 +162,98 @@ function crossPortal(run, portal) {
   assert.equal(I.instanceInteractionV241(run.state)?.ready, true, I.instanceInteractionV241(run.state)?.reason);
   run.step(hold); run.step(idle);
 }
+// At road junctions, closing the last few metres matters. The transport
+// planner's centre line can cross a later V241 structure, or pass through a
+// sleeping herd. Take short, swept detours on foot, never alter position,
+// enemy state or time. These probes select waypoints only. stepOpenWorldV225
+// remains the authority for every transition, collision and loss of health.
+function outdoorWaypoints(state, target) {
+  let path = N.planInstanceAwareTraversalV242(state, target);
+  if (path.status === 'unreachable' && path.message.startsWith('Un obstacle coupe ce raccord.')) {
+    // Use the road network only as bearings when its last connector was
+    // rejected. Validate the actual exterior legs below, including the door.
+    const roads = loader.load('app/game/systems/homeworldTraversalMultimodalV239.ts');
+    const approach = target.approach ?? target;
+    path = roads.planTraversalMultimodalV239(state, approach);
+    assert.ok(['ready', 'arrived'].includes(path.status), path.message);
+    return [...path.points.slice(1), ...(approach !== target ? [target] : [])];
+  }
+  assert.ok(['ready', 'arrived'].includes(path.status), path.message);
+  return path.points.slice(1);
+}
+
+function localBypass(state, destination, avoid) {
+  const heading = Math.atan2(destination.y - state.y, destination.x - state.x);
+  const length = distance(state, destination);
+  const point = (along, offset = 0) => ({
+    x: state.x + along * Math.cos(heading) - offset * Math.sin(heading),
+    y: state.y + along * Math.sin(heading) + offset * Math.cos(heading),
+  });
+  function obstruction(a, b) {
+    const span = distance(a, b);
+    const steps = Math.max(1, Math.ceil(span / 20));
+    let from = a;
+    for (let i = 1; i <= steps; i++) {
+      const p = { x: a.x + (b.x - a.x) * i / steps, y: a.y + (b.y - a.y) * i / steps };
+      // Keep an extra margin except right at an already narrow threshold.
+      const radius = distance(p, state) < 55 || distance(p, destination) < 55 ? 10 : 18;
+      if (W.openCollisionV225(p, radius, state, from) || R.sampleRoadTerrainV237(p).damage > 0)
+        return { along: span * i / steps, margin: 0 };
+      const nearby = avoid.find(e => distance(e, p) < e.margin);
+      if (nearby) return { along: span * i / steps, margin: nearby.margin };
+      from = p;
+    }
+    return null;
+  }
+  const blocked = obstruction(state, destination);
+  if (!blocked) return [];
+  // Check a bounded dogleg around the first obstruction. Replan after the
+  // detour so the rest of the road need not be clear in a single sweep.
+  const pad = blocked.margin;
+  for (const width of [64, 128, 256, 480, 820, 1300]) {
+    const before = Math.max(0, blocked.along - width - 100);
+    const after = Math.min(length, blocked.along + 2 * pad + width + 100);
+    for (const side of [1, -1]) {
+      const offset = (pad + width) * side;
+      const corner = point(before, offset);
+      const end = point(after);
+      for (const middle of [[point((before + after) / 2, offset)], [corner, point(after, offset)]]) {
+        const legs = [state, ...(before > 60 ? [point(before)] : []), ...middle, end];
+        if (legs.every((p, i) => !i || !obstruction(legs[i - 1], p))) return legs.slice(1);
+      }
+    }
+  }
+  // A target can itself lie inside an animal's range. Keep the ordinary
+  // difficulty and rely on actual movement if no safe avoidance was found.
+  return [];
+}
+
+function travelOutdoors(run, target) {
+  const points = outdoorWaypoints(run.state, target);
+  const avoid = Object.entries(run.state.enemies).flatMap(([id, enemy]) => {
+    if (enemy.phase !== 'dormant' || enemy.hp <= 0 || id.startsWith('pillard#')) return [];
+    const definition = W.enemyDefV227(id, run.state);
+    if (!definition) return [];
+    return [{ x: enemy.x, y: enemy.y, margin: Math.max(0,
+      Math.min(definition.aggro + 75, distance(enemy, run.state) - 24, distance(enemy, target) - 24)) }];
+  });
+  for (const [index, point] of points.entries()) {
+    if (index < points.length - 1 && avoid.some(e => distance(e, point) < e.margin)) continue;
+    for (let attempts = 0; attempts < 5 && distance(run.state, point) > 12; attempts++) {
+      const detour = localBypass(run.state, point, avoid);
+      if (!detour.length) break;
+      walk(run, detour);
+    }
+    walk(run, [point]);
+  }
+}
+
 function travelTo(run, site) {
   for (let transitions = 0; transitions < 8; transitions++) {
     const zone = I.activeInstanceZoneV241(run.state);
     if ((zone?.id ?? null) === site.zoneId) {
       if (zone) localWalk(run, site);
+      else if (run.surfacePilot) travelOutdoors(run, site);
       else { const path = N.planInstanceAwareTraversalV242(run.state, site); assert.ok(['ready', 'arrived'].includes(path.status), path.message); walk(run, path.points.slice(1)); }
       return;
     }
@@ -176,8 +265,12 @@ function travelTo(run, site) {
     const entry = I.instanceEntrancesV241({ huntsVersion: 242 }).find(item => item.zoneId === site.zoneId)
       ?? I.instanceEntrancesV241({ huntsVersion: 242 }).find(item => item.kind === 'cave' && item.region === site.regionId);
     assert.ok(entry, 'entry for ' + site.zoneId);
-    const path = N.planInstanceAwareTraversalV242(run.state, entry); assert.ok(['ready', 'arrived'].includes(path.status), path.message);
-    walk(run, path.points.slice(1)); run.step(idle);
+    if (run.surfacePilot) travelOutdoors(run, entry);
+    else {
+      const path = N.planInstanceAwareTraversalV242(run.state, entry); assert.ok(['ready', 'arrived'].includes(path.status), path.message);
+      walk(run, path.points.slice(1));
+    }
+    run.step(idle);
     assert.equal(I.instanceInteractionV241(run.state)?.ready, true, I.instanceInteractionV241(run.state)?.reason);
     run.step(hold); run.step(idle); assert.equal(run.state.instancesV241.activeZoneId, entry.zoneId);
   }
@@ -552,7 +645,8 @@ test('V245 only secured native return commits the story once, and campaign savin
 // HOMEWORLD_V245_ROUTES=regions node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
 // Also supports hunts, respite, standalone, all or comma-separated quest IDs.
 // Set HOMEWORLD_V245_REGION to narrow a batch, HOMEWORLD_V245_CHOICE=1 for
-// the other branch. Counts are by quest ID, never by attempts or choices.
+// the other branch. HOMEWORLD_V245_PILOT=detour inspects the outdoor path
+// before walking. Counts are by quest ID, never by attempts or choices.
 function regionalSample(profile) {
   return regions.map(region => {
     const candidates = forRegion(region).filter(q => q.actionProfile === profile && !q.prerequisites.length
@@ -599,7 +693,14 @@ function verifyPilot(quest, choice, result) {
   assert.deepEqual(new Set(run.state.questsV245.setup.completed), new Set(ancestors));
   const db = memory();
   assert.equal(C.writeTraversalCheckpointV236(checkpoint, null, db).persisted, true);
-  run.watch = state => { result.ticks = state.tick; };
+  run.surfacePilot = process.env.HOMEWORLD_V245_PILOT === 'detour';
+  run.watch = state => {
+    result.ticks = state.tick;
+    if (state.health <= 0) result.lastPosition = { x: state.x, y: state.y,
+      zone: state.instancesV241.activeZoneId, terrain: R.sampleRoadTerrainV237(state).surface,
+      threats: Object.entries(state.enemies).filter(([, enemy]) => enemy.phase === 'attack'
+        && distance(state, enemy) < 500).map(([id]) => id) };
+  };
   playNativeStory(run, quest, choice, (index, stage) => {
     result.acts = index + 1;
     if (stage.activity === 'hunt') {
@@ -646,11 +747,13 @@ function verifyPilot(quest, choice, result) {
 }
 
 if (process.env.HOMEWORLD_V245_ROUTES) {
+  const pilot = process.env.HOMEWORLD_V245_PILOT ?? 'direct';
+  assert.ok(['direct', 'detour'].includes(pilot));
   const choice = Number(process.env.HOMEWORLD_V245_CHOICE ?? 2);
   assert.ok(choice === 1 || choice === 2);
   for (const quest of nativeSelection(process.env.HOMEWORLD_V245_ROUTES)) {
     test('V245 pilot ' + quest.id + ' · native journey, hall and saved return', () => {
-      const result = { id: quest.id, region: quest.regionId, profile: quest.actionProfile, choice,
+      const result = { id: quest.id, region: quest.regionId, profile: quest.actionProfile, choice, pilot,
         success: false, acts: 0, expectedActs: quest.stages.length, ticks: 0, quarry: 0 };
       try { verifyPilot(quest, choice, result); }
       catch (error) { result.error = String(error.message).slice(0, 300); throw error; }
