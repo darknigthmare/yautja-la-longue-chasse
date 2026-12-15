@@ -432,9 +432,16 @@
   .play[data-isles-hud-layout=biomask] .railIcon{display:block;width:12px;height:12px;border:1.5px solid currentColor}
   .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=contrats]{transform:rotate(45deg);width:10px;height:10px}
   .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=clan]{border-radius:50%}
+  .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=fil]{border-width:0 0 1.5px 1.5px;transform:skewX(-18deg)}
   .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=aide]{border:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid currentColor}
   .play[data-isles-hud-layout=biomask] .suiteToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 156px);right:8px}
 }
 /* While the ability bar (held ²) or the key help is up, the story line lifts above it instead of sliding under. */
 .play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown]:not([data-isles-hud-device=touch]) :is([data-isles-suite-subtitle],[data-isles-scene]),
 .play[data-isles-hud-layout=biomask][data-isles-hud-drawer=aide] :is([data-isles-suite-subtitle],[data-isles-scene]){bottom:var(--ih-subtitle-bottom-raised)}
+/* ISLES-LOT-N : tiroir « Fil de chasse » (boucle active surlignée). */
+.filBoucles{list-style:none;padding-left:0}.filBoucles li{padding:.3rem .5rem;border-left:2px solid transparent}.filBoucles li[data-active="1"]{border-left-color:var(--ih-objective,#ffd36a);background:rgba(255,211,106,.07)}.filBoucles small{color:#b9c9b5}
+/* ISLES-LOT-L: armoury toggle under the « Bible » one; in the Bio-mask layout it shows only with the clan drawer open. */
+.armurerieToggle { position: absolute; right: 12px; bottom: 116px; z-index: 3; padding: 5px 12px !important; font-size: 12px; }
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=clan]) .armurerieToggle{display:none}
+.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 190px);right:8px}

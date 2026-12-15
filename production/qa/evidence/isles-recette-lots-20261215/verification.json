@@ -1,0 +1,658 @@
+{
+  "story": "ISLES-RECETTE-LOTS-20261215",
+  "startedAt": "2026-12-15T18:33:27.531Z",
+  "viewport": "960x540@1",
+  "steps": [
+    {
+      "name": "01-lot-n-fil-de-chasse",
+      "lot": "N",
+      "read": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 0Les contrats du clanautel → contrat → récompenseAucun contrat en coursLe bac à sable · activeîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 1/9 · L'arrivée · fil ARGOSRejoindre l'autel de Verdant et voir le cordon d'ARGOS refermé sur le nord. · 0/1Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 0Les contrats du clanautel → contrat → récompenseAucun contrat en coursLe bac à sable · activeîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 1/9 · L'arrivée · fil ARGOSRejoindre l'autel de Verdant et voir le cordon d'ARGOS refermé sur le nord. · 0/1Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+        "armurerie": "toggle-only",
+        "notice": "Calme | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Scène I-SC-01 · Arrivée aux Îles",
+        "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+        "La dépanneuse emporte l'épave.",
+        "accident : réglé selon le code (+0 honneur)."
+      ],
+      "file": "01-lot-n-fil-de-chasse.png"
+    },
+    {
+      "name": "02-lot-l-armurerie",
+      "lot": "L",
+      "read": {
+        "toggle": true,
+        "panel": "Armurerie et échangesFermerOs 0 · cuir 0 · composants 3. Aucune monnaie : les clans échangent des matériaux et se doivent des faveurs.Rejoignez un repaire découvert : la forge, la soute du vaisseau et les émissaires des clans s’y trouvent.Pièces portéesBrassard : rienCeinture : rienÉpaulière : rienCape : rienArmurerie du clanBrassard de prise · trophée pris en 80 % du tempsL'armurier du clan remet la lame courte de découpe à qui a rapporté assez de prises dignes : le trophée se prend plus vite.L'armurerie la remet au rang 2 (rang actuel 1).Ceinture de coque · usure du vaisseau à 80 %Les outils de coque portés à la ceinture : le chasseur resserre lui-même les joints après chaque vol.L'armurerie la remet au rang 4 (rang actuel 1).Épaulière d'émissaire · +1 faveur par échangeLe signe que les "
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "Armurerie et échangesFermerOs 0 · cuir 0 · composants 3. Aucune monnaie : les clans échangent des matériaux et se doivent des faveurs.Rejoignez un repaire découvert : la forge, la soute du vaisseau et les émissaires des clans s’y trouvent.Pièces portéesBrassard : rienCeinture : rienÉpaulière : rienCape : rienArmurerie du clanBrassard de prise · trophée pris en 80 % du tempsL'armurier du clan remet la lame courte de découpe à qui a rapporté assez de prises dignes : le trophée se prend plus vite.L'armurerie la remet au rang 2 (rang actuel 1).Ceinture de coque · usure du vaisseau à 80 %Les outils",
+        "notice": "Calme | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Scène I-SC-01 · Arrivée aux Îles",
+        "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+        "La dépanneuse emporte l'épave.",
+        "accident : réglé selon le code (+0 honneur)."
+      ],
+      "file": "02-lot-l-armurerie.png"
+    },
+    {
+      "name": "03-lot-k-chien-pister",
+      "lot": "K",
+      "read": {
+        "support": {
+          "message": "Kreth Corne-Fendue : pister une odeur."
+        },
+        "hud": null
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Calme | Kreth Corne-Fendue : pister une odeur. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Scène I-SC-01 · Arrivée aux Îles",
+        "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+        "La dépanneuse emporte l'épave.",
+        "accident : réglé selon le code (+0 honneur)."
+      ],
+      "file": "03-lot-k-chien-pister.png"
+    },
+    {
+      "name": "04-lot-k-clan-couvrir",
+      "lot": "K",
+      "read": {
+        "support": "Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus.",
+        "panel": null,
+        "subjects": []
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Calme | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Scène I-SC-01 · Arrivée aux Îles",
+        "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+        "La dépanneuse emporte l'épave.",
+        "accident : réglé selon le code (+0 honneur)."
+      ],
+      "file": "04-lot-k-clan-couvrir.png"
+    },
+    {
+      "name": "05-lot-a-interieur-fait-main-chutes",
+      "lot": "A",
+      "read": {
+        "building": {
+          "place": "verdant-chutes",
+          "kind": "interior",
+          "label": "Derrière le rideau d’eau",
+          "x": 28749,
+          "z": 42347
+        },
+        "door": true,
+        "inside": {
+          "placeId": "verdant-chutes",
+          "kind": "interior",
+          "entrance": {
+            "x": 28749,
+            "z": 42347
+          }
+        }
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Calme | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "La dépanneuse emporte l'épave.",
+        "accident : réglé selon le code (+0 honneur).",
+        "Scène I-SC-13 · Ouverture de saison — L'ouragan",
+        "Repaire découvert : La grotte derrière les chutes · le vaisseau peut t’y porter."
+      ],
+      "file": "05-lot-a-interieur-fait-main-chutes.png"
+    },
+    {
+      "name": "05b-lot-a-interieur-genere-bourg",
+      "lot": "A",
+      "read": {
+        "facade": {
+          "id": "facade:interieur-lycee-hollowpine:2",
+          "x": 19103,
+          "z": 15302.1,
+          "yaw": 3.141592653589793,
+          "roof": null
+        },
+        "inside": {
+          "placeId": "interieur-lycee-hollowpine",
+          "kind": "interior",
+          "entrance": {
+            "x": 19103,
+            "z": 15303
+          }
+        },
+        "tried": [
+          {
+            "id": "facade:interieur-lycee-hollowpine:2",
+            "door": true,
+            "inside": true
+          }
+        ]
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Calme | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Sol : sol boueux."
+      ],
+      "file": "05b-lot-a-interieur-genere-bourg.png"
+    },
+    {
+      "name": "06-lot-a-affut-vision-normale",
+      "lot": "A",
+      "read": {
+        "site": {
+          "id": "1N.4",
+          "label": "Ashgrove, ville abandonnée",
+          "x": 3421,
+          "z": 28093,
+          "island": "Grayhaven",
+          "stamp": "town"
+        },
+        "vision": "normal"
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Fouille · 7 | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Scène I-SC-02 · Le cordon"
+      ],
+      "file": "06-lot-a-affut-vision-normale.png"
+    },
+    {
+      "name": "07-lot-a-affut-vision-biomask",
+      "lot": "A",
+      "read": {
+        "site": {
+          "id": "1N.4",
+          "label": "Ashgrove, ville abandonnée",
+          "x": 3421,
+          "z": 28093,
+          "island": "Grayhaven",
+          "stamp": "town"
+        },
+        "vision": "thermal"
+      },
+      "dom": {
+        "vision": "thermal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Fouille · 10 | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Thermique"
+      },
+      "log": [
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Scène I-SC-02 · Le cordon"
+      ],
+      "file": "07-lot-a-affut-vision-biomask.png"
+    },
+    {
+      "name": "08-lot-m-acces-souterrain",
+      "lot": "M",
+      "read": {
+        "under": {
+          "place": "verdant-caves",
+          "kind": "cave",
+          "label": "Grottes de Verdant — porche sous la canopée",
+          "x": 31533,
+          "z": 42314
+        },
+        "souterrains": {
+          "accesses": 90,
+          "near": null,
+          "here": null
+        }
+      },
+      "dom": {
+        "vision": "thermal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Alerte | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Thermique"
+      },
+      "log": [
+        "Scène I-SC-02 · Le cordon",
+        "Hors de la zone marquée : la jauge redescend.",
+        "Sol : sol boueux.",
+        "Passage vers le dessous noté sur la carte."
+      ],
+      "file": "08-lot-m-acces-souterrain.png"
+    },
+    {
+      "name": "09-lot-m-sous-terre",
+      "lot": "M",
+      "read": {
+        "door": true,
+        "inside": {
+          "placeId": "verdant-caves",
+          "kind": "cave",
+          "entrance": {
+            "x": 31533,
+            "z": 42314
+          }
+        },
+        "souterrains": {
+          "accesses": 90,
+          "near": null,
+          "here": {
+            "network": "verdant-karst-1",
+            "kind": "karst",
+            "label": "Grottes karstiques",
+            "node": "verdant-karst-1:carrefour-2",
+            "vision": {
+              "light": 0,
+              "humanSight": 0.15,
+              "thermalUseful": true,
+              "recommended": "thermal"
+            },
+            "water": 0,
+            "wet": "sec",
+            "moveFactor": 1,
+            "floodedNodes": 0,
+            "escape": {
+              "kind": "sortie",
+              "target": "verdant-karst-1:acces-2-1",
+              "nodes": [
+                "verdant-karst-1:carrefour-2",
+                "verdant-karst-1:acces-2-1"
+              ],
+              "meters": 134.3,
+              "distanceFromAlert": 31641.1,
+              "x": 31627,
+              "z": 42431,
+              "label": "porche — La canopée"
+            }
+          }
+        }
+      },
+      "dom": {
+        "vision": "thermal",
+        "souterrain": "Sous terre · Grottes karstiques · conseil : vision thermique · fuite : porche — La canopée · 134 m",
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Alerte | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Thermique"
+      },
+      "log": [
+        "Scène I-SC-02 · Le cordon",
+        "Hors de la zone marquée : la jauge redescend.",
+        "Sol : sol boueux.",
+        "Passage vers le dessous noté sur la carte."
+      ],
+      "file": "09-lot-m-sous-terre.png"
+    },
+    {
+      "name": "10-lot-h-ecosysteme",
+      "lot": "H",
+      "read": {
+        "vie": {
+          "keys": [
+            "days",
+            "tracks",
+            "track",
+            "animals"
+          ],
+          "pop": 0,
+          "animals": [
+            {
+              "id": "25:219:0:3",
+              "species": "rat",
+              "state": "rest",
+              "x": 3273.338328681607,
+              "z": 28131.414144527727,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "25:219:0:0",
+              "species": "rat",
+              "state": "rest",
+              "x": 3274.874845607486,
+              "z": 28142.6478254959,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "25:219:0:1",
+              "species": "rat",
+              "state": "rest",
+              "x": 3270.5957748313435,
+              "z": 28145.281234119368,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "25:219:0:2",
+              "species": "rat",
+              "state": "rest",
+              "x": 3268.7093286095187,
+              "z": 28143.08082492538,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "25:219:0:6",
+              "species": "rat",
+              "state": "rest",
+              "x": 3267.437334284373,
+              "z": 28139.1726677767,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "25:219:0:4",
+              "species": "rat",
+              "state": "rest",
+              "x": 3264.940807289258,
+              "z": 28141.541998157372,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "25:219:0:5",
+              "species": "rat",
+              "state": "rest",
+              "x": 3262.589552366268,
+              "z": 28142.822949825135,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": false
+            },
+            {
+              "id": "26:217:0:2",
+              "species": "etourneau",
+              "state": "idle",
+              "x": 3443.3059557830916,
+              "z": 27916.62654055441,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": true
+            },
+            {
+              "id": "26:217:0:14",
+              "species": "etourneau",
+              "state": "idle",
+              "x": 3424.81556073213,
+              "z": 27907.377492008825,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": true
+            },
+            {
+              "id": "26:217:0:13",
+              "species": "etourneau",
+              "state": "idle",
+              "x": 3414.789621893689,
+              "z": 27903.029969845156,
+              "dead": false,
+              "prey": null,
+              "role": "adulte",
+              "form": true
+            }
+          ]
+        },
+        "fauna": [
+          {
+            "id": "25:219:0:3",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "25:219:0:0",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "25:219:0:1",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "25:219:0:2",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "25:219:0:6",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "25:219:0:4",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "25:219:0:5",
+            "species": "rat",
+            "state": "rest"
+          },
+          {
+            "id": "26:217:0:2",
+            "species": "etourneau",
+            "state": "idle"
+          },
+          {
+            "id": "26:217:0:14",
+            "species": "etourneau",
+            "state": "idle"
+          },
+          {
+            "id": "26:217:0:13",
+            "species": "etourneau",
+            "state": "idle"
+          },
+          {
+            "id": "26:217:0:12",
+            "species": "etourneau",
+            "state": "idle"
+          },
+          {
+            "id": "26:217:0:15",
+            "species": "etourneau",
+            "state": "idle"
+          },
+          "…18"
+        ]
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Alerte | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Mission annexe · La piste — La radio des trafiquants annonce un décollage de la piste cachée.",
+        "La piste · Rejoindre la piste cachée.",
+        "Cordon d'ARGOS : île fermée. L'armée d'Ironhook répond · alerte 4",
+        "Zone marquée : Ashgrove, contamination faible."
+      ],
+      "file": "10-lot-h-ecosysteme.png"
+    },
+    {
+      "name": "11-lot-f-civils-bourg",
+      "lot": "F",
+      "read": {
+        "town": {
+          "id": "2.3",
+          "label": "Maple Hollow, zone résidentielle",
+          "x": 17201,
+          "z": 17201,
+          "island": "Hollowpine",
+          "stamp": "village"
+        },
+        "alert": {
+          "level": 0,
+          "x": 3421,
+          "z": 28093,
+          "searchRadius": 0
+        },
+        "states": [
+          [
+            "idle",
+            9
+          ],
+          [
+            "walk",
+            4
+          ]
+        ],
+        "count": 13
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Calme | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+        "Battue dans la garrigue de Solana.",
+        "La forêt retrouve son calme.",
+        "chasseur en danger : vous êtes parti avant la fin."
+      ],
+      "file": "11-lot-f-civils-bourg.png"
+    },
+    {
+      "name": "12-lot-f-rumeurs-reactions",
+      "lot": "F+R",
+      "read": {
+        "seenStates": {
+          "walk": 110,
+          "idle": 150
+        },
+        "lines": null,
+        "alert": {
+          "level": 0,
+          "x": 3421,
+          "z": 28093,
+          "searchRadius": 0
+        },
+        "types": [
+          "commercant",
+          "enfant",
+          "villageois",
+          "facteur"
+        ]
+      },
+      "dom": {
+        "vision": "normal",
+        "souterrain": null,
+        "fil": null,
+        "armurerie": "toggle-only",
+        "notice": "Calme | Le clan ne se déplace que pour une proie légendaire ou une alerte 3 et plus. | Biomask intact · Naturelle"
+      },
+      "log": [
+        "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+        "Battue dans la garrigue de Solana.",
+        "La forêt retrouve son calme.",
+        "chasseur en danger : vous êtes parti avant la fin."
+      ],
+      "file": "12-lot-f-rumeurs-reactions.png"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance joueur. Seuls les crochets QA existants (window.__islesV1) et les touches du joueur sont utilisés.",
+  "siteKinds": [
+    "?"
+  ],
+  "entranceKinds": [
+    "lava",
+    "cave",
+    "metro",
+    "interior"
+  ],
+  "souterrainsAtStart": {
+    "accesses": 90,
+    "near": null,
+    "here": null
+  },
+  "townChosen": {
+    "id": "2.3",
+    "label": "Maple Hollow, zone résidentielle",
+    "x": 17201,
+    "z": 17201,
+    "island": "Hollowpine",
+    "stamp": "village"
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}

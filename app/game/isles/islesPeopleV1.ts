@@ -296,6 +296,8 @@ export interface IslesPersonV1 {
   /** Lot F (`rules.civilsV1`): the mode of an adult civilian, seconds left in it, seconds before it calls the authorities
    * (absent: no call), and how many times it reacted; for a child, the adult who takes it along. All optional. */
   civilMode?: IslesCivilModeV1; civilLeft?: number; civilCall?: number; civilCount?: number; escortBy?: string;
+  /** IA2 (islesRumeursV1): the reaction of the residents data the mode was picked from (`filmer`, `appeler`…); optional. */
+  civilReaction?: string;
   /** Squad (islesSquadsV1, Story ISLES-LOT-E): its key and the role in it; the flank point to reach out of sight before closing
    * in; `squadHold`: the cover holds its ground and fires from range instead of closing in. Set by the squads, read here. */
   squad?: string; squadRole?: string; squadGoalX?: number; squadGoalZ?: number; squadHold?: boolean;
@@ -780,10 +782,11 @@ function civilModes(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, d
     else if (shout && !sees && !heard) { p.lastX = shout.fromX; p.lastZ = shout.fromZ; }
     else { p.lastX = c.player.x; p.lastZ = c.player.z; }
     const childNear = c.living.some(q => q !== p && !q.dead && c.rules.types[q.type]?.minor && Math.hypot(q.x - p.x, q.z - p.z) <= data.escort.meters);
+    delete p.civilReaction;
     if (!struck && stimulus) {
       const picked = islesCivilModeV1(cv, {personId: p.id, type: p.type, peopleSeed: c.seed, stimulus, distance: Math.hypot(p.lastX - p.x, p.lastZ - p.z),
         night: !c.day, childNear, armedNear: c.living.some(q => q.armed && !q.dead && Math.hypot(q.x - p.x, q.z - p.z) <= data.escort.meters * 2), salt: p.civilCount ?? 0});
-      if (picked) { mode = picked.mode; seconds = picked.seconds; call = picked.callSeconds; }
+      if (picked) { mode = picked.mode; seconds = picked.seconds; call = picked.callSeconds; p.civilReaction = picked.reaction; }
     }
     p.civilCount = (p.civilCount ?? 0) + 1; p.civilMode = mode; p.civilLeft = seconds;
     if (call !== null && p.civilCall === undefined) p.civilCall = call;

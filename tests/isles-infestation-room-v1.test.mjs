@@ -259,3 +259,10 @@ test('changement d’hôte : le nouvel hôte repart du tableau connu et reprend 
   for (const message of takeover.out) view = M.reduceInfestationRoomViewV1(view, R, {...message, from: ANA}, ANA, BO);
   assert.deepEqual(view.controllers, {}); assert.equal(view.notice.reason, 'host-changed');
 });
+
+test('salle : une cible marquée protégée (un enfant) n’est jamais frappée, qui que ce soit qui le demande', () => {
+  const state = M.createInfestationRoomHostStateV1();
+  const message = {type: 'inf-hit', from: 'b', target: 'kid', damage: 10, weapon: 'wristblades', contact: 'blade', distance: 1};
+  const step = M.hostInfestationRoomHitV1(state, {}, message, {now: 1, players: ['a', 'b'], hunters: [{id: 'b', x: 0, z: 0}], targets: [{id: 'kid', x: 0, z: 1, protected: true}]});
+  assert.deepEqual([step.accepted, step.refused], [null, 'unknown-target']);
+});

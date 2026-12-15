@@ -100,3 +100,14 @@ export function islesInfestationSkullOfV1(form: IslesInfestationDnaFormV1, rules
     features: form.features.filter(feature => s.features.includes(feature)),
   };
 }
+
+/** The name of a form killed, by the id the ledger keeps (`adn-…` for a form born of a host, `standard:<body>` for a body of the
+ * cycle); its id when it is unknown. For the trophies of the close of the rite (islesInfestationRiteV1). */
+export function islesInfestationFormLabelOfV1(context: IslesInfestationDnaContextV1 = ISLES_INFESTATION_DNA_CONTEXT_V1): (formId: string) => string {
+  const names = new Map(islesInfestationDnaFormsV1(context).map(form => [form.id, form.name] as const));
+  return formId => {
+    if (names.has(formId)) return names.get(formId)!;
+    const kind = formId.startsWith("standard:") ? formId.slice("standard:".length) : "";
+    return kind && Object.hasOwn(context.rules.standard, kind) ? context.rules.standard[kind].label : formId;
+  };
+}
