@@ -1,0 +1,42 @@
+{
+ "note": "lot J (docs/ISLES_DECISIONS_DESIGN_20261215.md, GD4 et IA9). `gameOver` (islesGameOverV1.ts) : écran affiché à la chute du chasseur dans la chasse libre et l'archipel ; `minChoiceSeconds` : délai avant qu'un choix soit pris (évite un clic involontaire) ; `carriedTrophies` : `lost` (GD4 : le trophée en cours est perdu) ou `dropped` (ancienne règle : posé sur place pour `trophy.dropSeconds`) ; `forgetFall` (GD4 précisée le 15 décembre 2026) : à la relève, quel que soit le choix, la chute n’a jamais eu lieu — l’alerte de l’île et sa recherche, la notoriété des îles, l’honneur et la réputation reviennent à l’instantané pris au moment de la chute (un gain versé entre-temps est gardé) ; seul le trophée porté reste perdu ; `false` rend l’ancienne règle (alerte d’après la mort de islesPeopleV1). L'autodestruction est une mise en scène de l'écran seulement : `beats` (secondes depuis le geste) puis la relève ; elle ne blesse personne, n'est pas une faute (`blast-inhabited`), ne touche ni l'alerte ni la sauvegarde. Motif du geste : ne laisser ni son corps ni sa technologie à l'ennemi (infraction « Laisser sa technologie à l'ennemi » du code, islesHunterBadBloodStatusV1.json) ; geste digne, sans gore. `difficulty` (islesAiDifficultyV1.ts) : préréglages et curseurs de l'IA enregistrés dans les réglages de la suite (`settings.ai` du profil islesV1) ; `perception` multiplie les distances de vue, d'ouïe et de flair des humains et des bêtes ; `aggression` la précision des tirs, la persistance de la poursuite et de la fouille ; `reaction` le temps de réaction (temps avant l'alerte et avant le tir, délai d'attaque des bêtes) : au-dessus de 1, l'IA réagit plus lentement. Valeurs de départ, à valider en jeu.",
+ "gameOver": {
+  "minChoiceSeconds": 1,
+  "carriedTrophies": "lost",
+  "forgetFall": true,
+  "title": "Le chasseur est tombé",
+  "subtitle": "Choisis comment finit cette chasse.",
+  "rise": {
+   "label": "Relève au dernier repaire",
+   "detail": "Tu te relèves au dernier repaire : ta chute n’a jamais eu lieu. Seul le trophée que tu portais est perdu.",
+   "after": "Relève au dernier repaire. Ta chute n’a jamais eu lieu. Le trophée porté est perdu."
+  },
+  "selfDestruct": {
+   "label": "Autodestruction",
+   "detail": "Le geste d’honneur : ne laisser à l’ennemi ni ton corps ni ta technologie.",
+   "seconds": 7,
+   "beats": [
+    {"at": 0, "text": "Le chasseur se redresse sur un genou et ouvre le couvercle de son gantelet."},
+    {"at": 2, "text": "Il compose la séquence, un symbole après l’autre, sans hâte."},
+    {"at": 4.5, "text": "Les glyphes rouges défilent. Il relève la tête vers ceux qui approchent."},
+    {"at": 6.2, "text": "Une lumière blanche emplit tout."}
+   ],
+   "after": "Relève au dernier repaire. Le geste n’a laissé aucune trace : ni dans le monde, ni dans la mémoire des îles. Le trophée porté est perdu."
+  }
+ },
+ "difficulty": {
+  "default": "chasseur",
+  "presets": {
+   "initie": {"label": "Initié", "text": "Les humains et les bêtes voient moins loin, tirent moins juste et réagissent plus tard.", "perception": 0.75, "aggression": 0.7, "reaction": 1.4},
+   "chasseur": {"label": "Chasseur", "text": "Les sens et les réactions prévus pour l’archipel.", "perception": 1, "aggression": 1, "reaction": 1},
+   "aine": {"label": "Aîné", "text": "Une proie vigilante : vue longue, tir précis, poursuite tenace, réaction vive.", "perception": 1.25, "aggression": 1.3, "reaction": 0.75}
+  },
+  "sliders": {
+   "perception": {"label": "Perception de l’IA", "min": 0.5, "max": 1.5, "step": 0.05},
+   "aggression": {"label": "Agressivité de l’IA", "min": 0.5, "max": 1.5, "step": 0.05},
+   "reaction": {"label": "Temps de réaction de l’IA", "min": 0.5, "max": 2, "step": 0.05}
+  },
+  "customLabel": "Personnalisé",
+  "maxAccuracy": 0.95
+ }
+}

@@ -109,6 +109,9 @@ export interface IslesProfileV1 {
   /** What each legendary remembers of the hunter (islesLegendaryMindV1, Story ISLES-LOT-C): encounters, wounds, escapes.
    * Absent from older profiles and while no legendary has met him. */
   legendaryMemoryV1?: IslesLegendaryMemoryV1;
+  /** Thar-Kesh as a rival (islesBadBloodRivalV1, Story ISLES-LOT-G): his memory of the hunter, his growth, his signs and the
+   * outcome of the duel. Opaque here; only that module normalizes it. Absent from older profiles and before he appears. */
+  badBloodRivalV1?: unknown;
   /** The tension each zone keeps of the incidents that took place there (lot F, islesCivilsMemoireV1): absent from older profiles. */
   civilsMemoireV1?: IslesCivilsMemoireStateV1;
   /** The rumour each island keeps of the videos of the hunter (IA2, islesRumeursV1): absent from older profiles. */
@@ -291,6 +294,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(ecosystemeV2 ? {ecosystemeV2} : {}),
     ...(residents ? {residentsV1: residents} : {}),
     ...(legendaryMemory ? {legendaryMemoryV1: legendaryMemory} : {}),
+    ...(value.badBloodRivalV1 && typeof value.badBloodRivalV1 === "object" && !Array.isArray(value.badBloodRivalV1) ? {badBloodRivalV1: value.badBloodRivalV1} : {}),
     ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
     ...(rumeurs ? {rumeursV1: rumeurs} : {}),
     ...(saisons ? {saisonsV1: saisons} : {}),

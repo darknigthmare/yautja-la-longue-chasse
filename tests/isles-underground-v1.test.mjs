@@ -44,7 +44,7 @@ test('inside a place: its island and zone (people follow its tables), no wild an
   const origin = F.islesUndergroundOriginV1(world.underground, 0);
   assert.deepEqual(spawn, {x: (origin.tx + 3.5) * TILE, z: (origin.tz + 5.5) * TILE});
   const place = world.placeAt(spawn.x, spawn.z);
-  assert.deepEqual([place.islandId, place.underground, place.biome, place.zone.split(' ')[0]], ['blackrock', 'test-room', 'souterrain', 'B.1']);
+  assert.deepEqual([place.islandId, place.underground, place.biome, place.zone.split(' ')[0]], ['blackrock', 'test-room', 'intérieur', 'B.1']);
   assert.equal(world.placeAt(spawn.x + 400 * TILE, spawn.z), null, 'un emplacement vide n’appartient à rien');
   const site = world.sites.find(item => item.id === 'B.1');
   const entrance = F.islesUndergroundEntrancesV1(world.underground, id => { const s = world.sites.find(item => item.id === id); return s ? {x: s.x, z: s.z} : null; });
@@ -87,4 +87,20 @@ test('every tile a mission names inside a place (archives, safe, showcase, arena
     checked++;
   }
   assert.ok(checked >= 4, checked + ' cases');
+});
+
+test('the place banner says « intérieur » inside a building on the surface, « souterrain » for caves, tunnels, metro and cellars', () => {
+  const label = (kind, text) => F.islesUndergroundBiomeLabelV1({kind, label: text});
+  assert.equal(label('interior', 'Lycée de Hollowpine'), 'intérieur');
+  assert.equal(label('interior', 'Lodge Halcyon'), 'intérieur');
+  for (const kind of ['cave', 'lava', 'metro']) assert.equal(label(kind, 'Réseau quelconque'), 'souterrain', kind);
+  assert.equal(label('interior', 'Vieux bunker souterrain'), 'souterrain');
+  assert.equal(label('interior', 'Parking de la tour'), 'souterrain');
+  // In the world: the built interior of the Hollowpine high school is a building, its banner says « intérieur ».
+  const world = F.createArchipelagoWorldV1(source, 64, living, F.islesUndergroundPlacesV1 ? F.islesUndergroundPlacesV1() : places);
+  const lycee = world.underground.places.find(place => place.id === 'interieur-lycee-hollowpine');
+  if (lycee) {
+    const at = F.islesUndergroundSpawnV1(world.underground, lycee.id, world.map.tileMeters);
+    assert.equal(world.placeAt(at.x, at.z).biome, 'intérieur');
+  }
 });
