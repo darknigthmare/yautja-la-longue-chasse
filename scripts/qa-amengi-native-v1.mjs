@@ -540,6 +540,23 @@ async function fight(page, actorIds, level) {
 }
 async function reachSite(page, site, level) {
   const current = await field(page);
+  // A ground site can be closer to the rim than half the hunter's width.
+  // Walking to its centre then leaves part of the body on the platform.
+  // Clear the lip, observe the landing and approach the site from below.
+  if (chapter && site.y === level.world.floorY && current.feet < site.y - 26) {
+    const ledge = level.world.platforms.find(p => Math.abs(current.feet - p.y) <= 2 &&
+      current.x > p.x - 36 && current.x < p.x + p.width + 36 &&
+      site.x >= p.x - 64 && site.x <= p.x + p.width + 64);
+    if (ledge) {
+      const exit = site.x < ledge.x + ledge.width / 2 ? ledge.x - 90 : ledge.x + ledge.width + 90;
+      console.log('Stepping off platform:', JSON.stringify({ id: site.id, from: current.x, exit, to: site.x }));
+      await walkTo(page, exit);
+      await page.waitForFunction(y => {
+        const node = document.querySelector('[data-hunt-native-y]');
+        return node && Math.abs(Number(node.getAttribute('data-hunt-native-y')) + 58 - y) <= 2;
+      }, site.y, { timeout: 45000 });
+    }
+  }
   if (site.y < level.world.floorY - 30 && Math.abs(current.feet - site.y) > 26) {
     const platform = level.world.platforms.find(item => Math.abs(item.y - site.y) < 2 && site.x >= item.x && site.x <= item.x + item.width);
     assert(platform, `No authored platform for ${site.id}`);
