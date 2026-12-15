@@ -1505,14 +1505,15 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       if (entity.scars) { holder.updateMatrixWorld(true); scarSize = new Box3().setFromObject(holder); }
       slot.object.add(holder);
       if (entity.scars && scarSize) {
-        // Scars of a season legendary: slashes across the top of the body, over its middle third, in the model's own size.
+        // Scars of a season legendary: slashes across the back (at 62 % of the height of the model, its highest points are the
+        // head and the tail), over its middle third, in the model's own size.
         const size = scarSize, scars = new Group(), look = entity.scars;
         const material = slot.resources.material(lambert(look.color, uniforms));
         const long = size.max.z - size.min.z >= size.max.x - size.min.x, length = long ? size.max.z - size.min.z : size.max.x - size.min.x, across = long ? size.max.x - size.min.x : size.max.z - size.min.z;
         for (let i = 0; i < look.count; i++) {
           const along = (i - (look.count - 1) / 2) * length * 0.32 / Math.max(1, look.count - 1);
           const scar = new Mesh(new BoxGeometry(across * look.width, look.depth, Math.max(0.06, length * 0.025)), material);
-          scar.position.set(long ? (size.min.x + size.max.x) / 2 : along, size.max.y * 0.92, long ? along : (size.min.z + size.max.z) / 2);
+          scar.position.set(long ? (size.min.x + size.max.x) / 2 : along, size.min.y + (size.max.y - size.min.y) * 0.62, long ? along : (size.min.z + size.max.z) / 2);
           scar.rotation.y = (long ? 0 : Math.PI / 2) + (i % 2 ? 0.45 : -0.45);
           scars.add(scar);
         }
@@ -1737,7 +1738,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if (entity.kind === "decor") {
       // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
       const [length, width, height] = entity.size ?? [1.2, 2, 1];
-      const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), lambert(entity.color ?? "#9a9078", uniforms)); block.position.y = height / 2;
+      const material = lambert(entity.color ?? "#9a9078", uniforms);
+      // A see-through volume (the flood water of the season, ISLES-FINITIONS-MONDE): what stands in it stays visible.
+      if ((entity.opacity ?? 1) < 1) { material.transparent = true; material.opacity = entity.opacity!; material.depthWrite = false; }
+      const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), material); block.position.y = height / 2;
+      if (material.transparent) block.renderOrder = 2;
       block.castShadow = !!entity.size; if (entity.pitch) block.rotation.x = -entity.pitch; stand.add(block);
       return withModel(entity, stand);
     }

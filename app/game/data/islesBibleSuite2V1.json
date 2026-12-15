@@ -5,12 +5,12 @@
   "seasonEvents": {"enabled": true, "holdTransports": true},
   "seasonLegendaries": {"enabled": true, "chance": 0.5, "approachMeters": 300, "health": 2.5, "damage": 1.5, "dayIndexOffset": 100,
     "looks": {
-      "mere-bayou-enragee": {"scale": 1.7, "tint": "#6b4a32", "scars": {"color": "#e3d6bd", "count": 4, "width": 0.7, "depth": 0.1}, "why": "ISLES-FINITIONS-MONDE : une vieille femelle plus grande d'un tiers que les autres, cuir roussi par l'eau saumâtre et quatre balafres claires en travers du dos ; le modèle du crocodile reste celui de l'espèce"},
-      "rodeur-des-crues": {"scale": 1.6, "tint": "#3f4c58", "scars": {"color": "#efe8da", "count": 3, "width": 0.5, "depth": 0.1}, "why": "ISLES-FINITIONS-MONDE : un requin remonté avec la crue, sombre, l'aileron entaillé de trois cicatrices claires"}
+      "mere-bayou-enragee": {"scale": 1.7, "tint": "#8c5232", "scars": {"color": "#e3d6bd", "count": 4, "width": 0.45, "depth": 0.08}, "why": "ISLES-FINITIONS-MONDE : une vieille femelle plus grande d'un tiers que les autres, cuir roussi par l'eau saumâtre et quatre balafres claires en travers du dos ; le modèle du crocodile reste celui de l'espèce"},
+      "rodeur-des-crues": {"scale": 1.6, "tint": "#3f4c58", "scars": {"color": "#efe8da", "count": 3, "width": 0.4, "depth": 0.08}, "why": "ISLES-FINITIONS-MONDE : un requin remonté avec la crue, sombre, l'aileron entaillé de trois cicatrices claires"}
     }},
   "flood": {"enabled": true, "halfSideMeters": 260, "cutDepthMeters": 0.3, "barrierBackMeters": 6, "wadeDepthMeters": 0.4, "wadeFactor": 0.55, "drawMeters": 700,
     "noteMeters": 40, "text": "La crue coupe la route basse : l’eau monte de {depth} m au-delà de la barrière.",
-    "water": {"color": "#5a7880", "below": 0.3},
+    "water": {"color": "#5a7880", "opacity": 0.5, "below": 0.3},
     "barrier": [
       {"across": 0, "lift": 0.75, "size": [0.2, 5.4, 0.28], "color": "#e7b21b"},
       {"across": -1.8, "lift": 0.75, "size": [0.22, 0.9, 0.3], "color": "#1d1d1b"},

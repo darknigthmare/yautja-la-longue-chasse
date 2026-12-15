@@ -44,8 +44,8 @@ export interface IslesSuite2FloodRulesV1 {
   drawMeters: number; noteMeters: number;
   /** Line of the log; {depth} is the depth of the water beyond the barrier, in metres. */
   text: string;
-  /** Colour of the water, and how far below the ground of the zone its volume starts. */
-  water: {color: string; below: number};
+  /** Colour and opacity of the water (what stands in it stays visible), and how far below the ground of the zone its volume starts. */
+  water: {color: string; opacity?: number; below: number};
   barrier: IslesSuite2BarrierPartV1[];
 }
 
@@ -197,7 +197,7 @@ export function islesSuite2FloodCutsV1(rules: IslesSuite2RulesV1, zones: readonl
 }
 
 /** A simple volume to draw (a decor of the scene): position, heading, size (length along the heading, width, height) and colour. */
-export interface IslesSuite2DecorV1 { id: string; x: number; y: number; z: number; facing: number; size: [number, number, number]; color: string }
+export interface IslesSuite2DecorV1 { id: string; x: number; y: number; z: number; facing: number; size: [number, number, number]; color: string; opacity?: number }
 
 /** What the flood draws near a point: the water of each zone (a flat volume up to its level) and the parts of the barriers. */
 export function islesSuite2FloodDecorV1(rules: IslesSuite2RulesV1, zones: readonly IslesSuite2FloodZoneV1[], barriers: readonly IslesSuite2FloodBarrierV1[],
@@ -207,7 +207,8 @@ export function islesSuite2FloodDecorV1(rules: IslesSuite2RulesV1, zones: readon
   for (const zone of zones) {
     if (Math.max(Math.abs(near.x - zone.x) - zone.half, Math.abs(near.z - zone.z) - zone.half) > f.drawMeters) continue;
     const base = zone.ground - f.water.below;
-    out.push({id: "crue:eau:" + zone.zone, x: zone.x, y: base, z: zone.z, facing: 0, size: [zone.half * 2, zone.half * 2, zone.level - base], color: f.water.color});
+    out.push({id: "crue:eau:" + zone.zone, x: zone.x, y: base, z: zone.z, facing: 0, size: [zone.half * 2, zone.half * 2, zone.level - base], color: f.water.color,
+      ...(f.water.opacity !== undefined ? {opacity: f.water.opacity} : {})});
   }
   for (const barrier of barriers) {
     if (Math.hypot(barrier.x - near.x, barrier.z - near.z) > f.drawMeters) continue;

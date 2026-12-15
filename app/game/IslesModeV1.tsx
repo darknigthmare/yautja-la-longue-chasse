@@ -4749,6 +4749,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           flood: {zones: suite2Flood.zones, barriers: suite2Flood.barriers, cutRoads: suite2Flood.cutRoads}, saved: worldProfile?.suite2RespawnV1 ?? null}),
         suite2Season: (id: string | null, surge?: string) => { suite2SeasonForced = id; if (surge) suite2SeasonForcedAt = {...suite2SeasonForcedAt, [surge]: worldHour()}; },
         suite2Fall: () => { if (living && living.deadFor <= 0) living.health = 0; },
+        /** QA (ISLES-FINITIONS-MONDE recipe): the nearest ordinary animal of `species` brought `offset` m east of a legendary, for a
+         * side-by-side capture; without one near, an ordinary animal of the species is put there (id `qa:` + species). */
+        suite2Beside: (legendId: string, species: string, offset: number) => {
+          const leg = living?.fauna.animals.find(a => a.id === legendId);
+          if (!leg || !living) return null;
+          const other = living.fauna.animals.filter(a => a.species === species && !a.id.startsWith("leg:") && !a.dead && Math.hypot(a.x - leg.x, a.z - leg.z) < 200)
+            .sort((a, b) => Math.hypot(a.x - leg.x, a.z - leg.z) - Math.hypot(b.x - leg.x, b.z - leg.z))[0];
+          const placed = {...(other ?? {...leg, id: "qa:" + species, group: "qa:" + species, legendary: undefined, label: species}), x: leg.x + offset, y: leg.y, z: leg.z, yaw: leg.yaw};
+          living.fauna = {...living.fauna, animals: [...living.fauna.animals.filter(a => a !== other && a.id !== placed.id), placed]};
+          return {id: placed.id, ordinaryOfTheWorld: !!other};
+        },
         hurtHunter: (damage: number) => { if (living && living.deadFor <= 0) { living.health = Math.max(1, living.health - damage); living.hurtAt = seconds; } },
         suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
         suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },
