@@ -2601,7 +2601,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const missionCuesNear = () => {
       if (!living || !worldProfile || !archipelago) return [];
       const islandHere = archipelago.placeAt(actor.x, actor.z)?.islandId ?? "", reach = missionRules.discovery?.cueMeters ?? 140;
-      return islesMissionCuesV1(missionRules, islesReputationV1(worldProfile, freeRules.reputation), worldProfile.missions, islandHere, zoneAt,
+      // The cordon of ARGOS closes islands (islesCordonMissionsV1): no cue there, as no mission starts there.
+      return islesMissionCuesV1(islesCordonMissionsV1(cordonRules, missionRules, cordonStage, null), islesReputationV1(worldProfile, freeRules.reputation), worldProfile.missions, islandHere, zoneAt,
         living.weather?.type ?? null, islesSaisonAtV1(saisonsRules, saisonSeconds).id)
         .map(cue => ({...cue, d: Math.hypot(cue.x - actor.x, cue.z - actor.z)})).filter(cue => cue.d <= reach).sort((a, b) => a.d - b.d);
     };
@@ -5615,9 +5616,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           shareMission("started"); } },
         // Lot R (recipe): the cues near the hunter, the missions found so far, and kills told to the mission under way.
         missionCues: () => missionCuesNear().map(cue => ({id: cue.mission.id, island: cue.mission.island, cue: cue.mission.discover?.cue, x: cue.x, z: cue.z})),
-        missionCuesAll: (island: string) => islesMissionCuesV1(missionRules, worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, worldProfile?.missions ?? {}, island, zoneAt,
+        missionCuesAll: (island: string) => islesMissionCuesV1(islesCordonMissionsV1(cordonRules, missionRules, cordonStage, null), worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, worldProfile?.missions ?? {}, island, zoneAt,
           living?.weather?.type ?? null, islesSaisonAtV1(saisonsRules, saisonSeconds).id).map(cue => ({id: cue.mission.id, x: cue.x, z: cue.z, zone: cue.mission.discover?.zone})),
         missionFound: () => [...qaMissionLog],
+        missionMask: () => ({maskWorn, vision, masked: maskWorn && vision !== "normal"}),
         missionState: () => living ? {...living.mission} : null,
         missionKillPrey: (species: string, weapon: "blade" | "plasma" = "blade") => { qaMissionPrey.push({species, weapon}); },
         missionKillTarget: (weapon: "blade" | "plasma" = "blade") => { qaMissionKills.push({target: true, weapon}); },
