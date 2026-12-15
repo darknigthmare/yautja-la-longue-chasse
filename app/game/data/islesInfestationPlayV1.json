@@ -12,7 +12,6 @@
   "trailSeconds": 90,
   "trailStepSeconds": 3,
   "scales": {"oeuf": 1, "parasite": 1, "larve": 1, "ouvrier": 1, "guerrier": 1, "reine": 1, "semeur": 1, "capsule": 1},
-  "childWords": ["lyceen", "enfant", "child", "eleve", "ecolier"],
   "excludedIslands": [],
   "exits": {"seaClasses": ["mer"], "airClasses": ["air"]},
   "size": {"ouvrier": "humain", "guerrier": "humain", "larve": "petit", "parasite": "petit", "reine": "reine"},

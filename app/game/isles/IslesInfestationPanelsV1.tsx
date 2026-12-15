@@ -4,6 +4,7 @@
 import {useState} from "react";
 import {ISLES_INFESTATION_RULES_V1, type InfestationSettingsV1} from "./islesInfestationCoreV1";
 import type {IslesInfestationHudV1} from "./islesInfestationPlayV1";
+import type {IslesInfestationCarnetV1, IslesInfestationRiteSummaryV1} from "./islesInfestationRiteV1";
 import styles from "./IslesInfestationV1.module.css";
 
 const R = ISLES_INFESTATION_RULES_V1;
@@ -65,8 +66,10 @@ const ARROWS = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
 const arrow = (heading: number, cameraYaw: number) => ARROWS[((Math.round(((heading - cameraYaw) / (Math.PI * 2)) * 8) % 8) + 8) % 8];
 
 /** Le panneau de jeu du mode. `captions` : sous-titres des sons. */
-export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRestart, onRoom}: {
+export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRestart, onRoom, rite = null}: {
   hud: IslesInfestationHudV1; captions: string[]; cameraYaw: number; onQuit: () => void; onRestart: () => void;
+  /** Ce que le rite clos a laissé au profil (lots I1 + I2) : registre, trophées, cosmétiques, fiches du bestiaire. */
+  rite?: IslesInfestationRiteSummaryV1 | null;
   onRoom?: (command: IslesInfestationRoomCommandV1) => void;
 }) {
   const c = hud.count;
@@ -80,7 +83,9 @@ export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRes
         ? " · " + arrow(hud.seeder.heading, cameraYaw) + " " + Math.round(hud.seeder.distance) + " m" : ""} · réserve {hud.seeder.reserve} œufs</p>
       <p className={styles.line} data-isles-infestation-lives={hud.event ? "aucune" : hud.lives ?? "illimitées"}>Temps {clock(hud.time)} · {hud.event ? "" : (hud.lives === null ? "vies illimitées" : "vies " + hud.lives) + " · "}honneur {hud.honor}</p>
       <label className={styles.meter}>Lance-braise <kbd>Y</kbd> <meter min={0} max={hud.fire.max} value={hud.fire.fuel} low={hud.fire.max * 0.25}/></label>
-      <p className={styles.line}>Lame {Math.round(hud.wear.blade * 100)} % · armure {Math.round(hud.wear.armor * 100)} %</p>
+      <label className={styles.meter} data-isles-infestation-blade={Math.round(hud.wear.blade * 100)}>Lame <span>{Math.round(hud.wear.blade * 100)} %</span> <meter min={0} max={1} value={hud.wear.blade} low={0.35}/></label>
+      <label className={styles.meter} data-isles-infestation-armor={Math.round(hud.wear.armor * 100)}>Armure <span>{Math.round(hud.wear.armor * 100)} %</span> <meter min={0} max={1} value={hud.wear.armor} low={0.35}/></label>
+      <p className={styles.line} data-isles-infestation-forge={hud.forge ? "on" : "off"}>{hud.forge ? "Au repaire : le lance-braise se recharge, la forge répare." : "Recharge et réparation : au repaire seulement."}</p>
       <p className={styles.line} data-isles-infestation-tracker={hud.tracker.on ? "on" : "off"}>Pisteur <kbd>,</kbd> : {hud.tracker.on ? hud.tracker.summary || "impulsion…" : "éteint"}</p>
       <p className={styles.keys}><kbd>G</kbd> délivrer un hôte · <kbd>Maj</kbd>+<kbd>G</kbd> extraire au médikit · <kbd>E</kbd> frapper / s’arracher</p>
       {hud.room ? <IslesInfestationRoomBoardV1 room={hud.room} onRoom={onRoom}/> : null}
@@ -95,6 +100,7 @@ export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRes
       <h2>{hud.outcome.result === "victoire" ? "Victoire" : "Défaite"}</h2>
       <p>{hud.outcome.text}</p>
       <p>Temps {clock(hud.time)} · honneur {hud.honor}</p>
+      {rite ? <IslesInfestationRiteReportV1 rite={rite}/> : null}
       <div className={styles.actions}><button type="button" onClick={onRestart}>Rejouer</button><button type="button" onClick={onQuit}>Quitter</button></div>
     </div> : null}
   </>;
@@ -118,4 +124,43 @@ function IslesInfestationRoomBoardV1({room, onRoom}: {room: NonNullable<IslesInf
       : <><button type="button" data-isles-infestation-room-command="creature" onClick={() => onRoom("creature")}>Mener une créature</button>
         <button type="button" data-isles-infestation-room-command="queen" onClick={() => onRoom("queen")}>Mener la reine</button></>}</div> : null}
   </section>;
+}
+
+const SLOT_LABELS: Record<string, string> = {"blood-mark": "Marque de sang", armor: "Pièce d’armure", mask: "Masque"};
+const fr = (value: number) => String(Math.round(value * 100) / 100).replace(".", ",");
+
+/** L'écran de fin détaillé : les lignes du registre (faits et honneur), la difficulté, l'honneur crédité, les trophées partis
+ * pour la salle du vaisseau (avec leur provenance), les cosmétiques débloqués et les fiches du bestiaire qui ont grandi. */
+export function IslesInfestationRiteReportV1({rite}: {rite: IslesInfestationRiteSummaryV1}) {
+  return <section className={styles.rite} aria-label="Bilan du rite" data-isles-infestation-rite={rite.credited ? "credited" : "already"}>
+    <h3>Registre du rite</h3>
+    {rite.lines.length ? <table className={styles.riteTable}><tbody>{rite.lines.map(line => <tr key={line.id} data-isles-infestation-rite-line={line.id}>
+      <th scope="row">{line.label}</th><td>× {line.count}</td><td>{line.honor} honneur</td></tr>)}</tbody>
+      <tfoot><tr><th scope="row">Sous-total × difficulté</th><td>{rite.subtotal} × {fr(rite.multiplier)}</td><td data-isles-infestation-rite-honor={rite.honor}><b>+ {rite.honor} honneur</b></td></tr></tfoot></table>
+      : <p>Aucun fait au registre.</p>}
+    {rite.credited ? null : <p className={styles.line}>Ce rite était déjà clos : rien n’est crédité une seconde fois.</p>}
+    {rite.trophies.length ? <><h3>Trophées · {rite.hall}</h3>
+      <ul className={styles.log} data-isles-infestation-rite-trophies={rite.trophies.length}>{rite.trophies.map(item => <li key={item.kind}>{item.label} · pris à {item.place}</li>)}</ul></> : null}
+    {rite.cosmetics.length ? <><h3>Cosmétiques débloqués</h3>
+      <ul className={styles.log} data-isles-infestation-rite-cosmetics={rite.cosmetics.length}>{rite.cosmetics.map(item => <li key={item.id} data-isles-infestation-rite-cosmetic={item.id}>
+        <b>{item.label}</b> ({SLOT_LABELS[item.slot] ?? item.slot}) · {item.description}</li>)}</ul>
+      <p className={styles.line}>À porter depuis l’armurerie, dans tous les modes des Îles.</p></> : null}
+    {rite.bestiary.length ? <><h3>Bestiaire du masque</h3>
+      <ul className={styles.log} data-isles-infestation-rite-bestiary={rite.bestiary.length}>{rite.bestiary.map(item => <li key={item.formId}>{item.label} · palier {item.tierLabel}</li>)}</ul></> : null}
+  </section>;
+}
+
+/** Le carnet du masque (lot I2) : le bestiaire du rite dans le panneau du Bio-mask. Chaque fiche se révèle par paliers
+ * (silhouette, lignée, habitudes, maîtrise) en voyant, pistant, tuant la forme et en prenant son crâne. */
+export function IslesInfestationCarnetPanelV1({carnet}: {carnet: IslesInfestationCarnetV1}) {
+  return <details className={styles.carnet} data-isles-biomask-carnet={carnet.known}>
+    <summary>{carnet.title} · {carnet.known}/{carnet.total} · {Math.round(carnet.completion * 100)} %</summary>
+    <p className={styles.line}>Paliers : {carnet.tiers.map(tier => tier.label + " (" + tier.at + ")").join(" · ")}</p>
+    {carnet.known ? null : <p className={styles.line}>{carnet.empty}</p>}
+    <ul className={styles.carnetList}>{carnet.entries.map(entry => <li key={entry.formId} data-isles-carnet-form={entry.formId} data-tier={entry.tier}>
+      <b>{entry.label}</b>{entry.tier >= 0 ? " · " + entry.tierLabel : ""}{entry.next !== null ? " · encore " + entry.next + " pt" : " · fiche complète"}
+      {entry.tier >= 0 ? <small> · vue {entry.facts.seen} · pistée {entry.facts.tracked} · tuée {entry.facts.killed} · crâne {entry.facts.trophy}</small> : <><br/><small>{entry.text}</small></>}
+      {entry.fields.length ? <dl>{entry.fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl> : null}
+    </li>)}</ul>
+  </details>;
 }

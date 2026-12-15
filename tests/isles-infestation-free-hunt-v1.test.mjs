@@ -81,3 +81,12 @@ export const render = hud => renderToStaticMarkup(createElement(IslesInfestation
     assert.match(event, /honneur 0/);
   } finally { await rm(dir, {recursive: true, force: true}); }
 });
+
+test('les drapeaux de campagne du rite passent la sauvegarde (champ additif, borné)', () => {
+  const device = storage(), profile = S.defaultIslesProfileV1();
+  assert.equal(profile.infestationCampaignFlagsV1, undefined);
+  profile.infestationCampaignFlagsV1 = [S.ISLES_INFESTATION_CHRONOLOGY_RULES_V1.campaign.flag];
+  assert.ok(S.saveIslesProfileV1(device, profile));
+  assert.deepEqual(S.loadIslesProfileV1(device).profile.infestationCampaignFlagsV1, ['isles-infestation-rite']);
+  assert.deepEqual(S.infestationCampaignFlagsOfV1(device.data.get(S.ISLES_PROFILE_KEY_V1)), ['isles-infestation-rite']);
+});
