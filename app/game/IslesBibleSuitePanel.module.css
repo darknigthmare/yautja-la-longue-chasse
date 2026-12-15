@@ -2,7 +2,7 @@
    the trial chrono, and the « Bible » sub-panel. Same palette as IslesBiblePanel.module.css (variables of .play). */
 /* R2: one column at the top centre, between the status panel (left, 12 + 260 px) and the right-hand cards (from 100vw - 312 px);
    its children flow, so the radio, chrono, boss, objective and subtitle never overlap one another nor sit under a card. */
-.stack{position:absolute;z-index:3;left:50%;top:52px;transform:translateX(-50%);width:min(620px,calc(100vw - 600px));min-width:min(380px,calc(100vw - 24px));
+.stack{position:absolute;z-index:3;left:50%;top:var(--isles-suite-top,52px);transform:translateX(-50%);width:min(620px,calc(100vw - 600px));min-width:min(380px,calc(100vw - 24px));
   display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .stack>*{box-sizing:border-box;max-width:100%}
 .radio{margin:0;padding:5px 12px;border-radius:6px;

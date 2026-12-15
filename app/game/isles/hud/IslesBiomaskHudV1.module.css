@@ -65,7 +65,7 @@
 
 /* Vitals and weapon: chamfered clusters in the lower corners (isometric view). */
 .vitals,.weapon{position:absolute;bottom:var(--ih-bottom-band);display:grid;gap:5px;padding:8px 10px;background:linear-gradient(90deg,var(--ih-surface),var(--ih-surface-soft));
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:opacity var(--ih-dur-fade) var(--ih-ease);text-shadow:var(--ih-text-shadow)}
+  box-sizing:border-box;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:opacity var(--ih-dur-fade) var(--ih-ease);text-shadow:var(--ih-text-shadow)}
 .vitals{right:calc(12px + var(--ih-weapon-width) + 8px);width:calc(210px * var(--ih-scale,1))}
 .weapon{right:12px;width:var(--ih-weapon-width);background:linear-gradient(270deg,var(--ih-surface),var(--ih-surface-soft));justify-items:end;text-align:right}
 .gauge{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;width:100%}
@@ -133,3 +133,59 @@
   .nav,.vitals,.weapon,.gaugeFill,.situation{transition:none}
 }
 @media(forced-colors:active){.lens,.edge{display:none}.gaugeFill{background:CanvasText;forced-color-adjust:none}}
+
+/* ISLES-HUD-BIOMASK-V2 · visor frame: fine corners, decorative glyph rows (original geometric marks, no text), broken-ring reticle. */
+.visor{position:absolute;inset:0}
+.corner{position:absolute;width:calc(34px * var(--ih-scale,1));height:calc(34px * var(--ih-scale,1));border:0 solid var(--ih-line-strong);opacity:.8}
+.corner:nth-child(1){left:6px;top:6px;border-left-width:1.5px;border-top-width:1.5px}
+.corner:nth-child(2){right:6px;top:6px;border-right-width:1.5px;border-top-width:1.5px}
+.corner:nth-child(3){left:6px;bottom:6px;border-left-width:1.5px;border-bottom-width:1.5px}
+.corner:nth-child(4){right:6px;bottom:6px;border-right-width:1.5px;border-bottom-width:1.5px}
+.glyphRow{position:absolute;top:50%;display:grid;gap:9px;transform:translateY(-50%);opacity:.42}
+.glyphRow[data-side=left]{left:9px}.glyphRow[data-side=right]{right:9px}
+.glyphRow b{display:block;width:5px;height:5px;border:1px solid var(--ih-accent)}
+.glyphRow b:nth-child(2n){transform:rotate(45deg)}
+.glyphRow b:nth-child(3){width:0;height:0;border:0;border-left:3px solid transparent;border-right:3px solid transparent;border-bottom:5px solid var(--ih-accent)}
+.glyphRow b:nth-child(5){border-radius:50%}
+.reticle{position:absolute;left:50%;top:50%;width:calc(120px * var(--ih-scale,1));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:.28;
+  -webkit-mask-image:conic-gradient(#000 0 20deg,transparent 20deg 70deg,#000 70deg 110deg,transparent 110deg 160deg,#000 160deg 200deg,transparent 200deg 250deg,#000 250deg 290deg,transparent 290deg 340deg,#000 340deg);
+  mask-image:conic-gradient(#000 0 20deg,transparent 20deg 70deg,#000 70deg 110deg,transparent 110deg 160deg,#000 160deg 200deg,transparent 200deg 250deg,#000 250deg 290deg,transparent 290deg 340deg,#000 340deg);
+  border:1px solid var(--ih-ink)}
+.reticle i{display:none}
+.reticle[data-mode=fine]{display:none}
+.root[data-isles-hud-paused=true] .reticle{display:none}
+
+/* Vision tint: the active vision mode tints the readouts, not only the lens. */
+.root[data-isles-hud-tint=thermal]{--ih-ink:var(--ih-tint-ink-thermal);--ih-line-strong:var(--ih-tint-line-thermal);--ih-cyan:var(--ih-tint-ink-thermal)}
+.root[data-isles-hud-tint=em]{--ih-ink:var(--ih-tint-ink-em);--ih-line-strong:var(--ih-tint-line-em)}
+.root[data-isles-hud-tint=uv]{--ih-ink:var(--ih-tint-ink-uv);--ih-line-strong:var(--ih-tint-line-uv)}
+
+/* Notifications of the feed: bottom-centre stack, each line fades in and out over its life. */
+.toasts{position:absolute;left:50%;bottom:calc(var(--ih-bottom-band) + 112px);transform:translateX(-50%);margin:0;padding:0;list-style:none;display:grid;justify-items:center;gap:4px;width:min(560px,calc(100% - 32px))}
+.toast{max-width:100%;padding:4px 12px;background:var(--ih-surface);border-left:2px solid var(--ih-line-strong);font-size:calc(var(--ih-text-sm) * var(--ih-scale,1));text-shadow:var(--ih-text-shadow);
+  animation:ihToast var(--ih-toast-life,5s) linear both}
+@keyframes ihToast{0%{opacity:0;translate:0 4px}6%,80%{opacity:1;translate:0 0}100%{opacity:0}}
+.root[data-isles-hud-v1=first-person] .toasts{bottom:calc(var(--ih-fps-bottom) + 72px)}
+@media(max-width:720px){.glyphRow{display:none}.toasts{bottom:auto;top:calc(var(--ih-top-band) + 92px)}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+@media(forced-colors:active){.visor{display:none}}
+/* Short landscape screens (phones): compact vitals and weapon clusters. */
+@media(max-height:480px){
+  .vitals{width:calc(160px * var(--ih-scale,1));gap:2px;padding:4px 8px}
+  .gaugeLabel{min-width:0;font-size:calc(var(--ih-text-xs) * .85 * var(--ih-scale,1))}
+  .weapon{gap:2px;padding:4px 8px}
+  .weaponCount b{font-size:calc(var(--ih-text-lg) * var(--ih-scale,1))}
+  .corner{width:20px;height:20px}
+}
+
+/* ISLES-HUD-BIOMASK-V2, 2nd pass: the notification feed sits top-left under the bar (below the radio toast), the spoken
+   line at the bottom centre; nothing of the HUD crosses the centre of the screen around the hunter. */
+.root[data-isles-hud-layout=biomask] .toasts{left:12px;bottom:auto;top:calc(var(--ih-top-band) + var(--ih-feed-offset));transform:none;justify-items:start;width:min(360px,30%)}
+.root[data-isles-hud-layout=biomask] .toast{font-size:calc(var(--ih-text-xs) * var(--ih-scale,1))}
+.root[data-isles-hud-layout=biomask] .caption{bottom:var(--ih-subtitle-bottom);max-width:min(60%,760px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.root[data-isles-hud-layout=biomask] .banner{top:calc(var(--ih-top-band) + 120px)}
+@media(max-height:480px){
+  .root[data-isles-hud-layout=biomask] .toasts{display:grid}
+  .root[data-isles-hud-layout=biomask] .toasts{width:calc(50% - 170px);top:calc(var(--ih-top-band) + 30px)}
+  .root[data-isles-hud-layout=biomask] .caption{max-width:280px;display:block;white-space:nowrap;text-overflow:ellipsis;bottom:var(--ih-subtitle-bottom-compact)}
+}

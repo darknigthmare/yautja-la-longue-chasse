@@ -93,6 +93,8 @@ import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import verticaliteJson from "./data/islesVerticaliteV1.json";
 import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./isles/islesVerticaliteV1";
+import lieuxMondeJson from "./data/islesLieuxMondeV1.json";
+import {islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
 import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
 import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
@@ -240,6 +242,12 @@ import {ISLES_ACTIONS_V1, changeIslesDifficultyV1, defaultIslesBindingsV1, isles
 import {createIslesSuitePadV1, stepIslesSuitePadV1} from "./isles/islesBibleSuitePadV1";
 import {useIslesBibleSuiteLairServiceV1 as islesBibleSuiteLairServiceV1, upgradeIslesBibleSuiteLairV1, tradeIslesBibleSuiteMarketV1, startIslesBibleSuiteMissionV1, setIslesBibleSuiteSettingsV1} from "./isles/islesBibleSuiteHostV1";
 import suiteInfraJson from "./data/islesBibleWorldInfraV1.json";
+// Suite 2 of the Bible (docs/isles/bible-couverture-suite2.md): world event and legendaries of the season, rise at the last lair.
+import seasonEventsJson from "./data/islesSeasonEventsV1.json";
+import {ISLES_SUITE2_RULES_V1, createIslesSuite2RespawnV1, islesSuite2IsSeasonFacetV1, islesSuite2LairClearsAlertV1, islesSuite2LegendDueV1, islesSuite2RespawnV1,
+  islesSuite2SeasonEventsV1, islesSuite2SeasonLegendsV1, islesSuite2SeasonLogV1, stepIslesSuite2RespawnV1, type IslesSuite2LairV1,
+  type IslesSuite2SeasonEventsV1} from "./isles/islesBibleSuite2V1";
+import type {IslesSeasonEventsRulesV1} from "./isles/islesSeasonEventsV1";
 import suiteTravelJson from "./data/islesHunterTravelV1.json";
 import type {IslesBibleInfraV1} from "./isles/islesBibleWorldInfraV1";
 import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
@@ -254,6 +262,10 @@ import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
 import {IslesBiomaskHudV1} from "./isles/hud/IslesBiomaskHudV1";
 import {IslesHudSettingsV1} from "./isles/hud/IslesHudSettingsV1";
+import {useIslesHudPrefsV1} from "./isles/hud/islesHudPrefsV1";
+import {useIslesHudDeviceV2} from "./isles/hud/islesHudDeviceV2";
+import {ISLES_HUD_DRAWERS_V2, islesHudAbilitiesShownV2, islesHudContextCardsV2, islesHudDrawerForCodeV2, islesHudTintV2, toggleIslesHudDrawerV2, type IslesHudDrawerV2} from "./isles/hud/islesHudLayoutV2";
+import {ISLES_HUD_KEYS_V2} from "./isles/hud/islesHudTokensV1";
 import {createIslesHudFeedV1,islesEnemyStateMarksV1,islesHudFeedSnapshotV1,recordIslesIncomingHitV1,recordIslesOutgoingHitV1,type IslesHudFeedSnapshotV1} from "./isles/hud/islesHudFeedV1";
 import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestationChildTypeV1, islesInfestationHudV1, islesInfestationHunterDiedV1, islesInfestationIslandsV1,
   islesInfestationSaveResumableV1, islesInfestationSessionSaveV1, islesInfestationStartV1, islesInfestationStrikeV1, islesInfestationStruggleV1, islesInfestationTargetsV1,
@@ -275,8 +287,8 @@ const bibleNihon = bibleNihonJson as unknown as IslesBibleNihonV1;
 const archipelagoJson = islesBibleSourceWithNihonV1(archipelagoBaseJson as unknown as IslesArchipelagoSourceV1, bibleNihon) as unknown as typeof archipelagoBaseJson;
 /** Perches, holds and the look upwards of ISLES-VERTICALITE. */
 const verticalite = verticaliteJson as unknown as IslesVerticaliteV1;
-const livingJson = islesVerticaliteLivingV1(islesLieuxLivingV1(islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
-  bibleLifeJson as unknown as IslesBibleLifeV1), lieuxMobilierJson as unknown as IslesLieuxMobilierV1), verticalite) as unknown as typeof livingBaseJson;
+const livingJson = islesLieuxMondeLivingV1(islesVerticaliteLivingV1(islesLieuxLivingV1(islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
+  bibleLifeJson as unknown as IslesBibleLifeV1), lieuxMobilierJson as unknown as IslesLieuxMobilierV1), verticalite), lieuxMondeJson as unknown as IslesLieuxMondeV1) as unknown as typeof livingBaseJson;
 const bibleWorld = islesBibleWorldWithNihonV1(bibleWorldJson as unknown as IslesBibleWorldV1, bibleNihon);
 /** Mode « Infestation » (islesInfestationPlayV1): the settings chosen in the menu, and whether the saved game is resumed. */
 interface IslesInfestationPlayV1 { settings: InfestationSettingsV1; resume: boolean }
@@ -566,6 +578,10 @@ function drawLocalTerrain(canvas: HTMLCanvasElement, map: IslesMapV1, centerX: n
 /** A room of the archipelago; `friendlyFire` is the setting its creator chose (the eldest may change it). */
 interface IslesRoomV1 { code: string; name: string; friendlyFire?: boolean; mode?: IslesBibleModeIdV1 }
 
+/** Key shown on each ability button (ISLES-HUD-BIOMASK-V2); the Isles default bindings. */
+const ISLES_ABILITY_KEY_LABELS_V2: Readonly<Record<string, string>> = Object.freeze({Space: "Espace", KeyB: "B", KeyE: "E", KeyF: "F", KeyK: "K", KeyU: "U", KeyC: "C", KeyX: "X", KeyO: "O",
+  KeyN: "N", KeyH: "H", KeyP: "P", AltLeft: "Alt", KeyG: "G", KeyT: "T", KeyI: "I", KeyQ: "Q"});
+
 function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfileStorage, embedded, audioSettings, hunter, roomSocket, localRoom, infestation: infestationPlay}: {
   /** Mode « Infestation »: the chosen settings (the game runs on the archipelago, on the chosen island). */
   infestation?: IslesInfestationPlayV1;
@@ -598,6 +614,27 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   }, [reverseDef,armor.maxHealth]);
   const freeRules=useMemo<FreeHuntRulesV1>(()=>({...defaultFreeRulesV1,player:{...defaultFreeRulesV1.player,health:armor.maxHealth}}),[armor.maxHealth]);
   const [paused,setPaused]=useState(false);
+  // ISLES-HUD-BIOMASK-V2: Bio-mask layout, one drawer at a time (F1–F4), ability bar on touch/gamepad or while ² is held.
+  const hudPrefs=useIslesHudPrefsV1(),hudLayout=hudPrefs.layout,hudDevice=useIslesHudDeviceV2();
+  const [hudDrawer,setHudDrawer]=useState<IslesHudDrawerV2|null>(null),[abilitiesHeld,setAbilitiesHeld]=useState(false),[abilitiesOpen,setAbilitiesOpen]=useState(false);
+  const hudDrawerRef=useRef<IslesHudDrawerV2|null>(null),hudPausedRef=useRef(false);
+  useEffect(()=>{hudDrawerRef.current=hudDrawer;},[hudDrawer]);
+  useEffect(()=>{hudPausedRef.current=paused;},[paused]);
+  useEffect(()=>{
+    const typing=(event:KeyboardEvent)=>!!(event.target as HTMLElement)?.closest?.("input,textarea,select");
+    const down=(event:KeyboardEvent)=>{
+      if(typing(event))return;
+      if(event.code==="Escape"&&hudDrawerRef.current&&!hudPausedRef.current){event.preventDefault();event.stopImmediatePropagation();setHudDrawer(null);return;}
+      if(event.code===ISLES_HUD_KEYS_V2.abilities){event.preventDefault();if(!hudPausedRef.current)setAbilitiesHeld(true);return;}
+      const drawer=islesHudDrawerForCodeV2(event.code);
+      if(drawer){event.preventDefault();if(!event.repeat&&!hudPausedRef.current)setHudDrawer(open=>toggleIslesHudDrawerV2(open,drawer));}
+    };
+    const up=(event:KeyboardEvent)=>{if(event.code===ISLES_HUD_KEYS_V2.abilities)setAbilitiesHeld(false);};
+    const blur=()=>setAbilitiesHeld(false);
+    window.addEventListener("keydown",down,true);window.addEventListener("keyup",up,true);window.addEventListener("blur",blur);
+    return ()=>{window.removeEventListener("keydown",down,true);window.removeEventListener("keyup",up,true);window.removeEventListener("blur",blur);};
+  },[]);
+  const abilitiesShown=islesHudAbilitiesShownV2({layout:hudLayout,device:hudDevice,held:abilitiesHeld,paused});
   const pauseRef=useRef<(value:boolean)=>void>(()=>{});
   const [presentation,setPresentation]=useState<IslesPresentationV1>("isometric");
   const presentationRef=useRef<(mode:IslesPresentationV1)=>void>(()=>{});
@@ -690,12 +727,17 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
   const maskPresentation=hud?.biomask?sampleBiomaskPresentationV1(hud.biomask):null;
+  const hudCards=islesHudContextCardsV2({prompt:!!(w?.riding||w?.doorway||w?.boardable||w?.fragment||w?.hunt?.canRead),
+    target:!!hud&&(hud.plasmaLockProgress!==null||hud.leap==="aim"||hud.shieldSeconds>0||hud.stabilizerSeconds>0),boss:!!w?.boss,sabotage:!!w?.cordon?.sabotage,
+    cordonClosed:!!w?.cordon?.closedHere,heat:w?.heat??null,mission:!!w?.mission,events:!!w?.events.length,stopMeters:w?.stop?.distance??null,
+    bountyMeters:w?.hunt?.bounty?w.hunt.bountyMeters:null,dive:!!hud?.dive});
   const placeLabel=kind==="reverse"?reverseDef.island:kind==="free"?"Verdant en chasse libre":kind==="world"?"Archipel entier":"Île de test";
   const ariaLabel=`${placeLabel}, ${presentation==="isometric"?"vue isométrique":presentation==="fps-fixed"?"vue subjective au poste d’affût":"vue subjective mobile"}`;
   return <div ref={playRootRef} className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
     data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
     style={hud?.world?.suite ? {"--isles-blur": String(hud.world.suite.hud.effects.blur)} as CSSProperties : undefined}
-    data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
+    data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}
+    data-isles-hud-layout={hudLayout} data-isles-hud-drawer={hudDrawer??"none"} data-isles-hud-abilities={abilitiesShown?"shown":"hidden"} data-isles-hud-abilities-open={abilitiesOpen?"true":"false"} data-isles-hud-device={hudDevice} data-isles-hud-tint={islesHudTintV2(hud?.vision,hud?.thermal)}>
     {/* The colour-blind ramp of the thermal vision is applied in the scene's shaders (islesBibleSuiteFeelV1), not to the whole canvas. */}
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel}
       data-isles-thermal-ramp={hud?.vision === "thermal" && hud.world?.suite ? hud.world.suite.hud.colorMode : "standard"} />
@@ -757,16 +799,18 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {f ? <>
         <span className={styles.chip} data-isles-clock>Jour {f.day} · <b>{hourText(f.hour)}</b>{f.night ? (f.moonless ? " · nuit sans lune" : " · nuit") : ""}</span>
         <IslesAlertMarks level={f.alert} max={freeRules.alert.max}/>
-        <span className={styles.chip}>Réputation <b data-isles-reputation>{f.reputation}</b> · honneur {f.honor}</span>
+        <span className={`${styles.chip} ${styles.chipDetail}`}>Réputation <b data-isles-reputation>{f.reputation}</b> · honneur {f.honor}</span>
       </> : null}
       {w ? <>
         <IslesAlertMarks level={w.alert} max={livingJson.people.alert.max}/>
         <span className={styles.chip} data-isles-place><b>{w.island}</b>{w.biome ? " · " + w.biome : ""}{w.zone ? " · " + w.zone : ""}</span>
-        <span className={styles.chip} data-isles-position>{w.east.toFixed(2)} km est · {w.south.toFixed(2)} km sud · carte de {w.sizeKm[0].toFixed(0)} × {w.sizeKm[1].toFixed(0)} km</span>
+        <span className={`${styles.chip} ${styles.chipDetail}`} data-isles-position>{w.east.toFixed(2)} km est · {w.south.toFixed(2)} km sud · carte de {w.sizeKm[0].toFixed(0)} × {w.sizeKm[1].toFixed(0)} km</span>
       </> : null}
-      {hud ? <span className={styles.chip} data-isles-camera>{presentation==="isometric"?<>Vue {["N-E", "S-E", "S-O", "N-O"][hud.rotation]} · {cameraTuning.zoomNames[hud.zoom]}</>:presentation==="fps-fixed"?"Poste d’affût":"FPS mobile"}{" · "+biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</span> : null}
+      {hud ? <span className={`${styles.chip} ${styles.chipDetail}`} data-isles-camera>{presentation==="isometric"?<>Vue {["N-E", "S-E", "S-O", "N-O"][hud.rotation]} · {cameraTuning.zoomNames[hud.zoom]}</>:presentation==="fps-fixed"?"Poste d’affût":"FPS mobile"}{" · "+biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</span> : null}
     </header>
-    <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsNativeDetails} open={presentation === "isometric"}><summary>État du chasseur{hud ? ` · Médicomps ${hud.medicomps}` : ""}</summary>{hud ? <aside className={styles.status} aria-label="État du chasseur">
+    <details className={`${presentation === "isometric" ? styles.nativeDetails : styles.fpsNativeDetails} ${styles.drawer}`} data-isles-hud-drawer-panel="etat"
+      open={hudLayout === "full" ? presentation === "isometric" : hudDrawer === "etat"}
+      onToggle={event => { if (hudLayout !== "biomask") return; const open = event.currentTarget.open; setHudDrawer(current => open ? "etat" : current === "etat" ? null : current); }}><summary>État du chasseur{hud ? ` · Médicomps ${hud.medicomps}` : ""}</summary>{hud ? <aside className={styles.status} aria-label="État du chasseur">
       {(f || w) && presentation==="isometric" && <button type="button" className={styles.miniMap} onClick={() => setMapOpen(true)} aria-label="Agrandir la minicarte isométrique">
         <canvas width={33} height={33} ref={localMapRef} aria-hidden="true" style={{transform:
           `translate(-50%, -50%) scaleY(${Math.sin(cameraTuning.pitchDegrees * Math.PI / 180)}) rotate(${cameraTuning.baseYawDegrees + 90 * hud.rotation}deg)`}}/>
@@ -780,27 +824,18 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       <label>Endurance<meter min={0} max={hud.maxStamina} value={hud.stamina}/></label>
       <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}</p>
       {hud.magazine!==null&&<p className={styles.motion} data-isles-magazine>{hud.magazine}/{hud.magazineCapacity} tirs prêts{hud.reloading>0?" · réarmement "+hud.reloading.toFixed(1)+" s":hud.magazine===0&&hud.ammo!==0?" · Tir pour réarmer":""}</p>}
-      {hud.shieldSeconds>0&&<p className={styles.motion} data-isles-shield>Garde frontale · {hud.shieldSeconds.toFixed(1)} s</p>}
-      {hud.stabilizerSeconds>0&&<p className={styles.motion} data-isles-stabilizer>Visée stabilisée · {hud.stabilizerSeconds.toFixed(1)} s</p>}
-      {hud.plasmaLockProgress!==null&&<p className={styles.motion} data-isles-plasma-lock>{hud.plasmaLockProgress===1?"Cible verrouillée":"Acquisition · "+Math.round(hud.plasmaLockProgress*100)+" %"}</p>}
       {hud.drone&&<div data-isles-recon aria-label="Éclaireur déployé">
         <p className={styles.motion}>{({docked:"Au perchoir",deploying:"Déploiement",following:"Suit le chasseur",holding:"Observation",scouting:"Reconnaissance",patrolling:"Patrouille",returning:"Rappel",landed:"Au sol",damaged:"Endommagé",spent:"Épuisé"} as const)[hud.drone.phase]} · {Math.round(hud.drone.resource*100)} % · {hud.drone.charges} réserve(s)</p>
         {([['recall','Rappeler'],['hold','Observer ici'],['follow','Me suivre'],['recover','Récupérer'],['scout','Explorer devant'],['patrol','Patrouiller devant']] as const).map(([command,label])=><button type="button" key={command} disabled={paused} onClick={()=>reconCommandRef.current(command)}>{label}</button>)}
       </div>}
       <p className={styles.motion}>Médicomps : {hud.medicomps}{hud.healing>0?" · soin "+hud.healing.toFixed(1)+" s":""}</p>
-      {hud.leap==="aim"&&<p className={styles.motion} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
       {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
       <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m{hud.actor.perched && !hud.actor.climbing ? " · perché : hors d’atteinte, les passants lèvent rarement les yeux" : ""}</p>
-      {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
       {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
-      {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
-      {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
-      {w?.boss ? <p className={styles.motion} data-isles-boss>{w.boss}</p> : null}
       {w?.cordon ? <details className={`${styles.motion} ${styles.cordonFold}`} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}><summary>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}{w.cordon.closedHere ? " · île fermée" : ""}</summary>
         {w.cordon.closedHere ? "L’armée répond (alerte 4) · " : ""}{w.cordon.next}</details> : null}
-      {w?.cordon?.sabotage ? <p className={styles.motion} data-isles-sabotage>{w.cordon.sabotage.prompt} <meter min={0} max={1} value={w.cordon.sabotage.progress} /></p> : null}
       {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
       {w?.room && <div className={styles.motion} data-isles-room><IslesHudGlyph icon="room-channel"/> {w.room} · <kbd>1</kbd>–<kbd>8</kbd> phrases
         {w.hunters.length > 0 && <p><IslesHudGlyph icon="room-group"/> {w.hunters.join(" · ")}</p>}
@@ -816,15 +851,11 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {w?.vieLines?.map((line, i) => <p key={i} className={styles.motion} data-isles-vie>{line}</p>)}
       {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
         {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
-      {w?.riding ? <p className={styles.motion} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
-        : w?.doorway ? <p className={styles.motion} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
-        : w?.boardable ? <p className={styles.motion} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p>
-        : w?.fragment ? <p className={styles.motion} data-isles-altar-pickup><kbd>G</kbd> Relever le fragment gravé</p> : null}
       {w?.stop ? <p className={styles.motion} data-isles-stop>Arrêt {w.stop.label} à {Math.round(w.stop.distance)} m{w.stop.next.length ? " · " + w.stop.next.join(" · ") : ""}</p> : null}
       {w ? <p className={styles.motion}>Zones calculées en mémoire : {w.cached} · <kbd>M</kbd> carte et voyage</p> : null}
       {process.env.NODE_ENV==="development"&&kind !== "reverse" ? <details className={styles.tech}><summary>Diagnostic de rendu</summary><p data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p></details> : null}
     </aside> : null}</details>
-    {w?.bible ? <IslesBiblePanel bible={w.bible} paused={paused} onCommand={command => bibleCommandRef.current(command)} /> : null}
+    {w?.bible ? <div className={styles.clanDrawer} data-isles-hud-drawer-panel="clan"><IslesBiblePanel bible={w.bible} paused={paused} onCommand={command => bibleCommandRef.current(command)} /></div> : null}
     {w?.suite ? <IslesBibleSuiteStrip hud={w.suite.hud} /> : null}
     {w?.suite ? <button type="button" className={styles.suiteToggle} data-isles-suite-toggle aria-expanded={suitePanelOpen} onClick={() => setSuitePanelOpen(open => !open)}>Bible</button> : null}
     {w?.suite?.panel && suitePanelOpen ? <IslesBibleSuitePanel view={w.suite.panel} quality={w.suite.quality} paused={paused} onCommand={command => suiteCommandRef.current(command)}
@@ -832,7 +863,9 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
     {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw}
       onQuit={()=>leaveIslesV3("quit")} onRestart={()=>leaveIslesV3("restart")} onRoom={command=>infestationRoomRef.current(command)}/> : null}
-    {(r || f || w?.hunt) && <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} open={presentation === "isometric"}><summary>Objectifs et rencontres</summary>{r ? <aside className={styles.team} aria-label="Équipe humaine">
+    {(r || f || w?.hunt) && <details className={`${presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} ${styles.drawer}`} data-isles-hud-drawer-panel="contrats"
+      open={hudLayout === "full" ? presentation === "isometric" : hudDrawer === "contrats"}
+      onToggle={event => { if (hudLayout !== "biomask") return; const open = event.currentTarget.open; setHudDrawer(current => open ? "contrats" : current === "contrats" ? null : current); }}><summary>Objectifs et rencontres</summary>{r ? <aside className={styles.team} aria-label="Équipe humaine">
       <h3><IslesHudGlyph icon="hunt-human"/> Équipe ({r.humans.filter(h => h.status === "active" || h.status === "downed").length} en vie)</h3>
       <ul>{r.humans.map(h => <li key={h.id} data-status={h.status}>
         <IslesHudGlyph icon={`role-${h.role}`}/> <b>{h.name}</b> {rules.roles[h.role].name} · {STATUS_LABELS[h.status]}{h.surrendered ? " · rendu" : ""}{h.carrying ? " · porte " + h.carrying : ""}
@@ -853,7 +886,6 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       <h3>Contrats du jour{w.hunt.read ? " · " + w.hunt.boardName : ""}</h3>
       {w.hunt.read ? <ul>{w.hunt.contracts.map(c => <li key={c.text} data-found={c.done} data-isles-contract={c.done ? "done" : "open"}>{c.done ? "✓ " : ""}{c.text}{c.count > 1 ? " " + c.progress + "/" + c.count : ""} · {c.reward}</li>)}</ul>
         : <p>À lire à l’autel de Verdant ou au repaire d’une île.</p>}
-      {w.hunt.canRead ? <p data-isles-hunt-read><kbd>G</kbd> lire les contrats gravés ici</p> : null}
       <h3>Prime</h3>
       {w.hunt.bounty ? <p data-isles-bounty={w.hunt.bounty.id}>{w.hunt.bounty.name} · {w.hunt.bounty.zoneLabel}{w.hunt.bountyMeters !== null ? " · " + (w.hunt.bountyMeters >= 1000 ? (w.hunt.bountyMeters / 1000).toFixed(1) + " km" : w.hunt.bountyMeters + " m") : ""} · {w.hunt.bounty.reward}</p>
         : <p data-isles-bounty="">Aucune prime à prendre sur cette île.</p>}
@@ -861,6 +893,26 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     </aside> : null}
     </details>}
     <footer ref={fpsFooterRef} className={styles.footer} data-isles-fps-footer>
+      <div className={styles.contextStack} data-isles-hud-context-stack aria-live="polite">
+      {hud&&hud.shieldSeconds>0&&<p className={styles.contextCard} data-isles-shield>Garde frontale · {hud&&hud.shieldSeconds.toFixed(1)} s</p>}
+      {hud&&hud.stabilizerSeconds>0&&<p className={styles.contextCard} data-isles-stabilizer>Visée stabilisée · {hud&&hud.stabilizerSeconds.toFixed(1)} s</p>}
+      {hud&&hud.plasmaLockProgress!==null&&<p className={styles.contextCard} data-isles-plasma-lock>{hud.plasmaLockProgress===1?"Cible verrouillée":"Acquisition · "+Math.round(hud.plasmaLockProgress*100)+" %"}</p>}
+      {hud?.leap==="aim"&&<p className={styles.contextCard} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
+      {hud?.dive ? <p className={styles.contextCard} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
+      {w?.events.length ? <p className={styles.contextCard} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
+      {w?.mission ? <p className={styles.contextCard} data-isles-mission>Mission {w.mission}</p> : null}
+      {w?.boss ? <p className={styles.contextCard} data-isles-boss>{w.boss}</p> : null}
+      {w?.cordon?.sabotage ? <p className={styles.contextCard} data-isles-sabotage>{w.cordon.sabotage.prompt} <meter min={0} max={1} value={w.cordon.sabotage.progress} /></p> : null}
+      {w?.riding ? <p className={styles.contextCard} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
+        : w?.doorway ? <p className={styles.contextCard} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
+        : w?.boardable ? <p className={styles.contextCard} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p>
+        : w?.fragment ? <p className={styles.contextCard} data-isles-altar-pickup><kbd>G</kbd> Relever le fragment gravé</p> : null}
+      {w?.hunt?.canRead ? <p className={styles.contextCard} data-isles-hunt-read><kbd>G</kbd> lire les contrats gravés ici</p> : null}
+      {hudCards.includes("cordon")&&w?.cordon ? <p className={styles.contextCard} data-isles-hud-context="cordon" data-tone="alert">Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last} · île fermée</p> : null}
+      {hudCards.includes("heat")&&w?.heat!=null ? <p className={styles.contextCard} data-isles-hud-context="heat" data-tone="alert">Traque · chaleur {Math.round(w.heat * 100)} %</p> : null}
+      {hudCards.includes("bounty")&&w?.hunt?.bounty&&w.hunt.bountyMeters!==null ? <p className={styles.contextCard} data-isles-hud-context="bounty">Prime à portée · {w.hunt.bounty.name} · {w.hunt.bountyMeters >= 1000 ? (w.hunt.bountyMeters / 1000).toFixed(1) + " km" : w.hunt.bountyMeters + " m"}</p> : null}
+      {hudCards.includes("stop")&&w?.stop ? <p className={styles.contextCard} data-isles-hud-context="stop">Arrêt {w.stop.label} · {Math.round(w.stop.distance)} m{w.stop.next.length ? " · " + w.stop.next[0] : ""}</p> : null}
+      </div>
       {r ? <div className={styles.prompts} role="status">
         {r.trophy !== null ? <p>Prélèvement du trophée… <meter min={0} max={1} value={r.trophy} /></p> : r.canTrophy ? <p>Maintenir <kbd>T</kbd> : prendre le trophée</p> : null}
         {r.selfDestruct === "offered" ? <p className={styles.alert}><kbd>Entrée</kbd> : déclencher l’autodestruction</p> : null}
@@ -878,7 +930,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       </div> : null}
       <div className={styles.fieldControls} aria-label="Commandes de chasse">
         {hud?.biomaskUnavailable&&<p role="status" data-isles-biomask-unavailable>{hud.biomaskUnavailable}</p>}
-        {hud?.biomask&&<details data-isles-biomask-panel><summary>Biomask · {Math.ceil(hud.biomask.condition)}/100 · {hud.biomaskElsewhere?"sur un autre terrain":hud.biomask.location==="ground"?"au sol":hud.maskWorn?"connecté":hud.biomask.location==="worn"?"déconnecté":"rangé"}</summary>
+        {hud?.biomask&&<details className={styles.biomaskPanel} data-isles-biomask-panel><summary>Biomask · {Math.ceil(hud.biomask.condition)}/100 · {hud.biomaskElsewhere?"sur un autre terrain":hud.biomask.location==="ground"?"au sol":hud.maskWorn?"connecté":hud.biomask.location==="worn"?"déconnecté":"rangé"}</summary>
           <p role="status">{maskPresentation?.label??biomaskConditionLabelV1(hud.biomask)} · {biomaskVisionLabelV1(hud.vision,hud.maskWorn)}</p>
           {maskPresentation&&<progress aria-label={maskPresentation.label} max={maskPresentation.duration} value={maskPresentation.elapsed}/>}
           <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomaskElsewhere||hud.biomask.condition===0&&hud.biomask.location==="stowed"}
@@ -892,21 +944,31 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           <option value="weapon">Arme équipée</option>
           {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{GEAR_BY_ID[id].name} · équipement {index+1}</option>)}
         </select></label>}
+        <button type="button" className={styles.abilityToggle} data-isles-hud-abilities-toggle aria-expanded={abilitiesOpen} disabled={paused}
+          onClick={()=>setAbilitiesOpen(open=>!open)}>Aptitudes</button>
+        <div className={styles.abilityBar} data-isles-hud-ability-bar aria-label="Aptitudes">
         {[["Saut","Space"],["Bond","KeyB"],["Frappe","KeyE"],["Arme","KeyF"],["Viser","KeyK"],["Changer","KeyU"],["Camouflage","KeyC"],["Vision","KeyX"],["Masque","KeyO"],["Scan","KeyN"],["Soin","KeyH"],["Parade","KeyP"],["Esquive","AltLeft"],["Interagir","KeyG"],["Trophée","KeyT"],["Terrain","KeyI"],["Escouade","KeyQ"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"&&["Space","KeyB"].includes(code)}
           data-isles-action={code} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
           onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
           onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
           onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
-          onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false);}}}>{label}</button>)}
+          onKeyUp={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();commandRef.current(code,false);}}}>{label}<kbd aria-hidden="true" className={styles.abilityKey}>{ISLES_ABILITY_KEY_LABELS_V2[code]??""}</kbd></button>)}
         {hud?.gear.map((gear,index)=><button type="button" key={index} disabled={paused||gear.charges<=0} onClick={()=>{commandRef.current(index===0?"Digit9":"Digit0",true);commandRef.current(index===0?"Digit9":"Digit0",false);}}>{gear.label} · {gear.charges}</button>)}
         <details><summary>Voix et optiques</summary>{[["Flash","KeyL"],["Cliquetis","Semicolon"],["Growl","Quote"],["Rugissement","Backslash"]].map(([label,code])=><button type="button" key={code} disabled={paused||label==="Flash"&&!hud?.maskWorn} onClick={()=>{commandRef.current(code,true);commandRef.current(code,false);}}>{label}</button>)}</details>
+        </div>
       </div>
       <div className={styles.touchMove} aria-label="Déplacement tactile">{[["↑","KeyW"],["←","KeyA"],["↓","KeyS"],["→","KeyD"],["Course","ShiftLeft"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"} aria-label={"Déplacement "+label}
         onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
         onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
         onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
+      <p className={styles.hudKeys} data-isles-hud-help>Interface du biomask · {ISLES_HUD_DRAWERS_V2.map(item => <span key={item.id}><kbd>{item.code}</kbd> {item.label} </span>)}· maintenir <kbd>²</kbd> aptitudes · <kbd>Échap</kbd> ferme le tiroir</p>
       {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter (maintenu dans l’eau : plonger) · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
     </footer>
+    {hud&&!photo&&<nav className={styles.rail} data-isles-hud-rail aria-label="Tiroirs du biomask">
+      {ISLES_HUD_DRAWERS_V2.filter(item => item.id !== "clan" || !!w?.bible).filter(item => item.id !== "contrats" || !!(r || f || w?.hunt)).map(item =>
+        <button type="button" key={item.id} data-isles-hud-drawer-toggle={item.id} aria-expanded={hudDrawer === item.id} disabled={paused}
+          aria-label={item.label + " (" + item.code + ")"} onClick={() => { setHudDrawer(open => toggleIslesHudDrawerV2(open, item.id)); }}><i className={styles.railIcon} data-drawer={item.id} aria-hidden="true"/><span>{item.short}</span><kbd aria-hidden="true">{item.code}</kbd></button>)}
+    </nav>}
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}
       <div className={styles.mapFrame} data-isles-map-frame onClick={kind === "world" ? event => {
@@ -1210,8 +1272,21 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const at = placePoint(placeId, lair.tile);
       return at ? [{...at, text: lair.text}] : [];
     })) : [];
+    // Suite 2 (islesBibleSuite2V1): the lairs of the surface the hunter can rise at (11.4), where he rises, the season events
+    // under way (18.2) with the season forced by the recipe, and the season legendaries of this step (18.1).
+    const suite2Lairs: IslesSuite2LairV1[] = archipelago ? Object.entries(peopleRules.lairs.zones).flatMap(([id, text]) => {
+      const site = archipelago.sites.find(item => item.id === id);
+      return site ? [{...landing(site.x, site.z), text}] : [];
+    }) : [];
+    let suite2Respawn = createIslesSuite2RespawnV1();
+    let suite2SeasonForced: string | null = null, suite2SeasonForcedAt: Record<string, number> = {};
+    let suite2Season: IslesSuite2SeasonEventsV1 = {active: [], facets: [], key: "", stops: []};
+    let suite2Legends: IslesFaunaLegendaryV1[] = [];
+    const suite2SeasonNow = () => islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()).season;
     const worldClock=createIslesWorldClockV269();
     let scentNoteAt = -Infinity;
+    /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
+    let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
@@ -2495,11 +2570,18 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
         const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
         const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
-        const events = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents), eventsKey = islesEventsKeyV1(events);
+        // The world event of the season (islesBibleSuite2V1, Bible 18.2) joins them as facets: its lines are told by its own log.
+        const baseEvents = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents);
+        const seasonEvents = islesSuite2SeasonEventsV1(ISLES_SUITE2_RULES_V1, seasonEventsJson as unknown as IslesSeasonEventsRulesV1,
+          suite2SeasonForced ?? suite2SeasonNow().id, worldHour(), seed, suite2SeasonForcedAt);
+        if (seasonEvents.key !== suite2Season.key) for (const line of islesSuite2SeasonLogV1(suite2Season.active, seasonEvents.active)) eventLog(line);
+        suite2Season = seasonEvents;
+        const events = [...baseEvents, ...seasonEvents.facets], eventsKey = islesEventsKeyV1(events);
         if (eventsKey !== living.eventsKey) {
           const was = new Set(living.events.map(event => event.rule.id)), now = new Set(events.map(event => event.rule.id));
-          for (const event of events) if (!was.has(event.rule.id)) eventLog(event.rule.start);
-          for (const event of living.events) if (!now.has(event.rule.id)) eventLog(event.rule.end);
+          const told = (id: string) => !islesSuite2IsSeasonFacetV1(id, seasonEventsJson as unknown as IslesSeasonEventsRulesV1);
+          for (const event of events) if (!was.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.start);
+          for (const event of living.events) if (!now.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.end);
           // The zones of the events that start or end are peopled again with their new tables (their calm people leave).
           const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
           const zones = changed.flatMap(event => Object.keys(event.rule.zones ?? {}));
@@ -2517,7 +2599,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
         for (const v of before) if (v.cls === "air" && reactions[v.id] === "stop") delete reactions[v.id];
         // Weather: a boat or an aircraft under way goes on to its next stop, then waits there until it clears (it never jumps).
-        for (const v of before) if (islesWeatherStopsV1(w, v.kind) && v.stopped && v.stopId) reactions[v.id] = "hold";
+        for (const v of before) if ((islesWeatherStopsV1(w, v.kind) || suite2Season.stops.includes(v.kind)) && v.stopped && v.stopId) reactions[v.id] = "hold";
         for (const [id, reaction] of Object.entries(reactions)) if (living.reacting[id] !== reaction) {
           const v = before.find(item => item.id === id), name = v ? livingJson.transports[v.kind as keyof typeof livingJson.transports]?.label ?? v.kind : "véhicule";
           if (reaction === "hold" && id !== living.riding) continue;
@@ -2662,6 +2744,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
+        qaScentAir = scentAir;
         const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
         living.fauna = stepped.state;
@@ -2673,6 +2756,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
             note("Une présence rôde : " + legend.name + ".");
           }
+        });
+        // The legendaries of the season (islesBibleSuite2V1, Bible 18.1): the same engine, drawn apart from those of the islands.
+        suite2Legends = islesSuite2SeasonLegendsV1(ISLES_SUITE2_RULES_V1, (seasonsRulesJson as unknown as IslesSeasonsRulesV1).list.find(item => item.id === (suite2SeasonForced ?? suite2SeasonNow().id)) ?? null,
+          bible?.scenes.flags ?? []);
+        if (worldProfile) suite2Legends.forEach((legend, index) => {
+          const metToday = islesFaunaLegendaryDayV1(legend, ISLES_SUITE2_RULES_V1.seasonLegendaries.dayIndexOffset + index, Math.floor(worldHour() / 24), seed);
+          const at = zoneAt(legend.zone);
+          if (!islesSuite2LegendDueV1(ISLES_SUITE2_RULES_V1, legend, {island: islandId, taken: worldProfile.legendariesTaken, metToday, zone: at, hunter: actor,
+            present: living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)}) || !at) return;
+          living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+          note("La saison amène un grand animal : " + legend.name + ".");
         });
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
@@ -2780,8 +2874,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             cordonUpdate(note);
           }
         }
-        // Back alive at a lair: every mark of the alert is cleared, level 5 included.
-        if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0) {
+        // The last lair of the surface visited, where the hunter rises after a death (islesBibleSuite2V1, Bible 11.4).
+        if (living.deadFor <= 0) suite2Respawn = stepIslesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, suite2Lairs, actor, peopleRules.lairs.radiusMeters);
+        // Back alive at a lair: every mark of the alert is cleared, level 5 included. Rising there after a death is not coming back alive.
+        if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0 && islesSuite2LairClearsAlertV1(suite2Respawn)) {
           const lair = lairSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
           if (lair) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); note("Rentré vivant au repaire : " + lair.text + ". Les marques s’effacent."); }
         }
@@ -2924,7 +3020,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const hit = damageIslesFaunaV1(living.fauna, target.id, impact.amount);
             living.fauna = hit.state;
             confirmWeaponContact(impact,healthBefore,true);
-            const legend = target.id.startsWith("leg:") ? (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).find(item => "leg:" + item.id === target?.id) : undefined;
+            const legend = target.id.startsWith("leg:") ? (livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]).find(item => "leg:" + item.id === target?.id)
+              ?? suite2Legends.find(item => "leg:" + item.id === target?.id) : undefined;
             const name = legend ? legend.name : hit.species ? islesVieLabelV1(vieRules, hit.species) : "";
             // The ecosystem loses the animal; a young, a mother with young or a protected species cost honour.
             const struck = living.fauna.animals.find(animal => animal.id === target.id);
@@ -3736,14 +3833,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (infestationRoom && infestationRoomFrame && infestationRoomHost) infestationRoom.afterStep(infestationRoomFrame, roomStep ?? {});
         if (living.deadFor > 0) {
           living.deadFor -= dt;
-          if (living.deadFor <= 0) { const to = landing(actor.x, actor.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; }
+          if (living.deadFor <= 0) {
+            // At the last lair visited, else at the arrival point (islesBibleSuite2V1, Bible 11.4); the trophies stay where he fell.
+            const rose = islesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, spawn);
+            suite2Respawn = rose.state; inside = null; living.riding = null; cling = null;
+            const to = landing(rose.at.x, rose.at.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; note(rose.text);
+          }
         } else if (living.health <= 0) {
           living.deadFor = h.respawnSeconds; living.people = islesPeopleAfterDeathV1(living.people, peopleRules);
           // A boss fight lost starts again from its first phase.
           if (living.boss && living.boss.status === "fighting") living.boss = null;
           if (living.trophies.carried.length) note("Trophées tombés sur place : allez les reprendre.");
           living.trophies = dropIslesTrophiesV1(living.trophies, trophyRules, actor.x, actor.z, seconds);
-          note("Le chasseur tombe. Il se relève plus loin" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
+          note("Le chasseur tombe" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
         }
         else if (seconds - living.hurtAt > h.regenDelay) living.health = Math.min(h.health, living.health + h.regenPerSecond * dt);
       } else {
@@ -4528,6 +4630,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The faces and roof signs of the visited buildings (ISLES-VIE-B recipe).
         facades: () => facades.map(part => ({id: part.id, x: part.x, z: part.z, yaw: part.yaw, roof: part.roof})),
         fauna: () => living ? islesFaunaViewV1(living.fauna) : [],
+        // Read-only (ISLES-IA-ANIM-V3 recipe): the air of the smell, the journal, and the senses of the animals within `radius` m.
+        scent: (radius = 120) => { if (!living) return null; const poses = new Map(islesFaunaViewV1(living.fauna, {poses: true}).map(view => [view.id, view.pose]));
+          return {air: qaScentAir && {...qaScentAir}, log: living.log.slice(), animals: living.fauna.animals.filter(a => !a.dead && Math.hypot(a.x - actor.x, a.z - actor.z) <= radius)
+            .map(a => ({id: a.id, species: a.species, temper: a.temper, flies: a.flies, airborne: a.airborne, state: a.state, act: a.act ?? null, alarm: a.alarm, sniff: a.sniff ?? 0,
+              approach: a.approach ?? 0, stand: a.stand ?? 0, x: a.x, y: a.y, z: a.z, yaw: a.yaw, pose: poses.get(a.id) ?? null}))}; },
         // The ecosystem (islesVieFaunaV1): the game day of the populations, the tracks, and the family part of every animal near (recipe).
         road: () => living ? {vehicles: islesVieRoadViewV1(living.road, vieRoadRules, actor), signals: islesVieRoadSignalsV1(living.road, vieRoadRules, actor),
           segments: living.road.graph?.edges.length ?? 0, oblique: living.road.graph?.edges.filter(e => e.street.startsWith("route-oblique")).length ?? 0,
@@ -4609,6 +4716,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             underground: suiteWorld.underground.map(place => place.id)}},
         suiteCommand: (command: IslesBibleSuiteCommandV1) => { suiteCommands.push(command); },
         /** QA: a blow taken by the hunter, through the same path as the game's (health lost, then the shake reads it). */
+        // Suite 2 (recipe): the season events and legendaries under way, where the hunter would rise; force a season and its strong time; fall.
+        suite2: () => ({season: suite2SeasonForced ?? suite2SeasonNow().id, events: suite2Season.active.map(event => ({id: event.rule.id, standing: event.standing,
+          phase: event.surge?.phase.id ?? null})), stops: [...suite2Season.stops], facets: suite2Season.facets.map(facet => facet.rule.id),
+          legends: suite2Legends.map(legend => ({...legend, at: zoneAt(legend.zone)})), respawn: {...suite2Respawn}, lairs: suite2Lairs}),
+        suite2Season: (id: string | null, surge?: string) => { suite2SeasonForced = id; if (surge) suite2SeasonForcedAt = {...suite2SeasonForcedAt, [surge]: worldHour()}; },
+        suite2Fall: () => { if (living && living.deadFor <= 0) living.health = 0; },
         hurtHunter: (damage: number) => { if (living && living.deadFor <= 0) { living.health = Math.max(1, living.health - damage); living.hurtAt = seconds; } },
         suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
         suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },

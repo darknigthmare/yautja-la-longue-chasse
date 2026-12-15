@@ -16,10 +16,11 @@
   --ih-danger:#ff5a47;--ih-danger-text:#ff9a8a;--ih-danger-fill:rgba(150,24,12,.72);--ih-danger-veil:rgba(190,24,10,.5);--ih-danger-line:rgba(255,90,71,.55);
   --ih-gold:#f2c94c;--ih-silver:#d5dde2;--ih-bronze:#d08a54;
   --ih-lens-edge:rgba(2,6,5,.58);--ih-lens-glare:rgba(255,120,80,.05);--ih-scanline:rgba(0,0,0,.07);--ih-scanline-jam:rgba(255,90,60,.12);--ih-sweep:rgba(255,140,90,.05);
+  --ih-tint-ink-thermal:#ffe2cc;--ih-tint-line-thermal:rgba(255,150,90,.5);--ih-tint-ink-em:#dcecff;--ih-tint-line-em:rgba(120,180,255,.5);--ih-tint-ink-uv:#eee0ff;--ih-tint-line-uv:rgba(190,140,255,.5);
   --ih-tint-thermal:rgba(255,80,20,.07);--ih-tint-em:rgba(90,170,255,.07);--ih-tint-uv:rgba(170,110,255,.07);
   --ih-text-shadow:0 1px 2px rgba(0,0,0,.85);--ih-dim:.38;--ih-focus:#ffd36a;
   --ih-menu-bg:#0a100e;--ih-menu-raised:rgba(255,255,255,.035);--ih-menu-field:#121a17;--ih-menu-accent:#d1e9ab;--ih-menu-selected:rgba(209,233,171,.09);
-  --ih-top-band:54px;--ih-bottom-band:12px;--ih-weapon-width:200px;--ih-fps-bottom:120px;--ih-fps-look-band:58px;
+  --ih-toast-life:5s;--ih-feed-offset:52px;--ih-subtitle-bottom:104px;--ih-subtitle-bottom-compact:96px;--ih-subtitle-bottom-raised:200px;--ih-top-band:54px;--ih-bottom-band:12px;--ih-weapon-width:200px;--ih-fps-bottom:120px;--ih-fps-look-band:58px;
 }
 @media(prefers-reduced-motion:reduce){.hub,.play{--ih-dur-fast:1ms;--ih-dur-base:1ms;--ih-dur-slow:1ms;--ih-dur-fade:1ms;--ih-dur-hit:1ms}}
 @media(prefers-contrast:more){.hub,.play{--ih-surface:rgba(3,6,5,.92);--ih-surface-soft:rgba(3,6,5,.8);--ih-ink-dim:#d6e0da;--ih-line:rgba(238,244,239,.4);--ih-dim:.75}}
@@ -330,3 +331,108 @@
 
 /* The Bible suite: the button of its « Bible » sub-panel (IslesBibleSuitePanel.tsx). */
 .suiteToggle { position: absolute; right: 12px; bottom: 84px; z-index: 3; padding: 5px 12px !important; font-size: 12px; }
+
+/* ISLES-HUD-BIOMASK-V2 · Bio-mask layout: always-on readouts, contextual cards, drawers on demand (F1–F4), ability bar
+   on touch/gamepad or while ² is held. "HUD complet" (data-isles-hud-layout=full) keeps the detailed layout above. */
+.contextStack{display:grid;gap:4px;max-width:min(440px,calc(100% - 470px));min-width:min(260px,100%);pointer-events:auto}
+.contextStack:empty{display:none}
+.contextCard{margin:0;padding:5px 10px;background:var(--ih-surface);border-left:2px solid var(--ih-objective);font-size:var(--ih-text-sm);line-height:1.35;text-shadow:var(--ih-text-shadow);
+  animation:islesHudCardIn var(--ih-dur-base) var(--ih-ease) both}
+.contextCard[data-tone=alert],.contextCard[data-isles-boss],.contextCard[data-isles-sabotage]{border-left-color:var(--ih-accent)}
+.contextCard meter{width:100%;height:6px}
+@keyframes islesHudCardIn{from{opacity:0;translate:-6px 0}to{opacity:1;translate:0 0}}
+.abilityBar{display:contents}
+.abilityKey{display:none}
+.hudKeys{display:none;margin:0}
+.rail{display:none}
+.clanDrawer{display:contents}
+.play[data-isles-hud-layout=biomask] .drawer:not([open]),.play[data-isles-hud-layout=biomask] .drawer>summary{display:none}
+.play[data-isles-hud-layout=biomask] .drawer>:is(.status,.team){opacity:1;border-left:2px solid var(--ih-line-strong);animation:islesHudCardIn var(--ih-dur-base) var(--ih-ease) both}
+.play[data-isles-hud-layout=biomask] .drawer>.team{border-left:0;border-right:2px solid var(--ih-line-strong)}
+.play[data-isles-hud-layout=biomask]:not([data-isles-presentation^=fps]) .drawer>.team{right:76px}
+.play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .drawer{top:var(--isles-hud-top,60px)}
+.play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .fpsObjectiveDetails.drawer{right:76px}
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=etat]) .chipDetail{display:none}
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=etat]) .biomaskPanel{display:none}
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=clan]) .clanDrawer [data-isles-bible]{display:none}
+.play[data-isles-hud-layout=biomask] .clanDrawer [data-isles-bible]{right:76px}
+.play[data-isles-hud-layout=biomask] .footer .log{display:none}
+.play{--isles-suite-top:calc(var(--ih-nav-bottom,130px) + 6px)}
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=aide]) .keys{display:none}
+.play[data-isles-hud-drawer=aide] :is(.keys,.hudKeys){display:block;max-width:min(760px,calc(100% - 470px));padding:8px 12px;background:var(--ih-surface-strong);border-left:2px solid var(--ih-objective);color:var(--ih-ink);line-height:1.7;pointer-events:auto}
+.play[data-isles-hud-drawer=aide] .hudKeys{color:var(--ih-objective);font-size:var(--ih-text-xs);letter-spacing:.04em}
+.play[data-isles-hud-abilities=hidden] .abilityBar{display:none}
+.play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown] .abilityBar{display:flex;flex-wrap:wrap;gap:4px;padding:4px;max-width:100%;background:var(--ih-surface-soft);border-top:1px solid var(--ih-line-strong);animation:islesHudCardIn var(--ih-dur-fast) var(--ih-ease) both}
+.play[data-isles-hud-layout=biomask][data-isles-hud-device=touch] .abilityBar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain}
+.play[data-isles-hud-layout=biomask] .abilityBar button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:.2rem .5rem;font-size:.68rem;flex-shrink:0}
+.play[data-isles-hud-layout=biomask] .abilityKey{display:inline-block;min-width:1.2em;text-align:center;font-family:var(--ih-font-mono);font-size:.62rem;color:var(--ih-objective);border-color:var(--ih-line-strong)}
+.play[data-isles-hud-layout=biomask][data-isles-hud-device=touch] .abilityBar button{min-height:42px}
+.play[data-isles-hud-layout=biomask] .rail{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:4px;pointer-events:auto}
+.rail button{display:grid;justify-items:center;gap:1px;min-width:60px;min-height:40px;padding:4px 5px;border:0;border-right:2px solid var(--ih-line-strong);border-radius:0;background:var(--ih-surface-soft);color:var(--ih-ink-dim);
+  font:600 .58rem/1.1 var(--ih-font-ui);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background var(--ih-dur-fast) var(--ih-ease),color var(--ih-dur-fast) var(--ih-ease)}
+.rail button span{white-space:nowrap}
+.rail button kbd{font-family:var(--ih-font-mono);font-size:.56rem;border:0;color:var(--ih-ink-faint)}
+.rail button:hover:not(:disabled),.rail button[aria-expanded=true]{background:var(--ih-surface);color:var(--ih-ink);border-right-color:var(--ih-accent)}
+.rail button:focus-visible{outline:2px solid var(--ih-focus);outline-offset:2px}
+.rail button:disabled{opacity:.4}
+.play[data-isles-photo=true] :is(.rail,.contextStack){display:none}
+.play[data-isles-hud-tint=thermal] :is(.topbar,.footer,.rail,.drawer){--ih-ink:var(--ih-tint-ink-thermal);--ih-line-strong:var(--ih-tint-line-thermal)}
+.play[data-isles-hud-tint=em] :is(.topbar,.footer,.rail,.drawer){--ih-ink:var(--ih-tint-ink-em);--ih-line-strong:var(--ih-tint-line-em)}
+.play[data-isles-hud-tint=uv] :is(.topbar,.footer,.rail,.drawer){--ih-ink:var(--ih-tint-ink-uv);--ih-line-strong:var(--ih-tint-line-uv)}
+@media(max-width:760px){.contextStack{max-width:calc(100% - 70px)}.play[data-isles-hud-drawer=aide] :is(.keys,.hudKeys){max-width:calc(100% - 70px)}}
+@media(prefers-reduced-motion:reduce){.contextCard,.play[data-isles-hud-layout=biomask] .drawer>:is(.status,.team),.play[data-isles-hud-layout=biomask] .abilityBar{animation:none}}
+.play[data-isles-hud-layout=biomask] :is(.touchMove,.fieldControls,.contextStack){justify-self:start}
+.play[data-isles-hud-layout=biomask] .fpsNotice{display:none}
+.play[data-isles-hud-layout=biomask][data-isles-presentation^=fps] .rail{top:auto;bottom:var(--ih-fps-bottom);transform:none}
+
+/* ISLES-HUD-BIOMASK-V2, 2nd pass · story strips in the AAA places: radio = compact toast top-left (feed column), objective,
+   boss and trial = short lines under the compass, spoken line and scene card = bottom-centre subtitle slot (one at a time). */
+.play[data-isles-hud-layout=biomask] [data-isles-suite-stack]{inset:0;top:0;left:0;transform:none;width:auto;min-width:0;display:block}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-radio]{position:absolute;left:12px;top:var(--isles-hud-top,60px);max-width:min(360px,30%);padding:4px 10px;border:0;border-left:2px solid var(--ih-amber);border-radius:0;
+  background:var(--ih-surface);font-size:calc(11px * var(--suite-text,1));line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:islesHudCardIn var(--ih-dur-slow) var(--ih-ease) both}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-objective]{position:absolute;left:50%;top:calc(var(--ih-nav-bottom,138px) + 6px);transform:translateX(-50%);width:auto;max-width:min(40%,520px);padding:2px 10px;border:0;border-radius:0;
+  background:var(--ih-surface-soft);font-size:calc(11px * var(--suite-text,1));line-height:1.35;text-align:center;text-shadow:var(--ih-text-shadow)}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-objective] p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play[data-isles-hud-layout=biomask] :is([data-isles-suite-boss],[data-isles-suite-trial]){position:absolute;left:50%;transform:translateX(-50%);max-width:min(40%,520px);font-size:calc(11px * var(--suite-text,1))}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-boss]{top:calc(var(--ih-nav-bottom,138px) + 32px)}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-trial]{top:calc(var(--ih-nav-bottom,138px) + 60px)}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-subtitle],.play[data-isles-hud-layout=biomask] [data-isles-scene]{position:absolute;left:50%;top:auto;bottom:var(--ih-subtitle-bottom);transform:translateX(-50%);
+  width:auto;max-width:min(60%,760px);box-sizing:border-box;padding:6px 14px;border-radius:0;border:0;background:var(--ih-surface-strong);text-shadow:var(--ih-text-shadow)}
+.play[data-isles-hud-layout=biomask] [data-isles-suite-subtitle]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.play[data-isles-hud-layout=biomask] [data-isles-scene]{border-left:2px solid var(--ih-cyan);gap:2px}
+.play[data-isles-hud-layout=biomask] [data-isles-scene] p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.play[data-isles-hud-layout=biomask]:has([data-isles-scene]) :is([data-isles-suite-subtitle],[data-isles-hud-caption]),
+.play[data-isles-hud-layout=biomask]:has([data-isles-suite-subtitle]) [data-isles-hud-caption]{display:none}
+.abilityToggle{display:none}
+.railIcon{display:none}
+/* Short landscape screens (phones, 844×390): one left column of context, compact story line, folded ability bar, icon rail. */
+@media(max-height:480px){
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-radio]{max-width:calc(50% - 170px);display:block;white-space:nowrap;text-overflow:ellipsis}
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-objective]{max-width:300px}
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-objective] :is(p+p){display:none}
+  .play[data-isles-hud-layout=biomask] :is([data-isles-suite-subtitle],[data-isles-scene]){max-width:280px;bottom:var(--ih-subtitle-bottom-compact);padding:3px 10px;font-size:12px}
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-subtitle]{display:block;white-space:nowrap;text-overflow:ellipsis}
+  .play[data-isles-hud-layout=biomask] [data-isles-scene]>:not(p){display:none}
+  .play[data-isles-hud-layout=biomask] [data-isles-scene] p{display:block;white-space:nowrap;text-overflow:ellipsis}
+  .play[data-isles-hud-layout=biomask] .contextStack{max-width:250px;min-width:0}
+  .play[data-isles-hud-layout=biomask] .contextCard{padding:3px 8px;font-size:var(--ih-text-xs)}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown] .abilityToggle{display:inline-flex;align-items:center;min-height:40px}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=false] .abilityBar{display:none}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true][data-isles-hud-abilities=shown] .abilityBar{position:absolute;left:calc(100% + 8px);bottom:0;width:calc(100vw - 480px);max-width:none;flex-wrap:nowrap;overflow-x:auto}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true] :is([data-isles-suite-subtitle],[data-isles-scene]),
+  .play[data-isles-hud-layout=biomask][data-isles-hud-drawer=etat] :is([data-isles-suite-radio],.contextStack){display:none}
+  .play[data-isles-hud-layout=biomask] .fieldControls{position:relative;max-height:none;overflow:visible}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true] .abilityBar{padding:2px;border-top:0}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-device=touch] .abilityBar button{min-height:38px}
+  .play[data-isles-hud-layout=biomask] .rail{top:var(--isles-hud-top,60px);transform:none;gap:3px}
+  .play[data-isles-hud-layout=biomask] .rail button{min-width:36px;min-height:34px;padding:3px}
+  .play[data-isles-hud-layout=biomask] .rail button :is(span,kbd){display:none}
+  .play[data-isles-hud-layout=biomask] .railIcon{display:block;width:12px;height:12px;border:1.5px solid currentColor}
+  .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=contrats]{transform:rotate(45deg);width:10px;height:10px}
+  .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=clan]{border-radius:50%}
+  .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=aide]{border:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid currentColor}
+  .play[data-isles-hud-layout=biomask] .suiteToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 156px);right:8px}
+}
+/* While the ability bar (held ²) or the key help is up, the story line lifts above it instead of sliding under. */
+.play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown]:not([data-isles-hud-device=touch]) :is([data-isles-suite-subtitle],[data-isles-scene]),
+.play[data-isles-hud-layout=biomask][data-isles-hud-drawer=aide] :is([data-isles-suite-subtitle],[data-isles-scene]){bottom:var(--ih-subtitle-bottom-raised)}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "665785af138541260f9790597565bec9fb4af760",
+  "base": {
+    "sha256": "0c3f60860133035a21c60137075dfeb9f352ac11c07723af22de9ca9436c101e",
+    "bytes": 1771669,
+    "files": 9180
+  },
+  "candidate": {
+    "sha256": "7438eed7521d7d3c4cd6a1d4484e5c73fb825c62430540f52af8d82718374f5e",
+    "gitBlob": "97d5a39d64d15d7b0983101d7729745ed437c559",
+    "bytes": 1771669,
+    "files": 9180,
+    "entryBytes": 3617587767
+  },
+  "unchangedCount": 9173,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 472008,
+        "sha256": "a4f585ccef2a6d91a96c1bccadcb9d5985ffd335d86f3574609b54e4aa158207"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 473012,
+        "sha256": "0fd852db1a404c9d8d8fc555c22bae6730908af56cf3cbfe34f7e83f2d40a7a9"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/data/islesActorMotionV2.json",
+        "bytes": 2378,
+        "sha256": "d6aba5875e628779dc56370ce9a7845c3eb7edd0d22d13f9b61958e8c3ab9c07"
+      },
+      "after": {
+        "path": "app/game/data/islesActorMotionV2.json",
+        "bytes": 4027,
+        "sha256": "4feb9db3575c2766f0d42df39a61558a2c67bacd0035dc4583c28c1f2f8ffb63"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesActorPoseV1.ts",
+        "bytes": 10777,
+        "sha256": "a127de1cd18cff548653bac2bbf40a7d5a7753a8fd694fb4e33bd44b37b005b0"
+      },
+      "after": {
+        "path": "app/game/isles/islesActorPoseV1.ts",
+        "bytes": 11089,
+        "sha256": "1e380eb013c024441f9a575a83d301ab535886e130ef7afea724dc3c7aedd33f"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesActorSensesV2.ts",
+        "bytes": 13544,
+        "sha256": "f9bca40c1442c1225bdf6af9fcb1dbab84ca2fecdbb4312ec7a27d5a5faff2c2"
+      },
+      "after": {
+        "path": "app/game/isles/islesActorSensesV2.ts",
+        "bytes": 17957,
+        "sha256": "ea87a3a54c5101bb8c5b1b8c7adf3124977f9d3e265ea10ab91b9569effd2455"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesFaunaV1.ts",
+        "bytes": 61210,
+        "sha256": "f53dbb50f90a91b72cc8d2d943b08e320d46406a0058909ac8f1ca164b84f8d8"
+      },
+      "after": {
+        "path": "app/game/isles/islesFaunaV1.ts",
+        "bytes": 63529,
+        "sha256": "acc3f9cf353605a9da030cf9237a228f6d059b5d103d8f487d30ce47ee6ba973"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesPoseRigV1.ts",
+        "bytes": 3251,
+        "sha256": "7f920d739433495e5ffc39e3ecb32669581b45a2e8d49da4d21bc75f7afc89f0"
+      },
+      "after": {
+        "path": "app/game/isles/islesPoseRigV1.ts",
+        "bytes": 3927,
+        "sha256": "ccd8f9f587c82d7b053fa234bd91fbb9090649f95b11f84a5389906965b98840"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "bytes": 192400,
+        "sha256": "b0deb71fb2eae82072e5545cf92341e0fae3d65fe2b21baa1c2040ab61516eeb"
+      },
+      "after": {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "bytes": 192544,
+        "sha256": "fe95027f2350bcc7e2f144e140c07a5bb25865d4a38cc5a992cc4ee3e3afabf9"
+      }
+    }
+  ],
+  "removed": []
+}
