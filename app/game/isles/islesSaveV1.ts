@@ -10,12 +10,12 @@ import {migrateIslesRumeursV1, type IslesRumeursSaveV1} from "./islesRumeursV1";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
+import {normalizeIslesLegendaryMemoryV1, type IslesLegendaryMemoryV1} from "./islesLegendaryMindV1";
 import {normalizeIslesSaisonsSaveV1, type IslesSaisonsSaveV1} from "./islesMeteoSaisonsV1";
 import {normalizeIslesFilSaveV1, type IslesFilSaveV1} from "./islesFilDeChasseV1";
 import {islesArmurerieVideV1, normalizeIslesArmurerieV1, type IslesArmurerieSaveV1} from "./islesArmurerieEchangesV1";
 import {normalizeInfestationBestiaryV1, normalizeInfestationCareerV1, ISLES_INFESTATION_REWARD_RULES_V1,
   type InfestationBestiaryV1, type InfestationCareerV1, type InfestationCosmeticSlotV1} from "./islesInfestationRewardsV1";
-import {normalizeIslesLegendaryMemoryV1, type IslesLegendaryMemoryV1} from "./islesLegendaryMindV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -106,6 +106,9 @@ export interface IslesProfileV1 {
   ecosystemeV2?: IslesEcosystemeSaveV2;
   /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
   residentsV1?: IslesVieResidentsSaveV1;
+  /** What each legendary remembers of the hunter (islesLegendaryMindV1, Story ISLES-LOT-C): encounters, wounds, escapes.
+   * Absent from older profiles and while no legendary has met him. */
+  legendaryMemoryV1?: IslesLegendaryMemoryV1;
   /** The tension each zone keeps of the incidents that took place there (lot F, islesCivilsMemoireV1): absent from older profiles. */
   civilsMemoireV1?: IslesCivilsMemoireStateV1;
   /** The rumour each island keeps of the videos of the hunter (IA2, islesRumeursV1): absent from older profiles. */
@@ -134,9 +137,6 @@ export interface IslesProfileV1 {
   infestationCampaignFlagsV1?: string[];
   /** Cosmétiques du rite portés (emplacement → id), portables dans tous les modes des Îles. Additif. */
   infestationWornV1?: Partial<Record<InfestationCosmeticSlotV1, string>>;
-  /** What each legendary remembers of the hunter (islesLegendaryMindV1, Story ISLES-LOT-C): encounters, wounds, escapes.
-   * Absent from older profiles and while no legendary has met him. */
-  legendaryMemoryV1?: IslesLegendaryMemoryV1;
 }
 
 /** Cosmétiques portés relus : seulement un cosmétique connu, à son emplacement et déjà donné par la carrière. */
@@ -250,10 +250,10 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
+  const legendaryMemory = normalizeIslesLegendaryMemoryV1(value.legendaryMemoryV1);
   const ecosystemeV2 = migrateIslesEcosystemeV2(value.ecosystemeV2);
   const civilsMemoire = migrateIslesCivilsMemoireV1(value.civilsMemoireV1);
   const rumeurs = migrateIslesRumeursV1(value.rumeursV1);
-  const legendaryMemory = normalizeIslesLegendaryMemoryV1(value.legendaryMemoryV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   const saisons = normalizeIslesSaisonsSaveV1(value.saisonsV1);
@@ -290,6 +290,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(ecosystemeV2 ? {ecosystemeV2} : {}),
     ...(residents ? {residentsV1: residents} : {}),
+    ...(legendaryMemory ? {legendaryMemoryV1: legendaryMemory} : {}),
     ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
     ...(rumeurs ? {rumeursV1: rumeurs} : {}),
     ...(saisons ? {saisonsV1: saisons} : {}),
@@ -301,7 +302,6 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(ritesClosed.length ? {infestationRitesClosedV1: ritesClosed} : {}),
     ...(campaignFlags.length ? {infestationCampaignFlagsV1: campaignFlags} : {}),
     ...(infestationWorn ? {infestationWornV1: infestationWorn} : {}),
-    ...(legendaryMemory ? {legendaryMemoryV1: legendaryMemory} : {}),
   };
 }
 

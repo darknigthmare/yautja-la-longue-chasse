@@ -319,19 +319,19 @@ import {ISLES_INFESTATION_REWARD_RULES_V1} from "./isles/islesInfestationRewards
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
+// Story ISLES-LOT-C: signature prey of the islands, conduct and memory of the legendaries.
+import legendRulesJson from "./data/islesLegendaryV1.json";
+import type {IslesLegendaryRulesV1} from "./isles/islesLegendaryV1";
+import {ISLES_LEGENDARY_MIND_RULES_V1 as LEGEND_MIND, islesLegendaryIslandDueV1, islesLegendaryIslandFaunaV1, islesLegendaryRelocatedNoteV1, islesLegendaryZoneV1, islesSignatureFaunaRulesV1, islesSignatureHonorV1, stepIslesLegendaryMindV1, type IslesLegendaryMindStateV1} from "./isles/islesLegendaryMindV1";
+// Story ISLES-LOT-T: routine, den, ruses and look of the legendaries; the human legendary of Calder in the world.
+import {ISLES_LEGENDARY_ROUTINE_RULES_V1 as LEGEND_ROUTINES, islesLegendaryDenNoteV1, islesLegendaryLookV1, islesLegendaryPlaceV1, islesLegendaryRuseNoteV1,
+  stepIslesLegendaryPersonsV1, type IslesLegendaryPersonEntryV1} from "./isles/islesLegendaryRoutineV1";
+import {islesLegendaryDayV1, islesLegendaryV1 as islesLegendaryByIdV1} from "./isles/islesLegendaryV1";
 // ISLES-LOT-A (LD3, LD10): notches of the stands seen through the Bio-mask, cues of the hunt only in context.
 import reperesJson from "./data/islesLieuxReperesV1.json";
 import {islesAffutsDeChasseV1, islesEntailleCouleurV1, islesEntaillesV1, islesEntaillesVisiblesV1, islesRepereVisibleV1,
   type IslesEntailleV1, type IslesEntaillesRulesV1, type IslesReperesV1} from "./isles/islesLieuxReperesV1";
 import {islesTerrainHuntingGroundsV1, type IslesTerrainHuntRulesV1} from "./isles/islesTerrainPlacesV1";
-// Story ISLES-LOT-C: signature prey of the islands, conduct and memory of the legendaries.
-import legendRulesJson from "./data/islesLegendaryV1.json";
-import type {IslesLegendaryRulesV1} from "./isles/islesLegendaryV1";
-// Story ISLES-LOT-T: routine, den, ruses and look of the legendaries; the human legendary of Calder in the world.
-import {ISLES_LEGENDARY_ROUTINE_RULES_V1 as LEGEND_ROUTINES, islesLegendaryDenNoteV1, islesLegendaryLookV1, islesLegendaryPlaceV1, islesLegendaryRuseNoteV1,
-  stepIslesLegendaryPersonsV1, type IslesLegendaryPersonEntryV1} from "./isles/islesLegendaryRoutineV1";
-import {islesLegendaryDayV1, islesLegendaryV1 as islesLegendaryByIdV1} from "./isles/islesLegendaryV1";
-import {ISLES_LEGENDARY_MIND_RULES_V1 as LEGEND_MIND, islesLegendaryIslandDueV1, islesLegendaryIslandFaunaV1, islesLegendaryRelocatedNoteV1, islesLegendaryZoneV1, islesSignatureFaunaRulesV1, islesSignatureHonorV1, stepIslesLegendaryMindV1, type IslesLegendaryMindStateV1} from "./isles/islesLegendaryMindV1";
 
 type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
 /** The archipelago and the living world of the Bible (step B): Nihon added east of Calder, the fauna decisions and the
@@ -3493,13 +3493,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         {
           // The groups show up as their island (islesVieFaunaV1) and their zone around the hunter (lot H) allow.
           const byIsland = islesVieFaunaRulesV1(vieRules, living.vie, worldHour() / 24), islandPresent = byIsland.presentV1;
-          faunaRules = withoutGrayBeast({...byIsland, presentV1: (group: Parameters<NonNullable<typeof islandPresent>>[0]) =>
-            (!islandPresent || islandPresent(group)) && islesEcosystemeGroupPresentV2(ecoV2, ecoV2Rules, group)});
+          faunaRules = islesSignatureFaunaRulesV1(withoutGrayBeast({...byIsland, presentV1: (group: Parameters<NonNullable<typeof islandPresent>>[0]) =>
+            (!islandPresent || islandPresent(group)) && islesEcosystemeGroupPresentV2(ecoV2, ecoV2Rules, group)}));
         }
         // ISLES-LOT-D (GD8): the season keeps some fauna away (reptiles in winter, migrating birds), on top of the populations.
         faunaRules = islesSaisonFaunaRulesV1(faunaRules, saisonsRules, saison, species => vieRules.species[species]?.class);
-        // ISLES-LOT-C: the signature prey of the island weighs more in the draw of a cell.
-        faunaRules = islesSignatureFaunaRulesV1(faunaRules);
         // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
