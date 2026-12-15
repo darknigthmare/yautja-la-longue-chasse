@@ -121,6 +121,11 @@ test('IA1 · fallback: the leader down, the squad falls back and the next in ran
   assert.ok(out.events.some(e => e.type === 'command' && e.leader === 'm1'));
   for (const id of ['m1', 'm2', 'm3']) assert.ok(byId(out.people, id).retreat > 0);
   assert.equal(Object.values(out.state.squads)[0].leader, 'm1');
+  // A leader merely gone (despawned far away) hands over without a fallback.
+  const away = {...people, people: people.people.filter(p => p.id !== 'a1')};
+  const handed = lotE(lotE(F.createIslesSquadsV1(), patrol()).state, away);
+  assert.ok(!handed.events.some(e => e.type === 'fallback' || e.type === 'command'));
+  assert.equal(Object.values(handed.state.squads)[0].leader, 'm1');
   // Losses: half of a squad down also sends it back.
   const four = crowd([person('s1', 'militaire', 0, 0), person('s2', 'militaire', 4, 0), person('s3', 'militaire', 0, 4), person('s4', 'policier', 4, 4)]);
   let s2 = lotE(F.createIslesSquadsV1(), four).state;

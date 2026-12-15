@@ -275,15 +275,16 @@ export function stepIslesSquadsV1(state: IslesSquadsStateV1, rules: IslesSquadsR
 
   for (const squad of Object.values(next.squads)) {
     const all = squad.members.map(id => byId.get(id)!), alive = all.filter(p => !p.dead).sort(order);
-    // The leader down: the squad falls back, and the next in rank takes command.
-    const leaderDown = !alive.some(p => p.id === squad.leader);
+    // The leader down: the squad falls back, and the next in rank takes command. A leader merely gone (far from the hunter,
+    // no longer simulated) hands over without a fallback.
+    const leaderGone = !byId.has(squad.leader), leaderDown = !leaderGone && !alive.some(p => p.id === squad.leader);
     const losses = all.length > 0 && (all.length - alive.length) / all.length + EPSILON >= rules.squads.retreat.lossShare;
     if ((leaderDown || (losses && !squad.fellBack)) && alive.some(p => p.state === "combat" || p.state === "search")) {
       for (const p of alive) if (p.state === "combat" || p.state === "search") { p.state = "combat"; p.retreat = rules.squads.retreat.seconds; p.retreated = true; p.unseen = 0; }
       events.push({type: "fallback", squad: squad.key, leader: leaderDown ? alive[0].id : squad.leader, why: leaderDown ? "leader" : "losses"});
       if (losses) squad.fellBack = true;
     }
-    if (leaderDown) { squad.leader = alive[0].id; events.push({type: "command", squad: squad.key, leader: squad.leader}); }
+    if (leaderDown || leaderGone) { squad.leader = alive[0].id; if (leaderDown) events.push({type: "command", squad: squad.key, leader: squad.leader}); }
     const lead = byId.get(squad.leader)!;
     squad.roles = {};
     [lead, ...alive.filter(p => p !== lead)].forEach((p, i) => { squad.roles[p.id] = rules.squads.roles[Math.min(i, rules.squads.roles.length - 1)] ?? "assaut"; });
