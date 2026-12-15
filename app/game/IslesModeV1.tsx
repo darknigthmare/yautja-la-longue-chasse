@@ -5677,7 +5677,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // ISLES-LOT-T (recipe): puts a legendary of the islands in the world now, `meters` ahead of the hunter (its routine still
         // decides how it starts: at rest out of its hours). Returns where and how, or null (unknown, taken, no ground).
         forceLegendary: (id: string, meters = 40) => {
-          if (!living || !worldProfile) return null;
+          if (!living || !worldProfile || !archipelago) return null;
           const legend = [...(livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]), ...islandLegends].find(item => item.id === id);
           const spec = LEGEND_ROUTINES.legendaries[id], place = islesLegendaryPlaceV1(id, worldHour() % 24, worldProfile.legendaryMemoryV1, legend?.zone ?? "");
           const at = {x: actor.x + Math.sin(rotation) * meters, z: actor.z + Math.cos(rotation) * meters};
