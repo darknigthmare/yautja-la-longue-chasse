@@ -6,7 +6,7 @@
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import {islesAnimalPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
-import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesScentHeadingV2, islesScentOutcomeV2, islesScentPoseV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
+import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesScentHeadingV2, islesScentOutcomeV2, islesScentPoseV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesScentNoteOutcomeV2, type IslesTrailPointV2} from "./islesActorSensesV2";
 import {islesFlankPointV1, islesHerdFleeDirectionV1, islesMemberRankV1, type IslesFaunaBehaviourV1} from "./islesFaunaTacticsV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
@@ -218,6 +218,9 @@ export interface IslesFaunaAnimalV1 {
   /** The readable reaction to the smell (`sensesV2.scentReaction`): the clock of the state when it caught the smell, the
    * heading the smell came from, and the seconds left of working up the wind or of standing its ground. */
   scentAt?: number; scentYaw?: number; approach?: number; stand?: number;
+  /** Seconds left of the memory of the smell (`scentReaction.memorySeconds`, Story ISLES-FINITIONS-IA-HUD): meanwhile the smell
+   * alone no longer stops it to sniff. */
+  scentCalm?: number;
 }
 
 /** Everything the fauna remembers. Plain data: it can be saved or sent as it is. */
@@ -249,8 +252,9 @@ export type IslesFaunaEventV1 =
   /** A predator killed an animal: a body on the ground, a meal to come. */
   | {type: "preyKilled"; predator: string; prey: string; x: number; z: number}
   /** Senses of the second pass: an animal out of sight starts sniffing the hunter's smell (not his steps); `drift` is how
-   * straight the wind carries it (1 downwind of him, 0 across or calm). */
-  | {type: "scented"; animalId: string; species: string; drift: number};
+   * straight the wind carries it (1 downwind of him, 0 across or calm). `outcome` (with `scentReaction`): what it will do once it
+   * has sniffed, for the journal (flee, approach, stand, or watch: a prey already beyond the distance it runs from). */
+  | {type: "scented"; animalId: string; species: string; drift: number; outcome?: IslesScentNoteOutcomeV2};
 
 /** One animal as the renderer needs it. `model` is the species id. */
 export interface IslesFaunaViewV1 {
@@ -650,6 +654,12 @@ function warnGroup(c: StepContext, a: IslesFaunaAnimalV1): void {
   for (const mate of c.animals) if (mate.group === a.group && mate !== a && !mate.dead) mate.alarm = Math.max(mate.alarm, c.t.forgetSeconds);
 }
 
+/** The animal keeps the smell in mind for `scentReaction.memorySeconds` (nothing without that tuning). */
+function remember(c: StepContext, a: IslesFaunaAnimalV1): void {
+  const memory = c.sv?.scentReaction?.memorySeconds;
+  if (memory !== undefined && memory > 0) a.scentCalm = memory;
+}
+
 /** Runs from the hunter; a bird takes off instead. Calms down once far enough. */
 function flee(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d: number, perceived: boolean, safe: number): void {
   if (a.state !== "flee") {
@@ -663,7 +673,12 @@ function flee(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d: 
     a.state = "flee";
     if (!c.told.has(a.group)) { c.told.add(a.group); c.events.push({type: "spooked", species: a.species}); }
   }
-  if (d >= safe) { a.state = "idle"; a.alarm = 0; a.timer = 2 + c.random() * 4; a.homeX = a.x; a.homeZ = a.z; a.bornHours = hoursOf(c.clock); return; }
+  if (d >= safe) {
+    a.state = "idle"; a.alarm = 0; a.timer = 2 + c.random() * 4; a.homeX = a.x; a.homeZ = a.z; a.bornHours = hoursOf(c.clock);
+    // Safe: it remembers the smell for a while, so the same smell does not stop it to sniff and run again.
+    remember(c, a);
+    return;
+  }
   // Behaviour: a herd runs together, away from the threat and toward its own.
   if (c.bx && d > 0.01) {
     const way = islesHerdFleeDirectionV1(a, {x: a.x + dx, z: a.z + dz}, c.centres.get(a.group) ?? null, c.bx.herdCohesion, c.bx.herdSpread);
@@ -725,22 +740,29 @@ function pursue(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d
 
 /** Senses of the second pass (islesActorSensesV2): the steps and the smell of the hunter alarm the animal, which first stops
  * to sniff the air toward him; a fresh trail is followed by a predator and frightens a prey. True when the step is taken. */
-function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, resting: boolean): boolean {
+function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, resting: boolean, safe: number): boolean {
   const sv = c.sv!, {t, player} = c, sr = sv.scentReaction;
+  if (a.scentCalm !== undefined) { a.scentCalm = Math.max(0, a.scentCalm - c.dt); if (a.scentCalm <= 0) delete a.scentCalm; }
+  // A smell still in its memory: it already knows it, the smell alone neither stops it nor alarms it again.
+  const remembers = !!sr && (a.scentCalm ?? 0) > 0;
   if (!sees && !a.hurt) {
     const steps = islesFaunaStepsReachV2(sv, player, c.weather.noiseCover), smell = islesFaunaSmellReachV2(sv, player, a, c.weather.wind);
-    const heard = steps > 0 && d <= steps, smelled = smell > 0 && d <= smell;
+    const heard = steps > 0 && d <= steps, smelled = smell > 0 && d <= smell && !remembers;
     if (heard || smelled) {
+      // A prey that smells the hunter from beyond the distance it runs from only stays on its guard while it sniffs: no alarm
+      // that would send it running when its grazing brings it a few steps closer.
+      const then = sr && !heard ? islesScentOutcomeV2(sr, a.species, a.temper) : null, watch = then === "flee" && d >= safe;
       if (a.alarm <= 0) {
         a.sniff = sv.sniffSeconds;
         delete a.scentAt; delete a.scentYaw;
         if (!heard) {
-          c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+          c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift,
+            ...(then ? {outcome: watch ? "watch" as const : then} : {})});
           // The readable reaction: it stops dead, then sniffs facing where the smell comes from.
           if (sr) { a.sniff = sr.sniffSeconds; a.scentAt = c.now; a.scentYaw = islesScentHeadingV2(sv, player, a, c.weather.wind); a.approach = 0; a.stand = 0; }
         }
       }
-      a.alarm = Math.max(a.alarm, t.alarmSeconds);
+      a.alarm = Math.max(a.alarm, watch ? Math.max(a.sniff ?? 0, c.dt) : t.alarmSeconds);
     }
   }
   if ((a.sniff ?? 0) > 0) {
@@ -751,7 +773,7 @@ function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, 
       }
       // Done sniffing: the outcome of its species or temper (a flight is the existing one of its temper, below).
       const then = islesScentOutcomeV2(sr, a.species, a.temper);
-      delete a.act;
+      delete a.act; remember(c, a);
       if (then === "approach") a.approach = sr.approachSeconds; else if (then === "stand") a.stand = sr.standSeconds;
     } else a.sniff = 0;
   }
@@ -762,11 +784,13 @@ function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, 
     else if ((a.approach ?? 0) > 0) {
       // Works up the wind, slow and nose up, toward where the smell comes from (not straight at the hunter).
       a.approach = Math.max(0, (a.approach ?? 0) - c.dt); a.state = "wander"; a.act = "approach";
+      if (a.approach <= 0) remember(c, a);
       if (!walk(c, a, Math.sin(a.scentYaw), Math.cos(a.scentYaw), a.speed * sr.approachFactor)) a.yaw = a.scentYaw;
       return true;
     } else {
       // Stands its ground facing the smell; then it goes back to its grazing, the alarm fading on its own.
       a.stand = Math.max(0, (a.stand ?? 0) - c.dt); a.state = "alert"; a.act = "stand"; a.yaw = a.scentYaw;
+      if (a.stand <= 0) remember(c, a);
       return true;
     }
   }
@@ -806,7 +830,9 @@ function think(c: StepContext, a: IslesFaunaAnimalV1): void {
   const resting = !islesFaunaActiveV1(a.active, c.clock.hour) && a.alarm <= 0;
   const sight = islesFaunaSightV1(a, c.clock, c.weather, player, resting, t), sees = d <= sight;
   if (sees) a.alarm = Math.max(a.alarm, t.forgetSeconds);
-  if (c.sv && sense(c, a, d, sees, resting)) return;
+  // Far enough is safe (a prey): an alarm heard from there does not start a flight.
+  const safe = Math.max(t.fleeMeters, sight * 1.5);
+  if (c.sv && sense(c, a, d, sees, resting, safe)) return;
   const lure=player.decoys?.find(d=>Math.hypot(d.x-a.x,d.z-a.z)<d.range);
   if(lure&&!sees&&!a.hurt){a.state="alert";walk(c,a,lure.x-a.x,lure.z-a.z,a.speed*.5);return;}
   const aware = sees || (a.alarm > 0 && d <= t.chaseMeters);
@@ -814,8 +840,6 @@ function think(c: StepContext, a: IslesFaunaAnimalV1): void {
   const temper = a.temper === "pack" ? (pack ? "hunter" : "flee") : a.temper === "tracker" ? "hunter" : a.temper;
 
   if (temper === "flee" || a.damage <= 0) {
-    // Far enough is safe: an alarm heard from there does not start a flight.
-    const safe = Math.max(t.fleeMeters, sight * 1.5);
     // A predator on its heels: it runs from the predator first.
     const chaser = hunterOf(c, a);
     if (chaser && !(aware && d < safe)) {

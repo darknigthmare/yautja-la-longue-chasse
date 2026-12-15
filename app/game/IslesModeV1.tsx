@@ -29,7 +29,7 @@ import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
-import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesWindGustV2} from "./isles/islesActorSensesV2";
+import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesScentNoteV2, islesWindGustV2} from "./isles/islesActorSensesV2";
 import {islesEcosystemWindV1} from "./isles/islesEcosystemSensesV1";
 import {islesFaunaWithBehaviourV1} from "./isles/islesFaunaTacticsV1";
 import {ISLES_BOSS_TACTICS_V1, islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
@@ -2773,7 +2773,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         for (const event of stepped.events) {
           if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
-          if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note("Le vent porte votre odeur : " + islesVieLabelV1(vieRules, event.species) + " flaire l’air."); }
+          if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note(islesScentNoteV2(ISLES_FAUNA_SENSES_V2.scentReaction, islesVieLabelV1(vieRules, event.species), event.outcome)); }
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
         }
         // The ecosystem: the populations reach the game day, the animals near the hunter lay their tracks.

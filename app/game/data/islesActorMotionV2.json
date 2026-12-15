@@ -31,7 +31,7 @@
       "noteSeconds": 20
     },
     "scentReaction": {
-      "note": "Réaction lisible à l'odeur (Story ISLES-IA-ANIM-V3). L'animal qui sent le chasseur sans le voir s'arrête net `freezeSeconds` s (tête levée, oreilles dressées), puis flaire l'air jusqu'à `sniffSeconds` s, face au vent (d'où vient l'odeur), le museau qui pompe (`bobHz`, amplitude `bobLean` rad). Ensuite, selon son tempérament (`outcome`, remplaçable par espèce dans `species`) : `flee` (la proie fuit, comportement existant), `approach` (le prédateur remonte le vent prudemment `approachSeconds` s à `approachFactor` de sa vitesse, puis chasse s'il garde l'alerte), `stand` (tient tête, campé, `standSeconds` s). `poses` : surcharge des canaux de pose (islesActorPoseV1) pour chaque phase ; `ears` 0..1 dresse les oreilles des silhouettes qui en ont ; `strideFactor` ralentit le pas.",
+      "note": "Réaction lisible à l'odeur (Story ISLES-IA-ANIM-V3). L'animal qui sent le chasseur sans le voir s'arrête net `freezeSeconds` s (tête levée, oreilles dressées), puis flaire l'air jusqu'à `sniffSeconds` s, face au vent (d'où vient l'odeur), le museau qui pompe (`bobHz`, amplitude `bobLean` rad). Ensuite, selon son tempérament (`outcome`, remplaçable par espèce dans `species`) : `flee` (la proie fuit, comportement existant), `approach` (le prédateur remonte le vent prudemment `approachSeconds` s à `approachFactor` de sa vitesse, puis chasse s'il garde l'alerte), `stand` (tient tête, campé, `standSeconds` s). Mémoire (Story ISLES-FINITIONS-IA-HUD) : l'animal arrivé à distance de sécurité, ou dont l'approche ou la tenue s'achève, se souvient de l'odeur `memorySeconds` s ; pendant ce temps elle ne le fait plus s'arrêter ni flairer (pas de boucle flairage-fuite). `notes` : la ligne du journal selon ce que fait l'animal (`watch` : une proie déjà hors de portée de fuite reste aux aguets) ; `{animal}` est le nom de l'espèce. `poses` : surcharge des canaux de pose (islesActorPoseV1) pour chaque phase ; `ears` 0..1 dresse les oreilles des silhouettes qui en ont ; `strideFactor` ralentit le pas.",
       "freezeSeconds": 0.6,
       "sniffSeconds": 2,
       "bobHz": 2.4,
@@ -41,6 +41,13 @@
       "approachSeconds": 5,
       "approachFactor": 0.4,
       "standSeconds": 3,
+      "memorySeconds": 30,
+      "notes": {
+        "flee": "Le vent porte votre odeur : {animal} flaire l’air et s’enfuit.",
+        "approach": "Le vent porte votre odeur : {animal} flaire l’air et remonte le vent vers vous.",
+        "stand": "Le vent porte votre odeur : {animal} flaire l’air et tient tête.",
+        "watch": "Le vent porte votre odeur : {animal} flaire l’air et reste aux aguets."
+      },
       "poses": {
         "freeze": {"lean": -0.26, "crouch": 0.02, "tilt": 0.05, "ears": 1},
         "sniff": {"lean": -0.2, "crouch": 0.08, "tilt": 0, "ears": 0.85},

@@ -58,8 +58,17 @@ export interface IslesScentReactionTuningV2 {
   /** Outcome by temper, then by species (the species wins). */
   outcome: Record<string, string>; species: Record<string, string>;
   approachSeconds: number; approachFactor: number; standSeconds: number;
+  /** Seconds an animal remembers the smell once its flight reached safety, or its approach or stand ran out: meanwhile the
+   * smell no longer stops it to sniff, so a prey at a safe distance does not sniff and run again in a loop (absent: no memory). */
+  memorySeconds?: number;
+  /** Line of the journal by what the animal does (`{animal}`: the name of its species); absent: the line of the second pass. */
+  notes?: Partial<Record<IslesScentNoteOutcomeV2, string>>;
   poses: Record<string, IslesScentPoseV2>;
 }
+
+/** What the journal says the animal does once it caught the smell: the outcome of its temper, or `watch` for a prey already
+ * beyond the distance it would run from (it stays on its guard, it does not run). */
+export type IslesScentNoteOutcomeV2 = IslesScentOutcomeV2 | "watch";
 
 /** Smell and the wind of the world (`fauna.wind` of islesActorMotionV2.json). */
 export interface IslesScentWindTuningV2 {
@@ -220,6 +229,13 @@ export function islesBossTelegraphGainV2(meters: number, tuning: IslesBossTelegr
 export function islesScentOutcomeV2(tuning: IslesScentReactionTuningV2, species: string, temper: string): IslesScentOutcomeV2 {
   const then = tuning.species[species] ?? tuning.outcome[temper];
   return then === "approach" || then === "stand" ? then : "flee";
+}
+
+/** The line of the journal for an animal that caught the smell: the note of its outcome with its name, or the line of the
+ * second pass when the tuning has no note for it. Pure. */
+export function islesScentNoteV2(tuning: IslesScentReactionTuningV2 | undefined, animal: string, outcome: IslesScentNoteOutcomeV2 | undefined): string {
+  const line = outcome ? tuning?.notes?.[outcome] : undefined;
+  return line ? line.split("{animal}").join(animal) : "Le vent porte votre odeur : " + animal + " flaire l’air.";
 }
 
 /** Heading (yaw) an animal turns to when it smells the hunter: into the wind it smells him on (the side the smell comes from,
