@@ -1,0 +1,71 @@
+name: Progression du jeu 63a6a346b
+on:
+  push:
+    branches: ['codex/audit-progression-63a6a346b']
+    paths: ['.github/workflows/audit-progression-63a6a346b.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '63a6a346b10395c751292b855a978a1f027c19f7'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  orbites:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390, 320, 1440]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 63a6a346b10395c751292b855a978a1f027c19f7
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /desktop/
+            /scripts/
+            /build/
+            /content/
+            /.openai/
+            /types/
+            /public/*
+            !/public/*/
+            /public/audio/
+            /public/dlc/
+            /public/aide/
+            /public/fonts/
+            /public/assets/
+            /public/game/
+            !/public/game/imports/
+            !/public/game/isles*/
+            !/public/game/the-pit/
+            /public/**/manifest.json
+            /public/game/imports/v85/library/9e0307785b151ef569f02344983f755fb55bb9a4f871636b6a5b2a22a05a1187.png
+            /public/game/imports/v85/library/fef76897a4b581bae4bd91b49961638fcd01d97ab7b6de2470aa88df226f6e9d.png
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - run: node --test tests/orbital-signals-v175.test.mjs tests/stellar-atlas-hud-v1.test.mjs
+      - run: QA_ORBITAL_WIDTH=${{ matrix.width }} node scripts/qa-orbital-signals-v175-browser.mjs
+      - name: Preuves orbitales
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: orbites-${{ matrix.width }}
+          path: outputs/qa-orbital-signals-v175/
+          retention-days: 14
