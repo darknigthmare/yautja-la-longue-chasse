@@ -1,0 +1,68 @@
+{
+ "note": "Lot O, GD6 multijoueur : les trois modes d'une salle de l'archipel (islesRoomModesV1.ts ; docs/campagne/ISLES_MULTIJOUEUR_20261129.md). Le mode est choisi à la création de la salle et tenu par le doyen, comme le tir ami. `rivalry.nonLethalFloor` : vie laissée à un chasseur touché par un autre hors duel consenti (le tir ami n'y tue jamais) ; `rivalry.challenges` : défis d'honneur entre deux chasseurs de la salle ; seuls les trophées animaux propres comptent, une faute fait perdre le défi ; `stake` : honneur du vainqueur. `asymmetric` : humains contre yautja ; les humains sont des adultes armés (agent d'ARGOS ou chasseur humain), aucun enfant n'est un rôle ni une cible ; `limitSeconds` : les humains qui tiennent jusque-là gagnent ; `extractionOpensSeconds` : la sortie s'ouvre ; `yautjaKillHonor` : honneur d'un humain armé abattu. Valeurs de départ, à valider en jeu. `asymmetric.match` (manche en ligne, Story ISLES-LOT-O-ASYM) : `trophiesToWin` trophées pris sur des humains ARMÉS font gagner les yautja ; `humanKillHonor` honneur d'un humain qui abat un yautja, `hiddenKnifeKillBonus` en plus au couteau caché ; `hiddenKnifeChance` probabilité, tirée par le doyen à la reddition, que l'humain garde un couteau ; `spareHonor` honneur de chaque yautja pour un humain rendu et épargné jusqu'à la fin ; `snapHz` instantanés du doyen ; `takeoverSnapSeconds` âge maximal du dernier instantané pour que le suivant reprenne la manche ; `lagToleranceSeconds` × `maxSpeed` marge de portée ; `hitsPerSecond` coups par joueur ; `minIntervalMs` débit des messages. `asymmetric.tools` : portée (m) et dégâts maximaux de chaque arme, couteau caché (`knifeDrawSeconds`), cônes du fusil et de la lampe, portées de révélation (`thermal` = perception.thermalCloaked), point d'extraction.",
+ "protocol": 1,
+ "defaultMode": "cooperation",
+ "modes": {
+  "cooperation": {"label": "Chasse en coopération", "players": [2, 6], "rule": "Un même clan : missions, trophées et honneur partagés. Pas de tir ami, sauf si la salle l’ouvre."},
+  "rivalite": {"label": "Rivalité entre chasseurs", "players": [2, 6], "rule": "Trophées comparés et défis d’honneur. Hors duel consenti, un coup entre chasseurs ne tue jamais."},
+  "asymetrique": {"label": "Humains contre yautja", "players": [2, 6], "rule": "Des adultes armés (ARGOS ou chasseurs) contre un ou plusieurs yautja. Les humains gagnent en fuyant, en tenant ou en abattant les yautja ; les yautja en abattant tous les humains."}
+ },
+ "rivalry": {
+  "nonLethalFloor": 1,
+  "maxTrophies": 256,
+  "challengeAnswerSeconds": 30,
+  "cooldownSeconds": 60,
+  "challenges": {
+   "premier-trophee": {"label": "Premier trophée", "text": "Le premier à prendre un trophée animal propre gagne.", "measure": "first", "count": 1, "seconds": 600, "stake": 40},
+   "trois-trophees": {"label": "Trois trophées", "text": "Le premier à trois trophées animaux propres gagne.", "measure": "first", "count": 3, "seconds": 1200, "stake": 80},
+   "plus-d-honneur": {"label": "Plus d’honneur", "text": "Le plus d’honneur en trophées animaux à la fin du temps gagne.", "measure": "honor", "count": 0, "seconds": 900, "stake": 60}
+  }
+ },
+ "asymmetric": {
+  "yautja": [1, 3],
+  "humans": [1, 5],
+  "limitSeconds": 1200,
+  "extractionOpensSeconds": 600,
+  "yautjaKillHonor": 30,
+  "maxDamage": 400,
+  "roles": {
+   "yautja": {"side": "yautja", "label": "Yautja", "health": 400, "adult": true, "armed": true, "weapons": ["blade", "plasma", "thrown", "trap"], "thermal": true},
+   "argos": {"side": "human", "label": "Agent d’ARGOS", "health": 140, "adult": true, "armed": true, "weapons": ["rifle", "grenade"], "thermal": true},
+   "chasseur-humain": {"side": "human", "label": "Chasseur humain armé", "health": 120, "adult": true, "armed": true, "weapons": ["rifle", "shotgun"], "thermal": false}
+  },
+  "match": {
+   "trophiesToWin": 2,
+   "humanKillHonor": 40,
+   "hiddenKnifeChance": 0.35,
+   "hiddenKnifeKillBonus": 60,
+   "spareHonor": 15,
+   "snapHz": 2,
+   "takeoverSnapSeconds": 3,
+   "lagToleranceSeconds": 0.3,
+   "maxSpeed": 14,
+   "hitsPerSecond": 4,
+   "revealSeconds": 6,
+   "resultSeconds": 8,
+   "minIntervalMs": {"asymStart": 1000, "asymSnap": 200, "asymHit": 100, "asymEscape": 500, "asymReveal": 250, "asymSurrender": 1000, "asymKnife": 1000, "asymSecret": 200, "asymResult": 1000}
+  },
+  "tools": {
+   "weapons": {
+    "blade": {"range": 3, "damage": 180},
+    "plasma": {"range": 60, "damage": 200},
+    "thrown": {"range": 30, "damage": 140},
+    "trap": {"range": 4, "damage": 120},
+    "rifle": {"range": 90, "damage": 30},
+    "shotgun": {"range": 25, "damage": 60},
+    "grenade": {"range": 30, "damage": 90},
+    "knife": {"range": 1.8, "damage": 220}
+   },
+   "knifeDrawSeconds": 0.6,
+   "rifleSeconds": 0.35,
+   "rifleCone": 0.97,
+   "reveal": {"lamp": 25, "thermal": 14, "dog": 14},
+   "lampCone": 0.9,
+   "extractionRadius": 12,
+   "extractionDistance": 180
+  }
+ }
+}
