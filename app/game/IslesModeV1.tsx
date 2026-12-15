@@ -141,11 +141,12 @@ import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, i
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
   type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
 import missionsJson from "./data/islesMissionsV1.json";
+import missionsIlesJson from "./data/islesMissionsIlesV1.json";
 import bossesJson from "./data/islesBossesV1.json";
 import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
-import {createIslesMissionStateV1, islesMissionBossV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionTargetIdV1, stepIslesMissionV1,
-  type IslesMissionsRulesV1} from "./isles/islesMissionsV1";
+import {createIslesMissionStateV1, islesMissionBossV1, islesMissionCuesV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionsGrandesV1, islesMissionsMergeV1,
+  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1} from "./isles/islesMissionsV1";
 import huntJson from "./data/islesArchipelagoHuntV1.json";
 import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
   islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
@@ -422,6 +423,10 @@ const bibleModes = bibleModesJson as unknown as IslesBibleModesRulesV1;
 const leaderboardRules = (seasonsRulesJson as unknown as {leaderboard: IslesLeaderboardRulesV1}).leaderboard;
 const localLeaderboard = () => createIslesLeaderboardV1({rules: leaderboardRules, transport: null, now: () => Date.now(),
   store: {read: key => { try { return window.localStorage.getItem(key); } catch { return null; } }, write: (key, value) => { try { window.localStorage.setItem(key, value); } catch { /* full or closed */ } }}});
+/** Lot R: the missions of each island (islesMissionsIlesV1.json) added to those of the Hale arc. */
+const ISLES_MISSIONS_V1 = islesMissionsMergeV1(missionsJson as unknown as IslesMissionsRulesV1, missionsIlesJson as unknown as IslesMissionsRulesV1);
+/** Lot R (GD7): the great missions of the islands count as great targets in the drawer « Fil de chasse ». */
+const ISLES_FIL_RULES_LIVE_V1 = {...ISLES_FIL_RULES_V1, grandesMissions: [...new Set([...ISLES_FIL_RULES_V1.grandesMissions, ...islesMissionsGrandesV1(ISLES_MISSIONS_V1)])]};
 const seasonKeyNow = () => { const now = islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()); return now.season.id + ":" + now.cycle; };
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
@@ -1432,7 +1437,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const placeLabel = () => archipelago?.placeAt(actor.x, actor.z)?.zone ?? archipelago?.placeAt(actor.x, actor.z)?.island ?? "en mer";
     const eventsRules = livingJson.events as unknown as IslesEventsRulesV1;
     // The old siege I-SG-01 is replaced by the stage machine of the Bible suite (islesBibleSuiteSiegeV1): dropped from the list.
-    const missionRulesAll = islesStoryMissionRulesV2(islesSiegeMissionRulesV1(missionsJson as unknown as IslesMissionsRulesV1, siegeRules), storyHuntRules);
+    const missionRulesAll = islesStoryMissionRulesV2(islesSiegeMissionRulesV1(ISLES_MISSIONS_V1, siegeRules), storyHuntRules);
     const missionRules = {...missionRulesAll, list: islesBibleSuiteFilterOldSiegeV1(missionRulesAll.list)};
     /** People rules with the populations of the events under way and of the mission (as one more event). */
     const peopleRulesFor = (events: IslesActiveEventV1[], mission: ReturnType<typeof createIslesMissionStateV1>) => {
@@ -2583,11 +2588,23 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       () => { if (!stopped) localNet = createIslesNetClientV1(localNetRoom.url, localNetRoom.name, () => onRemoteChange()); },
       () => { if (!stopped) frameSchedulerV277.schedule(frame); },
     ) : null;
+    /** Lot R, QA only (window.__islesV1.missionKillPrey / missionKillTarget): kills told to the mission under way at the next step,
+     * and the missions found at a cue. */
+    const qaMissionPrey: {species: string; weapon: "blade" | "plasma"}[] = [], qaMissionKills: {target: boolean; weapon: "blade" | "plasma"}[] = [];
+    const qaMissionLog: string[] = [];
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
     // ISLES-LOT-D (LD8, GD8): the weather rules of the season under way (rebuilt when it changes) and the ground of the
     // island under the hunter, drawn from its last blocks of weather (kept per island, season and block).
     const saisonsRules = meteoSaisonsJson as unknown as IslesMeteoSaisonsRulesV1;
+    /** Lot R (LD10): the cues of the missions to find on the island under the hunter, within reach of the Bio-mask, nearest first. */
+    const missionCuesNear = () => {
+      if (!living || !worldProfile || !archipelago) return [];
+      const islandHere = archipelago.placeAt(actor.x, actor.z)?.islandId ?? "", reach = missionRules.discovery?.cueMeters ?? 140;
+      return islesMissionCuesV1(missionRules, islesReputationV1(worldProfile, freeRules.reputation), worldProfile.missions, islandHere, zoneAt,
+        living.weather?.type ?? null, islesSaisonAtV1(saisonsRules, saisonSeconds).id)
+        .map(cue => ({...cue, d: Math.hypot(cue.x - actor.x, cue.z - actor.z)})).filter(cue => cue.d <= reach).sort((a, b) => a.d - b.d);
+    };
     let saisonId = "", saisonWeatherRules: IslesWeatherRulesV1 = weatherRules;
     let solKey = "", solTypes: string[] = [], sol: IslesSolV1 = {wetness: 0, snow: 0};
     let solEffet: IslesSolEffetV1 = {state: "sec", moveFactor: 1, trackSurface: undefined, label: ""};
@@ -3270,7 +3287,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const bossHits: {damage: number; weapon: IslesBossWeaponV1; target?: string}[] = [];
         const bossHitSources:IslesWeaponHitV268[]=[];
         const bossHitOwnerIdentity=liveBossIdentityV284();
-        const missionKills: {id: string; type: string}[] = [];
+        const missionKills: {id: string; type: string; weapon?: "blade" | "plasma"}[] = [];
+        // Lot R: beasts killed this step, for the `prey` step of a mission (with the ones the recipe adds).
+        const missionPrey: {species: string; weapon?: "blade" | "plasma"}[] = qaMissionPrey.splice(0);
+        for (const queued of qaMissionKills.splice(0)) if (living.mission.id) missionKills.push({id: queued.target ? islesMissionTargetIdV1({id: living.mission.id} as never, living.mission.step) : "qa", type: "qa", weapon: queued.weapon});
         // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
         const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
         const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
@@ -3759,7 +3779,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             living.people = hit.state;
             confirmWeaponContact(impact,healthBefore,true);
             if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog && !peopleRules.types[victim.type]?.minor && !peopleRules.types[victim.type]?.child) { missionCivilianHurt = true; bibleCivil = true; }
-            if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? ""});
+            if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? "", weapon: impact.melee ? "blade" : "plasma"});
             if (hit.killed && victim) bibleKills.push({id: human.id, kind: "person", type: hit.type ?? "", x: victim.x, z: victim.z, blade: impact.melee, armed: victim.armed,
               honor: hit.honor, label: hit.label ?? "", fault: !!hit.fault, seen: seenByOthers});
             if (hit.killed && hit.fault) bibleFaults.push({kind: "unarmed-kill", witnesses: seenByOthers ? 1 : 0, place: placeLabel()});
@@ -3848,6 +3868,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed && worldProfile && gained) { worldProfile.honor = Math.max(0, worldProfile.honor + gained); worldDirty = true; }
             if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: worth, place: placeLabel()});
             if (hit.killed && worth > 0 && hit.species) huntKills.push({target: hit.species, weapon: impact.melee ? "blade" : "plasma", seen: !unseen});
+            if (hit.killed && !faultHonor && hit.species) missionPrey.push({species: hit.species, weapon: impact.melee ? "blade" : "plasma"});
             if (hit.killed) realtime?.send({type: "kill", target: target.id, kind: "animal"});
             if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur")); } else note(name + " touché");
           }
@@ -4059,12 +4080,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hunter: missionHunter(stepNow as {place?: string} | undefined), islandId, inside: inside?.placeId ?? null, placeAt: missionPlaceAt,
             bossDefeated: living.bossDefeated, choice: living.bossChoice ?? undefined, night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo,
             interact: gFree, interactHeld: held("KeyG") && !living.riding, dt, zoneAt, killed: missionKills, civilianHurt: missionCivilianHurt,
-            alert: islesPeopleAlertV1(living.people).level, reported: missionReported, target});
+            alert: islesPeopleAlertV1(living.people).level, reported: missionReported, target,
+            masked: maskWorn && vision !== "normal", weather: living.weather?.type ?? null, season: islesSaisonAtV1(saisonsRules, saisonSeconds).id, preyKilled: missionPrey});
           living.mission = stepped.state;
           for (const event of stepped.events) {
             if (event.type === "started" || event.type === "step" || event.type === "done") bibleEvents.push({type: "mission", mission: event.mission, status: event.type,
               ...(event.type === "step" ? {step: event.step} : {})});
             if (event.type === "started" && event.mission === siegeRules.mission.id) bibleEvents.push({type: "siege", status: "briefing"});
+            if (event.type === "started" && event.discovered) qaMissionLog.push(event.mission);
             if (event.type === "started") filEvents.push({type: "missionStarted", id: event.mission, label: missionRules.list.find(item => item.id === event.mission)?.title ?? event.mission});
             if (event.type === "done") filEvents.push({type: "missionDone", id: event.mission});
             if (event.type === "started") shareMission("started");
@@ -4157,7 +4180,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               armed: kill.armed, seen: kill.seen, fault: kill.fault, child: kill.kind === "person" && !!(peopleRules.types[kill.type]?.child || peopleRules.types[kill.type]?.minor)});
           }
           const filHeard = filEvents.length;
-          const filOut = stepIslesFilV1(ISLES_FIL_RULES_V1, fil, {dt, day: Math.floor(worldHour() / 24), events: filEvents.splice(0), ile: id => islandNames.get(id) ?? id});
+          const filOut = stepIslesFilV1(ISLES_FIL_RULES_LIVE_V1, fil, {dt, day: Math.floor(worldHour() / 24), events: filEvents.splice(0), ile: id => islandNames.get(id) ?? id});
           fil = filOut.state;
           for (const out of filOut.sorties) {
             if (out.type === "arcOuvert") note("Fil " + out.fil + " · " + out.titre + " : " + out.texte);
@@ -4826,6 +4849,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(maskWorn&&field.wristcomp.pin){const pin=field.wristcomp.pin;list.push({id:"wristcomp-pin",kind:"marker",x:pin.x,y:groundHeight(pin.x,pin.z),z:pin.z,facing:0,color:"#75f5c2"});}
       for(const stash of field.stashes)list.push({id:"field-stash:"+stash.specimenId,kind:"piece",...stash,facing:0,signature:{material:"corpse",heat:.1}});
       if(maskWorn&&vision!=="normal")for(const track of field.tracks)if(Math.hypot(track.x-actor.x,track.z-actor.z)<18&&track.intensity>.01)list.push({...track,id:"field-track:"+track.id,kind:"projectile",y:track.y+.06,facing:0,size:[.07,.03,.07],color:"#c8d8a4",signature:{material:"terrain",heat:.2}});
+      // Lot R (LD10): the cue of a mission to find on this island, only through the Bio-mask, near enough, while no mission is under way.
+      if(archipelago&&living&&worldProfile&&!inside&&maskWorn&&vision!=="normal"&&!living.mission.id)for(const cue of missionCuesNear())
+        list.push({id:"mission-cue:"+cue.mission.id,kind:"marker",x:cue.x,y:groundHeight(cue.x,cue.z)+1.2,z:cue.z,facing:0,color:missionRules.discovery?.color??"#e9d27a"});
       // LD3: the old notches of other hunters near a stand or a perch, only through the Bio-mask and from close.
       if(archipelago&&!inside&&maskWorn&&vision!=="normal")for(const mark of islesEntaillesVisiblesV1(entaillesRules,entaillesAutour(),{maskWorn,vision,x:actor.x,z:actor.z,}))
         for(const [index,trait] of mark.traits.entries())list.push({id:mark.id+":"+index,kind:"projectile",x:mark.x+Math.sin(mark.yaw)*trait.offset,y:groundHeight(mark.x,mark.z)+mark.hauteur,
@@ -5227,7 +5253,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
             saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
             sol: place?.underground ? undefined : solEffet.label || undefined,
-            fil: worldProfile && living ? islesFilVueV1(ISLES_FIL_RULES_V1, fil, {day: Math.floor(worldHour() / 24), ile: id => islandNames.get(id) ?? id,
+            fil: worldProfile && living ? islesFilVueV1(ISLES_FIL_RULES_LIVE_V1, fil, {day: Math.floor(worldHour() / 24), ile: id => islandNames.get(id) ?? id,
               progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage},
               contexte: {portes: living.trophies.carried.length, honneur: worldProfile.honor,
                 contratsOuverts: hunt ? hunt.accepted.filter(id => !hunt?.done.includes(id)).length : 0,
@@ -5237,6 +5263,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
             mission: (() => {
               const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
+              if (!current && living && maskWorn && vision !== "normal") {
+                const cue = missionCuesNear()[0];
+                return cue ? "Repère Bio-mask · " + cue.mission.discover?.cue + " · " + Math.round(Math.hypot(cue.x - actor.x, cue.z - actor.z)) + " m (G)" : null;
+              }
               if (!current || !living) return null;
               const step = current.steps[living.mission.step], point = islesMissionPointV1(step, living.mission, zoneAt, missionPlaceAt);
               const far = point ? Math.round(Math.hypot(point.x - actor.x, point.z - actor.z)) : null;
@@ -5583,6 +5613,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           living.mission = {...createIslesMissionStateV1(), id, step}; living.eventPeopleRules = peopleRulesFor(living.events, living.mission);
           living.people = islesPeopleRepopulateZonesV1(living.people, Object.keys(islesMissionPopulationV1(missionRules, living.mission)?.zones ?? {}));
           shareMission("started"); } },
+        // Lot R (recipe): the cues near the hunter, the missions found so far, and kills told to the mission under way.
+        missionCues: () => missionCuesNear().map(cue => ({id: cue.mission.id, island: cue.mission.island, cue: cue.mission.discover?.cue, x: cue.x, z: cue.z})),
+        missionCuesAll: (island: string) => islesMissionCuesV1(missionRules, worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, worldProfile?.missions ?? {}, island, zoneAt,
+          living?.weather?.type ?? null, islesSaisonAtV1(saisonsRules, saisonSeconds).id).map(cue => ({id: cue.mission.id, x: cue.x, z: cue.z, zone: cue.mission.discover?.zone})),
+        missionFound: () => [...qaMissionLog],
+        missionState: () => living ? {...living.mission} : null,
+        missionKillPrey: (species: string, weapon: "blade" | "plasma" = "blade") => { qaMissionPrey.push({species, weapon}); },
+        missionKillTarget: (weapon: "blade" | "plasma" = "blade") => { qaMissionKills.push({target: true, weapon}); },
         missionPoint: () => { const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
           return current && living ? islesMissionPointV1(current.steps[living.mission.step], living.mission, zoneAt, missionPlaceAt) : null; },
         // Places below and inside: the entrances on the surface, the place the hunter is in, and G at a doorway (recipe).

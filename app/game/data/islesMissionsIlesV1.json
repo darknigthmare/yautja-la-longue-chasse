@@ -137,6 +137,10 @@
    ],
    "objectives": [
     {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
+    {
      "kind": "noMassacre",
      "max": 2,
      "text": "Pas plus de 2 morts hors de la cible."
@@ -617,6 +621,10 @@
    ],
    "objectives": [
     {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
+    {
      "kind": "noCivilianHurt",
      "text": "Aucun civil blessé."
     },
@@ -806,6 +814,10 @@
     }
    ],
    "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
     {
      "kind": "noCivilianHurt",
      "text": "Aucun civil blessé."
@@ -1091,6 +1103,10 @@
     }
    ],
    "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
     {
      "kind": "noCivilianHurt",
      "text": "Aucun civil blessé."
@@ -1482,6 +1498,10 @@
    ],
    "objectives": [
     {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
+    {
      "kind": "noMassacre",
      "max": 2,
      "text": "Pas plus de 2 morts hors de la cible."
@@ -1557,6 +1577,10 @@
     }
    ],
    "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
     {
      "kind": "noCivilianHurt",
      "text": "Aucun civil blessé."
@@ -1695,6 +1719,11 @@
     {
      "kind": "noCivilianHurt",
      "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
     }
    ],
    "reward": {
@@ -1829,6 +1858,10 @@
     }
    ],
    "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
     {
      "kind": "noMassacre",
      "max": 2,
@@ -2105,6 +2138,10 @@
     }
    ],
    "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la cible à la lame, en duel."
+    },
     {
      "kind": "noCivilianHurt",
      "text": "Aucun civil blessé."
