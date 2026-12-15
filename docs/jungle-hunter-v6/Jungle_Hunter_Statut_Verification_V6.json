@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "sourceV5LocalCommit": "8642c97cf825a7ef1266b0326b710af34afdaa9c",
+  "sourceV4PublishedCommit": "d2906c569058b82703ff31b6926b0c249ea6d02d",
+  "sourceV5PublishedCommit": "ec73f7c4416ebc7d3a724da5871c5f63115ae7e9",
+  "v6Tests": {
+    "newTests": 6,
+    "beforePass": 4,
+    "beforeFail": 2,
+    "combinedPass": 27,
+    "combinedFail": 0,
+    "skipped": 0,
+    "source": "tests/hunter-projectile-weapon-skins-v6.test.mjs"
+  },
+  "artV6": {
+    "attempt": "B back-view correction",
+    "result": "moderation_blocked at output",
+    "newPngs": 0,
+    "source": "docs/jungle-hunter-v6/art-back-review-v6.md"
+  },
+  "visualQaV6": {
+    "skinChangedPixels": 8492,
+    "manualColorChangedPixels": 7777,
+    "returnToNoSkinChangedPixels": 0,
+    "sourcePngAlphaPreserved": true,
+    "transformedScreenAlphaDifferingPixels": 5545,
+    "transformedScreenAlphaMaxDelta": 62,
+    "transformedScreenCoverageDifferingPixels": 483,
+    "imageToUntintedCanvasReproducesAlphaDifference": true,
+    "untintedCanvasToTintedCanvasAlphaDifference": 0,
+    "sourcePathImageToCanvasIdentified": true,
+    "internalInterpolationMeasured": false,
+    "renderAlphaCertified": false,
+    "projectileArtGap": "Preexisting gap between bolt-rear and bolt-front: regions hidden by bow grip were cut out. A complete projectile must be produced.",
+    "scope": "Technical projectile bench, not full campaign gameplay",
+    "source": "docs/jungle-hunter-v6/qa/projectile-browser.json",
+    "capture": "docs/jungle-hunter-v6/qa/JH87_V6_banc_projectiles.png"
+  },
+  "publicationV5": {
+    "status": "Publié",
+    "evidence": "Commit ec73f7c4. Les 60 fichiers correspondent à la V5 locale.",
+    "next": "Vérifier la CI du complément V6 dans la même PR."
+  },
+  "projectileV6": {
+    "status": "Vérifié localement",
+    "evidence": "27/27 tests réussis, dont 6 nouveaux. Défaut reproduit avant correction.",
+    "next": "Examiner l’alpha rendu et produire la flèche complète."
+  },
+  "ciV6": {
+    "status": "En attente sur GitHub",
+    "evidence": "Suivi associé à la PR 331. CI dédiée en attente lors de cet export.",
+    "next": "Consulter le reçu de livraison pour le commit et la CI les plus récents."
+  }
+}

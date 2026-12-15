@@ -1,3 +1,4 @@
+import { normalizeHunterWeaponSkinsV5 } from "./hunterWeaponSkinsV5";
 import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
 import { createPlanetaryClockV1, readPlanetaryClockV1 } from './systems/planetaryClockV1';
 import { normalizePlanetaryExpeditionJournalV2 } from './systems/planetaryJournalV2';
@@ -11,6 +12,8 @@ import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgr
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
+import { createHunterAppearanceIdentityV3, normalizeHunterAppearanceIdentityV3,
+  type HunterAppearanceIdentityV3 } from "./systems/hunterAppearanceIdentityV3";
 import { normalizeClanLeaderTentacleMountV265 } from "./hunterClanLeaderTentacleV265";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
@@ -477,10 +480,11 @@ function initialMissionProgress(): Record<MissionId, MissionProgress> {
 }
 
 /**
- * Create a fresh save. The optional timestamp makes deterministic tests easy
- * without forcing production callers to provide a clock.
+ * Create a fresh save. The optional timestamp and identity support reproducible
+ * fixtures; production creates a new actor even for two equal timestamps.
  */
-export function defaultSave(now = new Date().toISOString()): SaveGame {
+export function defaultSave(now = new Date().toISOString(),
+  appearanceIdentityV3: HunterAppearanceIdentityV3 = createHunterAppearanceIdentityV3()): SaveGame {
   return {
     version: SAVE_VERSION,
     prologue: null,
@@ -521,6 +525,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
       gearIds: [...DEFAULT_LOADOUT.gearIds],
     },
     appearance: { ...DEFAULT_HUNTER_APPEARANCE },
+    appearanceIdentityV3,
     missionProgress: initialMissionProgress(),
     trophies: [],
     exploration: defaultExplorationProgress(),
@@ -865,6 +870,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (clanLeaderMount) appearance.clanLeaderTentacleMountV264 = clanLeaderMount;
   const clanLeaderShoulder = normalizeClanLeaderTentacleMountV265(source.clanLeaderTentacleMountV265, appearance);
   if (clanLeaderShoulder) appearance.clanLeaderTentacleMountV265 = clanLeaderShoulder;
+  const weaponSkinsV5 = normalizeHunterWeaponSkinsV5(source.weaponSkinsV5);
+  if (weaponSkinsV5) appearance.weaponSkinsV5 = weaponSkinsV5;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);
@@ -921,6 +928,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.biomaskFitsV1 !== undefined || appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
+      Object.values(weaponSkinsV5 ?? {}).some(skinId => skinId !== null) ||
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
@@ -1272,7 +1280,9 @@ function normalizeLoadout(
  */
 export function normalizeSave(value: unknown): SaveGame {
   const now = new Date().toISOString();
-  const fallback = defaultSave(now);
+  // Loading must not mint a new random identity. Existing actors are retained;
+  // older readable campaigns receive a deterministic owner-based migration.
+  const fallback = defaultSave(now, normalizeHunterAppearanceIdentityV3(undefined, now));
   const source = migrateSavePayload(value);
   if (!source) {
     if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined || value.biomaskCampaignV2 !== undefined)) {
@@ -1446,6 +1456,8 @@ export function normalizeSave(value: unknown): SaveGame {
     planetaryClockV1,
     ...(planetaryExpeditionsV1 ? { planetaryExpeditionsV1 } : {}),
     ...(planetaryCampCargoV1 ? { planetaryCampCargoV1 } : {}),
+    appearanceIdentityV3: normalizeHunterAppearanceIdentityV3(source.appearanceIdentityV3,
+      validIsoDate(source.createdAt, fallback.createdAt)),
     updatedAt: validIsoDate(source.updatedAt, fallback.updatedAt),
     profile: {
       hunterName: stringValue(

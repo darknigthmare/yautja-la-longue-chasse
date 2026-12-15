@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 /* eslint-disable @next/next/no-img-element -- independent game bitmaps keep their authored alpha and foot anchors */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
@@ -147,6 +149,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   consumedRecoveryRequest: { current: number };
 }) {
   const { roomId, save, suspended, targetRoomId, enteredFrom, consumedRecoveryRequest } = props;
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const rescueArrival = !props.passengerTransport && save.clanShipDocking?.arrival?.kind === 'rescue-cutter';
   const room = props.passengerTransport ? {
     ...ROOMS[roomId], serviceLabel: props.passengerTransport.serviceLabel,
@@ -768,7 +771,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         <div className={styles.actor} data-interior-hunter data-interior-facing={actor.facing}
           style={{ left: actor.x, top: actor.y, zIndex: Math.round(actor.y) }}>
           <span className={styles.actorShadow} aria-hidden="true" />
-          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId}
+          <HunterRigPreview appearance={wornAppearance} armorId={save.loadout.armorId}
             weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} size={actorWidth}
             pose={!suspended && presentation.moving && !reducedMotion ? 'run' : 'idle'}
             phase={reducedMotion ? 0 : presentation.phase} speed={!suspended && presentation.moving ? METRICS.speed : 0} facing={actor.facing}

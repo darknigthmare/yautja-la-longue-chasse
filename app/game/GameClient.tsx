@@ -153,8 +153,8 @@ import { ownsTraversalCheckpointV236, planTraversalReturnV236, type TraversalChe
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
-import { emptyCustomizationV146, outfitForModeV146 } from "./systems/hunterCustomizationV146";
-import { appearanceForModeV147 } from "./systems/hunterModeAppearanceV147";
+import { captureHunterAppearanceForDepartureV3, normalizeHunterAppearanceIdentityV3, resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import HunterAppearanceSyncPreviewV3 from "./HunterAppearanceSyncPreviewV3";
 import { createPitPersonalFighterV147 } from "./systems/pitPersonalFighterV147";
 import type { PitPersonalFighterPropV147 } from "./PitPersonalFighterCardV147";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
@@ -854,11 +854,17 @@ async function isRestorableEnforcerCampaignV5(save: SaveGame): Promise<boolean> 
 }
 
 function huntConfiguration(save: SaveGame, gauntletVariantId: string, elapsed = 0): JsonObject {
+  const departure = captureHunterAppearanceForDepartureV3(save, "campaign", normalizeHunterAppearanceV146);
   return {
     inventory: save.inventory as unknown as JsonObject,
     prostheticsV1: save.prostheticsV1 ? save.prostheticsV1 as unknown as JsonObject : null,
-    loadout: save.loadout as unknown as JsonObject,
-    appearance: save.appearance as unknown as JsonObject,
+    loadout: departure.loadout as unknown as JsonObject,
+    appearance: departure.appearance as unknown as JsonObject,
+    appearanceSnapshotV3: {
+      version: 1,
+      identity: departure.identity as unknown as JsonObject,
+      heavyWearV146: (departure.heavyWearV146 ?? {}) as JsonObject,
+    },
     biomaskAppearanceV2: campaignAppearanceV146(save) as unknown as JsonObject,
     gauntletVariantId: captureHuntGauntletV142(gauntletVariantId,save.profile.rankId,save.gauntletV134?.claimedStudies??[]),
     visualOptions: {
@@ -887,6 +893,9 @@ function normalizeHuntConfiguration(
   const inventory = configuration.inventory;
   const loadout = configuration.loadout;
   const appearance = configuration.appearance;
+  const appearanceSnapshot = configuration.appearanceSnapshotV3;
+  if (appearanceSnapshot !== undefined && (!isJsonObject(appearanceSnapshot) || appearanceSnapshot.version !== 1 ||
+      !isJsonObject(appearanceSnapshot.identity) || !isJsonObject(appearanceSnapshot.heavyWearV146))) return null;
   const frozenBiomaskAppearanceV2 = configuration.biomaskAppearanceV2;
   if (frozenBiomaskAppearanceV2 !== undefined && !isJsonObject(frozenBiomaskAppearanceV2)) return null;
   if (biomaskDepartureV2.flight && (!isJsonObject(frozenBiomaskAppearanceV2) ||
@@ -930,6 +939,10 @@ function normalizeHuntConfiguration(
     inventory,
     loadout,
     appearance: frozenBiomaskAppearanceV2 ?? appearance,
+    ...(isJsonObject(appearanceSnapshot) ? {
+      appearanceIdentityV3: appearanceSnapshot.identity,
+      customizationV146: { ...baseSave.customizationV146, heavyWear: appearanceSnapshot.heavyWearV146 },
+    } : {}),
     settings: {
       ...baseSave.settings,
       difficultyId: sidecar.difficultyId,
@@ -939,9 +952,12 @@ function normalizeHuntConfiguration(
       huntAccessibility: visualOptions.huntAccessibility ?? baseSave.settings.huntAccessibility,
     },
   });
-  return normalized.settings.difficultyId === sidecar.difficultyId
-    ? normalized
-    : null;
+  if (normalized.settings.difficultyId !== sidecar.difficultyId) return null;
+  // V3 pins the worn look for arrival, hunt and resume. Older sidecars retain
+  // their V147 outfit policy, resolved once when entering the runtime.
+  if (isJsonObject(appearanceSnapshot)) return normalized;
+  const legacyPresentation = resolveHunterPresentationV3(normalized, "campaign", normalizeHunterAppearanceV146);
+  return { ...normalized, appearance: legacyPresentation.appearance, appearanceIdentityV3: legacyPresentation.identity };
 }
 
 function activeHuntElapsed(sidecar: ActiveHuntSaveV1): number {
@@ -1298,8 +1314,7 @@ function withPitWriteLock({
 
 /** V146: the outfit assigned to campaign hunts, else the current appearance. */
 function campaignAppearanceV146(save: SaveGame): HunterAppearance {
-  const outfit = outfitForModeV146(save.customizationV146 ?? emptyCustomizationV146(), "campaign");
-  return outfit ? normalizeHunterAppearanceV146(outfit.appearance) : save.appearance;
+  return resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance;
 }
 
 /** Old archives bind their part to the recorded look, never to a later wardrobe selection. */
@@ -1313,11 +1328,11 @@ function legacyHuntBiomaskIdentityV2(configuration: JsonObject | undefined): str
  * assigned to the Pit (else the campaign look) and its equipment. Read only.
  */
 function pitPersonalFighterV147(save: SaveGame): PitPersonalFighterPropV147 {
-  const worn = appearanceForModeV147(save, "pit", normalizeHunterAppearanceV146);
+  const worn = resolveHunterPresentationV3(save, "pit", normalizeHunterAppearanceV146);
   return createPitPersonalFighterV147({
     hunterName: save.profile.hunterName,
     appearance: worn.appearance,
-    appearanceSource: worn.source,
+    appearanceSource: worn.appearanceSource,
     outfitName: worn.outfitName,
     loadout: save.loadout,
   });
@@ -6554,7 +6569,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     try {
       arrival = createPlanetArrival({ ownerCreatedAt: runtimeSave.createdAt, runId, missionId: selectedMission.id,
         encounterRun: runtimeSave.missionProgress[selectedMission.id].attempts, personalShipId,
-        hunterPresetId: runtimeSave.appearance.presetId, insertion: chosenInsertion });
+        hunterPresetId: campaignAppearanceV146(runtimeSave).presetId, insertion: chosenInsertion });
     } catch { setToast('Cette mission ne possède pas encore de destination d’arrivée valide.'); return; }
     const apprenticeTrialV5 = apprenticeTrialIntentForHuntV5(runtimeSave, chosenInsertion, personalShipId, {
       runId, missionId: selectedMission.id, encounterRun: runtimeSave.missionProgress[selectedMission.id].attempts });
@@ -8570,7 +8585,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             createSceneAudio={createSceneAudio} createYautjaVocalAudio={createYautjaVocalAudio} onClose={() => go(archiveReturnV85)}
             suspended={settingsOpen}
             commandOnly={!!rescuePresenceR1EE.clanArrival}
-            heroHunter={importWarHeroHunterV116(save,appearanceForModeV147(save,"multiplayer",normalizeHunterAppearanceV146).appearance,null,save.gauntletV134?.equippedId??null)}
+            heroHunter={importWarHeroHunterV116(save,resolveHunterPresentationV3(save,"multiplayer",normalizeHunterAppearanceV146).appearance,null,save.gauntletV134?.equippedId??null)}
             onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
             onHeroInputOwnerChange={setWarHeroInputOwner} onHeroExitReadyChange={reportWarHeroExitReady}
             onGauntletSound={playGauntletSignal} onEquipGauntlet={equipGauntletCampaignV134} onClaimGauntletStudy={claimGauntletResearchV134}
@@ -8800,7 +8815,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <HunterRigPreview
                 prostheticsVisualV1={hunterProstheticsVisualV1}
                 className="hero-hunter-rig"
-                appearance={save.appearance}
+                appearance={campaignAppearanceV146(save)}
                 armorId={save.loadout.armorId}
                 weaponIds={save.loadout.weaponIds}
                 gearIds={save.loadout.gearIds}
@@ -8818,7 +8833,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <QueenHuntPanelV163 access={queenHuntAccess} descentAccess={queenDescentAccess} onDescent={playQueenDescent}
             descentInPerson={{ seedKey: save.createdAt, onComplete: settleQueenDescentAction,
-              hunter: { loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+              hunter: { loadout: save.loadout, inventory: save.inventory, appearance: campaignAppearanceV146(save), difficulty: save.settings.difficultyId,
                 controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
                 reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
                 highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound } }}
@@ -9112,12 +9127,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       </section><HeritagePanelV152 save={save} disabled={settingsOpen} onAction={heritageActionV152} /><BlackGodPanelV162 save={save} disabled={settingsOpen || campaignSaveBusy} onTrialEnd={recordBlackGodTrialSession} onSacrifice={sacrificeBlackGodSession} /></>} /></Suspense>)}
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
-          <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}
+          <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={campaignAppearanceV146(save)} loadout={save.loadout}
             voiceVolume={save.settings.masterVolume * save.settings.effectsVolume}
             fieldAdmission={earthAccessV171.allowed ? earthAccessV171.fieldAdmission : undefined}
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
-            inPerson={{ onSettle: settleEarthRealtime, hunter: { loadout: save.loadout, inventory: save.inventory, appearance: save.appearance,
+            inPerson={{ onSettle: settleEarthRealtime, hunter: { loadout: save.loadout, inventory: save.inventory, appearance: campaignAppearanceV146(save),
               ownerSaveCreatedAt: save.createdAt,
               settlementContextV1: earthRealtimeSettlementContextV1(save.earthV171, earthOkavangoAccessV171(save, selectedShipId)),
               prostheticsVisualV1: hunterProstheticsVisualV1,
@@ -9141,7 +9156,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "player-anchorage" && save.playerAnchorage && <section className="screen panel-screen">
         <div className="screen-safe">
           <Suspense fallback={<DeferredGameScreen />}>
-            <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={save.appearance} loadout={save.loadout}
+            <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={campaignAppearanceV146(save)} loadout={save.loadout}
               suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
               onAction={commandPlayerAnchorage} onBack={() => go("deck")}
               onService={service => service === "forge" ? openStationScreen("armory", "deck") : service === "gallery" ? openStationScreen("trophies", "deck") : go("clan-ship")} />
@@ -9150,7 +9165,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       </section>}
       {screen === 'ship-acquisition-v89' && <section inert={settingsOpen} data-ship-acquisition-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <ShipAcquisitionV89 key={save.createdAt} appearance={save.appearance} loadout={save.loadout}
+          <ShipAcquisitionV89 key={save.createdAt} appearance={campaignAppearanceV146(save)} loadout={save.loadout}
             controlled={{ state: save.shipAcquisitionV89 ?? null, context: shipAcquisitionContextV89(save), onAction: onShipAcquisitionActionV89 }}
             onOpenSettings={() => setSettingsOpen(true)} onExit={() => go(shipAcquisitionReturnV89)} />
         </Suspense>
@@ -9282,7 +9297,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               const state = save.buriedCradle;
               return <><ul>{access.missing.map(message => <li key={message}>{message}</li>)}</ul>
                 {!state && access.allowed && <Suspense fallback={<DeferredGameScreen />}>
-                  <BuriedCradleApproach appearance={save.appearance} loadout={save.loadout}
+                  <BuriedCradleApproach appearance={campaignAppearanceV146(save)} loadout={save.loadout}
                     disabled={campaignSaveBusy || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89}
                     onComplete={approach => commitCradleAction({ type: 'prepare', approach })} />
                 </Suspense>}
@@ -9321,7 +9336,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       </section>}
       {screen === 'buried-cradle' && save.buriedCradle && <Suspense fallback={<DeferredGameScreen />}>
         <section className="screen panel-screen"><div className="screen-safe">
-          <BuriedCradleScene key={save.createdAt} progress={save.buriedCradle.progress} snapshot={save.buriedCradle.snapshot} appearance={save.appearance} loadout={save.loadout}
+          <BuriedCradleScene key={save.createdAt} progress={save.buriedCradle.progress} snapshot={save.buriedCradle.snapshot} appearance={campaignAppearanceV146(save)} loadout={save.loadout}
             difficultyId={save.buriedCradle.difficultyId} controlBindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90} highContrast={save.settings.highContrastVision}
             suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89}
@@ -9334,7 +9349,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <section className="screen panel-screen" inert={settingsOpen}>
             <div className="screen-safe">
-              <WolfCastleScene visit={save.wolfCastle} appearance={save.appearance} loadout={save.loadout}
+              <WolfCastleScene visit={save.wolfCastle} appearance={campaignAppearanceV146(save)} loadout={save.loadout}
                 createSceneAudio={createSceneAudio}
                 suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || !gameFocusedV89}
                 checkpointBlocked={campaignSaveBusy}
@@ -9490,7 +9505,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   onBegin: rescueCanEnterR1EE ? (observation) => onSpaceRouteActionV159({kind:'rescue-sortie',
                     command:'player-transfer-enter',observation}).accepted : undefined,
                 } : undefined}
-                appearance={save.appearance}
+                appearance={campaignAppearanceV146(save)}
                 loadout={save.loadout}
                 prostheticsVisualV1={hunterProstheticsVisualV1}
                 activeShipPaint={shipPaintForHullV15(save.shipAppearance, selectedShipId,
@@ -10457,6 +10472,22 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onOpenGauntletLocker={newGamePhase ? undefined : () => go("armory")}
               />
             </div>
+            <details className="save-transfer" data-customization-shared-appearance>
+              <summary>Jungle Hunter · apparence partagée et vues indépendantes</summary>
+              <HunterAppearanceSyncPreviewV3
+                appearance={draftChromaticsV114
+                  ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)
+                  : draftAppearanceV146 ?? save.appearance}
+                loadout={save.loadout}
+                identity={normalizeHunterAppearanceIdentityV3(save.appearanceIdentityV3, save.createdAt)}
+                gauntletVariantId={save.gauntletV134?.equippedId ?? null}
+                heavyWearV146={save.customizationV146?.heavyWear}
+                profileLabel="Aperçu de la personnalisation, brouillons inclus" />
+              {resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).outfitName && <p>
+                Une tenue enregistrée est affectée à la campagne : « {resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).outfitName} ».
+                Enregistre tes changements dans cette tenue ou retire son affectation pour porter l’apparence en cours.
+              </p>}
+            </details>
             <div className="customization-layout">
               <aside id="customization-look-preview" className="customization-preview" tabIndex={-1}
                 data-biomask-workbench={previewViewV180 !== "rear" ? "true" : undefined}>
@@ -11351,7 +11382,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onExplorationProgress={persistExplorationProgress}
             heritageFieldRoute={lineageField}
             onHeritageFieldReading={commitHeritageFieldReadingV152}
-            appearance={huntResumePayload?.biomaskAppearanceV2 ?? campaignAppearanceV146(activeMissionSave)}
+            appearance={huntResumePayload?.biomaskAppearanceV2 ?? huntRuntimeSave?.appearance ?? campaignAppearanceV146(save)}
             prostheticsVisualV1={missionProstheticsVisualV1}
             heavyWearV146={activeMissionSave.customizationV146?.heavyWear}
             playerRecoverySpeedV1={playerProstheticsEffectsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).moveSpeedMultiplier}
@@ -11664,7 +11695,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               key={save.spaceRoutesV159.spaceHuntsV4.active.runId}
               active={save.spaceRoutesV159.spaceHuntsV4.active}
               hunter={{
-                loadout: save.loadout, inventory: save.inventory, appearance: save.appearance,
+                loadout: save.loadout, inventory: save.inventory, appearance: campaignAppearanceV146(save),
                 difficulty: save.settings.difficultyId,
                 controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
                 reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
@@ -11695,7 +11726,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 ? { ...current, result, resultRecordedV13: true } : current);
               return true;
             }}
-            hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+            hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: campaignAppearanceV146(save), difficulty: save.settings.difficultyId,
               controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
               reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
               highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound,
@@ -11715,7 +11746,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             initialHullPercent={spaceHullForPersonalShipV159(
               normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt), spacePersonalShipV159(save),
             )?.integrityPercent}
-            hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+            hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: campaignAppearanceV146(save), difficulty: save.settings.difficultyId,
               controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
               reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
               highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound }}

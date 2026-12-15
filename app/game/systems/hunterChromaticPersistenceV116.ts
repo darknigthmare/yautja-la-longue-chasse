@@ -19,7 +19,12 @@ export function applyBiomaskPigmentV116(
   const piecesV146 = previous && previous !== chromatics.maskHex && biomask?.primary === previous
     ? { ...appearance.piecesV146, biomask: { ...biomask, primary: chromatics.maskHex } }
     : appearance.piecesV146;
-  return { ...appearance, chromaticsV113: chromatics, piecesV146 };
+  // Origin is owner metadata, not a removable pigment. A neighbouring Forge
+  // draft may already have preserved it while this chromatic draft still has
+  // the old null default. Mask geometry and material gates remain unchanged.
+  const maskOriginId = chromatics.maskOriginId ?? maskOriginForCustomizationV135(appearance);
+  const combined = maskOriginId === chromatics.maskOriginId ? chromatics : { ...chromatics, maskOriginId };
+  return { ...appearance, chromaticsV113: combined, piecesV146 };
 }
 
 export type HunterChromaticCommitV116 =
