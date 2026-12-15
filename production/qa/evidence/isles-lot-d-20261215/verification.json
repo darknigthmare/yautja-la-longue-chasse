@@ -1,0 +1,174 @@
+{
+  "story": "ISLES-LOT-D",
+  "decisions": [
+    "LD8",
+    "GD8"
+  ],
+  "startedAt": "2026-12-15T15:30:30.202Z",
+  "viewport": "960x540@1",
+  "scenarios": [
+    {
+      "name": "01-printemps-clair",
+      "seconds": 1440,
+      "weather": "clair",
+      "season": "printemps",
+      "ground": "sec",
+      "file": "01-printemps-clair.jpg",
+      "read": {
+        "id": "printemps",
+        "label": "printemps",
+        "seconds": 1443,
+        "sol": {
+          "wetness": 0,
+          "snow": 0
+        },
+        "effet": {
+          "state": "sec",
+          "moveFactor": 1,
+          "trackSurface": "grass",
+          "label": ""
+        },
+        "weather": "clair"
+      },
+      "dom": {
+        "hud": "06 h 09 · jour · temps clair · printemps · marée descendante −1.1 m · altitude 0 m",
+        "tint": "--isles-saison: rgb(120 190 100 / 0.060);",
+        "tintSeason": "printemps"
+      },
+      "tileUnderHunter": "grass",
+      "seasonOk": true,
+      "groundOk": true,
+      "hudShowsSeason": true
+    },
+    {
+      "name": "02-automne-pluie-boue",
+      "seconds": 18000,
+      "weather": "pluie",
+      "season": "automne",
+      "ground": "boue",
+      "file": "02-automne-pluie-boue.jpg",
+      "read": {
+        "id": "automne",
+        "label": "automne",
+        "seconds": 18003,
+        "sol": {
+          "wetness": 0.677801,
+          "snow": 0
+        },
+        "effet": {
+          "state": "boue",
+          "moveFactor": 0.85,
+          "trackSurface": "mud",
+          "label": "sol boueux"
+        },
+        "weather": "pluie"
+      },
+      "dom": {
+        "hud": "06 h 13 · jour · pluie · automne · sol boueux · marée descendante −1.2 m · altitude 0 m",
+        "tint": "--isles-saison: rgb(200 120 50 / 0.080);",
+        "tintSeason": "automne"
+      },
+      "tileUnderHunter": "grass",
+      "seasonOk": true,
+      "groundOk": true,
+      "hudShowsSeason": true
+    },
+    {
+      "name": "03-hiver-neige",
+      "seconds": 25200,
+      "weather": "neige",
+      "season": "hiver",
+      "ground": "neige",
+      "file": "03-hiver-neige.jpg",
+      "read": {
+        "id": "hiver",
+        "label": "hiver",
+        "seconds": 25203,
+        "sol": {
+          "wetness": 0.097442,
+          "snow": 0.812089
+        },
+        "effet": {
+          "state": "neige",
+          "moveFactor": 0.85,
+          "trackSurface": "snow",
+          "label": "sol enneigé"
+        },
+        "weather": "neige"
+      },
+      "dom": {
+        "hud": "06 h 16 · jour · neige · hiver · sol enneigé · marée descendante −1.2 m · altitude 0 m",
+        "tint": "--isles-saison: rgb(190 210 235 / 0.080);",
+        "tintSeason": "hiver"
+      },
+      "tileUnderHunter": "grass",
+      "seasonOk": true,
+      "groundOk": true,
+      "hudShowsSeason": true
+    },
+    {
+      "name": "04-ete-brouillard",
+      "seconds": 10800,
+      "weather": "brouillard",
+      "season": "ete",
+      "ground": "sec",
+      "file": "04-ete-brouillard.jpg",
+      "read": {
+        "id": "ete",
+        "label": "été",
+        "seconds": 10803,
+        "sol": {
+          "wetness": 0,
+          "snow": 0
+        },
+        "effet": {
+          "state": "sec",
+          "moveFactor": 1,
+          "trackSurface": "grass",
+          "label": ""
+        },
+        "weather": "brouillard"
+      },
+      "dom": {
+        "hud": "06 h 19 · jour · brouillard · été · marée descendante −1.2 m · altitude 0 m",
+        "tint": "--isles-saison: rgb(215 195 95 / 0.060);",
+        "tintSeason": "été"
+      },
+      "tileUnderHunter": "grass",
+      "seasonOk": true,
+      "groundOk": true,
+      "hudShowsSeason": true
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance joueur. Météo forcée par le crochet QA ; le sol relit alors cette météo sur tout son historique.",
+  "spot": {
+    "x": 7485,
+    "z": 27961,
+    "kind": "grass",
+    "site": "1N.1"
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}
