@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "story": "ISLES-LOT-G",
+  "decision": "IA6",
+  "note": "Thar-Kesh sous trois formes (décision IA6). C'est le banni déjà nommé par la Bible (I-PNJ-16) et déjà présent dans l'archipel (islesBibleSuiteHuntersV1, route d'île en île, victimes et indices, combat quand il est pisté) : ce fichier ne crée pas un autre Bad Blood, il lui donne une mémoire du joueur, une progression, une traque entre les sorties, des rencontres ponctuelles et un duel final ritualisé. Design original de La Longue Chasse, pas un personnage de franchise. Il ne cible que le chasseur : ni enfant, ni civil désarmé (les victimes adultes de la suite restent ce qu'elles sont : des traces passées, pas des cibles de ce module). Heures de jeu de l'horloge du monde ; distances en mètres ; durées de combat en secondes. Valeurs proposées, à valider en recette.",
+  "rival": {
+    "id": "thar-kesh",
+    "name": "Thar-Kesh",
+    "motive": "Banni pour avoir tué des désarmés, il garde le masque rayé que le clan lui a laissé. Le chasseur qui relève ses traces devient sa proie à lui : il veut prouver qu'un exclu prend mieux qu'un chasseur du clan.",
+    "color": "#3b2c26",
+    "scale": 1.12
+  },
+  "code": {
+    "note": "Il ne vise que le chasseur. Les zones évitées portent des enfants (zone du lycée de Hollowpine) : aucune rencontre ni aucun signe n'y est posé.",
+    "avoidZones": [
+      "2.5",
+      "2.3"
+    ]
+  },
+  "stalk": {
+    "note": "Entre deux sorties il suit la piste du chasseur avec une sortie de retard (il va sur l'île que le chasseur vient de quitter). Après plusieurs sorties sans le croiser, il le rattrape sur l'île même.",
+    "catchUpAfterSorties": 3,
+    "texts": {
+      "arrives": "Radio des Îles : un canot volé a accosté cette nuit. Thar-Kesh est sur ton île.",
+      "here": "Tu reconnais l'entaille doublée de sa lame de poignet sur un tronc : Thar-Kesh est passé ici avant toi."
+    }
+  },
+  "signs": {
+    "perSortie": 2,
+    "max": 6,
+    "findMeters": 6,
+    "placeShare": 0.6,
+    "stealChance": 0.35,
+    "stealMinMeters": 80,
+    "maxStolenRemembered": 20,
+    "preyLabels": [
+      "un cerf",
+      "un sanglier",
+      "un jaguar",
+      "un alligator"
+    ],
+    "texts": {
+      "stolenPrey": "{prey} que tu avais abattu pend à une branche, dépecé sans rite, le crâne arraché. Ta marque de chasse est grattée et la sienne gravée par-dessus : il revendique ta prise.",
+      "stolenPreyAged": "Une carcasse, {prey}, pend à une branche, ouverte sans rite. Une marque griffée en travers de la tienne : il chasse sur ta piste et veut que tu le saches.",
+      "desecratedTrophy": "Un crâne taillé à l'image de {trophy} est planté à l'envers sur un pieu, rayé de deux entailles. Il connaît tes prises et les souille.",
+      "found": "Signe de Thar-Kesh relevé."
+    }
+  },
+  "encounters": {
+    "bossId": "thar-kesh-escarmouche",
+    "checkEveryHours": 2,
+    "base": 0.18,
+    "cooldownHours": 8,
+    "honor": [
+      {
+        "min": 0,
+        "factor": 0.5
+      },
+      {
+        "min": 150,
+        "factor": 0.8
+      },
+      {
+        "min": 400,
+        "factor": 1
+      },
+      {
+        "min": 800,
+        "factor": 1.3
+      }
+    ],
+    "alert": [
+      0.7,
+      0.8,
+      1,
+      1.25,
+      1.5,
+      1.7
+    ],
+    "islands": {
+      "solana": 1,
+      "hollowpine": 0.9,
+      "redmesa": 1.1,
+      "tallgrass": 1.1,
+      "highland": 1,
+      "saltmarsh": 1.2
+    },
+    "badBloodFactor": 0.6,
+    "spawnMeters": [
+      35,
+      50
+    ],
+    "seconds": 45,
+    "retreatHealth": 0.65,
+    "holdMargin": 0.05,
+    "leash": 140,
+    "phase": "affut",
+    "texts": {
+      "start": "Un trait de plasma claque à côté de toi. Thar-Kesh te teste, puis se fond dans le feuillage.",
+      "startAdaptedPlasma": "Thar-Kesh a appris ton canon : il garde un tronc entre vous et attend que tu t'approches.",
+      "startAdaptedBlade": "Thar-Kesh a appris tes lames : il te garde à distance et tire.",
+      "retreat": "Thar-Kesh rompt l'escarmouche et disparaît. Il reviendra mieux armé.",
+      "fled": "Tu as rompu le contact. Thar-Kesh te laisse partir : il a ce qu'il voulait voir.",
+      "fell": "La rencontre n'a jamais eu lieu."
+    }
+  },
+  "progression": {
+    "pointsPerSurvival": 2,
+    "pointsPerTrophy": 1,
+    "healthPerTier": 0.12,
+    "damagePerTier": 3,
+    "honorPerTier": 100,
+    "tiers": [
+      {
+        "points": 0,
+        "gear": []
+      },
+      {
+        "points": 4,
+        "gear": [
+          "filet"
+        ]
+      },
+      {
+        "points": 9,
+        "gear": [
+          "lance"
+        ]
+      },
+      {
+        "points": 15,
+        "gear": [
+          "canon-recalibre"
+        ]
+      }
+    ],
+    "gear": {
+      "filet": {
+        "label": "lanceur de filet volé",
+        "duel": false,
+        "attack": {
+          "id": "filet",
+          "label": "filet barbelé",
+          "range": 18,
+          "minRange": 4,
+          "cadence": 7,
+          "accuracy": 0.45,
+          "cloakedFactor": 0.6,
+          "movingFactor": 0.5
+        }
+      },
+      "lance": {
+        "label": "lance télescopique reforgée",
+        "duel": true,
+        "attack": {
+          "id": "lance",
+          "label": "lance télescopique",
+          "range": 4.5,
+          "minRange": 1.5,
+          "cadence": 1.9,
+          "accuracy": 0.6,
+          "cloakedFactor": 0.85,
+          "movingFactor": 0.85
+        }
+      },
+      "canon-recalibre": {
+        "label": "canon d'épaule recalibré",
+        "duel": false,
+        "attack": {
+          "id": "plasma-lourd",
+          "label": "canon d'épaule recalibré",
+          "range": 80,
+          "cadence": 3.4,
+          "accuracy": 0.5,
+          "cloakedFactor": 0.75,
+          "movingFactor": 0.7
+        }
+      }
+    },
+    "texts": {
+      "grew": "Thar-Kesh a survécu et s'est équipé : {gear}."
+    }
+  },
+  "memory": {
+    "note": "Il retient l'arme qui l'a blessé le plus souvent et s'en garde (dégâts reçus de cette arme × adaptFactor).",
+    "adaptMinHits": 6,
+    "adaptShare": 0.6,
+    "adaptFactor": 0.8
+  },
+  "duel": {
+    "bossId": "thar-kesh-duel",
+    "signsFound": 3,
+    "skirmishes": 2,
+    "contractsDone": 3,
+    "note": "Fin d'un arc de contrats : le duel est lancé quand le chasseur a relevé assez de signes, survécu à assez d'escarmouches et rempli assez de contrats. Il choisit le lieu sur l'île où il se trouve : un lieu sauvage, loin des civils.",
+    "sites": {
+      "solana": "11.4",
+      "hollowpine": "2.2",
+      "redmesa": "1S.1",
+      "tallgrass": "14.4",
+      "highland": "7.2",
+      "saltmarsh": "12.1"
+    },
+    "approachMeters": 45,
+    "leash": 110,
+    "cooldownHours": 24,
+    "phases": [
+      "lames",
+      "accule"
+    ],
+    "honor": 650,
+    "texts": {
+      "summoned": "Sur ta dernière prise, une lance plantée et un glyphe de lieu griffé dans le bois : Thar-Kesh t'attend à {place}.",
+      "start": "Thar-Kesh pose son canon d'épaule sur la pierre et frappe deux fois sa lame contre son masque rayé. Pas de témoin, pas de clan : lames contre lames.",
+      "won": "Thar-Kesh tombe sur le lieu qu'il avait choisi. Son masque rayé te revient : la traque est finie.",
+      "fled": "Tu quittes le lieu du défi. Thar-Kesh reprend son canon ; le défi tient toujours.",
+      "fallenOnTrail": "Thar-Kesh est tombé sur sa piste, avant le duel qu'il préparait."
+    },
+    "siteLabels": {
+      "11.4": "les ruines antiques de Solana",
+      "2.2": "la montagne du lac de Hollowpine",
+      "1S.1": "les canyons de Red Mesa",
+      "14.4": "le point d'eau de Tallgrass",
+      "7.2": "les falaises de Highland",
+      "12.1": "les bayous de Saltmarsh"
+    },
+    "trophy": {
+      "kind": "masque-raye-thar-kesh",
+      "label": "le masque rayé de Thar-Kesh",
+      "honor": 0
+    }
+  }
+}
