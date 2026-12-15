@@ -17,6 +17,7 @@ import {
 } from "../scripts/lib/runtime-audio-mimicry-20261209.mjs";
 import {RUNTIME_AUDIO_SOUND_V281 as currentSound, verifyRuntimeAudioSoundV281} from "../scripts/lib/runtime-audio-sound-v281.mjs";
 import {RUNTIME_AUDIO_COMPOSITION_20261210 as composedSound, verifyRuntimeAudioComposition20261210} from "../scripts/lib/runtime-audio-composition-20261210.mjs";
+import {RUNTIME_AUDIO_FIELD_20261215 as field, runtimeAudioFieldPins20261215} from "../scripts/lib/runtime-audio-field-20261215.mjs";
 import {GameAudio} from "../app/game/sound.ts";
 import {BIOMASK_SFX_SYNTH_V1, biomaskLifecycleSfxV1} from "../app/game/biomaskPresentationV1.ts";
 
@@ -26,7 +27,9 @@ const git = args => gitBytes(args).toString("utf8").trim();
 const bytesFor = pin => gitBytes(["cat-file", "blob", pin.gitBlob]);
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 const blob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
-const currentBytes = await fs.readFile(path.join(root, admission.path));
+const currentBytes = bytesFor(admission.current);
+const fieldBytes = await fs.readFile(path.join(root, admission.path));
+const fieldManifest = { path: admission.path, ...field.current };
 const previousInput = {
   historicalPin: { path: oldAdmission.path, bytes: oldAdmission.previous.bytes, sha256: oldAdmission.previous.sha256 },
   historicalBytes: bytesFor(oldAdmission.previous), previousBytes: bytesFor(oldAdmission.current),
@@ -34,7 +37,7 @@ const previousInput = {
   scriptBytes: bytesFor(previousGeneration.script), soundBytes: bytesFor(previousGeneration.sound),
 };
 const input = {
-  previousInput, currentBytes, headGitBlob: git(["rev-parse", "HEAD:" + admission.path]),
+  previousInput, currentBytes, headGitBlob: git(["rev-parse", admission.sourceCommit + ":" + admission.path]),
   scriptBytes: bytesFor(admission.script),
   soundBytes: bytesFor(admission.sound),
 };
@@ -44,6 +47,7 @@ const atomicInput = {
   sourceCommitBytes: gitBytes(["cat-file", "commit", atomic.sourceCommit]),
 };
 const pins = runtimeAudioRecordingPins20261209(currentBytes, previousInput.currentBytes);
+const fieldPins = runtimeAudioFieldPins20261215(fieldBytes, currentBytes, previousInput.currentBytes);
 
 async function mounted(t) {
   const audioRoot = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-mimicry-audio-test-"));
@@ -64,7 +68,7 @@ test("the 81-slot publication is tied to its exact PR parent, producer and three
   assert.equal(git(["rev-parse", admission.sourceParent + ":" + admission.path]), previousGeneration.current.gitBlob);
   for (const pin of [{ path: admission.path, ...admission.current }, admission.script, admission.sound]) {
     assert.equal(git(["rev-parse", admission.sourceCommit + ":" + pin.path]), pin.gitBlob);
-    const currentPin = pin.path === admission.script.path ? atomic.script : pin.path === admission.sound.path ? composedSound.sound : pin;
+    const currentPin = pin.path === admission.script.path ? atomic.script : pin.path === admission.sound.path ? field.sound : fieldManifest;
     assert.equal(git(["rev-parse", "HEAD:" + currentPin.path]), currentPin.gitBlob);
   }
   assert.equal(pins.length, 41);
@@ -76,7 +80,7 @@ test("the 81-slot publication is tied to its exact PR parent, producer and three
   }
 });
 
-test("the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings", async () => {
+test("the actual GameClient preflight binds HEAD to 81 slots, 41 historical recordings and 26 field renders", async () => {
   const workflow = await fs.readFile(path.join(root, ".github/workflows/hunt-closure-v112.yml"), "utf8");
   const step = workflow.slice(workflow.indexOf("- name: Materialize and verify the original assets actually used by this recipe"));
   const body = step.match(/node --input-type=module <<'NODE'\n([\s\S]*?)\n          NODE/)?.[1].replace(/^          /gm, "");
@@ -85,10 +89,13 @@ test("the actual GameClient workflow preflight binds HEAD to 81 slots and all 41
   assert.equal(halves.length, 2, "run the real preflight before any checkout mutation");
   const observed = JSON.parse(execFileSync(process.execPath, ["--input-type=module"], {
     cwd: root, encoding: "utf8", timeout: 60000,
-    input: halves[0] + "\nconsole.log(JSON.stringify({recordings:recordingPins.length,manifest:assets.find(row=>row.path===trackedCatalog),source:audio.sourceCommit,oldAssets:index.assets.length,preparedAssets:seen.size,producer:atomicAudio.script.gitBlob,producerSource:atomicAudio.sourceCommit}));\n",
+    input: halves[0] + "\nconsole.log(JSON.stringify({recordings:recordingPins.length,audioAssets:recordingPins.map(pin=>{const {path,bytes,sha256}=assets.find(row=>row.path===pin.path);return {path,bytes,sha256};}),manifest:assets.find(row=>row.path===trackedCatalog),source:audio.sourceCommit,oldAssets:index.assets.length,preparedAssets:seen.size,producer:atomicAudio.script.gitBlob,producerSource:atomicAudio.sourceCommit}));\n",
   }));
-  assert.equal(observed.recordings, 41);
-  assert.deepEqual(observed.manifest, { path: admission.path, ...admission.current });
+  assert.equal(observed.recordings, 67);
+  assert.equal(fieldPins.length, 67);
+  for (const pin of pins) assert.deepEqual(fieldPins.find(row => row.path === pin.path), pin);
+  assert.deepEqual(observed.audioAssets, fieldPins.map(({path, bytes, sha256}) => ({path, bytes, sha256})));
+  assert.deepEqual(observed.manifest, fieldManifest);
   assert.equal(observed.source, admission.sourceCommit);
   assert.equal(observed.producer, atomic.script.gitBlob);
   assert.equal(observed.producerSource, atomic.sourceCommit);
@@ -152,7 +159,7 @@ test("the atomic producer transition binds its exact source tree, parent and cur
   for (const pin of [{ path: admission.path, ...admission.current }, admission.sound]) {
     assert.equal(git(["rev-parse", atomic.sourceParent + ":" + pin.path]), pin.gitBlob);
     assert.equal(git(["rev-parse", atomic.sourceCommit + ":" + pin.path]), pin.gitBlob);
-    const headPin = pin.path === admission.sound.path ? composedSound.sound : pin;
+    const headPin = pin.path === admission.sound.path ? field.sound : fieldManifest;
     assert.equal(git(["rev-parse", "HEAD:" + headPin.path]), headPin.gitBlob);
   }
 });
@@ -269,8 +276,8 @@ test("the V280 source continuation still requires the historical pins and every 
 });
 
 const composedSoundInput = {
-  soundBytes: await fs.readFile(path.join(root, composedSound.sound.path)),
-  headSoundGitBlob: git(["rev-parse", "HEAD:" + composedSound.sound.path]),
+  soundBytes: bytesFor(composedSound.sound),
+  headSoundGitBlob: git(["rev-parse", composedSound.sourceCommit + ":" + composedSound.sound.path]),
   sourceCommitBytes: gitBytes(["cat-file", "commit", composedSound.sourceCommit]),
 };
 
@@ -378,4 +385,14 @@ test("procedural biomask cues keep suspended transport silent and never duplicat
     for (const id of ids) audio.playSfx(id);
     assert.deepEqual(requests, ids);
   } finally { audio.dispose(); }
+});
+
+test("field audio rejects changes to a field clip, its metadata or a historical input", () => {
+  const damaged = Buffer.from(fieldBytes);
+  const marker = damaged.indexOf("/field.wav");
+  assert.ok(marker > 0);
+  damaged[marker + 1] ^= 1;
+  assert.throws(() => runtimeAudioFieldPins20261215(damaged,currentBytes,previousInput.currentBytes), /SHA256 changed/);
+  assert.throws(() => runtimeAudioFieldPins20261215(fieldBytes,currentBytes.subarray(1),previousInput.currentBytes));
+  assert.equal(fieldPins.filter(pin=>pin.path.endsWith("/field.wav")).length,26);
 });
