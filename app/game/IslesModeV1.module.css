@@ -444,4 +444,29 @@
 /* ISLES-LOT-L: armoury toggle under the « Bible » one; in the Bio-mask layout it shows only with the clan drawer open. */
 .armurerieToggle { position: absolute; right: 12px; bottom: 116px; z-index: 3; padding: 5px 12px !important; font-size: 12px; }
 .play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=clan]) .armurerieToggle{display:none}
-.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 190px);right:8px}
+/* ISLES-LOT-P: the drawer rail (right:8px, centred, z-index 5) covered the toggle placed at right:8px, so a pointer never
+   reached it (Playwright: « <span>Clan</span> … intercepts pointer events »). It sits left of the « Bible » toggle, clear of
+   the rail and under the clan box (right:76px, bottom:118px); on short screens, where the rail climbs to the top, just below it. */
+.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:84px;right:76px}
+@media(max-height:480px){.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 190px);right:8px}}
+/* ISLES-LOT-P (I-SC-01): a right-hand field panel (« Fil de chasse » F5, armoury, wristcomp, squad) never covers the story
+   line: the scene dialog, the subtitle and the altar dialog re-centre in the free band left of the panel and may take a third
+   line. Below 721px the panel is a full-screen sheet and keeps covering everything, as before. */
+.play{--isles-field-panel-w:min(470px,calc(100% - 24px))}
+@media(min-width:721px) and (max-width:899px){.play{--isles-field-panel-w:44%}.fieldPanel{width:var(--isles-field-panel-w)}}
+@media(min-width:721px){
+  .play:has(.fieldPanel) :is([data-isles-scene],[data-isles-suite-subtitle],[data-isles-hud-caption],[data-isles-gray-choice]){left:calc((100% - var(--isles-field-panel-w) - 12px) / 2);
+    width:auto;min-width:0;max-width:calc(100% - var(--isles-field-panel-w) - 48px)}
+  .play:has(.fieldPanel) :is([data-isles-scene] p,[data-isles-suite-subtitle],[data-isles-hud-caption]){-webkit-line-clamp:3}
+}
+/* ISLES-LOT-Q (recette du lot P, D1 et D3): with context cards up (« En cours : battue… », « Cordon d'ARGOS »), the scene
+   dialog and the subtitle leave them their column: the cards keep at most --ih-context-w on the left, and the story line is
+   centred in the free band on their right (left of the drawer rail), so the two never overlap. With a field panel open the
+   rule of ISLES-LOT-P (I-SC-01) keeps the story line left of the panel instead. */
+.play{--ih-context-w:min(300px,32vw)}
+.play[data-isles-hud-layout=biomask]:has([data-isles-scene],[data-isles-suite-subtitle]) .contextStack{max-width:var(--ih-context-w);min-width:0}
+.play[data-isles-hud-layout=biomask]:has([data-isles-hud-context-stack]>*):not(:has(.fieldPanel)) :is([data-isles-scene],[data-isles-suite-subtitle]){
+  left:calc(var(--ih-context-w) + 24px + (100% - var(--ih-context-w) - 100px) / 2);max-width:calc(100% - var(--ih-context-w) - 100px)}
+/* ISLES-LOT-Q (D2): the armoury opens over the clan drawer; the clan panel behind it is hidden while the armoury is open
+   (its « Appeler le vaisseau » no longer shows under the armoury). Closing the armoury brings the drawer back as it was. */
+.play:has([data-isles-armurerie-panel]) .clanDrawer [data-isles-bible]{display:none}

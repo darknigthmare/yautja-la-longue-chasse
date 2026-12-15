@@ -265,6 +265,8 @@ import {ISLES_ARMURERIE_RULES_V1, echangerIslesClanV1, entretenirIslesVaisseauV1
   islesArmurerieVueV1, islesVaisseauEtatV1, normalizeIslesArmurerieV1, retirerIslesPieceV1, servirIslesClanV1, synchroniserIslesArmurerieV1, vieillirIslesVaisseauV1,
   volIslesVaisseauV1, type IslesArmurerieSaveV1, type IslesArmurerieVueV1} from "./isles/islesArmurerieEchangesV1";
 import {IslesArmureriePanelV1, type IslesArmurerieCommandV1} from "./isles/IslesArmureriePanelV1";
+// ISLES-LOT-P: QA only, the helpers of the hooks qaReveal, perches and interiorOrigin (window.__islesV1).
+import {islesQaInteriorOriginV1, islesQaPerchesV1, islesQaRevealV1} from "./isles/islesQaLotPV1";
 import {createIslesBibleSuiteUiV1, islesBibleSuiteEntitiesV1, islesBibleSuitePanelViewV1, islesBibleSuiteUiStepV1, islesSuiteQualityV1, type IslesBibleSuiteHudV1,
   type IslesBibleSuitePanelViewV1, type IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
 import IslesBibleSuitePanel, {IslesBibleSuiteStrip, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
@@ -321,8 +323,14 @@ import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
 // ISLES-LOT-A (LD3, LD10): notches of the stands seen through the Bio-mask, cues of the hunt only in context.
 import reperesJson from "./data/islesLieuxReperesV1.json";
-import {islesAffutsDeChasseV1, islesEntailleCouleurV1, islesEntaillesV1, islesEntaillesVisiblesV1, islesRepereVisibleV1,
-  type IslesEntailleV1, type IslesEntaillesRulesV1, type IslesReperesV1} from "./isles/islesLieuxReperesV1";
+import {islesAffutsDeChasseV1, islesEntailleCouleurV1, islesEntaillesV1, islesEntaillesVisiblesV1, islesInterieursGenresDuMondeV1, islesPorteInterieurGenereV1, islesRepereVisibleV1,
+  type IslesEntailleV1, type IslesEntaillesRulesV1, type IslesInterieurZoneV1, type IslesInterieursGenresRulesV1, type IslesReperesV1} from "./isles/islesLieuxReperesV1";
+// ISLES-LOT-Q: the generated insides of LD4 (buildings without a hand-made inside) join the registry of places.
+import builtVolumesJson from "./data/islesBuiltVolumesV1.json";
+import builtPlacesJson from "./data/islesBuiltPlacesV1.json";
+import type {IslesBuiltInteriorRulesV1} from "./isles/islesBuiltInteriorsV1";
+import type {IslesBuiltVolumeRulesV1} from "./isles/islesBuiltVolumesV1";
+import type {IslesBuiltPlaceRulesV1} from "./isles/islesBuiltPlacesV1";
 import {islesTerrainHuntingGroundsV1, type IslesTerrainHuntRulesV1} from "./isles/islesTerrainPlacesV1";
 
 type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
@@ -1176,8 +1184,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // The Bible suite's world (prepared once): its interiors and infra places join the registry of places below.
     const suiteWorld: IslesBibleSuiteWorldV1 | null = kind === "world" ? prepareSuiteWorldV1(seed) : null;
     const basePlaces = islesUndergroundPlacesV1();
-    const places = suiteWorld ? {...basePlaces, list: [...basePlaces.list, ...suiteWorld.underground.filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles
+    const handPlaces = suiteWorld ? {...basePlaces, list: [...basePlaces.list, ...suiteWorld.underground.filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles
       && !basePlaces.list.some(known => known.id === place.id))]} : basePlaces;
+    // LD4 wired (ISLES-LOT-Q): a zone whose place holds buildings and has no hand-made inside gets a generated one; the
+    // hand-made ones keep priority (their zones are left out). Its door is found on the real map once the world is built.
+    const generatedInsides = kind === "world" ? islesInterieursGenresDuMondeV1(reperesJson.interieurs as unknown as IslesInterieursGenresRulesV1,
+      builtInteriorsJson as unknown as IslesBuiltInteriorRulesV1, builtVolumesJson as unknown as IslesBuiltVolumeRulesV1, builtPlacesJson as unknown as IslesBuiltPlaceRulesV1,
+      [...archipelagoJson.islands, archipelagoJson.chain].flatMap(island => (island.zones as unknown as Omit<IslesInterieurZoneV1, "island">[]).map(zone => ({...zone, island: island.id}))),
+      new Set(handPlaces.list.flatMap(place => place.entrances.map(entrance => entrance.zone))), archipelagoJson.seed)
+      .filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles) : [];
+    const places = generatedInsides.length ? {...handPlaces, list: [...handPlaces.list, ...generatedInsides]} : handPlaces;
     // Filled by the generator when it asks for its columns (below); typed by assertion so that the callback assignment is seen.
     let cableRoute = null as IslesStoryCableRouteV2 | null;
     const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900,
@@ -1275,6 +1291,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Places below and inside (islesUndergroundV1): their entrances on the surface, and the place the hunter is in.
     let inside: {placeId: string; kind: IslesUndergroundKindV1; entrance: {x: number; z: number}} | null = null;
     const zoneCentre = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
+    // The door of each generated inside: the walkable tile against a building nearest to the centre of its zone.
+    for (const place of generatedInsides) {
+      const centre = zoneCentre(place.zone), entrance = place.entrances[0];
+      if (!centre || !entrance) continue;
+      const [ctx, ctz] = tileAtV1(map, centre.x, centre.z);
+      const door = islesPorteInterieurGenereV1((tx, tz) => tz < (archipelago?.surfaceDepth ?? map.depth) && isWalkableV1(map, tx, tz),
+        (tx, tz) => kindAtV1(map, tx, tz) === "building", ctx, ctz, 60);
+      if (door) { const at = tileCenterV1(map, door[0], door[1]); entrance.offset = [at.x - centre.x, at.z - centre.z]; }
+    }
     const entrances = archipelago?.underground ? islesUndergroundEntrancesV1(archipelago.underground, zoneCentre) : [];
     /** Where a mission step sees the hunter: inside a place, a step of a surface zone sees him at the entrance he came by
      * (the place lies far south, in its band: "leave the lodge" must not be done by going in). */
@@ -1485,6 +1510,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let scentNoteAt = -Infinity;
     /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
     let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
+    /** QA only (window.__islesV1.qaReveal): until this clock time, the unarmed adults near the hunter keep facing him. Never set for a player. */
+    let qaRevealUntil = -Infinity, qaRevealRadius = 0;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
@@ -1682,7 +1709,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const made = createIslesAsymMatchV1(asymLobby, roomModesRules);
       if (!made) return;
       asymNumber = (asymLobby.match % 100000) + 1; asymSeed = asymRandomSeed(); asymMatch = made; asymHolder = hunterId; asymSeq = 0; asymLastAt = performance.now() / 1000; asymSnapSentAt = asymLastAt;
-      asymExit = islesAsymExitV1(roomModesRules, {x: actor.x, z: actor.z, seed: asymSeed ^ 0x5bd1e995}); asymKnifeMine = false; asymResultLine = null;
+      asymExit = islesAsymExitV1(roomModesRules, {x: actor.x, z: actor.z, seed: asymSeed ^ 0x5bd1e995}, (x, z) => {
+        // ISLES-LOT-Q: the way out stands on dry, walkable ground of the surface (never at sea).
+        const [tx, tz] = tileAtV1(map, x, z);
+        return tz < (archipelago?.surfaceDepth ?? map.depth) && isWalkableV1(map, tx, tz);
+      }); asymKnifeMine = false; asymResultLine = null;
       asymLobby = {...asymLobby, phase: "running", match: asymNumber};
       client.send({type: "asymStart", match: asymNumber, exit: asymExit, state: islesAsymSnapOfV1(made)}); client.send({type: "asymLobby", lobby: asymLobby});
       note("La manche commence. " + roomModesRules.modes.asymetrique.rule);
@@ -2864,11 +2895,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const entaillesRules=reperesJson.entailles as unknown as IslesEntaillesRulesV1,entaillesInterdits=verticalite.interdits.stamps;
     const entaillesPerchProps=new Set(Object.values(verticalite.structures).map(spec=>spec.prop));
     const entailleSupport=(x:number,z:number)=>!!archipelago&&entaillesRules.supports.includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind);
+    // ISLES-LOT-Q: a notch without a support never lands on a street, a rail or in a building.
+    const entailleSol=(x:number,z:number)=>!!archipelago&&!["road","rail","building","roof"].includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind);
     let entaillesChasse:IslesEntailleV1[]|null=null,entaillesTile="",entaillesPerchoirs:IslesEntailleV1[]=[];
     const entaillesAutour=():IslesEntailleV1[]=>{
       if(!archipelago)return [];
-      entaillesChasse??=islesAffutsDeChasseV1(islesTerrainHuntingGroundsV1(natureJson.huntingGrounds as unknown as IslesTerrainHuntRulesV1,archipelagoJson as unknown as IslesArchipelagoSourceV1),
-        id=>archipelago.sites.find(site=>site.id===id)?.stamp??null).flatMap(affut=>islesEntaillesV1(entaillesRules,affut,archipelagoJson.seed,entaillesInterdits,entailleSupport));
+      entaillesChasse??=islesAffutsDeChasseV1(islesTerrainHuntingGroundsV1(natureJson.huntingGrounds as unknown as IslesTerrainHuntRulesV1,archipelagoJson as unknown as IslesArchipelagoSourceV1,
+        // ISLES-LOT-Q: never an affût on a street, a rail or in a building.
+        (x,z)=>!["road","rail","building","roof","wall"].includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind)),
+        id=>archipelago.sites.find(site=>site.id===id)?.stamp??null).flatMap(affut=>islesEntaillesV1(entaillesRules,affut,archipelagoJson.seed,entaillesInterdits,entailleSupport,entailleSol));
       const [tx,tz]=tileAtV1(map,actor.x,actor.z),key=tx+":"+tz;
       if(key!==entaillesTile&&map.sample){
         entaillesTile=key;entaillesPerchoirs=[];
@@ -2876,7 +2911,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         for(let dz=-reach;dz<=reach;dz++)for(let dx=-reach;dx<=reach;dx++){
           const prop=(map.sample(tx+dx,tz+dz) as {prop?:string}).prop;
           if(prop&&entaillesPerchProps.has(prop))entaillesPerchoirs.push(...islesEntaillesV1(entaillesRules,{id:"perchoir:"+(tx+dx)+":"+(tz+dz),
-            x:(tx+dx+.5)*map.tileMeters,z:(tz+dz+.5)*map.tileMeters},archipelagoJson.seed,entaillesInterdits,entailleSupport));
+            x:(tx+dx+.5)*map.tileMeters,z:(tz+dz+.5)*map.tileMeters},archipelagoJson.seed,entaillesInterdits,entailleSupport,entailleSol));
         }
       }
       const near=entaillesRules.porteeMetres+entaillesRules.distanceMetres[1];
@@ -3555,6 +3590,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const civilRules = islesCivilsPeopleRulesV1(islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules,
           ISLES_CIVILS_MEMOIRE_V1, vieResidents as unknown as IslesCivilsResidentsV1, living.civilsMemoire, islesCivilsZoneAtV1(archipelago, actor.x, actor.z), worldHour() * 60,
           !islesPeopleDayV1(worldHour() % 24), archipelago.sites);
+        if (seconds < qaRevealUntil) living.people = {...living.people, people: islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius).people};
         const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
           noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
@@ -5139,7 +5175,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if(at.visible)wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state});}
       // Names never cover each other nor slide under the top bar.
       const bar = labelLayer.parentElement?.querySelector("header")?.getBoundingClientRect(), layer = labelLayer.getBoundingClientRect();
-      const placed = spreadLabelsV1(wanted, {top: (bar ? bar.bottom - layer.top : 0) + 22, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140});
+      const placed = spreadLabelsV1(wanted, {top: (bar ? bar.bottom - layer.top : 0) + 22, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140,
+        // ISLES-LOT-Q: a marker (« FOUILLE ») is kept whole inside the screen.
+        width: layer.width || undefined, margin: 8});
       while (labelLayer.children.length < placed.length) labelLayer.appendChild(document.createElement("span"));
       [...labelLayer.children].forEach((node, i) => {
         const span = node as HTMLSpanElement, label = placed[i];
@@ -5588,6 +5626,21 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Places below and inside: the entrances on the surface, the place the hunter is in, and G at a doorway (recipe).
         entrances: () => entrances.map(item => ({place: item.place.id, kind: item.place.kind, label: item.label, x: item.x, z: item.z})),
         inside: () => inside ? {...inside} : null,
+        // ISLES-LOT-P (QA only): the origin of the inside the hunter is in, or of any place by its id (hand-made or generated).
+        interiorOrigin: (placeId?: string) => { const id = placeId ?? inside?.placeId; return id ? {...islesQaInteriorOriginV1(id, new Set(suiteWorld?.underground.map(place => place.id) ?? [])),
+          inside: inside?.placeId === id, kind: archipelago?.underground?.places.find(place => place.id === id)?.kind ?? null} : null; },
+        // ISLES-LOT-P (QA only): the hunter uncloaks and the unarmed adults within `radius` m face him for `holdSeconds`
+        // (children, minors and armed people are never turned); the people's own perception then decides who sees him.
+        qaReveal: (radius = 40, holdSeconds = 6) => { if (!living) return null; actor = {...actor, cloaked: false};
+          qaRevealRadius = Math.max(0, radius); qaRevealUntil = seconds + Math.max(0, holdSeconds);
+          const turned = islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius);
+          living.people = {...living.people, people: turned.people}; return {turned: turned.turned, until: qaRevealUntil}; },
+        // ISLES-LOT-P (QA only): the game clock jumps `days` whole days (1 to 30); the populations of the ecosystem (vie,
+        // écosystème V2) catch up on the next frames, as after a long absence.
+        qaAdvanceEcoDays: (days = 1) => { const n = Math.max(1, Math.min(30, Math.floor(days))), before = living?.vie.pop.days ?? null;
+          seconds += n * 24 * freeRules.clock.realSecondsPerHour; return {days: n, popDaysBefore: before, hour: worldHour()}; },
+        // ISLES-LOT-P (QA only): the affûts of the hunting grounds and the perches near the hunter, with their notches.
+        perches: (radius = 2000) => { entaillesAutour(); return islesQaPerchesV1(entaillesPerchoirs.concat(entaillesChasse ?? []), actor, radius); },
         doorway: () => passDoorway(),
         // The networks V2 (lot M): the ways in, the passage within reach and the state below ground (recipe).
         souterrains: () => ({accesses: souterrainAccesses.length, near: souterrainPassage(), here: souterrainHere()}),
