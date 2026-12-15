@@ -307,7 +307,8 @@ import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type Infestat
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
 import {IslesInfestationCardV1, IslesInfestationCarnetPanelV1, IslesInfestationPanelV1, type IslesInfestationRoomCommandV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
-import {infestationCordonStageV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
+import {infestationCordonStageV1, infestationCountsInEcosystemV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, infestationOutbreakApplyV1, infestationOutbreakOverV1, infestationOutbreakStartV1,
+  ISLES_INFESTATION_CHRONOLOGY_RULES_V1, type InfestationOutbreakV1} from "./isles/islesInfestationKitChronologyV1";
 import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
 // Lots I1 + I2 (Story ISLES-INFESTATION-I1-I2): the close of the rite (honour, career, trophies of the ship, cosmetics, bestiary).
 import {closeIslesInfestationRiteV1, createIslesInfestationWatchMemoryV1, infestationRoomLedgerV1, islesInfestationBestiaryOfV1, islesInfestationCarnetV1,
@@ -2049,10 +2050,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       } catch { return null; }
     })();
     // The game chosen at the menu; in the free hunt of the archipelago, the rare night event may start one later (see the roll below).
+    /** The mode apart has no effect on the archipelago: its kills never reach `ecosystemV1` (doc section 1, (a)). */
+    const standaloneRiteQuiet = !!infestationChoice && !infestationCountsInEcosystemV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, "standalone");
     let infestation: IslesInfestationSessionV1 | null = infestationChoice
       ? makeInfestation(infestationChoice.settings, infestationChoice.resume && islesInfestationSaveResumableV1(worldProfile?.infestationV1) ? worldProfile?.infestationV1 : undefined, true) : null;
-    /** The free-hunt event under way: a nest, not the rite (its eggs are capped, its end only closes the event). */
-    let infestationEvent: {eggs: number; capped: boolean} | null = null, infestationRollAt = -Infinity, qaForceInfestationEvent = false;
+    /** The free-hunt event under way: a nest, not the rite (its eggs are capped, no resin defeat, gone at dawn; its end only closes the event). */
+    let infestationEvent: InfestationOutbreakV1 | null = null, infestationRollAt = -Infinity, qaForceInfestationEvent = false;
     let infestationResinView: IslesInfestationResinViewV1[] = [], infestationMarkers: {id: string; x: number; z: number; tone: string}[] = [];
     const infestationCaptions: {text: string; at: number}[] = [];
     // Infestation in a room (islesInfestationRoomLinkV1): the host of the room (the eldest) runs the only game that counts;
@@ -3535,7 +3538,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             surfaceAt: (x, z) => islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))).trackSurface ?? "default"});
           living.trackText = islesVieNearestTrackV1(living.vie, vieRules, actor);
           // The profile keeps the populations of each new game day (written with the next save).
-          if (worldProfile && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
+          if (worldProfile && !standaloneRiteQuiet && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
@@ -3815,7 +3818,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed && hit.species && struck && !legend) {
               const islandOf = archipelago.placeAt(struck.x, struck.z)?.islandId;
               const member = islesVieMemberV1(vieRules, struck, faunaGroupSizes(living.fauna).get(struck.group) ?? 1, worldHour() / 24);
-              if (islandOf) {
+              // The mode apart (Infestation from the menu) leaves the populations of the archipelago as they were.
+              if (islandOf && !standaloneRiteQuiet) {
                 const lost = islesVieKillV1(living.vie, vieRules, {islandId: islandOf, species: hit.species, role: member.role});
                 living.vie = lost.state; faultHonor = lost.honor;
                 // Lot H: the zone loses its share and keeps the body as a carcass for the scavengers.
@@ -4568,16 +4572,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               seederPace: ISLES_INFESTATION_RULES_V1.settings.defaults.seederPace, population: ISLES_INFESTATION_RULES_V1.settings.defaults.population, hour: Math.floor(hourNow % 24),
               weather: ISLES_INFESTATION_RULES_V1.settings.defaults.weather, season: ISLES_INFESTATION_RULES_V1.settings.defaults.season}, undefined, false);
             if (infestation) {
-              infestationEvent = {eggs: scale.eggs, capped: false};
+              infestationEvent = infestationOutbreakStartV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {worldDay: Math.floor(hourNow / 24), hour: hourNow % 24, scale});
               infestationAudio = new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
                 () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; });
               note(roll.announce || ISLES_INFESTATION_CHRONOLOGY_RULES_V1.freeHunt.announce);
             }
           }
         }
-        // The event lays a nest: once the seeder has landed, its reserve is cut to the eggs of the event.
-        if (infestation && infestationEvent && !infestationEvent.capped && infestation.game.core.seeder.phase !== "orbit") {
-          infestation.game.core.seeder.reserve = Math.min(infestation.game.core.seeder.reserve, infestationEvent.eggs); infestationEvent.capped = true;
+        // The event lays a nest: no defeat by the resin, and once the seeder has landed its reserve is cut to the eggs of the event.
+        if (infestation && infestationEvent) infestationOutbreakApplyV1(infestationEvent, infestation.game.core);
+        // The nest lives one night: at dawn it is gone, without victory nor defeat (doc section 3).
+        if (infestation && infestationEvent && !infestation.game.core.outcome && infestationOutbreakOverV1(infestationEvent, worldHour())) {
+          note("L’aube se lève : le foyer s’est éteint, il n’en reste rien.");
+          infestation = null; infestationEvent = null; infestationResinView = []; infestationMarkers = []; worldDirty = true;
         }
         // Infestation in a room: the frame of the channel, before the game steps (islesInfestationRoomLinkV1).
         infestationRoomFrame = null; infestationRoomHost = true;
@@ -4639,8 +4646,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (out.trackerEnergy) { actor = {...actor, cloakEnergy: Math.max(0, actor.cloakEnergy - out.trackerEnergy)}; equipment.energy = actor.cloakEnergy; }
           if (out.hunterDamage > 0 && alive) { living.health -= receiveHunterHitV3(out.hunterDamage, undefined); living.hurtAt = seconds; }
           for (const gone of out.removed) {
-            if (gone.person) living.people = islesPeopleRemoteDeathV1(living.people, gone.id);
-            else living.fauna = islesFaunaRemoteDeathV1(living.fauna, gone.id);
+            if (gone.person) { living.people = islesPeopleRemoteDeathV1(living.people, gone.id); continue; }
+            // A nest of the free hunt counts its kills in the populations of the archipelago; the mode apart never does.
+            const struck = infestationEvent && infestationCountsInEcosystemV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, "freeHunt") ? living.fauna.animals.find(animal => animal.id === gone.id) : undefined;
+            const islandOf = struck ? archipelago?.placeAt(struck.x, struck.z)?.islandId : undefined;
+            if (struck && islandOf) {
+              const member = islesVieMemberV1(vieRules, struck, faunaGroupSizes(living.fauna).get(struck.group) ?? 1, worldHour() / 24);
+              living.vie = islesVieKillV1(living.vie, vieRules, {islandId: islandOf, species: struck.species, role: member.role}).state;
+              islesEcosystemeKillV2(ecoV2, ecoV2Rules, {islandId: islandOf, species: struck.species, x: struck.x, z: struck.z, hours: worldHour(), seconds});
+              if (worldProfile) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); worldDirty = true; }
+            }
+            living.fauna = islesFaunaRemoteDeathV1(living.fauna, gone.id);
           }
           for (const message of out.messages) note(message);
           infestationMarkers = (infestation.trackerView?.markers ?? []).filter(marker => marker.kind !== "resin-edge").map(marker => ({id: marker.id, x: marker.x, z: marker.z, tone: marker.tone}));
