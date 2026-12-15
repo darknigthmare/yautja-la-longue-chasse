@@ -107,15 +107,22 @@ const lerp = (range: [number, number], r: number): number => range[0] + (range[1
  * eight bearings are tried for each mark, then the first is kept. None near a place of children (`interdits`).
  */
 export function islesEntaillesV1(rules: IslesEntaillesRulesV1, affut: IslesAffutV1, seed: number, interdits: readonly string[],
-  fits?: (x: number, z: number) => boolean): IslesEntailleV1[] {
+  fits?: (x: number, z: number) => boolean, allowed?: (x: number, z: number) => boolean): IslesEntailleV1[] {
   if (affut.stamp && interdits.includes(affut.stamp)) return [];
   const marks: IslesEntailleV1[] = [];
   for (let n = 0; n < rules.parAffut; n++) {
     const key = affut.id + ":" + n, distance = lerp(rules.distanceMetres, hashText(key + ":d", seed));
     const first = hashText(key + ":a", seed) + n / rules.parAffut;
     const at = (attempt: number): Pt => { const angle = (first + attempt / 8) * Math.PI * 2; return [affut.x + Math.sin(angle) * distance, affut.z + Math.cos(angle) * distance]; };
-    let [x, z] = at(0);
-    if (fits) for (let attempt = 0; attempt < 8; attempt++) { const [tx, tz] = at(attempt); if (fits(tx, tz)) { x = tx; z = tz; break; } }
+    let [x, z] = at(0), found = !fits;
+    if (fits) for (let attempt = 0; attempt < 8; attempt++) { const [tx, tz] = at(attempt); if (fits(tx, tz)) { x = tx; z = tz; found = true; break; } }
+    // ISLES-LOT-Q: without a support, the notch still never lands on forbidden ground (a street, a rail, a building);
+    // when no direction is allowed, this notch is not carved.
+    if (!found && allowed) {
+      let ok = false;
+      for (let attempt = 0; attempt < 8 && !ok; attempt++) { const [tx, tz] = at(attempt); if (allowed(tx, tz)) { x = tx; z = tz; ok = true; } }
+      if (!ok) continue;
+    }
     const yaw = Math.atan2(affut.x - x, affut.z - z), traits: IslesEntailleV1["traits"] = [];
     for (let i = 0; i < rules.traits; i++) {
       // The strokes grow toward the stand: the last one, nearest to it, is the longest.

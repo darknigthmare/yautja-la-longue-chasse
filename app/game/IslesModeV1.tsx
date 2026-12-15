@@ -2830,13 +2830,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const entaillesRules=reperesJson.entailles as unknown as IslesEntaillesRulesV1,entaillesInterdits=verticalite.interdits.stamps;
     const entaillesPerchProps=new Set(Object.values(verticalite.structures).map(spec=>spec.prop));
     const entailleSupport=(x:number,z:number)=>!!archipelago&&entaillesRules.supports.includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind);
+    // ISLES-LOT-Q: a notch without a support never lands on a street, a rail or in a building.
+    const entailleSol=(x:number,z:number)=>!!archipelago&&!["road","rail","building","roof"].includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind);
     let entaillesChasse:IslesEntailleV1[]|null=null,entaillesTile="",entaillesPerchoirs:IslesEntailleV1[]=[];
     const entaillesAutour=():IslesEntailleV1[]=>{
       if(!archipelago)return [];
       entaillesChasse??=islesAffutsDeChasseV1(islesTerrainHuntingGroundsV1(natureJson.huntingGrounds as unknown as IslesTerrainHuntRulesV1,archipelagoJson as unknown as IslesArchipelagoSourceV1,
         // ISLES-LOT-Q: never an affût on a street, a rail or in a building.
         (x,z)=>!["road","rail","building","roof","wall"].includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind)),
-        id=>archipelago.sites.find(site=>site.id===id)?.stamp??null).flatMap(affut=>islesEntaillesV1(entaillesRules,affut,archipelagoJson.seed,entaillesInterdits,entailleSupport));
+        id=>archipelago.sites.find(site=>site.id===id)?.stamp??null).flatMap(affut=>islesEntaillesV1(entaillesRules,affut,archipelagoJson.seed,entaillesInterdits,entailleSupport,entailleSol));
       const [tx,tz]=tileAtV1(map,actor.x,actor.z),key=tx+":"+tz;
       if(key!==entaillesTile&&map.sample){
         entaillesTile=key;entaillesPerchoirs=[];
@@ -2844,7 +2846,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         for(let dz=-reach;dz<=reach;dz++)for(let dx=-reach;dx<=reach;dx++){
           const prop=(map.sample(tx+dx,tz+dz) as {prop?:string}).prop;
           if(prop&&entaillesPerchProps.has(prop))entaillesPerchoirs.push(...islesEntaillesV1(entaillesRules,{id:"perchoir:"+(tx+dx)+":"+(tz+dz),
-            x:(tx+dx+.5)*map.tileMeters,z:(tz+dz+.5)*map.tileMeters},archipelagoJson.seed,entaillesInterdits,entailleSupport));
+            x:(tx+dx+.5)*map.tileMeters,z:(tz+dz+.5)*map.tileMeters},archipelagoJson.seed,entaillesInterdits,entailleSupport,entailleSol));
         }
       }
       const near=entaillesRules.porteeMetres+entaillesRules.distanceMetres[1];

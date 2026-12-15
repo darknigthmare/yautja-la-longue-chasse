@@ -79,6 +79,14 @@ test('LD3 : un support (arbre, roche) est préféré quand il y en a un', () => 
   for (const mark of marks) assert.ok(mark.x > affut.x);
 });
 
+test('lot Q : sans support, une entaille ne tombe jamais sur un sol interdit (rue, rail, bâtiment)', () => {
+  const allowed = x => x < affut.x;
+  const marks = A.islesEntaillesV1(rules, affut, SEED, interdits, () => false, allowed);
+  assert.ok(marks.length > 0, 'les entailles restent posées quand un sol permis existe');
+  for (const mark of marks) assert.ok(allowed(mark.x, mark.z), 'jamais sur un sol interdit');
+  assert.deepEqual(A.islesEntaillesV1(rules, affut, SEED, interdits, () => false, () => false), [], 'aucune entaille sans sol permis');
+});
+
 test('LD3 : jamais près d\'un lieu d\'enfants', () => {
   for (const stamp of interdits) assert.deepEqual(A.islesEntaillesV1(rules, {...affut, stamp}, SEED, interdits), []);
 });
