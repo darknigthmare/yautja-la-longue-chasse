@@ -113,6 +113,9 @@ import {islesTerrainTideBoundsV1, islesTerrainTideStateV1, type IslesTerrainTide
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
 import ecosystemJson from "./data/islesEcosystemV1.json";
+import ecosystemeV2Json from "./data/islesEcosystemeV2.json";
+import {createIslesEcosystemeRulesV2, createIslesEcosystemeV2, exportIslesEcosystemeV2, islesEcosystemeGroupPresentV2, islesEcosystemeKillV2, islesEcosystemeReactV2,
+  islesEcosystemeSiteFromTilesV2, islesEcosystemeSteerV2, stepIslesEcosystemeV2, type IslesEcosystemeDataV2, type IslesEcosystemeEventV2} from "./isles/islesEcosystemeV2";
 import {createIslesVieFaunaV1, createIslesVieRulesV1, exportIslesViePopulationV1, islesVieFaunaRulesV1, islesVieFormPartsV1, islesVieKillV1, islesVieLabelV1, islesVieMemberV1,
   islesVieNearestTrackV1, stepIslesVieFaunaV1} from "./isles/islesVieFaunaV1";
 import type {IslesEcosystemDataV1, IslesEcosystemLivingV1} from "./isles/islesEcosystemV1";
@@ -326,6 +329,8 @@ const reversePeople = islesPeopleWithReactionsV2(livingJson.people as unknown as
 // The ecosystem of the archipelago (islesVieFaunaV1): 162 species, their populations, families and tracks; their looks too.
 const vieRules = createIslesVieRulesV1(livingJson as unknown as IslesEcosystemLivingV1, ecosystemJson as unknown as IslesEcosystemDataV1, livingLookJson as IslesLivingLookRulesV1);
 const livingLooks = createIslesLookCacheV1(vieRules.look);
+// Lot H (IA4): the ecosystem simulated by zones around the hunter (islesEcosystemeV2), on top of the populations by island.
+const ecoV2Rules = createIslesEcosystemeRulesV2(ecosystemeV2Json as unknown as IslesEcosystemeDataV2, vieRules.eco);
 // Road traffic of the streets around the hunter, boats at sea, residents and what each island knows (islesVieTrafficV1, islesVieResidentsV1).
 const vieRoadRules = trafficVieJson.road as unknown as IslesVieRoadRulesV1;
 const vieSeaRules = trafficVieJson.sea as unknown as IslesSeaRulesV1;
@@ -1554,6 +1559,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; }) : null;
     // The populations kept by the profile: the hunts of the earlier games still weigh on the islands.
     if (living && worldProfile?.ecosystemV1) living.vie = createIslesVieFaunaV1(vieRules, worldProfile.ecosystemV1);
+    // The zones around the hunter (lot H): those the earlier games left off balance come back from the profile.
+    const ecoV2 = createIslesEcosystemeV2(ecoV2Rules, seed, worldProfile?.ecosystemeV2);
+    const ecoV2Site = islesEcosystemeSiteFromTilesV2(ecoV2Rules, (x, z) => kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)));
+    const ecoV2Note = (events: readonly IslesEcosystemeEventV2[], near: {x: number; z: number}, note: (text: string) => void) => {
+      for (const event of events) if (event.type !== "vide" && event.type !== "retour" || Math.hypot(event.x - near.x, event.z - near.z) <= ecoV2Rules.data.zone.meters * 2) note(event.text);
+    };
     // What the islands know of the hunter, and the residents who died, from the earlier games.
     if (living && worldProfile?.residentsV1) living.residents = createIslesVieResidentsV1(worldProfile.residentsV1);
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
@@ -2776,7 +2787,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const fired = arsenal.events.includes("plasma");
         if (fired) living.plasmaAt = seconds;
         const faunaFrom = nowMs();
-        faunaRules = withoutGrayBeast(islesVieFaunaRulesV1(vieRules, living.vie, worldHour() / 24));
+        {
+          // The groups show up as their island (islesVieFaunaV1) and their zone around the hunter (lot H) allow.
+          const byIsland = islesVieFaunaRulesV1(vieRules, living.vie, worldHour() / 24), islandPresent = byIsland.presentV1;
+          faunaRules = withoutGrayBeast({...byIsland, presentV1: (group: Parameters<NonNullable<typeof islandPresent>>[0]) =>
+            (!islandPresent || islandPresent(group)) && islesEcosystemeGroupPresentV2(ecoV2, ecoV2Rules, group)});
+        }
         // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
@@ -2812,6 +2828,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note("Le vent porte votre odeur : " + islesVieLabelV1(vieRules, event.species) + " flaire l’air."); }
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
         }
+        // Lot H (IA4): the zones around the hunter, then the chain reactions (scavengers, betraying birds, blood).
+        let ecoV2Noise = 0;
+        {
+          const ecoFrom = nowMs(), hours = worldHour(), at = {x: actor.x, z: actor.z, islandId: islandId || null};
+          ecoV2Note(stepIslesEcosystemeV2(ecoV2, ecoV2Rules, {hours, hunter: at, siteAt: ecoV2Site}).events, actor, note);
+          const reacted = islesEcosystemeReactV2(ecoV2, ecoV2Rules, {hours, seconds, wind: scentWind,
+            hunter: {...at, bleeding: living.deadFor <= 0 && seconds - living.hurtAt <= ecoV2Rules.data.reactions.blood.hurtSeconds},
+            animals: living.fauna.animals, flushed: stepped.events.flatMap(event => event.type === "flushed" ? [event] : [])});
+          for (const order of reacted.steer) { const animal = living.fauna.animals.find(item => item.id === order.id); if (animal) islesEcosystemeSteerV2(animal, order); }
+          ecoV2Note(reacted.events, actor, note);
+          ecoV2Noise = reacted.noise;
+          spent("ecosystemeV2", ecoFrom);
+        }
         // The ecosystem: the populations reach the game day, the animals near the hunter lay their tracks.
         {
           const day = worldHour() / 24, sizes = faunaGroupSizes(living.fauna), daysBefore = living.vie.pop.days;
@@ -2822,13 +2851,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             surfaceAt: (x, z) => kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))});
           living.trackText = islesVieNearestTrackV1(living.vie, vieRules, actor);
           // The profile keeps the populations of each new game day (written with the next save).
-          if (worldProfile && living.vie.pop.days !== daysBefore) worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie);
+          if (worldProfile && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
         const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
+          // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
+          noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -3074,7 +3104,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               if (islandOf) {
                 const lost = islesVieKillV1(living.vie, vieRules, {islandId: islandOf, species: hit.species, role: member.role});
                 living.vie = lost.state; faultHonor = lost.honor;
-                if (worldProfile) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldDirty = true; }
+                // Lot H: the zone loses its share and keeps the body as a carcass for the scavengers.
+                ecoV2Note(islesEcosystemeKillV2(ecoV2, ecoV2Rules, {islandId: islandOf, species: hit.species, x: struck.x, z: struck.z, hours: worldHour(), seconds}).events, actor, note);
+                if (worldProfile) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); worldDirty = true; }
                 if (lost.honor) { living.honor -= lost.honor; if (worldProfile) { worldProfile.honor = Math.max(0, worldProfile.honor - lost.honor); worldDirty = true; } note(lost.text + " · honneur − " + lost.honor); }
                 if (lost.status) note(name + " : " + lost.status);
               }

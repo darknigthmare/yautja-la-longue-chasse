@@ -235,3 +235,10 @@ test('le nombre de zones reste borné : les zones revenues à l’équilibre par
   assert.equal(state.order.length, data.zone.maxZones);
   assert.ok(herbAt(state, at(0)) < 1, 'la zone chassée est gardée');
 });
+
+test('branchement minimal dans IslesModeV1 : pas, réactions, présence, prises, bruit des envols, profil', async () => {
+  const source = await readFile('app/game/IslesModeV1.tsx', 'utf8');
+  for (const call of ['stepIslesEcosystemeV2(ecoV2', 'islesEcosystemeReactV2(ecoV2', 'islesEcosystemeGroupPresentV2(ecoV2', 'islesEcosystemeKillV2(ecoV2',
+    'islesEcosystemeSteerV2(animal', 'Math.max(arsenal.noise||0, ecoV2Noise)', 'worldProfile.ecosystemeV2 = exportIslesEcosystemeV2', 'createIslesEcosystemeV2(ecoV2Rules, seed, worldProfile?.ecosystemeV2)', 'spent("ecosystemeV2"'])
+    assert.ok(source.includes(call), call);
+});
