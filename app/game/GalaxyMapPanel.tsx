@@ -74,10 +74,14 @@ import {
   stellarDrawerOpenV1,
   STELLAR_CHART_FIT_V1,
   STELLAR_CHART_FRAMING_IDENTITY_V1,
-  stellarChartFramingCachedV1,
   stellarHudCssVarsV1,
   stellarTopDrawerV1,
   stellarZoomedPointV1,
+  stellarGlyphCounterScaleV1,
+  stellarCompactHudV1,
+  stellarChartLayoutCachedV1,
+  stellarLabelNeedsLeaderV1,
+  type StellarLabelPlacementV1,
   type StellarChartPointV1,
   type StellarContextCardV1,
   type StellarRectV1,
@@ -1128,7 +1132,19 @@ export default function GalaxyMapPanel({
     portActive: portDockedV6,
   };
   // Drawers that no longer apply (level change, undock) close at render time.
-  const shownDrawers = reduceStellarDrawersV1(drawers, { type: "reconcile", context: hudContext });
+  const [hudLayout, setHudLayout] = useState<{ width: number; height: number; occluders: readonly StellarRectV1[] }>(
+    { width: 0, height: 0, occluders: [] });
+  // Glyph sizes in layout pixels (nodes, star, markers), for the label layout.
+  const [glyphSizes, setGlyphSizes] = useState<GlyphSizesV1>({ nodes: {}, star: null, markers: {} });
+  const nodeFullWidthsRef = useRef<Map<string, number>>(new Map());
+  const glyphSizesRef = useRef<GlyphSizesV1>({ nodes: {}, star: null, markers: {} });
+  // Phone in landscape: one drawer at a time, the chart keeps the rest of the view.
+  const compactHud = stellarCompactHudV1(hudLayout.height);
+  const reconciledDrawers = reduceStellarDrawersV1(drawers, { type: "reconcile", context: hudContext });
+  const shownDrawers = compactHud ? reduceStellarDrawersV1(reconciledDrawers, { type: "single" }) : reconciledDrawers;
+  useEffect(() => {
+    if (compactHud) dispatchDrawer({ type: "single" });
+  }, [compactHud, drawers]);
   const drawerOpen = (id: StellarDrawerIdV1) => stellarDrawerOpenV1(shownDrawers, id);
   const toggleDrawer = (id: StellarDrawerIdV1) => {
     if (suspendedRef.current) return;
@@ -1140,7 +1156,9 @@ export default function GalaxyMapPanel({
     chasses: portDockedV6,
     capteurs: orbitalEntries.some(entry => entry.near && !!entry.step),
   };
-  const previewItem = previewItemId ? items.find(item => item.id === previewItemId) ?? null : null;
+  // With Relevé open the card folds into the drawer: no hover preview, the locked target's actions only.
+  const cardFolded = drawerOpen("releve");
+  const previewItem = previewItemId && !cardFolded ? items.find(item => item.id === previewItemId) ?? null : null;
   const cardItem = previewItem ?? activeItem;
   const cardSector = state.level === "galaxy" ? GALAXY_NAVIGATION.sectors.find(({ id }) => id === cardItem?.id) ?? null : null;
   const cardSystem = state.level === "sector" ? selection.sector?.systems.find(({ id }) => id === cardItem?.id) ?? null : null;
@@ -1165,8 +1183,6 @@ export default function GalaxyMapPanel({
   // Chart framing: HUD surfaces (bar panels, map scale, open drawers, locked
   // card) are measured in stage pixels; the chart layer is then scaled/panned
   // just enough that no selectable point sits under them.
-  const [hudLayout, setHudLayout] = useState<{ width: number; height: number; occluders: readonly StellarRectV1[] }>(
-    { width: 0, height: 0, occluders: [] });
   const lockedCardRectRef = useRef<StellarRectV1 | null>(null);
   const measureHudLayout = useCallback(() => {
     const root = rootRef.current;
@@ -1199,6 +1215,32 @@ export default function GalaxyMapPanel({
     if (lockedCardRectRef.current) occluders.push(lockedCardRectRef.current);
     const next = { width: stage.clientWidth, height: stage.clientHeight, occluders };
     setHudLayout(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+    const sizes: GlyphSizesV1 = { nodes: {}, star: null, markers: {} };
+    stage.querySelectorAll<HTMLElement>(".galaxy-v10-node[data-node-id]").forEach(node => {
+      const id = node.dataset.nodeId ?? "";
+      // Full width is read while the subtitle shows; the compact width from the name alone.
+      if (node.dataset.labelCompact !== "true") nodeFullWidthsRef.current.set(id, node.offsetWidth);
+      const full = nodeFullWidthsRef.current.get(id) ?? node.offsetWidth;
+      const visual = node.querySelector<HTMLElement>(".galaxy-v10-node-visual");
+      const title = node.querySelector<HTMLElement>(".galaxy-v10-node-label strong");
+      // Not capped by the full width: a long name alone may be wider than the clamped node.
+      const compact = (visual?.offsetWidth ?? 58) + 9 + (title?.scrollWidth ?? full) + 10;
+      const anchor = Number.parseFloat(getComputedStyle(node).getPropertyValue("--node-anchor-x")) || 33;
+      sizes.nodes[id] = { width: full, compactWidth: compact, height: node.offsetHeight, anchor };
+    });
+    const star = stage.querySelector<HTMLElement>(".galaxy-v10-star");
+    // The star is centred on its layout position (translate −50 %): offsetLeft/Top are its centre in the node layer.
+    const layer = star?.offsetParent as HTMLElement | null | undefined;
+    if (star && layer && layer.offsetWidth > 0 && layer.offsetHeight > 0) {
+      sizes.star = { width: star.offsetWidth, height: star.offsetHeight,
+        x: Math.round(star.offsetLeft / layer.offsetWidth * 1000) / 10, y: Math.round(star.offsetTop / layer.offsetHeight * 1000) / 10 };
+    }
+    stage.querySelectorAll<HTMLElement>("[data-orbital-marker]").forEach(marker => {
+      if (marker.dataset.labelCompact !== "true") sizes.markers[marker.dataset.orbitalMarker ?? ""] = { width: marker.offsetWidth, height: marker.offsetHeight };
+      else sizes.markers[marker.dataset.orbitalMarker ?? ""] = glyphSizesRef.current.markers[marker.dataset.orbitalMarker ?? ""] ?? { width: 150, height: marker.offsetHeight };
+    });
+    glyphSizesRef.current = sizes;
+    setGlyphSizes(previous => JSON.stringify(previous) === JSON.stringify(sizes) ? previous : sizes);
   }, []);
   const cardLayoutKey = contextCard
     ? [contextCard.title, contextCard.actions.length, contextCard.facts.length, contextCard.status].join("|") + (contextCard.actions.length ? "" : "~")
@@ -1219,16 +1261,38 @@ export default function GalaxyMapPanel({
   const fitAnchorX = Math.round(mapAnchor.x / 2) * 2;
   const fitAnchorY = Math.round(mapAnchor.y / 2) * 2;
   const fitAnchor = { x: fitAnchorX, y: fitAnchorY };
-  const fitPoints: StellarChartPointV1[] = supportsFlight ? [
-    ...[...itemPositions.values()].map(point => stellarZoomedPointV1(point, fitAnchor, fitZoom)),
+  // Essential: the chart's nodes. Secondary: signal markers and the ship, never kept at a node's expense.
+  const fitPoints: StellarChartPointV1[] = supportsFlight
+    ? [...itemPositions.values()].map(point => stellarZoomedPointV1(point, fitAnchor, fitZoom)) : [];
+  const fitSecondary: StellarChartPointV1[] = supportsFlight ? [
     ...(orbitalDenial ? [] : orbitalEntries.flatMap(({ step }) => step ? [stellarZoomedPointV1(step.position, fitAnchor, fitZoom)] : [])),
     // The ship is drawn without the user zoom, at its own anchor.
     fitAnchor,
   ] : [];
-  // Memoised by value inside the HUD module: the search only reruns when the inputs change.
-  const chartFraming = supportsFlight && hudLayout.width > 0
-    ? stellarChartFramingCachedV1({ stage: hudLayout, points: fitPoints, occluders: hudLayout.occluders })
-    : STELLAR_CHART_FRAMING_IDENTITY_V1;
+  // Framing and labels are chosen together (memoised by value inside the HUD module): no node,
+  // name or marker over another nor under the HUD; the star and the locked target stay put.
+  const starLabel = state.level === "system" && glyphSizes.star
+    ? { id: "star", width: glyphSizes.star.width, height: glyphSizes.star.height, ...zoomedPosition(glyphSizes.star) } : null;
+  const chartLayout = supportsFlight && hudLayout.width > 0 ? stellarChartLayoutCachedV1({
+    fit: { stage: hudLayout, points: [...fitPoints, ...(starLabel ? [{ x: starLabel.x, y: starLabel.y }] : [])], secondary: fitSecondary, occluders: hudLayout.occluders },
+    labels: {
+      zoom: mapZoom,
+      star: starLabel,
+      nodes: items.flatMap(item => {
+        const size = glyphSizes.nodes[item.id];
+        const position = itemPositions.get(item.id);
+        return size && position ? [{ id: item.id, ...zoomedPosition(position), ...size, locked: activeItem?.id === item.id }] : [];
+      }),
+      markers: orbitalDenial ? [] : orbitalEntries.flatMap(({ signal, step }) => {
+        const size = glyphSizes.markers[signal.id];
+        return step && size ? [{ id: signal.id, ...zoomedPosition(step.position), ...size, compactWidth: Math.min(size.width, 44) }] : [];
+      }),
+      preferCompact: compactHud,
+    },
+  }) : null;
+  const chartFraming = chartLayout?.framing ?? STELLAR_CHART_FRAMING_IDENTITY_V1;
+  const labelLayout = chartLayout?.labels ?? null;
+  const labelPlacements = labelLayout?.placements ?? {};
 
   return (
     <section ref={rootRef} className={`screen panel-screen galaxy-v10-screen ${orbitalStyles.frame} ${hudStyles.root}`}
@@ -1236,6 +1300,7 @@ export default function GalaxyMapPanel({
       aria-hidden={suspended || undefined} data-suspended={suspended}
       data-stellar-hud-v1 data-level={state.level}
       data-bottom-open={shownDrawers.bottom !== null}
+      data-compact-hud={compactHud || undefined}
       data-side-edge={shownDrawers.side ? STELLAR_DRAWERS_V1.find(({ id }) => id === shownDrawers.side)?.edge : undefined}
       data-side-wide={shownDrawers.side === "theatres" || undefined}
       style={stellarHudCssVarsV1() as CSSProperties}
@@ -1290,9 +1355,13 @@ export default function GalaxyMapPanel({
           {supportsFlight ? (
             <div className={hudStyles.chartFrame} data-stellar-chart-frame
               data-fits={chartFraming.fits} data-hidden-points={chartFraming.hidden}
-              data-framing-scale={chartFraming.scale}
-              style={{ transform: "translate(" + chartFraming.x + "px, " + chartFraming.y + "px) scale(" + chartFraming.scale + ")" }}>
+              data-framing-scale={chartFraming.scale} data-hidden-nodes={chartFraming.hiddenNodes}
+              data-label-collisions={labelLayout?.collisions ?? 0}
+              style={{ transform: "translate(" + chartFraming.x + "px, " + chartFraming.y + "px) scale(" + chartFraming.scale + ")",
+                "--atlas-glyph-counter": stellarGlyphCounterScaleV1(chartFraming.scale, chartFraming.glyph) } as CSSProperties}>
               <SpatialMap
+                labelPlacements={labelPlacements}
+                labelScale={mapZoom * chartFraming.scale}
                 level={state.level}
                 items={items}
                 activeItem={activeItem}
@@ -1329,7 +1398,9 @@ export default function GalaxyMapPanel({
                 <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
                   data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
                   aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
-                  style={{ left: zoomedPosition(step.position).x + "%", top: zoomedPosition(step.position).y + "%" }}
+                  data-label-compact={labelPlacements[signal.id]?.compact || undefined}
+                  style={{ left: "calc(" + zoomedPosition(step.position).x + "% + " + Math.round((labelPlacements[signal.id]?.dx ?? 0) / chartFraming.scale) + "px)",
+                    top: "calc(" + zoomedPosition(step.position).y + "% + " + Math.round((labelPlacements[signal.id]?.dy ?? 0) / chartFraming.scale) + "px)" }}
                   onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
                   <span aria-hidden="true">◇</span>
                   <span>{signal.title}</span>
@@ -1520,7 +1591,7 @@ export default function GalaxyMapPanel({
           </nav>
         </header>
 
-        {contextCard && (
+        {contextCard && !cardFolded && (
           <MapSelectionCard card={contextCard} preview={contextCard.actions.length === 0}
             onAction={(action) => {
               if (suspendedRef.current) return;
@@ -1541,6 +1612,17 @@ export default function GalaxyMapPanel({
                   {previewSystem && !previewBody ? <><div><dt>Corps</dt><dd>{previewSystem.bodies.length}</dd></div><div><dt>Étoile</dt><dd>{previewSystem.starClass}</dd></div></> : null}
                   {previewBody ? <><div><dt>Statut</dt><dd>{GALAXY_BODY_STATUS_LABELS[previewBody.status]}</dd></div><div><dt>Danger</dt><dd>{previewBody.hazard}</dd></div></> : null}
                 </dl>
+                {cardFolded && contextCard && contextCard.actions.some(action => action.id !== "details") && (
+                  <div className={hudStyles.actions} data-stellar-folded-card>
+                    <p className={hudStyles.status} aria-live="polite">{contextCard.status}</p>
+                    {contextCard.actions.filter(action => action.id !== "details").map(action => (
+                      <button type="button" key={action.id} data-stellar-card-action={action.id} data-primary
+                        onClick={() => { if (!suspendedRef.current) launchActive(); }}>
+                        {action.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
             {dossierBody && renderPlanetaryDossier?.(dossierBody, {
@@ -1868,7 +1950,16 @@ export default function GalaxyMapPanel({
   );
 }
 
+/** Layout-pixel sizes of the chart glyphs, measured for {@link stellarLabelLayoutCachedV1}. */
+interface GlyphSizesV1 {
+  nodes: Record<string, { width: number; compactWidth: number; height: number; anchor: number }>;
+  star: { width: number; height: number; x: number; y: number } | null;
+  markers: Record<string, { width: number; height: number }>;
+}
+
 function SpatialMap({
+  labelPlacements,
+  labelScale,
   level,
   items,
   activeItem,
@@ -1887,6 +1978,10 @@ function SpatialMap({
   interceptPrediction,
   onPreview,
 }: {
+  /** Collision-free label placements (stellarLabelLayoutV1), by node id. */
+  labelPlacements: Readonly<Record<string, StellarLabelPlacementV1>>;
+  /** Stage pixels per node-layer pixel (user zoom × framing scale). */
+  labelScale: number;
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
   activeItem: GalaxyNavigationItem | null;
@@ -2027,6 +2122,16 @@ function SpatialMap({
         </button>
       ))}
 
+      {items.map(item => {
+        const placement = labelPlacements[item.id];
+        const position = positions.get(item.id);
+        if (!position || !stellarLabelNeedsLeaderV1(placement)) return null;
+        // Leader from the true orbit position to the displaced disc (node-layer pixels).
+        const dx = placement.dx / labelScale, dy = placement.dy / labelScale;
+        return <span key={"leader-" + item.id} className={hudStyles.leader} aria-hidden="true" data-label-leader={item.id}
+          style={{ left: position.x + "%", top: position.y + "%", width: Math.round(Math.hypot(dx, dy)) + "px",
+            rotate: Math.round(Math.atan2(dy, dx) * 180 / Math.PI) + "deg" }} />;
+      })}
       {items.map((item, index) => {
         const position = positions.get(item.id) ?? { x: 50, y: 50 };
         const sector = GALAXY_NAVIGATION.sectors.find(({ id }) => id === item.id);
@@ -2054,9 +2159,16 @@ function SpatialMap({
             data-radar-security={bodyIntel.some(contact=>contact.kind==="security")}
             data-radar-era-locked={bodyIntel.some(contact=>
               contact.era==="outside-era"||contact.era==="unconfirmed")}
+            data-node-id={item.id}
+            data-label-side={labelPlacements[item.id]?.side}
+            data-label-compact={labelPlacements[item.id]?.compact || undefined}
+            data-label-bare={labelPlacements[item.id]?.bare || undefined}
+            aria-label={labelPlacements[item.id]?.bare ? item.label + " · " + item.detail : undefined}
             style={{
               "--node-x": `${position.x}%`,
               "--node-y": `${position.y}%`,
+              "--node-nudge-x": Math.round((labelPlacements[item.id]?.dx ?? 0) / labelScale) + "px",
+              "--node-nudge-y": Math.round((labelPlacements[item.id]?.dy ?? 0) / labelScale) + "px",
               "--node-accent": accent,
             } as CSSProperties}
             key={item.id}
