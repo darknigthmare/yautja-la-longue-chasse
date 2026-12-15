@@ -149,8 +149,17 @@ try {
         return { target: { x, y, width, height }, hit: hit ? { tag: hit.tagName, className: hit.className, text: hit.textContent?.slice(0, 120) } : null,
           drawer: drawer ? { pointerEvents: getComputedStyle(drawer).pointerEvents } : null };
       }) });
-      await target.click();
-      await page.locator('[data-stellar-context-card] [data-stellar-card-action="enter"]').click();
+      const enter = page.locator('[data-stellar-context-card] [data-stellar-card-action="enter"]');
+      if (mobile) await target.tap();
+      else await target.click();
+      try {
+        if (mobile) await enter.tap();
+        else await enter.click();
+      } catch (err) {
+        const status = await page.locator("[data-stellar-context-card]").allInnerTexts();
+        console.log("ORBITAL_DESTINATION", JSON.stringify({ id, name, status, lastHit: report.navigationHits.at(-1) }));
+        throw err;
+      }
       await page.locator('[data-galaxy-v10-level="' + nextLevel + '"]').waitFor();
     }
     async function openSystem(id) {

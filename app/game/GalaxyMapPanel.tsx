@@ -2209,8 +2209,12 @@ function SpatialMap({
               "--node-accent": accent,
             } as CSSProperties}
             key={item.id}
-            onClick={() => onSelect(item, index)}
-            onPointerEnter={() => onPreview?.(item.id)}
+            onClick={() => { onPreview?.(null); onSelect(item, index); }}
+            onPointerEnter={event => {
+              // Chart reflow beneath a resting touch cursor must not replace
+              // the locked card (including its Enter button) with a preview.
+              if (event.pointerType !== "touch" && window.matchMedia("(any-hover: hover)").matches) onPreview?.(item.id);
+            }}
             onPointerLeave={() => onPreview?.(null)}
             onFocus={() => onPreview?.(item.id)}
             onBlur={() => onPreview?.(null)}
