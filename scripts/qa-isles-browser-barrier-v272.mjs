@@ -1,23 +1,29 @@
 /** QA only: a completed production render after a slow capture, not a rewrite
  * of any product clock, packet age, admission limit or gameplay state. */
 export async function awaitRecentIslesUpdateV272(pages) {
-  return Promise.all(pages.map(async page=>{
-    const barrier=await page.evaluate(()=>{const observed=window.__islesRuntimeTraceV272?.lastObservedUpdate();
-      return{barrierAt:performance.now(),renderToken:window.__islesV1?.timing().render??0,renderGeneration:observed?.renderGeneration??0,renderIndex:observed?.renderIndex??0};});
-    await page.waitForFunction(barrier=>{
-      const observed=window.__islesRuntimeTraceV272?.lastObservedUpdate(),game=window.__islesV1;
-      if(!observed||!game)return false;
-      const current=game.remoteAudio().lastUpdateMs,age=performance.now()-observed.callbackFinishedAt;
+  return Promise.all(pages.map(page=>page.evaluate(timeoutMs=>new Promise((resolve,reject)=>{
+    // Evaluated by the runtime observer right after each completed render, in that
+    // frame callback. A RAF poll can be ordered before the game's deferred frame
+    // request and would then only see the previous image, older on slow frames.
+    // Same predicate and 250 ms bound; the promise resolves at the checked instant.
+    const trace=window.__islesRuntimeTraceV272,observed=trace?.lastObservedUpdate();
+    const barrier={barrierAt:performance.now(),renderToken:window.__islesV1?.timing().render??0,renderGeneration:observed?.renderGeneration??0,renderIndex:observed?.renderIndex??0};
+    const met=()=>{
+      const observed=trace.lastObservedUpdate(),game=window.__islesV1;
+      if(!observed||!game)return null;
+      const checkedAt=performance.now(),current=game.remoteAudio().lastUpdateMs,age=checkedAt-observed.callbackFinishedAt;
       const newRender=observed.renderIndex>barrier.renderIndex&&
         (observed.renderGeneration!==barrier.renderGeneration||observed.renderToken>barrier.renderToken);
-      return newRender&&observed.callbackFinishedAt>barrier.barrierAt&&current>=observed.audio.lastUpdateMs&&age>=0&&age<=250;
-    },barrier,{timeout:15000});
-    return page.evaluate(barrier=>{
-      const observed=window.__islesRuntimeTraceV272.lastObservedUpdate();
+      if(!(newRender&&observed.callbackFinishedAt>barrier.barrierAt&&current>=observed.audio.lastUpdateMs&&age>=0&&age<=250))return null;
       return{...barrier,observedRenderToken:observed.renderToken,observedRenderGeneration:observed.renderGeneration,observedRenderIndex:observed.renderIndex,
-        observedUpdateMs:observed.audio.lastUpdateMs,currentUpdateMs:window.__islesV1.remoteAudio().lastUpdateMs,completedAt:observed.callbackFinishedAt,checkedAt:performance.now(),simulationSeconds:observed.simulationSeconds,paused:observed.paused,hidden:observed.hidden};
-    },barrier);
-  }));
+        observedUpdateMs:observed.audio.lastUpdateMs,currentUpdateMs:current,completedAt:observed.callbackFinishedAt,checkedAt,ageMs:age,
+        simulationSeconds:observed.simulationSeconds,paused:observed.paused,hidden:observed.hidden};
+    };
+    let release=null;
+    const timer=setTimeout(()=>{release?.();reject(new Error('No completed render satisfied the recent-update barrier within '+timeoutMs+' ms'));},timeoutMs);
+    release=trace?.afterRender?.(()=>{const result=met();if(result){release();clearTimeout(timer);resolve(result);}})??null;
+    if(!release){clearTimeout(timer);reject(new Error('The runtime observer render hook is unavailable'));}
+  }),15000)));
 }
 
 /** Record PNG cost explicitly. Never called by the pulse observer or its RAF. */

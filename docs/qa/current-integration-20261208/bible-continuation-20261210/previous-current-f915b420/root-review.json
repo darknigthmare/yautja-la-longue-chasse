@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-15T07:24:39Z",
+  "sourceCommit": "f915b4207ba576a8a69b3d85073a2eef06ef71e8",
+  "sourceTree": "9fb19b27b3f4ea20122c713690b4a892248c0e9b",
+  "workflowRunId": 49486711752,
+  "jobId": 152343105741,
+  "artifactId": 16853224778,
+  "candidate": {
+    "files": 9223,
+    "entryBytes": 3618578484,
+    "bytes": 1779114,
+    "gitBlob": "b0b67b3fe6f8704717e0086d87826b5de335f818",
+    "sha256": "f309595ef70363e76a2fc9e4db396003d0c8fe2c7f97bfb59fc6cb9434e368e8"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-f915b420/generator-receipt.json"
+  },
+  "incrementalBase": {
+    "admittedSource": "b425a5ae18753e9fe9b1a0f2747b0b97d98bef15",
+    "inventoryGitBlob": "0f40ea65832ce80b40a76090168e595b37d320cf",
+    "changedRows": 49,
+    "unchangedRows": 9134,
+    "added": 40,
+    "removed": 0
+  },
+  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-f915b420/runtime-delta-review.json",
+  "checks": [
+    {
+      "name": "Read the source tree and compare each path in the Git diff with the intended blob",
+      "result": "PASS"
+    },
+    {
+      "name": "Recompute UTF-8 lengths, Git IDs and SHA-256 for all new or changed inventory rows from the exact Git revision",
+      "result": "PASS"
+    },
+    {
+      "name": "Retain unchanged rows byte for byte from the previous admission, without rehashing their payloads",
+      "result": "PASS"
+    },
+    {
+      "name": "Compare all candidate totals, bytes, SHA-256 and Git object ID to the official generator receipt after reproduction",
+      "result": "PASS"
+    }
+  ]
+}
