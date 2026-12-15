@@ -4349,7 +4349,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const fieldView=islesFieldcraftViewV268(fieldcraft,fieldInput());
       const activeMechanism=activeModel?equipment.weaponMechanics?.models[activeModel]:undefined;
       const magazineCapacity=activeModel?resolveWeaponModelGameplay(activeWeapon,activeModel).magazineCapacity:0;
-      setHud({gameOverV1:gameOver?islesGameOverViewV1(gameOver,gameOverRules):null,field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
+      setHud({gameOverV1:gameOver&&living&&living.deadFor>0?islesGameOverViewV1(gameOver,gameOverRules):null,field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
         order:houndOrdersV147(support.hound.field.aptitude).find(order=>order.id===support.hound!.field.order)?.label??"Revenir",dead:support.hound.field.dead,wounded:support.hound.field.wounded}:null,
         companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
         wading: actor.wading, running: actor.running, y: actor.y, perched: islesVerticalitePercheV1(verticalite, (x, z) => heightAtV1(map, x, z), actor).perche}, dive: diveReading(), rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
