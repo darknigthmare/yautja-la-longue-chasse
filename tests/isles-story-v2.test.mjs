@@ -309,14 +309,16 @@ test('contracts are drawn by reputation: fewer at rank 1, never fewer than three
 });
 
 test('the nine legendaries of the Bible appear under their condition only', () => {
-  const list = story.legendaries.list, known = new Set([...living.legendaries.map(item => item.id), free.legendary.id]);
+  // Story ISLES-LOT-T: the entries of lot T (`lot`) follow the nine of the Bible and are checked in isles-lot-t-legendaires-v1.
+  const list = story.legendaries.list.filter(item => !item.lot), known = new Set([...living.legendaries.map(item => item.id), free.legendary.id]);
   assert.deepEqual(list.map(item => item.pnj), Array.from({length: 9}, (_, i) => 'I-PNJ-' + (21 + i)));
   for (const item of list) {
     assert.ok(production.split('\n').some(line => line.startsWith('| ' + item.pnj + ' | ' + item.name + ' |') && line.includes(item.text)), item.name);
     if (item.existing) assert.ok(known.has(item.existing), item.existing);
   }
   const base = {hour: 12, night: false, moonless: false, alert: 0, weather: 'clair', tide: 'low', zone: null, hoursSinceRain: null, radio: {}, flags: []};
-  const now = more => S.islesStoryLegendariesNowV2(story, {...base, ...more}).map(item => item.id);
+  const bible = {...story, legendaries: {...story.legendaries, list}};
+  const now = more => S.islesStoryLegendariesNowV2(bible, {...base, ...more}).map(item => item.id);
   assert.deepEqual(now({}), []);
   assert.deepEqual(now({night: true, moonless: true, hour: 1}), ['roi-de-verdant']);
   assert.deepEqual(now({night: true, moonless: true, hour: 1, alert: 1}), []);
@@ -332,7 +334,7 @@ test('the nine legendaries of the Bible appear under their condition only', () =
   assert.deepEqual(now({night: true, hour: 1, radio: {'boucher-crime': 3}}), ['boucher-de-calder']);
   assert.deepEqual(now({night: true, hour: 1, radio: {'boucher-crime': 2}}), []);
   assert.deepEqual(now({flags: ['siegeDone']}), ['le-caporal']);
-  assert.deepEqual(S.islesStoryLegendariesNowV2(story, {...base, weather: 'blizzard'}, 'verdant'), []);
+  assert.deepEqual(S.islesStoryLegendariesNowV2(bible, {...base, weather: 'blizzard'}, 'verdant'), []);
 });
 
 test('Hale’s Pride is the decisive prey of I-MP-02: the mission cannot end without it', () => {

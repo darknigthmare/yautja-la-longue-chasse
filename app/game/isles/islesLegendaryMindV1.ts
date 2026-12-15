@@ -133,6 +133,9 @@ export interface IslesLegendaryMindStepInputV1 {
   state: IslesLegendaryMindStateV1;
   /** Game day (for the memory) and the zone each legendary was placed in. */
   day: number; zoneOf?: (id: string) => string;
+  /** Phase a legendary starts in when it first comes near (its rest at the den of its routine, Story ISLES-LOT-T); its
+   * `start` when absent or not one of its phases. */
+  startOf?: (id: string) => string | null | undefined;
   dt: number;
 }
 
@@ -167,7 +170,7 @@ export function stepIslesLegendaryMindV1(input: IslesLegendaryMindStepInputV1, r
     // Killed: the memory stays as it was (the trophy is in `legendariesTaken`).
     if (animal.dead) return animal;
     const entry: IslesLegendaryMindEntryV1 = before ? {...before, base: before.base, trap: before.trap && {...before.trap}} : {
-      phase: mind.start, time: 0, lastHealth: animal.health, name: animal.label, known: {...(memory[id] ?? ISLES_LEGENDARY_MEMORY_EMPTY_V1)},
+      phase: (() => { const first = input.startOf?.(id); return first && mind.phases[first] ? first : mind.start; })(), time: 0, lastHealth: animal.health, name: animal.label, known: {...(memory[id] ?? ISLES_LEGENDARY_MEMORY_EMPTY_V1)},
       base: {temper: animal.temper, speed: animal.speed, damage: animal.damage, homeX: animal.homeX, homeZ: animal.homeZ},
       met: false, wounded: false, escaped: false, trap: null};
     const name = animal.label, d = Math.hypot(input.hunter.x - animal.x, input.hunter.z - animal.z);
