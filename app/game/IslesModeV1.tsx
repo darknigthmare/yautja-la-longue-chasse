@@ -161,7 +161,7 @@ import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloak
 import {applyReverseWeaponHitV268, createReverseHuntV1, reverseHumanConcealedV1, reverseLabelsV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1, type ReverseRoleIdV1, type ReversePieceIdV1} from "./isles/islesReverseHuntV1";
 import {reverseMapDefV1, reverseMapListV1, reverseMapRulesV1, type ReverseMapsFileV1} from "./isles/islesReverseHuntMapsV1";
 import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
-import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
+import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIslesAsymMatchV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
@@ -178,7 +178,7 @@ import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,type FpsBiomaskHudFrameV1} 
 import {hunterLaserHex} from "./hunterLaserOptics";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
 import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, islesRoomCodeParseV1, islesRoomCodeV1, islesRoomMarkersV1, islesRoomMissionV1, islesRoomSeedV1,
-  islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1,
+  islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1, type IslesRealtimeMessageV1, type IslesRealtimeOutgoingV1,
   type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
 import {createIslesInfestationRoomLinkV1, islesInfestationRoomHudV1, islesInfestationRoomViewOfWorldV1, ISLES_INFESTATION_ROOM_LEADING_V1,
   type IslesInfestationRoomFrameV1, type IslesInfestationRoomLinkV1} from "./isles/islesInfestationRoomLinkV1";
@@ -194,7 +194,9 @@ import {createIslesBibleModeV1, islesBibleModeCanStartV1, islesBibleModeEventV1,
 import {createIslesLeaderboardV1, type IslesLeaderboardBoardV1, type IslesLeaderboardRulesV1} from "./isles/islesSeasonLeaderboardV1";
 import {islesSeasonAtV1, type IslesSeasonsRulesV1} from "./isles/islesSeasonsV1";
 import {answerIslesHunterDuelV1, challengeIslesHunterDuelV1, createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunterRoomCombatV1, resolveIslesHunterHitV1, setIslesHunterRoomCombatV1, stepIslesHunterPvpV1, yieldIslesHunterDuelV1, type IslesHunterPvpRulesV1} from "./isles/islesHunterPvpV1";
-import {answerIslesHonorChallengeV1, createIslesAsymLobbyV1, createIslesHonorChallengesV1, islesAsymCanStartV1, islesAsymLobbyFollowV1, islesAsymLobbyPresenceV1, islesAsymSeatV1,
+import {answerIslesHonorChallengeV1, createIslesAsymGateV1, createIslesAsymLobbyV1, createIslesAsymMatchV1, createIslesHonorChallengesV1, islesAsymCanStartV1, islesAsymEscapeV1, islesAsymExitV1,
+  islesAsymHitV1, islesAsymKnifeDrawV1, islesAsymMatchOfSnapV1, islesAsymOutcomeTextV1, islesAsymOutcomeV1, islesAsymRevealV1, islesAsymSettleV1, islesAsymSnapOfV1, islesAsymSurrenderV1,
+  islesAsymTakeoverV1, stepIslesAsymMatchV1, type IslesAsymMatchV1, type IslesAsymOutcomeKindV1, type IslesAsymPointV1, type IslesAsymRevealMeansV1, type IslesAsymSideV1, type IslesAsymSnapV1, islesAsymLobbyFollowV1, islesAsymLobbyPresenceV1, islesAsymSeatV1,
   islesRivalryBoardV1, islesRivalryRecordV1, islesRoomModeCanStartV1, islesRoomModeHitV1, normalizeIslesRoomModeV1, proposeIslesHonorChallengeV1, recordIslesHonorChallengesV1, setIslesRoomModeV1,
   stepIslesHonorChallengesV1, withdrawIslesHonorChallengeV1, type IslesAsymRoleIdV1, type IslesHonorChallengeEventV1, type IslesHonorChallengeKindV1, type IslesRivalTrophyV1,
   type IslesRoomModeIdV1, type IslesRoomModesRulesV1} from "./isles/islesRoomModesV1";
@@ -391,7 +393,9 @@ type IslesRoomModeCommandV1 =
   | {type: "challenge"; action: "propose"; kind: IslesHonorChallengeKindV1}
   | {type: "challenge"; action: "accept" | "refuse" | "withdraw"}
   | {type: "seat"; role: IslesAsymRoleIdV1 | "none"}
-  | {type: "ready"};
+  | {type: "ready"}
+  /** The eldest launches the asymmetric match (Story ISLES-LOT-O-ASYM). */
+  | {type: "launch"};
 // The modes of the Bible (islesBibleModesV1), played in a room; their scores go to a local leaderboard only (no network).
 const bibleModes = bibleModesJson as unknown as IslesBibleModesRulesV1;
 const leaderboardRules = (seasonsRulesJson as unknown as {leaderboard: IslesLeaderboardRulesV1}).leaderboard;
@@ -544,7 +548,9 @@ interface HudV1 {
     hunters: string[];
     /** The mode of the room (lot O): its name, its lines (board, challenge, lobby) and what the panel may ask. */
     roomModes?: {mode: IslesRoomModeIdV1; label: string; lines: string[]; duelAsked: boolean; inDuel: boolean; challengeAsked: boolean; inChallenge: boolean;
-      seat: IslesAsymRoleIdV1 | null; ready: boolean} | null;
+      seat: IslesAsymRoleIdV1 | null; ready: boolean;
+      /** Asymmetric: this hunter is the eldest and the lobby may start; a match is running. */
+      canLaunch?: boolean; running?: boolean} | null;
     /** The boss under way: name, phase, health; and the warmth of the hunter on Frost Isle (0..1), null elsewhere. */
     boss: string | null; heat: number | null;
     /** The cordon of ARGOS: stage, whether the island here is closed, the next gate, the sabotage within reach. */
@@ -634,7 +640,8 @@ function IslesRoomModesPanelV1({view, onCommand}: {view: NonNullable<NonNullable
     {view.mode === "asymetrique" && <>
       {(Object.keys(roomModesRules.asymmetric.roles) as IslesAsymRoleIdV1[]).map(role => <button type="button" key={role} data-isles-asym-role={role} aria-pressed={view.seat === role}
         onClick={() => onCommand({type: "seat", role})}>{roomModesRules.asymmetric.roles[role].label}</button>)}
-      <button type="button" data-isles-asym-ready aria-pressed={view.ready} disabled={!view.seat} onClick={() => onCommand({type: "ready"})}>Prêt</button>
+      {!view.running && <button type="button" data-isles-asym-ready aria-pressed={view.ready} disabled={!view.seat} onClick={() => onCommand({type: "ready"})}>Prêt</button>}
+      {view.canLaunch && <button type="button" data-isles-asym-launch onClick={() => onCommand({type: "launch"})}>Lancer la manche</button>}
     </>}
   </div>;
 }
@@ -1485,6 +1492,185 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let rivalLog: IslesRivalTrophyV1[] = [], honorChallenges = createIslesHonorChallengesV1(), asymLobby = createIslesAsymLobbyV1(roomModesRules);
     const ownRoomTrophies: IslesRivalTrophyV1[] = [], roomModeCommands: IslesRoomModeCommandV1[] = [];
     roomModeRef.current = command => { if (roomModeCommands.length < 8) roomModeCommands.push(command); };
+    // The online asymmetric match (Story ISLES-LOT-O-ASYM, islesRoomModesV1): the eldest (`asymHolder`) alone holds its state
+    // and sends a snapshot `snapHz` times a second; each client stays master of its own position. The seed of the hidden knives
+    // never leaves the eldest; a modified eldest could cheat (no server: docs/campagne/ISLES_MULTIJOUEUR_20261129.md).
+    const AM = roomModesRules.asymmetric.match, AT = roomModesRules.asymmetric.tools;
+    let asymMatch: IslesAsymMatchV1 | null = null, asymNumber = 0, asymSeq = 0, asymSnapSentAt = -10, asymSnapAt = 0, asymLastAt = 0;
+    let asymExit: IslesAsymPointV1 | null = null, asymSeed = 0, asymHolder: string | null = null, asymKnifeMine = false, asymFireAt = -10;
+    let asymResultLine: string | null = null, asymResultUntil = 0;
+    const asymGate = createIslesAsymGateV1(roomModesRules), asymKeys: string[] = [], asymSeenAt = new Map<string, {x: number; z: number}>();
+    const asymMe = () => asymMatch?.players.find(p => p.id === hunterId) ?? null;
+    /** True while this hunter plays a human of a running match: no cloak, no leap, no plasma; rifle, lamp, thermal, dog. */
+    const asymHumanNow = () => asymMe()?.side === "human";
+    const asymRandomSeed = () => { const out = new Uint32Array(1); globalThis.crypto?.getRandomValues?.(out); return out[0] || Math.floor(Math.random() * 4294967295); };
+    /** Keys of the match: a human's are all taken here (F rifle, L lamp, X thermal, Y dog, Z surrender, J hidden knife, G way
+     * out); a yautja's blade (E) and plasma (F) are also told to the eldest when they reach a human player. */
+    const asymKey = (code: string): boolean => {
+      const me = asymMe();
+      if (!me || me.status !== "active") return false;
+      if (me.side === "human") {
+        if (["KeyF", "KeyL", "KeyX", "KeyY", "KeyZ", "KeyJ", "KeyG"].includes(code) && asymKeys.length < 8) asymKeys.push(code);
+        return ["KeyF", "KeyL", "KeyX", "KeyY", "KeyZ", "KeyJ", "KeyG", "KeyE", "KeyB", "KeyC", "Space", "KeyK", "KeyT", "KeyU", "KeyH", "KeyP"].includes(code);
+      }
+      if ((code === "KeyE" || code === "KeyF") && asymKeys.length < 8) asymKeys.push(code);
+      return false;
+    };
+    type AsymRemotesV1 = ReturnType<IslesRealtimeClientV1["remotes"]>;
+    type AsymRequestV1 = {type: "asymHit"; to: string; weapon: string; damage: number} | {type: "asymEscape" | "asymSurrender" | "asymKnife"} | {type: "asymReveal"; to: string; means: IslesAsymRevealMeansV1};
+    /** One step of the match from syncRoom: messages, the eldest's authority, this hunter's actions, takeover and the end. */
+    const asymSync = (client: IslesRealtimeClientV1, taken: readonly IslesRealtimeMessageV1[], hunters: readonly {id: string; name: string}[], remotesNow: AsymRemotesV1,
+      eldestId: string | null, note: (text: string) => void, gainHonor: (amount: number, why: string) => void) => {
+      const nowS = performance.now() / 1000, present = hunters.map(item => item.id), nameOf = (id: string) => hunters.find(item => item.id === id)?.name ?? "un chasseur";
+      const posOf = (id: string) => { if (id === hunterId) return {x: actor.x, z: actor.z}; const other = remotesNow.find(item => item.id === id); return other ? {x: other.state.x, z: other.state.z} : null; };
+      const dist = (a: string, b: string) => { const p = posOf(a), q = posOf(b); return p && q ? Math.hypot(p.x - q.x, p.z - q.z) : Infinity; };
+      const lobbyAgain = () => { asymLobby = {...asymLobby, phase: "lobby", seats: asymLobby.seats.map(seat => ({...seat, ready: false}))}; client.send({type: "asymLobby", lobby: asymLobby}); asymLobbySentAt = seconds; };
+      const finish = (winner: IslesAsymSideV1, kind: IslesAsymOutcomeKindV1, state: IslesAsymSnapV1) => {
+        const me = state.players.find(p => p.id === hunterId);
+        asymResultLine = (winner === "yautja" ? "Victoire des yautja · " : "Victoire des humains · ") + islesAsymOutcomeTextV1(kind) + (me ? " · ton honneur de manche : " + me.honor : "");
+        asymResultUntil = nowS + AM.resultSeconds; note(asymResultLine);
+        if (me) {
+          if (me.honor > 0) gainHonor(me.honor, "Manche « Humains contre yautja »");
+          if (worldProfile) {
+            if (me.status === "disgraced") worldProfile.faults += 1;
+            worldProfile.asymRecordV1 = recordIslesAsymMatchV1(worldProfile.asymRecordV1, me.side === winner ? winner : null); worldDirty = true;
+          }
+        }
+        asymMatch = null; asymHolder = null; asymKnifeMine = false; asymExit = null;
+      };
+      const voidMatch = (why: string) => { asymMatch = null; asymHolder = null; asymKnifeMine = false; asymExit = null; note(why); };
+      // The eldest applies one request of a player with the pure rules and the last positions it knows.
+      const apply = (from: string, request: AsymRequestV1) => {
+        if (!asymMatch) return;
+        if (request.type === "asymHit") {
+          const out = islesAsymHitV1(asymMatch, roomModesRules, {from, to: request.to, damage: request.damage, weapon: request.weapon, distance: dist(from, request.to)});
+          asymMatch = out.state;
+          if (out.downed) note(nameOf(request.to) + " tombe sous les coups de " + nameOf(from) + (out.fault ? " : un humain désarmé, le code est rompu." : out.knifeKill ? ", au couteau caché." : "."));
+        } else if (request.type === "asymEscape") {
+          const out = islesAsymEscapeV1(asymMatch, roomModesRules, {id: from, distance: asymExit && posOf(from) ? Math.hypot(posOf(from)!.x - asymExit.x, posOf(from)!.z - asymExit.z) : Infinity});
+          asymMatch = out.state; if (out.escaped) note(nameOf(from) + " s’échappe par la sortie.");
+        } else if (request.type === "asymSurrender") {
+          const out = islesAsymSurrenderV1(asymMatch, roomModesRules, {id: from, seed: asymSeed});
+          asymMatch = out.state;
+          if (out.surrendered) {
+            note(nameOf(from) + " lâche son arme et se rend.");
+            if (out.knife) { if (from === hunterId) { asymKnifeMine = true; note("Tu as gardé un couteau caché : J pour dégainer."); } else client.send({type: "asymSecret", match: asymNumber, to: from, knife: true}); }
+          }
+        } else if (request.type === "asymKnife") {
+          const out = islesAsymKnifeDrawV1(asymMatch, roomModesRules, {id: from}); asymMatch = out.state;
+          if (out.drawn) note(nameOf(from) + " dégaine un couteau caché !");
+        } else if (request.type === "asymReveal") {
+          asymMatch = islesAsymRevealV1(asymMatch, roomModesRules, {from, to: request.to, means: request.means, distance: dist(from, request.to)}).state;
+        }
+      };
+      const request = (req: AsymRequestV1) => { if (asymHolder === hunterId) apply(hunterId, req); else client.send({...req, match: asymNumber} as IslesRealtimeOutgoingV1); };
+      // Messages of the match.
+      const resulted = taken.some(message => message.type === "asymResult");
+      for (const message of taken) {
+        if (!("match" in message) || !message.type.startsWith("asym") || message.from === hunterId) continue;
+        if (!asymGate.allow({type: message.type, from: message.from, match: message.match, ...(message.type === "asymSnap" ? {seq: message.seq} : {})}, performance.now())) continue;
+        if (message.type === "asymStart" && message.from === eldestId && message.match !== asymNumber) {
+          asymNumber = message.match; asymMatch = islesAsymMatchOfSnapV1(message.state); asymExit = message.exit; asymHolder = message.from; asymSnapAt = nowS; asymKnifeMine = false; asymResultLine = null;
+          const me = asymMe();
+          note("La manche commence" + (me ? " : tu es " + roomModesRules.asymmetric.roles[me.role].label + "." : ".") + (me?.side === "human" ? " F fusil, L lampe, X thermique, Y chien, Z se rendre, G sortie." : ""));
+        } else if (message.match !== asymNumber || !asymMatch) {
+          continue;
+        } else if (message.type === "asymSnap" && (message.from === asymHolder || message.from === eldestId)) {
+          if (message.from !== asymHolder) { asymHolder = message.from; if (asymKnifeMine) { asymKnifeMine = false; note("Le nouveau doyen ignore ton couteau caché : il est perdu."); } }
+          asymMatch = islesAsymMatchOfSnapV1(message.state); asymExit = message.exit; asymSnapAt = nowS;
+        } else if (message.type === "asymSecret" && message.to === hunterId && message.from === asymHolder) {
+          asymKnifeMine = true; note("Tu as gardé un couteau caché. Personne d’autre ne le sait : J pour dégainer.");
+        } else if (message.type === "asymResult" && message.from === asymHolder) {
+          finish(message.winner, message.kind, message.state);
+        } else if (asymHolder === hunterId) {
+          const m = message;
+          if (m.type === "asymHit") apply(m.from, {type: "asymHit", to: m.to, weapon: m.weapon, damage: m.damage});
+          else if (m.type === "asymReveal") apply(m.from, {type: "asymReveal", to: m.to, means: m.means});
+          else if (m.type === "asymEscape" || m.type === "asymSurrender" || m.type === "asymKnife") apply(m.from, {type: m.type});
+        }
+      }
+      // The eldest left during the match: the next one resumes from a recent snapshot, else the match is void.
+      if (asymMatch && asymHolder && asymHolder !== hunterId && !present.includes(asymHolder) && client.eldest()) {
+        if (islesAsymTakeoverV1(roomModesRules, {snapAgeSeconds: nowS - asymSnapAt}) === "resume") {
+          asymHolder = hunterId; asymSeed = asymRandomSeed(); asymLastAt = nowS; asymSnapSentAt = -10;
+          if (asymKnifeMine) { asymKnifeMine = false; note("Ton couteau caché était connu du seul doyen parti : il est perdu."); }
+          note("Le doyen est parti : tu reprends la manche.");
+        } else { voidMatch("Le doyen est parti : manche annulée, sans résultat ni honneur."); lobbyAgain(); }
+      }
+      if (asymMatch && !resulted && asymHolder !== hunterId && asymLobby.phase === "lobby" && asymLobby.match === asymNumber) voidMatch("Manche annulée par le doyen, sans résultat ni honneur.");
+      // This hunter's actions: aimed at the nearest player of the other side in reach (and in the cone for rifle and lamp).
+      const me = asymMe();
+      for (const code of asymKeys.splice(0)) {
+        if (!asymMatch || !me || me.status !== "active") break;
+        const fx = Math.sin(actor.facing), fz = Math.cos(actor.facing);
+        const foes = asymMatch.players.filter(p => p.side !== me.side && p.status === "active").map(p => {
+          const at = posOf(p.id), d = at ? Math.hypot(at.x - actor.x, at.z - actor.z) : Infinity;
+          return {id: p.id, d, dot: at && d > 0 ? ((at.x - actor.x) * fx + (at.z - actor.z) * fz) / d : 1};
+        }).sort((a, b) => a.d - b.d);
+        const pick = (range: number, cone: number) => foes.find(foe => foe.d <= range && foe.dot >= cone) ?? null;
+        if (me.side === "yautja") {
+          const weapon = code === "KeyE" ? "blade" : "plasma", foe = pick(AT.weapons[weapon].range, code === "KeyE" ? -1 : AT.lampCone);
+          if (foe) request({type: "asymHit", to: foe.id, weapon, damage: AT.weapons[weapon].damage});
+        } else if (code === "KeyF") {
+          if (!me.armed || me.surrendered) { note("Tu as lâché ton arme."); continue; }
+          if (seconds - asymFireAt < AT.rifleSeconds) continue;
+          asymFireAt = seconds; sound.gesture();
+          const foe = pick(AT.weapons.rifle.range, AT.rifleCone);
+          if (foe) request({type: "asymHit", to: foe.id, weapon: "rifle", damage: AT.weapons.rifle.damage}); else note("Tir dans le vide.");
+        } else if (code === "KeyL" || code === "KeyX" || code === "KeyY") {
+          const means: IslesAsymRevealMeansV1 = code === "KeyL" ? "lamp" : code === "KeyX" ? "thermal" : "dog";
+          if (means === "thermal" && !roomModesRules.asymmetric.roles[me.role].thermal) { note("La vision thermique est réservée à l’ARGOS."); continue; }
+          if (means === "dog" && !living?.people.people.some(person => !person.dead && peopleRules.types[person.type]?.dog && Math.hypot(person.x - actor.x, person.z - actor.z) <= AT.reveal.dog)) { note("Aucun chien ne te suit."); continue; }
+          const foe = pick(AT.reveal[means], means === "lamp" ? AT.lampCone : -1);
+          if (foe) request({type: "asymReveal", to: foe.id, means}); else note(means === "lamp" ? "La lampe n’éclaire rien." : "Rien ne se révèle.");
+        } else if (code === "KeyZ") request({type: "asymSurrender"});
+        else if (code === "KeyG") request({type: "asymEscape"});
+        else if (code === "KeyJ") {
+          if (me.knife === "drawn") { const foe = pick(AT.weapons.knife.range, -1); if (foe) request({type: "asymHit", to: foe.id, weapon: "knife", damage: AT.weapons.knife.damage}); }
+          else if (asymKnifeMine) request({type: "asymKnife"});
+        }
+      }
+      if (asymHumanNow() && actor.cloaked) actor = {...actor, cloaked: false};
+      // The eldest: the clock, the end, the snapshots.
+      if (asymMatch && asymHolder === hunterId) {
+        asymMatch = stepIslesAsymMatchV1(asymMatch, roomModesRules, {dt: Math.min(1, Math.max(0, nowS - asymLastAt)), present}); asymLastAt = nowS;
+        const outcome = islesAsymOutcomeV1(asymMatch, roomModesRules);
+        if (outcome) {
+          const state = islesAsymSnapOfV1(islesAsymSettleV1(asymMatch, roomModesRules, outcome));
+          client.send({type: "asymResult", match: asymNumber, winner: outcome.winner, kind: outcome.kind, state});
+          finish(outcome.winner, outcome.kind, state); lobbyAgain();
+        } else if (nowS - asymSnapSentAt >= 1 / AM.snapHz && asymExit) {
+          asymSnapSentAt = nowS; client.send({type: "asymSnap", match: asymNumber, seq: ++asymSeq, exit: asymExit, state: islesAsymSnapOfV1(asymMatch)});
+        }
+      }
+    };
+    /** Eldest: starts the match of a lobby that may start. */
+    const asymLaunch = (client: IslesRealtimeClientV1, note: (text: string) => void) => {
+      const can = islesAsymCanStartV1(asymLobby, roomModesRules);
+      if (!client.eldest() || !can.ok) { note(can.reason || "Seul le doyen lance la manche."); return; }
+      const made = createIslesAsymMatchV1(asymLobby, roomModesRules);
+      if (!made) return;
+      asymNumber = (asymLobby.match % 100000) + 1; asymSeed = asymRandomSeed(); asymMatch = made; asymHolder = hunterId; asymSeq = 0; asymLastAt = performance.now() / 1000; asymSnapSentAt = asymLastAt;
+      asymExit = islesAsymExitV1(roomModesRules, {x: actor.x, z: actor.z, seed: asymSeed ^ 0x5bd1e995}); asymKnifeMine = false; asymResultLine = null;
+      asymLobby = {...asymLobby, phase: "running", match: asymNumber};
+      client.send({type: "asymStart", match: asymNumber, exit: asymExit, state: islesAsymSnapOfV1(made)}); client.send({type: "asymLobby", lobby: asymLobby});
+      note("La manche commence. " + roomModesRules.modes.asymetrique.rule);
+    };
+    /** Lines of the match for the room panel: time, trophies, each player, the way out and the hidden knife. */
+    const asymLines = (nameOf: (id: string) => string): string[] => {
+      const lines: string[] = [];
+      if (asymResultLine && performance.now() / 1000 < asymResultUntil) lines.push(asymResultLine);
+      if (!asymMatch) return lines;
+      const left = Math.max(0, roomModesRules.asymmetric.limitSeconds - asymMatch.time), me = asymMe();
+      lines.push("Manche " + asymNumber + " · " + Math.floor(left / 60) + ":" + String(Math.floor(left % 60)).padStart(2, "0") + " · trophées " + asymMatch.trophies + "/" + AM.trophiesToWin);
+      for (const p of asymMatch.players) {
+        const status = p.status === "active" ? (p.surrendered ? "rendu" : p.knife === "drawn" ? "couteau dégainé" : "debout") : p.status === "down" ? "à terre" : p.status === "escaped" ? "enfui" : p.status === "disgraced" ? "déshonoré" : "parti";
+        lines.push(nameOf(p.id) + " · " + roomModesRules.asymmetric.roles[p.role].label + " · vie " + Math.round(p.health) + " · " + status + (p.side === "yautja" && p.revealedUntil > asymMatch.time ? " · repéré" : ""));
+      }
+      if (me?.side === "human" && asymExit) lines.push("Sortie à " + Math.round(Math.hypot(asymExit.x - actor.x, asymExit.z - actor.z)) + " m" + (asymMatch.time < roomModesRules.asymmetric.extractionOpensSeconds ? " (fermée)" : " (ouverte : G)"));
+      if (asymKnifeMine && me?.knife !== "drawn") lines.push("Couteau caché : J pour dégainer.");
+      return lines;
+    };
     // The existing loopback test-island protocol can be hosted by a client fixture.
     // Standard game sessions never enable this seam and retain their authorities.
     const localNetRoom=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?localRoom:null;
@@ -1538,12 +1724,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         }
       } else if (roomModeId === "asymetrique") {
         for (const seat of asymLobby.seats) lines.push(nameOf(seat.id) + " · " + roomModesRules.asymmetric.roles[seat.role].label + (seat.ready ? " · prêt" : ""));
-        const can = islesAsymCanStartV1(asymLobby, roomModesRules);
-        lines.push(can.ok ? "Composition prête." : can.reason);
+        if (asymMatch) lines.push(...asymLines(nameOf));
+        else {
+          const can = islesAsymCanStartV1(asymLobby, roomModesRules);
+          lines.push(can.ok ? "Composition prête." : can.reason, ...asymLines(nameOf));
+        }
       }
       const seat = asymLobby.seats.find(item => item.id === hunterId);
       return {mode: roomModeId, label: def.label + " · " + def.rule, lines, duelAsked: duel?.phase === "challenged" && duel.b === hunterId, inDuel: duel?.phase === "fighting",
-        challengeAsked: challenge?.phase === "proposed" && challenge.b === hunterId, inChallenge: !!challenge, seat: seat?.role ?? null, ready: !!seat?.ready};
+        challengeAsked: challenge?.phase === "proposed" && challenge.b === hunterId, inChallenge: !!challenge, seat: seat?.role ?? null, ready: !!seat?.ready,
+        running: !!asymMatch, canLaunch: roomModeId === "asymetrique" && !asymMatch && !!realtime?.eldest() && islesAsymCanStartV1(asymLobby, roomModesRules).ok};
     };
     const shareKill = (target: string, kind: "person" | "animal", honor: number, fault: boolean) => {
       if (!realtime || realtime.status !== "open") return honor;
@@ -1661,6 +1851,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (!mine) continue;
           const out = withdrawIslesHonorChallengeV1(honorChallenges, roomModesRules, {id: hunterId, timeSeconds: seconds});
           honorChallenges = out.state; realtime.send({type: "honorChallenge", to: mine.a === hunterId ? mine.b : mine.a, action: "withdraw"}); tellChallenges(out.events);
+        } else if (command.type === "launch") {
+          asymLaunch(realtime, note);
         } else if (roomModeId === "asymetrique") {
           const seat = asymLobby.seats.find(item => item.id === hunterId);
           const role = command.type === "seat" ? command.role : seat?.role ?? null, ready = command.type === "ready" ? !seat?.ready : false;
@@ -1773,6 +1965,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         asymLobby = islesAsymLobbyPresenceV1(asymLobby, present);
         if (seconds - asymLobbySentAt > 2) { asymLobbySentAt = seconds; realtime.send({type: "asymLobby", lobby: asymLobby}); }
       }
+      if (roomModeId === "asymetrique" || asymMatch) asymSync(realtime, taken, hunters, remotesNow, eldestId, note, gainHonor);
       for (const message of taken) {
         if (message.type === "trophy" && !message.fault && message.honor > 0) {
           const mine = islesRoomTrophyShareV1(message, hunters).shares.find(item => item.id === hunterId && item.role === "companion");
@@ -2355,6 +2548,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(code==="Escape"){setPause(!pausedNow);return;}
       if(pausedNow)return;
       if(keys.has(code))return;
+      // A running asymmetric match takes its keys first (a human player has no cloak, leap nor plasma).
+      if(asymKey(code))return;
       keys.add(code);pressed.add(code);sound.gesture();void audio.unlock();
       if(suite&&(code==="KeyR"||code==="KeyV"))suiteOnboardingEvents.push({type:code==="KeyR"?"rotate":"zoom"});
       if(code==="KeyR"){if(fpsControl.mode==="isometric")rotation=(rotation+(shift?3:1))%4;else lookFps(shift?-Math.PI/2:Math.PI/2,0);}
@@ -4472,7 +4667,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       // Same native compositor and observer vision for both transports; absent
       // cosmetic packets retain the older peer's established simple-volume body.
       const {peerNow,audioPeers}=refreshRemoteAudio(),peerIds:string[]=[];
-      for(const peer of audioPeers){peerIds.push(peer.id);list.push(...remoteHunters.entities({id:peer.id,state:peer.state,presentation:peer.presentation,
+      for(const peer of audioPeers){peerIds.push(peer.id);
+        // A human player of the asymmetric match: the ARGOS « unité tactique », animated as the people of the world.
+        const asymHuman=asymMatch?.players.find(p=>p.id===peer.id&&p.side==="human");
+        if(asymHuman){if(asymHuman.status==="escaped"||asymHuman.status==="left")continue;
+          const was=asymSeenAt.get(peer.id),moving=!!was&&Math.hypot(peer.state.x-was.x,peer.state.z-was.z)>.02;asymSeenAt.set(peer.id,{x:peer.state.x,z:peer.state.z});
+          const look=livingLooks.person("argos",peer.id,asymHuman.armed);
+          list.push({id:"asym:"+peer.id,kind:"npc",model:"unite-tactique",x:peer.state.x,y:standY(peer.state.x,peer.state.z),z:peer.state.z,facing:peer.state.facing,person:look,scale:look.scale,color:look.coat,
+            downed:asymHuman.status!=="active",alive:asymHuman.status!=="down",surrendered:asymHuman.surrendered,moving,running:moving});continue;}
+        list.push(...remoteHunters.entities({id:peer.id,state:peer.state,presentation:peer.presentation,
         nowMs:peerNow,seconds,yaw,world:biomask.world,paused:pausedNow,vocalReceipt:remoteAudio.receipt(peer.id),vocalManaged:(peer.vocal?.seq??0)>0}));}
       remoteHunters.retain(peerIds);
       if (match) {
@@ -4700,6 +4903,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (person.dead || !person.type.startsWith("prime-")) continue;
         const at = scene.project(person.x, person.y + 2.6, person.z);
         if (at.visible) wanted.push({id: person.id, text: person.label, x: at.x, y: at.y, tone: "human"});
+      }
+      // The asymmetric match: a revealed yautja is marked for the humans, and the way out once it is open.
+      if (asymMatch && asymHumanNow() && realtime) {
+        for (const other of realtime.remotes(performance.now())) {
+          const p = asymMatch.players.find(item => item.id === other.id);
+          if (!p || p.side !== "yautja" || p.status !== "active" || p.revealedUntil <= asymMatch.time) continue;
+          const at = scene.project(other.state.x, other.state.y + 3, other.state.z);
+          if (at.visible) wanted.push({id: "asym:" + p.id, text: "Yautja repéré", x: at.x, y: at.y, tone: "human"});
+        }
+        if (asymExit && asymMatch.time >= roomModesRules.asymmetric.extractionOpensSeconds) {
+          const at = scene.project(asymExit.x, standY(asymExit.x, asymExit.z) + 3, asymExit.z);
+          if (at.visible) wanted.push({id: "asym:sortie", text: "Sortie", x: at.x, y: at.y, tone: "human"});
+        }
       }
       // ISLES-HUD-AAA: behaviour the online biomask reads on nearby bodies (engaged, searching, wounded).
       for(const mark of islesEnemyStateMarksV1(subjects(),actor,{maskOnline:maskWorn})){const at=scene.project(mark.x,(mark.y??standY(mark.x,mark.z))+2.9,mark.z);
