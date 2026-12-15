@@ -5228,7 +5228,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
             sol: place?.underground ? undefined : solEffet.label || undefined,
             fil: worldProfile && living ? islesFilVueV1(ISLES_FIL_RULES_V1, fil, {day: Math.floor(worldHour() / 24), ile: id => islandNames.get(id) ?? id,
-              progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage},
+              progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage, primes: worldProfile.bountiesClaimed ?? []},
               contexte: {portes: living.trophies.carried.length, honneur: worldProfile.honor,
                 contratsOuverts: hunt ? hunt.accepted.filter(id => !hunt?.done.includes(id)).length : 0,
                 mission: missionRules.list.find(item => item.id === living.mission.id)?.title ?? null,

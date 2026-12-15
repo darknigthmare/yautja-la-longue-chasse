@@ -53,8 +53,10 @@ export interface IslesFilModeleArcV1 {
   expireJours: number | null;
   issues: Record<IslesFilIssueV1, IslesFilIssueDefV1>;
 }
-/** Une condition de fin de chapitre : toutes ses parties présentes doivent tenir. */
-export interface IslesFilConditionV1 { missions?: string[]; flagsAny?: string[]; cordonMin?: number }
+/** Une condition de fin de chapitre : toutes ses parties présentes doivent tenir. `flagsAll` : tous ces drapeaux ;
+ * `primes` : ces primes prises (une nouvelle tête `id~n` compte pour la sienne) ; `primesMin` : au moins ce nombre de primes
+ * prises, têtes revenues comprises (Story ISLES-LOT-S). */
+export interface IslesFilConditionV1 { missions?: string[]; flagsAny?: string[]; flagsAll?: string[]; cordonMin?: number; primes?: string[]; primesMin?: number }
 export interface IslesFilChapitreDefV1 { id: string; titre: string; fil: string; objectif: string; fini: IslesFilConditionV1[] }
 /** Données `islesFilDeChasseV1.json`. */
 export interface IslesFilRulesV1 {
@@ -171,12 +173,24 @@ export function islesFilBoucleActiveV1(rules: IslesFilRulesV1, state: IslesFilSt
 }
 
 /** Ce que le fil sait de la campagne : missions accomplies, drapeaux du monde, étape du cordon. */
-export interface IslesFilProgressionV1 { missions: Record<string, string>; flags: readonly string[]; cordonStage: number }
+export interface IslesFilProgressionV1 { missions: Record<string, string>; flags: readonly string[]; cordonStage: number;
+  /** Primes prises (`bountiesClaimed` du profil), sous l'id de leur tête ; absent : aucune. */
+  primes?: readonly string[] }
+
+/** La prime de base d'un id de prise (`le-banni~2` → `le-banni`). */
+const primeBase = (id: string): string => id.split("~")[0];
+const primesPrises = (p: IslesFilProgressionV1, ids: readonly string[]): number => {
+  const prises = new Set((p.primes ?? []).map(primeBase));
+  return ids.filter(id => prises.has(id)).length;
+};
 
 function conditionMet(cond: IslesFilConditionV1, p: IslesFilProgressionV1): boolean {
   if (cond.missions && !cond.missions.every(id => p.missions[id] === "done")) return false;
   if (cond.flagsAny && !cond.flagsAny.some(flag => p.flags.includes(flag))) return false;
   if (cond.cordonMin !== undefined && p.cordonStage < cond.cordonMin) return false;
+  if (cond.flagsAll && !cond.flagsAll.every(flag => p.flags.includes(flag))) return false;
+  if (cond.primes && primesPrises(p, cond.primes) < cond.primes.length) return false;
+  if (cond.primesMin !== undefined && (p.primes ?? []).length < cond.primesMin) return false;
   return true;
 }
 
@@ -189,6 +203,8 @@ export function islesFilChapitreV1(rules: IslesFilRulesV1, p: IslesFilProgressio
   if (!chapitre) return {index, chapitre: null, progression: {faits: 0, total: 0}};
   const first = chapitre.fini[0];
   const progression = first.missions ? {faits: first.missions.filter(id => p.missions[id] === "done").length, total: first.missions.length}
+    : first.primes ? {faits: primesPrises(p, first.primes), total: first.primes.length}
+    : first.primesMin !== undefined ? {faits: Math.min((p.primes ?? []).length, first.primesMin), total: first.primesMin}
     : first.cordonMin !== undefined ? {faits: Math.min(Math.max(0, p.cordonStage - 1), first.cordonMin - 1), total: first.cordonMin - 1} : {faits: 0, total: 1};
   return {index, chapitre, progression};
 }
