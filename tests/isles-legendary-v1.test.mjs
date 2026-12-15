@@ -20,7 +20,8 @@ test('the data adds five legendaries, none of them already in the living world: 
   const ids = rules.legendaries.map(item => item.id);
   assert.deepEqual(ids, ['roi-de-verdant', 'faucheuse-des-passes', 'boucher-de-calder', 'le-caporal', 'cendre']);
   for (const existing of living.legendaries) assert.ok(!ids.includes(existing.id), existing.id);
-  assert.equal(living.legendaries.length + ids.length, 10);
+  // Ten of the Bible and Cendre, then the six of lot C (Story ISLES-LOT-C : Highland, Solana, Eastbank, Steelwater, Ember, Halcyon Cay).
+  assert.equal(living.legendaries.length + ids.length, 16);
   assert.deepEqual(rules.legendaries.map(item => item.bible), ['I-PNJ-21', 'I-PNJ-22', 'I-PNJ-28', 'I-PNJ-29', 'I-PNJ-30']);
   for (const item of rules.legendaries) {
     assert.ok(item.name && item.trophy && item.conditionText && item.island, item.id);

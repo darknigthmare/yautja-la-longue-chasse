@@ -1,0 +1,153 @@
+{
+ "note": "Lot C des Îles (décisions LD7 et IA5, Story ISLES-LOT-C ; islesLegendaryMindV1.ts). `islands` : pour chaque île de la faune (islesLivingWorldV1.json), sa proie signature et son légendaire. `signature.weight` multiplie le poids de l’espèce dans le tirage d’une cellule de l’île ; `signature.honor` multiplie l’honneur de sa prise sur l’île (une espèce qui ne vaut rien reste à 0 : le chasseur ne gagne rien sur une proie sans défense). Le légendaire vient de islesLivingWorldV1.json (`legendaries`) ou de islesLegendaryV1.json. `minds` : la conduite propre à chaque légendaire, une petite machine à phases : chaque phase donne le tempérament que lit l’IA de la faune (islesFaunaV1 : `ambush`, `hunter`, `flee`, `charge-when-hurt`), un facteur de vitesse et de dégâts, un `calm` facultatif (secondes sourdes au chasseur, retour au gîte) et ses sorties dans l’ordre (`near` mètres, `far` mètres, `after` secondes dans la phase, `struck` touché à ce pas, `below` part de santé). `zones` : la première est son territoire ; les suivantes, ceux qu’il prend après s’être échappé. `memory` : ce que le légendaire retient du chasseur (rencontres, blessures, fuites ; sauvegardé dans le profil des Îles, `legendaryMemoryV1`) et ce que ça change : `fleeAt` part de santé sous laquelle il rompt, plus `fleePerMeet` par rencontre passée et `fleePerWound` par blessure, au plus `fleeMax` ; `wary` élargit ses distances de réaction de cette part par rencontre ; `trapFrom` nombre de rencontres après lequel il attend le chasseur sur sa ligne d’approche (`trapAhead` mètres de son gîte, il jaillit à `trapMeters`, phase `trapGo`), null : jamais ; `relocateFrom` nombre de fuites après lequel il change de territoire. Valeurs de départ, à valider en jeu.",
+ "memory": {
+  "encounterMeters": 60, "escapeMeters": 170, "maxCount": 99, "fleeSpeed": 1.25, "trapArriveMeters": 3, "trapWaitSeconds": 240,
+  "lines": {
+   "first": "{name} t’a vu. Il ne l’oubliera pas.",
+   "recognised": "{name} te reconnaît : {count} rencontre(s).",
+   "trap": "Une piste trop nette… {name} t’attend sur ton chemin.",
+   "sprung": "{name} jaillit de son affût !",
+   "flee": "{name} rompt le combat.",
+   "escaped": "{name} s’est échappé : il s’en souviendra.",
+   "relocated": "{name} a quitté son territoire : on le dit maintenant vers {zone}."
+  }
+ },
+ "islands": {
+  "frost-isle": {"signature": {"species": "morse", "weight": 3, "honor": 1.5}, "legendary": "roi-des-glaces"},
+  "hollowpine": {"signature": {"species": "elan", "weight": 3, "honor": 1.5}, "legendary": "vieille-griffe"},
+  "highland": {"signature": {"species": "cerf-des-landes", "weight": 2, "honor": 1.5}, "legendary": "seize-cors"},
+  "grayhaven": {"signature": {"species": "chien-errant", "weight": 2, "honor": 1.5}, "legendary": "cendre"},
+  "solana": {"signature": {"species": "loup", "weight": 3, "honor": 1.5}, "legendary": "solitaire-des-garrigues"},
+  "calder": {"signature": {"species": "puma", "weight": 3, "honor": 1.5}, "legendary": "boucher-de-calder"},
+  "eastbank": {"signature": {"species": "chien-de-garde", "weight": 2, "honor": 1.5}, "legendary": "sultane-de-bayview"},
+  "redmesa": {"signature": {"species": "mouflon", "weight": 3, "honor": 1.5}, "legendary": "fantome-des-canyons"},
+  "tallgrass": {"signature": {"species": "buffle", "weight": 2, "honor": 1.5}, "legendary": "hales-pride"},
+  "saltmarsh": {"signature": {"species": "panthere", "weight": 3, "honor": 1.5}, "legendary": "machoire-noire"},
+  "ember": {"signature": {"species": "salamandre", "weight": 2, "honor": 1.5}, "legendary": "bouc-de-basalte"},
+  "steelwater": {"signature": {"species": "chien-de-garde", "weight": 3, "honor": 1.5}, "legendary": "molosse-de-l-abattoir"},
+  "halcyon-cay": {"signature": {"species": "requin", "weight": 2, "honor": 1.5}, "legendary": "dent-de-corail"},
+  "verdant": {"signature": {"species": "crocodile", "weight": 3, "honor": 1.5}, "legendary": "roi-de-verdant"},
+  "shallows": {"signature": {"species": "barracuda", "weight": 3, "honor": 1.5}, "legendary": "faucheuse-des-passes"}
+ },
+ "minds": {
+  "roi-de-verdant": {"trait": "affût immobile dans la canopée, bond, puis disparaît", "start": "affut", "trapGo": "bond",
+   "phases": {
+    "affut": {"temper": "ambush", "speed": 1, "damage": 1, "to": [{"near": 14, "go": "bond"}, {"struck": true, "go": "bond"}]},
+    "bond": {"temper": "hunter", "speed": 1.45, "damage": 1.2, "to": [{"after": 5, "go": "disparait"}]},
+    "disparait": {"temper": "flee", "speed": 1.2, "damage": 1, "to": [{"after": 10, "go": "affut"}]}
+   },
+   "zones": ["9.8", "9.3", "9.2"],
+   "memory": {"fleeAt": 0.2, "fleePerMeet": 0.08, "fleePerWound": 0.04, "fleeMax": 0.55, "wary": 0.15, "trapFrom": 2, "trapAhead": 25, "trapMeters": 10, "relocateFrom": 1}},
+  "faucheuse-des-passes": {"trait": "guette sous l’eau, happe et entraîne, puis replonge vers son gîte", "start": "guet", "trapGo": "happe",
+   "phases": {
+    "guet": {"temper": "ambush", "speed": 1, "damage": 1, "to": [{"near": 8, "go": "happe"}, {"struck": true, "go": "happe"}]},
+    "happe": {"temper": "hunter", "speed": 1.6, "damage": 1.4, "to": [{"after": 3, "go": "replonge"}]},
+    "replonge": {"temper": "hunter", "speed": 1, "damage": 1, "calm": 12, "to": [{"after": 12, "go": "guet"}]}
+   },
+   "zones": ["10.2", "10.3", "10.4"],
+   "memory": {"fleeAt": 0.15, "fleePerMeet": 0.06, "fleePerWound": 0.05, "fleeMax": 0.5, "wary": 0.1, "trapFrom": 1, "trapAhead": 15, "trapMeters": 8, "relocateFrom": 1}},
+  "hales-pride": {"trait": "tient tête et menace, charge, puis se regroupe au gîte", "start": "menace", "trapGo": "charge",
+   "phases": {
+    "menace": {"temper": "charge-when-hurt", "speed": 1, "damage": 1, "to": [{"near": 18, "go": "charge"}, {"after": 6, "go": "charge"}, {"struck": true, "go": "charge"}]},
+    "charge": {"temper": "hunter", "speed": 1.3, "damage": 1.3, "to": [{"after": 8, "go": "regroupe"}]},
+    "regroupe": {"temper": "hunter", "speed": 1, "damage": 1, "calm": 6, "to": [{"after": 6, "go": "menace"}]}
+   },
+   "zones": ["14.1", "14.4", "14.3"],
+   "memory": {"fleeAt": 0.1, "fleePerMeet": 0.04, "fleePerWound": 0.03, "fleeMax": 0.35, "wary": 0.1, "trapFrom": 3, "trapAhead": 30, "trapMeters": 12, "relocateFrom": 2}},
+  "machoire-noire": {"trait": "se chauffe immobile, roule sur place quand on l’approche, puis s’enfonce dans le bayou", "start": "bain", "trapGo": "roule",
+   "phases": {
+    "bain": {"temper": "ambush", "speed": 1, "damage": 1, "to": [{"near": 6, "go": "roule"}, {"struck": true, "go": "roule"}]},
+    "roule": {"temper": "ambush", "speed": 1, "damage": 1.6, "to": [{"after": 4, "go": "plonge"}]},
+    "plonge": {"temper": "flee", "speed": 0.8, "damage": 1, "to": [{"after": 15, "go": "bain"}]}
+   },
+   "zones": ["12.1", "12.4"],
+   "memory": {"fleeAt": 0.15, "fleePerMeet": 0.05, "fleePerWound": 0.05, "fleeMax": 0.45, "wary": 0.25, "trapFrom": 2, "trapAhead": 18, "trapMeters": 6, "relocateFrom": 1}},
+  "fantome-des-canyons": {"trait": "suit dans l’ombre à pas lents, frappe vite, s’efface aussitôt", "start": "ombre", "trapGo": "frappe",
+   "phases": {
+    "ombre": {"temper": "hunter", "speed": 0.6, "damage": 1, "to": [{"near": 10, "go": "frappe"}, {"struck": true, "go": "efface"}]},
+    "frappe": {"temper": "hunter", "speed": 1.5, "damage": 1.2, "to": [{"after": 3, "go": "efface"}]},
+    "efface": {"temper": "flee", "speed": 1.3, "damage": 1, "to": [{"after": 6, "go": "ombre"}]}
+   },
+   "zones": ["1S.1", "1S.4"],
+   "memory": {"fleeAt": 0.3, "fleePerMeet": 0.1, "fleePerWound": 0.05, "fleeMax": 0.7, "wary": 0.12, "trapFrom": 3, "trapAhead": 22, "trapMeters": 9, "relocateFrom": 1}},
+  "vieille-griffe": {"trait": "fausse charge d’avertissement, se dresse, ne mutile que si on la blesse", "start": "fouille", "trapGo": "mutile",
+   "phases": {
+    "fouille": {"temper": "charge-when-hurt", "speed": 1, "damage": 1, "to": [{"near": 12, "go": "intimide"}, {"struck": true, "go": "mutile"}]},
+    "intimide": {"temper": "hunter", "speed": 1.2, "damage": 0.5, "to": [{"after": 3, "go": "dressee"}, {"struck": true, "go": "mutile"}]},
+    "dressee": {"temper": "charge-when-hurt", "speed": 1, "damage": 1, "to": [{"struck": true, "go": "mutile"}, {"far": 40, "go": "fouille"}, {"after": 10, "go": "fouille"}]},
+    "mutile": {"temper": "hunter", "speed": 1.1, "damage": 1.4, "to": [{"after": 12, "go": "dressee"}]}
+   },
+   "zones": ["2.2", "2.1"],
+   "memory": {"fleeAt": 0.15, "fleePerMeet": 0.05, "fleePerWound": 0.05, "fleeMax": 0.4, "wary": 0.1, "trapFrom": 3, "trapAhead": 20, "trapMeters": 10, "relocateFrom": 2}},
+  "roi-des-glaces": {"trait": "piste le chasseur avec patience, fonce, recule quand il saigne", "start": "piste", "trapGo": "fonce",
+   "phases": {
+    "piste": {"temper": "hunter", "speed": 0.7, "damage": 1, "to": [{"near": 15, "go": "fonce"}]},
+    "fonce": {"temper": "hunter", "speed": 1.3, "damage": 1.2, "to": [{"below": 0.5, "go": "recule"}, {"after": 6, "go": "piste"}]},
+    "recule": {"temper": "flee", "speed": 1, "damage": 1, "to": [{"after": 10, "go": "piste"}]}
+   },
+   "zones": ["13.3", "13.2"],
+   "memory": {"fleeAt": 0.1, "fleePerMeet": 0.05, "fleePerWound": 0.04, "fleeMax": 0.4, "wary": 0.2, "trapFrom": 2, "trapAhead": 30, "trapMeters": 12, "relocateFrom": 2}},
+  "cendre": {"trait": "rôde dans les rues mortes, rugit et se fige, puis charge", "start": "rode", "trapGo": "charge",
+   "phases": {
+    "rode": {"temper": "hunter", "speed": 0.8, "damage": 1, "to": [{"near": 20, "go": "rugit"}, {"struck": true, "go": "charge"}]},
+    "rugit": {"temper": "charge-when-hurt", "speed": 1, "damage": 1, "to": [{"after": 2, "go": "charge"}]},
+    "charge": {"temper": "hunter", "speed": 1.4, "damage": 1.2, "to": [{"after": 7, "go": "rode"}]}
+   },
+   "zones": ["1N.4", "1N.5", "1N.6"],
+   "memory": {"fleeAt": 0.2, "fleePerMeet": 0.06, "fleePerWound": 0.04, "fleeMax": 0.5, "wary": 0.12, "trapFrom": 2, "trapAhead": 25, "trapMeters": 10, "relocateFrom": 1}},
+  "boucher-de-calder": {"trait": "suit sa proie à distance dans la foule, frappe au hachoir, se fond dans la ville quand il est blessé (règles de personne, voir les limites du lot C)", "start": "suit", "trapGo": "hachoir",
+   "phases": {
+    "suit": {"temper": "hunter", "speed": 0.9, "damage": 1, "to": [{"near": 15, "go": "hachoir"}]},
+    "hachoir": {"temper": "hunter", "speed": 1.2, "damage": 1.3, "to": [{"below": 0.5, "go": "fond"}]},
+    "fond": {"temper": "flee", "speed": 1, "damage": 1, "to": [{"after": 20, "go": "suit"}]}
+   },
+   "zones": ["4.10", "4.2", "4.15"],
+   "memory": {"fleeAt": 0.25, "fleePerMeet": 0.05, "fleePerWound": 0.05, "fleeMax": 0.5, "wary": 0.1, "trapFrom": 1, "trapAhead": 20, "trapMeters": 8, "relocateFrom": 1}},
+  "seize-cors": {"trait": "proie qui détale de loin ; touché, il se retourne et charge bois baissés", "start": "broute", "trapGo": "rut",
+   "phases": {
+    "broute": {"temper": "flee", "speed": 1, "damage": 1, "to": [{"struck": true, "go": "rut"}, {"near": 25, "go": "detale"}]},
+    "detale": {"temper": "flee", "speed": 1.35, "damage": 1, "to": [{"struck": true, "go": "rut"}, {"after": 12, "go": "broute"}]},
+    "rut": {"temper": "hunter", "speed": 1.25, "damage": 1.5, "to": [{"after": 5, "go": "detale"}]}
+   },
+   "zones": ["7.1", "7.2"],
+   "memory": {"fleeAt": 0.5, "fleePerMeet": 0.08, "fleePerWound": 0.05, "fleeMax": 0.8, "wary": 0.3, "trapFrom": null, "trapAhead": 0, "trapMeters": 0, "relocateFrom": 1}},
+  "solitaire-des-garrigues": {"trait": "fouille sans bouger, charge droit au contact, se terre dans le maquis", "start": "fouille", "trapGo": "charge",
+   "phases": {
+    "fouille": {"temper": "charge-when-hurt", "speed": 1, "damage": 1, "to": [{"near": 10, "go": "charge"}, {"struck": true, "go": "charge"}]},
+    "charge": {"temper": "hunter", "speed": 1.5, "damage": 1.3, "to": [{"after": 3, "go": "maquis"}]},
+    "maquis": {"temper": "flee", "speed": 0.9, "damage": 1, "to": [{"after": 6, "go": "fouille"}]}
+   },
+   "zones": ["11.3", "11.2", "11.5"],
+   "memory": {"fleeAt": 0.2, "fleePerMeet": 0.06, "fleePerWound": 0.05, "fleeMax": 0.5, "wary": 0.15, "trapFrom": 2, "trapAhead": 15, "trapMeters": 7, "relocateFrom": 1}},
+  "sultane-de-bayview": {"trait": "fait les cent pas comme dans sa cage, bondit, se cache et ressort", "start": "cage", "trapGo": "bondit",
+   "phases": {
+    "cage": {"temper": "hunter", "speed": 0.6, "damage": 1, "calm": 1, "to": [{"near": 16, "go": "bondit"}, {"struck": true, "go": "bondit"}]},
+    "bondit": {"temper": "hunter", "speed": 1.5, "damage": 1.2, "to": [{"after": 4, "go": "cachee"}]},
+    "cachee": {"temper": "ambush", "speed": 1, "damage": 1, "to": [{"near": 6, "go": "bondit"}, {"after": 15, "go": "cage"}]}
+   },
+   "zones": ["6.2", "6.8", "6.9"],
+   "memory": {"fleeAt": 0.25, "fleePerMeet": 0.07, "fleePerWound": 0.05, "fleeMax": 0.55, "wary": 0.1, "trapFrom": 1, "trapAhead": 20, "trapMeters": 8, "relocateFrom": 1}},
+  "molosse-de-l-abattoir": {"trait": "aboie en tenant sa cour, mord dès qu’on y entre, lâche si on s’éloigne", "start": "aboie", "trapGo": "mord",
+   "phases": {
+    "aboie": {"temper": "charge-when-hurt", "speed": 1, "damage": 1, "to": [{"near": 14, "go": "mord"}, {"struck": true, "go": "mord"}]},
+    "mord": {"temper": "hunter", "speed": 1.2, "damage": 1.2, "to": [{"far": 35, "go": "aboie"}, {"below": 0.4, "go": "aboie"}]}
+   },
+   "zones": ["5.3", "5.1", "5.4"],
+   "memory": {"fleeAt": 0.35, "fleePerMeet": 0.08, "fleePerWound": 0.06, "fleeMax": 0.7, "wary": 0.2, "trapFrom": null, "trapAhead": 0, "trapMeters": 0, "relocateFrom": 1}},
+  "bouc-de-basalte": {"trait": "fuit vers les crêtes, se retourne et charge tête basse si on le serre", "start": "crete", "trapGo": "cogne",
+   "phases": {
+    "crete": {"temper": "flee", "speed": 1, "damage": 1, "to": [{"near": 9, "go": "cogne"}, {"struck": true, "go": "cogne"}]},
+    "cogne": {"temper": "hunter", "speed": 1.4, "damage": 1.6, "to": [{"after": 2.5, "go": "crete"}]}
+   },
+   "zones": ["3.1", "3.2"],
+   "memory": {"fleeAt": 0.4, "fleePerMeet": 0.07, "fleePerWound": 0.05, "fleeMax": 0.75, "wary": 0.25, "trapFrom": null, "trapAhead": 0, "trapMeters": 0, "relocateFrom": 1}},
+  "dent-de-corail": {"trait": "tourne lentement, mord une fois, s’écarte au large avant de revenir", "start": "tourne", "trapGo": "mord",
+   "phases": {
+    "tourne": {"temper": "hunter", "speed": 0.7, "damage": 1, "to": [{"near": 10, "go": "mord"}]},
+    "mord": {"temper": "hunter", "speed": 1.5, "damage": 1.3, "to": [{"after": 2, "go": "large"}]},
+    "large": {"temper": "flee", "speed": 0.8, "damage": 1, "to": [{"after": 5, "go": "tourne"}]}
+   },
+   "zones": ["8.2", "8.4"],
+   "memory": {"fleeAt": 0.3, "fleePerMeet": 0.06, "fleePerWound": 0.05, "fleeMax": 0.6, "wary": 0.15, "trapFrom": 2, "trapAhead": 18, "trapMeters": 8, "relocateFrom": 1}}
+ }
+}
