@@ -1,39 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-14T23:59:00Z",
+  "admittedAtUtc": "2026-12-15T04:30:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "7df140f30d35822f4d19104f1a2bbbb577c430e9",
-  "sourceTree": "1c3313b66debead4003ae2c697001151fc87ac8f",
+  "sourceCommit": "09ba1a26b5998827559ed26fcdd9d95950f5a1cd",
+  "sourceTree": "6c966dad2a4b20ae9b49e7d41fd9340430a99f98",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 9184,
-    "entryBytes": 3617674522,
+    "entryBytes": 3617685039,
     "bytes": 1772361,
-    "sha256": "6ca8e01b5be6dca3159970d7db29e5570c19e3be99f10fe487042bb97e6f34d2",
-    "gitBlob": "afd798715a30b3a717ab4053c03cd2babce8fc46"
+    "sha256": "8cc4ed72102dd0b92487045e823a023a0329d133db7d61a1a2f925c6a6c26fcb",
+    "gitBlob": "30ed64b2296ddcb03fd4f4b125dfca8cdfb7d4dc"
   },
   "officialProduction": {
-    "workflowRunId": 49422272464,
-    "jobId": 152125514563,
-    "artifactId": 16826551337,
+    "workflowRunId": 49461562312,
+    "jobId": 152259625791,
+    "artifactId": 16843309066,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-7df140f3/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described df121f53"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-09ba1a26/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 7df140f3"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "df121f530b6038738f62f4627bc1f86a10b883b2",
-    "inventoryGitBlob": "11c5690065da0f43bca14d0ec20379f418b91d93",
-    "changedRows": 3,
-    "unchangedRows": 9181,
+    "admittedSource": "7df140f30d35822f4d19104f1a2bbbb577c430e9",
+    "inventoryGitBlob": "afd798715a30b3a717ab4053c03cd2babce8fc46",
+    "changedRows": 7,
+    "unchangedRows": 9177,
     "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-df121f53/",
-  "sourceChanges": "Star map lot 3 after main #342 integration 0 inventory rows are new, 3 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-7df140f3/",
+  "sourceChanges": "Isles AI lot 3 after main #345 integration 0 inventory rows are new, 7 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
     "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
