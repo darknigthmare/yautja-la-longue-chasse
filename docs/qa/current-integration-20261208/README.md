@@ -1,11 +1,11 @@
-# Inventaire du jeu · 7df140f3
+# Inventaire du jeu · b8292d86
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49422272464) a produit puis reproduit **9184 fichiers** pour la source `7df140f30d35822f4d19104f1a2bbbb577c430e9`. Les entrées représentent 3617674522 octets. L’inventaire pèse 1772361 octets. Son empreinte SHA-256 est `6ca8e01b5be6dca3159970d7db29e5570c19e3be99f10fe487042bb97e6f34d2`.
+Intégration de l’abordage en temps réel avec les PR #342, #344 et #345 de main. Les lieux des îles et l’atlas sont conservés.
 
-La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`df121f53`) ligne par ligne. Sur les 9184 entrées, 9181 sont identiques, 3 ont changé, 0 sont nouvelles et 0 ont disparu. Les 3 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9181 lignes identiques n’ont pas été hachées de nouveau.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49463484211/job/152266109480) a produit et reproduit l’inventaire du commit `b8292d86cac5ae0e105597432bbea21d0112c335`. Les 9205 fichiers représentent 3618036614 octets. Le fichier d’inventaire pèse 1776020 octets et son empreinte SHA-256 est `c69fa98898f090f7740765e9204fbba3e2b5e8dab2165c5f785597dc962d02a6`.
 
-Carte stellaire lot 3 après intégration de main (#342)
+La [revue indépendante](root-review.json) vérifie les 31 fichiers modifiés et les 21 ajouts à partir des objets Git de cette révision. Les 9153 lignes inchangées ont été conservées à l’identique depuis l’inventaire [précédent](bible-continuation-20261210/previous-current-7df140f3/). Aucun fichier n’a été retiré.
 
-Le [reçu du producteur](bible-continuation-20261210/source-7df140f3/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-7df140f3/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
+[Reçu original](bible-continuation-20261210/source-b8292d86/generator-receipt.json) · [Détail des empreintes](bible-continuation-20261210/source-b8292d86/runtime-delta-review.json) · [Admission](admission.json)
 
-Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-df121f53/) sont conservés sans changement.
+Cette vérification concerne l’inventaire des sources. Les essais de jeu, l’examen artistique et la validation de campagne restent distincts.
