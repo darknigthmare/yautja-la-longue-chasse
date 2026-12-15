@@ -51,7 +51,7 @@ export function IslesBibleSuiteStrip({hud}: {hud: IslesBibleSuiteHudV1}) {
   // Recette R2 (13 December 2026): radio, chrono, boss, objective and subtitle stack in one top-centre column between the
   // status panel (left) and the right-hand cards, above the scene caption and the biomask bar, so none covers another.
   return <>
-    <div className={styles.stack}>
+    <div className={styles.stack} data-isles-suite-stack>
     {hud.radio ? <p className={styles.radio} style={scale} aria-live="polite" data-isles-suite-radio>{hud.radio}</p> : null}
     {hud.subtitles && hud.subtitle ? <p className={styles.subtitle} style={scale} aria-live="polite" data-isles-suite-subtitle={hud.subtitle.speaker}>
       <b>{hud.subtitle.speaker}</b>{hud.subtitle.gesture ? <i> ({hud.subtitle.gesture})</i> : null} : {hud.subtitle.text}</p> : null}

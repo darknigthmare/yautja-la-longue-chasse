@@ -7,6 +7,7 @@ import { withTraversalCanvasRecorderV237 } from './helpers/traversal-render-reco
 
 const loader = homeworldSceneSsrV78();
 const W = loader.load('app/game/systems/homeworldOpenWorldV225.ts');
+const I = loader.load('app/game/systems/homeworldInstancesV241.ts');
 const Q = loader.load('app/game/systems/homeworldQuestsV245.ts');
 const K = loader.load('app/game/systems/homeworldQuestCatalogueV245.ts');
 const P = loader.load('app/game/HomeworldQuestPanelV245.tsx');
@@ -106,4 +107,61 @@ test('V245 hall actors use stable adult source art at the actual dialogue coordi
     state.instancesV241.activeZoneId = null; assert.deepEqual(Q.questContactsForWorldV245(state), []);
     M.releaseQuestContactAssetsV245();
   });
+});
+
+test('V245 the journal can point to an unused shelter, but only the physical rest gives health', () => {
+  const start = world(), q = quest();
+  const hall = I.instanceEntrancesV241(start).find(entry => entry.region === q.regionId && entry.kind === 'clan-hall');
+  const idle = { throttle: 0, steer: 0, brake: false, boost: false, interact: false };
+  const entry = W.stepOpenWorldV225({ ...start, x: hall.x, y: hall.y }, { ...idle, interact: true });
+  assert.equal(entry.state.instancesV241.returnPoint?.entranceId, hall.id);
+  const state = W.stepOpenWorldV225(entry.state, idle).state;
+  at(state, q, q.stages.length - 1);
+  const zone = I.activeInstanceZoneV241(state), rest = zone.features.find(feature => feature.kind === 'rest');
+  assert.equal(zone.kind, 'clan-hall');
+  assert.doesNotMatch(journal(state), /data-quest-shelter-v245/);
+  state.health = 41;
+  const before = structuredClone(state), markup = journal(state);
+  assert.ok(markup.includes('data-quest-shelter-v245="' + rest.id + '"'));
+  assert.ok(markup.includes('Repérer la halte'));
+  assert.deepEqual(state, before);
+  const atRest = { ...state, x: rest.x, y: rest.y };
+  assert.equal(I.instanceInteractionV241(atRest).feature.id, rest.id);
+  const step = W.stepOpenWorldV225(atRest, { throttle: 0, steer: 0, brake: true, boost: false, interact: true });
+  assert.ok(step.events.some(event => event.type === 'rest'));
+  assert.equal(step.state.health, 66);
+  assert.deepEqual(step.state.questsV245.progress, before.questsV245.progress);
+  assert.doesNotMatch(journal(step.state), /data-quest-shelter-v245/);
+});
+
+test('V245 the pending reward distinguishes shelter from a rescue and offers the regional hall', () => {
+  const state = world(), q = quest();
+  at(state, q, q.stages.length - 1);
+  state.questsV245.progress[q.id] = past(q, q.stages.length);
+  const before = structuredClone(state), secured = journal(state);
+  assert.match(secured, /data-quest-return-v245="secured"/);
+  assert.match(secured, /Rentrer à la capitale/);
+  assert.doesNotMatch(secured, /data-quest-return-guide-v245/);
+  assert.deepEqual(state, before);
+  const cave = I.instanceEntranceV241('cave-' + q.regionId);
+  const hall = I.instanceEntrancesV241(state).find(item => item.kind === 'clan-hall' && item.region === q.regionId);
+  const outside = { ...state, x: cave.x, y: cave.y, instancesV241: { ...state.instancesV241, activeZoneId: null } };
+  const away = journal(outside);
+  assert.match(away, /data-quest-return-v245="away"/);
+  assert.ok(away.includes('data-quest-return-guide-v245="' + hall.id + '"'));
+  assert.doesNotMatch(away, /Rentrer à la capitale/);
+  assert.deepEqual(outside.questsV245.setup.completed, []);
+});
+
+test('V245 route feedback shows the selected waypoint and avoids a fabricated distance on refusal', () => {
+  const state = world(), q = quest();
+  at(state, q, 1);
+  const render = guidance => renderToStaticMarkup(React.createElement(P.default,
+    { world: state, region: q.regionId, onGuide: () => assert.fail('render issued a navigation command'), guidance }));
+  const label = 'Halte abritée', message = 'Un détour à pied évite les bêtes au repos.';
+  const ready = render({ label, distance: 620.3, message });
+  assert.ok(ready.includes(label) && ready.includes(message) && ready.includes('620 u'));
+  const refused = render({ label, distance: null, message: 'Passage bloqué.' });
+  assert.match(refused, /Passage bloqué/);
+  assert.doesNotMatch(refused, / · 0 u/);
 });

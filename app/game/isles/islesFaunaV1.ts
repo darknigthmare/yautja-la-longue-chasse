@@ -6,7 +6,7 @@
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import {islesAnimalPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
-import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
+import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesScentHeadingV2, islesScentOutcomeV2, islesScentPoseV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
 import {islesFlankPointV1, islesHerdFleeDirectionV1, islesMemberRankV1, type IslesFaunaBehaviourV1} from "./islesFaunaTacticsV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
@@ -215,6 +215,9 @@ export interface IslesFaunaAnimalV1 {
   /** Senses (only with `rules.sensesV2`): seconds left of sniffing the air, of following the trail, the point it heads for,
    * and the clock of the newest trail point already followed. */
   sniff?: number; track?: number; trackX?: number; trackZ?: number; trackedAt?: number;
+  /** The readable reaction to the smell (`sensesV2.scentReaction`): the clock of the state when it caught the smell, the
+   * heading the smell came from, and the seconds left of working up the wind or of standing its ground. */
+  scentAt?: number; scentYaw?: number; approach?: number; stand?: number;
 }
 
 /** Everything the fauna remembers. Plain data: it can be saved or sent as it is. */
@@ -723,22 +726,49 @@ function pursue(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d
 /** Senses of the second pass (islesActorSensesV2): the steps and the smell of the hunter alarm the animal, which first stops
  * to sniff the air toward him; a fresh trail is followed by a predator and frightens a prey. True when the step is taken. */
 function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, resting: boolean): boolean {
-  const sv = c.sv!, {t, player} = c;
+  const sv = c.sv!, {t, player} = c, sr = sv.scentReaction;
   if (!sees && !a.hurt) {
     const steps = islesFaunaStepsReachV2(sv, player, c.weather.noiseCover), smell = islesFaunaSmellReachV2(sv, player, a, c.weather.wind);
     const heard = steps > 0 && d <= steps, smelled = smell > 0 && d <= smell;
     if (heard || smelled) {
       if (a.alarm <= 0) {
         a.sniff = sv.sniffSeconds;
-        if (!heard) c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+        delete a.scentAt; delete a.scentYaw;
+        if (!heard) {
+          c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+          // The readable reaction: it stops dead, then sniffs facing where the smell comes from.
+          if (sr) { a.sniff = sr.sniffSeconds; a.scentAt = c.now; a.scentYaw = islesScentHeadingV2(sv, player, a, c.weather.wind); a.approach = 0; a.stand = 0; }
+        }
       }
       a.alarm = Math.max(a.alarm, t.alarmSeconds);
     }
   }
   if ((a.sniff ?? 0) > 0) {
     a.sniff = Math.max(0, (a.sniff ?? 0) - c.dt);
-    if (!sees && !a.hurt) { a.state = "alert"; a.act = "sniff"; a.yaw = Math.atan2(player.x - a.x, player.z - a.z); return true; }
-    a.sniff = 0;
+    if (!sees && !a.hurt) {
+      if (a.sniff > 0 || !sr || a.scentYaw === undefined) {
+        a.state = "alert"; a.act = "sniff"; a.yaw = a.scentYaw ?? Math.atan2(player.x - a.x, player.z - a.z); return true;
+      }
+      // Done sniffing: the outcome of its species or temper (a flight is the existing one of its temper, below).
+      const then = islesScentOutcomeV2(sr, a.species, a.temper);
+      delete a.act;
+      if (then === "approach") a.approach = sr.approachSeconds; else if (then === "stand") a.stand = sr.standSeconds;
+    } else a.sniff = 0;
+  }
+  // A reaction that ran its course leaves no act behind (the rules without behaviourV1 do not clear it each step).
+  if ((a.act === "approach" && !((a.approach ?? 0) > 0)) || (a.act === "stand" && !((a.stand ?? 0) > 0))) delete a.act;
+  if (sr && ((a.approach ?? 0) > 0 || (a.stand ?? 0) > 0)) {
+    if (sees || a.hurt || a.scentYaw === undefined) { a.approach = 0; a.stand = 0; delete a.act; }
+    else if ((a.approach ?? 0) > 0) {
+      // Works up the wind, slow and nose up, toward where the smell comes from (not straight at the hunter).
+      a.approach = Math.max(0, (a.approach ?? 0) - c.dt); a.state = "wander"; a.act = "approach";
+      if (!walk(c, a, Math.sin(a.scentYaw), Math.cos(a.scentYaw), a.speed * sr.approachFactor)) a.yaw = a.scentYaw;
+      return true;
+    } else {
+      // Stands its ground facing the smell; then it goes back to its grazing, the alarm fading on its own.
+      a.stand = Math.max(0, (a.stand ?? 0) - c.dt); a.state = "alert"; a.act = "stand"; a.yaw = a.scentYaw;
+      return true;
+    }
   }
   if (sees || a.alarm > 0 || resting || a.hurt) { a.track = 0; return false; }
   const predator = a.temper === "hunter" || a.temper === "pack" || a.temper === "tracker";
@@ -746,7 +776,7 @@ function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, 
   if (under && under.found.at > (a.trackedAt ?? -Infinity)) {
     a.trackedAt = under.head.at;
     if (predator) { a.track = sv.trackFollowSeconds; a.trackX = under.head.x; a.trackZ = under.head.z; }
-    else { a.alarm = t.alarmSeconds; a.sniff = sv.sniffSeconds; a.act = "sniff"; a.state = "alert"; return true; }
+    else { a.alarm = t.alarmSeconds; a.sniff = sv.sniffSeconds; delete a.scentAt; delete a.scentYaw; a.act = "sniff"; a.state = "alert"; return true; }
   }
   if (predator && (a.track ?? 0) > 0 && a.trackX !== undefined && a.trackZ !== undefined) {
     a.track = Math.max(0, (a.track ?? 0) - c.dt);
@@ -976,6 +1006,7 @@ export function islesFaunaViewV1(state: IslesFaunaStateV1, options: {poses?: boo
   const now = state.seconds ?? 0;
   return state.animals.map(a => ({id: a.id, species: a.species, label: a.label, model: a.species, x: a.x, y: a.y, z: a.z, yaw: a.yaw,
     state: a.state, airborne: a.airborne, dead: a.dead, health01: a.maxHealth > 0 ? Math.max(0, Math.min(1, a.health / a.maxHealth)) : 0,
-    ...(options.poses ? {...(a.act ? {act: a.act} : {}), pose: islesAnimalPoseV1({state: a.state, dead: a.dead, airborne: a.airborne, act: a.act,
-      biteAgo: a.bitAt === undefined ? undefined : now - a.bitAt, diedAgo: a.diedAt === undefined ? undefined : now - a.diedAt})} : {})}));
+    ...(options.poses ? {...(a.act ? {act: a.act} : {}), pose: islesScentPoseV2(islesAnimalPoseV1({state: a.state, dead: a.dead, airborne: a.airborne, act: a.act,
+      biteAgo: a.bitAt === undefined ? undefined : now - a.bitAt, diedAgo: a.diedAt === undefined ? undefined : now - a.diedAt}),
+      a.dead || a.airborne ? undefined : a.act, a.scentAt === undefined ? undefined : now - a.scentAt)} : {})}));
 }

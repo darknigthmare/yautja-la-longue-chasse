@@ -1,7 +1,16 @@
 import { GameSceneAudio, type SceneAudioOwner, type SceneAudioSound } from "./sceneAudio.ts";
 import { YAUTJA_SYNTH_CLICK_ACCENTS_V285 } from "./yautjaVocalTimingV285.ts";
 export type YautjaVocalCue = "click" | "growl" | "roar" | "pain" | "breath";
+type VocalOwner = SceneAudioOwner & { sampleHash?: (id: string) => string | undefined };
+// Only these offline renders were authored against the shared V285 accents.
+// A different recording in the same slot retains the generic facial curve.
+const timedClicks = new Set([
+  "f874d82413fb827cfcb9b84498378c6efae90198b7eba71dd15c054f761946f6",
+  "abd39b5ce7b7dba424acf91192997449a84560e9dc313f3052c949d91d588d7f",
+  "bc42dcd5a722f1484929a1772adf1bdf1d56371169010915752b03fb54fac6b9",
+]);
 export interface YautjaVocalReceipt {
+  clickTiming?: "v285";
   cue:YautjaVocalCue;startedAt:number;duration:number;source:"synth"|"recording";
   /** Selected take, not a random seed that another actor may change. */
   variant?:number;
@@ -45,14 +54,14 @@ export function yautjaVocalSynthesis(cue:YautjaVocalCue,maskClosed=false,variant
 
 /** The GameAudio bus owns this channel and its lifetime. No extra AudioContext or delayed one-shot. */
 export class YautjaVocalAudio extends GameSceneAudio {
-  private readonly vocalOwner:SceneAudioOwner;
+  private readonly vocalOwner:VocalOwner;
   private token=0;
   private active:{cue:YautjaVocalCue;until:number;token:number}|null=null;
   private last=new Map<YautjaVocalCue,number>();
   private variant=0;
   private dead=false;
   private maskClosed=false;
-  constructor(owner:SceneAudioOwner){super(owner);this.vocalOwner=owner;}
+  constructor(owner:VocalOwner){super(owner);this.vocalOwner=owner;}
   /** Equipment follows the current actor, without requesting another voice or
    * replacing the receipt that owns its facial animation. Open Feral masks use false. */
   setMaskClosed(closed:boolean):void {
@@ -94,7 +103,9 @@ export class YautjaVocalAudio extends GameSceneAudio {
     if(!played)return null;
     this.last.set(cue,now);this.active={cue,until:now+duration-offset,token};
     let expired=false,lastAge=offset;
-    return {cue,startedAt:now-offset,duration,source,variant,time:()=>{
+    const timed = cue === "click" && source === "recording" && selected &&
+      timedClicks.has(this.vocalOwner.sampleHash?.(selected.id) ?? "");
+    return {cue,startedAt:now-offset,duration,source,variant,...(timed ? {clickTiming: "v285" as const} : {}),time:()=>{
       const age=context.currentTime-now+offset;
       if(expired||this.dead||this.token!==token||!this.active||!this.isPlaying()||this.vocalOwner.graph()?.context!==context||
         !Number.isFinite(age)||age<lastAge||age>=duration){expired=true;return null;}

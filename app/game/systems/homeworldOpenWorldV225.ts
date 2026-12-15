@@ -373,6 +373,16 @@ export const enemyDefV227 = (key: string, context?: WorldContextV231): LifeEnemy
   if (!definitions) { definitions = new Map(allEnemiesV229(version).map(e => [e.id, e])); enemyDefinitionsV231.set(version, definitions); }
   return definitions.get(key.split("#")[0])!;
 };
+/** Static territory footprints on the V245 map. These use the same authored
+ * placement and terrain corrections as a fresh departure. A route may warn
+ * about a habitat even when its occupants have moved away. No live actor,
+ * health, phase, pursuit or visibility flag is exposed to the journal. */
+type TerritoryV245 = Readonly<Vec & { reach: number }>;
+let mapTerritoriesV245: readonly TerritoryV245[] | undefined;
+export function surfaceTerritoriesV245(): readonly TerritoryV245[] {
+  return mapTerritoriesV245 ??= Object.freeze(Object.entries(initialEnemies(groundContextV241)).map(([id, point]) =>
+    Object.freeze({ x: point.x, y: point.y, reach: enemyDefV227(id, groundContextV241).aggro })));
+}
 /** Voyageur d'une route : va et vient entre la capitale et la porte de sa région. */
 export function travellerPositionV227(id: string, tick: number, context?: WorldContextV231): Vec {
   const t = LIFE_TRAVELLERS_V227.find(x => x.id === id)!, g = openRegionV225(t.region, context).gate, c = openWorldConfigV231(context).capital;

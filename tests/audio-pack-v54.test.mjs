@@ -36,9 +36,15 @@ test("V54 delivered audio decodes as bounded PCM with exact source and manifest 
     sources.map(source => ({ category, id, file: source.url.split("?")[0] })));
   assert.equal(recorded.filter(source => v54Files.has(source.file)).length, 22);
   assert.deepEqual(recorded.filter(source => !v54Files.has(source.file)), [
+    { category: "sfx", id: "mask-flash", file: "/audio/sfx/mask-flash/field.wav" },
     { category: "sfx", id: "armor-repair", file: "/audio/sfx/armor-repair/berceau.wav" },
     { category: "sfx", id: "ceremony-rack", file: "/audio/sfx/ceremony-rack/threshold-metal.wav" },
     { category: "sfx", id: "ceremony-cohort-response", file: "/audio/sfx/ceremony-cohort-response/cohort-response.wav" },
+    ...[
+      "field-work", "field-secure", "canopy-grab", "canopy-release",
+      "vacuum-step", "vacuum-impact", "vacuum-energy", "vacuum-field-warning", "vacuum-field-active", "vacuum-field-clear",
+      ...["click", "growl", "roar", "pain", "breath"].flatMap(cue => ["01", "02", "03"].map(take => "yautja-" + cue + "-" + take)),
+    ].map(id => ({ category: "sfx", id, file: "/audio/sfx/" + id + "/field.wav" })),
     // PR298 reuses three native Congo recordings outside the original 22 V54 WAVs.
     { category: "sfx", id: "mimicry-congo-releve", file: "/audio/sfx/mimicry-congo-releve/releve-voix.mp3" },
     { category: "sfx", id: "mimicry-congo-pirogue", file: "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3" },

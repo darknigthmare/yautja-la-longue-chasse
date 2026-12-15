@@ -5,6 +5,7 @@ import catalog from "./data/lastLooks.json";
 import { LastLooksContext } from "./LastLooksContext";
 import { encounterForSave, endingIndex, lookDecision, type LastLooksSector, type LookPhase, type LookQuest } from "./systems/lastLooks";
 import { lastLooksFieldSite } from "./systems/lastLooksFieldSites";
+import { lastLookDetail, lastLookPlate, type LastLookPlate } from "./systems/lastLooksPlates";
 import { LastLooksDuel } from "./LastLooksDuel";
 import { lastLookDuel } from "./systems/lastLooksDuels";
 import styles from "./LastLooksPanel.module.css";
@@ -41,13 +42,64 @@ function phaseLabel(phase?: LookPhase) {
   return fieldPhases.includes(phase) ? "Piste ouverte" : "Enregistrement en cours";
 }
 
+/** Context plates belong to the clan atlas. Only a recording can fill the optical frame. */
+function FieldPlate({ plate }: { plate: Exclude<LastLookPlate, { kind: "recording" }> }) {
+  return <div className={styles.plate} data-memory-plate={plate.kind}>
+    {"src" in plate && <img src={plate.src} alt="" decoding="async" />}
+    {plate.kind === "lanes" && <>
+      <svg viewBox={`0 0 ${plate.tiles[0].length * 18} 60`} role="img"
+        aria-label={`Signal du masque sur la voie ${plate.lane + 1}, case ${plate.x + 1}`}>
+        {plate.tiles.map((row, y) => <g key={y} transform={`translate(0 ${y * 20})`}>
+          {[...row].map((cell, x) => <g key={x} transform={`translate(${x * 18} 0)`}>
+            {cell !== "#" && <rect x="1" y="2" width="16" height="16" rx="2" fill={cell === "+" ? "#718e83" : "#334d47"} />}
+            {x === plate.x && y === plate.lane && <path d="M9 2 17 10 9 18 1 10Z" fill="#ffd88b" stroke="#181c17" />}
+          </g>)}
+        </g>)}
+      </svg>
+      <span>◆ Masque · voie {plate.lane + 1}, case {plate.x + 1}</span>
+    </>}
+    {plate.kind === "path" && <>
+      <svg viewBox="0 0 240 48" aria-hidden="true">
+        <path d="M16 24H224" stroke="#a3bfab" strokeWidth="2" />
+        {plate.stops.map(({ position }, index) => <g key={position} transform={`translate(${16 + position * 208 / plate.length} 24)`}>
+          <circle r="13" fill="#ffda91" />
+          <text textAnchor="middle" y="5" fontSize="14" fill="#171c19">{index + 1}</text>
+        </g>)}
+      </svg>
+      <ol>{plate.stops.map(stop => <li key={stop.position}>{stop.landmark}</li>)}</ol>
+    </>}
+    <strong>{plate.legend}</strong>
+    {plate.kind === "territory" && <span>Accès voisins · {plate.links.join(" · ")}</span>}
+    <small>{plate.kind === "landmark" ? "Repère du lieu" : "Carte du clan"}</small>
+  </div>;
+}
+
+function Transcription({ quest, frame, recorded }: { quest: LookQuest; frame: number; recorded: boolean }) {
+  const [focus, setFocus] = useState(false);
+  const detail = lastLookDetail(quest, frame);
+  return <>
+    <small>{recorded ? "Enregistrement du porteur" : "Relevé optique transcrit"}</small>
+    <span data-memory-text>{focus && detail
+      ? <>{detail.before}<mark>{detail.cue}</mark>{detail.after}</>
+      : quest.memory[frame]}</span>
+    {detail && <button type="button" className={styles.highlight} aria-pressed={focus}
+      onClick={() => setFocus(!focus)}>Isoler un détail</button>}
+  </>;
+}
+
 /** A paused optical record remains legible without sound or animation. */
 function MemoryFrame({ quest, frame }: { quest: LookQuest; frame: number }) {
-  const illustrated = ["regard-01", "regard-06", "regard-15", "regard-23", "regard-26", "regard-37"].includes(quest.id);
+  const legacy = quest === originalEncounters.get(quest.id);
+  const plate = legacy ? undefined : lastLookPlate(quest, frame);
   return <figure className={styles.frame} aria-label={`Fragment ${frame + 1} sur 3`}>
-    {illustrated && <img key={frame} className={styles.frameArt} src={`/game/last-looks/${quest.id}-${frame + 1}.webp`} alt="" />}
-    <div className={styles.readout}>OPTIQUE &nbsp;·&nbsp; {String(frame + 1).padStart(2, "0")} / 03</div>
-    <figcaption><small>{illustrated ? "Enregistrement du porteur" : "Relevé optique transcrit"}</small>{quest.memory[frame]}</figcaption>
+    <div className={styles.readout}>OPTIQUE &nbsp;·&nbsp; {String(frame + 1).padStart(2, "0")} / 03
+      {!legacy && <span> · {quest.owner}</span>}</div>
+    {plate?.kind === "recording" ? <img key={frame} className={styles.frameArt} src={plate.src} alt="" />
+      : plate && <FieldPlate plate={plate} />}
+    <figcaption>{legacy
+      ? <><small>Relevé optique transcrit</small>{quest.memory[frame]}</>
+      : <Transcription key={frame} quest={quest} frame={frame} recorded={plate?.kind === "recording"} />}
+    </figcaption>
   </figure>;
 }
 
@@ -224,7 +276,12 @@ function LookReader({ quest, archive, onClose }: { quest: LookQuest; archive: bo
                 else change(i === 0 ? "first-ending" : "second-ending");
               }}>{e.action}</button>)}</div>)}</>}
         {ending >= 0 && <><small>La chronique du clan garde ce geste</small><h3>{quest.endings[ending].action}</h3>
-          <p>{quest.endings[ending].result}</p><p className={styles.clue}><small>Trace gardée au mémorial</small>{quest.endings[ending].reward}</p></>}
+          <p>{quest.endings[ending].result}</p><p className={styles.clue}><small>Trace gardée au mémorial</small>{quest.endings[ending].reward}</p>
+          {quest !== originalEncounters.get(quest.id) && <div className={styles.witnesses} data-memory-cast>
+            <small>Témoins et traces du récit</small>
+            <ul>{quest.cast.map(name => <li key={name}>{name}</li>)}</ul>
+          </div>}
+        </>}
         {archive && ending < 0 && <p>Pour poursuivre, retrouvez la trace sur place · {quest.site}.</p>}
         {knownFrames > 0 && !(phase === "verdict" && (duel || trackingPrey)) && <button type="button" className={styles.replay} onClick={() => { setMessage(""); setReplay(0); }}>Revoir les fragments disponibles</button>}
         <p role="status" className={styles.response}>{message}</p>

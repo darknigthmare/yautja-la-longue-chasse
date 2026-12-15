@@ -31,7 +31,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-orbital-signals", category: "exercises", kind: "exercise", exercise: "orbital-signals",
-    label: "Carte stellaire · Signaux des douze systèmes",
+    label: "Carte stellaire · Signaux des dix-huit systèmes",
     description: "La vraie carte de vol et son carnet orbital, avec une coque temporaire et un point de départ au choix.",
     walkthrough: ["Choisis un système, repère un signal et pilote jusqu’à sa première balise. Effectue les trois gestes à portée pour inscrire le rapport.",
       "Change de système puis reviens relire ton journal. Ouvre un service pour suspendre le vol ; recommencer crée un carnet vierge sans toucher à ta campagne."],
@@ -41,7 +41,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     label: "Abordage · Attaque et défense en 2D temps réel",
     description: "Aborde la Barge écorcheuse ou défends les quartiers du clan face au Rôdeur Épine. Les deux rencontres se jouent avec les commandes de chasse.",
     walkthrough: ["Choisis la rencontre et ouvre le briefing. En attaque, choisis ton approche. Consulte le plan, entre dans la coursive et lance la chasse.",
-      "Sur la barge, cherche le captif dans la soute. Après la victoire, choisis le sort de la coque. Pour un repli anticipé, choisis de décrocher depuis la pause.",
+      "Sur la barge, examine le relevé de la soute et cherche le captif. Après la victoire, choisis le sort de la coque. Pour un repli anticipé, choisis de décrocher depuis la pause.",
       "Reviens au sas d’amarrage. Évacue le captif ou confirme son abandon. Maintiens l’interaction pour sceller le sas, puis la poussée pour t’éloigner.",
       "En défense, relève trois traces, reprends les râteliers, défais le chef et scelle la brèche. F8 quitte cet essai sans modifier ta campagne."],
   },
@@ -242,7 +242,7 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     id: "dev-temple-triad", category: "exercises", kind: "exercise", exercise: "temple",
     label: "M017 · Temple des Trois Ombres",
     description: "La scène complète du Temple et sa triade, avec les commandes et les quinze salles de départ de cette version.",
-    walkthrough: ["Rassemble la triade, lis les relais et teste les signaux, la Vanne et le porteur.", "Poursuis vers la Galerie, la Matriarche et le retour. Le bilan reste dans cet essai."],
+    walkthrough: ["Rassemble la triade, lis les relais et teste les signaux, la Vanne et le porteur.", "Après la Vanne, traverse les profondeurs avec la triade. Au retour, maintiens Interagir à l’arrêt devant chaque porte puis relâche en arrivant. Présente le rapport au vétéran."],
   },
   {
     id: "dev-acheron-field", category: "exercises", kind: "mission", missionId: "ruins-ancient-guardian",

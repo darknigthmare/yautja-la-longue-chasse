@@ -131,8 +131,9 @@ try{
   assert.ok((await readFile(resolve(out,'06-photo-download.png'))).length>1000);
   await page.getByRole('button',{name:'Revenir à la chasse',exact:true}).click();check('photo mode captures the actual paused WebGL canvas');
   await page.setViewportSize({width:390,height:844});
-  await page.locator('[data-isles-action="KeyX"]').click();await page.waitForFunction(()=>window.__islesV1.vision()==='thermal');
-  await shot('07-mobile-controls',true);assert.ok(await page.getByRole('button',{name:'Déplacement ↑',exact:true}).isVisible());
+  // ISLES-HUD-BIOMASK-V2: on keyboard the ability bar shows while ² (Backquote) is held.
+  await page.keyboard.down('Backquote');await page.locator('[data-isles-action="KeyX"]').click();await page.waitForFunction(()=>window.__islesV1.vision()==='thermal');
+  await shot('07-mobile-controls',true);await page.keyboard.up('Backquote');assert.ok(await page.getByRole('button',{name:'Déplacement ↑',exact:true}).isVisible());
   check('mobile field controls invoke the same real actions');
   await page.setViewportSize({width:1280,height:900});await quit();
   await start('reverse');

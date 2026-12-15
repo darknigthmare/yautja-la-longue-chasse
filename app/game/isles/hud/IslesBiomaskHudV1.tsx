@@ -16,7 +16,8 @@ import type {IslesHudFeedSnapshotV1} from "./islesHudFeedV1";
 import {islesCompassTargetV1, islesCompassTicksV1, islesDistanceTextV1} from "./islesHudCompassV1";
 import {advanceIslesHudStateV1, createIslesHudStateV1, islesHudActiveBannerV1, type IslesHudFrameInputV1} from "./islesHudStateV1";
 import {useIslesHudPrefsV1} from "./islesHudPrefsV1";
-import {ISLES_HUD_TIMING_V1} from "./islesHudTokensV1";
+import {ISLES_HUD_BIOMASK_V2, ISLES_HUD_TIMING_V1} from "./islesHudTokensV1";
+import {islesHudTintV2} from "./islesHudLayoutV2";
 import styles from "./IslesBiomaskHudV1.module.css";
 
 /** The part of the Isles HUD frame this layer reads (structural subset of the host frame). */
@@ -31,6 +32,8 @@ export interface IslesBiomaskHudInputV1 {
   free?: {health: number; heat: number; overheated: boolean; alert: number; log: string[]; mission: string | null; trial: string | null};
   world?: {health: number; alert: number; log: string[]; mission: string | null; chat: {name: string; text: string}[]};
   feedV1?: IslesHudFeedSnapshotV1;
+  /** Short notice of the host; shown as a fading notification in the Bio-mask layout. */
+  notice?: string;
 }
 
 /** Host presentation and accessibility choices the layer follows. */
@@ -45,7 +48,6 @@ export interface IslesBiomaskHudPropsV1 {
 
 const ratio = (value: number, max: number) => max > 0 && Number.isFinite(value) ? Math.max(0, Math.min(1, value / max)) : 0;
 const percent = (value: number) => Math.round(value * 100) + " %";
-const VISION_TINT: Record<string, string> = {thermal: "thermal", infrared: "thermal", heat: "thermal", em: "em", electromagnetic: "em", tech: "em", ultraviolet: "uv", prey: "uv", neuro: "uv"};
 
 function frameInput(hud: IslesBiomaskHudInputV1, cloakMax: number, mode: IslesHudFrameInputV1["mode"]): IslesHudFrameInputV1 {
   const r = hud.reverse, f = hud.free, w = hud.world;
@@ -57,7 +59,7 @@ function frameInput(hud: IslesBiomaskHudInputV1, cloakMax: number, mode: IslesHu
     reloading: hud.reloading > 0, aiming: hud.aiming,
     alert: r?.alert?.level ?? f?.alert ?? w?.alert ?? 0,
     objective: !!(w?.mission || f?.mission || f?.trial || hud.field.wristcomp.pin),
-    log: r?.log ?? f?.log ?? w?.log ?? [], mission: w?.mission ?? f?.mission ?? null, speech: w?.chat,
+    log: r?.log ?? f?.log ?? w?.log ?? [], mission: w?.mission ?? f?.mission ?? null, speech: w?.chat, notice: hud.notice || null,
   };
 }
 
@@ -82,6 +84,15 @@ export function IslesBiomaskHudV1({hud, presentation, cloakMax, accessibility}: 
     const observer = new ResizeObserver(place); observer.observe(bar); observer.observe(root); place();
     return () => observer.disconnect();
   }, []);
+  // ISLES-HUD-BIOMASK-V2: publish the bottom of the compass block on the play root, so the story lines settle under it.
+  const navRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const nav = navRef.current, host = rootRef.current?.parentElement;
+    if (!nav || !host || typeof ResizeObserver === "undefined") return;
+    const place = () => host.style.setProperty("--ih-nav-bottom", Math.ceil(nav.getBoundingClientRect().bottom - host.getBoundingClientRect().top) + "px");
+    const observer = new ResizeObserver(place); observer.observe(nav); observer.observe(host); place();
+    return () => { observer.disconnect(); host.style.removeProperty("--ih-nav-bottom"); };
+  }, []);
   const [track, setTrack] = useState(() => ({key: null as IslesBiomaskHudInputV1 | null, state: createIslesHudStateV1()}));
   // Derived state, advanced once per published frame (React's "adjust state on prop change" pattern).
   if (track.key !== hud) setTrack({key: hud, state: advanceIslesHudStateV1(track.state, frameInput(hud, cloakMax, prefs.visibility))});
@@ -99,15 +110,22 @@ export function IslesBiomaskHudV1({hud, presentation, cloakMax, accessibility}: 
   const situationText = context?.situation === "combat" ? "Engagé" + (feed?.engaged ? " · " + feed.engaged : "")
     : context?.situation === "danger" ? (feed?.searching ? "Fouille · " + feed.searching : critical ? "Blessure grave" : "Alerte")
     : context?.situation === "active" ? (hud.actor.cloaked ? "Camouflé" : hud.reloading > 0 ? "Réarmement" : "Visée") : "Calme";
-  const tint = hud.thermal ? "thermal" : VISION_TINT[hud.vision] ?? "normal";
+  const tint = islesHudTintV2(hud.vision, hud.thermal);
   const lens = prefs.lens && !classic && hud.maskWorn;
   return <div ref={rootRef} className={styles.root} data-isles-hud-v1={iso ? "isometric" : "first-person"} data-isles-hud-situation={context?.situation ?? "calm"}
     data-isles-hud-vitals={context?.vitals ?? "shown"} data-isles-hud-weapon={context?.weapon ?? "shown"} data-isles-hud-nav={context?.nav ?? "shown"}
     data-isles-hud-critical={critical ? "true" : "false"} data-isles-hud-style={classic ? "classic" : "biomask"} data-isles-hud-paused={hud.paused ? "true" : "false"}
-    style={{"--ih-scale": String(prefs.scale)} as CSSProperties}>
+    data-isles-hud-layout={prefs.layout} data-isles-hud-tint={tint}
+    style={{"--ih-scale": String(prefs.scale), "--ih-toast-life": ISLES_HUD_BIOMASK_V2.toastSeconds + "s"} as CSSProperties}>
     {lens && <div className={styles.lens} data-tint={tint} data-jammed={hud.reverse?.jammed ? "true" : "false"} aria-hidden="true"/>}
+    {lens && <div className={styles.visor} data-isles-hud-visor aria-hidden="true">
+      <i className={styles.corner}/><i className={styles.corner}/><i className={styles.corner}/><i className={styles.corner}/>
+      <span className={styles.glyphRow} data-side="left"><b/><b/><b/><b/><b/></span>
+      <span className={styles.glyphRow} data-side="right"><b/><b/><b/><b/><b/></span>
+      <span className={styles.reticle} data-mode={iso ? "ring" : "fine"}><i/><i/><i/><i/></span>
+    </div>}
     {(critical || pulse) && <div className={styles.edge} data-critical={critical ? "true" : "false"} data-pulse={pulse ? "true" : "false"} aria-hidden="true"/>}
-    <div className={styles.nav} data-group="nav">
+    <div ref={navRef} className={styles.nav} data-group="nav">
       {feed && <div className={styles.compass} aria-hidden="true">
         <div className={styles.tape}>
           {ticks.map(tick => <span key={tick.bearing} className={tick.major ? styles.tickMajor : styles.tick} style={{left: 50 + tick.offset * 50 + "%"}}>{tick.label}</span>)}
@@ -141,6 +159,8 @@ export function IslesBiomaskHudV1({hud, presentation, cloakMax, accessibility}: 
         warn={hud.reverse?.overheated ?? hud.free?.overheated ?? hud.overheated}/>}
       {hud.reloading > 0 && <span className={styles.reload}>Réarmement · {hud.reloading.toFixed(1)} s</span>}
     </div>}
+    {prefs.layout === "biomask" && state.notices.length > 0 && <ol className={styles.toasts} data-isles-hud-notices aria-live="polite">
+      {state.notices.map(item => <li key={item.id} className={styles.toast}>{item.text}</li>)}</ol>}
     {state.caption && <p className={styles.caption} data-isles-hud-caption><b>{state.caption.speaker}</b> {state.caption.text}</p>}
     {banner && <div key={banner.id} className={styles.banner} data-kind={banner.kind} data-medal={banner.medal ?? "none"} data-isles-hud-banner={banner.kind} role="status">
       <span className={styles.bannerMark} aria-hidden="true">{banner.medal && <><i/><i/><i/></>}</span>

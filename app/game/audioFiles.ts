@@ -200,6 +200,14 @@ export class OptionalAudioFiles {
     state.state = "unusable"; state.failedAt = Date.now();
   }
 
+  /** Manifest fingerprint of the encoding that actually decoded for this slot. */
+  recordedSfxHash(id: string): string | undefined {
+    const state = this.effects.get(id);
+    return state?.state === "ready" && state.source
+      ? this.entry("sfx", id)?.sources.find(candidate => candidate.url === state.source)?.sha256
+      : undefined;
+  }
+
   getRecordedSfx(id: string): AudioBuffer | null {
     if (this.disposed || this.paused || this.graph()?.context.state !== "running") return null;
     const state = this.effects.get(id);

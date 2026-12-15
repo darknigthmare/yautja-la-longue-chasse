@@ -13,6 +13,7 @@ import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 import {islesLieuxLisierePropV1, type IslesLieuxParkPathsV1} from "./islesLieuxMobilierV1";
 import {islesVerticaliteTileV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
+import {islesLieuxMondeClasseV1, islesLieuxMondeLisiereV1, islesLieuxMondePlaceTileV1, type IslesLieuxMondeRulesV1} from "./islesLieuxMondeV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -58,6 +59,8 @@ export interface IslesLivingSourceV1 {
   parkPaths?: IslesLieuxParkPathsV1;
   /** Perches of the places (islesVerticaliteV1.json, ISLES-VERTICALITE). */
   verticalite?: IslesVerticaliteV1;
+  /** Shoulders of the rural roads, central squares, edges between zones and dunes (islesLieuxMondeV1.json, ISLES-LIEUX-MONDE). */
+  monde?: IslesLieuxMondeRulesV1;
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -79,6 +82,8 @@ export interface IslesArchipelagoWorldV1 {
   cachedZones(): number;
   /** The columns of the Bible generator (`IslesArchipelagoBibleV1.columns`), resolved on first use; empty without any. */
   columns(): readonly IslesWorldColumnV1[];
+  /** The roads of the network (tests and recipes, ISLES-LIEUX-MONDE): type, half-width and course in tiles, end to end. */
+  roads(): {type: string; half: number; from?: string; to?: string; points: [number, number][]}[];
 }
 
 interface Shape {
@@ -90,7 +95,7 @@ interface Shape {
 interface Anchor { x: number; z: number; r: number; hold: number; cos: number; sin: number; zone: IslesArchipelagoZoneV1; shape?: Shape; alt?: number }
 interface RoadNode { x: number; z: number; zone?: string; anchor?: Anchor }
 interface Road {
-  a: RoadNode; b: RoadNode; len: number; amp: number; half: number;
+  a: RoadNode; b: RoadNode; len: number; amp: number; half: number; type: string;
   /** Tiles from each end that are an allée of a park, not a carriageway. */
   pathA: number; pathB: number; surface: IslesTileKindV1; ford: boolean; phase: number;
   minX: number; minZ: number; maxX: number; maxZ: number; ha?: number; hb?: number;
@@ -171,6 +176,8 @@ export interface IslesWorldColumnV1 { id: string; x: number; z: number; halfAlon
 export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cacheZones = 900, living?: IslesLivingSourceV1,
   places?: {list: IslesUndergroundPlaceV1[]; slotTiles: number; perRow: number; generators: IslesUndergroundRegistryV1["generators"]}, bible?: IslesArchipelagoBibleV1): IslesArchipelagoWorldV1 {
   const tile = source.tileMeters, perKm = source.scale * 1000 / tile, seed = source.seed;
+  /** Rules of ISLES-LIEUX-MONDE (islesLieuxMondeV1.json): shoulders, central squares, edges between zones, dunes. */
+  const monde = living?.monde;
   const width = Math.round(source.sizeKm[0] * perKm), surfaceDepth = Math.round(source.sizeKm[1] * perKm);
   // The places below and inside take a band south of the archipelago (outside the player's map).
   const underground: IslesUndergroundRegistryV1 | null = places && places.list.length ? {startTz: surfaceDepth, slotTiles: places.slotTiles,
@@ -230,7 +237,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const known = roadKeys.get(key) ?? roadKeys.get(back);
     if (known) return known;
     const {halfWidth, surface} = typeOf(type), amp = straight ? 0 : Math.min(90, len * 0.08), pad = amp + halfWidth + ROAD_SHOULDER + 2;
-    const road: Road = {a, b, len, amp, half: halfWidth, pathA: parkPathOf(a), pathB: parkPathOf(b), surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
+    const road: Road = {a, b, len, amp, half: halfWidth, type, pathA: parkPathOf(a), pathB: parkPathOf(b), surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
       // The bend comes from the two ends alone: a zone added on one island does not move the roads of the others.
       phase: (hash2(Math.round(a.x) + Math.round(b.x), Math.round(a.z) + Math.round(b.z), seed + 263) * 1000 + Math.abs(Math.round(a.x - b.x)) * 0.013) % 1000,
       minX: Math.min(a.x, b.x) - pad, minZ: Math.min(a.z, b.z) - pad, maxX: Math.max(a.x, b.x) + pad, maxZ: Math.max(a.z, b.z) + pad};
@@ -288,7 +295,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   }
   /** Nearest road at a tile: distance to its edge in tiles (0 or less on the road, 99 beyond the shoulder), with its
    * height there and its surface. */
-  const near = {edge: 99, height: 0, surface: "road" as IslesTileKindV1, ford: false, along: 0, side: 1};
+  const near = {edge: 99, height: 0, surface: "road" as IslesTileKindV1, ford: false, along: 0, side: 1, type: "", lane: 99};
   /** Centres and reaches of the parks, where every road is an allée (ISLES-LIEUX-MOBILIER), built at the first call. */
   let parkReaches: [number, number, number][] | null = null;
   const inParkAt = (x: number, z: number): boolean => {
@@ -308,7 +315,10 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       // Rails keep their bed where a road runs over them: the train never leaves its track.
       if ((edge < near.edge || (edge <= 0 && road.surface === "rail" && near.surface !== "rail")) && edge <= ROAD_SHOULDER && !(near.edge <= 0 && near.surface === "rail")) {
         if (road.ha === undefined) { road.ha = road.a.anchor ? altitudeOf(road.a.anchor) : 0; road.hb = road.b.anchor ? altitudeOf(road.b.anchor) : 0; }
-        near.edge = edge; near.ford = road.ford; near.surface = allee ? living!.parkPaths!.surface as IslesTileKindV1 : road.surface;
+        // The carriageway of ISLES-LIEUX-MONDE inside the platform: distance to its edge (the platform's own elsewhere).
+        const carriage = allee ? undefined : monde?.chaussees[road.type]?.demiLargeur;
+        near.lane = carriage === undefined ? edge : Math.abs(across) - carriage;
+        near.edge = edge; near.ford = road.ford; near.type = road.type; near.surface = allee ? living!.parkPaths!.surface as IslesTileKindV1 : road.surface;
         // Where the tile stands along the road and on which side: lamp posts keep one line and a steady step.
         near.along = t * road.len; near.side = across < 0 ? -1 : 1;
         // A road climbs at a steady grade between its two ends, in half-metre steps a walker takes without climbing.
@@ -523,6 +533,20 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       // Yards and verges are the ground of the place: sand on a caye or a dune, grass elsewhere.
       const yard: IslesTileKindV1 = land === "sand" ? "sand" : "grass";
       const paved = kind === "town" || kind === "industrial";
+      // The central square of a town (ISLES-LIEUX-MONDE): whole cells of the grid, the streets between them included.
+      const square = monde?.places.zones[anchor.zone.id];
+      const style = square && monde!.places.styles[square.style];
+      if (square && style) {
+        const across = square.cellules ?? monde!.places.cellules, side = across * cell - 2;
+        const sx = Math.round(dx) - square.cellule[0] * cell - 2, sz = Math.round(dz) - square.cellule[1] * cell - 2;
+        if (sx >= 0 && sz >= 0 && sx < side && sz < side) {
+          const spot = islesLieuxMondePlaceTileV1(style, side, sx, sz, seed + Math.round(anchor.x));
+          if (spot.pave) { last.pave = "walk"; last.kerbside = false; }
+          const base = spot.kind === "tree" ? tree("tree", style.pelouse as IslesTileKindV1, 0) : spot.kind === "bush" ? {kind: "bush" as IslesTileKindV1, height: 0, base: 0, ground: style.pelouse as IslesTileKindV1}
+            : ground(spot.kind as IslesTileKindV1);
+          return up(spot.prop ? {...base, prop: spot.prop} as IslesWorldTileV1 : base);
+        }
+      }
       if (lx < 2 || lz < 2) {
         // A crossing on each side of a junction, in towns, in line with the pavements.
         if (kind === "town" && ((lx < 2 && (lz === 2 || lz === cell - 1)) || (lz < 2 && (lx === 2 || lx === cell - 1)))) last.pave = "crossing";
@@ -619,6 +643,26 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       if (beyond > 0 && beyond <= band && beyond < nearest) { nearest = beyond; best = anchor.zone.stamp; }
     }
     return best;
+  };
+  /** Where a tile stands against the zones of its shape (ISLES-LIEUX-MONDE): inside one, or else the nearest zone whose
+   * edge lies within the band of the edges, how far past it, the tangent of that edge, and the kind of another zone met
+   * within `rencontreTuiles` (the zone in front). */
+  const zoneEdge = {inside: false, stamp: null as string | null, beyond: 99, tangent: 0, front: null as string | null};
+  const zoneEdgeAt = (shape: Shape, tx: number, tz: number): typeof zoneEdge => {
+    const band = monde!.lisieres.bandeTuiles, meet = monde!.lisieres.rencontreTuiles;
+    zoneEdge.inside = false; zoneEdge.stamp = null; zoneEdge.beyond = 99; zoneEdge.front = null;
+    let frontBeyond = Infinity;
+    for (const anchor of shape.anchors) {
+      if (anchor.zone.stamp === "none") continue;
+      const dx = tx - anchor.x, dz = tz - anchor.z, d = Math.hypot(dx, dz), beyond = d - (anchor.zone.stamp === "city" ? CITY_REACH : anchor.r);
+      if (beyond <= 0) { zoneEdge.inside = true; return zoneEdge; }
+      if (beyond <= band && beyond < zoneEdge.beyond) {
+        if (zoneEdge.stamp && zoneEdge.beyond <= meet && zoneEdge.beyond < frontBeyond) { frontBeyond = zoneEdge.beyond; zoneEdge.front = zoneEdge.stamp; }
+        zoneEdge.beyond = beyond; zoneEdge.stamp = anchor.zone.stamp; zoneEdge.tangent = Math.atan2(-dz / d, dx / d);
+      } else if (beyond <= meet && beyond < frontBeyond) { frontBeyond = beyond; zoneEdge.front = anchor.zone.stamp; }
+    }
+    if (zoneEdge.front === zoneEdge.stamp) zoneEdge.front = null;
+    return zoneEdge;
   };
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
   /** While a bay of a car park looks at its column and its neighbours: they answer with the island's own props. */
@@ -745,7 +789,11 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const beach: IslesTileKindV1 = biome === "toundra" ? "snow" : biome === "lande" || biome === "volcan" || biome === "rocher" ? "rock" : "sand";
 
     const edge = roadNear(tx, tz), road = edge <= 0, roadHeight = near.height, roadSurface = near.surface;
-    last.edge = edge; last.along = near.along; last.side = near.side;
+    // Out of the places, a road of the network is its carriageway (ISLES-LIEUX-MONDE): the rest of its platform is shoulder and verge.
+    // Not on an island the edges leave as it was (Grayhaven); a marsh keeps its causeways whole (`biomesSans`).
+    const carriage = road && monde && !near.ford && !monde.lisieres.ilesSans?.[baseId(shape.id)] ? monde.chaussees[near.type] : undefined, lane = near.lane;
+    const verge = carriage && lane > 0 && !carriage.biomesSans?.includes(biome) && !zoneEdgeAt(shape, tx, tz).inside ? carriage : undefined;
+    last.edge = verge ? lane : edge; last.along = near.along; last.side = near.side;
     // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
     const named = feature(shape, tx, tz, true);
     if (named && !(road && BUILT_KINDS.has(named.kind) && !ROAD_ENDS_AT.has(featureKind))) return named;
@@ -852,11 +900,19 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     // pavements and crossings around it stay as the town paints them (the traffic and the walkers of islesTrafficMapV1 read
     // that painting, ISLES-VIE-B).
     if (road && roadSurface === "mud" && !near.ford && zoneStampAt(shape, tx, tz) === "industrial") return ground("road", roadHeight);
+    if (verge) return ground((land === "snow" ? verge.surNeige ?? "snow" : land === "sand" ? verge.surSable ?? "sand" : lane <= verge.accotement ? verge.sol : verge.berme ?? land) as IslesTileKindV1, roadHeight);
     if (road) return ground(roadSurface === "mud" && land === "snow" ? "snow" : roadSurface, roadHeight);
     const wall = wallBeyond(shape, tx, tz, terrace(relief));
     if (wall) return wall;
     const built = stamp(shape, tx, tz, land);
     if (built) return built;
+    // ISLES-LIEUX-MONDE: the dunes between a beach and a land of trees.
+    const edgeInfo = monde ? zoneEdgeAt(shape, tx, tz) : null;
+    const dunes = monde?.rivages[trees >= monde.lisieres.foretMin ? "foret" : "ouvert"];
+    if (dunes && beach === "sand" && biome !== "lande" && dM >= dunes.plageTuiles && dM < dunes.plageTuiles + dunes.dunesTuiles && relief < dunes.reliefMax && edgeInfo && !edgeInfo.inside) {
+      const h = relief < 3 ? 0 : terrace(relief);
+      return r < dunes.buissons ? {kind: "bush", height: h, base: h, ground: dunes.sol as IslesTileKindV1} : ground(dunes.sol as IslesTileKindV1, h);
+    }
     if (dM < 14 && relief < 3 && biome !== "lande") return ground(beach);
     const height = terrace(relief), lines = reliefOf(shape);
     const top: IslesTileKindV1 = lines.snowLine !== null && height >= Math.max(lines.snowLine, 0) && (lines.snowLine > 0 || biome === "toundra") ? "snow"
@@ -887,6 +943,17 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
           case "blé": case "avoine": return {kind: "crop", height, base: height, ground: "savanna"};
           default: return row % 2 === 0 ? {kind: "crop", height, base: height, ground: "mud"} : ground("mud", height);
         }
+      }
+    }
+    // The edge of a zone (ISLES-LIEUX-MONDE): a verge, a hedge or a fence, a tree line, by pair of zone and what lies beyond.
+    if (monde && edgeInfo && !edgeInfo.inside && edgeInfo.stamp && top !== "snow" && top !== "lava" && !monde.lisieres.ilesSans?.[baseId(shape.id)]) {
+      const front = edgeInfo.front ? islesLieuxMondeClasseV1(monde.lisieres, edgeInfo.front) : dM < monde.lisieres.plageTuiles ? "plage" : trees >= monde.lisieres.foretMin ? "foret" : "ouvert";
+      const spot = islesLieuxMondeLisiereV1(monde.lisieres, edgeInfo.stamp, front, edgeInfo.beyond, tx, tz, seed);
+      if (spot?.arbre) return tree(treeKind === "cactus" || treeKind === "deadtree" ? treeKind : "tree", top, height);
+      if (spot) {
+        const sol = (spot.sol ?? top) as IslesTileKindV1;
+        // A line of hedge or fence runs along the edge: turned along the tangent of the zone.
+        return spot.prop ? {...ground(sol, height), prop: spot.prop, facing: edgeInfo.tangent} as IslesWorldTileV1 : ground(sol, height);
       }
     }
     if (biome === "tropical" || biome === "jungle") { if (dM < 90 && r < 0.07) return tree("palm", "sand", height); }
@@ -979,6 +1046,12 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     tileAt: computeTile,
     cachedZones: () => cache.size,
     columns: columnsOf,
+    roads: () => roads.map(road => {
+      const dx = (road.b.x - road.a.x) / road.len, dz = (road.b.z - road.a.z) / road.len, steps = Math.max(1, Math.ceil(road.len / 4));
+      const points = Array.from({length: steps + 1}, (_, k) => { const t = k / steps, bend = bendOf(road, t);
+        return [road.a.x + dx * road.len * t + dz * bend, road.a.z + dz * road.len * t - dx * bend] as [number, number]; });
+      return {type: road.type, half: road.half, from: road.a.zone, to: road.b.zone, points};
+    }),
     surfaceDepth, underground,
     placeAt(x, z) {
       if (underground && z / tile >= surfaceDepth) {

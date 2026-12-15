@@ -11,6 +11,8 @@ const targets=[
 'app/game/homeworldTraversalRendererV231.ts','app/game/homeworldInstanceRendererV241.ts','app/game/homeworldEliteRendererV242.ts',
 'app/game/systems/homeworldQuestTypesV245.ts','app/game/systems/homeworldQuestCatalogueV245.ts','app/game/systems/homeworldQuestsV245.ts','app/game/systems/homeworldQuestsV244.ts',
 'app/game/systems/homeworldOpenWorldV225.ts','app/game/systems/homeworldTraversalCheckpointV236.ts',
+'app/game/systems/homeworldSurfaceGuidanceV245.ts','app/game/systems/homeworldInstanceAwareNavigationV242.ts',
+'app/game/systems/homeworldInstanceNavigationV241.ts',
 'app/game/systems/homeworldInstancesV241.ts','app/game/systems/homeworldHuntIntegrationV242.ts','app/game/systems/homeworldHuntsV242.ts',
 'app/game/save.ts','app/game/types.ts','app/dev/campaign-exercise.tsx','app/dev/updates.ts','tests/browser/homeworld-quests-v245.fixture.tsx'];
 const configPath=path.join(root,'tsconfig.json'), config=ts.readConfigFile(configPath,ts.sys.readFile);

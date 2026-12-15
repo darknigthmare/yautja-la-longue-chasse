@@ -31,6 +31,8 @@ export interface IslesBodyPoseV1 {
   look: number;
   /** 0..1 forward reach of a lunge, a bite or a pounce. */
   lunge: number;
+  /** 0 ears as built … 1 pricked up and forward (an animal that caught a smell or a sound). Optional: absent is 0. */
+  ears?: number;
 }
 
 /** Tuning of the poses (`poses` of islesActorMotionV1.json). */
@@ -109,7 +111,7 @@ export function islesPersonPoseV1(p: IslesPersonPoseInputV1, tuning: IslesPoseTu
 /** What the pose of an animal is read from (islesFaunaV1 gives it with its view). */
 export interface IslesAnimalPoseInputV1 {
   state: string; dead: boolean; airborne: boolean;
-  /** Act under way: stalk, pounce, threat, flinch, return, sniff, track. */
+  /** Act under way: stalk, pounce, threat, flinch, return, sniff, track, approach, stand (the last two: islesActorSensesV2). */
   act?: string;
   /** Seconds since its last bite, since it died. */
   biteAgo?: number; diedAgo?: number;
@@ -185,5 +187,6 @@ export function islesBlendPoseV1(current: IslesBodyPoseV1 | undefined, target: I
   return {crouch: mix(current.crouch, target.crouch), lean: mix(current.lean, target.lean), tilt: mix(current.tilt, target.tilt),
     aim: mix(current.aim, target.aim), guard: mix(current.guard, target.guard), kick: mix(current.kick, target.kick),
     fall: target.fall, fallSide: target.fallSide, stride: target.stride, swing: mix(current.swing, target.swing),
-    look: mix(current.look, target.look), lunge: mix(current.lunge, target.lunge)};
+    look: mix(current.look, target.look), lunge: mix(current.lunge, target.lunge),
+    ...(current.ears !== undefined || target.ears !== undefined ? {ears: mix(current.ears ?? 0, target.ears ?? 0)} : {})};
 }

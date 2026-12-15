@@ -1,0 +1,76 @@
+{
+  "note": "Lieux et monde des Isles (islesLieuxMondeV1.ts ; story ISLES-LIEUX-MONDE, 15 décembre 2026), après ISLES-LIEUX-MOBILIER. `mesures` : bornes réelles, en mètres, vérifiées sur le monde généré ; `chaussees` : hors agglomération, la plateforme d'une route (roadTypes, inchangée) porte une chaussée à sa vraie largeur, puis l'accotement et la berme, par type de route ; `places` : place centrale des bourgs, posée sur les cellules de leur grille (index de cellule [est, sud] depuis l'ancre de la zone), avec son style ; `lisieres` : transition entre deux types de zones, ou entre une zone et le terrain sauvage, par paire « classe de la zone>classe d'en face » ; `rivages` : cordon de dunes entre la plage et la forêt ; `iles` : mobilier d'une île qui n'en avait aucun ; `parkings` : lieux dont la cour asphaltée devient un parking marqué. Tuiles de 2 m.",
+  "tileMeters": 2,
+  "mesures": {
+    "placeCentrale": {"min": 60, "max": 120, "why": "côté d'une place de bourg ou d'un square central : 60 à 120 m (place du marché d'une petite ville, town square américain)"},
+    "routeRurale": {"min": 6, "max": 7.5, "why": "chaussée d'une route bidirectionnelle hors agglomération : deux voies de 3 à 3,5 m, hors accotements"},
+    "piste": {"min": 3, "max": 5, "why": "chemin rural ou piste à une voie : 3 à 5 m de bande roulante"},
+    "accotement": {"min": 1.5, "max": 2.5, "why": "accotement stabilisé d'une route rurale, de chaque côté : 1,5 à 2,5 m"}
+  },
+  "chaussees": {
+    "road": {"demiLargeur": 1.75, "accotement": 1, "sol": "mud", "surNeige": "snow", "surSable": "sand", "biomesSans": ["marais", "mangroves"], "why": "la plateforme de 14 m d'une route (roadTypes.road, nivelée, sans arbre, que le trafic, le K1, les épreuves et les points posés à la main lisent) porte une chaussée de 7 m (deux voies de 3,5 m), un accotement gravillonné de 2 m de chaque côté puis une berme d'herbe"},
+    "track": {"demiLargeur": 1.1, "accotement": 0, "sol": "mud", "berme": "grass", "surNeige": "snow", "surSable": "sand", "biomesSans": ["marais", "mangroves"], "why": "la plateforme de 8 m d'une piste porte une bande roulante de 4,4 m (une voie) entre deux bermes d'herbe ; dans le marais et la mangrove, la route et la piste restent des chaussées sur digue, de toute leur plateforme"}
+  },
+  "places": {
+    "cellules": 2,
+    "zones": {
+      "2.4": {"cellule": [-1, 2], "style": "bourg", "why": "Maple Hollow : au sud de Main Street et des services, hors des lieux de la Bible"},
+      "1S.3": {"cellule": [-6, -1], "style": "ouest", "why": "Dustwater : au bout ouest de la rue principale, au-delà du bureau du shérif"}
+    },
+    "sansPlace": {
+      "1N.6": "Port d'Ashgrove : un bourg de quais ; les quais de la Bible tiennent lieu de place",
+      "1N.4": "Ashgrove, évacuée en 2003 : Grayhaven ne porte que ses propres débris (ownOnly) et le « Centre abandonné » de la Bible tient lieu de centre"
+    },
+    "styles": {
+      "bourg": {"bordure": 3, "pelouse": "grass", "allee": 2, "arbresPas": 5, "centre": "fountain", "buissons": 0, "kiosque": "statue",
+        "bordureProps": ["bench", "bin", "planter"], "bordurePas": 6, "alleeProps": ["market-stall", "market-stall", "bench", "flower-bed"], "alleePas": 5,
+        "pelouseProps": ["flower-bed", "bench"], "pelouseDensite": 0.02, "why": "square de bourg : fontaine au croisement des allées, monument sur une pelouse, marché le long des allées"},
+      "ouest": {"bordure": 3, "pelouse": "sand", "allee": 2, "arbresPas": 0, "centre": "statue", "buissons": 0, "kiosque": "fountain",
+        "bordureProps": ["bench", "barrel", "bin"], "bordurePas": 6, "alleeProps": ["market-stall", "barrel", "bench"], "alleePas": 6,
+        "pelouseProps": ["barrel", "boulder"], "pelouseDensite": 0.015, "why": "place de terre battue d'une ville de l'Ouest : statue du fondateur, fontaine-abreuvoir, tonneaux et étals"}
+    }
+  },
+  "lisieres": {
+    "bandeTuiles": 6,
+    "rencontreTuiles": 14,
+    "foretMin": 0.05,
+    "plageTuiles": 20,
+    "ilesSans": {"grayhaven": "île évacuée et murée : ses routes et ses lisières restent celles de 2003 (la chaussée garde toute sa plateforme jusqu'aux postes du mur, les abris de Benedict posés à la main au bord des zones gardent leur sol)"},
+    "classes": {
+      "urbain": ["city", "town", "mall", "parking", "stadium", "construction"],
+      "residentiel": ["suburb", "village", "school", "motel", "manor", "croft", "lodge", "stilt-village"],
+      "industriel": ["industrial", "refinery", "sawmill", "mine", "geothermal", "airport", "airfield", "military-base", "prison", "racetrack"],
+      "quai": ["port", "harbor", "marina", "pier", "lighthouse"],
+      "parc": ["park", "zoo", "waterpark", "lake", "church", "amphitheatre", "fair", "beach"],
+      "ferme": ["farm", "ranch"],
+      "camp": ["camp", "argos-camp", "dig", "ruins", "polar-station", "observatory", "fire-tower", "wreck"]
+    },
+    "paires": {
+      "urbain>foret": {"sol": "grass", "solTuiles": 3, "ligne": "hedge", "ligneA": 1, "lignePas": 1, "arbresA": 4, "arbresDensite": 0.7, "why": "fin du trottoir, accotement en herbe fauchée, haie de clôture puis lisière d'arbres"},
+      "urbain>ouvert": {"sol": "grass", "solTuiles": 2, "ligne": "hedge", "ligneA": 1, "lignePas": 2, "why": "accotement en herbe et haie champêtre trouée"},
+      "urbain>plage": {"sol": "sand", "solTuiles": 2, "ligne": "bollard", "ligneA": 1, "lignePas": 4, "why": "front de mer : bornes au bout de la promenade"},
+      "urbain>residentiel": {"sol": "grass", "solTuiles": 2, "ligne": "street-tree", "ligneA": 1, "lignePas": 4, "why": "alignement d'arbres entre le centre et les pavillons"},
+      "urbain>industriel": {"sol": "mud", "solTuiles": 2, "ligne": "fence", "ligneA": 1, "lignePas": 1, "arbresA": 3, "arbresDensite": 0.5, "why": "clôture et écran d'arbres entre la ville et la zone d'activités"},
+      "residentiel>foret": {"sol": "grass", "solTuiles": 2, "ligne": "fence", "ligneA": 1, "lignePas": 1, "arbresA": 3, "arbresDensite": 0.6, "why": "clôtures des jardins au fond des parcelles, puis le bois"},
+      "residentiel>ouvert": {"sol": "grass", "solTuiles": 1, "ligne": "hedge", "ligneA": 1, "lignePas": 1, "why": "haie de fond de jardin"},
+      "residentiel>industriel": {"sol": "grass", "solTuiles": 2, "ligne": "hedge", "ligneA": 1, "lignePas": 1, "arbresA": 3, "arbresDensite": 0.6, "why": "haie et rideau d'arbres face aux entrepôts"},
+      "industriel>*": {"sol": "mud", "solTuiles": 2, "ligne": "fence", "ligneA": 2, "lignePas": 1, "why": "aire gravillonnée et grillage d'enceinte"},
+      "industriel>residentiel": {"sol": "mud", "solTuiles": 1, "ligne": "fence", "ligneA": 1, "lignePas": 1, "arbresA": 3, "arbresDensite": 0.7, "why": "grillage puis écran boisé côté habitations"},
+      "industriel>foret": {"sol": "mud", "solTuiles": 2, "ligne": "fence", "ligneA": 2, "lignePas": 1, "why": "aire gravillonnée et grillage avant le bois coupé"},
+      "quai>*": {"sol": "sand", "solTuiles": 1, "ligne": "bollard", "ligneA": 1, "lignePas": 5, "why": "terre-plein de sable et bornes d'amarrage à terre"},
+      "parc>*": {"sol": "grass", "solTuiles": 1, "ligne": "hedge", "ligneA": 1, "lignePas": 1, "arbresA": 2, "arbresDensite": 0.4, "why": "haie taillée et arbres de bordure autour du parc"},
+      "parc>plage": {"sol": "sand", "solTuiles": 2, "ligne": "bench", "ligneA": 1, "lignePas": 6, "why": "bancs face à la plage"},
+      "ferme>*": {"sol": "grass", "solTuiles": 1, "ligne": "fence", "ligneA": 1, "lignePas": 1, "why": "clôture de pâture en bord de ferme"},
+      "camp>*": {"sol": "mud", "solTuiles": 2, "why": "sol piétiné autour du camp"},
+      "*>*": {"sol": "grass", "solTuiles": 1, "why": "accotement en herbe entre le lieu et la nature"}
+    }
+  },
+  "rivages": {
+    "foret": {"plageTuiles": 14, "dunesTuiles": 7, "sol": "sand", "buissons": 0.22, "reliefMax": 6, "why": "cordon dunaire de sable et d'oyats entre la plage et la lisière des arbres"}
+  },
+  "iles": {
+    "nihon": {"zone": ["boat", "net-rack", "drying-rack", "bench", "well", "flower-bed", "bike", "hay", "trough", "flagpole"], "road": ["car", "bike", "motorbike", "sign", "cart"],
+      "wild": ["rock-pile", "stump", "boulder", "hay"], "wildDensity": 0.0012, "why": "Nihon n'avait aucune liste : Minato et le phare étaient vides. Barques et filets qui sèchent, bottes de riz, bassins de pierre (puits, abreuvoirs), bannières (mâts)"}
+  },
+  "parkings": {"stamps": ["mall"], "why": "la cour asphaltée de Bayview (6.1) faisait 39 ha vides : un centre commercial est entouré de son parking"}
+}
