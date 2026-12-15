@@ -89,6 +89,7 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
+import meteoSaisonsJson from "./data/islesMeteoSaisonsV1.json";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import verticaliteJson from "./data/islesVerticaliteV1.json";
@@ -120,6 +121,8 @@ import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, is
   islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1} from "./isles/islesVieResidentsV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
+import {islesSaisonAtV1, islesSaisonFaunaRulesV1, islesSaisonMeteoRulesV1, islesSaisonSnowLineV1, islesSaisonTeinteCssV1, islesSaisonTeinteV1, islesSolEffetV1,
+  islesSolHistoriqueV1, islesSolV1, type IslesMeteoSaisonsRulesV1, type IslesSolEffetV1, type IslesSolV1} from "./isles/islesMeteoSaisonsV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
@@ -499,6 +502,8 @@ interface HudV1 {
     events: string[];
     /** The mission under way: its title, the text of its step and the distance to its point. */
     mission: string | null; fog: number; flash: boolean; altitude: number;
+    /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
+    saison?: string; saisonTeinte?: string; sol?: string;
     stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
     /** G at a doorway: entering a place below or inside, or going out. */
     doorway: string | null; fragment: boolean;
@@ -771,6 +776,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {hud&&!photo&&<IslesBiomaskHudV1 hud={hud} presentation={presentation} cloakMax={cloak.capacity} accessibility={hunter.settings.huntAccessibility}/>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
+    {hud?.world?.saisonTeinte ? <div className={styles.saison} data-isles-saison={hud.world.saison} aria-hidden="true" style={{"--isles-saison": hud.world.saisonTeinte} as CSSProperties} /> : null}
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
       style={{"--isles-fog": String(hud.world.fog), "--isles-flash": String(hud.world.suite?.hud.effects.flashes ?? 1)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
@@ -833,7 +839,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
       <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m{hud.actor.perched && !hud.actor.climbing ? " · perché : hors d’atteinte, les passants lèvent rarement les yeux" : ""}</p>
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
-      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
+      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.saison ? " · " + w.saison : ""}{w.sol ? " · " + w.sol : ""}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.cordon ? <details className={`${styles.motion} ${styles.cordonFold}`} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}><summary>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}{w.cordon.closedHere ? " · île fermée" : ""}</summary>
         {w.cordon.closedHere ? "L’armée répond (alerte 4) · " : ""}{w.cordon.next}</details> : null}
       {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
@@ -1591,6 +1597,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return point && {...point, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z))};
     };
     let worldDirty = false;
+    /** ISLES-LOT-D (GD8): seconds of play the in-game seasons count (islesMeteoSaisonsV1), kept by the profile. */
+    let saisonSeconds = worldProfile?.saisonsV1?.seconds ?? 0;
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
     // The Bible suite (islesBibleSuiteHostV1): created from the profile's `bibleSuiteV1`; a profile without it is an older save.
@@ -1938,6 +1946,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     ) : null;
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
+    // ISLES-LOT-D (LD8, GD8): the weather rules of the season under way (rebuilt when it changes) and the ground of the
+    // island under the hunter, drawn from its last blocks of weather (kept per island, season and block).
+    const saisonsRules = meteoSaisonsJson as unknown as IslesMeteoSaisonsRulesV1;
+    let saisonId = "", saisonWeatherRules: IslesWeatherRulesV1 = weatherRules;
+    let solKey = "", solTypes: string[] = [], sol: IslesSolV1 = {wetness: 0, snow: 0};
+    let solEffet: IslesSolEffetV1 = {state: "sec", moveFactor: 1, trackSurface: undefined, label: ""};
     // Infestation: the hour and the weather chosen in the menu (the weather holds for the game, as the QA hook does).
     if (infestation) { qaWeather = infestation.settings.weather; seconds += (((infestation.settings.hour - freeRules.clock.startHour) % 24) + 24) % 24 * freeRules.clock.realSecondsPerHour; }
     // Recipe and measure only (ISLES-VIE-B): the cordon of ARGOS stays quiet, so that the army does not end the hunter.
@@ -2589,11 +2603,34 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           living.eventPeopleRules = peopleRulesFor(events, living.mission);
           living.people = islesPeopleRepopulateZonesV1(living.people, zones);
         }
-        living.weather = islesWeatherAtV1(weatherRules, climates.get(islandId) ?? "", worldHour(), seed,
-          {altitude: actor.y, snowLine: livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine,
-            // Below or inside, no rain nor wind: the air is still.
-            forceType: inside ? "clair" : qaWeather ?? islesEventWeatherV1(living.events, islandId)});
+        // ISLES-LOT-D (GD8): the season moves on with the play time; it weighs on the weather and lowers or raises the snow line.
+        saisonSeconds = Math.min(1e9, saisonSeconds + Math.max(0, dt));
+        // The profile carries the play time of the seasons; it is written with the next save of the world.
+        if (worldProfile) (worldProfile.saisonsV1 ??= {seconds: 0}).seconds = saisonSeconds;
+        const saison = islesSaisonAtV1(saisonsRules, saisonSeconds);
+        if (saison.id !== saisonId) {
+          if (saisonId) { eventLog("La saison tourne : " + saison.label + "."); worldDirty = true; }
+          saisonId = saison.id; saisonWeatherRules = islesSaisonMeteoRulesV1(weatherRules, saisonsRules, saison.id);
+        }
+        const snowLine = islesSaisonSnowLineV1(saisonsRules, saison.id, livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine,
+          livingJson.weatherRules.altitude.coldAbove);
+        const weatherOptions = {altitude: actor.y, snowLine,
+          // Below or inside, no rain nor wind: the air is still.
+          forceType: inside ? "clair" : qaWeather ?? islesEventWeatherV1(living.events, islandId)};
+        living.weather = islesWeatherAtV1(saisonWeatherRules, climates.get(islandId) ?? "", worldHour(), seed, weatherOptions);
         const w = living.weather;
+        // ISLES-LOT-D (LD8): the ground keeps the last blocks of weather: mud, fords in flood, snow cover. Indoors it stays dry.
+        {
+          const blockHours = saisonWeatherRules.weatherRules.blockHours, block = Math.floor(worldHour() / blockHours);
+          const key = islandId + "|" + saison.id + "|" + block + "|" + (weatherOptions.forceType ?? "");
+          const typeAt = (hours: number) => islesWeatherAtV1(saisonWeatherRules, climates.get(islandId) ?? "", hours, seed, weatherOptions).type;
+          if (key !== solKey) { solKey = key; solTypes = islesSolHistoriqueV1(saisonsRules, typeAt, worldHour(), blockHours).types; }
+          sol = inside ? {wetness: 0, snow: 0} : islesSolV1(saisonsRules, solTypes, worldHour() / blockHours - block);
+          const was = solEffet.state;
+          solEffet = islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(actor.x / map.tileMeters), Math.floor(actor.z / map.tileMeters)));
+          if (solEffet.state !== was && solEffet.state !== "sec") eventLog("Sol : " + solEffet.label + ".");
+        }
+        const groundPace = w.moveFactor * solEffet.moveFactor;
         const before = living.vehicles;
         // Drivers who saw the hunter: a frightened one speeds away, one who fights or lies dead at the wheel stops (an aircraft flies on).
         const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
@@ -2708,7 +2745,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           // Carried by the roof or the deck: the hunter keeps his place on a vehicle that moves and turns.
           const to = islesRideStepV1(was, mine, actor);
           // The hunter walks on the roof or the deck at a walking pace, and stays on it: G steps off.
-          const pace = movement.walkSpeed * w.moveFactor * dt, wx = to.x + input.moveX * pace, wz = to.z + input.moveZ * pace;
+          const pace = movement.walkSpeed * groundPace * dt, wx = to.x + input.moveX * pace, wz = to.z + input.moveZ * pace;
           const stay = islesVehicleDeckV1(mine, wx, wz).inside ? {x: wx, z: wz} : to;
           const moving = stay !== to && Math.hypot(input.moveX, input.moveZ) > 0.1;
           actor = {...actor, x: stay.x, y: islesVehicleDeckV1(mine, stay.x, stay.z).deckY, z: stay.z, vx: moving ? input.moveX * movement.walkSpeed : 0, vy: 0,
@@ -2719,7 +2756,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           actor = {...actor, cloakEnergy: Math.max(0, energy), cloaked: actor.cloaked && energy > 0};
         } else {
           if (living.riding) { living.riding = null; cling = null; }
-          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...stepMovement, walkSpeed: stepMovement.walkSpeed * w.moveFactor, runSpeed: stepMovement.runSpeed * w.moveFactor,
+          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...stepMovement, walkSpeed: stepMovement.walkSpeed * groundPace, runSpeed: stepMovement.runSpeed * groundPace,
             swimSpeed: stepMovement.swimSpeed * swimFactor},
             {...cloak, drainPerSecond: cloak.drainPerSecond * w.cloakDrain, runDrainPerSecond: cloak.runDrainPerSecond * w.cloakDrain}, dt).actor;
           // The long swim (islesHunterSwimGrappleV1): endurance and breath; an exhausted swimmer slows down, and drowns once out of breath.
@@ -2741,6 +2778,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (fired) living.plasmaAt = seconds;
         const faunaFrom = nowMs();
         faunaRules = withoutGrayBeast(islesVieFaunaRulesV1(vieRules, living.vie, worldHour() / 24));
+        // ISLES-LOT-D (GD8): the season keeps some fauna away (reptiles in winter, migrating birds), on top of the populations.
+        faunaRules = islesSaisonFaunaRulesV1(faunaRules, saisonsRules, saison, species => vieRules.species[species]?.class);
         // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
@@ -2783,7 +2822,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             animals: living.fauna.animals.map(a => ({id: a.id, species: a.species, x: a.x, z: a.z, airborne: a.airborne, hurt: a.hurt, dead: a.dead,
               young: islesVieMemberV1(vieRules, a, sizes.get(a.group) ?? 1, day).role === "jeune"})),
             preyKilled: stepped.events.flatMap(event => event.type === "preyKilled" ? [{prey: event.prey, x: event.x, z: event.z}] : []),
-            surfaceAt: (x, z) => kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))});
+            // ISLES-LOT-D (LD8): mud and snow keep the footprints longer, a ford in flood keeps none.
+            surfaceAt: (x, z) => islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))).trackSurface ?? "default"});
           living.trackText = islesVieNearestTrackV1(living.vie, vieRules, actor);
           // The profile keeps the populations of each new game day (written with the next save).
           if (worldProfile && living.vie.pop.days !== daysBefore) worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie);
@@ -4327,6 +4367,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           return {island: place?.island ?? "En mer", biome: place?.biome ?? "", zone: place?.zone ?? null, east: actor.x / 1000, south: actor.z / 1000,
             sizeKm: [map.width * map.tileMeters / 1000, archipelago.surfaceDepth * map.tileMeters / 1000] as [number, number], cached: archipelago.cachedZones(),
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
+            saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
+            sol: place?.underground ? undefined : solEffet.label || undefined,
             tide: place?.underground ? undefined : tide.label + " " + (tide.level >= 0 ? "+" : "−") + Math.abs(tide.level).toFixed(1) + " m",
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
             mission: (() => {
@@ -4609,6 +4651,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
         forceWeather: (type: string | null) => { qaWeather = type; return type; },
+        /** ISLES-LOT-D (QA): the season under way, the ground under the hunter, and a play time to jump to (seconds of the seasons). */
+        saison: () => ({...islesSaisonAtV1(saisonsRules, saisonSeconds), seconds: saisonSeconds, sol, solEffet}),
+        setSaisonSeconds: (value: number) => { if (Number.isFinite(value) && value >= 0) saisonSeconds = Math.min(1e9, value); return saisonSeconds; },
         quietCordon: (on: boolean) => { qaQuietCordon = on; return on; },
         // A predator near the hunter starts its chase of the nearest prey it hunts (recipe: the chase is rare to meet).
         forceChase: (radius = 160) => {
