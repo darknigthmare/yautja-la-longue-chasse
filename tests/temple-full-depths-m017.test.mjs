@@ -116,6 +116,53 @@ test('the fifteen-room route reaches four new physical doors and records each ob
   assert.equal(saves.parseSaveImport(JSON.stringify(erasedEvade)).failure, 'invalid-save');
 });
 
+test('service doors wait for the trio, require a release after crossing and close during the report', () => {
+  const temple = completed ?? templeCampaignRoute({ origin: waiting });
+  const door = temple.transitions.find(({ before, after }) => before.room === 14 && after.room === 13);
+  const approach = structuredClone(door.before);
+  assert.match(p.soloV70Objective(approach).title, /Nef de la Reine/);
+  // One companion is still out of range when the player starts holding.
+  approach.companions[1].x = approach.player.x + 230;
+  const step = (state, input) => p.stepSoloV70(state, input, templeEnvironment).state;
+  let state = step(approach, { interact: true });
+  assert.equal(state.room, 14);
+  assert.equal(p.soloV70TrioPresent(state), false);
+  let released = state;
+  for (let tick = 0; tick < 30; tick++) {
+    state = step(state, { interact: true });
+    released = step(released, {});
+  }
+  assert.equal(released.room, 14, 'an abandoned press cannot queue a crossing');
+  assert.equal(state.room, 13);
+  assert.equal(state.doorCrossings, approach.doorCrossings + 1);
+  assert.equal(state.inputArmed, false);
+  assert.deepEqual(state.depthsM017, approach.depthsM017);
+  assert(p.normalizeSoloV70State(state));
+  state = step(state, {});
+  assert.equal(state.inputArmed, true);
+
+  const arrived = temple.commits.find(c => c.state.phase === 'debrief');
+  const absent = structuredClone(arrived.state);
+  absent.companions[1].x = 720;
+  assert.equal(p.withSoloV70Progress(arrived.before, arrived.receipts, absent, stamp), null);
+  const lone = structuredClone(temple.transitions.find(t => t.receipts[0]?.id === 'returned').before);
+  lone.companions[1].x = 720;
+  assert.equal(step({ ...lone, companions: arrived.state.companions }, { interact: true }).phase, 'debrief');
+  assert.equal(step(lone, { interact: true }).phase, 'return');
+
+  for (const phase of ['debrief', 'recognition']) {
+    let report = step(temple.snapshots[phase], {});
+    for (let tick = 0; tick < 270; tick++) report = step(report, { move: 1 });
+    assert(Math.abs(report.player.x - p.soloV70CampaignPortal(report, 0, 'right').x) < 42);
+    assert.equal(p.soloV70CanTravel(report, 1), false);
+    for (let tick = 0; tick < 120; tick++) report = step(report, {});
+    report = step(report, { interact: true });
+    assert.equal(report.phase, phase);
+    assert.equal(report.room, 0, 'the report must not create an unsavable visit to the vestibule');
+    assert(p.normalizeSoloV70State(report));
+  }
+});
+
 test('Saar is physically carried to the refuge and the position survives a cold import', () => {
   const temple = completed ?? templeCampaignRoute({ origin: waiting });
   const { room, pickup, relief, carrySpeed } = p.SOLO_V70_RESCUE_M017;

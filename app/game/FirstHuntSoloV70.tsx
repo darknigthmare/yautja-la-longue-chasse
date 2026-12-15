@@ -30,7 +30,7 @@ const BUTTONS = [
   ["blade", "Lame / Signal", "Lame ou signal de triade"], ["interact", "Interagir", "Interagir"],
 ] as const;
 
-function TempleReport({ state }: { state: SoloV70State }) {
+function TempleReport({ state, continueTriad }: { state: SoloV70State; continueTriad?: boolean }) {
   const sectors = state.visited.filter(Boolean).length;
   const extension = state.depthsM017?.extension;
   return <>
@@ -38,13 +38,19 @@ function TempleReport({ state }: { state: SoloV70State }) {
     <ul aria-label="Preuves rapportées au vétéran" data-temple-report>
       <li>Drone neutralisé et vanne locale isolée.</li>
       {state.riteAdmission?.sealedEnergy && <li>Trois émetteurs scellés.</li>}
+      {state.depthsM017?.relay && <li>Volet de la Descente ouvert sur les deux appuis.</li>}
+      {extension?.observations["eggs-observed"] && <li>Traces relevées près des œufs.</li>}
       {extension?.gallery?.screened && <li>Éclosion confinée dans la Galerie des Coques.</li>}
+      {extension?.observations["resin-anchor"] && <li>Ancre de rappel en place au Puits de Résine.</li>}
+      {extension?.observations["containment-screen"] && <li>Grille de secours verrouillée.</li>}
       {extension?.observations["royal-lock"] && <li>Loge de la reine captive isolée.</li>}
       {extension?.rescue?.delivered && <li>Saar porté jusqu’au refuge avec Vek.</li>}
       {extension?.observations["vent-purge"] && <li>Conduite du sas purgée.</li>}
       {state.depthsM017?.huntThreshold && <li>Triade réunie au seuil de chasse.</li>}
     </ul>
-    <p>Le rang reste Young Blood. Après la répétition de triade, le dossier de campagne permet de préparer la chasse du Quatza-Rij.</p>
+    <p>Le rang reste Young Blood. {continueTriad
+      ? "Reprends l’exercice de triade au poste d’observation avant la chasse du Quatza-Rij."
+      : "Retrouve la suite du rite dans le dossier de campagne de la cité."}</p>
   </>;
 }
 /** The owner commits every receipt before simulation resumes. A rejected checkpoint stays mounted. */
@@ -241,7 +247,7 @@ export default function FirstHuntSoloV70(props: FirstHuntSoloV70Props) {
       if (e.key === "Escape" && paused && !pendingUi) { e.preventDefault(); resume(); }
       if (e.key === "Tab") { const nodes = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")); if (!nodes.length) return; const first = nodes[0], last = nodes[nodes.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
     }}><h2>{state?.phase === "complete" ? "Évaluation conservée" : "Le Temple des Trois Ombres · Acte I"}</h2>
-      {!state ? <p>Le checkpoint est invalide ou appartient à une version non prise en charge. Reviens au menu pour consulter les sauvegardes ; il n’a pas été écrasé.</p> : state.phase === "complete" ? <TempleReport state={state} /> : <p>Les mécanismes, les compagnons et le combat sont arrêtés. Relâche les commandes avant la reprise.</p>}
+      {!state ? <p>Le checkpoint est invalide ou appartient à une version non prise en charge. Reviens au menu pour consulter les sauvegardes ; il n’a pas été écrasé.</p> : state.phase === "complete" ? <TempleReport state={state} continueTriad={props.continueTriad} /> : <p>Les mécanismes, les compagnons et le combat sont arrêtés. Relâche les commandes avant la reprise.</p>}
       {(saveError || props.persistenceError) && <p className={styles.error} role="alert">{saveError || props.persistenceError}</p>}{artError && <p className={styles.error} role="alert">{artError}</p>}
       <nav>{!state ? <button type="button" onClick={() => void props.onExit()}>Retour au menu</button> : <>
         {artError && <button type="button" onClick={() => { setArtError(""); setLoadAttempt(a => a + 1); }}>Recharger les images</button>}

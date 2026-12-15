@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const loader = homeworldSceneSsrV78();
+const E = loader.load('app/game/systems/homeworldExplorationV232.ts');
+const G = loader.load('app/game/systems/homeworldSurfaceGuidanceV245.ts');
 const Q = loader.load('app/game/systems/homeworldQuestsV245.ts');
 const Q244 = loader.load('app/game/systems/homeworldQuestsV244.ts');
 const K244 = loader.load('app/game/systems/homeworldQuestCatalogueV244.ts');
@@ -71,13 +73,28 @@ function stream(baseline, restored) {
   let state = restored?.state ?? W.createOpenWorldV225(baseline.modelId, { ...baseline.setup, isMount: baseline.isMount,
     energy: baseline.energy, condition: baseline.condition, convoy: baseline.setup.convoy ?? undefined,
     expeditions: Object.fromEntries(baseline.setup.expeditions.map(id => [id, true])) });
-  const segments = clone(restored?.segments ?? []), events = [];
+  const segments = clone(restored?.segments ?? []), events = [], alerted = new Set();
   return { get state() { return state; }, segments, events, step(input = idle, ticks = 1) {
     for (let tick = 0; tick < ticks; tick++) {
-      const recorded = W.recordTravelInputV231(segments, input, state.tick);
+      // Surface encounters use the normal contextual action. Never hold E
+      // between contacts or across a threshold. Record precisely what is sent.
+      let command = input;
+      if (this.surfacePilot && !state.instancesV241.activeZoneId && !input.interact) {
+        for (const id of alerted) {
+          const enemy = state.enemies[id];
+          if (!enemy || !['warning', 'attack'].includes(enemy.phase)) { alerted.delete(id); continue; }
+          if (distance(state, enemy) < 66 && E.footMeleePriorityV232(state, enemy, 1 / 60)) {
+            command = { ...input, interact: true };
+            break;
+          }
+        }
+      }
+      const recorded = W.recordTravelInputV231(segments, command, state.tick);
       if (!recorded.recorded) assert.fail(JSON.stringify({ limit: recorded.limit, tick: state.tick, segments: segments.length,
         at: { x: state.x, y: state.y }, quests: state.questsV245?.progress, log: state.log }));
-      const result = W.stepOpenWorldV225(state, input, baseline.levels); state = result.state; events.push(...result.events); this.watch?.(state, segments);
+      const result = W.stepOpenWorldV225(state, command, baseline.levels);
+      if (this.surfacePilot) for (const event of result.events) if (event.type === 'threat') alerted.add(event.enemy);
+      state = result.state; events.push(...result.events); this.watch?.(state, segments);
       assert.ok(state.health > 0, `physical V245 outing survives: ${state.log}`);
     }
   } };
@@ -163,8 +180,8 @@ function crossPortal(run, portal) {
   run.step(hold); run.step(idle);
 }
 // At road junctions, closing the last few metres matters. The transport
-// planner's centre line can cross a later V241 structure, or pass through a
-// sleeping herd. Take short, swept detours on foot, never alter position,
+// planner's centre line can cross a later V241 structure. Use the actual
+// surface guidance, then check connectors on foot. Never alter position,
 // enemy state or time. These probes select waypoints only. stepOpenWorldV225
 // remains the authority for every transition, collision and loss of health.
 function outdoorWaypoints(state, target) {
@@ -176,13 +193,13 @@ function outdoorWaypoints(state, target) {
     const approach = target.approach ?? target;
     path = roads.planTraversalMultimodalV239(state, approach);
     assert.ok(['ready', 'arrived'].includes(path.status), path.message);
-    return [...path.points.slice(1), ...(approach !== target ? [target] : [])];
+    return [...G.guideSurfaceV245(path, state).points.slice(1), ...(approach !== target ? [target] : [])];
   }
   assert.ok(['ready', 'arrived'].includes(path.status), path.message);
   return path.points.slice(1);
 }
 
-function localBypass(state, destination, avoid) {
+function localBypass(state, destination) {
   const heading = Math.atan2(destination.y - state.y, destination.x - state.x);
   const length = distance(state, destination);
   const point = (along, offset = 0) => ({
@@ -198,9 +215,7 @@ function localBypass(state, destination, avoid) {
       // Keep an extra margin except right at an already narrow threshold.
       const radius = distance(p, state) < 55 || distance(p, destination) < 55 ? 10 : 18;
       if (W.openCollisionV225(p, radius, state, from) || R.sampleRoadTerrainV237(p).damage > 0)
-        return { along: span * i / steps, margin: 0 };
-      const nearby = avoid.find(e => distance(e, p) < e.margin);
-      if (nearby) return { along: span * i / steps, margin: nearby.margin };
+        return { along: span * i / steps };
       from = p;
     }
     return null;
@@ -209,12 +224,11 @@ function localBypass(state, destination, avoid) {
   if (!blocked) return [];
   // Check a bounded dogleg around the first obstruction. Replan after the
   // detour so the rest of the road need not be clear in a single sweep.
-  const pad = blocked.margin;
   for (const width of [64, 128, 256, 480, 820, 1300]) {
     const before = Math.max(0, blocked.along - width - 100);
-    const after = Math.min(length, blocked.along + 2 * pad + width + 100);
+    const after = Math.min(length, blocked.along + width + 100);
     for (const side of [1, -1]) {
-      const offset = (pad + width) * side;
+      const offset = width * side;
       const corner = point(before, offset);
       const end = point(after);
       for (const middle of [[point((before + after) / 2, offset)], [corner, point(after, offset)]]) {
@@ -223,24 +237,14 @@ function localBypass(state, destination, avoid) {
       }
     }
   }
-  // A target can itself lie inside an animal's range. Keep the ordinary
-  // difficulty and rely on actual movement if no safe avoidance was found.
   return [];
 }
 
 function travelOutdoors(run, target) {
   const points = outdoorWaypoints(run.state, target);
-  const avoid = Object.entries(run.state.enemies).flatMap(([id, enemy]) => {
-    if (enemy.phase !== 'dormant' || enemy.hp <= 0 || id.startsWith('pillard#')) return [];
-    const definition = W.enemyDefV227(id, run.state);
-    if (!definition) return [];
-    return [{ x: enemy.x, y: enemy.y, margin: Math.max(0,
-      Math.min(definition.aggro + 75, distance(enemy, run.state) - 24, distance(enemy, target) - 24)) }];
-  });
-  for (const [index, point] of points.entries()) {
-    if (index < points.length - 1 && avoid.some(e => distance(e, point) < e.margin)) continue;
+  for (const point of points) {
     for (let attempts = 0; attempts < 5 && distance(run.state, point) > 12; attempts++) {
-      const detour = localBypass(run.state, point, avoid);
+      const detour = localBypass(run.state, point);
       if (!detour.length) break;
       walk(run, detour);
     }
@@ -643,7 +647,7 @@ test('V245 only secured native return commits the story once, and campaign savin
 
 // Additional end-to-end coverage is opt-in. Example from the repository root:
 // HOMEWORLD_V245_ROUTES=regions node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
-// Also supports hunts, respite, standalone, all or comma-separated quest IDs.
+// Also supports first8 (q01–q08 per region), hunts, respite, standalone, all or comma-separated quest IDs.
 // Set HOMEWORLD_V245_REGION to narrow a batch, HOMEWORLD_V245_CHOICE=1 for
 // the other branch. HOMEWORLD_V245_PILOT=detour inspects the outdoor path
 // before walking. Counts are by quest ID, never by attempts or choices.
@@ -662,6 +666,11 @@ function regionalSample(profile) {
 function nativeSelection(value) {
   let selected;
   if (value === 'regions') selected = regionalSample('respite');
+  else if (value === 'first8') {
+    selected = catalogue.filter(q => q.number >= 1 && q.number <= 8);
+    assert.equal(selected.length, 80);
+    for (const id of regions) assert.equal(selected.filter(q => q.regionId === id).length, 8);
+  }
   else if (value === 'hunts') selected = regionalSample('hunt');
   else if (value === 'standalone') selected = catalogue.filter(q => !q.prerequisites.length);
   else if (value === 'respite') selected = catalogue.filter(q => q.actionProfile === 'respite');
@@ -709,6 +718,8 @@ function verifyPilot(quest, choice, result) {
       result.quarry += ids.length;
     }
   });
+  result.alerts = run.events.filter(e => e.type === 'threat').map(e => e.enemy);
+  result.contacts = run.events.filter(e => e.type === 'hit').length;
   const state = run.state, completed = state.questsV245.progress[quest.id];
   assert.equal(result.acts, quest.stages.length);
   assert.equal(completed.stage, quest.stages.length);
