@@ -1,6 +1,7 @@
 import { isShipId, shipForId } from '../shipCatalogue';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations } from './clanShipOperations';
 import { isHistoricalYoungBloodV1, historicalYoungBloodGateV1 } from './historicalYoungBloodsV1';
+import { historicalCompanionDeadlinesV13 } from './historicalCompanionDeadlinesV13';
 import { isKnownYoungBloodV1, knownYoungBloodGateV1 } from './knownYoungBloodCompanionsV1';
 import { isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
 import { isNativeApprenticeV3 } from './apprenticeNativeV3';
@@ -17,7 +18,7 @@ export type CompanionDepartureStatusV29 = 'ready' | 'recovering' | 'missing' | '
   'quarter-required' | 'registration-required' | 'refit-planned' | 'refit-funded' | 'other-ship' |
   'suspended' | 'mission' | 'independent' | 'historical-unavailable' | 'unrecruited' | 'unavailable' | 'invalid';
 export interface CompanionDepartureNextActionV29 {
-  kind: 'care' | 'quarters' | 'select-ship' | 'recruitment';
+  kind: 'care' | 'quarters' | 'select-ship' | 'recruitment' | 'archives';
   label: string;
   /** Final destination. The caller must still resolve docking and hull changes
    * through their normal navigation, without selecting a hull or moving actors. */
@@ -161,5 +162,25 @@ export function companionDepartureOfferV29(context: CompanionDepartureContextV29
     }
   }
   if (issue) return report('unavailable', issue);
-  return report('ready', `Prêt à embarquer sur ${shipForId(selectedShipId).name}.`, member ? quay(member.assignment ?? personalHost) : null);
+  // Briefing and quarters share the same arrival clock. Receiving a report
+  // or taking leave is voluntary and still requires the player at the archives.
+  const imminent = isHistoricalYoungBloodV1(identity.id)
+    ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === identity.id && entry.nextArrivalCrossesThreshold)
+    : undefined;
+  const notice = imminent
+    ? ` Ce compagnon quittera l’équipage à la prochaine arrivée sur la ligne principale, en ${imminent.fateYear}.`
+    : '';
+  const ready = `Prêt à embarquer sur ${shipForId(selectedShipId).name}.${notice}`;
+  const debrief = state.loyalty?.some(arc => arc.id === identity.id && arc.status === 'awaiting-debrief');
+  const farewell = imminent?.farewellAvailable && imminent.farewellCompleted < imminent.farewellTotal;
+  if (debrief || farewell) {
+    return report('ready', ready + (debrief ? ' Un rapport de chasse personnelle attend ta réponse aux archives.'
+      : ' Tu peux lui faire tes adieux aux archives avant ce voyage.'), {
+      kind: 'archives',
+      label: debrief ? 'Débriefer aux archives' : 'Rejoindre les archives pour les adieux',
+      location: atClan ? { site: 'clan', roomId: 'archives', host: clanHost }
+        : { site: 'personal', roomId: 'clan-archives', host: personalHost },
+    });
+  }
+  return report('ready', ready, member ? quay(member.assignment ?? personalHost) : null);
 }

@@ -358,7 +358,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
                 Propulseur latéral endommagé. Pendant ce repli, tu peux seulement corriger vers la balise.
                 {returnV1.phase === "align" && (returnV1.lateral === 0 ? " Confirme l’axe." :
                   returnV1.lateral > 0 ? " Corrige à gauche." : " Corrige à droite.")}
-              </p>
+              </p>}
               <div className={styles.choices}>
                 {returnV1.phase === "align" && (
                   <>
