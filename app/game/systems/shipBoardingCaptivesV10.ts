@@ -1,4 +1,8 @@
 import { resolvePlatformMotion, overlapsSolidPlatform } from "./platformCollision";
+// Keep geometry independent of huntInsertion, which loads expedition members
+// and their campaign definitions during module initialization.
+import { huntStructuralBarrierV94 } from "./huntStructuralBarrierV94";
+import { calculateLineOfSightOcclusion } from "./huntSystems";
 import type { PlatformMotionTraceSegmentV13 } from "./platformMotionTraceV13";
 import { stepBoardingCaptiveNavigationV11, blockBoardingCaptiveByHostilesV11 } from "./shipBoardingCaptiveNavigationV11";
 import { isHazardActive, type WorldBlueprint } from "./worldBlueprints";
@@ -93,19 +97,21 @@ export function validBoardingCaptivesV10(
 }
 export function freeBoardingCaptiveV10(
   captives:BoardingCaptiveActorV10[], player:{
-    x:number;y:number;width:number;height:number;grounded:boolean;
-  }, world:WorldBlueprint,
+    x:number;y:number;width:number;height:number;grounded:boolean;climbing?:boolean;
+  }, world:WorldBlueprint, brokenCoverIds?:ReadonlySet<string>,
 ):string|null {
+  if(!player.grounded||player.climbing)return null;
+  const from={x:player.x+player.width/2,y:player.y+player.height/2};
   for(const prisoner of captives){
-    if(prisoner.status!=="restrained"||!player.grounded)continue;
-    const dx=Math.abs(prisoner.x+prisoner.width/2-(player.x+player.width/2));
-    const dy=Math.abs(prisoner.y+prisoner.height/2-(player.y+player.height/2));
-    if(dx>95||dy>115)continue;
-    if(world.platforms.some(p=>p.collision==="solid" &&
-       p.x<Math.max(prisoner.x,player.x) &&
-       p.x+p.width>Math.min(prisoner.x+prisoner.width,player.x+player.width) &&
-       p.y<Math.max(prisoner.y,player.y)+10&&
-       p.y+p.height>Math.min(prisoner.y+prisoner.height,player.y+player.height)-10))continue;
+    if(prisoner.status!=="restrained"||!prisoner.grounded)continue;
+    const to={x:prisoner.x+prisoner.width/2,y:prisoner.y+prisoner.height/2};
+    // Keep the shorter reach for the restraints, with the same footing and
+    // live visibility rules as picking up a passenger on the return journey.
+    if(Math.abs(from.x-to.x)>95||
+       Math.abs(player.y+player.height-prisoner.y-prisoner.height)>24||
+       huntStructuralBarrierV94(from,to,world.platforms) ||
+       !(calculateLineOfSightOcclusion(from,to,
+         (world.covers??[]).filter(cover=>!brokenCoverIds?.has(cover.id))) < .9))continue;
     prisoner.status="freed";
     return prisoner.id;
   }
@@ -144,7 +150,12 @@ export function stepBoardingCaptivesV10(
     const protection=protectionContext?planBoardingCaptiveProtectionV17(
       captive,world,player,elapsed,protectionContext):null;
     const protecting=protection&&protection.kind!=="brace";
+    // At the outer edge of the hatch, trailing the hunter by 75 px can
+    // strand a passenger outside the boarding radius. Walk to the real
+    // insertion point instead. The native hatch still owns embarkation.
+    const hatchX=protectionContext?.hatchX;
     const goal=protecting?{centerX:protection.centerX,supportX:protection.centerX,feetY:protection.feetY}
+      :hatchX!==undefined?{centerX:hatchX,supportX:hatchX,feetY:world.floorY}
       :{centerX:leader-75,supportX:leader,feetY:player.y+player.height};
     const route=captive.status==="freed"?planBoardingDeckNavigationV16(body,goal,world):null;
     if(route&&(route.kind==="ladder"||body.climbing)){
@@ -158,7 +169,7 @@ export function stepBoardingCaptivesV10(
       captive.x=step.x;captive.y=step.y;captive.velocityY=step.velocityY;
       captive.velocityX=step.velocityX;captive.grounded=step.grounded;
     }else{
-      const target=route?.kind==="walk"?route.centerX:leader-75;
+      const target=route?.kind==="walk"?route.centerX:goal.centerX;
       const dx=captive.status==="freed"?clamp(target-me,-115*dt,115*dt):0;
       captive.velocityX=dx/dt;
       if(captive.status==="freed"&&captive.grounded&&Math.abs(dx)>0){

@@ -38,10 +38,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   },
   {
     id: "dev-space-boarding", category: "exercises", kind: "exercise", exercise: "space-boarding",
-    label: "Abordage · Objectif et retour au sas",
-    description: "La vraie coursive du vaisseau abordé, avec gardes, camouflage et ordres limités. La rencontre est préparée pour cet essai.",
-    walkthrough: ["Choisis la capsule ou les relevés de passerelle. Utilise les autres ponts pour contourner les gardes, puis rejoins la coursive centrale pour prendre l’objectif.",
-      "Reviens au sas de la coursive centrale pour obtenir l’issue jouée. Ouvre un service pour suspendre les commandes ; recommencer crée un nouvel abordage sans récompense de campagne."],
+    label: "Abordage · Attaque et défense en 2D temps réel",
+    description: "Aborde la Barge écorcheuse ou défends les quartiers du clan face au Rôdeur Épine. Les deux rencontres se jouent avec les commandes de chasse.",
+    walkthrough: ["Choisis la rencontre et ouvre le briefing. En attaque, choisis ton approche. Consulte le plan, entre dans la coursive et lance la chasse.",
+      "Sur la barge, cherche le captif dans la soute. Après la victoire, choisis le sort de la coque. Pour un repli anticipé, choisis de décrocher depuis la pause.",
+      "Reviens au sas d’amarrage. Évacue le captif ou confirme son abandon. Maintiens l’interaction pour sceller le sas, puis la poussée pour t’éloigner.",
+      "En défense, relève trois traces, reprends les râteliers, défais le chef et scelle la brèche. F8 quitte cet essai sans modifier ta campagne."],
   },
   {
     id: "dev-origin-companions", category: "exercises", kind: "exercise", exercise: "origin-companions",

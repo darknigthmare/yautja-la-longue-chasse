@@ -6,6 +6,15 @@ on:
     paths:
       - 'next.config.ts'
       - 'scripts/native-asset-origin-v1.mjs'
+      - 'app/dev/boarding-exercise.tsx'
+      - 'app/game/ClanShipSpaceEncounter.tsx'
+      - 'app/game/ClanShipBoardingHandoffV1.tsx'
+      - 'app/game/SpaceBoardingV216.tsx'
+      - 'app/game/systems/clanShipDirectBoardingV1.ts'
+      - 'app/game/systems/spaceRouteIncidentBattleV1.ts'
+      - 'tests/space-boarding-v216.test.mjs'
+      - 'tests/dev-travel-boarding-realtime.test.mjs'
+      - 'tests/space-route-incident-battle-v1.test.mjs'
       - 'app/game/ShipBoarding*'
       - 'app/game/shipBoarding*'
       - 'app/game/data/shipBoardingArtV16.json'
@@ -82,6 +91,8 @@ jobs:
             /.openai/hosting.json
             /build/sites-vite-plugin.ts
             /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
             /scripts/native-asset-origin-v1.mjs
             /scripts/qa-ship-boarding-v15.mjs
             /scripts/qa-ship-boarding-v16.mjs
@@ -134,6 +145,12 @@ jobs:
           tests/ship-boarding-return-physics-v7.test.mjs
           tests/ship-boarding-native-systems-v13.test.mjs
           tests/ship-boarding-native-session-v13.test.mjs
+          tests/ship-boarding-native-hud-v13.test.mjs
+          tests/ship-boarding-structures-v22.test.mjs
+          tests/space-boarding-v216.test.mjs
+          tests/space-route-incident-battle-v1.test.mjs
+          tests/clan-ship-space-battle-v1.test.mjs
+          tests/dev-travel-boarding-realtime.test.mjs
           tests/ship-boarding-native-resume-v13.test.mjs
           tests/ship-boarding-native-lifecycle-v14.test.mjs
           tests/ship-boarding-native-resume-v14.test.mjs
@@ -163,6 +180,10 @@ jobs:
           app/game/GameClient.tsx
           app/game/HuntCanvas.tsx
           app/game/ShipBoardingV1.tsx
+          app/game/SpaceBoardingV216.tsx
+          app/game/ClanShipSpaceEncounter.tsx
+          app/game/systems/clanShipDirectBoardingV1.ts
+          app/dev/boarding-exercise.tsx
           app/game/shipBoardingArtV16.ts
           app/game/shipBoardingArtV17.ts
           app/game/ShipBoardingNativeHudV13.tsx

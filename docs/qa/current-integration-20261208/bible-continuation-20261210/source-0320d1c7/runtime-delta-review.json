@@ -1,0 +1,262 @@
+{
+  "sourceCommit": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
+  "sourceTree": "7739f5d5cd4a4f2a4b7cbcf12ee21e1a23d4b3f2",
+  "pathsInGitDiff": 50,
+  "checkedRuntimeFiles": 50,
+  "unchanged": 9123,
+  "changed": {
+    "app/dev/campaign-exercise.tsx": {
+      "bytes": 24052,
+      "sha256": "1f01160471b165e6bc8c4eec215ecf7164e240c40ed407127c96f82bbf071f18",
+      "gitBlob": "244ebf2d5a7d617c638b86d566e454be421d50fc"
+    },
+    ".github/workflows/ship-boarding-v2.yml": {
+      "bytes": 10077,
+      "sha256": "61145b77a170490440a87f428caf1b70d2e7a55548d8bcaa119839468b0c5ddd",
+      "gitBlob": "50865b5bf517897e2b34b2d80624044c2bfd66cd"
+    },
+    "app/dev/exercise.tsx": {
+      "bytes": 13817,
+      "sha256": "ba5da01ab127c00e31043f785217bf9943c333c252c7da7a63f4978769bb3d7c",
+      "gitBlob": "1ed99322359a090d58a35d15b1083128f11b2df1"
+    },
+    "app/game/ClanShipBoardingHandoffV1.tsx": {
+      "bytes": 1591,
+      "sha256": "91a7dfce8b440f2ece1e29befb914b96d06f56b0f73890f6655337e72b68c093",
+      "gitBlob": "a547d3a2e7c3fe59a3aff954391919220539814d"
+    },
+    "app/dev/updates.ts": {
+      "bytes": 28838,
+      "sha256": "ebcab0f6555687acadd46247440f80cdf01c0061ad31bd2cb219bdb72086bf29",
+      "gitBlob": "158f6e6b0520f3fe9cdcf235a6d5d7c1bdce3bbb"
+    },
+    "app/dev/recent-additions.ts": {
+      "bytes": 68909,
+      "sha256": "9b0b0fdc97104a66bc8311daed2c3bd440eef518d6fc0dc55920f870fa43417f",
+      "gitBlob": "27b0fe2a88d268a0e0d83770dcd2f3a7aaf3a0b6"
+    },
+    "app/game/ClanShipOperationsPanel.tsx": {
+      "bytes": 41633,
+      "sha256": "489c6c5a892d825fc83e0483e89b9a30159337f9bbfdef3f03e05f4fd4374409",
+      "gitBlob": "3f789518545ef85cb28c165e6df183f4d838b403"
+    },
+    "app/game/ClanShipSpaceEncounter.tsx": {
+      "bytes": 28827,
+      "sha256": "9a4577d656ddc851c505f62f08c39a1f7a693f82a38a6886a8c3c07538f0d495",
+      "gitBlob": "43d826718475f8506e5e4eb9146eebb09d77978d"
+    },
+    "app/game/ShipBoardingNativeHudV13.tsx": {
+      "bytes": 17235,
+      "sha256": "c0821fd120880b015ce9d64aab61ddf340cae303ba41e7d2fadb4ff29b2fe01c",
+      "gitBlob": "3a0b0dd1829217f2cc95eb4dd7f13130b27e8e99"
+    },
+    "app/game/ShipBoardingV1.tsx": {
+      "bytes": 48806,
+      "sha256": "e02267acade554800d916bde44dc41f188bbdb83b1baf2951b83b3ae2e40846b",
+      "gitBlob": "dc474bb774331b6cacdf0c6bedcfdd18c37c97cd"
+    },
+    "app/game/HuntCanvas.tsx": {
+      "bytes": 1254958,
+      "sha256": "f5d82d8774bd45072258d50fb5a70ee0d7895281a78ca2d46fde250253ca98d2",
+      "gitBlob": "8bea5f17ff0de8bf432703b722a946ceb9ab478c"
+    },
+    "app/game/SpaceBoardingV216.tsx": {
+      "bytes": 1599,
+      "sha256": "e91ed9ef01eea496f96441a431eb4293533febdd8d9c7dba1949f6e0c498cb64",
+      "gitBlob": "23d71ef8d3faff4f8498b9a4b198fba3be1ac5bc"
+    },
+    "app/game/SpaceRouteIncidentBattleHandoffV1.tsx": {
+      "bytes": 4311,
+      "sha256": "5c1addb56172fd1ddbd55185d118aff5ca32d4856db1d1e21242d954e34550cf",
+      "gitBlob": "e946070d8eea4ae923bff6a55626e6294c03b4d1"
+    },
+    "app/game/shipBoardingArtV16.ts": {
+      "bytes": 12249,
+      "sha256": "536374f5c93f0707a29587bd23f9c724a74b43e39abd0a47217fca14554c03f0",
+      "gitBlob": "5478a3a16f633d647c2bb6663c984efae5931a1c"
+    },
+    "app/game/shipBoardingInteriorDrawV5.ts": {
+      "bytes": 13395,
+      "sha256": "76f8d630316502c3164e478bd6b5d4f145617f157bb595cb98d9cc9c9ee0a17e",
+      "gitBlob": "3b33a6747c5da5366e3f832d0fad0caae3a8cad2"
+    },
+    "app/game/systems/shipBoardingCaptivesV10.ts": {
+      "bytes": 18218,
+      "sha256": "c7ec3a77d88fd2392cc68a63ac72b29cd7dd5747c4804a45091c2190081e7e26",
+      "gitBlob": "5bf931eeacceb347a2baecfde49c48dc9c699dea"
+    },
+    "app/game/shipBoardingInteriorArtV5.ts": {
+      "bytes": 2050,
+      "sha256": "647897853ff37919bf650a51cb37d3db13775bfa9fb60aadb13343e6462e65bc",
+      "gitBlob": "0824192a3daa094ab68f5f50676a00d47b403176"
+    },
+    "app/game/systems/shipBoardingNativeSessionV13.ts": {
+      "bytes": 13010,
+      "sha256": "fbe6234e08215235d51a07200ac38aa04a71d8fa64681dfd2612a9ef11e67929",
+      "gitBlob": "7ea72ca9ccf37f142c148dc2c196fbaeb4b5efd6"
+    },
+    "app/game/systems/shipBoardingNativeSystemsV13.ts": {
+      "bytes": 9557,
+      "sha256": "8e3d2c65badd5a0225496a85b49d70c71270f1bb4246575f87b61ea2706e0170",
+      "gitBlob": "5f4136b99670d2f1acbea2c1577501c949668119"
+    },
+    "app/game/systems/shipBoardingProtectionV17.ts": {
+      "bytes": 10961,
+      "sha256": "3f3181d538cf09c1e51d00aa428836cdb2e02918e1da08a4dd2d7a366551be79",
+      "gitBlob": "2b8d2ebc6e5eadf22c6805db0a09f251735ad50c"
+    },
+    "app/game/systems/shipBoardingResolutionV2.ts": {
+      "bytes": 52668,
+      "sha256": "2ced371e3ba98d27d69636c778e3c509e6b11ce33ed1f9cadd6c8307edc53a12",
+      "gitBlob": "934cf7432bc565c589dc68722ad68b0703dd3782"
+    },
+    "app/game/systems/shipBoardingV1.ts": {
+      "bytes": 38412,
+      "sha256": "d1487f5d725d42f8da5db03746d24418879eb62591639b791f63afe60a9e0dec",
+      "gitBlob": "f9b89b84e9d2bc3a1a5c4e1cd390a5e9097fbf56"
+    },
+    "app/game/systems/spaceRouteIncidentBattleV1.ts": {
+      "bytes": 19980,
+      "sha256": "f807972ff2a700cf6231f835a3cf5ea2d4113b07bd78edfe07072c62ae16dfd9",
+      "gitBlob": "ea056905c3c5b28771eb83a2b15f745480599a8a"
+    },
+    "app/game/systems/shipBoardingNativeResumeV13.ts": {
+      "bytes": 25150,
+      "sha256": "9320f8bb141ca7136d86a153f231d7d659a7cb3b6b67a7dfa4ee604126304943",
+      "gitBlob": "0af5dda2577774826b396145e1d35f5cd458b320"
+    },
+    "app/game/systems/spaceTravelBoardingV1.ts": {
+      "bytes": 26056,
+      "sha256": "4492ccee314db35ea09f252a04a4074ab885706bf9300e98a1232c2ddb54ddc8",
+      "gitBlob": "96659a9fea000c5de8a5dcf9e2453187d75a8580"
+    },
+    "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv": {
+      "bytes": 67938,
+      "sha256": "ee3df04f94c0c6b62355e848e68f7462e9bd821e56ddbafcca451b760c06d3f0",
+      "gitBlob": "fdd1f6a93945e8576c3389e92f29493b9a0b7f65"
+    },
+    "scripts/qa-clan-ship-p0p1-20261109.mjs": {
+      "bytes": 36257,
+      "sha256": "d4e5038a8292a488b32c7e3e64ab9841eaed9e4faee7308bf0ee3cf678c9982e",
+      "gitBlob": "ee95c347e0c14dc9b3bea8a8fbdd0ac8491152a1"
+    },
+    "scripts/qa-space-travel-boarding-v1.mjs": {
+      "bytes": 12374,
+      "sha256": "694ae70bbdd7b006edba7e91121f74642982c49f26a1f4f34098d061b0229246",
+      "gitBlob": "bb4116e481a123767fc63556c6b2f8fdc726c20e"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "bytes": 390732,
+      "sha256": "fa113a736b822e3e5cc471e896bd7daf7fe92a2ca8d99248dd0bb2215f1930c9",
+      "gitBlob": "9d385a81ce7aa95eb515630f04869f388ff54bc1"
+    }
+  },
+  "added": {
+    "app/dev/boarding-exercise.tsx": {
+      "bytes": 4447,
+      "sha256": "59e3ef367acbe73bcd87c5e90d9b5df361a156a48dd43f14ccef292d6de8929c",
+      "gitBlob": "ace1500d205f269a6f8f168afba0c9078bf75df7"
+    },
+    "app/game/ShipBoardingNativeHudV13.module.css": {
+      "bytes": 2676,
+      "sha256": "0ae7e9120ed0d7ec1f0ddeb7a17c0a3e536dc6343629f45e164ce34cf2fb5d47",
+      "gitBlob": "30a6c7d2d2c5e33998f428a676fae5fbbea701a6"
+    },
+    "app/game/systems/clanShipDirectBoardingV1.ts": {
+      "bytes": 2043,
+      "sha256": "5cb1bfea0368332c6abafb51461e8c0135c2b6df66351069e7e2e2bb24ae3eba",
+      "gitBlob": "4d0dea0ff083866af337fdce71fe5b040d0a3492"
+    },
+    "docs/ship-boarding-realtime-20261213.md": {
+      "bytes": 2589,
+      "sha256": "a7bb04fe3e6ad4445d6c7d5cce72e8fa9ce31913a4ea2517d62e3a653200c2ca",
+      "gitBlob": "da7789d46a9046334ccdedfc937648c1866a7691"
+    },
+    "scripts/helpers/clan-space-boarding.mjs": {
+      "bytes": 15899,
+      "sha256": "a6aae141de3a82f42956394b58b3d7da1d5abd92fd2ef96eca735518bf5d8e0f",
+      "gitBlob": "060cab50befed65064050ed9128a174a2a813b23"
+    },
+    "scripts/qa-bible-dev-20261203.mjs": {
+      "bytes": 57084,
+      "sha256": "0853e70aac948a6cc78ca8801d038613f254d002a4ae502fac17b2ad3c1217d6",
+      "gitBlob": "01e985f0ea5da4f1c757add52f9cd11aa1c2e6e9"
+    },
+    "scripts/qa-clan-ship-operations.mjs": {
+      "bytes": 60773,
+      "sha256": "5a2e17a9c927560bdc65bc9e8841e7123569110b85de3c2e43104e891ac3e025",
+      "gitBlob": "e42fa50dbf6401c7fcf6d297b523c8f88040d1c8"
+    },
+    "scripts/qa-ship-boarding-v1.mjs": {
+      "bytes": 7404,
+      "sha256": "d04dc1eb2263ad953a30d8143b2cafc4ebdef2d6aad2e1864b88b03198c568cb",
+      "gitBlob": "5b371e6c07d7f6f1517ab2d5b0e22c1b5670a30b"
+    },
+    "scripts/qa-space-battle-boarding-chain-v1.mjs": {
+      "bytes": 41207,
+      "sha256": "e340a657a2aa4c426d71e27a4da27c89f7f73074a058afe10b208d28b18c8e5c",
+      "gitBlob": "b8ec790ad7b8a1bab9160eda8051957c43deb73d"
+    },
+    "scripts/render-boarding-v216.mjs": {
+      "bytes": 921,
+      "sha256": "27872beec7fa3f82f87908e524649c11787b0f1a8be4e03c391c8e7d7f6f9f91",
+      "gitBlob": "0f01a95c6ccf60e3cca25a2d4b89dcabdbf500be"
+    },
+    "scripts/qa-victories-space-v1.mjs": {
+      "bytes": 13887,
+      "sha256": "b7f24d896a656d990d1d087d4be995c330228d461af5f7a291cee64702eac955",
+      "gitBlob": "e589bf90c3c6591eeff1ea5090380c0b6a06ae0f"
+    },
+    "tests/dev-travel-boarding-realtime.test.mjs": {
+      "bytes": 2893,
+      "sha256": "eaaac56c6238f94cd5815c4c3de6afb9a8c3a0fdc1ebd1a755fa95181ea65de9",
+      "gitBlob": "8a304665ca90f957359bb9dd61c92afec47b9392"
+    },
+    "tests/ship-boarding-art-v16.test.mjs": {
+      "bytes": 12938,
+      "sha256": "3f1c11179eba3b334964047938f9d4b63f817539502463d042d64b9335394960",
+      "gitBlob": "ed1941652a1ec96a088aa82d2ea4f11ce2a9e9cd"
+    },
+    "tests/ship-boarding-native-hud-v13.test.mjs": {
+      "bytes": 6200,
+      "sha256": "a55176c02d1ab1ee7964683a0d034be3456533d413bc8662af3540331f22bd3c",
+      "gitBlob": "065ed82704527b9a5941440da4fe50b2f2dd348f"
+    },
+    "tests/ship-boarding-structures-v22.test.mjs": {
+      "bytes": 3888,
+      "sha256": "e2a65608729e006f66137b17d1f9f05da6d852f49f27a95c2ea42bfdefa2a48f",
+      "gitBlob": "818eaf18b7e3e1b8133bbc2b9641b665e8a88681"
+    },
+    "tests/ship-boarding-native-session-v13.test.mjs": {
+      "bytes": 21067,
+      "sha256": "61026941c5602a1246fbde32f88129b314c5c2d33c810973eca8e8a76a42b9f4",
+      "gitBlob": "088105eda121ca13a109d21ad0329f1a7d5cd09e"
+    },
+    "tests/ship-boarding-native-resume-v13.test.mjs": {
+      "bytes": 22592,
+      "sha256": "360ead077f24d915b8a21bc1dfa61f35609def0b53b9dba7fa6cdaf2d6dc23f6",
+      "gitBlob": "7d4a17ae6f18e227b0dcf5b38bed7499281ebd5b"
+    },
+    "tests/space-boarding-v216.test.mjs": {
+      "bytes": 8953,
+      "sha256": "a6d09f0c7ba0a70ee9f244e576ab110872b72560b67ff3f2f76a8928db419b27",
+      "gitBlob": "aa30ed0aa8d3c0035c7e818cc15536e242c687e6"
+    },
+    "scripts/qa-victories-lib-v1.mjs": {
+      "bytes": 14780,
+      "sha256": "34e5ff2c3d2dfe47eae36a1cd1aa0ffd87b2d30e86c306924bb4ae3faac510fd",
+      "gitBlob": "4cb46d982805212a71b002d89f91289fe63f8dd2"
+    },
+    "tests/space-route-incident-battle-v1.test.mjs": {
+      "bytes": 18842,
+      "sha256": "cf6927e9c19cfa1dd647618fa9158a900466a8278e8004cbbfd9dfe41b29291c",
+      "gitBlob": "7ef7d5a99adf7a9bc38142e35b55df16ebba08d7"
+    },
+    "tests/clan-ship-space-battle-v1.test.mjs": {
+      "bytes": 21780,
+      "sha256": "723dda24dcfd4b55bd080a7175459990a5fcfdecb7e6c47190326569ec3f80b7",
+      "gitBlob": "e3ddea67b74f89a79a88a631fc493cc8cfcccc1e"
+    }
+  },
+  "removed": 0
+}

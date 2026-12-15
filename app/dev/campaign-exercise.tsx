@@ -1,13 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import SpaceBoardingV216 from "../game/SpaceBoardingV216";
 import OriginCompanionsPanelO6M27, { type O6M27ActionV217 } from "../game/OriginCompanionsPanelO6M27";
 import HomeworldOpenWorldV225, { type OpenWorldExitV225 } from "../game/HomeworldOpenWorldV225";
 import { o6M27ChooseV217, o6M27StepV217, o6M27ViewV217, o6M28UnlockedV217 } from "../game/systems/originCompanionsO6M27";
 import { rankAtLeastV149 } from "../game/systems/residenceV149";
-import { CLAN_SHIP_SPACE_KINDS, type ClanShipSpaceKind } from "../game/systems/clanShipSpaceEncounter";
-import { spaceBoardingObjectiveV216 } from "../game/systems/spaceBoardingV216";
 import { OPEN_FOOT_ID_V227, OPEN_REGIONS_V225, createOpenWorldV225, openRegionsForV231, stepOpenWorldV225, type OpenCompanionV225, type OpenWorldStateV225 } from "../game/systems/homeworldOpenWorldV225";
 import { regionDistrictsV231, terrainDistrictApproachV231 } from "../game/systems/homeworldTerrainV231";
 import { HOMEWORLD_REGIONS_V68, type HomeworldRegionIdV68 } from "../game/systems/homeworldRegionsV68";
@@ -21,7 +18,7 @@ import { MOBILITY_CATALOGUE, SAND_SKIMMER_MODEL } from "../game/systems/mobility
 import type { SaveGame } from "../game/types";
 import styles from "./session.module.css";
 
-type CampaignExercise = "space-boarding" | "origin-companions" | "open-world";
+type CampaignExercise = "origin-companions" | "open-world";
 interface Props {
   exercise: CampaignExercise; save: SaveGame; readSave: () => SaveGame;
   replaceSave: (next: SaveGame) => void; suspended: boolean; onNotify: (message: string) => void;
@@ -111,21 +108,6 @@ function prepareHuntExerciseV243(state: OpenWorldStateV225, scene: OpenWorldScen
   }
   local.log = "Scène isolée · " + (target?.label ?? zone?.label ?? entrance.label) + ". Aucun règlement de campagne dans cet essai.";
   return local;
-}
-
-function BoardingExercise({ suspended }: Pick<Props, "suspended">) {
-  const [kind, setKind] = useState<ClanShipSpaceKind>("recovery");
-  const [revision, setRevision] = useState(0), [result, setResult] = useState<boolean | null>(null);
-  return <section className={styles.campaignLab} data-dev-space-boarding>
-    <p>Rencontre préparée uniquement pour cet essai. Les ordres et l’issue viennent du vrai abordage ; aucune prise ni récompense n’est accordée à une campagne.</p>
-    <label>Objectif de la rencontre<select data-dev-boarding-kind disabled={suspended} value={kind} onChange={event => {
-      const next = CLAN_SHIP_SPACE_KINDS.find(id => id === event.target.value);
-      if (next) { setKind(next); setResult(null); setRevision(value => value + 1); }
-    }}>{CLAN_SHIP_SPACE_KINDS.filter(id => id !== "escort").map(id => <option key={id} value={id}>{spaceBoardingObjectiveV216(id)}</option>)}</select></label>
-    {result === null ? <SpaceBoardingV216 key={kind + ":" + revision} kind={kind} suspended={suspended} onDone={setResult} /> :
-      <p role="status" data-dev-boarding-result={result ? "success" : "failed"}>{result ? "Objectif rapporté au sas." : "Retraite de l’équipe."} Résultat conservé uniquement dans cet essai.</p>}
-    <button type="button" disabled={suspended} data-dev-boarding-reset onClick={() => { setResult(null); setRevision(value => value + 1); }}>Recommencer l’abordage</button>
-  </section>;
 }
 
 function CompanionsExercise({ save, readSave, replaceSave, suspended, onNotify }: Omit<Props, "exercise">) {
@@ -244,7 +226,6 @@ function OpenWorldExercise({ suspended }: Pick<Props, "suspended">) {
 }
 
 export default function DevCampaignExercise(props: Props) {
-  if (props.exercise === "space-boarding") return <BoardingExercise suspended={props.suspended} />;
   if (props.exercise === "origin-companions") return <CompanionsExercise {...props} />;
   return <OpenWorldExercise suspended={props.suspended} />;
 }

@@ -1245,9 +1245,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "boarding",
-    "title": "Abordage · Retour, atmosphère et captif",
+    "title": "Abordage · Attaque et défense en temps réel",
     "access": "session",
-    "summary": "Retrouver le parcours de coursive existant et le suivi des ajouts de sabotage, d’atmosphère et d’escorte.",
+    "summary": "Joue la chasse 2D dans la Barge écorcheuse ou repousse les équipes du Rôdeur Épine à bord du vaisseau de clan.",
     "keywords": [
       "V17",
       "sas",
@@ -1255,17 +1255,22 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "dépressurisation",
       "explosion",
       "escorte",
-      "sabotage"
+      "sabotage",
+      "captif",
+      "coursive",
+      "infiltration"
     ],
     "steps": [
-      "Dans l’essai, choisis un objectif, franchis les coursives et rejoins le sas pour jouer le retour.",
-      "Pour le sabotage chronométré, les fuites et la protection du captif V17, reprends une interception compatible en campagne."
+      "En attaque, choisis ton approche au briefing. Trouve le captif dans la soute. Après la victoire, décide du sort de la barge et rejoins ton sas.",
+      "Pour essayer le repli dès la première coursive, ouvre la pause et choisis de décrocher. Évacue le captif ou confirme son abandon avant de fermer le sas et de quitter l’amarrage.",
+      "En défense, pars des quartiers du clan, repousse les intrus et scelle la brèche."
     ],
-    "scope": "Cet accès conserve le scénario de coursive déjà préparé. Il ne prétend pas précharger tous les cas de sabotage et d’escorte V17.",
-    "source": "docs/ship-boarding-v17-validation-20261209.md",
+    "scope": "Deux rencontres préparées en solo. Les commandes, le déplacement et le bilan sont ceux du jeu. Aucun point de reprise, butin ou droit de prise n’est ajouté à ta campagne.",
+    "source": "docs/ship-boarding-realtime-20261213.md",
+    "sourceCommit": "0677f4fbee78cedd80f65bf18990e7b287f817d8",
     "action": {
       "destinationId": "dev-space-boarding",
-      "label": "Ouvrir la coursive de test"
+      "label": "Choisir un abordage"
     }
   },
   {

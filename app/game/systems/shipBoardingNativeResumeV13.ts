@@ -167,6 +167,7 @@ export function inspectShipBoardingNativeResumeV13(raw: unknown,ownerCreatedAt: 
       witnessedCaptives.length!==captives.length || captives.some((actor,index)=>{
     const before=witnessedCaptives[index];
     return !before || before.id!==actor.id || actor.health>before.health+.01 ||
+      (before.status!=="restrained" && actor.status==="restrained") ||
       (actor.status==="dead")!==(before.status==="dead");
   }))return invalid;
   const witnessedCrew=base.boardingCrewWitnessV6;
@@ -335,7 +336,8 @@ export function boardingNativeResumeCanAdvanceV13(previous:ShipBoardingNativeRes
     const oldActors=left[field]??[],newActors=right[field]??[];
     if(oldActors.length!==newActors.length || oldActors.some(actor=>{
       const current=newActors.find(item=>item.id===actor.id);
-      if(!current || current.maxHealth!==actor.maxHealth || (field==="captivesV10" && current.health>actor.health+.01) ||
+      if(!current || current.maxHealth!==actor.maxHealth || (field==="captivesV10" &&
+          (current.health>actor.health+.01 || actor.status!=="restrained" && current.status==="restrained")) ||
         (["embarked","left-behind","dead"].includes(actor.status) && current.status!==actor.status))return true;
       // Any new embarkation/abandon command required visiting the original
       // hatch during this interval, even if the hunter has since walked away.

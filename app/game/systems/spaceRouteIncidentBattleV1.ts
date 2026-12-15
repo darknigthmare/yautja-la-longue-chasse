@@ -3,7 +3,7 @@ import {
   SPACE_BATTLE_CONFIG_V1, createSpaceBattleStateV1, type SpaceBattleResultV1,
 } from "./clanShipSpaceBattleV1";
 import {
-  resolveShipBoardingClassIdV1, shipBoardingToEncounterOutcomeV1,
+  resolveShipBoardingClassIdV1, shipBoardingToEncounterOutcomeV1, validBoardingDepartureV1,
   type ShipBoardingOutcomeIdV1, type ShipBoardingResultV1,
 } from "./shipBoardingV1";
 import {
@@ -76,7 +76,7 @@ const D = SPACE_ROUTE_INCIDENT_BATTLE_DATA_V1;
 const OUTCOMES: readonly SpaceRouteIncidentOutcomeV1[] = ["victory", "retreat", "defeat"];
 const VIAS: readonly SpaceRouteIncidentViaV1[] = ["battle", "boarding-attack", "boarding-defence"];
 const BOARDING_OUTCOMES: Readonly<Record<"boarding-attack" | "boarding-defence", readonly ShipBoardingOutcomeIdV1[]>> = {
-  "boarding-attack": ["captured", "withdrawn", "lost"],
+  "boarding-attack": ["captured", "extracted", "destroyed", "withdrawn", "lost"],
   "boarding-defence": ["repelled", "lost"],
 };
 const SEED_SEARCH_MAX = 4096;
@@ -276,7 +276,7 @@ export interface SpaceRouteIncidentBattleReportV1 {
 
 /**
  * Reduce a finished battle — and the on-foot boarding it ended in — to one
- * report. A boarding counts as: ship taken or deck held → victory, grapples
+ * report. A boarding counts as: safe departure or deck held → victory, grapples
  * cast off → retreat, deck lost → defeat. `boarding` is `null` when the player
  * cast off from the boarding briefing (attack only: a boarded ship must be
  * defended). A victory the clan refuses for dishonour is a retreat, as in the
@@ -303,8 +303,10 @@ export function spaceRouteIncidentBattleReportV1(
       outcome = "retreat";
     } else {
       if (typeof boarding !== "object" || !BOARDING_OUTCOMES[battle.outcome].includes(boarding.outcome) || !wholeAmount(boarding.dishonour)) return null;
+      if (!validBoardingDepartureV1(boarding)) return null;
       outcome = shipBoardingToEncounterOutcomeV1(boarding.outcome);
       dishonour += boarding.dishonour;
+      if (!wholeAmount(dishonour)) return null;
     }
   } else if (isOutcome(battle.outcome)) {
     outcome = battle.outcome;

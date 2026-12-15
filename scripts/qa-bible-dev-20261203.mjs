@@ -25,8 +25,10 @@ const sourceAppTree = git(["rev-parse", "HEAD:app"]);
 const sourceFiles = [...(await fs.readdir(path.join(root, "app/dev"))).filter(file => /\.(tsx?|css)$/.test(file)).map(file => "app/dev/" + file),
   "app/game/ClanWarOperationsV115.tsx", "app/game/GalaxyMapPanel.tsx",
   "app/game/systems/orbitalSignalsV175.ts", "app/game/systems/spaceRoutesV159.ts",
-  "app/game/SpaceBoardingV216.tsx", "app/game/HomeworldOpenWorldV225.tsx", "app/game/OriginCompanionsPanelO6M27.tsx",
-  "app/game/systems/spaceBoardingV216.ts", "app/game/systems/originCompanionsO6M27.ts", "app/game/systems/homeworldOpenWorldV225.ts",
+  "app/game/ShipBoardingV1.tsx", "app/game/HuntCanvas.tsx", "app/game/ShipBoardingNativeHudV13.tsx",
+  "app/game/HomeworldOpenWorldV225.tsx", "app/game/OriginCompanionsPanelO6M27.tsx",
+  "app/game/systems/shipBoardingV1.ts", "app/game/systems/shipBoardingLayoutV14.ts",
+  "app/game/systems/originCompanionsO6M27.ts", "app/game/systems/homeworldOpenWorldV225.ts",
   "app/game/HunterOfficialPartArtPreviewV215.tsx", "app/game/HunterOfficialPartArtPreviewV215.module.css",
   "app/game/hunterOfficialPartArtV215.ts", "app/game/data/hunterOfficialPartArtV215.json",
   "scripts/qa-bible-dev-20261203.mjs"].sort();
@@ -39,11 +41,11 @@ const bundle = await build({ stdin: { contents: [
   "export { orbitalSignalsInV175 } from './app/game/systems/orbitalSignalsV175';",
 ].join("\n"), resolveDir: root, loader: "ts" },
   bundle: true, platform: "browser", format: "iife", globalName: "__bibleDevQaSetup", write: false, logLevel: "silent" });
-const domain = await build({ stdin: { contents: "export { orbitalSignalsInV175 } from './app/game/systems/orbitalSignalsV175'; export { createSpaceBoardingV216, actSpaceBoardingV216, SPACE_BOARDING_ACTIONS_V216 } from './app/game/systems/spaceBoardingV216'; export { lifePoiPositionV227 } from './app/game/systems/homeworldOpenWorldV225'; export { HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } from './app/game/hunterOfficialPartArtV215';", resolveDir: root, loader: "ts" },
+const domain = await build({ stdin: { contents: "export { orbitalSignalsInV175 } from './app/game/systems/orbitalSignalsV175'; export { lifePoiPositionV227 } from './app/game/systems/homeworldOpenWorldV225'; export { HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } from './app/game/hunterOfficialPartArtV215';", resolveDir: root, loader: "ts" },
   bundle: true, platform: "node", format: "esm", write: false, logLevel: "silent" });
-const { orbitalSignalsInV175, createSpaceBoardingV216, actSpaceBoardingV216, SPACE_BOARDING_ACTIONS_V216, lifePoiPositionV227, HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } = await import("data:text/javascript;base64," + Buffer.from(domain.outputFiles[0].contents).toString("base64"));
+const { orbitalSignalsInV175, lifePoiPositionV227, HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } = await import("data:text/javascript;base64," + Buffer.from(domain.outputFiles[0].contents).toString("base64"));
 const report = { schema: "yautja.bible-dev-browser.v1", sourceCommit, sourceAppTree, status: "RUNNING",
-  scope: "Twenty-one independent seeded browser contexts (seven named journeys in each of three viewports) preserve every failed assertion, network error and attempted write; no dirty context is reset, and any failure keeps the overall result FAIL. Actual compiled Next /dev in three browser viewports: native four-mode war, orbital flight/journal, two completed V216 boarding exercises, partial/successful O6-M27 choices and native V225 vehicle/foot travel to a V227 Cartographers living place, plus five generated Ahab studies with measured native crops, zoom focus and unchanged campaign storage. These visual studies remain unequippable and not canonically/human validated. Prerequisites are explicit disposable admissions; every runtime action is actual keyboard/touch and no outcome is injected. No full campaign/HuntCanvas victory, remote multiplayer, physical device or human art/canon approval.",
+  scope: "Twenty-one independent seeded browser contexts (seven named journeys in each of three viewports) preserve every failed assertion, network error and attempted write; no dirty context is reset, and any failure keeps the overall result FAIL. Actual compiled Next /dev in three browser viewports: native four-mode war, orbital flight/journal, live 2D boarding on attack and defence with controlled withdrawal and defeat, partial/successful O6-M27 choices and native V225 vehicle/foot travel to a V227 Cartographers living place, plus five generated Ahab studies with measured native crops, zoom focus and unchanged campaign storage. These visual studies remain unequippable and not canonically/human validated. Prerequisites are explicit disposable admissions; every runtime action is actual keyboard/touch and no outcome is injected. No full campaign/HuntCanvas victory, remote multiplayer, physical device or human art/canon approval.",
   checks: [], captures: [], errors: [], httpErrors: [], requestFailures: [], navigationCancellations: [],
   storageOperations: [], databaseOpens: [], referenceStudyChecks: [], servedScripts: [], servedAssets: [], layouts: [], contexts: [], focusObservations: [], sourceBefore, buildIdBefore,
   physicalController: false, physicalTouchDevice: false, nativeFullVictory: false, humanArtValidated: false, canonCertified: false };
@@ -325,24 +327,6 @@ async function orbitalJourney(page, before, context, label) {
 }
 
 
-function boardingPath(kind) {
-  const identity = value => [value.x, value.deck, value.turn % 4, value.cloaked, value.alarms, value.taken, value.guards.map(guard => guard.down).join()].join("|");
-  let frontier = [[createSpaceBoardingV216(kind), []]]; const seen = new Set();
-  while (frontier.length) {
-    const next = [];
-    for (const [view, route] of frontier) for (const action of SPACE_BOARDING_ACTIONS_V216) {
-      // Follow the visible central-deck objective and the initial airlock.
-      if (action === "take" && view.deck !== 1) continue;
-      if (action === "back" && view.taken && view.x === 1 && view.deck !== 1) continue;
-      const after = actSpaceBoardingV216(view, action);
-      if (after.phase === "success") return [...route, action];
-      if (after.phase !== "inside" || after === view) continue;
-      const key = identity(after); if (seen.has(key)) continue; seen.add(key); next.push([after, [...route, action]]);
-    }
-    frontier = next;
-  }
-  throw new Error("No admissible native boarding route for " + kind);
-}
 async function focusObservation(page, phase) {
   const sample = await page.evaluate(() => ({
     visible: document.visibilityState, focused: document.hasFocus(), activeTag: document.activeElement?.tagName ?? null,
@@ -380,56 +364,97 @@ async function hostBlur(page, context, pausedSelector) {
   };
 }
 async function boardingJourney(page, before, context, label) {
-  currentCase = label + "-boarding-v216"; await open(page, "dev-space-boarding");
+  currentCase = label + "-boarding-realtime";
+  await open(page, "dev-space-boarding");
   const wrapper = page.locator("[data-dev-space-boarding]"), select = wrapper.locator("[data-dev-boarding-kind]");
-  await wrapper.waitFor(); assert.equal(await select.locator("option").count(), 2);
-  for (const kind of ["recovery", "interception"]) {
-    await select.selectOption(kind);
-    const field = wrapper.locator('[data-space-boarding="' + kind + '"]'); await field.waitFor();
-    assert.equal(await field.getAttribute("data-space-boarding-x"), "0");
-    assert.equal(await field.getAttribute("data-space-boarding-deck"), "1", "Boarding starts at the central-deck airlock");
-    await layout(page, currentCase + "-" + kind + "-native-commands");
-    await field.locator('[data-space-boarding-action="take"]').click();
-    assert.equal(await field.getAttribute("data-space-boarding-turn"), "0", "Taking the remote objective must not advance boarding");
-    await field.getByText("L'objectif est au fond de la coursive.", { exact: true }).waitFor();
-    // A real focused command button must retain keyboard ownership.
-    await field.locator('[data-space-boarding-action="take"]').focus();
-    await page.keyboard.press("ArrowRight");
-    assert.equal(await field.getAttribute("data-space-boarding-turn"), "0", "A command button leaked a movement key to the field");
-    await field.focus(); await page.keyboard.press("ArrowRight");
-    assert.equal(await field.getAttribute("data-space-boarding-x"), "1");
-    const resume = await hostBlur(page, context, '[data-space-boarding-paused="true"]');
-    const pausedTurn = await field.getAttribute("data-space-boarding-turn");
-    assert.equal(await select.isDisabled(), true);
-    for (const control of await field.locator("[data-space-boarding-action]").all()) assert.equal(await control.isDisabled(), true);
-    await page.waitForTimeout(300); assert.equal(await field.getAttribute("data-space-boarding-turn"), pausedTurn);
-    await resume(); await field.and(page.locator('[data-space-boarding-paused="false"]')).waitFor();
-    await activate(wrapper.locator("[data-dev-boarding-reset]")); await field.and(page.locator('[data-space-boarding-turn="0"]')).waitFor();
-    const route = boardingPath(kind), keys = { forward: "ArrowRight", back: "ArrowLeft", up: "ArrowUp", down: "ArrowDown", cloak: "c", strike: "e", take: "f", wait: "Space" };
-    let expected = createSpaceBoardingV216(kind);
-    for (const action of route) {
-      if (action === "take") {
-        assert.equal(await field.getAttribute("data-space-boarding-x"), "7");
-        assert.equal(await field.getAttribute("data-space-boarding-deck"), "1", "Take the objective on its visible central deck");
-      }
-      if (usingTouch) await activate(field.locator('[data-space-boarding-action="' + action + '"]'));
-      else { await field.focus(); await page.keyboard.press(keys[action]); }
-      expected = actSpaceBoardingV216(expected, action);
-      assert.equal(await field.getAttribute("data-space-boarding-turn"), String(expected.turn));
-      assert.equal(await field.getAttribute("data-space-boarding-x"), String(expected.x));
-      assert.equal(await field.getAttribute("data-space-boarding-deck"), String(expected.deck));
-    }
-    await field.and(page.locator('[data-space-boarding-phase="success"]')).waitFor();
-    assert.equal(expected.taken, true);
-    assert.equal(await field.getAttribute("data-space-boarding-x"), "0");
-    assert.equal(await field.getAttribute("data-space-boarding-deck"), "1", "Completion requires the initial airlock deck");
-    await layout(page, currentCase + "-" + kind); await capture(page, label + "-boarding-" + kind);
-    await activate(field.getByRole("button", { name: "Retour à la passerelle", exact: true }));
-    await wrapper.locator('[data-dev-boarding-result="success"]').waitFor();
-    await unchanged(page, before, currentCase + "-" + kind);
-    record(label + ": " + kind + " boarding is earned through native orders and its real completion callback", { orders: route.length, planning: "Production rules choose a route only; all UI state changes are real keyboard/touch controls, with no injected outcome." });
-    await activate(wrapper.locator("[data-dev-boarding-reset]")); await field.and(page.locator('[data-space-boarding-phase="inside"]')).waitFor();
+  const field = wrapper.locator("[data-hunt-native-x]");
+  const canvas = field.locator("canvas.hunt-canvas");
+  const position = () => field.evaluate(node => ({
+    x: Number(node.dataset.huntNativeX), elapsed: Number(node.dataset.huntNativeElapsed),
+  }));
+  async function held(key, wait, target = canvas) {
+    await target.focus();
+    await page.keyboard.down(key);
+    try { await wait(); } finally { await page.keyboard.up(key); }
   }
+  await wrapper.waitFor();
+  assert.equal(await select.locator("option").count(), 2);
+  for (const kind of ["attack", "defence"]) {
+    await select.selectOption(kind);
+    await activate(wrapper.locator("[data-dev-boarding-open]"));
+    const briefing = wrapper.locator('[data-ship-boarding-v1="briefing"][data-direction="' + kind + '"]');
+    await briefing.waitFor();
+    await activate(briefing.locator("[data-boarding-interior-v5] summary"));
+    if (kind === "attack") {
+      await briefing.locator('[data-interior-room="cargo"]').first().waitFor();
+      await activate(briefing.locator('[data-boarding-approach="stealth"]'));
+    } else {
+      await briefing.locator('[data-interior-room="crew"]').first().waitFor();
+      assert.equal(await briefing.locator("[data-boarding-approach]").count(), 0);
+    }
+    await layout(page, currentCase + "-" + kind + "-briefing");
+    await activate(briefing.locator("[data-ship-boarding-start]"));
+    const hunt = wrapper.locator('[data-ship-boarding-v1="hunt"][data-direction="' + kind + '"]');
+    await hunt.waitFor();
+    assert.equal(await hunt.getAttribute("data-approach"), kind === "attack" ? "stealth" : "assault");
+    const begin = page.locator("[data-mission-opening-v78]").getByRole("button", { name: "Commencer la chasse" });
+    await begin.waitFor({ timeout: 90000 });
+    const start = await position();
+    assert(start.x > 0, "The briefing must have mounted the real hunter");
+    await activate(begin);
+    await canvas.waitFor();
+    assert.equal(await field.getAttribute("data-hunt-first-person-v1"), "classic");
+    await canvas.scrollIntoViewIfNeeded();
+    await capture(page, label + "-boarding-" + kind + "-hunt");
+    await held("ArrowRight", () => page.waitForFunction(x =>
+      Number(document.querySelector("[data-hunt-native-x]")?.dataset.huntNativeX) > x + 120, start.x));
+    const resume = await hostBlur(page, context, '[data-hunt-host-paused="true"]');
+    const frozen = await position();
+    assert(frozen.x > start.x + 120 && frozen.elapsed > start.elapsed);
+    await page.waitForTimeout(300);
+    assert.deepEqual(await position(), frozen);
+    await resume();
+    const pause = page.locator('[role="dialog"][aria-labelledby="hunt-pause-title"]');
+    await pause.waitFor();
+    assert.deepEqual(await position(), frozen, "The hunter stays paused until explicit resume");
+    await activate(pause.getByRole("button", { name: "Reprendre", exact: true }));
+    await held("ArrowLeft", () => page.waitForFunction(x =>
+      Number(document.querySelector("[data-hunt-native-x]")?.dataset.huntNativeX) < x + 45, start.x));
+    await page.keyboard.press("Escape");
+    await pause.waitFor();
+    assert((await position()).elapsed > frozen.elapsed, "Real time advances after resume");
+    await activate(pause.getByRole("button", { name: /Décrocher et regagner le sas/ }));
+    if (kind === "attack") {
+      await activate(wrapper.getByRole("button", { name: "Retraite physique vers le sas" }));
+      const hud = wrapper.locator("[data-boarding-native-hud-v13]");
+      await hud.waitFor();
+      await activate(hud.locator("summary"));
+      await activate(hud.getByRole("button", { name: /Laisser les captifs restants/ }));
+      await activate(hud.getByRole("button", { name: "Confirmer cet abandon" }));
+      await hud.getByRole("button", { name: /Laisser les captifs restants/ }).waitFor({ state: "hidden" });
+      await held("Space", () => hud.locator('[data-native-intent="thrust"]').waitFor(),
+        hud.locator('[data-native-intent="interact"]'));
+      await held("ArrowRight", () => wrapper.locator("[data-boarding-cinematic-continue]").waitFor());
+      await activate(wrapper.locator("[data-boarding-cinematic-continue]"));
+    }
+    const outcome = kind === "attack" ? "withdrawn" : "lost";
+    const debrief = wrapper.locator('[data-ship-boarding-v1="debrief"][data-outcome="' + outcome + '"]');
+    await debrief.waitFor();
+    await layout(page, currentCase + "-" + kind);
+    await capture(page, label + "-boarding-" + kind);
+    await activate(debrief.locator("[data-ship-boarding-continue]"));
+    const result = wrapper.locator('[data-dev-boarding-result="' + outcome + '"]');
+    await result.waitFor();
+    if (kind === "attack") assert.equal(await result.getAttribute("data-dev-boarding-returned"), "true");
+    await unchanged(page, before, currentCase + "-" + kind);
+    record(label + ": " + kind + " real-time movement, tab pause, explicit resume and native debrief", { start, frozen, outcome });
+    await activate(wrapper.locator("[data-dev-boarding-reset]"));
+    await briefing.waitFor();
+    await reset(page);
+    await select.waitFor();
+    assert.equal(await wrapper.locator("[data-dev-boarding-result]").count(), 0);
+  }
+  await unchanged(page, before, currentCase + "-reset");
   await page.keyboard.press("F8"); await page.locator("[data-dev-catalogue]").waitFor();
 }
 async function companionsJourney(page, before, context, label) {

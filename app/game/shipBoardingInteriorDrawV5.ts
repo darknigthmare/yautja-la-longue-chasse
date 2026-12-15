@@ -1,5 +1,5 @@
 import type { ShipInteriorPlanV5, BoardingFixtureV5, BoardingRoomV5 } from "./systems/shipInteriorPlanV5";
-import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
+import { shipBoardingFixtureArtV5, shipBoardingStructureArtV22, type BoardingStructureV22 } from "./shipBoardingInteriorArtV5";
 import type { ShipPressureNetworkV8, ShipRoomPressureV8 } from "./systems/shipPressureNetworkV8";
 
 /**
@@ -23,6 +23,51 @@ const COLORS: Record<BoardingRoomV5["kind"], { wall: string; accent: string }> =
   engineering: { wall: "#1b2a2e", accent: "#93b5b7" },
   extraction: { wall: "#122829", accent: "#98cfba" },
 };
+
+/** HuntCanvas has already translated to world space. Keep the deck pattern
+ * fixed to the hull while scrolling. Return false for the native fallback. */
+export function drawShipBoardingStructureV22(
+  context: CanvasRenderingContext2D,
+  images: Readonly<Partial<Record<string, HTMLImageElement | null>>>,
+  target: BoardingStructureV22,
+  cameraX: number,
+  viewportWidth: number,
+): boolean {
+  const art = shipBoardingStructureArtV22(target);
+  if (!art) return false;
+  const image = images[art.src];
+  if (!image || image.naturalWidth !== art.sourceWidth || image.naturalHeight !== art.sourceHeight) return false;
+  const { x, y, width, height } = target;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return false;
+  if (x + width <= cameraX || x >= cameraX + viewportWidth) return true;
+  const src = art.alphaBounds;
+  if ("kind" in target) {
+    // Anchor the rails at the foot of the climb zone. Only the uppermost
+    // segment may be cropped, keeping each rung at its original aspect.
+    const scale = width / src.width;
+    const stride = src.height * scale;
+    for (let bottom = y + height; bottom > y; bottom -= stride) {
+      const span = Math.min(stride, bottom - y);
+      const crop = span / scale;
+      context.drawImage(image, src.x, src.y + src.height - crop, src.width, crop,
+        x, bottom - span, width, span);
+    }
+  } else {
+    // The tracking strip ends at floorY. A raised gantry supports feet at
+    // its top edge. Both use the measured V22 cross-section, independent
+    // of the invisible collision thickness.
+    const top = "collision" in target ? y : y + height;
+    const first = Math.max(0, Math.floor((cameraX - x) / art.width));
+    const end = Math.min(x + width, cameraX + viewportWidth);
+    for (let index = first; x + index * art.width < end; index++) {
+      const offset = index * art.width;
+      const span = Math.min(art.width, width - offset);
+      context.drawImage(image, src.x, src.y, src.width * span / art.width, src.height,
+        x + offset, top, span, art.height);
+    }
+  }
+  return true;
+}
 
 function drawRoom(
   context: CanvasRenderingContext2D,

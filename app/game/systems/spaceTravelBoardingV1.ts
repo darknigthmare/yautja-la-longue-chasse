@@ -2,7 +2,7 @@ import rawData from "../data/spaceTravelBoardingV1.json";
 import { validateShipEscapeResultV9 } from "./shipBoardingEscapeV9";
 import { appendShipBoardingClosureV9 } from "./shipBoardingAftermathV9";
 import {
-  resolveShipBoardingClassIdV1, shipBoardingClassIdsV1,
+  resolveShipBoardingClassIdV1, shipBoardingClassIdsV1, validBoardingDepartureV1,
   type ShipBoardingDirectionV1, type ShipBoardingLaunchV1, type ShipBoardingOutcomeIdV1, type ShipBoardingResultV1,
 } from "./shipBoardingV1";
 import {
@@ -421,16 +421,8 @@ export function resolveSpaceTravelContactV1(
     )) return deny("Évacuation du navire incohérente : aucun résultat n'est attribué.");
     if (result.outcome === "destroyed" || result.outcome === "extracted") {
       // The space layer must not award ownership of an exploded or spared hull.
-      if (result.shipFate !== (result.outcome === "destroyed" ? "destroyed" : "spared") ||
-          result.returnedToAirlock !== true) {
-        return deny("Sas de retour ou sort du bâtiment non confirmé : rapport refusé.");
-      }
-      if (result.outcome === "destroyed" &&
-          (!["overload", "charges", "delayed"].includes(String(result.sabotageMethod)) ||
-            !Number.isSafeInteger(result.escapeSeconds) || Number(result.escapeSeconds) < 0 ||
-            !Number.isSafeInteger(result.escapeIntegrity) || Number(result.escapeIntegrity) <= 0 ||
-            Number(result.escapeIntegrity) > 100)) {
-        return deny("Sabotage ou extraction incohérent : rapport refusé.");
+      if (!validBoardingDepartureV1(result)) {
+        return deny("Sas de retour, sabotage ou sort du bâtiment incohérent : rapport refusé.");
       }
       specialFate = result.outcome;
       outcomeKey = "captured"; // stake category, NOT ship ownership

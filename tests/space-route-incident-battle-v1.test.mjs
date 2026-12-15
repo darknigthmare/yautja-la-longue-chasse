@@ -169,6 +169,27 @@ test("a plain battle result becomes a report; a refused victory is a retreat", (
   }
 });
 
+test("native returns settle an incident once the ship fate and physical evacuation agree", () => {
+  const spared = { ...boarding("extracted"), returnedToAirlock: true, shipFate: "spared" };
+  const wreck = { ...boarding("destroyed"), returnedToAirlock: true, shipFate: "destroyed",
+    sabotageMethod: "charges", escapeSeconds: 21, escapeIntegrity: 1 };
+  const report = m.spaceRouteIncidentBattleReportV1;
+  for (const result of [spared, wreck, { ...wreck, sabotageMethod: "delayed" }, { ...wreck, sabotageMethod: "overload" }]) {
+    assert.deepEqual(report(attackBattle(), result), { outcome: "victory", dishonour: 0, via: "boarding-attack" });
+    assert.equal(report(attackBattle(HONOUR_LIMIT), result).outcome, "retreat");
+    assert.equal(report(defenceBattle(), result), null);
+    assert.equal(report(attackBattle(), { ...result, returnedToAirlock: false }), null);
+    assert.equal(report(attackBattle(), { ...result, shipFate: "prize" }), null);
+    assert.equal(report(attackBattle(), { ...result, aftermathV9: { fate: "intact" } }), null);
+  }
+  for (const patch of [{ sabotageMethod: "none" }, { sabotageMethod: ["charges"] }, { escapeSeconds: -1 },
+    { escapeSeconds: .5 }, { escapeIntegrity: 0 }, { escapeIntegrity: 101 }, { reactorDisarmedV5: true }]) {
+    assert.equal(report(attackBattle(), { ...wreck, ...patch }), null);
+  }
+  assert.equal(report(attackBattle(), { ...spared, outcome: "captured" }), null);
+  assert.equal(report(attackBattle(1), { ...spared, dishonour: Number.MAX_SAFE_INTEGER }), null);
+});
+
 test("a chained boarding maps onto the same three outcomes", () => {
   const cases = [
     [attackBattle(), boarding("captured"), { outcome: "victory", dishonour: 0, via: "boarding-attack" }],

@@ -1,14 +1,64 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12",
-  "mainCommit": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-  "integrationBase": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
-  "scope": "Dix lots issus de #328 et de reprises ciblées. Sur 246 exigences R7, 22 sont partielles, 224 restent à commencer et aucune n’est close. Quatre nouveaux travaux portent sur le tribunal, la recherche radio, THE PIT et la carte. Vérification commune en attente.",
+  "asOf": "2026-12-13",
+  "mainCommit": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
+  "integrationBase": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
+  "scope": "Abordage en temps réel dans la chasse 2D. Sept lignes SYS19 passent au statut partiel. Sur 246 exigences R7, 29 sont partielles et 217 restent à commencer. Aucune n’est close.",
   "lots": [
+    {
+      "id": "SYS19-R6-01/03",
+      "priority": "P0",
+      "title": "Hôtes et objectifs à bord",
+      "state": "partially-implemented",
+      "delivered": "L’ordre direct ouvre la chasse 2D en temps réel. Le contact détermine la classe de coque. L’interception exige une prise et un retour au sas. En récupération, il faut ensuite ordonner l’extraction de la capsule.",
+      "verification": "À vérifier en jeu\nDans /dev?lieu=dev-space-boarding, essayer l’attaque de la Barge écorcheuse puis la défense contre le Rôdeur Épine. En campagne, quitter le briefing et retrouver la bonne rencontre.",
+      "remaining": "Le chasseur temporaire de /dev ne valide aucune sauvegarde de campagne. Les originaux restent à recenser par coque. Une prise déclarée ne livre pas de coque personnelle.",
+      "evidence": "app/game/SpaceBoardingV216.tsx\napp/game/systems/clanShipDirectBoardingV1.ts\ntests/space-boarding-v216.test.mjs\napp/dev/boarding-exercise.tsx"
+    },
+    {
+      "id": "SYS19-R6-02/06",
+      "priority": "P0",
+      "title": "Passages et escorte au sas",
+      "state": "partially-implemented",
+      "delivered": "La libération exige deux personnes en appui, à portée et en vue. Un captif libéré rejoint le centre du sas d’insertion à pied quand le chasseur y attend. Le joueur commande l’embarquement.",
+      "verification": "À vérifier en jeu\nDans la soute, tenter la libération derrière un obstacle intact puis détruit. Attendre le captif au sas et déclencher l’embarquement. Vérifier son état à la reprise.",
+      "remaining": "Le trajet chargé reste à éprouver sur chaque coque. Le portage partagé, la dépose, les soins et la réception individuelle à destination restent ouverts.",
+      "evidence": "app/game/systems/shipBoardingCaptivesV10.ts\napp/game/systems/shipBoardingNativeSessionV13.ts\ntests/ship-boarding-native-session-v13.test.mjs"
+    },
+    {
+      "id": "SYS19-R6-05",
+      "priority": "P0",
+      "title": "Sabotage et séparation",
+      "state": "partially-implemented",
+      "delivered": "L’ordre direct reprend le sabotage natif. Le chasseur peut désarmer à la console, rejoindre le sas et s’éloigner. La touche d’interaction reste active pendant le maintien. Le décompte apparaît après l’armement.",
+      "verification": "À vérifier en jeu\nComparer une sortie intacte, un désarmement en présence d’une fuite et une destruction après dégagement. Contrôler la poussée renforcée seule et l’arrêt au sas.",
+      "remaining": "Le sabotage et le contre-ordre existent depuis V13. L’intégration de toutes les alertes et la qualification des douze scénarios SYS19 restent ouvertes.",
+      "evidence": "app/game/HuntCanvas.tsx\napp/game/ShipBoardingV1.tsx\napp/game/systems/shipBoardingNativeSystemsV13.ts"
+    },
+    {
+      "id": "SYS19-R6-10",
+      "priority": "P0",
+      "title": "Refus et reprise du règlement",
+      "state": "partially-implemented",
+      "delivered": "L’ordre direct est verrouillé pendant le règlement et peut être réessayé après refus. Le rapport d’incident de route reconnaît aussi les sorties avec coque épargnée ou détruite. V13 refuse le retour d’entraves déjà retirées.",
+      "verification": "À vérifier en jeu\nSuspendre le jeu à bord. Refuser le premier règlement puis réessayer. Vérifier que l’ordre ne s’applique qu’une fois. Comparer les issues intacte, détruite et capturée sur une route.",
+      "remaining": "Une suspension en mémoire ne garantit aucune reprise après fermeture. L’archive des contacts de route reste distincte. Les cas de prise, de fret et d’épave restent ouverts.",
+      "evidence": "app/game/ClanShipSpaceEncounter.tsx\napp/game/systems/spaceRouteIncidentBattleV1.ts\napp/game/systems/shipBoardingNativeResumeV13.ts"
+    },
+    {
+      "id": "SYS19-R6-11",
+      "priority": "P2",
+      "title": "État du pont et repères du sas",
+      "state": "partially-implemented",
+      "delivered": "Le HUD indique le pont, le sas, les personnes portées ou laissées, la pause et les refus de sauvegarde. Trois éléments V22 existants habillent le sol, les passerelles et les échelles.",
+      "verification": "À vérifier en jeu\nSur l’escorte coloniale de graine 145, comparer les repères de coque et l’alignement du décor en attaque et en défense. Au retour, vérifier les indications en sens inverse et l’avancement des maintiens.",
+      "remaining": "La géométrie jouable reste inchangée. Les animations, l’audio, les commandes tactiles, la lisibilité en mouvement et la validation artistique restent à vérifier.",
+      "evidence": "app/game/ShipBoardingNativeHudV13.tsx\napp/game/shipBoardingInteriorDrawV5.ts\ntests/ship-boarding-structures-v22.test.mjs"
+    },
     {
       "id": "SYS06-R1-01/02/03/04/05/06",
       "priority": "P0",
-      "title": "Tribunal et remise des relevés",
+      "title": "Suivi du 12 décembre · Tribunal et remise des relevés",
       "state": "partially-implemented",
       "delivered": "Le masque conserve l’état des capteurs au constat. Sur les six sorties, le jeune peut être rappelé. Le tribunal sépare son acte des ordres reçus. Une autorité reçoit une seule copie par original. Le juge compétent peut ouvrir l’audience depuis son accusé.",
       "verification": "Au Pantanal, laisser le jeune agir avec un masque. Transmettre son acte à l’Elder, puis détruire le relais et recharger. Comparer les deux destinataires, comparaître sur accusé, ajourner et reprendre.",
@@ -18,7 +68,7 @@
     {
       "id": "SYS17-R2-01/02/03/04/05/10",
       "priority": "P0",
-      "title": "Radio et recherche par secteurs",
+      "title": "Suivi du 12 décembre · Radio et recherche par secteurs",
       "state": "partially-implemented",
       "delivered": "Sur Vey, jusqu’à quatre retransmissions prolongent l’envoi initial. Les gardes équipés se répartissent les secteurs accessibles autour du dernier signal reçu. Seule une visite suivie d’un compte rendu reçu renseigne l’émetteur immédiat.",
       "verification": "Placer quatre gardes, dont un hors de portée. Interrompre la transmission, puis reprendre. Observer deux secteurs séparés par un mur ou une fosse. Vérifier la visite et le destinataire du compte rendu.",
@@ -28,7 +78,7 @@
     {
       "id": "SYS14-R4-01/02/03/04/05/12",
       "priority": "P0",
-      "title": "THE PIT · Réservation de séance",
+      "title": "Suivi du 12 décembre · THE PIT · Réservation de séance",
       "state": "partially-implemented",
       "delivered": "Le chasseur et ses adversaires sont réservés pendant la séance. La disponibilité se vérifie à l’entrée et à chaque reprise. Le relais conserve les points de vie. Chaque titre garde un reçu et une écriture refusée peut être reprise au verdict.",
       "verification": "Entrer dans le relais, vérifier un refus concurrent, reprendre, puis confirmer le retrait. Rejouer le champion et vérifier le gain unique. Essayer une ancienne sauvegarde et un refus d’écriture.",
@@ -38,7 +88,7 @@
     {
       "id": "SYS08-R6-08 / SYS09-R3-03",
       "priority": "P0",
-      "title": "Entretien au poste physique",
+      "title": "Suivi du 12 décembre · Entretien au poste physique",
       "state": "partially-implemented",
       "delivered": "Rétablissement des deux statuts partiels de la source af42bd38. Les postes de la forge, du marché et de l’armurerie personnelle revalident le devis, le matériel et la commande du Flaying Tool.",
       "verification": "Reprendre une commande V1 au poste choisi. Vérifier les changements de stock et le refus depuis un autre poste, puis la remise sans nouveau débit.",
@@ -48,65 +98,66 @@
     {
       "id": "SYS03-R1-05 · V86/V87",
       "priority": "P1",
-      "title": "Exploration, veille et postes du village",
+      "title": "Suivi du 12 décembre · Exploration, veille et postes du village",
       "state": "partially-implemented",
       "delivered": "La carte de pause affiche le dernier indice du journal par secteur et son ancienneté. Le repère fixe reste indépendant. Au village, la tenue change après le rapport. Quatre activités par clan réemploient quarante portraits du dépôt.",
       "verification": "Comparer signature, contact, empreinte et piste ancienne avant et après visite. Ouvrir /dev?lieu=dev-regional-watch, parcourir les dix clans au clavier et comparer les tenues. Rejoindre à pied les quatre postes du village.",
       "remaining": "Récits de clan, évolution des passages et mémoire entre expéditions restent ouverts. La veille isolée ne modifie pas la campagne. Les portraits de service sont statiques.",
       "evidence": "docs/campagne/RELEVES_DE_SECTEUR_20261212.md"
-    },
-    {
-      "id": "RELAIS-OCULAIRE",
-      "priority": "P1",
-      "title": "Schéma oculaire en atelier",
-      "state": "implemented-ci-pending",
-      "delivered": "À la Maison des soins ou au poste médical du vaisseau, le schéma indique quel œil est atteint. Sa légende distingue œil naturel, absence, relais posé, dommage et stabilisation.",
-      "verification": "Examiner chaque côté puis recharger le dossier. Vérifier qu’un dossier étranger ou illisible ne fournit aucun schéma.",
-      "remaining": "La vue d’atelier ne qualifie ni une anatomie animée dans tous les cadrages ni une illustration de référence.",
-      "evidence": "docs/campagne/RELAIS_OCULAIRE_20261212.md"
-    },
-    {
-      "id": "TROPHÉES-V288",
-      "priority": "P1",
-      "title": "Contacts de prélèvement",
-      "state": "implemented-ci-pending",
-      "delivered": "Le lot #317 apporte une vue brute de dent Bad Blood et deux contours Hell-Hound issus des images parentes. Trois points de contact utilisent les cellules de mort.",
-      "verification": "Comparer les contacts au sol et en suspension, puis les rendus Canvas et SVG. Recharger les pièces conservées.",
-      "remaining": "L’examen humain des contours et des surfaces masquées reste ouvert. Les essais rejetés ne sont pas des vues actives.",
-      "evidence": "docs/CHANTIER_GORE_V288_REFERENCES.md"
-    },
-    {
-      "id": "CAMP-MEDICOMP",
-      "priority": "P1",
-      "title": "Réserve médicale régionale",
-      "state": "implemented-ci-pending",
-      "delivered": "Le lot #322 rattache les charges médicales au dépôt de six places partagées avec Wolf. Une charge déposée ou reprise modifie aussi le stock porté, sans changer la santé.",
-      "verification": "Déposer puis reprendre une charge, vérifier la capacité commune et le passage du fret V1 à V2. Refuser une écriture et recharger.",
-      "remaining": "Les essais de cette branche ne valident pas tous les trajets de la composition. Les soins restent une action du Medicomp après fermeture du dépôt.",
-      "evidence": "docs/campagne/planetes-vivantes-20261210/RESERVE_MEDICALE_V1.md"
-    },
-    {
-      "id": "SKINNER-V3",
-      "priority": "P1",
-      "title": "Tenue et attaches du visage",
-      "state": "implemented-ci-pending",
-      "delivered": "Le lot #329 rattache les deux pièces du couvre-bouche à la tête en conservant leurs identifiants. Le choix antérieur de la tenue reste disponible.",
-      "verification": "Incliner la tête avec les deux variantes. Recharger une tenue explicitement choisie et comparer les attaches.",
-      "remaining": "Les trois autres illustrations sont consultatives. Aucun usage en scène ni raccord anatomique ne leur est attribué.",
-      "evidence": "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V3.md"
-    },
-    {
-      "id": "DEV-CATALOGUE",
-      "priority": "P1",
-      "title": "Vue subjective et essais sur /dev",
-      "state": "implemented-ci-pending",
-      "delivered": "Le catalogue rassemble 50 fiches, 50 guides et 23 jalons. Les 72 poses de mains restent réparties entre Classic, AvP et Feral. Neuf planches ajoutent 81 images de personnages orientés. Le relief, le radar et les patrouilles rejoignent les essais.",
-      "verification": "Accéder au FPS depuis Vey et la parure. Comparer les trois familles. Observer une patrouille de face, de dos et de trois quarts dans les Îles. Repasser en vue normale puis vérifier le filtre et le focus dans /dev.",
-      "remaining": "La reprise de #323 est ciblée. Le cadrage tactile, les autres modèles, la portée des déblocages et l’examen artistique restent à contrôler.",
-      "evidence": "app/dev/recent-additions.ts"
     }
   ],
   "sourcePRs": [
+    {
+      "id": "#340",
+      "title": "Carte stellaire : plein écran dans le jeu, tiroirs HUD contextuels et fiche de cible",
+      "head": "a2850e90a788f3df5d470da840b2d3b3b83471be",
+      "state": "open",
+      "draft": false,
+      "base": "main",
+      "baseHead": "aa8b2eca27865cade40f36386ae7082288d3bf66",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/340",
+      "composition": "Branche divergente depuis f6634e0f. Les 5 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "f6634e0f84835658cf96fac41b6ff2539b63e07a",
+        "ahead": 5,
+        "behind": 17
+      }
+    },
+    {
+      "id": "#339",
+      "title": "Isles : IA et animations, lot 2 (couvert, recherche en équipe, sens de la faune, télégraphe, silhouettes)",
+      "head": "fb1b4ae7242f230f72b2a2ff37abd79c36944a51",
+      "state": "open",
+      "draft": false,
+      "base": "main",
+      "baseHead": "aa8b2eca27865cade40f36386ae7082288d3bf66",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/339",
+      "composition": "Branche divergente depuis aa8b2eca. Les 4 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "aa8b2eca27865cade40f36386ae7082288d3bf66",
+        "ahead": 4,
+        "behind": 7
+      }
+    },
+    {
+      "id": "#336",
+      "title": "The Isles : suite de la Bible (récompenses, épreuves, chasseurs IA, monde, Grayhaven, accueil, îles et siège)",
+      "head": "f915b43cb58817a11186fd8070f8fe6435cc74b3",
+      "state": "open",
+      "draft": false,
+      "base": "main",
+      "baseHead": "aa8b2eca27865cade40f36386ae7082288d3bf66",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/336",
+      "composition": "Branche divergente depuis aa8b2eca. Les 15 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "aa8b2eca27865cade40f36386ae7082288d3bf66",
+        "ahead": 15,
+        "behind": 7
+      }
+    },
     {
       "id": "#331",
       "title": "Jungle Hunter V6 : apparence partagée, skins d’armes et raccords morphologiques",
@@ -116,41 +167,30 @@
       "base": "main",
       "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/331",
-      "composition": "Apparence V6 observée. Le couplage global des palettes et du projectile reste à intégrer sur cette base."
+      "composition": "Branche divergente depuis b897c8e2. Les 3 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+        "ahead": 3,
+        "behind": 346
+      }
     },
     {
       "id": "#330",
       "title": "Plasmacasters V2 : double Wolf, articulations et atelier",
-      "head": "6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f",
+      "head": "49a6733e11155d0ae594ad9444ca34349ef499c6",
       "state": "open",
       "draft": false,
       "base": "main",
       "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/330",
-      "composition": "Articulation double Wolf observée. Les changements de rendu et de couleur restent à intégrer sur cette base."
-    },
-    {
-      "id": "#329",
-      "title": "Predator vs. Spider-Man : Skinner modulaire et réseau électrique de New York",
-      "head": "c893a24a729e3b0fe0020b0af147af84bd232dea",
-      "state": "open",
-      "draft": false,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/329",
-      "composition": "Complète la version 5660c429 du lot initial. Le couvre-bouche V3 suit la tête. Trois illustrations restent des références.",
-      "initialCompositionHead": "5660c429a5a6b46d7b8f767a2421b8f85d2b2757"
-    },
-    {
-      "id": "#328",
-      "title": "Campagne et /dev · tribunal, meute, réserve, carrière, clinique et 72 poses FPS",
-      "head": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/328",
-      "composition": "Base dbc52b7e, avec les preuves de be3427a7 et e5e32519. La suite 38b2e13e ajoute quatre avancées R7 et les essais associés. Les contrôles précédents restent attachés à leur source."
+      "composition": "Branche divergente depuis b897c8e2. Les 3 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+        "ahead": 3,
+        "behind": 346
+      }
     },
     {
       "id": "#327",
@@ -161,8 +201,13 @@
       "base": "codex/bible-continuation-phase2-20261210",
       "baseHead": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/327",
-      "composition": "Poignet gauche ou droit exclusif pour le même modèle. Les deux épaules restent ouvertes.",
-      "initialCompositionHead": "67a26f2a5497ce3f5a810d02876358d5f003a810"
+      "composition": "La tête de cette PR est déjà un ancêtre de 21b9dd01. Sa présence dans la branche principale ne suffit pas à valider le gameplay.",
+      "comparison": {
+        "status": "behind",
+        "common": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+        "ahead": 0,
+        "behind": 238
+      }
     },
     {
       "id": "#326",
@@ -171,21 +216,15 @@
       "state": "open",
       "draft": true,
       "base": "codex/bible-continuation-phase2-20261210",
-      "baseHead": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "baseHead": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/326",
-      "composition": "Trois postes de service physique. Les deux lignes de devis et entretien restent partielles.",
-      "initialCompositionHead": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02"
-    },
-    {
-      "id": "#325",
-      "title": "Arsenal : sept références raccordées et placements natifs vérifiés V265",
-      "head": "81031fed1b67b2c51f25f69ed5bf0413f417c9ba",
-      "state": "merged",
-      "draft": false,
-      "base": "codex/bible-continuation-phase2-20261210",
-      "baseHead": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/325",
-      "composition": "Intégrée en phase 2, puis reprise par #321. Les sept liens utilisent les illustrations existantes."
+      "composition": "La tête de cette PR est déjà un ancêtre de 21b9dd01. Sa présence dans la branche principale ne suffit pas à valider le gameplay.",
+      "comparison": {
+        "status": "behind",
+        "common": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+        "ahead": 0,
+        "behind": 246
+      }
     },
     {
       "id": "#324",
@@ -194,10 +233,15 @@
       "state": "open",
       "draft": true,
       "base": "integration/resume-github-3-20261210",
-      "baseHead": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "baseHead": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/324",
-      "composition": "Travail préexistant sur la réserve et la sélection du point de largage. La recette multiclient reste à contrôler.",
-      "initialCompositionHead": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2"
+      "composition": "La tête de cette PR est déjà un ancêtre de 21b9dd01. Sa présence dans la branche principale ne suffit pas à valider le gameplay.",
+      "comparison": {
+        "status": "behind",
+        "common": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+        "ahead": 0,
+        "behind": 291
+      }
     },
     {
       "id": "#323",
@@ -206,175 +250,77 @@
       "state": "open",
       "draft": true,
       "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323",
-      "composition": "Intégrée jusqu’à f5e3425e avec 72 poses de référence. Reprise ciblée de 4036b7c6 pour neuf planches, les orientations, le relief, le radar et les patrouilles. La suite 8514df20 reste hors composition.",
-      "initialCompositionHead": "304340431fb143bdad4a5c0a8c1d98c317162744",
-      "integratedHead": "f5e3425effbe0f694855f8eafced65f6c170a749",
-      "observedAtUtc": "2026-12-12T13:35:00Z",
-      "targetedSource": "4036b7c6820b5d45c47dc42858676ec5878cb4a7"
-    },
-    {
-      "id": "#322",
-      "title": "Planètes : orbites, régions, rencontres et réserves persistantes",
-      "head": "996d823b2fe581a4d63eeafd552324fe46b87220",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322",
-      "composition": "Après 52666602, le dépôt médical de 4af4561b et sa recette 996d823b rejoignent la composition.",
-      "initialCompositionHead": "52666602d9a6139014d5520b20b65cabb2af5944"
-    },
-    {
-      "id": "#321",
-      "title": "Bible : huit lots natifs, catalogue /dev et inventaire admis",
-      "head": "821a91f9801583955348a1dfeef1d238adf35dc6",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321",
-      "composition": "Huit lots du 10 décembre et leurs historiques. La réussite du contrôle ciblé sur cette source ne vaut pas qualification commune.",
-      "initialCompositionHead": "821a91f9801583955348a1dfeef1d238adf35dc6"
-    },
-    {
-      "id": "#320",
-      "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
-      "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320",
-      "composition": "Origine du catalogue passé de 48 à 50 fiches, avec 50 guides et 23 jalons. Les accès de campagne gardent leurs prérequis.",
-      "initialCompositionHead": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e"
+      "composition": "Branche divergente depuis f5e3425e. Les 3 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "f5e3425effbe0f694855f8eafced65f6c170a749",
+        "ahead": 3,
+        "behind": 341
+      }
     },
     {
       "id": "#319",
       "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
-      "head": "8614c588ea7833916acb2eb244baea0817f4e8e7",
+      "head": "d30d20b3003cce3eb67387a4041019618ee1e897",
       "state": "open",
       "draft": false,
       "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319",
-      "composition": "La composition initiale utilise 37ffd256. Les changements ultérieurs du cycle du biomasque restent à réconcilier.",
-      "initialCompositionHead": "37ffd25699eb3b4a29ef3971822e6f19f207a86b"
+      "composition": "Branche divergente depuis 37ffd256. Les 4 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+        "ahead": 4,
+        "behind": 343
+      }
     },
     {
       "id": "#318",
       "title": "Personnages modulaires V258–V266 : Young, guidage Canopy et entretien Forge",
-      "head": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
+      "head": "b8d8109c47959e554095170f6f77a6c7ee30eaa2",
       "state": "open",
       "draft": true,
       "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
-      "composition": "Les adaptations de personnages, le portage et les points d’attache du lot initial sont conservés sous réserve de recette.",
-      "initialCompositionHead": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff"
-    },
-    {
-      "id": "#317",
-      "title": "V282–V288 — Anatomies, trophées de référence et conservation",
-      "head": "4c31caa92b05a2168562d6d2577de329d94585b1",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317",
-      "composition": "Après 73bec51f, V288 ajoute trois contacts de prélèvement et des contours de dents tirés des références.",
-      "initialCompositionHead": "73bec51f16140f36da23068f2cdbf814f1f8ecc5"
-    },
-    {
-      "id": "#316",
-      "title": "Biomasks : essais sans équipement, reprises d’images et audit de couverture",
-      "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/316",
-      "composition": "Raccords anatomiques et gestion des images indisponibles inclus dans la composition initiale.",
-      "initialCompositionHead": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd"
-    },
-    {
-      "id": "#315",
-      "title": "Parcours de vie V10 : recherche spatiale de Saal, mémoire et succession",
-      "head": "6ca7b965a291f98d40f6da19bf171826146d69cb",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315",
-      "composition": "La composition initiale reprend les parcours V10. Une traversée de toute la vie du chasseur reste à jouer.",
-      "initialCompositionHead": "6ca7b965a291f98d40f6da19bf171826146d69cb"
-    },
-    {
-      "id": "#314",
-      "title": "Réserve V9 — faune native des Isles, capture continue et largage cohérent",
-      "head": "3727c5731766a7e4d6f0da9663222e33427b782d",
-      "state": "open",
-      "draft": false,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
-      "composition": "La faune et le largage V9 sont repris dans la composition initiale. La nouvelle réserve de Medicomp relève de #322.",
-      "initialCompositionHead": "3727c5731766a7e4d6f0da9663222e33427b782d"
-    },
-    {
-      "id": "#312",
-      "title": "PHG V278–V285 : clics synchronisés, Crossbolt et pigments",
-      "head": "d3555d1ccb81f62170ff89967845527291d1f248",
-      "state": "open",
-      "draft": true,
-      "base": "main",
-      "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
-      "composition": "Voix, clics et séparation des pigments repris dans la composition initiale. L’écoute et l’examen artistique restent nécessaires.",
-      "initialCompositionHead": "d3555d1ccb81f62170ff89967845527291d1f248"
+      "composition": "Branche divergente depuis f69c3aee. Les 2 commits propres à cette tête restent hors du périmètre de l’abordage.",
+      "comparison": {
+        "status": "diverged",
+        "common": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
+        "ahead": 2,
+        "behind": 337
+      }
     }
   ],
   "limits": [
-    "La source examinée est 38b2e13e6138b776a868da8ac096cc787ea41d33. Les contrôles de la feuille Lots restent à exécuter sur cette composition. Les résultats des autres révisions gardent leur portée initiale.",
-    "Le registre R7 compte 139 P0, 79 P1 et 28 P2. Vingt P0 et deux P1 sont partiels. Il reste à commencer 119 P0, 77 P1 et 28 P2. Les priorités hors R7 servent de repères de suivi.",
-    "Depuis dbc52b7e, quatre statuts passent à partiel. SYS06-R1-03 concerne la remise au juge, SYS17-R2-04 la recherche distribuée, SYS14-R4-03 les réservations et SYS03-R1-05 les relevés de secteur.",
-    "À la révision dbc52b7e, douze statuts avaient déjà progressé depuis b4d823e2. Cinq concernaient le tribunal, cinq la carrière et deux les services physiques. Les cinq lignes radio et l’ajournement SYS06-R1-07 de priorité P1 étaient déjà partiels.",
-    "La feuille Bible R7 reprend les 246 lignes du CSV source, sans modification de l’ordre, des priorités ni des critères. Un lot peut concerner plusieurs lignes et une même ligne peut demander plusieurs livraisons.",
-    "Le tribunal traite les copies comme l’original qu’elles citent. Une réfutation ciblée écarte cet original et ses copies sans effacer les autres observations. La déconnexion du masque interrompt le relevé même si la coque est encore portée.",
-    "Chaque remise exige un relevé sourcé et un destinataire. Une contrainte ne tient pas lieu d’accusation. La destruction du relais interdit les envois suivants et conserve les remises confirmées. La comparution sur accusé suit les quatre étapes du procès.",
-    "L’âge des indices suit la simulation et se fige en pause. Les empreintes datent le passage. Les autres indices datent le relevé. Les noms restent cachés jusqu’à la visite. Le repère fixe subsiste si l’indice quitte le journal Wristcomp. Voir docs/campagne/RELEVES_DE_SECTEUR_20261212.md.",
-    "La veille V86 se parcourt au clavier sur dix villages. Les coches s’effacent à la sortie de l’essai. Le trajet de campagne et sa sauvegarde restent distincts. Voir docs/campagne/VEILLE_REGIONALE_20261212.md.",
-    "V87 rattache les quarante portraits déjà présents à quatre postes par clan. Les panneaux de tri, de réglage, d’observation et de préparation ne remplacent ni les dialogues ni les habitants. Voir docs/campagne/POSTES_VILLAGEOIS_20261212.md.",
-    "La reprise FPS de 0332dcdf, issue de #323, comprend 26 PNG. Douze planches et deux images isolées fournissent 98 cellules de prise et 158 liaisons. Douze autres images représentent des poses de référence.",
-    "La version f8f9f64e regroupait 30 nouvelles poses et neuf images conservées, soit 39 vues actives. Les trois familles Classic, AvP et Feral comptaient alors treize poses chacune.",
-    "Les images classic-rifle.png, avp-rifle.png et feral-rifle.png restent dans le dossier historique reference-v1. Les trois vues du Burner les remplacent dans le registre actif.",
-    "À partir de f5e3425e, les 33 nouvelles illustrations s’ajoutent aux 39 précédentes. Le registre conserve 72 poses actives et 72 chemins distincts, soit 24 par famille. Les prises, les poses de référence et la texture du sol totalisent 87 PNG. Voir docs/MODE_FPS_YAUTJA.md, section 23.",
-    "La reprise ciblée de #323 à 4036b7c6 apporte neuf planches de neuf images de personnages, soit 81 cadres. Ils restent distincts des 72 poses de mains. Les orientations, le relief, le radar et les patrouilles restent à vérifier sur la composition.",
-    "Le catalogue /dev provient de 5a90461dcb345d406619af4c46f93c33b61a414c. Les guides actualisés renvoient à 38b2e13e.",
-    "Les 50 fiches de /dev ont chacune un guide. Sur 23 jalons, les évolutions de #319, #330 et #331 restent à rapprocher de la composition. Le guide de la veille conserve son essai isolé.",
-    "La tête de #323 a été relevée de nouveau le 12 décembre à 13 h 35 UTC. Son commit 8514df20 modifie 214 fichiers par rapport à 4036b7c6. Les duels, les gestes et la mémoire du masque de cette nouvelle révision restent hors composition.",
-    "Les 18 PR ouvertes et la PR #325 déjà intégrée à sa branche cible ont été recoupées avec les 1 018 branches visibles le 12 décembre à 13 h 21 UTC. Cette présence ne signifie ni fusion dans main ni qualification commune.",
-    "Les archives production/historique-bible-continuation/b4d823e2/ et af42bd38/ conservent les huit lots d’origine et la composition intermédiaire de dix lots avec leurs propres CSV, JSON et classeurs.",
-    "Le classeur historique d’af42bd38 précède son contrôle ciblé du 11 décembre, exécution GitHub Actions 48721690295. Ce contrôle concerne uniquement cette source.",
-    "Le contrôle ciblé 48967313794 a réussi sur 0132e151. Cette version de 39 poses comptait 956 tests Node réussis sur 956, dix recettes navigateur, le paquet natif et la reproduction du classeur de 226 558 octets.",
-    "La publication 290c2621 admet 8 826 fichiers pour la source 0132e151. La publication dbc52b7e conserve ces preuves et l’inventaire suivant de 8 917 fichiers produit pour be3427a7.",
-    "Sur be3427a7, l’exécution 48975551606 comptabilise 1 036 tests Node réussis sur 1 036 et dix recettes Chromium. Le classeur de 227 815 octets, le typage et le paquet natif y ont été vérifiés. Les exécutions répétées ne sont pas dédupliquées.",
-    "Sur e5e32519, le contrôle complémentaire 48975883007 couvre 74 tests de la réserve et du cycle régional, neuf contrôles de chargement des sources et 75 scénarios de forge. Ces résultats ne qualifient pas la nouvelle suite.",
-    "Les 5 128 entrées déclarées pour les ressources de qualification sont distinctes de l’inventaire d’exécution attendu. Le nouvel Excel et les vérifications de campagne restent à confirmer sur leur propre révision.",
-    "Le contrôle des fichiers et des pivots des tenues, des portraits, des planches FPS et du schéma clinique reste distinct de l’examen artistique humain. La fidélité visuelle 1:1 reste à valider."
+    "Les cinq premiers lots détaillent les sept points de l’abordage. Les cinq suivants reprennent le suivi R7 du 12 décembre. Leurs contrôles décrivent des essais à réaliser. L’ajournement SYS06-R1-07 conserve aussi son statut partiel.",
+    "Le registre conserve les 246 lignes, leur ordre, leurs dépendances et leurs critères. Les priorités regroupent 139 P0, 79 P1 et 28 P2. Les 29 lignes partielles comprennent 26 P0, 2 P1 et 1 P2.",
+    "Parmi les 217 points encore marqués comme non commencés, il reste 113 P0, 77 P1 et 27 P2. Ce classement suit les critères de la Bible. Des mécanismes plus anciens peuvent déjà exister dans le jeu.",
+    "SYS19-R6-01, 02, 03, 05, 06, 10 et 11 passent au statut partiel. La chasse native, les commandes de sabotage, le retour physique et la sauvegarde de route existaient déjà avant ce lot.",
+    "Pour SYS19, les renforts et relais (04), le fret (07), les droits de prise (08), les épaves et le remorquage (09) et la qualification des douze scénarios (12) gardent leur état initial.",
+    "Trois autres systèmes conditionnent ces travaux. SYS18-R5-06 doit éprouver les gabarits des passages, SYS02-R5-02 doit établir le manifeste du bord et SYS07-R3-05 doit réconcilier la personne portée avec le porteur et l’espace disponible.",
+    "Les trois parcours d’intégration restent ouverts. INT02 requiert un hostile identifié, un affrontement piloté et un règlement relié au poste de guerre. Un ordre d’abordage direct ne couvre pas ces huit moments jouables.",
+    "Code examiné au commit 0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a. Consulter docs/ship-boarding-realtime-20261213.md pour le détail des hôtes et des contrôles réalisés.",
+    "Revue du code et vérifications ciblées sur l’ordre direct, la pause, le guidage, le maintien clavier, le trajet du captif et les données de décor. Les cinq parcours notés « Vérification réelle » pour l’abordage sont à exécuter en jeu.",
+    "Le rapport d’incident spaceRouteIncidentBattleReportV1 reconnaît les issues extracted et destroyed en plus de captured. Le sort de la coque ne vaut pas réception d’un bien.",
+    "Les 5 147 sources déclarées se distinguent de l’inventaire des fichiers chargés en jeu. Les essais navigateur sur cette version restent à exécuter, les performances à mesurer et la direction artistique à valider.",
+    "Les observations du 13 décembre à 21 h 12 UTC suivent l’intégration de la PR #338 dans 21b9dd01. Sur onze PR ouvertes, les têtes de #324, #326 et #327 sont déjà des ancêtres de cette base. Les huit autres branches divergent.",
+    "Le JSON et le classeur à la révision 21b9dd01 conservent les dix lots du 12 décembre, dont cinq hors du registre R7, et les dix-neuf observations de PR de cette date. Leurs identifiants figurent dans previousPublication."
   ],
-  "reviewedAtUtc": "2026-12-12T13:42:07Z",
-  "codeCheckpoint": "38b2e13e6138b776a868da8ac096cc787ea41d33",
-  "devCheckpoint": "5a90461dcb345d406619af4c46f93c33b61a414c",
-  "sourcePRsAsOfUtc": "2026-12-12T13:21:20Z",
+  "reviewedAtUtc": "2026-12-13T21:42:48Z",
+  "codeCheckpoint": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
+  "codeTree": "7739f5d5cd4a4f2a4b7cbcf12ee21e1a23d4b3f2",
+  "sourcePRsAsOfUtc": "2026-12-13T21:12:22Z",
   "bibleRegistry": {
     "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
     "tasks": 246,
     "sourceRowsReadDirectly": true,
-    "sourceBlob": "b5c53ac2a4dbf70ab32634c34f75fd10144c0dee",
-    "partial": 22,
-    "notImplemented": 224,
+    "sourceBlob": "fdd1f6a93945e8576c3389e92f29493b9a0b7f65",
+    "partial": 29,
+    "notImplemented": 217,
     "byPriority": {
       "P0": 139,
       "P1": 79,
@@ -382,24 +328,27 @@
     },
     "closed": 0,
     "partialByPriority": {
-      "P0": 20,
+      "P0": 26,
       "P1": 2,
-      "P2": 0
+      "P2": 1
     },
     "notImplementedByPriority": {
-      "P0": 119,
+      "P0": 113,
       "P1": 77,
-      "P2": 28
+      "P2": 27
     },
     "newPartial": [
-      "SYS03-R1-05",
-      "SYS06-R1-03",
-      "SYS17-R2-04",
-      "SYS14-R4-03"
+      "SYS19-R6-01",
+      "SYS19-R6-02",
+      "SYS19-R6-03",
+      "SYS19-R6-05",
+      "SYS19-R6-06",
+      "SYS19-R6-10",
+      "SYS19-R6-11"
     ]
   },
   "qualification": {
-    "sourceCommit": "5a90461dcb345d406619af4c46f93c33b61a414c",
+    "sourceCommit": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
     "targetedRunId": null,
     "targetedJobId": null,
     "testsPassed": null,
@@ -407,12 +356,12 @@
     "typecheck": "pending",
     "lint": "pending",
     "nativePackage": "pending",
-    "publishingHeadGlobalCi": "PENDING_EXACT_PUBLISHING_HEAD_CI",
-    "freshPublishingWorkbookNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "publishingHeadGlobalCi": "pending",
+    "freshPublishingWorkbookNodeCheck": "pending",
     "runtimeInventory": "pending",
     "allBiblePointsClosed": false,
     "artworkCertified": false,
-    "declaredSourceInputCount": 5128
+    "declaredSourceInputCount": 5147
   },
   "archives": [
     {
@@ -430,128 +379,42 @@
       "registryBlob": "af17068cf0459e26101f760f3ecfe476eaf8045e"
     }
   ],
-  "codeTree": "095ae7e58c974c83528865433d8eb99bd7b1b28e",
-  "devGuidesCheckpoint": "38b2e13e6138b776a868da8ac096cc787ea41d33",
-  "fps": {
-    "checkpoint": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
-    "originalPng": 26,
-    "gripImages": 14,
-    "gripSheets": 12,
-    "individualGripImages": 2,
-    "gripCells": 98,
-    "gripBindings": 158,
-    "initialReferencePoses": 12,
-    "activeReferencePoses": 72,
-    "newPoses": 33,
-    "retainedPoses": 39,
-    "historicalOnly": [
-      "/game/assets/fps/reference-v1/classic-rifle.png",
-      "/game/assets/fps/reference-v1/avp-rifle.png",
-      "/game/assets/fps/reference-v1/feral-rifle.png"
-    ],
-    "referencePosesByFamily": {
-      "classic": 24,
-      "avp": 24,
-      "feral": 24
-    },
-    "groundTexture": "/game/assets/fps/terrain-v1/surface.png",
-    "registeredGripsPosesAndGroundFiles": 87,
-    "registeredGripsPosesAndGroundBytes": 153012600,
-    "referenceRegister": "app/game/data/fpsReferenceViewmodelsV1.json",
-    "gripRegister": "app/game/data/fpsGripHandArtV1.json",
-    "previousHead": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
-    "observedPullRequestHead": "8514df207b70322758e99a7c1e5422982b70aa2a",
-    "observedHeadIncluded": false,
-    "integratedHead": "f5e3425effbe0f694855f8eafced65f6c170a749",
-    "latestHead": "8514df207b70322758e99a7c1e5422982b70aa2a",
-    "latestIncluded": false,
-    "observedAtUtc": "2026-12-12T13:35:00Z",
-    "postTargetChanges": 214,
-    "targetedSource": "4036b7c6820b5d45c47dc42858676ec5878cb4a7",
-    "targetedIntegrationOnly": true,
-    "actorSheets": 9,
-    "actorFramesPerSheet": 9,
-    "actorFrames": 81
-  },
-  "devCatalogue": {
+  "previousPublication": {
+    "head": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
+    "jsonBlob": "f7a655c9201eeaac1ee277925789a8b76cc47add",
+    "workbookBlob": "5fd66ec16acb69faa4664ea5e383856941c8379a",
+    "registryBlob": "b5c53ac2a4dbf70ab32634c34f75fd10144c0dee",
+    "codeCheckpoint": "38b2e13e6138b776a868da8ac096cc787ea41d33",
+    "integrationBase": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
     "entries": 50,
     "milestones": 23,
-    "regionalWatch": "/dev?lieu=dev-regional-watch",
-    "clans": 10,
-    "fpsAccess": [
-      "Vey",
-      "Parure"
-    ],
-    "branchMilestones": [
-      319,
-      330,
-      331
-    ],
-    "guides": 50,
-    "villageActivityPortraits": 40,
-    "villageActivitiesPerClan": 4
-  },
-  "previousQualification": {
-    "head": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
-    "id": 48975551606,
-    "job": 150636064000,
-    "conclusion": "success",
-    "status": "completed",
-    "testsPassed": 1036,
-    "testsTotal": 1036,
-    "configuredTestFiles": 91,
-    "browserRecipes": 10,
-    "nativePackage": "success",
-    "admissionCommit": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
-    "admittedFiles": 8917,
-    "workbookBlob": "64b8a9a6997090cc78aaeb3a1b4d7e9d5d4014a9",
-    "workbookBytes": 227815,
-    "activeReferencePoses": 72
-  },
-  "devTree": "6418c161acee07ff5a712c5136838873e0b74be4",
-  "earlierQualifications": [
-    {
-      "head": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-      "id": 48967313794,
-      "job": 150611397489,
-      "conclusion": "success",
-      "status": "completed",
-      "testsPassed": 956,
-      "testsTotal": 956,
-      "configuredTestFiles": 86,
-      "browserRecipes": 10,
-      "nativePackage": "success",
-      "admissionCommit": "290c2621609bcc09cc9ce3ddfad4791f76e68500",
-      "admittedFiles": 8826,
-      "workbookBlob": "8e93729492c0fbaab205debef11258d67cd7da5d",
-      "workbookBytes": 226558,
-      "activeReferencePoses": 39
+    "partial": 22,
+    "notImplemented": 224,
+    "asOf": "2026-12-12",
+    "sourceLinks": {
+      "json": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/21b9dd018d5cc66ad6f1d2b5c580429e87647bf7/production/BIBLE_CONTINUATION_20261210.json",
+      "xlsx": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/21b9dd018d5cc66ad6f1d2b5c580429e87647bf7/production/BIBLE_CONTINUATION_20261210.xlsx",
+      "csv": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/21b9dd018d5cc66ad6f1d2b5c580429e87647bf7/docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv"
     }
-  ],
-  "complementaryQualification": {
-    "head": "e5e3251975fca52dc729fc5a5f08dffa7d209d90",
-    "id": 48975883007,
-    "job": 150637110711,
-    "conclusion": "success",
-    "regionalAndReserve": 74,
-    "hydrationSafeguards": 9,
-    "forgeScenarios": 75
-  },
-  "previousPublication": {
-    "head": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
-    "jsonBlob": "29b135e7ebe2dba09d17e19de3cecdc423f54f2c",
-    "workbookBlob": "64b8a9a6997090cc78aaeb3a1b4d7e9d5d4014a9",
-    "registryBlob": "8b5eeca084de66bb3a9db08d058aa39e8d699790",
-    "codeCheckpoint": "76cdbbb8a75c48aba43db0fe86141c6c6d6a3e36",
-    "integrationBase": "290c2621609bcc09cc9ce3ddfad4791f76e68500",
-    "entries": 48,
-    "milestones": 23,
-    "partial": 18,
-    "notImplemented": 228
   },
   "branchReview": {
-    "branchHeads": 1018,
-    "matchedTrackedHeads": 19,
-    "observedAtUtc": "2026-12-12T13:21:40Z"
+    "comparedAgainst": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
+    "observedAtUtc": "2026-12-13T21:12:22Z",
+    "openHeads": 11,
+    "ancestorHeads": [
+      "#327",
+      "#326",
+      "#324"
+    ],
+    "divergedHeads": [
+      "#340",
+      "#339",
+      "#336",
+      "#331",
+      "#330",
+      "#323",
+      "#319",
+      "#318"
+    ]
   }
 }

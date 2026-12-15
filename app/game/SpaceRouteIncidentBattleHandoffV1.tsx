@@ -59,7 +59,7 @@ export default function SpaceRouteIncidentBattleHandoffV1({ pilot, hunter, suspe
     style={{ position: "fixed", inset: 0, zIndex: 2147483000, overflow: "auto", background: "#05080a" }}>
     {boarding
       ? <Suspense fallback={<p role="status">{spaceRouteIncidentPilotViewV1(pilot).loading}</p>}>
-        <ShipBoardingV1 {...spaceBattleBoardingToShipBoardingV1(boarding)} {...hunter}
+        <ShipBoardingV1 {...spaceBattleBoardingToShipBoardingV1(boarding)} {...hunter} suspended={suspended}
           onComplete={(result) => conclude(boarding, result)}
           onExit={() => conclude(boarding, null)} />
       </Suspense>

@@ -381,7 +381,7 @@ export function prepareBoardingEscapeV2(
     shipSeparation: 0, requiredSeparation: Math.round(320 + distance * .045),
     playerHullPercent: Number.isFinite(playerHullPercent)
       ? clamp(Math.round(playerHullPercent), 0, 100) : 100,
-    event: "Rejoins la console réelle des machines pour armer le sabotage. Le compte à rebours n'a pas commencé.",
+    event: "Rejoins la console indiquée pour armer le sabotage. Le compte à rebours n'a pas commencé.",
   };
 }
 

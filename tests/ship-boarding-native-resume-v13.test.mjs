@@ -221,6 +221,35 @@ test("V13 real companion aid spends one native medicomp and cannot be forged as 
     "an already paid player treatment cannot pay for an unrelated companion");
 });
 
+test("V13 a released passenger cannot be restrained again by a later return checkpoint",()=>{
+  const f=fixture(),captive=f.state.boardingCaptivesV10[0];
+  f.state.player.x=captive.x;
+  f.report=r.resultFor(f.state,authored.mission,"hunter","success");
+  f.base=r.shipBoardingOutcomeV1(f.report,"attack");
+  returning(f);
+  const before=capture(f);assert.ok(before);
+  f.state.boardingReturnV13.escape=r.commandBoardingNativePassengersV13(
+    f.state.boardingReturnV13.escape,f.state,plain({releaseCaptive:true}));
+  assert.equal(captive.status,"freed");
+  const freed=capture(f);assert.ok(freed);
+  assert.equal(r.boardingNativeResumeCanAdvanceV13(before,freed),true);
+  const restrained=out=>{
+    const cp=out.nativeV13.snapshot.checkpoint;
+    cp.boardingCaptivesV10[0].status="restrained";
+    cp.boardingReturnV13.escape.captivesV10[0].status="restrained";
+  };
+  const rollback=changed(freed,restrained);
+  assert.equal(r.inspectShipBoardingResumeV4(rollback,owner).status,"valid");
+  assert.equal(r.boardingNativeResumeCanAdvanceV13(freed,rollback),false);
+
+  const outbound=fixture();
+  outbound.state.boardingCaptivesV10[0].status="freed";
+  outbound.report=r.resultFor(outbound.state,authored.mission,"hunter","success");
+  outbound.base=r.shipBoardingOutcomeV1(outbound.report,"attack");
+  const fromHunt=capture(returning(outbound));assert.ok(fromHunt);
+  assert.equal(r.inspectShipBoardingResumeV4(changed(fromHunt,restrained),owner).status,"invalid-save");
+});
+
 test("V13 native one-slot pickup saves the attached body and rejects a second carried person",()=>{
   const f=fixture(),player=f.state.player;
   player.x=f.state.world.spawn.x;

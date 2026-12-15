@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
+import { playClanBoarding } from './helpers/clan-space-boarding.mjs';
 
 // OPS F08/09/10 and F29–33/47/48: actual production GameClient and durable
 // native controls. Only initial disclosed saves and read-only observations
@@ -23,6 +24,7 @@ const bundle = await build({ stdin: { contents: [
   "export * from './app/game/systems/clanShipDocking.ts';",
   "export * from './app/game/systems/clanShipOperations.ts';",
   "export * from './app/game/systems/clanShipSpaceEncounter.ts';",
+  "export {createSpaceBattleStateV1,spaceBattleSeedFromTextV1} from './app/game/systems/clanShipSpaceBattleV1.ts';",
   "export * from './app/game/systems/clanShipInterior.ts';",
 ].join('\n'), resolveDir: root }, bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent' });
 const domain = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
@@ -46,6 +48,8 @@ function initial(owner, room = 'hangar', ready = false) {
     assert.ok(result.accepted); save.clanShipDocking = result.state;
   };
   if (ready) {
+    save.settings.difficultyId = 'young-blood';
+    save.settings.huntAccessibility.ritualTiming = 'unlimited';
     for (const step of domain.CLAN_SHIP_ONBOARDING_STEPS) {
       roomAt(step.roomId);
       const result = domain.actClanShipOperations(save.clanShipOperations,
@@ -70,7 +74,7 @@ const fixtures = [
   { id: 'terminal-routing', save: initial('2026-11-09T12:00:00.000Z'),
     disclosure: 'Adult historical campaign, boarding and empty operations ledger only. Every welcome checkpoint, mandate and tested internal contract is completed through native browser controls.' },
   { id: 'spatial-gaps', save: initial('2026-11-09T13:00:00.000Z', 'conseil', true),
-    disclosure: 'Adult historical campaign, initial welcome and mandate prepared through production reducers. No field result, recruit, spatial order, victory, defeat or spatial reward is seeded.' },
+    disclosure: 'Adult historical campaign with Young Blood difficulty and untimed trophy cues. Welcome and mandate prepared through production reducers. No field result, recruit, spatial order, victory, defeat or spatial reward is seeded.' },
 ];
 for (const fixture of fixtures) {
   const raw = JSON.stringify(fixture.save, null, 2) + '\n';
@@ -90,7 +94,7 @@ async function filesBelow(directory) {
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? filesBelow(path.join(directory, entry.name)) : [path.join(directory, entry.name)]))).flat();
 }
 async function identity() {
-  const names = [...await filesBelow('app'), ...await filesBelow('desktop'), 'package.json', 'package-lock.json', 'scripts/qa-clan-ship-p0p1-20261109.mjs'].sort();
+  const names = [...await filesBelow('app'), ...await filesBelow('desktop'), 'package.json', 'package-lock.json', 'scripts/helpers/clan-space-boarding.mjs', 'scripts/qa-clan-ship-p0p1-20261109.mjs'].sort();
   const source = await Promise.all(names.map(async filename => ({ filename, sha256: sha(await fs.readFile(path.join(root, filename))) })));
   const namesBuilt = (await filesBelow('.next')).filter(filename => /(?:BUILD_ID|manifest\.json|\.js)$/.test(filename) && !filename.includes('/cache/')).sort();
   const built = await Promise.all(namesBuilt.map(async filename => ({ filename, sha256: sha(await fs.readFile(path.join(root, filename))) })));
@@ -154,6 +158,7 @@ try {
       if (!localStorage.getItem('__clanP0P1Seeded')) {
         localStorage.setItem(key, JSON.stringify(save)); localStorage.setItem('__clanP0P1Seeded', 'true');
       }
+      window.__HUNT_QA_EXPOSE__ = true; // Read-only observations of the real boarding.
       window.__clanP0P1Qa = { walking: [], audio: [], masterGains: [] };
       if (observeAudio && window.AudioContext) {
         const proto = AudioContext.prototype, create = proto.createOscillator, createGain = proto.createGain;
@@ -284,7 +289,9 @@ try {
   async function order(type) {
     const before = await stored(), encounter = before.clanShipOperations.spaceEncounter;
     const expected = domain.actClanShipSpaceEncounter(encounter, { type, expectedTurn: encounter.turn }); assert.ok(expected.accepted);
-    const after = await durableClick(`[data-clan-space-order="${type}"]`);
+    const boarding = type === 'board' ? await playClanBoarding({ page, domain, stored }) : null;
+    const after = boarding ? boarding.after : await durableClick(`[data-clan-space-order="${type}"]`);
+    if (boarding) report.boardingJourney = boarding.journey;
     assert.deepEqual(after.clanShipOperations.spaceEncounter, expected.state, `Native ${type} matches production deterministic rules`);
     report.commands.push({ type, before: encounter, after: after.clanShipOperations.spaceEncounter, marksBefore: before.profile.clanMarks, marksAfter: after.profile.clanMarks });
     return after;

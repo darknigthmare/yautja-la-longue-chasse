@@ -24,6 +24,8 @@ export interface BoardingProtectionContextV17 {
   enemies: readonly BoardingProtectionEnemyV17[];
   projectiles: readonly BoardingProtectionProjectileV17[];
   brokenCoverIds?: ReadonlySet<string>;
+  /** Original insertion centre, only while the returning hunter stands at the hatch. */
+  hatchX?: number;
   /** Optional live sabotage areas, already expressed in native world space. */
   unsafeAreas?: readonly WorldRect[];
 }

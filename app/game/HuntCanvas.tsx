@@ -274,11 +274,11 @@ import { createHuntAuthoredRuntimeV1, huntAuthoredAssetsV1, huntAuthoredObjectiv
 import { authoredActorSpriteV1, drawHuntAuthoredSceneV1, drawHuntAuthoredSpriteV1,
   type HuntAuthoredImageBankV1 } from './huntAuthoredSceneV1';
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
-import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
+import { drawShipBoardingInteriorV5, drawShipBoardingStructureV22 } from "./shipBoardingInteriorDrawV5";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./systems/shipPressureNetworkV8";
 import { snapshotBoardingTerrainV12, type ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
 import { drawTrophyWallCreatureV6 } from "./trophyWallCreatureV6";
-import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
+import { shipBoardingFixtureArtV5, shipBoardingStructureArtV22 } from "./shipBoardingInteriorArtV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
@@ -645,7 +645,7 @@ import { BOARDING_CAPTIVE_DEFINITIONS_V10, boardingCaptiveWitnessV10,
   freeBoardingCaptiveV10, hurtBoardingCaptiveV12, stepBoardingCaptivesV10, validBoardingCaptivesV10,
   type BoardingCaptiveActorV10 } from "./systems/shipBoardingCaptivesV10";
 import {
-  boardingNativePassengerOnDeckV13, boardingNativePassengerStatusV13, boardingNativePhysicalV13,
+  boardingNativeAtHatchV13, boardingNativePassengerOnDeckV13, boardingNativePassengerStatusV13, boardingNativePhysicalV13,
   commandBoardingNativePassengersV13, projectBoardingNativeEscapeV13,
   type BoardingNativeInputV13, type BoardingNativeReturnRequestV13, type BoardingNativeSessionV13,
 } from "./systems/shipBoardingNativeSessionV13";
@@ -10492,7 +10492,9 @@ function renderGame(
   }
   drawHuntPods(context, state, assets, cameraX, 'body');
 
+  const boardingImagesV22 = state.customLevel?.shipInterior && assets.shipBoardingInteriorV5;
   for (const surface of state.world.surfaces) {
+    if (boardingImagesV22 && drawShipBoardingStructureV22(context, boardingImagesV22, surface, cameraX, VIEW_WIDTH)) continue;
     const assignment = environmentGameplayPropForGeometryId(
       mission.id,
       surface.id,
@@ -10591,6 +10593,7 @@ function renderGame(
     assets,
   ));
   for (const zone of state.world.climbables) {
+    if (boardingImagesV22 && drawShipBoardingStructureV22(context, boardingImagesV22, zone, cameraX, VIEW_WIDTH)) continue;
     drawWorldClimbable(
       context,
       zone,
@@ -10616,6 +10619,7 @@ function renderGame(
     if (state.customLevel && platform.id.endsWith("--cover-block")) continue;
     // A terrain primitive's platform: the primitive pass draws the bridge, canopy walk or pillar.
     if (state.customLevel?.terrain?.primitives && /--(bridge|canopy|pillar)$/.test(platform.id)) continue;
+    if (boardingImagesV22 && drawShipBoardingStructureV22(context, boardingImagesV22, platform, cameraX, VIEW_WIDTH)) continue;
     if (platform.id.startsWith("ice-region-") || platform.id === "ice-mine-relay" || platform.id === "ice-return-hatch") {
       drawIceRegionPlatform(context, platform, assets.iceRegionTextures);
       continue;
@@ -14843,7 +14847,7 @@ function interact(
   }
   if (state.boardingCaptivesV10?.length) {
     const freed=freeBoardingCaptiveV10(state.boardingCaptivesV10,
-      state.player,state.world);
+      state.player,state.world,state.brokenPillarIds);
     if(freed){
       const actor=state.boardingCaptivesV10.find(c=>c.id===freed);
       announce(state,(actor?.name ?? "Captif")+" libéré de ses entraves. Accompagne-le jusqu'au sas.",4,"narrative");
@@ -19588,6 +19592,7 @@ function boardingNativeCommitKeyV13(escape: BoardingEscapeStateV2): string {
 function boardingProtectionContextV17(state: GameState): BoardingProtectionContextV17 | undefined {
   return state.nativeBoardingV13 ? {
     enemies: state.enemies, projectiles: state.projectiles, brokenCoverIds: state.brokenPillarIds,
+    hatchX: state.boardingReturnV13?.phase === "return" && boardingNativeAtHatchV13(state) ? state.insertion.origin.x : undefined,
     unsafeAreas: boardingBreachRegionsV17(state.boardingReturnV13?.escape, state.world),
   } : undefined;
 }
@@ -19911,6 +19916,7 @@ function stepHuntSimulation(
     announce(state, state.paused ? "Chasse en pause." : "Chasse reprise.", 1.3);
   }
   if (state.paused) {
+    if (state.boardingReturnV13) input.keyboardHeld.delete("interact");
     interruptPlayerWeapons(state);
     state.canopyTransfer = undefined;
     state.plasmaLock = null;
@@ -21793,6 +21799,12 @@ export default function HuntCanvas({
       game.customLevel?.shipInterior?.fixtures.map(item => shipBoardingFixtureArtV5(item.kind)?.path)
         .filter((path): path is string => !!path) ?? [],
     );
+    if (game.customLevel?.shipInterior) {
+      for (const target of [...game.world.surfaces, ...game.world.climbables, ...game.world.platforms]) {
+        const art = shipBoardingStructureArtV22(target);
+        if (art) fixturePathsV5.add(art.src);
+      }
+    }
     if (fixturePathsV5.size) {
       assets.shipBoardingInteriorV5 = {};
       for (const path of fixturePathsV5) {
@@ -22407,7 +22419,14 @@ export default function HuntCanvas({
       }
       event.preventDefault();
       for (const action of actions) {
-        if (isHeldKeyboardAction(action)) {
+        // A console needs an uninterrupted hold on the return leg. Ordinary
+        // hunt interactions (including the outbound hunt) remain single presses.
+        if (frozenNativeBoardingV13 && game.boardingReturnV13?.phase === "return" && action === "interact") {
+          if (!event.repeat && !game.paused) {
+            input.keyboardHeld.add(action);
+            input.pressed.add(action);
+          }
+        } else if (isHeldKeyboardAction(action)) {
           input.keyboardHeld.add(action);
           if (
             !event.repeat &&
@@ -22429,7 +22448,7 @@ export default function HuntCanvas({
         .map((actionId) => HUNT_CONTROL_ACTIONS[actionId])
         .filter((action): action is Action => action !== undefined);
       for (const action of actions) {
-        if (isHeldKeyboardAction(action)) {
+        if (isHeldKeyboardAction(action) || (frozenNativeBoardingV13 && action === "interact")) {
           input.keyboardHeld.delete(action);
         }
       }
@@ -23676,7 +23695,7 @@ export default function HuntCanvas({
                   style={styles.primaryButton}>
                   Réessayer la sauvegarde
                 </button>}
-                {(!frozenNativeBoardingV13 || (ui.boardingReturnActiveV13 || frozenNativeHuntV14) && !!onBoardingSuspendV13) && <button
+                {(!frozenNativeBoardingV13 && (!isShipBoardingHost || !!onSuspendHunt) || (ui.boardingReturnActiveV13 || frozenNativeHuntV14) && !!onBoardingSuspendV13) && <button
                   type="button"
                   onClick={() => requestSuspendRef.current()}
                   style={styles.secondaryButton}

@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
+import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import type { BoardingNativeInputV13 } from "./systems/shipBoardingNativeSessionV13";
 import { expeditionMember } from "./systems/planetInsertion";
 import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./systems/shipBoardingCaptivesV10";
 import { BOARDING_BREACH_LABELS_V17, boardingAtmosphereV17 } from "./systems/shipBoardingAtmosphereV17";
 import styles from "./ShipBoardingV1.module.css";
+import instruments from "./ShipBoardingNativeHudV13.module.css";
 
 type Intent = keyof BoardingNativeInputV13;
 const timeLabel = (seconds: number) => {
@@ -15,8 +16,56 @@ const timeLabel = (seconds: number) => {
 };
 const statusLabel = (status: string) => ({
   active: "en marche", freed: "libéré", restrained: "entravé", downed: "à porter",
-  carried: "porté", embarked: "à bord", "left-behind": "laissé à bord", dead: "décédé",
+  carried: "porté", embarked: "à bord", "left-behind": "laissé sur place", dead: "décédé",
 }[status] ?? status);
+
+// Reverse progress increases toward the left of the live hunt. Match the
+// tolerances in boardingNativePhysicalV13 and stepBoardingNativeSystemsV13.
+// A horizontal bearing alone cannot prove that a console is usable.
+function returnBearing(state: BoardingEscapeStateV2, preparing: boolean) {
+  const body = state.returnBodyV7;
+  const floor = state.returnWorldV7?.floorY;
+  const grounded = !!body && body.grounded && !body.climbing && floor !== undefined &&
+    Math.abs(body.y + body.height - floor) <= 3;
+  const stationary = !!body && Math.abs(body.velocityX) < 1 && Math.abs(body.velocityY) < 1;
+  const footing = !grounded ? "Rejoins le plancher" : !stationary ? "Immobilise-toi" : null;
+  const atHatch = grounded && state.hatchAtV13 !== undefined &&
+    Math.abs(state.progress - state.hatchAtV13) <= 95;
+  const consoleAt = state.armingAt - 24;
+  const target = preparing ? consoleAt : state.hatchAtV13;
+  const deckAt = (position: number) => state.route.find(deck =>
+    deck.from <= position && (position < deck.to || position === state.distance && deck.to === state.distance))?.label;
+  const consoleDeck = deckAt(consoleAt);
+  const name = preparing ? consoleDeck ? "Console · " + consoleDeck : "Console de sabotage" : "Sas d’amarrage";
+  const bearing = target === undefined ? "unknown"
+    : Math.abs(target - state.progress) <= (preparing ? 34 : 95) ? "here"
+      : target > state.progress ? "left" : "right";
+  return { name, bearing, footing, atHatch, consoleDeck, deck: deckAt(state.progress) };
+}
+
+function currentHold(state: BoardingEscapeStateV2) {
+  if (state.hatchSeconds > 0)
+    return { label: "Fermeture du sas", elapsed: state.hatchSeconds, required: state.hatchRequiredSeconds };
+  if (state.sabotageArmed && state.disarmHoldSecondsV5)
+    return { label: "Désarmement", elapsed: state.disarmHoldSecondsV5, required: BOARDING_REACTOR_DISARM_SECONDS_V5 };
+  if (state.valveSeconds > 0) {
+    const valve = state.breaches.find(item => !state.sealedBreaches.includes(item.id) &&
+      Math.abs(state.progress - (item.from - 24)) <= 34);
+    if (valve) return { label: "Fermeture de vanne", elapsed: state.valveSeconds, required: valve.sealRequiredSeconds };
+  }
+  if (!state.sabotageArmed && state.armingSeconds > 0)
+    return { label: "Armement", elapsed: state.armingSeconds, required: state.armingRequiredSeconds };
+  return null;
+}
+
+function heldInput(held: ReadonlyMap<Intent, ReadonlySet<string>>) {
+  const next: BoardingNativeInputV13 = {};
+  held.forEach((sources, key) => { if (sources.size) next[key] = true; });
+  // HuntCanvas applies the boost only during thrust. A single held
+  // control must also work with one finger or one keyboard focus.
+  if (next.sprint) next.forward = true;
+  return next;
+}
 
 /** Additional ship controls over the native hunt; all movement and weapons
  * remain in HuntCanvas. Holds are cleared on blur, hidden tab and unmount. */
@@ -32,9 +81,7 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
   useEffect(() => { inputRef.current = onInput; }, [onInput]);
   const [confirmLeave, setConfirmLeave] = useState<"crew" | "captives" | null>(null);
   const emit = useCallback(() => {
-    const next: BoardingNativeInputV13 = {};
-    held.current.forEach((sources, key) => { if (sources.size) next[key] = true; });
-    inputRef.current(next);
+    inputRef.current(heldInput(held.current));
   }, []);
   const clear = useCallback(() => { held.current.clear(); emit(); }, [emit]);
   useEffect(() => {
@@ -55,6 +102,10 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
     };
   }, [clear]);
   useEffect(() => { if (checkpointError || paused) clear(); }, [checkpointError, paused, clear]);
+  useEffect(() => {
+    // A removed hold button may never receive its pointerup or keyup.
+    if (state.hatchSealed || state.reactorDisarmedV5 || state.status !== "running") clear();
+  }, [state.hatchSealed, state.reactorDisarmedV5, state.status, clear]);
   const hold = useCallback((intent: Intent, source: string, active: boolean) => {
     const sources = held.current.get(intent) ?? new Set<string>();
     if (active) sources.add(source); else sources.delete(source);
@@ -76,7 +127,8 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
     onLostPointerCapture: (event: PointerEvent<HTMLButtonElement>) => hold(intent, "pointer:" + event.pointerId, false),
     onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
       if (event.key !== " " && event.key !== "Enter") return;
-      event.preventDefault(); event.stopPropagation(); hold(intent, "key:" + event.key, true);
+      event.preventDefault(); event.stopPropagation();
+      if (!event.repeat) hold(intent, "key:" + event.key, true);
     },
     onKeyUp: (event: KeyboardEvent<HTMLButtonElement>) => {
       if (event.key !== " " && event.key !== "Enter") return;
@@ -86,89 +138,116 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
   }), [hold, emit]);
   const armed = state.mission === "sabotage" && state.sabotageArmed;
   const preparing = state.mission === "sabotage" && !state.sabotageArmed;
-  const target = preparing ? state.armingAt - 24 : state.hatchAtV13 ?? state.distance;
-  const targetLabel = preparing ? "Machines" : "Sas d'amarrage";
-  const direction = Math.abs(target - state.progress) <= (preparing ? 34 : 95)
-    ? "à cette position — vérifie le plancher" : target > state.progress ? "à gauche" : "à droite";
+  const route = returnBearing(state, preparing);
+  const action = currentHold(state);
   const crew = state.crewV6 ?? [], captives = state.captivesV10 ?? [];
   const crewPending = crew.some(member => member.status !== "embarked" && member.status !== "left-behind");
   const captivesPending = captives.some(actor => !["embarked", "left-behind", "dead"].includes(actor.status));
   const canAct = state.status === "running" && !checkpointError && !paused;
   const atmosphere = boardingAtmosphereV17(state);
-  const valveDirection = atmosphere.nearestValve?.direction === "here" ? "à cette position · au plancher"
+  const passengers = [
+    ...crew.map(member => ({ ...member, name: expeditionMember(member.id)?.name ?? member.id })),
+    ...captives.map(actor => ({ ...actor,
+      name: BOARDING_CAPTIVE_DEFINITIONS_V10.find(def => def.id === actor.id)?.name ?? actor.id })),
+  ];
+  const carrying = passengers.find(person => person.status === "carried");
+  const left = passengers.filter(person => person.status === "left-behind");
+  const waiting = crewPending || captivesPending;
+  const canEmbark = !!carrying || crew.some(member => member.status === "active") ||
+    captives.some(actor => actor.status === "freed");
+  const objective = state.status === "lost" ? "Liaison perdue" : state.status === "docked" ? "Navire dégagé"
+    : checkpointError ? "Sauvegarde refusée" : paused ? "Retour en pause"
+      : state.hatchSealed ? "Maintiens la poussée" : route.name;
+  const guidance = !canAct || state.hatchSealed ? null
+    : route.bearing === "unknown" ? "Repère le sas d’entrée"
+      : route.bearing === "left" ? "À gauche" : route.bearing === "right" ? "À droite"
+        : route.footing ?? (preparing ? "Maintiens Interagir pour armer"
+          : carrying ? "Embarque " + carrying.name + " avec Interagir"
+            : canEmbark ? "Embarque les personnes proches avec Interagir"
+              : waiting ? "Ramène les blessés et les captifs au sas"
+                : "Maintiens Interagir pour fermer le sas");
+  const valveDirection = atmosphere.nearestValve?.direction === "here" ? route.footing ?? "Maintiens Interagir pour isoler"
     : atmosphere.nearestValve?.direction === "left" ? "à gauche" : "à droite";
-  return <aside className={styles.nativeBar} aria-label="Retour au vaisseau" data-boarding-native-hud-v13
+  return <aside className={styles.nativeBar + " " + instruments.panel} aria-label="Retour au vaisseau" data-boarding-native-hud-v13
     data-sabotage-armed={armed} data-hatch-sealed={state.hatchSealed} data-boarding-native-status={state.status}
     data-boarding-open-breaches={atmosphere.active.length} data-boarding-atmosphere-state={atmosphere.state}>
     <div className={styles.nativeHeading}>
-      <div><p className={styles.eyebrow}>{state.hatchSealed ? "Désamarrage" : "Retour au vaisseau"}</p>
-        <strong>{state.hatchSealed ? "Éloigne ton navire de la coque" : targetLabel + " · " + direction}</strong></div>
-      <div className={styles.nativeReadings}>
-        <span>Réserve respiratoire <strong>{Math.ceil(state.oxygenPercent)} %</strong></span>
+      <div className={instruments.compass}>
+        <p className={styles.eyebrow} data-boarding-current-deck>{state.hatchSealed ? "Désamarrage" :
+          (preparing ? "Sabotage" : "Retour") + (route.deck ? " · " + route.deck : "")}</p>
+        <div className={instruments.bearing} role="status" aria-atomic="true" data-boarding-objective>
+          {guidance && <span aria-hidden="true" data-bearing={route.bearing}>
+            {route.bearing === "left" ? "←" : route.bearing === "right" ? "→" : route.bearing === "here" ? "◎" : "?"}
+          </span>}
+          <strong>{objective}</strong>{guidance && <span>{guidance}</span>}
+        </div>
+      </div>
+      <div className={styles.nativeReadings + " " + instruments.readings}>
+        {state.hostileAlerts > 0 && <span data-boarding-alerts>Alertes déclenchées · {state.hostileAlerts}</span>}
+        <span className={instruments.oxygen}>
+          <span aria-hidden="true">O₂ <strong>{Math.ceil(state.oxygenPercent)} %</strong></span>
+          <meter min={0} max={100} value={state.oxygenPercent} aria-label="Réserve respiratoire" />
+        </span>
         <span data-boarding-native-clock>{armed ? "Rupture dans " + timeLabel(state.secondsLeft)
-          : state.reactorDisarmedV5 ? "Réacteur désarmé" : preparing ? "Sabotage à armer" : "Coque intacte"}</span>
+          : state.reactorDisarmedV5 ? "Réacteur désarmé" : preparing ? "Sabotage à armer" :
+            state.hatchSealed ? "Sas fermé" : "Sas ouvert"}</span>
       </div>
     </div>
-    {(atmosphere.active.length > 0 || state.reactorDisarmedV5 || atmosphere.state === "recovering") && !state.hatchSealed &&
-      <div className={styles.nativeAtmosphere} data-boarding-atmosphere-v17>
-        <p><strong>{atmosphere.active.length > 0
-          ? `${atmosphere.active.length} compartiment${atmosphere.active.length > 1 ? "s" : ""} dangereux`
-          : "Brèches isolées"}</strong>
-          {state.reactorDisarmedV5 && atmosphere.active.length > 0 && " · Le désarmement n’a pas fermé les fuites."}
-          {atmosphere.state === "recovering" && " · Réserve respiratoire en récupération."}</p>
-        {atmosphere.active.length > 0 && <ul aria-label="Compartiments à isoler">
-          {atmosphere.active.map(breach => <li key={breach.id} data-boarding-breach-v17={breach.id}
-            data-breach-kind={breach.kind} data-breach-exposed={atmosphere.exposed.some(item => item.id === breach.id)}>
-            {BOARDING_BREACH_LABELS_V17[breach.kind]}
-            {atmosphere.exposed.some(item => item.id === breach.id) ? " · exposition en cours" : " · fuite active"}
-          </li>)}
-        </ul>}
-        {atmosphere.nearestValve && <p data-boarding-nearest-valve>
-          Vanne la plus proche : {valveDirection}. Maintiens l’interaction pour isoler le compartiment.
-        </p>}
+    {(atmosphere.active.length > 0 || atmosphere.isolatedCount > 0 || atmosphere.state === "recovering") && !state.hatchSealed &&
+      <div className={styles.nativeAtmosphere + " " + instruments.atmosphere} data-boarding-atmosphere-v17>
+        {atmosphere.active.map(breach => <span key={breach.id} data-boarding-breach-v17={breach.id}
+          data-breach-kind={breach.kind} data-breach-exposed={atmosphere.exposed.some(item => item.id === breach.id)}>
+          <strong>{BOARDING_BREACH_LABELS_V17[breach.kind]}</strong>
+          {atmosphere.exposed.some(item => item.id === breach.id) ? " · exposition en cours" : " · fuite active"}
+        </span>)}
+        {atmosphere.nearestValve && <span data-boarding-nearest-valve>Vanne · {valveDirection}</span>}
+        {atmosphere.active.length === 0 && atmosphere.isolatedCount > 0 && <span>Brèches isolées</span>}
+        {atmosphere.state === "recovering" && <span>Réserve en récupération</span>}
       </div>}
     {checkpointError && <div role="alert" className={styles.honorWarning}>
-      La sauvegarde a refusé le point de reprise. La simulation est suspendue ; la dernière archive confirmée reste conservée.
+      Échec de la sauvegarde du point de reprise. La simulation est suspendue. La dernière archive confirmée est conservée.
       <button type="button" className={styles.secondary} onClick={() => pulse("retryCheckpoint")}>Réessayer la sauvegarde</button>
     </div>}
     <p className={styles.nativeEvent} role="status">{state.event}</p>
     {state.hatchSealed ? <div className={styles.nativeActions}>
       <progress max={state.requiredSeparation} value={state.shipSeparation} aria-label="Distance de sécurité" />
       <button type="button" disabled={!canAct} {...controls("forward")} data-native-intent="thrust">Poussée · maintenir</button>
-      <button type="button" disabled={!canAct} {...controls("sprint")}>Surcroît de poussée · maintenir</button>
+      <button type="button" disabled={!canAct} {...controls("sprint")} data-native-intent="boost">Poussée renforcée · maintenir</button>
     </div> : <>
-      <div className={styles.nativeActions}>
+      <div className={styles.nativeActions + " " + instruments.operations}>
         <button type="button" disabled={!canAct} {...controls("interact")} data-native-intent="interact">Interagir · maintenir</button>
-        {armed && <button type="button" disabled={!canAct} {...controls("disarm")} data-native-intent="disarm">Désarmer aux machines · maintenir</button>}
+        {armed && <button type="button" disabled={!canAct} {...controls("disarm")} data-native-intent="disarm">
+          Désarmer · {route.consoleDeck ?? "Console"} · maintenir</button>}
         {preparing && <button type="button" disabled={!canAct} onClick={() => pulse("cancelSabotage")}>Renoncer au sabotage</button>}
-        {crew.length > 0 && <>
+        {crewPending && <>
           <button type="button" disabled={!canAct} onClick={() => pulse("recallCrew")}>Rassembler les acolytes</button>
           <button type="button" disabled={!canAct} onClick={() => pulse("carryCrew")} data-native-intent="carry-crew">Porter un acolyte blessé</button>
         </>}
-        {captives.length > 0 && <>
-          <button type="button" disabled={!canAct} onClick={() => pulse("releaseCaptive")} data-native-intent="release">Libérer le captif proche</button>
+        {captivesPending && <>
+          {captives.some(person => person.status === "restrained") &&
+            <button type="button" disabled={!canAct} onClick={() => pulse("releaseCaptive")} data-native-intent="release">Libérer le captif proche</button>}
           <button type="button" disabled={!canAct} onClick={() => pulse("carryCaptive")} data-native-intent="carry-captive">Porter un captif blessé</button>
         </>}
       </div>
-      {(state.armingSeconds > 0 || (state.disarmHoldSecondsV5 ?? 0) > 0 || state.valveSeconds > 0 || state.hatchSeconds > 0) &&
-        <p className={styles.nativeHold} data-native-hold-progress>
-          {state.hatchSeconds > 0 ? "Fermeture du sas : " + state.hatchSeconds.toFixed(1) + " / " + state.hatchRequiredSeconds + " s"
-            : (state.disarmHoldSecondsV5 ?? 0) > 0 ? "Désarmement : " + state.disarmHoldSecondsV5!.toFixed(1) + " / 5,5 s"
-              : state.valveSeconds > 0 ? "Fermeture de vanne : " + state.valveSeconds.toFixed(1) + " s"
-                : "Armement : " + state.armingSeconds.toFixed(1) + " / " + state.armingRequiredSeconds + " s"}
-        </p>}
+      {action && <div className={instruments.hold} data-native-hold-progress>
+        <span>{action.label}</span>
+        <progress value={action.elapsed} max={action.required} aria-label={action.label} />
+        <span>{String(Math.floor(action.elapsed * 10) / 10).replace(".", ",")} / {String(action.required).replace(".", ",")} s</span>
+      </div>}
     </>}
-    {(crew.length > 0 || captives.length > 0) && <details className={styles.nativePassengers}>
-      <summary>Équipage et captifs · {crew.filter(member => member.status === "embarked").length +
-        captives.filter(actor => actor.status === "embarked").length} / {crew.length + captives.length} à bord</summary>
-      <ul>{crew.map(member => <li key={member.id}>{expeditionMember(member.id)?.name ?? member.id} : {statusLabel(member.status)} · {Math.ceil(member.health)} PV</li>)}
-        {captives.map(actor => <li key={actor.id}>{BOARDING_CAPTIVE_DEFINITIONS_V10.find(d => d.id === actor.id)?.name ?? actor.id} : {statusLabel(actor.status)} · {Math.ceil(actor.health)} PV</li>)}</ul>
-      {!state.hatchSealed && <div className={styles.nativeActions}>
+    {passengers.length > 0 && <details className={styles.nativePassengers + " " + instruments.passengers}>
+      <summary>Équipage et captifs · {passengers.filter(person => person.status === "embarked").length} / {passengers.length} à bord
+        {carrying && <strong data-boarding-carried> · Tu portes {carrying.name}</strong>}
+        {left.length > 0 && <strong data-boarding-left> · Abandon · {left.map(person => person.name).join(", ")}</strong>}
+      </summary>
+      <ul>{passengers.map(person => <li key={person.id}>{person.name} · {statusLabel(person.status)} · {Math.ceil(person.health)} PV</li>)}</ul>
+      {!state.hatchSealed && waiting && !route.atHatch && <p>Rejoins le sas au niveau du plancher pour embarquer le groupe ou confirmer un abandon.</p>}
+      {!state.hatchSealed && waiting && route.atHatch && <div className={styles.nativeActions}>
         {crewPending && <button type="button" disabled={!canAct} onClick={() => { clear(); setConfirmLeave("crew"); }}>Laisser les acolytes restants…</button>}
         {captivesPending && <button type="button" disabled={!canAct} onClick={() => { clear(); setConfirmLeave("captives"); }}>Laisser les captifs restants…</button>}
       </div>}
     </details>}
-    {confirmLeave && <div className={styles.honorWarning} role="group" aria-label="Confirmer l'abandon">
+    {confirmLeave && route.atHatch && !state.hatchSealed && (confirmLeave === "crew" ? crewPending : captivesPending) && <div className={styles.honorWarning} role="group" aria-label="Confirmer l'abandon">
       <p>{confirmLeave === "crew" ? "Les acolytes non embarqués" : "Les captifs non embarqués"} resteront dans la coque hostile. Leur sauvetage ne sera pas crédité.</p>
       <button type="button" disabled={!canAct} className={styles.secondary} onClick={() => {
         pulse(confirmLeave === "crew" ? "leaveCrew" : "leaveCaptives"); setConfirmLeave(null);

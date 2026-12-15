@@ -113,7 +113,7 @@ export function stepBoardingNativeSystemsV13(
     if (next.armingSeconds >= next.armingRequiredSeconds) {
       next.sabotageArmed = true;
       next.disarmHoldSecondsV5 = 0;
-      next.event = "Sabotage armé aux machines. Retourne au sas et éloigne ton vaisseau avant la rupture de coque.";
+      next.event = "Sabotage armé. Retourne au sas et éloigne ton vaisseau avant la rupture de coque.";
     }
   }
 
@@ -161,7 +161,7 @@ export function stepBoardingNativeSystemsV13(
   next.hatchSealed = next.hatchSeconds >= next.hatchRequiredSeconds;
   if (next.hatchSealed) next.event = "Sas pressurisé et verrouillé. Maintiens la poussée pour éloigner ton navire.";
   else if (atHatch && input.interact) next.event = !reactorReady
-    ? "Sabotage non armé : rejoins les machines ou renonce à la destruction avant le départ."
+    ? "Sabotage non armé : rejoins la console ou renonce à la destruction avant le départ."
     : !crewAccounted ? "Un acolyte reste à bord. Rassemble l'équipe, porte le blessé ou confirme un abandon."
       : !captivesAccounted ? "Un captif reste à bord. Escorte-le, porte-le ou confirme son abandon."
         : "Maintiens l'interaction pour fermer et pressuriser le sas.";
