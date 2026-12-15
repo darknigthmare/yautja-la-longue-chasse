@@ -52,6 +52,9 @@ export interface IslesSouterrainsRulesV2 {
   maxZonesPerNetwork: number;
   accessRadius: [number, number];
   accessesPerZone: [number, number];
+  /** Ways in moved by hand onto walkable, flat ground of the surface: offset from the zone centre (metres), by node id.
+   * It replaces the drawn offset; the other draws of the network do not change. */
+  accessOffsets?: Record<string, [number, number]>;
   links: IslesSouterrainLinkV2[];
   shortcut: {maxRatio: number; minSurfaceMeters: number};
   alert: {escapeMinLevel: number; avoidMeters: number};
@@ -188,8 +191,9 @@ function buildNetwork(rules: IslesSouterrainsRulesV2, seed: number, id: string, 
     for (let a = 0; a < count; a++) {
       const type = k.accessTypes[Math.floor(r("access-type", zi, a) * k.accessTypes.length)];
       const radius = rules.accessRadius[0] + (rules.accessRadius[1] - rules.accessRadius[0]) * r("access-radius", zi, a);
-      const access = add({id: `${id}:acces-${zi + 1}-${a + 1}`, role: "acces", label: `${type} — ${name}`, zone: zone.id,
-        offset: polar(((a + r("access-angle", zi, a) * 0.5) / count) * Math.PI * 2, radius), depth: 0, access: type});
+      const accessId = `${id}:acces-${zi + 1}-${a + 1}`, fixed = rules.accessOffsets?.[accessId];
+      const access = add({id: accessId, role: "acces", label: `${type} — ${name}`, zone: zone.id,
+        offset: fixed ? [fixed[0], fixed[1]] : polar(((a + r("access-angle", zi, a) * 0.5) / count) * Math.PI * 2, radius), depth: 0, access: type});
       link(access, hub);
     }
     if (zi > 0) {
