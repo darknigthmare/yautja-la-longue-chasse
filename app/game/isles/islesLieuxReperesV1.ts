@@ -107,15 +107,22 @@ const lerp = (range: [number, number], r: number): number => range[0] + (range[1
  * eight bearings are tried for each mark, then the first is kept. None near a place of children (`interdits`).
  */
 export function islesEntaillesV1(rules: IslesEntaillesRulesV1, affut: IslesAffutV1, seed: number, interdits: readonly string[],
-  fits?: (x: number, z: number) => boolean): IslesEntailleV1[] {
+  fits?: (x: number, z: number) => boolean, allowed?: (x: number, z: number) => boolean): IslesEntailleV1[] {
   if (affut.stamp && interdits.includes(affut.stamp)) return [];
   const marks: IslesEntailleV1[] = [];
   for (let n = 0; n < rules.parAffut; n++) {
     const key = affut.id + ":" + n, distance = lerp(rules.distanceMetres, hashText(key + ":d", seed));
     const first = hashText(key + ":a", seed) + n / rules.parAffut;
     const at = (attempt: number): Pt => { const angle = (first + attempt / 8) * Math.PI * 2; return [affut.x + Math.sin(angle) * distance, affut.z + Math.cos(angle) * distance]; };
-    let [x, z] = at(0);
-    if (fits) for (let attempt = 0; attempt < 8; attempt++) { const [tx, tz] = at(attempt); if (fits(tx, tz)) { x = tx; z = tz; break; } }
+    let [x, z] = at(0), found = !fits;
+    if (fits) for (let attempt = 0; attempt < 8; attempt++) { const [tx, tz] = at(attempt); if (fits(tx, tz)) { x = tx; z = tz; found = true; break; } }
+    // ISLES-LOT-Q: without a support, the notch still never lands on forbidden ground (a street, a rail, a building);
+    // when no direction is allowed, this notch is not carved.
+    if (!found && allowed) {
+      let ok = false;
+      for (let attempt = 0; attempt < 8 && !ok; attempt++) { const [tx, tz] = at(attempt); if (allowed(tx, tz)) { x = tx; z = tz; ok = true; } }
+      if (!ok) continue;
+    }
     const yaw = Math.atan2(affut.x - x, affut.z - z), traits: IslesEntailleV1["traits"] = [];
     for (let i = 0; i < rules.traits; i++) {
       // The strokes grow toward the stand: the last one, nearest to it, is the longest.
@@ -184,6 +191,37 @@ export function islesInterieurPlaceGenereV1(rules: IslesInterieursGenresRulesV1,
   const generated = islesInterieurGenereV1(rules, interiors, volumes, places, demande) as {type: string; seed: number};
   const building = islesBuiltBuildingV1(volumes, generated.type, {x: 0, z: 0, yaw: 0, seed: generated.seed});
   return islesBuiltInteriorPlaceV1(interiors, building, {id: "interieur-genere:" + demande.tx + ":" + demande.tz, ...site});
+}
+
+/** A zone of the archipelago as the wiring of the generated insides reads it (islesArchipelagoV1.json). */
+export interface IslesInterieurZoneV1 { id: string; island: string; stamp: string; at: [number, number] }
+
+/**
+ * LD4 wired (ISLES-LOT-Q): one generated inside per zone whose place holds buildings and that has no hand-made way in
+ * (`handMade`: zones that already lead to a hand-made inside keep it). The key of the building is the anchor of its zone
+ * (thousandths of a kilometre), so the same world gives the same insides; the door is set on the real map afterwards
+ * (islesPorteInterieurGenereV1), the offset stays [0, 0] until then.
+ */
+export function islesInterieursGenresDuMondeV1(rules: IslesInterieursGenresRulesV1, interiors: IslesBuiltInteriorRulesV1, volumes: IslesBuiltVolumeRulesV1,
+  places: IslesBuiltPlaceRulesV1, zones: readonly IslesInterieurZoneV1[], handMade: ReadonlySet<string>, seed: number): IslesUndergroundPlaceV1[] {
+  return zones.flatMap(zone => {
+    const place = places.places[zone.stamp];
+    if (handMade.has(zone.id) || !place?.buildings.some(item => interiors.types[item.type] && volumes.types[item.type])) return [];
+    const tx = Math.round(zone.at[0] * 1000), tz = Math.round(zone.at[1] * 1000);
+    return [islesInterieurPlaceGenereV1(rules, interiors, volumes, places, {stamp: zone.stamp, tx, tz, seed}, {island: zone.island, zone: zone.id, offset: [0, 0]})];
+  });
+}
+
+/** The door of a generated inside: the walkable tile nearest to (tx, tz), within `radius`, that touches a building
+ * (a tile of `isBuilding` beside it); null when there is none. Rings outwards, so the nearest door wins. */
+export function islesPorteInterieurGenereV1(isWalkable: (tx: number, tz: number) => boolean, isBuilding: (tx: number, tz: number) => boolean,
+  tx: number, tz: number, radius: number): [number, number] | null {
+  for (let r = 0; r <= radius; r++) for (let dz = -r; dz <= r; dz++) for (let dx = -r; dx <= r; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
+    const x = tx + dx, z = tz + dz;
+    if (isWalkable(x, z) && (isBuilding(x + 1, z) || isBuilding(x - 1, z) || isBuilding(x, z + 1) || isBuilding(x, z - 1))) return [x, z];
+  }
+  return null;
 }
 
 // --- LD10 · repères contextuels -------------------------------------------------------------------------------------------
