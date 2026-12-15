@@ -438,3 +438,7 @@
 /* While the ability bar (held ²) or the key help is up, the story line lifts above it instead of sliding under. */
 .play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown]:not([data-isles-hud-device=touch]) :is([data-isles-suite-subtitle],[data-isles-scene]),
 .play[data-isles-hud-layout=biomask][data-isles-hud-drawer=aide] :is([data-isles-suite-subtitle],[data-isles-scene]){bottom:var(--ih-subtitle-bottom-raised)}
+/* ISLES-LOT-L: armoury toggle under the « Bible » one; in the Bio-mask layout it shows only with the clan drawer open. */
+.armurerieToggle { position: absolute; right: 12px; bottom: 116px; z-index: 3; padding: 5px 12px !important; font-size: 12px; }
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=clan]) .armurerieToggle{display:none}
+.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 190px);right:8px}
