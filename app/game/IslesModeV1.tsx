@@ -1696,7 +1696,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const made = createIslesAsymMatchV1(asymLobby, roomModesRules);
       if (!made) return;
       asymNumber = (asymLobby.match % 100000) + 1; asymSeed = asymRandomSeed(); asymMatch = made; asymHolder = hunterId; asymSeq = 0; asymLastAt = performance.now() / 1000; asymSnapSentAt = asymLastAt;
-      asymExit = islesAsymExitV1(roomModesRules, {x: actor.x, z: actor.z, seed: asymSeed ^ 0x5bd1e995}); asymKnifeMine = false; asymResultLine = null;
+      asymExit = islesAsymExitV1(roomModesRules, {x: actor.x, z: actor.z, seed: asymSeed ^ 0x5bd1e995}, (x, z) => {
+        // ISLES-LOT-Q: the way out stands on dry, walkable ground of the surface (never at sea).
+        const [tx, tz] = tileAtV1(map, x, z);
+        return tz < (archipelago?.surfaceDepth ?? map.depth) && isWalkableV1(map, tx, tz);
+      }); asymKnifeMine = false; asymResultLine = null;
       asymLobby = {...asymLobby, phase: "running", match: asymNumber};
       client.send({type: "asymStart", match: asymNumber, exit: asymExit, state: islesAsymSnapOfV1(made)}); client.send({type: "asymLobby", lobby: asymLobby});
       note("La manche commence. " + roomModesRules.modes.asymetrique.rule);

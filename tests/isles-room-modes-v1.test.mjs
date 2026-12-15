@@ -288,3 +288,24 @@ test('only the eldest\'s lobby is followed', () => {
   assert.equal(M.islesAsymLobbyFollowV1(current, {from: 'b', lobby}, 'a'), current);
   assert.equal(M.islesAsymLobbyFollowV1(current, {from: 'a', lobby}, 'a'), lobby);
 });
+
+// ISLES-LOT-Q : la sortie des humains tombe sur la terre ferme, jamais en mer.
+test('LOT-Q : la sortie de l\'asymétrique se pose sur la terre, déterministe ; sans terre, le point tiré reste', () => {
+  const d = A.tools.extractionDistance, from = {x: 1000, z: 1000};
+  const drawn = M.islesAsymExitV1(rules, {...from, seed: 77});
+  assert.ok(Math.abs(Math.hypot(drawn.x - from.x, drawn.z - from.z) - d) < 1e-6);
+  // La terre est seulement le demi-plan ouest du point de départ : toute sortie à l'est tomberait à l'eau.
+  const westLand = (x) => x < from.x - 1;
+  for (let seed = 1; seed <= 40; seed++) {
+    const exit = M.islesAsymExitV1(rules, {...from, seed}, westLand);
+    assert.ok(westLand(exit.x, exit.z), 'graine ' + seed + ' : sortie à terre');
+    assert.ok(Math.hypot(exit.x - from.x, exit.z - from.z) <= d + 1e-6);
+    assert.deepEqual(exit, M.islesAsymExitV1(rules, {...from, seed}, westLand), 'déterministe');
+  }
+  // Une terre seulement proche : la sortie se rapproche.
+  const near = M.islesAsymExitV1(rules, {...from, seed: 5}, (x, z) => Math.hypot(x - from.x, z - from.z) < d * 0.6);
+  assert.ok(Math.hypot(near.x - from.x, near.z - from.z) < d * 0.6);
+  assert.deepEqual(M.islesAsymExitV1(rules, {...from, seed: 5}, () => false), M.islesAsymExitV1(rules, {...from, seed: 5}));
+  // Le point tiré déjà à terre est gardé tel quel.
+  assert.deepEqual(M.islesAsymExitV1(rules, {...from, seed: 5}, () => true), M.islesAsymExitV1(rules, {...from, seed: 5}));
+});
