@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "source": "docs/ISLES_DECISIONS_DESIGN_20261215.md (IA4, lot H)",
+  "note": "Écosystème simulé autour du chasseur, à deux niveaux de détail. Les zones carrées de `zone.meters` mètres proches du chasseur (`zone.fullRadius`) sont tenues par les animaux vivants de islesFaunaV1 ; au-delà, chaque zone ne garde que des rapports à l’équilibre (1 = équilibre) par rôle et les fait évoluer par pas agrégés. Ces rapports se multiplient aux populations par île de islesEcosystemV1 (islesEcosystemPopulationV1). Taux par jour de jeu.",
+  "zone": {
+    "meters": 192,
+    "fullRadius": 220,
+    "maxZones": 384,
+    "zonesPerFrame": 6,
+    "stepHours": 6,
+    "maxCatchUpSteps": 8,
+    "maxStepDays": 2
+  },
+  "site": {
+    "note": "points d’eau d’une zone : part des tuiles d’eau échantillonnées (`samples` × `samples`), sinon tirée de la graine entre `defaultWater[0]` et `defaultWater[1]`",
+    "samples": 5,
+    "water": ["water", "ford", "mud", "reed"],
+    "defaultWater": [0.1, 0.8],
+    "fullWaterShare": 0.2
+  },
+  "roles": {
+    "note": "rôle de chaque guilde de islesEcosystemV1 dans la chaîne alimentaire d’une zone ; une guilde absente n’est pas suivie par zone (rapport 1)",
+    "grand-herbivore": "herbivore",
+    "megaherbivore": "herbivore",
+    "petit-herbivore": "herbivore",
+    "rongeur": "herbivore",
+    "primate": "herbivore",
+    "omnivore": "herbivore",
+    "grand-predateur": "predateur",
+    "predateur-meute": "predateur",
+    "meso-predateur": "predateur",
+    "reptile-embuscade": "predateur",
+    "serpent": "predateur",
+    "ours": "predateur",
+    "rapace": "predateur",
+    "charognard-aile": "charognard",
+    "opportuniste": "charognard",
+    "petit-oiseau": "oiseau",
+    "gibier-a-plume": "oiseau",
+    "oiseau-d-eau": "oiseau"
+  },
+  "chain": {
+    "vegRegrow": 0.12,
+    "graze": 0.5,
+    "vegRange": [0.3, 1.6],
+    "herbGrowth": 0.22,
+    "herbDecline": 0.3,
+    "herbPredation": 0.35,
+    "predGrowth": 0.12,
+    "predDecline": 0.2,
+    "scavGrowth": 0.4,
+    "scavDecline": 0.3,
+    "scavCarrionKg": 150,
+    "scavCarrionGain": 1.2,
+    "birdGrowth": 0.3,
+    "birdDecline": 0.3,
+    "seedShare": 0.08,
+    "immigration": 0.03,
+    "dry": {"growthBelow": 0.45, "severity": 0.7},
+    "carrionDecay": 0.25,
+    "carrionEaten": 0.5,
+    "max": 2.5
+  },
+  "hunt": {
+    "killShare": {"herbivore": 0.08, "predateur": 0.2, "charognard": 0.15, "oiseau": 0.05},
+    "pressurePerKill": 1,
+    "pressureHalfLifeDays": 4,
+    "avoid": 0.5,
+    "edible": 0.6
+  },
+  "presence": {"min": 0.06, "max": 1},
+  "status": {
+    "emptyBelow": 0.35,
+    "backAbove": 0.75,
+    "text": {
+      "vide": "La zone se vide : le gibier a fui un terrain trop chassé.",
+      "retour": "Le gibier revient peu à peu dans la zone."
+    }
+  },
+  "reactions": {
+    "carcass": {
+      "lifeHours": 72,
+      "maxCarcasses": 24,
+      "scavengerDelayMinutes": 20,
+      "attractMeters": 180,
+      "arriveMeters": 5,
+      "spread": 3,
+      "text": "Des charognards rejoignent la carcasse laissée là : {label}."
+    },
+    "blood": {
+      "hurtSeconds": 45,
+      "trailMeters": 6,
+      "trailSeconds": 90,
+      "trailPoints": 12,
+      "meters": 140,
+      "downwind": 0.6,
+      "cooldownSeconds": 30,
+      "text": "Un {label} a flairé le sang et remonte votre piste."
+    },
+    "birds": {
+      "betrayMeters": 60,
+      "noiseMeters": 45,
+      "ratioRange": [0.3, 1.5],
+      "cooldownSeconds": 15,
+      "zoneLoss": 0.02,
+      "text": "Des {label} s’envolent : votre position est trahie."
+    }
+  },
+  "save": {"maxZones": 160, "epsilon": 0.02}
+}

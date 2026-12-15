@@ -9,11 +9,15 @@
 import kitJson from "../data/islesInfestationKitV1.json";
 
 export interface InfestationChronologyRulesV1 {
-  standalone: {menuId: string; label: string; summary: string; affectsCampaign: boolean};
+  standalone: {menuId: string; label: string; summary: string; affectsCampaign: boolean;
+    /** The kills of the mode apart never count in the populations of the archipelago (`ecosystemV1`). */
+    countsInEcosystem: boolean};
   campaign: {flag: string; once: boolean; bible: string; summary: string;
     /** The fixed present has no year: `year` stays null. */
     date: {era: string; label: string; month: number; day: number; year: number | null};
-    requires: {rank: string}; rankOrder: string[]};
+    requires: {rank: string}; rankOrder: string[];
+    /** The end of a rite of the mode apart that holds the Night of the Seeding (doc section 2: the island purged). */
+    qualifies: {result: string; reasons: string[]}};
   freeHunt: {enabled: boolean; id: string; label: string; chancePerNight: number; minWorldDays: number; cooldownDays: number; minReputation: number;
     /** The night: from the first hour to the second, across midnight. */
     nightHours: [number, number];
@@ -22,6 +26,8 @@ export interface InfestationChronologyRulesV1 {
     blockedBy: string[];
     /** The size of the event: a nest, not the rite. */
     scale: {capsules: number; eggs: number; seederRuns: number; resinDefeat: boolean};
+    /** The kills of a nest of the free hunt count in the populations of the archipelago (`ecosystemV1`). */
+    countsInEcosystem: boolean;
     announce: string};
 }
 
@@ -119,4 +125,68 @@ export function infestationFreeHuntOngoingV1(state: {mission: boolean; room: boo
  * free-hunt event keeps the free hunt's cordon (the room's stage when a room gives one, else the hunter's own). */
 export function infestationCordonStageV1(input: {rite: boolean; own: number; room: number | null; last: number}): number {
   return input.rite ? input.last : input.room ?? input.own;
+}
+
+/** Whether the kills of a place of the mode count in the populations of the archipelago (`ecosystemV1`): the mode apart
+ * never (doc section 1, (a)), the nest of the free hunt always (doc section 3). */
+export function infestationCountsInEcosystemV1(rules: InfestationChronologyRulesV1, place: "standalone" | "freeHunt"): boolean {
+  return place === "standalone" ? rules.standalone.countsInEcosystem : rules.freeHunt.countsInEcosystem;
+}
+
+/** (c) A nest of the free hunt under way (doc section 3): one capsule, a few eggs, one run of the seeder, no defeat by the
+ * resin, and gone at dawn. `dawnHour` is an absolute hour of the world clock (day × 24 + hour). */
+export interface InfestationOutbreakV1 {
+  night: number; dawnHour: number;
+  eggs: number; capsules: number; seederRuns: number; resinDefeat: boolean;
+  /** The reserve of the seeder was cut to `eggs` once it landed. */
+  capped: boolean;
+}
+
+/** The nest that starts now. Started by day (a QA recipe), it lives through the coming night. */
+export function infestationOutbreakStartV1(rules: InfestationChronologyRulesV1, input: {worldDay: number; hour: number; scale?: InfestationChronologyRulesV1["freeHunt"]["scale"] | null}): InfestationOutbreakV1 {
+  const f = rules.freeHunt, scale = input.scale ?? f.scale, [from, to] = f.nightHours;
+  const night = infestationNightV1(rules, input.worldDay, input.hour) ?? Math.floor(input.worldDay);
+  const whole = (value: number) => Math.max(0, Math.floor(Number.isFinite(value) ? value : 0));
+  return {night, dawnHour: (from <= to ? night : night + 1) * 24 + to, eggs: whole(scale.eggs), capsules: Math.min(1, whole(scale.capsules)),
+    seederRuns: Math.min(1, whole(scale.seederRuns)), resinDefeat: scale.resinDefeat === true, capped: false};
+}
+
+/** Applies the scale of the nest to the core of its game, each step: the resin never defeats (unless the scale says so),
+ * and once the capsule has left orbit the seeder keeps no more than the eggs of the nest. The core has one seeder, one
+ * capsule and one run (its seeder, once `gone`, never comes back); a scale without capsule or run lays nothing. */
+export function infestationOutbreakApplyV1(outbreak: InfestationOutbreakV1, core: {resinDefeat?: boolean; seeder: {phase: string; reserve: number}}): void {
+  core.resinDefeat = outbreak.resinDefeat;
+  if (outbreak.capped || core.seeder.phase === "orbit") return;
+  const eggs = outbreak.capsules >= 1 && outbreak.seederRuns >= 1 ? outbreak.eggs : 0;
+  core.seeder.reserve = Math.min(core.seeder.reserve, eggs); outbreak.capped = true;
+}
+
+/** True once the dawn of the nest's night has come: the nest vanishes, without victory nor defeat. */
+export function infestationOutbreakOverV1(outbreak: InfestationOutbreakV1, absoluteHour: number): boolean {
+  return Number.isFinite(absoluteHour) && absoluteHour >= outbreak.dawnHour;
+}
+
+/** (b) Whether a rite that just ended holds the Night of the Seeding (doc section 2): a rite of the menu (never a nest of
+ * the free hunt), won by the purge of the island, and only while the flag is not set (once). The rank (Blooded) belongs
+ * to the campaign's save: the chronology checks it (`infestationCampaignEntryV1`), The Isles cannot see it. */
+export function infestationCampaignQualifiesV1(rules: InfestationChronologyRulesV1, end: {result: string; reason: string; event: boolean; flags: readonly string[]}): boolean {
+  const q = rules.campaign.qualifies;
+  if (end.event || (rules.campaign.once && end.flags.includes(rules.campaign.flag))) return false;
+  return end.result === q.result && q.reasons.includes(end.reason);
+}
+
+/** The season the rite plays in: the season of the world when the game knows it and the mode allows it, else the default.
+ * No rule of the kit or the doc gives the season an effect yet: it is carried through to the settings of the game
+ * (InfestationSettingsV1.season), where a later rule may read it. */
+export function infestationSeasonV1(allowed: readonly string[], world: string | null | undefined, fallback: string): string {
+  return world && allowed.includes(world) ? world : fallback;
+}
+
+/** The campaign flags the mode set in the raw Isles profile (`infestationCampaignFlagsV1` of yautja.isles.profile.v1), read
+ * without trusting it: anything else gives none. The chronology of the campaign passes them to `infestationCampaignEntryV1`. */
+export function infestationCampaignFlagsOfV1(raw: string | null | undefined): string[] {
+  try {
+    const flags = raw ? (JSON.parse(raw) as {infestationCampaignFlagsV1?: unknown} | null)?.infestationCampaignFlagsV1 : null;
+    return Array.isArray(flags) ? flags.filter((flag): flag is string => typeof flag === "string" && flag.length > 0 && flag.length <= 64).slice(0, 8) : [];
+  } catch { return []; }
 }

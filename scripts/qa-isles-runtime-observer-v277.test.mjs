@@ -43,6 +43,8 @@ function fixture() {
   };
   const frame=(complete=true)=>{
     let seenTimestamp=null,seenThis=null;
+    // The callback receiver itself is asserted: it must stay the window passed by the observer.
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
     const handle=window.requestAnimationFrame(function(timestamp){seenTimestamp=timestamp;seenThis=this;if(complete)model.render++;return 'native-callback-result';});
     assert.equal(pending.size,1,'the observer must not create another animation loop');
     const callback=pending.get(handle);pending.delete(handle);
@@ -131,4 +133,27 @@ test('an asynchronous channel needs a later active render to form a positive spa
   assert.equal(record.playbackStarts.remote.source,'first-active-native-render');
   assert.equal(record.playbackStarts.remote.epochMs,1_001_400);
   assert.equal(record.playbackSpan.throughEpochMs,1_001_600);
+});
+
+test('render hooks run once per completed render, after its update is recorded, and can be released',()=>{
+  const f=fixture(),seen=[];
+  const release=f.observer.afterRender(()=>{const update=f.observer.lastObservedUpdate();seen.push({index:update.renderIndex,finishedAt:update.callbackFinishedAt,now:f.model.now});});
+  assert.equal(typeof release,'function');
+  f.frame(false);assert.deepEqual(seen,[],'a frame without a completed render must not call a barrier hook');
+  f.model.now=1400;f.frame();
+  assert.deepEqual(seen,[{index:1,finishedAt:1400,now:1400}],'the hook sees the update completed in the same frame callback');
+  release();f.model.now=1500;f.frame();assert.equal(seen.length,1);
+  assert.equal(f.observer.report().errors.length,0);
+});
+
+test('render hooks are bounded and isolate a failing hook',()=>{
+  const f=fixture(),releases=[];let calls=0;
+  releases.push(f.observer.afterRender(()=>{throw new Error('broken QA hook');}));
+  for(let i=1;i<8;i++)releases.push(f.observer.afterRender(()=>{calls++;}));
+  assert.ok(releases.every(release=>typeof release==='function'));
+  assert.equal(f.observer.afterRender(()=>{}),null,'a ninth simultaneous hook is refused');
+  assert.equal(f.observer.afterRender('not a function'),null);
+  f.frame();assert.equal(calls,7);assert.equal(f.observer.report().errors.length,1);
+  assert.equal(f.observer.report().updates.length,1,'a failing hook cannot remove the completed update');
+  releases[0]();assert.equal(typeof f.observer.afterRender(()=>{}),'function');
 });
