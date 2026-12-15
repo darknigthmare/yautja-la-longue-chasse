@@ -53,7 +53,7 @@ try {
   for (const viewport of viewports) {
     const mobile = viewport.width < 600;
     const context = await browser.newContext({ viewport, hasTouch: mobile, isMobile: mobile, reducedMotion: "reduce" });
-    const trace = { viewport, touchEmulated: mobile, physicalTouchDevice: false, systems: [], routes: [], contactsPassed: [], gestures: 0, disabledAtDistance: 0, reloads: 0, captures: [], profilePreserved: false };
+    const trace = { viewport, touchEmulated: mobile, physicalTouchDevice: false, systems: [], routes: [], contactsPassed: [], corridorHits: [], gestures: 0, disabledAtDistance: 0, reloads: 0, captures: [], profilePreserved: false };
     report.contexts.push(trace);
     const fixture = okavangoAdmissionV171();
     await context.addInitScript(({ save, fleet, fleetKey, storageKey }) => {
@@ -91,8 +91,28 @@ try {
     async function openDrawer(id) {
       const drawer = page.locator('[data-stellar-drawer="' + id + '"]');
       if (await drawer.getAttribute("data-open") !== "true") {
-        await page.locator('[data-stellar-rail="' + id + '"]').click();
+        const rail = page.locator('[data-stellar-rail="' + id + '"]');
+        if (id === "couloirs" && await page.locator('[data-stellar-drawer="capteurs"][data-open="true"]').count()) {
+          // Measure before closing Capteurs. A successful click afterwards would
+          // otherwise conceal an overlap between the sensors and the HUD.
+          const hit = await rail.evaluate(async button => {
+            // Let the measured HUD height reach the drawer through ResizeObserver.
+            await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+            const rect = button.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const target = document.elementFromPoint(x, y);
+            return { x, y, clickable: !button.disabled && button.contains(target),
+              target: target?.tagName, className: target?.getAttribute("class") };
+          });
+          trace.corridorHits.push(hit);
+          assert(hit.clickable, viewport.width + " px · Couloirs inaccessible depuis Capteurs " + JSON.stringify(hit));
+        }
+        // Use the visible close control before switching tools at every width.
+        await closeDrawers();
+        await rail.click();
         await page.locator('[data-stellar-drawer="' + id + '"][data-open="true"]').waitFor();
+        assert.equal(await rail.getAttribute("aria-expanded"), "true", id);
       }
     }
     async function closeDrawers() {
@@ -102,6 +122,7 @@ try {
         const id = await drawer.getAttribute("data-stellar-drawer");
         await drawer.locator("[data-stellar-drawer-close]").click();
         await page.locator('[data-stellar-drawer="' + id + '"][data-open="true"]').waitFor({ state: "detached" });
+        await page.locator('[data-stellar-drawer="' + id + '"]').waitFor({ state: "hidden" });
       }
     }
 
@@ -337,6 +358,7 @@ try {
     assert.equal(trace.gestures, 90);
     assert.equal(trace.disabledAtDistance, 90);
     assert.equal(trace.routes.length, 24);
+    assert.equal(trace.corridorHits.length, itinerary.length - 1, "Couloirs contrôlé depuis chacun des 17 systèmes distants.");
     assert.equal(trace.contactsPassed.length, 7);
     assert.equal(final.currentSystemId, itinerary.at(-1));
     await reloadMap(final.currentSystemId);

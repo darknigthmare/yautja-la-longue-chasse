@@ -1195,6 +1195,15 @@ export default function GalaxyMapPanel({
     const root = rootRef.current;
     const stage = stageRef.current;
     if (!root || !stage) return;
+    // On a narrow screen the drawer rail is below the title. Measure its
+    // resting height before reading the drawers, including wrapping and zoom.
+    const bar = root.querySelector<HTMLElement>("[data-stellar-hud-bar]");
+    if (bar) {
+      const height = bar.offsetHeight + "px";
+      if (root.style.getPropertyValue("--sah-bar-height") !== height) {
+        root.style.setProperty("--sah-bar-height", height);
+      }
+    }
     const origin = stage.getBoundingClientRect();
     const relative = (box: DOMRect): StellarRectV1 => ({
       left: Math.round(box.left - origin.left), top: Math.round(box.top - origin.top),

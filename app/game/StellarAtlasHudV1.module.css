@@ -701,7 +701,18 @@
   .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] { top: calc(var(--sah-top-band) + 52px); }
 }
 @media (max-width: 640px) {
-  .bar { flex-direction: column; }
+  .bar { flex-direction: column; align-items: stretch; gap: var(--sah-space-1); }
+  .place { min-width: 0; padding-block: 2px; }
+  .place > div { flex: 1; }
+  .place h1 { max-width: 100%; font-size: var(--sah-text-md); }
+  .place p { display: none; }
+  .crumbs { flex-wrap: nowrap; }
+  .crumbs button { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .rail { flex-wrap: wrap; justify-content: space-between; padding: 0; }
+  .drawer:not([data-edge="bottom"]),
+  .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] {
+    top: calc(var(--sah-top-band) + var(--sah-bar-height, 124px) + var(--sah-space-2));
+  }
   .drawer[data-edge="left"], .drawer[data-edge="right"] { right: 8px; left: 8px; width: auto; }
   .root[data-side-edge] .drawer[data-edge="bottom"] { right: var(--sah-space-3); left: var(--sah-space-3); }
   .root[data-bottom-open="true"] .drawer:not([data-edge="bottom"]) { bottom: calc(var(--sah-bottom-height) + var(--sah-space-6)); }
