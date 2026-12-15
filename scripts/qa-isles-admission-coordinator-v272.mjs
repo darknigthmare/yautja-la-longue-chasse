@@ -74,11 +74,11 @@ export function installIslesAdmissionCoordinatorV272() {
       const barrierRender = {token: initial?.renderToken ?? 0, generation: initial?.completedRenderGeneration ?? 0, index: initial?.completedRenderIndex ?? 0};
       return new Promise((resolve, reject) => {
         const timer = setTimeout(() => {
-          if (pending?.id === id) { pending = null; reject(new Error("No current completed observer render admitted the single QA request")); }
+          if (pending?.id === id) { pending = null; release?.(); reject(new Error("No current completed observer render admitted the single QA request")); }
         }, 15000);
         pending = {id, resolve, reject, timer};
         const afterFrame = () => {
-          if (pending?.id !== id) return;
+          if (pending?.id !== id) { release(); return; }
           const state = snapshot(), elapsed = state && state.completedAt !== null ? state.now - state.completedAt : Infinity;
           const newRender = state && state.completedRenderIndex > barrierRender.index &&
             (state.completedRenderGeneration !== barrierRender.generation || state.completedRenderToken > barrierRender.token);
@@ -86,15 +86,19 @@ export function installIslesAdmissionCoordinatorV272() {
           // barrier. The render must complete after this call and the capture.
           if (!state || state.paused || state.hidden || !state.audio.peers[0]?.ready ||
             !state.pose?.fresh || !state.pose.frame || !newRender || state.completedAt <= barrierAt || state.lastUpdateMs < state.completedUpdateMs ||
-            !Number.isFinite(elapsed) || elapsed < 0 || elapsed > 250) {
-            requestAnimationFrame(afterFrame); return;
-          }
+            !Number.isFinite(elapsed) || elapsed < 0 || elapsed > 250) return;
+          release(); release = () => {};
           push(trace.requests, {id, cue, barrierAt, barrierRender, requestedAt: performance.now(), updateAgeMs: elapsed, state});
           // Exactly one publication request. No retry if the real protocol or
           // audio channel rejects it; the behavioral assertion must still fail.
           channel.postMessage({kind: "request", id, cue});
         };
-        requestAnimationFrame(afterFrame);
+        // Checked by the runtime observer right after each completed render, in that
+        // frame callback, so the request leaves before the next draw. A RAF poll
+        // ordered before the game's deferred frame request would only see the previous
+        // image and send while the next one is drawn. Same conditions, same 250 ms bound.
+        let release = window.__islesRuntimeTraceV272?.afterRender?.(afterFrame) ?? null;
+        if (!release) { pending = null; clearTimeout(timer); reject(new Error("The runtime observer render hook is unavailable")); }
       });
     },
     report: () => trace,
