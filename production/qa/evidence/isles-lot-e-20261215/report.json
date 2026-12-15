@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "story": "ISLES-LOT-E",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "steps": [
+  {
+   "step": "zone interdite ouverte et gardée",
+   "zone": "1S.5",
+   "label": "Zone militaire cachée",
+   "island": "redmesa",
+   "alert": 2,
+   "posts": [
+    {
+     "id": "poste:1S.5:0",
+     "type": "militaire",
+     "m": 21
+    },
+    {
+     "id": "poste:1S.5:1",
+     "type": "militaire",
+     "m": 33
+    },
+    {
+     "id": "poste:1S.5:6",
+     "type": "chien",
+     "m": 33
+    },
+    {
+     "id": "poste:1S.5:2",
+     "type": "militaire",
+     "m": 59
+    },
+    {
+     "id": "poste:1S.5:3",
+     "type": "militaire",
+     "m": 71
+    },
+    {
+     "id": "poste:1S.5:4",
+     "type": "militaire",
+     "m": 74
+    },
+    {
+     "id": "poste:1S.5:5",
+     "type": "chien",
+     "m": 51
+    }
+   ],
+   "squads": [
+    {
+     "key": "s1",
+     "leader": "poste:1S.5:4",
+     "roles": {
+      "poste:1S.5:4": "chef",
+      "74:586:d:0:0": "couverture",
+      "74:586:d:0:1": "flanc-gauche",
+      "poste:1S.5:3": "flanc-droit"
+     }
+    },
+    {
+     "key": "s2",
+     "leader": "74:588:d:0:0",
+     "roles": {
+      "74:588:d:0:0": "chef",
+      "74:588:d:0:1": "couverture",
+      "74:588:d:0:2": "flanc-gauche"
+     }
+    },
+    {
+     "key": "s3",
+     "leader": "75:588:d:0:2",
+     "roles": {
+      "75:588:d:0:2": "chef",
+      "poste:1S.5:0": "couverture"
+     }
+    },
+    {
+     "key": "s4",
+     "leader": "poste:1S.5:1",
+     "roles": {
+      "poste:1S.5:1": "chef",
+      "poste:1S.5:2": "couverture"
+     }
+    }
+   ],
+   "log": [
+    "Renforts : 6 (armee)",
+    "Zone interdite : Zone militaire cachée · alerte 2",
+    "Renforts : 3 (armee)",
+    "Renforts : 5 (armee)"
+   ]
+  },
+  {
+   "step": "pièges : alerte jusqu’à 5, bouclage",
+   "climb": [
+    {
+     "alert": 3,
+     "health": 160
+    },
+    {
+     "alert": 5,
+     "health": 147
+    }
+   ],
+   "lockdown": {
+    "island": "redmesa",
+    "since": 21.750000000000046,
+    "tier": 0,
+    "serial": 1
+   },
+   "drones": 2,
+   "log": [
+    "Fil tendu : un piège a donné l'alarme",
+    "ARGOS boucle l'île : personne n'en sort.",
+    "ARGOS · Bouclage",
+    "Renforts : 5 (armee)"
+   ]
+  },
+  {
+   "step": "palier de la traque, carte",
+   "lockdown": {
+    "island": "redmesa",
+    "since": 21.750000000000046,
+    "tier": 1,
+    "serial": 1
+   },
+   "drones": 2,
+   "wave": [
+    {
+     "id": "argos:1:1:0",
+     "type": "argos",
+     "state": "search"
+    }
+   ],
+   "marks": {
+    "drones": 2,
+    "sensors": 6
+   },
+   "health": 160,
+   "log": [
+    "Le vent porte votre odeur : hibou grand-duc flaire l’air.",
+    "Envol : hibou grand-duc",
+    "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+    "ARGOS · Ratissage : 4 agents lâchés"
+   ]
+  },
+  {
+   "step": "vague d’ARGOS",
+   "wave": [
+    {
+     "id": "argos:1:1:0",
+     "type": "argos",
+     "state": "search"
+    }
+   ],
+   "alert": 5,
+   "lockdown": {
+    "island": "redmesa",
+    "since": 21.750000000000046,
+    "tier": 1,
+    "serial": 1
+   },
+   "log": [
+    "Le vent porte votre odeur : hibou grand-duc flaire l’air.",
+    "Envol : hibou grand-duc",
+    "Battue à Hollowpine : chasseurs et chiens dans la montagne et le parc.",
+    "ARGOS · Ratissage : 4 agents lâchés"
+   ]
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-zone-interdite-ouverte-gardee.jpg",
+   "sha256": "7cd9f59ec92fb0ee1ffb5de268a98f11c20b080dcb1d425c8366f2851137f3b0"
+  },
+  {
+   "file": "02-carte-drones-capteurs-bouclage.jpg",
+   "sha256": "adc4fdc99c1f2b8cf9a2abd132af281530353ab506a9f4ffabc197c798f4836f"
+  },
+  {
+   "file": "03-vague-argos-et-journal.jpg",
+   "sha256": "8276afa3d46363925552e485b1e7b33db0e95984449569cc1057ea80f33aba83"
+  }
+ ],
+ "errors": []
+}
