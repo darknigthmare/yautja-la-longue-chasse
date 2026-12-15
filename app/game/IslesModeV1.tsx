@@ -298,6 +298,11 @@ import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/is
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
+// ISLES-LOT-A (LD3, LD10): notches of the stands seen through the Bio-mask, cues of the hunt only in context.
+import reperesJson from "./data/islesLieuxReperesV1.json";
+import {islesAffutsDeChasseV1, islesEntailleCouleurV1, islesEntaillesV1, islesEntaillesVisiblesV1, islesRepereVisibleV1,
+  type IslesEntailleV1, type IslesEntaillesRulesV1, type IslesReperesV1} from "./isles/islesLieuxReperesV1";
+import {islesTerrainHuntingGroundsV1, type IslesTerrainHuntRulesV1} from "./isles/islesTerrainPlacesV1";
 
 type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
 /** The archipelago and the living world of the Bible (step B): Nihon added east of Calder, the fauna decisions and the
@@ -2374,6 +2379,28 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const lineClear=(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number})=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover);
     const eyeClear=(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number})=>lineClear({...a,y:a.y+.7},{...b,y:b.y+.7});
     const groundHeight=(x:number,z:number)=>match?(map.bases?groundAtV1(map,...tileAtV1(map,x,z)):0):heightAtV1(map,...tileAtV1(map,x,z));
+    // LD3 (ISLES-LOT-A): notches of the hunting grounds, drawn once, and of the perches around the hunter, drawn when his tile changes.
+    const entaillesRules=reperesJson.entailles as unknown as IslesEntaillesRulesV1,entaillesInterdits=verticalite.interdits.stamps;
+    const entaillesPerchProps=new Set(Object.values(verticalite.structures).map(spec=>spec.prop));
+    const entailleSupport=(x:number,z:number)=>!!archipelago&&entaillesRules.supports.includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind);
+    let entaillesChasse:IslesEntailleV1[]|null=null,entaillesTile="",entaillesPerchoirs:IslesEntailleV1[]=[];
+    const entaillesAutour=():IslesEntailleV1[]=>{
+      if(!archipelago)return [];
+      entaillesChasse??=islesAffutsDeChasseV1(islesTerrainHuntingGroundsV1(natureJson.huntingGrounds as unknown as IslesTerrainHuntRulesV1,archipelagoJson as unknown as IslesArchipelagoSourceV1),
+        id=>archipelago.sites.find(site=>site.id===id)?.stamp??null).flatMap(affut=>islesEntaillesV1(entaillesRules,affut,archipelagoJson.seed,entaillesInterdits,entailleSupport));
+      const [tx,tz]=tileAtV1(map,actor.x,actor.z),key=tx+":"+tz;
+      if(key!==entaillesTile&&map.sample){
+        entaillesTile=key;entaillesPerchoirs=[];
+        const reach=Math.ceil((entaillesRules.porteeMetres+entaillesRules.distanceMetres[1])/map.tileMeters);
+        for(let dz=-reach;dz<=reach;dz++)for(let dx=-reach;dx<=reach;dx++){
+          const prop=(map.sample(tx+dx,tz+dz) as {prop?:string}).prop;
+          if(prop&&entaillesPerchProps.has(prop))entaillesPerchoirs.push(...islesEntaillesV1(entaillesRules,{id:"perchoir:"+(tx+dx)+":"+(tz+dz),
+            x:(tx+dx+.5)*map.tileMeters,z:(tz+dz+.5)*map.tileMeters},archipelagoJson.seed,entaillesInterdits,entailleSupport));
+        }
+      }
+      const near=entaillesRules.porteeMetres+entaillesRules.distanceMetres[1];
+      return entaillesPerchoirs.concat(entaillesChasse.filter(mark=>Math.abs(mark.x-actor.x)<near&&Math.abs(mark.z-actor.z)<near));
+    };
     const supportGround=(x:number,z:number)=>{const [tx,tz]=tileAtV1(map,x,z);return tx>=0&&tz>=0&&tx<map.width&&tz<map.depth&&isWalkableV1(map,tx,tz)&&kindAtV1(map,tx,tz)!=="water"?groundHeight(x,z):null;};
     const biomaskInput=(currentActor=actor):IslesBiomaskInputV1=>({actor:{...currentActor,health:health()},paused:pausedNow,groundAt:supportGround,clear:lineClear,
       busy:currentActor.swimming||currentActor.wading||!!living?.riding||equipment.healRemaining>0||equipment.melee.phase!=="idle"||
@@ -4223,6 +4250,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(maskWorn&&field.wristcomp.pin){const pin=field.wristcomp.pin;list.push({id:"wristcomp-pin",kind:"marker",x:pin.x,y:groundHeight(pin.x,pin.z),z:pin.z,facing:0,color:"#75f5c2"});}
       for(const stash of field.stashes)list.push({id:"field-stash:"+stash.specimenId,kind:"piece",...stash,facing:0,signature:{material:"corpse",heat:.1}});
       if(maskWorn&&vision!=="normal")for(const track of field.tracks)if(Math.hypot(track.x-actor.x,track.z-actor.z)<18&&track.intensity>.01)list.push({...track,id:"field-track:"+track.id,kind:"projectile",y:track.y+.06,facing:0,size:[.07,.03,.07],color:"#c8d8a4",signature:{material:"terrain",heat:.2}});
+      // LD3: the old notches of other hunters near a stand or a perch, only through the Bio-mask and from close.
+      if(archipelago&&!inside&&maskWorn&&vision!=="normal")for(const mark of islesEntaillesVisiblesV1(entaillesRules,entaillesAutour(),{maskWorn,vision,x:actor.x,z:actor.z,}))
+        for(const [index,trait] of mark.traits.entries())list.push({id:mark.id+":"+index,kind:"projectile",x:mark.x+Math.sin(mark.yaw)*trait.offset,y:groundHeight(mark.x,mark.z)+mark.hauteur,
+          z:mark.z+Math.cos(mark.yaw)*trait.offset,facing:mark.yaw,size:[.02,trait.longueur,.03],color:islesEntailleCouleurV1(entaillesRules,mark),signature:{material:"terrain",heat:.12}});
       for(const projectile of equipment.projectiles)list.push({id:"arsenal:"+projectile.id,kind:"projectile",x:projectile.x,y:projectile.y,z:projectile.z,
         facing:Math.atan2(projectile.vx,projectile.vz),color:WEAPON_BY_ID[projectile.weapon].color,size:[projectile.dropped?.16:.11,.1,.1],
         signature:huntProjectileVisionV276({weaponId:projectile.weapon,weaponModelId:projectile.weaponModelId,spentPickup:projectile.dropped})});
@@ -4390,6 +4421,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if (free) {
         list.push(...fixed);
         const near = (p: {x: number; z: number}) => Math.hypot(p.x - actor.x, p.z - actor.z) < 120;
+        // LD10: a cue of the hunt shows through the Bio-mask, near enough (islesLieuxReperesV1.json `reperes`); no permanent marker.
+        const repere = (kind: string, p: {x: number; z: number}) => islesRepereVisibleV1(reperesJson as unknown as IslesReperesV1, kind,
+          {maskWorn, vision, distance: Math.hypot(p.x - actor.x, p.z - actor.z)});
         for (const npc of free.npcs) {
           if (!near(npc)) continue;
           if (npc.role === "helicopter") { list.push({id: npc.id, kind: "beacon", x: npc.x, y: 0, z: npc.z, facing: 0}); continue; }
@@ -4401,11 +4435,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         }
         freeRules.fragments.forEach((fragment, i) => {
           const p = markerPoint("fragments", i);
-          if (!free.profile.fragments.includes(fragment.id) && near(p)) list.push({id: "fragment-" + i, kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#ffb547"});
+          if (!free.profile.fragments.includes(fragment.id) && repere("fragment", p)) list.push({id: "fragment-" + i, kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#ffb547"});
         });
         const m = free.mission;
-        if (m.stage === "traces") m.traces.forEach((done, i) => { if (!done) { const p = markerPoint("traces", i); list.push({id: "trace-" + i, kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#7fe3ff"}); } });
-        if (m.stage === "radio") { const p = markerPoint("radio", 0); list.push({id: "radio", kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#ff5a3c"}); }
+        if (m.stage === "traces") m.traces.forEach((done, i) => { const p = markerPoint("traces", i); if (!done && repere("trace", p)) { list.push({id: "trace-" + i, kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#7fe3ff"}); } });
+        if (m.stage === "radio") { const p = markerPoint("radio", 0); if (repere("radio", p)) list.push({id: "radio", kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#ff5a3c"}); }
         if (m.stage !== "none") m.carcasses.forEach((done, i) => {
           if (!done) { const p = markerPoint("carcassCircle", i); list.push({id: "carcass-" + i, kind: "animal", model: "sanglier", x: p.x, y: 0, z: p.z, facing: i, downed: true}); }
         });
@@ -4413,11 +4447,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const p = markerPoint("trialRings", Math.min(free.trial.index, map.markers.trialRings.length - 1));
           list.push({id: "ring", kind: "marker", x: p.x, y: 7.2, z: p.z, facing: 0, color: "#7dff8a"});
         } else if (near(markerPoint("site:epreuve", 0))) {
-          const p = markerPoint("site:epreuve", 0); list.push({id: "trial-start", kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#7dff8a"});
+          const p = markerPoint("site:epreuve", 0); if (repere("epreuve-depart", p)) list.push({id: "trial-start", kind: "marker", x: p.x, y: 0, z: p.z, facing: 0, color: "#7dff8a"});
         }
         const lair = markerPoint("repaireEntry", 0);
-        if (near(lair)) list.push({id: "lair", kind: "marker", x: lair.x, y: 0, z: lair.z, facing: 0, color: "#b48cff"});
-        free.drops.forEach((drop, i) => list.push({id: "drop-" + i, kind: "marker", x: drop.x, y: 0, z: drop.z, facing: 0, color: "#ff5a3c"}));
+        if (repere("repaire", lair)) list.push({id: "lair", kind: "marker", x: lair.x, y: 0, z: lair.z, facing: 0, color: "#b48cff"});
+        free.drops.forEach((drop, i) => { if (repere("largage", drop)) list.push({id: "drop-" + i, kind: "marker", x: drop.x, y: 0, z: drop.z, facing: 0, color: "#ff5a3c"}); });
       }
       for(const body of field.bodies){const entityId=body.id.startsWith("person:")?(match?.city?"city:"+body.id.slice(7):body.id.slice(7)):body.id.startsWith("animal:")?body.id.slice(7):body.id;
         const index=list.findIndex(e=>e.id===entityId);if(index>=0){if(body.erased)list.splice(index,1);else{Object.assign(list[index],{x:body.x,y:body.y,z:body.z});if(body.hung)list[index].downed=false;}}}
