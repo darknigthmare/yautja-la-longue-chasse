@@ -4639,7 +4639,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const alive = living.deadFor <= 0 && living.health > 0;
           const out = stepIslesInfestationSessionV1(infestation, dt, {hunter: {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z, facing: actor.facing, alive, cloaked: actor.cloaked},
             live: liveBeings, dead: deadBeings, firing: alive && held("KeyY"), raining: !!living.weather && /pluie|orage|tempete/.test(living.weather.type), trackerToggle: first && once("Comma"),
-            maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside, ...(infestationRoom && infestationRoomFrame ? {others: infestationRoom.others(infestationRoomFrame)} : {})});
+            maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside, atForge: atFieldLair(), ...(infestationRoom && infestationRoomFrame ? {others: infestationRoom.others(infestationRoomFrame)} : {})});
           roomStep = out;
           watchInfestation(infestation);
           // The tracker's pulse is paid from the cloak's energy.

@@ -105,6 +105,31 @@ test('le lance-braise brûle un œuf devant le chasseur et se vide', () => {
   assert.ok(session.fire.fuel < 24);
 });
 
+test('le lance-braise se recharge et la forge répare au repaire seulement ; jamais ailleurs', () => {
+  const session = P.createIslesInfestationSessionV1(spec({islandId: 'halcyon-cay'}));
+  const at = P.islesInfestationStartV1(session, world.sites), hunter = {id: 'h', x: at.x, z: at.z, facing: 0, alive: true};
+  session.fire = {fuel: 4, burning: false}; session.wear = {version: 1, blades: {wristblades: 0.4}, armor: 0.5};
+  for (let i = 0; i < 50; i++) P.stepIslesInfestationSessionV1(session, 0.1, {hunter, live: []});
+  assert.equal(session.fire.fuel, 4, 'loin du repaire, rien ne revient');
+  assert.deepEqual([session.wear.blades.wristblades, session.wear.armor], [0.4, 0.5]);
+  assert.equal(P.islesInfestationHudV1(session, hunter).forge, false);
+  for (let i = 0; i < 10; i++) P.stepIslesInfestationSessionV1(session, 0.1, {hunter, live: [], atForge: true});
+  assert.ok(session.fire.fuel > 4, 'au repaire, le carburant revient');
+  assert.ok(session.wear.blades.wristblades > 0.4 && session.wear.armor > 0.5, 'la forge répare');
+  const hud = P.islesInfestationHudV1(session, hunter);
+  assert.equal(hud.forge, true);
+  assert.ok(hud.wear.blade > 0.4 && hud.fire.fuel > 4);
+});
+
+test('une résine qui retient un hôte vivant est épargnée par le lance-braise', () => {
+  const session = P.createIslesInfestationSessionV1(spec({islandId: 'halcyon-cay'}));
+  const game = {hive: {hives: [{alive: true, cocoons: [{x: 10, z: 10}]}, {alive: false, cocoons: [{x: 50, z: 50}]}]}};
+  assert.equal(P.islesInfestationResinHoldsHostV1(game, {x: 11, z: 10}, 2), true);
+  assert.equal(P.islesInfestationResinHoldsHostV1(game, {x: 20, z: 10}, 2), false);
+  assert.equal(P.islesInfestationResinHoldsHostV1(game, {x: 50, z: 50}, 2), false, 'une ruche morte ne retient plus personne');
+  assert.ok(session.game.hive.hives.every(hive => Array.isArray(hive.cocoons)));
+});
+
 test('le chasseur pris s’arrache à force de touches ; une issue a un texte', () => {
   const session = P.createIslesInfestationSessionV1(spec({islandId: 'halcyon-cay', difficulty: 'apprenti'}));
   const at = P.islesInfestationStartV1(session, world.sites);
