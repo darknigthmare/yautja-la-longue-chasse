@@ -499,7 +499,7 @@ export function normalizeIslesBadBloodRivalV1(raw: unknown, rules: IslesBadBlood
     const sign = item as Record<string, unknown>;
     if (!sign || typeof sign !== "object" || typeof sign.id !== "string" || (sign.kind !== "stolen-prey" && sign.kind !== "desecrated-trophy")
       || typeof sign.island !== "string" || !Number.isFinite(sign.x) || !Number.isFinite(sign.z)) return [];
-    return [{id: sign.id.slice(0, 120), kind: sign.kind, island: sign.island.slice(0, 40), zone: text(sign.zone, 20) ?? "", x: sign.x as number, z: sign.z as number,
+    return [{id: sign.id.slice(0, 120), kind: sign.kind as IslesBadBloodSignKindV1, island: sign.island.slice(0, 40), zone: text(sign.zone, 20) ?? "", x: sign.x as number, z: sign.z as number,
       atHour: finite(sign.atHour), text: text(sign.text, 400) ?? "", found: sign.found === true}];
   }).slice(-rules.signs.max * 4) : [];
   const d = (v.duel && typeof v.duel === "object" ? v.duel : {}) as Record<string, unknown>;
