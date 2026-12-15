@@ -251,6 +251,11 @@ import {ISLES_BIBLE_SUITE_UI_V1, islesSuiteCacheLootV1, islesSuiteMarkerColorV1,
 import {ISLES_SUITE_HUNTERS_RULES_V1, islesSuiteTharBossRulesV1} from "./isles/islesBibleSuiteHuntersV1";
 import {ISLES_SUITE_EVENTS_V1} from "./isles/islesBibleSuiteEventsV1";
 import {addIslesSuiteMaterialsV1} from "./isles/islesBibleSuiteRewardsV1";
+// ISLES-LOT-L (GD3, GD5): armurerie, échanges entre clans et entretien du vaisseau (islesArmurerieEchangesV1).
+import {ISLES_ARMURERIE_RULES_V1, echangerIslesClanV1, entretenirIslesVaisseauV1, equiperIslesPieceV1, fabriquerIslesPieceV1, islesArmurerieEffetsV1, islesArmurerieVideV1,
+  islesArmurerieVueV1, islesVaisseauEtatV1, normalizeIslesArmurerieV1, retirerIslesPieceV1, servirIslesClanV1, synchroniserIslesArmurerieV1, vieillirIslesVaisseauV1,
+  volIslesVaisseauV1, type IslesArmurerieSaveV1, type IslesArmurerieVueV1} from "./isles/islesArmurerieEchangesV1";
+import {IslesArmureriePanelV1, type IslesArmurerieCommandV1} from "./isles/IslesArmureriePanelV1";
 import {createIslesBibleSuiteUiV1, islesBibleSuiteEntitiesV1, islesBibleSuitePanelViewV1, islesBibleSuiteUiStepV1, islesSuiteQualityV1, type IslesBibleSuiteHudV1,
   type IslesBibleSuitePanelViewV1, type IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
 import IslesBibleSuitePanel, {IslesBibleSuiteStrip, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
@@ -555,6 +560,8 @@ interface HudV1 {
     suite?: {hud: IslesBibleSuiteHudV1; panel: IslesBibleSuitePanelViewV1 | null; quality: IslesSuiteQualityV1} | null;
     /** The nearest track read in words (islesVieFaunaV1), when the hunter stands on one. */
     track?: string | null;
+    /** ISLES-LOT-L: the armoury, the trades with the neighbouring clans and the ship's wear (islesArmurerieEchangesV1). */
+    armurerie?: IslesArmurerieVueV1 | null;
     /** The scan of the nearest resident, the shops of the zone and what the island knows of the hunter (islesVieResidentsV1). */
     vieLines?: string[]};
 }
@@ -716,6 +723,9 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const discardExitSaveRef=useRef(false);
   const [blockedExitV3,setBlockedExitV3]=useState<"quit"|"restart"|null>(null);
   const [fieldOpen,setFieldOpen]=useState(false),[supportOpen,setSupportOpen]=useState(false);
+  /** ISLES-LOT-L: the armoury panel (opened from the clan drawer) and its orders, applied by the play loop at a lair. */
+  const [armurerieOpen,setArmurerieOpen]=useState(false);
+  const armurerieCommandRef=useRef<(command:IslesArmurerieCommandV1)=>void>(()=>{});
   const resumeRef=useRef<HTMLButtonElement>(null);
   const photoWasPaused=useRef(false);
   useEffect(()=>{if(paused)resumeRef.current?.focus();},[paused]);
@@ -782,7 +792,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
   const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
 
-  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
+  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
     [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
 
@@ -920,6 +930,9 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     </aside> : null}</details>
     {w?.bible ? <div className={styles.clanDrawer} data-isles-hud-drawer-panel="clan"><IslesBiblePanel bible={w.bible} paused={paused} onCommand={command => bibleCommandRef.current(command)} /></div> : null}
     {w?.suite ? <IslesBibleSuiteStrip hud={w.suite.hud} /> : null}
+    {w?.armurerie ? <button type="button" className={styles.armurerieToggle} data-isles-armurerie-toggle aria-expanded={armurerieOpen} onClick={() => setArmurerieOpen(open => !open)}>Armurerie</button> : null}
+    {w?.armurerie && armurerieOpen ? <IslesArmureriePanelV1 value={w.armurerie} paused={paused} onCommand={command => armurerieCommandRef.current(command)}
+      onClose={() => { setArmurerieOpen(false); canvasRef.current?.focus({preventScroll: true}); }} /> : null}
     {w?.suite ? <button type="button" className={styles.suiteToggle} data-isles-suite-toggle aria-expanded={suitePanelOpen} onClick={() => setSuitePanelOpen(open => !open)}>Bible</button> : null}
     {w?.suite?.panel && suitePanelOpen ? <IslesBibleSuitePanel view={w.suite.panel} quality={w.suite.quality} paused={paused} onCommand={command => suiteCommandRef.current(command)}
       onClose={() => { setSuitePanelOpen(false); canvasRef.current?.focus({preventScroll: true}); }} /> : null}
@@ -1101,6 +1114,7 @@ interface IslesPlayEffectEnvV1 {
   travelRef: RefObject<(x: number, z: number) => void>;
   suitePanelOpenRef: RefObject<boolean>;
   suiteCommandRef: RefObject<(command: IslesBibleSuiteCommandV1) => void>;
+  armurerieCommandRef: RefObject<(command: IslesArmurerieCommandV1) => void>;
   setPaused: Dispatch<SetStateAction<boolean>>;
   setPresentation: Dispatch<SetStateAction<IslesPresentationV1>>;
   setFpsHeldObject: Dispatch<SetStateAction<"weapon" | 0 | 1>>;
@@ -1117,7 +1131,7 @@ interface IslesPlayEffectEnvV1 {
 
 /** The play loop of IslesPlayV1 (scene, input, simulation, network, save), set up when the mode opens; returns its teardown. */
 function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
-  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
+  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
     const canvas = canvasRef.current, labelLayer = labelsRef.current;
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
@@ -1208,6 +1222,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     travelRef.current = (x, z) => {
       if (!archipelago) return;
+      // ISLES-LOT-L (GD5): a grounded ship does not fly; a flight wears it.
+      if (!armurerieVol(armurerieLog)) { setMapOpen(false); return; }
       inside = null;
       const site = [...archipelago.sites].sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
       const to = landing(site.x, site.z);
@@ -1892,6 +1908,45 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return point && {...point, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z))};
     };
     let worldDirty = false;
+    // ISLES-LOT-L (GD3, GD5): the Isles' own equipment, the trades with the neighbouring clans and the ship's wear. The materials are
+    // those of the Bible suite (`suite.rewards.materials`); the state is the profile's optional `armurerieV1`.
+    let armurerie: IslesArmurerieSaveV1 = normalizeIslesArmurerieV1(worldProfile?.armurerieV1);
+    let armurerieKey = "";
+    const armurerieCommands: IslesArmurerieCommandV1[] = [];
+    armurerieCommandRef.current = command => { armurerieCommands.push(command); };
+    const armurerieLegendaires = (livingJson.legendaries as unknown as {id: string; name: string}[]).map(item => ({id: item.id, name: item.name}));
+    const armurerieCtx = () => ({rang: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 1, trophees: worldProfile?.trophies ?? [], legendaires: armurerieLegendaires});
+    const armurerieKeep = (next: IslesArmurerieSaveV1) => {
+      if (next === armurerie) return;
+      armurerie = next;
+      if (worldProfile) { if (islesArmurerieVideV1(next)) delete worldProfile.armurerieV1; else worldProfile.armurerieV1 = next; worldDirty = true; }
+    };
+    const armurerieLog = (text: string) => { if (!living || !text) return; living.log.push(text); if (living.log.length > 4) living.log.shift(); };
+    /** A flight of the ship: refused while it is grounded, else its wear counted. */
+    const armurerieVol = (log: (text: string) => void): boolean => {
+      if (!worldProfile) return true;
+      const flown = volIslesVaisseauV1(armurerie);
+      if (!flown.ok) { log(flown.message); return false; }
+      armurerieKeep(flown.state); if (flown.message) log(flown.message);
+      return true;
+    };
+    /** Trophy timing with the worn pieces (GD3: the trophy is taken faster). */
+    const armurerieTrophyRules = () => ({...trophyRules, seconds: trophyRules.seconds * islesArmurerieEffetsV1(armurerie).priseTrophee});
+    /** An order of the armoury panel: only at a discovered lair (forge, ship's hold and envoys are there). */
+    const applyArmurerieCommand = (command: IslesArmurerieCommandV1, log: (text: string) => void) => {
+      if (!suite || !worldProfile) return;
+      if (!suiteLairHere()) { log("L’armurerie, la forge et les échanges se font au repaire."); return; }
+      const materials = suite.rewards.materials, rang = islesReputationV1(worldProfile, freeRules.reputation), jour = Math.floor(worldHour() / 24), R = ISLES_ARMURERIE_RULES_V1;
+      const r: {state: IslesArmurerieSaveV1; ok: boolean; message: string; materials?: typeof materials} =
+        command.type === "equiper" ? equiperIslesPieceV1(armurerie, R, command.piece)
+          : command.type === "retirer" ? retirerIslesPieceV1(armurerie, R, command.emplacement)
+            : command.type === "fabriquer" ? fabriquerIslesPieceV1(armurerie, R, materials, command.piece)
+              : command.type === "echanger" ? echangerIslesClanV1(armurerie, R, materials, {clan: command.clan, offre: command.offre, jour, rang})
+                : command.type === "servir" ? servirIslesClanV1(armurerie, R, materials, {clan: command.clan, service: command.service, rang})
+                  : entretenirIslesVaisseauV1(armurerie, R, materials);
+      if (r.ok) { armurerieKeep(r.state); if (r.materials) suite = {...suite, rewards: {...suite.rewards, materials: r.materials}}; }
+      log(r.message);
+    };
     /** ISLES-LOT-D (GD8): seconds of play the in-game seasons count (islesMeteoSaisonsV1), kept by the profile. */
     let saisonSeconds = worldProfile?.saisonsV1?.seconds ?? 0;
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
@@ -1984,6 +2039,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // A way noted for the ship (fast travel): the same journey as the map's, to the point.
         const point = suiteOut?.fastTravel.includes(command.point) ? suiteWorld?.points.find(item => item.id === command.point) : null;
         if (!point) { note("Cette voie n’est pas encore notée."); return; }
+        if (!armurerieVol(note)) return;
         inside = null; const to = landing(point.x, point.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.riding = null; cling = null;
         bibleEvents.push({type: "travel", zone: point.zone}); note("Le vaisseau vous dépose : " + point.name + ".");
       } else if (command.type === "market") {
@@ -3271,7 +3327,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (living.deadFor <= 0) {
           const bodies = nearbyTrophyBodies();
           const atLair = lairSites.some(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
-          const taken = stepIslesTrophyV1(living.trophies, trophyRules, {held: held("KeyT")&&!fieldBusy&&living.trophies.carried.length<armor.carryingCapacity, x: actor.x, z: actor.z, time: seconds, atLair,
+          const taken = stepIslesTrophyV1(living.trophies, armurerieTrophyRules(), {held: held("KeyT")&&!fieldBusy&&living.trophies.carried.length<armor.carryingCapacity, x: actor.x, z: actor.z, time: seconds, atLair,
             worldSeconds: worldProfile?.worldSeconds ?? seconds}, bodies, dt);
           living.trophies = worldProfile
             ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
@@ -3759,6 +3815,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           let choice: {annex: string; choice: string} | null = null;
           for (const command of commands) {
             if (command.type === "choice") choice = {annex: command.annex, choice: command.choice};
+            else if (command.type === "callShip" && islesVaisseauEtatV1(armurerie).immobilise) eventLog("Le vaisseau est immobilisé : faites son entretien au repaire avant de l’appeler.");
             else if (command.type === "callShip") {
               const called = islesBibleCallShipV1(bible, {worldSeconds, x: actor.x, z: actor.z, island: islandId || null, openSky: !inside, alert: alertNow,
                 busy: living.deadFor > 0 || !!living.riding, level}, suiteShipLairs());
@@ -3809,6 +3866,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             // The archipelago itself (the streamed map may not hold that ground yet); the passes of the shallows are fords.
             (x, z) => ["water", "ford"].includes((archipelago ? archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))?.kind : kindAtV1(map, ...tileAtV1(map, x, z))) ?? ""))];
           if (e.arrived) {
+            if (!islesVaisseauEtatV1(armurerie).immobilise) armurerieVol(eventLog);
             const centre = zoneAt(e.arrived.zone);
             if (centre) { inside = null; const to = landing(centre.x, centre.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.riding = null; cling = null; }
           }
@@ -3925,6 +3983,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Thar-Kesh, zone points, Grayhaven ruins, onboarding, the siege of Ironhook and the island missions. One input, one output.
         if (suite && worldProfile && suiteWorld) {
           for (const command of suiteCommands.splice(0)) applySuiteCommand(command, note);
+          // ISLES-LOT-L: the ship ages from one game day to the next, the armoury hands over the pieces earned (rank, trophies),
+          // and the orders of its panel apply at a lair.
+          armurerieKeep(vieillirIslesVaisseauV1(armurerie, ISLES_ARMURERIE_RULES_V1, Math.floor(worldHour() / 24)));
+          const armurerieNow = islesReputationV1(worldProfile, freeRules.reputation) + ":" + worldProfile.trophies.length;
+          if (armurerieNow !== armurerieKey) {
+            armurerieKey = armurerieNow;
+            const synced = synchroniserIslesArmurerieV1(armurerie, ISLES_ARMURERIE_RULES_V1, armurerieCtx());
+            armurerieKeep(synced.state); synced.notes.forEach(note);
+          }
+          for (const command of armurerieCommands.splice(0)) applyArmurerieCommand(command, note);
           // G at a discovered lair or at Mara's stall (1N.4) opens the « Bible » sub-panel (services, upgrades, market).
           if (gFree && !inside) {
             const stall = ISLES_SUITE_GRAYHAVEN_RULES_V1.market.spot, c = zoneAt(stall.zone);
@@ -4768,11 +4836,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                 canRead: !!place && (!view.read || view.boardIsland !== place.islandId) && !!islesHuntBoardPlaceV1(huntRules, actor, inside ? null : huntAltar, lairSites, peopleRules.lairs.radiusMeters)};
             })(hunt) : null,
             carried: living?.trophies.carried.length ?? 0, kept: worldProfile?.trophies.length ?? 0,
-            taking: living?.trophies.taking ? living.trophies.taking.progress / trophyRules.seconds : null,
+            taking: living?.trophies.taking ? living.trophies.taking.progress / armurerieTrophyRules().seconds : null,
             trophyHere: living && !living.trophies.taking ? !!islesTrophyTargetV1(living.trophies, trophyRules, nearbyTrophyBodies(), actor) : false,
             vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / armor.maxHealth : 1, log: living?.log.slice() ?? [],
+            armurerie: worldProfile && suite ? islesArmurerieVueV1(armurerie, ISLES_ARMURERIE_RULES_V1, suite.rewards.materials,
+              {...armurerieCtx(), auRepaire: !!suiteLairHere(), jour: Math.floor(worldHour() / 24)}) : null,
             bible: bible && worldProfile && living ? (() => {
               const worldSeconds = worldClock.worldSeconds(seconds), view = islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds});
               const pad = view.ship.pad, open = view.ship.phase === "flying" || (view.ship.phase === "landed" && !!pad && Math.hypot(pad.x - actor.x, pad.z - actor.z) <= 8);
