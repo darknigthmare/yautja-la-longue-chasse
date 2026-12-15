@@ -183,6 +183,8 @@ import {createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunt
 import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
 import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
 import badBloodJson from "./data/islesHunterBadBloodStatusV1.json";
+import honorStyleJson from "./data/islesHonorStyleV1.json";
+import {createIslesHonorStyleMemoryV1, islesHonorStyleNoteV1, judgeIslesHonorStyleV1, type IslesHonorStyleRulesV1} from "./isles/islesHonorStyleV1";
 import annexActorsJson from "./data/islesBibleAnnexActorsV1.json";
 import {createIslesAnnexActorsV1, islesAnnexActorsActiveV1, islesAnnexActorsToWaterV1, stepIslesAnnexActorsV1, type IslesAnnexActorRulesV1, type IslesAnnexActorV1} from "./isles/islesBibleAnnexActorsV1";
 import {ISLES_HUNTER_ENFORCER_BOSS_V1, islesHunterEnforcerBossRulesV1, islesHunterEnforcerGoesV1, islesHunterEnforcerSpawnPointV1, islesHunterEnforcerTrailV1, stepIslesHunterEnforcerV1,
@@ -1745,6 +1747,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let grayScrambled = false, grayBlind = false, grayScramble = {visionOn: true, glitch: 0, minimap: true};
     const bibleEvents: IslesStoryEventV2[] = [], bibleKills: IslesBibleKillV1[] = [], bibleFaults: {kind: string; witnesses: number; place: string}[] = [];
     const bibleCommands: IslesBibleCommandV1[] = [];
+    // Lot I (GD10): the style of each kill of the session — stalk, open duel, massacre (islesHonorStyleV1); never saved.
+    const honorStyleRules = honorStyleJson as unknown as IslesHonorStyleRulesV1;
+    let honorStyle = createIslesHonorStyleMemoryV1();
     let bibleCivil = false, bibleHonorSeen = worldProfile?.honor ?? 0, bibleLairAt = -1, bibleSaved = "", bibleAcc = 0;
     bibleCommandRef.current = command => { if (!pausedNow) bibleCommands.push(command); };
     let cling: IslesHunterClingStateV1 | null = null, swim = createIslesHunterSwimV1(swimRules), grapple = createIslesHunterGrappleV1(), swimFactor = 1;
@@ -2986,17 +2991,21 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               living.residents = islesVieResidentDiedV1(living.residents, human.id, worldHour() / 24);
             }
             if (hit.killed) {
-              const shared = shareKill(human.id, "person", hit.honor, !!hit.fault), gained = bible ? islesBibleHonorGainV1(bible, shared) : shared;
+              const styled = judgeIslesHonorStyleV1(honorStyle, honorStyleRules, {honor: hit.honor, atSeconds: seconds, armed: !!victim?.armed,
+                unseen: !seenByOthers && !victim?.seeing, duel: victim?.state === "combat" && !actor.cloaked, fault: !!hit.fault});
+              honorStyle = styled.memory;
+              const shared = shareKill(human.id, "person", styled.verdict.honor, !!hit.fault), gained = bible ? islesBibleHonorGainV1(bible, shared) : shared;
               living.honor += gained;
               if (!hit.fault && hit.honor > 0) huntKills.push({target: islesHuntKillTargetV1(huntRules, hit.type ?? ""), weapon: impact.melee ? "blade" : "plasma", seen: seenByOthers, person: human.id});
               if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
               if (worldProfile) {
                 worldProfile.honor = Math.max(0, worldProfile.honor + gained);
-                if (hit.fault) { worldProfile.faults += 1; worldProfile.reputationPenalty += 1; }
+                // With the Bible, the graduated code (lot I, GD2) decides the blame and the exile that follow the loss of honour.
+                if (hit.fault && !bible) { worldProfile.faults += 1; worldProfile.reputationPenalty += 1; }
                 worldDirty = true;
               }
-              note(hit.fault ? "Faute grave : " + hit.label + " n’était pas armé · honneur " + hit.honor
-                : hit.honor > 0 ? hit.label + " abattu · honneur + " + gained
+              note(hit.fault ? (bible ? "Faute : " : "Faute grave : ") + hit.label + " n’était pas armé · honneur " + hit.honor
+                : hit.honor > 0 ? hit.label + " abattu · honneur + " + gained + islesHonorStyleNoteV1(styled.verdict)
                 : peopleRules.types[hit.type ?? ""]?.dog ? hit.label + " abattu · ni honneur ni faute" : hit.label + " abattu : il se défendait, aucun honneur");
             } else note(hit.label + " touché");
           }else if(impact.targetId.startsWith("annex:")){
@@ -3042,7 +3051,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const unseen = !living.people.people.some(person => !person.dead && person.seeing);
             // A forbidden kill (a young, a mother with young, a protected species) brings none of the honour of its species.
             const worth = hit.killed && !faultHonor ? islesHuntHonorV1(hit.honor, {blade: impact.melee&&(!impact.source||impact.source==="hunter"), unseen}, freeRules.honor) : 0;
-            const shared = hit.killed ? shareKill(target.id, "animal", worth, false) : 0, gained = bible ? islesBibleHonorGainV1(bible, shared) : shared;
+            const styledBeast = hit.killed ? judgeIslesHonorStyleV1(honorStyle, honorStyleRules, {honor: worth, atSeconds: seconds, armed: false, unseen, duel: false, fault: false}) : null;
+            if (styledBeast) honorStyle = styledBeast.memory;
+            const shared = hit.killed ? shareKill(target.id, "animal", styledBeast?.verdict.honor ?? 0, false) : 0, gained = bible ? islesBibleHonorGainV1(bible, shared) : shared;
             if (hit.killed) { const body = living.fauna.animals.find(animal => animal.id === target.id);
               bibleKills.push({id: target.id, kind: "animal", type: hit.species ?? "", x: body?.x ?? actor.x, z: body?.z ?? actor.z, blade: impact.melee, armed: false, honor: worth,
                 label: name, fault: false, seen: !unseen, ...(legend ? {legendary: legend.id} : {})}); }
@@ -3050,7 +3061,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: worth, place: placeLabel()});
             if (hit.killed && worth > 0 && hit.species) huntKills.push({target: hit.species, weapon: impact.melee ? "blade" : "plasma", seen: !unseen});
             if (hit.killed) realtime?.send({type: "kill", target: target.id, kind: "animal"});
-            if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur")); } else note(name + " touché");
+            if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur") + (styledBeast ? islesHonorStyleNoteV1(styledBeast.verdict) : "")); } else note(name + " touché");
           }
           if(impact.targetId!=="boss")confirmWeaponHitV284(impact,before);
         }
@@ -4745,6 +4756,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (patch.beastHit) grayBeastHits.push({blade: false, ...patch.beastHit});
         },
         biblePatch: (patch: Partial<NonNullable<typeof bible>>) => { if (bible) bible = {...bible, ...patch}; },
+        // QA (lot I): the fault of an unarmed kill as the kill writes it (its loss of honour at the blow, then the graduated code).
+        honorFault: (witnesses = 1) => { bibleFaults.push({kind: "unarmed-kill", witnesses, place: placeLabel()});
+          if (living && worldProfile) { living.honor += peopleRules.code.faultHonor; worldProfile.honor = Math.max(0, worldProfile.honor + peopleRules.code.faultHonor); worldDirty = true; } },
         bossHit: (damage: number, weapon: "blade" | "plasma" = "blade") => { qaBossHits.push({damage, weapon, target: "body"}); },
         annexActors: () => annexActors.map(item => ({...item})),
         // The ground as the hunter walks it (the streamed map, with the places of the Bible), near him only.

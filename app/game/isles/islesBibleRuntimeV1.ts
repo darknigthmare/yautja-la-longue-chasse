@@ -164,7 +164,9 @@ export interface IslesBibleViewV1 {
   annexes: {id: string; title: string; text: string; progress: string; objective: string; kept: boolean}[];
   choice: IslesBibleRuntimeV1["session"]["choice"];
   tribunal: string | null;
-  standing: {badBlood: boolean; label: string; count: number; max: number; redemption: string | null};
+  standing: {badBlood: boolean; label: string; count: number; max: number; redemption: string | null;
+    /** The graduated offences of a hunter still of the clan (lot I): the blame received and what the next repetition costs; null when none. */
+    blame?: string | null};
   season: {title: string; place: string; event: string; dates: string; honor: number; done: number; total: number} | null;
   ship: {phase: IslesHunterTravelStateV1["phase"]; seconds: number; pad: {x: number; z: number} | null; to: string | null};
 }
@@ -430,6 +432,12 @@ export function stepIslesBibleRuntimeV1(rt: IslesBibleRuntimeV1, input: IslesBib
     const recorded = recordIslesHunterFaultV1(badBlood, R.badBlood, {kind: fault.kind, atSeconds: input.worldSeconds, place: fault.place, witnesses: fault.witnesses});
     badBlood = recorded.state;
     if (recorded.verdict) notes.push(recorded.verdict.message);
+    // A graduated offence (GD2, lot I): the profile paid the loss of honour at the blow; the blame and the exile that follow
+    // cost what their gravity says, here.
+    const v = recorded.verdict;
+    if (v && v.established && v.ladderStep !== undefined) {
+      effects.honor += v.honor; effects.reputation -= v.reputationLevels; effects.faults += v.counted > 0 ? 1 : 0;
+    }
   }
   const altar = ISLES_BIBLE_ANCHORS_V1[ALTAR_ANCHOR], altarAt = altar ? islesStoryAnchorPointV2(altar, where) : null;
   const atAltar = !input.inside && !!altarAt && Math.hypot(altarAt.x - input.hunter.x, altarAt.z - input.hunter.z) <= R.tribunal.hearingMeters;
@@ -499,6 +507,21 @@ export function islesBibleSeasonHonorV1(rt: IslesBibleRuntimeV1, amount: number)
   return rt.season && amount ? {...rt, season: islesSeasonHonorV1(rt.season, R.seasons, amount)} : rt;
 }
 
+/** The rung a hunter of the clan stands on, for each graduated offence he has done (GD2, lot I): « Blâmé par le clan » once a
+ * step `blame` is reached, else the loss of honour; with what the next repetition would bring. Null when he stands on none. */
+export function islesBibleLadderStandingV1(state: IslesHunterBadBloodStateV1): string | null {
+  const lines: string[] = [];
+  for (const [kind, done] of Object.entries(state.blames)) {
+    const spec = R.badBlood.faults[kind], ladder = spec?.ladder;
+    if (!ladder?.length || done <= 0) continue;
+    const reached = ladder[Math.min(done, ladder.length) - 1], next = done < ladder.length ? ladder[done] : null;
+    const head = reached.gravity === "blame" ? "Blâmé par le clan" : reached.gravity === "loss" ? "Honneur entamé" : R.badBlood.gravity[reached.gravity]?.label ?? reached.gravity;
+    lines.push(head + " (" + spec.label.toLowerCase() + " : " + done + "/" + ladder.length + ")"
+      + (next ? " · la prochaine fois : " + (next.gravity === "exile" ? "Bad Blood et Enforcer" : R.badBlood.gravity[next.gravity]?.label ?? next.gravity) : ""));
+  }
+  return lines.length ? lines.join(" · ") : null;
+}
+
 /** What plays on screen now. */
 export function islesBibleViewV1(rt: IslesBibleRuntimeV1, input: {nowMs: number; worldSeconds: number}): IslesBibleViewV1 {
   const sceneView = islesStorySceneViewV2(R.scenes, rt.scenes);
@@ -512,7 +535,8 @@ export function islesBibleViewV1(rt: IslesBibleRuntimeV1, input: {nowMs: number;
   const b = rt.badBlood, effects = islesHunterBadBloodEffectsV1(b, R.badBlood);
   const redemption = b.redemption ? (b.redemption.trophy ? "Rapporte " + b.redemption.trophy.label + " à l’autel (G)." : "Chasse de rachat : une proie d’honneur " + b.redemption.minHonor + " au moins, à la lame.")
     : b.status === "bad-blood" ? "Pose tes armes à l’autel de Verdant (G) pour demander la chasse de rachat." : null;
-  const standing = {badBlood: effects.marked, label: effects.marked ? effects.markLabel ?? "Bad Blood" : "Du clan", count: b.count, max: R.badBlood.badBloodAt, redemption};
+  const standing = {badBlood: effects.marked, label: effects.marked ? effects.markLabel ?? "Bad Blood" : "Du clan", count: b.count, max: R.badBlood.badBloodAt, redemption,
+    blame: effects.marked ? null : islesBibleLadderStandingV1(b)};
   let season: IslesBibleViewV1["season"] = null;
   if (rt.season) {
     const now = islesSeasonProgressAtV1(rt.season, R.seasons, input.nowMs).now;
