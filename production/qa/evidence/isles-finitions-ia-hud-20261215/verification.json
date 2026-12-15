@@ -1,0 +1,338 @@
+{
+  "story": "ISLES-FINITIONS-IA-HUD",
+  "startedAt": "2026-12-15T13:58:38.992Z",
+  "checks": [
+    {
+      "name": "1280×720: radio toast in full, then fading out",
+      "status": "PASS",
+      "evidence": {
+        "clear": 81.9,
+        "radio": {
+          "text": "Radio des Îles — Des véhicules sans plaque autour du complexe de viande d'Old Harbor. La mairie ne commente pas.",
+          "box": [
+            12,
+            50,
+            360,
+            38
+          ],
+          "inViewport": true,
+          "truncated": false,
+          "opacity": 1,
+          "leaving": false
+        },
+        "fadingOpacity": 0.0185885,
+        "centre": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "gamepad: LB + ↓ opens the drawers in turn, LB + ← and Start close them, ↓ does not toggle the vision",
+      "status": "PASS",
+      "evidence": {
+        "first": {
+          "drawer": "etat",
+          "paused": "false"
+        },
+        "second": {
+          "drawer": "contrats",
+          "paused": "false"
+        },
+        "closed": {
+          "drawer": "none",
+          "paused": "false"
+        },
+        "started": {
+          "drawer": "none",
+          "paused": "false"
+        },
+        "paused": {
+          "drawer": "none",
+          "paused": "true"
+        },
+        "device": "gamepad"
+      }
+    },
+    {
+      "name": "844×390 touch: radio toast in full, centre free, ability bar unfolded with room",
+      "status": "PASS",
+      "evidence": {
+        "base": {
+          "clear": 65.7,
+          "centre": []
+        },
+        "radio": {
+          "clear": 68.2,
+          "radio": {
+            "text": "Radio des Îles — Des véhicules sans plaque autour du complexe de viande d'Old Harbor. La mairie ne commente pas.",
+            "box": [
+              12,
+              50,
+              252,
+              53
+            ],
+            "inViewport": true,
+            "truncated": false,
+            "opacity": 1,
+            "leaving": false
+          },
+          "fadingOpacity": 0.191438,
+          "centre": [],
+          "overlaps": []
+        },
+        "bar": {
+          "box": [
+            262,
+            142,
+            510,
+            172
+          ],
+          "buttons": 19,
+          "fullyShown": 19,
+          "cut": [],
+          "minWidth": 98,
+          "minHeight": 38,
+          "scrolls": false,
+          "rows": 4
+        },
+        "open": {
+          "overlaps": [],
+          "centre": [
+            "Aptitudes:SautEspaceBondBFrappeEAr"
+          ]
+        }
+      }
+    },
+    {
+      "name": "people: an armed adult catches the smell on the wind and goes up the wind to look",
+      "status": "PASS",
+      "evidence": {
+        "type": "chasseur",
+        "label": "chasseur de gros gibier",
+        "air": {
+          "x": -0.9801352089162847,
+          "z": 0.19833046221554324,
+          "speed": 4.441793997772038,
+          "gust": 1,
+          "weather": "clair"
+        },
+        "meters": 7,
+        "start": [
+          13448,
+          42197
+        ],
+        "after": [
+          13449,
+          42196
+        ],
+        "state": "search",
+        "scent": "investigate",
+        "seeing": false,
+        "screen": {
+          "x": 515,
+          "y": 289,
+          "visible": true
+        },
+        "log": [
+          "Le vent porte votre odeur : Torres flaire quelque chose et vient voir."
+        ]
+      }
+    }
+  ],
+  "captures": [
+    "1280-01-radio-entiere.jpg",
+    "1280-02-radio-fondu.jpg",
+    "1280-03-tiroir-manette-etat.jpg",
+    "1280-04-tiroir-manette-contrats.jpg",
+    "844-00-defaut.jpg",
+    "844-01-radio-entiere.jpg",
+    "844-02-radio-fondu.jpg",
+    "844-03-aptitudes-ouvertes.jpg",
+    "1280-05-pnj-enquete-odeur.jpg",
+    "1280-05b-pnj-enquete-odeur-gros-plan.jpg"
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance joueur. La manette est simulée par un état Gamepad injecté dans la page.",
+  "padRead": {
+    "id": "QA standard pad",
+    "buttons": 17
+  },
+  "frameRate": 8,
+  "padReads": 130,
+  "measure844": {
+    "viewport": "844x390",
+    "centre": [],
+    "clear": 65.7,
+    "overlaps": [],
+    "rects": [
+      "BUTTON:Quitter @12,12,79,28",
+      "islesPause:Pause @97,12,65,28",
+      "Mode photo: @168,10,43,31",
+      "Alerte 0 sur 5 · Aucune recherche:Alerte 0 @217,12,159,27",
+      "islesPlace:Verdant · jungle · 9.1 L @382,13,223,25",
+      "group:ONON315Calme @272,44,300,67",
+      "group:Santé100 %Énergie100 %En @464,316,160,62",
+      "group:Combistick1 @632,335,200,43",
+      "Tiroirs du biomask:ÉtatF2ContratsF3ClanF4Ai @800,50,36,145",
+      "islesHuntRead:G lire les contrats grav @12,249,172,21",
+      "Déplacement tactile:↑←↓→Course @12,338,248,42",
+      "islesHudAbilitiesToggle:Aptitudes @12,284,75,40",
+      "LI:Saison : L’ouragan (Salt @12,105,187,22",
+      "LI:Scène I-SC-01 · Arrivée  @12,131,191,22",
+      "islesScene:I-SC-01 · Arrivée aux Îl @282,289,280,23",
+      "islesSuiteRadio:Radio des Îles — Acciden @12,50,252,53",
+      "islesSuiteObjective:Objectif · Tourner la vu @576,50,212,35",
+      "islesSuiteToggle:Bible @779,206,57,28"
+    ],
+    "radio": {
+      "text": "Radio des Îles — Accident sur la route de Steelwater : un camion en travers, circulation coupée.",
+      "box": [
+        12,
+        50,
+        252,
+        53
+      ],
+      "inViewport": true,
+      "truncated": false,
+      "opacity": 1,
+      "leaving": false
+    },
+    "layout": "biomask",
+    "drawer": "none",
+    "paused": "false",
+    "abilities": "shown",
+    "device": "touch"
+  },
+  "bar844": {
+    "box": [
+      262,
+      142,
+      510,
+      172
+    ],
+    "buttons": 19,
+    "fullyShown": 19,
+    "cut": [],
+    "minWidth": 98,
+    "minHeight": 38,
+    "scrolls": false,
+    "rows": 4
+  },
+  "peopleSites": [
+    {
+      "site": "14.3",
+      "armed": [
+        "chasseur:walk:48",
+        "chasseur:walk:48",
+        "chasseur:walk:84",
+        "chasseur:walk:97",
+        "chasseur:idle:49",
+        "prime-torres:walk:45",
+        "chasseur:walk:49",
+        "chasseur:walk:45",
+        "chasseur:walk:64",
+        "chasseur:walk:66",
+        "chasseur:walk:115",
+        "chasseur:walk:134",
+        "chasseur:walk:134",
+        "chasseur:walk:130"
+      ]
+    },
+    {
+      "site": "14.3",
+      "armed": [
+        "chasseur:walk:51",
+        "chasseur:walk:47",
+        "chasseur:walk:86",
+        "chasseur:walk:100",
+        "chasseur:idle:75",
+        "prime-torres:walk:46",
+        "chasseur:walk:50",
+        "chasseur:walk:48",
+        "chasseur:walk:61",
+        "chasseur:walk:66",
+        "chasseur:walk:116",
+        "chasseur:walk:137",
+        "chasseur:walk:135",
+        "chasseur:walk:134"
+      ]
+    },
+    {
+      "site": "14.3",
+      "armed": [
+        "chasseur:walk:53",
+        "chasseur:walk:48",
+        "chasseur:walk:89",
+        "chasseur:walk:103",
+        "chasseur:idle:99",
+        "prime-torres:walk:47",
+        "chasseur:idle:50",
+        "chasseur:walk:51",
+        "chasseur:walk:57",
+        "chasseur:idle:66",
+        "chasseur:walk:117",
+        "chasseur:idle:139",
+        "chasseur:walk:135",
+        "chasseur:walk:137"
+      ]
+    }
+  ],
+  "peopleProbe": {
+    "person": {
+      "id": "prime:torres:e0",
+      "type": "chasseur",
+      "label": "chasseur de gros gibier",
+      "model": "braconnier",
+      "armed": true,
+      "x": 13448.34086173764,
+      "y": 0,
+      "z": 42196.63759813711,
+      "yaw": -0.11638985166439944,
+      "state": "idle",
+      "dead": false,
+      "health01": 1,
+      "seeing": false,
+      "aboard": null
+    },
+    "air": {
+      "x": -0.9801352089162847,
+      "z": 0.19833046221554324,
+      "speed": 4.441793997772038,
+      "gust": 1,
+      "weather": "clair"
+    },
+    "trace": [
+      {
+        "state": "search",
+        "scent": "investigate",
+        "seeing": false,
+        "d": 5.9,
+        "cloaked": true
+      }
+    ]
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-15T14:00:07.961Z"
+}

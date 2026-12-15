@@ -361,6 +361,8 @@ export interface IslesPeopleViewV1 {
   pose?: IslesBodyPoseV1;
   /** A minor: never drawn as a target. */
   minor?: boolean;
+  /** Reaction to the smell of the hunter under way (`rules.scentV2`): investigate, worry or away. */
+  scent?: "investigate" | "worry" | "away";
 }
 
 const RING: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -1317,7 +1319,7 @@ export function islesPeopleViewV1(state: IslesPeopleStateV1, options: {poses?: b
     state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing, aboard: p.aboard,
     ...(options.poses ? {pose: islesPeopleScentPoseV2(islesPersonPoseV1({state: p.state, armed: p.armed, dead: p.dead, react: p.react, flinch: p.flinch, look: p.look,
       shotAgo: p.shotAt === undefined ? undefined : now - p.shotAt, diedAgo: p.diedAt === undefined ? undefined : now - p.diedAt}), p.scentAct ? p.react : undefined)} : {}),
-    ...(options.rules?.types[p.type]?.minor ? {minor: true} : {})}));
+    ...(options.rules?.types[p.type]?.minor ? {minor: true} : {}), ...(p.scentAct ? {scent: p.scentAct} : {})}));
 }
 
 /** The alert for the HUD and the map: its level, the last known point of the hunter and the radius searched around it. */
