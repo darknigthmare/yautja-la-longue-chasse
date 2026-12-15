@@ -8,6 +8,7 @@ import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
 import {normalizeIslesSaisonsSaveV1, type IslesSaisonsSaveV1} from "./islesMeteoSaisonsV1";
+import {normalizeIslesFilSaveV1, type IslesFilSaveV1} from "./islesFilDeChasseV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -98,6 +99,9 @@ export interface IslesProfileV1 {
   /** Seconds of play the in-game seasons count (islesMeteoSaisonsV1, GD8 of ISLES_DECISIONS_DESIGN_20261215): absent from
    * older profiles, the cycle then starts with the first season. */
   saisonsV1?: IslesSaisonsSaveV1;
+  /** Fil de chasse (islesFilDeChasseV1, ISLES-LOT-N, GD9) : arcs nés des chasses encore ouverts, leurs compteurs et les
+   * derniers arcs clos. Absent des profils plus anciens : aucun arc ouvert. */
+  filV1?: IslesFilSaveV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -186,6 +190,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   const saisons = normalizeIslesSaisonsSaveV1(value.saisonsV1);
+  const fil = normalizeIslesFilSaveV1(value.filV1);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
@@ -211,6 +216,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(residents ? {residentsV1: residents} : {}),
     ...(saisons ? {saisonsV1: saisons} : {}),
+    ...(fil ? {filV1: fil} : {}),
   };
 }
 
