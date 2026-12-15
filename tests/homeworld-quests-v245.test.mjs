@@ -12,6 +12,7 @@ const { HOMEWORLD_QUESTS_V245: catalogue, regionalQuestByIdV245: byId, regionalQ
 const W = loader.load('app/game/systems/homeworldOpenWorldV225.ts');
 const I = loader.load('app/game/systems/homeworldInstancesV241.ts');
 const H = loader.load('app/game/systems/homeworldHuntsV242.ts');
+const Elite = loader.load('app/game/systems/homeworldEliteZonesV242.ts');
 const HI = loader.load('app/game/systems/homeworldHuntIntegrationV242.ts');
 const HC = loader.load('app/game/systems/homeworldHuntCampaignV242.ts');
 const D = loader.load('app/game/systems/homeworldHuntDiscoveryV243.ts');
@@ -170,6 +171,18 @@ function stepClearOfCorner(run, target) {
   }
   return false;
 }
+// Late in a long outing use the regular dodge on open, straight elite
+// stretches, just after the check for nearby quarry. Preserve energy for contact.
+function canStride(run, target, error) {
+  const state = run.state, h = state.huntsV242;
+  if (!run.shelterPilot || state.tick < 48000 || state.tick % 180 !== 0 || state.mode !== 'foot'
+    || Math.abs(error) > .06 || distance(state, target) < 500 || state.energy < 98 || h.dodgeCooldown || h.dodgeHeld) return false;
+  const zone = I.activeInstanceZoneV241(state);
+  if (zone?.kind !== 'elite-wilds' || H.hasHuntThreatV242(h, zone.id, state)) return false;
+  const end = { x: state.x + 154 * Math.cos(state.heading), y: state.y + 154 * Math.sin(state.heading) };
+  return !Elite.eliteRouteAccessV242(zone, end, 'foot', 10, state).blocked
+    && !I.instanceCollisionV241(zone, end, 10, state) && !H.huntBodyCollisionV242(h, zone.id, end, 10, state);
+}
 function walk(run, points, combat = false) {
   for (const target of points) {
     let remaining = 15000, stalled = 0, corrections = 0;
@@ -190,7 +203,7 @@ function walk(run, points, combat = false) {
       // One moving turn is about .07 rad. A smaller deadband would alternate
       // steering every tick and exhaust the command budget unnaturally.
       run.step({ ...idle, throttle: aligned ? 1 : 0, steer: Math.abs(error) > .06 ? Math.sign(error) : 0,
-        brake: !aligned, boost: aligned && distance(run.state, target) > 200 });
+        brake: !aligned, boost: aligned && distance(run.state, target) > 200, dodge: combat && aligned && canStride(run, target, error) });
       stalled = aligned && run.state.speed === 0 ? stalled + 1 : 0;
       if (stalled > 30 && combat && run.surfacePilot && corrections < 2) {
         corrections++;
