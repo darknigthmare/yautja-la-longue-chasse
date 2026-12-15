@@ -24,7 +24,9 @@ export const ISLES_LIEUX_PROP_KINDS_V1 = ["manhole", "bike-rack", "recycling-bin
 
 /** Perches of ISLES-VERTICALITE (islesVerticaliteV1.json): drawn on the anchor of a perch, never drawn by lot; `perch-part`
  * marks the other tiles of a footprint and draws nothing. Stored last, so no older index moves. */
-export const ISLES_VERTICALITE_PROP_KINDS_V1 = ["water-tower", "tower-crane", "hunting-stand", "billboard", "perch-part"] as const;
+export const ISLES_VERTICALITE_PROP_KINDS_V1 = ["water-tower", "tower-crane", "hunting-stand", "billboard", "perch-part",
+  // ISLES-LOT-B: relay masts, wind turbines, pylons of power lines (with and without their cable), stored after the others.
+  "relay-mast", "wind-turbine", "power-pylon", "power-pylon-end"] as const;
 
 /** Furniture of the insides of buildings (islesBuiltInteriorsV1.json `p`, ISLES-VIE-B): drawn by the scene, never drawn
  * by lot outdoors, so outside the rulebook of the streets. */

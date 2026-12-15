@@ -1,0 +1,984 @@
+{
+  "story": "ISLES-LOT-P-FINITIONS",
+  "startedAt": "2026-12-15T19:59:46.695Z",
+  "steps": [
+    {
+      "name": "a1-scene-fil-de-chasse-960",
+      "part": "a",
+      "read": {
+        "scene": {
+          "id": "I-SC-01",
+          "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+        }
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 18,
+            "y": 348,
+            "w": 442,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          },
+          {
+            "name": "fil",
+            "x": 478,
+            "y": 64,
+            "w": 470,
+            "h": 336,
+            "clipped": true,
+            "offscreen": false,
+            "text": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 0Les contrats du clanautel → contrat → récompenseAucun contrat en coursLe bac à sable · activeîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 1/9 · L'arrivée · fil ARGOSRejoi"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-hunt-read",
+            "x": 12,
+            "y": 480,
+            "w": 260,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "a1-scene-fil-de-chasse-960.png",
+      "bytes": 233366
+    },
+    {
+      "name": "a2-scene-armurerie-960",
+      "part": "a",
+      "read": {
+        "toggle": true,
+        "click": "ok",
+        "expanded": "true",
+        "scene": {
+          "id": "I-SC-01",
+          "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+        }
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 18,
+            "y": 348,
+            "w": 442,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          },
+          {
+            "name": "armurerie",
+            "x": 478,
+            "y": 64,
+            "w": 470,
+            "h": 336,
+            "clipped": true,
+            "offscreen": false,
+            "text": "Armurerie et échangesFermerOs 0 · cuir 0 · composants 0. Aucune monnaie : les clans échangent des matériaux et se doivent des faveurs.Rejoignez un repaire découvert : la forge, la soute du vaisseau et les émissaires des clans s’y trouvent.Pièces portéesBrassard : rienCeinture : rienÉpaulière : rienC"
+          },
+          {
+            "name": "armurerie-toggle",
+            "x": 795,
+            "y": 428,
+            "w": 89,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Armurerie"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-hunt-read",
+            "x": 12,
+            "y": 480,
+            "w": 260,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "a2-scene-armurerie-960.png",
+      "bytes": 226531
+    },
+    {
+      "name": "a3-scene-fil-de-chasse-1280",
+      "part": "a",
+      "read": {
+        "scene": {
+          "id": "I-SC-01",
+          "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+        }
+      },
+      "layout": {
+        "viewport": "1280x720",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 44,
+            "y": 547,
+            "w": 711,
+            "h": 69,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          },
+          {
+            "name": "fil",
+            "x": 798,
+            "y": 64,
+            "w": 470,
+            "h": 516,
+            "clipped": true,
+            "offscreen": false,
+            "text": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 0Les contrats du clanautel → contrat → récompenseAucun contrat en coursLe bac à sable · activeîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 1/9 · L'arrivée · fil ARGOSRejoi"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-hunt-read",
+            "x": 12,
+            "y": 660,
+            "w": 260,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "a3-scene-fil-de-chasse-1280.png",
+      "bytes": 325597
+    },
+    {
+      "name": "b1-bandeau-interieur-lycee-hollowpine",
+      "part": "b",
+      "read": {
+        "entrance": {
+          "place": "interieur-lycee-hollowpine",
+          "kind": "interior",
+          "label": "Porte · école",
+          "x": 19103,
+          "z": 15303
+        },
+        "door": true,
+        "inside": {
+          "placeId": "interieur-lycee-hollowpine",
+          "kind": "interior",
+          "entrance": {
+            "x": 19103,
+            "z": 15303
+          }
+        },
+        "origin": {
+          "placeId": "interieur-lycee-hollowpine",
+          "origin": "fait-main",
+          "source": "batiment",
+          "detail": "islesBuiltInteriorsV1.json sites · school · graine 11",
+          "inside": true,
+          "kind": "interior"
+        },
+        "placeChip": "Hollowpine · intérieur · 2.5 Zone du lycée"
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 247,
+            "y": 367,
+            "w": 467,
+            "h": 69,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-02 · Le cordonLe vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge./ passer"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 269,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · intérieur · 2.5 Zone du lycée"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 417,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-doorway",
+            "x": 12,
+            "y": 449,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G sortir"
+          },
+          {
+            "name": "context-2:data-isles-hud-context",
+            "x": 12,
+            "y": 480,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          }
+        ],
+        "overlaps": [
+          {
+            "a": "scene",
+            "b": "context-0:data-isles-events",
+            "px": 589
+          }
+        ]
+      },
+      "file": "b1-bandeau-interieur-lycee-hollowpine.png",
+      "bytes": 231686
+    },
+    {
+      "name": "b2-bandeau-souterrain-grotte",
+      "part": "b",
+      "read": {
+        "entrance": {
+          "place": "verdant-caves",
+          "kind": "cave",
+          "label": "Grottes de Verdant — porche sous la canopée",
+          "x": 31533,
+          "z": 42314
+        },
+        "door": true,
+        "inside": {
+          "placeId": "verdant-caves",
+          "kind": "cave",
+          "entrance": {
+            "x": 31533,
+            "z": 42314
+          }
+        },
+        "origin": {
+          "placeId": "verdant-caves",
+          "origin": "fait-main",
+          "source": "grotte",
+          "detail": "islesUndergroundCavesV1.json",
+          "inside": true,
+          "kind": "cave"
+        },
+        "placeChip": "Verdant · souterrain · 9.8 La canopée"
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 285,
+            "y": 367,
+            "w": 391,
+            "h": 69,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-02 · Le cordonVoix du vaisseau (glyphes) : « Détection humaine. Repli. »/ passer"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 240,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · souterrain · 9.8 La canopée"
+          },
+          {
+            "name": "context-0:data-isles-souterrain",
+            "x": 12,
+            "y": 449,
+            "w": 376,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Sous terre · Grottes karstiques · conseil : vision thermique"
+          },
+          {
+            "name": "context-1:data-isles-doorway",
+            "x": 12,
+            "y": 480,
+            "w": 376,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G sortir"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "b2-bandeau-souterrain-grotte.png",
+      "bytes": 248398
+    },
+    {
+      "name": "c1-reactions-civiles-maple-hollow",
+      "part": "c",
+      "read": {
+        "actor": {
+          "x": 17201,
+          "z": 17201,
+          "cloaked": false
+        },
+        "town": {
+          "label": "Maple Hollow, zone résidentielle",
+          "x": 17201,
+          "z": 17201
+        },
+        "hour": null,
+        "before": [
+          [
+            "idle",
+            9
+          ],
+          [
+            "walk",
+            4
+          ],
+          [
+            "search",
+            20
+          ]
+        ],
+        "reveal": {
+          "turned": [],
+          "until": 1749.3333333333303
+        },
+        "samples": [
+          [
+            [
+              "idle",
+              12
+            ],
+            [
+              "search",
+              20
+            ],
+            [
+              "walk",
+              1
+            ]
+          ],
+          [
+            [
+              "idle",
+              9
+            ],
+            [
+              "walk",
+              4
+            ],
+            [
+              "search",
+              20
+            ]
+          ],
+          [
+            [
+              "walk",
+              5
+            ],
+            [
+              "idle",
+              8
+            ],
+            [
+              "search",
+              20
+            ]
+          ],
+          [
+            [
+              "walk",
+              2
+            ],
+            [
+              "idle",
+              11
+            ],
+            [
+              "search",
+              20
+            ]
+          ],
+          [
+            [
+              "idle",
+              8
+            ],
+            [
+              "walk",
+              5
+            ],
+            [
+              "search",
+              20
+            ]
+          ]
+        ],
+        "after": [
+          [
+            "idle",
+            8
+          ],
+          [
+            "walk",
+            5
+          ],
+          [
+            "search",
+            20
+          ]
+        ],
+        "count": 33,
+        "alert": {
+          "level": 4,
+          "x": 17201,
+          "z": 17201,
+          "searchRadius": 320
+        },
+        "people": [
+          {
+            "type": "commercant",
+            "state": "idle",
+            "armed": false,
+            "seeing": false,
+            "distance": 52
+          },
+          {
+            "type": "enfant",
+            "state": "idle",
+            "armed": false,
+            "seeing": false,
+            "distance": 58
+          },
+          {
+            "type": "villageois",
+            "state": "idle",
+            "armed": false,
+            "seeing": false,
+            "distance": 96
+          },
+          {
+            "type": "villageois",
+            "state": "walk",
+            "armed": false,
+            "seeing": false,
+            "distance": 90
+          },
+          {
+            "type": "villageois",
+            "state": "walk",
+            "armed": false,
+            "seeing": false,
+            "distance": 109
+          },
+          {
+            "type": "villageois",
+            "state": "idle",
+            "armed": false,
+            "seeing": false,
+            "distance": 106
+          },
+          {
+            "type": "facteur",
+            "state": "idle",
+            "armed": false,
+            "seeing": false,
+            "distance": 122
+          },
+          {
+            "type": "commercant",
+            "state": "idle",
+            "armed": false,
+            "seeing": false,
+            "distance": 129
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 40
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 29
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 55
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 39
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 42
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 64
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 54
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 44
+          },
+          {
+            "type": "argos",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 34
+          },
+          {
+            "type": "argos",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 46
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 29
+          },
+          {
+            "type": "militaire",
+            "state": "search",
+            "armed": true,
+            "seeing": false,
+            "distance": 47
+          }
+        ]
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 393,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 400,
+            "w": 440,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-hud-context",
+            "x": 12,
+            "y": 431,
+            "w": 440,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          },
+          {
+            "name": "context-2:data-isles-hud-context",
+            "x": 12,
+            "y": 463,
+            "w": 440,
+            "h": 45,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 7 min"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "c1-reactions-civiles-maple-hollow.png",
+      "bytes": 145815
+    },
+    {
+      "name": "d1-entaille-affut-biomask",
+      "part": "d",
+      "read": {
+        "perch": {
+          "id": "chasse-2.3",
+          "kind": "affut",
+          "x": 17302.202406208315,
+          "z": 17370.63232380072,
+          "distance": 197.5,
+          "entailles": [
+            {
+              "x": 17306.115688097543,
+              "z": 17377.9976083603,
+              "hauteur": 0.9412939926842228,
+              "yaw": -2.6827693250707076
+            },
+            {
+              "x": 17298.289124319086,
+              "z": 17363.267039241142,
+              "hauteur": 1.313165439432487,
+              "yaw": 0.5393269306855867
+            }
+          ]
+        },
+        "actor": {
+          "x": 17304.202406208315,
+          "z": 17372.63232380072
+        },
+        "vision": "thermal",
+        "near": [
+          {
+            "id": "chasse-2.3",
+            "kind": "affut",
+            "x": 17302.202406208315,
+            "z": 17370.63232380072,
+            "distance": 2.8,
+            "entailles": [
+              {
+                "x": 17306.115688097543,
+                "z": 17377.9976083603,
+                "hauteur": 0.9412939926842228,
+                "yaw": -2.6827693250707076
+              },
+              {
+                "x": 17298.289124319086,
+                "z": 17363.267039241142,
+                "hauteur": 1.313165439432487,
+                "yaw": 0.5393269306855867
+              }
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "thermal",
+        "boxes": [
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 393,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 449,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-hud-context",
+            "x": 12,
+            "y": 480,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "d1-entaille-affut-biomask.png",
+      "bytes": 316364
+    },
+    {
+      "name": "d2-entaille-affut-vision-normale",
+      "part": "d",
+      "read": {
+        "perch": {
+          "id": "chasse-2.3",
+          "kind": "affut",
+          "x": 17302.202406208315,
+          "z": 17370.63232380072,
+          "distance": 197.5,
+          "entailles": [
+            {
+              "x": 17306.115688097543,
+              "z": 17377.9976083603,
+              "hauteur": 0.9412939926842228,
+              "yaw": -2.6827693250707076
+            },
+            {
+              "x": 17298.289124319086,
+              "z": 17363.267039241142,
+              "hauteur": 1.313165439432487,
+              "yaw": 0.5393269306855867
+            }
+          ]
+        },
+        "vision": "normal"
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 393,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 449,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-hud-context",
+            "x": 12,
+            "y": 480,
+            "w": 266,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "d2-entaille-affut-vision-normale.png",
+      "bytes": 158178
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance joueur. Seuls les crochets QA existants (window.__islesV1) et les touches/clics du joueur sont utilisés.",
+  "sceneWait": "shown",
+  "sceneAtStart": {
+    "id": "I-SC-01",
+    "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+  },
+  "sceneAfterSkip": null,
+  "entranceKinds": [
+    "lava",
+    "cave",
+    "metro",
+    "interior"
+  ],
+  "perches": [
+    {
+      "id": "chasse-2.3",
+      "kind": "affut",
+      "x": 17302.202406208315,
+      "z": 17370.63232380072,
+      "distance": 197.5,
+      "entailles": [
+        {
+          "x": 17306.115688097543,
+          "z": 17377.9976083603,
+          "hauteur": 0.9412939926842228,
+          "yaw": -2.6827693250707076
+        },
+        {
+          "x": 17298.289124319086,
+          "z": 17363.267039241142,
+          "hauteur": 1.313165439432487,
+          "yaw": 0.5393269306855867
+        }
+      ]
+    },
+    {
+      "id": "chasse-2.6",
+      "kind": "affut",
+      "x": 19143.1757400699,
+      "z": 17638.83544591855,
+      "distance": 1990.9,
+      "entailles": [
+        {
+          "x": 19137.685787148603,
+          "z": 17638.054733027075,
+          "hauteur": 1.648654667590745,
+          "yaw": 2.7932186335676894
+        },
+        {
+          "x": 19148.665692991195,
+          "z": 17639.61615881003,
+          "hauteur": 1.694471043208614,
+          "yaw": -2.5572295133423095
+        }
+      ]
+    }
+  ],
+  "eco": {
+    "before": {
+      "keys": [
+        "days",
+        "tracks",
+        "track",
+        "animals"
+      ],
+      "days": 1,
+      "tracks": 20,
+      "track": null,
+      "animals": 20,
+      "animalStates": [
+        [
+          "idle",
+          19
+        ],
+        [
+          "rest",
+          1
+        ]
+      ]
+    },
+    "advance": {
+      "days": 3,
+      "popDaysBefore": 1,
+      "hour": 107.36861111111078
+    },
+    "after": {
+      "keys": [
+        "days",
+        "tracks",
+        "track",
+        "animals"
+      ],
+      "days": 4,
+      "tracks": 13,
+      "track": null,
+      "animals": 20,
+      "animalStates": [
+        [
+          "idle",
+          19
+        ],
+        [
+          "rest",
+          1
+        ]
+      ]
+    }
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}

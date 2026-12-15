@@ -17,6 +17,9 @@ export interface IslesTerrainHuntRulesV1 {
   kinds: Record<string, IslesTerrainHuntKindV1>;
   /** Kind by stamp of the zone, then by biome of the island (the kinds of a biome rotate from zone to zone). */
   byStamp: Record<string, string>; byBiome: Record<string, string[]>;
+  /** Least distance (metres) from the anchor of a residential zone, by stamp: its ground lies past the houses and the
+   * streets, not between them (ISLES-LOT-Q; still at most `ringMeters[1]`). */
+  residentialMeters?: Record<string, number>;
 }
 export interface IslesTerrainHuntGroundV1 {
   id: string; zoneId: string; zoneName: string; islandId: string; biome: string;
@@ -40,7 +43,8 @@ export function islesTerrainHuntingGroundsV1(rules: IslesTerrainHuntRulesV1, sou
   const k = source.scale * 1000, grounds: IslesTerrainHuntGroundV1[] = [];
   const add = (islandId: string, biome: string, zone: {id: string; name: string; at: [number, number]; stamp: string}, index: number) => {
     const rota = rules.byBiome[biome] ?? rules.byBiome.default, kind = rules.byStamp[zone.stamp] ?? rota[index % rota.length], data = rules.kinds[kind];
-    const ax = zone.at[0] * k, az = zone.at[1] * k, distance = rules.ringMeters[0] + (rules.ringMeters[1] - rules.ringMeters[0]) * hashText(zone.id + ":d", source.seed);
+    const ax = zone.at[0] * k, az = zone.at[1] * k, distance = Math.min(rules.ringMeters[1],
+      Math.max(rules.residentialMeters?.[zone.stamp] ?? 0, rules.ringMeters[0] + (rules.ringMeters[1] - rules.ringMeters[0]) * hashText(zone.id + ":d", source.seed)));
     let x = ax, z = az;
     for (let attempt = 0; attempt < 8; attempt++) {
       const angle = (hashText(zone.id + ":a", source.seed) + attempt / 8) * Math.PI * 2, tx = ax + Math.cos(angle) * distance, tz = az + Math.sin(angle) * distance;

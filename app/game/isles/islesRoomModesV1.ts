@@ -459,10 +459,24 @@ export function islesAsymMatchOfSnapV1(snap: IslesAsymSnapV1): IslesAsymMatchV1 
   return {time: snap.time, trophies: snap.trophies, players: snap.players.map(p => ({...p})), hits: {}};
 }
 
-/** The way out of a match: `extractionDistance` from where the eldest stood, at an angle drawn from the seed. */
-export function islesAsymExitV1(rules: IslesRoomModesRulesV1, input: {x: number; z: number; seed: number}): IslesAsymPointV1 {
+/** Angles tried around the drawn one, and shares of the distance, before the way out gives up on finding land. */
+const ISLES_ASYM_EXIT_TRIES_V1 = {angles: 24, shares: [1, 0.85, 0.7, 0.55, 0.4]};
+
+/**
+ * The way out of a match: `extractionDistance` from where the eldest stood, at an angle drawn from the seed. With `isLand`
+ * (ISLES-LOT-Q), it stands on land: the angles around the drawn one are tried in turn (nearest first), then nearer
+ * distances; the drawn point is kept only when no land is found at all. Every client draws the same point on the same map.
+ */
+export function islesAsymExitV1(rules: IslesRoomModesRulesV1, input: {x: number; z: number; seed: number}, isLand?: (x: number, z: number) => boolean): IslesAsymPointV1 {
   const angle = islesAsymRollV1(input.seed, "exit") * Math.PI * 2, d = rules.asymmetric.tools.extractionDistance;
-  return {x: input.x + Math.cos(angle) * d, z: input.z + Math.sin(angle) * d};
+  const at = (a: number, share: number): IslesAsymPointV1 => ({x: input.x + Math.cos(a) * d * share, z: input.z + Math.sin(a) * d * share});
+  if (!isLand) return at(angle, 1);
+  const step = Math.PI * 2 / ISLES_ASYM_EXIT_TRIES_V1.angles;
+  for (const share of ISLES_ASYM_EXIT_TRIES_V1.shares) for (let i = 0; i < ISLES_ASYM_EXIT_TRIES_V1.angles; i++) {
+    const offset = Math.ceil(i / 2) * step * (i % 2 ? 1 : -1), point = at(angle + offset, share);
+    if (isLand(point.x, point.z)) return point;
+  }
+  return at(angle, 1);
 }
 
 /** Messages of the match the room lets through: at most one per `minIntervalMs` of its type per sender, and the snapshots of

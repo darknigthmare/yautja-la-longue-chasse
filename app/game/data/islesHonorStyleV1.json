@@ -1,0 +1,13 @@
+{
+ "note": "lot I, décision GD10 (docs/ISLES_DECISIONS_DESIGN_20261215.md) : furtivité et combat sont récompensés, le massacre ne l'est pas (islesHonorStyleV1.ts). Les facteurs s'ajoutent à ceux du coup (lame × 1,25, sans être vu × 1,2 : `tuning.bladeFactor` et `tuning.unseenFactor` des humains, `honor` de islesFreeHuntV1.json pour les bêtes). `stealthFactor` : prise que personne n'a vue (traque furtive) ; au total × 1,2 × 1,25 = × 1,5 sur la valeur de la proie. `duelFactor` : humain armé qui combattait le chasseur, chasseur sans camouflage ; au total × 1,2, en dessous de la traque pour la même arme. `massacre` : à partir de `chainAt` mises à mort en `windowSeconds` secondes de chasse (horloge de la session, pas l’heure du monde) (proies, désarmés et bêtes sans distinction), la prise ne rapporte plus rien tant que la cadence ne retombe pas ; une proie sans honneur (indigne) ne rapporte jamais rien. Les fautes restent des fautes : leur perte d'honneur n'est jamais adoucie. Valeurs de départ, à valider en jeu.",
+ "stealthFactor": 1.25,
+ "duelFactor": 1.2,
+ "massacre": {"windowSeconds": 90, "chainAt": 4},
+ "texts": {
+  "traque": "traque furtive",
+  "duel": "duel ouvert",
+  "massacre": "tuerie à la chaîne : le clan n’honore pas un massacre",
+  "indigne": "proie indigne : aucun honneur",
+  "ordinaire": ""
+ }
+}
