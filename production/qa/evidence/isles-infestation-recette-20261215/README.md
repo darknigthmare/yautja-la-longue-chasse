@@ -51,3 +51,19 @@ La chronologie est le panneau de la campagne rendu seul (sauvegarde par défaut 
 2026-12-15 sur cette base, sorties hors dépôt : 10 étapes passées, ruche `ruche-1` (45 cellules de résine, 8 formes ADN),
 pisteur « 9 hôtes pris · piste fraîche · résine proche », fin « victoire / purge » à 1 440 s de jeu, aucune erreur de page.
 - Revue artistique et performance mesurée : non faites.
+
+## Correctif de l'écran de fin (second passage)
+
+La première passe montrait l'écran de fin sous le panneau HUD d'Infestation et sous la carte de quête « I-SC-01 »
+(`05-ecran-de-fin-bilan.png`). Le correctif fait trois choses dans `IslesInfestationV1.module.css` :
+
+- il passe l'écran de fin au-dessus du HUD (`z-index` 60 au lieu de 5) ;
+- il fonce le voile (opacité 0,92 au lieu de 0,78) ;
+- il rend opaque le registre du rite.
+
+La capture `05b-ecran-de-fin-au-dessus-du-hud.png` vient d'un second passage du script, fait après le correctif.
+Le bilan est au premier plan, rien ne le chevauche, et Rejouer et Quitter sont dégagés.
+
+Ce second passage n'a pas abattu les formes posées par le crochet QA : son bilan ne compte que les œufs et l'île purgée,
+et le point 1 y est noté en échec. C'est la limite des crochets décrite plus haut, pas un défaut de jeu. Les autres
+fichiers et `verification.json` restent ceux de la première passe.
