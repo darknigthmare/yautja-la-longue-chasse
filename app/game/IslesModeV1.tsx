@@ -94,6 +94,8 @@ import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
 import meteoSaisonsJson from "./data/islesMeteoSaisonsV1.json";
+import {createIslesFilV1, exportIslesFilV1, ISLES_FIL_RULES_V1, islesFilVueV1, stepIslesFilV1, type IslesFilEvenementV1, type IslesFilVueV1} from "./isles/islesFilDeChasseV1";
+import {IslesFilDeChassePanelV1} from "./isles/IslesFilDeChassePanelV1";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import verticaliteJson from "./data/islesVerticaliteV1.json";
@@ -168,7 +170,7 @@ import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloak
 import {applyReverseWeaponHitV268, createReverseHuntV1, reverseHumanConcealedV1, reverseLabelsV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1, type ReverseRoleIdV1, type ReversePieceIdV1} from "./isles/islesReverseHuntV1";
 import {reverseMapDefV1, reverseMapListV1, reverseMapRulesV1, type ReverseMapsFileV1} from "./isles/islesReverseHuntMapsV1";
 import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
-import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
+import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIslesAsymMatchV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
 import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
@@ -185,7 +187,7 @@ import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,type FpsBiomaskHudFrameV1} 
 import {hunterLaserHex} from "./hunterLaserOptics";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
 import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, islesRoomCodeParseV1, islesRoomCodeV1, islesRoomMarkersV1, islesRoomMissionV1, islesRoomSeedV1,
-  islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1,
+  islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1, type IslesRealtimeMessageV1, type IslesRealtimeOutgoingV1,
   type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
 import {createIslesInfestationRoomLinkV1, islesInfestationRoomHudV1, islesInfestationRoomViewOfWorldV1, ISLES_INFESTATION_ROOM_LEADING_V1,
   type IslesInfestationRoomFrameV1, type IslesInfestationRoomLinkV1} from "./isles/islesInfestationRoomLinkV1";
@@ -193,13 +195,20 @@ import type {InfestationRoomActV1} from "./isles/islesInfestationRoomV1";
 import cordonJson from "./data/islesCordonV1.json";
 import grayCordonJson from "./data/islesGrayhavenCordonV1.json";
 import pvpJson from "./data/islesHunterPvpV1.json";
+import roomModesJson from "./data/islesRoomModesV1.json";
 import bibleModesJson from "./data/islesBibleModesV1.json";
 import seasonsRulesJson from "./data/islesSeasonsV1.json";
 import {createIslesBibleModeV1, islesBibleModeCanStartV1, islesBibleModeEventV1, islesBibleModeStandingsV1, stepIslesBibleModeV1, type IslesBibleModeIdV1, type IslesBibleModesRulesV1,
   type IslesBibleModeStateV1} from "./isles/islesBibleModesV1";
 import {createIslesLeaderboardV1, type IslesLeaderboardBoardV1, type IslesLeaderboardRulesV1} from "./isles/islesSeasonLeaderboardV1";
 import {islesSeasonAtV1, type IslesSeasonsRulesV1} from "./isles/islesSeasonsV1";
-import {createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunterRoomCombatV1, resolveIslesHunterHitV1, setIslesHunterRoomCombatV1, type IslesHunterPvpRulesV1} from "./isles/islesHunterPvpV1";
+import {answerIslesHunterDuelV1, challengeIslesHunterDuelV1, createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunterRoomCombatV1, resolveIslesHunterHitV1, setIslesHunterRoomCombatV1, stepIslesHunterPvpV1, yieldIslesHunterDuelV1, type IslesHunterPvpRulesV1} from "./isles/islesHunterPvpV1";
+import {answerIslesHonorChallengeV1, createIslesAsymGateV1, createIslesAsymLobbyV1, createIslesAsymMatchV1, createIslesHonorChallengesV1, islesAsymCanStartV1, islesAsymEscapeV1, islesAsymExitV1,
+  islesAsymHitV1, islesAsymKnifeDrawV1, islesAsymMatchOfSnapV1, islesAsymOutcomeTextV1, islesAsymOutcomeV1, islesAsymRevealV1, islesAsymSettleV1, islesAsymSnapOfV1, islesAsymSurrenderV1,
+  islesAsymTakeoverV1, stepIslesAsymMatchV1, type IslesAsymMatchV1, type IslesAsymOutcomeKindV1, type IslesAsymPointV1, type IslesAsymRevealMeansV1, type IslesAsymSideV1, type IslesAsymSnapV1, islesAsymLobbyFollowV1, islesAsymLobbyPresenceV1, islesAsymSeatV1,
+  islesRivalryBoardV1, islesRivalryRecordV1, islesRoomModeCanStartV1, islesRoomModeHitV1, normalizeIslesRoomModeV1, proposeIslesHonorChallengeV1, recordIslesHonorChallengesV1, setIslesRoomModeV1,
+  stepIslesHonorChallengesV1, withdrawIslesHonorChallengeV1, type IslesAsymRoleIdV1, type IslesHonorChallengeEventV1, type IslesHonorChallengeKindV1, type IslesRivalTrophyV1,
+  type IslesRoomModeIdV1, type IslesRoomModesRulesV1} from "./isles/islesRoomModesV1";
 import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
 import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
 import badBloodJson from "./data/islesHunterBadBloodStatusV1.json";
@@ -298,10 +307,17 @@ import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestation
   islesInfestationViewV1, stepIslesInfestationSessionV1, ISLES_INFESTATION_PLAY_RULES_V1, type IslesInfestationHudV1, type IslesInfestationResinViewV1, type IslesInfestationSessionV1} from "./isles/islesInfestationPlayV1";
 import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type InfestationVoiceV1} from "./isles/islesInfestationAudioV1";
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
-import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationRoomCommandV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
+import {IslesInfestationCardV1, IslesInfestationCarnetPanelV1, IslesInfestationPanelV1, type IslesInfestationRoomCommandV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
-import {infestationCordonStageV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
+import {completeInfestationCampaignEntryV1, infestationCampaignQualifiesV1, infestationCordonStageV1, infestationCountsInEcosystemV1, infestationSeasonV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, infestationOutbreakApplyV1, infestationOutbreakOverV1, infestationOutbreakStartV1,
+  ISLES_INFESTATION_CHRONOLOGY_RULES_V1, type InfestationOutbreakV1} from "./isles/islesInfestationKitChronologyV1";
 import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
+// Lots I1 + I2 (Story ISLES-INFESTATION-I1-I2): the close of the rite (honour, career, trophies of the ship, cosmetics, bestiary).
+import {closeIslesInfestationRiteV1, createIslesInfestationWatchMemoryV1, infestationRoomLedgerV1, islesInfestationBestiaryOfV1, islesInfestationCarnetV1,
+  islesInfestationCareerOfV1, islesInfestationParuresVueV1, islesInfestationWornLabelsV1, porterIslesInfestationParureV1, retirerIslesInfestationParureV1,
+  observeIslesInfestationBestiaryV1, type IslesInfestationCarnetV1, type IslesInfestationRiteSummaryV1, type IslesInfestationWatchMemoryV1} from "./isles/islesInfestationRiteV1";
+import {islesInfestationBestiaryCatalogV1, islesInfestationFormLabelOfV1} from "./isles/islesInfestationBestiaryV1";
+import {ISLES_INFESTATION_REWARD_RULES_V1} from "./isles/islesInfestationRewardsV1";
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
@@ -396,6 +412,17 @@ const grayContamination = grayContaminationJson as unknown as IslesGrayhavenCont
 const grayCampaign = grayCampaignJson as unknown as IslesGrayhavenRulesV1;
 const grayBeastRules = grayBeastJson as unknown as IslesGrayhavenBeastRulesV1;
 const pvpRules = pvpJson as unknown as IslesHunterPvpRulesV1;
+// The three modes of a room (lot O, GD6): cooperation, rivalry, humans against yautja (islesRoomModesV1).
+const roomModesRules = roomModesJson as unknown as IslesRoomModesRulesV1;
+/** What the room panel asks of the modes of the room: the consented duel, the honour challenges, the seats of the asymmetric lobby. */
+type IslesRoomModeCommandV1 =
+  | {type: "duel"; action: "challenge" | "accept" | "refuse" | "yield"}
+  | {type: "challenge"; action: "propose"; kind: IslesHonorChallengeKindV1}
+  | {type: "challenge"; action: "accept" | "refuse" | "withdraw"}
+  | {type: "seat"; role: IslesAsymRoleIdV1 | "none"}
+  | {type: "ready"}
+  /** The eldest launches the asymmetric match (Story ISLES-LOT-O-ASYM). */
+  | {type: "launch"};
 // The modes of the Bible (islesBibleModesV1), played in a room; their scores go to a local leaderboard only (no network).
 const bibleModes = bibleModesJson as unknown as IslesBibleModesRulesV1;
 const leaderboardRules = (seasonsRulesJson as unknown as {leaderboard: IslesLeaderboardRulesV1}).leaderboard;
@@ -527,7 +554,11 @@ interface HudV1 {
   /** ISLES-HUD-AAA combat feed: heading, received hits with direction, confirmed contacts, engaged bodies. */
   feedV1?: IslesHudFeedSnapshotV1;
   /** Mode « Infestation »: counter, seeder, grab, gestation, kit, tracker, end of the game (islesInfestationPlayV1). */
-  infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number};
+  infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number; rite?: IslesInfestationRiteSummaryV1 | null};
+  /** Lot I2: the carnet of the Bio-mask, the bestiary of the rite (islesInfestationRiteV1), on the archipelago. */
+  carnet?: IslesInfestationCarnetV1 | null;
+  /** Lots I1 + I2: the cosmetics of the rite worn, read from the profile in every mode of The Isles. */
+  parures?: string[];
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
     /** The tide of the island (islesTerrainTidesV1): its phase and the sea level against the datum. */
@@ -540,6 +571,8 @@ interface HudV1 {
     couloir?: string | null;
     /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
     saison?: string; saisonTeinte?: string; sol?: string;
+    /** ISLES-LOT-N (GD1, GD7, GD9): the view of the drawer « Fil de chasse » (free hunt of the archipelago only). */
+    fil?: IslesFilVueV1;
     stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
     /** G at a doorway: entering a place below or inside, or going out. */
     doorway: string | null; fragment: boolean;
@@ -548,6 +581,11 @@ interface HudV1 {
     /** The room of the hunt with others (islesRealtimeV1): its code, its state and the hunters in it. */
     room: string | null;
     hunters: string[];
+    /** The mode of the room (lot O): its name, its lines (board, challenge, lobby) and what the panel may ask. */
+    roomModes?: {mode: IslesRoomModeIdV1; label: string; lines: string[]; duelAsked: boolean; inDuel: boolean; challengeAsked: boolean; inChallenge: boolean;
+      seat: IslesAsymRoleIdV1 | null; ready: boolean;
+      /** Asymmetric: this hunter is the eldest and the lobby may start; a match is running. */
+      canLaunch?: boolean; running?: boolean} | null;
     /** The boss under way: name, phase, health; and the warmth of the hunter on Frost Isle (0..1), null elsewhere. */
     boss: string | null; heat: number | null;
     /** The cordon of ARGOS: stage, whether the island here is closed, the next gate, the sabotage within reach. */
@@ -619,9 +657,35 @@ function drawLocalTerrain(canvas: HTMLCanvasElement, map: IslesMapV1, centerX: n
   ctx.putImageData(pixels, 0, 0);
 }
 
+/** The panel of the mode of the room (lot O): its lines, the consented duel, the honour challenges and the asymmetric seats. */
+function IslesRoomModesPanelV1({view, onCommand}: {view: NonNullable<NonNullable<HudV1["world"]>["roomModes"]>; onCommand: (command: IslesRoomModeCommandV1) => void}) {
+  return <div data-isles-room-modes={view.mode}><p>{view.label}</p>
+    {view.lines.length > 0 && <ul>{view.lines.map((line, i) => <li key={i}>{line}</li>)}</ul>}
+    {view.mode !== "asymetrique" && (view.duelAsked
+      ? <><button type="button" data-isles-duel="accept" onClick={() => onCommand({type: "duel", action: "accept"})}>Accepter le duel</button>
+        <button type="button" data-isles-duel="refuse" onClick={() => onCommand({type: "duel", action: "refuse"})}>Refuser</button></>
+      : view.inDuel ? <button type="button" data-isles-duel="yield" onClick={() => onCommand({type: "duel", action: "yield"})}>S’agenouiller</button>
+      : <button type="button" data-isles-duel="challenge" onClick={() => onCommand({type: "duel", action: "challenge"})}>Défier en duel le plus proche</button>)}
+    {view.mode === "rivalite" && (view.challengeAsked
+      ? <><button type="button" data-isles-honor="accept" onClick={() => onCommand({type: "challenge", action: "accept"})}>Accepter le défi</button>
+        <button type="button" data-isles-honor="refuse" onClick={() => onCommand({type: "challenge", action: "refuse"})}>Refuser</button></>
+      : view.inChallenge ? <button type="button" data-isles-honor="withdraw" onClick={() => onCommand({type: "challenge", action: "withdraw"})}>Abandonner le défi</button>
+      : (Object.keys(roomModesRules.rivalry.challenges) as IslesHonorChallengeKindV1[]).map(kind => <button type="button" key={kind} data-isles-honor={kind}
+        onClick={() => onCommand({type: "challenge", action: "propose", kind})}>{roomModesRules.rivalry.challenges[kind].label}</button>))}
+    {view.mode === "asymetrique" && <>
+      {(Object.keys(roomModesRules.asymmetric.roles) as IslesAsymRoleIdV1[]).map(role => <button type="button" key={role} data-isles-asym-role={role} aria-pressed={view.seat === role}
+        onClick={() => onCommand({type: "seat", role})}>{roomModesRules.asymmetric.roles[role].label}</button>)}
+      {!view.running && <button type="button" data-isles-asym-ready aria-pressed={view.ready} disabled={!view.seat} onClick={() => onCommand({type: "ready"})}>Prêt</button>}
+      {view.canLaunch && <button type="button" data-isles-asym-launch onClick={() => onCommand({type: "launch"})}>Lancer la manche</button>}
+    </>}
+  </div>;
+}
+
 /** A hunt with others: the code of the room and the name of this hunter. */
 /** A room of the archipelago; `friendlyFire` is the setting its creator chose (the eldest may change it). */
-interface IslesRoomV1 { code: string; name: string; friendlyFire?: boolean; mode?: IslesBibleModeIdV1 }
+interface IslesRoomV1 { code: string; name: string; friendlyFire?: boolean; mode?: IslesBibleModeIdV1;
+  /** The mode of the room chosen by its creator (lot O); the eldest holds it. */
+  roomMode?: IslesRoomModeIdV1 }
 
 /** Key shown on each ability button (ISLES-HUD-BIOMASK-V2); the Isles default bindings. */
 const ISLES_ABILITY_KEY_LABELS_V2: Readonly<Record<string, string>> = Object.freeze({Space: "Espace", KeyB: "B", KeyE: "E", KeyF: "F", KeyK: "K", KeyU: "U", KeyC: "C", KeyX: "X", KeyO: "O",
@@ -695,6 +759,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const biomaskSessionRef=useRef<unknown>(undefined);
   /** Infestation in a room: the buttons of the panel (ask for a creature or the queen, give it back, bite, leap). */
   const infestationRoomRef=useRef<(command:IslesInfestationRoomCommandV1)=>void>(()=>{});
+  const roomModeRef=useRef<(command:IslesRoomModeCommandV1)=>void>(()=>{});
   const reconCommandRef=useRef<(command:"recall"|"hold"|"follow"|"recover"|"scout"|"patrol")=>void>(()=>{});
   const saveBeforeExitRef=useRef<()=>boolean>(()=>true);
   const discardExitSaveRef=useRef(false);
@@ -769,7 +834,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
   const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
 
-  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
+  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
     [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
 
@@ -818,6 +883,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     </div>}
     {hud&&!photo&&<IslesBiomaskHudV1 hud={hud} presentation={presentation} cloakMax={cloak.capacity} accessibility={hunter.settings.huntAccessibility}/>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
+    {hudDrawer==="fil"&&hud?.world?.fil?<IslesFilDeChassePanelV1 value={hud.world.fil} onClose={()=>setHudDrawer(null)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>:null}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {hud?.world?.saisonTeinte ? <div className={styles.saison} data-isles-saison={hud.world.saison} aria-hidden="true" style={{"--isles-saison": hud.world.saisonTeinte} as CSSProperties} /> : null}
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
@@ -888,6 +954,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
       {w?.room && <div className={styles.motion} data-isles-room><IslesHudGlyph icon="room-channel"/> {w.room} · <kbd>1</kbd>–<kbd>8</kbd> phrases
         {w.hunters.length > 0 && <p><IslesHudGlyph icon="room-group"/> {w.hunters.join(" · ")}</p>}
+        {w.roomModes && <IslesRoomModesPanelV1 view={w.roomModes} onCommand={command => roomModeRef.current(command)}/>}
         {room && <button type="button" onClick={async () => {
           try { await navigator.clipboard.writeText(room.code); setInviteNotice("Code copié."); }
           catch { setInviteNotice("Code à partager · " + room.code); }
@@ -914,7 +981,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {w?.suite?.panel && suitePanelOpen ? <IslesBibleSuitePanel view={w.suite.panel} quality={w.suite.quality} paused={paused} onCommand={command => suiteCommandRef.current(command)}
       onClose={() => { setSuitePanelOpen(false); canvasRef.current?.focus({preventScroll: true}); }} /> : null}
     {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
-    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw}
+    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw} rite={hud.infestation.rite ?? null}
       onQuit={()=>leaveIslesV3("quit")} onRestart={()=>leaveIslesV3("restart")} onRoom={command=>infestationRoomRef.current(command)}/> : null}
     {(r || f || w?.hunt) && <details className={`${presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} ${styles.drawer}`} data-isles-hud-drawer-panel="contrats"
       open={hudLayout === "full" ? presentation === "isometric" : hudDrawer === "contrats"}
@@ -992,6 +1059,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomask.location==="ground"}
             onClick={()=>biomaskCommandRef.current({type:"drop"})}>Déposer le masque</button>
           {hud.biomask.condition===0&&<p>Capteurs hors service. Récupérer les pièces conserve leur état.</p>}
+          {hud.parures?.length?<p data-isles-parures={hud.parures.length}>Parures du rite : {hud.parures.join(" · ")}</p>:null}
+          {hud.carnet&&<IslesInfestationCarnetPanelV1 carnet={hud.carnet}/>}
         </details>}
         {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
           onChange={event=>fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1)}>
@@ -1078,6 +1147,7 @@ interface IslesPlayEffectEnvV1 {
   biomaskCommandRef: RefObject<(command: BiomaskCommandV1) => void>;
   biomaskSessionRef: RefObject<unknown>;
   infestationRoomRef: RefObject<(command: IslesInfestationRoomCommandV1) => void>;
+  roomModeRef: RefObject<(command: IslesRoomModeCommandV1) => void>;
   reconCommandRef: RefObject<(command: "recall" | "hold" | "follow" | "recover" | "scout" | "patrol") => void>;
   saveBeforeExitRef: RefObject<() => boolean>;
   discardExitSaveRef: RefObject<boolean>;
@@ -1107,7 +1177,7 @@ interface IslesPlayEffectEnvV1 {
 
 /** The play loop of IslesPlayV1 (scene, input, simulation, network, save), set up when the mode opens; returns its teardown. */
 function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
-  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
+  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
     const canvas = canvasRef.current, labelLayer = labelsRef.current;
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
@@ -1458,6 +1528,191 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // The mode of the room, started once enough hunters are in (each client keeps the tally of what it sees).
     let bibleMode: IslesBibleModeStateV1 | null = null, bibleModeWaiting = room?.mode ? islesBibleModeCanStartV1(bibleModes, room.mode, [{id: "self", reputation: 99}]).reason : "";
     let roomCombat = normalizeIslesHunterRoomCombatV1({friendlyFire: room?.friendlyFire ?? pvpRules.settings.friendlyFire}, pvpRules), pvp = createIslesHunterPvpV1(), roomCombatSentAt = -10;
+    // The mode of the room (lot O, islesRoomModesV1): the creator's choice, then the eldest's; the trophies of the room for the
+    // board of the rivalry, the honour challenges, and the lobby of the asymmetric mode (held by the eldest).
+    let roomModeId = normalizeIslesRoomModeV1(room?.roomMode, roomModesRules), roomModeSentAt = -10, asymLobbySentAt = -10;
+    let rivalLog: IslesRivalTrophyV1[] = [], honorChallenges = createIslesHonorChallengesV1(), asymLobby = createIslesAsymLobbyV1(roomModesRules);
+    const ownRoomTrophies: IslesRivalTrophyV1[] = [], roomModeCommands: IslesRoomModeCommandV1[] = [];
+    roomModeRef.current = command => { if (roomModeCommands.length < 8) roomModeCommands.push(command); };
+    // The online asymmetric match (Story ISLES-LOT-O-ASYM, islesRoomModesV1): the eldest (`asymHolder`) alone holds its state
+    // and sends a snapshot `snapHz` times a second; each client stays master of its own position. The seed of the hidden knives
+    // never leaves the eldest; a modified eldest could cheat (no server: docs/campagne/ISLES_MULTIJOUEUR_20261129.md).
+    const AM = roomModesRules.asymmetric.match, AT = roomModesRules.asymmetric.tools;
+    let asymMatch: IslesAsymMatchV1 | null = null, asymNumber = 0, asymSeq = 0, asymSnapSentAt = -10, asymSnapAt = 0, asymLastAt = 0;
+    let asymExit: IslesAsymPointV1 | null = null, asymSeed = 0, asymHolder: string | null = null, asymKnifeMine = false, asymFireAt = -10;
+    let asymResultLine: string | null = null, asymResultUntil = 0;
+    const asymGate = createIslesAsymGateV1(roomModesRules), asymKeys: string[] = [], asymSeenAt = new Map<string, {x: number; z: number}>();
+    const asymMe = () => asymMatch?.players.find(p => p.id === hunterId) ?? null;
+    /** True while this hunter plays a human of a running match: no cloak, no leap, no plasma; rifle, lamp, thermal, dog. */
+    const asymHumanNow = () => asymMe()?.side === "human";
+    const asymRandomSeed = () => { const out = new Uint32Array(1); globalThis.crypto?.getRandomValues?.(out); return out[0] || Math.floor(Math.random() * 4294967295); };
+    /** Keys of the match: a human's are all taken here (F rifle, L lamp, X thermal, Y dog, Z surrender, J hidden knife, G way
+     * out); a yautja's blade (E) and plasma (F) are also told to the eldest when they reach a human player. */
+    const asymKey = (code: string): boolean => {
+      const me = asymMe();
+      if (!me || me.status !== "active") return false;
+      if (me.side === "human") {
+        if (["KeyF", "KeyL", "KeyX", "KeyY", "KeyZ", "KeyJ", "KeyG"].includes(code) && asymKeys.length < 8) asymKeys.push(code);
+        return ["KeyF", "KeyL", "KeyX", "KeyY", "KeyZ", "KeyJ", "KeyG", "KeyE", "KeyB", "KeyC", "Space", "KeyK", "KeyT", "KeyU", "KeyH", "KeyP"].includes(code);
+      }
+      if ((code === "KeyE" || code === "KeyF") && asymKeys.length < 8) asymKeys.push(code);
+      return false;
+    };
+    type AsymRemotesV1 = ReturnType<IslesRealtimeClientV1["remotes"]>;
+    type AsymRequestV1 = {type: "asymHit"; to: string; weapon: string; damage: number} | {type: "asymEscape" | "asymSurrender" | "asymKnife"} | {type: "asymReveal"; to: string; means: IslesAsymRevealMeansV1};
+    /** One step of the match from syncRoom: messages, the eldest's authority, this hunter's actions, takeover and the end. */
+    const asymSync = (client: IslesRealtimeClientV1, taken: readonly IslesRealtimeMessageV1[], hunters: readonly {id: string; name: string}[], remotesNow: AsymRemotesV1,
+      eldestId: string | null, note: (text: string) => void, gainHonor: (amount: number, why: string) => void) => {
+      const nowS = performance.now() / 1000, present = hunters.map(item => item.id), nameOf = (id: string) => hunters.find(item => item.id === id)?.name ?? "un chasseur";
+      const posOf = (id: string) => { if (id === hunterId) return {x: actor.x, z: actor.z}; const other = remotesNow.find(item => item.id === id); return other ? {x: other.state.x, z: other.state.z} : null; };
+      const dist = (a: string, b: string) => { const p = posOf(a), q = posOf(b); return p && q ? Math.hypot(p.x - q.x, p.z - q.z) : Infinity; };
+      const lobbyAgain = () => { asymLobby = {...asymLobby, phase: "lobby", seats: asymLobby.seats.map(seat => ({...seat, ready: false}))}; client.send({type: "asymLobby", lobby: asymLobby}); asymLobbySentAt = seconds; };
+      const finish = (winner: IslesAsymSideV1, kind: IslesAsymOutcomeKindV1, state: IslesAsymSnapV1) => {
+        const me = state.players.find(p => p.id === hunterId);
+        asymResultLine = (winner === "yautja" ? "Victoire des yautja · " : "Victoire des humains · ") + islesAsymOutcomeTextV1(kind) + (me ? " · ton honneur de manche : " + me.honor : "");
+        asymResultUntil = nowS + AM.resultSeconds; note(asymResultLine);
+        if (me) {
+          if (me.honor > 0) gainHonor(me.honor, "Manche « Humains contre yautja »");
+          if (worldProfile) {
+            if (me.status === "disgraced") worldProfile.faults += 1;
+            worldProfile.asymRecordV1 = recordIslesAsymMatchV1(worldProfile.asymRecordV1, me.side === winner ? winner : null); worldDirty = true;
+          }
+        }
+        asymMatch = null; asymHolder = null; asymKnifeMine = false; asymExit = null;
+      };
+      const voidMatch = (why: string) => { asymMatch = null; asymHolder = null; asymKnifeMine = false; asymExit = null; note(why); };
+      // The eldest applies one request of a player with the pure rules and the last positions it knows.
+      const apply = (from: string, request: AsymRequestV1) => {
+        if (!asymMatch) return;
+        if (request.type === "asymHit") {
+          const out = islesAsymHitV1(asymMatch, roomModesRules, {from, to: request.to, damage: request.damage, weapon: request.weapon, distance: dist(from, request.to)});
+          asymMatch = out.state;
+          if (out.downed) note(nameOf(request.to) + " tombe sous les coups de " + nameOf(from) + (out.fault ? " : un humain désarmé, le code est rompu." : out.knifeKill ? ", au couteau caché." : "."));
+        } else if (request.type === "asymEscape") {
+          const out = islesAsymEscapeV1(asymMatch, roomModesRules, {id: from, distance: asymExit && posOf(from) ? Math.hypot(posOf(from)!.x - asymExit.x, posOf(from)!.z - asymExit.z) : Infinity});
+          asymMatch = out.state; if (out.escaped) note(nameOf(from) + " s’échappe par la sortie.");
+        } else if (request.type === "asymSurrender") {
+          const out = islesAsymSurrenderV1(asymMatch, roomModesRules, {id: from, seed: asymSeed});
+          asymMatch = out.state;
+          if (out.surrendered) {
+            note(nameOf(from) + " lâche son arme et se rend.");
+            if (out.knife) { if (from === hunterId) { asymKnifeMine = true; note("Tu as gardé un couteau caché : J pour dégainer."); } else client.send({type: "asymSecret", match: asymNumber, to: from, knife: true}); }
+          }
+        } else if (request.type === "asymKnife") {
+          const out = islesAsymKnifeDrawV1(asymMatch, roomModesRules, {id: from}); asymMatch = out.state;
+          if (out.drawn) note(nameOf(from) + " dégaine un couteau caché !");
+        } else if (request.type === "asymReveal") {
+          asymMatch = islesAsymRevealV1(asymMatch, roomModesRules, {from, to: request.to, means: request.means, distance: dist(from, request.to)}).state;
+        }
+      };
+      const request = (req: AsymRequestV1) => { if (asymHolder === hunterId) apply(hunterId, req); else client.send({...req, match: asymNumber} as IslesRealtimeOutgoingV1); };
+      // Messages of the match.
+      const resulted = taken.some(message => message.type === "asymResult");
+      for (const message of taken) {
+        if (!("match" in message) || !message.type.startsWith("asym") || message.from === hunterId) continue;
+        if (!asymGate.allow({type: message.type, from: message.from, match: message.match, ...(message.type === "asymSnap" ? {seq: message.seq} : {})}, performance.now())) continue;
+        if (message.type === "asymStart" && message.from === eldestId && message.match !== asymNumber) {
+          asymNumber = message.match; asymMatch = islesAsymMatchOfSnapV1(message.state); asymExit = message.exit; asymHolder = message.from; asymSnapAt = nowS; asymKnifeMine = false; asymResultLine = null;
+          const me = asymMe();
+          note("La manche commence" + (me ? " : tu es " + roomModesRules.asymmetric.roles[me.role].label + "." : ".") + (me?.side === "human" ? " F fusil, L lampe, X thermique, Y chien, Z se rendre, G sortie." : ""));
+        } else if (message.match !== asymNumber || !asymMatch) {
+          continue;
+        } else if (message.type === "asymSnap" && (message.from === asymHolder || message.from === eldestId)) {
+          if (message.from !== asymHolder) { asymHolder = message.from; if (asymKnifeMine) { asymKnifeMine = false; note("Le nouveau doyen ignore ton couteau caché : il est perdu."); } }
+          asymMatch = islesAsymMatchOfSnapV1(message.state); asymExit = message.exit; asymSnapAt = nowS;
+        } else if (message.type === "asymSecret" && message.to === hunterId && message.from === asymHolder) {
+          asymKnifeMine = true; note("Tu as gardé un couteau caché. Personne d’autre ne le sait : J pour dégainer.");
+        } else if (message.type === "asymResult" && message.from === asymHolder) {
+          finish(message.winner, message.kind, message.state);
+        } else if (asymHolder === hunterId) {
+          const m = message;
+          if (m.type === "asymHit") apply(m.from, {type: "asymHit", to: m.to, weapon: m.weapon, damage: m.damage});
+          else if (m.type === "asymReveal") apply(m.from, {type: "asymReveal", to: m.to, means: m.means});
+          else if (m.type === "asymEscape" || m.type === "asymSurrender" || m.type === "asymKnife") apply(m.from, {type: m.type});
+        }
+      }
+      // The eldest left during the match: the next one resumes from a recent snapshot, else the match is void.
+      if (asymMatch && asymHolder && asymHolder !== hunterId && !present.includes(asymHolder) && client.eldest()) {
+        if (islesAsymTakeoverV1(roomModesRules, {snapAgeSeconds: nowS - asymSnapAt}) === "resume") {
+          asymHolder = hunterId; asymSeed = asymRandomSeed(); asymLastAt = nowS; asymSnapSentAt = -10;
+          if (asymKnifeMine) { asymKnifeMine = false; note("Ton couteau caché était connu du seul doyen parti : il est perdu."); }
+          note("Le doyen est parti : tu reprends la manche.");
+        } else { voidMatch("Le doyen est parti : manche annulée, sans résultat ni honneur."); lobbyAgain(); }
+      }
+      if (asymMatch && !resulted && asymHolder !== hunterId && asymLobby.phase === "lobby" && asymLobby.match === asymNumber) voidMatch("Manche annulée par le doyen, sans résultat ni honneur.");
+      // This hunter's actions: aimed at the nearest player of the other side in reach (and in the cone for rifle and lamp).
+      const me = asymMe();
+      for (const code of asymKeys.splice(0)) {
+        if (!asymMatch || !me || me.status !== "active") break;
+        const fx = Math.sin(actor.facing), fz = Math.cos(actor.facing);
+        const foes = asymMatch.players.filter(p => p.side !== me.side && p.status === "active").map(p => {
+          const at = posOf(p.id), d = at ? Math.hypot(at.x - actor.x, at.z - actor.z) : Infinity;
+          return {id: p.id, d, dot: at && d > 0 ? ((at.x - actor.x) * fx + (at.z - actor.z) * fz) / d : 1};
+        }).sort((a, b) => a.d - b.d);
+        const pick = (range: number, cone: number) => foes.find(foe => foe.d <= range && foe.dot >= cone) ?? null;
+        if (me.side === "yautja") {
+          const weapon = code === "KeyE" ? "blade" : "plasma", foe = pick(AT.weapons[weapon].range, code === "KeyE" ? -1 : AT.lampCone);
+          if (foe) request({type: "asymHit", to: foe.id, weapon, damage: AT.weapons[weapon].damage});
+        } else if (code === "KeyF") {
+          if (!me.armed || me.surrendered) { note("Tu as lâché ton arme."); continue; }
+          if (seconds - asymFireAt < AT.rifleSeconds) continue;
+          asymFireAt = seconds; sound.gesture();
+          const foe = pick(AT.weapons.rifle.range, AT.rifleCone);
+          if (foe) request({type: "asymHit", to: foe.id, weapon: "rifle", damage: AT.weapons.rifle.damage}); else note("Tir dans le vide.");
+        } else if (code === "KeyL" || code === "KeyX" || code === "KeyY") {
+          const means: IslesAsymRevealMeansV1 = code === "KeyL" ? "lamp" : code === "KeyX" ? "thermal" : "dog";
+          if (means === "thermal" && !roomModesRules.asymmetric.roles[me.role].thermal) { note("La vision thermique est réservée à l’ARGOS."); continue; }
+          if (means === "dog" && !living?.people.people.some(person => !person.dead && peopleRules.types[person.type]?.dog && Math.hypot(person.x - actor.x, person.z - actor.z) <= AT.reveal.dog)) { note("Aucun chien ne te suit."); continue; }
+          const foe = pick(AT.reveal[means], means === "lamp" ? AT.lampCone : -1);
+          if (foe) request({type: "asymReveal", to: foe.id, means}); else note(means === "lamp" ? "La lampe n’éclaire rien." : "Rien ne se révèle.");
+        } else if (code === "KeyZ") request({type: "asymSurrender"});
+        else if (code === "KeyG") request({type: "asymEscape"});
+        else if (code === "KeyJ") {
+          if (me.knife === "drawn") { const foe = pick(AT.weapons.knife.range, -1); if (foe) request({type: "asymHit", to: foe.id, weapon: "knife", damage: AT.weapons.knife.damage}); }
+          else if (asymKnifeMine) request({type: "asymKnife"});
+        }
+      }
+      if (asymHumanNow() && actor.cloaked) actor = {...actor, cloaked: false};
+      // The eldest: the clock, the end, the snapshots.
+      if (asymMatch && asymHolder === hunterId) {
+        asymMatch = stepIslesAsymMatchV1(asymMatch, roomModesRules, {dt: Math.min(1, Math.max(0, nowS - asymLastAt)), present}); asymLastAt = nowS;
+        const outcome = islesAsymOutcomeV1(asymMatch, roomModesRules);
+        if (outcome) {
+          const state = islesAsymSnapOfV1(islesAsymSettleV1(asymMatch, roomModesRules, outcome));
+          client.send({type: "asymResult", match: asymNumber, winner: outcome.winner, kind: outcome.kind, state});
+          finish(outcome.winner, outcome.kind, state); lobbyAgain();
+        } else if (nowS - asymSnapSentAt >= 1 / AM.snapHz && asymExit) {
+          asymSnapSentAt = nowS; client.send({type: "asymSnap", match: asymNumber, seq: ++asymSeq, exit: asymExit, state: islesAsymSnapOfV1(asymMatch)});
+        }
+      }
+    };
+    /** Eldest: starts the match of a lobby that may start. */
+    const asymLaunch = (client: IslesRealtimeClientV1, note: (text: string) => void) => {
+      const can = islesAsymCanStartV1(asymLobby, roomModesRules);
+      if (!client.eldest() || !can.ok) { note(can.reason || "Seul le doyen lance la manche."); return; }
+      const made = createIslesAsymMatchV1(asymLobby, roomModesRules);
+      if (!made) return;
+      asymNumber = (asymLobby.match % 100000) + 1; asymSeed = asymRandomSeed(); asymMatch = made; asymHolder = hunterId; asymSeq = 0; asymLastAt = performance.now() / 1000; asymSnapSentAt = asymLastAt;
+      asymExit = islesAsymExitV1(roomModesRules, {x: actor.x, z: actor.z, seed: asymSeed ^ 0x5bd1e995}); asymKnifeMine = false; asymResultLine = null;
+      asymLobby = {...asymLobby, phase: "running", match: asymNumber};
+      client.send({type: "asymStart", match: asymNumber, exit: asymExit, state: islesAsymSnapOfV1(made)}); client.send({type: "asymLobby", lobby: asymLobby});
+      note("La manche commence. " + roomModesRules.modes.asymetrique.rule);
+    };
+    /** Lines of the match for the room panel: time, trophies, each player, the way out and the hidden knife. */
+    const asymLines = (nameOf: (id: string) => string): string[] => {
+      const lines: string[] = [];
+      if (asymResultLine && performance.now() / 1000 < asymResultUntil) lines.push(asymResultLine);
+      if (!asymMatch) return lines;
+      const left = Math.max(0, roomModesRules.asymmetric.limitSeconds - asymMatch.time), me = asymMe();
+      lines.push("Manche " + asymNumber + " · " + Math.floor(left / 60) + ":" + String(Math.floor(left % 60)).padStart(2, "0") + " · trophées " + asymMatch.trophies + "/" + AM.trophiesToWin);
+      for (const p of asymMatch.players) {
+        const status = p.status === "active" ? (p.surrendered ? "rendu" : p.knife === "drawn" ? "couteau dégainé" : "debout") : p.status === "down" ? "à terre" : p.status === "escaped" ? "enfui" : p.status === "disgraced" ? "déshonoré" : "parti";
+        lines.push(nameOf(p.id) + " · " + roomModesRules.asymmetric.roles[p.role].label + " · vie " + Math.round(p.health) + " · " + status + (p.side === "yautja" && p.revealedUntil > asymMatch.time ? " · repéré" : ""));
+      }
+      if (me?.side === "human" && asymExit) lines.push("Sortie à " + Math.round(Math.hypot(asymExit.x - actor.x, asymExit.z - actor.z)) + " m" + (asymMatch.time < roomModesRules.asymmetric.extractionOpensSeconds ? " (fermée)" : " (ouverte : G)"));
+      if (asymKnifeMine && me?.knife !== "drawn") lines.push("Couteau caché : J pour dégainer.");
+      return lines;
+    };
     // The existing loopback test-island protocol can be hosted by a client fixture.
     // Standard game sessions never enable this seam and retain their authorities.
     const localNetRoom=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?localRoom:null;
@@ -1493,12 +1748,42 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       realtime?.send({type: "mission", mission, step: roomMission.step, status});
     };
     /** The honour this hunter keeps of a kill: all of it alone; with companions in range, the killer's share (islesRealtimeV1). */
+    /** What the room panel shows of the mode of the room (lot O): the board of the rivalry and the challenge under way, or the
+     * asymmetric lobby and why it may not start yet, or the rule of the cooperation. */
+    const roomModesView = (hunters: readonly {id: string; name: string}[]) => {
+      const def = roomModesRules.modes[roomModeId], nameOf = (id: string) => hunters.find(item => item.id === id)?.name ?? "un chasseur", lines: string[] = [];
+      const count = islesRoomModeCanStartV1(roomModeId, roomModesRules, hunters.length);
+      if (!count.ok) lines.push(count.reason);
+      const duel = pvp.duels.find(item => item.a === hunterId || item.b === hunterId), challenge = honorChallenges.challenges.find(item => item.a === hunterId || item.b === hunterId);
+      if (duel) lines.push(duel.phase === "fighting" ? "Duel consenti contre " + nameOf(duel.a === hunterId ? duel.b : duel.a) : duel.a === hunterId ? "Duel demandé à " + nameOf(duel.b) : nameOf(duel.a) + " te défie en duel");
+      if (roomModeId === "rivalite") {
+        for (const row of islesRivalryBoardV1(rivalLog, hunters)) lines.push(row.rank + ". " + row.name + " · " + row.trophies + " trophée(s) · honneur " + row.honor + " · meilleur " + row.best + (row.faults ? " · " + row.faults + " faute(s)" : ""));
+        if (challenge) {
+          const label = roomModesRules.rivalry.challenges[challenge.kind].label, other = nameOf(challenge.a === hunterId ? challenge.b : challenge.a);
+          const mine = challenge.progress[hunterId], theirs = challenge.progress[challenge.a === hunterId ? challenge.b : challenge.a];
+          lines.push(challenge.phase === "running" ? "Défi « " + label + " » contre " + other + " · " + (mine?.count ?? 0) + "–" + (theirs?.count ?? 0) + " trophées, " + (mine?.honor ?? 0) + "–" + (theirs?.honor ?? 0) + " d’honneur"
+            : challenge.a === hunterId ? "Défi « " + label + " » proposé à " + other : other + " te propose « " + label + " »");
+        }
+      } else if (roomModeId === "asymetrique") {
+        for (const seat of asymLobby.seats) lines.push(nameOf(seat.id) + " · " + roomModesRules.asymmetric.roles[seat.role].label + (seat.ready ? " · prêt" : ""));
+        if (asymMatch) lines.push(...asymLines(nameOf));
+        else {
+          const can = islesAsymCanStartV1(asymLobby, roomModesRules);
+          lines.push(can.ok ? "Composition prête." : can.reason, ...asymLines(nameOf));
+        }
+      }
+      const seat = asymLobby.seats.find(item => item.id === hunterId);
+      return {mode: roomModeId, label: def.label + " · " + def.rule, lines, duelAsked: duel?.phase === "challenged" && duel.b === hunterId, inDuel: duel?.phase === "fighting",
+        challengeAsked: challenge?.phase === "proposed" && challenge.b === hunterId, inChallenge: !!challenge, seat: seat?.role ?? null, ready: !!seat?.ready,
+        running: !!asymMatch, canLaunch: roomModeId === "asymetrique" && !asymMatch && !!realtime?.eldest() && islesAsymCanStartV1(asymLobby, roomModesRules).ok};
+    };
     const shareKill = (target: string, kind: "person" | "animal", honor: number, fault: boolean) => {
       if (!realtime || realtime.status !== "open") return honor;
       const near = realtime.remotes(performance.now()).filter(other => other.state.inside === (inside?.placeId ?? null))
         .map(other => ({id: other.id, meters: Math.hypot(other.state.x - actor.x, other.state.z - actor.z)}))
         .filter(item => item.meters <= ISLES_ROOM_RULES_V1.trophy.rangeMeters).slice(0, 5);
       realtime.send({type: "trophy", target, kind, honor, fault, near});
+      if (ownRoomTrophies.length < 32) ownRoomTrophies.push({by: hunterId, target, kind, honor, fault});
       if (fault || honor <= 0) return honor;
       return islesRoomTrophyShareV1({by: hunterId, honor, fault, near}, realtime.hunters()).shares.find(item => item.id === hunterId)?.honor ?? honor;
     };
@@ -1552,6 +1837,72 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       // Friendly fire is a setting of the room: the eldest announces it, the others take it from him only (islesHunterPvpV1).
       const eldestId = hunters[0]?.id ?? null;
       if (realtime.eldest() && seconds - roomCombatSentAt > 5) { roomCombatSentAt = seconds; realtime.send({type: "roomCombat", friendlyFire: roomCombat.friendlyFire}); }
+      // The mode of the room (lot O, islesRoomModesV1): the eldest announces it; the duel, the honour challenges, the board of
+      // the rivalry and the asymmetric lobby follow the messages of the room.
+      const present = hunters.map(item => item.id), nameOf = (id: string) => hunters.find(item => item.id === id)?.name ?? "un chasseur";
+      const remotesNow = realtime.remotes(performance.now());
+      const metersTo = (id: string) => { const other = remotesNow.find(item => item.id === id); return other ? Math.hypot(other.state.x - actor.x, other.state.z - actor.z) : Infinity; };
+      const nearest = remotesNow.map(other => ({id: other.id, meters: metersTo(other.id)})).sort((a, b) => a.meters - b.meters)[0] ?? null;
+      const gainHonor = (amount: number, why: string) => {
+        if (!(amount > 0)) return;
+        living.honor += amount; if (worldProfile) { worldProfile.honor += amount; worldDirty = true; } note(why + " · honneur + " + amount);
+      };
+      const tellChallenges = (events: IslesHonorChallengeEventV1[]) => {
+        for (const event of events) {
+          if (event.type === "won") {
+            if (event.winner === hunterId) gainHonor(event.stake, "Défi d’honneur gagné contre " + nameOf(event.loser));
+            else if (event.loser === hunterId) note("Défi d’honneur perdu face à " + nameOf(event.winner) + ".");
+            else note(nameOf(event.winner) + " gagne son défi d’honneur contre " + nameOf(event.loser) + ".");
+          } else if (event.a === hunterId || event.b === hunterId) {
+            note(event.type === "draw" ? "Défi d’honneur : égalité." : event.type === "expired" ? "Défi d’honneur resté sans réponse." : "Défi d’honneur annulé : un chasseur a quitté la salle.");
+          }
+        }
+      };
+      const badBloodHere = bible?.badBlood.status === "bad-blood";
+      if (realtime.eldest() && seconds - roomModeSentAt > 5) { roomModeSentAt = seconds; realtime.send({type: "roomMode", mode: roomModeId}); }
+      for (const command of roomModeCommands.splice(0)) {
+        if (command.type === "duel" && command.action === "challenge") {
+          if (!nearest) { note("Aucun chasseur à défier."); continue; }
+          const out = challengeIslesHunterDuelV1(pvp, pvpRules, {from: hunterId, to: nearest.id, fromBadBlood: badBloodHere, toBadBlood: false, distance: nearest.meters, timeSeconds: seconds});
+          note(out.message);
+          if (out.accepted) { pvp = out.state; realtime.send({type: "duel", to: nearest.id, action: "challenge"}); }
+        } else if (command.type === "duel" && (command.action === "accept" || command.action === "refuse")) {
+          const asked = pvp.duels.find(duel => duel.phase === "challenged" && duel.b === hunterId);
+          if (!asked) continue;
+          const out = answerIslesHunterDuelV1(pvp, pvpRules, {from: hunterId, to: asked.a, accept: command.action === "accept", distance: metersTo(asked.a), timeSeconds: seconds});
+          pvp = out.state; realtime.send({type: "duel", to: asked.a, action: out.started ? "accept" : "refuse"});
+          note(out.started ? "Duel consenti contre " + nameOf(asked.a) + " : ses coups et les tiens peuvent tuer." : "Duel refusé, sans honte.");
+        } else if (command.type === "duel") {
+          const fought = pvp.duels.find(duel => duel.phase === "fighting" && (duel.a === hunterId || duel.b === hunterId));
+          if (!fought) continue;
+          pvp = yieldIslesHunterDuelV1(pvp, pvpRules, {id: hunterId, timeSeconds: seconds}).state;
+          realtime.send({type: "duel", to: fought.a === hunterId ? fought.b : fought.a, action: "yield"}); note("Tu t’agenouilles : le duel est fini.");
+        } else if (command.type === "challenge" && command.action === "propose") {
+          if (!nearest) { note("Aucun chasseur à défier."); continue; }
+          const out = proposeIslesHonorChallengeV1(honorChallenges, roomModesRules, {from: hunterId, to: nearest.id, kind: command.kind, timeSeconds: seconds, present});
+          note(out.message);
+          if (out.accepted) { honorChallenges = out.state; realtime.send({type: "honorChallenge", to: nearest.id, action: "propose", kind: command.kind}); }
+        } else if (command.type === "challenge" && (command.action === "accept" || command.action === "refuse")) {
+          const asked = honorChallenges.challenges.find(item => item.phase === "proposed" && item.b === hunterId);
+          if (!asked) continue;
+          const out = answerIslesHonorChallengeV1(honorChallenges, roomModesRules, {from: hunterId, to: asked.a, accept: command.action === "accept", timeSeconds: seconds});
+          honorChallenges = out.state; realtime.send({type: "honorChallenge", to: asked.a, action: out.started ? "accept" : "refuse"});
+          note(out.started ? roomModesRules.rivalry.challenges[asked.kind].label + " accepté contre " + nameOf(asked.a) + "." : "Défi d’honneur refusé, sans honte.");
+        } else if (command.type === "challenge") {
+          const mine = honorChallenges.challenges.find(item => item.a === hunterId || item.b === hunterId);
+          if (!mine) continue;
+          const out = withdrawIslesHonorChallengeV1(honorChallenges, roomModesRules, {id: hunterId, timeSeconds: seconds});
+          honorChallenges = out.state; realtime.send({type: "honorChallenge", to: mine.a === hunterId ? mine.b : mine.a, action: "withdraw"}); tellChallenges(out.events);
+        } else if (command.type === "launch") {
+          asymLaunch(realtime, note);
+        } else if (roomModeId === "asymetrique") {
+          const seat = asymLobby.seats.find(item => item.id === hunterId);
+          const role = command.type === "seat" ? command.role : seat?.role ?? null, ready = command.type === "ready" ? !seat?.ready : false;
+          if (!role) { note("Choisis d’abord un rôle."); continue; }
+          if (realtime.eldest()) asymLobby = islesAsymSeatV1(asymLobby, roomModesRules, {from: hunterId, role, ready});
+          else realtime.send({type: "asymSeat", role, ready});
+        }
+      }
       for (const message of taken) {
         if (message.type === "roomCombat") {
           const next = setIslesHunterRoomCombatV1(roomCombat, {from: message.from, eldest: eldestId, friendlyFire: message.friendlyFire});
@@ -1559,10 +1910,46 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           roomCombat = next;
         } else if (message.type === "hunterHit" && message.to === hunterId && living && living.deadFor <= 0) {
           // The target decides: the same rules, its own state, its own health.
-          const out = resolveIslesHunterHitV1(pvp, pvpRules, roomCombat, {attacker: {id: message.from, badBlood: false, sanctuary: false, health: 1},
-            target: {id: hunterId, badBlood: bible?.badBlood.status==="bad-blood", sanctuary: false, health: living.health}, damage: message.damage, timeSeconds: seconds});
+          // In rivalry, a blow outside a consented duel never kills (islesRoomModesV1).
+          const out = islesRoomModeHitV1(roomModeId, resolveIslesHunterHitV1(pvp, pvpRules, roomCombat, {attacker: {id: message.from, badBlood: false, sanctuary: false, health: 1},
+            target: {id: hunterId, badBlood: bible?.badBlood.status==="bad-blood", sanctuary: false, health: living.health}, damage: message.damage, timeSeconds: seconds}), living.health, roomModesRules);
           pvp = out.state;
-          if (out.damage > 0) { living.health -= out.damage; living.hurtAt = seconds; note("Touché par " + (hunters.find(item => item.id === message.from)?.name ?? "un chasseur") + " (tir ami)."); }
+          if (out.damage > 0) { living.health -= out.damage; living.hurtAt = seconds; note("Touché par " + (hunters.find(item => item.id === message.from)?.name ?? "un chasseur") + (out.reason === "duel" ? " (duel)." : " (tir ami).")); }
+        } else if (message.type === "roomMode") {
+          const next = setIslesRoomModeV1(roomModeId, {from: message.from, eldest: eldestId, mode: message.mode}, roomModesRules);
+          if (next !== roomModeId) note("Mode de la salle : " + roomModesRules.modes[next].label + ". " + roomModesRules.modes[next].rule);
+          roomModeId = next;
+        } else if (message.type === "duel") {
+          // Each client keeps the duels of the room; the sender measured the distance, the leash is checked at every step.
+          if (message.action === "challenge") {
+            const out = challengeIslesHunterDuelV1(pvp, pvpRules, {from: message.from, to: message.to, fromBadBlood: false, toBadBlood: message.to === hunterId && badBloodHere, distance: 0, timeSeconds: seconds});
+            pvp = out.state;
+            if (out.accepted && message.to === hunterId) note(nameOf(message.from) + " te défie en duel : accepte ou refuse dans le panneau de la salle.");
+          } else if (message.action === "yield") {
+            const out = yieldIslesHunterDuelV1(pvp, pvpRules, {id: message.from, timeSeconds: seconds});
+            pvp = out.state;
+            if (out.winner === hunterId) gainHonor(out.honor, nameOf(message.from) + " s’agenouille : duel gagné");
+          } else {
+            const out = answerIslesHunterDuelV1(pvp, pvpRules, {from: message.from, to: message.to, accept: message.action === "accept", distance: 0, timeSeconds: seconds});
+            pvp = out.state;
+            if (message.to === hunterId) note(out.started ? nameOf(message.from) + " accepte le duel : ses coups et les tiens peuvent tuer." : nameOf(message.from) + " refuse le duel.");
+          }
+        } else if (message.type === "honorChallenge") {
+          if (message.action === "propose" && message.kind) {
+            const out = proposeIslesHonorChallengeV1(honorChallenges, roomModesRules, {from: message.from, to: message.to, kind: message.kind, timeSeconds: seconds, present});
+            honorChallenges = out.state;
+            if (out.accepted && message.to === hunterId) note(nameOf(message.from) + " te lance un défi d’honneur : " + roomModesRules.rivalry.challenges[message.kind].text);
+          } else if (message.action === "withdraw") {
+            const out = withdrawIslesHonorChallengeV1(honorChallenges, roomModesRules, {id: message.from, timeSeconds: seconds});
+            honorChallenges = out.state; tellChallenges(out.events);
+          } else if (message.action === "accept" || message.action === "refuse") {
+            honorChallenges = answerIslesHonorChallengeV1(honorChallenges, roomModesRules, {from: message.from, to: message.to, accept: message.action === "accept", timeSeconds: seconds}).state;
+            if (message.to === hunterId) note(nameOf(message.from) + (message.action === "accept" ? " accepte ton défi d’honneur." : " refuse ton défi d’honneur."));
+          }
+        } else if (message.type === "asymSeat" && realtime.eldest() && roomModeId === "asymetrique") {
+          asymLobby = islesAsymSeatV1(asymLobby, roomModesRules, {from: message.from, role: message.role, ready: message.ready});
+        } else if (message.type === "asymLobby" && !realtime.eldest()) {
+          asymLobby = islesAsymLobbyFollowV1(asymLobby, message, eldestId);
         } else if (message.type === "trophy" && bibleMode && !message.fault) {
           // A companion's trophy: counted as taken and brought back (his lair is not seen from here).
           for (const event of [{kind: "kill" as const, by: message.by, target: message.kind === "animal" ? message.target.split(":")[0] : "person", honor: message.honor}, {kind: "deliver" as const, by: message.by}]) {
@@ -1601,6 +1988,26 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if (realtime.eldest() && hunters.length > roomHunters && living.mission.id) shareMission("step");
       roomHunters = hunters.length;
       roomChat = islesRoomChatV1(roomChat, taken, performance.now(), hunters);
+      // The trophies of the room feed the board of the rivalry and the honour challenges; then duels and challenges advance.
+      const roomTrophies: IslesRivalTrophyV1[] = [...ownRoomTrophies.splice(0)];
+      for (const message of taken) if (message.type === "trophy") roomTrophies.push({by: message.by, target: message.target, kind: message.kind, honor: message.honor, fault: message.fault});
+      for (const trophy of roomTrophies) {
+        rivalLog = islesRivalryRecordV1(rivalLog, trophy, roomModesRules);
+        const out = recordIslesHonorChallengesV1(honorChallenges, roomModesRules, trophy, seconds); honorChallenges = out.state; tellChallenges(out.events);
+      }
+      { const out = stepIslesHonorChallengesV1(honorChallenges, roomModesRules, {timeSeconds: seconds, present}); honorChallenges = out.state; tellChallenges(out.events); }
+      {
+        const positions: Record<string, {x: number; z: number}> = {[hunterId]: {x: actor.x, z: actor.z}};
+        for (const other of remotesNow) positions[other.id] = {x: other.state.x, z: other.state.z};
+        const out = stepIslesHunterPvpV1(pvp, pvpRules, {timeSeconds: seconds, present, positions}); pvp = out.state;
+        for (const event of out.events) if (event.a === hunterId || event.b === hunterId) note(event.type === "duel-expired" ? "Défi de duel sans réponse." : "Duel rompu sans vainqueur.");
+      }
+      // The eldest holds the asymmetric lobby: seats of those still present, said again every 2 s.
+      if (realtime.eldest() && roomModeId === "asymetrique") {
+        asymLobby = islesAsymLobbyPresenceV1(asymLobby, present);
+        if (seconds - asymLobbySentAt > 2) { asymLobbySentAt = seconds; realtime.send({type: "asymLobby", lobby: asymLobby}); }
+      }
+      if (roomModeId === "asymetrique" || asymMatch) asymSync(realtime, taken, hunters, remotesNow, eldestId, note, gainHonor);
       for (const message of taken) {
         if (message.type === "trophy" && !message.fault && message.honor > 0) {
           const mine = islesRoomTrophyShareV1(message, hunters).shares.find(item => item.id === hunterId && item.role === "companion");
@@ -1648,16 +2055,18 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       try {
         const session = createIslesInfestationSessionV1({settings, seed, world: archipelago as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["world"],
           islands: archipelagoJson.islands as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["islands"], scale: archipelagoJson.scale, cellMeters, cell,
-          entrances, transport: living.network, saved});
+          entrances, transport: living.network, saved, runId: Date.now().toString(36) + "-" + (seed >>> 0).toString(36)});
         if (placeHunter) { const start = islesInfestationStartV1(session, archipelago.sites), to = landing(start.x, start.z); actor = createIslesActorV1(map, to.x, to.z, cloak); }
         return session;
       } catch { return null; }
     })();
     // The game chosen at the menu; in the free hunt of the archipelago, the rare night event may start one later (see the roll below).
+    /** The mode apart has no effect on the archipelago: its kills never reach `ecosystemV1` (doc section 1, (a)). */
+    const standaloneRiteQuiet = !!infestationChoice && !infestationCountsInEcosystemV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, "standalone");
     let infestation: IslesInfestationSessionV1 | null = infestationChoice
       ? makeInfestation(infestationChoice.settings, infestationChoice.resume && islesInfestationSaveResumableV1(worldProfile?.infestationV1) ? worldProfile?.infestationV1 : undefined, true) : null;
-    /** The free-hunt event under way: a nest, not the rite (its eggs are capped, its end only closes the event). */
-    let infestationEvent: {eggs: number; capped: boolean} | null = null, infestationRollAt = -Infinity, qaForceInfestationEvent = false;
+    /** The free-hunt event under way: a nest, not the rite (its eggs are capped, no resin defeat, gone at dawn; its end only closes the event). */
+    let infestationEvent: InfestationOutbreakV1 | null = null, infestationRollAt = -Infinity, qaForceInfestationEvent = false;
     let infestationResinView: IslesInfestationResinViewV1[] = [], infestationMarkers: {id: string; x: number; z: number; tone: string}[] = [];
     const infestationCaptions: {text: string; at: number}[] = [];
     // Infestation in a room (islesInfestationRoomLinkV1): the host of the room (the eldest) runs the only game that counts;
@@ -1681,6 +2090,49 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       ? infestationViewNow(session).targets.filter(target => Math.hypot(target.x - actor.x, target.z - actor.z) <= Math.max(ISLES_INFESTATION_PLAY_RULES_V1.targetRadiusMeters, target.kind === "queen" ? ISLES_INFESTATION_PLAY_RULES_V1.queenReachMeters : 0))
       : islesInfestationTargetsV1(session, actor);
     const infestationOver = (session: IslesInfestationSessionV1) => (infestationRoomClient() ? !!infestationRoomWorld()?.outcome : !!session.game.core.outcome);
+    /** The close of the rite (islesInfestationRiteV1): what the end screen shows once the run is over (null before). */
+    let infestationRite: IslesInfestationRiteSummaryV1 | null = null;
+    const infestationFormLabel = islesInfestationFormLabelOfV1(), infestationCatalog = islesInfestationBestiaryCatalogV1();
+    /** Lot I2: what the Bio-mask noted of each run (each creature seen or tracked once, the kills of the ledger read once). */
+    const infestationWatch = new WeakMap<IslesInfestationSessionV1, IslesInfestationWatchMemoryV1>();
+    let infestationWatchAt = -Infinity, infestationCarnet: {of: unknown; view: IslesInfestationCarnetV1} | null = null;
+    const watchOf = (session: IslesInfestationSessionV1) => {
+      let memory = infestationWatch.get(session);
+      if (!memory) { memory = createIslesInfestationWatchMemoryV1(infestationRoom ? {} : session.game.ledger.forms, worldProfile ? islesInfestationBestiaryOfV1(worldProfile) : undefined); infestationWatch.set(session, memory); }
+      return memory;
+    };
+    /** The Bio-mask notes the forms met near the hunter (seen, tracked with the tracker on, killed by him). */
+    const watchInfestation = (session: IslesInfestationSessionV1) => {
+      if (!worldProfile || seconds - infestationWatchAt < ISLES_INFESTATION_REWARD_RULES_V1.bestiary.watch.everySeconds) return;
+      infestationWatchAt = seconds;
+      const before = islesInfestationBestiaryOfV1(worldProfile);
+      const after = observeIslesInfestationBestiaryV1(before, watchOf(session), {hunter: {x: actor.x, z: actor.z}, trackerOn: session.tracker.on,
+        worldSeconds: worldProfile.worldSeconds || seconds, creatures: session.game.core.creatures.map(item => ({id: item.id, formId: session.game.forms[item.id]?.form ?? null, x: item.x, z: item.z})),
+        ...(infestationRoom ? {} : {kills: session.game.ledger.forms})});
+      if (after !== before) { worldProfile.infestationBestiaryV1 = after; worldDirty = true; }
+    };
+    /** Credits a finished rite to the profile, once: honour, career and cosmetics, trophies for the ship's room, skulls in the
+     * bestiary. In a room only the local hunter's deeds count (his row of the board, each deed attributed once by the host). */
+    const closeInfestationRite = (session: IslesInfestationSessionV1, result: string) => {
+      if (infestationRite || !worldProfile || infestationEvent) return;
+      const row = infestationRoom ? infestationRoom.scoreboard({}).hunters.find(item => item.id === hunterId) ?? null : null;
+      if (!infestationRoomClient()) { infestationWatchAt = -Infinity; watchInfestation(session); }
+      const closed = closeIslesInfestationRiteV1(worldProfile, {runId: session.runId, ledger: infestationRoom ? infestationRoomLedgerV1(ISLES_INFESTATION_REWARD_RULES_V1, row) : session.game.ledger,
+        outcome: {result: result === "victoire" ? "victoire" : "defaite"}, difficulty: session.settings.difficulty, place: session.islandName, worldSeconds: worldProfile.worldSeconds || seconds},
+        {labelOf: infestationFormLabel, catalog: infestationCatalog, bestiaryAtStart: watchOf(session).start});
+      if (!closed.summary) return;
+      Object.assign(worldProfile, closed.profile);
+      infestationRite = closed.summary;
+      if (living && closed.summary.credited) living.honor += closed.summary.honor;
+      // The Night of the Seeding (doc section 2): the first rite won by the purge sets the campaign flag, once; it closes the entry.
+      const reason = (infestationRoomClient() ? infestationRoomWorld()?.outcome?.reason : session.game.core.outcome?.reason) ?? "";
+      const flags = worldProfile.infestationCampaignFlagsV1 ?? [];
+      if (closed.summary.credited && infestationCampaignQualifiesV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {result, reason, event: !!infestationEvent, flags})) {
+        worldProfile.infestationCampaignFlagsV1 = [...completeInfestationCampaignEntryV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, flags)];
+        if (living) { living.log.push(ISLES_INFESTATION_CHRONOLOGY_RULES_V1.campaign.date.label + " : le rite est entré dans la chronologie du clan."); if (living.log.length > 4) living.log.shift(); }
+      }
+      worldDirty = true;
+    };
     let infestationRandom = (seed * 2654435761) >>> 0;
     let infestationAudio = infestation ? new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
       () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; }) : null;
@@ -1771,6 +2223,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** An order of the armoury panel: only at a discovered lair (forge, ship's hold and envoys are there). */
     const applyArmurerieCommand = (command: IslesArmurerieCommandV1, log: (text: string) => void) => {
       if (!suite || !worldProfile) return;
+      // Parures du rite d'Infestation (lots I1 + I2): no advantage, worn or taken off anywhere, kept by the profile for every mode.
+      if (command.type === "parure-porter" || command.type === "parure-retirer") {
+        const done = command.type === "parure-porter" ? porterIslesInfestationParureV1(worldProfile.infestationWornV1, islesInfestationCareerOfV1(worldProfile), command.parure)
+          : retirerIslesInfestationParureV1(worldProfile.infestationWornV1, command.slot);
+        if (done.ok) { if (Object.keys(done.worn).length) worldProfile.infestationWornV1 = done.worn; else delete worldProfile.infestationWornV1; worldDirty = true; }
+        log(done.message); return;
+      }
       if (!suiteLairHere()) { log("L’armurerie, la forge et les échanges se font au repaire."); return; }
       const materials = suite.rewards.materials, rang = islesReputationV1(worldProfile, freeRules.reputation), jour = Math.floor(worldHour() / 24), R = ISLES_ARMURERIE_RULES_V1;
       const r: {state: IslesArmurerieSaveV1; ok: boolean; message: string; materials?: typeof materials} =
@@ -1785,6 +2244,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     /** ISLES-LOT-D (GD8): seconds of play the in-game seasons count (islesMeteoSaisonsV1), kept by the profile. */
     let saisonSeconds = worldProfile?.saisonsV1?.seconds ?? 0;
+    /** ISLES-LOT-N (GD1, GD7, GD9): the thread of the hunt (islesFilDeChasseV1): the three loops, the hunt under way and its
+     * time, the arcs born of the hunts. Its arcs are kept by the profile (`filV1`); the rest lasts the session. */
+    let fil = createIslesFilV1(worldProfile?.filV1 ?? null);
+    const filEvents: IslesFilEvenementV1[] = [], filToldKills = new WeakSet<object>();
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
     // The Bible suite (islesBibleSuiteHostV1): created from the profile's `bibleSuiteV1`; a profile without it is an older save.
@@ -2191,6 +2654,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(code==="Escape"){setPause(!pausedNow);return;}
       if(pausedNow)return;
       if(keys.has(code))return;
+      // A running asymmetric match takes its keys first (a human player has no cloak, leap nor plasma).
+      if(asymKey(code))return;
       keys.add(code);pressed.add(code);sound.gesture();void audio.unlock();
       if(suite&&(code==="KeyR"||code==="KeyV"))suiteOnboardingEvents.push({type:code==="KeyR"?"rotate":"zoom"});
       if(code==="KeyR"){if(fpsControl.mode==="isometric")rotation=(rotation+(shift?3:1))%4;else lookFps(shift?-Math.PI/2:Math.PI/2,0);}
@@ -2689,9 +3154,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           .sort((a,b)=>Math.hypot(a.state.x-actor.x,a.state.z-actor.z)-Math.hypot(b.state.x-actor.x,b.state.z-actor.z))[0];
         if(reach){
           const pvpNote=(text:string)=>{living.log.push(text);if(living.log.length>4)living.log.shift();};
-          const out=resolveIslesHunterHitV1(pvp,pvpRules,roomCombat,{attacker:{id:hunterId,badBlood:bible?.badBlood.status==="bad-blood",sanctuary:false,health:living.health},
-            target:{id:reach.id,badBlood:false,sanctuary:false,health:reach.state.health},damage:pvpRules.hit.maxDamage/2,timeSeconds:seconds});
+          // In rivalry, a blow outside a consented duel never kills (islesRoomModesV1); a duel won by this blow gives its honour.
+          const out=islesRoomModeHitV1(roomModeId,resolveIslesHunterHitV1(pvp,pvpRules,roomCombat,{attacker:{id:hunterId,badBlood:bible?.badBlood.status==="bad-blood",sanctuary:false,health:living.health},
+            target:{id:reach.id,badBlood:false,sanctuary:false,health:reach.state.health},damage:pvpRules.hit.maxDamage/2,timeSeconds:seconds}),reach.state.health,roomModesRules);
           pvp=out.state;
+          if(out.honor>0){living.honor+=out.honor;if(worldProfile){worldProfile.honor+=out.honor;worldDirty=true;}pvpNote("Duel gagné contre "+reach.name+" · honneur + "+out.honor);}
           if(out.damage>0){realtime.send({type:"hunterHit",to:reach.id,damage:out.damage,weapon:"blade"});pvpNote("Coup porté à "+reach.name+".");}
           else if(out.reason==="common-ground")pvpNote("Pas de tir ami dans cette salle : la lame s’arrête.");
           if(out.fault)bibleFaults.push({kind:out.fault,witnesses:1,place:reach.name});
@@ -2836,6 +3303,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const was = new Set(living.events.map(event => event.rule.id)), now = new Set(events.map(event => event.rule.id));
           const told = (id: string) => !islesSuite2IsSeasonFacetV1(id, seasonEventsJson as unknown as IslesSeasonEventsRulesV1);
           for (const event of events) if (!was.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.start);
+          for (const event of events) if (!was.has(event.rule.id) && told(event.rule.id)) filEvents.push({type: "worldEvent", id: event.rule.id, label: event.rule.label, island: event.rule.island});
           for (const event of living.events) if (!now.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.end);
           // The zones of the events that start or end are peopled again with their new tables (their calm people leave).
           const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
@@ -3047,6 +3515,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const at = zoneAt(legend.zone);
           if (at && Math.hypot(actor.x - at.x, actor.z - at.z) < 300 && !living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)) {
             living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+            filEvents.push({type: "legendarySeen", id: legend.id, label: legend.name});
             note("Une présence rôde : " + legend.name + ".");
           }
         });
@@ -3059,6 +3528,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (!islesSuite2LegendDueV1(ISLES_SUITE2_RULES_V1, legend, {island: islandId, taken: worldProfile.legendariesTaken, metToday, zone: at, hunter: actor,
             present: living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)}) || !at) return;
           living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+          filEvents.push({type: "legendarySeen", id: legend.id, label: legend.name});
           note("La saison amène un grand animal : " + legend.name + ".");
         });
         spent("fauna", faunaFrom);
@@ -3093,7 +3563,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             surfaceAt: (x, z) => islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))).trackSurface ?? "default"});
           living.trackText = islesVieNearestTrackV1(living.vie, vieRules, actor);
           // The profile keeps the populations of each new game day (written with the next save).
-          if (worldProfile && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
+          if (worldProfile && !standaloneRiteQuiet && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
@@ -3232,6 +3702,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
           if (taken.revealing && actor.cloaked) actor = {...actor, cloaked: false};
           for (const event of taken.events) {
+            if (event.type === "taken") filEvents.push({type: "trophyTaken", island: islandId});
+            if (event.type === "delivered") filEvents.push({type: "trophyDelivered", island: islandId, count: event.count});
             if (event.type === "taken") { note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder."); sound.cue("trophy"); suiteOnboardingEvents.push({type: "trophy"}); }
             if (event.type === "picked") note("Trophées retrouvés : " + event.count + ".");
             if (event.type === "lost") note("Trophées perdus : " + event.count + ".");
@@ -3371,7 +3843,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed && hit.species && struck && !legend) {
               const islandOf = archipelago.placeAt(struck.x, struck.z)?.islandId;
               const member = islesVieMemberV1(vieRules, struck, faunaGroupSizes(living.fauna).get(struck.group) ?? 1, worldHour() / 24);
-              if (islandOf) {
+              // The mode apart (Infestation from the menu) leaves the populations of the archipelago as they were.
+              if (islandOf && !standaloneRiteQuiet) {
                 const lost = islesVieKillV1(living.vie, vieRules, {islandId: islandOf, species: hit.species, role: member.role});
                 living.vie = lost.state; faultHonor = lost.honor;
                 // Lot H: the zone loses its share and keeps the body as a carcass for the scavengers.
@@ -3381,7 +3854,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                 if (lost.status) note(name + " : " + lost.status);
               }
             }
-            if (hit.killed && legend && worldProfile && !worldProfile.legendariesTaken.includes(legend.id)) { worldProfile.legendariesTaken.push(legend.id); worldDirty = true; note("Légendaire abattu : " + legend.name + "."); }
+            if (hit.killed && legend && worldProfile && !worldProfile.legendariesTaken.includes(legend.id)) { worldProfile.legendariesTaken.push(legend.id); worldDirty = true; filEvents.push({type: "legendaryTaken", id: legend.id}); note("Légendaire abattu : " + legend.name + "."); }
             // Honour of an animal as in the free hunt of Verdant: more with the blade, more when nobody sees the kill.
             const unseen = !living.people.people.some(person => !person.dead && person.seeing);
             // A forbidden kill (a young, a mother with young, a protected species) brings none of the honour of its species.
@@ -3610,6 +4083,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (event.type === "started" || event.type === "step" || event.type === "done") bibleEvents.push({type: "mission", mission: event.mission, status: event.type,
               ...(event.type === "step" ? {step: event.step} : {})});
             if (event.type === "started" && event.mission === siegeRules.mission.id) bibleEvents.push({type: "siege", status: "briefing"});
+            if (event.type === "started") filEvents.push({type: "missionStarted", id: event.mission, label: missionRules.list.find(item => item.id === event.mission)?.title ?? event.mission});
+            if (event.type === "done") filEvents.push({type: "missionDone", id: event.mission});
             if (event.type === "started") shareMission("started");
             else if (event.type === "step" && event.step > 0) shareMission("step");
             if (event.type === "done") {
@@ -3652,6 +4127,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const read = islesHuntReadV1(huntRules, huntSources, board, huntIsland);
             board = read.board;
             if (read.changed && read.contracts.length) suiteOnboardingEvents.push({type: "contractAccepted"});
+            if (read.changed && read.contracts.length) filEvents.push({type: "contractRead", island: huntIsland, count: read.contracts.length});
             note(!read.contracts.length ? "Aucun contrat gravé pour cette île aujourd’hui."
               : read.changed ? "Contrats du jour : " + read.contracts.map(contract => contract.text + " (" + contract.reward + ")").join(" · ") : "Contrats du jour déjà lus.");
           }
@@ -3660,12 +4136,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk,
               masked: maskWorn && vision !== "normal", eyeLevel: fpsControl.mode !== "isometric"});
             board = told.board;
+            for (const event of told.events) if (event.type === "done") filEvents.push({type: "contractDone", id: event.contract.id, label: event.contract.text});
             for (const event of told.events) note(event.type === "done" ? "Contrat rempli : " + event.contract.text + " Honneur + " + event.contract.reward + "."
               : "Contrat : " + event.contract.text + " " + event.progress + "/" + event.contract.count);
             if (told.honor) { living.honor += told.honor; worldProfile.honor += told.honor; worldDirty = true; }
             const claim = kill.person ? islesHuntClaimBountyV1(huntRules, worldProfile.bountiesClaimed, kill.person) : null;
             if (claim) {
               worldProfile.bountiesClaimed = claim.claimed; worldProfile.honor += claim.reward; living.honor += claim.reward; worldDirty = true;
+              filEvents.push({type: "bountyClaimed", id: claim.bounty.id});
               note("Prime : " + claim.bounty.name + " est tombé. Honneur + " + claim.reward + ".");
             }
           }
@@ -3676,6 +4154,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const leader = living.people.people.find(person => person.id === "prime:" + bounty.id);
             if (!leader && at && Math.hypot(actor.x - at.x, actor.z - at.z) < huntRules.bounties.spawnMeters) {
               for (const spawn of islesHuntBountySpawnsV1(huntRules, bounty, at)) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, spawn);
+              filEvents.push({type: "bountySeen", id: bounty.id, label: bounty.name});
             }
             const tick = Math.floor(seconds / huntRules.bounties.radioSeconds);
             if (leader && !leader.dead && tick !== huntRadioTick && Math.hypot(leader.x - actor.x, leader.z - actor.z) < huntRules.bounties.radioMeters) {
@@ -3685,6 +4164,33 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             }
           }
           if (board !== hunt) { hunt = board; worldProfile.archipelagoHunt = board; worldDirty = true; }
+        }
+        // ISLES-LOT-N (GD1, GD7, GD9): the thread of the hunt hears the kills of the step (a child is never told: the module drops it)
+        // and the facts gathered above; the arcs it opens or closes are told, and their honour and codex go to the profile.
+        if (worldProfile) {
+          for (const kill of bibleKills) {
+            if (filToldKills.has(kill)) continue;
+            filToldKills.add(kill);
+            filEvents.push({type: "kill", island: archipelago.placeAt(kill.x, kill.z)?.islandId ?? islandId, kind: kill.type, human: kill.kind === "person",
+              armed: kill.armed, seen: kill.seen, fault: kill.fault, child: kill.kind === "person" && !!(peopleRules.types[kill.type]?.child || peopleRules.types[kill.type]?.minor)});
+          }
+          const filHeard = filEvents.length;
+          const filOut = stepIslesFilV1(ISLES_FIL_RULES_V1, fil, {dt, day: Math.floor(worldHour() / 24), events: filEvents.splice(0), ile: id => islandNames.get(id) ?? id});
+          fil = filOut.state;
+          for (const out of filOut.sorties) {
+            if (out.type === "arcOuvert") note("Fil " + out.fil + " · " + out.titre + " : " + out.texte);
+            else if (out.type === "arcClos") {
+              if (out.texte) note(out.texte + (out.honneur ? " Honneur + " + out.honneur + "." : ""));
+              if (out.honneur) { worldProfile.honor += out.honneur; living.honor += out.honneur; }
+              if (out.codex && !worldProfile.codex.includes(out.codex)) worldProfile.codex.push(out.codex);
+            } else if (out.type === "chasseEngagee") eventLog("Chasse engagée : " + out.cible.label + " · " + out.minMinutes + "–" + out.maxMinutes + " min.");
+            else eventLog("Chasse close : " + out.texte);
+          }
+          // Written with the next save of the world, only when what is kept changed (heard facts, or arcs closed by time).
+          if (filHeard || filOut.sorties.length) {
+            const kept = exportIslesFilV1(fil);
+            if (JSON.stringify(kept) !== JSON.stringify(worldProfile.filV1 ?? null)) { worldProfile.filV1 = kept; worldDirty = true; }
+          }
         }
         // The grapple (islesHunterSwimGrappleV1): « . » throws the hook ahead, at the first roof, wall, rock or tree within reach; the winch
         // carries the hunter up to it. From the ground, from a wall or out of the water.
@@ -4089,18 +4595,22 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if ((roll.trigger || forced) && scale) {
             infestation = makeInfestation({islandId, difficulty: ISLES_INFESTATION_RULES_V1.difficulty.default as IslesInfestationPlayV1["settings"]["difficulty"],
               seederPace: ISLES_INFESTATION_RULES_V1.settings.defaults.seederPace, population: ISLES_INFESTATION_RULES_V1.settings.defaults.population, hour: Math.floor(hourNow % 24),
-              weather: ISLES_INFESTATION_RULES_V1.settings.defaults.weather, season: ISLES_INFESTATION_RULES_V1.settings.defaults.season}, undefined, false);
+              weather: ISLES_INFESTATION_RULES_V1.settings.defaults.weather,
+              season: infestationSeasonV1(ISLES_INFESTATION_RULES_V1.settings.seasons, saisonId, ISLES_INFESTATION_RULES_V1.settings.defaults.season)}, undefined, false);
             if (infestation) {
-              infestationEvent = {eggs: scale.eggs, capped: false};
+              infestationEvent = infestationOutbreakStartV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {worldDay: Math.floor(hourNow / 24), hour: hourNow % 24, scale});
               infestationAudio = new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
                 () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; });
               note(roll.announce || ISLES_INFESTATION_CHRONOLOGY_RULES_V1.freeHunt.announce);
             }
           }
         }
-        // The event lays a nest: once the seeder has landed, its reserve is cut to the eggs of the event.
-        if (infestation && infestationEvent && !infestationEvent.capped && infestation.game.core.seeder.phase !== "orbit") {
-          infestation.game.core.seeder.reserve = Math.min(infestation.game.core.seeder.reserve, infestationEvent.eggs); infestationEvent.capped = true;
+        // The event lays a nest: no defeat by the resin, and once the seeder has landed its reserve is cut to the eggs of the event.
+        if (infestation && infestationEvent) infestationOutbreakApplyV1(infestationEvent, infestation.game.core);
+        // The nest lives one night: at dawn it is gone, without victory nor defeat (doc section 3).
+        if (infestation && infestationEvent && !infestation.game.core.outcome && infestationOutbreakOverV1(infestationEvent, worldHour())) {
+          note("L’aube se lève : le foyer s’est éteint, il n’en reste rien.");
+          infestation = null; infestationEvent = null; infestationResinView = []; infestationMarkers = []; worldDirty = true;
         }
         // Infestation in a room: the frame of the channel, before the game steps (islesInfestationRoomLinkV1).
         infestationRoomFrame = null; infestationRoomHost = true;
@@ -4155,14 +4665,24 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const alive = living.deadFor <= 0 && living.health > 0;
           const out = stepIslesInfestationSessionV1(infestation, dt, {hunter: {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z, facing: actor.facing, alive, cloaked: actor.cloaked},
             live: liveBeings, dead: deadBeings, firing: alive && held("KeyY"), raining: !!living.weather && /pluie|orage|tempete/.test(living.weather.type), trackerToggle: first && once("Comma"),
-            maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside, ...(infestationRoom && infestationRoomFrame ? {others: infestationRoom.others(infestationRoomFrame)} : {})});
+            maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside, atForge: atFieldLair(), ...(infestationRoom && infestationRoomFrame ? {others: infestationRoom.others(infestationRoomFrame)} : {})});
           roomStep = out;
+          watchInfestation(infestation);
           // The tracker's pulse is paid from the cloak's energy.
           if (out.trackerEnergy) { actor = {...actor, cloakEnergy: Math.max(0, actor.cloakEnergy - out.trackerEnergy)}; equipment.energy = actor.cloakEnergy; }
           if (out.hunterDamage > 0 && alive) { living.health -= receiveHunterHitV3(out.hunterDamage, undefined); living.hurtAt = seconds; }
           for (const gone of out.removed) {
-            if (gone.person) living.people = islesPeopleRemoteDeathV1(living.people, gone.id);
-            else living.fauna = islesFaunaRemoteDeathV1(living.fauna, gone.id);
+            if (gone.person) { living.people = islesPeopleRemoteDeathV1(living.people, gone.id); continue; }
+            // A nest of the free hunt counts its kills in the populations of the archipelago; the mode apart never does.
+            const struck = infestationEvent && infestationCountsInEcosystemV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, "freeHunt") ? living.fauna.animals.find(animal => animal.id === gone.id) : undefined;
+            const islandOf = struck ? archipelago?.placeAt(struck.x, struck.z)?.islandId : undefined;
+            if (struck && islandOf) {
+              const member = islesVieMemberV1(vieRules, struck, faunaGroupSizes(living.fauna).get(struck.group) ?? 1, worldHour() / 24);
+              living.vie = islesVieKillV1(living.vie, vieRules, {islandId: islandOf, species: struck.species, role: member.role}).state;
+              islesEcosystemeKillV2(ecoV2, ecoV2Rules, {islandId: islandOf, species: struck.species, x: struck.x, z: struck.z, hours: worldHour(), seconds});
+              if (worldProfile) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); worldDirty = true; }
+            }
+            living.fauna = islesFaunaRemoteDeathV1(living.fauna, gone.id);
           }
           for (const message of out.messages) note(message);
           infestationMarkers = (infestation.trackerView?.markers ?? []).filter(marker => marker.kind !== "resin-edge").map(marker => ({id: marker.id, x: marker.x, z: marker.z, tone: marker.tone}));
@@ -4183,8 +4703,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             living.honor += purged;
             if (worldProfile && purged) worldProfile.honor += purged;
             infestation = null; infestationEvent = null; infestationResinView = []; infestationMarkers = []; worldDirty = true;
-          } else if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); worldDirty = true; }
+          } else if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); closeInfestationRite(infestation, ended.result); worldDirty = true; }
         }
+        // A guest of a room learns the end from the host's world: his own deeds close his rite.
+        if (infestation && infestationRoomClient() && !infestationRite) { const over = infestationRoomWorld()?.outcome; if (over) closeInfestationRite(infestation, over.result); }
         // The host of a room: the blows of the creatures on the others, the snapshot and the board (even once the game is over).
         if (infestationRoom && infestationRoomFrame && infestationRoomHost) infestationRoom.afterStep(infestationRoomFrame, roomStep ?? {});
         if (living.deadFor > 0) {
@@ -4377,7 +4899,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       // Same native compositor and observer vision for both transports; absent
       // cosmetic packets retain the older peer's established simple-volume body.
       const {peerNow,audioPeers}=refreshRemoteAudio(),peerIds:string[]=[];
-      for(const peer of audioPeers){peerIds.push(peer.id);list.push(...remoteHunters.entities({id:peer.id,state:peer.state,presentation:peer.presentation,
+      for(const peer of audioPeers){peerIds.push(peer.id);
+        // A human player of the asymmetric match: the ARGOS « unité tactique », animated as the people of the world.
+        const asymHuman=asymMatch?.players.find(p=>p.id===peer.id&&p.side==="human");
+        if(asymHuman){if(asymHuman.status==="escaped"||asymHuman.status==="left")continue;
+          const was=asymSeenAt.get(peer.id),moving=!!was&&Math.hypot(peer.state.x-was.x,peer.state.z-was.z)>.02;asymSeenAt.set(peer.id,{x:peer.state.x,z:peer.state.z});
+          const look=livingLooks.person("argos",peer.id,asymHuman.armed);
+          list.push({id:"asym:"+peer.id,kind:"npc",model:"unite-tactique",x:peer.state.x,y:standY(peer.state.x,peer.state.z),z:peer.state.z,facing:peer.state.facing,person:look,scale:look.scale,color:look.coat,
+            downed:asymHuman.status!=="active",alive:asymHuman.status!=="down",surrendered:asymHuman.surrendered,moving,running:moving});continue;}
+        list.push(...remoteHunters.entities({id:peer.id,state:peer.state,presentation:peer.presentation,
         nowMs:peerNow,seconds,yaw,world:biomask.world,paused:pausedNow,vocalReceipt:remoteAudio.receipt(peer.id),vocalManaged:(peer.vocal?.seq??0)>0}));}
       remoteHunters.retain(peerIds);
       if (match) {
@@ -4609,6 +5139,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const at = scene.project(person.x, person.y + 2.6, person.z);
         if (at.visible) wanted.push({id: person.id, text: person.label, x: at.x, y: at.y, tone: "human"});
       }
+      // The asymmetric match: a revealed yautja is marked for the humans, and the way out once it is open.
+      if (asymMatch && asymHumanNow() && realtime) {
+        for (const other of realtime.remotes(performance.now())) {
+          const p = asymMatch.players.find(item => item.id === other.id);
+          if (!p || p.side !== "yautja" || p.status !== "active" || p.revealedUntil <= asymMatch.time) continue;
+          const at = scene.project(other.state.x, other.state.y + 3, other.state.z);
+          if (at.visible) wanted.push({id: "asym:" + p.id, text: "Yautja repéré", x: at.x, y: at.y, tone: "human"});
+        }
+        if (asymExit && asymMatch.time >= roomModesRules.asymmetric.extractionOpensSeconds) {
+          const at = scene.project(asymExit.x, standY(asymExit.x, asymExit.z) + 3, asymExit.z);
+          if (at.visible) wanted.push({id: "asym:sortie", text: "Sortie", x: at.x, y: at.y, tone: "human"});
+        }
+      }
       // ISLES-HUD-AAA: behaviour the online biomask reads on nearby bodies (engaged, searching, wounded).
       for(const mark of islesEnemyStateMarksV1(subjects(),actor,{maskOnline:maskWorn})){const at=scene.project(mark.x,(mark.y??standY(mark.x,mark.z))+2.9,mark.z);
         if(at.visible)wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state});}
@@ -4702,6 +5245,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
             saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
             sol: place?.underground ? undefined : solEffet.label || undefined,
+            fil: worldProfile && living ? islesFilVueV1(ISLES_FIL_RULES_V1, fil, {day: Math.floor(worldHour() / 24), ile: id => islandNames.get(id) ?? id,
+              progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage},
+              contexte: {portes: living.trophies.carried.length, honneur: worldProfile.honor,
+                contratsOuverts: hunt ? hunt.accepted.filter(id => !hunt?.done.includes(id)).length : 0,
+                mission: missionRules.list.find(item => item.id === living.mission.id)?.title ?? null,
+                evenements: living.events.filter(event => event.rule.island === place?.islandId).map(event => event.rule.label)}}) : undefined,
             tide: place?.underground ? undefined : tide.label + " " + (tide.level >= 0 ? "+" : "−") + Math.abs(tide.level).toFixed(1) + " m",
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
             mission: (() => {
@@ -4720,6 +5269,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             room: realtime ? "Salle " + realtime.code + " · " + ({connecting: "connexion…", open: realtime.hunters().length + " chasseur(s)" + (realtime.eldest() ? " · vous donnez l’heure" : ""),
               full: "salle pleine (6 chasseurs)", closed: "déconnectée", error: "connexion refusée"} as const)[realtime.status] + " · " + islesHunterRoomCombatLabelV1(roomCombat) : null,
             hunters: realtime?.hunters().map(hunter => hunter.name) ?? [],
+            roomModes: realtime?.status === "open" ? roomModesView(realtime.hunters()) : null,
             chat: islesRoomChatViewV1(roomChat, performance.now()).map(line => ({name: line.name, text: line.text})),
             boss: living?.boss && living.boss.status !== "resolved" ? (() => {
               const b = living.boss, def = bossRules.bosses[b.boss];
@@ -4748,8 +5298,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / armor.maxHealth : 1, log: living?.log.slice() ?? [],
-            armurerie: worldProfile && suite ? islesArmurerieVueV1(armurerie, ISLES_ARMURERIE_RULES_V1, suite.rewards.materials,
-              {...armurerieCtx(), auRepaire: !!suiteLairHere(), jour: Math.floor(worldHour() / 24)}) : null,
+            armurerie: worldProfile && suite ? {...islesArmurerieVueV1(armurerie, ISLES_ARMURERIE_RULES_V1, suite.rewards.materials,
+              {...armurerieCtx(), auRepaire: !!suiteLairHere(), jour: Math.floor(worldHour() / 24)}),
+              parures: {note: ISLES_INFESTATION_REWARD_RULES_V1.bestiary.parures.note, items: islesInfestationParuresVueV1(islesInfestationCareerOfV1(worldProfile), worldProfile.infestationWornV1,
+                {difficultyLabel: id => ISLES_INFESTATION_RULES_V1.difficulty.levels[id]?.label ?? id})}} : null,
             bible: bible && worldProfile && living ? (() => {
               const worldSeconds = worldClock.worldSeconds(seconds), view = islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds});
               const pad = view.ship.pad, open = view.ship.phase === "flying" || (view.ship.phase === "landed" && !!pad && Math.hypot(pad.x - actor.x, pad.z - actor.z) <= 8);
@@ -4784,7 +5336,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hunters: board.hunters.map(row => ({id: row.id, name: row.name, rank: row.rank, points: row.points, kills: row.kills, queens: row.queens, hosts: row.hosts, self: row.id === hunterId})),
             creatures: board.creatures.map(row => ({id: row.id, name: row.name, rank: row.rank, points: row.points, downed: row.downed, taken: row.taken, self: row.id === hunterId})),
             total: board.total}))(infestationRoom.scoreboard(Object.fromEntries(realtime.hunters().map(item => [item.id, item.name]))))} : {}),
-          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw} : undefined});
+          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw, rite: infestationRite} : undefined,
+        carnet: worldProfile ? ((of: unknown) => {
+          const held = infestationCarnet, cached = held && held.of === of ? held : {of, view: islesInfestationCarnetV1(islesInfestationBestiaryOfV1(worldProfile), infestationCatalog)};
+          infestationCarnet = cached; return cached.view; })(worldProfile.infestationBestiaryV1) : null,
+        parures: islesInfestationWornLabelsV1((worldProfile ?? free?.profile)?.infestationWornV1)});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
         for (const site of archipelago.sites) { const e = names.get(site.island) ?? {x: 0, z: 0, n: 0}; e.x += site.x; e.z += site.z; e.n++; names.set(site.island, e); }
@@ -5249,9 +5805,10 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
   const joinCode = islesRoomCodeParseV1(roomCode);
   const [friendlyFire, setFriendlyFire] = useState(false);
   const [roomMode, setRoomMode] = useState<IslesBibleModeIdV1 | "">("");
+  const [roomPlayMode, setRoomPlayMode] = useState<IslesRoomModeIdV1>(roomModesRules.defaultMode);
   const [board, setBoard] = useState<IslesLeaderboardBoardV1 | null>(null);
   const startRoom = (code: string, create = false) => setPlay({kind: "world", seed: islesRoomSeedV1(code), room: {code, name: hunterName.trim() || "Chasseur",
-    ...(create ? {friendlyFire, ...(roomMode ? {mode: roomMode} : {})} : {})}});
+    ...(create ? {friendlyFire, roomMode: roomPlayMode, ...(roomMode ? {mode: roomMode} : {})} : {})}});
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed());
   const [summary, setSummary] = useState("");
   const [savedProfile, setSavedProfile] = useState<IslesProfileV1 | null>(null);
@@ -5303,6 +5860,10 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
         <p>De 2 à 6 chasseurs dans le même archipel. Créez une salle et donnez son code à vos compagnons. Le code fixe le monde ; le premier entré donne l’heure. Les morts sont partagées. Honneur et trophées restent à chacun. Le tir ami est un réglage de la salle, fermé par défaut : seuls un Bad Blood et un duel restent permis.</p>
         <label>Votre nom <input type="text" maxLength={24} value={hunterName} data-isles-room-name onChange={event => setHunterName(event.target.value)} /></label>
         <label><input type="checkbox" checked={friendlyFire} data-isles-room-ff onChange={event => setFriendlyFire(event.target.checked)} /> Tir ami dans la salle créée</label>
+        <label>Mode de la salle <select value={roomPlayMode} data-isles-room-play-mode onChange={event => setRoomPlayMode(normalizeIslesRoomModeV1(event.target.value, roomModesRules))}>
+          {(Object.keys(roomModesRules.modes) as IslesRoomModeIdV1[]).map(id => <option key={id} value={id}>{roomModesRules.modes[id].label}</option>)}
+        </select></label>
+        <p data-isles-room-play-rule>{roomModesRules.modes[roomPlayMode].rule}</p>
         <label>Mode de la Bible <select value={roomMode} data-isles-room-mode onChange={event => setRoomMode(event.target.value as IslesBibleModeIdV1 | "")}>
           <option value="">Chasse libre</option>
           {(Object.keys(bibleModes.modes) as IslesBibleModeIdV1[]).map(id => <option key={id} value={id}>{bibleModes.modes[id].label}</option>)}

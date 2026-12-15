@@ -11,7 +11,10 @@ import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
 import {normalizeIslesSaisonsSaveV1, type IslesSaisonsSaveV1} from "./islesMeteoSaisonsV1";
+import {normalizeIslesFilSaveV1, type IslesFilSaveV1} from "./islesFilDeChasseV1";
 import {islesArmurerieVideV1, normalizeIslesArmurerieV1, type IslesArmurerieSaveV1} from "./islesArmurerieEchangesV1";
+import {normalizeInfestationBestiaryV1, normalizeInfestationCareerV1, ISLES_INFESTATION_REWARD_RULES_V1,
+  type InfestationBestiaryV1, type InfestationCareerV1, type InfestationCosmeticSlotV1} from "./islesInfestationRewardsV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -109,9 +112,55 @@ export interface IslesProfileV1 {
   /** Seconds of play the in-game seasons count (islesMeteoSaisonsV1, GD8 of ISLES_DECISIONS_DESIGN_20261215): absent from
    * older profiles, the cycle then starts with the first season. */
   saisonsV1?: IslesSaisonsSaveV1;
+  /** Fil de chasse (islesFilDeChasseV1, ISLES-LOT-N, GD9) : arcs nés des chasses encore ouverts, leurs compteurs et les
+   * derniers arcs clos. Absent des profils plus anciens : aucun arc ouvert. */
+  filV1?: IslesFilSaveV1;
   /** Équipement et économie des Îles (islesArmurerieEchangesV1, Story ISLES-LOT-L, GD3 et GD5) : pièces acquises et portées,
    * faveurs dues par les clans voisins, échanges du jour, usure du vaisseau. Absent des anciens profils et d'un état neuf. */
   armurerieV1?: IslesArmurerieSaveV1;
+  /** Manches « Humains contre yautja » jouées en salle (lot O, GD6, Story ISLES-LOT-O-ASYM) : jouées, gagnées côté yautja,
+   * gagnées côté humain. Additif : absent des anciens profils et tant qu'aucune manche n'a eu de résultat. */
+  asymRecordV1?: IslesAsymRecordV1;
+  /** Mode « Infestation », lots I1 + I2 (islesInfestationRiteV1) : la carrière du rite (faits cumulés, cosmétiques donnés).
+   * Additif : absent des anciens profils et tant qu'aucun rite n'a été clos. */
+  infestationCareerV1?: InfestationCareerV1;
+  /** Le bestiaire du rite (faits vus, pistés, tués, crânes pris par forme), lu par le carnet du Bio-mask. Additif. */
+  infestationBestiaryV1?: InfestationBestiaryV1;
+  /** Identifiants des dernières parties closes : une partie n'est créditée qu'une fois. Additif. */
+  infestationRitesClosedV1?: string[];
+  /** Drapeaux de campagne posés par le mode Infestation (islesInfestationKitChronologyV1) : `isles-infestation-rite` une
+   * fois la Nuit du Semis tenue (doc section 2), lu par la chronologie de la campagne. Additif. */
+  infestationCampaignFlagsV1?: string[];
+  /** Cosmétiques du rite portés (emplacement → id), portables dans tous les modes des Îles. Additif. */
+  infestationWornV1?: Partial<Record<InfestationCosmeticSlotV1, string>>;
+}
+
+/** Cosmétiques portés relus : seulement un cosmétique connu, à son emplacement et déjà donné par la carrière. */
+export function normalizeIslesInfestationWornV1(raw: unknown, career: InfestationCareerV1 | null): Partial<Record<InfestationCosmeticSlotV1, string>> | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw) || !career) return null;
+  const worn: Partial<Record<InfestationCosmeticSlotV1, string>> = {};
+  for (const [slot, id] of Object.entries(raw as Record<string, unknown>)) {
+    const cosmetic = ISLES_INFESTATION_REWARD_RULES_V1.cosmetics.find(item => item.id === id);
+    if (cosmetic && cosmetic.slot === slot && career.cosmetics.includes(cosmetic.id)) worn[cosmetic.slot] = cosmetic.id;
+  }
+  return Object.keys(worn).length ? worn : null;
+}
+
+/** What the profile keeps of the asymmetric matches of the rooms. */
+export interface IslesAsymRecordV1 { played: number; wonYautja: number; wonHuman: number }
+
+/** A stored record of asymmetric matches, or null when absent or unreadable (counts bounded, wins never above played). */
+export function normalizeIslesAsymRecordV1(raw: unknown): IslesAsymRecordV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>, n = (item: unknown) => typeof item === "number" && Number.isFinite(item) ? Math.max(0, Math.min(1e6, Math.floor(item))) : 0;
+  const played = n(value.played), wonYautja = Math.min(played, n(value.wonYautja)), wonHuman = Math.min(played - wonYautja, n(value.wonHuman));
+  return played > 0 ? {played, wonYautja, wonHuman} : null;
+}
+
+/** The record after one match with a result, `side` being the side that won. */
+export function recordIslesAsymMatchV1(record: IslesAsymRecordV1 | undefined, won: "yautja" | "human" | null): IslesAsymRecordV1 {
+  const base = normalizeIslesAsymRecordV1(record) ?? {played: 0, wonYautja: 0, wonHuman: 0};
+  return {played: Math.min(1e6, base.played + 1), wonYautja: base.wonYautja + (won === "yautja" ? 1 : 0), wonHuman: base.wonHuman + (won === "human" ? 1 : 0)};
 }
 
 /** What the profile keeps of the cordon. */
@@ -203,7 +252,14 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   const saisons = normalizeIslesSaisonsSaveV1(value.saisonsV1);
+  const fil = normalizeIslesFilSaveV1(value.filV1);
   const armurerie = value.armurerieV1 === undefined ? null : normalizeIslesArmurerieV1(value.armurerieV1);
+  const asymRecord = normalizeIslesAsymRecordV1(value.asymRecordV1);
+  const infestationCareer = normalizeInfestationCareerV1(value.infestationCareerV1);
+  const infestationBestiary = normalizeInfestationBestiaryV1(value.infestationBestiaryV1);
+  const ritesClosed = strings(value.infestationRitesClosedV1, 32, 64);
+  const campaignFlags = strings(value.infestationCampaignFlagsV1, 8, 64);
+  const infestationWorn = normalizeIslesInfestationWornV1(value.infestationWornV1, infestationCareer);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
@@ -232,7 +288,14 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
     ...(rumeurs ? {rumeursV1: rumeurs} : {}),
     ...(saisons ? {saisonsV1: saisons} : {}),
+    ...(fil ? {filV1: fil} : {}),
     ...(armurerie && !islesArmurerieVideV1(armurerie) ? {armurerieV1: armurerie} : {}),
+    ...(asymRecord ? {asymRecordV1: asymRecord} : {}),
+    ...(infestationCareer ? {infestationCareerV1: infestationCareer} : {}),
+    ...(infestationBestiary ? {infestationBestiaryV1: infestationBestiary} : {}),
+    ...(ritesClosed.length ? {infestationRitesClosedV1: ritesClosed} : {}),
+    ...(campaignFlags.length ? {infestationCampaignFlagsV1: campaignFlags} : {}),
+    ...(infestationWorn ? {infestationWornV1: infestationWorn} : {}),
   };
 }
 

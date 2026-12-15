@@ -11,7 +11,10 @@ export type IslesArmurerieCommandV1 =
   | {type: "fabriquer"; piece: string}
   | {type: "echanger"; clan: string; offre: string}
   | {type: "servir"; clan: string; service: string}
-  | {type: "entretenir"};
+  | {type: "entretenir"}
+  /** Parures du rite d'Infestation : portées ou retirées n'importe où (elles n'apportent rien). */
+  | {type: "parure-porter"; parure: string}
+  | {type: "parure-retirer"; slot: string};
 
 const VOIES: Record<string, string> = {rang: "Armurerie du clan", trophee: "Trophée par trophée", fabrication: "Forge du repaire"};
 
@@ -38,6 +41,19 @@ export function IslesArmureriePanelV1({value, paused, onCommand, onClose}: {valu
         </div>
       </li>)}</ul>
     </div>)}
+    {value.parures ? <div data-isles-armurerie-parures>
+      <h3>Parures du rite d’Infestation</h3>
+      <p><small>{value.parures.note}</small></p>
+      <ul>{value.parures.items.map(item => <li key={item.id} data-isles-armurerie-parure={item.id} data-obtenue={item.unlocked ? "true" : "false"}>
+        <b>{item.label}</b> · {item.slotLabel}{item.worn ? " · portée" : ""}
+        <br/><small>{item.description}</small>
+        <br/><small>{item.unlocked ? "Gagnée : " : "À gagner : "}{item.fact}</small>
+        <div className={styles.panelButtons}>
+          {item.unlocked && !item.worn && <button type="button" disabled={paused} onClick={() => onCommand({type: "parure-porter", parure: item.id})}>Porter</button>}
+          {item.worn && <button type="button" disabled={paused} onClick={() => onCommand({type: "parure-retirer", slot: item.slot})}>Retirer</button>}
+        </div>
+      </li>)}</ul>
+    </div> : null}
     <h3>Clans voisins</h3>
     {value.clans.map(clan => <div key={clan.id} data-isles-armurerie-clan={clan.id}>
       <p><b>{clan.nom}</b> · émissaire {clan.emissaire}{clan.ouvert ? " · vous doit " + clan.faveurs + " faveur(s)" : " · " + clan.raison}</p>

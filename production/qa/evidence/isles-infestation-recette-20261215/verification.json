@@ -1,0 +1,1539 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "story": "ISLES-INFEST-RECETTE",
+ "commit": "759eeb6d",
+ "island": "halcyon-cay",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "items": {
+  "5-jauges-hud": {
+   "status": "verified",
+   "gauges": {
+    "fire": true,
+    "blade": "100",
+    "armor": "100",
+    "forge": "Recharge et réparation : au repaire seulement.",
+    "meters": 3
+   },
+   "fuel": {
+    "before": 24,
+    "afterBurning3s": 20.816666666666848,
+    "after20sAway": 20.816666666666848,
+    "max": 24
+   },
+   "forgeAway": false,
+   "lair": {
+    "x": 28749,
+    "z": 42377,
+    "text": "la grotte derrière les chutes",
+    "d": 4386.16369963548
+   },
+   "atLair": {
+    "arrived": {
+     "fire": {
+      "fuel": 20.816666666666848,
+      "max": 24,
+      "burning": false
+     },
+     "forge": false,
+     "firstStep": {
+      "fire": {
+       "fuel": 23.55000000000017,
+       "max": 24,
+       "burning": false
+      },
+      "forge": true
+     }
+    },
+    "after": {
+     "fire": {
+      "fuel": 24,
+      "max": 24,
+      "burning": false
+     },
+     "forge": true,
+     "wear": {
+      "armor": 1,
+      "blade": 1
+     }
+    }
+   },
+   "note": "Lame et armure : aucune usure provoquée dans cette recette (pas de crochet QA pour les user) ; leur réparation au repaire est couverte par les tests unitaires, pas ici."
+  },
+  "1-mode-autonome": {
+   "status": "verified",
+   "minutesSimulated": 0,
+   "trace": [],
+   "spawned": {
+    "spawned": [
+     "creature-5",
+     "creature-6",
+     "creature-7",
+     "creature-8"
+    ],
+    "forms": [
+     {
+      "id": "creature-5",
+      "stage": "adulte",
+      "form": "adn-touriste"
+     },
+     {
+      "id": "creature-6",
+      "stage": "adulte",
+      "form": "adn-touriste"
+     },
+     {
+      "id": "creature-7",
+      "stage": "adulte",
+      "form": "adn-touriste"
+     },
+     {
+      "id": "creature-8",
+      "stage": "adulte",
+      "form": "adn-touriste"
+     }
+    ]
+   },
+   "purgeLeft": 0,
+   "end": {
+    "outcome": "victoire",
+    "rite": "credited",
+    "lines": [
+     "Créatures abattues× 466 honneur",
+     "Œufs détruits× 48 honneur",
+     "Île purgée× 1150 honneur"
+    ],
+    "multiplier": "Sous-total × difficulté224 × 0,75+ 168 honneur",
+    "honor": 168,
+    "trophies": [
+     "Crâne — Marcheur de souche touriste · pris à Halcyon Cay"
+    ],
+    "cosmetics": [
+     "mark-semis"
+    ],
+    "bestiary": [
+     "Marcheur de souche touriste · palier Maîtrise"
+    ],
+    "reason": "purge",
+    "log": [
+     "Repaire découvert : La grotte derrière les chutes · le vaisseau peut t’y porter.",
+     "Pisteur d’infestation actif.",
+     "Le rite est accompli.",
+     "Nuit du Semis : le rite est entré dans la chronologie du clan."
+    ]
+   },
+   "note": "partie accélérée par les crochets QA (infestation.fast, chasseur protégé) formes adultes posées par spawnAdult et frappées par clearNear, partie close par infestation.purge puis le pas de la page — pas une partie jouée au clavier"
+  },
+  "2-profil-une-fois": {
+   "status": "verified",
+   "saved": {
+    "honor": 168,
+    "trophies": 1,
+    "closed": [
+     "mxp6stcb-xr"
+    ],
+    "flags": [
+     "isles-infestation-rite"
+    ],
+    "bestiary": 1,
+    "worn": null,
+    "career": {
+     "version": 1,
+     "victories": {
+      "apprenti": 1
+     },
+     "cosmetics": [
+      "mark-semis"
+     ],
+     "runs": 1,
+     "queens": 0,
+     "rareForms": 0,
+     "hostsExtracted": 0,
+     "hostsDelivered": 0,
+     "hivesEarly": 0,
+     "bornOfYautja": 0,
+     "kills": 4
+    }
+   },
+   "reloaded": {
+    "honor": 168,
+    "trophies": 1,
+    "closed": [
+     "mxp6stcb-xr"
+    ],
+    "flags": [
+     "isles-infestation-rite"
+    ],
+    "bestiary": 1,
+    "worn": null,
+    "career": {
+     "version": 1,
+     "victories": {
+      "apprenti": 1
+     },
+     "cosmetics": [
+      "mark-semis"
+     ],
+     "runs": 1,
+     "queens": 0,
+     "rareForms": 0,
+     "hostsExtracted": 0,
+     "hostsDelivered": 0,
+     "hivesEarly": 0,
+     "bornOfYautja": 0,
+     "kills": 4
+    }
+   },
+   "hub": {
+    "resume": false,
+    "profile": "Réputation 1 · honneur 168 · 1 trophée(s) au repaire · 0/50 fragments"
+   },
+   "runId": "mxp6stcb-xr",
+   "endScreenHonor": 168,
+   "afterWorldStart": {
+    "honor": 168,
+    "trophies": 1,
+    "closed": [
+     "mxp6stcb-xr"
+    ],
+    "flags": [
+     "isles-infestation-rite"
+    ],
+    "bestiary": 1,
+    "worn": null,
+    "career": {
+     "version": 1,
+     "victories": {
+      "apprenti": 1
+     },
+     "cosmetics": [
+      "mark-semis"
+     ],
+     "runs": 1,
+     "queens": 0,
+     "rareForms": 0,
+     "hostsExtracted": 0,
+     "hostsDelivered": 0,
+     "hivesEarly": 0,
+     "bornOfYautja": 0,
+     "kills": 4
+    }
+   }
+  },
+  "3-carnet-bestiaire": {
+   "status": "verified",
+   "panel": true,
+   "carnet": {
+    "known": "1",
+    "summary": "Carnet du masque · bestiaire du rite · 1/137 · 1 %",
+    "tiersLine": "Paliers : Silhouette (1) · Lignée (3) · Habitudes (6) · Maîtrise (10)",
+    "entries": [
+     {
+      "form": "adn-touriste",
+      "tier": "3",
+      "text": "Marcheur de souche touriste · Maîtrise · fiche complète · vue 1 · pistée 2 · tuée 3 · crâne 1HôtetouristeDéplacementcourse (3,74 m/s), escal"
+     },
+     {
+      "form": "adn-aigle",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-alligator",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-anaconda",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-antilope",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-apiculteur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-archeologue",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-argos",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-barracuda",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-berger",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-biker",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-braconnier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-bucheron",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-buffle",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-canard",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-cartel",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-cerf",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-cerf-des-landes",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-charognard",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chasseur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chat",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chercheur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-cheval-sauvage",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chevre",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chevre-sauvage",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chien",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chien-de-garde",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chien-errant",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-chouette",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-citadin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-commercant",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-conducteur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-contrebandier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-corbeau",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-coyote",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-crabe",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-crocodile",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-crocodile-marin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-dauphin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-detenu",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-docker",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-douanier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-eboueur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-ecureuil",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-elan",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-employe",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-enseignant",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-facteur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-fauve-du-zoo",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-fermier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-flamant",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-forain",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-gangster-docks",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-gangster-hauteurs",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-garde-forestier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-garde-prive",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-gardien-prison",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-gnou",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-guepard",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-guide-vance",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-harpie",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-heron",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-hyene",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-iguane",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-infirmier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-jaguar",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-jardinier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-joggeur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-lapin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-lion",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-livreur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-loup",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-loup-arctique",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-lynx",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-macareux",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-maitre-nageur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-marin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-mecanicien",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-milice",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-militaire",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-moreau",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-morse",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-mouette",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-mouflon",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-mouton",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-musicien",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-mutant",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-mutin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-oiseau-de-mer",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-ours-brun",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-ours-polaire",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-ouvrier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-panthere",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-pecheur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-pelican",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-perroquet",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-phacochere",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-phoque",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-photographe",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-pigeon",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-pilote",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-plaisancier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-policier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-pompier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-poney-des-landes",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-pretre",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-puma",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-python",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-ragondin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-raie",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-randonneur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-rat",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-renard",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-renard-arctique",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-renne",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-requin",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-rhinoceros",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-routier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-salamandre",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-sanglier",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-sans-abri",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-serpent-a-sonnette",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-serveur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-singe",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-surfeur",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-swat",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-tapir",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-tatou",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-tortue",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-toucan",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-vache",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-vautour",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-vigile",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-villageois",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-vipere",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-yautja",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     },
+     {
+      "form": "adn-zebre",
+      "tier": "-1",
+      "text": "Forme inconnue · encore 1 ptRencontrez cette forme pour que le masque la note."
+     }
+    ]
+   }
+  },
+  "4-armurerie-parures": {
+   "status": "verified",
+   "count": 9,
+   "unlocked": [
+    "mark-semis"
+   ],
+   "parures": [
+    {
+     "id": "mark-semis",
+     "unlocked": true,
+     "text": "Marque du Semis · Marque de sangCoutume du clan jouable : celui qui a purgé une île trace au front le sillon de l’engin semeur.Gagnée : Îles purgées : 1 / 1Porter"
+    },
+    {
+     "id": "mark-queen",
+     "unlocked": false,
+     "text": "Trait de la Reine tombée · Marque de sangUn trait d’acide sous l’œil gauche, tracé par le chasseur lui-même après sa première reine.À gagner : Reines abattues : 0 / 1"
+    },
+    {
+     "id": "mark-seven-queens",
+     "unlocked": false,
+     "text": "Sceau des Sept Reines · Marque de sangSept traits refermés en cercle ; le clan ne le reconnaît que devant sept crêtes exposées.À gagner : Reines abattues : 0 / 7"
+    },
+    {
+     "id": "armor-resin-pauldron",
+     "unlocked": false,
+     "text": "Épaulière de résine durcie · Pièce d’armureRésine de ruche mère cuite au lance-braise, pour qui a détruit trois ruches avant qu’elles ne s’étendent.À gagner : Ruches détruites tôt : 0 / 3"
+    },
+    {
+     "id": "armor-etched-plate",
+     "unlocked": false,
+     "text": "Plastron gravé à l’acide · Pièce d’armureLes brûlures de dix formes rares, laissées telles quelles sur le métal.À gagner : Formes rares abattues : 0 / 10"
+    },
+    {
+     "id": "armor-deliverer-bracer",
+     "unlocked": false,
+     "text": "Brassard du Délivreur · Pièce d’armureRemis de la main à la main par un Ancien à qui a sauvé dix hôtes au médikit.À gagner : Hôtes sauvés au médikit : 0 / 10"
+    },
+    {
+     "id": "mask-follower",
+     "unlocked": false,
+     "text": "Masque du Suiveur · MasqueMasque de celui qui a suivi l’engin jusqu’au bout en difficulté Chasseur.À gagner : Îles purgées en difficulté Chasseur ou plus : 0 / 1"
+    },
+    {
+     "id": "mask-closed-hive",
+     "unlocked": false,
+     "text": "Masque de la Ruche close · MasqueFront lisse, sans marque : la purge en difficulté Ancien se passe de signature.À gagner : Îles purgées en difficulté Ancien ou plus : 0 / 1"
+    },
+    {
+     "id": "mask-twin-blood",
+     "unlocked": false,
+     "text": "Masque au sang jumeau · MasquePorté par qui a abattu la forme née d’un Yautja ; la mandibule gauche du masque est laissée fendue.À gagner : Formes nées d’un Yautja abattues : 0 / 1"
+    }
+   ],
+   "wornLine": "Parures du rite : Marque du Semis",
+   "savedWorn": {
+    "blood-mark": "mark-semis"
+   }
+  },
+  "6-foyer-chasse-libre": {
+   "status": "partial",
+   "startHour": 22.26055555555556,
+   "event": {
+    "eggs": 3,
+    "capped": true,
+    "island": "verdant",
+    "seeder": {
+     "phase": "rolling",
+     "x": 31098.90184073231,
+     "z": 42813.72791290101,
+     "heading": 0.22092412297023242,
+     "timer": 52.233333333333775,
+     "reserve": 3,
+     "lays": 0,
+     "interval": 0,
+     "targetX": 31158.87693413595,
+     "targetZ": 42827.19771653125
+    },
+    "eggsOnIsland": 0,
+    "outcome": null
+   },
+   "hud": {
+    "lives": "aucune",
+    "title": "Infestation · Verdant · Chasseur"
+   },
+   "during": [
+    {
+     "hour": 22.9258333333333,
+     "phase": "rolling",
+     "eggs": 0,
+     "outcome": null
+    },
+    {
+     "hour": 23.179999999999954,
+     "phase": "rolling",
+     "eggs": 0,
+     "outcome": null
+    },
+    {
+     "hour": 23.434166666666606,
+     "phase": "rolling",
+     "eggs": 0,
+     "outcome": null
+    },
+    {
+     "hour": 23.688333333333258,
+     "phase": "retreating",
+     "eggs": 3,
+     "outcome": null
+    }
+   ],
+   "dawn": {
+    "e": null,
+    "hour": 28.14694444444444,
+    "log": [
+     "Une rame arrêtée entre deux stations : des hommes armés tiennent les voyageurs.",
+     "accident : réglé selon le code (+0 honneur).",
+     "dealer dans la rue : vous êtes parti avant la fin.",
+     "L’aube se lève : le foyer s’est éteint, il n’en reste rien."
+    ],
+    "hud": false
+   },
+   "note": "foyer FORCÉ par le crochet QA à 22 h 15 (le tirage nocturne à 3 % n’est pas attendu en navigateur) ; nuit → aube observées, aucune défaite par la résine pendant la nuit observée"
+  },
+  "7-chronologie": {
+   "status": "verified",
+   "profileFlags": [
+    "isles-infestation-rite"
+   ],
+   "entry": {
+    "flag": "isles-infestation-rite",
+    "done": "yes",
+    "text": "Nuit du Semis — 13 décembre, présent fixe (années 2020) — Le clan a tenu une fois le rite du Semis sur l’archipel. L’île a été purgée ; les humains ont parlé d’une épizootie. Le rite a été tenu : l’entrée est close."
+   },
+   "endReason": "purge",
+   "note": "panneau de la campagne rendu seul, sauvegarde par défaut au rang « blooded » (condition du panneau), même origine que le profil des Îles"
+  },
+  "8-enfant-jamais-cible": {
+   "status": "verified",
+   "island": "eastbank",
+   "child": {
+    "id": "549:562:d:1:0",
+    "type": "enfant",
+    "x": 35151.59080767446,
+    "z": 35996.12379881675,
+    "d": 45.3576033145643
+   },
+   "watched": [
+    {
+     "childAlive": true,
+     "childToHunter": 6.5,
+     "eggs": [
+      "opening",
+      "opening"
+     ],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [],
+     "hosts": [],
+     "hunterGrabbed": false
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 7.8,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "chasseur (chasseur)",
+      "chasseur (chasseur)"
+     ],
+     "hosts": [],
+     "hunterGrabbed": true
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 7.8,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "chasseur (chasseur)",
+      "chasseur (chasseur)"
+     ],
+     "hosts": [],
+     "hunterGrabbed": true
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 9.3,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "chasseur (chasseur)",
+      "chasseur (chasseur)"
+     ],
+     "hosts": [],
+     "hunterGrabbed": true
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 13.9,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "chasseur (chasseur)",
+      "live:p:549:562:d:0:1 (touriste)"
+     ],
+     "hosts": [],
+     "hunterGrabbed": true
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 19.8,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "live:p:549:562:d:0:1 (touriste)"
+     ],
+     "hosts": [
+      "chasseur (chasseur)"
+     ],
+     "hunterGrabbed": false
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 29.1,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "live:p:549:562:d:0:1 (touriste)"
+     ],
+     "hosts": [
+      "chasseur (chasseur)"
+     ],
+     "hunterGrabbed": false
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 34.5,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [
+      "live:p:r7 (chien)"
+     ],
+     "hosts": [
+      "chasseur (chasseur)"
+     ],
+     "hunterGrabbed": false
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 40.2,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [],
+     "hosts": [
+      "chasseur (chasseur)",
+      "live:p:r7 (chien)"
+     ],
+     "hunterGrabbed": false
+    },
+    {
+     "childAlive": true,
+     "childToHunter": 45.7,
+     "eggs": [],
+     "parasitesOnChild": 0,
+     "carriersChild": 0,
+     "parasiteTargets": [],
+     "hosts": [
+      "chasseur (chasseur)",
+      "live:p:r7 (chien)"
+     ],
+     "hunterGrabbed": false
+    }
+   ],
+   "note": "œufs QA ouverts à 1 m de l’enfant (le chasseur à ~4 m) : aucun parasite ne l’a visé, il n’est jamais devenu hôte"
+  }
+ },
+ "steps": [
+  {
+   "step": "partie lancée depuis le menu des Îles",
+   "place": "halcyon-cay",
+   "difficulty": "Apprenti",
+   "fire": {
+    "fuel": 24,
+    "max": 24,
+    "burning": false
+   },
+   "wear": {
+    "armor": 1,
+    "blade": 1
+   },
+   "forge": false
+  },
+  {
+   "step": "partie accélérée",
+   "minutes": 0,
+   "creatures": 0,
+   "adults": 0,
+   "hives": 1,
+   "outcome": {
+    "result": "victoire",
+    "reason": "purge",
+    "at": 61.39999999999865
+   }
+  },
+  {
+   "step": "profil enregistré après la fin",
+   "honor": 168,
+   "trophies": 1,
+   "closed": [
+    "mxp6stcb-xr"
+   ],
+   "flags": [
+    "isles-infestation-rite"
+   ],
+   "bestiary": 1,
+   "worn": null,
+   "career": {
+    "version": 1,
+    "victories": {
+     "apprenti": 1
+    },
+    "cosmetics": [
+     "mark-semis"
+    ],
+    "runs": 1,
+    "queens": 0,
+    "rareForms": 0,
+    "hostsExtracted": 0,
+    "hostsDelivered": 0,
+    "hivesEarly": 0,
+    "bornOfYautja": 0,
+    "kills": 4
+   }
+  },
+  {
+   "step": "archipelago ouvert avec le profil",
+   "honor": 168,
+   "trophies": 1,
+   "closed": [
+    "mxp6stcb-xr"
+   ],
+   "flags": [
+    "isles-infestation-rite"
+   ],
+   "bestiary": 1,
+   "worn": null,
+   "career": {
+    "version": 1,
+    "victories": {
+     "apprenti": 1
+    },
+    "cosmetics": [
+     "mark-semis"
+    ],
+    "runs": 1,
+    "queens": 0,
+    "rareForms": 0,
+    "hostsExtracted": 0,
+    "hostsDelivered": 0,
+    "hivesEarly": 0,
+    "bornOfYautja": 0,
+    "kills": 4
+   }
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-menu-carte-infestation.png",
+   "sha256": "80a675b72052eddebccae2c8a48a1342d8e1ad51b921b257eff61680a2b6708c"
+  },
+  {
+   "file": "02-hud-jauges.png",
+   "sha256": "51e24496c467c346577b5b05c182c41982c7e969672a06a4d1cfc44a6e66aa94"
+  },
+  {
+   "file": "03-hud-au-repaire-recharge.png",
+   "sha256": "72bc59b0b6427b2ae777103f67d98e1597430809a2dc4d42e4e80c3176c90e79"
+  },
+  {
+   "file": "04b-formes-adn-pres-du-chasseur.png",
+   "sha256": "3c5ebd34002d24e9f955d64fb7bb26c7a54155c85d05dbd4976d17fa1d193b85"
+  },
+  {
+   "file": "05-ecran-de-fin-bilan.png",
+   "sha256": "43d938d27e7086e4a4d72788faf7c747342b31e50550893b71fb1c89b33c01f1"
+  },
+  {
+   "file": "06-biomask-carnet-bestiaire.png",
+   "sha256": "f3ae3633ab8d1fdf284db1cad9bb411b80800834e71379b7662d40f40ec4ef78"
+  },
+  {
+   "file": "07-armurerie-parures.png",
+   "sha256": "5b795b103853d27d0a705289b0e4501e05fe0efee4bce8a2f70ec55bfee95b60"
+  },
+  {
+   "file": "08-biomask-parure-portee.png",
+   "sha256": "3903c9b0c3497ea5c2676d4e321996c4ebb5494d2d161f06382fac126ffe08c1"
+  },
+  {
+   "file": "09-foyer-nuit-hud.png",
+   "sha256": "268cc64eb00b588b300600d497fc15d856a0edf5299ee0b65feb87eaf9a051b8"
+  },
+  {
+   "file": "10-aube-foyer-eteint.png",
+   "sha256": "36f3fef5f36100dfd3117547d38bbc60dc7b76d1e408fac49ba103cc435eb756"
+  },
+  {
+   "file": "11-chronologie-rite-clos.png",
+   "sha256": "aa355289d3ee3018b2c5bada22532be4b3f6ea6438f24217a2b5eb512078cc9f"
+  },
+  {
+   "file": "12-enfant-pres-des-oeufs.png",
+   "sha256": "1f1d5d106f0dbf40e5666a0d4261a31c915689bff4702cbcb3ba595796bdb47a"
+  }
+ ],
+ "errors": [],
+ "start": {
+  "actor": {
+   "x": 25553,
+   "y": 36,
+   "z": 39373,
+   "vx": 0,
+   "vy": 0,
+   "vz": 0,
+   "facing": 0,
+   "grounded": true,
+   "climbing": false,
+   "climbTop": 0,
+   "climbX": 0,
+   "climbZ": 0,
+   "swimming": false,
+   "wading": false,
+   "running": false,
+   "cloaked": false,
+   "cloakEnergy": 100,
+   "revealSeconds": 0
+  },
+  "place": {
+   "islandId": "halcyon-cay",
+   "island": "Halcyon Cay",
+   "biome": "tropical",
+   "zone": "8.3 La jungle privée"
+  },
+  "hud": {
+   "island": "Halcyon Cay",
+   "difficulty": "Apprenti",
+   "time": 3.949999999999991,
+   "count": {
+    "eggs": 0,
+    "parasites": 0,
+    "carriers": 0,
+    "larvae": 0,
+    "adults": 0,
+    "queens": 0,
+    "hives": 0,
+    "total": 0,
+    "resinShare": 0,
+    "alertLevel": 1,
+    "civilShare": 1,
+    "seederReserve": 24,
+    "seederPhase": "orbit"
+   },
+   "seeder": {
+    "phase": "orbit",
+    "label": "Semeur en orbite",
+    "reserve": 24,
+    "distance": null,
+    "heading": null
+   },
+   "lives": null,
+   "deaths": 0,
+   "grab": null,
+   "gestation": null,
+   "extraction": null,
+   "fire": {
+    "fuel": 24,
+    "max": 24,
+    "burning": false
+   },
+   "forge": false,
+   "tracker": {
+    "on": false,
+    "summary": "",
+    "markers": 0,
+    "danger": 0
+   },
+   "wear": {
+    "armor": 1,
+    "blade": 1
+   },
+   "honor": 0,
+   "outcome": null,
+   "log": []
+  }
+ },
+ "gameTrace": [],
+ "spawned": {
+  "spawned": [
+   "creature-5",
+   "creature-6",
+   "creature-7",
+   "creature-8"
+  ],
+  "forms": [
+   {
+    "id": "creature-5",
+    "stage": "adulte",
+    "form": "adn-touriste"
+   },
+   {
+    "id": "creature-6",
+    "stage": "adulte",
+    "form": "adn-touriste"
+   },
+   {
+    "id": "creature-7",
+    "stage": "adulte",
+    "form": "adn-touriste"
+   },
+   {
+    "id": "creature-8",
+    "stage": "adulte",
+    "form": "adn-touriste"
+   }
+  ]
+ },
+ "savedAfterEnd": {
+  "honor": 168,
+  "trophies": 1,
+  "closed": [
+   "mxp6stcb-xr"
+  ],
+  "flags": [
+   "isles-infestation-rite"
+  ],
+  "bestiary": 1,
+  "worn": null,
+  "career": {
+   "version": 1,
+   "victories": {
+    "apprenti": 1
+   },
+   "cosmetics": [
+    "mark-semis"
+   ],
+   "runs": 1,
+   "queens": 0,
+   "rareForms": 0,
+   "hostsExtracted": 0,
+   "hostsDelivered": 0,
+   "hivesEarly": 0,
+   "bornOfYautja": 0,
+   "kills": 4
+  }
+ },
+ "afterReload": {
+  "reloaded": {
+   "honor": 168,
+   "trophies": 1,
+   "closed": [
+    "mxp6stcb-xr"
+   ],
+   "flags": [
+    "isles-infestation-rite"
+   ],
+   "bestiary": 1,
+   "worn": null,
+   "career": {
+    "version": 1,
+    "victories": {
+     "apprenti": 1
+    },
+    "cosmetics": [
+     "mark-semis"
+    ],
+    "runs": 1,
+    "queens": 0,
+    "rareForms": 0,
+    "hostsExtracted": 0,
+    "hostsDelivered": 0,
+    "hivesEarly": 0,
+    "bornOfYautja": 0,
+    "kills": 4
+   }
+  },
+  "hub": {
+   "resume": false,
+   "profile": "Réputation 1 · honneur 168 · 1 trophée(s) au repaire · 0/50 fragments"
+  }
+ },
+ "childSearch": [
+  [],
+  [
+   {
+    "stamp": "village",
+    "island": "verdant",
+    "children": 0
+   },
+   {
+    "stamp": "waterpark",
+    "island": "eastbank",
+    "children": 2
+   }
+  ],
+  [
+   {
+    "stamp": "waterpark",
+    "island": "eastbank",
+    "children": 2
+   }
+  ]
+ ]
+}
