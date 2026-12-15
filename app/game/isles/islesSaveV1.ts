@@ -4,9 +4,11 @@
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 import {migrateIslesViePopulationV1, type IslesViePopulationSaveV1} from "./islesVieFaunaV1";
 import {migrateIslesVieResidentsV1, type IslesVieResidentsSaveV1} from "./islesVieResidentsV1";
+import {migrateIslesCivilsMemoireV1, type IslesCivilsMemoireStateV1} from "./islesCivilsMemoireV1";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
+import {normalizeIslesSaisonsSaveV1, type IslesSaisonsSaveV1} from "./islesMeteoSaisonsV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -97,6 +99,11 @@ export interface IslesProfileV1 {
   /** Thar-Kesh as a rival (islesBadBloodRivalV1, Story ISLES-LOT-G): his memory of the hunter, his growth, his signs and the
    * outcome of the duel. Opaque here; only that module normalizes it. Absent from older profiles and before he appears. */
   badBloodRivalV1?: unknown;
+  /** The tension each zone keeps of the incidents that took place there (lot F, islesCivilsMemoireV1): absent from older profiles. */
+  civilsMemoireV1?: IslesCivilsMemoireStateV1;
+  /** Seconds of play the in-game seasons count (islesMeteoSaisonsV1, GD8 of ISLES_DECISIONS_DESIGN_20261215): absent from
+   * older profiles, the cycle then starts with the first season. */
+  saisonsV1?: IslesSaisonsSaveV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -182,8 +189,10 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
+  const civilsMemoire = migrateIslesCivilsMemoireV1(value.civilsMemoireV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
+  const saisons = normalizeIslesSaisonsSaveV1(value.saisonsV1);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
@@ -209,6 +218,8 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(residents ? {residentsV1: residents} : {}),
     ...(value.badBloodRivalV1 && typeof value.badBloodRivalV1 === "object" && !Array.isArray(value.badBloodRivalV1) ? {badBloodRivalV1: value.badBloodRivalV1} : {}),
+    ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
+    ...(saisons ? {saisonsV1: saisons} : {}),
   };
 }
 

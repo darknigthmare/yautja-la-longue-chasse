@@ -16,6 +16,9 @@ import {islesBuiltInteriorPlaceV1, type IslesBuiltInteriorRulesV1} from "./isles
 import {islesBuiltBuildingV1, type IslesBuiltVolumeRulesV1} from "./islesBuiltVolumesV1";
 import builtSewers from "../data/islesBuiltSewersV1.json";
 import {islesBuiltSewerNetworkV1, islesBuiltSewerPlaceV1, islesBuiltSewersTileV1, type IslesBuiltSewerRulesV1} from "./islesBuiltSewersV1";
+import souterrainsV2 from "../data/islesSouterrainsV2.json";
+import archipelagoSource from "../data/islesArchipelagoV1.json";
+import {islesSouterrainsBuildV2, type IslesSouterrainNetworkV2, type IslesSouterrainsRulesV2, type IslesSouterrainsSourceV2} from "./islesSouterrainsV2";
 
 /** The buildings one can walk into (islesBuiltInteriorsV1.json `sites`): their volume drawn from the type and the seed,
  * their floors, rooms and stairs from the interiors rules (ISLES-VIE-B). */
@@ -43,6 +46,13 @@ export function islesUndergroundPlacesV1(): {list: IslesUndergroundPlaceV1[]; sl
   const list = [...[caves.places, metro.places, interiors.places].flat() as unknown as IslesUndergroundPlaceV1[], ...builtPlaces(), ...sewerPlaces()];
   return {list, slotTiles: config.slotTiles, perRow: config.perRow,
     generators: {cave: islesUndergroundCavesTileV1, lava: islesUndergroundCavesTileV1, metro: islesUndergroundMetroTileV1, interior: interiorTile}};
+}
+
+/** The underground networks of every island (lot M, LD6: islesSouterrainsV2), built from the archipelago and the seed
+ * (that of the archipelago by default). Their `linkedPlaces` name the places of this registry they lead to. */
+export function islesSouterrainsV2NetworksV1(seed?: number): IslesSouterrainNetworkV2[] {
+  const source = archipelagoSource as unknown as IslesSouterrainsSourceV2;
+  return islesSouterrainsBuildV2(souterrainsV2 as unknown as IslesSouterrainsRulesV2, source, seed ?? source.seed);
 }
 
 /** Metres within which G enters by an entrance, or goes out at the way back. */

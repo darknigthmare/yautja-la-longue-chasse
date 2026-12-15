@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "source": "docs/ISLES_DECISIONS_DESIGN_20261215.md — LD8 (la météo modifie le terrain de façon jouable) et GD8 (cycle des saisons, environ 2 heures de jeu par saison) ; module app/game/isles/islesMeteoSaisonsV1.ts",
+  "note": "Saisons climatiques en jeu, distinctes des saisons du calendrier réel (islesSeasonsV1.json). Elles avancent avec le temps de jeu passé dans l’archipel, gardé dans le profil (saisonsV1.seconds), et pèsent sur la météo probable, la limite des neiges, la faune présente et la teinte du paysage. Le sol garde la mémoire des derniers blocs de météo : humidité (boue, crue des gués) et manteau neigeux.",
+  "cycle": {
+    "note": "secondsPerSeason : secondes de jeu réelles par saison (GD8 : environ 2 heures) ; transitionSeconds : fondu de la teinte vers la saison suivante à la fin de chaque saison",
+    "secondsPerSeason": 7200,
+    "order": ["printemps", "ete", "automne", "hiver"],
+    "transitionSeconds": 600
+  },
+  "seasons": {
+    "printemps": {
+      "label": "printemps",
+      "note": "averses et brumes du matin, neige qui recule",
+      "weather": {"pluie": 1.3, "brouillard": 1.25, "orage": 1.1, "neige": 0.5, "blizzard": 0.4, "canicule": 0.5},
+      "snowLineOffset": 150,
+      "fauna": {"classes": {"oiseau": 1}, "species": {}},
+      "tint": {"rgb": [120, 190, 100], "alpha": 0.06}
+    },
+    "ete": {
+      "label": "été",
+      "note": "ciel clair, chaleur, orages et tempêtes tropicales plus fréquents",
+      "weather": {"clair": 1.3, "canicule": 1.8, "orage": 1.4, "tempete": 1.5, "pluie": 0.7, "brouillard": 0.6, "neige": 0.2, "blizzard": 0.2},
+      "snowLineOffset": 500,
+      "fauna": {"classes": {}, "species": {}},
+      "tint": {"rgb": [215, 195, 95], "alpha": 0.06}
+    },
+    "automne": {
+      "label": "automne",
+      "note": "pluies longues et brouillards : sols détrempés, gués en crue",
+      "weather": {"pluie": 1.45, "brouillard": 1.6, "orage": 1, "tempete": 1.3, "canicule": 0.4, "clair": 0.85},
+      "snowLineOffset": 0,
+      "fauna": {"classes": {"oiseau": 0.7}, "species": {}},
+      "tint": {"rgb": [200, 120, 50], "alpha": 0.08}
+    },
+    "hiver": {
+      "label": "hiver",
+      "note": "neige plus bas et plus souvent ; reptiles et venimeux à l’abri, oiseaux migrateurs partis",
+      "weather": {"neige": 2.2, "blizzard": 1.8, "brouillard": 1.3, "pluie": 0.9, "orage": 0.4, "tempete": 0.5, "canicule": 0, "clair": 0.9},
+      "snowLineOffset": -700,
+      "fauna": {"classes": {"venimeux": 0.2, "oiseau": 0.5, "petit gibier": 0.8}, "species": {}},
+      "tint": {"rgb": [190, 210, 235], "alpha": 0.08}
+    }
+  },
+  "ground": {
+    "note": "état du sol tiré des lookbackBlocks derniers blocs de météo de l’île (même graine, même heure : même sol pour tous). Humidité et neige vont de 0 à 1 ; à chaque bloc : valeur × (1 − assèchement ou fonte du type) + apport du type. Le bloc en cours compte au prorata de son avancement.",
+    "lookbackBlocks": 8,
+    "wetness": {
+      "gain": {"pluie": 0.35, "orage": 0.55, "tempete": 0.7, "neige": 0.05, "blizzard": 0.05, "cendres": 0.1},
+      "dry": {"clair": 0.25, "canicule": 0.5, "brouillard": 0.08, "tempete-de-sable": 0.4, "default": 0.12}
+    },
+    "snow": {
+      "gain": {"neige": 0.4, "blizzard": 0.6},
+      "melt": {"pluie": 0.5, "orage": 0.5, "tempete": 0.6, "clair": 0.15, "canicule": 0.8, "brouillard": 0.05, "default": 0.05}
+    },
+    "mud": {
+      "note": "sol boueux : ralentit le chasseur et garde les empreintes plus longtemps (surface « mud » des traces)",
+      "from": 0.45,
+      "moveFactor": 0.85,
+      "surfaces": ["grass", "savanna", "jungle", "bush", "crop", "reed", "sand"],
+      "trackSurface": "mud",
+      "label": "sol boueux"
+    },
+    "flood": {
+      "note": "crue : les gués deviennent des passages d’eau vive, presque impraticables, et n’y gardent plus d’empreinte",
+      "from": 0.85,
+      "moveFactor": 0.45,
+      "surfaces": ["ford"],
+      "trackSurface": "water",
+      "label": "gué en crue"
+    },
+    "snowCover": {
+      "note": "manteau neigeux : ralentit et garde les traces (surface « snow »), y compris sur les routes et la roche",
+      "from": 0.35,
+      "moveFactor": 0.85,
+      "surfaces": ["grass", "savanna", "jungle", "bush", "crop", "reed", "sand", "rock", "road", "rail", "ford"],
+      "trackSurface": "snow",
+      "label": "sol enneigé"
+    }
+  }
+}
