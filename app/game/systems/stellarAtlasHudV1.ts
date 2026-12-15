@@ -295,6 +295,8 @@ export const STELLAR_HUD_TOKENS_V1 = Object.freeze({
   textShadow: "0 1px 2px rgba(0,0,0,.85)",
   /** Reserved band under the game's own top bar (62 px) plus a margin. */
   topBand: "70px",
+  // Portrait fallback until the rail has been measured in layout.
+  barHeight: "124px",
   /** Minimum touch target for every HUD control. */
   target: "44px",
   /** Side drawer width: readable at 1280×720 and capped on wide screens. */

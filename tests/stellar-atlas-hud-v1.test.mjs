@@ -117,6 +117,7 @@ test("tokens copy the Isles biomask HUD values and map to --sah-* properties", (
   const variables = hud.stellarHudCssVarsV1();
   assert.equal(Object.keys(variables).length, Object.keys(tokens).length);
   assert.equal(variables["--sah-side-width"], tokens.sideWidth);
+  assert.equal(variables["--sah-bar-height"], tokens.barHeight);
 
   const css = fs.readFileSync("app/game/StellarAtlasHudV1.module.css", "utf8");
   const used = new Set(css.match(/--sah-[a-z0-9-]+/g));

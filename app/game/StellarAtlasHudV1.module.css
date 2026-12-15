@@ -711,7 +711,7 @@
   .rail { flex-wrap: wrap; justify-content: space-between; padding: 0; }
   .drawer:not([data-edge="bottom"]),
   .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] {
-    top: calc(var(--sah-top-band) + var(--sah-bar-height, 124px) + var(--sah-space-2));
+    top: calc(var(--sah-top-band) + var(--sah-bar-height) + var(--sah-space-2));
   }
   .drawer[data-edge="left"], .drawer[data-edge="right"] { right: 8px; left: 8px; width: auto; }
   .root[data-side-edge] .drawer[data-edge="bottom"] { right: var(--sah-space-3); left: var(--sah-space-3); }
