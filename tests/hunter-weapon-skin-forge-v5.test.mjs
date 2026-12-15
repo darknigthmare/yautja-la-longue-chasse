@@ -24,6 +24,11 @@ export function useState(initial) {
   return [slot.value,update=>{const next=typeof update==='function'?update(slot.value):update;
     if(!Object.is(next,slot.value)){slot.value=next;owner.changed=true;}}];
 }
+let nextId=0;
+export function useId(){
+  // Allocate once per mounted hook slot, including SVG clip paths.
+  return useState(()=>'forge-'+(++nextId))[0];
+}
 export function useMemo(create,deps){
   const owner=active,index=owner.cursor++,prior=owner.slots[index];
   if(!prior||!same(prior.deps,deps))owner.slots[index]={value:create(),deps};

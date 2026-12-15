@@ -220,6 +220,10 @@ test("V146 renderers and campaign use the per-piece contract", () => {
   assert.match(departure, /const departure = captureHunterAppearanceForDepartureV3\(save, "campaign", normalizeHunterAppearanceV146\)/);
   assert.match(departure, /appearance: departure\.appearance/);
   assert.match(departure, /identity: departure\.identity/);
-  assert.match(client, /appearance=\{huntRuntimeSave\?\.appearance \?\? campaignAppearanceV146\(save\)\}/);
+  // A resumed mask is authoritative. A new hunt keeps the captured runtime
+  // appearance, falling back to the campaign resolver only without a snapshot.
+  assert.match(departure, /biomaskAppearanceV2:\s*campaignAppearanceV146\(save\)/);
+  const canvas = client.match(/<HuntCanvas\b[\s\S]*?\/>/)?.[0] ?? "";
+  assert.match(canvas, /appearance=\{huntResumePayload\?\.biomaskAppearanceV2\s*\?\?\s*huntRuntimeSave\?\.appearance\s*\?\?\s*campaignAppearanceV146\(save\)\}/);
   assert.match(client, /ClanPaletteContextV146\.Provider/);
 });

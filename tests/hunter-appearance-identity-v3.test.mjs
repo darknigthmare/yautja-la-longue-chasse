@@ -54,6 +54,9 @@ test("new actors have distinct instance and profile IDs even with identical crea
 test("legacy migration is deterministic, read-only and never requests randomness", () => {
   const legacy = fixture();
   delete legacy.appearanceIdentityV3;
+  // This fixture predates the owner-bound clock. Each migrated owner gets
+  // a fresh clock, and a clock from another save must still be rejected.
+  delete legacy.planetaryClockV1;
   legacy.profile.honor = 83;
   legacy.appearance.piecesV146 = { chest: { primary: "#1155aa" } };
   const before = JSON.stringify(legacy), cryptoDescriptor = Object.getOwnPropertyDescriptor(globalThis, "crypto");
@@ -69,11 +72,17 @@ test("legacy migration is deterministic, read-only and never requests randomness
     assert.deepEqual(first.appearanceIdentityV3, recolored.appearanceIdentityV3);
     assert.equal(first.profile.honor, 83);
     assert.deepEqual(first.appearance.piecesV146, api.normalizeHunterAppearanceV146(legacy.appearance).piecesV146);
-    assert.notEqual(first.appearanceIdentityV3.actorInstanceId,
-      api.normalizeSave({ ...legacy, createdAt: "2026-12-11T09:00:01.000Z" }).appearanceIdentityV3.actorInstanceId);
+    const otherOwner = { ...legacy, createdAt: "2026-12-11T09:00:01.000Z" };
+    const second = api.normalizeSave(otherOwner);
+    assert.notEqual(first.appearanceIdentityV3.actorInstanceId, second.appearanceIdentityV3.actorInstanceId);
+    assert.deepEqual(first.planetaryClockV1, { version: 1, ownerCreatedAt: OWNER, elapsedGameMs: 0 });
+    assert.deepEqual(second.planetaryClockV1, { ...first.planetaryClockV1, ownerCreatedAt: otherOwner.createdAt });
+    assert.throws(() => api.normalizeSave({ ...otherOwner, planetaryClockV1: first.planetaryClockV1 }),
+      /Invalid planetary campaign state/);
     const imported = api.parseSaveImport(api.exportSave(legacy));
     assert.ok(imported.save);
     assert.deepEqual(imported.save.appearanceIdentityV3, first.appearanceIdentityV3);
+    assert.deepEqual(imported.save.planetaryClockV1, first.planetaryClockV1);
     assert.equal(JSON.stringify(legacy), before);
   } finally {
     if (cryptoDescriptor) Object.defineProperty(globalThis, "crypto", cryptoDescriptor);

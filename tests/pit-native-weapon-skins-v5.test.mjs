@@ -103,7 +103,13 @@ test("the actual PIT drawing loop sends selected native skins to the compositor 
     assert.deepEqual(painted(records, bank.plan, "blades").colors, expected("field-patina"));
     assert.deepEqual(painted(records, bank.plan, "gear-netgun").colors, expected("tempered-steel"));
     assert.equal(painted(records, bank.plan, "gear-motion-sensor").colors, null);
-    assert.equal(painted(records, bank.plan, "body-torso").colors, null);
+    // V264 supplies a skin palette even with no manual pigment. The torso
+    // must keep exactly that palette when equipment skins are selected.
+    const plain = { ...appearance, weaponSkinsV5: undefined };
+    const plainTorso = painted(draw(plain, equipment, bank, activeFighter(facing)).records, bank.plan, "body-torso");
+    assert.ok(plainTorso.colors?.primary);
+    assert.deepEqual(plainTorso.colors, api.pieceZoneColorsV148(plain, "skin"));
+    assert.deepEqual(painted(records, bank.plan, "body-torso").colors, plainTorso.colors);
     assert.ok(context.calls.some(([name, source]) => name === "drawImage" && source.kind === "observed-painted-surface"),
       "the composed weapon surfaces reach the real screen draw calls");
   }

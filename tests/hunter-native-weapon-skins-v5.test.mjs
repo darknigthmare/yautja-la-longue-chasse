@@ -33,6 +33,8 @@ await build({
     'export * from "./app/game/hunterVisionV269.ts";',
     'export * from "./app/game/visionCanvas.ts";',
     'export * from "./app/game/modularWeapons.ts";',
+    'export { CLAN_LEADER_TENTACLE_V264 } from "./app/game/hunterClanLeaderTentacleV266.ts";',
+    'export { playerMissingLimbForBoneV1 } from "./app/game/playerProstheticsVisualV1.ts";',
     'export { hunterWeaponIsCarried } from "./app/game/systems/huntSystems.ts";',
     'export { resolveWeaponModelGameplay } from "./app/game/systems/weaponModelGameplay.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },
@@ -133,9 +135,9 @@ test("produced mounted carry keeps the exact selected visual and source-sized pa
 const source = await readFile(new URL("../app/game/HuntCanvas.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["selectedHandWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
-  "drawHunterHandWeapon", "drawHunterBeltLoadout"];
+  "hunterBackWristTentacleV266", "hunterWeaponRecoilSecondsV285", "drawHunterHandWeapon", "drawHunterBeltLoadout"];
 const declarations = names.map(name => ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name).getText(ast));
-for (const name of ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS"]) {
+for (const name of ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "externalWeaponRecoilSecondsV285"]) {
   declarations.unshift(ast.statements.find(node => ts.isVariableStatement(node) &&
     node.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name)).getText(ast));
 }
