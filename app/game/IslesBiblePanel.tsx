@@ -78,6 +78,7 @@ export default function IslesBiblePanel({bible, paused, onCommand}: {bible: Isle
       {bible.season ? <p data-isles-season>Saison · <b>{bible.season.title}</b> ({bible.season.place}) · {bible.season.dates} · contrats {bible.season.done}/{bible.season.total} · honneur de saison {bible.season.honor}</p> : null}
       <p data-isles-standing data-bad-blood={bible.standing.badBlood ? "1" : "0"}>{bible.standing.badBlood ? bible.standing.label : "Du clan · fautes " + bible.standing.count + "/" + bible.standing.max}
         {bible.altarOpen ? "" : " · l’autel ne donne plus de contrats"}</p>
+      {bible.standing.blame ? <p data-isles-blame>{bible.standing.blame}</p> : null}
       {bible.standing.redemption ? <p data-isles-redemption>{bible.standing.redemption}</p> : null}
       {bible.tribunal ? <p data-isles-tribunal>Jugement du clan · {bible.tribunal}</p> : null}
       {bible.annexes.length ? <h3>Missions annexes</h3> : null}

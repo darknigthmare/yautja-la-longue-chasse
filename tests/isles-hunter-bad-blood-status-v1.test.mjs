@@ -12,10 +12,11 @@ const G = rules.gravity, R = rules.redemption, E = rules.effects;
 const PLACE = '9.4 Camp des braconniers';
 const fault = (kind, more = {}) => ({kind, atSeconds: 100, place: PLACE, witnesses: 1, ...more});
 const record = (state, kind, more) => B.recordIslesHunterFaultV1(state, rules, fault(kind, more));
-/** A hunter declared Bad Blood by `badBloodAt` grave faults. */
+/** A hunter declared Bad Blood by `badBloodAt` grave faults (an offence judged at once; the killing of an unarmed person is
+ * graduated since lot I, tests/isles-honneur-gradue-v1.test.mjs). */
 function exiled() {
   let state = B.createIslesHunterBadBloodV1();
-  for (let i = 0; i < rules.badBloodAt; i++) state = record(state, 'unarmed-kill').state;
+  for (let i = 0; i < rules.badBloodAt; i++) state = record(state, 'unworthy-prey').state;
   return state;
 }
 const half = () => 0.5;
@@ -31,7 +32,7 @@ test('the data carries the offences of the code, none of which targets a child',
 });
 
 test('a grave fault costs honour and a level of reputation, and counts towards the status', () => {
-  const out = record(B.createIslesHunterBadBloodV1(), 'unarmed-kill');
+  const out = record(B.createIslesHunterBadBloodV1(), 'stolen-merit');
   assert.equal(out.verdict.gravity, 'judgement');
   assert.equal(out.verdict.honor, G.judgement.honor);
   assert.equal(out.verdict.reputationLevels, G.judgement.reputationLevels);
