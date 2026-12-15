@@ -11,7 +11,7 @@
     "classes": ["insecte", "insectes", "arachnide"],
     "words": {
       "insecte": ["insecte", "abeille", "guepe", "frelon", "moustique", "mouche", "papillon", "fourmi", "scarabee", "libellule", "criquet", "luciole", "termite"],
-      "enfant": ["enfant", "ecolier", "collegien", "lyceen", "bebe", "nourrisson", "gamin"]
+      "enfant": ["enfant", "ecolier", "collegien", "lyceen", "eleve", "bebe", "nourrisson", "gamin", "child"]
     },
     "flags": ["child", "minor", "enfant", "mineur"],
     "hosts": {

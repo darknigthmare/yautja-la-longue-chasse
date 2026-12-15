@@ -18,6 +18,7 @@ import {
 } from "./islesInfestationCoreV1";
 import {islesInfestationHiveSheltersV1, ISLES_INFESTATION_HIVE_RULES_V1, type IslesInfestationExitV1, type IslesInfestationShelterV1} from "./islesInfestationHiveV1";
 import {islesInfestationResinCellsV1} from "./islesInfestationResinV1";
+import {islesInfestationChildV1} from "./islesInfestationDnaV1";
 import {
   applyInfestationAcidV1, createInfestationFireToolV1, createInfestationTrackerV1, createInfestationWearV1, infestationBladeDamageMultiplierV1,
   infestationTrackerViewV1, normalizeInfestationWearV1, refuelInfestationFireToolV1, repairInfestationWearV1, stepInfestationFireToolV1, stepInfestationTrackerV1, ISLES_INFESTATION_KIT_RULES_V1,
@@ -33,7 +34,6 @@ export interface IslesInfestationPlayRulesV1 {
   offscreen: {nearMeters: number; chancePerSecond: number; minHunterMeters: number};
   deliverReachMeters: number; queenReachMeters: number; trailSeconds: number; trailStepSeconds: number;
   scales: Record<string, number>;
-  childWords: string[];
   excludedIslands: string[];
   exits: {seaClasses: string[]; airClasses: string[]};
   size: Record<string, string>;
@@ -53,7 +53,9 @@ export interface IslesInfestationArchipelagoV1 {
 export interface IslesInfestationIslandSourceV1 { id: string; name: string; outline: [number, number][]; parts?: [number, number][][] }
 
 /** Un être vivant de la scène, près du chasseur (gens et faune de islesPeopleV1 / islesFaunaV1). */
-export interface IslesInfestationLiveBeingV1 { id: string; species: string; person: boolean; armed?: boolean; x: number; z: number; altitude?: number }
+export interface IslesInfestationLiveBeingV1 { id: string; species: string; person: boolean; armed?: boolean; x: number; z: number; altitude?: number;
+  /** A child (the caller may say so; its type says so anyway): never a host, never a target. */
+  child?: boolean }
 
 /** Réglages choisis au menu. */
 export type IslesInfestationPlaySettingsV1 = InfestationSettingsV1;
@@ -143,10 +145,16 @@ export function islesInfestationExitsV1(transport: {lines: readonly {id: string;
   return out;
 }
 
-/** Vrai pour un type de personne qui désigne un enfant (jamais hôte, jamais cible). */
-export function islesInfestationChildTypeV1(type: string, rules = ISLES_INFESTATION_PLAY_RULES_V1): boolean {
-  const words = plain(type);
-  return rules.childWords.some(word => words.includes(word));
+/** Vrai pour un type de personne qui désigne un enfant (jamais hôte, jamais cible). Une seule liste pour tout le mode :
+ * celle de l'ADN (islesInfestationChildV1), avec les drapeaux `child`/`minor` du monde vivant. */
+export function islesInfestationChildTypeV1(type: string): boolean {
+  return islesInfestationChildV1(type);
+}
+
+/** What the scene marks `protected`: a person who is a child (by type, or flagged by the caller). Never a host, never a
+ * target, never burnt (the fire tool and the room's actions skip a `protected` target). */
+export function islesInfestationProtectedV1(being: {species: string; person: boolean; child?: boolean}): boolean {
+  return being.person && (Boolean(being.child) || islesInfestationChildTypeV1(being.species));
 }
 
 /** Ce qu'il faut pour monter une partie sur l'archipel réel. */
@@ -251,8 +259,13 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
   const game = session.game, hunter = input.hunter;
   (session as IslesInfestationSessionV1 & {hunterAt: {x: number; z: number}}).hunterAt = {x: hunter.x, z: hunter.z};
   session.live = new Map();
+  /** Children near the hunter: never in the game, handed to the fire tool as `protected` so its flame skips them. */
+  const shielded: {id: string; kind: string; x: number; z: number; protected: true}[] = [];
   for (const being of input.live) {
-    if (islesInfestationChildTypeV1(being.species, rules) && being.person) continue;
+    if (islesInfestationProtectedV1(being)) {
+      if (far(being.x, being.z, hunter.x, hunter.z) <= rules.liveRadiusMeters) shielded.push({id: "child:" + being.id, kind: "person", x: being.x, z: being.z, protected: true});
+      continue;
+    }
     if (far(being.x, being.z, hunter.x, hunter.z) > rules.liveRadiusMeters) continue;
     const id = "live:" + (being.person ? "p:" : "f:") + being.id;
     session.live.set(id, {id, species: being.species, person: being.person, kind: (being.person ? (being.armed ? ISLES_INFESTATION_GAME_RULES_V1.census.armedKind : "civil") : "faune") as IslesInfestationGameBeingV1["kind"],
@@ -280,6 +293,7 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
       ...islesInfestationResinCellsV1(game.hive.resin, game.grid, hunter.x, hunter.z, K.fire.rangeMeters + game.grid.cellMeters)
         .map(cell => ({id: "resin:" + cell.index, kind: "resin", x: cell.x, z: cell.z, radius: game.grid.cellMeters / 2,
           ...(islesInfestationResinHoldsHostV1(game, cell, game.grid.cellMeters) ? {holdsHost: true} : {})})),
+      ...shielded,
     ];
     const step = stepInfestationFireToolV1(session.fire, K.fire, {dt, firing: Boolean(input.firing) && hunter.alive, x: hunter.x, z: hunter.z, facing: hunter.facing, raining: input.raining, targets});
     session.fire = step.state;

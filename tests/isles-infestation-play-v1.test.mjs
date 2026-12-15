@@ -163,3 +163,24 @@ test('la vue dessine la ruche : cœur, nids, hôtes collés tournés vers le deh
   assert.ok(cells.length >= 3, 'la résine de la ruche est vue');
   assert.ok(cells.every(cell => cell.edge === true && cell.hx === site.x && cell.hz === site.z), 'chaque cellule connaît son bord et le cœur de sa ruche');
 });
+
+test('enfants : une seule liste de mots (celle de l’ADN), marqués protégés, jamais hôtes ni cibles', async () => {
+  const dna = JSON.parse(await readFile('app/game/data/islesInfestationDnaV1.json', 'utf8'));
+  assert.equal(rules.childWords, undefined, 'plus de seconde liste dans les données de la scène');
+  for (const word of dna.exclusions.words.enfant) assert.equal(P.islesInfestationChildTypeV1(word), true, word);
+  for (const [type, entry] of Object.entries(living.people.types)) if (entry.child || entry.minor) assert.equal(P.islesInfestationChildTypeV1(type), true, type);
+  assert.equal(P.islesInfestationChildTypeV1('touriste'), false);
+  assert.equal(P.islesInfestationProtectedV1({species: 'enfant', person: true}), true);
+  assert.equal(P.islesInfestationProtectedV1({species: 'touriste', person: true, child: true}), true, 'le drapeau de l’appelant suffit');
+  assert.equal(P.islesInfestationProtectedV1({species: 'touriste', person: true}), false);
+  const session = P.createIslesInfestationSessionV1(spec({islandId: 'halcyon-cay'}));
+  const at = P.islesInfestationStartV1(session, world.sites), hunter = {id: 'h', x: at.x, z: at.z, facing: 0, alive: true};
+  const live = [{id: 'kid', species: 'enfant', person: true, x: at.x, z: at.z + 2}, {id: 'adult', species: 'touriste', person: true, x: at.x + 1, z: at.z + 2}];
+  for (let i = 0; i < 20; i++) {
+    const out = P.stepIslesInfestationSessionV1(session, 0.1, {hunter, live, firing: true});
+    assert.ok(!out.removed.some(item => item.id === 'kid'));
+    assert.ok(!session.live.has('live:p:kid'), 'un enfant n’entre jamais dans la partie');
+  }
+  assert.ok(session.live.has('live:p:adult'));
+  assert.ok(P.islesInfestationTargetsV1(session, at, Infinity).every(target => !target.id.includes('kid')));
+});
