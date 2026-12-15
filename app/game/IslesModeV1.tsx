@@ -309,6 +309,10 @@ import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationRo
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
 import {infestationCordonStageV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
 import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
+// Lots I1 + I2 (Story ISLES-INFESTATION-I1-I2): the close of the rite (honour, career, trophies of the ship, cosmetics, bestiary).
+import {closeIslesInfestationRiteV1, infestationRoomLedgerV1, type IslesInfestationRiteSummaryV1} from "./isles/islesInfestationRiteV1";
+import {islesInfestationBestiaryCatalogV1, islesInfestationFormLabelOfV1} from "./isles/islesInfestationBestiaryV1";
+import {ISLES_INFESTATION_REWARD_RULES_V1} from "./isles/islesInfestationRewardsV1";
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
@@ -541,7 +545,7 @@ interface HudV1 {
   /** ISLES-HUD-AAA combat feed: heading, received hits with direction, confirmed contacts, engaged bodies. */
   feedV1?: IslesHudFeedSnapshotV1;
   /** Mode « Infestation »: counter, seeder, grab, gestation, kit, tracker, end of the game (islesInfestationPlayV1). */
-  infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number};
+  infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number; rite?: IslesInfestationRiteSummaryV1 | null};
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
     /** The tide of the island (islesTerrainTidesV1): its phase and the sea level against the datum. */
@@ -961,7 +965,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {w?.suite?.panel && suitePanelOpen ? <IslesBibleSuitePanel view={w.suite.panel} quality={w.suite.quality} paused={paused} onCommand={command => suiteCommandRef.current(command)}
       onClose={() => { setSuitePanelOpen(false); canvasRef.current?.focus({preventScroll: true}); }} /> : null}
     {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
-    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw}
+    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw} rite={hud.infestation.rite ?? null}
       onQuit={()=>leaveIslesV3("quit")} onRestart={()=>leaveIslesV3("restart")} onRoom={command=>infestationRoomRef.current(command)}/> : null}
     {(r || f || w?.hunt) && <details className={`${presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} ${styles.drawer}`} data-isles-hud-drawer-panel="contrats"
       open={hudLayout === "full" ? presentation === "isometric" : hudDrawer === "contrats"}
@@ -2031,7 +2035,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       try {
         const session = createIslesInfestationSessionV1({settings, seed, world: archipelago as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["world"],
           islands: archipelagoJson.islands as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["islands"], scale: archipelagoJson.scale, cellMeters, cell,
-          entrances, transport: living.network, saved});
+          entrances, transport: living.network, saved, runId: Date.now().toString(36) + "-" + (seed >>> 0).toString(36)});
         if (placeHunter) { const start = islesInfestationStartV1(session, archipelago.sites), to = landing(start.x, start.z); actor = createIslesActorV1(map, to.x, to.z, cloak); }
         return session;
       } catch { return null; }
@@ -2064,6 +2068,23 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       ? infestationViewNow(session).targets.filter(target => Math.hypot(target.x - actor.x, target.z - actor.z) <= Math.max(ISLES_INFESTATION_PLAY_RULES_V1.targetRadiusMeters, target.kind === "queen" ? ISLES_INFESTATION_PLAY_RULES_V1.queenReachMeters : 0))
       : islesInfestationTargetsV1(session, actor);
     const infestationOver = (session: IslesInfestationSessionV1) => (infestationRoomClient() ? !!infestationRoomWorld()?.outcome : !!session.game.core.outcome);
+    /** The close of the rite (islesInfestationRiteV1): what the end screen shows once the run is over (null before). */
+    let infestationRite: IslesInfestationRiteSummaryV1 | null = null;
+    const infestationFormLabel = islesInfestationFormLabelOfV1(), infestationCatalog = islesInfestationBestiaryCatalogV1();
+    /** Credits a finished rite to the profile, once: honour, career and cosmetics, trophies for the ship's room, skulls in the
+     * bestiary. In a room only the local hunter's deeds count (his row of the board, each deed attributed once by the host). */
+    const closeInfestationRite = (session: IslesInfestationSessionV1, result: string) => {
+      if (infestationRite || !worldProfile || infestationEvent) return;
+      const row = infestationRoom ? infestationRoom.scoreboard({}).hunters.find(item => item.id === hunterId) ?? null : null;
+      const closed = closeIslesInfestationRiteV1(worldProfile, {runId: session.runId, ledger: infestationRoom ? infestationRoomLedgerV1(ISLES_INFESTATION_REWARD_RULES_V1, row) : session.game.ledger,
+        outcome: {result: result === "victoire" ? "victoire" : "defaite"}, difficulty: session.settings.difficulty, place: session.islandName, worldSeconds: worldProfile.worldSeconds || seconds},
+        {labelOf: infestationFormLabel, catalog: infestationCatalog});
+      if (!closed.summary) return;
+      Object.assign(worldProfile, closed.profile);
+      infestationRite = closed.summary;
+      if (living && closed.summary.credited) living.honor += closed.summary.honor;
+      worldDirty = true;
+    };
     let infestationRandom = (seed * 2654435761) >>> 0;
     let infestationAudio = infestation ? new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
       () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; }) : null;
@@ -4605,8 +4626,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             living.honor += purged;
             if (worldProfile && purged) worldProfile.honor += purged;
             infestation = null; infestationEvent = null; infestationResinView = []; infestationMarkers = []; worldDirty = true;
-          } else if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); worldDirty = true; }
+          } else if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); closeInfestationRite(infestation, ended.result); worldDirty = true; }
         }
+        // A guest of a room learns the end from the host's world: his own deeds close his rite.
+        if (infestation && infestationRoomClient() && !infestationRite) { const over = infestationRoomWorld()?.outcome; if (over) closeInfestationRite(infestation, over.result); }
         // The host of a room: the blows of the creatures on the others, the snapshot and the board (even once the game is over).
         if (infestationRoom && infestationRoomFrame && infestationRoomHost) infestationRoom.afterStep(infestationRoomFrame, roomStep ?? {});
         if (living.deadFor > 0) {
@@ -5233,7 +5256,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hunters: board.hunters.map(row => ({id: row.id, name: row.name, rank: row.rank, points: row.points, kills: row.kills, queens: row.queens, hosts: row.hosts, self: row.id === hunterId})),
             creatures: board.creatures.map(row => ({id: row.id, name: row.name, rank: row.rank, points: row.points, downed: row.downed, taken: row.taken, self: row.id === hunterId})),
             total: board.total}))(infestationRoom.scoreboard(Object.fromEntries(realtime.hunters().map(item => [item.id, item.name]))))} : {}),
-          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw} : undefined});
+          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw, rite: infestationRite} : undefined});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
         for (const site of archipelago.sites) { const e = names.get(site.island) ?? {x: 0, z: 0, n: 0}; e.x += site.x; e.z += site.z; e.n++; names.set(site.island, e); }

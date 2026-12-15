@@ -13,6 +13,8 @@ import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSave
 import {normalizeIslesSaisonsSaveV1, type IslesSaisonsSaveV1} from "./islesMeteoSaisonsV1";
 import {normalizeIslesFilSaveV1, type IslesFilSaveV1} from "./islesFilDeChasseV1";
 import {islesArmurerieVideV1, normalizeIslesArmurerieV1, type IslesArmurerieSaveV1} from "./islesArmurerieEchangesV1";
+import {normalizeInfestationBestiaryV1, normalizeInfestationCareerV1, ISLES_INFESTATION_REWARD_RULES_V1,
+  type InfestationBestiaryV1, type InfestationCareerV1, type InfestationCosmeticSlotV1} from "./islesInfestationRewardsV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -119,6 +121,26 @@ export interface IslesProfileV1 {
   /** Manches « Humains contre yautja » jouées en salle (lot O, GD6, Story ISLES-LOT-O-ASYM) : jouées, gagnées côté yautja,
    * gagnées côté humain. Additif : absent des anciens profils et tant qu'aucune manche n'a eu de résultat. */
   asymRecordV1?: IslesAsymRecordV1;
+  /** Mode « Infestation », lots I1 + I2 (islesInfestationRiteV1) : la carrière du rite (faits cumulés, cosmétiques donnés).
+   * Additif : absent des anciens profils et tant qu'aucun rite n'a été clos. */
+  infestationCareerV1?: InfestationCareerV1;
+  /** Le bestiaire du rite (faits vus, pistés, tués, crânes pris par forme), lu par le carnet du Bio-mask. Additif. */
+  infestationBestiaryV1?: InfestationBestiaryV1;
+  /** Identifiants des dernières parties closes : une partie n'est créditée qu'une fois. Additif. */
+  infestationRitesClosedV1?: string[];
+  /** Cosmétiques du rite portés (emplacement → id), portables dans tous les modes des Îles. Additif. */
+  infestationWornV1?: Partial<Record<InfestationCosmeticSlotV1, string>>;
+}
+
+/** Cosmétiques portés relus : seulement un cosmétique connu, à son emplacement et déjà donné par la carrière. */
+export function normalizeIslesInfestationWornV1(raw: unknown, career: InfestationCareerV1 | null): Partial<Record<InfestationCosmeticSlotV1, string>> | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw) || !career) return null;
+  const worn: Partial<Record<InfestationCosmeticSlotV1, string>> = {};
+  for (const [slot, id] of Object.entries(raw as Record<string, unknown>)) {
+    const cosmetic = ISLES_INFESTATION_REWARD_RULES_V1.cosmetics.find(item => item.id === id);
+    if (cosmetic && cosmetic.slot === slot && career.cosmetics.includes(cosmetic.id)) worn[cosmetic.slot] = cosmetic.id;
+  }
+  return Object.keys(worn).length ? worn : null;
 }
 
 /** What the profile keeps of the asymmetric matches of the rooms. */
@@ -230,6 +252,10 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const fil = normalizeIslesFilSaveV1(value.filV1);
   const armurerie = value.armurerieV1 === undefined ? null : normalizeIslesArmurerieV1(value.armurerieV1);
   const asymRecord = normalizeIslesAsymRecordV1(value.asymRecordV1);
+  const infestationCareer = normalizeInfestationCareerV1(value.infestationCareerV1);
+  const infestationBestiary = normalizeInfestationBestiaryV1(value.infestationBestiaryV1);
+  const ritesClosed = strings(value.infestationRitesClosedV1, 32, 64);
+  const infestationWorn = normalizeIslesInfestationWornV1(value.infestationWornV1, infestationCareer);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
@@ -261,6 +287,10 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(fil ? {filV1: fil} : {}),
     ...(armurerie && !islesArmurerieVideV1(armurerie) ? {armurerieV1: armurerie} : {}),
     ...(asymRecord ? {asymRecordV1: asymRecord} : {}),
+    ...(infestationCareer ? {infestationCareerV1: infestationCareer} : {}),
+    ...(infestationBestiary ? {infestationBestiaryV1: infestationBestiary} : {}),
+    ...(ritesClosed.length ? {infestationRitesClosedV1: ritesClosed} : {}),
+    ...(infestationWorn ? {infestationWornV1: infestationWorn} : {}),
   };
 }
 
