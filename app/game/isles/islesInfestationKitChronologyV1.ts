@@ -15,7 +15,9 @@ export interface InfestationChronologyRulesV1 {
   campaign: {flag: string; once: boolean; bible: string; summary: string;
     /** The fixed present has no year: `year` stays null. */
     date: {era: string; label: string; month: number; day: number; year: number | null};
-    requires: {rank: string}; rankOrder: string[]};
+    requires: {rank: string}; rankOrder: string[];
+    /** The end of a rite of the mode apart that holds the Night of the Seeding (doc section 2: the island purged). */
+    qualifies: {result: string; reasons: string[]}};
   freeHunt: {enabled: boolean; id: string; label: string; chancePerNight: number; minWorldDays: number; cooldownDays: number; minReputation: number;
     /** The night: from the first hour to the second, across midnight. */
     nightHours: [number, number];
@@ -162,4 +164,29 @@ export function infestationOutbreakApplyV1(outbreak: InfestationOutbreakV1, core
 /** True once the dawn of the nest's night has come: the nest vanishes, without victory nor defeat. */
 export function infestationOutbreakOverV1(outbreak: InfestationOutbreakV1, absoluteHour: number): boolean {
   return Number.isFinite(absoluteHour) && absoluteHour >= outbreak.dawnHour;
+}
+
+/** (b) Whether a rite that just ended holds the Night of the Seeding (doc section 2): a rite of the menu (never a nest of
+ * the free hunt), won by the purge of the island, and only while the flag is not set (once). The rank (Blooded) belongs
+ * to the campaign's save: the chronology checks it (`infestationCampaignEntryV1`), The Isles cannot see it. */
+export function infestationCampaignQualifiesV1(rules: InfestationChronologyRulesV1, end: {result: string; reason: string; event: boolean; flags: readonly string[]}): boolean {
+  const q = rules.campaign.qualifies;
+  if (end.event || (rules.campaign.once && end.flags.includes(rules.campaign.flag))) return false;
+  return end.result === q.result && q.reasons.includes(end.reason);
+}
+
+/** The season the rite plays in: the season of the world when the game knows it and the mode allows it, else the default.
+ * No rule of the kit or the doc gives the season an effect yet: it is carried through to the settings of the game
+ * (InfestationSettingsV1.season), where a later rule may read it. */
+export function infestationSeasonV1(allowed: readonly string[], world: string | null | undefined, fallback: string): string {
+  return world && allowed.includes(world) ? world : fallback;
+}
+
+/** The campaign flags the mode set in the raw Isles profile (`infestationCampaignFlagsV1` of yautja.isles.profile.v1), read
+ * without trusting it: anything else gives none. The chronology of the campaign passes them to `infestationCampaignEntryV1`. */
+export function infestationCampaignFlagsOfV1(raw: string | null | undefined): string[] {
+  try {
+    const flags = raw ? (JSON.parse(raw) as {infestationCampaignFlagsV1?: unknown} | null)?.infestationCampaignFlagsV1 : null;
+    return Array.isArray(flags) ? flags.filter((flag): flag is string => typeof flag === "string" && flag.length > 0 && flag.length <= 64).slice(0, 8) : [];
+  } catch { return []; }
 }

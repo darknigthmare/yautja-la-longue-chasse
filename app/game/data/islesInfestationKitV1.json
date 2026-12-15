@@ -182,6 +182,7 @@
    "flag": "isles-infestation-rite", "once": true, "bible": "docs/campagne/ISLES_INFESTATION_20261213.md",
    "date": {"era": "présent fixe (années 2020)", "label": "Nuit du Semis", "month": 12, "day": 13, "year": null},
    "requires": {"rank": "blooded"}, "rankOrder": ["young-blood", "blooded", "elite", "elder"],
+   "qualifies": {"result": "victoire", "reasons": ["purge"]},
    "summary": "Le clan a tenu une fois le rite du Semis sur l’archipel. L’île a été purgée ; les humains ont parlé d’une épizootie."
   },
   "freeHunt": {

@@ -307,7 +307,7 @@ import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type Infestat
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
 import {IslesInfestationCardV1, IslesInfestationCarnetPanelV1, IslesInfestationPanelV1, type IslesInfestationRoomCommandV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
-import {infestationCordonStageV1, infestationCountsInEcosystemV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, infestationOutbreakApplyV1, infestationOutbreakOverV1, infestationOutbreakStartV1,
+import {completeInfestationCampaignEntryV1, infestationCampaignQualifiesV1, infestationCordonStageV1, infestationCountsInEcosystemV1, infestationSeasonV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, infestationOutbreakApplyV1, infestationOutbreakOverV1, infestationOutbreakStartV1,
   ISLES_INFESTATION_CHRONOLOGY_RULES_V1, type InfestationOutbreakV1} from "./isles/islesInfestationKitChronologyV1";
 import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
 // Lots I1 + I2 (Story ISLES-INFESTATION-I1-I2): the close of the rite (honour, career, trophies of the ship, cosmetics, bestiary).
@@ -2113,6 +2113,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       Object.assign(worldProfile, closed.profile);
       infestationRite = closed.summary;
       if (living && closed.summary.credited) living.honor += closed.summary.honor;
+      // The Night of the Seeding (doc section 2): the first rite won by the purge sets the campaign flag, once; it closes the entry.
+      const reason = (infestationRoomClient() ? infestationRoomWorld()?.outcome?.reason : session.game.core.outcome?.reason) ?? "";
+      const flags = worldProfile.infestationCampaignFlagsV1 ?? [];
+      if (closed.summary.credited && infestationCampaignQualifiesV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {result, reason, event: !!infestationEvent, flags})) {
+        worldProfile.infestationCampaignFlagsV1 = [...completeInfestationCampaignEntryV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, flags)];
+        if (living) { living.log.push(ISLES_INFESTATION_CHRONOLOGY_RULES_V1.campaign.date.label + " : le rite est entré dans la chronologie du clan."); if (living.log.length > 4) living.log.shift(); }
+      }
       worldDirty = true;
     };
     let infestationRandom = (seed * 2654435761) >>> 0;
@@ -4570,7 +4577,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if ((roll.trigger || forced) && scale) {
             infestation = makeInfestation({islandId, difficulty: ISLES_INFESTATION_RULES_V1.difficulty.default as IslesInfestationPlayV1["settings"]["difficulty"],
               seederPace: ISLES_INFESTATION_RULES_V1.settings.defaults.seederPace, population: ISLES_INFESTATION_RULES_V1.settings.defaults.population, hour: Math.floor(hourNow % 24),
-              weather: ISLES_INFESTATION_RULES_V1.settings.defaults.weather, season: ISLES_INFESTATION_RULES_V1.settings.defaults.season}, undefined, false);
+              weather: ISLES_INFESTATION_RULES_V1.settings.defaults.weather,
+              season: infestationSeasonV1(ISLES_INFESTATION_RULES_V1.settings.seasons, saisonId, ISLES_INFESTATION_RULES_V1.settings.defaults.season)}, undefined, false);
             if (infestation) {
               infestationEvent = infestationOutbreakStartV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {worldDay: Math.floor(hourNow / 24), hour: hourNow % 24, scale});
               infestationAudio = new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,

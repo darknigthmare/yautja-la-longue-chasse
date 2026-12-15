@@ -131,3 +131,26 @@ test('écosystème : les prises du foyer comptent, celles du mode à part jamais
   assert.equal(C.infestationCountsInEcosystemV1(R, 'standalone'), false);
   assert.equal(R.standalone.affectsCampaign, false);
 });
+
+test('(b) la Nuit du Semis : un rite du menu gagné par la purge pose le drapeau une fois ; un foyer ou une défaite jamais', () => {
+  const Q = (more = {}) => C.infestationCampaignQualifiesV1(R, {result: 'victoire', reason: 'purge', event: false, flags: [], ...more});
+  assert.equal(Q(), true);
+  assert.equal(Q({event: true}), false, 'un foyer de chasse libre n’est pas le rite');
+  assert.equal(Q({result: 'defaite', reason: 'ile-submergee'}), false);
+  assert.equal(Q({flags: [R.campaign.flag]}), false, 'une seule fois');
+  const flags = C.completeInfestationCampaignEntryV1(R, []);
+  assert.deepEqual(flags, [R.campaign.flag]);
+  assert.equal(C.completeInfestationCampaignEntryV1(R, flags), flags);
+  const raw = JSON.stringify({version: 1, infestationCampaignFlagsV1: flags});
+  assert.deepEqual(C.infestationCampaignFlagsOfV1(raw), flags);
+  assert.deepEqual([C.infestationCampaignFlagsOfV1(''), C.infestationCampaignFlagsOfV1('{oops'), C.infestationCampaignFlagsOfV1('{"infestationCampaignFlagsV1": [3]}')], [[], [], []]);
+  const entry = C.infestationCampaignEntryV1(R, {flags: C.infestationCampaignFlagsOfV1(raw), rank: R.campaign.requires.rank});
+  assert.deepEqual([entry.done, entry.available, entry.reason], [true, false, 'done'], 'le drapeau ferme l’entrée');
+});
+
+test('saison : celle du monde quand le mode la connaît, sinon celle par défaut', () => {
+  const seasons = ['printemps', 'ete', 'automne', 'hiver'];
+  assert.equal(C.infestationSeasonV1(seasons, 'hiver', 'ete'), 'hiver');
+  assert.equal(C.infestationSeasonV1(seasons, '', 'ete'), 'ete');
+  assert.equal(C.infestationSeasonV1(seasons, 'mousson', 'ete'), 'ete');
+});

@@ -69,6 +69,34 @@ Règle en données (`chronology.freeHunt`), appliquée par `infestationFreeHuntR
 
 Dans la fiction, un foyer est un reste : un œuf qu'un engin d'essai du clan a laissé. Il n'ajoute pas de date.
 
+### 3.1 Ce qui est branché (lots I3 à I6, 15 décembre 2026, Stories ISLES-INFEST-I3 à I6)
+
+- **Foyer conforme (I3)** : `infestationOutbreakStartV1`, `infestationOutbreakApplyV1` et `infestationOutbreakOverV1`
+  (`islesInfestationKitChronologyV1.ts`) appliquent l'échelle `freeHunt.scale` : réserve de l'engin coupée aux œufs du
+  foyer dès que la capsule quitte l'orbite ; une capsule et un passage (le cœur n'a qu'un engin, qui ne revient pas une
+  fois parti ; une échelle sans capsule ni passage ne pond rien) ; pas de défaite par la résine (`resinDefeat: false`,
+  lu par `checkOutcome` du cœur) ; à l'aube de sa nuit (`nightHours`), le foyer disparaît sans victoire ni défaite.
+  Les bêtes que le foyer emporte comptent dans les populations (`ecosystemV1`, `ecosystemeV2`) ; les prises du mode à
+  part n'y comptent jamais (ni ses mises à mort de faune, ni l'avance des jours) : `countsInEcosystem` des données.
+- **Équipement (I4)** : le lance-braise ne se recharge plus partout ; il se recharge, et la forge répare lames et
+  armure (`repairInfestationWearV1`), seulement au repaire (`atForge`, le même test que l'armurerie de terrain). Le
+  vaisseau n'est pas une scène du mode : seule la forge d'un repaire compte. La résine qui retient un hôte vivant
+  (cocon d'une ruche vivante) est marquée `holdsHost` et épargnée. Le HUD montre carburant, lame et armure en jauges, et
+  dit quand la recharge a lieu.
+- **Enfants (I5)** : une seule liste de mots, `exclusions.words.enfant` de `islesInfestationDnaV1.json`, lue par l'ADN et
+  par la scène (`islesInfestationChildV1`, avec les drapeaux `child`/`minor` du monde vivant) ; la seconde liste de
+  `islesInfestationPlayV1.json` est retirée. Un enfant près du chasseur est donné au lance-braise comme cible
+  `protected` (jamais brûlé), n'entre jamais dans la partie, et l'hôte d'une salle refuse tout coup sur une cible
+  `protected`.
+- **Chronologie (I6)** : le premier rite du menu gagné par la purge (`campaign.qualifies`) pose `isles-infestation-rite`
+  une fois dans le profil des Îles (`infestationCampaignFlagsV1`, champ additif) ; la chronologie de la campagne
+  (`GalacticChronologyPanelV1.tsx`) lit ces drapeaux et montre l'entrée close. Le rang Blooded reste vérifié par la
+  chronologie (sauvegarde de la campagne) : les Îles ne le voient pas. **Saison** : aucune règle du kit ni de ce document
+  ne donne d'effet à la saison ; le foyer prend désormais la saison du monde (le mode à part garde celle choisie au
+  menu) et la porte dans les réglages de la partie, prête pour une règle future.
+- **Tests** : `tests/isles-infestation-kit-chronology-v1.test.mjs`, `-core-`, `-play-`, `-room-`, `-free-hunt-`.
+- **Non fait** : pas de capture navigateur (HUD, fin à l'aube, chronologie).
+
 ## 4. Équipement du rite (réponse 44)
 
 L'arsenal habituel de The Isles, plus trois règles propres au mode (`islesInfestationKitV1.ts`).

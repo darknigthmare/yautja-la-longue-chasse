@@ -128,6 +128,9 @@ export interface IslesProfileV1 {
   infestationBestiaryV1?: InfestationBestiaryV1;
   /** Identifiants des dernières parties closes : une partie n'est créditée qu'une fois. Additif. */
   infestationRitesClosedV1?: string[];
+  /** Drapeaux de campagne posés par le mode Infestation (islesInfestationKitChronologyV1) : `isles-infestation-rite` une
+   * fois la Nuit du Semis tenue (doc section 2), lu par la chronologie de la campagne. Additif. */
+  infestationCampaignFlagsV1?: string[];
   /** Cosmétiques du rite portés (emplacement → id), portables dans tous les modes des Îles. Additif. */
   infestationWornV1?: Partial<Record<InfestationCosmeticSlotV1, string>>;
 }
@@ -255,6 +258,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const infestationCareer = normalizeInfestationCareerV1(value.infestationCareerV1);
   const infestationBestiary = normalizeInfestationBestiaryV1(value.infestationBestiaryV1);
   const ritesClosed = strings(value.infestationRitesClosedV1, 32, 64);
+  const campaignFlags = strings(value.infestationCampaignFlagsV1, 8, 64);
   const infestationWorn = normalizeIslesInfestationWornV1(value.infestationWornV1, infestationCareer);
   return {
     version: 1,
@@ -290,6 +294,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(infestationCareer ? {infestationCareerV1: infestationCareer} : {}),
     ...(infestationBestiary ? {infestationBestiaryV1: infestationBestiary} : {}),
     ...(ritesClosed.length ? {infestationRitesClosedV1: ritesClosed} : {}),
+    ...(campaignFlags.length ? {infestationCampaignFlagsV1: campaignFlags} : {}),
     ...(infestationWorn ? {infestationWornV1: infestationWorn} : {}),
   };
 }
