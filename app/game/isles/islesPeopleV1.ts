@@ -12,6 +12,7 @@ import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3
 import {islesPersonPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
 import {islesCoverDamageFactorV2, islesTeamSearchAngleV2, islesTeamSearchSlotV2, type IslesPeopleReactionsV2} from "./islesActorSensesV2";
 import {islesFindCoverV1, islesSearchLeadV1, islesShoutHeardV1, type IslesPeopleReactionsV1, type IslesPeopleShoutV1} from "./islesPeopleTacticsV1";
+import {islesCivilModeV1, islesCivilStimulusV1, type IslesCivilModeV1, type IslesCivilsRuntimeV1} from "./islesCivilsMemoireV1";
 
 /** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
 export interface IslesPeopleTypeV1 {
@@ -184,6 +185,9 @@ export interface IslesPeopleRulesV1 {
   /** Second pass (Story ISLES-IA-ANIM-2): cover takes part of a ranged blow, armed searchers share the ground by sectors;
    * off when absent (islesPeopleWithReactionsV2 of islesActorSensesV2). */
   reactionsV2?: IslesPeopleReactionsV2;
+  /** Lot F (IA2, IA3): the four reactions of the adult civilians and the tension of the zone; off when absent
+   * (islesCivilsPeopleRulesV1 of islesCivilsMemoireV1 switches them on). */
+  civilsV1?: IslesCivilsRuntimeV1;
 }
 
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
@@ -288,6 +292,9 @@ export interface IslesPersonV1 {
   look?: number;
   /** Clock of the state (`seconds`) at the last shot fired and at the death. */
   shotAt?: number; diedAt?: number;
+  /** Lot F (`rules.civilsV1`): the mode of an adult civilian, seconds left in it, seconds before it calls the authorities
+   * (absent: no call), and how many times it reacted; for a child, the adult who takes it along. All optional. */
+  civilMode?: IslesCivilModeV1; civilLeft?: number; civilCall?: number; civilCount?: number; escortBy?: string;
 }
 
 /** The alert of the humans. `quiet`: seconds toward the next step down; `hold`: seconds before a report may raise it again;
@@ -532,6 +539,8 @@ interface StepContext {
   bodies: IslesPersonV1[];
   /** Civilians who started to run during this step. */
   panic: number;
+  /** Lot F: the four modes of the civilians, null when switched off; seed of the people. */
+  civils: IslesCivilsRuntimeV1 | null; seed: number;
   /** The living people of the step (a dog looks for its master among them). */
   living: IslesPersonV1[];
   /** Reactions of Story ISLES-IA-ANIM, null when switched off; clock of the state; cries heard during this step. */
@@ -709,6 +718,8 @@ function civilian(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx:
   // Reactions: a cry of fear nearby makes a calm civilian run from what frightened the one who cried; a minor runs at the
   // first sight of the hunter.
   const shout = rx && p.state !== "flee" ? islesShoutHeardV1(c.shouts, p.id, p.x, p.z, rx.shoutMeters) : null;
+  // Lot F: a child goes where the adult who takes it along goes; an adult flees, hides, calls or freezes.
+  if (c.civils && kind.minor ? escorted(c, p, kind) : c.civils && civilModes(c, p, kind, dx, dz, d, sees, struck, body, shout)) return;
   // With the reactions, the mere shimmer of a cloaked hunter does not panic an adult unless it is right there: it backs away.
   const panicRange = rx && c.player.cloaked ? Math.min(rx.cowerMeters, per.civilianPanicRange) : per.civilianPanicRange;
   const scared = struck || (sees && (d <= panicRange || (!!rx && kind.minor === true))) || !!body;
@@ -744,6 +755,89 @@ function civilian(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx:
   }
   if (p.state === "alert") { p.timer -= c.dt; if (p.timer > 0) return; }
   stroll(c, p, t.wanderMeters, kind.speed * t.walkFactor);
+}
+
+/** Lot F (IA2), an adult civilian: at the first thing it perceives, picks one of four modes (islesCivilModeV1) and keeps it.
+ * `fuir` hands over to the flight above (returns false); `se-cacher` runs to a place hidden from the hunter and crouches there;
+ * `alerter` stands and calls the authorities (the alert rises after the call delay); `figer` cowers where it stands. Once the
+ * mode is over, the person flees. A call under way is made whatever the person does next. A blow always means flight.
+ * Returns true when the step of the person is done. */
+function civilModes(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean,
+  body: IslesPersonV1 | null, shout: IslesPeopleShoutV1 | null): boolean {
+  const cv = c.civils!, t = c.t, data = cv.data;
+  if (p.civilCall !== undefined) { p.civilCall -= c.dt; if (p.civilCall <= 0) { delete p.civilCall; if (p.reportTimer <= 0) report(c, p); } }
+  if (p.civilMode === "fuir" && p.state !== "flee") delete p.civilMode;
+  const heard = c.heard > 0 && d <= c.heard;
+  if (!p.civilMode && p.state !== "flee") {
+    const stimulus = struck ? null : islesCivilStimulusV1(data, {body: !!body, shot: heard && (c.player.noise ?? 0) > 0, sees, cloaked: c.player.cloaked, shout: !!shout});
+    if (!struck && !stimulus) return false;
+    let mode: IslesCivilModeV1 = "fuir", seconds = t.fleeSeconds, call: number | null = null;
+    if (body && !sees) { p.lastX = body.x; p.lastZ = body.z; }
+    else if (shout && !sees && !heard) { p.lastX = shout.fromX; p.lastZ = shout.fromZ; }
+    else { p.lastX = c.player.x; p.lastZ = c.player.z; }
+    const childNear = c.living.some(q => q !== p && !q.dead && c.rules.types[q.type]?.minor && Math.hypot(q.x - p.x, q.z - p.z) <= data.escort.meters);
+    if (!struck && stimulus) {
+      const picked = islesCivilModeV1(cv, {personId: p.id, type: p.type, peopleSeed: c.seed, stimulus, distance: Math.hypot(p.lastX - p.x, p.lastZ - p.z),
+        night: !c.day, childNear, armedNear: c.living.some(q => q.armed && !q.dead && Math.hypot(q.x - p.x, q.z - p.z) <= data.escort.meters * 2), salt: p.civilCount ?? 0});
+      if (picked) { mode = picked.mode; seconds = picked.seconds; call = picked.callSeconds; }
+    }
+    p.civilCount = (p.civilCount ?? 0) + 1; p.civilMode = mode; p.civilLeft = seconds;
+    if (call !== null && p.civilCall === undefined) p.civilCall = call;
+    delete p.coverX; delete p.coverZ;
+    if (mode === "fuir" || mode === "se-cacher") {
+      c.panic++;
+      // Only a witness cries out: the cry does not spread from one runner to the next.
+      if (c.rx && stimulus !== "cri") c.shouts.push({by: p.id, x: p.x, z: p.z, fromX: p.lastX, fromZ: p.lastZ, ttl: c.rx.shoutSeconds});
+    }
+    // The children near an adult who flees or hides go with it (never the other way round).
+    if (data.modes[mode].escorts) for (const q of c.living) {
+      if (q !== p && !q.dead && c.rules.types[q.type]?.minor && !q.escortBy && Math.hypot(q.x - p.x, q.z - p.z) <= data.escort.meters) q.escortBy = p.id;
+    }
+    if (mode === "fuir") { p.state = "flee"; p.timer = Math.max(t.fleeSeconds, seconds); return false; }
+  }
+  if (!p.civilMode || p.civilMode === "fuir") return false;
+  if (struck) { delete p.coverX; delete p.coverZ; p.civilMode = "fuir"; p.state = "flee"; p.timer = t.fleeSeconds; return false; }
+  p.civilLeft = (p.civilLeft ?? 0) - c.dt;
+  if (p.civilLeft <= 0) {
+    delete p.coverX; delete p.coverZ;
+    p.civilMode = data.after; p.state = "flee"; p.timer = t.fleeSeconds;
+    return false;
+  }
+  const face = () => { if (sees && d > 0.01) p.yaw = Math.atan2(dx, dz); };
+  if (p.civilMode === "se-cacher") {
+    p.state = "flee";
+    const tile = c.map.tileMeters, cell = (v: number) => Math.floor(v / tile), hide = data.modes["se-cacher"];
+    if (p.coverX === undefined && !p.aboard) {
+      const spot = islesFindCoverV1({x: p.x, z: p.z, threat: {x: p.lastX, y: c.player.y, z: p.lastZ}, meters: hide.coverMeters ?? 14, tries: hide.coverTries ?? 10,
+        coverHeight: c.rx?.coverHeight ?? 1.1, start: (p.civilCount ?? 0) * 2.399963, groundAt: (x, z) => heightAtV1(c.map, cell(x), cell(z)),
+        standsAt: (x, z) => stands(c.map, cell(x), cell(z)) && Math.abs(heightAtV1(c.map, cell(x), cell(z)) - p.y) <= t.stepMeters * 2,
+        see: (fx, fy, fz, tx, ty, tz) => clearView(c.map, t.shrubCover, fx, fy, fz, tx, ty, tz)});
+      // No cover in reach: crouch where it stands.
+      p.coverX = spot ? spot.x : p.x; p.coverZ = spot ? spot.z : p.z;
+    }
+    const gx = (p.coverX ?? p.x) - p.x, gz = (p.coverZ ?? p.z) - p.z;
+    if (Math.hypot(gx, gz) > 0.8 && walk(c, p, gx, gz, kind.speed * t.runFactor)) { p.react = "cover"; return true; }
+    p.coverX = p.x; p.coverZ = p.z; p.react = "hide"; face();
+    return true;
+  }
+  p.state = "alert";
+  if (p.civilMode === "figer") { p.react = "cower"; face(); return true; }
+  // Alerter: it stands, phone out, and keeps the hunter (or what it saw) in front of it.
+  if (sees) face(); else if (Math.hypot(p.lastX - p.x, p.lastZ - p.z) > 0.01) p.yaw = Math.atan2(p.lastX - p.x, p.lastZ - p.z);
+  return true;
+}
+
+/** Lot F: a child taken along by an adult who flees or hides runs at its side and crouches when it does. Nothing else ever
+ * happens to it here. Returns false once the adult is gone or calm (the child then reacts as a child does). */
+function escorted(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1): boolean {
+  if (!p.escortBy) return false;
+  const adult = c.living.find(q => q.id === p.escortBy);
+  if (!adult || adult.dead || (adult.civilMode !== "fuir" && adult.civilMode !== "se-cacher")) { delete p.escortBy; return false; }
+  const escort = c.civils!.data.escort, gx = adult.x - p.x, gz = adult.z - p.z;
+  p.state = "flee"; p.timer = c.t.fleeSeconds; p.lastX = adult.lastX; p.lastZ = adult.lastZ;
+  if (Math.hypot(gx, gz) > escort.keepMeters) walk(c, p, gx, gz, kind.speed * c.t.runFactor * escort.speedFactor);
+  else if (adult.react === "hide") p.react = "hide";
+  return true;
 }
 
 /** An armed person: patrols; watches a hunter just seen, then reports and engages (fires within range, closes in otherwise);
@@ -1121,7 +1215,7 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   const shouts = rx ? (state.shoutsV1 ?? []).map(shout => ({...shout, ttl: shout.ttl - seconds})).filter(shout => shout.ttl > 0) : [];
   const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
     bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead),
-    rx, now: stepNow, shouts};
+    rx, now: stepNow, shouts, civils: rules.civilsV1 ?? null, seed: state.seed};
   alert.hold = Math.max(0, alert.hold - seconds);
   let watched = false;
   for (const person of next.people) {

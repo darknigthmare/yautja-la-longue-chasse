@@ -4,6 +4,7 @@
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 import {migrateIslesViePopulationV1, type IslesViePopulationSaveV1} from "./islesVieFaunaV1";
 import {migrateIslesVieResidentsV1, type IslesVieResidentsSaveV1} from "./islesVieResidentsV1";
+import {migrateIslesCivilsMemoireV1, type IslesCivilsMemoireStateV1} from "./islesCivilsMemoireV1";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
@@ -94,6 +95,8 @@ export interface IslesProfileV1 {
   ecosystemV1?: IslesViePopulationSaveV1;
   /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
   residentsV1?: IslesVieResidentsSaveV1;
+  /** The tension each zone keeps of the incidents that took place there (lot F, islesCivilsMemoireV1): absent from older profiles. */
+  civilsMemoireV1?: IslesCivilsMemoireStateV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -179,6 +182,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
+  const civilsMemoire = migrateIslesCivilsMemoireV1(value.civilsMemoireV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   return {
@@ -205,6 +209,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(isFreeHuntNights(value.infestationFreeHuntV1) ? {infestationFreeHuntV1: {...(value.infestationFreeHuntV1 as {lastRollNight: number | null; lastEventNight: number | null})}} : {}),
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(residents ? {residentsV1: residents} : {}),
+    ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
   };
 }
 
