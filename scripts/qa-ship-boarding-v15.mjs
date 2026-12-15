@@ -44,6 +44,10 @@ const checkoutCommit = (await exec("git", ["rev-parse", "HEAD"], { cwd: repo }))
 await fs.mkdir(qaRoot, { recursive: true });
 const built = await build({ entryPoints: [path.join(repo, "scripts/fixtures/ship-boarding-v15.tsx")], bundle: true,
   outfile: path.join(qaRoot, "harness.js"), write: false, format: "esm", platform: "browser", jsx: "automatic",
+  // Preserve public URLs in the CSS. The harness serves them from the checkout.
+  plugins: [{ name: "public-assets", setup(context) {
+    context.onResolve({ filter: /^\/game\// }, args => ({ path: args.path, external: true }));
+  } }],
   nodePaths: [path.join(repo, "node_modules")], loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"production"' }, logLevel: "silent" });
 const bundles = new Map(built.outputFiles.map(file => ["/" + path.basename(file.path), file.contents]));
@@ -151,22 +155,76 @@ async function whileHolding(intent, predicate, timeout = 45_000) {
   await page.mouse.down();
   try { await waitState(predicate, timeout); } finally { await page.mouse.up(); }
 }
-async function reachReturn(copyCargo = false) {
+async function reloadDuringPressure() {
+  const inventory = () => page.evaluate(() => JSON.parse(window.qa.durableBytes()).inventory);
+  const initialInventory = await inventory();
+  await waitState(() => window.qa.arrangeFloorStop("console"));
+  await whileHolding("interact", () => window.qa.observe().session.escape.sabotageArmed, 120_000);
+  await page.locator('[data-native-intent="disarm"]').waitFor();
+  await whileHolding("disarm", () => window.qa.observe().session.escape.reactorDisarmedV5, 180_000);
+  const disarmed = await observe();
+  assert.equal(disarmed.session.escape.breaches[0].kind, "vacuum");
+  assert.equal(disarmed.session.escape.sealedBreaches.length, 0);
+  await waitState(() => window.qa.arrangeFloorStop("breach"));
+  await page.waitForFunction(health => {
+    const { player, session } = window.qa.observe();
+    return player.health < health && session.escape.oxygenPercent < 96;
+  }, disarmed.player.health, { timeout: 60_000 });
+  await page.getByRole("button", { name: "Mettre en pause, consulter la carte et le sac", exact: true }).click();
+  await waitState(() => window.qa.observe().paused);
+  const frozen = await observe(), saved = await disk();
+  assert.equal(frozen.blocked, false);
+  assert.equal(saved.checkpoint.version, 3);
+  assert.equal(saved.checkpoint.contactId, fixtureInfo.contact.contactId);
+  const cp = saved.checkpoint.nativeV14.snapshot.checkpoint;
+  assert.deepEqual(cp.boardingReturnV13, frozen.session);
+  assert.ok(cp.boardingReturnV13.escape.cargoLogV19.copiedAt > 0);
+  assert.equal(cp.player.health, frozen.player.health);
+  await screenshot("09-v3-vacuum-paused");
+  await page.goto(url + "?scenario=resume", { waitUntil: "networkidle", timeout: 120_000 });
+  await page.locator("[data-boarding-native-hud-v13]").waitFor({ timeout: 120_000 });
+  await waitState(() => [...document.querySelectorAll("canvas")].some(c => c.__huntQaState?.boardingReturnV13));
+  const restored = await observe();
+  assert.equal(restored.paused, true);
+  assert.equal(restored.elapsed, cp.elapsed);
+  assert.deepEqual(restored.session, cp.boardingReturnV13);
+  assert.deepEqual(restored.captives, cp.boardingCaptivesV10);
+  assert.equal(restored.player.health, cp.player.health);
+  assert.deepEqual(restored.player.weaponAmmo, cp.player.weaponAmmo);
+  assert.equal(restored.player.medicomps, cp.player.medicomps);
+  const loaded = await page.evaluate(() => window.qa.memory());
+  assert.deepEqual(loaded.pending, saved.pending);
+  assert.deepEqual(loaded.routes, saved.routes);
+  assert.deepEqual(loaded.checkpoint.configuration.inventory, saved.checkpoint.configuration.inventory);
+  assert.deepEqual(await inventory(), initialInventory);
+  await screenshot("10-v3-vacuum-restored");
+  await page.evaluate(() => window.qa.rememberIdentity());
+  await page.getByRole("button", { name: "Reprendre", exact: true }).click();
+  await page.waitForFunction(health => window.qa.observe().player.health < health,
+    restored.player.health, { timeout: 60_000 });
+  results.push({ test: "SYS02-R1-QA-037 route archive restores the original contact under vacuum damage",
+    status: "passed", version: saved.checkpoint.version, tripId: saved.checkpoint.tripId,
+    contactId: saved.checkpoint.contactId, health: restored.player.health,
+    oxygen: restored.session.escape.oxygenPercent, elapsed: restored.elapsed,
+    copiedAt: restored.session.escape.cargoLogV19.copiedAt, sameInventory: true });
+}
+
+async function reachReturn(copyCargo = false, vacuum = false) {
   await waitState(() => window.qa.prepareExtraction());
   await page.locator("canvas").first().focus();
   await page.keyboard.press("e");
   await page.locator('[data-ship-boarding-v1="decision"]').waitFor();
   assert.equal((await disk()).checkpoint.nativeV14.phase, "decision");
-  await page.locator('[data-boarding-departure="leave"]').click();
+  await page.locator(vacuum ? '[data-boarding-departure="sabotage"]' : '[data-boarding-departure="leave"]').click();
   await page.locator('[data-ship-boarding-v1="escape"] [data-boarding-native-hud-v13]').waitFor();
   await waitState(() => window.qa.observe().session?.phase === "return" && !window.qa.observe().paused);
   await identity();
   const before = await disk();
   assert.ok((await observe()).session.escape.cargoLogV19);
   if (copyCargo) {
-    await waitState(() => window.qa.arrangeCargoReader());
+    await waitState(() => window.qa.arrangeFloorStop("reader"));
     await page.locator('[data-native-intent="copy-cargo-log"]').waitFor();
-    await screenshot("00-native-cargo-log-reader");
+    await screenshot(vacuum ? "08b-native-reader-before-breach" : "00-native-cargo-log-reader");
     await whileHolding("copy-cargo-log", () => window.qa.observe().session.escape.cargoLogV19.copiedAt !== null);
     const copied = await disk();
     const log = copied.checkpoint.nativeV14.snapshot.checkpoint.boardingReturnV13.escape.cargoLogV19;
@@ -176,6 +234,7 @@ async function reachReturn(copyCargo = false) {
     assert.equal((await observe()).blocked, false);
     await identity();
   }
+  if (vacuum) await reloadDuringPressure();
   console.log("V15: confirmed native return; waiting for physical arrangement within elapsed bound");
   await waitState(() => window.qa.arrangeHatch());
   console.log("V15: hatch pose reached; using native captive release and embarkation");
@@ -387,6 +446,32 @@ try {
     status: "passed", playerHealth: death.native.player.health, journal: lostEntry,
     rosterAfter: lostDisk.roster.members, eligibleAfter: lostDisk.eligible });
 
+  console.log("V15: resume the same V3 route while exposed and return to the original hatch");
+  await open("pressure");
+  const shelter = await reachReturn(true, true);
+  assert.equal(shelter.session.escape.reactorDisarmedV5, true);
+  assert.equal(shelter.session.escape.sealedBreaches.length, 0);
+  await page.waitForFunction(elapsed => window.qa.observe().elapsed > elapsed + .5,
+    shelter.elapsed, { timeout: 60_000 });
+  const protectedShip = await observe();
+  assert.equal(protectedShip.player.health, shelter.player.health);
+  assert.equal(protectedShip.session.escape.oxygenPercent, shelter.session.escape.oxygenPercent);
+  assert.deepEqual(protectedShip.crew, shelter.crew);
+  assert.deepEqual(protectedShip.captives, shelter.captives);
+  await screenshot("11-v3-vacuum-sheltered");
+  await whileHolding("thrust", () => window.qa.terminalSamples.length > 0);
+  const safe = await page.evaluate(() => window.qa.terminalSamples[0]);
+  assert.equal(safe.accepted, true, safe.message);
+  assert.equal(safe.result.reactorDisarmedV5, true);
+  const departure = await disk();
+  assert.equal(departure.checkpoint, null);
+  assert.equal(departure.pending, null);
+  assert.equal(departure.journal.entries.at(-1).cargoReceptionV19.copiedAt, shelter.session.escape.cargoLogV19.copiedAt);
+  results.push({ test: "SYS02-R1-QA-023 sealed native hatch protects passengers while the vacuum breach remains open",
+    status: "passed", healthAtHatch: shelter.player.health, healthAfter: protectedShip.player.health,
+    openBreaches: shelter.session.escape.breaches.length, protectedSeconds: protectedShip.elapsed - shelter.elapsed,
+    receipt: departure.journal.entries.at(-1) });
+
   assert.deepEqual(errors, [], "no browser JavaScript errors");
   assert.deepEqual(warnings, [], "no console errors");
   assert.deepEqual(failures, [], "no failed native asset requests or renderer crashes");
@@ -408,7 +493,7 @@ try {
     fixture: fixtureInfo, results, errors, warnings, failures, missingAssets: [...missing],
     gitBlobAssetsServed: restoredAssets.size, screenshots,
     ...(thrown ? { failure: String(thrown), failureObservation } : {}),
-    scope: "Actual Handoff, native Canvas and shared production settlement/checkpoint/eligibility functions plus real writer, loader and exact receipt reconciliation. Campaign setup uses real ship, route, triad recruitment and berth refit reducers. Controlled objective, reader, hatch and health poses respect real elapsed movement bounds. Cargo copy, captive release, embarkation, hatch, thrust, fatal projectile and terminal UI use production code. Second page independently loads shared localStorage and commits the exact native receipt from the first and a real onward route action; this is ordered conflict validation with two owner realms and one played Canvas, not a simultaneous compare-and-swap proof or two complete campaigns played at once. The fixture owner mirrors the relevant GameClient receipt adapter; full GameClient closure integration is tested separately, not rendered here. No recruitment UI walkthrough, performance, touch/gamepad or artistic certification.",
+    scope: "Actual Handoff, native Canvas and shared production settlement/checkpoint/eligibility functions plus real writer, loader and exact receipt reconciliation. Campaign setup uses real ship, route, triad recruitment and berth refit reducers. Controlled objective, reader, console, breach, hatch and health poses respect real elapsed movement bounds. Cargo copy, captive release, embarkation, hatch, thrust, fatal projectile and terminal UI use production code. Second page independently loads shared localStorage and commits the exact native receipt from the first and a real onward route action; this is ordered conflict validation with two owner realms and one played Canvas, not a simultaneous compare-and-swap proof or two complete campaigns played at once. The fixture owner mirrors the relevant GameClient receipt adapter; full GameClient closure integration is tested separately, not rendered here. No recruitment UI walkthrough, performance, touch/gamepad or artistic certification.",
   };
   const resultPath = path.join(qaRoot, "result.json");
   await fs.writeFile(resultPath, JSON.stringify(report, null, 2) + "\n");
@@ -416,6 +501,7 @@ try {
     errors: errors.length, warnings: warnings.length, failures: failures.length, missingAssets: missing.size,
     ...(thrown ? { failure: String(thrown) } : {}) }, null, 2));
   await browser.close();
+  if (thrown) console.error({ missing: [...missing].slice(0, 10), errors: errors.slice(0, 4), warnings: warnings.slice(0, 4) });
   await new Promise(resolve => server.close(resolve));
 }
 if (thrown) throw thrown;

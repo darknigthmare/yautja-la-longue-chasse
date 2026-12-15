@@ -184,13 +184,18 @@ const qa = {
     for (const enemy of game.enemies) enemy.attackCooldown = 60;
     return true;
   },
-  arrangeCargoReader() {
+  arrangeFloorStop(destination: "reader" | "console" | "breach") {
     const game = state(), previous = qa.latest?.nativeV14;
-    const log = game.boardingReturnV13?.escape?.cargoLogV19;
-    if (!previous || !log || log.copiedAt !== null) throw new Error("Missing fresh native cargo reader");
+    const escape = game.boardingReturnV13?.escape;
+    if (!previous || !escape) throw new Error("A confirmed native return is required");
+    const breach = escape.breaches.find(item => item.kind === "vacuum" && !escape.sealedBreaches.includes(item.id));
+    const at = destination === "reader" ? escape.cargoLogV19?.at
+      : destination === "console" ? escape.armingAt - 24
+        : breach && (breach.from + breach.to) / 2;
+    if (at === undefined) throw new Error("No authored stop for " + destination);
     const from = (previous.snapshot.checkpoint as { player: { x: number; y: number } }).player;
     const elapsed = game.elapsed - previous.elapsed;
-    const x = game.world.width - log.at - game.player.width / 2;
+    const x = game.world.width - at - game.player.width / 2;
     const y = game.world.floorY - game.player.height;
     if (Math.abs(x - from.x) > 2000 * elapsed + 120 || Math.abs(y - from.y) > 1500 * elapsed + 220) return false;
     Object.assign(game.player, { x, y, velocityX: 0, velocityY: 0, grounded: true, climbing: false });

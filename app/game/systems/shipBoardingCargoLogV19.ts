@@ -27,7 +27,8 @@ export function boardingCargoReceptionLabelV19(receipt: BoardingCargoReturnV19):
   const health = receipt.captiveHealth;
   if (health === null) return log + " · Captif absent du sas";
   return log + " · Captif de la soute accueilli à bord · " +
-    (health === 0 ? "Blessé porté, soins requis" : Math.ceil(health) + " PV à l’arrivée");
+    (health === 0 ? "Blessé porté, soins requis"
+      : Math.ceil(health) + " PV à l’arrivée" + (health < 60 ? " · Bilan médical à prévoir" : ""));
 }
 
 /** Only an actual authored restraint in this offensive layout has this log.

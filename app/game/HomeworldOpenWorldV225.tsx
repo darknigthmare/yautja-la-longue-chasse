@@ -921,7 +921,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
               message: localProgress.status === 'arrived' ? 'Tu es au repère.' : localProgress.message,
             } : waypoint && navigation && {
               label: waypoint.label, distance: routeStatus === 'ready' ? routeDistance : null,
-              message: routeStatus === 'ready' && !transferStage ? navigation.message : routeMessage,
+              message: routeStatus === 'ready' && !transferStage ? navigation.message : routeMessage ?? navigation.message,
             }} />}
           {mapTab === 'journal' && hud.huntsV242 && <HomeworldHuntJournalV242 hunts={hud.huntsV242} region={activeZone?.region ?? selectedRegion}
             zoneId={activeZone?.id} onGuide={target => { if (target.zoneId === activeZone?.id) chooseLocalWaypoint(target); }} />}

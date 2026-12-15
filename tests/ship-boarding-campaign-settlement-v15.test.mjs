@@ -574,3 +574,58 @@ test("SYS19 / SYS02-R1-QA-044 wounded arrival on a damaged boarding scene grants
   assert.deepEqual(r.spacePersonalShipV159(next), r.spacePersonalShipV159(f.save));
   assert.deepEqual(next.expeditionRoster, f.save.expeditionRoster);
 });
+
+test("SYS19 reception preserves a walking captive’s injury and the independently copied log through reload", () => {
+  const f = returning(nativeFixture(false), false, "withdraw");
+  const captive = f.state.boardingCaptivesV10[0];
+  cargoPose(f, cargoAt(f));
+  for (let frame = 0; frame < 24 && f.state.boardingReturnV13.escape.cargoLogV19.copiedAt === null; frame++)
+    cargoTick(f, { copyCargoLog: true });
+  const copied = checkpoint(f);
+  cargoPose(f, captive.x + captive.width / 2);
+  cargoTick(f, { releaseCaptive: true });
+  assert.equal(captive.status, "freed");
+  assert.equal(r.hurtBoardingCaptiveV12(captive, 13), true);
+  // Controlled walking arrival. The hatch and separation still run natively.
+  captive.x = f.state.insertion.origin.x - captive.width / 2;
+  const result = cargoDepart(f, true);
+  assert.equal(result.cargoReturnV19.captiveHealth, captive.maxHealth - 13);
+  assert.equal(result.cargoReturnV19.copiedAt, copied.nativeV14.elapsed);
+  const healed = plain(result);
+  healed.cargoReturnV19.captiveHealth = captive.maxHealth;
+  healed.boardingCaptivesWitnessV10.actors[0].health = captive.maxHealth;
+  assert.equal(prepare(f.save, healed, f.contact).accepted, false, "no unobserved treatment after sealing");
+  const settlement = prepare(f.save, result, f.contact);
+  assert.equal(settlement.accepted, true, settlement.message);
+  const target = storage(), next = plain({ ...f.save, ...settlement.patch });
+  assert.equal(r.writeSaveWithStatus(next, target, key).persisted, true);
+  const reloaded = r.loadSaveWithStatus(target, key).save;
+  const arrival = reloaded.spaceBoardingJournalV2.entries.at(-1).cargoReceptionV19;
+  assert.equal(arrival.captiveHealth, 47);
+  assert.equal(arrival.copiedAt, result.cargoReturnV19.copiedAt);
+  assert.match(r.boardingCargoReceptionLabelV19(arrival), /Bilan médical à prévoir/);
+  assert.deepEqual(reloaded.expeditionRoster ?? null, f.save.expeditionRoster ?? null);
+});
+
+test("SYS19 losing the return after reading the log cannot deliver a copy or create a casualty receipt", () => {
+  const f = returning(nativeFixture(false), false, "withdraw");
+  cargoPose(f, cargoAt(f));
+  for (let frame = 0; frame < 24 && f.state.boardingReturnV13.escape.cargoLogV19.copiedAt === null; frame++)
+    cargoTick(f, { copyCargoLog: true });
+  checkpoint(f);
+  assert.ok(f.state.boardingReturnV13.escape.cargoLogV19.copiedAt > 0);
+  loss(f);
+  cargoTick(f);
+  const escape = f.state.boardingReturnV13.escape;
+  assert.equal(escape.status, "lost");
+  const final = r.shipBoardingOutcomeV1(f.finalReport, "attack");
+  const terminal = r.resolveBoardingWithdrawalV3({ ...f.base, dishonour: Math.max(f.base.dishonour, final.dishonour),
+    boardingCaptivesWitnessV10: final.boardingCaptivesWitnessV10 }, "stealth", escape);
+  assert.equal(terminal.cargoReturnV19, undefined);
+  const settlement = prepare(f.save, terminal, f.contact);
+  assert.equal(settlement.accepted, true, settlement.message);
+  const entry = settlement.patch.spaceBoardingJournalV2.entries.at(-1);
+  assert.equal(entry.cargoReceptionV19, undefined);
+  assert.equal(entry.captivesMissingV10, 1);
+  assert.equal(entry.captivesDeadV10, 0);
+});

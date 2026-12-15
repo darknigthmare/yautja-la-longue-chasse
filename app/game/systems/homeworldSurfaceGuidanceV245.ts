@@ -1,7 +1,7 @@
 /** Advisory foot detours. The simulation owns movement, warnings and damage.
  * Recompute on a route request only, never on a tick or a replay. */
-import { enemyDefV227, onRoadV225, openCollisionV225, type OpenWorldStateV225, type Vec } from './homeworldOpenWorldV225';
-import { sampleRoadTerrainV237 } from './homeworldRoadNetworkV237';
+import { surfaceTerritoriesV245, onRoadV225, openCollisionV225, type OpenWorldStateV225, type Vec } from './homeworldOpenWorldV225';
+import { roadNetworkAtV237, sampleRoadTerrainV237 } from './homeworldRoadNetworkV237';
 import { parkedTransportCollisionV238 } from './homeworldTraversalParkingV238';
 import type { TraversalRoutePointV237 as Point } from './homeworldTraversalNavigationV237';
 import type { TraversalTransportRouteV238 } from './homeworldTraversalTransportGuidanceV238';
@@ -36,23 +36,18 @@ function anchor(points: readonly Point[], from: number, step: 1 | -1, centre: Ve
 export function guideSurfaceV245(route: TraversalTransportRouteV238, state: OpenWorldStateV225): TraversalTransportRouteV238 {
   if (state.questVersion !== 245 || state.instancesV241?.activeZoneId || state.mode !== 'foot'
     || route.mode !== 'foot' || route.status !== 'ready' || route.points.length < 2) return route;
-  const threats: Threat[] = [];
-  for (const [id, enemy] of Object.entries(state.enemies)) {
-    if (enemy.phase !== 'dormant' || enemy.hp <= 0 || id.startsWith('pillard#')) continue;
-    const def = enemyDefV227(id, state);
-    if (def) threats.push({ x: enemy.x, y: enemy.y, reach: def.aggro });
-  }
+  const threats = surfaceTerritoriesV245();
   // Check only short replacements. The physical sweep checks access, elevation
   // and solid bodies. Samples additionally reject damaging ground and aggro.
   let budget = 3200;
-  function clear(a: Vec, b: Vec, nearby: Threat[]): boolean {
+  function clear(a: Vec, b: Vec, nearby: Threat[], radius: number): boolean {
     const count = Math.max(1, Math.ceil(distance(a, b) / 20));
-    if (count > budget || route.parkingV238 && parkedTransportCollisionV238(route.parkingV238, b, 18, a)) return false;
+    if (count > budget || route.parkingV238 && parkedTransportCollisionV238(route.parkingV238, b, radius, a)) return false;
     let previous = a;
     for (let i = 1; i <= count; i++) {
       budget--;
       const p = { x: a.x + (b.x - a.x) * i / count, y: a.y + (b.y - a.y) * i / count };
-      if (openCollisionV225(p, 18, state, previous) || sampleRoadTerrainV237(p).damage > 0) return false;
+      if (openCollisionV225(p, radius, state, previous) || sampleRoadTerrainV237(p).damage > 0) return false;
       // Only a patrolled carriageway grants the shorter warning range.
       const factor = onRoadV225(p, state.openTrails, state) === 'route' ? .3 : 1;
       if (nearby.some(e => distance(e, p) < e.reach * factor + 14)) return false;
@@ -81,12 +76,16 @@ export function guideSurfaceV245(route: TraversalTransportRouteV238, state: Open
     let detour: Point[] | null = null;
     // Leave the road before the warning perimeter, then rejoin beyond it.
     // Test both shoulders; a nearby second body can close one side.
-    search: for (const width of [threat.reach + 110, threat.reach + 250, 124, threat.reach + 460]) {
+    const road = roadNetworkAtV237(centre);
+    const shoulder = road?.constructed && road.kind === 'vehicle-road'
+      ? Math.min(124, road.width / 2 - 12) : 0;
+    search: for (const width of [threat.reach + 110, threat.reach + 250, shoulder, threat.reach + 460]) {
+      if (width <= 0) continue;
       for (const sign of [-1, 1]) {
         const side = width * sign;
         for (const half of [width * .64, width, width * .35]) {
           const candidate = [start.point, sidePoint(-half, side), sidePoint(half, side), end.point];
-          if (candidate.every((p, i) => !i || clear(candidate[i - 1], p, nearby))) {
+          if (candidate.every((p, i) => !i || clear(candidate[i - 1], p, nearby, width === shoulder ? 12 : 18))) {
             detour = candidate;
             break search;
           }
@@ -99,7 +98,7 @@ export function guideSurfaceV245(route: TraversalTransportRouteV238, state: Open
   }
   if (points === route.points && !exposed) return route;
   const message = exposed ? 'Une zone de chasse longe le trajet. Surveille les signes de présence.'
-    : 'Un détour à pied évite les bêtes au repos. Surveille leurs mouvements.';
+    : 'Le tracé contourne une zone de chasse. Surveille les abords du chemin.';
   return { ...route, points, next: points[1], nextLabel: points[1].label, message,
     distance: points.slice(1).reduce((sum, p, i) => sum + distance(points[i], p), 0) };
 }

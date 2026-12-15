@@ -110,7 +110,12 @@ test('V245 hall actors use stable adult source art at the actual dialogue coordi
 });
 
 test('V245 the journal can point to an unused shelter, but only the physical rest gives health', () => {
-  const state = world(), q = quest();
+  const start = world(), q = quest();
+  const hall = I.instanceEntrancesV241(start).find(entry => entry.region === q.regionId && entry.kind === 'clan-hall');
+  const idle = { throttle: 0, steer: 0, brake: false, boost: false, interact: false };
+  const entry = W.stepOpenWorldV225({ ...start, x: hall.x, y: hall.y }, { ...idle, interact: true });
+  assert.equal(entry.state.instancesV241.returnPoint?.entranceId, hall.id);
+  const state = W.stepOpenWorldV225(entry.state, idle).state;
   at(state, q, q.stages.length - 1);
   const zone = I.activeInstanceZoneV241(state), rest = zone.features.find(feature => feature.kind === 'rest');
   assert.equal(zone.kind, 'clan-hall');

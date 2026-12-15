@@ -142,7 +142,8 @@ import {HOMEWORLD_CARTOGRAPHY_V104} from './systems/homeworldCartographyDefiniti
 import {defaultHomeworldCartographyV104,normalizeHomeworldCartographyV104} from './systems/homeworldCartographyLedgerV104';
 import {createCartographyTransactionV104,cartographyPostReachedV104,sampleCartographyWalkV104,type CartographyActionV104} from './systems/homeworldCartographyV104';
 import {homeworldStreetContactReachedV100,nearestHomeworldStreetContactV100,homeworldStreetPlacesV100} from './systems/homeworldStreetContactsV100';
-import {isHoundKennelContactV147,residentKennelAdmissionsV147} from './systems/houndKennelV147';
+import HoundDepartureV147 from './HoundDepartureV147';
+import {HOUND_KENNEL_CONTACT_IDS_V147,isHoundKennelContactV147,residentKennelAdmissionsV147} from './systems/houndKennelV147';
 import HoundKennelPanelV147, {type HoundKennelActionV147} from './HoundKennelPanelV147';
 import { userHunterVariantGroundPlacement } from "./userHunterVariants";
 import HomeworldModularHunter from "./HomeworldModularHunter";
@@ -2079,8 +2080,11 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       {youthCityHearthPending ? <button type="button" disabled={blocked} onClick={() => requestLandmarkV75(`building:${YOUTH_CITY_HEARTH_M003}`)}>Indiquer le foyer</button>
         : youthCityEncounterPending && !saarGuidePending && youthCityErrand.route === "archives"
           ? <button type="button" disabled={blocked} onClick={() => requestLandmarkV75("point:forge-service")}>Indiquer l’atelier</button>
-          : youthCityStop && youthCityStop !== "kennel" && !youthCityEncounterPending && !youthCityStreetPending &&
-            <button type="button" disabled={blocked} onClick={() => requestLandmarkV75(`point:${youthCityStop}`)}>Indiquer le chemin</button>}
+          : youthCityStop && !youthCityEncounterPending && !youthCityStreetPending &&
+            <button type="button" disabled={blocked} onClick={() => requestLandmarkV75(youthCityStop === "kennel"
+              ? HOUND_KENNEL_CONTACT_IDS_V147[0] : `point:${youthCityStop}`)}>
+              {youthCityStop === "kennel" ? "Indiquer le chenil" : "Indiquer le chemin"}
+            </button>}
     </section>}
     {!dialog && townBellActions.length > 0 && townBellTarget && <section className={styles.youthHudV64}
       aria-label="La cloche de la ville" data-o6-town-bell-quest={save.originV151?.townBellO6?.journal.length ?? 0}>
@@ -2181,6 +2185,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           canResumeScene={!suspended} onResumeScene={()=>{setPaused(false);setInactive(false);requestAnimationFrame(()=>dialogRef.current?.focus({preventScroll:true}));}}/>
         : dialog.navigation ? <>
           <p>{interior?.description ?? "Une cité de clans et de serments. Ouvre une destination ou reprends l’exploration à ta position actuelle."}</p>
+          {onKennelActionV147 && <HoundDepartureV147 save={save} shipId={selectedShipId}
+            className={styles.notice} lockedByHunt={kennelLockedByHunt} onGuide={requestLandmarkV75}
+            disabled={cargoMigrationPendingV108 || suspended || paused || inactive || !!transitV77 || !!skiffV77 || !motionAssetsV74.ready} />}
           <div className={styles.navigationActionsV64} onClick={event => {
             if (event.target instanceof HTMLElement && event.target.closest("button:not(:disabled)")) closeDialog();
           }}>{navigation}</div>

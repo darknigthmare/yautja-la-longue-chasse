@@ -71,6 +71,9 @@ export default function FirstHuntSoloV70(props: FirstHuntSoloV70Props) {
   const clear = useCallback(() => { for (const code of codes.current) release.current.add(code); codes.current.clear(); touch.current.clear(); }, []);
   const checkpoint = useCallback(() => {
     if (pending.current || !stateRef.current) return false;
+    // The final receipt has already committed the immutable snapshot. The
+    // parent still verifies the durable save before letting the player leave.
+    if (stateRef.current.phase === "complete") return true;
     try { if (latest.current.onCheckpoint(stateRef.current)) { setSaveError(""); return true; } } catch { /* Retain the current physical state for retry. */ }
     clear(); pausedRef.current = true; setPaused(true); setSaveError("Sauvegarde refusée. Cette scène reste ouverte ; réessaie sans perdre tes actions."); return false;
   }, [clear]);

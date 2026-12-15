@@ -36,6 +36,10 @@ const sourceSha256 = Object.fromEntries(await Promise.all(sourceFiles.map(async 
 const checkoutCommit = (await exec("git", ["rev-parse", "HEAD"], { cwd: repo })).stdout.trim();
 const built = await build({ entryPoints: [path.join(repo, "scripts/fixtures/ship-boarding-v17.tsx")], bundle: true,
   outfile: path.join(qaRoot, "harness.js"), write: false, format: "esm", platform: "browser", jsx: "automatic",
+  // Preserve public URLs in the CSS. The harness serves them from the checkout.
+  plugins: [{ name: "public-assets", setup(context) {
+    context.onResolve({ filter: /^\/game\// }, args => ({ path: args.path, external: true }));
+  } }],
   nodePaths: [path.join(repo, "node_modules")], loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"production"' }, logLevel: "silent" });
 const bundles = new Map(built.outputFiles.map(file => ["/" + path.basename(file.path), file.contents]));
@@ -339,6 +343,7 @@ try {
   await fs.writeFile(path.join(qaRoot, "result.json"), JSON.stringify(report, null, 2) + "\n");
   if (context) await context.close();
   if (browser) await browser.close();
+  if (thrown) console.error({ missing: [...missing].slice(0, 10), errors: errors.slice(0, 4), warnings: warnings.slice(0, 4) });
   await new Promise(resolve => server.close(resolve));
   console.log(JSON.stringify({ passed, report: path.join(qaRoot, "result.json"), groups: results.length,
     screenshots: screenshots.length, errors: errors.length, missing: missing.size }));

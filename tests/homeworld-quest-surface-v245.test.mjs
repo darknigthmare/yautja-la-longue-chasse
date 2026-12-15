@@ -24,6 +24,9 @@ test('V245 foot guidance avoids the escaped specimen in both directions across a
   const base = world(), enemy = base.enemies['reserve-echappe'];
   assert.equal(enemy.phase, 'dormant');
   const definition = W.enemyDefV227('reserve-echappe', base);
+  const habitat = W.surfaceTerritoriesV245().find(p => distance(p, enemy) < 1);
+  assert.equal(habitat.reach, definition.aggro);
+  assert.ok(Object.isFrozen(habitat) && Object.isFrozen(W.surfaceTerritoriesV245()));
   for (const sign of [-1, 1]) {
     const start = { ...base, x: enemy.x - sign * 1700, y: enemy.y };
     const target = { x: enemy.x + sign * 1700, y: enemy.y };
@@ -36,6 +39,8 @@ test('V245 foot guidance avoids the escaped specimen in both directions across a
     assert.deepEqual(plan.next, plan.points[1]);
     assert.equal(plan.nextLabel, plan.next.label);
     assert.deepEqual(N.planInstanceAwareTraversalV242(start, target), plan);
+    const hidden = { ...start, enemies: {} };
+    assert.deepEqual(N.planInstanceAwareTraversalV242(hidden, target), plan, 'guidance describes habitat, independent of live actors');
     assert.equal(JSON.stringify(start), before);
     let length = 0;
     for (let i = 1; i < plan.points.length; i++) {

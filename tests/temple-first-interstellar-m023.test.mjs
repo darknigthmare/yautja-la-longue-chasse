@@ -154,6 +154,17 @@ test('R2-M020–M023: the witnessed Blooded trio earns a hull, checks eight room
   play('return-tools', 'visit-quietly', 'right', 'right', 'greet-witness', 'present-hunt-record');
   reload();
   assert.equal(rank(save), 'blooded');
+  // Three Temple chapters and the witnessed return credit the chronicle once.
+  const earned = save.honorSourcesV169.entries.filter(entry => entry.delta > 0);
+  assert.deepEqual(earned.map(entry => entry.id).sort(), [
+    'chronicle:initiation-return',
+    'chronicle:temple-three-shadows-changing-layout',
+    'chronicle:temple-three-shadows-no-energy',
+    'chronicle:temple-three-shadows-triad',
+  ]);
+  assert(earned.every(entry => entry.delta === 50));
+  const settled = save;
+  assert.equal(settled.profile.honor, start.profile.honor + 200);
   const record = rite.bloodedHuntRecordM017(save);
   assert(record.witnessed && record.hunts.length === 3 && record.hunts.every(hunt => hunt.confirmed));
   assert.equal(shipReceiptV161(save).status, 'not-started');
@@ -257,6 +268,7 @@ test('R2-M020–M023: the witnessed Blooded trio earns a hull, checks eight room
   assert.deepEqual(save.soloV70.receipts, start.soloV70.receipts);
   assert.deepEqual(save.soloV90.receipts, start.soloV90.receipts);
   assert.equal(rank(save), 'blooded');
-  assert.equal(save.profile.honor, start.profile.honor);
+  assert.equal(save.profile.honor, settled.profile.honor);
+  assert.deepEqual(save.honorSourcesV169, settled.honorSourcesV169);
   assert.deepEqual(save.missionProgress, start.missionProgress);
 });
