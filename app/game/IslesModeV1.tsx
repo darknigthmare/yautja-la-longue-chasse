@@ -2833,7 +2833,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let entaillesChasse:IslesEntailleV1[]|null=null,entaillesTile="",entaillesPerchoirs:IslesEntailleV1[]=[];
     const entaillesAutour=():IslesEntailleV1[]=>{
       if(!archipelago)return [];
-      entaillesChasse??=islesAffutsDeChasseV1(islesTerrainHuntingGroundsV1(natureJson.huntingGrounds as unknown as IslesTerrainHuntRulesV1,archipelagoJson as unknown as IslesArchipelagoSourceV1),
+      entaillesChasse??=islesAffutsDeChasseV1(islesTerrainHuntingGroundsV1(natureJson.huntingGrounds as unknown as IslesTerrainHuntRulesV1,archipelagoJson as unknown as IslesArchipelagoSourceV1,
+        // ISLES-LOT-Q: never an affût on a street, a rail or in a building.
+        (x,z)=>!["road","rail","building","roof","wall"].includes(archipelago.tileAt(...tileAtV1(map,x,z)).kind)),
         id=>archipelago.sites.find(site=>site.id===id)?.stamp??null).flatMap(affut=>islesEntaillesV1(entaillesRules,affut,archipelagoJson.seed,entaillesInterdits,entailleSupport));
       const [tx,tz]=tileAtV1(map,actor.x,actor.z),key=tx+":"+tz;
       if(key!==entaillesTile&&map.sample){
