@@ -120,6 +120,7 @@ import orbitalStyles from "./OrbitalSignalsV175.module.css";
 import {
   ORBITAL_SIGNAL_RANGE_V175,
   orbitalSignalsInV175,
+  orbitalProgressV175,
 } from "./systems/orbitalSignalsV175";
 import type {
   SpacePersonalShipV159,
@@ -366,7 +367,8 @@ export default function GalaxyMapPanel({
   const [flight, setFlight] = useState(() => initialFlightForLevel(state.level, stageAspect));
   const flightRef = useRef(flight);
   const [flightMessage, setFlightMessage] = useState("Pilotage manuel");
-  const [orbitalMessage, setOrbitalMessage] = useState<string | null>(null);
+  const [stationMessage, setStationMessage] = useState<{ stationId: string, text: string } | null>(null);
+  const [orbitalMessage, setOrbitalMessage] = useState<{ systemId: string, text: string } | null>(null);
   const [mapZoom, setMapZoom] = useState(1.15);
   const [coursePreference, setCoursePreference] = useState<SpaceCoursePreferenceV3>("rapide");
   // Stellar atlas HUD V1: at most one side and one bottom drawer; Escape closes the latest.
@@ -576,6 +578,11 @@ export default function GalaxyMapPanel({
       : orbitalLog.routes.currentSystemId !== displayedSystemId ? "Rejoins ce système avec le registre des routes."
       : null
   );
+  const signalJournal = orbitalLog?.routes.orbitalSignals;
+  const trailProgress = useMemo(
+    () => displayedSystemId && !orbitalDenial ? orbitalProgressV175(signalJournal, displayedSystemId) : null,
+    [signalJournal, displayedSystemId, orbitalDenial],
+  );
   const orbitalEntries = systemSignals.map(signal => {
     const receipt = orbitalLog?.routes.orbitalSignals?.find(entry => entry.signalId === signal.id);
     const step = signal.steps[receipt?.observations.length ?? 0];
@@ -662,7 +669,7 @@ export default function GalaxyMapPanel({
       kind: stationStep.order, systemId: displayedSystemId, stationId: targetStation.id,
       flightHull: selectedShipId, position: { x: x / aspect, y }, aspect,
     });
-    setOrbitalMessage(result.message);
+    setStationMessage({ stationId: targetStation.id, text: result.message });
   };
 
   const runTrafficCommand = (kind: "traffic-identify" | "traffic-hail" | "traffic-shadow") => {
@@ -1695,6 +1702,7 @@ export default function GalaxyMapPanel({
                           onClick={runStationRecon}>{stationStep.label}</button>
                       </div>
                     ) : <p>Relevé à trois étapes enregistré. Aucun droit automatique d’accostage, de chasse ou de propriété.</p>}
+                    {stationMessage?.stationId === targetStation.id && <p role="status">{stationMessage.text}</p>}
                   </section>
                 )}
                 <div className={strategicStyles.routeTypes} aria-label="Types de routes">
@@ -1794,11 +1802,18 @@ export default function GalaxyMapPanel({
             {orbitalLog && orbitalEntries.length > 0 && (
               <section className={orbitalStyles.log} aria-label="Signaux orbitaux">
                 <h2>Signaux orbitaux</h2>
+                {trailProgress && (
+                  <div className={orbitalStyles.trails} aria-label="Suivi des signaux" role="group">
+                    <span>Système · <b>{trailProgress.local.complete}/{trailProgress.local.total}</b> signaux résolus</span>
+                    <span>Galaxie · <b>{trailProgress.galaxy.complete}/{trailProgress.galaxy.total}</b> signaux résolus</span>
+                    <span>Observations · <b>{trailProgress.galaxy.observations}/{trailProgress.galaxy.steps}</b></span>
+                  </div>
+                )}
                 {orbitalDenial ? <p>{orbitalDenial}</p> : (
                   <ul>
                     {orbitalEntries.map(({ signal, receipt, step, near }) => (
                       <li key={signal.id} data-orbital-receipt={signal.id} data-orbital-progress={receipt?.observations.length ?? 0}>
-                        <strong>{signal.title}</strong>
+                        <strong>{signal.title} · {receipt?.observations.length ?? 0}/{signal.steps.length}</strong>
                         {step ? (
                           <>
                             {(!near || flight.mode === "autopilot") && (
@@ -1819,7 +1834,7 @@ export default function GalaxyMapPanel({
                                   flightHull: selectedShipId,
                                   observation: { order: step.order, position: { x: x / aspect, y }, aspect },
                                 });
-                                setOrbitalMessage(result.message);
+                                setOrbitalMessage({ systemId: signal.systemId, text: result.message });
                               }}>
                               {step.label}
                             </button>
@@ -1829,7 +1844,9 @@ export default function GalaxyMapPanel({
                     ))}
                   </ul>
                 )}
-                {orbitalMessage && <p role="status">{orbitalMessage}</p>}
+                {!orbitalDenial && orbitalMessage && orbitalMessage.systemId === displayedSystemId && (
+                  <p role="status">{orbitalMessage.text}</p>
+                )}
               </section>
             )}
           </StellarAtlasDrawerV1>

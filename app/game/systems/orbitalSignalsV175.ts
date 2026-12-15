@@ -203,6 +203,27 @@ export function readOrbitalSignalJournalV175(raw: unknown): OrbitalSignalReceipt
   return journal;
 }
 
+/** A radar sweep reveals contacts. Only recorded field observations advance a trail. */
+export function orbitalProgressV175(journal: readonly OrbitalSignalReceiptV175[] | undefined, systemId: string) {
+  const valid = journal === undefined || (Array.isArray(journal) && journal.length === 0)
+    ? [] : readOrbitalSignalJournalV175(journal);
+  if (!valid) return null;
+  const lengths = new Map(valid.map(entry => [entry.signalId, entry.observations.length]));
+  const tally = (signals: readonly OrbitalSignalV175[]) => {
+    let complete = 0;
+    let observations = 0;
+    let steps = 0;
+    for (const signal of signals) {
+      const count = lengths.get(signal.id) ?? 0;
+      if (count === signal.steps.length) complete++;
+      observations += count;
+      steps += signal.steps.length;
+    }
+    return { complete, total: signals.length, observations, steps };
+  };
+  return { local: tally(orbitalSignalsInV175(systemId)), galaxy: tally(ORBITAL_SIGNALS_V175) };
+}
+
 export function commitOrbitalSignalV175(journal: readonly OrbitalSignalReceiptV175[], systemId: string, shipId: ShipId,
   signalId: string, order: unknown): { journal: OrbitalSignalReceiptV175[]; message: string } | { message: string } {
   const signal = signalById(signalId);

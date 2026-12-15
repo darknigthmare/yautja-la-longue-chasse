@@ -259,6 +259,10 @@ try {
       assert.equal(durable.observations[index].order, signal.steps[index].order);
       assert.equal(durable.shipId, fixture.fleet.selectedShipId);
       trace.gestures += 1;
+      const ledger = page.getByRole("group", { name: "Suivi des signaux" });
+      const totals = await ledger.locator("b").allTextContents();
+      assert.equal(totals[2], trace.gestures + "/90");
+      assert.equal(totals[1], Math.floor(trace.gestures / 3) + "/30");
       return durable;
     }
     async function reloadMap(systemId) {

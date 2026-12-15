@@ -158,6 +158,10 @@ test("Les 30 dossiers restent complets après les vols V159 et la réimportation
   assert.ok(imported.save, imported.failure);
   assert.deepEqual(imported.save.spaceRoutesV159, state);
   const journal = imported.save.spaceRoutesV159.orbitalSignals;
+  const progress = signals.orbitalProgressV175(journal, probe.systemId);
+  assert.deepEqual(progress.galaxy, { complete: 30, total: 30, observations: 90, steps: 90 });
+  assert.equal(progress.local.complete, progress.local.total);
+  assert.equal(progress.local.observations, progress.local.steps);
   assert.deepEqual(journal.map(item => item.signalId).sort(), expected.map(signal => signal.id).sort());
   for (const item of journal) {
     const signal = signals.ORBITAL_SIGNALS_V175.find(candidate => candidate.id === item.signalId);
@@ -191,4 +195,28 @@ test("Le graphe de vol dessert 90 repères distincts, sur écran large et étroi
     }
   }
   assert.equal(seen.size, 90);
+});
+
+test("Le carnet orbital distingue une piste suivie, un signal résolu et une autre escale", () => {
+  const read = signals.orbitalProgressV175;
+  const empty = read(undefined, probe.systemId);
+  assert.deepEqual(empty, read([], probe.systemId));
+  assert.equal(empty.local.complete, 0);
+  assert.equal(empty.galaxy.observations, 0);
+  let state = act(null, gesture(probe, 0));
+  const first = read(state.orbitalSignals, probe.systemId);
+  assert.equal(first.local.complete, 0);
+  assert.equal(first.local.observations, 1);
+  assert.equal(first.galaxy.observations, 1);
+  assert.equal(read([...state.orbitalSignals, ...state.orbitalSignals], probe.systemId), null);
+  assert.equal(read([{ ...state.orbitalSignals[0], observations: [gesture(probe, 2).observation] }], probe.systemId), null);
+  state = act(act(state, gesture(probe, 1)), gesture(probe, 2));
+  state = act(state, gesture(distress, 0));
+  const here = read(state.orbitalSignals, probe.systemId);
+  const there = read(state.orbitalSignals, winterProbe.systemId);
+  assert.equal(here.local.complete, 1);
+  assert.equal(here.local.observations, 4);
+  assert.deepEqual(here.galaxy, there.galaxy);
+  assert.equal(there.local.observations, 0);
+  assert.equal(there.local.complete, 0);
 });
