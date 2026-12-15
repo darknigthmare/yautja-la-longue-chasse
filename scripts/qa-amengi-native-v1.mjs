@@ -20,8 +20,71 @@ const imagePlugin = { name: 'qa-static-next-image', setup(compiler) {
   compiler.onLoad({ filter: /.*/, namespace: 'qa' }, () => ({ loader: 'tsx', resolveDir: root,
     contents: 'import React from "react";export default function Image({src,alt,width,height,loading,style,className}){return <img src={typeof src==="string"?src:src?.src} alt={alt||""} width={width} height={height} loading={loading} style={style} className={className}/>;}' }));
 } };
+// One additional chapter per isolated browser job, e.g.
+// QA_AMENGI_GROUP=chapter QA_AMENGI_CHAPTER=P03 node scripts/qa-amengi-native-v1.mjs
+// The preparation page advances only the prerequisite chain. It never mounts
+// the game. On a separate navigation the unmodified fixture loads the save.
+const chapter = process.env.QA_AMENGI_CHAPTER;
+if (chapter !== undefined || process.env.QA_AMENGI_GROUP === 'chapter') {
+  assert.match(chapter ?? '', /^(P0[3-9]|P10|A0[2-9]|A10)$/);
+  assert.equal(process.env.QA_AMENGI_GROUP, 'chapter');
+}
+const targetKey = chapter && 'AME-' + chapter[0] + '-M' + chapter.slice(1);
+function prepareChapter(target, model, loadCampaign, writeCampaign, huntFor) {
+  const key = 'amengi-native-campaign-qa';
+  const initial = loadCampaign(localStorage, key);
+  if (!initial.loaded || initial.save.amengiCampaignV1?.runSequence) throw Error('Expected a fresh campaign');
+  let save = initial.save;
+  const owner = save.createdAt, plans = [], seen = new Set([target]);
+  function visit(id) {
+    const mission = model.amengiCampaignMissionV1(id);
+    if (!mission) throw Error('Unknown chapter ' + id);
+    for (const prior of mission.prerequisiteMissionIds) {
+      if (seen.has(prior)) throw Error('Unexpected duplicate or cyclic chapter prerequisite');
+      seen.add(prior);
+      visit(prior);
+    }
+    if (id !== target) plans.push(mission);
+  }
+  visit(target);
+  if (!plans.length || plans.some(mission => mission.id === target)) throw Error('Invalid prerequisite set');
+  const write = progress => {
+    if (!progress) throw Error('Invalid prerequisite transition');
+    const result = writeCampaign({ ...save, amengiCampaignV1: progress }, localStorage, key);
+    if (!result.persisted) throw Error('Prerequisite save refused: ' + result.failure);
+    save = result.save;
+  };
+  for (const [index, mission] of plans.entries()) {
+    const previous = save.amengiCampaignV1;
+    const time = Date.parse(owner) + (index + 1) * 10000;
+    const runId = model.amengiNextRunIdV1(previous, owner, mission.id);
+    write(model.beginAmengiMissionV1(previous, owner, mission.id, runId, new Date(time).toISOString()));
+    write(model.recordAmengiMissionReportV1(save.amengiCampaignV1, owner, runId, {
+      missionId: mission.hostMissionId, outcome: 'success', kills: 0, scans: 0, elapsedSeconds: 1,
+      completedAt: new Date(time + 1000).toISOString(),
+      completedObjectiveIds: mission.runtimeObjectives.map(step => step.id),
+    }));
+  }
+  const progress = save.amengiCampaignV1;
+  if (progress.activeRun || progress.records[target] || !model.amengiMissionAvailableV1(progress, owner, target))
+    throw Error('Target must be available and unplayed');
+  const mission = model.amengiCampaignMissionV1(target);
+  document.body.textContent = JSON.stringify({ prepared: plans.map(item => item.id),
+    checkpoints: huntFor(target).level.escort?.convoy?.checkpoints ?? [],
+    objectives: mission.runtimeObjectives.map(item => item.id) });
+}
+const entry = chapter ? { stdin: { resolveDir: root, sourcefile: 'qa-amengi-prerequisites.js', contents: `
+  import { createAmengiNativeHuntV1 } from './app/game/systems/amengiNativeHuntV1';
+  import * as model from './app/game/systems/amengiCampaignV1';
+  import { loadSaveWithStatus, writeSaveWithStatus } from './app/game/save';
+  if (location.search === '?prepare') {
+    (${prepareChapter.toString()})(${JSON.stringify(targetKey)}, model, loadSaveWithStatus, writeSaveWithStatus, createAmengiNativeHuntV1);
+  } else {
+    require('./tests/browser/amengi-campaign-v1.fixture.tsx');
+  }
+` } } : { entryPoints: ['tests/browser/amengi-campaign-v1.fixture.tsx'] };
 const bundle = await build({ absWorkingDir: root,
-  entryPoints: ['tests/browser/amengi-campaign-v1.fixture.tsx'], bundle: true,
+  ...entry, bundle: true,
   platform: 'browser', format: 'iife', jsx: 'automatic', outfile: 'amengi-native-qa.js', write: false,
   define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'warning',
   loader: { '.png': 'file', '.webp': 'file', '.jpg': 'file', '.mp3': 'file', '.ogg': 'file', '.wav': 'file' },
@@ -53,6 +116,7 @@ const server = createServer(async (req, res) => {
 });
 const report = {
   scope: 'Actual AmengiCampaignV1, HuntCanvas, Homeworld threshold and SaveGame serializer; synthetic campaign owner, not the complete GameClient. Memory prerequisites are seeded separately from the native controls under test.',
+  ...(chapter ? { chapter: targetKey, prerequisiteMode: 'campaign-model-only', claim: 'Only the selected chapter is played with browser controls.' } : {}),
   checks: [], errors: [], missingAssets: [], captures: [],
 };
 report.sourceInputs = Object.fromEntries(await Promise.all([
@@ -252,6 +316,22 @@ async function fight(page, actorIds, level) {
       assert(state.health > 0, 'Pilot died during a real fight');
       let target = candidates(state)[0];
       if (!target) return;
+      if (chapter && Math.abs(state.feet - target.y) > 64) {
+        const platform = level.world.platforms.find(p => Math.abs(target.y - p.y) <= 2 &&
+          target.x >= p.x && target.x <= p.x + p.width);
+        if (platform) {
+          // A patrol on an upper gallery cannot be reached from the ground.
+          await reachSite(page, { x: platform.x + platform.width / 2, y: platform.y, id: target.id }, level);
+          continue;
+        }
+        const ledge = level.world.platforms.find(p => Math.abs(state.feet - p.y) <= 2 &&
+          state.x >= p.x && state.x <= p.x + p.width);
+        if (ledge && target.y === level.world.floorY && target.x >= ledge.x && target.x <= ledge.x + ledge.width) {
+          await walkTo(page, target.x < ledge.x + ledge.width / 2 ? ledge.x - 80 : ledge.x + ledge.width + 80);
+          await advanceObserved(page, .65);
+          continue;
+        }
+      }
       if (attempt % 8 === 0) console.log('Combat observation:', JSON.stringify({ playerX: state.x, facing: state.facing, health: state.health, elapsed: state.elapsed, focus: state.focus, target }));
       assert(state.elapsed - started < 85, `Combat did not resolve: ${JSON.stringify(target)}`);
       const playerCover = coverAt(state.x, state.feet), targetCover = coverAt(target.x, target.y);
@@ -370,7 +450,7 @@ async function reachSite(page, site, level) {
     return node && Math.abs(Number(node.getAttribute('data-hunt-native-y')) + 58 - y) <= 24;
   }, site.y, { timeout: 45000 });
 }
-async function playRoute(page, missionKey, capturePrefix) {
+async function playRoute(page, missionKey, capturePrefix, checkpoints = []) {
   const levels = await page.locator('#qa-amengi-levels').evaluate(node => JSON.parse(node.textContent));
   const level = levels[missionKey], observations = [];
   await openHunt(page, missionKey);
@@ -378,6 +458,21 @@ async function playRoute(page, missionKey, capturePrefix) {
   for (const objective of level.authoredScene.objectives) {
     console.log('Playing:', missionKey, objective.id, objective.action);
     if (objective.action === 'defeat') await fight(page, objective.targetActorIds, level);
+    else if (objective.action === 'escort') {
+      assert(checkpoints.length >= 2, 'Missing authored convoy checkpoints');
+      for (const x of checkpoints) {
+        const state = await field(page);
+        const guards = state.actors.filter(a => a.active && a.alive && a.disposition === 'hostile' &&
+          a.x <= x + 300).map(a => a.id);
+        if (guards.length) await fight(page, guards, level);
+        await walkTo(page, x + 80);
+        await page.waitForFunction(x => {
+          const node = document.querySelector('[data-hunt-escort-convoy-x]');
+          return node && Number(node.getAttribute('data-hunt-escort-convoy-x')) >= x &&
+            Number(node.getAttribute('data-hunt-escort-integrity')) > 0;
+        }, x, { timeout: 90000 });
+      }
+    }
     else {
       for (const site of objective.sites) {
         // Clear an actual threatening actor before approaching a guarded site.
@@ -398,6 +493,7 @@ async function playRoute(page, missionKey, capturePrefix) {
           const node = document.querySelector('[data-hunt-authored-sites]');
           return node && JSON.parse(node.getAttribute('data-hunt-authored-sites')).some(item => item.id === id && item.complete);
         }, site.id, { timeout: 90000 });
+        if (objective.sitePolicy === 'any') break;
       }
     }
     await page.waitForFunction(id => (document.querySelector('[data-hunt-authored-completed]')?.getAttribute('data-hunt-authored-completed') ?? '').split(',').includes(id), objective.id, { timeout: 20000 });
@@ -635,6 +731,70 @@ try {
     }
     finally { await context.close(); }
   }, 'continuation');
+  if (chapter) await run(chapter + ' native controls, return and campaign reload', async () => {
+    const { page, context } = await pageFor('', { width: 1100, height: 900 });
+    const memory = chapter.startsWith('A'), number = Number(chapter.slice(1));
+    const next = number === 10 ? null : targetKey.slice(0, -2) + String(number + 1).padStart(2, '0');
+    const card = key => page.locator('[data-amengi-select="' + key + '"]');
+    const start = key => page.locator('[data-amengi-start="' + key + '"]');
+    const prefix = (memory ? 'memory-' : 'present-') + chapter.toLowerCase();
+    const ids = (era, count) => Array.from({ length: count }, (_, n) => 'AME-' + era + '-M' + String(n + 1).padStart(2, '0'));
+    const expected = memory ? [...ids('P', 7), ...ids('A', number - 1)] : ids('P', number - 1);
+    try {
+      await start('AME-P-M01').waitFor();
+      const initial = await saved(page);
+      assert.deepEqual(initial.amengiCampaignV1?.completedMissionIds ?? [], []);
+      await page.goto(url + '?prepare', { waitUntil: 'domcontentloaded' });
+      const { prepared, objectives, checkpoints } = await page.evaluate(() => JSON.parse(document.body.textContent));
+      assert.deepEqual(prepared, expected);
+      assert.equal(objectives.at(-1), targetKey + '-extract');
+      await page.goto(url + (memory ? '?memory=1' : ''), { waitUntil: 'domcontentloaded' });
+      await start(targetKey).waitFor();
+      assert.equal(await start(targetKey).isEnabled(), true);
+      const baseline = await saved(page), history = baseline.amengiCampaignV1;
+      assert.equal(baseline.createdAt, initial.createdAt);
+      assert.deepEqual(history.completedMissionIds, expected);
+      assert.equal(history.records[targetKey], undefined);
+      assert.equal(history.activeRun, null);
+      assert.deepEqual(history.receipts.map(item => item.missionKey), expected);
+      if (next) assert.equal(await card(next).getAttribute('data-amengi-unlocked'), 'false');
+      const evidence = await playRoute(page, targetKey, prefix, checkpoints);
+      const after = await saved(page), progress = after.amengiCampaignV1;
+      assert.equal(progress.ownerCreatedAt, initial.createdAt);
+      assert.equal(progress.activeRun, null);
+      assert.equal(progress.runSequence, expected.length + 1);
+      assert.deepEqual(progress.completedMissionIds, [...expected, targetKey]);
+      assert.deepEqual(progress.receipts.slice(0, -1), history.receipts);
+      assert.equal(progress.records[targetKey].attempts, 1);
+      assert.equal(evidence.receipt.sequence, progress.runSequence);
+      assert.equal(evidence.receipt.missionKey, targetKey);
+      assert.equal(evidence.receipt.report.outcome, 'success');
+      assert(evidence.receipt.report.elapsedSeconds > 0);
+      assert.deepEqual(evidence.receipt.report.completedObjectiveIds, objectives);
+      assert.deepEqual(evidence.observations.map(item => item.id), objectives.slice(0, -1));
+      for (const key of ['profile', 'appearance', 'loadout', 'inventory', 'settings', 'spaceRoutesV159'])
+        assert.deepEqual(after[key], baseline[key], key);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await card(targetKey).waitFor();
+      assert.deepEqual((await saved(page)).amengiCampaignV1, progress);
+      if (next) {
+        assert.equal(await card(next).getAttribute('data-amengi-unlocked'), 'true');
+        assert.equal(await start(next).isEnabled(), true);
+      } else {
+        await card(targetKey).click();
+        assert.equal(await start(targetKey).isEnabled(), true);
+        assert.equal(await start(targetKey).innerText().then(t => t.toLowerCase()), 'reprendre ce passage');
+      }
+      await capture(page, prefix + '-reloaded', true);
+      console.log('AMENGI_CHAPTER_RETURN', JSON.stringify({ targetKey, prepared, objectives, next,
+        elapsed: evidence.receipt.report.elapsedSeconds, reload: true }));
+      return { ...evidence, preparedPrerequisites: prepared, reloadedNextMission: next, actualChaptersPlayed: [targetKey] };
+    } catch (error) {
+      console.log('Chapter failure:', targetKey, await field(page).catch(() => null));
+      await capture(page, prefix + '-failure', true).catch(() => {});
+      throw error;
+    } finally { await context.close(); }
+  }, 'chapter');
 } finally {
   report.missingAssets = [...new Set(report.missingAssets)];
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2));
