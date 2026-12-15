@@ -119,6 +119,8 @@ import {createIslesVieFaunaV1, createIslesVieRulesV1, exportIslesViePopulationV1
 import type {IslesEcosystemDataV1, IslesEcosystemLivingV1} from "./isles/islesEcosystemV1";
 import trafficVieJson from "./data/islesTrafficV1.json";
 import residentsVieJson from "./data/islesResidentsV1.json";
+import {createIslesCivilsMemoireV1, ISLES_CIVILS_MEMOIRE_V1, islesCivilsPeopleRulesV1, islesCivilsZoneAtV1, islesZoneIncidentV1, islesZoneMemoryTextV1,
+  stepIslesCivilsMemoireV1, type IslesCivilsResidentsV1} from "./isles/islesCivilsMemoireV1";
 import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaBuildV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1, type IslesVieSeaBuildV1} from "./isles/islesVieTrafficV1";
 import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
@@ -145,7 +147,7 @@ import {ISLES_UNDERGROUND_REACH_V1, islesUndergroundPlacesV1} from "./isles/isle
 import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, islesPeopleDayV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -1318,7 +1320,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
-        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
+        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(), civilsMemoire: createIslesCivilsMemoireV1(),
         vieLines: [] as string[], people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
@@ -1562,6 +1564,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     if (living && worldProfile?.ecosystemV1) living.vie = createIslesVieFaunaV1(vieRules, worldProfile.ecosystemV1);
     // What the islands know of the hunter, and the residents who died, from the earlier games.
     if (living && worldProfile?.residentsV1) living.residents = createIslesVieResidentsV1(worldProfile.residentsV1);
+    // The zones that still remember an incident of the earlier games (lot F, islesCivilsMemoireV1).
+    if (living && worldProfile?.civilsMemoireV1) living.civilsMemoire = worldProfile.civilsMemoireV1;
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
@@ -2812,6 +2816,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); suiteShake = islesSuiteShakeExplosionV1(suiteShake, shakeRules, "lava", 0, suiteShakeSetting()); }
         const fired = arsenal.events.includes("plasma");
         if (fired) living.plasmaAt = seconds;
+        // Lot F (IA3): an incident leaves its mark on the zone where it took place, for some game days.
+        const zoneIncident = (kind: string, x: number, z: number) => {
+          const at = islesCivilsZoneAtV1(archipelago, x, z);
+          if (at) living.civilsMemoire = islesZoneIncidentV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, at, kind, worldHour() * 60);
+        };
+        if (fired) zoneIncident("tir", actor.x, actor.z);
         const faunaFrom = nowMs();
         faunaRules = withoutGrayBeast(islesVieFaunaRulesV1(vieRules, living.vie, worldHour() / 24));
         // ISLES-LOT-D (GD8): the season keeps some fauna away (reptiles in winter, migrating birds), on top of the populations.
@@ -2867,17 +2877,23 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
-        const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
+        // Lot F: the four reactions of the civilians, and the tension of the zones (patrols, wary people, emptier streets).
+        living.civilsMemoire = stepIslesCivilsMemoireV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, worldHour() * 60);
+        const civilRules = islesCivilsPeopleRulesV1(islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules,
+          ISLES_CIVILS_MEMOIRE_V1, vieResidents as unknown as IslesCivilsResidentsV1, living.civilsMemoire, islesCivilsZoneAtV1(archipelago, actor.x, actor.z), worldHour() * 60,
+          !islesPeopleDayV1(worldHour() % 24), archipelago.sites);
+        const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by); living.hurtAt = seconds;} }
-          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true;
+          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; zoneIncident("signalement", actor.x, actor.z);
             if (islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, "appel", worldHour() * 60, peopleRules.alert.max).state; }
           if (islesBibleSuiteSpottedV1([event])) suiteSpotted = true;
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
+          if (event.type === "panic") zoneIncident("panique", actor.x, actor.z);
           if (event.type === "panic" && islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, actor.cloaked ? "apercu-camoufle" : "apercu", worldHour() * 60, peopleRules.alert.max).state;
           if (event.type === "lost") note("Ils ont perdu votre trace.");
           if (event.type === "armed") {
@@ -2893,6 +2909,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           living.childSeen = seeing;
           const scared = fresh && !actor.cloaked && islandId ? islesVieChildWitnessV1(vieResidents, living.people.people, peopleRules.types, {kind: "chasseur-vu", x: actor.x, z: actor.z}, peopleRules.alert.max) : null;
           if (scared) {
+            zoneIncident("enfant-effraye", actor.x, actor.z);
             const told = islesVieWitnessV1(living.residents, vieResidents, islandId, "enfant-effraye", worldHour() * 60, peopleRules.alert.max);
             living.residents = told.state;
             living.people = islesPeopleTrespassV1(living.people, peopleRules, scared.alertLevel, actor.x, actor.z);
@@ -2912,15 +2929,18 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const card = near && Math.hypot(near.x - actor.x, near.z - actor.z) < 8 ? islesVieCardV1(living.residents, vieResidents, near.id) : null;
           const services = zone ? islesVieServicesTextV1(vieResidents, zone.stamp, {hour: hour % 24, day: hour / 24}, islesPeopleAlertV1(living.people).level) : null;
           // The scan of a resident takes the place of the shops' line: the left panel stays short.
-          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "",
+          const hereZone = islesCivilsZoneAtV1(archipelago, actor.x, actor.z), wary = hereZone ? islesZoneMemoryTextV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, hereZone.zoneId, hour * 60) : null;
+          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "", wary ?? "",
             islandId ? islandNames.get(islandId) + " te connaît : " + islesVieNotorietyTextV1(living.residents, vieResidents, islandId, islandNames.get(islandId) ?? islandId, hour / 24) : ""].filter(Boolean);
           if (worldProfile) worldProfile.residentsV1 = exportIslesVieResidentsV1(living.residents);
+          if (worldProfile) { if (Object.keys(living.civilsMemoire.zones).length) worldProfile.civilsMemoireV1 = living.civilsMemoire; else delete worldProfile.civilsMemoireV1; }
           spent("residents", residentsFrom);
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.
         const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
         if (restricted && trespassing !== restricted.id) {
           living.people = islesPeopleTrespassV1(living.people, peopleRules, restricted.level, actor.x, actor.z);
+          zoneIncident("zone-interdite", actor.x, actor.z);
           note("Zone interdite : " + restricted.label + " · alerte " + islesPeopleAlertV1(living.people).level);
         }
         trespassing = restricted?.id ?? null;
@@ -3054,6 +3074,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed && victim) {
               // The island learns of the kill; an adult killed before a child costs honour and brings the highest alert.
               const killIsland = archipelago.placeAt(victim.x, victim.z)?.islandId;
+              zoneIncident(victim.armed ? "arme-tue" : "civil-tue", victim.x, victim.z);
               if (killIsland) {
                 living.residents = islesVieWitnessV1(living.residents, vieResidents, killIsland, victim.armed ? "arme-tue" : "civil-tue", worldHour() * 60, peopleRules.alert.max).state;
                 const before = islesVieChildWitnessV1(vieResidents, living.people.people, peopleRules.types, {kind: "tue-devant", x: victim.x, z: victim.z}, peopleRules.alert.max);
