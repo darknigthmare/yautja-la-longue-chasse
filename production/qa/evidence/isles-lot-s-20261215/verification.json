@@ -1,0 +1,212 @@
+{
+  "story": "ISLES-LOT-S",
+  "startedAt": "2026-12-15T22:06:46.708Z",
+  "steps": [
+    {
+      "name": "s1-ch10-ouvert",
+      "read": {
+        "profile": {
+          "honor": 0,
+          "bountiesClaimed": [
+            "doc",
+            "skov"
+          ],
+          "sg01": "done"
+        },
+        "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 0Les contrats du clanautel → contrat → récompenseAucun contrat en coursLe bac à sable · activeîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 10/15 · Les têtes nommées · fil HalePrendre trois primes nommées : des Oomans armés qui ont loué leur fusil à Hale ou à ARGOS. Les noms se lisent à l'autel et au repaire. · 2/3Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses."
+      },
+      "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 0Les contrats du clanautel → contrat → récompenseAucun contrat en coursLe bac à sable · activeîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 10/15 · Les têtes nommées · fil HalePrendre trois primes nommées : des Oomans armés qui ont loué leur fusil à Hale ou à ARGOS. Les noms se lisent à l'autel et au repaire. · 2/3Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "file": "s1-ch10-ouvert.png"
+    },
+    {
+      "name": "s2-contrat-pris-highland",
+      "read": {
+        "preview": [
+          "highland:arme-lame:contrebandier",
+          "highland:clan-hl-falaises:contrebandier",
+          "highland:arme-aube:contrebandier",
+          "highland:epreuve-regard-arme:contrebandier"
+        ],
+        "hunt": {
+          "island": "highland",
+          "accepted": [
+            "highland:arme-lame:contrebandier",
+            "highland:clan-hl-falaises:contrebandier",
+            "highland:arme-aube:contrebandier",
+            "highland:epreuve-regard-arme:contrebandier"
+          ],
+          "done": [],
+          "progress": {},
+          "contracts": [
+            {
+              "id": "highland:arme-lame:contrebandier",
+              "text": "Adversaire désigné : contrebandier, à la lame.",
+              "reward": 120,
+              "count": 1
+            },
+            {
+              "id": "highland:clan-hl-falaises:contrebandier",
+              "text": "Le clan désigne : contrebandier des falaises, sans être vu.",
+              "reward": 120,
+              "count": 1
+            },
+            {
+              "id": "highland:arme-aube:contrebandier",
+              "text": "Adversaire désigné : contrebandier, à l’aube ou au crépuscule.",
+              "reward": 100,
+              "count": 1
+            },
+            {
+              "id": "highland:epreuve-regard-arme:contrebandier",
+              "text": "Épreuve du regard : contrebandier, pris à hauteur d’yeux.",
+              "reward": 130,
+              "count": 1
+            }
+          ]
+        },
+        "placeAt": "highland",
+        "notes": []
+      },
+      "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 1Les contrats du clan · activeautel → contrat → récompenseContrats en cours 4Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0Chasse en coursContrats de l'autel · chasse ordinaire (20–40 min) · 0 min · approcheCampagneChapitre 10/15 · Les têtes nommées · fil HalePrendre trois primes nommées : des Oomans armés qui ont loué leur fusil à Hale ou à ARGOS. Les noms se lisent à l'autel et au repaire. · 2/3Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent",
+      "file": "s2-contrat-pris-highland.png"
+    },
+    {
+      "name": "s3-contrat-rendu",
+      "read": {
+        "before": {
+          "honor": 1,
+          "bountiesClaimed": [
+            "doc",
+            "skov"
+          ],
+          "sg01": "done"
+        },
+        "after": {
+          "honor": 121,
+          "bountiesClaimed": [
+            "doc",
+            "skov"
+          ],
+          "sg01": "done"
+        },
+        "hunt": {
+          "island": "highland",
+          "accepted": [
+            "highland:arme-lame:contrebandier",
+            "highland:clan-hl-falaises:contrebandier",
+            "highland:arme-aube:contrebandier",
+            "highland:epreuve-regard-arme:contrebandier"
+          ],
+          "done": [
+            "highland:clan-hl-falaises:contrebandier"
+          ],
+          "progress": {
+            "highland:clan-hl-falaises:contrebandier": 1
+          },
+          "contracts": [
+            {
+              "id": "highland:arme-lame:contrebandier",
+              "text": "Adversaire désigné : contrebandier, à la lame.",
+              "reward": 120,
+              "count": 1
+            },
+            {
+              "id": "highland:clan-hl-falaises:contrebandier",
+              "text": "Le clan désigne : contrebandier des falaises, sans être vu.",
+              "reward": 120,
+              "count": 1
+            },
+            {
+              "id": "highland:arme-aube:contrebandier",
+              "text": "Adversaire désigné : contrebandier, à l’aube ou au crépuscule.",
+              "reward": 100,
+              "count": 1
+            },
+            {
+              "id": "highland:epreuve-regard-arme:contrebandier",
+              "text": "Épreuve du regard : contrebandier, pris à hauteur d’yeux.",
+              "reward": 130,
+              "count": 1
+            }
+          ]
+        },
+        "notes": []
+      },
+      "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 121Les contrats du clan · activeautel → contrat → récompenseContrats en cours 3Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 10/15 · Les têtes nommées · fil HalePrendre trois primes nommées : des Oomans armés qui ont loué leur fusil à Hale ou à ARGOS. Les noms se lisent à l'autel et au repaire. · 2/3Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "file": "s3-contrat-rendu.png"
+    },
+    {
+      "name": "s4-prime-rendue-ch11-ouvert",
+      "read": {
+        "open": [
+          {
+            "id": "le-guetteur-de-la-lande",
+            "name": "Le Guetteur de la lande",
+            "island": "highland",
+            "zone": "7.1"
+          }
+        ],
+        "before": {
+          "honor": 121,
+          "bountiesClaimed": [
+            "doc",
+            "skov"
+          ],
+          "sg01": "done"
+        },
+        "after": {
+          "honor": 541,
+          "bountiesClaimed": [
+            "doc",
+            "skov",
+            "le-guetteur-de-la-lande"
+          ],
+          "sg01": "done"
+        },
+        "notes": [],
+        "fil": "Fil de chasseFermerBouclesLa traque · activeproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clanautel → contrat → récompenseContrats en cours 2Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 11/15 · Le Banni des collines · fil Bad BloodÀ Solana, prendre le Banni, celui du peuple qui tue sans règle. Le clan ne le juge plus : il le fait chasser. · 0/1Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses."
+      },
+      "fil": "Fil de chasseFermerBouclesLa traque · activeproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clanautel → contrat → récompenseContrats en cours 2Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 11/15 · Le Banni des collines · fil Bad BloodÀ Solana, prendre le Banni, celui du peuple qui tue sans règle. Le clan ne le juge plus : il le fait chasser. · 0/1Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "file": "s4-prime-rendue-ch11-ouvert.png"
+    }
+  ],
+  "errors": [],
+  "note": "Recette du lot S dans IslesModeV1 en mémoire (fixture isles-hud-aaa). Progression posée par les crochets QA existants (profilePatch) ; la prise d'un contrat se fait à la touche G au repaire de Highland ; les mises à mort passent par qaHuntKill, le même chemin que celles du monde. SwiftShader : aucune mesure de performance.",
+  "lair": {
+    "id": "7.3",
+    "x": 39933,
+    "z": 9593,
+    "label": "L’église et le cimetière"
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ],
+  "finishedAt": "2026-12-15T22:07:20.895Z",
+  "checks": {
+    "ch10Ouvert": true,
+    "contratPris": true,
+    "contratRendu": true,
+    "primeRendue": true,
+    "ch10CloCh11Ouvert": true
+  }
+}
