@@ -4,6 +4,7 @@
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 import {migrateIslesViePopulationV1, type IslesViePopulationSaveV1} from "./islesVieFaunaV1";
 import {migrateIslesVieResidentsV1, type IslesVieResidentsSaveV1} from "./islesVieResidentsV1";
+import {migrateIslesEcosystemeV2, type IslesEcosystemeSaveV2} from "./islesEcosystemeV2";
 import {migrateIslesCivilsMemoireV1, type IslesCivilsMemoireStateV1} from "./islesCivilsMemoireV1";
 import {migrateIslesRumeursV1, type IslesRumeursSaveV1} from "./islesRumeursV1";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
@@ -96,6 +97,9 @@ export interface IslesProfileV1 {
   /** Populations of the ecosystem of the archipelago (islesVieFaunaV1): absent from the profiles written before them,
    * the balance of every island is then used. */
   ecosystemV1?: IslesViePopulationSaveV1;
+  /** Zones of the ecosystem simulated around the hunter that are off balance (islesEcosystemeV2, lot H): optional and
+   * additive, absent from older profiles (every zone then stands at its balance). */
+  ecosystemeV2?: IslesEcosystemeSaveV2;
   /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
   residentsV1?: IslesVieResidentsSaveV1;
   /** The tension each zone keeps of the incidents that took place there (lot F, islesCivilsMemoireV1): absent from older profiles. */
@@ -193,6 +197,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
+  const ecosystemeV2 = migrateIslesEcosystemeV2(value.ecosystemeV2);
   const civilsMemoire = migrateIslesCivilsMemoireV1(value.civilsMemoireV1);
   const rumeurs = migrateIslesRumeursV1(value.rumeursV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
@@ -222,6 +227,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(isInfestationSave(value.infestationV1) ? {infestationV1: value.infestationV1} : {}),
     ...(isFreeHuntNights(value.infestationFreeHuntV1) ? {infestationFreeHuntV1: {...(value.infestationFreeHuntV1 as {lastRollNight: number | null; lastEventNight: number | null})}} : {}),
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
+    ...(ecosystemeV2 ? {ecosystemeV2} : {}),
     ...(residents ? {residentsV1: residents} : {}),
     ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
     ...(rumeurs ? {rumeursV1: rumeurs} : {}),
