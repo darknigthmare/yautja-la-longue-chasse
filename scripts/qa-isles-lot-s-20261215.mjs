@@ -59,6 +59,7 @@ async function step(name, fn) {
   report.steps.push(entry); console.log(name, JSON.stringify(entry).slice(0, 1200));
   return entry;
 }
+const sceneText = () => page.evaluate(() => { const el = document.querySelector("[data-isles-scene]"); return el ? el.getAttribute("data-isles-scene") + " · " + el.textContent.replace(/\s+/g, " ").trim().slice(0, 300) : null; });
 const ensureFilOpen = async () => { if (!(await fil())) { await page.keyboard.press("F5"); await wait(900); } };
 
 try {
@@ -71,7 +72,7 @@ try {
   await page.locator("[data-isles-start=world]").click({timeout: 60000});
   await page.waitForFunction(() => window.__islesV1?.living?.() && window.__islesV1.profile?.(), null, {timeout: 120000});
   await wait(2500);
-  for (let i = 0; i < 8; i++) { if (!(await page.locator("[data-isles-scene]").count())) break; await page.keyboard.press("Slash"); await wait(600); }
+  for (let i = 0; i < 8; i++) { if (!(await page.locator("[data-isles-scene]:not([data-isles-scene=I-SC-14])").count())) break; await page.keyboard.press("Slash"); await wait(600); }
 
   // 1) Chapitre : le siège d'Ironhook est tenu pour fait (CH-09), deux primes déjà prises : CH-10 « Les têtes nommées » s'ouvre à 2/3.
   await step("s1-ch10-ouvert", async () => {
@@ -108,6 +109,30 @@ try {
     await ensureFilOpen(); await wait(800);
     return {open, before, after: await profileRead(), notes: await notes(), fil: await fil()};
   });
+
+  // 5) Dénouement : CH-15 forcé clos (dix primes, I-SG-01, fin de Hale et jugement de Vash'Tar dits au runtime de la Bible) ;
+  // le mode lève `longueChasseClose` et la scène finale I-SC-14 s'ouvre.
+  await step("s5-ch15-clos-scene-finale", async () => {
+    await q(q => q.profilePatch({bountiesClaimed: ["doc", "skov", "spark", "le-banni", "le-guetteur-de-la-lande", "corwin-ashby", "l-effaceur", "predicateur", "torres", "lourd"]}));
+    await q(q => { q.bibleEvent({type: "flag", flag: "haleArcEnded"}); q.bibleEvent({type: "flag", flag: "vashtarKept"}); });
+    await page.waitForSelector("[data-isles-scene=I-SC-14]", {timeout: 20000}).catch(() => {});
+    await wait(1500);
+    return {scene: await sceneText(), fil: await fil(), flags: await q(q => q.bible()?.runtime?.scenes?.flags ?? null)};
+  });
+  // 6) À l'autel de Verdant : la gardienne parle, G pose la main sur l'autel, le trait de clôture est tracé.
+  const altar = await q(q => q.archipelago().sites.find(s => s.id === "9.1"));
+  await step("s6-scene-finale-autel", async () => {
+    await q((q, p) => q.travel(p.x, p.z), altar); await wait(3500); await q(q => q.calm());
+    await q((q, p) => q.place(p.x + 4, p.z + 4), altar);
+    const seen = [];
+    for (let i = 0; i < 40; i++) { const t = await sceneText(); if (t && !seen.includes(t)) seen.push(t); if (/main sur l'autel/.test(t ?? "")) await page.keyboard.press("KeyG");
+      if (/charbon d'os un seul trait/.test(t ?? "")) break; await wait(1000); }
+    return {seen, scene: await sceneText()};
+  });
+  await step("s7-scene-finale-close", async () => {
+    for (let i = 0; i < 40 && (await sceneText()); i++) await wait(1000);
+    return {scene: await sceneText(), done: await q(q => q.bible()?.runtime?.scenes?.done ?? null), flags: await q(q => q.bible()?.runtime?.scenes?.flags ?? null)};
+  });
 } catch (error) {
   report.failure = String(error?.stack ?? error); console.error(error);
 } finally {
@@ -120,6 +145,8 @@ try {
     contratRendu: (s["s3-contrat-rendu"]?.read?.hunt?.done ?? []).some(id => id.includes(":clan-")),
     primeRendue: (s["s4-prime-rendue-ch11-ouvert"]?.read?.after?.bountiesClaimed ?? []).includes("le-guetteur-de-la-lande"),
     ch10CloCh11Ouvert: /Le Banni des collines/.test(t(s["s4-prime-rendue-ch11-ouvert"]?.fil)),
+    sceneFinaleOuverte: /I-SC-14/.test(t(s["s5-ch15-clos-scene-finale"]?.read?.scene)),
+    sceneFinaleClose: (s["s7-scene-finale-close"]?.read?.done ?? []).includes("I-SC-14") && (s["s7-scene-finale-close"]?.read?.flags ?? []).includes("longueChasseDite"),
   };
   await writeFile(resolve(out, "verification.json"), JSON.stringify(report, null, 2));
   console.log("checks", JSON.stringify(report.checks), "errors", report.errors.length);

@@ -52,7 +52,21 @@ personnes des primes sont créés une fois à partir de toutes les primes. Croch
 
 ## 6. Interprétations à valider
 
-- « Dénouement » : CH-15 exige les trois fils clos et dix primes ; aucune nouvelle scène écrite (les treize scènes de la Bible
-  sont reprises mot pour mot et testées comme telles).
+- « Dénouement » : CH-15 exige les trois fils clos et dix primes ; il se clôt par la scène originale I-SC-14 (section 7).
 - Le cordon (CH-12) peut être brisé par le sabotage ou par la fin « Le laisser à ARGOS », qui pose déjà `cordonDown`.
-- Les primes restent des Oomans armés : le module de primes ne sait placer que des personnes. Les bêtes sont dans les contrats.
+- Décisions du propriétaire (15 décembre 2026) : les primes restent des Oomans armés, les bêtes passent par les contrats et les
+  légendaires ; une prime tuée à la lame peut aussi remplir un contrat « à la lame » ouvert, et les deux récompenses se cumulent.
+
+## 7. Scène finale I-SC-14 « Le trait de clôture » (`app/game/data/islesStoryScenesFinV1.json`)
+
+- Scène originale, hors de la Bible : elle vit dans son propre fichier pour que les treize scènes de `islesStoryScenesV2.json`
+  restent intactes ; `islesBibleRuntimeV1.ts` l'ajoute à la suite des treize.
+- Déclencheur : quand CH-15 est clos, le mode lève une fois le drapeau `longueChasseClose` (`denouement` de
+  `islesFilDeChasseV1.json`, fonction `islesFilDenouementDuV1`). La scène s'ouvre où que soit le chasseur et l'attend à l'autel.
+- Contenu : Sœur-de-Pierre, gardienne de l'autel de Verdant, dit ce qu'elle a pu percevoir elle-même : les barques passées au nord
+  sans escorte (ARGOS), la fin de Hale et le jugement de Vash'Tar, rendus devant elle à l'autel. Le chasseur pose la main sur
+  l'autel (G) ; elle trace au charbon d'os le « trait de clôture » sous toutes ses marques. C'est une coutume originale de la
+  gardienne : elle le trace une seule fois pour un même chasseur, et c'est elle qui témoigne, pas lui. Résultat : le drapeau
+  `longueChasseDite` et l'entrée de codex « La Longue Chasse » ; les contrats et les primes continuent.
+- Correctif lié : la touche G à moins de 20 m de l'autel envoie maintenant `interact` avec le tag `autel` aux scènes. Aucun
+  code ne le produisait, donc I-SC-11 « L'arme rendue » restait aussi bloquée sur son attente.

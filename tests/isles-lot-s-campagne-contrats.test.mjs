@@ -6,7 +6,8 @@ import {build} from 'esbuild';
 /** Story ISLES-LOT-S : chapitres CH-10 à CH-15 (fil de chasse, GD9), contrats du clan et primes sur les quatorze îles. */
 const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesArchipelagoHuntV1";
 export * from "./app/game/isles/islesStoryHuntV2";
-export * from "./app/game/isles/islesFilDeChasseV1";`, resolveDir: process.cwd(), loader: 'ts'},
+export * from "./app/game/isles/islesFilDeChasseV1";
+export * from "./app/game/isles/islesStoryScenesV2";`, resolveDir: process.cwd(), loader: 'ts'},
 bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
 const K = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const json = async name => JSON.parse(await readFile('app/game/data/' + name + '.json', 'utf8'));
@@ -141,4 +142,45 @@ test('primes : chacune des quatorze îles a au moins une prime, prise une fois, 
   }
   const passeur = STORY.bounties.list.find(b => b.id === 'le-passeur');
   for (const zone of ['6.2', '6.3', '6.5']) assert.ok(!passeur.zones.includes(zone), 'jamais au zoo ni aux parcs');
+});
+
+const SCENES = await json('islesStoryScenesV2'), FIN = await json('islesStoryScenesFinV1');
+const SCENE_RULES = {...SCENES, scenes: [...SCENES.scenes, ...FIN.scenes]};
+const FIN_P = p({flags: ['siegeDone', 'haleArcEnded', 'vashtarKept'], primes: ['doc', 'skov', 'spark', 'le-banni', 'le-guetteur-de-la-lande', 'corwin-ashby',
+  'l-effaceur', 'predicateur', 'torres', 'lourd'], cordonStage: 5});
+
+test('dénouement : le drapeau longueChasseClose n’est dû qu’une fois, quand CH-15 est clos', () => {
+  assert.equal(RULES.denouement.flag, 'longueChasseClose');
+  assert.equal(RULES.denouement.scene, 'I-SC-14');
+  assert.equal(K.islesFilDenouementDuV1(RULES, p({flags: ['siegeDone']})), null, 'campagne en cours');
+  assert.equal(K.islesFilDenouementDuV1(RULES, {...FIN_P, primes: FIN_P.primes.slice(0, 9)}), null, 'neuf primes ne suffisent pas');
+  assert.equal(K.islesFilDenouementDuV1(RULES, FIN_P), 'longueChasseClose');
+  assert.equal(K.islesFilDenouementDuV1(RULES, {...FIN_P, flags: [...FIN_P.flags, 'longueChasseClose']}), null, 'déjà levé');
+});
+
+test('scène finale I-SC-14 : hors des treize scènes de la Bible, déclenchée par le drapeau du dénouement, close à l’autel', () => {
+  assert.equal(SCENES.scenes.length, 13, 'les treize scènes de la Bible restent seules dans leur fichier');
+  assert.deepEqual(FIN.scenes.map(scene => scene.id), ['I-SC-14']);
+  const scene = FIN.scenes[0];
+  assert.deepEqual(scene.trigger, {type: 'flag', flag: RULES.denouement.flag});
+  for (const beat of scene.beats) if (beat.kind === 'line') assert.equal(beat.speaker, 'Sœur-de-Pierre');
+  const timed = scene.beats.reduce((sum, beat) => sum + (beat.kind === 'await' ? 0 : beat.seconds), 0);
+  assert.ok(timed <= scene.durationSeconds);
+  assert.ok(!/enfant/i.test(JSON.stringify(scene)));
+  let state = K.createIslesStoryScenesStateV2();
+  let out = K.stepIslesStoryScenesV2(SCENE_RULES, state, [{type: 'at', anchor: 'autel', meters: 10}], 0);
+  assert.equal(out.state.active, null, 'rien sans le drapeau');
+  out = K.stepIslesStoryScenesV2(SCENE_RULES, out.state, [{type: 'flag', flag: 'longueChasseClose'}, {type: 'at', anchor: 'autel', meters: 5000}], 0);
+  assert.equal(out.state.active?.scene, 'I-SC-14', 'le drapeau du dénouement la lance');
+  out = K.stepIslesStoryScenesV2(SCENE_RULES, out.state, [{type: 'at', anchor: 'autel', meters: 5000}], 1);
+  assert.equal(out.state.active?.scene, 'I-SC-14', 'loin de l’autel, elle attend le chasseur sans s’interrompre');
+  state = out.state;
+  const shown = [];
+  for (let i = 0; i < 400 && !state.done.includes('I-SC-14'); i++) {
+    const events = i % 3 === 0 ? [{type: 'at', anchor: 'autel', meters: 10}, {type: 'interact', tag: 'autel'}] : [];
+    out = K.stepIslesStoryScenesV2(SCENE_RULES, state, events, 1); state = out.state; shown.push(...out.events);
+  }
+  assert.ok(state.done.includes('I-SC-14'), 'jouée jusqu’au bout');
+  assert.ok(state.flags.includes('longueChasseDite'));
+  assert.deepEqual(shown.find(e => e.type === 'sceneEnded')?.codex, ['La Longue Chasse']);
 });

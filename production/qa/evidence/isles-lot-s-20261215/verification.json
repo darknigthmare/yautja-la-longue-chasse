@@ -1,6 +1,6 @@
 {
   "story": "ISLES-LOT-S",
-  "startedAt": "2026-12-15T22:06:46.708Z",
+  "startedAt": "2026-12-15T22:22:57.447Z",
   "steps": [
     {
       "name": "s1-ch10-ouvert",
@@ -168,6 +168,62 @@
       },
       "fil": "Fil de chasseFermerBouclesLa traque · activeproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clanautel → contrat → récompenseContrats en cours 2Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneChapitre 11/15 · Le Banni des collines · fil Bad BloodÀ Solana, prendre le Banni, celui du peuple qui tue sans règle. Le clan ne le juge plus : il le fait chasser. · 0/1Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
       "file": "s4-prime-rendue-ch11-ouvert.png"
+    },
+    {
+      "name": "s5-ch15-clos-scene-finale",
+      "read": {
+        "scene": "I-SC-14 · I-SC-14 · Le trait de clôtureAu nord, les bouées d'ARGOS se sont tues. Les marques de vos primes couvrent un pan entier de l'autel de Verdant./ passer",
+        "fil": "Fil de chasseFermerBouclesLa traque · activeproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clanautel → contrat → récompenseContrats en cours 2Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneLa campagne est achevée. Les arcs continuent de naître des chasses.Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+        "flags": [
+          "islesWelcomed",
+          "point:lair-found:7.3-crypte",
+          "cordonSeen",
+          "haleArcEnded",
+          "vashtarKept",
+          "longueChasseClose"
+        ]
+      },
+      "fil": "Fil de chasseFermerBouclesLa traque · activeproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clanautel → contrat → récompenseContrats en cours 2Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0CampagneLa campagne est achevée. Les arcs continuent de naître des chasses.Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "file": "s5-ch15-clos-scene-finale.png"
+    },
+    {
+      "name": "s6-scene-finale-autel",
+      "read": {
+        "seen": [
+          "I-SC-14 · I-SC-14 · Le trait de clôtureAu nord, les bouées d'ARGOS se sont tues. Les marques de vos primes couvrent un pan entier de l'autel de Verdant./ passer",
+          "I-SC-14 · I-SC-14 · Le trait de clôtureSœur-de-Pierre attend sur la dernière marche. Elle a broyé du charbon d'os dans une coupe de pierre./ passer",
+          "I-SC-14 · I-SC-14 · Le trait de clôtureSœur-de-Pierre : « Cette nuit, des barques sont passées vers le nord sans qu'une lumière les suive. Le cordon ne compte plus personne. »/ passer",
+          "I-SC-14 · I-SC-14 · Le trait de clôtureSœur-de-Pierre : « Le vieil homme a eu la fin que tu lui as laissée. Vash'Tar a été jugé ici, devant cette pierre. »/ passer",
+          "I-SC-14 · I-SC-14 · Le trait de clôtureObjectif : Poser la main sur l'autel (G).",
+          "I-SC-14 · I-SC-14 · Le trait de clôtureElle trace au charbon d'os un seul trait sous toutes vos marques, de la première à la dernière. Une gardienne ne le trace qu'une fois pour un même chasseur./ passer"
+        ],
+        "scene": "I-SC-14 · I-SC-14 · Le trait de clôtureElle trace au charbon d'os un seul trait sous toutes vos marques, de la première à la dernière. Une gardienne ne le trace qu'une fois pour un même chasseur./ passer"
+      },
+      "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clan · activeautel → contrat → récompenseContrats en cours 3Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0Chasse en coursContrats de l'autel · chasse ordinaire (20–40 min) · 0 min · approcheCampagneLa campagne est achevée. Les arcs continuent de naître des chasses.Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "file": "s6-scene-finale-autel.png"
+    },
+    {
+      "name": "s7-scene-finale-close",
+      "read": {
+        "scene": "I-SC-11 · I-SC-11 · L'arme rendueObjectif : Déposer l'arme volée sur l'autel (G).",
+        "done": [
+          "I-SC-01",
+          "I-SC-13:ouragan",
+          "I-SC-02",
+          "I-SC-14"
+        ],
+        "flags": [
+          "islesWelcomed",
+          "point:lair-found:7.3-crypte",
+          "cordonSeen",
+          "haleArcEnded",
+          "vashtarKept",
+          "longueChasseClose",
+          "longueChasseDite"
+        ]
+      },
+      "fil": "Fil de chasseFermerBouclesLa traqueproie → trophée → honneurTrophées portés 0 · honneur 541Les contrats du clan · activeautel → contrat → récompenseContrats en cours 3Le bac à sableîle → événement → rencontreAucun événement sur l'île · arcs ouverts 0Chasse en coursContrats de l'autel · chasse ordinaire (20–40 min) · 0 min · approcheCampagneLa campagne est achevée. Les arcs continuent de naître des chasses.Arcs ouvertsAucun arc ouvert : les rumeurs, vengeances et légendes naissent de vos chasses.",
+      "file": "s7-scene-finale-close.png"
     }
   ],
   "errors": [],
@@ -201,12 +257,14 @@
     "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
     "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
   ],
-  "finishedAt": "2026-12-15T22:07:20.895Z",
+  "finishedAt": "2026-12-15T22:24:51.644Z",
   "checks": {
     "ch10Ouvert": true,
     "contratPris": true,
     "contratRendu": true,
     "primeRendue": true,
-    "ch10CloCh11Ouvert": true
+    "ch10CloCh11Ouvert": true,
+    "sceneFinaleOuverte": true,
+    "sceneFinaleClose": true
   }
 }

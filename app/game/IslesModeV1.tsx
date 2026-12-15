@@ -94,7 +94,7 @@ import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
 import meteoSaisonsJson from "./data/islesMeteoSaisonsV1.json";
-import {createIslesFilV1, exportIslesFilV1, ISLES_FIL_RULES_V1, islesFilVueV1, stepIslesFilV1, type IslesFilEvenementV1, type IslesFilVueV1} from "./isles/islesFilDeChasseV1";
+import {createIslesFilV1, exportIslesFilV1, ISLES_FIL_RULES_V1, islesFilDenouementDuV1, islesFilVueV1, stepIslesFilV1, type IslesFilEvenementV1, type IslesFilVueV1} from "./isles/islesFilDeChasseV1";
 import {IslesFilDeChassePanelV1} from "./isles/IslesFilDeChassePanelV1";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
@@ -2432,6 +2432,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const grayBeastHits: {id: string; damage: number; blade: boolean}[] = [], qaMaraHits: {damage: number; weapon: "blade" | "plasma"; target?: string}[] = [];
     /** ISLES-LOT-S (QA only): kills queued by `qaHuntKill`, told to the hunt of the archipelago on the next frame. */
     const qaHuntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
+    /** Story ISLES-LOT-S: the flag of the ending (islesFilDeChasseV1.json, `denouement`) was told to the Bible this session. */
+    let longueChasseRaised = false;
     // Blows given to the boss of the moment by the QA hook bossHit (the Enforcer, Hale, Kost).
     const qaBossHits: {damage: number; weapon: "blade" | "plasma"; target: string}[] = [];
     // The animals, vehicles and things of the side missions (islesBibleAnnexActorsV1), and the blows given to them.
@@ -4215,6 +4217,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const filHeard = filEvents.length;
           const filOut = stepIslesFilV1(ISLES_FIL_RULES_V1, fil, {dt, day: Math.floor(worldHour() / 24), events: filEvents.splice(0), ile: id => islandNames.get(id) ?? id});
           fil = filOut.state;
+          // Story ISLES-LOT-S: CH-15 closed, the flag of the ending is raised once; the final scene I-SC-14 takes it as its trigger.
+          if (bible && !longueChasseRaised) {
+            const due = islesFilDenouementDuV1(ISLES_FIL_RULES_V1, {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])],
+              cordonStage, primes: worldProfile.bountiesClaimed ?? []});
+            if (due) { bibleEvents.push({type: "flag", flag: due}); longueChasseRaised = true; }
+          }
           for (const out of filOut.sorties) {
             if (out.type === "arcOuvert") note("Fil " + out.fil + " · " + out.titre + " : " + out.texte);
             else if (out.type === "arcClos") {

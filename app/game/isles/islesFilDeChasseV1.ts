@@ -71,6 +71,8 @@ export interface IslesFilRulesV1 {
   grandesMissions: string[];
   jamaisCibles: string[];
   chapitres: IslesFilChapitreDefV1[];
+  /** Story ISLES-LOT-S : drapeau levé une fois quand le dernier chapitre est clos ; la scène finale le prend pour déclencheur. */
+  denouement?: {flag: string; scene: string};
   arcs: {maxOuverts: number; maxClos: number; cooldownJours: number; modeles: IslesFilModeleArcV1[]};
 }
 
@@ -192,6 +194,13 @@ function conditionMet(cond: IslesFilConditionV1, p: IslesFilProgressionV1): bool
   if (cond.primes && primesPrises(p, cond.primes) < cond.primes.length) return false;
   if (cond.primesMin !== undefined && (p.primes ?? []).length < cond.primesMin) return false;
   return true;
+}
+
+/** Story ISLES-LOT-S : le drapeau du dénouement à lever maintenant (la campagne est achevée et il n'est pas encore levé), ou null. */
+export function islesFilDenouementDuV1(rules: IslesFilRulesV1, p: IslesFilProgressionV1): string | null {
+  const flag = rules.denouement?.flag;
+  if (!flag || p.flags.includes(flag)) return null;
+  return islesFilChapitreV1(rules, p).chapitre === null ? flag : null;
 }
 
 /** GD9 : le chapitre en cours, celui qui suit le dernier chapitre fini (null quand la campagne est achevée). */

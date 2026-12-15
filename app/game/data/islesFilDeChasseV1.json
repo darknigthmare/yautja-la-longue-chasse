@@ -37,6 +37,7 @@
   },
   "grandesMissions": ["I-MP-07", "I-MP-08", "I-GH-06", "I-GH-08", "I-SG-01"],
   "jamaisCibles": ["enfant", "lyceen"],
+  "denouement": {"flag": "longueChasseClose", "scene": "I-SC-14", "note": "Lot S : quand CH-15 est clos, le mode lève ce drapeau une fois ; la scène finale (islesStoryScenesFinV1.json) le prend pour déclencheur."},
   "chapitres": [
     {"id": "CH-01", "titre": "L'arrivée", "fil": "argos",
       "objectif": "Rejoindre l'autel de Verdant et voir le cordon d'ARGOS refermé sur le nord.",

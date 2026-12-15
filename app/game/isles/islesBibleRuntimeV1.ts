@@ -15,6 +15,7 @@ import annexesJson from "../data/islesStoryAnnexesV2.json";
 import badBloodJson from "../data/islesHunterBadBloodStatusV1.json";
 import reputationJson from "../data/islesHunterReputationV1.json";
 import scenesJson from "../data/islesStoryScenesV2.json";
+import scenesFinJson from "../data/islesStoryScenesFinV1.json";
 import siegeSceneJson from "../data/islesGrayhavenSiegeV1.json";
 import siegeIronhookJson from "../data/islesSiegeIronhookV1.json";
 import {islesGrayhavenSiegeBeatsV1, type IslesGrayhavenSiegeSceneRulesV1} from "./islesGrayhavenSiegeV1";
@@ -52,7 +53,9 @@ export function islesBibleScenesV1(scenes: IslesStoryScenesRulesV2, flags: reado
 }
 
 export const ISLES_BIBLE_RULES_V1 = {
-  scenes: islesBibleScenesV1(scenesJson as unknown as IslesStoryScenesRulesV2),
+  // The thirteen scenes of the Bible, then the final scene of the campaign (I-SC-14, Story ISLES-LOT-S), kept in its own file.
+  scenes: islesBibleScenesV1({...(scenesJson as unknown as IslesStoryScenesRulesV2),
+    scenes: [...(scenesJson as unknown as IslesStoryScenesRulesV2).scenes, ...(scenesFinJson as unknown as IslesStoryScenesRulesV2).scenes]}),
   annexes: annexesJson as unknown as IslesStoryAnnexesRulesV2,
   tribunal: storyJson.tribunal as unknown as IslesStoryTribunalRulesV2,
   badBlood: badBloodJson as unknown as IslesHunterBadBloodRulesV1,
@@ -229,6 +232,8 @@ export function islesBibleAlertCeilingV1(rt: IslesBibleRuntimeV1, island: string
 }
 
 const ALTAR_ANCHOR = "autel";
+/** Reach of a hand on the altar (metres), as the scene that waits for it asks to stand within 20 m (Story ISLES-LOT-S). */
+const ALTAR_INTERACT_METERS = 20;
 const RADIO_SECONDS = 40;
 const CAST_NEAR_METERS = 300;
 const CAST_RING = 7;
@@ -291,6 +296,9 @@ export function islesBibleWorldEventsV1(rt: IslesBibleRuntimeV1, input: IslesBib
     }
     if (!tagged) events.push(base);
   }
+  // G within reach of the altar: the scenes that wait for a hand on it (I-SC-11, I-SC-14) hear `interact` with the tag `autel`.
+  if (input.interact) { const altarAt = point(ALTAR_ANCHOR);
+    if (altarAt && Math.hypot(altarAt.x - input.hunter.x, altarAt.z - input.hunter.z) <= ALTAR_INTERACT_METERS) events.push({type: "interact", tag: ALTAR_ANCHOR}); }
   if (input.civilHurt) events.push({type: "hurt", role: "civil"});
   if (input.interact) for (const annexId of Object.keys(rt.annexes.active)) for (const cast of R.annexes.annexes.find(item => item.id === annexId)?.cast ?? []) {
     if (cast.kind !== "prop" && cast.kind !== "vehicle") continue;
