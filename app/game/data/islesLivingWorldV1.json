@@ -1320,7 +1320,13 @@
   {"id": "vieille-griffe", "name": "Vieille-Griffe", "species": "ours-brun", "island": "hollowpine", "zone": "2.2", "chance": 0.34, "health": 2, "damage": 1.4, "honor": 4},
   {"id": "roi-des-glaces", "name": "Roi-des-Glaces", "species": "ours-polaire", "island": "frost-isle", "zone": "13.3", "chance": 0.34, "health": 2, "damage": 1.4, "honor": 4},
   {"id": "fantome-des-canyons", "name": "Fantôme-des-Canyons", "species": "puma", "island": "redmesa", "zone": "1S.1", "chance": 0.34, "health": 2.5, "damage": 1.5, "honor": 4},
-  {"id": "machoire-noire", "name": "Mâchoire-Noire", "species": "alligator", "island": "saltmarsh", "zone": "12.1", "chance": 0.34, "health": 2, "damage": 1.5, "honor": 4}
+  {"id": "machoire-noire", "name": "Mâchoire-Noire", "species": "alligator", "island": "saltmarsh", "zone": "12.1", "chance": 0.34, "health": 2, "damage": 1.5, "honor": 4},
+  {"id": "seize-cors", "name": "Le Seize-Cors", "species": "cerf-des-landes", "island": "highland", "zone": "7.1", "chance": 0.34, "health": 2.2, "damage": 2, "honor": 4, "honorBase": 8},
+  {"id": "solitaire-des-garrigues", "name": "Le Solitaire des Garrigues", "species": "sanglier", "island": "solana", "zone": "11.3", "chance": 0.34, "health": 2.4, "damage": 1.8, "honor": 5},
+  {"id": "sultane-de-bayview", "name": "Sultane", "species": "fauve-du-zoo", "island": "eastbank", "zone": "6.2", "chance": 0.34, "health": 1.8, "damage": 1.4, "honor": 3},
+  {"id": "molosse-de-l-abattoir", "name": "Le Molosse de l’abattoir", "species": "chien-de-garde", "island": "steelwater", "zone": "5.3", "chance": 0.34, "health": 2.5, "damage": 2, "honor": 4, "honorBase": 8},
+  {"id": "bouc-de-basalte", "name": "Le Bouc de Basalte", "species": "chevre-sauvage", "island": "ember", "zone": "3.1", "chance": 0.34, "health": 2.5, "damage": 2.2, "honor": 4, "honorBase": 8},
+  {"id": "dent-de-corail", "name": "Dent-de-Corail", "species": "requin", "island": "halcyon-cay", "zone": "8.2", "chance": 0.34, "health": 2, "damage": 1.5, "honor": 4}
  ],
  "events": {"note": "événements tirés jour après jour à partir de la graine (islesEventsV1.ts) ; `chance` : probabilité d'un jour donné ; `startHour` et `hours` en heures de jeu ; `zones` : tables de population pendant l'événement (`replace` ignore la table du gabarit, `perCell` la densité) ; `weather` : temps forcé sur l'île ; `hazard` : bombes de lave autour d'une zone", "forceable": ["evasion-blackrock", "eruption-ember", "battue-hollowpine", "battue-garrigue", "battue-tallgrass"], "list": [
   {"id": "evasion-blackrock", "label": "évasion de Blackrock", "island": "blackrock", "chance": 0.25, "startHour": 22, "hours": 6, "start": "Évasion à Blackrock : des détenus armés tiennent la prison.", "end": "Blackrock : les gardiens ont repris la prison.",

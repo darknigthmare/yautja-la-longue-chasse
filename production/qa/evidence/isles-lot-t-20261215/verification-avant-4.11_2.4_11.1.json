@@ -1,0 +1,129 @@
+{
+  "story": "ISLES-LOT-T",
+  "phase": "avant",
+  "startedAt": "2026-12-15T22:09:38.345Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "zone": "4.11",
+      "hour": 11,
+      "what": "Calder, Richou : maisons, toits en pente, rues résidentielles",
+      "site": "Richou, quartier résidentiel",
+      "measure": {
+        "frames": 32,
+        "meanMs": 96.9,
+        "p95Ms": 133.4,
+        "heapMB": 225,
+        "drawCalls": 173,
+        "renderTriangles": 190490,
+        "terrainTriangles": 67370,
+        "instances": 10277,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 85,
+          "resources": 1438,
+          "liveByKind": {
+            "object": 909,
+            "geometry": 320,
+            "material": 195,
+            "texture": 7,
+            "target": 1,
+            "other": 1,
+            "skeleton": 2,
+            "image": 3
+          },
+          "disposedByKind": {
+            "object": 428,
+            "geometry": 204,
+            "material": 93,
+            "skeleton": 2
+          }
+        }
+      },
+      "file": "avant-4-11.png"
+    },
+    {
+      "zone": "2.4",
+      "hour": 11,
+      "what": "Hollowpine, Maple Hollow : bourg, façades, toits, chemins",
+      "site": "Petite ville de Maple Hollow",
+      "measure": {
+        "frames": 32,
+        "meanMs": 95.8,
+        "p95Ms": 183.4,
+        "heapMB": 174,
+        "drawCalls": 205,
+        "renderTriangles": 211707,
+        "terrainTriangles": 81674,
+        "instances": 5531,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 139,
+          "resources": 2543,
+          "liveByKind": {
+            "object": 1492,
+            "geometry": 644,
+            "material": 385,
+            "texture": 11,
+            "target": 1,
+            "other": 1,
+            "skeleton": 2,
+            "image": 7
+          },
+          "disposedByKind": {
+            "object": 1647,
+            "geometry": 678,
+            "material": 353,
+            "skeleton": 4
+          }
+        }
+      },
+      "file": "avant-2-4.png"
+    },
+    {
+      "zone": "11.1",
+      "hour": 11,
+      "what": "Solana, Porto Solana : port, façades, quais",
+      "site": "Porto Solana",
+      "measure": {
+        "frames": 41,
+        "meanMs": 75.2,
+        "p95Ms": 133.4,
+        "heapMB": 238,
+        "drawCalls": 273,
+        "renderTriangles": 100008,
+        "terrainTriangles": 84520,
+        "instances": 3500,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 185,
+          "resources": 3332,
+          "liveByKind": {
+            "object": 1865,
+            "geometry": 907,
+            "material": 537,
+            "texture": 11,
+            "target": 1,
+            "other": 1,
+            "skeleton": 3,
+            "image": 7
+          },
+          "disposedByKind": {
+            "object": 3147,
+            "geometry": 1322,
+            "material": 710,
+            "skeleton": 5
+          }
+        }
+      },
+      "file": "avant-11-1.png"
+    }
+  ],
+  "legendaries": [],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre avant et après, pas une performance joueur. Seuls les crochets QA (window.__islesV1) sont utilisés.",
+  "finishedAt": "2026-12-15T22:10:23.772Z"
+}
