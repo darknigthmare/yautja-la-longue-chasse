@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "e9b65f29925812665af07377f59ccba1bf6bd06d",
+  "base": {
+    "sha256": "f309595ef70363e76a2fc9e4db396003d0c8fe2c7f97bfb59fc6cb9434e368e8",
+    "bytes": 1779114,
+    "files": 9223
+  },
+  "candidate": {
+    "sha256": "a546ccd2bb15b6f9f885e9634d5b95808fe159c43718f0a0a88d2c62c9722b68",
+    "gitBlob": "75f500bd09ea657099c1f24e75c1080288e40fb4",
+    "bytes": 1779114,
+    "files": 9223,
+    "entryBytes": 3618584574
+  },
+  "unchangedCount": 9220,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/isles/islesFrameSchedulerV277.ts",
+        "bytes": 3848,
+        "sha256": "590b030ce403a4d14568d50607b6b672b76f207750f413f15ea6b0dcddb88427"
+      },
+      "after": {
+        "path": "app/game/isles/islesFrameSchedulerV277.ts",
+        "bytes": 6246,
+        "sha256": "6854ab161219c60bb2bfab17a3a41a7d4f18f06af11cd79c5e98b55f9945117a"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-isles-multiclient-v272.mjs",
+        "bytes": 42831,
+        "sha256": "c85572605e58f202285eaca5cf9ae7d3771940c0cbba5431e202f1801b921c46"
+      },
+      "after": {
+        "path": "scripts/qa-isles-multiclient-v272.mjs",
+        "bytes": 43150,
+        "sha256": "866333e354c5ecd03be23d9a649125fb9ee82024e562970e905133f197c60fb1"
+      }
+    },
+    {
+      "before": {
+        "path": "tests/isles-frame-scheduler-v277.test.mjs",
+        "bytes": 11277,
+        "sha256": "c524ec8607de54f9ed49d14f311ec57fa1b94c91f3da43589d2b16d265689a1a"
+      },
+      "after": {
+        "path": "tests/isles-frame-scheduler-v277.test.mjs",
+        "bytes": 14650,
+        "sha256": "4d4b6798130e5f6a3bd328406e0cc313de73c492fd044149ec285e6740ad354b"
+      }
+    }
+  ],
+  "removed": []
+}

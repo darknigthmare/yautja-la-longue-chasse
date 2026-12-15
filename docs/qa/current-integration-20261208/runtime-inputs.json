@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9223,
-  "bytes": 3618578484,
+  "bytes": 3618584574,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -9160,8 +9160,8 @@
     },
     {
       "path": "app/game/isles/islesFrameSchedulerV277.ts",
-      "bytes": 3848,
-      "sha256": "590b030ce403a4d14568d50607b6b672b76f207750f413f15ea6b0dcddb88427"
+      "bytes": 6246,
+      "sha256": "6854ab161219c60bb2bfab17a3a41a7d4f18f06af11cd79c5e98b55f9945117a"
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",
@@ -40610,8 +40610,8 @@
     },
     {
       "path": "scripts/qa-isles-multiclient-v272.mjs",
-      "bytes": 42831,
-      "sha256": "c85572605e58f202285eaca5cf9ae7d3771940c0cbba5431e202f1801b921c46"
+      "bytes": 43150,
+      "sha256": "866333e354c5ecd03be23d9a649125fb9ee82024e562970e905133f197c60fb1"
     },
     {
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
@@ -44680,8 +44680,8 @@
     },
     {
       "path": "tests/isles-frame-scheduler-v277.test.mjs",
-      "bytes": 11277,
-      "sha256": "c524ec8607de54f9ed49d14f311ec57fa1b94c91f3da43589d2b16d265689a1a"
+      "bytes": 14650,
+      "sha256": "4d4b6798130e5f6a3bd328406e0cc313de73c492fd044149ec285e6740ad354b"
     },
     {
       "path": "tests/isles-line-of-sight-v1.test.mjs",
