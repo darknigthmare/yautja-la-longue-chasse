@@ -655,7 +655,19 @@ function playNativeStory(run, quest, choice, completedStage) {
       if (run.surfacePilot && site.zoneId && distance(run.state, site) > 40) {
         localWalk(run, site); run.step({ ...idle, brake: true }, 50);
       }
-      const interaction = Q.questInteractionForWorldV245(run.state);
+      let interaction = Q.questInteractionForWorldV245(run.state);
+      // One witness can offer several stories. Hear earlier introductions in
+      // the actual order offered, without counting them as completed quests.
+      while (run.surfacePilot && index === 0 && stage.activity === 'talk' && interaction?.ready
+        && interaction.quest.id !== quest.id && interaction.stage.activity === 'talk'
+        && !interaction.site.discovered && interaction.site.label === site.label && distance(interaction.site, site) === 0) {
+        const prior = interaction.quest.id;
+        assert.ok(!run.introductions?.includes(prior), 'A prior introduction must release its witness');
+        for (let line = 0; line < interaction.stage.dialogue.length; line++) { run.step(hold); run.step(idle); }
+        assert.equal(run.state.questsV245.progress[prior]?.stage, 1);
+        (run.introductions ??= []).push(prior);
+        interaction = Q.questInteractionForWorldV245(run.state);
+      }
       assert.equal(interaction?.site.questId, quest.id, JSON.stringify({ site, index, interaction: interaction?.site, log: run.state.log }));
       assert.equal(interaction.ready, true, interaction.reason);
       if (stage.activity === 'choose') { run.step({ ...idle, questChoice: choice }); run.step(idle); }
@@ -796,6 +808,7 @@ function verifyPilot(quest, choice, result) {
     }
   });
   if (run.shelterPilot) result.restedZones = run.state.instancesV241.restedZones.slice();
+  if (run.introductions) result.introductions = run.introductions;
   result.alerts = run.events.filter(e => e.type === 'threat').map(e => e.enemy);
   result.contacts = run.events.filter(e => e.type === 'hit').length;
   const state = run.state, completed = state.questsV245.progress[quest.id];
