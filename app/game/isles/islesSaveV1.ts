@@ -7,6 +7,7 @@ import {migrateIslesVieResidentsV1, type IslesVieResidentsSaveV1} from "./islesV
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
+import {normalizeIslesSaisonsSaveV1, type IslesSaisonsSaveV1} from "./islesMeteoSaisonsV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -94,6 +95,9 @@ export interface IslesProfileV1 {
   ecosystemV1?: IslesViePopulationSaveV1;
   /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
   residentsV1?: IslesVieResidentsSaveV1;
+  /** Seconds of play the in-game seasons count (islesMeteoSaisonsV1, GD8 of ISLES_DECISIONS_DESIGN_20261215): absent from
+   * older profiles, the cycle then starts with the first season. */
+  saisonsV1?: IslesSaisonsSaveV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -181,6 +185,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
+  const saisons = normalizeIslesSaisonsSaveV1(value.saisonsV1);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
@@ -205,6 +210,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(isFreeHuntNights(value.infestationFreeHuntV1) ? {infestationFreeHuntV1: {...(value.infestationFreeHuntV1 as {lastRollNight: number | null; lastEventNight: number | null})}} : {}),
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(residents ? {residentsV1: residents} : {}),
+    ...(saisons ? {saisonsV1: saisons} : {}),
   };
 }
 
