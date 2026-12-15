@@ -654,7 +654,7 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
     for (const [ux, uy] of LABEL_DIRECTIONS) offsets.push([ux * ring * ringStep, uy * ring * ringStep]);
   }
   type Candidate = { placement: StellarLabelPlacementV1; rect: StellarRectV1 };
-  const choose = (id: string, candidates: (dx: number, dy: number) => Candidate[], signal = false) => {
+  const choose = (id: string, candidates: (dx: number, dy: number) => Candidate[]) => {
     let best: (Candidate & { area: number }) | null = null;
     for (const [dx, dy] of offsets) {
       for (const candidate of candidates(dx, dy)) {
@@ -664,27 +664,34 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
         if (!best || area < best.area) best = { ...candidate, area };
       }
     }
-    // A tall target card can cover every normal offset on a portrait chart.
-    // Try the edges of the measured panels for the compact signal. The flight
-    // still targets the unchanged orbital point, connected by a leader line.
-    if (signal && width <= 640 && (!best || cost(best.rect) > 0)) {
+    // On narrow charts a card or the zoom strip can cover every regular
+    // offset. Project the smallest label onto the measured edges. Prefer
+    // the nearest clear site while keeping the true destination unchanged.
+    if (width <= 640 && (!best || cost(best.rect) > 0)) {
       const variants = candidates(0, 0);
-      const icon = variants.find(option => option.placement.compact) ?? variants[0];
-      const { left, right, top, bottom } = icon.rect;
-      const xs = new Set([0, Math.ceil(margin - left), Math.floor(width - margin - right)]);
-      const ys = new Set([0, Math.ceil(margin - top), Math.floor(height - margin - bottom)]);
-      for (const box of obstacles) {
-        xs.add(Math.floor(box.left - right - gap)).add(Math.ceil(box.right - left + gap));
-        ys.add(Math.floor(box.top - bottom - gap)).add(Math.ceil(box.bottom - top + gap));
-      }
+      const compact = variants.filter(v => v.placement.compact);
+      const bare = compact.filter(v => v.placement.bare);
+      const options = bare.length ? bare : compact.length ? compact : variants;
+      const boundaries = [...obstacles, ...placed.map(entry => entry.rect)];
       let nearest = Infinity;
-      for (const dx of xs) for (const dy of ys) {
-        const distance = dx * dx + dy * dy;
-        if (distance >= nearest) continue;
-        const rect = { left: left + dx, right: right + dx, top: top + dy, bottom: bottom + dy };
-        if (!allowed(rect) || cost(rect) > 0) continue;
-        nearest = distance;
-        best = { rect, placement: { ...icon.placement, dx, dy }, area: 0 };
+      for (const icon of options) {
+        const { left, right, top, bottom } = icon.rect;
+        const xs = new Set([0, Math.ceil(margin - left), Math.floor(width - margin - right)]);
+        const ys = new Set([0, Math.ceil(margin - top), Math.floor(height - margin - bottom)]);
+        for (const box of boundaries) {
+          xs.add(Math.floor(box.left - right - gap)).add(Math.ceil(box.right - left + gap));
+          ys.add(Math.floor(box.top - bottom - gap)).add(Math.ceil(box.bottom - top + gap));
+        }
+        for (const dx of xs) for (const dy of ys) {
+          const distance = dx * dx + dy * dy;
+          if (distance >= nearest || left + dx < margin || right + dx > width - margin) continue;
+          const rect = { left: left + dx, right: right + dx, top: top + dy, bottom: bottom + dy };
+          if (!allowed(rect)) continue;
+          const area = cost(rect);
+          if (area > 0 && best && area >= best.area) continue;
+          if (!area) nearest = distance;
+          best = { rect, placement: { ...icon.placement, dx, dy }, area };
+        }
       }
     }
     // Best spot only misses the breathing gap: no collision. No allowed spot at all: it stays put and counts.
@@ -725,7 +732,7 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
     const variants: (readonly [boolean, number])[] = marker.compactWidth === undefined ? [[false, w]]
       : input.preferCompact ? [[true, narrow], [false, w]] : [[false, w], [true, narrow]];
     choose(marker.id, (dx, dy) => variants.map(([compact, half]) => ({ placement: { side: "right" as const, compact, dx, dy },
-      rect: { left: centre.x + dx - half, right: centre.x + dx + half, top: centre.y + dy - h, bottom: centre.y + dy + h } })), true);
+      rect: { left: centre.x + dx - half, right: centre.x + dx + half, top: centre.y + dy - h, bottom: centre.y + dy + h } })));
   }
   return { placements, rects: placed, collisions };
 }

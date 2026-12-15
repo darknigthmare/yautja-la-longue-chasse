@@ -335,3 +335,18 @@ test("portrait signals clear a target card even beyond the usual label offsets",
   const covered = [{ left: 0, top: 0, right: 320, bottom: 844 }];
   assert.ok(hud.stellarLabelLayoutV1({ ...input, occluders: covered }).collisions > 0);
 });
+
+test("the route to Naraka stays reachable below a stacked navigation bar and zoom strip", () => {
+  const occluders = [
+    { left: 0, right: 320, top: 0, bottom: 194 },
+    { left: 12, right: 290, top: 198, bottom: 246 },
+    { left: 12, right: 308, top: 590, bottom: 828 },
+  ];
+  const sector = { id: "naraka", x: 50, y: 18, width: 168, compactWidth: 135, anchor: 33, height: 64, locked: false };
+  const layout = hud.stellarLabelLayoutV1({ stage: { width: 320, height: 844 }, framing: { scale: 1, x: 0, y: 0 },
+    zoom: 1, nodes: [sector], markers: [], occluders, preferCompact: true });
+  assert.equal(layout.collisions, 0);
+  assert.ok(layout.rects[0].rect.top > 246);
+  assert.ok(layout.rects[0].rect.bottom < 590);
+  assert.ok(hud.stellarLabelNeedsLeaderV1(layout.placements.naraka));
+});
