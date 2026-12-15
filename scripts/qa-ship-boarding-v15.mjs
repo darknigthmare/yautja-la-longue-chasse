@@ -33,7 +33,8 @@ const sourceFiles = [
   "app/game/systems/spaceTravelBoardingV1.ts", "app/game/systems/spaceRoutesV159.ts", "app/game/save.ts",
   "app/game/systems/shipBoardingCampaignSettlementV15.ts", "app/game/systems/shipBoardingCrewEligibilityV6.ts",
   "app/game/systems/shipBoardingCrewV6.ts", "app/game/systems/shipBoardingCaptivesV10.ts",
-  "app/game/systems/shipBoardingJournalV2.ts", "app/game/systems/planetInsertion.ts",
+  "app/game/systems/shipBoardingCargoLogV19.ts", "app/game/shipBoardingArtV16.ts",
+  "app/game/systems/shipBoardingV1.ts", "app/game/systems/shipBoardingJournalV2.ts", "app/game/systems/planetInsertion.ts",
   "app/game/systems/companionResidence.ts", "scripts/fixtures/ship-boarding-campaign-v15.ts",
   "scripts/fixtures/ship-boarding-v15.tsx", "scripts/qa-ship-boarding-v15.mjs",
 ];
@@ -150,7 +151,7 @@ async function whileHolding(intent, predicate, timeout = 45_000) {
   await page.mouse.down();
   try { await waitState(predicate, timeout); } finally { await page.mouse.up(); }
 }
-async function reachReturn() {
+async function reachReturn(copyCargo = false) {
   await waitState(() => window.qa.prepareExtraction());
   await page.locator("canvas").first().focus();
   await page.keyboard.press("e");
@@ -160,6 +161,21 @@ async function reachReturn() {
   await page.locator('[data-ship-boarding-v1="escape"] [data-boarding-native-hud-v13]').waitFor();
   await waitState(() => window.qa.observe().session?.phase === "return" && !window.qa.observe().paused);
   await identity();
+  const before = await disk();
+  assert.ok((await observe()).session.escape.cargoLogV19);
+  if (copyCargo) {
+    await waitState(() => window.qa.arrangeCargoReader());
+    await page.locator('[data-native-intent="copy-cargo-log"]').waitFor();
+    await screenshot("00-native-cargo-log-reader");
+    await whileHolding("copy-cargo-log", () => window.qa.observe().session.escape.cargoLogV19.copiedAt !== null);
+    const copied = await disk();
+    const log = copied.checkpoint.nativeV14.snapshot.checkpoint.boardingReturnV13.escape.cargoLogV19;
+    assert.ok(log.copiedAt > 0);
+    assert.deepEqual(copied.journal, before.journal);
+    assert.deepEqual(copied.routes, before.routes);
+    assert.equal((await observe()).blocked, false);
+    await identity();
+  }
   console.log("V15: confirmed native return; waiting for physical arrangement within elapsed bound");
   await waitState(() => window.qa.arrangeHatch());
   console.log("V15: hatch pose reached; using native captive release and embarkation");
@@ -176,7 +192,12 @@ async function reachReturn() {
   assert.equal(sealed.session.escape.captivesV10[0].status, "embarked");
   assert.equal(sealed.session.escape.status, "running");
   assert.equal(sealed.session.escape.shipSeparation, 0);
-  assert.equal((await disk()).checkpoint.nativeV14.phase, "return");
+  const atHatch = await disk();
+  assert.equal(atHatch.checkpoint.nativeV14.phase, "return");
+  assert.deepEqual(atHatch.journal, before.journal);
+  assert.deepEqual(atHatch.routes, before.routes);
+  assert.equal(await page.evaluate(() => window.qa.terminalSamples.length), 0);
+  assert.equal(sealed.session.escape.cargoLogV19.copiedAt !== null, copyCargo);
   await identity();
   return sealed;
 }
@@ -231,7 +252,7 @@ let thrown = null, failureObservation = null;
 try {
   console.log("V15: eligible crew and native physical return; complete campaign write refusal and reconciliation");
   await open("success");
-  const sealed = await reachReturn();
+  const sealed = await reachReturn(true);
   await screenshot("01-native-return-passengers-embarked");
   const { before, first } = await finishRefused();
   await retryResult();
@@ -249,6 +270,9 @@ try {
   assert.deepEqual(await page.evaluate(() => window.qa.memory()), before, "owner has not acknowledged the unverified write");
   const writtenButUnconfirmed = await disk();
   const successEntry = assertSettled(writtenButUnconfirmed, before, first.result);
+  assert.equal(successEntry.cargoReceptionV19.copiedAt, sealed.session.escape.cargoLogV19.copiedAt);
+  assert.equal(successEntry.cargoReceptionV19.separation, sealed.session.escape.requiredSeparation);
+  assert.equal(successEntry.cargoReceptionV19.captiveHealth, sealed.session.escape.captivesV10[0].health);
   const confirmationBytes = await page.evaluate(() => window.qa.durableBytes());
   await retryResult();
   const confirmed = await page.evaluate(() => window.qa.terminalSamples.at(-1));
@@ -261,6 +285,7 @@ try {
   await page.locator('[data-ship-boarding-v1="departure"]').waitFor();
   await screenshot("03-return-confirmed-after-read-recovery");
   await page.locator("[data-boarding-cinematic-continue]").click();
+  assert.match(await page.locator("[data-boarding-cargo-reception-v19]").innerText(), /Copie du registre reçue/);
   await page.locator("[data-ship-boarding-continue]").click();
   await page.locator("[data-qa-campaign-summary]").waitFor();
   assert.equal(await page.evaluate(() => window.qa.finished.length), 1);
@@ -270,6 +295,9 @@ try {
   assert.deepEqual(await disk(), once, "duplicate terminal command cannot settle or credit the encounter again");
   await reloadSettled(once);
   await screenshot("04-successful-campaign-after-reload");
+  results.push({ test: "SYS02-R1-QA-020 / SYS19 native route contact only settles cargo log and passenger after real thrust",
+    status: "passed", cargo: successEntry.cargoReceptionV19, contactId: successEntry.contactId,
+    checkpointBeforeSeparation: sealed.session.escape.shipSeparation });
   results.push({ test: "actual eligible and installed triad, native passenger embarkation and manual thrust settle route, marks, journal, roster and checkpoint together",
     status: "passed", crewAtHatch: sealed.session.escape.crewV6.map(actor => ({ id: actor.id, health: actor.health, status: actor.status })),
     captiveAtHatch: sealed.session.escape.captivesV10[0].status, journal: successEntry, marksBefore: before.clanMarks,
@@ -380,7 +408,7 @@ try {
     fixture: fixtureInfo, results, errors, warnings, failures, missingAssets: [...missing],
     gitBlobAssetsServed: restoredAssets.size, screenshots,
     ...(thrown ? { failure: String(thrown), failureObservation } : {}),
-    scope: "Actual Handoff, native Canvas and shared production settlement/checkpoint/eligibility functions plus real writer, loader and exact receipt reconciliation. Campaign setup uses real ship, route, triad recruitment and berth refit reducers. Controlled objective/body/health poses respect real elapsed movement bounds; captive release, embarkation, hatch, thrust, fatal projectile and terminal UI use production code. Second page independently loads shared localStorage and commits the exact native receipt from the first and a real onward route action; this is ordered conflict validation with two owner realms and one played Canvas, not a simultaneous compare-and-swap proof or two complete campaigns played at once. The fixture owner mirrors the relevant GameClient receipt adapter; full GameClient closure integration is tested separately, not rendered here. No recruitment UI walkthrough, performance, touch/gamepad or artistic certification.",
+    scope: "Actual Handoff, native Canvas and shared production settlement/checkpoint/eligibility functions plus real writer, loader and exact receipt reconciliation. Campaign setup uses real ship, route, triad recruitment and berth refit reducers. Controlled objective, reader, hatch and health poses respect real elapsed movement bounds. Cargo copy, captive release, embarkation, hatch, thrust, fatal projectile and terminal UI use production code. Second page independently loads shared localStorage and commits the exact native receipt from the first and a real onward route action; this is ordered conflict validation with two owner realms and one played Canvas, not a simultaneous compare-and-swap proof or two complete campaigns played at once. The fixture owner mirrors the relevant GameClient receipt adapter; full GameClient closure integration is tested separately, not rendered here. No recruitment UI walkthrough, performance, touch/gamepad or artistic certification.",
   };
   const resultPath = path.join(qaRoot, "result.json");
   await fs.writeFile(resultPath, JSON.stringify(report, null, 2) + "\n");

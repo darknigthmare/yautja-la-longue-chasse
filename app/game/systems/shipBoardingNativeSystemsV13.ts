@@ -1,9 +1,10 @@
 import {
   BOARDING_REACTOR_DISARM_SECONDS_V5,
   cancelBoardingSabotageV3,
-  type BoardingEscapeInputV2,
   type BoardingEscapeStateV2,
 } from "./shipBoardingResolutionV2";
+import type { BoardingNativeInputV13 } from "./shipBoardingNativeSessionV13";
+import { stepBoardingCargoLogV19 } from "./shipBoardingCargoLogV19";
 
 /** Observations from the one live HuntCanvas step. This layer never moves an
  * actor, replays a projectile, heals a passenger or advances the native clock. */
@@ -11,6 +12,7 @@ export interface BoardingNativePhysicalV13 {
   progress: number;
   atHatch: boolean;
   atFloorConsole: boolean;
+  cargoLogVisibleV19?: boolean;
   stationary: boolean;
   integrity: number;
   energyPercent: number;
@@ -57,7 +59,7 @@ export function boardingNativePressureExposureV13(
  * authored hazards and actor health remain owned by the original Canvas. */
 export function stepBoardingNativeSystemsV13(
   state: BoardingEscapeStateV2,
-  input: BoardingEscapeInputV2 & { cancelSabotage?: boolean },
+  input: BoardingNativeInputV13,
   rawDt: number,
   physical: BoardingNativePhysicalV13,
 ): BoardingNativeSystemStepV13 {
@@ -149,6 +151,7 @@ export function stepBoardingNativeSystemsV13(
   if (next.integrity <= 0) return { state: { ...next, status: "lost",
     event: "La protection cède dans la coque hostile." }, pressureDamagePercent };
 
+  next = stepBoardingCargoLogV19(next, input, dt, physical.cargoLogVisibleV19 === true);
   const atHatch = physical.atHatch && physical.atFloorConsole && physical.stationary &&
     next.hatchAtV13 !== undefined && Math.abs(next.progress - next.hatchAtV13) <= 95;
   const crewAccounted = !next.crewV6 || next.crewV6.every(member =>

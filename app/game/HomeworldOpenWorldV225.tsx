@@ -282,7 +282,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     localRouteRef.current = route; localReplanTick.current = stateRef.current.tick; setLocalRoute(route);
     localIntentRef.current = next; setLocalIntent(next); preserve();
   };
-  const guideQuest = (target: RegionalQuestSiteV244 | RegionalQuestSiteV245) => {
+  const guideQuest = (target: Pick<RegionalQuestSiteV244 | RegionalQuestSiteV245, 'zoneId' | 'label' | 'x' | 'y'>) => {
     const zone = activeInstanceZoneV241(stateRef.current);
     if (zone?.id === target.zoneId) { chooseLocalWaypoint(target); return; }
     if (zone) {
@@ -915,7 +915,14 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           {mapTab === 'journal' && hud.questVersion === 244 && <HomeworldQuestPanelV244 world={hud}
             region={activeZone?.region ?? selectedRegion} disabled={suspended} onGuide={guideQuest} />}
           {mapTab === 'journal' && hud.questVersion === 245 && <HomeworldQuestPanelV245 world={hud}
-            region={activeZone?.region ?? selectedRegion} disabled={suspended} onGuide={guideQuest} />}
+            region={activeZone?.region ?? selectedRegion} disabled={suspended} onGuide={guideQuest}
+            guidance={activeZone ? localWaypoint && localProgress && {
+              label: localWaypoint.label, distance: localProgress.status === 'ready' ? localProgress.distance : null,
+              message: localProgress.status === 'arrived' ? 'Tu es au repère.' : localProgress.message,
+            } : waypoint && navigation && {
+              label: waypoint.label, distance: routeStatus === 'ready' ? routeDistance : null,
+              message: routeStatus === 'ready' && !transferStage ? navigation.message : routeMessage,
+            }} />}
           {mapTab === 'journal' && hud.huntsV242 && <HomeworldHuntJournalV242 hunts={hud.huntsV242} region={activeZone?.region ?? selectedRegion}
             zoneId={activeZone?.id} onGuide={target => { if (target.zoneId === activeZone?.id) chooseLocalWaypoint(target); }} />}
           {mapTab === 'journal' && hud.huntContentVersion === 243 && hud.huntContentV243 && <HomeworldHuntDiscoveryPanelV243

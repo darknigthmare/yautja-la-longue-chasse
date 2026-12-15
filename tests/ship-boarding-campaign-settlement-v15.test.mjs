@@ -15,6 +15,10 @@ export { makeGameState, resultFor, persistencePayloadFor, beginBoardingDecisionV
   boardingDecisionReportV13, beginBoardingReturnV13, stepBoardingNativeReturnV13,
   hurtPlayer, damageEnemy, finishTrophyExtraction, addHonor, defenselessKillViolationV1, HUNT_HONOR_CODE };
 export * from "./systems/shipBoardingCampaignSettlementV15";
+export { retryBoardingNativeCheckpointV13, deserializeActiveHuntCheckpoint, restoreCheckpoint };
+export const setCheckpointWriter = (state, writer) => boardingNativePersistenceV13.set(state, writer);
+export * from "./systems/shipBoardingCargoLogV19";
+export { inspectShipBoardingJournalV2 } from "./systems/shipBoardingJournalV2";
 export { settleBoardingBiomaskV3 } from "./systems/biomaskBoardingV3";
 export * from "./systems/shipBoardingCampaignCheckpointV14";
 export * from "./systems/shipBoardingNativeResumeV13";
@@ -103,14 +107,18 @@ function decision(f, successful = false) {
   checkpoint(f);
   return f;
 }
-function returning(f, successful = false) {
+function returning(f, successful = false, cargoDecision) {
   decision(f, successful);
   const initial = r.prepareBoardingReturnV2(f.authored.briefing.decks, f.contact.seed, "stealth",
     f.base.hostileAlertsV2 ?? 0, f.base.exitVitalsV2, f.base.survivingHostilesV3 ?? [], f.base.exitPositionV3,
     100, f.report.boardingWorldHazardsV5, f.state.elapsed, f.base.boardingCrewWitnessV6,
     f.report.boardingWorldGeometryV7, f.base.boardingCaptivesWitnessV10);
+  if (cargoDecision) {
+    initial.cargoLogV19 = r.prepareBoardingCargoLogV19(f.authored);
+    assert.ok(initial.cargoLogV19);
+  }
   assert.equal(r.beginBoardingReturnV13(f.state, plain({ id: 1,
-    decision: successful ? "leave" : "withdraw", initial })), true);
+    decision: cargoDecision ?? (successful ? "leave" : "withdraw"), initial })), true);
   checkpoint(f);
   return f;
 }
@@ -424,4 +432,145 @@ test("V15 keeps legacy solo contacts and V2 return archives compatible without c
   assert.equal(legacy.version, 2);
   const historical = { ...f.save, spaceBoardingResumeV4: legacy };
   assert.equal(prepare(historical, r.createBoardingResultFixtureV15(historical), f.contact).accepted, true);
+});
+
+// SYS19 controls poses only. Holds, the shared carry slot, committed copies,
+// loss and separation are all run by the native return and campaign owner.
+function cargoTick(f, input = {}) {
+  f.state.elapsed += .1;
+  r.stepBoardingNativeReturnV13(f.state, f.authored.mission, f.configuration.difficulty, plain(input), .1,
+    report => { f.finalReport = report; });
+}
+function cargoPose(f, x) {
+  const { player, world } = f.state;
+  f.state.elapsed += 20;
+  Object.assign(player, { x: x - player.width / 2, y: world.floorY - player.height,
+    velocityX: 0, velocityY: 0, climbing: false, grounded: true });
+}
+const cargoAt = f => f.state.world.width - f.state.boardingReturnV13.escape.cargoLogV19.at;
+function cargoDepart(f, takePassenger) {
+  cargoPose(f, f.state.insertion.origin.x);
+  if (!takePassenger) cargoTick(f, { leaveCaptives: true });
+  for (let frame = 0; frame < 40 && !f.state.boardingReturnV13.escape.hatchSealed; frame++)
+    cargoTick(f, { interact: true });
+  const sealed = f.state.boardingReturnV13.escape;
+  assert.equal(sealed.hatchSealed, true);
+  assert.equal(sealed.status, "running");
+  assert.equal(f.finalReport, undefined, "the hatch alone cannot issue a receipt");
+  checkpoint(f);
+  assert.throws(() => r.resolveBoardingWithdrawalV3(f.base, "stealth", sealed));
+  for (let frame = 0; frame < 100 && !f.finalReport; frame++) cargoTick(f, { forward: true });
+  assert.ok(f.finalReport);
+  const { escape, decision } = f.state.boardingReturnV13;
+  assert.equal(escape.status, "docked");
+  const final = r.shipBoardingOutcomeV1(f.finalReport, "attack");
+  return decision === "withdraw" ? r.resolveBoardingWithdrawalV3(final, "stealth", escape)
+    : r.resolveBoardingDepartureV2(final, decision, "stealth", escape);
+}
+
+test("SYS19 cargo copy requires the original deck, free hands, a stationary hold and a durable checkpoint", () => {
+  const f = returning(nativeFixture(false), false, "withdraw");
+  assert.equal(r.prepareBoardingCargoLogV19({ ...f.authored, captivesV10: [] }), undefined);
+  for (const change of [{ direction: "defence" }, { classFallback: true }, { shipClassId: "unknown" }, { decks: [] }])
+    assert.equal(r.prepareBoardingCargoLogV19({ ...f.authored, briefing: { ...f.authored.briefing, ...change } }), undefined);
+  const read = { copyCargoLog: true }, log = () => f.state.boardingReturnV13.escape.cargoLogV19;
+  cargoPose(f, cargoAt(f) + 60);
+  cargoTick(f, read);
+  assert.equal(log().holdSeconds, 0);
+  cargoPose(f, cargoAt(f));
+  f.state.player.grounded = false;
+  cargoTick(f, read);
+  assert.equal(log().holdSeconds, 0);
+  f.state.player.grounded = true;
+  cargoTick(f, read);
+  assert.ok(log().holdSeconds > 0);
+  f.state.player.velocityX = 25;
+  cargoTick(f, read);
+  assert.equal(log().holdSeconds, 0);
+  f.state.player.velocityX = 0;
+  cargoTick(f, read);
+  cargoTick(f);
+  assert.equal(log().holdSeconds, 0, "release cancels the hold");
+  const before = checkpoint(f);
+  let attempts = 0;
+  r.setCheckpointWriter(f.state, () => { if (++attempts === 1) return false; checkpoint(f); return true; });
+  for (let i = 0; i < 24 && log().copiedAt === null; i++) cargoTick(f, read);
+  assert.equal(f.state.boardingCheckpointBlockedV13, true);
+  assert.equal(f.state.paused, true);
+  assert.deepEqual(f.save.spaceBoardingResumeV4, before);
+  assert.equal(r.retryBoardingNativeCheckpointV13(f.state), true);
+  assert.equal(attempts, 2);
+  assert.equal(f.state.paused, true);
+  const copy = plain(log());
+  assert.equal(copy.copiedAt, f.state.elapsed);
+  const saved = f.save.spaceBoardingResumeV4;
+  const decoded = r.deserializeActiveHuntCheckpoint(saved.nativeV14.snapshot, f.authored.level);
+  assert.ok(decoded);
+  f.state = r.restoreCheckpoint(f.state, decoded.checkpoint, "resume");
+  assert.deepEqual(log(), copy);
+  f.state.paused = false;
+  for (const change of [{ at: copy.at + 15 }, { copiedAt: null, holdSeconds: 0 }, { version: 2 }]) {
+    f.state.boardingReturnV13.escape.cargoLogV19 = plain({ ...copy, ...change });
+    const payload = r.persistencePayloadFor(f.state);
+    assert.equal(payload && r.prepareShipBoardingNativeCheckpointV14(f.save, f.contact,
+      "stealth", f.configuration, f.base, payload), null);
+  }
+  f.state.boardingReturnV13.escape.cargoLogV19 = copy;
+  const result = cargoDepart(f, false);
+  assert.equal(result.outcome, "withdrawn");
+  assert.equal(result.cargoReturnV19.copiedAt, copy.copiedAt);
+  assert.equal(result.cargoReturnV19.captiveHealth, null);
+  for (const change of [{ separation: 0 }, { copiedAt: null }, { captiveHealth: 60 },
+    { elapsed: saved.nativeV14.elapsed }]) {
+    const fake = { ...result, cargoReturnV19: { ...result.cargoReturnV19, ...change } };
+    assert.equal(prepare(f.save, fake, f.contact).accepted, false);
+  }
+  const settlement = prepare(f.save, result, f.contact);
+  assert.equal(settlement.accepted, true, settlement.message);
+  const target = storage(), next = plain({ ...f.save, ...settlement.patch });
+  assert.equal(r.writeSaveWithStatus(next, target, key).persisted, true);
+  const loaded = r.loadSaveWithStatus(target, key).save;
+  const journal = loaded.spaceBoardingJournalV2, entry = journal.entries.at(-1);
+  assert.equal(entry.cargoReceptionV19.copiedAt, copy.copiedAt);
+  assert.equal(entry.captivesMissingV10, 1);
+  assert.equal(entry.captivesDeadV10, 0);
+  assert.deepEqual(loaded.inventory, f.save.inventory);
+  assert.equal(prepare(loaded, result, f.contact).accepted, false);
+  const inspected = r.inspectShipBoardingJournalV2(journal, owner);
+  assert.equal(inspected.status, "valid");
+  inspected.state.entries.at(-1).cargoReceptionV19.captiveHealth = 50;
+  assert.equal(entry.cargoReceptionV19.captiveHealth, null, "journal inspection isolates nested receipts");
+  assert.equal(r.inspectShipBoardingJournalV2(inspected.state, owner).status, "invalid-save");
+});
+
+test("SYS19 / SYS02-R1-QA-044 wounded arrival on a damaged boarding scene grants no second ship or crew member", () => {
+  const f = returning(nativeFixture(false), true, "claim");
+  const captive = f.state.boardingCaptivesV10[0];
+  const damagedCover = f.state.world.covers.find(cover => cover.destructible);
+  assert.ok(damagedCover);
+  f.state.brokenPillarIds.add(damagedCover.id);
+  cargoPose(f, captive.x + captive.width / 2);
+  assert.equal(r.hurtBoardingCaptiveV12(captive, captive.health), true);
+  cargoTick(f, { carryCaptive: true });
+  assert.equal(f.state.boardingReturnV13.escape.captivesV10[0].status, "carried");
+  cargoPose(f, cargoAt(f));
+  for (let i = 0; i < 24; i++) cargoTick(f, { copyCargoLog: true });
+  assert.equal(f.state.boardingReturnV13.escape.cargoLogV19.holdSeconds, 0);
+  checkpoint(f);
+  const result = cargoDepart(f, true);
+  assert.equal(result.shipFate, "prize");
+  const settled = prepare(f.save, result, f.contact);
+  assert.equal(settled.accepted, true, settled.message);
+  const entry = settled.patch.spaceBoardingJournalV2.entries.at(-1);
+  assert.equal(entry.captivesRescuedV10, 1);
+  assert.equal(entry.cargoReceptionV19.captiveId, captive.id);
+  assert.equal(entry.cargoReceptionV19.captiveHealth, 0);
+  assert.equal(entry.cargoReceptionV19.copiedAt, null);
+  assert.match(r.boardingCargoReceptionLabelV19(entry.cargoReceptionV19), /soins requis/);
+  assert.deepEqual(Object.keys(settled.patch).sort(),
+    ["profile", "spaceBoardingJournalV2", "spaceBoardingResumeV4", "spaceRoutesV159"]);
+  const next = plain({ ...f.save, ...settled.patch });
+  assert.deepEqual(next.shipAcquisitionV89, f.save.shipAcquisitionV89);
+  assert.deepEqual(r.spacePersonalShipV159(next), r.spacePersonalShipV159(f.save));
+  assert.deepEqual(next.expeditionRoster, f.save.expeditionRoster);
 });

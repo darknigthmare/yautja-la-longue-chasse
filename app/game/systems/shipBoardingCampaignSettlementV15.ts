@@ -6,6 +6,7 @@ import { matchingAuthoredBoardingCaptivesV10, validBoardingCaptivesOutcomeV10,
 import { eligibleShipBoardingCrewV6 } from "./shipBoardingCrewEligibilityV6";
 import { validBoardingCrewOutcomeV6 } from "./shipBoardingCrewV6";
 import { appendShipBoardingJournalV2, inspectShipBoardingJournalV2 } from "./shipBoardingJournalV2";
+import type { BoardingNativeSessionV13 } from "./shipBoardingNativeSessionV13";
 import type { ShipBoardingNativeResumeV14 } from "./shipBoardingNativeResumeV14";
 import { matchingShipBoardingResumeV4 } from "./shipBoardingResumeV4";
 import { createIntegratedShipBoardingV14 } from "./shipBoardingLayoutV14";
@@ -87,6 +88,20 @@ function nativeResultMatchesV15(resume: ShipBoardingNativeResumeV14, result: Shi
         !result.boardingCaptivesOutcomeV10?.missing.some(id => id === actor.id) ||
         actor.status === "dead" && !result.boardingCaptivesOutcomeV10?.dead.some(id => id === actor.id))) return false;
   if (result.outcome === "lost") return result.returnedToAirlock === false;
+  const saved = (session as unknown as BoardingNativeSessionV13).escape!;
+  const cargo = result.cargoReturnV19;
+  if (saved.cargoLogV19) {
+    // At sealing the bodies stop ticking. The elapsed time must cover at
+    // least the remaining trip at maximum thrust for this hull.
+    const actor = saved.captivesV10?.[0];
+    const maxSpeed = 345 * (.55 + .45 * saved.playerHullPercent / 100);
+    if (!cargo || !actor || !witness || Object.keys(cargo).sort().join("|") !== "captiveHealth|copiedAt|elapsed|separation" ||
+        cargo.copiedAt !== saved.cargoLogV19.copiedAt || cargo.separation !== saved.requiredSeparation ||
+        !finite(cargo.elapsed, resume.nativeV14.elapsed, 100_000) ||
+        (cargo.elapsed - resume.nativeV14.elapsed) * maxSpeed + .01 < cargo.separation - saved.shipSeparation ||
+        cargo.captiveHealth !== (actor.status === "embarked" ? actor.health : null) ||
+        actor.health !== witness.actors[0]?.health || witness.actors[0].status !== captives[0].status) return false;
+  } else if (cargo !== undefined) return false;
   // Sealing is durably acknowledged in a running frame, before the later
   // separation frame may finish. It fixes who is actually aboard the ship.
   if (result.returnedToAirlock !== true || escape.hatchSealed !== true ||
@@ -125,6 +140,9 @@ function prepare(
     patch: { spaceRoutesV159: route.state }, clanMarksDelta: route.clanMarksDelta };
 
   const result = resolution.result;
+  if (Object.hasOwn(result, "cargoReturnV19") && (resume?.version !== 3 || resume.nativeV14.phase !== "return" ||
+      !result.cargoReturnV19 || result.outcome === "lost" || !result.returnedToAirlock))
+    return refuse("Retour de soute sans séparation confirmée pour ce contact.");
   const crewWitness = result.boardingCrewWitnessV6;
   const crewReceipt = result.boardingCrewOutcomeV6;
   if (!validBoardingCrewOutcomeV6(crewWitness, crewReceipt, result.returnedToAirlock === true))

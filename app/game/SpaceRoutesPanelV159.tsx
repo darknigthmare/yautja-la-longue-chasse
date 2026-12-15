@@ -6,6 +6,7 @@ import { W3S18RoutePostContext } from "./W3S18RoutePostContext";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
+import { boardingCargoReceptionLabelV19 } from "./systems/shipBoardingCargoLogV19";
 import type { ShipBoardingJournalEntryV2 } from "./systems/shipBoardingJournalV2";
 import SpaceRescueHomingPanelR1E from "./SpaceRescueHomingPanelR1E";
 import SpaceRescueSortiePanelR1EB from "./SpaceRescueSortiePanelR1EB";
@@ -26,6 +27,7 @@ import {
   spaceRoutesFromV159,
   spaceSystemNameV159,
   spaceLegacyTripV159,
+  returnSteeringRefusalV159,
   spaceHullForPersonalShipV159,
   createSpaceRoutesV159,
   currentRescueSortieReadoutR1EE,
@@ -352,12 +354,17 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
                 : returnV1.phase === "burn" ? "Poussée du segment" : "Freinage final"}.
                 {" "}Écart : {returnV1.lateral} · Poussée : {returnV1.speed}/2
                 {" "}· Reculs de sécurité : {returnV1.setbacks}</p>
+              {returnV1.setbacks > 0 && <p role="status">
+                Propulseur latéral endommagé. Pendant ce repli, tu peux seulement corriger vers la balise.
+                {returnV1.phase === "align" && (returnV1.lateral === 0 ? " Confirme l’axe." :
+                  returnV1.lateral > 0 ? " Corrige à gauche." : " Corrige à droite.")}
+              </p>
               <div className={styles.choices}>
                 {returnV1.phase === "align" && (
                   <>
-                    <button type="button" className="ghost-button" disabled={disabled || returnV1.lateral <= -2}
+                    <button type="button" className="ghost-button" disabled={disabled || !!returnSteeringRefusalV159(returnV1, -1)}
                       onClick={() => run({ kind: "return-steer", direction: -1 })}>Corriger à gauche</button>
-                    <button type="button" className="ghost-button" disabled={disabled || returnV1.lateral >= 2}
+                    <button type="button" className="ghost-button" disabled={disabled || !!returnSteeringRefusalV159(returnV1, 1)}
                       onClick={() => run({ kind: "return-steer", direction: 1 })}>Corriger à droite</button>
                     <button type="button" className="alien-button" disabled={disabled || returnV1.lateral !== 0}
                       onClick={() => run({ kind: "return-align" })}>Confirmer l&apos;axe de retour</button>
@@ -490,6 +497,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
                   · {entry.captivesMissingV10} resté(s) à bord
                   {entry.captivesDeadV10 ? <> · {entry.captivesDeadV10} décès confirmé(s)</> : null}
                 </>}
+                {entry.cargoReceptionV19 && <span data-boarding-cargo-reception-v19> · {boardingCargoReceptionLabelV19(entry.cargoReceptionV19)}</span>}
               </span>
             </li>)}
         </ol>

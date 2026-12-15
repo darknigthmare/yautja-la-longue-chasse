@@ -1,4 +1,5 @@
 import type { ShipBoardingResultV1 } from "./shipBoardingV1";
+import { CARGO_LOG_CAPTIVE_V19, CARGO_LOG_SECONDS_V19, cargoLogInReachV19 } from "./shipBoardingCargoLogV19";
 import type { ShipBoardingResumeV4 } from "./shipBoardingResumeV4";
 import { BOARDING_REACTOR_DISARM_SECONDS_V5 } from "./shipBoardingResolutionV2";
 import { validBoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
@@ -125,7 +126,7 @@ export function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decisi
     "disarmHoldSecondsV5", "reactorDisarmedV5",
     "nativeHazardsV5", "nativeElapsedV5", "nativeDamageRemainderV5", "crewV6",
     "returnWorldV7", "returnBodyV7", "returnDamageRemainderV7", "captivesV10",
-    ...(nativeHatch ? ["hatchAtV13"] : []),
+    ...(nativeHatch ? ["hatchAtV13", "cargoLogV19"] : []),
   ].filter(key => key in raw);
   if (!exact(raw, [...keys, ...optionalV5]) || raw.status !== "running" || raw.approach !== approach ||
       !include(["return", "sabotage"], raw.mission) ||
@@ -368,6 +369,23 @@ export function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decisi
           !finite(cycle.phaseSeconds, -100_000, 100_000))) return false;
       nativeIds.add(native.id);
     }
+  }
+  if (Object.hasOwn(raw, "cargoLogV19")) {
+    const log = raw.cargoLogV19;
+    if (!isObj(log) || !exact(log, ["version", "at", "holdSeconds", "copiedAt"]) || log.version !== 1 ||
+        !finite(log.at, 0, raw.distance) || !finite(log.holdSeconds, 0, CARGO_LOG_SECONDS_V19) ||
+        !finite(raw.nativeElapsedV5, log.holdSeconds, 100_000) ||
+        !Array.isArray(raw.captivesV10) || raw.captivesV10.length !== 1 ||
+        raw.captivesV10[0].id !== CARGO_LOG_CAPTIVE_V19 ||
+        !route.some(deck => deck.kind === "cargo-bay" && deck.from <= Number(log.at) && deck.to > Number(log.at)))
+      return false;
+    const escape = raw as unknown as BoardingEscapeStateV2;
+    if (log.copiedAt === null) {
+      if (log.holdSeconds >= CARGO_LOG_SECONDS_V19 || (log.holdSeconds > 0 && !cargoLogInReachV19(escape))) return false;
+    } else if (log.holdSeconds !== CARGO_LOG_SECONDS_V19 ||
+        !finite(log.copiedAt, CARGO_LOG_SECONDS_V19, raw.nativeElapsedV5) ||
+        Math.abs(raw.progress - log.at) > 2000 * (raw.nativeElapsedV5 - log.copiedAt) + 144 ||
+        (log.copiedAt === raw.nativeElapsedV5 && !cargoLogInReachV19(escape))) return false;
   }
   const hazards = raw.hazards;
   if (!Array.isArray(hazards) || hazards.length > 35) return false;

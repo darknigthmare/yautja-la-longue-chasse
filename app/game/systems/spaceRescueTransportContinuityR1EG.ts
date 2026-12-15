@@ -1,6 +1,6 @@
 import type {SaveGame} from '../types';
 import type {RescueSortieRecordR1EB} from './spaceRescueSortieR1EB';
-import {currentSpaceRescueMissionR1EF} from './spaceRescuePresenceR1EF';
+import {currentSpaceRescueMissionR1EF, rescueRankChangeRefusalR1EF} from './spaceRescuePresenceR1EF';
 import {RESCUE_TRANSPORT_PRICE_R1EG} from './spaceRescueTransportR1EG';
 
 type TransportCampaign = Pick<SaveGame,
@@ -21,7 +21,8 @@ const isPrefix = (before:RescueSortieRecordR1EB, after:RescueSortieRecordR1EB) =
 export function spaceRescueTransportSuccessorR1EG(
   previous:TransportCampaign, next:TransportCampaign,
 ):boolean {
-  if (previous.createdAt !== next.createdAt) return false;
+  if (previous.createdAt !== next.createdAt ||
+      rescueRankChangeRefusalR1EF(previous, previous.profile.rankId, next.profile.rankId)) return false;
   const before = previous.spaceRoutesV159?.rescueSortieLogR1EB ?? [];
   const after = next.spaceRoutesV159?.rescueSortieLogR1EB ?? [];
   let newContracts = 0;
