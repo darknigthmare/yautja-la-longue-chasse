@@ -94,6 +94,8 @@ import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
 import meteoSaisonsJson from "./data/islesMeteoSaisonsV1.json";
+import {createIslesFilV1, exportIslesFilV1, ISLES_FIL_RULES_V1, islesFilVueV1, stepIslesFilV1, type IslesFilEvenementV1, type IslesFilVueV1} from "./isles/islesFilDeChasseV1";
+import {IslesFilDeChassePanelV1} from "./isles/IslesFilDeChassePanelV1";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import verticaliteJson from "./data/islesVerticaliteV1.json";
@@ -532,6 +534,8 @@ interface HudV1 {
     mission: string | null; fog: number; flash: boolean; altitude: number;
     /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
     saison?: string; saisonTeinte?: string; sol?: string;
+    /** ISLES-LOT-N (GD1, GD7, GD9): the view of the drawer « Fil de chasse » (free hunt of the archipelago only). */
+    fil?: IslesFilVueV1;
     stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
     /** G at a doorway: entering a place below or inside, or going out. */
     doorway: string | null; fragment: boolean;
@@ -810,6 +814,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     </div>}
     {hud&&!photo&&<IslesBiomaskHudV1 hud={hud} presentation={presentation} cloakMax={cloak.capacity} accessibility={hunter.settings.huntAccessibility}/>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
+    {hudDrawer==="fil"&&hud?.world?.fil?<IslesFilDeChassePanelV1 value={hud.world.fil} onClose={()=>setHudDrawer(null)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>:null}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {hud?.world?.saisonTeinte ? <div className={styles.saison} data-isles-saison={hud.world.saison} aria-hidden="true" style={{"--isles-saison": hud.world.saisonTeinte} as CSSProperties} /> : null}
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
@@ -1774,6 +1779,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     /** ISLES-LOT-D (GD8): seconds of play the in-game seasons count (islesMeteoSaisonsV1), kept by the profile. */
     let saisonSeconds = worldProfile?.saisonsV1?.seconds ?? 0;
+    /** ISLES-LOT-N (GD1, GD7, GD9): the thread of the hunt (islesFilDeChasseV1): the three loops, the hunt under way and its
+     * time, the arcs born of the hunts. Its arcs are kept by the profile (`filV1`); the rest lasts the session. */
+    let fil = createIslesFilV1(worldProfile?.filV1 ?? null);
+    const filEvents: IslesFilEvenementV1[] = [], filToldKills = new WeakSet<object>();
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
     // The Bible suite (islesBibleSuiteHostV1): created from the profile's `bibleSuiteV1`; a profile without it is an older save.
@@ -2818,6 +2827,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const was = new Set(living.events.map(event => event.rule.id)), now = new Set(events.map(event => event.rule.id));
           const told = (id: string) => !islesSuite2IsSeasonFacetV1(id, seasonEventsJson as unknown as IslesSeasonEventsRulesV1);
           for (const event of events) if (!was.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.start);
+          for (const event of events) if (!was.has(event.rule.id) && told(event.rule.id)) filEvents.push({type: "worldEvent", id: event.rule.id, label: event.rule.label, island: event.rule.island});
           for (const event of living.events) if (!now.has(event.rule.id) && told(event.rule.id)) eventLog(event.rule.end);
           // The zones of the events that start or end are peopled again with their new tables (their calm people leave).
           const changed = [...events.filter(event => !was.has(event.rule.id)), ...living.events.filter(event => !now.has(event.rule.id))];
@@ -3029,6 +3039,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const at = zoneAt(legend.zone);
           if (at && Math.hypot(actor.x - at.x, actor.z - at.z) < 300 && !living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)) {
             living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+            filEvents.push({type: "legendarySeen", id: legend.id, label: legend.name});
             note("Une présence rôde : " + legend.name + ".");
           }
         });
@@ -3041,6 +3052,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (!islesSuite2LegendDueV1(ISLES_SUITE2_RULES_V1, legend, {island: islandId, taken: worldProfile.legendariesTaken, metToday, zone: at, hunter: actor,
             present: living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)}) || !at) return;
           living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+          filEvents.push({type: "legendarySeen", id: legend.id, label: legend.name});
           note("La saison amène un grand animal : " + legend.name + ".");
         });
         spent("fauna", faunaFrom);
@@ -3214,6 +3226,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             ? openExpiredIslesBossSpoilsV1(worldProfile, living.trophies, taken.state, seconds) : taken.state;
           if (taken.revealing && actor.cloaked) actor = {...actor, cloaked: false};
           for (const event of taken.events) {
+            if (event.type === "taken") filEvents.push({type: "trophyTaken", island: islandId});
+            if (event.type === "delivered") filEvents.push({type: "trophyDelivered", island: islandId, count: event.count});
             if (event.type === "taken") { note("Trophée pris : " + event.trophy.label + ". Rapportez-le à un repaire pour le garder."); sound.cue("trophy"); suiteOnboardingEvents.push({type: "trophy"}); }
             if (event.type === "picked") note("Trophées retrouvés : " + event.count + ".");
             if (event.type === "lost") note("Trophées perdus : " + event.count + ".");
@@ -3363,7 +3377,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                 if (lost.status) note(name + " : " + lost.status);
               }
             }
-            if (hit.killed && legend && worldProfile && !worldProfile.legendariesTaken.includes(legend.id)) { worldProfile.legendariesTaken.push(legend.id); worldDirty = true; note("Légendaire abattu : " + legend.name + "."); }
+            if (hit.killed && legend && worldProfile && !worldProfile.legendariesTaken.includes(legend.id)) { worldProfile.legendariesTaken.push(legend.id); worldDirty = true; filEvents.push({type: "legendaryTaken", id: legend.id}); note("Légendaire abattu : " + legend.name + "."); }
             // Honour of an animal as in the free hunt of Verdant: more with the blade, more when nobody sees the kill.
             const unseen = !living.people.people.some(person => !person.dead && person.seeing);
             // A forbidden kill (a young, a mother with young, a protected species) brings none of the honour of its species.
@@ -3592,6 +3606,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (event.type === "started" || event.type === "step" || event.type === "done") bibleEvents.push({type: "mission", mission: event.mission, status: event.type,
               ...(event.type === "step" ? {step: event.step} : {})});
             if (event.type === "started" && event.mission === siegeRules.mission.id) bibleEvents.push({type: "siege", status: "briefing"});
+            if (event.type === "started") filEvents.push({type: "missionStarted", id: event.mission, label: missionRules.list.find(item => item.id === event.mission)?.title ?? event.mission});
+            if (event.type === "done") filEvents.push({type: "missionDone", id: event.mission});
             if (event.type === "started") shareMission("started");
             else if (event.type === "step" && event.step > 0) shareMission("step");
             if (event.type === "done") {
@@ -3634,6 +3650,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const read = islesHuntReadV1(huntRules, huntSources, board, huntIsland);
             board = read.board;
             if (read.changed && read.contracts.length) suiteOnboardingEvents.push({type: "contractAccepted"});
+            if (read.changed && read.contracts.length) filEvents.push({type: "contractRead", island: huntIsland, count: read.contracts.length});
             note(!read.contracts.length ? "Aucun contrat gravé pour cette île aujourd’hui."
               : read.changed ? "Contrats du jour : " + read.contracts.map(contract => contract.text + " (" + contract.reward + ")").join(" · ") : "Contrats du jour déjà lus.");
           }
@@ -3642,12 +3659,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk,
               masked: maskWorn && vision !== "normal", eyeLevel: fpsControl.mode !== "isometric"});
             board = told.board;
+            for (const event of told.events) if (event.type === "done") filEvents.push({type: "contractDone", id: event.contract.id, label: event.contract.text});
             for (const event of told.events) note(event.type === "done" ? "Contrat rempli : " + event.contract.text + " Honneur + " + event.contract.reward + "."
               : "Contrat : " + event.contract.text + " " + event.progress + "/" + event.contract.count);
             if (told.honor) { living.honor += told.honor; worldProfile.honor += told.honor; worldDirty = true; }
             const claim = kill.person ? islesHuntClaimBountyV1(huntRules, worldProfile.bountiesClaimed, kill.person) : null;
             if (claim) {
               worldProfile.bountiesClaimed = claim.claimed; worldProfile.honor += claim.reward; living.honor += claim.reward; worldDirty = true;
+              filEvents.push({type: "bountyClaimed", id: claim.bounty.id});
               note("Prime : " + claim.bounty.name + " est tombé. Honneur + " + claim.reward + ".");
             }
           }
@@ -3658,6 +3677,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const leader = living.people.people.find(person => person.id === "prime:" + bounty.id);
             if (!leader && at && Math.hypot(actor.x - at.x, actor.z - at.z) < huntRules.bounties.spawnMeters) {
               for (const spawn of islesHuntBountySpawnsV1(huntRules, bounty, at)) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, spawn);
+              filEvents.push({type: "bountySeen", id: bounty.id, label: bounty.name});
             }
             const tick = Math.floor(seconds / huntRules.bounties.radioSeconds);
             if (leader && !leader.dead && tick !== huntRadioTick && Math.hypot(leader.x - actor.x, leader.z - actor.z) < huntRules.bounties.radioMeters) {
@@ -3667,6 +3687,33 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             }
           }
           if (board !== hunt) { hunt = board; worldProfile.archipelagoHunt = board; worldDirty = true; }
+        }
+        // ISLES-LOT-N (GD1, GD7, GD9): the thread of the hunt hears the kills of the step (a child is never told: the module drops it)
+        // and the facts gathered above; the arcs it opens or closes are told, and their honour and codex go to the profile.
+        if (worldProfile) {
+          for (const kill of bibleKills) {
+            if (filToldKills.has(kill)) continue;
+            filToldKills.add(kill);
+            filEvents.push({type: "kill", island: archipelago.placeAt(kill.x, kill.z)?.islandId ?? islandId, kind: kill.type, human: kill.kind === "person",
+              armed: kill.armed, seen: kill.seen, fault: kill.fault, child: kill.kind === "person" && !!(peopleRules.types[kill.type]?.child || peopleRules.types[kill.type]?.minor)});
+          }
+          const filHeard = filEvents.length;
+          const filOut = stepIslesFilV1(ISLES_FIL_RULES_V1, fil, {dt, day: Math.floor(worldHour() / 24), events: filEvents.splice(0), ile: id => islandNames.get(id) ?? id});
+          fil = filOut.state;
+          for (const out of filOut.sorties) {
+            if (out.type === "arcOuvert") note("Fil " + out.fil + " · " + out.titre + " : " + out.texte);
+            else if (out.type === "arcClos") {
+              if (out.texte) note(out.texte + (out.honneur ? " Honneur + " + out.honneur + "." : ""));
+              if (out.honneur) { worldProfile.honor += out.honneur; living.honor += out.honneur; }
+              if (out.codex && !worldProfile.codex.includes(out.codex)) worldProfile.codex.push(out.codex);
+            } else if (out.type === "chasseEngagee") eventLog("Chasse engagée : " + out.cible.label + " · " + out.minMinutes + "–" + out.maxMinutes + " min.");
+            else eventLog("Chasse close : " + out.texte);
+          }
+          // Written with the next save of the world, only when what is kept changed (heard facts, or arcs closed by time).
+          if (filHeard || filOut.sorties.length) {
+            const kept = exportIslesFilV1(fil);
+            if (JSON.stringify(kept) !== JSON.stringify(worldProfile.filV1 ?? null)) { worldProfile.filV1 = kept; worldDirty = true; }
+          }
         }
         // The grapple (islesHunterSwimGrappleV1): « . » throws the hook ahead, at the first roof, wall, rock or tree within reach; the winch
         // carries the hunter up to it. From the ground, from a wall or out of the water.
@@ -4684,6 +4731,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
             saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
             sol: place?.underground ? undefined : solEffet.label || undefined,
+            fil: worldProfile && living ? islesFilVueV1(ISLES_FIL_RULES_V1, fil, {day: Math.floor(worldHour() / 24), ile: id => islandNames.get(id) ?? id,
+              progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage},
+              contexte: {portes: living.trophies.carried.length, honneur: worldProfile.honor,
+                contratsOuverts: hunt ? hunt.accepted.filter(id => !hunt?.done.includes(id)).length : 0,
+                mission: missionRules.list.find(item => item.id === living.mission.id)?.title ?? null,
+                evenements: living.events.filter(event => event.rule.island === place?.islandId).map(event => event.rule.label)}}) : undefined,
             tide: place?.underground ? undefined : tide.label + " " + (tide.level >= 0 ? "+" : "−") + Math.abs(tide.level).toFixed(1) + " m",
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
             mission: (() => {
