@@ -317,3 +317,21 @@ test("the HUD stylesheet is a pure CSS module, as the Next production build requ
   const file = "app/game/StellarAtlasHudV1.module.css";
   await postcss([localByDefault({ mode: "pure" })]).process(fs.readFileSync(file, "utf8"), { from: file });
 });
+
+test("portrait signals clear a target card even beyond the usual label offsets", () => {
+  const occluders = [
+    { left: 12, right: 308, top: 70, bottom: 194 },
+    { left: 12, right: 308, top: 571, bottom: 828 },
+  ];
+  const marker = { id: "pelagos", x: 64, y: 84, width: 168, height: 44, compactWidth: 44 };
+  const input = { stage: { width: 320, height: 844 }, framing: { scale: 1, x: 0, y: 0 },
+    zoom: 1, nodes: [], markers: [marker], occluders };
+  const layout = hud.stellarLabelLayoutV1(input);
+  assert.equal(layout.collisions, 0);
+  assert.equal(layout.placements.pelagos.compact, true);
+  assert.equal(hud.stellarLabelNeedsLeaderV1(layout.placements.pelagos), true);
+  assert.ok(layout.rects[0].rect.bottom < occluders[1].top);
+  assert.equal(hud.stellarLabelLayoutV1({ ...input, occluders: [] }).placements.pelagos.dy, 0);
+  const covered = [{ left: 0, top: 0, right: 320, bottom: 844 }];
+  assert.ok(hud.stellarLabelLayoutV1({ ...input, occluders: covered }).collisions > 0);
+});

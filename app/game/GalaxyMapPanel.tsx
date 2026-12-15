@@ -1268,10 +1268,10 @@ export default function GalaxyMapPanel({
     const root = rootRef.current;
     if (!root || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => measureHudLayout());
-    root.querySelectorAll("[data-stellar-hud-bar], [data-stellar-drawer]").forEach(element => observer.observe(element));
+    root.querySelectorAll("[data-stellar-hud-bar], [data-stellar-drawer], [data-stellar-context-card]").forEach(element => observer.observe(element));
     observer.observe(root);
     return () => observer.disconnect();
-  }, [measureHudLayout]);
+  }, [measureHudLayout, cardLayoutKey]);
   const fitZoom = Math.min(mapZoom, STELLAR_CHART_FIT_V1.maxFitZoom);
   // Quantised anchor: the framing follows the ship in small steps, not every frame.
   const fitAnchorX = Math.round(mapAnchor.x / 2) * 2;
@@ -1410,6 +1410,17 @@ export default function GalaxyMapPanel({
                 />
               )}
 
+              {!orbitalDenial && orbitalEntries.map(({ signal, step }) => {
+                const placement = labelPlacements[signal.id];
+                if (!step || !placement || !stellarLabelNeedsLeaderV1(placement)) return null;
+                const source = zoomedPosition(step.position);
+                const dx = placement.dx / chartFraming.scale;
+                const dy = placement.dy / chartFraming.scale;
+                return <span key={"trail-" + signal.id} className={hudStyles.leader} aria-hidden="true"
+                  data-orbital-leader={signal.id}
+                  style={{ left: source.x + "%", top: source.y + "%", width: Math.round(Math.hypot(dx, dy)) + "px",
+                    rotate: Math.round(Math.atan2(dy, dx) * 180 / Math.PI) + "deg" }} />;
+              })}
               {!orbitalDenial && orbitalEntries.map(({ signal, step, near }) => step && (
                 <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
                   data-near={near} key={signal.id} disabled={orbitalControlsDisabled}

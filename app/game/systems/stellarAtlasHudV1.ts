@@ -654,7 +654,7 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
     for (const [ux, uy] of LABEL_DIRECTIONS) offsets.push([ux * ring * ringStep, uy * ring * ringStep]);
   }
   type Candidate = { placement: StellarLabelPlacementV1; rect: StellarRectV1 };
-  const choose = (id: string, candidates: (dx: number, dy: number) => Candidate[]) => {
+  const choose = (id: string, candidates: (dx: number, dy: number) => Candidate[], signal = false) => {
     let best: (Candidate & { area: number }) | null = null;
     for (const [dx, dy] of offsets) {
       for (const candidate of candidates(dx, dy)) {
@@ -662,6 +662,29 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
         const area = cost(inflate(candidate.rect));
         if (area === 0) { placements[id] = candidate.placement; placed.push({ id, rect: candidate.rect }); return; }
         if (!best || area < best.area) best = { ...candidate, area };
+      }
+    }
+    // A tall target card can cover every normal offset on a portrait chart.
+    // Try the edges of the measured panels for the compact signal. The flight
+    // still targets the unchanged orbital point, connected by a leader line.
+    if (signal && width <= 640 && (!best || cost(best.rect) > 0)) {
+      const variants = candidates(0, 0);
+      const icon = variants.find(option => option.placement.compact) ?? variants[0];
+      const { left, right, top, bottom } = icon.rect;
+      const xs = new Set([0, Math.ceil(margin - left), Math.floor(width - margin - right)]);
+      const ys = new Set([0, Math.ceil(margin - top), Math.floor(height - margin - bottom)]);
+      for (const box of obstacles) {
+        xs.add(Math.floor(box.left - right - gap)).add(Math.ceil(box.right - left + gap));
+        ys.add(Math.floor(box.top - bottom - gap)).add(Math.ceil(box.bottom - top + gap));
+      }
+      let nearest = Infinity;
+      for (const dx of xs) for (const dy of ys) {
+        const distance = dx * dx + dy * dy;
+        if (distance >= nearest) continue;
+        const rect = { left: left + dx, right: right + dx, top: top + dy, bottom: bottom + dy };
+        if (!allowed(rect) || cost(rect) > 0) continue;
+        nearest = distance;
+        best = { rect, placement: { ...icon.placement, dx, dy }, area: 0 };
       }
     }
     // Best spot only misses the breathing gap: no collision. No allowed spot at all: it stays put and counts.
@@ -702,7 +725,7 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
     const variants: (readonly [boolean, number])[] = marker.compactWidth === undefined ? [[false, w]]
       : input.preferCompact ? [[true, narrow], [false, w]] : [[false, w], [true, narrow]];
     choose(marker.id, (dx, dy) => variants.map(([compact, half]) => ({ placement: { side: "right" as const, compact, dx, dy },
-      rect: { left: centre.x + dx - half, right: centre.x + dx + half, top: centre.y + dy - h, bottom: centre.y + dy + h } })));
+      rect: { left: centre.x + dx - half, right: centre.x + dx + half, top: centre.y + dy - h, bottom: centre.y + dy + h } })), true);
   }
   return { placements, rects: placed, collisions };
 }
