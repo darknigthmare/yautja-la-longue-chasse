@@ -31,6 +31,22 @@ test("drawers: one side and one bottom at a time, Escape closes the latest first
   assert.equal(reduce(state, { type: "escape" }), state, "Escape with nothing open is a no-op");
 });
 
+test("drawers: a short screen keeps only the latest drawer", () => {
+  assert.equal(hud.stellarCompactHudV1(390), true);
+  assert.equal(hud.stellarCompactHudV1(hud.STELLAR_COMPACT_HEIGHT_V1), true);
+  assert.equal(hud.stellarCompactHudV1(720), false);
+  assert.equal(hud.stellarCompactHudV1(0), false, "an unmeasured stage is not compact");
+  const both = reduce(closed, { type: "open", id: "releve" }, { type: "open", id: "couloirs" });
+  const single = reduce(both, { type: "single" });
+  assert.deepEqual(single, { side: null, bottom: "couloirs", order: ["couloirs"] });
+  assert.equal(reduce(single, { type: "single" }), single, "unchanged identity");
+  const sideLast = reduce(closed, { type: "open", id: "couloirs" }, { type: "open", id: "capteurs" }, { type: "single" });
+  assert.deepEqual(sideLast, { side: "capteurs", bottom: null, order: ["capteurs"] });
+  assert.equal(reduce(closed, { type: "single" }), closed);
+  const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
+  assert.match(map, /stellarCompactHudV1\(hudLayout\.height\)/, "the map applies the compact rule to its measured stage");
+});
+
 test("drawers: toggle, close, outside click and unchanged identity", () => {
   let state = reduce(closed, { type: "toggle", id: "theatres" });
   assert.equal(state.side, "theatres");
@@ -176,12 +192,116 @@ test("chart framing: open drawers are insets, the stage edge counts, and the bes
   assert.ok(crowded.hidden <= hud.stellarHiddenPointCountV1({ stage, points, occluders: [top, side, bottom] }));
 });
 
+// Lot 3 fixture: the 1280×720 Oseris system with Relevé (right) and Couloirs
+// (bottom, beside it) open, measured in the browser (lot 2 capture 04).
+const oseris1280 = Object.freeze({
+  stage: { width: 1280, height: 720 },
+  occluders: [
+    { left: 12, top: 70, right: 528, bottom: 150 }, // place panel
+    { left: 680, top: 70, right: 1268, bottom: 122 }, // drawer rail
+    { left: 12, top: 158, right: 256, bottom: 204 }, // map scale
+    { left: 884, top: 158, right: 1268, bottom: 708 }, // Relevé
+    { left: 12, top: 450, right: 872, bottom: 708 }, // Couloirs
+  ],
+  // Lune Khepri, Oseris, Oseris-II, Ceinture Saal, the belt probe's world.
+  points: [{ x: 17.6, y: 37.5 }, { x: 33, y: 49.2 }, { x: 43, y: 54.2 }, { x: 6.6, y: 66 }, { x: 50.6, y: 78.5 }],
+  // Two signal markers and the ship.
+  secondary: [{ x: 14.8, y: 65.4 }, { x: 60.5, y: 72.4 }, { x: 45, y: 58 }],
+});
+
+test("chart framing: with a side and the bottom drawer open at 1280×720 every body stays clear", () => {
+  const before = hud.stellarHiddenPointCountV1(oseris1280);
+  assert.ok(before >= 3, "the lot 2 layout hides several bodies at identity");
+  const framing = hud.stellarChartFramingV1(oseris1280);
+  assert.equal(framing.fits, true, JSON.stringify(framing));
+  assert.equal(framing.hiddenNodes, 0);
+  assert.equal(hud.stellarHiddenPointCountV1(oseris1280, framing), 0);
+  assert.ok(framing.scale >= hud.STELLAR_CHART_FIT_V1.minScale && framing.scale < 1);
+  // Glyphs keep a readable floor while positions shrink.
+  const glyph = hud.stellarGlyphScaleV1(framing.scale);
+  assert.ok(glyph >= hud.STELLAR_CHART_FIT_V1.glyphFloor);
+  assert.ok(Math.abs(framing.scale * hud.stellarGlyphCounterScaleV1(framing.scale) - glyph) < 0.002);
+  assert.equal(hud.stellarGlyphCounterScaleV1(1), 1);
+  assert.equal(hud.stellarGlyphScaleV1(0.52), hud.STELLAR_CHART_FIT_V1.glyphFloor);
+});
+
+test("chart framing: a best effort never hides a body to keep a marker or the ship clear", () => {
+  const stage = { width: 800, height: 400 };
+  // Room for one column only: the body on the left, a marker on the right edge band.
+  const wall = { left: 220, top: 0, right: 800, bottom: 400 };
+  const points = [{ x: 12, y: 50 }];
+  const secondary = [{ x: 80, y: 50 }];
+  const framing = hud.stellarChartFramingV1({ stage, points, secondary, occluders: [wall], minScale: 0.94 });
+  assert.equal(framing.fits, false);
+  assert.equal(framing.hiddenNodes, 0, "the body is kept");
+  assert.equal(framing.hidden, 1, "only the marker is sacrificed");
+  // Secondary points count in the hidden total and do not alone disturb identity when clear.
+  assert.equal(hud.stellarHiddenPointCountV1({ stage, points, secondary, occluders: [] }), 0);
+  assert.deepEqual(hud.stellarChartFramingV1({ stage, points: [], secondary: [{ x: 50, y: 50 }], occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
+});
+
+// Crowded Oseris chart (lot 3 review, captures *-etiquettes): six bodies, the
+// star and two signal markers, with the HUD measured in the browser.
+const oserisBodies = [["khepri", 17.6, 37.5, 11], ["oseris-iv", 15.5, 40.5, 10], ["oseris-ii", 43, 54.2, 9, true],
+  ["lune-cretes", 6.6, 66, 22], ["saal", 50.6, 78.5, 12], ["oseris-vi", 12, 72, 9]];
+function crowdedLayout(stage, nodeWidth, occluders, preferCompact = false) {
+  const nodes = oserisBodies.map(([id, x, y, title, locked]) =>
+    ({ id, x, y, width: nodeWidth, compactWidth: Math.min(nodeWidth, 75 + title * 8), height: 64, anchor: 33, locked: !!locked }));
+  const markers = [{ id: "sonde", x: 14.8, y: 65.4, width: 150, height: 44, compactWidth: 44 }, { id: "relais", x: 60.5, y: 72.4, width: 140, height: 44, compactWidth: 44 }];
+  return {
+    fit: { stage, occluders, points: [...nodes.map(({ x, y }) => ({ x, y })), { x: 33, y: 49.2 }], secondary: markers.map(({ x, y }) => ({ x, y })) },
+    labels: { zoom: 1.15, star: { id: "star", x: 33, y: 49.2, width: 120, height: 104 }, nodes, markers, preferCompact },
+  };
+}
+const labelCases = [
+  ["1920×1080 Relevé + Couloirs", crowdedLayout({ width: 1920, height: 1080 }, 196, [
+    { left: 12, top: 70, right: 528, bottom: 150 }, { left: 1320, top: 70, right: 1908, bottom: 122 }, { left: 12, top: 158, right: 256, bottom: 204 },
+    { left: 1468, top: 158, right: 1908, bottom: 1068 }, { left: 12, top: 688, right: 1456, bottom: 1068 }])],
+  ["1280×720 Relevé + Couloirs", crowdedLayout(oseris1280.stage, 166, oseris1280.occluders)],
+  ["844×390 Couloirs", crowdedLayout({ width: 844, height: 390 }, 132, [
+    { left: 12, top: 70, right: 480, bottom: 114 }, { left: 540, top: 70, right: 832, bottom: 114 }, { left: 12, top: 122, right: 256, bottom: 168 },
+    { left: 12, top: 122, right: 417, bottom: 382 }, { left: 482, top: 292, right: 832, bottom: 382 }], true)],
+];
+
+test("chart labels: no pair of node, name or marker rectangles overlaps at the three sizes", () => {
+  for (const [name, input] of labelCases) {
+    const { framing, labels } = hud.stellarChartLayoutV1(input);
+    assert.equal(framing.hiddenNodes, 0, name);
+    assert.ok((framing.glyph ?? hud.stellarGlyphScaleV1(framing.scale)) >= 0.68, name + ": glyphs keep a readable size");
+    assert.equal(labels.collisions, 0, name + " " + JSON.stringify(framing));
+    const { rects } = labels;
+    assert.equal(rects.length, 1 + input.labels.nodes.length + input.labels.markers.length, name + ": every glyph is placed");
+    for (let i = 0; i < rects.length; i += 1) {
+      const a = rects[i].rect;
+      // Hard limit: inside the chart area, never under the HUD.
+      assert.ok(a.left >= 0 && a.top >= 0 && a.right <= input.fit.stage.width && a.bottom <= input.fit.stage.height, name + ": " + rects[i].id + " inside");
+      for (const o of input.fit.occluders) assert.ok(!(a.left < o.right && a.right > o.left && a.top < o.bottom && a.bottom > o.top), name + ": " + rects[i].id + " clear of the HUD");
+      for (let j = i + 1; j < rects.length; j += 1) {
+        const b = rects[j].rect;
+        const overlap = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        assert.equal(overlap, false, name + ": " + rects[i].id + " × " + rects[j].id);
+      }
+    }
+    // The star never moves; the locked target is placed right after it.
+    assert.deepEqual(labels.placements.star, { side: "right", compact: false, dx: 0, dy: 0 });
+    assert.equal(rects[1].id, "oseris-ii", name);
+    for (const placement of Object.values(labels.placements)) assert.ok(Math.hypot(placement.dx, placement.dy) <= 8 * 10 * Math.SQRT2 + 1e-9, name + ": nudges stay short");
+    assert.deepEqual(hud.stellarChartLayoutV1(input), { framing, labels }, name + ": deterministic");
+  }
+  assert.equal(hud.stellarLabelNeedsLeaderV1({ dx: 20, dy: 10 }), false);
+  assert.equal(hud.stellarLabelNeedsLeaderV1({ dx: 30, dy: 0 }), true);
+  // An uncrowded chart is left untouched.
+  const calm = hud.stellarLabelLayoutV1({ stage: { width: 1280, height: 720 }, framing: { scale: 1, x: 0, y: 0 }, zoom: 1,
+    nodes: [{ id: "a", x: 20, y: 30, width: 166, compactWidth: 140, height: 64, anchor: 33 }, { id: "b", x: 60, y: 70, width: 166, compactWidth: 140, height: 64, anchor: 33 }] });
+  assert.deepEqual(calm.placements, { a: { side: "right", compact: false, dx: 0, dy: 0 }, b: { side: "right", compact: false, dx: 0, dy: 0 } });
+});
+
 test("chart framing helpers: zoomed points and the map wiring", () => {
   assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1.5), { x: -10, y: 5 });
   assert.deepEqual(hud.stellarZoomedPointV1({ x: 10, y: 20 }, { x: 50, y: 50 }, 1), { x: 10, y: 20 });
   const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
   assert.match(map, /data-stellar-chart-frame/);
-  assert.match(map, /stellarChartFramingCachedV1\(\{ stage: hudLayout, points: fitPoints, occluders: hudLayout\.occluders \}\)/);
+  assert.match(map, /stellarChartLayoutCachedV1\(\{\s+fit: \{ stage: hudLayout, points: \[\.\.\.fitPoints/);
   assert.equal(hud.stellarChartFramingCachedV1({ stage: { width: 100, height: 100 }, points: [], occluders: [] }), hud.STELLAR_CHART_FRAMING_IDENTITY_V1);
   assert.match(map, /\[data-stellar-hud-bar\] > \*/, "the bar panels are measured as insets");
   assert.match(map, /\[data-stellar-drawer\]\[data-open="true"\]/, "open drawers are measured as insets");

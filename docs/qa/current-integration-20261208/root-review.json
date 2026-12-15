@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-14T21:08:00Z",
-  "sourceCommit": "df121f530b6038738f62f4627bc1f86a10b883b2",
-  "sourceTree": "0c97523eaec47ff8204f9245453c683bd1b3fb25",
-  "workflowRunId": 49385825542,
-  "jobId": 151996476040,
-  "artifactId": 16810280431,
+  "reviewedAtUtc": "2026-12-14T23:59:00Z",
+  "sourceCommit": "7df140f30d35822f4d19104f1a2bbbb577c430e9",
+  "sourceTree": "1c3313b66debead4003ae2c697001151fc87ac8f",
+  "workflowRunId": 49422272464,
+  "jobId": 152125514563,
+  "artifactId": 16826551337,
   "candidate": {
     "files": 9184,
-    "entryBytes": 3617645021,
+    "entryBytes": 3617674522,
     "bytes": 1772361,
-    "sha256": "489e91e7adaae893f54430c078903609d6954248b82083557592a6d9dfb14a86",
-    "gitBlob": "11c5690065da0f43bca14d0ec20379f418b91d93"
+    "sha256": "6ca8e01b5be6dca3159970d7db29e5570c19e3be99f10fe487042bb97e6f34d2",
+    "gitBlob": "afd798715a30b3a717ab4053c03cd2babce8fc46"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-df121f53/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-7df140f3/generator-receipt.json"
   },
   "checks": [
     {
@@ -27,22 +27,22 @@
       "result": "PASS"
     },
     {
-      "name": "Row comparison against the previously admitted inventory: 6 changed, 4 added, 0 removed, 9174 identical (generator delta)",
+      "name": "Row comparison against the previously admitted inventory: 3 changed, 0 added, 0 removed, 9181 identical (generator delta)",
       "result": "PASS"
     },
     {
-      "name": "Every changed or added path is in git diff a76b61f3..df121f53",
+      "name": "Every changed or added path is in git diff a76b61f3..7df140f3",
       "result": "PASS"
     },
     {
-      "name": "Bytes and SHA-256 of the 10 changed or added files recomputed from the git objects of df121f53",
+      "name": "Bytes and SHA-256 of the 3 changed or added files recomputed from the git objects of 7df140f3",
       "result": "PASS"
     }
   ],
   "notCovered": [
-    "The 9174 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "The 9181 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
     "No independent reconstruction of the whole inventory outside the official generator.",
     "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
   ],
-  "previousReview": "bible-continuation-20261210/previous-current-d217bfb7/root-review.json"
+  "previousReview": "bible-continuation-20261210/previous-current-df121f53/root-review.json"
 }

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "d39bee41670c2acbf5f48dce61197d59b82db88f",
+  "base": {
+    "sha256": "0c3f60860133035a21c60137075dfeb9f352ac11c07723af22de9ca9436c101e",
+    "bytes": 1771669,
+    "files": 9180
+  },
+  "candidate": {
+    "sha256": "711882a05db0b5cb4b0cbd06bdf51245c8de6b2fdad03c18f25a421d69b640aa",
+    "gitBlob": "48aca86c415caf7e6153cb260122981338dfd8f4",
+    "bytes": 1771669,
+    "files": 9180,
+    "entryBytes": 3617606751
+  },
+  "unchangedCount": 9177,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/GalaxyMapPanel.tsx",
+        "bytes": 111027,
+        "sha256": "ec0d211e7564ad09aa409e77ca7e597568e1f75958b6796bced4116c38768b00"
+      },
+      "after": {
+        "path": "app/game/GalaxyMapPanel.tsx",
+        "bytes": 118873,
+        "sha256": "4c33c2c323f11f0b40d0edd263bff192ded97a9676319c895381d9450c83b8db"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/StellarAtlasHudV1.module.css",
+        "bytes": 24209,
+        "sha256": "8a4f96b01c6380f478b149b7db39a30c15528a9d8c8714b464f4d9792dc9846e"
+      },
+      "after": {
+        "path": "app/game/StellarAtlasHudV1.module.css",
+        "bytes": 28904,
+        "sha256": "903c6850622898a35d3b084a267a2add177805193a7f9588ec189e7286f71edf"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/systems/stellarAtlasHudV1.ts",
+        "bytes": 19547,
+        "sha256": "b75f6a12135a4faa25f361e4f299022c2000f3656004652dbf70d9b222ce1bda"
+      },
+      "after": {
+        "path": "app/game/systems/stellarAtlasHudV1.ts",
+        "bytes": 36507,
+        "sha256": "ba64bbcf8703548010e7495b72799d56dc87b6cc184524d32c6c71af12047d48"
+      }
+    }
+  ],
+  "removed": []
+}

@@ -427,6 +427,68 @@
   transform-origin: 0 0;
   transition: transform var(--sah-dur-slow) var(--sah-ease);
 }
+/* Below the glyph floor positions keep shrinking, discs, names and markers do
+   not (stellarGlyphCounterScaleV1): the chart reads at every framing. */
+.chartFrame :global(.galaxy-v10-node) {
+  transform: scale(var(--atlas-glyph-counter, 1));
+  transition: filter 180ms ease, scale 180ms ease, transform var(--sah-dur-slow) var(--sah-ease);
+}
+.chartFrame [data-orbital-marker] {
+  transform: translate(-50%, -50%) scale(var(--atlas-glyph-counter, 1));
+  transition: transform var(--sah-dur-slow) var(--sah-ease);
+}
+/* Label layout (stellarLabelLayoutV1): nudged off a neighbour, name on the
+   left when the right is taken, subtitle or marker title dropped when crowded. */
+.chartFrame :global(.galaxy-v10-node) {
+  top: calc(var(--node-y) + var(--node-nudge-y, 0px));
+  left: calc(var(--node-x) + var(--node-nudge-x, 0px));
+}
+.chartFrame :global(.galaxy-v10-node)[data-label-side="left"] {
+  flex-direction: row-reverse;
+  text-align: right;
+  translate: calc(var(--node-anchor-x) - 100%) -50%;
+  transform-origin: calc(100% - var(--node-anchor-x)) 50%;
+}
+.chartFrame :global(.galaxy-v10-node)[data-label-side="left"]::before { left: calc(100% - var(--node-anchor-x)); }
+.chartFrame :global(.galaxy-v10-node)[data-label-side="left"]::after {
+  right: var(--node-panel-left);
+  left: 0;
+  border-right: 0;
+  border-left: 1px solid color-mix(in srgb, var(--node-accent), transparent 62%);
+  background: linear-gradient(270deg, rgba(2, 13, 14, .88), rgba(3, 12, 12, .42));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+.chartFrame :global(.galaxy-v10-node)[data-label-compact="true"] { width: auto; min-width: 0; }
+.chartFrame :global(.galaxy-v10-node)[data-label-compact="true"] :global(.galaxy-v10-node-label) small { display: none; }
+.chartFrame :global(.galaxy-v10-node)[data-label-bare="true"] :global(.galaxy-v10-node-label),
+.chartFrame :global(.galaxy-v10-node)[data-label-bare="true"]::after {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+/* A displaced disc keeps a fine leader to its true orbit position. */
+.leader {
+  position: absolute;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 181, 71, .7), rgba(255, 181, 71, .25));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.chartFrame [data-orbital-marker][data-label-compact="true"] { justify-content: center; min-width: 44px; padding-inline: 0; }
+.chartFrame [data-orbital-marker][data-label-compact="true"] > span + span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* The compact card folded into Relevé: status and the locked target's action. */
+.actions[data-stellar-folded-card] { align-items: center; }
+.actions[data-stellar-folded-card] > .status { flex: 1 1 100%; }
 
 /* ---- Bottom drawer: compact route post ---------------------------------- */
 .drawer[data-edge="bottom"] .drawerHeader { padding-block: var(--sah-space-2) 6px; }
@@ -594,11 +656,49 @@
   .crumbs { flex-wrap: nowrap; overflow: hidden; }
   .crumbs button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rail { flex-wrap: nowrap; }
-  .drawer { top: calc(var(--sah-top-band) + 60px); }
-  .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] { top: calc(var(--sah-top-band) + 60px); }
   .contextCard { width: min(360px, calc(100% - 24px)); gap: 4px; padding: 6px 10px; }
   .contextCard dl { display: none; }
   .root :global(.galaxy-v10-control-hint) { display: none; }
+
+  /* Phone in landscape (lot 3): one-row bar, one drawer at a time
+     (stellarCompactHudV1), slimmer drawers, Couloirs as a left sheet. */
+  .bar { gap: var(--sah-space-2); }
+  .place { padding: 0 6px 0 0; }
+  .place > div { display: flex; min-width: 0; align-items: center; gap: var(--sah-space-2); }
+  .crumbs { min-width: 0; margin-top: 0; }
+  /* The title already names the current place: its crumb gives way to it. */
+  .place h1 { flex: 0 0 auto; max-width: 30vw; }
+  .crumbs button[aria-current="page"] { display: none; }
+  .rail { padding: 0; border-color: transparent; }
+  .drawer { top: calc(var(--sah-top-band) + 52px); bottom: var(--sah-space-2); width: clamp(280px, 40vw, 340px); }
+  .drawerHeader { gap: var(--sah-space-2); padding: 4px 6px 4px var(--sah-space-3); }
+  .drawerHeader h2 { font-size: var(--sah-text-md); }
+  .drawerHeader p { display: none; }
+  .glyph { width: 26px; height: 26px; font-size: .85rem; }
+  .drawerBody { gap: var(--sah-space-2); padding: var(--sah-space-2) var(--sah-space-3) var(--sah-space-3); }
+  .drawer[data-edge="bottom"] {
+    top: calc(var(--sah-top-band) + 52px);
+    right: auto;
+    bottom: var(--sah-space-2);
+    left: var(--sah-space-3);
+    width: clamp(300px, 48vw, 420px);
+    height: auto;
+    border-top: 1px solid var(--sah-line);
+    border-left: 2px solid var(--sah-amber);
+  }
+  .drawer[data-open="false"][data-edge="bottom"] { transform: translateX(calc(-100% - 24px)); }
+  .drawer [data-stellar-drawer-resize] { display: none; }
+  .root[data-bottom-open="true"] .contextCard {
+    right: var(--sah-space-3);
+    bottom: var(--sah-space-2);
+    left: auto;
+    width: min(340px, calc(100% - 48vw - 36px));
+    transform: none;
+  }
+  .root[data-side-edge="right"] .contextCard { bottom: var(--sah-space-2); width: min(340px, calc(100% - 40vw - 36px)); }
+  .contextCard { bottom: var(--sah-space-2); }
+  .root :global(.galaxy-v10-flight-controls) > p { display: none; }
+  .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] { top: calc(var(--sah-top-band) + 52px); }
 }
 @media (max-width: 640px) {
   .bar { flex-direction: column; }
