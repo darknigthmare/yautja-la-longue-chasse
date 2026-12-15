@@ -316,8 +316,14 @@ import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
 // ISLES-LOT-A (LD3, LD10): notches of the stands seen through the Bio-mask, cues of the hunt only in context.
 import reperesJson from "./data/islesLieuxReperesV1.json";
-import {islesAffutsDeChasseV1, islesEntailleCouleurV1, islesEntaillesV1, islesEntaillesVisiblesV1, islesRepereVisibleV1,
-  type IslesEntailleV1, type IslesEntaillesRulesV1, type IslesReperesV1} from "./isles/islesLieuxReperesV1";
+import {islesAffutsDeChasseV1, islesEntailleCouleurV1, islesEntaillesV1, islesEntaillesVisiblesV1, islesInterieursGenresDuMondeV1, islesPorteInterieurGenereV1, islesRepereVisibleV1,
+  type IslesEntailleV1, type IslesEntaillesRulesV1, type IslesInterieurZoneV1, type IslesInterieursGenresRulesV1, type IslesReperesV1} from "./isles/islesLieuxReperesV1";
+// ISLES-LOT-Q: the generated insides of LD4 (buildings without a hand-made inside) join the registry of places.
+import builtVolumesJson from "./data/islesBuiltVolumesV1.json";
+import builtPlacesJson from "./data/islesBuiltPlacesV1.json";
+import type {IslesBuiltInteriorRulesV1} from "./isles/islesBuiltInteriorsV1";
+import type {IslesBuiltVolumeRulesV1} from "./isles/islesBuiltVolumesV1";
+import type {IslesBuiltPlaceRulesV1} from "./isles/islesBuiltPlacesV1";
 import {islesTerrainHuntingGroundsV1, type IslesTerrainHuntRulesV1} from "./isles/islesTerrainPlacesV1";
 
 type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
@@ -1165,8 +1171,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // The Bible suite's world (prepared once): its interiors and infra places join the registry of places below.
     const suiteWorld: IslesBibleSuiteWorldV1 | null = kind === "world" ? prepareSuiteWorldV1(seed) : null;
     const basePlaces = islesUndergroundPlacesV1();
-    const places = suiteWorld ? {...basePlaces, list: [...basePlaces.list, ...suiteWorld.underground.filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles
+    const handPlaces = suiteWorld ? {...basePlaces, list: [...basePlaces.list, ...suiteWorld.underground.filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles
       && !basePlaces.list.some(known => known.id === place.id))]} : basePlaces;
+    // LD4 wired (ISLES-LOT-Q): a zone whose place holds buildings and has no hand-made inside gets a generated one; the
+    // hand-made ones keep priority (their zones are left out). Its door is found on the real map once the world is built.
+    const generatedInsides = kind === "world" ? islesInterieursGenresDuMondeV1(reperesJson.interieurs as unknown as IslesInterieursGenresRulesV1,
+      builtInteriorsJson as unknown as IslesBuiltInteriorRulesV1, builtVolumesJson as unknown as IslesBuiltVolumeRulesV1, builtPlacesJson as unknown as IslesBuiltPlaceRulesV1,
+      [...archipelagoJson.islands, archipelagoJson.chain].flatMap(island => (island.zones as unknown as Omit<IslesInterieurZoneV1, "island">[]).map(zone => ({...zone, island: island.id}))),
+      new Set(handPlaces.list.flatMap(place => place.entrances.map(entrance => entrance.zone))), archipelagoJson.seed)
+      .filter(place => place.size[0] <= basePlaces.slotTiles && place.size[1] <= basePlaces.slotTiles) : [];
+    const places = generatedInsides.length ? {...handPlaces, list: [...handPlaces.list, ...generatedInsides]} : handPlaces;
     // Filled by the generator when it asks for its columns (below); typed by assertion so that the callback assignment is seen.
     let cableRoute = null as IslesStoryCableRouteV2 | null;
     const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900,
@@ -1264,6 +1278,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Places below and inside (islesUndergroundV1): their entrances on the surface, and the place the hunter is in.
     let inside: {placeId: string; kind: IslesUndergroundKindV1; entrance: {x: number; z: number}} | null = null;
     const zoneCentre = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
+    // The door of each generated inside: the walkable tile against a building nearest to the centre of its zone.
+    for (const place of generatedInsides) {
+      const centre = zoneCentre(place.zone), entrance = place.entrances[0];
+      if (!centre || !entrance) continue;
+      const [ctx, ctz] = tileAtV1(map, centre.x, centre.z);
+      const door = islesPorteInterieurGenereV1((tx, tz) => tz < (archipelago?.surfaceDepth ?? map.depth) && isWalkableV1(map, tx, tz),
+        (tx, tz) => kindAtV1(map, tx, tz) === "building", ctx, ctz, 60);
+      if (door) { const at = tileCenterV1(map, door[0], door[1]); entrance.offset = [at.x - centre.x, at.z - centre.z]; }
+    }
     const entrances = archipelago?.underground ? islesUndergroundEntrancesV1(archipelago.underground, zoneCentre) : [];
     /** Where a mission step sees the hunter: inside a place, a step of a surface zone sees him at the entrance he came by
      * (the place lies far south, in its band: "leave the lodge" must not be done by going in). */

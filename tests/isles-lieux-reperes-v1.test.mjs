@@ -161,3 +161,35 @@ test('LD10 : les repères de la chasse libre passent par la règle contextuelle 
   assert.match(modeSource, /if\(maskWorn&&vision!=="normal"\)for\(const track of field\.tracks\)/);
   assert.match(modeSource, /islesEntaillesVisiblesV1\(/);
 });
+
+// --- ISLES-LOT-Q · LD4 branché sur le monde ---------------------------------------------------------------------------
+
+test('LOT-Q : les zones bâties sans intérieur fait main reçoivent un intérieur généré, déterministe ; le fait main garde la priorité', () => {
+  const zones = [...source.islands, source.chain].flatMap(island => island.zones.map(zone => ({...zone, island: island.id})));
+  const handMade = new Set(interiors.sites.map(site => site.zone));
+  const a = A.islesInterieursGenresDuMondeV1(data.interieurs, interiors, volumes, places, zones, handMade, SEED);
+  const b = A.islesInterieursGenresDuMondeV1(data.interieurs, interiors, volumes, places, zones, handMade, SEED);
+  assert.deepEqual(a, b, 'déterministe');
+  assert.ok(a.length > 10, 'des intérieurs générés : ' + a.length);
+  for (const place of a) {
+    assert.ok(place.id.startsWith('interieur-genere:'));
+    assert.equal(place.kind, 'interior');
+    assert.ok(!handMade.has(place.zone), 'zone faite main laissée : ' + place.zone);
+    assert.ok(places.places[zones.find(zone => zone.id === place.zone).stamp].buildings.length > 0);
+  }
+  assert.equal(new Set(a.map(place => place.id)).size, a.length, 'ids uniques');
+  const builtZones = zones.filter(zone => places.places[zone.stamp]?.buildings.length && !handMade.has(zone.id)).length;
+  assert.equal(a.length, builtZones);
+  // Branché dans le mode : la liste des lieux du monde les reçoit, et leur porte est cherchée sur la vraie carte.
+  assert.match(modeSource, /islesInterieursGenresDuMondeV1\(/);
+  assert.match(modeSource, /islesPorteInterieurGenereV1\(/);
+});
+
+test('LOT-Q : la porte d\'un intérieur généré est la tuile praticable la plus proche contre un bâtiment', () => {
+  const building = (x, z) => x >= 5 && x <= 7 && z >= 5 && z <= 7;
+  const walk = (x, z) => !building(x, z);
+  const door = A.islesPorteInterieurGenereV1(walk, building, 0, 0, 20);
+  assert.ok(door);
+  assert.ok(building(door[0] + 1, door[1]) || building(door[0], door[1] + 1));
+  assert.equal(A.islesPorteInterieurGenereV1(walk, () => false, 0, 0, 5), null);
+});

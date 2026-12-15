@@ -186,6 +186,37 @@ export function islesInterieurPlaceGenereV1(rules: IslesInterieursGenresRulesV1,
   return islesBuiltInteriorPlaceV1(interiors, building, {id: "interieur-genere:" + demande.tx + ":" + demande.tz, ...site});
 }
 
+/** A zone of the archipelago as the wiring of the generated insides reads it (islesArchipelagoV1.json). */
+export interface IslesInterieurZoneV1 { id: string; island: string; stamp: string; at: [number, number] }
+
+/**
+ * LD4 wired (ISLES-LOT-Q): one generated inside per zone whose place holds buildings and that has no hand-made way in
+ * (`handMade`: zones that already lead to a hand-made inside keep it). The key of the building is the anchor of its zone
+ * (thousandths of a kilometre), so the same world gives the same insides; the door is set on the real map afterwards
+ * (islesPorteInterieurGenereV1), the offset stays [0, 0] until then.
+ */
+export function islesInterieursGenresDuMondeV1(rules: IslesInterieursGenresRulesV1, interiors: IslesBuiltInteriorRulesV1, volumes: IslesBuiltVolumeRulesV1,
+  places: IslesBuiltPlaceRulesV1, zones: readonly IslesInterieurZoneV1[], handMade: ReadonlySet<string>, seed: number): IslesUndergroundPlaceV1[] {
+  return zones.flatMap(zone => {
+    const place = places.places[zone.stamp];
+    if (handMade.has(zone.id) || !place?.buildings.some(item => interiors.types[item.type] && volumes.types[item.type])) return [];
+    const tx = Math.round(zone.at[0] * 1000), tz = Math.round(zone.at[1] * 1000);
+    return [islesInterieurPlaceGenereV1(rules, interiors, volumes, places, {stamp: zone.stamp, tx, tz, seed}, {island: zone.island, zone: zone.id, offset: [0, 0]})];
+  });
+}
+
+/** The door of a generated inside: the walkable tile nearest to (tx, tz), within `radius`, that touches a building
+ * (a tile of `isBuilding` beside it); null when there is none. Rings outwards, so the nearest door wins. */
+export function islesPorteInterieurGenereV1(isWalkable: (tx: number, tz: number) => boolean, isBuilding: (tx: number, tz: number) => boolean,
+  tx: number, tz: number, radius: number): [number, number] | null {
+  for (let r = 0; r <= radius; r++) for (let dz = -r; dz <= r; dz++) for (let dx = -r; dx <= r; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) !== r) continue;
+    const x = tx + dx, z = tz + dz;
+    if (isWalkable(x, z) && (isBuilding(x + 1, z) || isBuilding(x - 1, z) || isBuilding(x, z + 1) || isBuilding(x, z - 1))) return [x, z];
+  }
+  return null;
+}
+
 // --- LD10 · repères contextuels -------------------------------------------------------------------------------------------
 
 /** When a cue shows: through the Bio-mask within `porteeMetres`, or (`bioMask` false) only while its `contexte` lasts. */
