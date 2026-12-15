@@ -53,6 +53,10 @@ import {createIslesHunterSupportV268,stepIslesHunterSupportV268,commandIslesHoun
   createIslesHunterReactionsV268,applyIslesHunterReactionV268,stepIslesHunterReactionsV268,type IslesHunterSupportInputV268} from "./isles/islesHunterSupportV268";
 import {IslesFieldPanelV268,IslesSupportPanelV268,islesSupportRefusalV268,type IslesSupportCommandV268} from "./isles/IslesFieldPanelsV268";
 import {houndOrdersV147} from "./systems/huntingHoundsV147";
+import {convoquerIslesCompagnonV1,createIslesCompagnonsV1,damageIslesCompagnonV1,islesCompagnonCibleDepuisSujetV1,islesCompagnonFonctionContextuelleV1,islesCompagnonLegendaireProcheV1,
+  islesCompagnonsVueV1,renvoyerIslesCompagnonV1,stepIslesCompagnonsV1,type IslesCompagnonsContexteV1,type IslesCompagnonsRulesV1,type IslesCompagnonsVueV1} from "./isles/islesCompagnonsV1";
+import compagnonsJson from "./data/islesCompagnonsV1.json";
+import {expeditionMemberAppearance,expeditionMemberLoadout,type ExpeditionMemberId} from "./systems/planetInsertion";
 import { previewIslesLeapV268 } from "./isles/islesLeapV268";
 import type {ModularHunterCanvasFrame} from "./HuntCanvas";
 import {buildIslesHunterAppearanceV269,type IslesHunterPresentationFrameV269} from "./isles/islesHunterPresentationV269";
@@ -454,7 +458,7 @@ interface FreeHudV1 {
 
 interface HudV1 {
   field:ReturnType<typeof islesFieldcraftViewV268>;
-  support:{hound:{id:string;name:string;health:number;maxHealth:number;order:string;dead:boolean;wounded:boolean}|null;companions:{id:string;name:string;health:number;maxHealth:number;order:string;status:string}[];message:string};
+  support:{hound:{id:string;name:string;health:number;maxHealth:number;order:string;dead:boolean;wounded:boolean}|null;companions:{id:string;name:string;health:number;maxHealth:number;order:string;status:string}[];message:string;compagnons?:IslesCompagnonsVueV1};
   aiming:boolean;
   fps: number;
   actor: Pick<IslesActorV1, "cloaked" | "cloakEnergy" | "climbing" | "swimming" | "wading" | "running" | "y"> & {perched?: boolean};
@@ -1555,8 +1559,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
+    // ISLES-LOT-K (IA10): the kennel hound and the clan member called by function; session only.
+    const compagnonsRules=compagnonsJson as unknown as IslesCompagnonsRulesV1,compagnons=createIslesCompagnonsV1();
     const supportTargets=()=>{
       const targets:IslesCompanionTargetV268[]=support.companions.filter(member=>member.status==="active"&&member.health>0).map(member=>({id:member.id,x:member.x,y:member.y,z:member.z,health:member.health,cloaked:false}));
+      if(compagnons.chien)targets.push({id:compagnons.chien.id,x:compagnons.chien.x,y:compagnons.chien.y,z:compagnons.chien.z,health:compagnons.chien.pv,cloaked:false,aimHeight:.5});
+      if(compagnons.clan)targets.push({id:compagnons.clan.id,x:compagnons.clan.x,y:compagnons.clan.y,z:compagnons.clan.z,health:compagnons.clan.pv,cloaked:compagnons.clan.camoufle});
       const drone=islesReconStateV284(equipment);
       // A drone's y already is its centre; the AI keeps its real bite height.
       if(drone&&drone.health>0&&!["docked","spent","damaged"].includes(drone.phase))targets.push({id:"recon:"+drone.modelId,
@@ -1566,7 +1574,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const damageSecondaryTargetV284=(id:string,amount:number)=>{
       const drone=islesReconStateV284(equipment);
       if(drone&&id==="recon:"+drone.modelId)damageIslesReconV284(equipment,amount);
-      else damageIslesHunterSupportV268(support,id,amount);
+      else if(!damageIslesCompagnonV1(compagnons,id,amount))damageIslesHunterSupportV268(support,id,amount);
     };
     if(match)match.damageSupportV268=damageSecondaryTargetV284;
     if(free)free.damageSupportV268=damageSecondaryTargetV284;
@@ -1999,7 +2007,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(code==="KeyV"){if(fpsControl.mode==="isometric")zoom=(zoom+1)%cameraTuning.zoomHalfHeights.length;else if(maskWorn){fpsControl={...fpsControl,zoom:fpsControl.zoom===1?2:fpsControl.zoom===2?4:1};lookFps(0,0);}}
       if(code==="KeyM"&&(world||archipelago))setMapOpen(open=>!open);
       if(code==="KeyI")setFieldOpen(open=>!open);
-      if(code==="KeyQ")setSupportOpen(open=>!open);
+      if(code==="KeyQ"){if(shift)pendingSupport.push({type:"convoquer",fonction:null});else setSupportOpen(open=>!open);}
       if(realtime&&/^Digit[1-8]$/.test(code))say(Number(code.slice(5))-1);
     };
     commandRef.current=(code,down,focusOnRelease=true)=>{if(down)pressCode(code);else{keys.delete(code);if(focusOnRelease)canvas.focus({preventScroll:true});}};
@@ -2278,6 +2286,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     const supportInput=(dt=0):IslesHunterSupportInputV268=>({dt,actor:{...actor,health:health()},targets:subjects(),clear:lineClear,groundAt:supportGround,
       paused:pausedNow,locked:health()<=0||!!match?.outcome||match?.yautja.duel.phase==="active"});
+    /** ISLES-LOT-K: what justifies the clan, and the subjects as the companions' code reads them. */
+    const compagnonContexte=(sujets:ReturnType<typeof subjects>):IslesCompagnonsContexteV1=>({
+      alerte:living?islesPeopleAlertV1(living.people).level:free?free.alert.level:match?.city?.people.alert.level??0,
+      legendaireProche:islesCompagnonLegendaireProcheV1(compagnonsRules,sujets,actor),
+      chienDuChenilPresent:!!support.hound&&!support.hound.field.dead});
+    const compagnonCibles=(sujets:ReturnType<typeof subjects>)=>sujets.map(sujet=>islesCompagnonCibleDepuisSujetV1(sujet));
     const fieldResult=(result:IslesFieldcraftResultV268)=>{
       if(result.energyCost){actor={...actor,cloakEnergy:Math.max(0,actor.cloakEnergy-result.energyCost)};equipment.energy=actor.cloakEnergy;}
       if(result.honorDelta){if(free)free.profile.honor=Math.max(0,free.profile.honor+result.honorDelta);if(match)match.yautja.honor+=result.honorDelta;
@@ -2377,6 +2391,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(first&&!actionLocked&&!maskBusy){for(const command of pendingField.splice(0))runFieldCommand(command);
         if(once("KeyN"))runFieldCommand({type:"scan"});if(once("KeyZ"))pendingSupport.push({type:"technique",kind:"heavy"});
         for(const command of pendingSupport.splice(0)){
+          if(command.type==="convoquer"||command.type==="renvoyer"){
+            const sujets=subjects(),contexte=compagnonContexte(sujets),cibles=compagnonCibles(sujets);
+            const result=command.type==="renvoyer"?renvoyerIslesCompagnonV1(compagnons,compagnonsRules,command.compagnon):
+              convoquerIslesCompagnonV1(compagnons,compagnonsRules,command.fonction??islesCompagnonFonctionContextuelleV1(compagnons,compagnonsRules,contexte,cibles,actor),
+                contexte,actor,{cibles,...(hunter.support.hound?.name?{nomChien:hunter.support.hound.name}:{})});
+            equipment.message=compagnons.message;support.message=compagnons.message;
+            if(result.accepte&&command.type==="convoquer")setHud(value=>value?{...value,notice:compagnons.message}:value);
+            continue;
+          }
           const baseContext=supportInput(),context={...baseContext,locked:baseContext.locked||!!fieldcraft.rites.operation};
           const result=command.type==="hound"?commandIslesHoundV268(support,"cycle",context):command.type==="companion"?commandIslesCompanionV268(support,command.id,command.order,context,equipment):
             requestIslesHunterTechniqueV268(equipment,{...context,snapshot:hunter.support,loadout:hunter.loadout},command.kind);
@@ -2485,6 +2508,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       for(const mark of supported.marks)equipment.marks[mark.targetId]=Math.max(equipment.marks[mark.targetId]??0,mark.seconds);
       for(const push of supported.pushes){const target=nativeTarget(push.targetId);if(target){target.x+=push.dx;target.z+=push.dz;}}
       arsenal.noise=Math.max(arsenal.noise,supported.noise);
+      if(compagnons.chien||compagnons.clan||compagnons.elapsed<Math.max(compagnons.recharges.chien,compagnons.recharges.clan)){
+        const compagnonsFrom=nowMs(),sujets=compagnons.chien||compagnons.clan?subjects():[];
+        const accompanied=stepIslesCompagnonsV1(compagnons,compagnonsRules,{dt,actor,cibles:compagnonCibles(sujets),vent:qaScentAir,
+          contexte:compagnonContexte(sujets),groundAt:supportGround,clear:lineClear,paused:pausedNow});
+        for(const hit of accompanied.hits)arsenal.hits.push({targetId:hit.cibleId,amount:hit.amount,weapon:"wristblades",melee:hit.source==="hound",restrain:0,pull:0,source:hit.source});
+        for(const mark of accompanied.marques)equipment.marks[mark.cibleId]=Math.max(equipment.marks[mark.cibleId]??0,mark.seconds);
+        arsenal.noise=Math.max(arsenal.noise,accompanied.bruit);
+        if(accompanied.departs.length)equipment.message=compagnons.message;
+        spent("compagnons",compagnonsFrom);
+      }
       for(const hit of arsenal.hits)if(hit.pull>0)pulls.set(hit.targetId,{speed:hit.pull,remaining:hit.restrain});
       for(const [id,pull] of pulls){
         pull.remaining-=dt;
@@ -3960,6 +3993,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       for(const member of support.companions)list.push({id:"support:"+member.id,kind:"yautja",x:member.x,y:member.y,z:member.z,facing:member.facing,downed:member.status==="downed",alive:true,
         hunterKit:{appearance:member.appearance,loadout:member.loadout},hunterFrame:{seconds,pose:(supportSpeeds.get(member.id)??0)>.3?"run":"idle",speed:(supportSpeeds.get(member.id)??0)*40,
           facing:Math.sin(member.facing-yaw)>=0?1:-1,maskWorn:!!member.appearance.biomaskId,bladeExtension:member.attackCooldown>.5?1:0}});
+      if(compagnons.chien){const chien=compagnons.chien;list.push({id:"compagnon:"+chien.id,kind:"animal",x:chien.x,y:chien.y,z:chien.z,facing:chien.facing,downed:false,
+        houndKit:{catalogueId:hunter.support.hound?.catalogueId??null},signature:{material:"fauna",alive:true}});}
+      if(compagnons.clan){const membre=compagnons.clan,memberId=membre.memberId as ExpeditionMemberId;list.push({id:"compagnon:"+membre.id,kind:"yautja",x:membre.x,y:membre.y,z:membre.z,facing:membre.facing,
+        downed:false,alive:true,cloaked:membre.camoufle,hunterKit:{appearance:expeditionMemberAppearance(memberId),loadout:expeditionMemberLoadout(memberId)},
+        hunterFrame:{seconds,pose:membre.vitesse>.3?"run":"idle",speed:membre.vitesse*40,facing:Math.sin(membre.facing-yaw)>=0?1:-1,maskWorn:true,bladeExtension:0}});}
       if(support.hound){const hound=support.hound;list.push({id:"support-hound:"+hound.id,kind:"animal",x:hound.x,y:hound.y,z:hound.z,facing:hound.facing,downed:hound.field.dead,
         houndKit:{catalogueId:hound.catalogueId,appearance:hound.appearance},signature:{material:"fauna",alive:!hound.field.dead}});}
       if(aimTarget)list.push({id:"aim-target",kind:"marker",x:aimTarget.x,y:aimTarget.y+2,z:aimTarget.z,facing:0,color:plasmaLock?.progress===1?"#a3f07b":"#ff7458"});
@@ -4312,7 +4350,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const magazineCapacity=activeModel?resolveWeaponModelGameplay(activeWeapon,activeModel).magazineCapacity:0;
       setHud({field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
         order:houndOrdersV147(support.hound.field.aptitude).find(order=>order.id===support.hound!.field.order)?.label??"Revenir",dead:support.hound.field.dead,wounded:support.hound.field.wounded}:null,
-        companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
+        companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message,
+        compagnons:islesCompagnonsVueV1(compagnons,compagnonsRules,compagnonContexte(subjects()))},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
         wading: actor.wading, running: actor.running, y: actor.y, perched: islesVerticalitePercheV1(verticalite, (x, z) => heightAtV1(map, x, z), actor).perche}, dive: diveReading(), rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
         biomaskElsewhere:biomask.item?.mask.location==="ground"&&biomask.item.world!==biomask.world,
         biomaskUnavailable:biomask.unavailable?biomask.message:null,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
