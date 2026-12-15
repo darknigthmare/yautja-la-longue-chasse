@@ -1,0 +1,67 @@
+name: Progression du jeu e4fdfc0d6
+on:
+  push:
+    branches: ['codex/audit-progression-e4fdfc0d6']
+    paths: ['.github/workflows/audit-progression-e4fdfc0d6.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'e4fdfc0d6a6db2ac4dcff0827446d9f7713ff716'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  orbites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e4fdfc0d6a6db2ac4dcff0827446d9f7713ff716
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /desktop/
+            /scripts/
+            /build/
+            /content/
+            /.openai/
+            /types/
+            /public/*
+            !/public/*/
+            /public/audio/
+            /public/dlc/
+            /public/aide/
+            /public/fonts/
+            /public/assets/
+            /public/game/
+            !/public/game/imports/
+            !/public/game/isles*/
+            !/public/game/the-pit/
+            /public/**/manifest.json
+            /public/game/imports/v85/library/9e0307785b151ef569f02344983f755fb55bb9a4f871636b6a5b2a22a05a1187.png
+            /public/game/imports/v85/library/fef76897a4b581bae4bd91b49961638fcd01d97ab7b6de2470aa88df226f6e9d.png
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - run: node --test tests/orbital-signals-v175.test.mjs
+      - run: node scripts/qa-orbital-signals-v175-browser.mjs
+      - name: Preuves orbitales
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: orbites
+          path: outputs/qa-orbital-signals-v175/
+          retention-days: 14
