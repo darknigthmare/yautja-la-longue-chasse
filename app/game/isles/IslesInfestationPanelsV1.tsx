@@ -4,7 +4,7 @@
 import {useState} from "react";
 import {ISLES_INFESTATION_RULES_V1, type InfestationSettingsV1} from "./islesInfestationCoreV1";
 import type {IslesInfestationHudV1} from "./islesInfestationPlayV1";
-import type {IslesInfestationRiteSummaryV1} from "./islesInfestationRiteV1";
+import type {IslesInfestationCarnetV1, IslesInfestationRiteSummaryV1} from "./islesInfestationRiteV1";
 import styles from "./IslesInfestationV1.module.css";
 
 const R = ISLES_INFESTATION_RULES_V1;
@@ -146,4 +146,19 @@ export function IslesInfestationRiteReportV1({rite}: {rite: IslesInfestationRite
     {rite.bestiary.length ? <><h3>Bestiaire du masque</h3>
       <ul className={styles.log} data-isles-infestation-rite-bestiary={rite.bestiary.length}>{rite.bestiary.map(item => <li key={item.formId}>{item.label} · palier {item.tierLabel}</li>)}</ul></> : null}
   </section>;
+}
+
+/** Le carnet du masque (lot I2) : le bestiaire du rite dans le panneau du Bio-mask. Chaque fiche se révèle par paliers
+ * (silhouette, lignée, habitudes, maîtrise) en voyant, pistant, tuant la forme et en prenant son crâne. */
+export function IslesInfestationCarnetPanelV1({carnet}: {carnet: IslesInfestationCarnetV1}) {
+  return <details className={styles.carnet} data-isles-biomask-carnet={carnet.known}>
+    <summary>{carnet.title} · {carnet.known}/{carnet.total} · {Math.round(carnet.completion * 100)} %</summary>
+    <p className={styles.line}>Paliers : {carnet.tiers.map(tier => tier.label + " (" + tier.at + ")").join(" · ")}</p>
+    {carnet.known ? null : <p className={styles.line}>{carnet.empty}</p>}
+    <ul className={styles.carnetList}>{carnet.entries.map(entry => <li key={entry.formId} data-isles-carnet-form={entry.formId} data-tier={entry.tier}>
+      <b>{entry.label}</b>{entry.tier >= 0 ? " · " + entry.tierLabel : ""}{entry.next !== null ? " · encore " + entry.next + " pt" : " · fiche complète"}
+      {entry.tier >= 0 ? <small> · vue {entry.facts.seen} · pistée {entry.facts.tracked} · tuée {entry.facts.killed} · crâne {entry.facts.trophy}</small> : <><br/><small>{entry.text}</small></>}
+      {entry.fields.length ? <dl>{entry.fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}</dl> : null}
+    </li>)}</ul>
+  </details>;
 }

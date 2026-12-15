@@ -149,7 +149,10 @@
     {"id": "habits", "label": "Habitudes", "at": 6, "reveals": ["movement", "attacks", "senses"]},
     {"id": "mastery", "label": "Maîtrise", "at": 10, "reveals": ["group", "weakness"]}
    ],
-   "unknown": "Forme inconnue"
+   "unknown": "Forme inconnue",
+   "watch": {"seenMeters": 35, "trackedMeters": 90, "everySeconds": 1},
+   "fieldLabels": {"label": "Nom", "host": "Hôte", "caste": "Caste", "movement": "Déplacement", "attacks": "Attaques", "senses": "Sens et activité", "group": "Groupe et comportement", "weakness": "Faiblesse"},
+   "carnet": {"title": "Carnet du masque · bestiaire du rite", "empty": "Aucune forme rencontrée : le masque n’a rien à noter.", "unknownText": "Rencontrez cette forme pour que le masque la note."}
   }
  },
  "room": {

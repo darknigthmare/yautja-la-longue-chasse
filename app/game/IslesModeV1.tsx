@@ -305,12 +305,13 @@ import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestation
   islesInfestationViewV1, stepIslesInfestationSessionV1, ISLES_INFESTATION_PLAY_RULES_V1, type IslesInfestationHudV1, type IslesInfestationResinViewV1, type IslesInfestationSessionV1} from "./isles/islesInfestationPlayV1";
 import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type InfestationVoiceV1} from "./isles/islesInfestationAudioV1";
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
-import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationRoomCommandV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
+import {IslesInfestationCardV1, IslesInfestationCarnetPanelV1, IslesInfestationPanelV1, type IslesInfestationRoomCommandV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
 import {infestationCordonStageV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
 import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
 // Lots I1 + I2 (Story ISLES-INFESTATION-I1-I2): the close of the rite (honour, career, trophies of the ship, cosmetics, bestiary).
-import {closeIslesInfestationRiteV1, infestationRoomLedgerV1, type IslesInfestationRiteSummaryV1} from "./isles/islesInfestationRiteV1";
+import {closeIslesInfestationRiteV1, createIslesInfestationWatchMemoryV1, infestationRoomLedgerV1, islesInfestationBestiaryOfV1, islesInfestationCarnetV1,
+  observeIslesInfestationBestiaryV1, type IslesInfestationCarnetV1, type IslesInfestationRiteSummaryV1, type IslesInfestationWatchMemoryV1} from "./isles/islesInfestationRiteV1";
 import {islesInfestationBestiaryCatalogV1, islesInfestationFormLabelOfV1} from "./isles/islesInfestationBestiaryV1";
 import {ISLES_INFESTATION_REWARD_RULES_V1} from "./isles/islesInfestationRewardsV1";
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
@@ -546,6 +547,8 @@ interface HudV1 {
   feedV1?: IslesHudFeedSnapshotV1;
   /** Mode « Infestation »: counter, seeder, grab, gestation, kit, tracker, end of the game (islesInfestationPlayV1). */
   infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number; rite?: IslesInfestationRiteSummaryV1 | null};
+  /** Lot I2: the carnet of the Bio-mask, the bestiary of the rite (islesInfestationRiteV1), on the archipelago. */
+  carnet?: IslesInfestationCarnetV1 | null;
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
     /** The tide of the island (islesTerrainTidesV1): its phase and the sea level against the datum. */
@@ -1043,6 +1046,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomask.location==="ground"}
             onClick={()=>biomaskCommandRef.current({type:"drop"})}>Déposer le masque</button>
           {hud.biomask.condition===0&&<p>Capteurs hors service. Récupérer les pièces conserve leur état.</p>}
+          {hud.carnet&&<IslesInfestationCarnetPanelV1 carnet={hud.carnet}/>}
         </details>}
         {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
           onChange={event=>fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1)}>
@@ -2071,14 +2075,33 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** The close of the rite (islesInfestationRiteV1): what the end screen shows once the run is over (null before). */
     let infestationRite: IslesInfestationRiteSummaryV1 | null = null;
     const infestationFormLabel = islesInfestationFormLabelOfV1(), infestationCatalog = islesInfestationBestiaryCatalogV1();
+    /** Lot I2: what the Bio-mask noted of each run (each creature seen or tracked once, the kills of the ledger read once). */
+    const infestationWatch = new WeakMap<IslesInfestationSessionV1, IslesInfestationWatchMemoryV1>();
+    let infestationWatchAt = -Infinity, infestationCarnet: {of: unknown; view: IslesInfestationCarnetV1} | null = null;
+    const watchOf = (session: IslesInfestationSessionV1) => {
+      let memory = infestationWatch.get(session);
+      if (!memory) { memory = createIslesInfestationWatchMemoryV1(infestationRoom ? {} : session.game.ledger.forms, worldProfile ? islesInfestationBestiaryOfV1(worldProfile) : undefined); infestationWatch.set(session, memory); }
+      return memory;
+    };
+    /** The Bio-mask notes the forms met near the hunter (seen, tracked with the tracker on, killed by him). */
+    const watchInfestation = (session: IslesInfestationSessionV1) => {
+      if (!worldProfile || seconds - infestationWatchAt < ISLES_INFESTATION_REWARD_RULES_V1.bestiary.watch.everySeconds) return;
+      infestationWatchAt = seconds;
+      const before = islesInfestationBestiaryOfV1(worldProfile);
+      const after = observeIslesInfestationBestiaryV1(before, watchOf(session), {hunter: {x: actor.x, z: actor.z}, trackerOn: session.tracker.on,
+        worldSeconds: worldProfile.worldSeconds || seconds, creatures: session.game.core.creatures.map(item => ({id: item.id, formId: session.game.forms[item.id]?.form ?? null, x: item.x, z: item.z})),
+        ...(infestationRoom ? {} : {kills: session.game.ledger.forms})});
+      if (after !== before) { worldProfile.infestationBestiaryV1 = after; worldDirty = true; }
+    };
     /** Credits a finished rite to the profile, once: honour, career and cosmetics, trophies for the ship's room, skulls in the
      * bestiary. In a room only the local hunter's deeds count (his row of the board, each deed attributed once by the host). */
     const closeInfestationRite = (session: IslesInfestationSessionV1, result: string) => {
       if (infestationRite || !worldProfile || infestationEvent) return;
       const row = infestationRoom ? infestationRoom.scoreboard({}).hunters.find(item => item.id === hunterId) ?? null : null;
+      if (!infestationRoomClient()) { infestationWatchAt = -Infinity; watchInfestation(session); }
       const closed = closeIslesInfestationRiteV1(worldProfile, {runId: session.runId, ledger: infestationRoom ? infestationRoomLedgerV1(ISLES_INFESTATION_REWARD_RULES_V1, row) : session.game.ledger,
         outcome: {result: result === "victoire" ? "victoire" : "defaite"}, difficulty: session.settings.difficulty, place: session.islandName, worldSeconds: worldProfile.worldSeconds || seconds},
-        {labelOf: infestationFormLabel, catalog: infestationCatalog});
+        {labelOf: infestationFormLabel, catalog: infestationCatalog, bestiaryAtStart: watchOf(session).start});
       if (!closed.summary) return;
       Object.assign(worldProfile, closed.profile);
       infestationRite = closed.summary;
@@ -4600,6 +4623,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             live: liveBeings, dead: deadBeings, firing: alive && held("KeyY"), raining: !!living.weather && /pluie|orage|tempete/.test(living.weather.type), trackerToggle: first && once("Comma"),
             maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside, ...(infestationRoom && infestationRoomFrame ? {others: infestationRoom.others(infestationRoomFrame)} : {})});
           roomStep = out;
+          watchInfestation(infestation);
           // The tracker's pulse is paid from the cloak's energy.
           if (out.trackerEnergy) { actor = {...actor, cloakEnergy: Math.max(0, actor.cloakEnergy - out.trackerEnergy)}; equipment.energy = actor.cloakEnergy; }
           if (out.hunterDamage > 0 && alive) { living.health -= receiveHunterHitV3(out.hunterDamage, undefined); living.hurtAt = seconds; }
@@ -5256,7 +5280,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             hunters: board.hunters.map(row => ({id: row.id, name: row.name, rank: row.rank, points: row.points, kills: row.kills, queens: row.queens, hosts: row.hosts, self: row.id === hunterId})),
             creatures: board.creatures.map(row => ({id: row.id, name: row.name, rank: row.rank, points: row.points, downed: row.downed, taken: row.taken, self: row.id === hunterId})),
             total: board.total}))(infestationRoom.scoreboard(Object.fromEntries(realtime.hunters().map(item => [item.id, item.name]))))} : {}),
-          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw, rite: infestationRite} : undefined});
+          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw, rite: infestationRite} : undefined,
+        carnet: worldProfile ? ((of: unknown) => {
+          const held = infestationCarnet, cached = held && held.of === of ? held : {of, view: islesInfestationCarnetV1(islesInfestationBestiaryOfV1(worldProfile), infestationCatalog)};
+          infestationCarnet = cached; return cached.view; })(worldProfile.infestationBestiaryV1) : null});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
         for (const site of archipelago.sites) { const e = names.get(site.island) ?? {x: 0, z: 0, n: 0}; e.x += site.x; e.z += site.z; e.n++; names.set(site.island, e); }

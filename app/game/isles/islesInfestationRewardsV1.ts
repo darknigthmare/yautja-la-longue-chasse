@@ -28,7 +28,11 @@ export interface InfestationRewardRulesV1 {
   trophy: {skull: string; queen: string; bornOfYautja: string; kindPrefix: string; hall: string; queenHonor: number; bornOfYautjaHonor: number};
   cosmetics: InfestationCosmeticV1[];
   bestiary: {points: Record<InfestationBestiaryFactV1, number>; caps: Record<InfestationBestiaryFactV1, number>;
-    tiers: {id: string; label: string; at: number; reveals: InfestationFormFieldV1[]}[]; unknown: string};
+    tiers: {id: string; label: string; at: number; reveals: InfestationFormFieldV1[]}[]; unknown: string;
+    /** What the Bio-mask notes during a run: a form is seen within `seenMeters`, tracked (tracker on) within `trackedMeters`. */
+    watch: {seenMeters: number; trackedMeters: number; everySeconds: number};
+    fieldLabels: Record<InfestationFormFieldV1, string>;
+    carnet: {title: string; empty: string; unknownText: string}};
 }
 
 /** The rules of the data file. */

@@ -83,6 +83,8 @@ export function closeIslesInfestationRiteV1<P extends IslesInfestationRiteProfil
   /** The cards of the bestiary (to tell which tier rose). */
   catalog?: readonly InfestationFormCardV1[];
   rules?: InfestationRewardRulesV1;
+  /** The bestiary when the run began: the end screen lists every card that rose since (default: before the skulls). */
+  bestiaryAtStart?: InfestationBestiaryV1;
 }): {profile: P; summary: IslesInfestationRiteSummaryV1 | null} {
   const rules = options.rules ?? ISLES_INFESTATION_REWARD_RULES_V1;
   if (!run.outcome || !run.runId) return {profile, summary: null};
@@ -104,7 +106,7 @@ export function closeIslesInfestationRiteV1<P extends IslesInfestationRiteProfil
   return {profile: next, summary: {...base, credited: true, honor: done.report.total,
     trophies: trophies.map(item => ({kind: item.kind, label: item.label, place: item.place, honor: item.honor})),
     cosmetics: done.unlocked.map(item => ({id: item.id, slot: item.slot, label: item.label, description: item.description})),
-    bestiary: options.catalog ? islesInfestationBestiaryRisenV1(rules, before, bestiary, options.catalog) : []}};
+    bestiary: options.catalog ? islesInfestationBestiaryRisenV1(rules, options.bestiaryAtStart ?? before, bestiary, options.catalog) : []}};
 }
 
 /** The cards whose tier rose between two states of the bestiary (the new cards of the end screen). */
@@ -128,4 +130,69 @@ export function infestationRoomLedgerV1(rules: InfestationRewardRulesV1, row: {k
   if (queens) ledger.lines.queen = {count: queens, honor: queens * h.queen};
   if (hosts) ledger.lines.mercy = {count: hosts, honor: hosts * h.host.mercy};
   return ledger;
+}
+
+// ───────────────────────────── Bestiary during the run (lot I2) ─────────────────────────────
+
+/** What the run already taught, so that the same creature is not counted twice (seen, tracked) and kills are read once. */
+export interface IslesInfestationWatchMemoryV1 { seen: Set<string>; tracked: Set<string>; kills: Record<string, number>;
+  /** The bestiary when the run began (for the end screen). */
+  start?: InfestationBestiaryV1 }
+/** A memory for a new run; `kills` starts from the forms the ledger already holds (a resumed run teaches no kill twice). */
+export function createIslesInfestationWatchMemoryV1(ledgerForms: Readonly<Record<string, number>> = {}, start?: InfestationBestiaryV1): IslesInfestationWatchMemoryV1 {
+  return {seen: new Set(), tracked: new Set(), kills: {...ledgerForms}, ...(start ? {start} : {})};
+}
+
+/** The Bio-mask notes what the hunter meets: a creature of a form within sight is seen, within the tracker's reach (tracker on)
+ * tracked, each creature once per run; each new kill of the ledger teaches its form. The caps of the data file stop the counts:
+ * seeing the same form again teaches nothing more. `memory` is updated in place; the bestiary returned is the same object
+ * when nothing was learnt. */
+export function observeIslesInfestationBestiaryV1(bestiary: InfestationBestiaryV1, memory: IslesInfestationWatchMemoryV1, input: {
+  hunter: {x: number; z: number}; trackerOn: boolean; worldSeconds: number;
+  creatures: readonly {id: string; formId: string | null; x: number; z: number}[];
+  /** The forms killed by the local hunter (the ledger's `forms`); omitted in a room, where the ledger is the host's. */
+  kills?: Readonly<Record<string, number>>;
+}, rules: InfestationRewardRulesV1 = ISLES_INFESTATION_REWARD_RULES_V1): InfestationBestiaryV1 {
+  const w = rules.bestiary.watch;
+  let next = bestiary;
+  for (const creature of input.creatures) {
+    if (!creature.formId) continue;
+    const distance = Math.hypot(creature.x - input.hunter.x, creature.z - input.hunter.z);
+    if (distance <= w.seenMeters && !memory.seen.has(creature.id)) {
+      memory.seen.add(creature.id); next = recordInfestationBestiaryV1(next, rules, creature.formId, "seen", input.worldSeconds);
+    }
+    if (input.trackerOn && distance <= w.trackedMeters && !memory.tracked.has(creature.id)) {
+      memory.tracked.add(creature.id); next = recordInfestationBestiaryV1(next, rules, creature.formId, "tracked", input.worldSeconds);
+    }
+  }
+  for (const [formId, killed] of Object.entries(input.kills ?? {})) {
+    const known = Object.hasOwn(memory.kills, formId) ? memory.kills[formId] : 0;
+    for (let i = known; i < killed; i++) next = recordInfestationBestiaryV1(next, rules, formId, "killed", input.worldSeconds);
+    if (killed > known) memory.kills[formId] = killed;
+  }
+  return next;
+}
+
+/** The carnet of the mask: every form of the catalogue with what its tier reveals, the facts noted, and the tiers to come. */
+export interface IslesInfestationCarnetV1 {
+  title: string; empty: string; known: number; total: number; completion: number;
+  tiers: {label: string; at: number}[];
+  entries: {formId: string; label: string; tier: number; tierLabel: string; points: number; next: number | null; text: string;
+    fields: {id: string; label: string; value: string}[]; facts: {seen: number; tracked: number; killed: number; trophy: number}}[];
+}
+
+/** The carnet as the Bio-mask shows it (known forms first, then the unknown silhouettes). */
+export function islesInfestationCarnetV1(bestiary: InfestationBestiaryV1, catalog: readonly InfestationFormCardV1[],
+  rules: InfestationRewardRulesV1 = ISLES_INFESTATION_REWARD_RULES_V1): IslesInfestationCarnetV1 {
+  const view = infestationBestiaryViewV1(rules, bestiary, catalog), b = rules.bestiary;
+  const entries = view.entries.map(entry => {
+    const facts = Object.hasOwn(bestiary.forms, entry.formId) ? bestiary.forms[entry.formId] : {seen: 0, tracked: 0, killed: 0, trophy: 0};
+    return {formId: entry.formId, label: entry.label, tier: entry.tier, tierLabel: entry.tierLabel, points: entry.points, next: entry.next,
+      text: entry.tier < 0 ? b.carnet.unknownText : "",
+      fields: (Object.keys(entry.fields) as (keyof typeof entry.fields)[]).filter(id => id !== "label")
+        .map(id => ({id, label: b.fieldLabels[id] ?? id, value: entry.fields[id] ?? ""})),
+      facts: {seen: facts.seen, tracked: facts.tracked, killed: facts.killed, trophy: facts.trophy}};
+  }).sort((a, z) => z.tier - a.tier || (a.formId < z.formId ? -1 : 1));
+  return {title: b.carnet.title, empty: b.carnet.empty, known: view.known, total: catalog.length, completion: view.completion,
+    tiers: b.tiers.map(tier => ({label: tier.label, at: tier.at})), entries};
 }
