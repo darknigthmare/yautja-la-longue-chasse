@@ -5674,6 +5674,28 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           for (let day = fromDay; index >= 0 && day < fromDay + 200; day++) if (islesFaunaLegendaryDayV1(list[index], index, day, seed)) return day;
           return null;
         },
+        // ISLES-LOT-T (recipe): puts a legendary of the islands in the world now, `meters` ahead of the hunter (its routine still
+        // decides how it starts: at rest out of its hours). Returns where and how, or null (unknown, taken, no ground).
+        forceLegendary: (id: string, meters = 40) => {
+          if (!living || !worldProfile) return null;
+          const legend = [...(livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]), ...islandLegends].find(item => item.id === id);
+          const spec = LEGEND_ROUTINES.legendaries[id], place = islesLegendaryPlaceV1(id, worldHour() % 24, worldProfile.legendaryMemoryV1, legend?.zone ?? "");
+          const at = {x: actor.x + Math.sin(rotation) * meters, z: actor.z + Math.cos(rotation) * meters};
+          if (legend) {
+            living.fauna = {...living.fauna, animals: living.fauna.animals.filter(animal => animal.id !== "leg:" + id)};
+            living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
+            if (place.phase) legendStart = {...legendStart, [id]: place.phase}; else { const rest = {...legendStart}; delete rest[id]; legendStart = rest; }
+            const animal = living.fauna.animals.find(item => item.id === "leg:" + id);
+            return animal ? {id, kind: "animal", x: animal.x, z: animal.z, health: animal.health, maxHealth: animal.maxHealth, damage: animal.damage, place} : null;
+          }
+          const human = spec?.person ? islesLegendaryByIdV1(legendRulesJson as unknown as IslesLegendaryRulesV1, id) : undefined;
+          if (!human || !spec?.person) return null;
+          living.people = islesPeopleSpawnNamedV1({...living.people, people: living.people.people.filter(person => person.id !== "leg:" + id)}, living.eventPeopleRules, archipelago, {id: "leg:" + id, type: spec.person.type, x: at.x, z: at.z});
+          living.people = {...living.people, people: living.people.people.map(person => person.id !== "leg:" + id ? person
+            : {...person, label: human.name, health: Math.round(person.health * spec.person!.health), maxHealth: Math.round(person.maxHealth * spec.person!.health)})};
+          const person = living.people.people.find(item => item.id === "leg:" + id);
+          return person ? {id, kind: "person", x: person.x, z: person.z, health: person.health, maxHealth: person.maxHealth, place} : null;
+        },
         cutaway: (enabled: boolean) => scene.setCutaway(enabled), project: (x: number, y: number, z: number) => scene.project(x, y, z),
         place: (x: number, z: number, y = 0) => {
           actor = {...actor, x, y, z, vx: 0, vy: 0, vz: 0};
