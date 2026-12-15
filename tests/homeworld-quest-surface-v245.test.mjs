@@ -83,3 +83,24 @@ test('V245 surface guidance leaves older outings, local spaces, transport and de
   const denied = { ...route, status: 'denied', points: [], next: null };
   assert.equal(G.guideSurfaceV245(denied, start), denied);
 });
+
+test('V245 a pedestrian close to a gallery wall can resume at the native radius without clipping it', () => {
+  const L = loader.load('app/game/systems/homeworldInstanceNavigationV241.ts');
+  const I = loader.load('app/game/systems/homeworldInstancesV241.ts');
+  const zone = I.instanceZoneV241('cave-first-city-ruins-upper');
+  const start = { x: 171, y: 2100, mode: 'foot', questVersion: 245 };
+  const target = { ...zone.spawn, label: 'Galerie' };
+  assert.equal(I.instanceCollisionV241(zone, start, 10), false);
+  assert.equal(I.instanceCollisionV241(zone, start, 12), true);
+  assert.equal(L.planInstanceRouteV241(zone.id, start, target, 12).status, 'blocked');
+  const plan = L.planLocalJourneyV245(zone.id, start, target, 40);
+  assert.equal(plan.status, 'ready');
+  assert.equal(distance(plan.points[0], start), 0);
+  assert.equal(distance(plan.points.at(-1), target), 0);
+  for (let i = 1; i < plan.points.length; i++) {
+    assert.equal(I.instanceCollisionV241(zone, plan.points[i], 10, plan.points[i - 1]), false);
+  }
+  for (const invalid of [{ x: 169 }, { mode: 'mount' }, { questVersion: 244 }]) {
+    assert.equal(L.planLocalJourneyV245(zone.id, { ...start, ...invalid }, target).status, 'blocked');
+  }
+});

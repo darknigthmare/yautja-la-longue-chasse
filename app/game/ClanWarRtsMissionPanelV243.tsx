@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import {
-  warRtsMissionActionsV243, warRtsMissionObjectivesV243, warRtsMissionTargetsV243, warRtsMissionContractV243, warRtsMissionCanRetreatV243,
+  warRtsMissionActionsV244, warRtsMissionObjectivesV244, warRtsMissionTargetsV244, warRtsMissionContractV244, warRtsMissionCanRetreatV244,
   warRtsUnitLevelV243, warRtsUnitStateV243,
-  type WarRtsStateV243, type WarRtsCommandV243, type WarRtsLevelIdV239,
-} from "./systems/clanWarRtsIceMissionsV243";
+  type WarRtsStateV244, type WarRtsCommandV243, type WarRtsLevelIdV239,
+} from "./systems/clanWarRtsFieldMissionsV244";
 import { WAR_RTS_CARGO_BALANCE_V240 } from "./systems/clanWarRtsCargoMissionsV240";
 import styles from "./ClanWarRtsMissionPanelV239.module.css";
 import cargoStyles from "./ClanWarRtsMissionPanelV240.module.css";
@@ -14,7 +14,7 @@ import ClanWarRtsPassagePanelV242 from "./ClanWarRtsPassagePanelV242";
 import ClanWarRtsIcePanelV243 from "./ClanWarRtsIcePanelV243";
 
 interface Props {
-  state: WarRtsStateV243; selected: string[]; targetId: string | null; blocked: boolean; feedback: string;
+  state: WarRtsStateV244; selected: string[]; targetId: string | null; blocked: boolean; feedback: string;
   onCommand: (command: WarRtsCommandV243) => boolean;
   activeLevel: WarRtsLevelIdV239;
   onLevel: (level: WarRtsLevelIdV239) => void;
@@ -29,15 +29,16 @@ const personStates = { available: "Sur le terrain", boarded: "À bord", transiti
 
 export default function ClanWarRtsMissionPanelV243({ state, selected, targetId, blocked, feedback, activeLevel, onLevel, onCommand, onFocus, onSelect, onClose }: Props) {
   const content = useRef<HTMLDivElement>(null);
-  const contract = warRtsMissionContractV243(state);
+  const contract = warRtsMissionContractV244(state);
   const live = state.units.filter(unit => selected.includes(unit.id) && unit.side === "ally" && unit.status === "active" && unit.hp > 0);
   const ids = live.map(unit => unit.id);
-  const targets = warRtsMissionTargetsV243(state).filter(target => target.known);
-  const objectives = warRtsMissionObjectivesV243(state);
-  const actions = warRtsMissionActionsV243(state, ids);
+  const targets = warRtsMissionTargetsV244(state).filter(target => target.known);
+  const objectives = warRtsMissionObjectivesV244(state);
+  const actions = warRtsMissionActionsV244(state, ids);
+  const priorities = state.missionV244?.choice === null ? actions : [];
   const iceChoices = contract.ice ? actions.filter(action => action.id.endsWith("-choose-people") || action.id.endsWith("-choose-cargo")) : [];
   const activePeople = state.units.filter(unit => unit.side === "ally" && unit.status === "active" && unit.hp > 0);
-  const canCloseRetreat = warRtsMissionCanRetreatV243(state);
+  const canCloseRetreat = warRtsMissionCanRetreatV244(state);
   const knownIds = new Set(targets.map(target => target.id));
   const levelName = (level: WarRtsLevelIdV239) => contract.levels.find(item => item.id === level)?.label ?? "Sol";
   const boat = contract.boarding;
@@ -57,6 +58,22 @@ export default function ClanWarRtsMissionPanelV243({ state, selected, targetId, 
         <p>Choisissez les opérateurs, puis affectez-les à une action. Ils rejoignent le lieu avant de travailler.</p>
         {live.length > 0 && <div className={styles.people}>{live.map(unit => <button key={unit.id} type="button" onClick={() => { onSelect([unit.id]); onFocus(unit); }} title={`${personStates[warRtsUnitStateV243(state, unit)]} · ${levelName(warRtsUnitLevelV243(state, unit))}`}>{unit.name} · {unit.id.split("-").at(-1)}{warRtsUnitStateV243(state, unit) !== "available" && <small>{personStates[warRtsUnitStateV243(state, unit)]}</small>}</button>)}</div>}
       </section>
+      {state.missionV244 && <section aria-label="Priorité et postes du mandat">
+        <h3>{state.missionV244.choice === null ? "Annoncer la priorité" : targets.find(t => t.kind === "extraction")?.label}</h3>
+        <p>{contract.report.summary}</p>
+        <div className={styles.actions}>{priorities.map(choice => <button key={choice.id} type="button" disabled={blocked || !choice.enabled}
+          onClick={() => onCommand({ kind: "mission-action", actionId: choice.id, unitIds: [] })}>{choice.label}</button>)}</div>
+        <h4>Opérateurs sur le terrain</h4>
+        <div className={styles.people}>{activePeople.map(u => {
+          const order = contract.orders.find(o => o.unitIds.includes(u.id));
+          const load = contract.objects.find(o => o.carrierId === u.id);
+          const assignment = order && targets.find(t => t.id === order.targetId)?.label;
+          return <button key={u.id} type="button" aria-pressed={ids.includes(u.id)} onClick={() => { onSelect([u.id]); onFocus(u); }}>
+            {u.unitId.slice(3)} · {u.name} · {u.id.split("-").at(-1)}
+            <small>{assignment || load?.label || (contract.extraction.requestedUnitIds.includes(u.id) ? "En retour" : "Disponible")}</small>
+          </button>;
+        })}</div>
+      </section>}
       {contract.ford && <ClanWarRtsPassagePanelV242 ford={contract.ford} time={state.time} onFocus={onFocus}/>}
       {contract.ice && <ClanWarRtsIcePanelV243 ice={contract.ice} time={state.time} choices={iceChoices} blocked={blocked} onChoose={actionId => { onCommand({ kind: "mission-action", actionId, unitIds: ids }); }} onFocus={onFocus}/>}
       {beacon && <section className={beaconStyles.beacon} aria-label="Faux phare et retour" data-signal={beacon.signal}>
@@ -135,7 +152,7 @@ export default function ClanWarRtsMissionPanelV243({ state, selected, targetId, 
           {!objective.completed && objective.progress > 0 && <progress aria-label={objective.title} value={objective.progress} max={Math.max(1, objective.required)}/>}
         </div></li>)}</ol></section>
       {targets.length > 0 && <section><h3>Terrain et personnes</h3><div className={styles.targets}>{targets.map(target => {
-        const options = actions.filter(action => action.targetId === target.id && !iceChoices.some(choice => choice.id === action.id));
+        const options = priorities.length ? [] : actions.filter(action => action.targetId === target.id && !iceChoices.some(choice => choice.id === action.id));
         const carrier = target.carrierId ? state.units.find(unit => unit.id === target.carrierId) : null;
         const object = contract.objects.find(item => item.id === target.id);
         const icePatient = contract.ice?.survivorVisible && contract.ice.survivor?.id === target.id ? contract.ice.survivor : null;
@@ -148,7 +165,7 @@ export default function ClanWarRtsMissionPanelV243({ state, selected, targetId, 
           {options.length > 0 && <div className={styles.actions}>{options.map(action => <div key={action.id}><button type="button" disabled={blocked || !action.enabled} onClick={() => onCommand({ kind: "mission-action", actionId: action.id, unitIds: ids })}>
             <b>{action.label}</b><span>{action.requiredSeconds > 0 ? `${action.requiredSeconds} s sur place` : "Action sur place"}{action.costRav > 0 ? ` · ${action.costRav} RAV` : ""}</span>
           </button>{action.reason && <small data-refused={!action.enabled}>{action.reason}</small>}</div>)}</div>}
-          {object?.status === "carried" && carrier?.side === "ally" && !iceSled && <button type="button" className={styles.drop} disabled={blocked || !ids.includes(carrier.id)} onClick={() => onCommand({ kind: "mission-drop", objectId: object.id })}>Déposer la charge ici</button>}
+          {object?.status === "carried" && carrier?.side === "ally" && !iceSled && <button type="button" className={styles.drop} disabled={blocked || !ids.includes(carrier.id)} onClick={() => onCommand({ kind: "mission-drop", objectId: object.id })}>{target.kind === "unit" ? "Déposer la personne ici" : "Déposer la charge ici"}</button>}
           {icePatient?.phase === "carried" && carrier?.side === "ally" && <button type="button" className={styles.drop} disabled={blocked || !ids.includes(carrier.id)} onClick={() => onCommand({ kind: "mission-drop", objectId: icePatient.id })}>Déposer le blessé ici</button>}
           {iceSled?.phase === "hauling" && <div className={styles.actions}><button type="button" onClick={() => { onSelect(iceSled.operatorIds); onFocus(iceSled); }}>Sélectionner les deux porteurs</button><button type="button" disabled={blocked || !iceSled.operatorIds.some(id => ids.includes(id))} onClick={() => onCommand({ kind: "mission-drop", objectId: iceSled.id })}>Arrêter la traction et laisser la charge ici</button></div>}
         </article>;

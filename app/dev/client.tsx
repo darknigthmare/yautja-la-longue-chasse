@@ -6,6 +6,7 @@ import GameVersionBadge from "../game/GameVersionBadge";
 import { DEV_DESTINATIONS, resolveDevDestination, type DevDestination } from "./destinations";
 import styles from "./dev-travel.module.css";
 import progressStyles from "./progress.module.css";
+import GuidedRoutes, { newRouteNotes } from "./guided-routes";
 import NativePaths from "./native-paths";
 import RecentAdditionsPanel from "./recent-additions-panel";
 import type { DevRecentFilters } from "./recent-additions";
@@ -61,6 +62,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
   const [query, setQuery] = useState("");
   // Keep the catalogue filters above the scene switch. Returning with F8 or
   // Lieux restores the filtered cards without touching any campaign storage.
+  const [notes, setNotes] = useState(() => ({ ...newRouteNotes("rites"), open: false }));
   const [showProgress, setShowProgress] = useState(false);
   const [recentFilters, setRecentFilters] = useState<DevRecentFilters>({ query: "", access: "all" });
   const [notice, setNotice] = useState(() => initialDestinationId && !resolveDevDestination(initialDestinationId)
@@ -90,6 +92,11 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     window.history.replaceState(null, "", destinationUrl(null));
     requestAnimationFrame(() => {
       const origin = lastLaunch.current;
+      if (origin?.cardId === "guided-route") {
+        const resume = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-route-open]"))
+          .find(item => item.dataset.routeOpen === origin.id);
+        if (resume) { resume.focus(); return; }
+      }
       const button = origin?.cardId
         ? Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-recent-launch]"))
           .find(element => element.dataset.devRecentLaunch === origin.id &&
@@ -191,6 +198,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </aside>
       </section>
       {notice && <p className={styles.notice} role="status" data-dev-notice>{notice}</p>}
+      <GuidedRoutes notes={notes} change={setNotes} launch={launch} disabled={!interactive} />
       <details className={progressStyles.report} data-dev-progress inert={!interactive} open={showProgress}
         onToggle={e=>setShowProgress(e.currentTarget.open)}>
         <summary>Suivi de production · campagne, systèmes et tests</summary>

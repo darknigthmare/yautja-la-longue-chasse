@@ -10,11 +10,11 @@ import {
   warRtsLogisticsBalanceV235, type WarRtsPostV235,
 } from "./systems/clanWarRtsLogisticsV235";
 import {
-  createWarRts25dV243, commandWarRts25dV243, stepWarRts25dV243,
-  serializeWarRts25dV243, restoreWarRts25dV243, type WarRtsStateV243,
-  warRtsMissionObjectivesV243, warRtsMissionTargetsV243, warRtsMissionContractV243, isWarRtsPhysicalMissionV243,
+  createWarRts25dV244, commandWarRts25dV244, stepWarRts25dV244,
+  serializeWarRts25dV244, restoreWarRts25dV244, type WarRtsStateV244,
+  warRtsMissionObjectivesV244, warRtsMissionTargetsV244, warRtsMissionContractV244, isWarRtsPhysicalMissionV244,
   warRtsUnitLevelV243, warRtsUnitAvailableV243, warRtsVisiblePointV243, type WarRtsLevelIdV239,
-} from "./systems/clanWarRtsIceMissionsV243";
+} from "./systems/clanWarRtsFieldMissionsV244";
 import ClanWarRtsTacticsPanelV236, { type RtsPlanningV236, type RtsPlanningModeV236, type RtsBuildIdV236 } from "./ClanWarRtsTacticsPanelV236";
 import { WAR_SOURCE_RTS_IDS_V129 } from "./systems/clanWarRtsSourceMissionsV129";
 import {
@@ -31,14 +31,14 @@ import { RTS_ICE_CRACK_SOUND_V243, updateRtsIceSoundMemoryV243, type RtsIceSound
 import { createRtsCheckpointStoreV238, type RtsCheckpointViewV238, type RtsCheckpointSlotV238, type RtsCheckpointIssueV238, type RtsCheckpointLockV238 } from "./systems/clanWarRtsCheckpointV238";
 import styles from "./ClanWarRts25dV234.module.css";
 
-type WarRts25dCommandV243 = Parameters<typeof commandWarRts25dV243>[1];
-const STORAGE = "yautja.clan-war.rts25d.v243";
-const PREVIOUS_STORAGE = ["yautja.clan-war.rts25d.v242", "yautja.clan-war.rts25d.v241", "yautja.clan-war.rts25d.v240", "yautja.clan-war.rts25d.v239", "yautja.clan-war.rts25d.v238", "yautja.clan-war.rts25d.v237", "yautja.clan-war.rts25d.v236", "yautja.clan-war.rts25d.v235", "yautja.clan-war.rts25d.v234"];
+type WarRts25dCommandV243 = Parameters<typeof commandWarRts25dV244>[1];
+const STORAGE = "yautja.clan-war.rts25d.v244";
+const PREVIOUS_STORAGE = ["yautja.clan-war.rts25d.v243", "yautja.clan-war.rts25d.v242", "yautja.clan-war.rts25d.v241", "yautja.clan-war.rts25d.v240", "yautja.clan-war.rts25d.v239", "yautja.clan-war.rts25d.v238", "yautja.clan-war.rts25d.v237", "yautja.clan-war.rts25d.v236", "yautja.clan-war.rts25d.v235", "yautja.clan-war.rts25d.v234"];
 const bounded = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 const timeLabel = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 type Formation = "line" | "wedge" | "column";
 type Gesture = { start: FieldPointV234; last: FieldPointV234; mode: "select" | "pan" | "plan"; shifted: boolean; pointerId: number };
-type MandateOutcome = WarRtsStateV243["phase"] | "legacy";
+type MandateOutcome = WarRtsStateV244["phase"] | "legacy";
 type MandateTrace = { id: string; source: string; outcome: MandateOutcome };
 const outcomeLabels: Record<MandateOutcome, string> = {
   victory: "Victoire", retreat: "Repli", defeat: "Défaite", active: "Sortie entamée", legacy: "Anciennes règles",
@@ -48,10 +48,10 @@ const noArchives: readonly RtsCheckpointSlotV238[] = [];
 
 // These local records never apply campaign progress or award a second victory
 // when an exported report also exists in the primary slot and several archives.
-function mandateTrace(state: WarRtsStateV243): MandateTrace | null {
+function mandateTrace(state: WarRtsStateV244): MandateTrace | null {
   if (state.time <= 0) return null;
-  const id = state.mission.id, mode = warRtsMissionContractV243(state).mode;
-  const current = mode === (isWarRtsPhysicalMissionV243(id) ? "physical" : "baseline");
+  const id = state.mission.id, mode = warRtsMissionContractV244(state).mode;
+  const current = mode === (isWarRtsPhysicalMissionV244(id) ? "physical" : "baseline");
   return { id, source: state.sourceSha, outcome: current ? state.phase : "legacy" };
 }
 
@@ -61,7 +61,7 @@ function readMandateTraces(rules: WarRulesV6, slots: readonly RtsCheckpointSlotV
   for (const { raw } of slots) {
     if (seen.has(raw)) continue;
     seen.add(raw);
-    const state = restoreWarRts25dV243(raw, rules);
+    const state = restoreWarRts25dV244(raw, rules);
     const trace = state && mandateTrace(state);
     if (trace) traces.push(trace);
   }
@@ -69,7 +69,7 @@ function readMandateTraces(rules: WarRulesV6, slots: readonly RtsCheckpointSlotV
 }
 
 interface MandatePickerProps {
-  snapshot?: WarRtsStateV243;
+  snapshot?: WarRtsStateV244;
   slot?: RtsCheckpointSlotV238 | null;
   archives?: readonly RtsCheckpointSlotV238[];
   reports?: readonly MandateTrace[];
@@ -93,7 +93,7 @@ export function RtsMandatePickerV234({ rules, currentId, missionChoice, saving, 
   const saved = useMemo(() => slot && readMandateTraces(rules, [slot])[0], [rules, slot]);
   const current = useMemo(() => snapshot && mandateTrace(snapshot), [snapshot]);
   const live = snapshot && current?.source === rules.metadata.sha256 && snapshot.mission.id === missionChoice
-    ? warRtsMissionObjectivesV243(snapshot) : null;
+    ? warRtsMissionObjectivesV244(snapshot) : null;
   const outcomes = new Map<string, Set<MandateOutcome>>();
   for (const trace of [...savedTraces, ...reports, saved, current]) {
     if (!trace || trace.source !== rules.metadata.sha256 || !mandates.has(trace.id)) continue;
@@ -120,7 +120,7 @@ export function RtsMandatePickerV234({ rules, currentId, missionChoice, saving, 
     <label>Choisir un mandat
       <select ref={selector} value={missionChoice} aria-describedby={previewId} onChange={event => onSelect(event.target.value)}>
         {WAR_SOURCE_RTS_IDS_V129.map(id => <option value={id} key={id} disabled={!mandates.has(id)}>
-          {id} · {mandates.get(id)?.title ?? "Indisponible"}{isWarRtsPhysicalMissionV243(id) ? " · contrat physique" : " · objectifs génériques"}{outcomes.has(id) && " · " + labels(id)[0]}
+          {id} · {mandates.get(id)?.title ?? "Indisponible"}{isWarRtsPhysicalMissionV244(id) ? " · contrat physique" : " · objectifs génériques"}{outcomes.has(id) && " · " + labels(id)[0]}
         </option>)}
       </select>
     </label>
@@ -150,8 +150,8 @@ export function RtsMandatePickerV234({ rules, currentId, missionChoice, saving, 
 }
 
 interface Props { rules: WarRulesV6; active?: boolean; onClose?: () => void; initialMissionId?: string; standalone?: boolean; createSceneAudio?: () => SceneAudioPort | RecordedSceneAudioPort | null }
-function initialize(id: string, rules: WarRulesV6) { const state = createWarRts25dV243(id, rules); return { ...state, paused: true }; }
-type CheckpointStoreV238 = ReturnType<typeof createRtsCheckpointStoreV238<WarRtsStateV243>>;
+function initialize(id: string, rules: WarRulesV6) { const state = createWarRts25dV244(id, rules); return { ...state, paused: true }; }
+type CheckpointStoreV238 = ReturnType<typeof createRtsCheckpointStoreV238<WarRtsStateV244>>;
 const checkpointMessages: Record<RtsCheckpointIssueV238, string> = {
   none: "Enregistrement automatique actif pour cette partie.",
   occupied: "Une position est déjà conservée. Reprenez-la, ou archivez-la avant d’enregistrer cette partie.",
@@ -172,10 +172,10 @@ function downloadCheckpoint(raw: string, label: string) {
   const link = document.createElement("a"); link.href = url; link.download = `${label}.json`; link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-function knownPost(state: WarRtsStateV243, post: WarRtsPostV235) {
+function knownPost(state: WarRtsStateV244, post: WarRtsPostV235) {
   return post.owner === "ally" || warRtsVisiblePointV243(state, post);
 }
-function hitLogisticsPost(point: FieldPointV234, state: WarRtsStateV243, camera: RtsCameraV234, viewport: RtsViewportV234) {
+function hitLogisticsPost(point: FieldPointV234, state: WarRtsStateV244, camera: RtsCameraV234, viewport: RtsViewportV234) {
   if ((camera.level ?? 0) !== 0) return null;
   let closest: WarRtsPostV235 | null = null, best = Infinity;
   for (const post of state.logisticsV235.posts) {
@@ -186,12 +186,12 @@ function hitLogisticsPost(point: FieldPointV234, state: WarRtsStateV243, camera:
   }
   return closest;
 }
-function hitMissionTarget(point: FieldPointV234, state: WarRtsStateV243, camera: RtsCameraV234, viewport: RtsViewportV234) {
-  if (warRtsMissionContractV243(state).mode !== "physical") return null;
-  const targets = warRtsMissionTargetsV243(state).filter(target => target.known);
+function hitMissionTarget(point: FieldPointV234, state: WarRtsStateV244, camera: RtsCameraV234, viewport: RtsViewportV234) {
+  if (warRtsMissionContractV244(state).mode !== "physical") return null;
+  const targets = warRtsMissionTargetsV244(state).filter(target => target.known);
   let closest: typeof targets[number] | null = null, best = Infinity;
   for (const target of targets) {
-    const connection = target.kind === "connection" ? warRtsMissionContractV243(state).connections.find(item => item.id === target.id) : null;
+    const connection = target.kind === "connection" ? warRtsMissionContractV244(state).connections.find(item => item.id === target.id) : null;
     const endpoint = connection ? [connection.from, connection.to].find(item => item.level === (camera.level ?? 0)) : null;
     if ((endpoint?.level ?? target.level ?? 0) !== (camera.level ?? 0)) continue;
     const projected = rtsWorldToScreenV234(endpoint ?? target, state, camera, viewport);
@@ -305,7 +305,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     if (levels.length === 1) { camera.current = { ...camera.current, level: levels[0] }; setActiveLevel(levels[0]); }
   }, []);
   function armAttack(enabled: boolean) { if (enabled) cancelPlanning(); attackRef.current = enabled; setAttackMove(enabled); }
-  const updateSnapshot = useCallback((state: WarRtsStateV243) => { stateRef.current = state; setSnapshot(state); }, []);
+  const updateSnapshot = useCallback((state: WarRtsStateV244) => { stateRef.current = state; setSnapshot(state); }, []);
   const command = useCallback((cmd: WarRts25dCommandV243) => {
     if (!activeRef.current || hiddenRef.current) return false;
     if ("postId" in cmd) {
@@ -319,7 +319,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
       if (!ids.length && cmd.kind !== "mission-action") { setFeedback("Sélectionnez un combattant apte."); return false; }
       order = { ...cmd, unitIds: ids };
     }
-    const result = commandWarRts25dV243(stateRef.current, order);
+    const result = commandWarRts25dV244(stateRef.current, order);
     if (result.accepted) updateSnapshot(result.state);
     setFeedback(result.message); return result.accepted;
   }, [updateSnapshot]);
@@ -332,7 +332,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     setActiveLevel(level);
   }
   function chooseLevel(level: WarRtsLevelIdV239) {
-    const state = stateRef.current, plane = warRtsMissionContractV243(state).levels.find(item => item.id === level);
+    const state = stateRef.current, plane = warRtsMissionContractV244(state).levels.find(item => item.id === level);
     if (!plane) return;
     cancelPlanning(); gesture.current = null; dragRef.current = null; keys.current.clear();
     camera.current = { ...camera.current, level }; setActiveLevel(level);
@@ -350,9 +350,9 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   }
   function focusObjective() {
     const state = stateRef.current;
-    const objective = warRtsMissionObjectivesV243(state).find(item => !item.completed);
-    const target = warRtsMissionTargetsV243(state).find(item => item.known && item.id === objective?.targetId);
-    centerAt(target ?? (warRtsMissionContractV243(state).mode === "physical" ? warRtsMissionContractV243(state).extraction : currentWarRtsObjectiveV234(state) ?? state.terrain.extraction));
+    const objective = warRtsMissionObjectivesV244(state).find(item => !item.completed);
+    const target = warRtsMissionTargetsV244(state).find(item => item.known && item.id === objective?.targetId);
+    centerAt(target ?? (warRtsMissionContractV244(state).mode === "physical" ? warRtsMissionContractV244(state).extraction : currentWarRtsObjectiveV234(state) ?? state.terrain.extraction));
   }
   function choosePost(id: string) {
     const post = stateRef.current.logisticsV235.posts.find(item => item.id === id);
@@ -392,7 +392,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     setHelp(false); cancelPlanning(); armAttack(false); keys.current.clear();
   }
   function interactWithMission() {
-    if (warRtsMissionContractV243(stateRef.current).mode === "physical") openMission();
+    if (warRtsMissionContractV244(stateRef.current).mode === "physical") openMission();
     else command({ kind: "interact", unitIds: [...selectionRef.current] });
   }
   function startPlanning(kind: RtsPlanningModeV236, structureId?: RtsBuildIdV236) {
@@ -437,7 +437,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         ? (name, work) => navigator.locks.request(name, { mode: "exclusive" }, () => work()) : undefined;
       checkpointRef.current = createRtsCheckpointStoreV238({
         storage: localStorage, key: STORAGE, previousKeys: PREVIOUS_STORAGE,
-        decode: raw => restoreWarRts25dV243(raw, rulesRef.current), lock,
+        decode: raw => restoreWarRts25dV244(raw, rulesRef.current), lock,
         archiveId: () => `${new Date().toISOString().replaceAll(":", "-")}-${crypto.randomUUID()}`,
       });
     }
@@ -462,7 +462,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     if (savingRef.current || !activeRef.current) return false;
     savingRef.current = true; setSaving(true);
     try {
-      const result = await checkpointStore().write(serializeWarRts25dV243(stateRef.current), replace);
+      const result = await checkpointStore().write(serializeWarRts25dV244(stateRef.current), replace);
       refreshCheckpoint();
       setSaveNotice(result.saved ? result.archivedKey ? "Ancienne position archivée ; cette partie est enregistrée." : "Position, objets, passages et personnes enregistrés." : checkpointMessages[result.issue]);
       return result.saved;
@@ -471,7 +471,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   }
   useLayoutEffect(() => { saveRef.current = save; });
   function exportCurrent() {
-    try { downloadCheckpoint(serializeWarRts25dV243(stateRef.current), `yautja-rts-${stateRef.current.mission.id.toLowerCase()}-v243`); }
+    try { downloadCheckpoint(serializeWarRts25dV244(stateRef.current), `yautja-rts-${stateRef.current.mission.id.toLowerCase()}-v${stateRef.current.missionV244 ? "244" : "243"}`); }
     catch { setSaveNotice("La position courante ne peut pas être exportée."); }
   }
   function exportStored(slot?: RtsCheckpointSlotV238) {
@@ -490,7 +490,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
       return [...sameRules, report];
     });
   }
-  function applyResumed(state: WarRtsStateV243, notice: string) {
+  function applyResumed(state: WarRtsStateV244, notice: string) {
     rememberReport();
     loadGeneration.current++;
     resetRtsPresentationV237(canvasRef.current);
@@ -506,7 +506,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     try {
       const raw = await file.text();
       if (request !== loadGeneration.current) return;
-      const state = restoreWarRts25dV243(raw, rulesRef.current);
+      const state = restoreWarRts25dV244(raw, rulesRef.current);
       if (!state) { setSaveNotice("Ce fichier ne correspond pas à une position valide pour les règles chargées."); return; }
       startCheckpointSession();
       applyResumed(state, "Position importée en pause. Les positions et archives locales sont conservées.");
@@ -705,7 +705,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     const timer = window.setInterval(() => { if (!activeRef.current || hiddenRef.current || menuRef.current === "briefing" || stateRef.current.time === 0) return; void saveRef.current(); }, 5000);
     const pagehide = () => {
       if (activeRef.current && stateRef.current.time > 0) {
-        try { void checkpointRef.current?.write(serializeWarRts25dV243(stateRef.current)); } catch { /* Preserve the previous checkpoint and live state. */ }
+        try { void checkpointRef.current?.write(serializeWarRts25dV244(stateRef.current)); } catch { /* Preserve the previous checkpoint and live state. */ }
       }
     };
     const hide = () => { if (document.hidden) pagehide(); };
@@ -731,14 +731,14 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         if (dx || dy) camera.current = panRtsCameraV234(camera.current, dx * 560 * dt / camera.current.zoom, dy * 560 * dt / camera.current.zoom, stateRef.current);
         if (!stateRef.current.paused && stateRef.current.phase === "active") {
           accumulator += dt; let steps = 0;
-          while (accumulator >= 1 / 30 && steps < 3) { stateRef.current = stepWarRts25dV243(stateRef.current, 1 / 30); accumulator -= 1 / 30; steps++; }
+          while (accumulator >= 1 / 30 && steps < 3) { stateRef.current = stepWarRts25dV244(stateRef.current, 1 / 30); accumulator -= 1 / 30; steps++; }
         } else accumulator = 0;
       } else accumulator = 0;
       const current = stateRef.current;
       const heard = updateRtsIceSoundMemoryV243(soundMemoryRef.current, {
         missionId: current.mission.id, time: current.time, enabled: terrainSoundsRef.current,
         running: running && !current.paused && current.phase === "active",
-        cracks: current.missionV243 ? warRtsMissionContractV243(current).ice?.cracks ?? [] : [],
+        cracks: current.missionV243 ? warRtsMissionContractV244(current).ice?.cracks ?? [] : [],
       });
       soundMemoryRef.current = heard.memory;
       const voice = sceneAudioRef.current;
@@ -802,10 +802,10 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const selectedUnits = snapshot.units.filter(u => selection.includes(u.id) && u.side === "ally" && u.hp > 0 && u.status === "active");
   const allies = snapshot.units.filter(u => u.side === "ally"), aliveAllies = allies.filter(u => u.status === "active" && u.hp > 0);
   const squads = useMemo(() => [...new Set(allies.map(u => u.squadId))].map(id => ({ id, units: allies.filter(u => u.squadId === id) })), [allies]);
-  const missionObjectives = warRtsMissionObjectivesV243(snapshot);
+  const missionObjectives = warRtsMissionObjectivesV244(snapshot);
   const objective = missionObjectives.find(item => !item.completed), objectiveIndex = objective ? missionObjectives.indexOf(objective) : missionObjectives.length;
   const sourceObjective = currentWarRtsObjectiveV234(snapshot);
-  const missionContract = warRtsMissionContractV243(snapshot);
+  const missionContract = warRtsMissionContractV244(snapshot);
   const physicalMission = missionContract.mode === "physical";
   const objectiveStatus = objective?.status || warRtsObjectiveStatusV234(snapshot);
   const visibleEnemies = visibleWarRts25dEnemiesV234(snapshot);
@@ -823,7 +823,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const instructions = <><p>Cliquer ou tracer un rectangle pour sélectionner. <b>Maj</b> ajoute à la sélection. Double-clic : même rôle. <b>C</b> : combattant suivant.</p><p><b>Clic droit</b> sur le terrain : déplacement. Sur un adversaire visible : attaque. <b>Maj + ordre</b> : ajouter au trajet.</p><p><b>Flèches / ZQSD</b> : caméra. <b>Molette</b> : zoom. <b>Molette enfoncée</b> ou <b>Alt + glisser</b> : déplacer la vue.</p><p><b>L</b> ou clic sur un poste reconnu : logistique. Sécuriser les postes, ramener les cargaisons et recruter depuis le dépôt.</p><p><b>P</b> : patrouille en deux points. <b>G</b> : position défensive. <b>T</b> : tactique et constructions. Glisser pour orienter une formation ; <b>R</b> tourne un ouvrage.</p><p><b>M</b> : objets, opérateurs et personnes du mandat. <b>E</b> ouvre les actions de mission ; sélectionnez le rôle indiqué avant de l’affecter.</p>{missionContract.levels.length > 1 && <p><b>Niveaux</b> : observez le sol, les passerelles ou les branches. Les grimpeurs sécurisent les ancrages dans les ordres de mission ; un clic de déplacement conserve la hauteur.</p>}{missionContract.boarding && <p><b>Barque</b> : ouvrez les ordres de mission pour naviguer, embarquer ou débarquer. Les passagers à bord ne reçoivent pas d’ordres de marche.</p>}<p><b>Espace</b> : pause tactique. <b>Échap</b> : fermer le panneau ou ouvrir le menu. <b>Tab</b> parcourt les commandes. Sur écran tactile : sélectionner un détachement, puis toucher sa destination.</p></>;
   return <section ref={rootRef} className={`${styles.root} ${immersive ? styles.immersive : ""} ${standalone ? styles.standalone : ""}`} data-testid="clan-rts25d-v234"
     data-rts-phase={snapshot.phase} data-rts-time={snapshot.time.toFixed(2)} data-rts-paused={snapshot.paused || !active || hidden || menu !== null}
-    data-rts-selection={selection.join(",")} data-rts-mission={snapshot.mission.id} data-rts-mission-contract={missionContract.mode} data-logistics-open={(logisticsOpen || tacticsOpen || missionOpen) && !menu} data-planning={planning?.kind ?? ""} data-standalone={standalone}
+    data-rts-selection={selection.join(",")} data-rts-mission={snapshot.mission.id} data-rts-mission-contract={missionContract.mode} data-rts-contract-version={missionContract.version} data-logistics-open={(logisticsOpen || tacticsOpen || missionOpen) && !menu} data-planning={planning?.kind ?? ""} data-standalone={standalone}
     data-rts-level={activeLevel} data-save-protected={!!checkpointView && !checkpointView.automatic && !menu && !complete}
     role={immersive ? "dialog" : "region"} aria-modal={immersive || undefined}
     onPointerDownCapture={prepareSceneAudio} onKeyDownCapture={prepareSceneAudio}
@@ -837,7 +837,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
       <header className={styles.topbar}>
         <div className={styles.identity}><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M5 8 21 3 37 8 35 28 28 38 21 43 14 38 7 28Z"/><path d="m12 16 6 3-5 5m17-8-6 3 5 5M16 30l5 6 5-6M21 7v17"/></svg><div><span>LA LONGUE CHASSE</span><strong>GUERRE DES CLANS</strong></div></div>
         <div className={styles.resources} aria-label="Ressources et effectifs du mandat">
-          <span title={missionContract.ice ? "Ravitaillement disponible pour les tirs et les actions du détachement" : "Ravitaillement immédiatement disponible pour les tirs, les renforts et les soins"}><small>RAV</small><b>{Math.floor(logisticsBalance.available)}</b></span>
+          <span title={missionContract.ice || snapshot.missionV244 ? "Ravitaillement disponible pour les tirs et les actions du détachement" : "Ravitaillement immédiatement disponible pour les tirs, les renforts et les soins"}><small>RAV</small><b>{Math.floor(logisticsBalance.available)}</b></span>
           <span title={`Commandement engagé, dont ${logisticsBalance.reservedCommand} PC réservés aux renforts en route`}><small>PC</small><b>{logisticsBalance.commandPoints}<em> / {logisticsBalance.commandMaximum}</em></b></span>
           <span className={styles.logisticStock} title={`${logisticsBalance.inCaches} RAV dans les réserves, ${logisticsBalance.carried} transportés, ${logisticsBalance.dropped} au sol`}><small>À LIVRER</small><b>{logisticsBalance.inCaches + logisticsBalance.carried + logisticsBalance.dropped}<em> RAV</em></b></span>
           <span><small>CHASSEURS</small><b>{aliveAllies.length}<em> / {allies.length}</em></b></span><time>{timeLabel(snapshot.time)}</time>

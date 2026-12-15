@@ -99,6 +99,15 @@ function stream(baseline, restored) {
     }
   } };
 }
+function localRoute(run, target, margin = 40) {
+  const state = run.state, zone = I.activeInstanceZoneV241(state);
+  const route = L.planLocalJourneyV245(zone.id, state, target, margin);
+  if (!['ready', 'arrived'].includes(route.status)) {
+    const point = p => ({ x: p.x, y: p.y, blocked: I.instanceCollisionV241(zone, p, 10) });
+    assert.fail(JSON.stringify({ reason: route.message, zone: zone.id, from: point(state), to: point(target) }));
+  }
+  return route.points.slice(1);
+}
 function clearNearQuarry(run, radius = 680) {
   const zoneId = run.state.instancesV241?.activeZoneId;
   if (!zoneId || !run.state.huntsV242?.zones[zoneId]) return;
@@ -114,10 +123,7 @@ function clearNearQuarry(run, radius = 680) {
     let target = enemy;
     if (blocked) {
       if (!pursuit || pursuit.id !== enemy.id || !pursuit.points.length) {
-        const clearance = !I.instanceCollisionV241(zone, run.state, 30) && !I.instanceCollisionV241(zone, enemy, 30) ? 30 : 12;
-        const path = L.planInstanceRouteV241(zoneId, run.state, { x: enemy.x, y: enemy.y, label: enemy.label }, clearance);
-        assert.ok(['ready', 'arrived'].includes(path.status), path.message);
-        pursuit = { id: enemy.id, points: path.points.slice(1) };
+        pursuit = { id: enemy.id, points: localRoute(run, { x: enemy.x, y: enemy.y, label: enemy.label }, 30) };
       }
       while (pursuit.points.length > 1 && distance(run.state, pursuit.points[0]) < 12) pursuit.points.shift();
       target = pursuit.points[0] ?? enemy;
@@ -132,9 +138,35 @@ function clearNearQuarry(run, radius = 680) {
   }
   assert.fail('native commands defeat the nearby quarry');
 }
+// A 10-unit swept path can graze an inside corner. Turn in place and
+// walk a short checked leg into open floor before trying that bend again.
+// No movement command here can put the traveller on the other side of a wall.
+function stepClearOfCorner(run, target) {
+  const from = run.state, zone = I.activeInstanceZoneV241(from);
+  const bearing = Math.atan2(target.y - from.y, target.x - from.x);
+  for (const turn of [1, -1, 2, -2, 3, -3, 4]) {
+    const heading = bearing + turn * Math.PI / 4;
+    const point = { x: from.x + Math.cos(heading) * 90, y: from.y + Math.sin(heading) * 90 };
+    if (I.instanceCollisionV241(zone, point, 20) || I.instanceCollisionV241(zone, point, 10, from)
+      || H.huntBodyCollisionV242(from.huntsV242, zone.id, point, 10, from)) continue;
+    for (let i = 0; i < 140; i++) {
+      const delta = heading - run.state.heading, error = Math.atan2(Math.sin(delta), Math.cos(delta));
+      if (Math.abs(error) < .02) break;
+      run.step({ ...idle, brake: true, steer: Math.sign(error) });
+    }
+    for (let i = 0; i < 50 && distance(run.state, from) < 45; i++) {
+      run.step({ ...idle, throttle: 1 });
+      if (run.state.speed === 0) break;
+    }
+    run.step({ ...idle, brake: true }, 35);
+    if (distance(run.state, from) > 16) return true;
+    if (distance(run.state, from) > 0) return false;
+  }
+  return false;
+}
 function walk(run, points, combat = false) {
   for (const target of points) {
-    let remaining = 15000, stalled = 0;
+    let remaining = 15000, stalled = 0, corrections = 0;
     const exact = run.surfacePilot && !combat;
     // Close local waypoints before changing direction at a corridor corner.
     // Exterior road markers tolerate the wider arrival radius.
@@ -142,10 +174,7 @@ function walk(run, points, combat = false) {
       if (combat && run.state.tick % 60 === 0) {
         const before = { x: run.state.x, y: run.state.y }; clearNearQuarry(run);
         if (distance(before, run.state) > 30) {
-          const zone = I.activeInstanceZoneV241(run.state), clearance = !I.instanceCollisionV241(zone, run.state, 40) && !I.instanceCollisionV241(zone, target, 40) ? 40 : 12;
-          const route = L.planInstanceRouteV241(run.state.instancesV241.activeZoneId, run.state, target, clearance);
-          assert.ok(['ready', 'arrived'].includes(route.status), route.message);
-          walk(run, route.points.slice(1), combat); continue;
+          walk(run, localRoute(run, target), combat); continue;
         }
       }
       const desired = Math.atan2(target.y - run.state.y, target.x - run.state.x);
@@ -157,6 +186,10 @@ function walk(run, points, combat = false) {
       run.step({ ...idle, throttle: aligned ? 1 : 0, steer: Math.abs(error) > .06 ? Math.sign(error) : 0,
         brake: !aligned, boost: aligned && distance(run.state, target) > 200 });
       stalled = aligned && run.state.speed === 0 ? stalled + 1 : 0;
+      if (stalled > 30 && combat && run.surfacePilot && corrections < 2) {
+        corrections++;
+        if (stepClearOfCorner(run, target)) { stalled = 0; continue; }
+      }
       if (stalled > 60) {
         const zoneId = run.state.instancesV241?.activeZoneId, zone = zoneId && I.instanceZoneV241(zoneId);
         const next = { x: run.state.x + Math.cos(run.state.heading) * .1, y: run.state.y + Math.sin(run.state.heading) * .1 };
@@ -170,9 +203,7 @@ function walk(run, points, combat = false) {
   }
 }
 function localWalk(run, target) {
-  const zone = I.activeInstanceZoneV241(run.state), clearance = !I.instanceCollisionV241(zone, run.state, 40) && !I.instanceCollisionV241(zone, target, 40) ? 40 : 12;
-  const path = L.planInstanceRouteV241(run.state.instancesV241.activeZoneId, run.state, target, clearance);
-  assert.ok(path.status === 'ready' || path.status === 'arrived', path.message); walk(run, path.points.slice(1), true);
+  walk(run, localRoute(run, target), true);
 }
 function crossPortal(run, portal) {
   localWalk(run, portal); clearNearQuarry(run); run.step(idle);
