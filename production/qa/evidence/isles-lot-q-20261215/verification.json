@@ -1,6 +1,6 @@
 {
   "story": "ISLES-LOT-Q",
-  "startedAt": "2026-12-15T20:18:06.928Z",
+  "startedAt": "2026-12-15T20:19:48.035Z",
   "steps": [
     {
       "name": "q2a-dialogue-contexte-960",
@@ -99,7 +99,7 @@
         "overlaps": []
       },
       "file": "q2a-dialogue-contexte-960.png",
-      "bytes": 236276
+      "bytes": 235247
     },
     {
       "name": "q2b-dialogue-contexte-1280",
@@ -198,7 +198,7 @@
         "overlaps": []
       },
       "file": "q2b-dialogue-contexte-1280.png",
-      "bytes": 316124
+      "bytes": 315652
     },
     {
       "name": "q3a-tiroir-clan-ouvert",
@@ -307,7 +307,7 @@
         "overlaps": []
       },
       "file": "q3a-tiroir-clan-ouvert.png",
-      "bytes": 228195
+      "bytes": 225759
     },
     {
       "name": "q3b-armurerie-ouverte-clan-masque",
@@ -436,7 +436,7 @@
         "overlaps": []
       },
       "file": "q3b-armurerie-ouverte-clan-masque.png",
-      "bytes": 230353
+      "bytes": 233504
     },
     {
       "name": "q1-interieur-genere-1",
@@ -468,8 +468,8 @@
         },
         "placeChip": "Verdant · intérieur · 9.1 L’autel yautja",
         "heap": {
-          "usedMB": 178,
-          "totalMB": 238
+          "usedMB": 166,
+          "totalMB": 230
         }
       },
       "layout": {
@@ -500,7 +500,7 @@
         "overlaps": []
       },
       "file": "q1-interieur-genere-1.png",
-      "bytes": 188158
+      "bytes": 192277
     },
     {
       "name": "q5-affuts-maple-hollow",
@@ -565,72 +565,6 @@
             "h": 88,
             "clipped": false,
             "offscreen": false,
-            "text": "I-SC-02 · Le cordonLe vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge./ passer"
-          },
-          {
-            "name": "place",
-            "x": 382,
-            "y": 13,
-            "w": 393,
-            "h": 25,
-            "clipped": false,
-            "offscreen": false,
-            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
-          },
-          {
-            "name": "context-0:data-isles-events",
-            "x": 12,
-            "y": 400,
-            "w": 300,
-            "h": 28,
-            "clipped": false,
-            "offscreen": false,
-            "text": "En cours : battue de Hollowpine"
-          },
-          {
-            "name": "context-1:data-isles-hud-context",
-            "x": 12,
-            "y": 431,
-            "w": 300,
-            "h": 28,
-            "clipped": false,
-            "offscreen": false,
-            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
-          },
-          {
-            "name": "context-2:data-isles-hud-context",
-            "x": 12,
-            "y": 463,
-            "w": 300,
-            "h": 45,
-            "clipped": false,
-            "offscreen": false,
-            "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 1 min"
-          }
-        ],
-        "overlaps": []
-      },
-      "file": "q5-affuts-maple-hollow.png",
-      "bytes": 140654
-    },
-    {
-      "name": "q4-marqueurs-bord-ecran",
-      "part": "4",
-      "read": {
-        "labels": []
-      },
-      "layout": {
-        "viewport": "960x540",
-        "vision": "normal",
-        "boxes": [
-          {
-            "name": "scene",
-            "x": 426,
-            "y": 348,
-            "w": 356,
-            "h": 88,
-            "clipped": false,
-            "offscreen": false,
             "text": "I-SC-02 · Le cordonVoix du vaisseau (glyphes) : « Détection humaine. Repli. »/ passer"
           },
           {
@@ -676,41 +610,97 @@
         ],
         "overlaps": []
       },
+      "file": "q5-affuts-maple-hollow.png",
+      "bytes": 139771
+    },
+    {
+      "name": "q4-marqueurs-bord-ecran",
+      "part": "4",
+      "read": {
+        "labels": []
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 393,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 400,
+            "w": 440,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-hud-context",
+            "x": 12,
+            "y": 431,
+            "w": 440,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          },
+          {
+            "name": "context-2:data-isles-hud-context",
+            "x": 12,
+            "y": 463,
+            "w": 440,
+            "h": 45,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Arrêt Maple Hollow, zone résidentielle · 8 m · bus vers 2.5 dans 1 min"
+          }
+        ],
+        "overlaps": []
+      },
       "file": "q4-marqueurs-bord-ecran.png",
-      "bytes": 141017
+      "bytes": 137557
     }
   ],
   "errors": [],
   "note": "SwiftShader (logiciel) : temps et tas JS indicatifs seulement, pas une mesure de performance joueur. Crochets QA existants (window.__islesV1) et touches/clics du joueur.",
   "perf": {
-    "worldReadyMs": 612,
+    "worldReadyMs": 600,
     "heapAtReady": {
-      "usedMB": 162,
-      "totalMB": 208
+      "usedMB": 153,
+      "totalMB": 218
     },
     "cdpHeapAtReady": {
-      "usedMB": 91,
-      "totalMB": 132
+      "usedMB": 58,
+      "totalMB": 134
     },
     "timing": {
-      "support": 1.8000000000465661,
-      "road": 159.50000000046566,
-      "vehicles": 165.20000000018626,
-      "fauna": 21.999999999301508,
-      "ecosystemeV2": 493.5,
-      "people": 505.1999999994878,
-      "residents": 1.8999999999068677,
-      "simulate": 843.8000000000466,
-      "steps": 85,
-      "render": 1264.6000000000931
+      "support": 1.1999999997206032,
+      "road": 154.69999999925494,
+      "vehicles": 161.70000000018626,
+      "fauna": 33.8000000002794,
+      "ecosystemeV2": 465.0000000009313,
+      "people": 475.6000000028871,
+      "residents": 1.5,
+      "simulate": 821.2999999993481,
+      "steps": 81,
+      "render": 1082.1999999997206
     },
     "heapAtEnd": {
-      "usedMB": 188,
-      "totalMB": 235
+      "usedMB": 221,
+      "totalMB": 275
     },
     "cdpHeapAtEnd": {
-      "usedMB": 125,
-      "totalMB": 167
+      "usedMB": 128,
+      "totalMB": 178
     }
   },
   "storySamples": [
@@ -842,6 +832,118 @@
         "z": 37495
       }
     ]
+  },
+  "mapleStory": {
+    "960": {
+      "viewport": "960x540",
+      "story": [
+        {
+          "name": "scene",
+          "x": 426,
+          "y": 348,
+          "w": 356,
+          "h": 88,
+          "shown": true,
+          "text": "I-SC-02 · Le cordonLe vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge./ passer"
+        }
+      ],
+      "cards": [
+        {
+          "name": "context-0",
+          "x": 12,
+          "y": 400,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "En cours : battue de Hollowpine"
+        },
+        {
+          "name": "context-1",
+          "x": 12,
+          "y": 431,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+        },
+        {
+          "name": "context-2",
+          "x": 12,
+          "y": 463,
+          "w": 300,
+          "h": 45,
+          "shown": true,
+          "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 1 min"
+        }
+      ],
+      "overlaps": [],
+      "clan": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "shown": false,
+        "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+      },
+      "armoury": null,
+      "labels": [],
+      "layerFound": true
+    },
+    "1280": {
+      "viewport": "1280x720",
+      "story": [
+        {
+          "name": "scene",
+          "x": 531,
+          "y": 547,
+          "w": 467,
+          "h": 69,
+          "shown": true,
+          "text": "I-SC-02 · Le cordonLe vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge./ passer"
+        }
+      ],
+      "cards": [
+        {
+          "name": "context-0",
+          "x": 12,
+          "y": 580,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "En cours : battue de Hollowpine"
+        },
+        {
+          "name": "context-1",
+          "x": 12,
+          "y": 611,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+        },
+        {
+          "name": "context-2",
+          "x": 12,
+          "y": 643,
+          "w": 300,
+          "h": 45,
+          "shown": true,
+          "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 1 min"
+        }
+      ],
+      "overlaps": [],
+      "clan": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "shown": false,
+        "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+      },
+      "armoury": null,
+      "labels": [],
+      "layerFound": true
+    }
   },
   "labels": {
     "sampled": 0,

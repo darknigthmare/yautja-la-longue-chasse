@@ -108,7 +108,7 @@ const lotQ = () => page.evaluate(() => {
     if (ox > 0 && oy > 0) overlaps.push({a: a.name, b: b.name + " « " + b.text.slice(0, 40) + " »", px: ox * oy}); }
   const bible = document.querySelector("[data-isles-hud-drawer-panel=clan] [data-isles-bible]"), armoury = document.querySelector("[data-isles-armurerie-panel]");
   const layer = document.querySelector("canvas")?.parentElement?.querySelector("div[aria-hidden=true]");
-  const labels = [...document.querySelectorAll("span")].filter(s => s.parentElement?.getAttribute("aria-hidden") === "true" && /labels/i.test(s.parentElement.className) && s.textContent.trim())
+  const labels = [...document.querySelectorAll("div[aria-hidden=true] > span[data-tone]")].filter(s => !s.hidden && s.textContent.trim())
     .map(s => ({text: s.textContent.trim().slice(0, 30), ...box(s)})).filter(b => b.shown).map(({text, x, y, w, h}) => ({text, x, y, w, h, inside: x >= 0 && y >= 0 && x + w <= innerWidth && y + h <= innerHeight}));
   return {viewport: innerWidth + "x" + innerHeight, story, cards, overlaps, clan: bible ? box(bible) : null, armoury: armoury ? box(armoury) : null, labels, layerFound: !!layer};
 });
@@ -174,6 +174,11 @@ try {
     if (!town) return {town: null};
     await q((q, p) => q.travel(p.x, p.z), town); await q(q => q.calm()); await wait(4000);
     await sampleLabels("maple-hollow");
+    // 2 again, with the « En cours : battue » and « Cordon d'ARGOS » cards of Maple Hollow up, at both sizes.
+    report.mapleStory = {"960": await lotQ()}; await page.screenshot({path: resolve(out, "q2c-dialogue-en-cours-960.png")}); await shrink(resolve(out, "q2c-dialogue-en-cours-960.png"));
+    await page.setViewportSize({width: 1280, height: 720}); await wait(900);
+    report.mapleStory["1280"] = await lotQ(); await page.screenshot({path: resolve(out, "q2d-dialogue-en-cours-1280.png")}); await shrink(resolve(out, "q2d-dialogue-en-cours-1280.png"));
+    await page.setViewportSize({width: 960, height: 540}); await wait(600);
     const list = (await q(q => q.perches(1500))) ?? [];
     const checked = [];
     for (const perch of list.filter(p => p.kind === "affut" || /chasse/.test(p.id)).slice(0, 12)) {
@@ -186,7 +191,7 @@ try {
   });
 
   // 4) World markers: every sampled label whole inside the viewport, the leftmost noted; a few camera turns to push one to the edge.
-  for (let i = 0; i < 4; i++) { await page.keyboard.down("KeyQ"); await wait(600); await page.keyboard.up("KeyQ"); await wait(500); await sampleLabels("tour-" + i); }
+  for (const [i, key] of ["KeyA", "KeyA", "KeyD", "KeyD", "KeyD", "KeyD", "KeyW", "KeyS"].entries()) { await page.keyboard.down(key); await wait(700); await page.keyboard.up(key); await wait(400); await sampleLabels("pas-" + i + "-" + key); }
   await step("q4-marqueurs-bord-ecran", "4", async () => { await sampleLabels("capture"); const l = (await lotQ()).labels; return {labels: l}; });
   report.labels = {sampled: allLabels.length, outside: allLabels.filter(l => !l.inside), leftmost: allLabels.slice().sort((a, b) => a.x - b.x).slice(0, 5)};
 
