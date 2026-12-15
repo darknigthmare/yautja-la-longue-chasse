@@ -271,7 +271,7 @@ const routesHome = home.map(q=>{
   const historic = q.title===homeQA.nativeRoute.nativeQuest;
   if (pilot) requireThat(!loss && pilot.success && pilot.saved && pilot.duplicateRefused &&
     pilot.acts===pilot.expectedActs && pilot.region===q.regionId && pilot.profile===q.actionProfile &&
-    pilot.ticks>0 && pilot.distance>0, "Trajet incomplet ou double comptage "+q.id);
+    pilot.health>0 && pilot.ticks>0 && pilot.distance>0, "Trajet incomplet ou double comptage "+q.id);
   return {
     key:q.id,region:q.regionId,title:q.title,arc:q.arc?.title||"Indépendante",stage:q.stages.length,
     type:q.actionProfile==="hunt"?"Chasse":"Respiration",route:!!pilot,
@@ -280,6 +280,16 @@ const routesHome = home.map(q=>{
     ticks:pilot?.ticks??"",note:loss?.note??(pilot?"Retour sauvegardé, second crédit refusé":"")
   };
 });
+const returnStats = regional.map(region=>{
+  const played = meta.pilots.filter(q=>q.region===region.key);
+  return {...region,returned:played.length,left:region.total-played.length,acts:played.reduce((n,q)=>n+q.acts,0),
+    prepared:subset(played,q=>q.preparedPrerequisites.length>0),introductions:played.reduce((n,q)=>n+(q.introductions?.length??0),0),
+    replayed:subset(played,q=>meta.regressions.some(row=>row.id===q.id))};
+});
+requireThat(returnStats.reduce((n,r)=>n+r.returned,0)===pilots.size&&returnStats.every(r=>r.left>=0),"Vérifier le total des retours par région");
+requireThat(meta.attempts.every(t=>!t.success || (t.acts===t.expectedActs && t.saved && t.duplicateRefused)) &&
+  new Set(meta.attempts.filter(t=>t.success).map(t=>t.id)).size===pilots.size &&
+  meta.attempts.filter(t=>!t.success).length===meta.regressions.length,"Vérifier toutes les tentatives enregistrées");
 const checkHome = homeQA.catalogue;
 requireThat(homeQA.status==="passed-scoped"&&home.length===checkHome.quests && subset(routesHome,q=>q.route)===pilots.size && pilots.size+setbacks.size<=home.length &&
   regional.reduce((n,r)=>n+r.steps,0)===checkHome.stages && checkHome.decisions*2===checkHome.alternatives,"Recouper les quêtes V245");
@@ -417,8 +427,9 @@ sheet("Amengi","10   /   Adaptations natives · les chapitres intégraux restent
   ["id","ID",17],["title","Mission",44],["levelId","Niveau",32],["num","Objectifs",14],["active","Adaptation",19],["state","Parcours navigateur",25],["resumeMode","Reprise",29],["admission","Conditions",45]
 ],am.map(m=>({...m,num:m.objectives.length,active:m.implemented?"Définie":"À produire",state:documented(m)?"Documenté":"À vérifier",url:chapterLink(m),admission:episode(m)?"Prérequis préparés, reprise après extraction":m.browserFullRouteQualified?"Fiche native":"Enchaînement P01 puis P02"})));
 sheet("Monde natal","11   /   Quêtes V245 · dix régions",[
-  ["key","Région",34],["total","Quêtes",14],["hunts","Chasses",15],["rests","Respirations",18],["steps","Étapes écrites",20]
-],regional);
+  ["key","Région",34],["total","Quêtes",14],["hunts","Chasses",15],["rests","Respirations",18],["steps","Étapes écrites",20],
+  ["returned","Retours",14],["left","À jouer",14],["acts","Actes joués",17],["prepared","Départs préparés",22],["introductions","Dialogues annexes",22],["replayed","Après reprise",20]
+],returnStats);
 sheet("Systèmes stellaires","12   /   Carte et accès au terrain · les régions sont un niveau de détail des reconnaissances",[
   ["key","Système",32],["sector","Secteur",35],["total","Astres",13],["hunts","Chasses",14],["survey","Reconnaissances",22],["orbit","Orbite seule",18],["regions","Régions",13]
 ],orbitsBySystem);
@@ -613,7 +624,7 @@ requireThat(proofs?.length===15 && new Set(proofs).size===15 && temple.passed &&
 metric("Temple","Étapes attestées au tactile",temple.receipts.length,proofs.length,"Le dernier essai entièrement réussi atteint le seuil. Dans la tentative suivante, le rapport est obtenu mais la reprise est refusée.","templeMobile");
 const attempts = [
   ...meta.chapters.map(c=>({...c,id:c.targetKey,kind:"Amengi",note:c.objectives.length+" objectifs, extraction puis reprise. Prérequis préparés · "+c.prepared.join(", ")})),
-  ...meta.pilots.map(p=>({...p,kind:"Monde natal",note:p.acts+" actes, "+p.quarry+" proies, "+Math.round(p.health)+" PV au retour, "+p.ticks+" pas. Retour au hall sauvegardé, second crédit refusé. Prérequis préparés · "+(p.preparedPrerequisites.join(", ")||"aucun")})),
+  ...meta.pilots.map(p=>({...p,kind:"Monde natal",note:p.acts+" actes, "+p.quarry+" proies, "+Math.round(p.health)+" PV au retour, "+p.ticks+" pas. Retour au hall sauvegardé, second crédit refusé. Prérequis préparés · "+(p.preparedPrerequisites.join(", ")||"aucun")+(p.introductions?.length?" · Autres récits entendus sans crédit de quête · "+p.introductions.join(", "):"")})),
   ...meta.unresolved.map(p=>({...p,credit:false})),
   ...meta.additionalTravel,
   ...formats.map(v=>({...v,id:v.width+" px",kind:"Capteurs",note:v.gestures+" interactions, "+v.refusals+" refus à distance, "+v.routes+" routes, "+v.reloads+" reprises et "+v.hits+" couloirs sélectionnables. Profil conservé."}))
@@ -690,7 +701,7 @@ sheet("Sauvegardes","43   /   Voyages · refus, fermeture et reprise repérés d
 ],saves);
 const regressions = meta.regressions.map(r=>({...r,url:receiptLink(r)}));
 sheet("Régressions","44   /   Trajets interrompus et contre-essais · détail des réussites dans Essais",[
-  ["id","Trajet",36],["reason","Observation lors de l’échec",72],["result","Dernier contrôle",42],["source","Premier essai",46],["job","Journal initial",21]
+  ["id","Trajet",32],["index","Échec nº",12],["pilot","Parcours",15],["reason","Observation lors de l’échec",68],["result","Dernier contrôle",42],["source","Révision jouée",46],["job","Journal",21]
 ],regressions);
 const decks = [a16,a17].flatMap(a=>a.assets.map(x=>({
   key:x.id,path:x.runtimeUrl,dimensions:x.width+" × "+x.height,box:x.alphaBounds.join(", "),pivot:x.pivot.join(", "),
@@ -746,16 +757,25 @@ const lines = [
   "**"+n+" lignes raccordées sur "+register.length+" ("+pct(n,register.length)+")** dans l’inventaire du 3 décembre. Parmi elles, "+scope(register).notes+" portent encore une note de suivi. Les éléments ont des durées et des coûts différents. Il serait trompeur d’en déduire un pourcentage de finition du jeu.","",
   "Le relevé compare [main "+ui.main+"]("+link+"/tree/"+meta.main+") et les [essais "+ui.observed+"]("+link+"/tree/"+meta.observed+"). Le bilan de la [PR #343]("+link+"/pull/343) sert de point de départ. Le classeur contient les sources et les journaux.","",
   "## Le retour du chasseur","",
-  "- **Monde natal** · "+pilots.size+" quêtes sur "+home.length+" ont un retour sauvegardé. Le lot comporte "+meta.pilots.reduce((a,p)=>a+p.acts,0)+" actes et "+meta.pilots.reduce((a,p)=>a+p.quarry,0)+" proies. Une branche par quête, avec "+subset(meta.pilots,p=>p.preparedPrerequisites.length>0)+" départs à prérequis préparés. Le relevé antérieur en comptait 23.",
+  "- **Monde natal** · "+pilots.size+" quêtes sur "+home.length+" ont un retour sauvegardé. Le lot comporte "+meta.pilots.reduce((a,p)=>a+p.acts,0)+" actes et "+meta.pilots.reduce((a,p)=>a+p.quarry,0)+" proies. Le pilote sélectionne le choix 2, avec "+subset(meta.pilots,p=>p.preparedPrerequisites.length>0)+" départs à prérequis préparés. Le relevé antérieur documentait 23 retours.",
   "- **Temple** · [Le dernier contrôle tactile abouti]("+proofLink("templeMobile")+") couvre "+temple.receipts.length+" étapes. [La reprise suivante]("+proofLink("templeAttempt")+") atteint les quinze reçus puis bloque au retour. Ce contrôle reste ouvert. [Le premier voyage]("+proofLink("firstTrip")+") a réussi dans un test séparé du moteur.",
-  "- **Clans** · "+rtsUnique+" contrats spécialisés sur "+rtsTotal+". [Les huit derniers]("+proofLink("fieldQA")+") ont chacun deux choix joués dans le moteur. Les 44 tests sont réussis. Une erreur de compilation séparée dans le panneau des voyages fait échouer le contrôle global de cette révision.",
-  "- **Derniers Regards** · Les "+illustrated.length+" triptyques sont conservés. Les "+plateDetails.length+" autres dossiers ont des repères de lieu et 102 détails contextuels. [Les étapes 6 et 8 du contrôle]("+proofLink("platesQA")+") valident la lecture de 120 fragments aux deux largeurs. Un test indépendant du chenil échoue dans ce même journal.",
+  "- **Clans** · "+rtsUnique+" contrats spécialisés sur "+rtsTotal+". [Les huit derniers]("+proofLink("fieldQA")+") ont chacun deux choix joués dans le moteur. Les 44 tests sont réussis. Sur une révision ultérieure, [la compilation de production et le parcours de guerre de clan]("+proofLink("buildQA")+") réussissent également.",
+  "- **Derniers Regards** · Les "+illustrated.length+" triptyques sont conservés. Les "+plateDetails.length+" autres dossiers ont des repères de lieu et 102 détails contextuels. [Le contrôle Chromium]("+proofLink("platesQA")+") valide la lecture des 120 fragments à 390 et 1 280 pixels.",
+  "- **Chenil** · [159 tests réussis]("+proofLink("kennelQA")+") après la correction des points d’approche des deux comptoirs.",
   "- **Sons** · [49 tests automatisés réussis]("+proofLink("audioQA")+"). "+subset(sound,authored)+" emplacements alimentés sur "+sound.length+". Les onze effets de terrain et les quinze vocalisations de synthèse demandent une écoute en situation.",
   "- **Voyages** · "+spaceNow+" cas avec preuve sur "+space.length+". Les "+(space.length-spaceNow)+" autres restent ouverts. Le détail de chaque essai figure dans le classeur.",
-  "- **Exploration** · "+extracted+" extractions sur "+journeys.length+" approches. Les campagnes Amengi ont "+completedAm.length+" retours documentés sur "+am.length+" missions. Les départs préparés ne démontrent pas une campagne continue.",
+  "- **Exploration** · "+extracted+" extractions sur "+journeys.length+" approches. Les campagnes Amengi ont "+completedAm.length+" retours documentés sur "+am.length+" missions. [43 contrôles du moteur Amengi]("+proofLink("amengiGuard")+") passent, y compris les limites des scènes. Les départs préparés laissent la campagne continue à vérifier.",
   "- **Personnalisation** · [153 tests de la reprise de la proposition 331]("+proofLink("appearanceQA")+") passent sur une révision distincte. Cette reprise reste à intégrer.",
-  "- **Page de développement** · Six séries et vingt scènes dans les parcours guidés. F8 revient au catalogue. Les remarques sont oubliées au rechargement.","",
+  "- **Page de développement** · Six séries et vingt scènes dans les parcours guidés. F8 revient au catalogue. Les remarques sont oubliées au rechargement. [21 vérifications dans Chromium]("+proofLink("devQA")+") sur la compilation de production, sans ressource manquante.","",
   "Les pourcentages concernent des ensembles différents. Les preuves de trajet, les ressources et les validations visuelles ne s’additionnent pas. Les épreuves sur appareil physique et les décisions artistiques restent séparées.","",
+  "## Monde natal par région","",
+  "| Région | Retours | Restent à jouer | Actes joués | Départs préparés | Dialogues annexes | Réussis après reprise |",
+  "|---|---:|---:|---:|---:|---:|---:|",
+  ...returnStats.map(r=>"| ["+r.key+"]("+link+"/blob/"+meta.observed+"/app/game/data/quests-v245/"+r.key+".json) | "+r.returned+" / "+r.total+" | "+r.left+" | "+r.acts+" | "+r.prepared+" | "+r.introductions+" | "+r.replayed+" |"),"",
+  "Les "+meta.attempts.length+" essais comprennent "+meta.regressions.length+" interruptions. Une quête compte une fois, même après plusieurs tentatives. Une introduction entendue chez le même témoin libère le dialogue suivant sans crédit de quête. Le classeur indique les prérequis, les échecs et les reprises. Les essais utilisent les commandes du moteur. Une campagne continue avec les autres choix reste à jouer.","",
+  "### Retours avec moins de dix points de vie","",
+  "Ces trajets méritent une reprise manuelle pour apprécier la difficulté et la lisibilité des alertes avant tout ajustement.","",
+  ...meta.pilots.filter(p=>p.health<10).sort((a,b)=>a.health-b.health).map(p=>"- ["+routesHome.find(q=>q.key===p.id).title+"]("+receiptLink(p)+") · "+p.id+" · "+p.health.toFixed(2).replace(".",",")+" PV au retour"),"",
   ...meta.unresolved.map(p=>"- ["+p.id+"]("+receiptLink(p)+") · "+p.note),"",
 
   "## Évolution de la campagne","",

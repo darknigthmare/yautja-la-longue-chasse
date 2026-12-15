@@ -2,7 +2,7 @@
 
 [Lire le bilan du 15 décembre 2026](BILAN.md) · [Classeur Excel](PROGRESSION.xlsx) · [Versions et preuves](references.json)
 
-Le dossier garde sa date de création pour conserver les liens. [Relevé précédent](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/cde86b6f5930ccc532108f51677fa5cac17885f6/production/progression-20261214/) · [Sources examinées](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/4e7cd8e0f3cd32a2259a97dc44f9de26ad525f7b). Chaque mesure a son propre dénominateur. Une moyenne ne décrit pas l’avancement du jeu.
+Le dossier garde sa date de création pour conserver les liens. [Relevé précédent](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/cde86b6f5930ccc532108f51677fa5cac17885f6/production/progression-20261214/) · [Sources examinées](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/3c5c99957b2c7716b9e172dff92203e14150d566). Chaque mesure a son propre dénominateur. Une moyenne ne décrit pas l’avancement du jeu.
 
 ## Nouveautés du relevé
 
@@ -69,6 +69,7 @@ node --test tests/planetary-campaign-access-v1.test.mjs tests/planetary-regions-
 QA_AMENGI_GROUP=continuation QA_AMENGI_ONLY='P02 chain' node scripts/qa-amengi-native-v1.mjs
 node --test tests/space-route-progress-sys02.test.mjs tests/earth-evidence-native-v1.test.mjs
 node --experimental-strip-types --test --test-concurrency=1 tests/blooded-temple-v174.test.mjs tests/ship-boarding-native-{session,resume,hud}-v13.test.mjs tests/dev-travel-support-facilities.test.mjs
+HOMEWORLD_V245_PILOT=shelter HOMEWORLD_V245_ROUTES=glass-desert-q10,thermal-caves-q09 node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
 node --experimental-strip-types --test --test-concurrency=1 tests/field-audio.test.mjs tests/last-looks-plates.test.mjs tests/clan-war-rts-field-missions-v244.test.mjs
 node scripts/qa-homeworld-quest-guidance-v245.mjs
 HOMEWORLD_V245_PILOT=detour HOMEWORLD_V245_ROUTES=first8 HOMEWORLD_V245_REGION=cold-crown node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
@@ -80,3 +81,5 @@ node scripts/qa-blooded-temple-v174.mjs
 [Voyages, temple et portage sur la révision 281e2f25](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348) · [Code des tests terrestres](../../tests/earth-evidence-native-v1.test.mjs)
 
 Les commandes avec accolades utilisent Bash. Les parcours Chromium demandent les dépendances du projet, le navigateur Playwright et les ressources de scène. La [recette de production de la page de développement](../../.github/workflows/dev-travel.yml) prépare également les contenus additionnels et la compilation Next.
+
+[Crédits et reproduction des 26 sons de terrain](../../docs/audio/SONS-DE-TERRAIN-20261215.md)
