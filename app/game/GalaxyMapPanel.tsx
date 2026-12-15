@@ -2038,6 +2038,10 @@ function SpatialMap({
   /** Hover/focus preview of a node for the compact HUD card (null clears it). */
   onPreview?: (itemId: string | null) => void;
 }) {
+  // A small screen can reframe the nodes between touchend and the browser's
+  // synthetic click. Resolve a tap against its original node, never a neighbour.
+  const pressed = useRef<{ id: string; pointer: number; x: number; y: number } | null>(null);
+  const lastTap = useRef(-Infinity);
   const lanes: Array<{
     id: string;
     type: keyof typeof SPACE_ROUTE_TYPES_V159;
@@ -2209,14 +2213,38 @@ function SpatialMap({
               "--node-accent": accent,
             } as CSSProperties}
             key={item.id}
-            onClick={() => { onPreview?.(null); onSelect(item, index); }}
+            onPointerDown={event => {
+              if (event.pointerType !== "touch") return;
+              pressed.current = event.isPrimary
+                ? { id: item.id, pointer: event.pointerId, x: event.clientX, y: event.clientY }
+                : null;
+            }}
+            onPointerCancel={() => { pressed.current = null; }}
+            onPointerUp={event => {
+              const start = pressed.current;
+              if (event.pointerType !== "touch" || !start || event.pointerId !== start.pointer) return;
+              pressed.current = null;
+              lastTap.current = event.timeStamp;
+              if (start.id !== item.id || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12) return;
+              onPreview?.(null);
+              onSelect(item, index);
+            }}
+            onClick={event => {
+              // Keep keyboard activation (detail 0) and mouse input independent.
+              if (event.detail > 0 && event.timeStamp - lastTap.current < 600 &&
+                  (!("pointerType" in event.nativeEvent) || event.nativeEvent.pointerType === "touch")) return;
+              onPreview?.(null);
+              onSelect(item, index);
+            }}
             onPointerEnter={event => {
               // Chart reflow beneath a resting touch cursor must not replace
               // the locked card (including its Enter button) with a preview.
               if (event.pointerType !== "touch" && window.matchMedia("(any-hover: hover)").matches) onPreview?.(item.id);
             }}
             onPointerLeave={() => onPreview?.(null)}
-            onFocus={() => onPreview?.(item.id)}
+            onFocus={event => {
+              if (event.currentTarget.matches(":focus-visible")) onPreview?.(item.id);
+            }}
             onBlur={() => onPreview?.(null)}
           >
             <span className="galaxy-v10-node-visual">
