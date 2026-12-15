@@ -97,7 +97,7 @@ test('a legendary found at its den starts at rest and wakes into its conduct, ru
   // Without a routine start: its start phase, as in lot C.
   const fresh = T.stepIslesLegendaryMindV1({fauna, hunter: {x: 0, z: 200}, memory: null, state: {}, day: 0, startOf: () => 'nope', dt: 0.1});
   assert.equal(fresh.state.cendre.phase, mind.minds.cendre.start);
-  assert.match(T.islesLegendaryRuseNoteV1('cendre', 'Cendre', 'feinte'), /Cendre.*recule|rompre/);
+  assert.match(T.islesLegendaryRuseNoteV1('cendre', 'Cendre', 'feinte'), /^Cendre, une ruse : .*rompre/);
   assert.equal(T.islesLegendaryRuseNoteV1('cendre', 'Cendre', 'charge'), null);
   assert.match(T.islesLegendaryDenNoteV1('Cendre', 'Banlieue figée'), /Cendre.*Banlieue figée/);
 });

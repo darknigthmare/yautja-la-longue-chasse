@@ -3,7 +3,7 @@
  "personMeters": {"spawn": 260, "encounter": 45, "escape": 170},
  "lines": {
   "den": "{name} dort à son gîte, vers {zone}.",
-  "ruse": "Ruse de {name} : {text}"
+  "ruse": "{name}, une ruse : {text}"
  },
  "legendaries": {
   "cendre": {"island": "grayhaven", "routine": {"active": [19, 5], "den": "1N.5", "restPhase": "gite", "text": "rôde la nuit autour du marché d’Ashgrove ; le jour il dort dans un pavillon éventré de la banlieue figée"},

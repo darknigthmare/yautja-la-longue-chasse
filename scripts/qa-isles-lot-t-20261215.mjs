@@ -58,7 +58,11 @@ const PLACES = [
   {zone: "12.1", hour: 11, what: "Saltmarsh, bayous : vase, roseaux, eau"},
   {zone: "13.1", hour: 11, what: "Frost Isle, Northwick : neige, toits"},
   {zone: "14.1", hour: 18, what: "Tallgrass, savane au crépuscule : herbe sèche, lumière"},
+  {zone: "4.11", hour: 11, what: "Calder, Richou : maisons, toits en pente, rues résidentielles"},
+  {zone: "2.4", hour: 11, what: "Hollowpine, Maple Hollow : bourg, façades, toits, chemins"},
+  {zone: "11.1", hour: 11, what: "Solana, Porto Solana : port, façades, quais"},
 ];
+const only = arg("--only", "") ? new Set(arg("--only", "").split(",")) : null;
 /** Legendaries forced in the recipe: four of lot C made to live by lot T, and the human legendary of Calder. */
 const LEGENDS = [
   {id: "bouc-de-basalte", zone: "3.1", hour: 11}, {id: "molosse-de-l-abattoir", zone: "5.3", hour: 23}, {id: "dent-de-corail", zone: "8.2", hour: 12},
@@ -101,7 +105,7 @@ try {
   await page.locator("canvas").first().click({position: {x: 480, y: 270}}).catch(() => {});
   await q(q => q.forceWeather("clair"));
   const sites = (await q(q => q.archipelago().sites.map(s => ({id: s.id, label: s.label, x: s.x, z: s.z})))) ?? [];
-  for (const place of PLACES) {
+  for (const place of PLACES.filter(item => !only || only.has(item.zone))) {
     const site = sites.find(s => s.id === place.zone);
     const entry = {...place, site: site?.label ?? null};
     if (!site) { entry.error = "zone absente"; report.places.push(entry); continue; }
@@ -114,7 +118,7 @@ try {
     } catch (error) { entry.error = String(error?.message ?? error).slice(0, 300); }
     report.places.push(entry); console.log(phase, place.zone, JSON.stringify(entry.measure ?? entry.error));
   }
-  if (phase === "apres") for (const legend of LEGENDS) {
+  if (phase === "apres" && !only) for (const legend of LEGENDS) {
     const site = sites.find(s => s.id === legend.zone), entry = {...legend};
     try {
       await q((q, h) => q.setHour(h), legend.hour);
@@ -135,6 +139,6 @@ try {
   report.errors.push("recette : " + String(error?.message ?? error).slice(0, 400));
 } finally {
   report.finishedAt = new Date().toISOString();
-  await writeFile(resolve(out, `verification-${phase}.json`), JSON.stringify(report, null, 2));
+  await writeFile(resolve(out, `verification-${phase}${only ? "-" + [...only].join("_") : ""}.json`), JSON.stringify(report, null, 2));
   await browser?.close(); server.close();
 }
