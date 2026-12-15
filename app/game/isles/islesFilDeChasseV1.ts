@@ -202,9 +202,10 @@ export function islesFilChapitreV1(rules: IslesFilRulesV1, p: IslesFilProgressio
   const index = last + 1, chapitre = rules.chapitres[index] ?? null;
   if (!chapitre) return {index, chapitre: null, progression: {faits: 0, total: 0}};
   const first = chapitre.fini[0];
-  const progression = first.missions ? {faits: first.missions.filter(id => p.missions[id] === "done").length, total: first.missions.length}
-    : first.primes ? {faits: primesPrises(p, first.primes), total: first.primes.length}
+  // Les primes d'abord : au dénouement (CH-15), c'est le compte qui avance le plus longtemps.
+  const progression = first.primes ? {faits: primesPrises(p, first.primes), total: first.primes.length}
     : first.primesMin !== undefined ? {faits: Math.min((p.primes ?? []).length, first.primesMin), total: first.primesMin}
+    : first.missions ? {faits: first.missions.filter(id => p.missions[id] === "done").length, total: first.missions.length}
     : first.cordonMin !== undefined ? {faits: Math.min(Math.max(0, p.cordonStage - 1), first.cordonMin - 1), total: first.cordonMin - 1} : {faits: 0, total: 1};
   return {index, chapitre, progression};
 }
