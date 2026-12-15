@@ -53,4 +53,6 @@ export const ISLES_HUD_KEYS_V2 = Object.freeze({
   etat: "F2",
   contrats: "F3",
   clan: "F4",
+  /** ISLES-LOT-N : tiroir « Fil de chasse » (boucle active, chapitre, arcs ouverts). */
+  fil: "F5",
 });

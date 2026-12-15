@@ -14,7 +14,7 @@ export type IslesHudLayoutV2 = "biomask" | "full";
 /** How an element reaches the player in the Bio-mask layout. */
 export type IslesHudTierV2 = "always" | "contextual" | "demand";
 /** Drawers of the Bio-mask layout. */
-export type IslesHudDrawerV2 = "etat" | "contrats" | "clan" | "aide";
+export type IslesHudDrawerV2 = "etat" | "contrats" | "clan" | "fil" | "aide";
 /** Last input family used, which decides whether the ability bar shows. */
 export type IslesHudDeviceV2 = "keyboard" | "touch" | "gamepad";
 
@@ -47,6 +47,7 @@ export const ISLES_HUD_ELEMENTS_V2: readonly IslesHudElementV2[] = Object.freeze
   {id: "coords", label: "Coordonnées, vue et vision, réputation (chasse libre)", source: "header [data-isles-position] [data-isles-camera]", tier: "demand", drawer: "etat", why: "Télémétrie de détail."},
   {id: "contracts", label: "Contrats du jour, prime, épreuves, équipe et sortie (chasse inversée)", source: "IslesModeV1 aside.team", tier: "demand", drawer: "contrats", why: "Consultés entre deux actions (F3)."},
   {id: "clan", label: "Saison, clan, missions annexes, vaisseau", source: "IslesBiblePanel aside[data-isles-bible]", tier: "demand", drawer: "clan", why: "Méta-progression (F4)."},
+  {id: "fil", label: "Fil de chasse : boucle active, chapitre de la campagne, arcs ouverts, durée de la chasse", source: "IslesFilDeChassePanelV1 [data-isles-fil]", tier: "demand", drawer: "fil", why: "Récit et rythme, consultés entre deux chasses (F5)."},
   {id: "help", label: "Aide des touches", source: "IslesModeV1 footer .keys", tier: "demand", drawer: "aide", why: "Apprentissage, sur demande (F1)."},
   {id: "log", label: "Journal complet de la chasse", source: "footer .log", tier: "demand", drawer: "etat", why: "Remplacé à l’écran par les notifications ; le HUD complet le montre."},
 ]);
@@ -59,6 +60,7 @@ export const ISLES_HUD_DRAWERS_V2: readonly {id: IslesHudDrawerV2; label: string
   {id: "etat", label: "État", short: "État", code: ISLES_HUD_KEYS_V2.etat},
   {id: "contrats", label: "Contrats", short: "Contrats", code: ISLES_HUD_KEYS_V2.contrats},
   {id: "clan", label: "Saison et clan", short: "Clan", code: ISLES_HUD_KEYS_V2.clan},
+  {id: "fil", label: "Fil de chasse", short: "Fil", code: ISLES_HUD_KEYS_V2.fil},
   {id: "aide", label: "Aide", short: "Aide", code: ISLES_HUD_KEYS_V2.help},
 ]);
 

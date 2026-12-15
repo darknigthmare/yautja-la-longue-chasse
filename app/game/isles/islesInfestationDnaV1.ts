@@ -288,6 +288,20 @@ function holds(when: IslesInfestationDnaWhenV1 | undefined, f: Facts): boolean {
 const factsOf = (host: IslesInfestationDnaHostV1): Facts =>
   ({host, words: new Set([...tokens(host.id), ...tokens(host.label)]), noteWords: new Set(tokens(host.note)), plan: "", features: new Set(), moves: new Set()});
 
+/** The words that name a child: the one list of the mode (`exclusions.words.enfant` of islesInfestationDnaV1.json), read by
+ * the eligibility of a host here and by the scene (islesInfestationPlayV1, `islesInfestationChildTypeV1`). */
+export function islesInfestationChildWordsV1(context: IslesInfestationDnaContextV1 = ISLES_INFESTATION_DNA_CONTEXT_V1): readonly string[] {
+  return context.rules.exclusions.words.enfant ?? [];
+}
+
+/** True for a type of person that is a child: its name holds a word of the list, or its entry in the living world carries a
+ * flag of `exclusions.flags` (`child`, `minor`…). Never a host, never a target, never hurt. */
+export function islesInfestationChildV1(type: string, context: IslesInfestationDnaContextV1 = ISLES_INFESTATION_DNA_CONTEXT_V1): boolean {
+  const words = plain(type), entry = (context.living as unknown as {people?: {types?: Record<string, Record<string, unknown>>}}).people?.types?.[type];
+  if (entry && context.rules.exclusions.flags.some(name => { const v = entry[name]; return v !== undefined && v !== null && v !== false; })) return true;
+  return islesInfestationChildWordsV1(context).some(word => words.includes(plain(word)));
+}
+
 /** Whether `hostId` can be taken by a parasite. Never: an unknown thing, an insect, a child or a minor, a body twice smaller than the
  * parasite. The Yautja (the hunter, a Bad Blood) always can. */
 export function islesInfestationDnaEligibilityV1(hostId: string, context: IslesInfestationDnaContextV1 = ISLES_INFESTATION_DNA_CONTEXT_V1): IslesInfestationDnaEligibilityV1 {
