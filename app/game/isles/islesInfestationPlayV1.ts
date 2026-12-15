@@ -72,6 +72,8 @@ export interface IslesInfestationSessionV1 {
   log: string[];
   /** Dernière issue annoncée (pour ne l'annoncer qu'une fois). */
   announced: boolean;
+  /** Identifiant de la partie (gardé par la sauvegarde) : la clôture du rite ne crédite qu'une fois une même partie. */
+  runId: string;
 }
 
 /** Ce que la scène doit faire après un pas. */
@@ -160,6 +162,8 @@ export interface IslesInfestationSessionSpecV1 {
   transport?: {lines: readonly {id: string; cls: string; stopIds: readonly string[]}[]; stops: readonly {id: string; x: number; z: number}[]};
   /** Une sauvegarde de islesInfestationSessionSaveV1, pour reprendre. */
   saved?: unknown;
+  /** Identifiant d'une partie nouvelle (celui d'une partie reprise vient de sa sauvegarde). */
+  runId?: string;
 }
 
 /** Population choisie : « rare » garde une part des êtres comptés, « dense » en double une part (décalée de quelques mètres). */
@@ -191,6 +195,7 @@ export function createIslesInfestationSessionV1(spec: IslesInfestationSessionSpe
   const session = {settings, seed: savedSession?.version === 1 && Number.isFinite(savedSession.seed) ? Number(savedSession.seed) : spec.seed, islandName: source.name,
     island: base, game: null as unknown as IslesInfestationGameV1, wear: createInfestationWearV1(), fire: createInfestationFireToolV1(ISLES_INFESTATION_KIT_RULES_V1.fire),
     tracker: createInfestationTrackerV1(), trackerView: null, trails: {}, live: new Map<string, IslesInfestationGameBeingV1>(), reported: new Set<string>(), log: [], announced: false,
+    runId: typeof savedSession?.runId === "string" && savedSession.runId.length <= 64 ? savedSession.runId : (spec.runId ?? "").slice(0, 64),
     hunterAt: {x: (bounds.minX + bounds.maxX) / 2, z: (bounds.minZ + bounds.maxZ) / 2}} as IslesInfestationSessionV1 & {hunterAt: {x: number; z: number}};
   // Près du chasseur, les hôtes sont les êtres vivants de la scène ; plus loin, les êtres comptés.
   const liveRadius = rules.liveRadiusMeters;
@@ -540,12 +545,15 @@ export function islesInfestationHudV1(session: IslesInfestationSessionV1, hunter
 export interface IslesInfestationSessionSaveV1 {
   version: 1; islandId: string; seed: number; settings: InfestationSettingsV1; savedAt: number;
   game: IslesInfestationGameSaveV1; wear: InfestationWearV1; fire: {fuel: number};
+  /** Identifiant de la partie (absent des sauvegardes plus anciennes). */
+  runId?: string;
 }
 
 /** La partie à sauvegarder (JSON). */
 export function islesInfestationSessionSaveV1(session: IslesInfestationSessionV1, savedAt = 0): IslesInfestationSessionSaveV1 {
   return {version: 1, islandId: session.settings.islandId, seed: session.seed, settings: {...session.settings}, savedAt,
-    game: islesInfestationGameSaveV1(session.game), wear: JSON.parse(JSON.stringify(session.wear)) as InfestationWearV1, fire: {fuel: session.fire.fuel}};
+    game: islesInfestationGameSaveV1(session.game), wear: JSON.parse(JSON.stringify(session.wear)) as InfestationWearV1, fire: {fuel: session.fire.fuel},
+    ...(session.runId ? {runId: session.runId} : {})};
 }
 
 /** Vrai si une sauvegarde lue est une partie en cours (non finie) qu'on peut reprendre. */

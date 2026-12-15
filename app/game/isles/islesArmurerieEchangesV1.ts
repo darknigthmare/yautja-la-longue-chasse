@@ -22,6 +22,7 @@
 import rulesJson from "../data/islesArmurerieEchangesV1.json";
 import type {IslesSuiteMaterialsV1} from "./islesBibleSuiteRewardsV1";
 import type {IslesTrophyV1} from "./islesSaveV1";
+import type {IslesInfestationParureVueV1} from "./islesInfestationRiteV1";
 
 /** Les matériaux d'un coût ou d'un gain (os, cuir, composants). */
 export interface IslesArmurerieCoutV1 { bone?: number; leather?: number; components?: number }
@@ -319,6 +320,8 @@ export interface IslesArmurerieVueV1 {
   clans: {id: string; nom: string; emissaire: string; coutume: string; ouvert: boolean; raison: string; faveurs: number;
     offres: {id: string; texte: string; reste: number; peut: boolean}[]; services: {id: string; label: string; faveurs: number; peut: boolean}[]}[];
   vaisseau: {usure: number; max: number; alerte: boolean; immobilise: boolean; entretien: string; peutEntretenir: boolean};
+  /** Parures du rite d'Infestation (lots I1 + I2, islesInfestationRiteV1) : sans avantage, portables partout dans les Îles. */
+  parures?: {note: string; items: IslesInfestationParureVueV1[]};
 }
 
 const texteEffet = (effet: IslesArmurerieEffetV1): string =>

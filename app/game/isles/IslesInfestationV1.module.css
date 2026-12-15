@@ -41,3 +41,17 @@
 .room h4{margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#d9c24a}
 .board{margin:0;padding:0 0 0 2px;list-style:none;display:grid;gap:1px;color:#dfe8e2}
 .board li[data-self]{color:#b9d43a;font-weight:600}
+/* Lots I1 + I2 : bilan du rite (écran de fin détaillé) et carnet du Bio-mask. */
+.rite{max-height:52vh;overflow:auto;text-align:left;display:grid;gap:6px;min-width:min(560px,90vw);padding:10px 12px;border:1px solid rgba(185,212,58,.25);border-radius:8px;background:rgba(10,16,12,.6)}
+.rite h3{margin:4px 0 0;font-size:.95rem;color:#b9d43a}
+.riteTable{width:100%;border-collapse:collapse;color:#e7efe9;font-size:.9rem}
+.riteTable th,.riteTable td{padding:2px 6px;text-align:left;font-weight:400}
+.riteTable td:last-child{text-align:right}
+.riteTable tfoot th,.riteTable tfoot td{border-top:1px solid rgba(231,239,233,.2)}
+.carnet{margin-top:6px}
+.carnet summary{cursor:pointer}
+.carnetList{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;max-height:40vh;overflow:auto}
+.carnetList dl{margin:2px 0 0;display:grid;gap:1px}
+.carnetList dl div{display:flex;gap:6px}
+.carnetList dt{color:#b9d43a;min-width:9em}
+.carnetList dd{margin:0}

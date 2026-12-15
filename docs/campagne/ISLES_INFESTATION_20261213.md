@@ -110,6 +110,40 @@ bond passe toujours, même sous d'autres sons. Chaque son a un sous-titre.
 - **Bestiaire** : la fiche d'une forme se révèle par paliers (silhouette, lignée, habitudes, maîtrise) en la voyant, en
   la pistant, en la tuant, en prenant son crâne. Revoir cent fois la même forme n'apprend rien de plus.
 
+### 6.1 Ce qui est branché (lots I1 + I2, 15 décembre 2026, Story ISLES-INFESTATION-I1-I2)
+
+- **Clôture du rite** (`app/game/isles/islesInfestationRiteV1.ts`, appelée par `IslesModeV1.tsx` quand la partie du
+  mode à part se termine, victoire ou défaite) : `closeInfestationRunV1` est appelé ; l'honneur du rapport est crédité
+  au profil des Îles (`yautja.isles.profile.v1`, `honor`) ; la carrière et les cosmétiques donnés vont dans
+  `infestationCareerV1`. Une partie porte un identifiant (`runId`, gardé par sa sauvegarde) et n'est créditée qu'une
+  fois (`infestationRitesClosedV1`, 32 dernières parties). Une partie abandonnée ou en cours ne crédite rien (elle reste
+  sauvegardée). Le foyer de la chasse libre garde son propre crédit d'honneur, inchangé.
+- **Trophées** : un par forme tuée pendant la partie (crâne ; crête pour une reine ; crâne du sang jumeau pour la forme
+  née d'un Yautja — le registre garde le plus digne), ajoutés à `profile.trophies`, le stockage que la salle des
+  trophées du vaisseau range (`islesHunterTrophyRoomV1`). Provenance : le nom de l'île du rite ; date : les secondes du
+  monde. Leur honneur de plaque n'est pas recrédité (l'honneur vient du registre).
+- **Salle** : seuls les faits du joueur local comptent, lus sur sa ligne du tableau de la salle (chaque fait y est
+  attribué une fois par l'hôte) : créatures, reines, hôtes délivrés. Le tableau ne nomme pas les formes : une partie en
+  salle ne donne pas de trophée.
+- **Écran de fin** (`IslesInfestationPanelsV1.tsx`, `IslesInfestationRiteReportV1`) : lignes du registre (faits et
+  honneur), sous-total × difficulté, honneur crédité, trophées et leur provenance, cosmétiques débloqués, fiches du
+  bestiaire qui ont grandi depuis le début de la partie. Un rite déjà clos le dit et ne crédite rien.
+- **Bestiaire** (`observeIslesInfestationBestiaryV1`) : pendant la partie, le Bio-mask note une forme vue
+  (`watch.seenMeters`), pistée pisteur allumé (`watch.trackedMeters`), chaque créature une fois par partie, et chaque
+  mort du registre du chasseur local ; le crâne est noté à la clôture. Profil : `infestationBestiaryV1`. Le **carnet du
+  masque** s'ouvre dans le panneau Bio-mask (`IslesInfestationCarnetPanelV1`) : fiches connues d'abord, paliers
+  silhouette, lignée, habitudes, maîtrise, faits notés, points manquants.
+- **Cosmétiques** : les neuf parures sont dans l'armurerie existante (`IslesArmureriePanelV1`, section « Parures du
+  rite d'Infestation »), chacune avec sa description et le fait qui la donne (« Reines abattues : 1 / 7 »). Une parure
+  gagnée se porte ou se retire n'importe où (aucun avantage) ; le profil garde `infestationWornV1`, relu seulement pour
+  une parure donnée par la carrière, et le panneau Bio-mask affiche les parures portées dans chaque mode des Îles.
+- **Données** : `app/game/data/islesInfestationKitV1.json`, clé `rewards` (`bestiary.watch`, `bestiary.fieldLabels`,
+  `bestiary.carnet`, `bestiary.parures`).
+- **Tests** : `tests/isles-infestation-rite-v1.test.mjs`, `tests/isles-infestation-carnet-v1.test.mjs`,
+  `tests/isles-infestation-parures-v1.test.mjs`.
+- **Non fait** : les parures ne sont pas encore dessinées sur le modèle du chasseur ; pas de capture navigateur de
+  l'écran de fin ni du carnet.
+
 ## 7. Salle (réponses 41 et 42)
 
 - **Coopération et rivalité** : le classement de salle compte créatures tuées, reines et hôtes délivrés, chasseur par
