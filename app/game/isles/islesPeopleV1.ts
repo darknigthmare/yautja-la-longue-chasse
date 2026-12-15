@@ -200,7 +200,8 @@ export interface IslesPeopleClockV1 { hour: number; day?: number }
 /** `humanSight` scales how far eyes carry; `noiseCover` (0..1) is the share of a noise the weather drowns. */
 /** `cloakSight` multiplies the distance a cloaked hunter is seen from (rain makes the cloak shimmer); `thermalContrast`
  * multiplies the reach of thermal sights (cold sharpens a body, heat or ash blurs it). Both default to 1. */
-export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number }
+/** `scentFactor` multiplies the flair of the dogs (rain washes the trail, smoke masks it; islesSquadsV1, Story ISLES-LOT-E); 1 when absent. */
+export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number; scentFactor?: number }
 /** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
  * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
 export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean;
@@ -288,6 +289,9 @@ export interface IslesPersonV1 {
   look?: number;
   /** Clock of the state (`seconds`) at the last shot fired and at the death. */
   shotAt?: number; diedAt?: number;
+  /** Squad (islesSquadsV1, Story ISLES-LOT-E): its key and the role in it; the flank point to reach out of sight before closing
+   * in; `squadHold`: the cover holds its ground and fires from range instead of closing in. Set by the squads, read here. */
+  squad?: string; squadRole?: string; squadGoalX?: number; squadGoalZ?: number; squadHold?: boolean;
 }
 
 /** The alert of the humans. `quiet`: seconds toward the next step down; `hold`: seconds before a report may raise it again;
@@ -787,7 +791,7 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
           const hit = shot ? shot.hit : roll < chance;
           c.events.push({type: "shot", by: p.id, hit, damage: hit ? kind.damage ?? 0 : 0,...(c.targetId?{targetId:c.targetId}:{}),
             ...(shot?.contact ? { contactV3: shot.contact } : {})});
-        } else if (d > range * t.keepFactor) walk(c, p, dx, dz, kind.speed * t.chaseFactor);
+        } else if (d > range * t.keepFactor && !p.squadHold) walk(c, p, dx, dz, kind.speed * t.chaseFactor);
         return;
       }
       // Out of range or out of sight: run to the hunter, or to where it was last seen, and look around there.
@@ -803,7 +807,9 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
         }
       }
       if (c.rx) { delete p.coverX; delete p.coverZ; }
-      const gx = sees ? dx : p.lastX - p.x, gz = sees ? dz : p.lastZ - p.z;
+      // A flanker of a squad goes round by its flank point before closing in (islesSquadsV1).
+      const flank = p.squadGoalX !== undefined && p.squadGoalZ !== undefined && Math.hypot(p.squadGoalX - p.x, p.squadGoalZ - p.z) > 1.5;
+      const gx = flank ? p.squadGoalX! - p.x : sees ? dx : p.lastX - p.x, gz = flank ? p.squadGoalZ! - p.z : sees ? dz : p.lastZ - p.z;
       if (Math.hypot(gx, gz) > 1.5) walk(c, p, gx, gz, kind.speed * t.chaseFactor); else p.yaw += t.scanTurn * c.dt;
       return;
     }
@@ -901,7 +907,7 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
   const {t, player} = c, dx = player.x - p.x, dz = player.z - p.z, d = Math.hypot(dx, dz);
   p.fireTimer = Math.max(0, p.fireTimer - c.dt);
   p.reportTimer = Math.max(0, p.reportTimer - c.dt);
-  const scent = kind.scent ? kind.scent * (1 - 0.5 * Math.min(1, Math.max(0, c.weather.noiseCover))) : 0;
+  const scent = kind.scent ? kind.scent * Math.max(0, c.weather.scentFactor ?? 1) * (1 - 0.5 * Math.min(1, Math.max(0, c.weather.noiseCover))) : 0;
   const struck = p.struck, sees = perceives(c, p, range, dx, dz, d) || (d <= scent && !(p.aboard && !p.aboardOpen && player.riding === p.aboard));
   const saw = p.seeing, rx = c.rx;
   p.struck = false; p.seeing = sees;
