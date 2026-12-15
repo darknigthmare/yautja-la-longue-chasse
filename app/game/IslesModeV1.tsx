@@ -121,6 +121,8 @@ import trafficVieJson from "./data/islesTrafficV1.json";
 import residentsVieJson from "./data/islesResidentsV1.json";
 import {createIslesCivilsMemoireV1, ISLES_CIVILS_MEMOIRE_V1, islesCivilsPeopleRulesV1, islesCivilsZoneAtV1, islesZoneIncidentV1, islesZoneMemoryTextV1,
   stepIslesCivilsMemoireV1, type IslesCivilsResidentsV1} from "./isles/islesCivilsMemoireV1";
+import {createIslesRumeursV1, ISLES_RUMEURS_V1, islesRumeurKindOfTypeV1, islesRumeursFromSaveV1, islesRumeursPeopleRulesV1, islesRumeursSaveV1, islesRumeurSignalTextV1,
+  islesRumeurVisitorsDueV1, stepIslesRumeursV1, type IslesRumeurVisitorKindV1} from "./isles/islesRumeursV1";
 import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaBuildV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1, type IslesVieSeaBuildV1} from "./isles/islesVieTrafficV1";
 import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
@@ -1374,9 +1376,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const zoneAt = (zoneId: string) => { const site = archipelago?.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
     /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
-    // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1).
-    const peopleRules = islesPeopleWithReactionsV2(islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
+    // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1), and so are the visitors a rumour
+    // draws (IA2, islesRumeursPeopleRulesV1: curious people and journalists unarmed, bounty hunters armed).
+    const peopleRules = islesPeopleWithReactionsV2(islesStoryPeopleRulesV2(islesRumeursPeopleRulesV1(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), ISLES_RUMEURS_V1), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -1425,7 +1428,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
-        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(), civilsMemoire: createIslesCivilsMemoireV1(),
+        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(), civilsMemoire: createIslesCivilsMemoireV1(), rumeurs: createIslesRumeursV1(),
         vieLines: [] as string[], people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
@@ -1671,6 +1674,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     if (living && worldProfile?.residentsV1) living.residents = createIslesVieResidentsV1(worldProfile.residentsV1);
     // The zones that still remember an incident of the earlier games (lot F, islesCivilsMemoireV1).
     if (living && worldProfile?.civilsMemoireV1) living.civilsMemoire = worldProfile.civilsMemoireV1;
+    // The rumours the videos of the earlier games left on the islands (IA2, islesRumeursV1).
+    if (living && worldProfile?.rumeursV1) living.rumeurs = islesRumeursFromSaveV1(worldProfile.rumeursV1);
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
@@ -3070,6 +3075,21 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
           }
         }
+        // IA2 (islesRumeursV1): a civilian who films the hunter shares the video; it feeds the rumour of the island (and what the
+        // island knows: the `video` event of the notoriety), and the rumour draws visitors near the place filmed.
+        {
+          const shared = stepIslesRumeursV1(living.rumeurs, ISLES_RUMEURS_V1, vieResidents as unknown as Parameters<typeof stepIslesRumeursV1>[2],
+            {dt, minute: worldHour() * 60, people: living.people.people, types: peopleRules.types, placeAt: (x, z) => islesCivilsZoneAtV1(archipelago, x, z)});
+          living.rumeurs = shared.state;
+          for (const video of shared.events) living.residents = islesVieWitnessV1(living.residents, vieResidents, video.islandId, "video", worldHour() * 60, peopleRules.alert.max).state;
+          if (islandId && !inside && living.deadFor <= 0) {
+            const present: Partial<Record<IslesRumeurVisitorKindV1, number>> = {};
+            for (const person of living.people.people) { const visitor = person.dead ? null : islesRumeurKindOfTypeV1(person.type); if (visitor) present[visitor] = (present[visitor] ?? 0) + 1; }
+            const due = islesRumeurVisitorsDueV1(living.rumeurs, ISLES_RUMEURS_V1, {islandId, minute: worldHour() * 60, hunter: actor, present, seed});
+            living.rumeurs = due.state;
+            for (const spawn of due.spawns) living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, spawn);
+          }
+        }
         // Children (owner's limit, answer 12): never a target; a child who newly sees the hunter out of his cloak costs honour
         // (once per cooldown, islesResidentsNotorietyV1), and brings panic and the highest alert.
         {
@@ -3099,10 +3119,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const services = zone ? islesVieServicesTextV1(vieResidents, zone.stamp, {hour: hour % 24, day: hour / 24}, islesPeopleAlertV1(living.people).level) : null;
           // The scan of a resident takes the place of the shops' line: the left panel stays short.
           const hereZone = islesCivilsZoneAtV1(archipelago, actor.x, actor.z), wary = hereZone ? islesZoneMemoryTextV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, hereZone.zoneId, hour * 60) : null;
-          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "", wary ?? "",
+          const signal = islandId ? islesRumeurSignalTextV1(living.rumeurs, ISLES_RUMEURS_V1, islandId, islandNames.get(islandId) ?? islandId, hour * 60) : null;
+          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "", wary ?? "", signal ?? "",
             islandId ? islandNames.get(islandId) + " te connaît : " + islesVieNotorietyTextV1(living.residents, vieResidents, islandId, islandNames.get(islandId) ?? islandId, hour / 24) : ""].filter(Boolean);
           if (worldProfile) worldProfile.residentsV1 = exportIslesVieResidentsV1(living.residents);
           if (worldProfile) { if (Object.keys(living.civilsMemoire.zones).length) worldProfile.civilsMemoireV1 = living.civilsMemoire; else delete worldProfile.civilsMemoireV1; }
+          if (worldProfile) { if (Object.keys(living.rumeurs.islands).length) worldProfile.rumeursV1 = islesRumeursSaveV1(living.rumeurs); else delete worldProfile.rumeursV1; }
           spent("residents", residentsFrom);
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.

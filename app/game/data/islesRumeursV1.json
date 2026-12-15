@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source": "Lot IA2 « filmer et partager » (demande du propriétaire, 15 décembre 2026), à la suite du lot F (islesCivilsMemoireV1.json). Une vidéo est une preuve selon `reactions.filming` de islesResidentsV1.json (tenue `evidenceSeconds`, gardée `uploadSeconds`) ; ce fichier règle la rumeur qu’elle nourrit sur l’île, son oubli et les visiteurs qu’elle attire.",
+  "note": "Le chasseur ne connaît pas les réseaux des humains : le Bio-masque capte seulement que les transmissions de l’île s’intensifient. Les enfants ne filment pas et ne sont jamais des visiteurs ; curieux et journalistes sont désarmés (proies interdites) ; seuls les chasseurs de primes portent une arme.",
+  "rumor": {
+    "max": 100,
+    "gainPerVideo": 26,
+    "decayPerDay": 40,
+    "forgetBelow": 1,
+    "maxFilming": 24,
+    "maxSent": 200
+  },
+  "tiers": [
+    {"id": "silence", "from": 0, "force": "", "visitors": {}},
+    {"id": "murmure", "from": 10, "force": "éparses",
+      "visitors": {"curieux": {"perHour": 2, "max": 2}}},
+    {"id": "rumeur", "from": 35, "force": "insistantes",
+      "visitors": {"curieux": {"perHour": 3, "max": 4}, "journaliste": {"perHour": 1, "max": 1}, "chasseur-de-primes": {"perHour": 0.5, "max": 1}}},
+    {"id": "emballement", "from": 70, "force": "saturées",
+      "visitors": {"curieux": {"perHour": 4, "max": 5}, "journaliste": {"perHour": 2, "max": 2}, "chasseur-de-primes": {"perHour": 1.5, "max": 3}}}
+  ],
+  "visitors": {
+    "note": "un visiteur arrive près du lieu filmé quand le chasseur s’y trouve à moins de `arriveMeters` ; il apparaît entre `spawnMeters`, jamais à moins de `minHunterMeters` du chasseur ; `perHour` est par heure de jeu (1 h = 60 s réelles)",
+    "arriveMeters": 220,
+    "spawnMeters": [60, 110],
+    "minHunterMeters": 45,
+    "kinds": {
+      "curieux": {"label": "curieux venu voir", "base": "touriste", "armed": false},
+      "journaliste": {"label": "journaliste", "base": "photographe", "armed": false, "videoFactor": 1.5},
+      "chasseur-de-primes": {"label": "chasseur de primes", "base": "chasseur", "armed": true, "health": 130, "honor": 25}
+    }
+  },
+  "hint": {
+    "text": "Bio-masque · signal capté sur {ile} : transmissions humaines {force}"
+  }
+}
