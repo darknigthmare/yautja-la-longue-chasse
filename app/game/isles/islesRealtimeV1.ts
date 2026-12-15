@@ -23,6 +23,8 @@ import {infestationRoomParseV1, type InfestationRoomMessageV1, type InfestationR
 import roomJson from "../data/islesRoomV1.json";
 import pvpJson from "../data/islesHunterPvpV1.json";
 import {islesHunterPvpParseV1, type IslesHunterPvpRulesV1} from "./islesHunterPvpV1";
+import roomModesJson from "../data/islesRoomModesV1.json";
+import {islesRoomModesParseV1, type IslesRoomModesMessageV1, type IslesRoomModesRulesV1} from "./islesRoomModesV1";
 
 /** Letters and digits that cannot be mistaken for one another. */
 export const ISLES_ROOM_ALPHABET_V1 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -92,8 +94,12 @@ export type IslesRealtimeMessageV1 =
   | {type: "hunterHit"; from: string; to: string; damage: number; weapon: string}
   /** The friendly fire of the room, set by the eldest (islesHunterPvpV1 setIslesHunterRoomCombatV1). */
   | {type: "roomCombat"; from: string; friendlyFire: boolean}
+  /** A duel asked, accepted, refused or yielded between two hunters of the room (islesHunterPvpV1, consented duel). */
+  | {type: "duel"; from: string; to: string; action: "challenge" | "accept" | "refuse" | "yield"}
   /** The host's snapshot of the Bible suite (trials, events, siege), followed by the others (islesBibleSuiteRoomV1). */
-  | {type: "bibleSuite"; from: string; snap: IslesBibleSuiteRoomSnapV1};
+  | {type: "bibleSuite"; from: string; snap: IslesBibleSuiteRoomSnapV1}
+  /** The modes of the room (lot O): mode held by the eldest, honour challenges, seats and lobby of the asymmetric mode (islesRoomModesV1). */
+  | IslesRoomModesMessageV1;
 
 export type IslesRoomMissionStatusV1 = "started" | "step" | "done" | "failed";
 const MISSION_STATUSES: readonly IslesRoomMissionStatusV1[] = ["started", "step", "done", "failed"];
@@ -163,9 +169,12 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
     const snap = parseIslesBibleSuiteRoomSnapV1(payload.snap);
     return snap ? {type: "bibleSuite", from, snap} : null;
   }
-  if (event === "hunterHit" || event === "roomCombat") {
+  if (event === "hunterHit" || event === "roomCombat" || event === "duel") {
     const pvp = islesHunterPvpParseV1(event, payload, pvpJson as unknown as IslesHunterPvpRulesV1);
-    return pvp && (pvp.type === "hunterHit" || pvp.type === "roomCombat") ? pvp : null;
+    return pvp && (pvp.type === "hunterHit" || pvp.type === "roomCombat" || pvp.type === "duel") ? pvp : null;
+  }
+  if (event === "roomMode" || event === "honorChallenge" || event === "asymSeat" || event === "asymLobby") {
+    return islesRoomModesParseV1(event, payload, roomModesJson as unknown as IslesRoomModesRulesV1);
   }
   return null;
 }
