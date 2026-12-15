@@ -7,6 +7,11 @@
  * (leave the enemy neither the body nor the technology), staged on the screen only. Both end in the same rising. The
  * self-destruct is a presentation: this module gives no damage, no fault, no alert and nothing to save, and the mode applies
  * none. Pure and deterministic; session-only state.
+ *
+ * GD4, made precise on 2026-12-15: whichever the choice, on rising « ta chute n'a jamais eu lieu » except the carried trophy,
+ * which is lost. The mode takes a snapshot when the hunter falls (`takeIslesFallSnapshotV1`) and gives it back when he rises
+ * (`restoreIslesFallSnapshotV1`): the alert of the island and its search, the notoriety of the islands, the honour and the
+ * standing are as they were before the fall, whatever the world did while he lay there.
  */
 import type {IslesTrophyStateV1} from "./islesTrophyV1";
 
@@ -21,6 +26,9 @@ export interface IslesGameOverRulesV1 {
   minChoiceSeconds: number;
   /** `lost`: the carried trophies are lost (GD4); `dropped`: they stay where he fell (older rule). */
   carriedTrophies: "lost" | "dropped";
+  /** GD4 (2026-12-15): true (the default when absent), the rising gives back the snapshot of the fall: nothing of the death
+   * stays but the lost trophy. false: the older rule (the alert after the death of islesPeopleV1, what the world did meanwhile). */
+  forgetFall?: boolean;
   title: string; subtitle: string;
   rise: {label: string; detail: string; after: string};
   selfDestruct: {label: string; detail: string; seconds: number; beats: IslesGameOverBeatV1[]; after: string};
@@ -85,4 +93,28 @@ export function islesGameOverViewV1(state: IslesGameOverStateV1, rules: IslesGam
 export function islesGameOverTrophiesV1<T extends Pick<IslesTrophyStateV1, "carried" | "taking">>(rules: IslesGameOverRulesV1, trophies: T): {trophies: T; lost: number} | null {
   if (rules.carriedTrophies !== "lost") return null;
   return {trophies: {...trophies, carried: [], taking: null}, lost: trophies.carried.length};
+}
+
+/** What a fall must not change (GD4): taken when the hunter falls, given back when he rises. Plain data, deep-copied. `A` is
+ * the alert of islesPeopleV1 (level, last known point, search radius, reinforcements, service), `N` the notoriety of the
+ * islands (islesResidentsNotorietyV1). `profileHonor` and `reputationPenalty` are null without a world profile. */
+export interface IslesFallSnapshotV1<A, N> {
+  alert: A; notoriety: N; honor: number; profileHonor: number | null; reputationPenalty: number | null;
+}
+
+/** The snapshot of the moment of the fall (before any rule of the death applies). Deep copies: later steps cannot touch it. */
+export function takeIslesFallSnapshotV1<A, N>(input: IslesFallSnapshotV1<A, N>): IslesFallSnapshotV1<A, N> {
+  return structuredClone(input);
+}
+
+/** The state on rising (GD4: « ta chute n'a jamais eu lieu »). The alert and its search, and the notoriety, are those of the
+ * snapshot. Honour and standing: what got worse while he lay there comes back to the snapshot; a gain the world paid meanwhile
+ * (a mission, a mode of the room) is kept, so the fall neither costs nor erases anything. With `forgetFall: false`, `now` as it is. */
+export function restoreIslesFallSnapshotV1<A, N>(rules: Pick<IslesGameOverRulesV1, "forgetFall">, snapshot: IslesFallSnapshotV1<A, N> | null,
+  now: IslesFallSnapshotV1<A, N>): IslesFallSnapshotV1<A, N> {
+  if (!snapshot || rules.forgetFall === false) return now;
+  const back = structuredClone(snapshot);
+  return {alert: back.alert, notoriety: back.notoriety, honor: Math.max(now.honor, back.honor),
+    profileHonor: now.profileHonor === null || back.profileHonor === null ? now.profileHonor : Math.max(now.profileHonor, back.profileHonor),
+    reputationPenalty: now.reputationPenalty === null || back.reputationPenalty === null ? now.reputationPenalty : Math.min(now.reputationPenalty, back.reputationPenalty)};
 }

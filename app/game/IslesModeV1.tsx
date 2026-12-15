@@ -117,7 +117,7 @@ import residentsVieJson from "./data/islesResidentsV1.json";
 import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaBuildV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1, type IslesVieSeaBuildV1} from "./isles/islesVieTrafficV1";
 import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
-  islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1} from "./isles/islesVieResidentsV1";
+  islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1, type IslesVieResidentsStateV1} from "./isles/islesVieResidentsV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
@@ -138,7 +138,7 @@ import {ISLES_UNDERGROUND_REACH_V1, islesUndergroundPlacesV1} from "./isles/isle
 import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -186,8 +186,8 @@ import badBloodJson from "./data/islesHunterBadBloodStatusV1.json";
 import honorStyleJson from "./data/islesHonorStyleV1.json";
 import {createIslesHonorStyleMemoryV1, islesHonorStyleNoteV1, judgeIslesHonorStyleV1, type IslesHonorStyleRulesV1} from "./isles/islesHonorStyleV1";
 import echecJson from "./data/islesEchecDifficulteV1.json";
-import {chooseIslesGameOverV1, islesGameOverTrophiesV1, islesGameOverViewV1, openIslesGameOverV1, stepIslesGameOverV1, type IslesGameOverChoiceV1, type IslesGameOverRulesV1,
-  type IslesGameOverStateV1, type IslesGameOverViewV1} from "./isles/islesGameOverV1";
+import {chooseIslesGameOverV1, islesGameOverTrophiesV1, islesGameOverViewV1, openIslesGameOverV1, restoreIslesFallSnapshotV1, stepIslesGameOverV1, takeIslesFallSnapshotV1,
+  type IslesFallSnapshotV1, type IslesGameOverChoiceV1, type IslesGameOverRulesV1, type IslesGameOverStateV1, type IslesGameOverViewV1} from "./isles/islesGameOverV1";
 import {islesAiFaunaRulesV1, islesAiMultipliersV1, islesAiPeopleRulesV1, isIslesAiPresetV1, islesAiPresetV1, setIslesAiSliderV1} from "./isles/islesAiDifficultyV1";
 import IslesGameOverScreenV1 from "./isles/IslesGameOverScreenV1";
 import annexActorsJson from "./data/islesBibleAnnexActorsV1.json";
@@ -1768,6 +1768,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Lot J (GD4): the game over screen while the hunter is down, and the choices made on it; session-only, never saved.
     const gameOverRules = (echecJson as unknown as {gameOver: IslesGameOverRulesV1}).gameOver;
     let gameOver: IslesGameOverStateV1 | null = null;
+    /** GD4 (2026-12-15): what the fall must not change, taken when the hunter falls and given back when he rises. */
+    let fallSnapshot: IslesFallSnapshotV1<IslesPeopleStateV1["alert"], IslesVieResidentsStateV1["notoriety"]> | null = null;
     const gameOverChoices: IslesGameOverChoiceV1[] = [];
     gameOverCommandRef.current = choice => { gameOverChoices.push(choice); };
     /** Lot J (IA9): the multipliers of the AI difficulty, read from the settings of the suite at one place (islesAiDifficultyV1). */
@@ -3880,8 +3882,24 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const rose = islesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, spawn);
             suite2Respawn = rose.state; inside = null; living.riding = null; cling = null;
             const to = landing(rose.at.x, rose.at.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; note(rose.text);
+            // GD4: « ta chute n'a jamais eu lieu » — the alert and its search, the notoriety, the honour and the standing are
+            // those of the snapshot of the fall (only the carried trophy stays lost), after a rising as after the self-destruct.
+            if (fallSnapshot) {
+              const back = restoreIslesFallSnapshotV1(gameOverRules, fallSnapshot, {alert: living.people.alert, notoriety: living.residents.notoriety, honor: living.honor,
+                profileHonor: worldProfile?.honor ?? null, reputationPenalty: worldProfile?.reputationPenalty ?? null});
+              living.people = {...living.people, alert: back.alert}; living.residents = {...living.residents, notoriety: back.notoriety}; living.honor = back.honor;
+              if (worldProfile) {
+                if (back.profileHonor !== null) worldProfile.honor = back.profileHonor;
+                if (back.reputationPenalty !== null) worldProfile.reputationPenalty = back.reputationPenalty;
+                worldProfile.residentsV1 = exportIslesVieResidentsV1(living.residents); worldDirty = true;
+              }
+              fallSnapshot = null;
+            }
           }
         } else if (living.health <= 0) {
+          // GD4: the snapshot of the moment of the fall, before any rule of the death (given back on rising).
+          fallSnapshot = takeIslesFallSnapshotV1({alert: living.people.alert, notoriety: living.residents.notoriety, honor: living.honor,
+            profileHonor: worldProfile?.honor ?? null, reputationPenalty: worldProfile?.reputationPenalty ?? null});
           living.deadFor = h.respawnSeconds; living.people = islesPeopleAfterDeathV1(living.people, peopleRules);
           // A boss fight lost starts again from its first phase.
           if (living.boss && living.boss.status === "fighting") living.boss = null;

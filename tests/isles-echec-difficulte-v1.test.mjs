@@ -69,10 +69,67 @@ test('GD4 : le trophée porté est perdu ; la règle ancienne (posé sur place) 
 
 test('l’autodestruction du game over ne touche ni le monde ni la sauvegarde', () => {
   const start = mode.indexOf('Lot J (GD4): the hunter rises only once');
-  const block = mode.slice(start, start + 900);
-  assert.ok(start > 0);
+  // La mise en scène de l'écran (jusqu'au décompte de la relève) ; la relève rend ensuite l'instantané de la chute (test suivant).
+  const block = mode.slice(start, mode.indexOf('living.deadFor -= dt;', start));
+  assert.ok(start > 0 && block.length > 0);
   assert.doesNotMatch(block, /blast-inhabited|bibleFaults|worldProfile|worldDirty|living\.people|islesPeopleTrespassV1/);
   assert.doesNotMatch(mode, /gameOver[^\n]*(bibleV1|worldProfile\.)/, 'aucun champ de profil pour le game over');
+});
+
+const alertOf = (level, x = 10) => ({level, x, z: 20, quiet: 5, hold: 0, reinforced: level, searchRadius: 40 * level, service: 'police'});
+const notorietyOf = score => ({day: 3, islands: {calder: {score, peak: score, evidence: 1, events: 2, civilKills: 0, armedKills: 1, facts: ['lame'], lastChildMinute: null}}});
+const fallOf = () => ({alert: alertOf(2), notoriety: notorietyOf(30), honor: 120, profileHonor: 500, reputationPenalty: 1});
+
+test('GD4 précisée : la relève rend l’instantané de la chute (alerte, recherche, notoriété, honneur, réputation)', () => {
+  const before = fallOf();
+  const snap = G.takeIslesFallSnapshotV1(before);
+  // Ce que le monde a fait pendant que le chasseur gisait : le corps vu, l'alerte montée, l'île qui le connaît mieux, un enfant effrayé.
+  before.alert.level = 5; before.notoriety.islands.calder.score = 99;
+  assert.equal(snap.alert.level, 2, 'instantané copié en profondeur');
+  const now = {alert: alertOf(5, 300), notoriety: notorietyOf(80), honor: 90, profileHonor: 470, reputationPenalty: 3};
+  const back = G.restoreIslesFallSnapshotV1(R, snap, now);
+  assert.deepEqual(back.alert, alertOf(2), 'niveau, point connu, rayon de recherche, renforts et service d’avant la chute');
+  assert.deepEqual(back.notoriety, notorietyOf(30));
+  assert.equal(back.honor, 120);
+  assert.equal(back.profileHonor, 500);
+  assert.equal(back.reputationPenalty, 1);
+  back.alert.level = 4;
+  assert.equal(snap.alert.level, 2, 'rendre l’instantané ne le partage pas');
+});
+
+test('GD4 précisée : la chute ne coûte rien et n’efface pas un gain versé entre-temps ; sans profil, rien à rendre', () => {
+  const snap = G.takeIslesFallSnapshotV1(fallOf());
+  const back = G.restoreIslesFallSnapshotV1(R, snap, {alert: alertOf(0), notoriety: notorietyOf(30), honor: 150, profileHonor: 530, reputationPenalty: 0});
+  assert.equal(back.honor, 150); assert.equal(back.profileHonor, 530); assert.equal(back.reputationPenalty, 0);
+  assert.deepEqual(back.alert, alertOf(2), 'l’alerte retombée par la mort revient aussi à son état d’avant');
+  const bare = {alert: alertOf(1), notoriety: notorietyOf(0), honor: 5, profileHonor: null, reputationPenalty: null};
+  const out = G.restoreIslesFallSnapshotV1(R, G.takeIslesFallSnapshotV1(bare), {...bare, honor: 2});
+  assert.equal(out.profileHonor, null); assert.equal(out.reputationPenalty, null); assert.equal(out.honor, 5);
+  // Déterministe : deux relèves du même instantané donnent le même état.
+  assert.deepEqual(G.restoreIslesFallSnapshotV1(R, snap, fallOf()), G.restoreIslesFallSnapshotV1(R, snap, fallOf()));
+});
+
+test('GD4 précisée : `forgetFall: false` ou sans instantané, l’état présent reste (ancienne règle)', () => {
+  assert.equal(R.forgetFall, true, 'la donnée applique la règle');
+  const now = {alert: alertOf(3), notoriety: notorietyOf(9), honor: 1, profileHonor: 2, reputationPenalty: 4};
+  assert.equal(G.restoreIslesFallSnapshotV1({...R, forgetFall: false}, G.takeIslesFallSnapshotV1(fallOf()), now), now);
+  assert.equal(G.restoreIslesFallSnapshotV1(R, null, now), now);
+});
+
+test('GD4 précisée : le mode prend l’instantané à la chute, avant la règle de mort, et le rend à la relève, quel que soit le choix', () => {
+  const fall = mode.indexOf('fallSnapshot = takeIslesFallSnapshotV1(');
+  assert.ok(fall > 0 && fall < mode.indexOf('islesPeopleAfterDeathV1(living.people, peopleRules)', fall), 'instantané avant islesPeopleAfterDeathV1');
+  const rise = mode.indexOf('const rose = islesSuite2RespawnV1(');
+  const restore = mode.indexOf('restoreIslesFallSnapshotV1(gameOverRules, fallSnapshot', rise);
+  assert.ok(rise > 0 && restore > rise && restore < fall, 'rendu au moment de la relève (relève ou autodestruction)');
+  const block = mode.slice(restore, mode.indexOf('fallSnapshot = null;', restore));
+  for (const field of [/living\.people = \{\.\.\.living\.people, alert: back\.alert\}/, /notoriety: back\.notoriety/, /living\.honor = back\.honor/,
+    /worldProfile\.honor = back\.profileHonor/, /worldProfile\.reputationPenalty = back\.reputationPenalty/, /worldProfile\.residentsV1 = /])
+    assert.match(block, field);
+  assert.doesNotMatch(block, /trophies/, 'le trophée porté reste perdu');
+  assert.match(R.rise.after, /n’a jamais eu lieu/);
+  assert.match(R.rise.after, /trophée porté est perdu/);
+  assert.match(R.selfDestruct.after, /trophée porté est perdu/);
 });
 
 test('IA9 : trois préréglages et trois curseurs dans la donnée', () => {
