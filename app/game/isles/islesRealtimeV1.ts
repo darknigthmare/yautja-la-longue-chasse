@@ -24,7 +24,7 @@ import roomJson from "../data/islesRoomV1.json";
 import pvpJson from "../data/islesHunterPvpV1.json";
 import {islesHunterPvpParseV1, type IslesHunterPvpRulesV1} from "./islesHunterPvpV1";
 import roomModesJson from "../data/islesRoomModesV1.json";
-import {islesRoomModesParseV1, type IslesRoomModesMessageV1, type IslesRoomModesRulesV1} from "./islesRoomModesV1";
+import {ISLES_ASYM_MATCH_EVENTS_V1, islesRoomModesParseV1, type IslesRoomModesMessageV1, type IslesRoomModesRulesV1} from "./islesRoomModesV1";
 
 /** Letters and digits that cannot be mistaken for one another. */
 export const ISLES_ROOM_ALPHABET_V1 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -173,7 +173,7 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
     const pvp = islesHunterPvpParseV1(event, payload, pvpJson as unknown as IslesHunterPvpRulesV1);
     return pvp && (pvp.type === "hunterHit" || pvp.type === "roomCombat" || pvp.type === "duel") ? pvp : null;
   }
-  if (event === "roomMode" || event === "honorChallenge" || event === "asymSeat" || event === "asymLobby") {
+  if (event === "roomMode" || event === "honorChallenge" || event === "asymSeat" || event === "asymLobby" || ISLES_ASYM_MATCH_EVENTS_V1.includes(event as string)) {
     return islesRoomModesParseV1(event, payload, roomModesJson as unknown as IslesRoomModesRulesV1);
   }
   return null;

@@ -105,6 +105,26 @@ export interface IslesProfileV1 {
   /** Équipement et économie des Îles (islesArmurerieEchangesV1, Story ISLES-LOT-L, GD3 et GD5) : pièces acquises et portées,
    * faveurs dues par les clans voisins, échanges du jour, usure du vaisseau. Absent des anciens profils et d'un état neuf. */
   armurerieV1?: IslesArmurerieSaveV1;
+  /** Manches « Humains contre yautja » jouées en salle (lot O, GD6, Story ISLES-LOT-O-ASYM) : jouées, gagnées côté yautja,
+   * gagnées côté humain. Additif : absent des anciens profils et tant qu'aucune manche n'a eu de résultat. */
+  asymRecordV1?: IslesAsymRecordV1;
+}
+
+/** What the profile keeps of the asymmetric matches of the rooms. */
+export interface IslesAsymRecordV1 { played: number; wonYautja: number; wonHuman: number }
+
+/** A stored record of asymmetric matches, or null when absent or unreadable (counts bounded, wins never above played). */
+export function normalizeIslesAsymRecordV1(raw: unknown): IslesAsymRecordV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>, n = (item: unknown) => typeof item === "number" && Number.isFinite(item) ? Math.max(0, Math.min(1e6, Math.floor(item))) : 0;
+  const played = n(value.played), wonYautja = Math.min(played, n(value.wonYautja)), wonHuman = Math.min(played - wonYautja, n(value.wonHuman));
+  return played > 0 ? {played, wonYautja, wonHuman} : null;
+}
+
+/** The record after one match with a result, `side` being the side that won. */
+export function recordIslesAsymMatchV1(record: IslesAsymRecordV1 | undefined, won: "yautja" | "human" | null): IslesAsymRecordV1 {
+  const base = normalizeIslesAsymRecordV1(record) ?? {played: 0, wonYautja: 0, wonHuman: 0};
+  return {played: Math.min(1e6, base.played + 1), wonYautja: base.wonYautja + (won === "yautja" ? 1 : 0), wonHuman: base.wonHuman + (won === "human" ? 1 : 0)};
 }
 
 /** What the profile keeps of the cordon. */
@@ -195,6 +215,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   const saisons = normalizeIslesSaisonsSaveV1(value.saisonsV1);
   const armurerie = value.armurerieV1 === undefined ? null : normalizeIslesArmurerieV1(value.armurerieV1);
+  const asymRecord = normalizeIslesAsymRecordV1(value.asymRecordV1);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
@@ -222,6 +243,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),
     ...(saisons ? {saisonsV1: saisons} : {}),
     ...(armurerie && !islesArmurerieVideV1(armurerie) ? {armurerieV1: armurerie} : {}),
+    ...(asymRecord ? {asymRecordV1: asymRecord} : {}),
   };
 }
 

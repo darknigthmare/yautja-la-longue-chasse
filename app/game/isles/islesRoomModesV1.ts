@@ -5,8 +5,10 @@
  *  - « Humains contre yautja »: armed adult humans (an agent of ARGOS or a human hunter) against one to three yautja, with a
  *    lobby held by the eldest and clear victory conditions.
  * The mode is a setting of the room held by its eldest, as friendly fire is. Every message travels on the existing channel
- * of the room (`roomMode`, `honorChallenge`, `asymSeat`, `asymLobby`): a client without this update ignores them.
- * There is no server authority (section 4 of the design): each client runs these same pure functions on the same messages.
+ * of the room (`roomMode`, `honorChallenge`, `asymSeat`, `asymLobby`, and the `asym*` messages of a running match): a client
+ * without this update ignores them. There is no server: in a running asymmetric match the eldest (`hunters[0]`) alone holds
+ * the state (start, health, status, honour, blows, escapes, surrenders, knives, end) with these pure functions and sends a
+ * snapshot `snapHz` times a second; each client stays master of its own position. A modified eldest could cheat.
  * Children are never a role and never a target (owner's limit). Pure and deterministic: time comes from the caller.
  * Data: app/game/data/islesRoomModesV1.json. */
 import type {IslesHunterHitResultV1} from "./islesHunterPvpV1";
@@ -30,7 +32,15 @@ export interface IslesRoomModesRulesV1 {
   modes: Record<IslesRoomModeIdV1, {label: string; players: [number, number]; rule: string}>;
   rivalry: {nonLethalFloor: number; maxTrophies: number; challengeAnswerSeconds: number; cooldownSeconds: number; challenges: Record<IslesHonorChallengeKindV1, IslesHonorChallengeDefV1>};
   asymmetric: {yautja: [number, number]; humans: [number, number]; limitSeconds: number; extractionOpensSeconds: number; yautjaKillHonor: number; maxDamage: number;
-    roles: Record<IslesAsymRoleIdV1, IslesAsymRoleV1>};
+    roles: Record<IslesAsymRoleIdV1, IslesAsymRoleV1>;
+    /** The online match (Story ISLES-LOT-O-ASYM): victory, honour, hidden knife, eldest's snapshots and the checks of the blows. */
+    match: {trophiesToWin: number; humanKillHonor: number; hiddenKnifeChance: number; hiddenKnifeKillBonus: number; spareHonor: number; snapHz: number;
+      takeoverSnapSeconds: number; lagToleranceSeconds: number; maxSpeed: number; hitsPerSecond: number; revealSeconds: number; resultSeconds: number;
+      minIntervalMs: Record<string, number>};
+    /** Range (m) and highest damage of each weapon, the hidden knife, the cones of the rifle and lamp, the reach of each means
+     * of revealing a yautja, and the way out. */
+    tools: {weapons: Record<string, {range: number; damage: number}>; knifeDrawSeconds: number; rifleSeconds: number; rifleCone: number;
+      reveal: Record<IslesAsymRevealMeansV1, number>; lampCone: number; extractionRadius: number; extractionDistance: number}};
 }
 
 const has = <T extends string>(record: Record<T, unknown>, key: unknown): key is T => typeof key === "string" && Object.prototype.hasOwnProperty.call(record, key);
@@ -260,21 +270,31 @@ export function islesAsymLobbyFollowV1(current: IslesAsymLobbyV1, message: {from
 // ---------------------------------------------------------------- asymmetric: match and victory
 
 export type IslesAsymStatusV1 = "active" | "down" | "escaped" | "disgraced" | "left";
-export interface IslesAsymPlayerV1 { id: string; side: IslesAsymSideV1; role: IslesAsymRoleIdV1; health: number; armed: boolean; status: IslesAsymStatusV1; honor: number }
-export interface IslesAsymMatchV1 { time: number; players: IslesAsymPlayerV1[] }
+/** The hidden knife of a human who surrendered: `hidden` is known to the eldest (and to that human) only, never sent in a
+ * snapshot; `drawn` is public. */
+export type IslesAsymKnifeV1 = "none" | "hidden" | "drawn";
+/** A player of the match. `surrendered`: laid down his weapon (unarmed until he draws a hidden knife); `drawnAt`: match time
+ * the knife was drawn; `revealedUntil`: match time until which a yautja stays marked for the humans. */
+export interface IslesAsymPlayerV1 { id: string; side: IslesAsymSideV1; role: IslesAsymRoleIdV1; health: number; armed: boolean; status: IslesAsymStatusV1; honor: number;
+  surrendered: boolean; knife: IslesAsymKnifeV1; drawnAt: number; revealedUntil: number }
+/** A match as the eldest holds it. `trophies`: armed humans brought down by the yautja (their side); `hits`: match times of the
+ * last blows accepted per attacker (rate limit, never sent). */
+export interface IslesAsymMatchV1 { time: number; players: IslesAsymPlayerV1[]; trophies: number; hits: Record<string, number[]> }
 
-export type IslesAsymOutcomeKindV1 = "chasse" | "fuite" | "tenir" | "yautja-abattus" | "deshonneur" | "abandon";
+export type IslesAsymOutcomeKindV1 = "chasse" | "fuite" | "tenir" | "yautja-abattus" | "deshonneur" | "abandon" | "reddition";
 export interface IslesAsymOutcomeV1 { winner: IslesAsymSideV1; kind: IslesAsymOutcomeKindV1; text: string }
 
-export type IslesAsymHitReasonV1 = "hit" | "invalid" | "out" | "same-side" | "weapon";
+export type IslesAsymHitReasonV1 = "hit" | "invalid" | "out" | "same-side" | "weapon" | "unarmed" | "range" | "rate";
+export type IslesAsymRevealMeansV1 = "lamp" | "thermal" | "dog";
 
 const OUTCOME_TEXT: Record<IslesAsymOutcomeKindV1, string> = {
-  "chasse": "Les yautja ont abattu tous les humains : la chasse est gagnée.",
+  "chasse": "Les yautja ont pris leurs trophées sur des humains armés : la chasse est gagnée.",
   "fuite": "Les humains encore debout ont fui par la sortie : les humains gagnent.",
   "tenir": "Les humains ont tenu jusqu’au bout du temps : les humains gagnent.",
   "yautja-abattus": "Tous les yautja sont tombés : les humains gagnent.",
   "deshonneur": "Les yautja ont rompu le code en tuant des humains désarmés : les humains gagnent.",
   "abandon": "Un camp a quitté la salle : l’autre gagne.",
+  "reddition": "Tous les humains encore debout se sont rendus : les yautja gagnent.",
 };
 
 /** What the end of a match says. */
@@ -283,62 +303,188 @@ export function islesAsymOutcomeTextV1(kind: IslesAsymOutcomeKindV1): string { r
 /** The match of a lobby that may start, with the health of each role; null otherwise. */
 export function createIslesAsymMatchV1(lobby: IslesAsymLobbyV1, rules: IslesRoomModesRulesV1): IslesAsymMatchV1 | null {
   if (!islesAsymCanStartV1(lobby, rules).ok) return null;
-  return {time: 0, players: lobby.seats.map(seat => {
+  return {time: 0, trophies: 0, hits: {}, players: lobby.seats.map(seat => {
     const role = rules.asymmetric.roles[seat.role];
-    return {id: seat.id, side: role.side, role: seat.role, health: role.health, armed: role.armed, status: "active", honor: 0};
+    return {id: seat.id, side: role.side, role: seat.role, health: role.health, armed: role.armed, status: "active", honor: 0, surrendered: false, knife: "none", drawnAt: 0, revealedUntil: 0};
   })};
 }
 
-/** Resolves one blow between players of the match (the eldest does it for the room). No blow within a side, none by or on a
- * player out of play, none with a weapon that is not of the attacker's role; the damage is bounded. A human brought down by a
- * yautja gives `yautjaKillHonor`, unless he was unarmed: then it is a fault and the yautja is disgraced, out of the match. */
-export function islesAsymHitV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, hit: {from: string; to: string; damage: number; weapon: string}):
-  {state: IslesAsymMatchV1; damage: number; reason: IslesAsymHitReasonV1; downed: boolean; honor: number; fault: boolean} {
-  const refuse = (reason: IslesAsymHitReasonV1) => ({state: match, damage: 0, reason, downed: false, honor: 0, fault: false});
-  const attacker = match.players.find(p => p.id === hit.from), target = match.players.find(p => p.id === hit.to);
+/** The reach the eldest grants a weapon or a means: its range plus what a player may have moved during the lag. */
+export function islesAsymReachV1(rules: IslesRoomModesRulesV1, range: number): number {
+  return range + rules.asymmetric.match.maxSpeed * rules.asymmetric.match.lagToleranceSeconds;
+}
+
+/** Resolves one blow between players of the match (the eldest does it for the room). Refused: within a side, by or on a player
+ * out of play, more than `hitsPerSecond` blows of one attacker within a second, a weapon not of the attacker's role, a human
+ * who surrendered (unarmed), a knife not drawn or still being drawn, and — when `distance` (last known positions) is given —
+ * beyond the reach of the weapon. The damage is bounded by `maxDamage` and the weapon's damage.
+ * A yautja who brings down an armed human takes a trophy (`yautjaKillHonor`); an unarmed one (surrendered, hidden knife not
+ * drawn) is a fault: the yautja is disgraced, out of the match. A human who brings down a yautja gets `humanKillHonor`, plus
+ * `hiddenKnifeKillBonus` with the hidden knife. */
+export function islesAsymHitV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, hit: {from: string; to: string; damage: number; weapon: string; distance?: number}):
+  {state: IslesAsymMatchV1; damage: number; reason: IslesAsymHitReasonV1; downed: boolean; honor: number; fault: boolean; knifeKill: boolean} {
+  const refuse = (reason: IslesAsymHitReasonV1) => ({state: match, damage: 0, reason, downed: false, honor: 0, fault: false, knifeKill: false});
+  const A = rules.asymmetric, attacker = match.players.find(p => p.id === hit.from), target = match.players.find(p => p.id === hit.to);
   if (!attacker || !target || attacker === target || !Number.isFinite(hit.damage) || hit.damage <= 0) return refuse("invalid");
   if (attacker.status !== "active" || target.status !== "active") return refuse("out");
   if (attacker.side === target.side) return refuse("same-side");
-  if (!rules.asymmetric.roles[attacker.role].weapons.includes(hit.weapon)) return refuse("weapon");
-  const damage = Math.min(rules.asymmetric.maxDamage, hit.damage, target.health), downed = damage >= target.health;
-  const fault = downed && attacker.side === "yautja" && !target.armed;
-  const honor = downed && attacker.side === "yautja" && !fault ? rules.asymmetric.yautjaKillHonor : 0;
+  const recent = (match.hits[attacker.id] ?? []).filter(t => match.time - t < 1);
+  if (recent.length >= A.match.hitsPerSecond) return refuse("rate");
+  const tool = has(A.tools.weapons, hit.weapon) ? A.tools.weapons[hit.weapon] : null;
+  if (!tool) return refuse("weapon");
+  const knife = hit.weapon === "knife";
+  if (knife) {
+    if (attacker.side !== "human" || attacker.knife !== "drawn" || match.time - attacker.drawnAt < A.tools.knifeDrawSeconds) return refuse("weapon");
+  } else {
+    if (!A.roles[attacker.role].weapons.includes(hit.weapon)) return refuse("weapon");
+    if (!attacker.armed || attacker.surrendered) return refuse("unarmed");
+  }
+  if (hit.distance !== undefined && !(Number.isFinite(hit.distance) && hit.distance >= 0 && hit.distance <= islesAsymReachV1(rules, tool.range))) return refuse("range");
+  const damage = Math.min(A.maxDamage, tool.damage, hit.damage, target.health), downed = damage >= target.health;
+  const byYautja = attacker.side === "yautja", fault = downed && byYautja && !target.armed;
+  const knifeKill = downed && !byYautja && knife;
+  const honor = !downed || fault ? 0 : byYautja ? A.yautjaKillHonor : A.match.humanKillHonor + (knifeKill ? A.match.hiddenKnifeKillBonus : 0);
   const players = match.players.map(p => {
     if (p === target) return {...p, health: p.health - damage, status: downed ? "down" as const : p.status};
     if (p === attacker) return fault ? {...p, status: "disgraced" as const, honor: 0} : {...p, honor: p.honor + honor};
     return p;
   });
-  return {state: {...match, players}, damage, reason: "hit", downed, honor, fault};
+  const trophies = match.trophies + (downed && byYautja && !fault ? 1 : 0);
+  return {state: {...match, players, trophies, hits: {...match.hits, [attacker.id]: [...recent, match.time]}}, damage, reason: "hit", downed, honor, fault, knifeKill};
 }
 
-/** A human at the way out escapes once it is open (after `extractionOpensSeconds` of the match). */
-export function islesAsymEscapeV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, input: {id: string}): {state: IslesAsymMatchV1; escaped: boolean} {
+/** A human at the way out escapes once it is open (after `extractionOpensSeconds` of the match); one who surrendered does not.
+ * When `distance` to the way out is given, it must be within `extractionRadius` (and the lag). */
+export function islesAsymEscapeV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, input: {id: string; distance?: number}): {state: IslesAsymMatchV1; escaped: boolean} {
   const player = match.players.find(p => p.id === input.id);
-  if (!player || player.side !== "human" || player.status !== "active" || match.time < rules.asymmetric.extractionOpensSeconds) return {state: match, escaped: false};
+  if (!player || player.side !== "human" || player.status !== "active" || player.surrendered || match.time < rules.asymmetric.extractionOpensSeconds) return {state: match, escaped: false};
+  if (input.distance !== undefined && !(Number.isFinite(input.distance) && input.distance <= islesAsymReachV1(rules, rules.asymmetric.tools.extractionRadius))) return {state: match, escaped: false};
   return {state: {...match, players: match.players.map(p => p === player ? {...p, status: "escaped" as const} : p)}, escaped: true};
+}
+
+/** A number in [0, 1) from a seed and a text (FNV-1a), the same on every machine. */
+export function islesAsymRollV1(seed: number, key: string): number {
+  let h = 0x811c9dc5 ^ (seed >>> 0);
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  h ^= h >>> 16; h = Math.imul(h, 0x45d9f3b) >>> 0; h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+
+/** Eldest: a human lays down his weapon. He is unarmed from then on (striking him down is a fault); the eldest draws, from his
+ * own secret `seed`, whether he keeps a hidden knife (`hiddenKnifeChance`) and tells that human alone (`asymSecret`). */
+export function islesAsymSurrenderV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, input: {id: string; seed: number}): {state: IslesAsymMatchV1; surrendered: boolean; knife: boolean} {
+  const player = match.players.find(p => p.id === input.id);
+  if (!player || player.side !== "human" || player.status !== "active" || player.surrendered || !player.armed) return {state: match, surrendered: false, knife: false};
+  const knife = islesAsymRollV1(input.seed, "knife:" + player.id) < rules.asymmetric.match.hiddenKnifeChance;
+  const next = {...player, armed: false, surrendered: true, knife: knife ? "hidden" as const : "none" as const};
+  return {state: {...match, players: match.players.map(p => p === player ? next : p)}, surrendered: true, knife};
+}
+
+/** Eldest: a surrendered human with a hidden knife draws it: armed again (a yautja may then strike him down without fault); the
+ * knife strikes after `knifeDrawSeconds`. Refused for anyone without a hidden knife. */
+export function islesAsymKnifeDrawV1(match: IslesAsymMatchV1, _rules: IslesRoomModesRulesV1, input: {id: string}): {state: IslesAsymMatchV1; drawn: boolean} {
+  const player = match.players.find(p => p.id === input.id);
+  if (!player || player.status !== "active" || !player.surrendered || player.knife !== "hidden") return {state: match, drawn: false};
+  const next = {...player, armed: true, surrendered: false, knife: "drawn" as const, drawnAt: match.time};
+  return {state: {...match, players: match.players.map(p => p === player ? next : p)}, drawn: true};
+}
+
+/** Eldest: an armed human reveals a yautja in play with the lamp, the thermal sight (roles with `thermal` only) or a dog; within
+ * the reach of the means. The yautja stays marked for the humans `revealSeconds`. */
+export function islesAsymRevealV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, input: {from: string; to: string; means: IslesAsymRevealMeansV1; distance: number}):
+  {state: IslesAsymMatchV1; revealed: boolean} {
+  const A = rules.asymmetric, from = match.players.find(p => p.id === input.from), to = match.players.find(p => p.id === input.to);
+  const no = {state: match, revealed: false};
+  if (!from || !to || from.side !== "human" || to.side !== "yautja" || from.status !== "active" || to.status !== "active" || !from.armed) return no;
+  if (!has(A.tools.reveal, input.means) || (input.means === "thermal" && !A.roles[from.role].thermal)) return no;
+  if (!(Number.isFinite(input.distance) && input.distance <= islesAsymReachV1(rules, A.tools.reveal[input.means]))) return no;
+  const until = match.time + A.match.revealSeconds;
+  return {state: {...match, players: match.players.map(p => p === to ? {...p, revealedUntil: Math.max(p.revealedUntil, until)} : p)}, revealed: true};
 }
 
 /** Advances the clock of the match; a player in play who left the room is out (`left`). */
 export function stepIslesAsymMatchV1(match: IslesAsymMatchV1, _rules: IslesRoomModesRulesV1, input: {dt: number; present: readonly string[]}): IslesAsymMatchV1 {
   const dt = Number.isFinite(input.dt) ? Math.max(0, input.dt) : 0;
-  return {time: match.time + dt, players: match.players.map(p => p.status === "active" && !input.present.includes(p.id) ? {...p, status: "left" as const} : p)};
+  return {...match, time: match.time + dt, players: match.players.map(p => p.status === "active" && !input.present.includes(p.id) ? {...p, status: "left" as const} : p)};
 }
 
 /** The end of the match, or null while it goes on. In order:
  *  1. no yautja in play: the humans win (`yautja-abattus` if one fell, else `deshonneur` if one was disgraced, else `abandon`);
- *  2. no human in play: the humans win by `fuite` when one escaped; else the yautja win (`chasse` if one fell, else `abandon`);
- *  3. the time is over with a human in play: the humans win (`tenir`). */
+ *  2. the yautja took `trophiesToWin` trophies on armed humans: the yautja win (`chasse`) — killing everyone gives nothing more;
+ *  3. no human in play: the humans win by `fuite` when one escaped; else the yautja win (`chasse` if one fell, else `abandon`);
+ *  4. the time is over: the humans win (`tenir`) if one in play still stands armed, else every one surrendered (`reddition`). */
 export function islesAsymOutcomeV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1): IslesAsymOutcomeV1 | null {
   const end = (winner: IslesAsymSideV1, kind: IslesAsymOutcomeKindV1): IslesAsymOutcomeV1 => ({winner, kind, text: OUTCOME_TEXT[kind]});
   const yautja = match.players.filter(p => p.side === "yautja"), humans = match.players.filter(p => p.side === "human");
   if (!yautja.some(p => p.status === "active")) {
     return end("human", yautja.some(p => p.status === "down") ? "yautja-abattus" : yautja.some(p => p.status === "disgraced") ? "deshonneur" : "abandon");
   }
+  if (match.trophies >= rules.asymmetric.match.trophiesToWin) return end("yautja", "chasse");
   if (!humans.some(p => p.status === "active")) {
     if (humans.some(p => p.status === "escaped")) return end("human", "fuite");
     return end("yautja", humans.some(p => p.status === "down") ? "chasse" : "abandon");
   }
-  return match.time >= rules.asymmetric.limitSeconds ? end("human", "tenir") : null;
+  if (match.time < rules.asymmetric.limitSeconds) return null;
+  return humans.some(p => p.status === "active" && !p.surrendered) ? end("human", "tenir") : end("yautja", "reddition");
+}
+
+/** Eldest, at the end: every human who surrendered and was spared (still in play, knife never drawn) gives `spareHonor` to each
+ * yautja still in play. Nothing for an abandonment. */
+export function islesAsymSettleV1(match: IslesAsymMatchV1, rules: IslesRoomModesRulesV1, outcome: IslesAsymOutcomeV1): IslesAsymMatchV1 {
+  if (outcome.kind === "abandon") return match;
+  const spared = match.players.filter(p => p.side === "human" && p.status === "active" && p.surrendered && p.knife !== "drawn").length;
+  if (!spared) return match;
+  const gain = spared * rules.asymmetric.match.spareHonor;
+  return {...match, players: match.players.map(p => p.side === "yautja" && p.status === "active" ? {...p, honor: p.honor + gain} : p)};
+}
+
+/** What the next eldest does when the eldest leaves during a match: resume from the last snapshot when it is younger than
+ * `takeoverSnapSeconds`; else the match is void (no result, no honour). */
+export function islesAsymTakeoverV1(rules: IslesRoomModesRulesV1, input: {snapAgeSeconds: number}): "resume" | "void" {
+  return Number.isFinite(input.snapAgeSeconds) && input.snapAgeSeconds >= 0 && input.snapAgeSeconds < rules.asymmetric.match.takeoverSnapSeconds ? "resume" : "void";
+}
+
+/** A point on the ground of the match (the way out). */
+export interface IslesAsymPointV1 { x: number; z: number }
+/** What a snapshot says of a match: the hidden knives are told as `none`, the blow times are not sent. */
+export interface IslesAsymSnapV1 { time: number; trophies: number; players: IslesAsymPlayerV1[] }
+
+/** The public snapshot of the match the eldest sends. */
+export function islesAsymSnapOfV1(match: IslesAsymMatchV1): IslesAsymSnapV1 {
+  return {time: match.time, trophies: match.trophies, players: match.players.map(p => ({...p, knife: p.knife === "hidden" ? "none" : p.knife}))};
+}
+
+/** The match a client (or the next eldest) rebuilds from a snapshot. */
+export function islesAsymMatchOfSnapV1(snap: IslesAsymSnapV1): IslesAsymMatchV1 {
+  return {time: snap.time, trophies: snap.trophies, players: snap.players.map(p => ({...p})), hits: {}};
+}
+
+/** The way out of a match: `extractionDistance` from where the eldest stood, at an angle drawn from the seed. */
+export function islesAsymExitV1(rules: IslesRoomModesRulesV1, input: {x: number; z: number; seed: number}): IslesAsymPointV1 {
+  const angle = islesAsymRollV1(input.seed, "exit") * Math.PI * 2, d = rules.asymmetric.tools.extractionDistance;
+  return {x: input.x + Math.cos(angle) * d, z: input.z + Math.sin(angle) * d};
+}
+
+/** Messages of the match the room lets through: at most one per `minIntervalMs` of its type per sender, and the snapshots of
+ * a sender in increasing (`match`, `seq`) order only (same pattern as createReverseNetGateV2, not its protocol). */
+export function createIslesAsymGateV1(rules: IslesRoomModesRulesV1) {
+  const last = new Map<string, number>(), seen = new Map<string, {match: number; seq: number}>();
+  return {
+    /** True when the message passes; it is then counted. `nowMs`: a clock that only goes forward. */
+    allow(message: {type: string; from: string; match: number; seq?: number}, nowMs: number): boolean {
+      const key = message.from + "|" + message.type, wait = (rules.asymmetric.match.minIntervalMs as Record<string, number>)[message.type] ?? 0, before = last.get(key);
+      if (before !== undefined && nowMs - before < wait) return false;
+      if (message.seq !== undefined) {
+        const was = seen.get(key);
+        if (was && (message.match < was.match || (message.match === was.match && message.seq <= was.seq))) return false;
+        seen.set(key, {match: message.match, seq: message.seq});
+      }
+      last.set(key, nowMs);
+      return true;
+    },
+    /** Forgets a player who left the room. */
+    forget(id: string) { for (const map of [last, seen]) for (const key of [...map.keys()]) if (key.startsWith(id + "|")) map.delete(key); },
+  };
 }
 
 // ---------------------------------------------------------------- messages on the room channel
@@ -352,12 +498,58 @@ export type IslesRoomModesMessageV1 =
   /** Asymmetric: a player asks for a role, or leaves its seat (`none`). */
   | {type: "asymSeat"; from: string; role: IslesAsymRoleIdV1 | "none"; ready: boolean}
   /** Asymmetric, eldest: the lobby. */
-  | {type: "asymLobby"; from: string; lobby: IslesAsymLobbyV1};
+  | {type: "asymLobby"; from: string; lobby: IslesAsymLobbyV1}
+  /** Asymmetric, eldest: the match `match` starts, with its way out and its first snapshot. */
+  | {type: "asymStart"; from: string; match: number; exit: IslesAsymPointV1; state: IslesAsymSnapV1}
+  /** Asymmetric, eldest: the state of the match, `snapHz` times a second, `seq` increasing. */
+  | {type: "asymSnap"; from: string; match: number; seq: number; exit: IslesAsymPointV1; state: IslesAsymSnapV1}
+  /** Asymmetric, a player: a blow on `to` (the eldest checks reach, rate, weapon and damage). */
+  | {type: "asymHit"; from: string; match: number; to: string; weapon: string; damage: number}
+  /** Asymmetric, a human: at the way out. */
+  | {type: "asymEscape"; from: string; match: number}
+  /** Asymmetric, a human: reveals the yautja `to` with a lamp, a thermal sight or a dog. */
+  | {type: "asymReveal"; from: string; match: number; to: string; means: IslesAsymRevealMeansV1}
+  /** Asymmetric, a human: lays down his weapon. */
+  | {type: "asymSurrender"; from: string; match: number}
+  /** Asymmetric, a surrendered human: draws his hidden knife. */
+  | {type: "asymKnife"; from: string; match: number}
+  /** Asymmetric, eldest to the human `to` alone: he kept a hidden knife (the other clients ignore it). */
+  | {type: "asymSecret"; from: string; match: number; to: string; knife: true}
+  /** Asymmetric, eldest: the end of the match and its last state; the lobby follows. */
+  | {type: "asymResult"; from: string; match: number; winner: IslesAsymSideV1; kind: IslesAsymOutcomeKindV1; state: IslesAsymSnapV1};
 
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value);
 const id = (value: unknown): value is string => typeof value === "string" && value.length > 0 && value.length <= 64;
 const ACTIONS = ["propose", "accept", "refuse", "withdraw"] as const;
 const PHASES = ["lobby", "running", "over"] as const;
+const STATUSES: readonly IslesAsymStatusV1[] = ["active", "down", "escaped", "disgraced", "left"];
+const MEANS: readonly IslesAsymRevealMeansV1[] = ["lamp", "thermal", "dog"];
+const ASYM_MATCH_EVENTS = ["asymStart", "asymSnap", "asymHit", "asymEscape", "asymReveal", "asymSurrender", "asymKnife", "asymSecret", "asymResult"] as const;
+/** The events of a running asymmetric match (each carries its `match`, 1..100000). */
+export const ISLES_ASYM_MATCH_EVENTS_V1: readonly string[] = ASYM_MATCH_EVENTS;
+const num = (value: unknown, min: number, max: number): value is number => typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+const matchNumber = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 100000;
+
+/** A point of the ground after checking it. */
+function pointOf(value: unknown): IslesAsymPointV1 | null {
+  return object(value) && num(value.x, -1e5, 1e5) && num(value.z, -1e5, 1e5) ? {x: value.x, z: value.z} : null;
+}
+
+/** A snapshot received after checking every player; a hidden knife is never accepted on the wire. */
+function snapOf(value: unknown, rules: IslesRoomModesRulesV1): IslesAsymSnapV1 | null {
+  if (!object(value) || !num(value.time, 0, 1e6) || !Number.isInteger(value.trophies) || !num(value.trophies, 0, 64)) return null;
+  if (!Array.isArray(value.players) || value.players.length > rules.modes.asymetrique.players[1]) return null;
+  const players: IslesAsymPlayerV1[] = [];
+  for (const p of value.players) {
+    if (!object(p) || !id(p.id) || players.some(item => item.id === p.id) || !has(rules.asymmetric.roles, p.role)) return null;
+    const role = rules.asymmetric.roles[p.role];
+    if (p.side !== role.side || !num(p.health, 0, role.health) || typeof p.armed !== "boolean" || !STATUSES.includes(p.status as IslesAsymStatusV1)) return null;
+    if (!num(p.honor, -1e6, 1e6) || typeof p.surrendered !== "boolean" || (p.knife !== "none" && p.knife !== "drawn") || !num(p.drawnAt, 0, 1e6) || !num(p.revealedUntil, 0, 1e6)) return null;
+    players.push({id: p.id, side: role.side, role: p.role, health: p.health, armed: p.armed, status: p.status as IslesAsymStatusV1, honor: p.honor,
+      surrendered: p.surrendered, knife: p.knife, drawnAt: p.drawnAt, revealedUntil: p.revealedUntil});
+  }
+  return {time: value.time, trophies: value.trophies as number, players};
+}
 
 /** A lobby received after checking every field; null when anything is wrong. */
 function lobbyOf(value: unknown, rules: IslesRoomModesRulesV1): IslesAsymLobbyV1 | null {
@@ -390,5 +582,26 @@ export function islesRoomModesParseV1(event: unknown, payload: unknown, rules: I
     return {type: "asymSeat", from, role: payload.role as IslesAsymRoleIdV1 | "none", ready: payload.ready};
   }
   if (event === "asymLobby") { const lobby = lobbyOf(payload.lobby, rules); return lobby ? {type: "asymLobby", from, lobby} : null; }
-  return null;
+  if (!ASYM_MATCH_EVENTS.includes(event as typeof ASYM_MATCH_EVENTS[number]) || !matchNumber(payload.match)) return null;
+  const match = payload.match;
+  if (event === "asymStart" || event === "asymSnap") {
+    const exit = pointOf(payload.exit), state = snapOf(payload.state, rules);
+    if (!exit || !state) return null;
+    if (event === "asymStart") return {type: "asymStart", from, match, exit, state};
+    return Number.isInteger(payload.seq) && num(payload.seq, 0, 1e9) ? {type: "asymSnap", from, match, seq: payload.seq, exit, state} : null;
+  }
+  if (event === "asymHit") {
+    if (!id(payload.to) || payload.to === from || !has(rules.asymmetric.tools.weapons, payload.weapon) || !num(payload.damage, 0, rules.asymmetric.maxDamage) || payload.damage <= 0) return null;
+    return {type: "asymHit", from, match, to: payload.to, weapon: payload.weapon, damage: payload.damage};
+  }
+  if (event === "asymReveal") {
+    return id(payload.to) && payload.to !== from && MEANS.includes(payload.means as IslesAsymRevealMeansV1) ? {type: "asymReveal", from, match, to: payload.to, means: payload.means as IslesAsymRevealMeansV1} : null;
+  }
+  if (event === "asymSecret") return id(payload.to) && payload.to !== from && payload.knife === true ? {type: "asymSecret", from, match, to: payload.to, knife: true} : null;
+  if (event === "asymResult") {
+    const state = snapOf(payload.state, rules);
+    if (!state || (payload.winner !== "yautja" && payload.winner !== "human") || !has(OUTCOME_TEXT, payload.kind)) return null;
+    return {type: "asymResult", from, match, winner: payload.winner, kind: payload.kind, state};
+  }
+  return {type: event as "asymEscape" | "asymSurrender" | "asymKnife", from, match};
 }

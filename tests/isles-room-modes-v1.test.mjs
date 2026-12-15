@@ -209,7 +209,7 @@ test('a match takes the health of the roles and refuses blows within a side or w
   assert.equal(hitBy(state, 'a', 'a', 50, 'blade').reason, 'invalid');
   assert.equal(hitBy(state, 'a', 'b', -1, 'blade').reason, 'invalid');
   const blow = hitBy(state, 'b', 'a', A.maxDamage * 10, 'rifle');
-  assert.equal(blow.damage, A.maxDamage, 'dégâts bornés');
+  assert.equal(blow.damage, Math.min(A.maxDamage, A.tools.weapons.rifle.damage), 'dégâts bornés par la manche et par l’arme');
 });
 
 test('yautja win when every human is down', () => {
@@ -236,7 +236,8 @@ test('humans win by escaping once the way out is open', () => {
 });
 
 test('humans win by bringing every yautja down, or by holding until the end', () => {
-  const down = hitBy(match(), 'b', 'a', 400, 'rifle').state;
+  const weak = match(); weak.players.find(p => p.id === 'a').health = 10;
+  const down = hitBy(weak, 'b', 'a', 400, 'rifle').state;
   assert.equal(M.islesAsymOutcomeV1(down, rules).kind, 'yautja-abattus');
   const held = M.stepIslesAsymMatchV1(match(), rules, {dt: A.limitSeconds, present: ['a', 'b', 'c']});
   assert.deepEqual(M.islesAsymOutcomeV1(held, rules), {winner: 'human', kind: 'tenir', text: M.islesAsymOutcomeTextV1('tenir')});
