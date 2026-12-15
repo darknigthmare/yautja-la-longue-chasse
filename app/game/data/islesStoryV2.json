@@ -25,7 +25,7 @@
   ]
  },
  "legendaries": {
-  "note": "les neuf légendaires de la Bible (ISLES_PRODUCTION_COMPLETE_20261121.md, §6.1) et leur condition d'apparition. `existing` : légendaire déjà dans les données sous un autre nom (islesFreeHuntV1.json, islesLivingWorldV1.json) ; absent : pas encore en jeu. Heures en heures de jeu.",
+  "note": "les neuf légendaires de la Bible (ISLES_PRODUCTION_COMPLETE_20261121.md, §6.1) et leur condition d'apparition. `existing` : légendaire déjà dans les données sous un autre nom (islesFreeHuntV1.json, islesLivingWorldV1.json) ; absent : pas encore en jeu. Heures en heures de jeu. Lot T (`lot`: \"T\") : les légendaires des îles qui n’en avaient pas dans cette liste (lot C, islesLegendaryMindV1.json ; routine dans islesLegendaryRoutinesV1.json), pour qu’elle en nomme un sur chacune des quatorze îles.",
   "duskHours": [17, 20], "morningHours": [5, 10], "afterRainHours": 3,
   "list": [
    {"id": "roi-de-verdant", "pnj": "I-PNJ-21", "name": "Roi-de-Verdant", "island": "verdant", "kind": "jaguar géant", "existing": "roi-de-verdant", "text": "nuit sans lune, alerte 0", "condition": {"night": true, "moonless": true, "alertMax": 0}},
@@ -36,7 +36,14 @@
    {"id": "gardien-du-barrage", "pnj": "I-PNJ-26", "name": "Le Gardien du barrage", "island": "hollowpine", "kind": "ours brun", "existing": "vieille-griffe", "text": "après la pluie", "condition": {"afterRain": true}},
    {"id": "blanc-silence", "pnj": "I-PNJ-27", "name": "Blanc-Silence", "island": "frost-isle", "kind": "ours polaire", "existing": "roi-des-glaces", "text": "blizzard", "condition": {"weather": ["blizzard"]}},
    {"id": "boucher-de-calder", "pnj": "I-PNJ-28", "name": "Le Boucher de Calder", "island": "calder", "kind": "tueur en série armé", "text": "nuit, après 3 crimes signalés à la radio", "condition": {"night": true, "radio": {"topic": "boucher-crime", "count": 3}}},
-   {"id": "le-caporal", "pnj": "I-PNJ-29", "name": "Le Caporal", "island": "ironhook", "kind": "soldat d'élite décoré", "text": "après le siège", "condition": {"flag": "siegeDone"}}
+   {"id": "le-caporal", "pnj": "I-PNJ-29", "name": "Le Caporal", "island": "ironhook", "kind": "soldat d'élite décoré", "text": "après le siège", "condition": {"flag": "siegeDone"}},
+   {"id": "cendre", "pnj": "I-PNJ-30", "lot": "T", "name": "Cendre", "island": "grayhaven", "kind": "lion gris des rues mortes", "existing": "cendre", "text": "la nuit, autour du marché d’Ashgrove", "condition": {"night": true}},
+   {"id": "seize-cors", "lot": "T", "name": "Le Seize-Cors", "island": "highland", "kind": "grand cerf des landes", "existing": "seize-cors", "text": "à l’aube, sur la lande", "condition": {"morning": true}},
+   {"id": "solitaire-des-garrigues", "lot": "T", "name": "Le Solitaire des Garrigues", "island": "solana", "kind": "vieux sanglier solitaire", "existing": "solitaire-des-garrigues", "text": "la nuit, dans la garrigue", "condition": {"night": true}},
+   {"id": "sultane-de-bayview", "lot": "T", "name": "Sultane", "island": "eastbank", "kind": "fauve échappé du zoo", "existing": "sultane-de-bayview", "text": "la nuit, devant son ancien enclos", "condition": {"night": true}},
+   {"id": "molosse-de-l-abattoir", "lot": "T", "name": "Le Molosse de l’abattoir", "island": "steelwater", "kind": "chien de garde de l’usine de viande", "existing": "molosse-de-l-abattoir", "text": "la nuit, dans la cour de l’usine", "condition": {"night": true}},
+   {"id": "bouc-de-basalte", "lot": "T", "name": "Le Bouc de Basalte", "island": "ember", "kind": "bouc sauvage des pentes du volcan", "existing": "bouc-de-basalte", "text": "le jour, sur les pentes du volcan", "condition": {"night": false}},
+   {"id": "dent-de-corail", "lot": "T", "name": "Dent-de-Corail", "island": "halcyon-cay", "kind": "requin de récif", "existing": "dent-de-corail", "text": "la nuit, devant la plage", "condition": {"night": true}}
   ]
  },
  "decisivePrey": {

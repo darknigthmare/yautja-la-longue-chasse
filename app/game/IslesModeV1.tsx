@@ -327,6 +327,10 @@ import {islesTerrainHuntingGroundsV1, type IslesTerrainHuntRulesV1} from "./isle
 // Story ISLES-LOT-C: signature prey of the islands, conduct and memory of the legendaries.
 import legendRulesJson from "./data/islesLegendaryV1.json";
 import type {IslesLegendaryRulesV1} from "./isles/islesLegendaryV1";
+// Story ISLES-LOT-T: routine, den, ruses and look of the legendaries; the human legendary of Calder in the world.
+import {ISLES_LEGENDARY_ROUTINE_RULES_V1 as LEGEND_ROUTINES, islesLegendaryDenNoteV1, islesLegendaryLookV1, islesLegendaryPlaceV1, islesLegendaryRuseNoteV1,
+  stepIslesLegendaryPersonsV1, type IslesLegendaryPersonEntryV1} from "./isles/islesLegendaryRoutineV1";
+import {islesLegendaryDayV1, islesLegendaryV1 as islesLegendaryByIdV1} from "./isles/islesLegendaryV1";
 import {ISLES_LEGENDARY_MIND_RULES_V1 as LEGEND_MIND, islesLegendaryIslandDueV1, islesLegendaryIslandFaunaV1, islesLegendaryRelocatedNoteV1, islesLegendaryZoneV1, islesSignatureFaunaRulesV1, islesSignatureHonorV1, stepIslesLegendaryMindV1, type IslesLegendaryMindStateV1} from "./isles/islesLegendaryMindV1";
 
 type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
@@ -1486,6 +1490,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let suite2Legends: IslesFaunaLegendaryV1[] = [];
     // Story ISLES-LOT-C: the conduct of the legendaries near the hunter (never saved) and the animal legendaries of islesLegendaryV1.json.
     let legendMind: IslesLegendaryMindStateV1 = {};
+    // ISLES-LOT-T: the phase each legendary starts in (its rest at the den), the ruses already told, the human legendaries near.
+    let legendStart: Record<string, string> = {}, legendPersons: Record<string, IslesLegendaryPersonEntryV1> = {};
+    const legendRusesSaid = new Set<string>();
     const islandLegends = islesLegendaryIslandFaunaV1(legendRulesJson as unknown as IslesLegendaryRulesV1);
     const suite2SeasonNow = () => islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()).season;
     const worldClock=createIslesWorldClockV269();
@@ -3504,12 +3511,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (worldProfile) [...(livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]), ...islandLegends].forEach((legend, index) => {
           if (legend.island !== islandId || worldProfile.legendariesTaken.includes(legend.id) || islesStoryLegendaryHeldV2(storyHuntRules, legend.id, worldProfile.missions) || !islesFaunaLegendaryDayV1(legend, index, Math.floor(worldHour() / 24), seed)
             || !islesLegendaryIslandDueV1(legendRulesJson as unknown as IslesLegendaryRulesV1, legend.id, {hour: worldHour() % 24})) return;
-          // ISLES-LOT-C: after enough escapes it waits in another territory.
-          const where = islesLegendaryZoneV1(LEGEND_MIND, legend.id, worldProfile.legendaryMemoryV1, legend.zone), at = zoneAt(where.zone);
+          // ISLES-LOT-C: after enough escapes it waits in another territory. ISLES-LOT-T: out of its hours, at rest at its den.
+          const where = islesLegendaryPlaceV1(legend.id, worldHour() % 24, worldProfile.legendaryMemoryV1, legend.zone), at = zoneAt(where.zone);
           if (at && Math.hypot(actor.x - at.x, actor.z - at.z) < 300 && !living.fauna.animals.some(animal => animal.id === "leg:" + legend.id)) {
             living.fauna = islesFaunaSpawnLegendaryV1(living.fauna, faunaRules, archipelago, legend, at);
             filEvents.push({type: "legendarySeen", id: legend.id, label: legend.name});
             note("Une présence rôde : " + legend.name + "."); const moved = islesLegendaryRelocatedNoteV1(LEGEND_MIND, legend.name, where); if (moved) note(moved);
+            if (where.phase) { legendStart = {...legendStart, [legend.id]: where.phase}; note(islesLegendaryDenNoteV1(legend.name, archipelago.sites.find(site => site.id === where.zone)?.label ?? where.zone)); }
+            else { const rest = {...legendStart}; delete rest[legend.id]; legendStart = rest; }
           }
         });
         // The legendaries of the season (islesBibleSuite2V1, Bible 18.1): the same engine, drawn apart from those of the islands.
@@ -3526,9 +3535,34 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         });
         // ISLES-LOT-C: the conduct of the legendaries near the hunter, and what they remember of him (saved in the profile).
         if (worldProfile) { const mind = stepIslesLegendaryMindV1({fauna: living.fauna, hunter: actor, memory: worldProfile.legendaryMemoryV1, state: legendMind, day: Math.floor(worldHour() / 24),
-          zoneOf: id => islesLegendaryZoneV1(LEGEND_MIND, id, worldProfile.legendaryMemoryV1, "").zone, dt});
+          zoneOf: id => islesLegendaryZoneV1(LEGEND_MIND, id, worldProfile.legendaryMemoryV1, "").zone, startOf: id => legendStart[id], dt});
           living.fauna = mind.fauna; legendMind = mind.state; mind.notes.forEach(note);
-          if (mind.changed) { worldProfile.legendaryMemoryV1 = mind.memory; worldDirty = true; } }
+          if (mind.changed) { worldProfile.legendaryMemoryV1 = mind.memory; worldDirty = true; }
+          // ISLES-LOT-T: a ruse is told the first time the legendary shows it in an appearance.
+          for (const [id, entry] of Object.entries(legendMind)) { const key = id + ":" + entry.phase;
+            if (!legendRusesSaid.has(key)) { const ruse = islesLegendaryRuseNoteV1(id, entry.name, entry.phase); if (ruse) { legendRusesSaid.add(key); note(ruse); } } }
+          // ISLES-LOT-T: the human legendary of the island (Le Boucher de Calder) put in the world as a named person, in his hours or at his den.
+          for (const [id, spec] of Object.entries(LEGEND_ROUTINES.legendaries)) {
+            const legend = spec.person && spec.island === islandId ? islesLegendaryByIdV1(legendRulesJson as unknown as IslesLegendaryRulesV1, id) : undefined;
+            if (!legend || !spec.person || worldProfile.legendariesTaken.includes(id) || living.people.people.some(person => person.id === "leg:" + id)
+              || !islesLegendaryDayV1(legend, Math.floor(worldHour() / 24), seed) || !islesLegendaryIslandDueV1(legendRulesJson as unknown as IslesLegendaryRulesV1, id, {hour: worldHour() % 24})) continue;
+            const where = islesLegendaryPlaceV1(id, worldHour() % 24, worldProfile.legendaryMemoryV1, legend.zone), at = zoneAt(where.zone);
+            if (!at || Math.hypot(actor.x - at.x, actor.z - at.z) > LEGEND_ROUTINES.personMeters.spawn) continue;
+            living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, {id: "leg:" + id, type: spec.person.type, x: at.x, z: at.z});
+            living.people = {...living.people, people: living.people.people.map(person => person.id !== "leg:" + id ? person
+              : {...person, label: legend.name, health: Math.round(person.health * spec.person!.health), maxHealth: Math.round(person.maxHealth * spec.person!.health)})};
+            filEvents.push({type: "legendarySeen", id, label: legend.name});
+            note("Une présence rôde : " + legend.name + "."); if (where.resting) note(islesLegendaryDenNoteV1(legend.name, archipelago.sites.find(site => site.id === where.zone)?.label ?? where.zone));
+          }
+          const legendPeople = living.people.people.filter(person => person.id.startsWith("leg:"));
+          if (legendPeople.length || Object.keys(legendPersons).length) {
+            const step = stepIslesLegendaryPersonsV1({persons: legendPeople.map(person => ({id: person.id.slice(4), x: person.x, z: person.z, health: person.health, maxHealth: person.maxHealth, dead: person.dead})),
+              hunter: actor, memory: worldProfile.legendaryMemoryV1, state: legendPersons, names: Object.fromEntries(legendPeople.map(person => [person.id.slice(4), person.label])),
+              zoneOf: id => islesLegendaryZoneV1(LEGEND_MIND, id, worldProfile.legendaryMemoryV1, "").zone, day: Math.floor(worldHour() / 24)});
+            legendPersons = step.state; step.notes.forEach(note);
+            if (step.flee.length) living.people = {...living.people, people: living.people.people.map(person => step.flee.includes(person.id.slice(4)) && person.id.startsWith("leg:") && !person.dead ? {...person, state: "flee"} : person)};
+            if (step.changed) { worldProfile.legendaryMemoryV1 = step.memory; worldDirty = true; }
+          } }
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
@@ -3780,6 +3814,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               honor: hit.honor, label: hit.label ?? "", fault: !!hit.fault, seen: seenByOthers});
             if (hit.killed && hit.fault) bibleFaults.push({kind: "unarmed-kill", witnesses: seenByOthers ? 1 : 0, place: placeLabel()});
             if (hit.killed) realtime?.send({type: "kill", target: human.id, kind: "person"});
+            // ISLES-LOT-T: the human legendary of an island taken (Le Boucher de Calder).
+            if (hit.killed && human.id.startsWith("leg:") && worldProfile && LEGEND_ROUTINES.legendaries[human.id.slice(4)]?.person && !worldProfile.legendariesTaken.includes(human.id.slice(4))) {
+              const id = human.id.slice(4); worldProfile.legendariesTaken.push(id); worldDirty = true; filEvents.push({type: "legendaryTaken", id});
+              note("Légendaire abattu : " + (victim?.label ?? id) + " — " + LEGEND_ROUTINES.legendaries[id].trophy + "."); }
             if (hit.killed && victim) {
               // The island learns of the kill; an adult killed before a child costs honour and brings the highest alert.
               const killIsland = archipelago.placeAt(victim.x, victim.z)?.islandId;
@@ -5015,8 +5053,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // A young of the year is drawn smaller; a species of the ecosystem has its own boxes.
         const raw = rawAnimals.get(animal.id), member = raw ? islesVieMemberV1(vieRules, raw, groupSizes.get(raw.group) ?? 1, worldHour() / 24) : null;
         const parts = islesVieFormPartsV1(vieRules, animal.species), shape = parts && coat.shape ? {...coat.shape, parts} : coat.shape;
+        // ISLES-LOT-T: a legendary is larger than its species and wears its own tint.
+        const legendLook = islesLegendaryLookV1(raw?.legendary);
         list.push({id: animal.id, kind: "animal", model: shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
-          tint: coat.tint, shape, scale: coat.scale * (member?.scale ?? 1), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+          tint: legendLook?.tint ?? coat.tint, shape, scale: coat.scale * (member?.scale ?? 1) * (legendLook?.scale ?? 1), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
           running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge", pose: animal.pose});
       }
       if (free) {
@@ -5629,7 +5669,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         clock: (to: number) => { worldClock.follow(to,seconds); },
         roomClock:()=>({simulationSeconds:seconds,worldSeconds:worldClock.worldSeconds(seconds)}),
         // ISLES-LOT-C (recipe): the conduct of the legendaries near the hunter and their memory of him.
-        legendMind: () => ({state: structuredClone(legendMind), memory: structuredClone(worldProfile?.legendaryMemoryV1 ?? null)}),
+        legendMind: () => ({state: structuredClone(legendMind), memory: structuredClone(worldProfile?.legendaryMemoryV1 ?? null), starts: {...legendStart}, persons: structuredClone(legendPersons)}),
         // The next game day (from `fromDay`) when a legendary is met (recipe).
         legendaryDay: (id: string, fromDay: number) => {
           const list = livingJson.legendaries as unknown as IslesFaunaLegendaryV1[], index = list.findIndex(item => item.id === id);
