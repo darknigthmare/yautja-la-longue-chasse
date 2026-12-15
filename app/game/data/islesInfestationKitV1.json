@@ -177,11 +177,12 @@
  },
  "chronology": {
   "note": "trois places dans la chronologie (réponse 46) : (a) mode à part lancé depuis le menu, sans effet sur la campagne ; (b) arrivé une seule fois dans la campagne, entrée datée de la Bible (docs/campagne/ISLES_INFESTATION_20261213.md) ; (c) événement rare en chasse libre : au plus un tirage par nuit, chancePerNight, après minWorldDays jours de chasse et cooldownDays depuis le dernier, à partir de minReputation, jamais pendant une mission, un cordon ou en salle, jamais sur une île exclue ; il reste un foyer (une capsule, peu d'œufs, pas de défaite par la résine).",
-  "standalone": {"menuId": "infestation", "label": "Infestation", "summary": "Rite du clan : un engin semeur dépose ses œufs sur une île au choix. Suis-le, purge tout ce qui en naît.", "affectsCampaign": false},
+  "standalone": {"menuId": "infestation", "label": "Infestation", "summary": "Rite du clan : un engin semeur dépose ses œufs sur une île au choix. Suis-le, purge tout ce qui en naît.", "affectsCampaign": false, "countsInEcosystem": false},
   "campaign": {
    "flag": "isles-infestation-rite", "once": true, "bible": "docs/campagne/ISLES_INFESTATION_20261213.md",
    "date": {"era": "présent fixe (années 2020)", "label": "Nuit du Semis", "month": 12, "day": 13, "year": null},
    "requires": {"rank": "blooded"}, "rankOrder": ["young-blood", "blooded", "elite", "elder"],
+   "qualifies": {"result": "victoire", "reasons": ["purge"]},
    "summary": "Le clan a tenu une fois le rite du Semis sur l’archipel. L’île a été purgée ; les humains ont parlé d’une épizootie."
   },
   "freeHunt": {
@@ -191,6 +192,7 @@
    "excludedIslands": ["grayhaven"],
    "blockedBy": ["mission", "cordon", "room", "boss"],
    "scale": {"capsules": 1, "eggs": 3, "seederRuns": 1, "resinDefeat": false},
+   "countsInEcosystem": true,
    "announce": "Un engin du clan a touché terre cette nuit. Quelque chose a éclos."
   }
  }

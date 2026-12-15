@@ -83,7 +83,9 @@ export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRes
         ? " · " + arrow(hud.seeder.heading, cameraYaw) + " " + Math.round(hud.seeder.distance) + " m" : ""} · réserve {hud.seeder.reserve} œufs</p>
       <p className={styles.line} data-isles-infestation-lives={hud.event ? "aucune" : hud.lives ?? "illimitées"}>Temps {clock(hud.time)} · {hud.event ? "" : (hud.lives === null ? "vies illimitées" : "vies " + hud.lives) + " · "}honneur {hud.honor}</p>
       <label className={styles.meter}>Lance-braise <kbd>Y</kbd> <meter min={0} max={hud.fire.max} value={hud.fire.fuel} low={hud.fire.max * 0.25}/></label>
-      <p className={styles.line}>Lame {Math.round(hud.wear.blade * 100)} % · armure {Math.round(hud.wear.armor * 100)} %</p>
+      <label className={styles.meter} data-isles-infestation-blade={Math.round(hud.wear.blade * 100)}>Lame <span>{Math.round(hud.wear.blade * 100)} %</span> <meter min={0} max={1} value={hud.wear.blade} low={0.35}/></label>
+      <label className={styles.meter} data-isles-infestation-armor={Math.round(hud.wear.armor * 100)}>Armure <span>{Math.round(hud.wear.armor * 100)} %</span> <meter min={0} max={1} value={hud.wear.armor} low={0.35}/></label>
+      <p className={styles.line} data-isles-infestation-forge={hud.forge ? "on" : "off"}>{hud.forge ? "Au repaire : le lance-braise se recharge, la forge répare." : "Recharge et réparation : au repaire seulement."}</p>
       <p className={styles.line} data-isles-infestation-tracker={hud.tracker.on ? "on" : "off"}>Pisteur <kbd>,</kbd> : {hud.tracker.on ? hud.tracker.summary || "impulsion…" : "éteint"}</p>
       <p className={styles.keys}><kbd>G</kbd> délivrer un hôte · <kbd>Maj</kbd>+<kbd>G</kbd> extraire au médikit · <kbd>E</kbd> frapper / s’arracher</p>
       {hud.room ? <IslesInfestationRoomBoardV1 room={hud.room} onRoom={onRoom}/> : null}
