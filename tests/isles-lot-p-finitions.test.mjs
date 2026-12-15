@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
+import {build} from "esbuild";
 
 const css = () => readFile("app/game/IslesModeV1.module.css", "utf8");
 
@@ -28,4 +29,55 @@ test("the armoury toggle is clear of the drawer rail in the Bio-mask layout", as
   assert.match(base[2], /right:76px/, "left of the 60px-wide rail, as the clan box");
   assert.doesNotMatch(base[2], /right:8px/, "never under the rail on a tall screen");
   assert.match(compact[2], /top:calc\(var\(--isles-hud-top,60px\) \+ 190px\)/, "below the rail where the rail climbs to the top");
+});
+
+const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesQaLotPV1";`, resolveDir: process.cwd(), loader: "ts"},
+  bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent"});
+const Q = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
+const mode = () => readFile("app/game/IslesModeV1.tsx", "utf8");
+
+const TYPES = {
+  villageois: {label: "Villageois", armed: false, health: 1},
+  enfant: {label: "Enfant", armed: false, health: 1, child: true},
+  lyceen: {label: "Lycéen", armed: false, health: 1, minor: true},
+  policier: {label: "Policier", armed: true, health: 1},
+};
+const person = (id, type, x, z, extra = {}) => ({id, type, x, z, yaw: 0, dead: false, ...extra});
+
+test("qaReveal turns the unarmed adults near the hunter to face him, never a child, a minor or an armed person", () => {
+  const people = [person("a", "villageois", 10, 0), person("b", "enfant", 5, 0), person("c", "lyceen", 0, 5), person("d", "policier", -5, 0),
+    person("e", "villageois", 100, 0), person("f", "villageois", 0, -8, {dead: true})];
+  const r = Q.islesQaRevealV1(people, TYPES, {x: 0, z: 0}, 40);
+  assert.deepEqual(r.turned, ["a"]);
+  const a = r.people.find(p => p.id === "a");
+  assert.ok(Math.abs(Math.sin(a.yaw) * -10 + Math.cos(a.yaw) * 0 - 10) < 1e-9, "faces the hunter (cone dot 1)");
+  for (const id of ["b", "c", "d", "e", "f"]) assert.equal(r.people.find(p => p.id === id), people.find(p => p.id === id), id + " untouched");
+});
+
+test("perches groups the notches by affût or perch, nearest first, within the radius", () => {
+  const mark = (affut, x, z) => ({id: affut + x, affut, x, z, hauteur: 2, yaw: 0, age: 0, traits: []});
+  const list = Q.islesQaPerchesV1([mark("ground-1", 100, 0), mark("ground-1", 102, 0), mark("perchoir:3:4", 20, 0), mark("ground-far", 5000, 0)], {x: 0, z: 0}, 2000);
+  assert.deepEqual(list.map(p => [p.id, p.kind, p.x, p.entailles.length]), [["perchoir:3:4", "perchoir", 20, 1], ["ground-1", "affut", 101, 2]]);
+});
+
+test("interiorOrigin tells hand-made places from generated ones", () => {
+  assert.equal(Q.islesQaInteriorOriginV1("interieur-lycee-hollowpine").origin, "fait-main");
+  assert.equal(Q.islesQaInteriorOriginV1("interieur-lycee-hollowpine").source, "batiment");
+  assert.equal(Q.islesQaInteriorOriginV1("verdant-caves").source, "grotte");
+  assert.equal(Q.islesQaInteriorOriginV1("blackrock-prison").source, "interieur");
+  assert.deepEqual([Q.islesQaInteriorOriginV1("interieur-genere:4:9").origin, Q.islesQaInteriorOriginV1("interieur-genere:4:9").source], ["genere", "interieur-genere"]);
+  assert.equal(Q.islesQaInteriorOriginV1("suite-x", new Set(["suite-x"])).source, "suite-bible");
+  assert.equal(Q.islesQaInteriorOriginV1("nulle-part").origin, "inconnu");
+});
+
+test("the lot P hooks live only in the QA block of window.__islesV1", async () => {
+  const source = await mode();
+  const qa = source.indexOf('process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && navigator.webdriver'), end = source.indexOf("delete window.__islesV1");
+  for (const hook of ["qaReveal:", "qaAdvanceEcoDays:", "perches:", "interiorOrigin:"]) {
+    const at = source.indexOf(hook);
+    assert.ok(at > qa && at < end, hook + " inside the QA block");
+  }
+  // Outside the hooks, only the reveal timer is read, and it starts at -Infinity.
+  assert.match(source, /let qaRevealUntil = -Infinity, qaRevealRadius = 0;/);
+  assert.equal(source.match(/qaRevealUntil = seconds/g)?.length, 1, "set by the QA hook only");
 });

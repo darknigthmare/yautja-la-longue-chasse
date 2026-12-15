@@ -265,6 +265,8 @@ import {ISLES_ARMURERIE_RULES_V1, echangerIslesClanV1, entretenirIslesVaisseauV1
   islesArmurerieVueV1, islesVaisseauEtatV1, normalizeIslesArmurerieV1, retirerIslesPieceV1, servirIslesClanV1, synchroniserIslesArmurerieV1, vieillirIslesVaisseauV1,
   volIslesVaisseauV1, type IslesArmurerieSaveV1, type IslesArmurerieVueV1} from "./isles/islesArmurerieEchangesV1";
 import {IslesArmureriePanelV1, type IslesArmurerieCommandV1} from "./isles/IslesArmureriePanelV1";
+// ISLES-LOT-P: QA only, the helpers of the hooks qaReveal, perches and interiorOrigin (window.__islesV1).
+import {islesQaInteriorOriginV1, islesQaPerchesV1, islesQaRevealV1} from "./isles/islesQaLotPV1";
 import {createIslesBibleSuiteUiV1, islesBibleSuiteEntitiesV1, islesBibleSuitePanelViewV1, islesBibleSuiteUiStepV1, islesSuiteQualityV1, type IslesBibleSuiteHudV1,
   type IslesBibleSuitePanelViewV1, type IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
 import IslesBibleSuitePanel, {IslesBibleSuiteStrip, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
@@ -1472,6 +1474,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let scentNoteAt = -Infinity;
     /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
     let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
+    /** QA only (window.__islesV1.qaReveal): until this clock time, the unarmed adults near the hunter keep facing him. Never set for a player. */
+    let qaRevealUntil = -Infinity, qaRevealRadius = 0;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
@@ -3490,6 +3494,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const civilRules = islesCivilsPeopleRulesV1(islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules,
           ISLES_CIVILS_MEMOIRE_V1, vieResidents as unknown as IslesCivilsResidentsV1, living.civilsMemoire, islesCivilsZoneAtV1(archipelago, actor.x, actor.z), worldHour() * 60,
           !islesPeopleDayV1(worldHour() % 24), archipelago.sites);
+        if (seconds < qaRevealUntil) living.people = {...living.people, people: islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius).people};
         const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
           noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
@@ -5500,6 +5505,21 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Places below and inside: the entrances on the surface, the place the hunter is in, and G at a doorway (recipe).
         entrances: () => entrances.map(item => ({place: item.place.id, kind: item.place.kind, label: item.label, x: item.x, z: item.z})),
         inside: () => inside ? {...inside} : null,
+        // ISLES-LOT-P (QA only): the origin of the inside the hunter is in, or of any place by its id (hand-made or generated).
+        interiorOrigin: (placeId?: string) => { const id = placeId ?? inside?.placeId; return id ? {...islesQaInteriorOriginV1(id, new Set(suiteWorld?.underground.map(place => place.id) ?? [])),
+          inside: inside?.placeId === id, kind: archipelago?.underground?.places.find(place => place.id === id)?.kind ?? null} : null; },
+        // ISLES-LOT-P (QA only): the hunter uncloaks and the unarmed adults within `radius` m face him for `holdSeconds`
+        // (children, minors and armed people are never turned); the people's own perception then decides who sees him.
+        qaReveal: (radius = 40, holdSeconds = 6) => { if (!living) return null; actor = {...actor, cloaked: false};
+          qaRevealRadius = Math.max(0, radius); qaRevealUntil = seconds + Math.max(0, holdSeconds);
+          const turned = islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius);
+          living.people = {...living.people, people: turned.people}; return {turned: turned.turned, until: qaRevealUntil}; },
+        // ISLES-LOT-P (QA only): the game clock jumps `days` whole days (1 to 30); the populations of the ecosystem (vie,
+        // écosystème V2) catch up on the next frames, as after a long absence.
+        qaAdvanceEcoDays: (days = 1) => { const n = Math.max(1, Math.min(30, Math.floor(days))), before = living?.vie.pop.days ?? null;
+          seconds += n * 24 * freeRules.clock.realSecondsPerHour; return {days: n, popDaysBefore: before, hour: worldHour()}; },
+        // ISLES-LOT-P (QA only): the affûts of the hunting grounds and the perches near the hunter, with their notches.
+        perches: (radius = 2000) => { entaillesAutour(); return islesQaPerchesV1(entaillesPerchoirs.concat(entaillesChasse ?? []), actor, radius); },
         doorway: () => passDoorway(),
         // The networks V2 (lot M): the ways in, the passage within reach and the state below ground (recipe).
         souterrains: () => ({accesses: souterrainAccesses.length, near: souterrainPassage(), here: souterrainHere()}),
