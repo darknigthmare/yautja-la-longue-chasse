@@ -1,0 +1,249 @@
+name: Progression du jeu 903b7a8be
+on:
+  push:
+    branches: ['codex/audit-progression-903b7a8be']
+    paths: ['.github/workflows/audit-progression-903b7a8be.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '903b7a8be6d6ecbdb3a660463be32bd668d96cf7'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  phg-native-ui:
+    name: PHG device programming and recovery in native HuntCanvas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 903b7a8be6d6ecbdb3a660463be32bd668d96cf7
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /types/
+            /scripts/qa-hunt-mimicry-management-v276.mjs
+            /production/phg-mimicry-arsenal-20261210/v278/audio/verify-spatial-occlusion.mjs
+            /production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs
+            /production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs
+            /production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs
+            /scripts/qa-phg-native-art-v280.mjs
+            /scripts/qa-phg-oni-chain-v280.mjs
+            /scripts/qa-phg-crossbolt-v282.mjs
+            /scripts/qa-isles-vocal-occlusion-v281.mjs
+            /scripts/qa-yautja-live-mask-v283.mjs
+            /scripts/qa-yautja-click-articulation-v285.mjs
+            /scripts/qa-isles-phg-v283.mjs
+            /scripts/qa-isles-phg-v284.mjs
+            /scripts/qa-native-public-server-v94-20261203.mjs
+            /scripts/qa-native-audio-server-20261208.mjs
+            /scripts/qa-hunt-weapon-effects-v276.mjs
+            /scripts/game-build-identity.ts
+            /desktop/
+            /content/
+            /docs/**/*.md
+            /docs/**/*.json
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Materialize only the bounded native fixture assets
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const field = JSON.parse(readFileSync('public/audio/manifest.json', 'utf8')).entries
+            .filter(row => row.category === 'sfx').flatMap(row => row.sources).filter(row => row.url.includes('/field.wav'));
+          const extra = field.map(row => row.url.split('?')[0]);
+          if (field.length !== 26 || new Set(extra).size !== 26 || !field.every((row,i) =>
+            /^[/]audio[/]sfx[/][a-z0-9-]+[/]field[.]wav$/.test(extra[i]) && row.mime === 'audio/wav' && row.bytes > 44 &&
+            row.url === extra[i] + '?v=' + row.sha256.slice(0,16))) throw new Error('Invalid field audio declarations');
+          for (const path of extra) if (!assets.includes(path)) assets.push(path);
+          const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json',
+            'tests/fixtures/phg-crossbolt-assets-v282.json', 'tests/fixtures/isles-native-assets-v277.json',
+            'tests/fixtures/isles-phg-assets-v284.json']
+            .flatMap(file => JSON.parse(readFileSync(file, 'utf8')).assets))];
+          if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
+            throw new Error('Invalid bounded native asset list');
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:assets.map(path=>'/public'+path).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
+          for (const [i, source] of field.entries()) {
+            const raw = readFileSync('public' + extra[i]);
+            if (raw.length !== source.bytes || createHash('sha256').update(raw).digest('hex') !== source.sha256)
+              throw new Error('Native audio mismatch: ' + extra[i]);
+          }
+          NODE
+      - name: Install locked dependencies and browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {chromium} from 'playwright-core';
+          appendFileSync(process.env.GITHUB_ENV,'CHROMIUM_PATH='+chromium.executablePath()+'\n');
+          NODE
+      - name: Render moving mimicry obstruction with the native Web Audio graph
+        env:
+          QA_MIMICRY_OCCLUSION_V278_OUT: ${{ runner.temp }}/phg-native-ui-v285/spatial-occlusion-v278.json
+        run: node production/phg-mimicry-arsenal-20261210/v278/audio/verify-spatial-occlusion.mjs "$CHROMIUM_PATH"
+      - name: Exercise campaign programming and local device management
+        env:
+          QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v285
+          QA_MIMICRY_DIAGNOSTICS_V282: '1'
+        run: node scripts/qa-hunt-mimicry-management-v276.mjs
+      - name: Verify actual recorded and synthesized voice completion
+        env:
+          QA_MIMICRY_LIFECYCLE_V279_OUT: ${{ runner.temp }}/phg-native-ui-v285/preview-end-v279.json
+        run: node production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs "$CHROMIUM_PATH"
+      - name: Verify that interrupted voices cannot resume after their receipts expire
+        env:
+          QA_MIMICRY_INTERRUPTION_V279_OUT: ${{ runner.temp }}/phg-native-ui-v285/audio-interruption-v279.json
+        run: node production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs "$CHROMIUM_PATH"
+      - name: Verify native Isles pause, stereo and music continuity
+        env:
+          QA_ISLES_AUDIO_V280_OUT: ${{ runner.temp }}/phg-native-ui-v285/isles-audio-v280.json
+        run: node production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs "$CHROMIUM_PATH"
+      - name: Verify remote vocal obstruction and continuous native facial receipts
+        env:
+          QA_ISLES_OCCLUSION_V281_OUT: ${{ runner.temp }}/phg-native-ui-v285/isles-vocal-occlusion-v281.json
+        run: node scripts/qa-isles-vocal-occlusion-v281.mjs
+      - name: Verify live mask PCM on one continuous native vocal receipt
+        env:
+          QA_YAUTJA_LIVE_MASK_V283_OUT: ${{ runner.temp }}/phg-native-ui-v285/audio/native-live-mask.json
+        run: node scripts/qa-yautja-live-mask-v283.mjs
+      - name: Verify four native heads articulate the actual click attacks and silent gaps
+        env:
+          FACE_QA_OUTPUT: ${{ runner.temp }}/phg-native-ui-v285/click-articulation
+        run: node scripts/qa-yautja-click-articulation-v285.mjs
+      - name: Render source-based PHG revisions on the native modular hunter
+        env:
+          QA_PHG_ART_V280_OUT: ${{ runner.temp }}/phg-native-ui-v285/phg-art-v280
+        run: node scripts/qa-phg-native-art-v280.mjs
+      - name: Render the separate Crossbolt round through native reload, aim and projectile drawing
+        env:
+          QA_PHG_CROSSBOLT_V282_OUT: ${{ runner.temp }}/phg-native-ui-v285/crossbolt-v284
+        run: node scripts/qa-phg-crossbolt-v282.mjs
+      - name: Exercise equipped PHG models and vocal mask controls in the native Isles scene
+        env:
+          QA_ISLES_PHG_V284_OUT: ${{ runner.temp }}/phg-native-ui-v285/isles
+        run: node scripts/qa-isles-phg-v284.mjs
+      - name: Check real Canvas pixels in every vision
+        run: node scripts/qa-hunt-weapon-effects-v276.mjs
+      - name: Render native Oni chain links without altering combat
+        env:
+          QA_PHG_ONI_V280_OUT: ${{ runner.temp }}/phg-native-ui-v285/oni-chain-v280
+        run: node scripts/qa-phg-oni-chain-v280.mjs
+      - name: Preserve native browser reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phg-native-ui-v285
+          path: |
+            ${{ runner.temp }}/phg-native-ui-v285/
+            production/phg-mimicry-arsenal-20261209/v276/weapon-effects/
+          if-no-files-found: warn
+          retention-days: 30
+
+  barriere:
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 903b7a8be6d6ecbdb3a660463be32bd668d96cf7
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /public/game/amengi-v1/runtime/
+            /app/
+            /worker/
+            /build/
+            /.github/workflows/
+            /docs/campagne/
+            /docs/qa/homeworld-v245/
+            /docs/isles/
+            /production/progression-20261214/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /tests/
+            /desktop/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/temple/
+            /public/game/homeworld/v7[245678]/
+            /public/game/homeworld/v8[0-4]/
+            /public/game/homeworld/v109/
+            /public/game/homeworld/v111/
+            /public/game/training/v214/*/city.png
+            /public/game/interface/v200/
+            /public/game/solo-v70/
+            /public/game/hud/
+            /public/game/portraits/
+            /public/game/prologue/v47/
+            /public/game/clan-ship/props/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/the-pit/campaign-rivals/
+            /public/game/homeworld/temple*/
+            /public/game/companions/actors-v1/
+            /public/game/customisation/biomasks/rig-heads/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
+            /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
+            /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
+            /content/the-pit/les-masques-brises/
+            /public/game/ship-interior/
+            /public/game/ships/v12/
+            /public/game/ships/v13/
+            /public/game/ships/v14/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/amengi-native-hunt-v1.test.mjs
