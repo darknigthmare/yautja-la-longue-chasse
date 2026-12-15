@@ -9,6 +9,8 @@
  * Design numbers chosen here are recorded in docs/campagne/ISLES_SUITE_ONBOARDING_20261213.md.
  */
 
+import {defaultIslesAiDifficultyV1, normalizeIslesAiDifficultyV1, type IslesAiDifficultyV1} from "./islesAiDifficultyV1";
+
 // ---------------------------------------------------------------------------------------------------------------
 // Difficulty
 // ---------------------------------------------------------------------------------------------------------------
@@ -754,13 +756,15 @@ export interface IslesSuiteSettingsV1 {
   readonly accessibility: IslesAccessibilityV1;
   readonly onboarding: IslesOnboardingSwitchesV1;
   readonly bindings: IslesBindingsV1;
+  /** Difficulty of the AI (lot J, IA9): preset and sliders (islesAiDifficultyV1). A profile written before has none: the default. */
+  readonly ai: IslesAiDifficultyV1;
 }
 
 /** Defaults for a new hunter: Normal, subtitles on, guide and tips on, default keys. */
 export function createIslesSuiteSettingsV1(difficulty: IslesDifficultyIdV1 = "normal"): IslesSuiteSettingsV1 {
   return {version: 1, difficulty: createIslesDifficultyChoiceV1(difficulty),
     accessibility: {...DEFAULT_ISLES_ACCESSIBILITY_V1, effects: {...DEFAULT_ISLES_ACCESSIBILITY_V1.effects}},
-    onboarding: {guidedHunt: true, tips: true}, bindings: defaultIslesBindingsV1()};
+    onboarding: {guidedHunt: true, tips: true}, bindings: defaultIslesBindingsV1(), ai: defaultIslesAiDifficultyV1()};
 }
 
 const isObject = (raw: unknown): raw is Record<string, unknown> => !!raw && typeof raw === "object" && !Array.isArray(raw);
@@ -828,7 +832,7 @@ export function normalizeIslesSuiteSettingsV1(raw: unknown): IslesSuiteSettingsV
   };
   const o = isObject(raw.onboarding) ? raw.onboarding : {};
   return {version: 1, difficulty, accessibility, onboarding: {guidedHunt: bool(o.guidedHunt, true), tips: bool(o.tips, true)},
-    bindings: normalizeIslesBindingsV1(raw.bindings)};
+    bindings: normalizeIslesBindingsV1(raw.bindings), ai: normalizeIslesAiDifficultyV1(raw.ai)};
 }
 
 /** Plain JSON-safe copy for storage (round-trips through {@link normalizeIslesSuiteSettingsV1}). */

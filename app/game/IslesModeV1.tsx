@@ -185,6 +185,11 @@ import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
 import badBloodJson from "./data/islesHunterBadBloodStatusV1.json";
 import honorStyleJson from "./data/islesHonorStyleV1.json";
 import {createIslesHonorStyleMemoryV1, islesHonorStyleNoteV1, judgeIslesHonorStyleV1, type IslesHonorStyleRulesV1} from "./isles/islesHonorStyleV1";
+import echecJson from "./data/islesEchecDifficulteV1.json";
+import {chooseIslesGameOverV1, islesGameOverTrophiesV1, islesGameOverViewV1, openIslesGameOverV1, stepIslesGameOverV1, type IslesGameOverChoiceV1, type IslesGameOverRulesV1,
+  type IslesGameOverStateV1, type IslesGameOverViewV1} from "./isles/islesGameOverV1";
+import {islesAiFaunaRulesV1, islesAiMultipliersV1, islesAiPeopleRulesV1, isIslesAiPresetV1, islesAiPresetV1, setIslesAiSliderV1} from "./isles/islesAiDifficultyV1";
+import IslesGameOverScreenV1 from "./isles/IslesGameOverScreenV1";
 import annexActorsJson from "./data/islesBibleAnnexActorsV1.json";
 import {createIslesAnnexActorsV1, islesAnnexActorsActiveV1, islesAnnexActorsToWaterV1, stepIslesAnnexActorsV1, type IslesAnnexActorRulesV1, type IslesAnnexActorV1} from "./isles/islesBibleAnnexActorsV1";
 import {ISLES_HUNTER_ENFORCER_BOSS_V1, islesHunterEnforcerBossRulesV1, islesHunterEnforcerGoesV1, islesHunterEnforcerSpawnPointV1, islesHunterEnforcerTrailV1, stepIslesHunterEnforcerV1,
@@ -454,6 +459,8 @@ interface FreeHudV1 {
 }
 
 interface HudV1 {
+  /** The game over screen while the hunter is down (lot J, islesGameOverV1); null otherwise. */
+  gameOverV1?: IslesGameOverViewV1 | null;
   field:ReturnType<typeof islesFieldcraftViewV268>;
   support:{hound:{id:string;name:string;health:number;maxHealth:number;order:string;dead:boolean;wounded:boolean}|null;companions:{id:string;name:string;health:number;maxHealth:number;order:string;status:string}[];message:string};
   aiming:boolean;
@@ -648,6 +655,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const fieldCommandRef=useRef<(command:IslesFieldcraftCommandV268)=>void>(()=>{});
   const supportCommandRef=useRef<(command:IslesSupportCommandV268)=>void>(()=>{});
   const bibleCommandRef=useRef<(command:IslesBibleCommandV1)=>void>(()=>{});
+  const gameOverCommandRef=useRef<(choice:IslesGameOverChoiceV1)=>void>(()=>{});
   const biomaskCommandRef=useRef<(command:BiomaskCommandV1)=>void>(()=>{});
   const biomaskSessionRef=useRef<unknown>(undefined);
   /** Infestation in a room: the buttons of the panel (ask for a creature or the queen, give it back, bite, leap). */
@@ -723,7 +731,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
   const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
 
-  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
+  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
     [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
 
@@ -759,6 +767,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
         <button type="button" onClick={()=>discardIslesExitV3(blockedExitV3)}>{blockedExitV3==="restart"?"Rejouer":"Quitter"} sans enregistrer</button>
       </div>}
     </div>}
+    {hud?.gameOverV1&&!photo?<IslesGameOverScreenV1 view={hud.gameOverV1} onChoose={choice=>gameOverCommandRef.current(choice)}/>:null}
     {presentation!=="isometric"&&!paused&&<div className={styles.fpsLookControls} aria-label="Regard subjectif">
       <button type="button" onClick={()=>lockPointerRef.current()}>Visée souris</button>
       {[["Regarder à gauche","ArrowLeft"],["Regarder à droite","ArrowRight"],["Regarder en haut","ArrowUp"],["Regarder en bas","ArrowDown"]].map(([label,code])=><button type="button" key={code} data-isles-look={code} aria-label={label}
@@ -1038,6 +1047,7 @@ interface IslesPlayEffectEnvV1 {
   travelRef: RefObject<(x: number, z: number) => void>;
   suitePanelOpenRef: RefObject<boolean>;
   suiteCommandRef: RefObject<(command: IslesBibleSuiteCommandV1) => void>;
+  gameOverCommandRef: RefObject<(choice: IslesGameOverChoiceV1) => void>;
   setPaused: Dispatch<SetStateAction<boolean>>;
   setPresentation: Dispatch<SetStateAction<IslesPresentationV1>>;
   setFpsHeldObject: Dispatch<SetStateAction<"weapon" | 0 | 1>>;
@@ -1054,7 +1064,7 @@ interface IslesPlayEffectEnvV1 {
 
 /** The play loop of IslesPlayV1 (scene, input, simulation, network, save), set up when the mode opens; returns its teardown. */
 function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
-  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
+  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
     const canvas = canvasRef.current, labelLayer = labelsRef.current;
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
@@ -1711,6 +1721,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const rebound = rebindIslesKeyV1(suite.settings.bindings, command.action, command.code);
         if (rebound.ok) suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, bindings: rebound.bindings}); else note(rebound.message ?? "Touche refusée.");
       } else if (command.type === "resetBindings") suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, bindings: defaultIslesBindingsV1()});
+      else if (command.type === "aiDifficulty") {
+        // Lot J (IA9): a preset or a slider of the AI, kept in the settings of the suite (islesAiDifficultyV1).
+        const ai = command.preset && isIslesAiPresetV1(command.preset) ? islesAiPresetV1(command.preset) : command.slider ? setIslesAiSliderV1(suite.settings.ai, command.slider.id, command.slider.value) : suite.settings.ai;
+        suite = setIslesBibleSuiteSettingsV1(suite, {...suite.settings, ai});
+      }
       else if (command.type === "quality") { suiteQuality = command.quality; try { window.localStorage.setItem(SUITE_QUALITY_KEY, command.quality); } catch { /* storage closed */ } }
       worldDirty = true;
     };
@@ -1750,6 +1765,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Lot I (GD10): the style of each kill of the session — stalk, open duel, massacre (islesHonorStyleV1); never saved.
     const honorStyleRules = honorStyleJson as unknown as IslesHonorStyleRulesV1;
     let honorStyle = createIslesHonorStyleMemoryV1();
+    // Lot J (GD4): the game over screen while the hunter is down, and the choices made on it; session-only, never saved.
+    const gameOverRules = (echecJson as unknown as {gameOver: IslesGameOverRulesV1}).gameOver;
+    let gameOver: IslesGameOverStateV1 | null = null;
+    const gameOverChoices: IslesGameOverChoiceV1[] = [];
+    gameOverCommandRef.current = choice => { gameOverChoices.push(choice); };
+    /** Lot J (IA9): the multipliers of the AI difficulty, read from the settings of the suite at one place (islesAiDifficultyV1). */
+    const aiMultipliers = () => islesAiMultipliersV1(suite?.settings.ai);
     let bibleCivil = false, bibleHonorSeen = worldProfile?.honor ?? 0, bibleLairAt = -1, bibleSaved = "", bibleAcc = 0;
     bibleCommandRef.current = command => { if (!pausedNow) bibleCommands.push(command); };
     let cling: IslesHunterClingStateV1 | null = null, swim = createIslesHunterSwimV1(swimRules), grapple = createIslesHunterGrappleV1(), swimFactor = 1;
@@ -2750,7 +2772,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
         qaScentAir = scentAir;
-        const stepped = stepIslesFaunaV1(living.fauna, faunaRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
+        const stepped = stepIslesFaunaV1(living.fauna, islesAiFaunaRulesV1(faunaRules, aiMultipliers()), archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
         living.fauna = stepped.state;
         // The legendary of the island, on the days it is met, once the hunter comes near its zone (once per game).
@@ -2796,7 +2818,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
-        const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
+        const aiPeopleRules = islesAiPeopleRulesV1(living.eventPeopleRules, aiMultipliers());
+        const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, aiPeopleRules) : aiPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
           living.vehicles);
         living.people = lived.state;
@@ -3843,6 +3866,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The host of a room: the blows of the creatures on the others, the snapshot and the board (even once the game is over).
         if (infestationRoom && infestationRoomFrame && infestationRoomHost) infestationRoom.afterStep(infestationRoomFrame, roomStep ?? {});
         if (living.deadFor > 0) {
+          // Lot J (GD4): the hunter rises only once the game over screen is answered (and its staging played).
+          if (gameOver) {
+            for (const choice of gameOverChoices.splice(0)) gameOver = chooseIslesGameOverV1(gameOver, gameOverRules, choice);
+            const over = stepIslesGameOverV1(gameOver, gameOverRules, dt);
+            gameOver = over.rise ? null : over.state;
+            living.deadFor = over.rise ? Math.min(living.deadFor, dt) : Math.max(living.deadFor, dt + 0.01);
+            if (over.text) note(over.text);
+          }
           living.deadFor -= dt;
           if (living.deadFor <= 0) {
             // At the last lair visited, else at the arrival point (islesBibleSuite2V1, Bible 11.4); the trophies stay where he fell.
@@ -3854,8 +3885,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           living.deadFor = h.respawnSeconds; living.people = islesPeopleAfterDeathV1(living.people, peopleRules);
           // A boss fight lost starts again from its first phase.
           if (living.boss && living.boss.status === "fighting") living.boss = null;
-          if (living.trophies.carried.length) note("Trophées tombés sur place : allez les reprendre.");
-          living.trophies = dropIslesTrophiesV1(living.trophies, trophyRules, actor.x, actor.z, seconds);
+          gameOver = openIslesGameOverV1({carried: living.trophies.carried.length}); gameOverChoices.length = 0;
+          // GD4: the trophy carried is lost (`gameOver.carriedTrophies`); the older rule left it on the ground.
+          const lostTrophies = islesGameOverTrophiesV1(gameOverRules, living.trophies);
+          if (lostTrophies) { if (lostTrophies.lost) note("Trophée porté perdu dans la chute."); living.trophies = lostTrophies.trophies; }
+          else {
+            if (living.trophies.carried.length) note("Trophées tombés sur place : allez les reprendre.");
+            living.trophies = dropIslesTrophiesV1(living.trophies, trophyRules, actor.x, actor.z, seconds);
+          }
           note("Le chasseur tombe" + (islesPeopleAlertV1(living.people).level ? " ; ARGOS se souvient de lui." : "."));
         }
         else if (seconds - living.hurtAt > h.regenDelay) living.health = Math.min(h.health, living.health + h.regenPerSecond * dt);
@@ -4312,7 +4349,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const fieldView=islesFieldcraftViewV268(fieldcraft,fieldInput());
       const activeMechanism=activeModel?equipment.weaponMechanics?.models[activeModel]:undefined;
       const magazineCapacity=activeModel?resolveWeaponModelGameplay(activeWeapon,activeModel).magazineCapacity:0;
-      setHud({field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
+      setHud({gameOverV1:gameOver?islesGameOverViewV1(gameOver,gameOverRules):null,field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
         order:houndOrdersV147(support.hound.field.aptitude).find(order=>order.id===support.hound!.field.order)?.label??"Revenir",dead:support.hound.field.dead,wounded:support.hound.field.wounded}:null,
         companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
         wading: actor.wading, running: actor.running, y: actor.y, perched: islesVerticalitePercheV1(verticalite, (x, z) => heightAtV1(map, x, z), actor).perche}, dive: diveReading(), rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
@@ -4756,6 +4793,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (patch.beastHit) grayBeastHits.push({blade: false, ...patch.beastHit});
         },
         biblePatch: (patch: Partial<NonNullable<typeof bible>>) => { if (bible) bible = {...bible, ...patch}; },
+        // QA (lot J): the game over screen and the AI multipliers read by the people and the fauna.
+        gameOver: () => gameOver && {...islesGameOverViewV1(gameOver, gameOverRules), seconds: gameOver.seconds},
+        aiMultipliers: () => aiMultipliers(),
         // QA (lot I): the fault of an unarmed kill as the kill writes it (its loss of honour at the blow, then the graduated code).
         honorFault: (witnesses = 1) => { bibleFaults.push({kind: "unarmed-kill", witnesses, place: placeLabel()});
           if (living && worldProfile) { living.honor += peopleRules.code.faultHonor; worldProfile.honor = Math.max(0, worldProfile.honor + peopleRules.code.faultHonor); worldDirty = true; } },

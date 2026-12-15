@@ -20,6 +20,7 @@ import {
   type IslesAccessibilityV1, type IslesColorModeV1, type IslesDifficultyIdV1, type IslesEffectScalesV1, type IslesMarkerKindV1,
 } from "./islesBibleSuiteSettingsV1";
 import type {IslesSuiteGrayhavenStoryV1} from "./islesBibleSuiteGrayhavenV1";
+import {islesAiDifficultyPanelV1} from "./islesAiDifficultyV1";
 
 /** Graphics quality of the suite's draw lists (islesSuiteWorldBudgetV1 reads the same three words). */
 export type IslesSuiteQualityV1 = "low" | "medium" | "high";
@@ -260,7 +261,9 @@ export interface IslesBibleSuitePanelViewV1 {
   trials: {id: string; label: string; island: string; brief: string; unlocked: boolean; inWindow: boolean; best: number | null; medals: string[]; times: {or: number; argent: number; bronze: number}}[];
   missions: {island: string | null; active: string | null; list: {id: string; title: string; giver: string; brief: string; available: boolean; done: boolean}[]; bounties: string[]};
   settings: {difficulty: IslesDifficultyIdV1; locked: boolean; rules: {id: IslesDifficultyIdV1; label: string; text: string}[]; accessibility: IslesAccessibilityV1;
-    onboarding: {guidedHunt: boolean; tips: boolean}; bindings: {id: string; label: string; keys: string; pad: string}[]; radial: string[]};
+    onboarding: {guidedHunt: boolean; tips: boolean}; bindings: {id: string; label: string; keys: string; pad: string}[]; radial: string[];
+    /** Difficulty of the AI (lot J, IA9): presets and sliders. */
+    ai: ReturnType<typeof islesAiDifficultyPanelV1>};
 }
 
 const seconds = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -298,7 +301,7 @@ export function islesBibleSuitePanelViewV1(suite: IslesBibleSuiteStateV1, ctx: I
         return {id, label: d.label, text: "vue des humains ×" + d.humanSightMultiplier + " · alerte ×" + d.alertRiseMultiplier + " · retombe en " + d.alertLoseSeconds + " s · contamination "
           + d.contamination.label + (d.marks.automatic ? " · marques automatiques" : " · scan pour marquer") + (d.death.reputationLevelsLost ? " · la mort coûte un niveau de réputation" : "")
           + (d.changeableAnytime ? "" : " · fixé à la création")}; }),
-      accessibility: s.accessibility, onboarding: {guidedHunt: s.onboarding.guidedHunt, tips: s.onboarding.tips},
+      accessibility: s.accessibility, onboarding: {guidedHunt: s.onboarding.guidedHunt, tips: s.onboarding.tips}, ai: islesAiDifficultyPanelV1(s.ai),
       bindings: ISLES_ACTIONS_V1.map(action => ({id: action.id, label: action.label, keys: islesActionKeyLabelV1(b, action.id, "keyboard"), pad: islesActionKeyLabelV1(b, action.id, "gamepad")})),
       radial: islesPadRadialEntriesV1(b).map(entry => ISLES_ACTIONS_V1.find(action => action.id === entry.action)?.label ?? entry.action)},
   };
