@@ -196,6 +196,7 @@ import grayBeastJson from "./data/islesGrayhavenBeastV1.json";
 import {islesGrayhavenBeastSpawnsV1, islesGrayhavenFaunaWithoutBeastV1, stepIslesGrayhavenBeastV1, type IslesGrayhavenBeastRulesV1, type IslesGrayhavenBeastStateV1} from "./isles/islesGrayhavenBeastV1";
 import {islesContaminationFromSaveV1, islesGrayhavenFromSaveV1, islesGrayhavenToSaveV1} from "./isles/islesBibleSaveV1";
 import siegeJson from "./data/islesSiegeIronhookV1.json";
+import {createIslesSquadsV1, islesDetectionPeopleWeatherV1, islesSquadsMarksV1, ISLES_SQUADS_RULES_V1, stepIslesSquadsV1} from "./isles/islesSquadsV1";
 import {createIslesCordonSabotageV1, islesCordonClosedV1, islesCordonEnterV1, islesCordonLastStageV1, islesCordonMissionsV1, islesCordonNextTextV1, islesCordonOpenedTextV1,
   islesCordonOpenV1, islesCordonRoomStageV1, islesCordonSabotagePointV1, islesCordonSabotagePropsV1, islesCordonSabotagesOpenV1, islesCordonSaveV1, islesCordonStageV1, stepIslesCordonSabotageV1,
   type IslesCordonRulesV1} from "./isles/islesCordonV1";
@@ -1264,6 +1265,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
     }) : [];
     let trespassing: string | null = null;
+    // Lot E (islesSquadsV1): squads, drones, sensors, the lockdown of ARGOS and the posts of the forbidden zones.
+    let squads = createIslesSquadsV1();
     const lairSites = archipelago ? Object.entries(peopleRules.lairs.zones).flatMap(([id, text]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{...landing(site.x, site.z), text}] : [];
@@ -2792,7 +2795,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
         const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -2848,6 +2851,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           note("Zone interdite : " + restricted.label + " · alerte " + islesPeopleAlertV1(living.people).level);
         }
         trespassing = restricted?.id ?? null;
+        {
+          const lotE = stepIslesSquadsV1(squads, ISLES_SQUADS_RULES_V1, {people: living.people, peopleRules, world: archipelago, island: islandId, dt, weatherType: w.type,
+            hunter: {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, thermalVisible: fieldcraft.mud.thermalVisibility > 0.2},
+            covered: !!inside, sites: restrictedSites, quiet: living.deadFor > 0 || qaQuietCordon});
+          squads = lotE.state; living.people = lotE.people; lotE.notes.forEach(text => note(text));
+        }
         // The cordon of ARGOS (islesCordonV1): entering a closed island sets the alert to 4 (the army answers); during the
         // siege, on Ironhook, the alert never falls under its floor (islesSiegeIronhookV1).
         if (worldProfile && !qaQuietCordon) {
@@ -4428,7 +4437,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           ...(worldProfile ? islesHuntOpenBountiesV1(huntRules, worldProfile.bountiesClaimed).flatMap(bounty => {
             const at = zoneAt(islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour()));
             return at ? [{x: at.x, z: at.z, label: "Prime · " + bounty.name, tone: "bounty" as const}] : [];
-          }) : []), ...suiteMapMarks, {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
+          }) : []), ...suiteMapMarks, ...islesSquadsMarksV1(squads, ISLES_SQUADS_RULES_V1, restrictedSites, actor), {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
       }
       if (free && world) {
         const marks: IslesMapMark[] = world.sites
@@ -4648,6 +4657,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               role: islesVieMemberV1(vieRules, a, sizes.get(a.group) ?? 1, day).role, form: !!islesVieFormPartsV1(vieRules, a.species)}))}; },
         people: () => living ? islesPeopleViewV1(living.people) : [],
         alert: () => living ? islesPeopleAlertV1(living.people) : null,
+        squads: () => ({...squads, sites: restrictedSites.map(site => site.id)}),
         profile: () => worldProfile,
         trophies: () => living?.trophies ?? null,
         // The mission under way, and a mission forced to start (recipe).
