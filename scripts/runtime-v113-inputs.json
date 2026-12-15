@@ -4055,6 +4055,7 @@
     "scripts/qa-culture-leader-v20-20261206.mjs",
     "scripts/qa-dev-catalogue-browser-20261210.mjs",
     "scripts/qa-dev-exercises-browser.mjs",
+    "scripts/qa-dev-travel-browser.mjs",
     "scripts/qa-discovery-hud-layout-v112.mjs",
     "scripts/qa-earth-city-power-v1.mjs",
     "scripts/qa-earth-okavango-browser-v171.mjs",
