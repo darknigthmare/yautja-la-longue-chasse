@@ -1,8 +1,23 @@
 {
   "version": 1,
   "source": "docs/campagne/MODE_THE_ISLES_20261121.md, sections 11.4, 18.1 et 18.2 ; audit docs/isles/bible-couverture-suite2.md",
-  "note": "Suite 2 de la Bible des Îles (islesBibleSuite2V1.ts). `seasonEvents` : l'événement de monde de la saison réelle (islesSeasonEventsV1.json) est ajouté aux événements de l'archipel ; `holdTransports` : les transports que l'événement arrête attendent à quai. `seasonLegendaries` : les légendaires animaux de la saison (islesSeasonsV1.json, `legendaries` avec `species`) apparaissent comme ceux des îles : `chance` par jour de jeu, `approachMeters` autour de leur zone, `health` et `damage` en facteurs de l'espèce, l'honneur est le facteur `honor` de la saison ; `dayIndexOffset` sépare leur tirage de celui des légendaires d'île. Les légendaires humains de saison (sans `species`) ne sont pas posés par ce module. `respawn` : après une mort, le chasseur se relève au dernier repaire de surface visité (sinon à son point d'arrivée) ; `graceLeaveFactor` : il doit s'éloigner de ce facteur × le rayon du repaire avant qu'un retour au repaire efface les marques (réapparaître n'est pas rentrer vivant). Valeurs de départ, à valider en jeu.",
+  "note": "Suite 2 de la Bible des Îles (islesBibleSuite2V1.ts). `seasonEvents` : l'événement de monde de la saison réelle (islesSeasonEventsV1.json) est ajouté aux événements de l'archipel ; `holdTransports` : les transports que l'événement arrête attendent à quai. `seasonLegendaries` : les légendaires animaux de la saison (islesSeasonsV1.json, `legendaries` avec `species`) apparaissent comme ceux des îles : `chance` par jour de jeu, `approachMeters` autour de leur zone, `health` et `damage` en facteurs de l'espèce, l'honneur est le facteur `honor` de la saison ; `dayIndexOffset` sépare leur tirage de celui des légendaires d'île. Les légendaires humains de saison (sans `species`) ne sont pas posés par ce module. `respawn` : après une mort, le chasseur se relève au dernier repaire de surface visité (sinon à son point d'arrivée) ; `graceLeaveFactor` : il doit s'éloigner de ce facteur × le rayon du repaire avant qu'un retour au repaire efface les marques (réapparaître n'est pas rentrer vivant). `seasonLegendaries.looks` (ISLES-FINITIONS-MONDE) : échelle en facteur de l'animal ordinaire, teinte du modèle et balafres claires en travers du dos. `flood` : pendant l'ouragan, l'eau de crue des zones (islesSeasonEventsV1 `flood`, en mètres au-dessus du terrain de la zone) couvre un carré de `halfSideMeters` autour de la zone ; une route dont la chaussée est sous plus de `cutDepthMeters` d'eau est coupée, barrée `barrierBackMeters` avant l'eau (pièces de `barrier` : `across` en travers de la route, `lift` au-dessus du sol, `size` longueur, largeur, hauteur) ; à pied, plus de `wadeDepthMeters` d'eau ralentit le chasseur de `wadeFactor`. `respawn.save` : le dernier repaire visité est gardé dans le profil des Îles. Valeurs de départ, à valider en jeu.",
   "seasonEvents": {"enabled": true, "holdTransports": true},
-  "seasonLegendaries": {"enabled": true, "chance": 0.5, "approachMeters": 300, "health": 2.5, "damage": 1.5, "dayIndexOffset": 100},
-  "respawn": {"enabled": true, "graceLeaveFactor": 1.5, "fallbackText": "point d'arrivée", "text": "Le chasseur tombe. Il se relève au repaire : {lair}."}
+  "seasonLegendaries": {"enabled": true, "chance": 0.5, "approachMeters": 300, "health": 2.5, "damage": 1.5, "dayIndexOffset": 100,
+    "looks": {
+      "mere-bayou-enragee": {"scale": 1.7, "tint": "#6b4a32", "scars": {"color": "#e3d6bd", "count": 4, "width": 0.7, "depth": 0.1}, "why": "ISLES-FINITIONS-MONDE : une vieille femelle plus grande d'un tiers que les autres, cuir roussi par l'eau saumâtre et quatre balafres claires en travers du dos ; le modèle du crocodile reste celui de l'espèce"},
+      "rodeur-des-crues": {"scale": 1.6, "tint": "#3f4c58", "scars": {"color": "#efe8da", "count": 3, "width": 0.5, "depth": 0.1}, "why": "ISLES-FINITIONS-MONDE : un requin remonté avec la crue, sombre, l'aileron entaillé de trois cicatrices claires"}
+    }},
+  "flood": {"enabled": true, "halfSideMeters": 260, "cutDepthMeters": 0.3, "barrierBackMeters": 6, "wadeDepthMeters": 0.4, "wadeFactor": 0.55, "drawMeters": 700,
+    "noteMeters": 40, "text": "La crue coupe la route basse : l’eau monte de {depth} m au-delà de la barrière.",
+    "water": {"color": "#5a7880", "below": 0.3},
+    "barrier": [
+      {"across": 0, "lift": 0.75, "size": [0.2, 5.4, 0.28], "color": "#e7b21b"},
+      {"across": -1.8, "lift": 0.75, "size": [0.22, 0.9, 0.3], "color": "#1d1d1b"},
+      {"across": 1.8, "lift": 0.75, "size": [0.22, 0.9, 0.3], "color": "#1d1d1b"},
+      {"across": -2.6, "lift": 0, "size": [0.3, 0.3, 1.1], "color": "#d9d4c8"},
+      {"across": 2.6, "lift": 0, "size": [0.3, 0.3, 1.1], "color": "#d9d4c8"},
+      {"across": 0, "lift": 1.1, "size": [0.08, 1.3, 0.7], "color": "#c4321f"}
+    ]},
+  "respawn": {"enabled": true, "graceLeaveFactor": 1.5, "fallbackText": "point d'arrivée", "text": "Le chasseur tombe. Il se relève au repaire : {lair}.", "save": true}
 }

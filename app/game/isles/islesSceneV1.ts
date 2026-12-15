@@ -84,6 +84,9 @@ export interface IslesViewEntityV1 {
   running?: boolean;
   /** Extra scale (the legendary jaguar is larger). */
   scale?: number;
+  /** Pale scars across the back of an animal (a season legendary, ISLES-FINITIONS-MONDE): colour, count, width as a share of
+   * the body width, thickness in metres. Laid on the model once it is loaded, on the simple volume before. */
+  scars?: {color: string; count: number; width: number; depth: number};
   x: number; y: number; z: number;
   facing: number;
   cloaked?: boolean;
@@ -1497,7 +1500,24 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
       });
       fallback.visible = false;
+      // The size of the model in the frame of the body (the holder is not attached yet, so its world is its own).
+      let scarSize: Box3 | null = null;
+      if (entity.scars) { holder.updateMatrixWorld(true); scarSize = new Box3().setFromObject(holder); }
       slot.object.add(holder);
+      if (entity.scars && scarSize) {
+        // Scars of a season legendary: slashes across the top of the body, over its middle third, in the model's own size.
+        const size = scarSize, scars = new Group(), look = entity.scars;
+        const material = slot.resources.material(lambert(look.color, uniforms));
+        const long = size.max.z - size.min.z >= size.max.x - size.min.x, length = long ? size.max.z - size.min.z : size.max.x - size.min.x, across = long ? size.max.x - size.min.x : size.max.z - size.min.z;
+        for (let i = 0; i < look.count; i++) {
+          const along = (i - (look.count - 1) / 2) * length * 0.32 / Math.max(1, look.count - 1);
+          const scar = new Mesh(new BoxGeometry(across * look.width, look.depth, Math.max(0.06, length * 0.025)), material);
+          scar.position.set(long ? (size.min.x + size.max.x) / 2 : along, size.max.y * 0.92, long ? along : (size.min.z + size.max.z) / 2);
+          scar.rotation.y = (long ? 0 : Math.PI / 2) + (i % 2 ? 0.45 : -0.45);
+          scars.add(scar);
+        }
+        slot.object.add(slot.resources.tree(scars));
+      }
       if (spec.kit) slot.object.add(slot.resources.tree(buildKit(spec.kit, spec.length ?? 13)));
       const clips: AnimationClip[] = gltf.animations ?? [];
       if (clips.length) {

@@ -94,6 +94,18 @@ export interface IslesProfileV1 {
   ecosystemV1?: IslesViePopulationSaveV1;
   /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
   residentsV1?: IslesVieResidentsSaveV1;
+  /** The last lair of the surface visited, where the hunter rises after a death (islesBibleSuite2V1, ISLES-FINITIONS-MONDE):
+   * its text and its point. Absent from older profiles and before any lair is visited: he rises at his arrival point. */
+  suite2RespawnV1?: {lair: string; x: number; z: number};
+}
+
+/** Reads the stored last lair; anything that is not one gives none. */
+function migrateSuite2Respawn(raw: unknown): {lair: string; x: number; z: number} | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  if (typeof value.lair !== "string" || !value.lair || value.lair.length > 120) return null;
+  if (typeof value.x !== "number" || typeof value.z !== "number" || !Number.isFinite(value.x) || !Number.isFinite(value.z)) return null;
+  return {lair: value.lair, x: value.x, z: value.z};
 }
 
 /** What the profile keeps of the cordon. */
@@ -179,6 +191,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
+  const suite2Respawn = migrateSuite2Respawn(value.suite2RespawnV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   return {
@@ -205,6 +218,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(isFreeHuntNights(value.infestationFreeHuntV1) ? {infestationFreeHuntV1: {...(value.infestationFreeHuntV1 as {lastRollNight: number | null; lastEventNight: number | null})}} : {}),
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(residents ? {residentsV1: residents} : {}),
+    ...(suite2Respawn ? {suite2RespawnV1: suite2Respawn} : {}),
   };
 }
 
