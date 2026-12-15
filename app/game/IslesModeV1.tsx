@@ -5091,7 +5091,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if(at.visible)wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state});}
       // Names never cover each other nor slide under the top bar.
       const bar = labelLayer.parentElement?.querySelector("header")?.getBoundingClientRect(), layer = labelLayer.getBoundingClientRect();
-      const placed = spreadLabelsV1(wanted, {top: (bar ? bar.bottom - layer.top : 0) + 22, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140});
+      const placed = spreadLabelsV1(wanted, {top: (bar ? bar.bottom - layer.top : 0) + 22, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140,
+        // ISLES-LOT-Q: a marker (« FOUILLE ») is kept whole inside the screen.
+        width: layer.width || undefined, margin: 8});
       while (labelLayer.children.length < placed.length) labelLayer.appendChild(document.createElement("span"));
       [...labelLayer.children].forEach((node, i) => {
         const span = node as HTMLSpanElement, label = placed[i];

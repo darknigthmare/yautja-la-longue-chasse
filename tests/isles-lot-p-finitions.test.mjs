@@ -81,3 +81,32 @@ test("the lot P hooks live only in the QA block of window.__islesV1", async () =
   assert.match(source, /let qaRevealUntil = -Infinity, qaRevealRadius = 0;/);
   assert.equal(source.match(/qaRevealUntil = seconds/g)?.length, 1, "set by the QA hook only");
 });
+
+// ISLES-LOT-Q · minor defects of the lot P acceptance run (D1–D4).
+test("LOT-Q D1/D3: the scene dialog and the subtitle are centred right of the context cards, never over them", async () => {
+  const block = (await css()).slice((await css()).indexOf("ISLES-LOT-Q (recette du lot P, D1 et D3)"));
+  assert.match(block, /\.play\{--ih-context-w:min\(300px,32vw\)\}/);
+  assert.match(block, /:has\(\[data-isles-scene\],\[data-isles-suite-subtitle\]\) \.contextStack\{max-width:var\(--ih-context-w\)/, "the cards keep their column");
+  assert.match(block, /:has\(\[data-isles-hud-context-stack\]>\*\):not\(:has\(\.fieldPanel\)\) :is\(\[data-isles-scene\],\[data-isles-suite-subtitle\]\)\{\s*left:calc\(var\(--ih-context-w\) \+ 24px/);
+  // Left edge of the centred story line = centre - max-width / 2 = context + 24px: always 12px clear of the cards (12px margin).
+  const vw = 960, ctx = Math.min(300, 0.32 * vw), max = vw - ctx - 100, centre = ctx + 24 + max / 2;
+  assert.ok(centre - max / 2 >= ctx + 12 && centre + max / 2 <= vw - 76, "inside the free band at 960 px");
+});
+
+test("LOT-Q D2: the clan drawer is hidden behind an open armoury", async () => {
+  assert.match(await css(), /\.play:has\(\[data-isles-armurerie-panel\]\) \.clanDrawer \[data-isles-bible\]\{display:none\}/);
+});
+
+test("LOT-Q D4: a world marker is kept whole inside the screen", async () => {
+  const bundled = await build({stdin: {contents: 'export * from "./app/game/isles/islesLabelLayoutV1";', resolveDir: process.cwd(), loader: "ts"},
+    bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent"});
+  const L = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
+  const options = {top: 70, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140, width: 960, margin: 8};
+  const [left, right, middle] = L.spreadLabelsV1([{text: "FOUILLE", x: 0, y: 300}, {text: "FOUILLE", x: 990, y: 200}, {text: "Sortie", x: 480, y: 100}], options);
+  const half = text => (text.length * options.charWidth + options.padding) / 2;
+  assert.equal(left.x, options.margin + half("FOUILLE"), "pushed in from the left edge");
+  assert.equal(right.x, options.width - options.margin - half("FOUILLE"), "pulled in from the right edge");
+  assert.equal(middle.x, 480, "a marker inside the screen does not move");
+  assert.equal(L.spreadLabelsV1([{text: "A", x: -40, y: 300}], {...options, width: undefined})[0].x, -40, "no width, no clamp");
+  assert.match(await readFile("app/game/IslesModeV1.tsx", "utf8"), /width: layer\.width \|\| undefined, margin: 8\}/);
+});
