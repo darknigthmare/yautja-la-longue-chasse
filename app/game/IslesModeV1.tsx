@@ -93,6 +93,7 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
+import meteoSaisonsJson from "./data/islesMeteoSaisonsV1.json";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import verticaliteJson from "./data/islesVerticaliteV1.json";
@@ -121,12 +122,16 @@ import {createIslesVieFaunaV1, createIslesVieRulesV1, exportIslesViePopulationV1
 import type {IslesEcosystemDataV1, IslesEcosystemLivingV1} from "./isles/islesEcosystemV1";
 import trafficVieJson from "./data/islesTrafficV1.json";
 import residentsVieJson from "./data/islesResidentsV1.json";
+import {createIslesCivilsMemoireV1, ISLES_CIVILS_MEMOIRE_V1, islesCivilsPeopleRulesV1, islesCivilsZoneAtV1, islesZoneIncidentV1, islesZoneMemoryTextV1,
+  stepIslesCivilsMemoireV1, type IslesCivilsResidentsV1} from "./isles/islesCivilsMemoireV1";
 import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaBuildV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1, type IslesVieSeaBuildV1} from "./isles/islesVieTrafficV1";
 import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
   islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1} from "./isles/islesVieResidentsV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
+import {islesSaisonAtV1, islesSaisonFaunaRulesV1, islesSaisonMeteoRulesV1, islesSaisonSnowLineV1, islesSaisonTeinteCssV1, islesSaisonTeinteV1, islesSolEffetV1,
+  islesSolHistoriqueV1, islesSolV1, type IslesMeteoSaisonsRulesV1, type IslesSolEffetV1, type IslesSolV1} from "./isles/islesMeteoSaisonsV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
 import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
@@ -141,11 +146,15 @@ import huntJson from "./data/islesArchipelagoHuntV1.json";
 import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
   islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
   islesHuntSourcesV1, islesHuntViewV1, type IslesHuntRulesV1, type IslesHuntViewV1} from "./isles/islesArchipelagoHuntV1";
-import {ISLES_UNDERGROUND_REACH_V1, islesUndergroundPlacesV1} from "./isles/islesUndergroundRegistryV1";
+import {ISLES_UNDERGROUND_REACH_V1, islesSouterrainsV2NetworksV1, islesUndergroundPlacesV1} from "./isles/islesUndergroundRegistryV1";
+import souterrainsV2Json from "./data/islesSouterrainsV2.json";
+import {islesSouterrainFloodV2, type IslesSouterrainsRulesV2} from "./isles/islesSouterrainsV2";
+import {islesSouterrainAccessesV2, islesSouterrainHereV2, islesSouterrainHudLineV2, islesSouterrainMarkersV2, islesSouterrainNearAccessV2, islesSouterrainPassageV2,
+  islesSouterrainPlayRulesV2, type IslesSouterrainHereV2} from "./isles/islesSouterrainsPlayV2";
 import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, islesPeopleDayV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -509,9 +518,13 @@ interface HudV1 {
     events: string[];
     /** The mission under way: its title, the text of its step and the distance to its point. */
     mission: string | null; fog: number; flash: boolean; altitude: number;
+    /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
+    saison?: string; saisonTeinte?: string; sol?: string;
     stop: {label: string; distance: number; next: string[]} | null; riding: string | null; boardable: string | null; vehicles: number;
     /** G at a doorway: entering a place below or inside, or going out. */
     doorway: string | null; fragment: boolean;
+    /** Below ground in a place of a network V2 (lot M, LD6): network, advised sight, water, escape route; null elsewhere. */
+    souterrain?: string | null;
     /** The room of the hunt with others (islesRealtimeV1): its code, its state and the hunters in it. */
     room: string | null;
     hunters: string[];
@@ -781,6 +794,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     {hud&&!photo&&<IslesBiomaskHudV1 hud={hud} presentation={presentation} cloakMax={cloak.capacity} accessibility={hunter.settings.huntAccessibility}/>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
+    {hud?.world?.saisonTeinte ? <div className={styles.saison} data-isles-saison={hud.world.saison} aria-hidden="true" style={{"--isles-saison": hud.world.saisonTeinte} as CSSProperties} /> : null}
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash && (hud.world.suite?.hud.effects.flashes ?? 1) > 0 ? "1" : "0"} aria-hidden="true"
       style={{"--isles-fog": String(hud.world.fog), "--isles-flash": String(hud.world.suite?.hud.effects.flashes ?? 1)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
@@ -843,7 +857,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
       <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m{hud.actor.perched && !hud.actor.climbing ? " · perché : hors d’atteinte, les passants lèvent rarement les yeux" : ""}</p>
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
-      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
+      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.saison ? " · " + w.saison : ""}{w.sol ? " · " + w.sol : ""}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.cordon ? <details className={`${styles.motion} ${styles.cordonFold}`} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}><summary>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}{w.cordon.closedHere ? " · île fermée" : ""}</summary>
         {w.cordon.closedHere ? "L’armée répond (alerte 4) · " : ""}{w.cordon.next}</details> : null}
       {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
@@ -909,6 +923,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {hud&&hud.plasmaLockProgress!==null&&<p className={styles.contextCard} data-isles-plasma-lock>{hud.plasmaLockProgress===1?"Cible verrouillée":"Acquisition · "+Math.round(hud.plasmaLockProgress*100)+" %"}</p>}
       {hud?.leap==="aim"&&<p className={styles.contextCard} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
       {hud?.dive ? <p className={styles.contextCard} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
+      {w?.souterrain ? <p className={styles.contextCard} data-isles-souterrain data-tone={/fuite/.test(w.souterrain) ? "alert" : undefined}>Sous terre · {w.souterrain}</p> : null}
       {w?.events.length ? <p className={styles.contextCard} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
       {w?.mission ? <p className={styles.contextCard} data-isles-mission>Mission {w.mission}</p> : null}
       {w?.boss ? <p className={styles.contextCard} data-isles-boss>{w.boss}</p> : null}
@@ -1172,15 +1187,68 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
      * (the place lies far south, in its band: "leave the lodge" must not be done by going in). */
     const missionHunter = (step: {place?: string} | undefined) => inside && !step?.place
       ? {x: inside.entrance.x, y: actor.y, z: inside.entrance.z} : {x: actor.x, y: actor.y, z: actor.z};
+    // The underground networks V2 (lot M, LD6; islesSouterrainsPlayV2): their ways in on the surface, G at one of them,
+    // and below ground in a place of a network the advised sight, the water of the weather and the escape route.
+    const souterrainRules = souterrainsV2Json as unknown as IslesSouterrainsRulesV2;
+    const souterrainPlay = islesSouterrainPlayRulesV2(souterrainRules);
+    const souterrainNetworks = archipelago?.underground ? islesSouterrainsV2NetworksV1() : [];
+    const souterrainAccesses = islesSouterrainAccessesV2(souterrainNetworks, zoneCentre);
+    const souterrainPlaces = new Set(archipelago?.underground?.places.map(place => place.id) ?? []);
+    let souterrainFade: HTMLDivElement | null = null, souterrainFadeFrom = 0, souterrainFadeSeconds = 0;
+    let souterrainMemo: {key: string; here: IslesSouterrainHereV2 | null} = {key: "", here: null};
+    /** The state below ground (null outside a place of a network: the game is then as before). */
+    const souterrainHere = (): IslesSouterrainHereV2 | null => {
+      if (!inside || !souterrainNetworks.length) return null;
+      const alert = living ? islesPeopleAlertV1(living.people) : null;
+      // The search of an alert raised below ground is centred, for the network, on the way in the hunter took.
+      const onSurface = alert && archipelago && alert.z < archipelago.surfaceDepth * map.tileMeters;
+      const at = alert ? {level: alert.level, x: onSurface ? alert.x : inside.entrance.x, z: onSurface ? alert.z : inside.entrance.z, searchRadius: alert.searchRadius} : null;
+      const weather = living?.weather?.type ?? null;
+      const key = [inside.placeId, inside.entrance.x, inside.entrance.z, weather, maskWorn, at?.level, at?.x, at?.z, at?.searchRadius].join("|");
+      if (key !== souterrainMemo.key) souterrainMemo = {key, here: islesSouterrainHereV2(souterrainRules, souterrainPlay, souterrainNetworks,
+        {placeId: inside.placeId, entrance: inside.entrance, zoneAt: zoneCentre, weather, maskWorn, alert: at})};
+      return souterrainMemo.here;
+    };
+    /** The passage of the way in V2 within reach of the hunter on the surface. */
+    const souterrainPassage = () => {
+      const near = islesSouterrainNearAccessV2(souterrainAccesses, actor.x, actor.z, souterrainPlay.reachMeters);
+      const network = near ? souterrainNetworks.find(item => item.id === near.network) : undefined;
+      if (!near || !network) return null;
+      const flood = islesSouterrainFloodV2(souterrainRules, network, living?.weather?.type ?? null);
+      const passage = islesSouterrainPassageV2(souterrainRules, souterrainPlay, network, near.id, {zoneAt: zoneCentre, flood, hasPlace: id => souterrainPlaces.has(id)});
+      return passage ? {access: near, passage} : null;
+    };
+    /** A fade to black that clears in `secondsLong` (the walk through the galleries of a shortcut). */
+    const souterrainFadeStart = (secondsLong: number) => {
+      if (!souterrainFade && labelLayer.parentElement) {
+        souterrainFade = document.createElement("div");
+        souterrainFade.dataset.islesSouterrainFade = "";
+        souterrainFade.setAttribute("aria-hidden", "true");
+        Object.assign(souterrainFade.style, {position: "absolute", inset: "0", background: "#000", pointerEvents: "none", opacity: "0", zIndex: "5"});
+        labelLayer.parentElement.appendChild(souterrainFade);
+      }
+      souterrainFadeFrom = performance.now(); souterrainFadeSeconds = secondsLong;
+    };
+    const souterrainFadeStep = () => {
+      if (!souterrainFade) return;
+      const left = souterrainFadeSeconds > 0 ? 1 - (performance.now() - souterrainFadeFrom) / 1000 / souterrainFadeSeconds : 0;
+      souterrainFade.style.opacity = String(Math.max(0, Math.min(1, left)));
+    };
+    const souterrainNote = (text: string) => { if (living) { living.log.push(text); if (living.log.length > 4) living.log.shift(); } };
     /** The entrance within reach of the hunter on the surface, or the way out within reach inside. */
     const doorway = () => {
       if (!archipelago?.underground) return null;
       if (inside) {
         const spawn = islesUndergroundSpawnV1(archipelago.underground, inside.placeId, map.tileMeters);
-        return spawn && Math.hypot(actor.x - spawn.x, actor.z - spawn.z) <= ISLES_UNDERGROUND_REACH_V1.exit ? {out: true as const, label: "sortir"} : null;
+        if (!spawn || Math.hypot(actor.x - spawn.x, actor.z - spawn.z) > ISLES_UNDERGROUND_REACH_V1.exit) return null;
+        // From alert 2, a place of a network V2 lets the hunter out by the way of the escape route.
+        const escape = souterrainHere()?.escape;
+        return escape?.kind === "sortie" ? {out: true as const, label: "sortir par la fuite : " + escape.label, escape} : {out: true as const, label: "sortir"};
       }
       const near = entrances.find(item => Math.hypot(actor.x - item.x, actor.z - item.z) <= ISLES_UNDERGROUND_REACH_V1.entrance);
-      return near ? {out: false as const, label: "entrer : " + near.label, entrance: near} : null;
+      if (near) return {out: false as const, label: "entrer : " + near.label, entrance: near};
+      const way = souterrainPassage();
+      return way ? {out: false as const, label: way.access.label + " · " + way.passage.label, souterrain: way} : null;
     };
     // The face of the buildings one walks into (islesBuiltInteriorsV1.json `facades`): a hospital's cross, a station's
     // clock, a works' chimney, drawn at their door, turned to the wall the door stands against (ISLES-VIE-B).
@@ -1225,8 +1293,32 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const passDoorway = (): boolean => {
       const door = doorway();
       if (!door || !archipelago?.underground) return false;
-      if (door.out && inside) { const back = landing(inside.entrance.x + 2, inside.entrance.z + 2); inside = null; actor = createIslesActorV1(map, back.x, back.z, cloak); return true; }
-      if (!door.out && door.entrance) {
+      if (door.out && inside) {
+        const escape = "escape" in door ? door.escape : undefined, at = escape ?? inside.entrance;
+        const back = landing(at.x + 2, at.z + 2); inside = null; actor = createIslesActorV1(map, back.x, back.z, cloak);
+        if (escape) souterrainNote("Sortie par la fuite : " + escape.label + ".");
+        return true;
+      }
+      if (!door.out && "souterrain" in door && door.souterrain) {
+        const {access, passage} = door.souterrain;
+        if (passage.kind === "bloque") { souterrainNote(access.label + " : " + passage.label + "."); return true; }
+        if (passage.kind === "lieu") {
+          const spawn = islesUndergroundSpawnV1(archipelago.underground, passage.place, map.tileMeters), place = archipelago.underground.places.find(item => item.id === passage.place);
+          if (!spawn || !place) return false;
+          inside = {placeId: place.id, kind: place.kind, entrance: {x: access.x, z: access.z}};
+          actor = createIslesActorV1(map, spawn.x, spawn.z, cloak);
+          souterrainFadeStart(souterrainPlay.fadeSeconds[0]);
+          return true;
+        }
+        const target = souterrainAccesses.find(item => item.id === passage.to);
+        if (!target) return false;
+        const out = landing(target.x + 2, target.z + 2);
+        actor = createIslesActorV1(map, out.x, out.z, cloak);
+        souterrainFadeStart(passage.fadeSeconds);
+        souterrainNote("Raccourci : " + passage.label.replace(/^raccourci : /, "") + ".");
+        return true;
+      }
+      if (!door.out && "entrance" in door && door.entrance) {
         const spawn = islesUndergroundSpawnV1(archipelago.underground, door.entrance.place.id, map.tileMeters);
         if (!spawn) return false;
         inside = {placeId: door.entrance.place.id, kind: door.entrance.place.kind, entrance: {x: door.entrance.x, z: door.entrance.z}};
@@ -1317,7 +1409,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
-        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
+        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(), civilsMemoire: createIslesCivilsMemoireV1(),
         vieLines: [] as string[], people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
@@ -1567,6 +1659,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     // What the islands know of the hunter, and the residents who died, from the earlier games.
     if (living && worldProfile?.residentsV1) living.residents = createIslesVieResidentsV1(worldProfile.residentsV1);
+    // The zones that still remember an incident of the earlier games (lot F, islesCivilsMemoireV1).
+    if (living && worldProfile?.civilsMemoireV1) living.civilsMemoire = worldProfile.civilsMemoireV1;
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
@@ -1613,6 +1707,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return point && {...point, y: heightAtV1(map, ...tileAtV1(map, point.x, point.z))};
     };
     let worldDirty = false;
+    /** ISLES-LOT-D (GD8): seconds of play the in-game seasons count (islesMeteoSaisonsV1), kept by the profile. */
+    let saisonSeconds = worldProfile?.saisonsV1?.seconds ?? 0;
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
     // The Bible suite (islesBibleSuiteHostV1): created from the profile's `bibleSuiteV1`; a profile without it is an older save.
@@ -1960,6 +2056,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     ) : null;
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
+    // ISLES-LOT-D (LD8, GD8): the weather rules of the season under way (rebuilt when it changes) and the ground of the
+    // island under the hunter, drawn from its last blocks of weather (kept per island, season and block).
+    const saisonsRules = meteoSaisonsJson as unknown as IslesMeteoSaisonsRulesV1;
+    let saisonId = "", saisonWeatherRules: IslesWeatherRulesV1 = weatherRules;
+    let solKey = "", solTypes: string[] = [], sol: IslesSolV1 = {wetness: 0, snow: 0};
+    let solEffet: IslesSolEffetV1 = {state: "sec", moveFactor: 1, trackSurface: undefined, label: ""};
     // Infestation: the hour and the weather chosen in the menu (the weather holds for the game, as the QA hook does).
     if (infestation) { qaWeather = infestation.settings.weather; seconds += (((infestation.settings.hour - freeRules.clock.startHour) % 24) + 24) % 24 * freeRules.clock.realSecondsPerHour; }
     // Recipe and measure only (ISLES-VIE-B): the cordon of ARGOS stays quiet, so that the army does not end the hunter.
@@ -2636,11 +2738,34 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           living.eventPeopleRules = peopleRulesFor(events, living.mission);
           living.people = islesPeopleRepopulateZonesV1(living.people, zones);
         }
-        living.weather = islesWeatherAtV1(weatherRules, climates.get(islandId) ?? "", worldHour(), seed,
-          {altitude: actor.y, snowLine: livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine,
-            // Below or inside, no rain nor wind: the air is still.
-            forceType: inside ? "clair" : qaWeather ?? islesEventWeatherV1(living.events, islandId)});
+        // ISLES-LOT-D (GD8): the season moves on with the play time; it weighs on the weather and lowers or raises the snow line.
+        saisonSeconds = Math.min(1e9, saisonSeconds + Math.max(0, dt));
+        // The profile carries the play time of the seasons; it is written with the next save of the world.
+        if (worldProfile) (worldProfile.saisonsV1 ??= {seconds: 0}).seconds = saisonSeconds;
+        const saison = islesSaisonAtV1(saisonsRules, saisonSeconds);
+        if (saison.id !== saisonId) {
+          if (saisonId) { eventLog("La saison tourne : " + saison.label + "."); worldDirty = true; }
+          saisonId = saison.id; saisonWeatherRules = islesSaisonMeteoRulesV1(weatherRules, saisonsRules, saison.id);
+        }
+        const snowLine = islesSaisonSnowLineV1(saisonsRules, saison.id, livingJson.relief.islands[islandId as keyof typeof livingJson.relief.islands]?.snowLine,
+          livingJson.weatherRules.altitude.coldAbove);
+        const weatherOptions = {altitude: actor.y, snowLine,
+          // Below or inside, no rain nor wind: the air is still.
+          forceType: inside ? "clair" : qaWeather ?? islesEventWeatherV1(living.events, islandId)};
+        living.weather = islesWeatherAtV1(saisonWeatherRules, climates.get(islandId) ?? "", worldHour(), seed, weatherOptions);
         const w = living.weather;
+        // ISLES-LOT-D (LD8): the ground keeps the last blocks of weather: mud, fords in flood, snow cover. Indoors it stays dry.
+        {
+          const blockHours = saisonWeatherRules.weatherRules.blockHours, block = Math.floor(worldHour() / blockHours);
+          const key = islandId + "|" + saison.id + "|" + block + "|" + (weatherOptions.forceType ?? "");
+          const typeAt = (hours: number) => islesWeatherAtV1(saisonWeatherRules, climates.get(islandId) ?? "", hours, seed, weatherOptions).type;
+          if (key !== solKey) { solKey = key; solTypes = islesSolHistoriqueV1(saisonsRules, typeAt, worldHour(), blockHours).types; }
+          sol = inside ? {wetness: 0, snow: 0} : islesSolV1(saisonsRules, solTypes, worldHour() / blockHours - block);
+          const was = solEffet.state;
+          solEffet = islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(actor.x / map.tileMeters), Math.floor(actor.z / map.tileMeters)));
+          if (solEffet.state !== was && solEffet.state !== "sec") eventLog("Sol : " + solEffet.label + ".");
+        }
+        const groundPace = w.moveFactor * solEffet.moveFactor;
         const before = living.vehicles;
         // Drivers who saw the hunter: a frightened one speeds away, one who fights or lies dead at the wheel stops (an aircraft flies on).
         const reactions: Record<string, "flee" | "stop" | "hold"> = islesDriverReactionsV1(living.people);
@@ -2755,7 +2880,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           // Carried by the roof or the deck: the hunter keeps his place on a vehicle that moves and turns.
           const to = islesRideStepV1(was, mine, actor);
           // The hunter walks on the roof or the deck at a walking pace, and stays on it: G steps off.
-          const pace = movement.walkSpeed * w.moveFactor * dt, wx = to.x + input.moveX * pace, wz = to.z + input.moveZ * pace;
+          const pace = movement.walkSpeed * groundPace * dt, wx = to.x + input.moveX * pace, wz = to.z + input.moveZ * pace;
           const stay = islesVehicleDeckV1(mine, wx, wz).inside ? {x: wx, z: wz} : to;
           const moving = stay !== to && Math.hypot(input.moveX, input.moveZ) > 0.1;
           actor = {...actor, x: stay.x, y: islesVehicleDeckV1(mine, stay.x, stay.z).deckY, z: stay.z, vx: moving ? input.moveX * movement.walkSpeed : 0, vy: 0,
@@ -2766,7 +2891,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           actor = {...actor, cloakEnergy: Math.max(0, energy), cloaked: actor.cloaked && energy > 0};
         } else {
           if (living.riding) { living.riding = null; cling = null; }
-          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...stepMovement, walkSpeed: stepMovement.walkSpeed * w.moveFactor, runSpeed: stepMovement.runSpeed * w.moveFactor,
+          // Below ground in a network V2, the water of the weather slows the pace (1 elsewhere: unchanged).
+          const souterrainMove = souterrainHere()?.moveFactor ?? 1;
+          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...stepMovement, walkSpeed: stepMovement.walkSpeed * groundPace * souterrainMove, runSpeed: stepMovement.runSpeed * groundPace * souterrainMove,
             swimSpeed: stepMovement.swimSpeed * swimFactor},
             {...cloak, drainPerSecond: cloak.drainPerSecond * w.cloakDrain, runDrainPerSecond: cloak.runDrainPerSecond * w.cloakDrain}, dt).actor;
           // The long swim (islesHunterSwimGrappleV1): endurance and breath; an exhausted swimmer slows down, and drowns once out of breath.
@@ -2786,6 +2913,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); suiteShake = islesSuiteShakeExplosionV1(suiteShake, shakeRules, "lava", 0, suiteShakeSetting()); }
         const fired = arsenal.events.includes("plasma");
         if (fired) living.plasmaAt = seconds;
+        // Lot F (IA3): an incident leaves its mark on the zone where it took place, for some game days.
+        const zoneIncident = (kind: string, x: number, z: number) => {
+          const at = islesCivilsZoneAtV1(archipelago, x, z);
+          if (at) living.civilsMemoire = islesZoneIncidentV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, at, kind, worldHour() * 60);
+        };
+        if (fired) zoneIncident("tir", actor.x, actor.z);
         const faunaFrom = nowMs();
         {
           // The groups show up as their island (islesVieFaunaV1) and their zone around the hunter (lot H) allow.
@@ -2793,6 +2926,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           faunaRules = withoutGrayBeast({...byIsland, presentV1: (group: Parameters<NonNullable<typeof islandPresent>>[0]) =>
             (!islandPresent || islandPresent(group)) && islesEcosystemeGroupPresentV2(ecoV2, ecoV2Rules, group)});
         }
+        // ISLES-LOT-D (GD8): the season keeps some fauna away (reptiles in winter, migrating birds), on top of the populations.
+        faunaRules = islesSaisonFaunaRulesV1(faunaRules, saisonsRules, saison, species => vieRules.species[species]?.class);
         // ISLES-IA-ANIM-2: the smell rides the wind of the world, drawn from the seed, the island and the shared clock (same for every hunter of a room).
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
@@ -2848,7 +2983,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             animals: living.fauna.animals.map(a => ({id: a.id, species: a.species, x: a.x, z: a.z, airborne: a.airborne, hurt: a.hurt, dead: a.dead,
               young: islesVieMemberV1(vieRules, a, sizes.get(a.group) ?? 1, day).role === "jeune"})),
             preyKilled: stepped.events.flatMap(event => event.type === "preyKilled" ? [{prey: event.prey, x: event.x, z: event.z}] : []),
-            surfaceAt: (x, z) => kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))});
+            // ISLES-LOT-D (LD8): mud and snow keep the footprints longer, a ford in flood keeps none.
+            surfaceAt: (x, z) => islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))).trackSurface ?? "default"});
           living.trackText = islesVieNearestTrackV1(living.vie, vieRules, actor);
           // The profile keeps the populations of each new game day (written with the next save).
           if (worldProfile && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
@@ -2856,7 +2992,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
-        const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
+        // Lot F: the four reactions of the civilians, and the tension of the zones (patrols, wary people, emptier streets).
+        living.civilsMemoire = stepIslesCivilsMemoireV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, worldHour() * 60);
+        const civilRules = islesCivilsPeopleRulesV1(islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules,
+          ISLES_CIVILS_MEMOIRE_V1, vieResidents as unknown as IslesCivilsResidentsV1, living.civilsMemoire, islesCivilsZoneAtV1(archipelago, actor.x, actor.z), worldHour() * 60,
+          !islesPeopleDayV1(worldHour() % 24), archipelago.sites);
+        const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
           noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
           living.vehicles);
@@ -2864,10 +3005,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         spent("people", peopleFrom);
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by); living.hurtAt = seconds;} }
-          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true;
+          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; zoneIncident("signalement", actor.x, actor.z);
             if (islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, "appel", worldHour() * 60, peopleRules.alert.max).state; }
           if (islesBibleSuiteSpottedV1([event])) suiteSpotted = true;
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
+          if (event.type === "panic") zoneIncident("panique", actor.x, actor.z);
           if (event.type === "panic" && islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, actor.cloaked ? "apercu-camoufle" : "apercu", worldHour() * 60, peopleRules.alert.max).state;
           if (event.type === "lost") note("Ils ont perdu votre trace.");
           if (event.type === "armed") {
@@ -2883,6 +3025,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           living.childSeen = seeing;
           const scared = fresh && !actor.cloaked && islandId ? islesVieChildWitnessV1(vieResidents, living.people.people, peopleRules.types, {kind: "chasseur-vu", x: actor.x, z: actor.z}, peopleRules.alert.max) : null;
           if (scared) {
+            zoneIncident("enfant-effraye", actor.x, actor.z);
             const told = islesVieWitnessV1(living.residents, vieResidents, islandId, "enfant-effraye", worldHour() * 60, peopleRules.alert.max);
             living.residents = told.state;
             living.people = islesPeopleTrespassV1(living.people, peopleRules, scared.alertLevel, actor.x, actor.z);
@@ -2902,15 +3045,18 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const card = near && Math.hypot(near.x - actor.x, near.z - actor.z) < 8 ? islesVieCardV1(living.residents, vieResidents, near.id) : null;
           const services = zone ? islesVieServicesTextV1(vieResidents, zone.stamp, {hour: hour % 24, day: hour / 24}, islesPeopleAlertV1(living.people).level) : null;
           // The scan of a resident takes the place of the shops' line: the left panel stays short.
-          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "",
+          const hereZone = islesCivilsZoneAtV1(archipelago, actor.x, actor.z), wary = hereZone ? islesZoneMemoryTextV1(living.civilsMemoire, ISLES_CIVILS_MEMOIRE_V1, hereZone.zoneId, hour * 60) : null;
+          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "", wary ?? "",
             islandId ? islandNames.get(islandId) + " te connaît : " + islesVieNotorietyTextV1(living.residents, vieResidents, islandId, islandNames.get(islandId) ?? islandId, hour / 24) : ""].filter(Boolean);
           if (worldProfile) worldProfile.residentsV1 = exportIslesVieResidentsV1(living.residents);
+          if (worldProfile) { if (Object.keys(living.civilsMemoire.zones).length) worldProfile.civilsMemoireV1 = living.civilsMemoire; else delete worldProfile.civilsMemoireV1; }
           spent("residents", residentsFrom);
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.
         const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
         if (restricted && trespassing !== restricted.id) {
           living.people = islesPeopleTrespassV1(living.people, peopleRules, restricted.level, actor.x, actor.z);
+          zoneIncident("zone-interdite", actor.x, actor.z);
           note("Zone interdite : " + restricted.label + " · alerte " + islesPeopleAlertV1(living.people).level);
         }
         trespassing = restricted?.id ?? null;
@@ -3044,6 +3190,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed && victim) {
               // The island learns of the kill; an adult killed before a child costs honour and brings the highest alert.
               const killIsland = archipelago.placeAt(victim.x, victim.z)?.islandId;
+              zoneIncident(victim.armed ? "arme-tue" : "civil-tue", victim.x, victim.z);
               if (killIsland) {
                 living.residents = islesVieWitnessV1(living.residents, vieResidents, killIsland, victim.armed ? "arme-tue" : "civil-tue", worldHour() * 60, peopleRules.alert.max).state;
                 const before = islesVieChildWitnessV1(vieResidents, living.people.people, peopleRules.types, {kind: "tue-devant", x: victim.x, z: victim.z}, peopleRules.alert.max);
@@ -4034,6 +4181,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         houndKit:{catalogueId:hound.catalogueId,appearance:hound.appearance},signature:{material:"fauna",alive:!hound.field.dead}});}
       if(aimTarget)list.push({id:"aim-target",kind:"marker",x:aimTarget.x,y:aimTarget.y+2,z:aimTarget.z,facing:0,color:plasmaLock?.progress===1?"#a3f07b":"#ff7458"});
       const field=islesFieldcraftViewV268(fieldcraft,fieldInput());
+      // The ways in of the networks V2 (lot M): discreet marks, only in a sight of the Bio-mask (LD10), only on the surface.
+      if(maskWorn&&vision!=="normal"&&!inside)for(const access of islesSouterrainMarkersV2(souterrainPlay,souterrainAccesses,actor.x,actor.z,true))
+        list.push({id:"souterrain:"+access.id,kind:"marker",x:access.x,y:groundHeight(access.x,access.z),z:access.z,facing:0,color:souterrainPlay.markerColor});
       if(maskWorn&&field.wristcomp.pin){const pin=field.wristcomp.pin;list.push({id:"wristcomp-pin",kind:"marker",x:pin.x,y:groundHeight(pin.x,pin.z),z:pin.z,facing:0,color:"#75f5c2"});}
       for(const stash of field.stashes)list.push({id:"field-stash:"+stash.specimenId,kind:"piece",...stash,facing:0,signature:{material:"corpse",heat:.1}});
       if(maskWorn&&vision!=="normal")for(const track of field.tracks)if(Math.hypot(track.x-actor.x,track.z-actor.z)<18&&track.intensity>.01)list.push({...track,id:"field-track:"+track.id,kind:"projectile",y:track.y+.06,facing:0,size:[.07,.03,.07],color:"#c8d8a4",signature:{material:"terrain",heat:.2}});
@@ -4334,6 +4484,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
 
     let localTileX = NaN, localTileZ = NaN;
     const publish = (now: number) => {
+      souterrainFadeStep();
       const activeWeapon=hunter.loadout.weaponIds[equipment.selected],activeModel=islesWeaponModelIdV283(equipment,activeWeapon);
       const activeHeat=islesWeaponHeatV283(equipment,activeWeapon);
       if (localMapRef.current) {
@@ -4407,6 +4558,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           return {island: place?.island ?? "En mer", biome: place?.biome ?? "", zone: place?.zone ?? null, east: actor.x / 1000, south: actor.z / 1000,
             sizeKm: [map.width * map.tileMeters / 1000, archipelago.surfaceDepth * map.tileMeters / 1000] as [number, number], cached: archipelago.cachedZones(),
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
+            saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
+            sol: place?.underground ? undefined : solEffet.label || undefined,
             tide: place?.underground ? undefined : tide.label + " " + (tide.level >= 0 ? "+" : "−") + Math.abs(tide.level).toFixed(1) + " m",
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
             mission: (() => {
@@ -4420,6 +4573,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             stop: stop && stop.distance < 400 ? {label: stop.stop.label, distance: stop.distance,
               next: stop.departures.slice(0, 3).map(d => label(d.kind) + " vers " + d.towards + " dans " + Math.max(0, Math.round(d.waitSeconds / 60)) + " min")} : null,
             riding: living?.riding ? label(living.vehicles.find(v => v.id === living.riding)?.kind ?? "") : null, boardable: board ? label(board.kind) : null, doorway: doorway()?.label ?? null,
+            souterrain: (() => { const here = souterrainHere(); return here ? islesSouterrainHudLineV2(here) : null; })(),
             fragment: !!living && living.deadFor <= 0 && living.health > 0 && !living.riding && !!fragmentAtFeet(),
             room: realtime ? "Salle " + realtime.code + " · " + ({connecting: "connexion…", open: realtime.hunters().length + " chasseur(s)" + (realtime.eldest() ? " · vous donnez l’heure" : ""),
               full: "salle pleine (6 chasseurs)", closed: "déconnectée", error: "connexion refusée"} as const)[realtime.status] + " · " + islesHunterRoomCombatLabelV1(roomCombat) : null,
@@ -4495,6 +4649,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const alert = living ? islesPeopleAlertV1(living.people) : null;
         const search: IslesMapMark[] = alert && alert.level > 0 && alert.z < archipelago.surfaceDepth * map.tileMeters
           ? [{x: alert.x, z: alert.z, radius: alert.searchRadius, label: "Zone de recherche", tone: "alert"}] : [];
+        // Below ground from alert 2: where the escape route of the network comes out (lot M).
+        const escape = souterrainHere()?.escape;
+        if (escape) search.push({x: escape.x, z: escape.z, label: escape.kind === "sortie" ? "Fuite · " + escape.label : "Repli · " + escape.label, tone: "lair"});
         const closed = worldProfile ? new Set(islesCordonClosedV1(cordonRules, cordonStage)) : new Set<string>();
         setMapMarks([...search, ...[...names].map(([label, e]) => closed.has(islandIds.get(label) ?? "")
           ? {x: e.x / e.n, z: e.z / e.n, label: label + " · " + cordonRules.text.closed, tone: "closed" as const} : {x: e.x / e.n, z: e.z / e.n, label, tone: "site" as const}),
@@ -4689,6 +4846,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
         forceWeather: (type: string | null) => { qaWeather = type; return type; },
+        /** ISLES-LOT-D (QA): the season under way, the ground under the hunter, and a play time to jump to (seconds of the seasons). */
+        saison: () => ({...islesSaisonAtV1(saisonsRules, saisonSeconds), seconds: saisonSeconds, sol, solEffet}),
+        setSaisonSeconds: (value: number) => { if (Number.isFinite(value) && value >= 0) saisonSeconds = Math.min(1e9, value); return saisonSeconds; },
         quietCordon: (on: boolean) => { qaQuietCordon = on; return on; },
         // A predator near the hunter starts its chase of the nearest prey it hunts (recipe: the chase is rare to meet).
         forceChase: (radius = 160) => {
@@ -4747,6 +4907,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         entrances: () => entrances.map(item => ({place: item.place.id, kind: item.place.kind, label: item.label, x: item.x, z: item.z})),
         inside: () => inside ? {...inside} : null,
         doorway: () => passDoorway(),
+        // The networks V2 (lot M): the ways in, the passage within reach and the state below ground (recipe).
+        souterrains: () => ({accesses: souterrainAccesses.length, near: souterrainPassage(), here: souterrainHere()}),
         // Forces an event of `events.forceable` from now (recipe).
         event: (id: string) => { if (living) { living.forcedEvents = {...living.forcedEvents, [id]: worldHour()}; realtime?.send({type: "event", id}); } },
         // The room of the hunt with others (recipe and tests).
@@ -4880,6 +5042,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     }
     return () => {
       stopped = true;
+      souterrainFade?.remove();
       onRemoteChange=()=>{};
       prepareAtRack.current = () => {};
       window.clearTimeout(mapTimer);
