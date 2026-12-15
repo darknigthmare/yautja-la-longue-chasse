@@ -1,0 +1,56 @@
+{
+ "note": "Souterrains V2 (lot M, décision LD6) : réseaux logiques par île, choisis selon le biome et le tampon de chaque zone, générés de façon déterministe par islesSouterrainsV2.ts. Distances en mètres, profondeurs en mètres sous la surface, lumière et chaleur ambiante de 0 à 1. Les lieux en tuiles existants (grottes, tunnels de lave, métro, égouts, intérieurs) sont rattachés par `links`.",
+ "version": 2,
+ "kinds": {
+  "egouts": {"label": "Égouts", "accessTypes": ["bouche d’égout", "escalier de service", "déversoir"], "depth": [4, 9], "light": 0.05, "ambientHeat": 0.2, "floodable": 1, "floodMaxMeters": 2.5, "fauna": ["rats", "blattes", "alligator"], "caches": 1, "maxLinkMeters": 4500},
+  "parking": {"label": "Parking souterrain", "accessTypes": ["rampe", "escalier", "ascenseur en panne"], "depth": [3, 12], "light": 0.4, "ambientHeat": 0.2, "floodable": 0.7, "floodMaxMeters": 1.8, "fauna": ["rats", "chats-harets"], "caches": 1, "maxLinkMeters": 1200},
+  "mine": {"label": "Mine et galeries", "accessTypes": ["puits de mine", "descenderie"], "depth": [15, 60], "light": 0.03, "ambientHeat": 0.3, "floodable": 0.5, "floodMaxMeters": 3, "fauna": ["chauves-souris", "serpents", "rats"], "caches": 2, "maxLinkMeters": 3000},
+  "galerie": {"label": "Galeries techniques industrielles", "accessTypes": ["trappe de visite", "escalier de quai", "puits technique"], "depth": [4, 14], "light": 0.1, "ambientHeat": 0.35, "floodable": 0.5, "floodMaxMeters": 2, "fauna": ["rats", "blattes"], "caches": 1, "maxLinkMeters": 3000},
+  "karst": {"label": "Grottes karstiques", "accessTypes": ["porche", "aven"], "depth": [6, 40], "light": 0, "ambientHeat": 0.1, "floodable": 0.9, "floodMaxMeters": 3, "fauna": ["chauves-souris", "araignees-cavernicoles", "salamandres"], "caches": 2, "maxLinkMeters": 3000},
+  "bunker": {"label": "Bunker militaire", "accessTypes": ["trappe blindée", "escalier bétonné", "bouche d’aération"], "depth": [8, 25], "light": 0.2, "ambientHeat": 0.2, "floodable": 0, "floodMaxMeters": 0, "fauna": ["rats"], "caches": 1, "maxLinkMeters": 2500, "guarded": true},
+  "service": {"label": "Tunnels de service", "accessTypes": ["escalier de service", "puits technique", "trappe de visite"], "depth": [3, 10], "light": 0.15, "ambientHeat": 0.3, "floodable": 0.3, "floodMaxMeters": 1.5, "fauna": ["rats", "blattes"], "caches": 1, "maxLinkMeters": 3000},
+  "laves": {"label": "Tunnels de lave", "accessTypes": ["bouche de tunnel", "effondrement de voûte"], "depth": [5, 30], "light": 0.12, "ambientHeat": 0.9, "floodable": 0, "floodMaxMeters": 0, "fauna": ["chauves-souris"], "caches": 1, "maxLinkMeters": 4000}
+ },
+ "stamps": {
+  "city": "egouts", "town": "egouts", "suburb": "egouts",
+  "parking": "parking", "mall": "parking", "stadium": "parking", "racetrack": "parking",
+  "mine": "mine",
+  "industrial": "galerie", "port": "galerie", "refinery": "galerie",
+  "airport": "service", "construction": "service", "fair": "service", "waterpark": "service", "geothermal": "service",
+  "military-base": "bunker", "prison": "bunker", "polar-station": "bunker", "quarantine-wall": "bunker", "argos-camp": "bunker"
+ },
+ "biomeKinds": {"volcan": "laves"},
+ "karstBiomes": ["forêt de pins", "désert", "lande", "tropical", "jungle", "méditerranéen", "savane"],
+ "noUndergroundBiomes": ["marais", "mangroves et récifs"],
+ "isletBiomes": {"ironhook": "militaire", "blackrock": "pénitentiaire"},
+ "zoneOverrides": {"3.2": "laves", "4.10": "service", "6.9": "egouts", "2.6": null, "I.2": "bunker", "I.3": "bunker"},
+ "forbiddenStamps": ["military-base", "prison", "polar-station", "quarantine-wall", "argos-camp"],
+ "maxZonesPerNetwork": 4,
+ "accessRadius": [40, 160],
+ "accessesPerZone": [1, 2],
+ "links": [
+  {"place": "egouts-downtown", "island": "calder", "kind": "egouts", "zone": "4.1"},
+  {"place": "calder-metro-downtown", "island": "calder", "kind": "egouts", "zone": "4.1"},
+  {"place": "calder-metro-midtown", "island": "calder", "kind": "egouts", "zone": "4.3"},
+  {"place": "calder-metro-riverside", "island": "calder", "kind": "egouts", "zone": "4.8"},
+  {"place": "egouts-maple-hollow", "island": "hollowpine", "kind": "egouts", "zone": "2.4"},
+  {"place": "ember-lava-tubes", "island": "ember", "kind": "laves", "zone": "3.1"},
+  {"place": "verdant-caves", "island": "verdant", "kind": "karst", "zone": "9.8"},
+  {"place": "redmesa-underground", "island": "redmesa", "kind": "karst", "zone": "1S.6"},
+  {"place": "blackrock-prison", "island": "blackrock", "kind": "bunker", "zone": "B.1"}
+ ],
+ "shortcut": {"maxRatio": 1.5, "minSurfaceMeters": 200},
+ "alert": {"escapeMinLevel": 2, "avoidMeters": 150},
+ "vision": {"thermalBelowLight": 0.3, "hotAbove": 0.6, "humanSightAtDark": 0.15},
+ "flood": {"weather": {"pluie": 0.4, "orage": 0.8, "tempete": 1}, "wadeMax": 0.6, "swimMax": 1.4},
+ "fauna": {
+  "rats": {"label": "rats", "warm": true, "danger": 0, "group": [6, 20]},
+  "blattes": {"label": "blattes", "warm": false, "danger": 0, "group": [30, 80]},
+  "alligator": {"label": "alligator des égouts", "warm": false, "danger": 2, "group": [1, 1]},
+  "chats-harets": {"label": "chats harets", "warm": true, "danger": 0, "group": [1, 4]},
+  "chauves-souris": {"label": "chauves-souris", "warm": true, "danger": 0, "group": [20, 60]},
+  "serpents": {"label": "serpents", "warm": false, "danger": 1, "group": [1, 3]},
+  "araignees-cavernicoles": {"label": "araignées cavernicoles", "warm": false, "danger": 0, "group": [5, 15]},
+  "salamandres": {"label": "salamandres aveugles", "warm": false, "danger": 0, "group": [2, 8]}
+ }
+}
