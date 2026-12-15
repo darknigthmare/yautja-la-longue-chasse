@@ -1,0 +1,2198 @@
+{
+ "note": "Lot R (15 décembre 2026) : missions scénarisées par île (docs/campagne/ISLES_LOT_R_MISSIONS_ILES_20261215.md), au format de islesMissionsV1.json. Champs ajoutés, tous optionnels : `discover` (repère Bio-mask LD10 : zone, offset en mètres, radius, cue, read ; la mission démarre quand le chasseur, masque en vision, presse G au repère), `when` (météo `weather` ou saison `season` requises pour la découvrir, LD8), `signature` (proie signature de l'île, LD7), `palier` (durée GD7 : ordinaire ou grande), `fil` (argos, hale ou bad-blood), `lieu` (type de lieu construit de islesBuiltPlacesV1.json ou id d'un lieu souterrain). Étape `prey` : une bête de l'espèce tuée sur l'île (count). Objectifs `blade` (proie ou cible achevée à la lame) et `noMassacre` (au plus `max` morts hors cible), GD10.",
+ "discovery": {
+  "cueMeters": 140,
+  "color": "#e9d27a"
+ },
+ "list": [
+  {
+   "id": "I-IL-GH-01",
+   "title": "La meute du mur",
+   "island": "grayhaven",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "Derrière le mur de quarantaine, une meute de chairs tordues sort du site de l'incident. ARGOS la laisse vivre pour l'étudier.",
+   "signature": "mutant",
+   "palier": "ordinaire",
+   "fil": "argos",
+   "lieu": "quarantine-wall",
+   "night": true,
+   "discover": {
+    "zone": "1N.2",
+    "offset": [
+     30,
+     -20
+    ],
+    "radius": 25,
+    "cue": "Griffures fraîches au pied d'un mirador",
+    "read": "Des griffures sur le béton du mur, encore chaudes au balayage. La meute passe ici à chaque nuit."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "1N.3",
+     "radius": 80,
+     "text": "Entrer dans le site de l'incident, sous les cendres."
+    },
+    {
+     "kind": "clue",
+     "zone": "1N.3",
+     "offset": [
+      -25,
+      15
+     ],
+     "radius": 10,
+     "text": "Lire la balise ARGOS plantée dans une carcasse (G).",
+     "read": "Une balise de suivi ARGOS, cousue dans la chair. Ils comptent les mutants comme du bétail."
+    },
+    {
+     "kind": "prey",
+     "zone": "1N.3",
+     "species": "mutant",
+     "count": 2,
+     "text": "Abattre deux mutants de la meute."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 900,
+    "codex": "La meute balisée"
+   }
+  },
+  {
+   "id": "I-IL-GH-02",
+   "title": "Le pillard de l'étui",
+   "island": "grayhaven",
+   "opens": {
+    "after": "I-MP-05"
+   },
+   "brief": "Le reçu de Moreau nomme un pillard du port d'Ashgrove. Il a dépouillé un des nôtres. Il ne vendra plus rien.",
+   "signature": "mutant",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "harbor",
+   "discover": {
+    "zone": "1N.6",
+    "offset": [
+     -30,
+     25
+    ],
+    "radius": 25,
+    "cue": "Odeur de métal du clan sur un quai",
+    "read": "Une trace de sang vert séché sur une bitte d'amarrage. Le pillard a gardé un trophée qui n'est pas à lui."
+   },
+   "population": {
+    "1N.6": {
+     "day": {
+      "charognard": 2
+     },
+     "night": {
+      "charognard": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "1N.6",
+     "radius": 70,
+     "text": "Rejoindre les quais du port d'Ashgrove."
+    },
+    {
+     "kind": "listen",
+     "zone": "1N.6",
+     "radius": 40,
+     "seconds": 8,
+     "text": "Écouter les pillards marchander, caché.",
+     "read": "« Le masque vaut plus que le reste. Hale paie en liquide. »"
+    },
+    {
+     "kind": "target",
+     "zone": "1N.6",
+     "type": "charognard",
+     "text": "Tuer le pillard qui porte le masque volé."
+    },
+    {
+     "kind": "clue",
+     "zone": "1N.6",
+     "offset": [
+      12,
+      -8
+     ],
+     "radius": 8,
+     "text": "Reprendre le masque du guerrier mort (G).",
+     "read": "Le masque d'un chasseur tombé, rayé de marques d'honneur. Il rentrera au vaisseau."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 1300,
+    "codex": "Le masque repris"
+   }
+  },
+  {
+   "id": "I-IL-RM-01",
+   "title": "Le puma des canyons",
+   "island": "redmesa",
+   "opens": {
+    "reputation": 1
+   },
+   "brief": "Un vieux puma règne sur les canyons. La tempête de sable efface les odeurs : c'est l'heure où il chasse, et où l'on peut le chasser.",
+   "signature": "puma",
+   "palier": "ordinaire",
+   "when": {
+    "weather": [
+     "tempete-de-sable",
+     "clair",
+     "canicule"
+    ]
+   },
+   "discover": {
+    "zone": "1S.1",
+    "offset": [
+     40,
+     10
+    ],
+    "radius": 25,
+    "cue": "Une carcasse de mouflon traînée sous une corniche",
+    "read": "Une carcasse de mouflon, la nuque brisée d'un seul coup. Le puma est grand et il est vieux."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "1S.1",
+     "radius": 90,
+     "text": "Descendre dans les canyons."
+    },
+    {
+     "kind": "reach",
+     "zone": "1S.1",
+     "radius": 120,
+     "minAltitude": 40,
+     "text": "Prendre une corniche haute pour voir sans être vu."
+    },
+    {
+     "kind": "prey",
+     "zone": "1S.1",
+     "species": "puma",
+     "text": "Abattre le puma des canyons."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 800,
+    "codex": "Le puma des canyons"
+   }
+  },
+  {
+   "id": "I-IL-RM-02",
+   "title": "Le dépôt sous la mesa",
+   "island": "redmesa",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Sous le désert, des hommes en treillis déplacent des caisses marquées ARGOS. Quelque chose y respire encore.",
+   "signature": "puma",
+   "palier": "ordinaire",
+   "fil": "argos",
+   "lieu": "redmesa-underground",
+   "discover": {
+    "zone": "1S.6",
+    "offset": [
+     0,
+     30
+    ],
+    "radius": 25,
+    "cue": "Chaleur d'un groupe électrogène dans une faille",
+    "read": "Une faille qui souffle de l'air chaud et de l'huile. Les galeries ont été rouvertes."
+   },
+   "population": {
+    "1S.6": {
+     "day": {
+      "militaire": 2
+     },
+     "night": {
+      "militaire": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "1S.6",
+     "place": "redmesa-underground",
+     "radius": 6,
+     "text": "Entrer dans les sous-sols du désert (G à l'entrée)."
+    },
+    {
+     "kind": "clue",
+     "zone": "1S.6",
+     "place": "redmesa-underground",
+     "radius": 6,
+     "text": "Lire le registre des caisses (G).",
+     "read": "« Lot 9 : spécimens vivants, transfert Steelwater. » Signé d'un sigle ARGOS."
+    },
+    {
+     "kind": "target",
+     "zone": "1S.6",
+     "type": "militaire",
+     "spare": true,
+     "text": "Trouver l'officier du dépôt : le tuer, ou l'épargner (G à son contact).",
+     "spared": "L'officier lève les mains : « Le hangar caché de Steelwater. Tout part de là. »"
+    },
+    {
+     "kind": "leave",
+     "zone": "1S.6",
+     "meters": 250,
+     "text": "Remonter à l'air libre."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    },
+    {
+     "kind": "alertMax",
+     "level": 2,
+     "text": "Alerte au plus à 2."
+    }
+   ],
+   "reward": {
+    "honor": 1200,
+    "codex": "Le registre du lot 9"
+   }
+  },
+  {
+   "id": "I-IL-HP-01",
+   "title": "L'ours de la scierie",
+   "island": "hollowpine",
+   "opens": {
+    "reputation": 1
+   },
+   "brief": "Un ours brun a pris la forêt de pins pour la sienne. Les bûcherons n'y vont plus. Lui ne fuit personne.",
+   "signature": "ours-brun",
+   "palier": "ordinaire",
+   "lieu": "sawmill",
+   "discover": {
+    "zone": "2.1",
+    "offset": [
+     -35,
+     20
+    ],
+    "radius": 25,
+    "cue": "Écorce lacérée à hauteur de tête",
+    "read": "Un pin griffé à deux mètres du sol. Le marquage d'un mâle qui ne cède pas son territoire."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "2.1",
+     "radius": 90,
+     "text": "Suivre les marques dans la forêt de pins."
+    },
+    {
+     "kind": "clue",
+     "zone": "2.1",
+     "offset": [
+      30,
+      30
+     ],
+     "radius": 10,
+     "text": "Lire la piste dans la boue (G).",
+     "read": "Des empreintes larges comme un masque. Il est passé à l'aube, vers le lac."
+    },
+    {
+     "kind": "prey",
+     "zone": "2.1",
+     "species": "ours-brun",
+     "text": "Affronter l'ours brun."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 850,
+    "codex": "L'ours de la scierie"
+   }
+  },
+  {
+   "id": "I-IL-HP-02",
+   "title": "Le collet de Harvest Flats",
+   "island": "hollowpine",
+   "opens": {
+    "reputation": 3
+   },
+   "brief": "Un braconnier pose des collets empoisonnés autour des fermes. Il tue sans regarder ce qu'il tue.",
+   "signature": "ours-brun",
+   "palier": "ordinaire",
+   "lieu": "farm",
+   "discover": {
+    "zone": "2.7",
+    "offset": [
+     25,
+     -30
+    ],
+    "radius": 25,
+    "cue": "Un collet d'acier, l'appât empoisonné",
+    "read": "Un collet rouillé, un appât qui sent l'amer. Un faon y est mort sans que personne le reprenne."
+   },
+   "steps": [
+    {
+     "kind": "clue",
+     "zone": "2.7",
+     "offset": [
+      -20,
+      10
+     ],
+     "radius": 10,
+     "text": "Relever un second collet (G).",
+     "read": "Le même nœud, la même main. Il revient relever ses pièges au crépuscule."
+    },
+    {
+     "kind": "hold",
+     "zone": "2.7",
+     "offset": [
+      0,
+      0
+     ],
+     "radius": 12,
+     "seconds": 6,
+     "text": "Attendre à l'affût près des pièges (maintenir G)."
+    },
+    {
+     "kind": "target",
+     "zone": "2.7",
+     "type": "braconnier",
+     "text": "Prendre le braconnier."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 900,
+    "codex": "Le poseur de collets"
+   }
+  },
+  {
+   "id": "I-IL-HP-03",
+   "title": "Traces dans la neige",
+   "island": "hollowpine",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Au-dessus du lac, la neige garde tout. Une meute de loups y suit un chasseur engagé par Hale. Qui chasse qui ?",
+   "signature": "ours-brun",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "lake",
+   "when": {
+    "season": [
+     "hiver",
+     "automne"
+    ]
+   },
+   "discover": {
+    "zone": "2.2",
+    "offset": [
+     60,
+     -40
+    ],
+    "radius": 25,
+    "cue": "Empreintes de loups et de bottes, mêlées",
+    "read": "Des empreintes de bottes, et les loups qui les suivent. Dans la neige, rien ne se cache longtemps."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "2.2",
+     "radius": 100,
+     "minAltitude": 60,
+     "text": "Monter au-dessus du lac, dans la neige."
+    },
+    {
+     "kind": "prey",
+     "zone": "2.2",
+     "species": "loup",
+     "text": "Abattre le loup de tête de la meute."
+    },
+    {
+     "kind": "target",
+     "zone": "2.2",
+     "type": "chasseur",
+     "spare": true,
+     "text": "Rattraper le chasseur de Hale : le tuer ou l'épargner (G).",
+     "spared": "Il jette son fusil dans la neige : « Hale paie double pour ta tête. Je rentre chez moi. »"
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1150,
+    "codex": "Les deux meutes"
+   }
+  },
+  {
+   "id": "I-IL-EM-01",
+   "title": "Les tubes de lave",
+   "island": "ember",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "Sous le volcan, des salamandres géantes vivent dans la chaleur. ARGOS y a posé des capteurs ; quelqu'un a nourri les bêtes.",
+   "signature": "salamandre",
+   "palier": "ordinaire",
+   "fil": "argos",
+   "lieu": "ember-lava-tubes",
+   "discover": {
+    "zone": "3.1",
+    "offset": [
+     20,
+     25
+    ],
+    "radius": 25,
+    "cue": "Chaleur anormale d'un tube de lave",
+    "read": "Au balayage, l'entrée d'un tube brille comme une forge. Des câbles y descendent."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "3.1",
+     "place": "ember-lava-tubes",
+     "radius": 6,
+     "text": "Descendre dans les tubes de lave (G à l'entrée)."
+    },
+    {
+     "kind": "clue",
+     "zone": "3.1",
+     "place": "ember-lava-tubes",
+     "radius": 6,
+     "text": "Arracher un capteur ARGOS (G).",
+     "read": "Un capteur sismique, détourné : il enregistre les battements de cœur, pas la terre."
+    },
+    {
+     "kind": "prey",
+     "zone": "3.1",
+     "species": "salamandre",
+     "text": "Abattre la grande salamandre des tubes."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 950,
+    "codex": "Le capteur détourné"
+   }
+  },
+  {
+   "id": "I-IL-EM-02",
+   "title": "Sous les cendres de Sulfur Springs",
+   "island": "ember",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Quand les cendres tombent, un contrebandier fait passer des caisses par les bains. La vue thermique y voit mal ; lui aussi.",
+   "signature": "salamandre",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "geothermal",
+   "when": {
+    "weather": [
+     "cendres",
+     "brouillard",
+     "pluie",
+     "clair"
+    ]
+   },
+   "discover": {
+    "zone": "3.2",
+    "offset": [
+     -30,
+     -20
+    ],
+    "radius": 25,
+    "cue": "Une caisse froide parmi les vapeurs",
+    "read": "Une caisse plus froide que la vapeur autour. On l'a posée là il y a moins d'une heure."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "3.2",
+     "radius": 70,
+     "text": "Gagner les bains de Sulfur Springs."
+    },
+    {
+     "kind": "clue",
+     "zone": "3.2",
+     "offset": [
+      15,
+      10
+     ],
+     "radius": 10,
+     "text": "Ouvrir la caisse (G).",
+     "read": "Des pièges à mâchoires, taillés pour une bête de deux mètres. Commande de Hale."
+    },
+    {
+     "kind": "target",
+     "zone": "3.2",
+     "type": "contrebandier",
+     "text": "Prendre le contrebandier."
+    },
+    {
+     "kind": "leave",
+     "zone": "3.2",
+     "meters": 200,
+     "text": "Quitter les bains avant la relève."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1000,
+    "codex": "Les pièges de Hale"
+   }
+  },
+  {
+   "id": "I-IL-CA-01",
+   "title": "La ligne morte",
+   "island": "calder",
+   "opens": {
+    "reputation": 3
+   },
+   "brief": "Une galerie de service du métro est fermée depuis des années. Des hommes y descendent chaque nuit, armés.",
+   "signature": "puma",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "calder-metro-service",
+   "night": true,
+   "discover": {
+    "zone": "4.3",
+    "offset": [
+     20,
+     -15
+    ],
+    "radius": 25,
+    "cue": "Grille de service forcée, odeur d'huile",
+    "read": "Une grille forcée, des traces de bottes. Le métro de Midtown cache une voie qu'aucun plan ne montre."
+   },
+   "population": {
+    "4.3": {
+     "day": {
+      "gangster-docks": 2
+     },
+     "night": {
+      "gangster-docks": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "4.3",
+     "place": "calder-metro-service",
+     "radius": 6,
+     "text": "Entrer dans la galerie de service (G à l'accès)."
+    },
+    {
+     "kind": "clue",
+     "zone": "4.3",
+     "place": "calder-metro-service",
+     "radius": 6,
+     "text": "Fouiller le poste des hommes (G).",
+     "read": "Des plans de la tour Hale, l'ascenseur privé entouré de rouge."
+    },
+    {
+     "kind": "target",
+     "zone": "4.3",
+     "type": "gangster-docks",
+     "text": "Prendre le chef de l'équipe."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "alertMax",
+     "level": 1,
+     "text": "Alerte au plus à 1."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1100,
+    "codex": "La voie sans plan"
+   }
+  },
+  {
+   "id": "I-IL-CA-02",
+   "title": "Le puma du barrage",
+   "island": "calder",
+   "opens": {
+    "reputation": 1
+   },
+   "brief": "Au nord de la ville, un puma descend des collines jusqu'au barrage. La ville le croit légende.",
+   "signature": "puma",
+   "palier": "ordinaire",
+   "lieu": "lake",
+   "discover": {
+    "zone": "4.9",
+    "offset": [
+     30,
+     40
+    ],
+    "radius": 25,
+    "cue": "Poils accrochés au grillage du barrage",
+    "read": "Des poils fauves au grillage, une odeur de chat. Il passe par la crête, au-dessus du lac."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "4.9",
+     "radius": 110,
+     "text": "Monter aux collines du nord."
+    },
+    {
+     "kind": "prey",
+     "zone": "4.9",
+     "species": "puma",
+     "text": "Abattre le puma du barrage."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 750,
+    "codex": "Le puma du barrage"
+   }
+  },
+  {
+   "id": "I-IL-CA-03",
+   "title": "Le brouillard d'Old Harbor",
+   "island": "calder",
+   "opens": {
+    "reputation": 5
+   },
+   "brief": "La nuit, le brouillard monte du port. Un tueur d'Old Harbor se sert de lui pour tuer des dockers. Il se croit seul à voir dedans.",
+   "signature": "puma",
+   "palier": "ordinaire",
+   "lieu": "harbor",
+   "night": true,
+   "when": {
+    "weather": [
+     "brouillard",
+     "pluie",
+     "clair",
+     "orage"
+    ]
+   },
+   "discover": {
+    "zone": "4.2",
+    "offset": [
+     -20,
+     30
+    ],
+    "radius": 25,
+    "cue": "Une flaque chaude près d'un entrepôt",
+    "read": "Du sang humain, frais, sur le quai. Le tueur choisit ceux qui ne peuvent pas se défendre."
+   },
+   "steps": [
+    {
+     "kind": "listen",
+     "zone": "4.2",
+     "radius": 40,
+     "seconds": 8,
+     "text": "Écouter le port dans le brouillard.",
+     "read": "Un pas lourd, un sifflement. Il chasse. Mal."
+    },
+    {
+     "kind": "target",
+     "zone": "4.2",
+     "type": "gangster-docks",
+     "text": "Affronter le tueur du port, face à face."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1050,
+    "codex": "Le tueur du brouillard"
+   }
+  },
+  {
+   "id": "I-IL-SW-01",
+   "title": "L'abattoir",
+   "island": "steelwater",
+   "opens": {
+    "reputation": 3
+   },
+   "brief": "À l'usine de viande, on ne découpe pas que du bœuf. Des cages arrivent la nuit, et des fauves en sortent pour être vendus.",
+   "signature": "chien-de-garde",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "factory",
+   "night": true,
+   "discover": {
+    "zone": "5.3",
+    "offset": [
+     25,
+     20
+    ],
+    "radius": 25,
+    "cue": "Grilles de cage encore tièdes",
+    "read": "Des cages vides, encore chaudes. Ce qu'elles portaient est vivant, et en colère."
+   },
+   "population": {
+    "5.3": {
+     "day": {
+      "vigile": 2
+     },
+     "night": {
+      "vigile": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "5.3",
+     "radius": 70,
+     "text": "Entrer dans le quartier des usines."
+    },
+    {
+     "kind": "clue",
+     "zone": "5.3",
+     "offset": [
+      -15,
+      10
+     ],
+     "radius": 10,
+     "text": "Lire le bordereau des cages (G).",
+     "read": "« Lot 9, Redmesa. Livraison Halcyon Cay. » Le même lot, la même route."
+    },
+    {
+     "kind": "target",
+     "zone": "5.3",
+     "type": "contrebandier",
+     "text": "Prendre le contremaître du trafic."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1000,
+    "codex": "Le bordereau du lot 9"
+   }
+  },
+  {
+   "id": "I-IL-SW-02",
+   "title": "Le hangar caché",
+   "island": "steelwater",
+   "opens": {
+    "reputation": 5
+   },
+   "brief": "Sur l'île du hangar, ARGOS garde ce que le lot 9 est devenu. Les fumées couvrent l'approche.",
+   "signature": "chien-de-garde",
+   "palier": "grande",
+   "fil": "argos",
+   "lieu": "airfield",
+   "night": true,
+   "discover": {
+    "zone": "5.10",
+    "offset": [
+     -25,
+     -25
+    ],
+    "radius": 25,
+    "cue": "Un câble chaud sous le sable",
+    "read": "Un câble enterré qui chauffe. Il nourrit quelque chose de grand."
+   },
+   "population": {
+    "5.10": {
+     "day": {
+      "argos": 3
+     },
+     "night": {
+      "argos": 3
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "5.10",
+     "radius": 60,
+     "text": "Gagner l'île du hangar caché."
+    },
+    {
+     "kind": "hold",
+     "zone": "5.10",
+     "offset": [
+      0,
+      0
+     ],
+     "radius": 10,
+     "seconds": 8,
+     "text": "Ouvrir la porte du hangar sans bruit (maintenir G)."
+    },
+    {
+     "kind": "clue",
+     "zone": "5.10",
+     "offset": [
+      8,
+      0
+     ],
+     "radius": 8,
+     "text": "Lire le dossier du lot 9 (G).",
+     "read": "Des yeux de l'Ooman en blouse : « Spécimens conditionnés pour la chasse privée. Client : H. »"
+    },
+    {
+     "kind": "leave",
+     "zone": "5.10",
+     "meters": 250,
+     "text": "Partir avant que la garde ARGOS ne revienne."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "alertMax",
+     "level": 1,
+     "text": "Alerte au plus à 1."
+    }
+   ],
+   "reward": {
+    "honor": 1500,
+    "codex": "Le dossier du lot 9"
+   }
+  },
+  {
+   "id": "I-IL-EB-01",
+   "title": "Le fauve de l'orage",
+   "island": "eastbank",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "L'orage a ouvert les cages du zoo. Un grand fauve rôde dans le parc vide. Les Oomans veulent l'abattre de loin ; lui mérite mieux.",
+   "signature": "fauve-du-zoo",
+   "palier": "ordinaire",
+   "lieu": "zoo",
+   "when": {
+    "weather": [
+     "orage",
+     "pluie",
+     "clair"
+    ]
+   },
+   "discover": {
+    "zone": "6.2",
+    "offset": [
+     30,
+     -10
+    ],
+    "radius": 25,
+    "cue": "Une cage ouverte, la serrure arrachée",
+    "read": "La serrure n'a pas sauté : on l'a ouverte. Quelqu'un voulait voir le fauve libre."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "6.2",
+     "radius": 90,
+     "text": "Entrer dans le parc du zoo."
+    },
+    {
+     "kind": "prey",
+     "zone": "6.2",
+     "species": "fauve-du-zoo",
+     "text": "Affronter le fauve échappé."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 800,
+    "codex": "Le fauve de l'orage"
+   }
+  },
+  {
+   "id": "I-IL-EB-02",
+   "title": "Le Bad Blood des collecteurs",
+   "island": "eastbank",
+   "opens": {
+    "reputation": 6
+   },
+   "brief": "Dans les collecteurs d'Eastbank, un renégat du clan tue des Oomans désarmés et laisse leurs crânes en offrande. C'est une honte pour le clan.",
+   "signature": "fauve-du-zoo",
+   "palier": "grande",
+   "fil": "bad-blood",
+   "night": true,
+   "discover": {
+    "zone": "6.9",
+    "offset": [
+     0,
+     20
+    ],
+    "radius": 25,
+    "cue": "Un crâne ooman posé sur une bouche d'égout",
+    "read": "Un crâne sans honneur : pas une arme près de lui. Le Bad Blood laisse ses marques pour qu'on le trouve."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "6.9",
+     "radius": 40,
+     "text": "Descendre vers les collecteurs."
+    },
+    {
+     "kind": "clue",
+     "zone": "6.9",
+     "offset": [
+      15,
+      -10
+     ],
+     "radius": 8,
+     "text": "Lire les marques du renégat (G).",
+     "read": "Les marques d'un clan, griffées à l'envers. Il ne chasse plus : il tue."
+    },
+    {
+     "kind": "target",
+     "zone": "6.9",
+     "type": "bad-blood",
+     "text": "Affronter le Bad Blood en duel."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 0,
+     "text": "Pas plus de 0 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1800,
+    "codex": "Le renégat des collecteurs"
+   }
+  },
+  {
+   "id": "I-IL-HL-01",
+   "title": "Le grand cerf de la lande",
+   "island": "highland",
+   "opens": {
+    "reputation": 1
+   },
+   "brief": "Un cerf des landes aux bois immenses traverse la lande dans le brouillard. Les bergers disent qu'il ne se laisse pas approcher.",
+   "signature": "cerf-des-landes",
+   "palier": "ordinaire",
+   "lieu": "croft",
+   "when": {
+    "weather": [
+     "brouillard",
+     "pluie",
+     "clair"
+    ]
+   },
+   "discover": {
+    "zone": "7.1",
+    "offset": [
+     -40,
+     30
+    ],
+    "radius": 25,
+    "cue": "Un frottis de bois sur un muret",
+    "read": "L'écorce d'un muret de tourbe arrachée par des bois larges comme deux bras. Un vieux mâle."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "7.1",
+     "radius": 100,
+     "text": "Traverser la lande, à contre-vent."
+    },
+    {
+     "kind": "prey",
+     "zone": "7.1",
+     "species": "cerf-des-landes",
+     "text": "Abattre le grand cerf."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 700,
+    "codex": "Le grand cerf de la lande"
+   }
+  },
+  {
+   "id": "I-IL-HL-02",
+   "title": "Le feu du phare",
+   "island": "highland",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Le gardien du phare allume un feu qui n'est pas le sien. Des bateaux sans nom accostent sous les falaises.",
+   "signature": "cerf-des-landes",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "lighthouse",
+   "night": true,
+   "discover": {
+    "zone": "7.4",
+    "offset": [
+     20,
+     20
+    ],
+    "radius": 25,
+    "cue": "Une lampe à feu rouge cachée au pied du phare",
+    "read": "Une lampe rouge, tournée vers la mer. Un signal pour des contrebandiers."
+   },
+   "population": {
+    "7.4": {
+     "day": {
+      "contrebandier": 2
+     },
+     "night": {
+      "contrebandier": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "listen",
+     "zone": "7.2",
+     "radius": 50,
+     "seconds": 8,
+     "text": "Écouter sous les falaises, le vent couvre vos pas.",
+     "read": "« Les caisses pour Halcyon partent ce soir. Le vieux veut ses bêtes. »"
+    },
+    {
+     "kind": "target",
+     "zone": "7.4",
+     "type": "contrebandier",
+     "text": "Prendre le chef des contrebandiers au phare."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 950,
+    "codex": "Le feu du phare"
+   }
+  },
+  {
+   "id": "I-IL-HC-01",
+   "title": "La serre du manoir",
+   "island": "halcyon-cay",
+   "opens": {
+    "reputation": 5
+   },
+   "brief": "Le manoir de Hale a une serre que personne n'entretient plus. Ses vitres sont noires. Ce qu'elle cache vient du lot 9.",
+   "signature": "requin",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "halcyon-manor",
+   "discover": {
+    "zone": "8.1",
+    "offset": [
+     -25,
+     15
+    ],
+    "radius": 25,
+    "cue": "Une odeur de fauve sous les vitres",
+    "read": "Une odeur de bête captive et de chloroforme. Les caméras tournent toutes vers l'intérieur."
+   },
+   "population": {
+    "8.1": {
+     "day": {
+      "garde-prive": 3
+     },
+     "night": {
+      "garde-prive": 3
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "8.1",
+     "place": "halcyon-manor",
+     "radius": 6,
+     "text": "Entrer au manoir (G à la porte)."
+    },
+    {
+     "kind": "clue",
+     "zone": "8.1",
+     "place": "halcyon-manor",
+     "radius": 6,
+     "text": "Lire le carnet de chasse de Hale (G).",
+     "read": "« Ils viendront. Un trophée vivant vaut tous les crânes du monde. » Écrit de la main du vieux."
+    },
+    {
+     "kind": "leave",
+     "zone": "8.1",
+     "meters": 200,
+     "text": "Ressortir sans éveiller la garde."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "alertMax",
+     "level": 1,
+     "text": "Alerte au plus à 1."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 1400,
+    "codex": "Le carnet de Hale"
+   }
+  },
+  {
+   "id": "I-IL-HC-02",
+   "title": "La jungle privée",
+   "island": "halcyon-cay",
+   "opens": {
+    "reputation": 6
+   },
+   "brief": "Hale lâche ses invités armés dans sa jungle privée pour un safari. Leur guide sait ce qu'il fait. Les invités, non.",
+   "signature": "requin",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "manor",
+   "discover": {
+    "zone": "8.3",
+    "offset": [
+     30,
+     -25
+    ],
+    "radius": 25,
+    "cue": "Douilles neuves au pied d'un palmier",
+    "read": "Des douilles de calibre de safari, encore chaudes. Ils tirent sur tout ce qui bouge."
+   },
+   "population": {
+    "8.3": {
+     "day": {
+      "chasseur": 2
+     },
+     "night": {
+      "chasseur": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "8.3",
+     "radius": 80,
+     "text": "Entrer dans la jungle privée."
+    },
+    {
+     "kind": "target",
+     "zone": "8.3",
+     "type": "garde-prive",
+     "spare": true,
+     "text": "Trouver le guide de la chasse : le tuer, ou l'épargner (G).",
+     "spared": "Le guide baisse son arme : « Le vieux n'est plus à Calder. Il dort ici, sous la serre. »"
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1300,
+    "codex": "Le guide du safari"
+   }
+  },
+  {
+   "id": "I-IL-VD-01",
+   "title": "Le jaguar de la canopée",
+   "island": "verdant",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "Un jaguar noir chasse depuis la canopée. Le clan l'a déjà manqué deux fois. Il est digne.",
+   "signature": "jaguar",
+   "palier": "grande",
+   "lieu": "verdant-caves",
+   "discover": {
+    "zone": "9.8",
+    "offset": [
+     25,
+     25
+    ],
+    "radius": 25,
+    "cue": "Griffes sur un pont de corde",
+    "read": "Des marques de griffes sur une plateforme, à vingt mètres du sol. Il attaque d'en haut."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "9.8",
+     "radius": 90,
+     "minAltitude": 20,
+     "text": "Monter dans la canopée."
+    },
+    {
+     "kind": "reach",
+     "zone": "9.8",
+     "place": "verdant-caves",
+     "radius": 6,
+     "text": "Suivre sa piste jusqu'aux grottes (G à l'entrée)."
+    },
+    {
+     "kind": "prey",
+     "zone": "9.8",
+     "species": "jaguar",
+     "text": "Abattre le jaguar de la canopée."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 1700,
+    "codex": "Le jaguar de la canopée"
+   }
+  },
+  {
+   "id": "I-IL-VD-02",
+   "title": "Les cages du camp",
+   "island": "verdant",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "Le camp des braconniers remplit des cages pour un acheteur de l'archipel. Leur chef ne quitte jamais son fusil.",
+   "signature": "jaguar",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "camp",
+   "discover": {
+    "zone": "9.4",
+    "offset": [
+     -30,
+     15
+    ],
+    "radius": 25,
+    "cue": "Un tapir en cage, épuisé",
+    "read": "Un tapir en cage, la patte brisée. Sur la caisse : « Halcyon ». Le camp travaille pour Hale."
+   },
+   "population": {
+    "9.4": {
+     "day": {
+      "braconnier": 2
+     },
+     "night": {
+      "braconnier": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "clue",
+     "zone": "9.4",
+     "offset": [
+      10,
+      -10
+     ],
+     "radius": 8,
+     "text": "Ouvrir les cages (G).",
+     "read": "Les bêtes s'enfuient vers le fleuve. Le chef sort de sa tente, furieux."
+    },
+    {
+     "kind": "target",
+     "zone": "9.4",
+     "type": "braconnier",
+     "text": "Affronter le chef des braconniers."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 1000,
+    "codex": "Les cages ouvertes"
+   }
+  },
+  {
+   "id": "I-IL-VD-03",
+   "title": "Les fouilles d'ARGOS",
+   "island": "verdant",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Des archéologues creusent près de l'autel. Leurs gardes portent l'insigne d'ARGOS. Ils cherchent nos morts.",
+   "signature": "jaguar",
+   "palier": "ordinaire",
+   "fil": "argos",
+   "lieu": "dig",
+   "discover": {
+    "zone": "9.5",
+    "offset": [
+     20,
+     -30
+    ],
+    "radius": 25,
+    "cue": "Un fragment de lame du clan, déterré",
+    "read": "Une lame de clan, très ancienne, étiquetée par un Ooman. Ils pillent un lieu de mémoire."
+   },
+   "population": {
+    "9.5": {
+     "day": {
+      "argos": 2
+     },
+     "night": {
+      "argos": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "9.5",
+     "radius": 70,
+     "text": "Approcher des fouilles."
+    },
+    {
+     "kind": "clue",
+     "zone": "9.5",
+     "offset": [
+      -10,
+      10
+     ],
+     "radius": 8,
+     "text": "Lire l'étiquette de la caisse (G).",
+     "read": "« Artefact 14. Expédition Steelwater, hangar caché. » ARGOS emporte nos morts."
+    },
+    {
+     "kind": "target",
+     "zone": "9.5",
+     "type": "argos",
+     "spare": true,
+     "text": "Prendre le chef de la garde : le tuer, ou l'épargner (G).",
+     "spared": "Il lâche son arme : « On ne fait que creuser. Ils paient pour chaque pièce. »"
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1100,
+    "codex": "L'artefact 14"
+   }
+  },
+  {
+   "id": "I-IL-SO-01",
+   "title": "Le loup de la garrigue",
+   "island": "solana",
+   "opens": {
+    "reputation": 1
+   },
+   "brief": "Un loup solitaire tient la garrigue. La canicule brouille la vue thermique : il faut le lire à l'œil.",
+   "signature": "loup",
+   "palier": "ordinaire",
+   "lieu": "farm",
+   "when": {
+    "season": [
+     "ete",
+     "printemps",
+     "automne"
+    ]
+   },
+   "discover": {
+    "zone": "11.3",
+    "offset": [
+     30,
+     20
+    ],
+    "radius": 25,
+    "cue": "Une chèvre égorgée sous un olivier",
+    "read": "Une chèvre égorgée net. Le loup ne mange que le meilleur et laisse le reste."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "11.3",
+     "radius": 100,
+     "text": "Traverser la garrigue."
+    },
+    {
+     "kind": "prey",
+     "zone": "11.3",
+     "species": "loup",
+     "text": "Abattre le loup de la garrigue."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 750,
+    "codex": "Le loup de la garrigue"
+   }
+  },
+  {
+   "id": "I-IL-SO-02",
+   "title": "Les ruines antiques",
+   "island": "solana",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Parmi les colonnes tombées, des pilleurs vendent des pièces à des collectionneurs. L'un d'eux porte une arme du clan.",
+   "signature": "loup",
+   "palier": "ordinaire",
+   "lieu": "amphitheatre",
+   "night": true,
+   "discover": {
+    "zone": "11.4",
+    "offset": [
+     -20,
+     -20
+    ],
+    "radius": 25,
+    "cue": "Chaleur d'une arme du clan sous une colonne",
+    "read": "Au balayage, une signature que vous connaissez : une arme du clan, cachée sous une pierre."
+   },
+   "population": {
+    "11.4": {
+     "day": {
+      "contrebandier": 2
+     },
+     "night": {
+      "contrebandier": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "clue",
+     "zone": "11.4",
+     "offset": [
+      0,
+      0
+     ],
+     "radius": 10,
+     "text": "Reprendre l'arme cachée (G).",
+     "read": "Une lame courte, sans son porteur. Les pilleurs l'ont achetée à Grayhaven."
+    },
+    {
+     "kind": "target",
+     "zone": "11.4",
+     "type": "contrebandier",
+     "text": "Prendre le receleur."
+    },
+    {
+     "kind": "leave",
+     "zone": "11.4",
+     "meters": 200,
+     "text": "Quitter les ruines."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 950,
+    "codex": "La lame des ruines"
+   }
+  },
+  {
+   "id": "I-IL-SM-01",
+   "title": "Le vieux du bayou",
+   "island": "saltmarsh",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "Un alligator immense hante les bayous. L'eau partout trahit le camouflage : c'est lui qui voit le premier.",
+   "signature": "alligator",
+   "palier": "ordinaire",
+   "lieu": "stilt-village",
+   "when": {
+    "weather": [
+     "brouillard",
+     "pluie",
+     "clair"
+    ]
+   },
+   "discover": {
+    "zone": "12.1",
+    "offset": [
+     -30,
+     25
+    ],
+    "radius": 25,
+    "cue": "Un sillon d'eau sous les cyprès",
+    "read": "Un sillon large comme une barque, dans la vase. Le vieux est passé là à l'aube."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "12.1",
+     "radius": 90,
+     "text": "Entrer dans les bayous."
+    },
+    {
+     "kind": "hold",
+     "zone": "12.1",
+     "offset": [
+      20,
+      -10
+     ],
+     "radius": 15,
+     "seconds": 6,
+     "text": "Rester immobile dans les roseaux (maintenir G)."
+    },
+    {
+     "kind": "prey",
+     "zone": "12.1",
+     "species": "alligator",
+     "text": "Affronter le vieux du bayou."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 900,
+    "codex": "Le vieux du bayou"
+   }
+  },
+  {
+   "id": "I-IL-SM-02",
+   "title": "Les fûts de la raffinerie",
+   "island": "saltmarsh",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "La milice de la raffinerie enterre des fûts dans le delta. Les poissons meurent ; ARGOS paie la milice.",
+   "signature": "alligator",
+   "palier": "ordinaire",
+   "fil": "argos",
+   "lieu": "refinery",
+   "discover": {
+    "zone": "12.3",
+    "offset": [
+     25,
+     -20
+    ],
+    "radius": 25,
+    "cue": "Un fût marqué qui fuit dans l'eau",
+    "read": "Un fût qui fuit, l'eau morte autour. Le sigle ARGOS a été gratté."
+   },
+   "population": {
+    "12.3": {
+     "day": {
+      "milice": 2
+     },
+     "night": {
+      "milice": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "12.3",
+     "radius": 70,
+     "text": "Approcher de la raffinerie."
+    },
+    {
+     "kind": "clue",
+     "zone": "12.3",
+     "offset": [
+      -10,
+      10
+     ],
+     "radius": 8,
+     "text": "Lire le registre de la milice (G).",
+     "read": "« Résidus du lot 9. Ne pas ouvrir. Payé par A. »"
+    },
+    {
+     "kind": "target",
+     "zone": "12.3",
+     "type": "milice",
+     "text": "Prendre le chef de la milice."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noMassacre",
+     "max": 2,
+     "text": "Pas plus de 2 morts hors de la cible."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 1000,
+    "codex": "Les résidus du lot 9"
+   }
+  },
+  {
+   "id": "I-IL-FI-01",
+   "title": "L'ours de la banquise",
+   "island": "frost-isle",
+   "opens": {
+    "reputation": 4
+   },
+   "brief": "Sur le glacier, un ours polaire plus grand que tous les autres. Le froid tue le chasseur lent ; la neige garde chaque trace.",
+   "signature": "ours-polaire",
+   "palier": "grande",
+   "when": {
+    "weather": [
+     "neige",
+     "blizzard",
+     "clair",
+     "brouillard"
+    ]
+   },
+   "discover": {
+    "zone": "13.3",
+    "offset": [
+     40,
+     -30
+    ],
+    "radius": 25,
+    "cue": "Des traces larges dans la neige fraîche",
+    "read": "Des traces d'ours, larges comme un bouclier. La neige les garde : il est passé il y a peu."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "13.3",
+     "radius": 120,
+     "text": "Monter sur le glacier (attention au froid)."
+    },
+    {
+     "kind": "clue",
+     "zone": "13.3",
+     "offset": [
+      -30,
+      20
+     ],
+     "radius": 10,
+     "text": "Lire la piste dans la neige (G).",
+     "read": "Il traîne une patte. Une balle ARGOS, vieille d'un hiver. Il ne craint plus rien."
+    },
+    {
+     "kind": "prey",
+     "zone": "13.3",
+     "species": "ours-polaire",
+     "text": "Abattre l'ours de la banquise."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 1900,
+    "codex": "L'ours de la banquise"
+   }
+  },
+  {
+   "id": "I-IL-FI-02",
+   "title": "La station polaire",
+   "island": "frost-isle",
+   "opens": {
+    "reputation": 5
+   },
+   "brief": "La station polaire n'étudie pas la glace. Sous ses modules, ARGOS garde des carottes de glace où dorment des choses anciennes.",
+   "signature": "ours-polaire",
+   "palier": "ordinaire",
+   "fil": "argos",
+   "lieu": "polar-station",
+   "discover": {
+    "zone": "13.2",
+    "offset": [
+     -20,
+     20
+    ],
+    "radius": 25,
+    "cue": "Un module chauffé hors du plan de la station",
+    "read": "Un module chauffé, sans fenêtre, câblé à part. La station a un cœur caché."
+   },
+   "population": {
+    "13.2": {
+     "day": {
+      "argos": 2
+     },
+     "night": {
+      "argos": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "13.2",
+     "radius": 60,
+     "text": "Approcher de la station polaire."
+    },
+    {
+     "kind": "clue",
+     "zone": "13.2",
+     "offset": [
+      10,
+      10
+     ],
+     "radius": 8,
+     "text": "Lire le journal du module (G).",
+     "read": "« Échantillon de glace : tissu non terrestre, armure intacte. » Un des nôtres, gelé depuis un siècle."
+    },
+    {
+     "kind": "target",
+     "zone": "13.2",
+     "type": "argos",
+     "spare": true,
+     "text": "Prendre le chef de la station : le tuer, ou l'épargner (G).",
+     "spared": "Il recule : « On ne savait pas qu'il y en avait d'autres. On voulait juste comprendre. »"
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 1400,
+    "codex": "Le guerrier dans la glace"
+   }
+  },
+  {
+   "id": "I-IL-TG-01",
+   "title": "Le lion du point d'eau",
+   "island": "tallgrass",
+   "opens": {
+    "reputation": 2
+   },
+   "brief": "À la saison sèche, tout vient boire au même point d'eau. Un vieux lion y règne. Lui seul est digne.",
+   "signature": "lion",
+   "palier": "grande",
+   "lieu": "lake",
+   "when": {
+    "season": [
+     "ete",
+     "automne",
+     "printemps",
+     "hiver"
+    ]
+   },
+   "discover": {
+    "zone": "14.4",
+    "offset": [
+     30,
+     -20
+    ],
+    "radius": 25,
+    "cue": "Une carcasse de buffle, des traces de crinière",
+    "read": "Un buffle abattu par un seul fauve. Le roi du point d'eau ne partage pas."
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "14.4",
+     "radius": 90,
+     "text": "Approcher du point d'eau à contre-vent."
+    },
+    {
+     "kind": "hold",
+     "zone": "14.4",
+     "offset": [
+      -20,
+      20
+     ],
+     "radius": 15,
+     "seconds": 8,
+     "text": "Attendre dans les hautes herbes (maintenir G)."
+    },
+    {
+     "kind": "prey",
+     "zone": "14.4",
+     "species": "lion",
+     "text": "Affronter le lion du point d'eau."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "blade",
+     "text": "Achever la proie à la lame."
+    },
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    }
+   ],
+   "reward": {
+    "honor": 1800,
+    "codex": "Le lion du point d'eau"
+   }
+  },
+  {
+   "id": "I-IL-TG-02",
+   "title": "Le safari-camp",
+   "island": "tallgrass",
+   "opens": {
+    "reputation": 3
+   },
+   "brief": "Un chasseur de trophées tue les bêtes du safari pour leurs têtes et laisse la viande. Hale lui a payé le voyage.",
+   "signature": "lion",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "ranch",
+   "discover": {
+    "zone": "14.3",
+    "offset": [
+     -25,
+     25
+    ],
+    "radius": 25,
+    "cue": "Têtes coupées sous une bâche",
+    "read": "Des têtes de zèbres et d'antilopes, la viande abandonnée aux vautours. Un chasseur sans honneur."
+   },
+   "population": {
+    "14.3": {
+     "day": {
+      "chasseur": 1
+     },
+     "night": {
+      "chasseur": 1
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "14.3",
+     "radius": 70,
+     "text": "Entrer au safari-camp."
+    },
+    {
+     "kind": "target",
+     "zone": "14.3",
+     "type": "chasseur",
+     "text": "Affronter le chasseur de trophées."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    },
+    {
+     "kind": "noMassacre",
+     "max": 1,
+     "text": "Pas plus de 1 mort hors de la cible."
+    }
+   ],
+   "reward": {
+    "honor": 950,
+    "codex": "Le chasseur sans honneur"
+   }
+  },
+  {
+   "id": "I-IL-TG-03",
+   "title": "L'aérodrome de brousse",
+   "island": "tallgrass",
+   "opens": {
+    "reputation": 5
+   },
+   "brief": "Un avion de brousse se pose de nuit avec des caisses pour Halcyon Cay. Le pilote ne sait pas ce qu'il transporte.",
+   "signature": "lion",
+   "palier": "ordinaire",
+   "fil": "hale",
+   "lieu": "airfield",
+   "night": true,
+   "discover": {
+    "zone": "14.5",
+    "offset": [
+     20,
+     20
+    ],
+    "radius": 25,
+    "cue": "Une manche à air criblée, une caisse chaude",
+    "read": "Une caisse qui respire. Le lot 9 voyage par les airs."
+   },
+   "population": {
+    "14.5": {
+     "day": {
+      "contrebandier": 2
+     },
+     "night": {
+      "contrebandier": 2
+     },
+     "perCell": 0.8
+    }
+   },
+   "steps": [
+    {
+     "kind": "reach",
+     "zone": "14.5",
+     "radius": 70,
+     "text": "Approcher de l'aérodrome de brousse."
+    },
+    {
+     "kind": "clue",
+     "zone": "14.5",
+     "offset": [
+      -10,
+      0
+     ],
+     "radius": 8,
+     "text": "Ouvrir la caisse (G).",
+     "read": "Un jeune guépard, drogué. Vous le laissez filer : il n'est pas une proie."
+    },
+    {
+     "kind": "leave",
+     "zone": "14.5",
+     "meters": 250,
+     "text": "Partir avant le décollage."
+    }
+   ],
+   "objectives": [
+    {
+     "kind": "unseen",
+     "text": "Nul ne vous signale."
+    },
+    {
+     "kind": "noCivilianHurt",
+     "text": "Aucun civil blessé."
+    }
+   ],
+   "reward": {
+    "honor": 900,
+    "codex": "La caisse qui respirait"
+   }
+  }
+ ]
+}
