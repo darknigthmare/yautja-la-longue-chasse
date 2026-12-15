@@ -11,9 +11,9 @@
  * (abandoned, still under way) gives nothing. In a room only the deeds of the local hunter count (`infestationRoomLedgerV1`).
  * Pure and deterministic: the caller gives the clock, the place and the names of the forms. Values: islesInfestationKitV1.json. */
 import {
-  closeInfestationRunV1, createInfestationBestiaryV1, createInfestationCareerV1, createInfestationLedgerV1, infestationBestiaryViewV1,
+  closeInfestationRunV1, createInfestationBestiaryV1, createInfestationCareerV1, createInfestationLedgerV1, infestationBestiaryViewV1, infestationCosmeticsV1,
   normalizeInfestationBestiaryV1, normalizeInfestationCareerV1, recordInfestationBestiaryV1, ISLES_INFESTATION_REWARD_RULES_V1,
-  type InfestationBestiaryV1, type InfestationCosmeticSlotV1, type InfestationFormCardV1, type InfestationLedgerV1, type InfestationRewardRulesV1,
+  type InfestationBestiaryV1, type InfestationCareerV1, type InfestationCosmeticSlotV1, type InfestationFormCardV1, type InfestationLedgerV1, type InfestationRewardRulesV1,
   type InfestationTrophyTemplateV1,
 } from "./islesInfestationRewardsV1";
 import type {IslesProfileV1, IslesTrophyV1} from "./islesSaveV1";
@@ -195,4 +195,54 @@ export function islesInfestationCarnetV1(bestiary: InfestationBestiaryV1, catalo
   }).sort((a, z) => z.tier - a.tier || (a.formId < z.formId ? -1 : 1));
   return {title: b.carnet.title, empty: b.carnet.empty, known: view.known, total: catalog.length, completion: view.completion,
     tiers: b.tiers.map(tier => ({label: tier.label, at: tier.at})), entries};
+}
+
+// ───────────────────────────── Cosmetics in the armoury (lot I2) ─────────────────────────────
+
+/** The cosmetics worn (slot → id), as the profile keeps them (`infestationWornV1`). */
+export type IslesInfestationWornV1 = Partial<Record<InfestationCosmeticSlotV1, string>>;
+
+/** A cosmetic of the rite as the armoury shows it: the deed that gives it, how far the hunter stands, whether it is worn. */
+export interface IslesInfestationParureVueV1 {
+  id: string; slot: InfestationCosmeticSlotV1; slotLabel: string; label: string; description: string;
+  /** The deed that gives it, with the count: « Reines abattues : 1 / 7 ». */
+  fact: string; unlocked: boolean; worn: boolean;
+}
+
+/** Every cosmetic of the rite for the armoury panel (locked ones say what gives them). */
+export function islesInfestationParuresVueV1(career: InfestationCareerV1, worn: IslesInfestationWornV1 | undefined,
+  options: {difficultyLabel?: (id: string) => string; rules?: InfestationRewardRulesV1} = {}): IslesInfestationParureVueV1[] {
+  const rules = options.rules ?? ISLES_INFESTATION_REWARD_RULES_V1, p = rules.bestiary.parures;
+  return infestationCosmeticsV1(rules, career).map(view => {
+    const level = view.unlock.difficulty, stat = p.stats[view.unlock.stat] ?? view.unlock.stat;
+    const where = level ? " " + p.difficulty.replace("{difficulty}", options.difficultyLabel?.(level) ?? level) : "";
+    return {id: view.id, slot: view.slot, slotLabel: p.slots[view.slot] ?? view.slot, label: view.label, description: view.description,
+      fact: stat + where + " : " + view.have + " / " + view.need, unlocked: view.unlocked, worn: worn?.[view.slot] === view.id};
+  });
+}
+
+/** Wears a cosmetic the career gave, in its slot (it replaces the one worn there). */
+export function porterIslesInfestationParureV1(worn: IslesInfestationWornV1 | undefined, career: InfestationCareerV1, id: string,
+  rules: InfestationRewardRulesV1 = ISLES_INFESTATION_REWARD_RULES_V1): {worn: IslesInfestationWornV1; ok: boolean; message: string} {
+  const current = worn ?? {}, cosmetic = rules.cosmetics.find(item => item.id === id);
+  if (!cosmetic) return {worn: current, ok: false, message: "Parure inconnue."};
+  if (!career.cosmetics.includes(cosmetic.id)) return {worn: current, ok: false, message: cosmetic.label + " n’est pas encore gagnée."};
+  return {worn: {...current, [cosmetic.slot]: cosmetic.id}, ok: true, message: "Porté : " + cosmetic.label + "."};
+}
+
+/** Takes off the cosmetic of a slot. */
+export function retirerIslesInfestationParureV1(worn: IslesInfestationWornV1 | undefined, slot: string,
+  rules: InfestationRewardRulesV1 = ISLES_INFESTATION_REWARD_RULES_V1): {worn: IslesInfestationWornV1; ok: boolean; message: string} {
+  const current = worn ?? {};
+  if (!Object.hasOwn(current, slot)) return {worn: current, ok: false, message: "Rien à retirer."};
+  const next = {...current}; delete next[slot as InfestationCosmeticSlotV1];
+  return {worn: next, ok: true, message: (rules.bestiary.parures.slots[slot as InfestationCosmeticSlotV1] ?? slot) + " retiré(e)."};
+}
+
+/** The labels of the cosmetics worn, for the HUD of every mode of The Isles. */
+export function islesInfestationWornLabelsV1(worn: IslesInfestationWornV1 | undefined, rules: InfestationRewardRulesV1 = ISLES_INFESTATION_REWARD_RULES_V1): string[] {
+  return (["blood-mark", "armor", "mask"] as const).flatMap(slot => {
+    const cosmetic = worn?.[slot] ? rules.cosmetics.find(item => item.id === worn[slot]) : undefined;
+    return cosmetic ? [cosmetic.label] : [];
+  });
 }

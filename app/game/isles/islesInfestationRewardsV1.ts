@@ -32,7 +32,9 @@ export interface InfestationRewardRulesV1 {
     /** What the Bio-mask notes during a run: a form is seen within `seenMeters`, tracked (tracker on) within `trackedMeters`. */
     watch: {seenMeters: number; trackedMeters: number; everySeconds: number};
     fieldLabels: Record<InfestationFormFieldV1, string>;
-    carnet: {title: string; empty: string; unknownText: string}};
+    carnet: {title: string; empty: string; unknownText: string};
+    /** The cosmetics in the armoury (lot I2): slot names, the deed each counts, the note of the panel. */
+    parures: {slots: Record<InfestationCosmeticSlotV1, string>; stats: Record<InfestationCareerStatV1, string>; difficulty: string; note: string}};
 }
 
 /** The rules of the data file. */

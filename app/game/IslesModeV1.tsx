@@ -311,6 +311,7 @@ import {infestationCordonStageV1, infestationFreeHuntOngoingV1, infestationFreeH
 import {infestationSpawnCreatureV1, ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
 // Lots I1 + I2 (Story ISLES-INFESTATION-I1-I2): the close of the rite (honour, career, trophies of the ship, cosmetics, bestiary).
 import {closeIslesInfestationRiteV1, createIslesInfestationWatchMemoryV1, infestationRoomLedgerV1, islesInfestationBestiaryOfV1, islesInfestationCarnetV1,
+  islesInfestationCareerOfV1, islesInfestationParuresVueV1, islesInfestationWornLabelsV1, porterIslesInfestationParureV1, retirerIslesInfestationParureV1,
   observeIslesInfestationBestiaryV1, type IslesInfestationCarnetV1, type IslesInfestationRiteSummaryV1, type IslesInfestationWatchMemoryV1} from "./isles/islesInfestationRiteV1";
 import {islesInfestationBestiaryCatalogV1, islesInfestationFormLabelOfV1} from "./isles/islesInfestationBestiaryV1";
 import {ISLES_INFESTATION_REWARD_RULES_V1} from "./isles/islesInfestationRewardsV1";
@@ -549,6 +550,8 @@ interface HudV1 {
   infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number; rite?: IslesInfestationRiteSummaryV1 | null};
   /** Lot I2: the carnet of the Bio-mask, the bestiary of the rite (islesInfestationRiteV1), on the archipelago. */
   carnet?: IslesInfestationCarnetV1 | null;
+  /** Lots I1 + I2: the cosmetics of the rite worn, read from the profile in every mode of The Isles. */
+  parures?: string[];
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
     /** The tide of the island (islesTerrainTidesV1): its phase and the sea level against the datum. */
@@ -1046,6 +1049,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           <button type="button" disabled={paused||!!hud.biomask.operation||hud.biomask.location==="ground"}
             onClick={()=>biomaskCommandRef.current({type:"drop"})}>Déposer le masque</button>
           {hud.biomask.condition===0&&<p>Capteurs hors service. Récupérer les pièces conserve leur état.</p>}
+          {hud.parures?.length?<p data-isles-parures={hud.parures.length}>Parures du rite : {hud.parures.join(" · ")}</p>:null}
           {hud.carnet&&<IslesInfestationCarnetPanelV1 carnet={hud.carnet}/>}
         </details>}
         {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
@@ -2198,6 +2202,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** An order of the armoury panel: only at a discovered lair (forge, ship's hold and envoys are there). */
     const applyArmurerieCommand = (command: IslesArmurerieCommandV1, log: (text: string) => void) => {
       if (!suite || !worldProfile) return;
+      // Parures du rite d'Infestation (lots I1 + I2): no advantage, worn or taken off anywhere, kept by the profile for every mode.
+      if (command.type === "parure-porter" || command.type === "parure-retirer") {
+        const done = command.type === "parure-porter" ? porterIslesInfestationParureV1(worldProfile.infestationWornV1, islesInfestationCareerOfV1(worldProfile), command.parure)
+          : retirerIslesInfestationParureV1(worldProfile.infestationWornV1, command.slot);
+        if (done.ok) { if (Object.keys(done.worn).length) worldProfile.infestationWornV1 = done.worn; else delete worldProfile.infestationWornV1; worldDirty = true; }
+        log(done.message); return;
+      }
       if (!suiteLairHere()) { log("L’armurerie, la forge et les échanges se font au repaire."); return; }
       const materials = suite.rewards.materials, rang = islesReputationV1(worldProfile, freeRules.reputation), jour = Math.floor(worldHour() / 24), R = ISLES_ARMURERIE_RULES_V1;
       const r: {state: IslesArmurerieSaveV1; ok: boolean; message: string; materials?: typeof materials} =
@@ -5245,8 +5256,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / armor.maxHealth : 1, log: living?.log.slice() ?? [],
-            armurerie: worldProfile && suite ? islesArmurerieVueV1(armurerie, ISLES_ARMURERIE_RULES_V1, suite.rewards.materials,
-              {...armurerieCtx(), auRepaire: !!suiteLairHere(), jour: Math.floor(worldHour() / 24)}) : null,
+            armurerie: worldProfile && suite ? {...islesArmurerieVueV1(armurerie, ISLES_ARMURERIE_RULES_V1, suite.rewards.materials,
+              {...armurerieCtx(), auRepaire: !!suiteLairHere(), jour: Math.floor(worldHour() / 24)}),
+              parures: {note: ISLES_INFESTATION_REWARD_RULES_V1.bestiary.parures.note, items: islesInfestationParuresVueV1(islesInfestationCareerOfV1(worldProfile), worldProfile.infestationWornV1,
+                {difficultyLabel: id => ISLES_INFESTATION_RULES_V1.difficulty.levels[id]?.label ?? id})}} : null,
             bible: bible && worldProfile && living ? (() => {
               const worldSeconds = worldClock.worldSeconds(seconds), view = islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds});
               const pad = view.ship.pad, open = view.ship.phase === "flying" || (view.ship.phase === "landed" && !!pad && Math.hypot(pad.x - actor.x, pad.z - actor.z) <= 8);
@@ -5283,7 +5296,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw, rite: infestationRite} : undefined,
         carnet: worldProfile ? ((of: unknown) => {
           const held = infestationCarnet, cached = held && held.of === of ? held : {of, view: islesInfestationCarnetV1(islesInfestationBestiaryOfV1(worldProfile), infestationCatalog)};
-          infestationCarnet = cached; return cached.view; })(worldProfile.infestationBestiaryV1) : null});
+          infestationCarnet = cached; return cached.view; })(worldProfile.infestationBestiaryV1) : null,
+        parures: islesInfestationWornLabelsV1((worldProfile ?? free?.profile)?.infestationWornV1)});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
         for (const site of archipelago.sites) { const e = names.get(site.island) ?? {x: 0, z: 0, n: 0}; e.x += site.x; e.z += site.z; e.n++; names.set(site.island, e); }
