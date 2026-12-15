@@ -28,6 +28,7 @@
     "recharge": 180,
     "parSortie": 2,
     "alerteMin": 3,
+    "legendaireDistance": 120,
     "dureeMax": 240,
     "grace": 20,
     "vitesse": 6.2,

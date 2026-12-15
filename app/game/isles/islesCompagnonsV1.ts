@@ -43,7 +43,7 @@ export interface IslesCompagnonsRulesV1 {
     bruitMorsure: number;
   };
   clan: {
-    recharge: number; parSortie: number; alerteMin: number; dureeMax: number; grace: number; vitesse: number; suivre: number;
+    recharge: number; parSortie: number; alerteMin: number; legendaireDistance: number; dureeMax: number; grace: number; vitesse: number; suivre: number;
     couverture: {portee: number; degats: number; intervalle: number; decamoufle: number};
     bruitTir: number;
     membres: {eleve: IslesCompagnonMembreDefV1; aine: IslesCompagnonMembreDefV1};
@@ -396,4 +396,22 @@ export function islesCompagnonsVueV1(state: IslesCompagnonsStateV1, rules: Isles
     }),
     message: state.message,
   };
+}
+
+/** Un sujet de la séance tel que le mode le collecte (`collectIslesSubjectsV268` et ajouts du mode). */
+export interface IslesCompagnonSujetV1 {
+  id: string; x: number; y: number; z: number; kind?: string; armed?: boolean; dead?: boolean; defeated?: boolean;
+  threatening?: boolean; protectedPrey?: boolean; boss?: boolean; hurt?: boolean; child?: boolean; minor?: boolean;
+  disarmedFor?: number; surrendered?: boolean;
+}
+/** Traduit un sujet de la séance en cible de compagnon : un rendu ou un désarmé de la chasse inversée sort du code. */
+export function islesCompagnonCibleDepuisSujetV1(s: IslesCompagnonSujetV1): IslesCompagnonCibleV1 {
+  return {id: s.id, x: s.x, y: s.y, z: s.z, kind: s.kind, armed: s.armed === true,
+    disarmed: (s.disarmedFor ?? 0) > 0 || s.surrendered === true, dead: s.dead === true || s.defeated === true,
+    threatening: s.threatening === true, protectedPrey: s.protectedPrey === true, boss: s.boss === true, bleeding: s.hurt === true,
+    child: s.child === true, minor: s.minor === true};
+}
+/** Une proie légendaire vivante (id `leg:…` de la faune) est-elle à portée d'appel du clan ? */
+export function islesCompagnonLegendaireProcheV1(rules: IslesCompagnonsRulesV1, sujets: readonly IslesCompagnonSujetV1[], actor: Point): boolean {
+  return sujets.some(s => /(^|:)leg:/.test(s.id) && !s.dead && !s.defeated && ground(actor, s) <= rules.clan.legendaireDistance);
 }

@@ -190,3 +190,15 @@ test("déterminisme : deux séances identiques donnent le même état", () => {
     return JSON.stringify(s); };
   assert.equal(play(), play());
 });
+
+test("traduction des sujets de la séance et proie légendaire proche", () => {
+  const c = k.islesCompagnonCibleDepuisSujetV1({id: "h1", x: 1, y: 0, z: 1, kind: "human", armed: true, disarmedFor: 3});
+  assert.equal(c.disarmed, true); assert.equal(k.islesCompagnonCibleLegitimeV1(c), false);
+  assert.equal(k.islesCompagnonCibleLegitimeV1(k.islesCompagnonCibleDepuisSujetV1({id: "h2", x: 0, y: 0, z: 0, kind: "human", armed: true, surrendered: true})), false);
+  assert.equal(k.islesCompagnonCibleDepuisSujetV1({id: "a", x: 0, y: 0, z: 0, kind: "beast", hurt: true}).bleeding, true);
+  const leg = {id: "animal:leg:roi-des-marais", x: 0, y: 0, z: rules.clan.legendaireDistance - 1, kind: "beast"};
+  assert.equal(k.islesCompagnonLegendaireProcheV1(rules, [leg], at), true);
+  assert.equal(k.islesCompagnonLegendaireProcheV1(rules, [{...leg, dead: true}], at), false);
+  assert.equal(k.islesCompagnonLegendaireProcheV1(rules, [{...leg, z: rules.clan.legendaireDistance + 1}], at), false);
+  assert.equal(k.islesCompagnonLegendaireProcheV1(rules, [{...leg, id: "animal:cerf-1"}], at), false);
+});
