@@ -1,6 +1,6 @@
 {
   "story": "ISLES-LOT-Q",
-  "startedAt": "2026-12-15T20:19:48.035Z",
+  "startedAt": "2026-12-15T20:26:00.821Z",
   "steps": [
     {
       "name": "q2a-dialogue-contexte-960",
@@ -99,7 +99,7 @@
         "overlaps": []
       },
       "file": "q2a-dialogue-contexte-960.png",
-      "bytes": 235247
+      "bytes": 235967
     },
     {
       "name": "q2b-dialogue-contexte-1280",
@@ -198,7 +198,7 @@
         "overlaps": []
       },
       "file": "q2b-dialogue-contexte-1280.png",
-      "bytes": 315652
+      "bytes": 317677
     },
     {
       "name": "q3a-tiroir-clan-ouvert",
@@ -307,7 +307,7 @@
         "overlaps": []
       },
       "file": "q3a-tiroir-clan-ouvert.png",
-      "bytes": 225759
+      "bytes": 228757
     },
     {
       "name": "q3b-armurerie-ouverte-clan-masque",
@@ -436,7 +436,7 @@
         "overlaps": []
       },
       "file": "q3b-armurerie-ouverte-clan-masque.png",
-      "bytes": 233504
+      "bytes": 220897
     },
     {
       "name": "q1-interieur-genere-1",
@@ -468,8 +468,8 @@
         },
         "placeChip": "Verdant · intérieur · 9.1 L’autel yautja",
         "heap": {
-          "usedMB": 166,
-          "totalMB": 230
+          "usedMB": 188,
+          "totalMB": 245
         }
       },
       "layout": {
@@ -500,7 +500,7 @@
         "overlaps": []
       },
       "file": "q1-interieur-genere-1.png",
-      "bytes": 192277
+      "bytes": 179702
     },
     {
       "name": "q5-affuts-maple-hollow",
@@ -517,41 +517,29 @@
         ],
         "chasse23": {
           "id": "chasse-2.3",
-          "x": 17302,
-          "z": 17371,
-          "distanceToHunter": 197.5,
+          "x": 17301,
+          "z": 17373,
+          "distanceToHunter": 198.4,
           "distanceToTown": 198,
           "tiles": [
             "grass",
-            "road"
+            "grass"
           ]
         },
         "checked": [
           {
             "id": "chasse-2.3",
-            "x": 17302,
-            "z": 17371,
-            "distanceToHunter": 197.5,
+            "x": 17301,
+            "z": 17373,
+            "distanceToHunter": 198.4,
             "distanceToTown": 198,
             "tiles": [
               "grass",
-              "road"
+              "grass"
             ]
           }
         ],
-        "bad": [
-          {
-            "id": "chasse-2.3",
-            "x": 17302,
-            "z": 17371,
-            "distanceToHunter": 197.5,
-            "distanceToTown": 198,
-            "tiles": [
-              "grass",
-              "road"
-            ]
-          }
-        ]
+        "bad": []
       },
       "layout": {
         "viewport": "960x540",
@@ -611,7 +599,7 @@
         "overlaps": []
       },
       "file": "q5-affuts-maple-hollow.png",
-      "bytes": 139771
+      "bytes": 141556
     },
     {
       "name": "q4-marqueurs-bord-ecran",
@@ -661,46 +649,46 @@
             "h": 45,
             "clipped": false,
             "offscreen": false,
-            "text": "Arrêt Maple Hollow, zone résidentielle · 8 m · bus vers 2.5 dans 1 min"
+            "text": "Arrêt Maple Hollow, zone résidentielle · 7 m · bus vers 2.5 dans 1 min"
           }
         ],
         "overlaps": []
       },
       "file": "q4-marqueurs-bord-ecran.png",
-      "bytes": 137557
+      "bytes": 135075
     }
   ],
   "errors": [],
   "note": "SwiftShader (logiciel) : temps et tas JS indicatifs seulement, pas une mesure de performance joueur. Crochets QA existants (window.__islesV1) et touches/clics du joueur.",
   "perf": {
-    "worldReadyMs": 600,
+    "worldReadyMs": 987,
     "heapAtReady": {
-      "usedMB": 153,
-      "totalMB": 218
+      "usedMB": 167,
+      "totalMB": 207
     },
     "cdpHeapAtReady": {
-      "usedMB": 58,
-      "totalMB": 134
+      "usedMB": 65,
+      "totalMB": 132
     },
     "timing": {
-      "support": 1.1999999997206032,
-      "road": 154.69999999925494,
-      "vehicles": 161.70000000018626,
-      "fauna": 33.8000000002794,
-      "ecosystemeV2": 465.0000000009313,
-      "people": 475.6000000028871,
+      "support": 1.8000000002793968,
+      "road": 194.00000000046566,
+      "vehicles": 204.5,
+      "fauna": 29.999999998137355,
+      "ecosystemeV2": 474.40000000037253,
+      "people": 490.3999999994412,
       "residents": 1.5,
-      "simulate": 821.2999999993481,
-      "steps": 81,
-      "render": 1082.1999999997206
+      "simulate": 905.8000000002794,
+      "steps": 106,
+      "render": 1406.5000000004657
     },
     "heapAtEnd": {
-      "usedMB": 221,
-      "totalMB": 275
+      "usedMB": 173,
+      "totalMB": 245
     },
     "cdpHeapAtEnd": {
-      "usedMB": 128,
-      "totalMB": 178
+      "usedMB": 109,
+      "totalMB": 172
     }
   },
   "storySamples": [
@@ -955,9 +943,9 @@
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
-    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
     "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
