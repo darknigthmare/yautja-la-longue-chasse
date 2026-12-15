@@ -1,0 +1,452 @@
+name: Progression du jeu f6f9483bb
+on:
+  push:
+    branches: ['codex/audit-progression-f6f9483bb']
+    paths: ['.github/workflows/audit-progression-f6f9483bb.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'f6f9483bbdca40721ff7e60524dba0eadeca1dfd'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  runtime-candidate:
+    name: Official inventory for f6f9483bb
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the exact source head and bounded current inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f6f9483bbdca40721ff7e60524dba0eadeca1dfd
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
+            /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/the-pit/campaign-rivals/
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize exact official paths and preserve historical public bytes
+        run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Verify and materialize the declared regular HEAD source inputs
+        run: |
+          set -o pipefail
+          node --test tests/materialize-declared-runtime-inputs-v113.test.mjs
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node scripts/materialize-declared-runtime-inputs-v113.mjs | tee outputs/qa-asset-raccords-20261120/declared-source-materialization.json
+      - name: Install the unchanged dependency lock without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check bounded candidate receipts and input scope before production
+        run: node --test tests/runtime-candidate-receipt-20261208.test.mjs tests/runtime-fingerprint-bounds-v113.test.mjs
+      - name: Check merged optics, voices, carcass transport and physical signatures
+        env:
+          NODE_OPTIONS: --max-old-space-size=1024
+        run: |
+          set -o pipefail
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
+            tests/isles-optics-clock-v272.test.mjs \
+            tests/isles-vocal-onset-v272.test.mjs \
+            tests/isles-remote-audio-dispatch-v272.test.mjs \
+            tests/isles-vision-render-v272.test.mjs \
+            tests/isles-presentation-v269.test.mjs \
+            tests/isles-remote-hunter-v269.test.mjs \
+            tests/isles-shadow-reuse-v274.test.mjs \
+            tests/hunt-carcass-transport-v277.test.mjs \
+            tests/hunt-ritual-visibility-v277.test.mjs \
+            tests/hunt-blood-motion-preference-v277.test.mjs \
+            tests/hunt-physical-signatures-integration-v1.test.mjs \
+            2>&1 | tee outputs/qa-asset-raccords-20261120/consolidation-regressions.log
+      - name: Hydrate the exact current V19 pairs and original batch before the official snapshot
+        run: node scripts/materialize-current-prop-catalogue-20261203.mjs
+      - name: Generate the candidate only through the official V113 program
+        id: candidate
+        run: node scripts/materialize-asset-raccords-20261120.mjs candidate
+      - name: Reproduce the candidate and fingerprint the exact current source
+        shell: bash
+        run: |
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
+          node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: Emit only the validated bounded public inventory metadata delta
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/runtime-inventory-delta-v113.test.mjs
+          node scripts/emit-runtime-inventory-delta-v113.mjs docs/qa/current-integration-20261208/runtime-inputs.json outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json outputs/qa-asset-raccords-20261120/runtime-inventory-delta.json | tee outputs/qa-asset-raccords-20261120/runtime-inventory-delta.jsonl
+      - name: State the generation-only qualification boundary
+        if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
+        run: >-
+          echo 'CANDIDATE ONLY: the official inventory was generated and reproduced on this exact commit.
+          Its artifact still requires independent review and admission. No browser, build, gameplay, artistic or global PR qualification is claimed.'
+      - name: Preserve the official bytes, generator receipt and materialization pins
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asset-raccords-runtime-f6f9483bbdca40721ff7e60524dba0eadeca1dfd
+          path: |
+            outputs/qa-asset-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
+            outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
+          if-no-files-found: error
+          retention-days: 30
+  rapport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f6f9483bbdca40721ff7e60524dba0eadeca1dfd
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /production/INVENTAIRE_BIBLE_20261203.json
+            /production/INVENTAIRE_BIBLE_20261122.json
+            /production/INVENTAIRE_BIBLE_20261127.json
+            /docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv
+            /docs/campagne/approfondissement-systemique-20261207/COUVERTURE-INTEGRATION-19-SYSTEMES-R7-20261208.csv
+            /docs/campagne/approfondissement-systemique-20261207/SYS02-MATRICE-QA-R1-20261208.csv
+            /docs/campagne/amengi/campaigns.json
+            /docs/campagne/planetes-vivantes-20261210/catalogue-planetaire-v1.json
+            /docs/campagne/planetes-vivantes-20261210/catalogue-regions-v2.json
+            /public/audio/manifest.json
+            /app/game/data/recentSpriteLibraryV85.json
+            /app/game/data/loreCoverageCandidatesV5.json
+            /app/game/data/shipBoardingArtV16.json
+            /app/game/data/shipBoardingArtV17.json
+            /tests/clan-war-rts-ice-missions-v243.test.mjs
+            /app/game/systems/homeworldQuestCatalogueV245.ts
+            /docs/audit-global-20261209/PRIORITES_YAUTJA_20261209.csv
+            /app/game/data/islesMissionsV1.json
+            /app/game/data/islesGrayhavenCampaignV1.json
+            /app/game/data/islesStoryAnnexesV2.json
+            /app/game/data/reserveIslesNativeArtV9.json
+            /docs/campagne/derniers-regards/README.md
+            /app/game/data/pitWorkbookAnimationsV100.json
+            /app/game/data/userHunterMountAnimations.json
+            /app/game/systems/pitDlcCatalogue.generated.json
+            /tests/clan-war-source-dossiers-v117.test.mjs
+            /docs/campagne/ISLES_FICHES_MISSIONS_20261122.md
+            /tests/reserve-hunt-habitat-all-sectors-v3.test.mjs
+            /app/dev/updates.ts
+            /app/game/systems/earthFieldHuntsFichesV208.ts
+            /app/game/systems/earthFieldHunts.ts
+            /docs/campagne/TERRE_FICHES_MISSIONS_20261122.md
+            /scripts/lib/workbook-ooxml.mjs
+            /app/game/data/quests-v245/
+            /app/game/data/lastLooks.json
+            /app/game/data/lastLooksOriginal.json
+            /docs/qa/homeworld-v245/verification-summary.json
+            /docs/campagne/planetes-vivantes-20261210/native-scene-validation-v2.json
+            /docs/campagne/planetes-vivantes-20261210/v4/validation-20261211/native/report.json
+            /app/game/clanWarBibleV6Source.json
+            /docs/clan-war-rts-bible-audit-v243.md
+            /tests/earth-evidence-native-v1.test.mjs
+            /scripts/qa-last-looks-archive-20261214.mjs
+            /tests/planetary-native-fauna-v4.test.mjs
+            /tests/clan-war-rts-mandate-preview.test.mjs
+            /scripts/qa-amengi-native-v1.mjs
+            /tests/space-route-progress-sys02.test.mjs
+            /app/game/LastLooksPanel.tsx
+            /scripts/qa-clan-mandates-20261214.mjs
+            /tests/planetary-campaign-access-v1.test.mjs
+            /app/game/data/islesLivingWorldV1.json
+            /app/game/data/islesBuiltPlacesV1.json
+            /app/game/data/islesLieuxMobilierV1.json
+            /app/game/data/islesVerticaliteV1.json
+            /production/qa/evidence/isles-verticalite-20261214/review.json
+            /production/qa/evidence/atlas-stellaire-aaa-20261215/report-etiquettes.json
+            /scripts/qa-atlas-stellaire-aaa-20261215.mjs
+            /app/game/systems/firstHuntSoloV70.ts
+            /tests/temple-actors-m017.test.mjs
+            /scripts/qa-temple-mobile-m017.mjs
+            /tests/amengi-campaign-save-v1.test.mjs
+            /tests/homeworld-quests-v245.test.mjs
+            /tests/orbital-signals-v175.test.mjs
+            /scripts/qa-orbital-signals-v175-browser.mjs
+            /app/dev/guided-routes.tsx
+            /app/game/hunterAppearanceControlsV178.ts
+            /app/game/systems/clanWarRtsFieldPlansV244.ts
+            /app/game/systems/lastLooksPlates.ts
+            /tests/clan-war-rts-field-missions-v244.test.mjs
+            /tests/field-audio.test.mjs
+            /scripts/qa-last-looks-plates.mjs
+            /app/dev/progress-20261214.json
+            /production/progression-20261214/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Rebuild and compare the Markdown, dashboard and Excel bytes
+        run: node production/progression-20261214/rebuild.mjs --check
+      - name: Check ZIP, XML, table sizes and sources
+        run: |
+          python3 - <<'PY'
+          import zipfile, json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root=Path("production/progression-20261214")
+          with zipfile.ZipFile(root/"PROGRESSION.xlsx") as book:
+              assert book.testzip() is None
+              xml={k:ET.fromstring(book.read(k)) for k in book.namelist()}
+              sheets=xml["xl/workbook.xml"].find("{*}sheets")
+              assert len(sheets)==47
+              for i,expected in enumerate([49,12,9,4,22,246,68,145,146,20,10,18,81,48,10,3,14,69,17,60,8,24,40,240,200,9,48,4,9,136,18,15,18,20,8,348,10,10,24,24,24,24,50,14,19,6,9],1):
+                  sheet=xml[f"xl/worksheets/sheet{i}.xml"]
+                  assert len(sheet.find("{*}sheetData"))==4+expected,(i,expected)
+                  assert sheet.find("{*}autoFilter") is not None
+                  assert sheet.find(".//{*}pane").get("state")=="frozen"
+                  assert sheet.find(".//{*}f") is None
+                  print(sheets[i-1].get("name"),expected)
+              rels=[e for k,rs in xml.items() if k.endswith(".rels") for e in rs if e.get("TargetMode")=="External"]
+              assert len(rels)>=850 and all(e.get("Target").startswith("https://github.com/darknigthmare/yautja-la-longue-chasse/") for e in rels)
+              print("Verified links",len(rels))
+          report=json.loads(Path("app/dev/progress-20261214.json").read_text())
+          assert len(set(r[0] for r in report["tasks"]))==246
+          assert sum(r[3]=="Partiel" for r in report["tasks"])==29
+          assert len(report["indicators"])==49
+          assert any(r["value"]==119 and r["total"]==146 for r in report["indicators"])
+          assert len(report["breakdown"]) == 279
+          assert sum(row[0]=="Exploration" for row in report["breakdown"]) == 40
+          assert sum(row[0]=="Voyages" for row in report["breakdown"]) == 27
+          assert any(r["value"]==98 and r["total"]==200 for r in report["indicators"])
+          assert any(r["value"]==24 and r["total"]==24 and "RTS" in r["name"] for r in report["indicators"])
+          assert any(r["value"]==67 and r["total"]==81 for r in report["indicators"])
+          assert any(r["value"]==240 and r["total"]==240 and r["name"].startswith("Extractions V4") for r in report["indicators"])
+          PY
+  memoire:
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f6f9483bbdca40721ff7e60524dba0eadeca1dfd
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /public/game/companions/
+            /public/game/dialogues/v85/
+            /public/game/last-looks/
+            /public/game/homeworld/regions/
+            /public/game/assets/v2/environments/jungle/layers/
+            /public/game/backgrounds/
+            /public/game/temple/v205/decor/
+            /public/game/clan-ship/
+            /public/game/warp-universe/20261109-p1/
+            /public/game/planets/v101/planets/korthas/
+            /public/game/sprites/v55/pit-arenas/arena-140-bad-blood-pine-barrens/
+            /public/game/sprites/v55/pit-arenas/arena-142-dead-end-alley/
+            /public/game/sprites/v65/pit-arenas/arena-036-temple-de-la-double-lune/
+            /public/game/sprites/v65/pit-arenas/arena-076-atrium-des-mediateurs/
+            /public/game/homeworld/v70/
+            /public/game/homeworld/v85/
+            /app/
+            /worker/
+            /build/
+            /.github/workflows/
+            /docs/campagne/
+            /docs/qa/homeworld-v245/
+            /docs/isles/
+            /production/progression-20261214/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /tests/
+            /desktop/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/temple/
+            /public/game/homeworld/v7[245678]/
+            /public/game/homeworld/v8[0-4]/
+            /public/game/homeworld/v109/
+            /public/game/homeworld/v111/
+            /public/game/training/v214/*/city.png
+            /public/game/interface/v200/
+            /public/game/solo-v70/
+            /public/game/hud/
+            /public/game/portraits/
+            /public/game/prologue/v47/
+            /public/game/clan-ship/props/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/the-pit/campaign-rivals/
+            /public/game/homeworld/temple*/
+            /public/game/companions/actors-v1/
+            /public/game/customisation/biomasks/rig-heads/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
+            /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
+            /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
+            /content/the-pit/les-masques-brises/
+            /public/game/ship-interior/
+            /public/game/ships/v12/
+            /public/game/ships/v13/
+            /public/game/ships/v14/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/LastLooksPanel.tsx app/game/systems/lastLooksPlates.ts app/game/systems/homeworldWayfindingV98.ts
+      - run: node --experimental-strip-types --test tests/last-looks-plates.test.mjs
+        if: always()
+      - run: node node_modules/playwright-core/cli.js install chromium
+        if: always()
+      - run: LAST_LOOK_QA_OUTPUT=outputs/regards node --experimental-strip-types scripts/qa-last-looks-plates.mjs
+        if: always()
+  dernieres:
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f6f9483bbdca40721ff7e60524dba0eadeca1dfd
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /worker/
+            /build/
+            /.github/workflows/
+            /docs/campagne/
+            /docs/qa/homeworld-v245/
+            /docs/isles/
+            /production/progression-20261214/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /tests/
+            /desktop/
+            /scripts/
+            /public/**/manifest.json
+            /public/game/temple/
+            /public/game/homeworld/v7[245678]/
+            /public/game/homeworld/v8[0-4]/
+            /public/game/homeworld/v109/
+            /public/game/homeworld/v111/
+            /public/game/training/v214/*/city.png
+            /public/game/interface/v200/
+            /public/game/solo-v70/
+            /public/game/hud/
+            /public/game/portraits/
+            /public/game/prologue/v47/
+            /public/game/clan-ship/props/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/the-pit/campaign-rivals/
+            /public/game/homeworld/temple*/
+            /public/game/companions/actors-v1/
+            /public/game/customisation/biomasks/rig-heads/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
+            /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
+            /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
+            /content/the-pit/les-masques-brises/
+            /public/game/ship-interior/
+            /public/game/ships/v12/
+            /public/game/ships/v13/
+            /public/game/ships/v14/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: HOMEWORLD_V245_PILOT=detour HOMEWORLD_V245_ROUTES=leviathan-coast-q14 node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
