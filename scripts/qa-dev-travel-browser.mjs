@@ -650,6 +650,26 @@ try {
     await progress.locator('[data-progress-report]').waitFor();
     const total = progress.locator('[data-progress-count]');
     assert.match(await total.innerText(), /^246 résultats/);
+    const priority = progress.locator('[data-progress-priority]');
+    const p0 = progress.locator('button[data-progress-level="P0"]');
+    await p0.click();
+    assert.equal(await priority.inputValue(), 'P0');
+    assert.match(await total.innerText(), /^139 résultats/);
+    await p0.click();
+    assert.equal(await priority.inputValue(), '');
+    assert.match(await total.innerText(), /^246 résultats/);
+
+    const systems = progress.locator('details[data-progress-systems]');
+    await systems.locator('summary').first().click();
+    assert.equal(await systems.locator('button[data-progress-lot]').count(), 22);
+    await systems.locator('button[data-progress-lot="SYS-02"]').click();
+    assert.equal(await progress.locator('[data-progress-system]').inputValue(), 'SYS-02');
+    assert.match(await total.innerText(), /^12 résultats/);
+    await progress.locator('[data-progress-reset]').click();
+    assert.equal(await progress.locator('[data-progress-system]').inputValue(), '');
+    assert.match(await total.innerText(), /^246 résultats/);
+    if (await systems.evaluate(element => element.open)) await systems.locator('summary').first().click();
+
     const search = progress.locator('[data-progress-search]');
     await search.fill('SYS-19');
     assert.match(await total.innerText(), /^12 résultats/);
@@ -664,12 +684,23 @@ try {
     await rescue.locator('summary').click();
     assert.match(await rescue.locator('p').innerText(), /Un seul corps porté/);
     await progress.locator('[data-progress-reset]').click();
-    await progress.locator('[data-progress-domain]').selectOption('Voyages');
-    assert.match(await progress.innerText(), /109 \/ 146/);
     const selectDomain = progress.locator('[data-progress-domain]');
+    const history = progress.locator('details[data-progress-history]');
+    await history.locator('summary').first().click();
+    const changes = history.locator('button[data-progress-change]');
+    assert.ok(await changes.count() > 0);
+    await history.locator('button[data-progress-change="Voyages"]').click();
+    assert.equal(await selectDomain.inputValue(), 'Voyages');
+    if (await history.evaluate(element => element.open)) await history.locator('summary').first().click();
+    assert.match(await progress.innerText(), /119 \/ 146/);
     const details = progress.locator('[data-progress-detail]');
-    await details.locator('summary').click();
-    assert.equal(await details.locator('[data-progress-entry]').count(), 37);
+    for (const [domain, count] of [['Voyages', 27], ['Temple', 15], ['The Isles', 48], ['Capteurs', 18], ['Atlas', 9]]) {
+      await selectDomain.selectOption(domain);
+      if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
+      const entries = details.locator('[data-progress-entry]');
+      await entries.first().waitFor();
+      assert.equal(await entries.count(), count, domain + ' detail rows');
+    }
     await selectDomain.selectOption('Exploration');
     await details.locator('summary').click();
     await details.locator('[data-progress-find]').fill('Nivalis-C');
