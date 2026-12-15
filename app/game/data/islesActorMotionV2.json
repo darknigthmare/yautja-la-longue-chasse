@@ -3,7 +3,29 @@
   "source": "Story ISLES-IA-ANIM-2 (13 décembre 2026) : deuxième passe sur l'IA et les animations des Isles. Couvert et dégâts, recherche en équipe, sens de la faune (bruit des pas, odeur portée par le vent, traces), télégraphe des boss (anneau et signal synthétisé). Branchement de l'odeur sur le vent du monde (rafales, pluie) le 14 décembre 2026. Réaction lisible à l'odeur (arrêt, flairage, puis fuite, approche ou tenue selon le tempérament) le 15 décembre 2026. Valeurs de réglage seulement ; les règles restent dans app/game/isles/.",
   "people": {
     "coverDamage": {"hide": 0.35, "peek": 0.65, "cover": 0.85},
-    "teamSearch": {"meters": 25, "max": 6}
+    "teamSearch": {"meters": 25, "max": 6},
+    "scent": {
+      "note": "Odeur du chasseur portée par le vent jusqu'aux humains (Story ISLES-FINITIONS-IA-HUD). Même vent, mêmes rafales et même météo que la faune (`fauna.wind`), avec un nez humain plus court (`smellMeters` m sans vent). Seul un adulte calme (au repos ou qui marche) réagit, selon son rôle : `roles.armed` pour qui porte une arme, `roles.civil` pour les autres, `types` remplace le rôle d'un type (`none` : aucune réaction, le chien garde son propre flair). `investigate` : le chasseur, le garde ou le policier remonte le vent sur `investigateMeters` m et fouille `investigateSeconds` s, sans donner l'alerte tant qu'il ne voit rien. `worry` : le civil s'arrête, inquiet, `worrySeconds` s face au vent, puis s'éloigne au pas de `awayMeters` m (au plus `awaySeconds` s). Les enfants et les mineurs ne réagissent jamais (règle du code, pas une donnée). `memorySeconds` : la même personne ne réagit plus à l'odeur pendant ce temps. `noteSeconds` : écart minimal entre deux lignes du journal ; `notes` : `{person}` est le nom du type. `poses` : canaux de pose (islesActorPoseV1) de chaque réaction.",
+      "smellMeters": 10,
+      "roles": {"armed": "investigate", "civil": "worry"},
+      "types": {"chien": "none"},
+      "investigateMeters": 14,
+      "investigateSeconds": 16,
+      "worrySeconds": 2.5,
+      "awayMeters": 18,
+      "awaySeconds": 12,
+      "memorySeconds": 45,
+      "noteSeconds": 20,
+      "notes": {
+        "investigate": "Le vent porte votre odeur : {person} flaire quelque chose et vient voir.",
+        "worry": "Le vent porte votre odeur : {person} s’inquiète et s’éloigne."
+      },
+      "poses": {
+        "investigate": {"lean": 0.14, "crouch": 0.12, "look": 0.35},
+        "worry": {"lean": -0.1, "guard": 0.45, "look": -0.4},
+        "away": {"lean": 0.06, "guard": 0.25, "look": 0.5}
+      }
+    }
   },
   "fauna": {
     "stepsMeters": 9,

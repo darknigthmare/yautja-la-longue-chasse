@@ -29,7 +29,8 @@ import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
-import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesScentNoteV2, islesWindGustV2} from "./isles/islesActorSensesV2";
+import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesScentNoteV2, islesWindGustV2,
+  ISLES_PEOPLE_SCENT_V2, islesPeopleScentNoteV2, islesPeopleWithScentV2} from "./isles/islesActorSensesV2";
 import {islesEcosystemWindV1} from "./isles/islesEcosystemSensesV1";
 import {islesFaunaWithBehaviourV1} from "./isles/islesFaunaTacticsV1";
 import {ISLES_BOSS_TACTICS_V1, islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
@@ -1257,8 +1258,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
     // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1).
-    const peopleRules = islesPeopleWithReactionsV2(islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
+    const peopleRules = islesPeopleWithReactionsV2(islesPeopleWithScentV2(islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), annexBibleJson as unknown as IslesStoryAnnexesRulesV2)));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -1284,7 +1285,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let suite2Legends: IslesFaunaLegendaryV1[] = [];
     const suite2SeasonNow = () => islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()).season;
     const worldClock=createIslesWorldClockV269();
-    let scentNoteAt = -Infinity;
+    let scentNoteAt = -Infinity, peopleScentNoteAt = -Infinity;
     /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
     let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
@@ -2792,7 +2793,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
         living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
         const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
-          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
+          noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility, wind: scentAir}, dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -2804,6 +2805,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "panic" && islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, actor.cloaked ? "apercu-camoufle" : "apercu", worldHour() * 60, peopleRules.alert.max).state;
           if (event.type === "lost") note("Ils ont perdu votre trace.");
+          // ISLES-FINITIONS-IA-HUD: an adult caught the smell on the wind (one line every `noteSeconds` at most).
+          if (event.type === "scented" && seconds - peopleScentNoteAt >= ISLES_PEOPLE_SCENT_V2.noteSeconds) {
+            const line = islesPeopleScentNoteV2(ISLES_PEOPLE_SCENT_V2, living.people.people.find(person => person.id === event.by)?.label ?? "passant", event.role);
+            if (line) { peopleScentNoteAt = seconds; note(line); }
+          }
           if (event.type === "armed") {
             const who = living.people.people.find(person => person.id === event.by);
             note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
