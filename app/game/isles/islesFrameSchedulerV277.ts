@@ -10,12 +10,59 @@ export interface IslesFrameDriverV277 {
   cancelDeferred(handle: number): void;
 }
 
-export function createIslesFrameSchedulerV277(driver: IslesFrameDriverV277 = {
-  requestFrame: callback => window.requestAnimationFrame(callback),
-  cancelFrame: handle => window.cancelAnimationFrame(handle),
-  defer: callback => window.setTimeout(callback, 0),
-  cancelDeferred: handle => window.clearTimeout(handle),
-}) {
+/** Upper bound of the post-draw yield when the host keeps posting tasks. */
+export const ISLES_DRAIN_FALLBACK_MS_V277 = ISLES_LONG_FRAME_MS_V277;
+
+/** Host primitives of the default driver; injected in tests. */
+export interface IslesFrameHostV277 {
+  requestAnimationFrame(callback: FrameRequestCallback): number;
+  cancelAnimationFrame(handle: number): void;
+  setTimeout(callback: () => void, ms: number): number;
+  clearTimeout(handle: number): void;
+  /** Prioritized Task Scheduling, when the browser provides it. */
+  scheduler?: {postTask?: (callback: () => void, options: {priority: "background"; signal: AbortSignal}) => Promise<unknown>};
+}
+
+/** After a slow draw, a 0 ms timer runs in the short window before the next
+ * BeginMainFrame, which is prioritized once frames are late. Socket messages
+ * are dispatched one task at a time, so a timer posted during the draw lets
+ * only the first few run and the rest wait one or two more draws. A
+ * background-priority task runs once the normal-priority queue (network,
+ * input, timers) is empty, so the next frame is requested after that backlog.
+ * A timer bounds this yield if the host keeps posting tasks. */
+export function islesFrameDriverV277(host: IslesFrameHostV277): IslesFrameDriverV277 {
+  let next = 1;
+  const pending = new Map<number, () => void>();
+  return {
+    requestFrame: callback => host.requestAnimationFrame(callback),
+    cancelFrame: handle => host.cancelAnimationFrame(handle),
+    defer(callback) {
+      const handle = next++;
+      const postTask = host.scheduler?.postTask;
+      if (typeof postTask !== "function") {
+        const timer = host.setTimeout(() => { pending.delete(handle); callback(); }, 0);
+        pending.set(handle, () => host.clearTimeout(timer));
+        return handle;
+      }
+      const abort = new AbortController();
+      let timer: number | null = null;
+      const run = () => {
+        if (!pending.delete(handle)) return;
+        abort.abort();
+        if (timer !== null) host.clearTimeout(timer);
+        callback();
+      };
+      pending.set(handle, () => { abort.abort(); if (timer !== null) host.clearTimeout(timer); });
+      try { postTask.call(host.scheduler, run, {priority: "background", signal: abort.signal}).catch(() => {}); }
+      catch { /* Unsupported option: the bounding timer still runs the callback. */ }
+      if (pending.has(handle)) timer = host.setTimeout(run, ISLES_DRAIN_FALLBACK_MS_V277);
+      return handle;
+    },
+    cancelDeferred(handle) { const cancel = pending.get(handle); pending.delete(handle); cancel?.(); },
+  };
+}
+
+export function createIslesFrameSchedulerV277(driver: IslesFrameDriverV277 = islesFrameDriverV277(window as unknown as IslesFrameHostV277)) {
   let closed = false, generation = 0;
   let frameHandle: number | null = null, taskHandle: number | null = null;
   const clear = () => {
