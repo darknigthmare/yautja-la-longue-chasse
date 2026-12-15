@@ -10,10 +10,11 @@ export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
-import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+import {ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 import {islesLieuxLisierePropV1, type IslesLieuxParkPathsV1} from "./islesLieuxMobilierV1";
 import {islesVerticaliteTileV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
-import {islesLieuxMondeClasseV1, islesLieuxMondeLisiereV1, islesLieuxMondePlaceTileV1, type IslesLieuxMondeRulesV1} from "./islesLieuxMondeV1";
+import {ISLES_LIEUX_MONDE_PARKING_LEGACY_V1, islesLieuxMondeClasseV1, islesLieuxMondeLisiereV1, islesLieuxMondeParkingPlantV1, islesLieuxMondeParkingRowV1,
+  islesLieuxMondePlaceTileV1, type IslesLieuxMondeRulesV1} from "./islesLieuxMondeV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -733,15 +734,18 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     }
     return prop ? {...parked, prop} : parked;
   }
-  /** A tile of a car park (mark 5, ISLES-VIE-B): bays two tiles deep across rows of four tiles (`CAR_PARK_ROWS`), the car on
-   * row 1, nose or tail to the aisle; lamps stand in the aisle; nothing else is left lying on the bays. A bay takes the first
+  /** A tile of a car park (mark 5, ISLES-VIE-B): bays two tiles deep across rows of four tiles (`ISLES_CAR_PARK_ROWS_V1`), the car on
+   * row 1, nose or tail to the aisle; lamps stand in the aisle; nothing else is left lying on the bays. With the data of the
+   * places (`monde.parkingPlan`, ISLES-FINITIONS-MONDE) the rows follow its plan: a wider aisle and a planted strip. A bay takes the first
    * vehicle the island's own rules leave in its column of four, else most often one of the island's `fleet`, and is left
    * empty where the yard does not run whole around it. */
   function carParkTile(tile: IslesWorldTileV1 & {mark?: IslesTileMarkV1}, tx: number, tz: number, prop: IslesPropKindV1 | null | undefined,
     fleet: IslesPropKindV1[]): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1; facing?: number} {
-    const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS;
-    if (row === CAR_PARK_ROWS - 1) return prop === "lamp" ? {...tile, prop} : tile;
-    if (row !== 1 || carParkProbe) return tile;
+    // The layout of the data of the places (ISLES-FINITIONS-MONDE: 28 m² a bay), else the rows of four tiles of ISLES-VIE-B.
+    const plan = monde?.parkingPlan ?? ISLES_LIEUX_MONDE_PARKING_LEGACY_V1, {role} = islesLieuxMondeParkingRowV1(plan, tz);
+    if (role === "lampe") return prop === "lamp" ? {...tile, prop} : tile;
+    if (role === "plante") { const plant = islesLieuxMondeParkingPlantV1(plan, tx, tz); return plant ? {...tile, prop: plant} : tile; }
+    if (role !== "voiture" || carParkProbe) return tile;
     carParkProbe = true;
     try {
       let vehicle = prop && CAR_PARK_VEHICLES.has(prop) ? prop : null;
@@ -752,7 +756,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       }
       // Most bays of a car park are taken, by one of the vehicles the island has (none on an island without any).
       const pick = hash2(tx, tz, seed ^ 0x5a17);
-      if (!vehicle && fleet.length && pick < CAR_PARK_TAKEN) vehicle = fleet[Math.floor(pick / CAR_PARK_TAKEN * fleet.length) % fleet.length];
+      const taken = monde?.parkingPlan ? plan.occupation : CAR_PARK_TAKEN;
+      if (!vehicle && fleet.length && pick < taken) vehicle = fleet[Math.floor(pick / taken * fleet.length) % fleet.length];
       if (!vehicle) return tile;
       // The bay and the bays beside it are the same flat yard: a car never stands against a kerb, a cone or a wall.
       for (const dx of [-1, 0, 1]) for (const dz of [-1, 0, 1]) {

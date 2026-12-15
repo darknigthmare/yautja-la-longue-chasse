@@ -94,7 +94,7 @@ import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxM
 import verticaliteJson from "./data/islesVerticaliteV1.json";
 import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./isles/islesVerticaliteV1";
 import lieuxMondeJson from "./data/islesLieuxMondeV1.json";
-import {islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
+import {islesLieuxMondeKeepRightV1, islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
 import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
 import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
@@ -1290,7 +1290,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
-      let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground);
+      // Road vehicles keep right by the width of their carriageway (ISLES-FINITIONS-MONDE: a pick-up on a track of 4.4 m).
+      let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground,
+        {keepRightByKind: islesLieuxMondeKeepRightV1(lieuxMondeJson as unknown as IslesLieuxMondeV1, livingJson.transports as unknown as Record<string, {class: string; width?: number}>)});
       // Boats, ferries and the cargo ship follow their sea routes, from quay to quay (scripts/build-isles-sea-routes-v1.mjs).
       for (const [lineId, points] of Object.entries(livingJson.seaRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z, y: 0})));
       // Planes and helicopters follow their air corridors, round the ground higher than their cruise (scripts/build-isles-air-routes-v1.mjs).

@@ -22,7 +22,7 @@ import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./is
 import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
 import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
-import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
+import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
@@ -44,6 +44,8 @@ import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
 import archipelagoData from "../data/islesArchipelagoV1.json";
 import verticaliteData from "../data/islesVerticaliteV1.json";
+import lieuxMondeData from "../data/islesLieuxMondeV1.json";
+import {islesLieuxMondeParkingRowV1, type IslesLieuxMondeParkingPlanV1} from "./islesLieuxMondeV1";
 import {islesVerticalitePropShapesV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
@@ -59,6 +61,8 @@ const POND_OVER_SEA = 0.5, POND_SHEET = 0.27;
 const DOORS = terrainLook.doors as IslesDoorRulesV1;
 
 export const ISLES_ZONE_TILES_V1 = 32;
+/** Layout of the marked car parks, the one the archipelago generator reads (islesLieuxMondeV1.json `parkings.plan`). */
+const CAR_PARK_PLAN = (lieuxMondeData as unknown as {parkings: {plan: IslesLieuxMondeParkingPlanV1}}).parkings.plan;
 
 /** Something drawn on the map this frame. */
 export interface IslesViewEntityV1 {
@@ -1336,12 +1340,13 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           continue;
         }
         if (mark === 5) {
-          // A car park (CAR_PARK_ROWS of the generator): bays two tiles deep centred on row 1, where the cars stand, from the
+          // A car park (the rows of the generator): bays two tiles deep centred on the row where the cars stand, from the
           // middle of row 0 to the middle of row 2, then the aisle; a white line between two bays, one per tile, and their ends.
-          const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS, x0 = tx * t + 0.07;
-          if (row === 1) paint.push([x0, y, cz, 0.12, 0.02, t, 0, "#f2f0e8"]);
-          else if (row === 0 || row === 2) {
-            const mid = tz * t + t / 2, from = row === 0 ? mid : tz * t, to = row === 0 ? (tz + 1) * t : mid;
+          // The rows follow the plan of the data of the places (ISLES-FINITIONS-MONDE), as the generator lays them out.
+          const {role, rang} = islesLieuxMondeParkingRowV1(CAR_PARK_PLAN, tz), x0 = tx * t + 0.07;
+          if (role === "voiture") paint.push([x0, y, cz, 0.12, 0.02, t, 0, "#f2f0e8"]);
+          else if (role === "bout") {
+            const head = rang < CAR_PARK_PLAN.voitureRang, mid = tz * t + t / 2, from = head ? mid : tz * t, to = head ? (tz + 1) * t : mid;
             paint.push([x0, y, (from + to) / 2, 0.12, 0.02, to - from, 0, "#f2f0e8"], [cx, y, mid, t, 0.02, 0.12, 0, "#f2f0e8"]);
           }
           continue;
