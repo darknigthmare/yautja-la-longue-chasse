@@ -8,7 +8,7 @@
  },
  "shapes": {
   "block": {"label": "bâtiment plein de `h` mètres"},
-  "mast": {"label": "mât, antenne, grue ou statue : un pilier de `h` mètres au centre d’une dalle"},
+  "mast": {"label": "mât, antenne, grue ou statue : un pilier de `h` mètres au centre d’une dalle"}, "wheel": {"label": "grande roue figée : colonnes des nacelles hautes, moyeu à `h` − rayon, rayon = largeur / 2 − 4"},
   "ruin": {"label": "murs en ruine de `h` mètres, troués, sol ouvert à l’intérieur, porte au sud"},
   "court": {"label": "enceinte de `h` mètres avec une porte au sud, cour à l’intérieur"},
   "pad": {"label": "sol plat du type `ground` (dalle, sable, boue, roche ; `bush`, `reed` ou `crop` : couvert bas)"},
@@ -35,7 +35,7 @@
   ]},
   "1N.4": {"island": "grayhaven", "role": "generic", "summary": "Ashgrove, ville évacuée en 2003 : immeubles éventrés, fête foraine rouillée, hôpital des charognards et bouche du métro noyé.", "props": ["voitures brûlées", "bus renversés", "enseignes de 2003"], "places": [
    {"id": "1N.4-centre", "name": "Centre abandonné", "sub": "Centre abandonné", "shape": "rows", "at": [0, -20], "size": [156, 80], "h": 24, "cell": [28, 22], "lane": 12, "ground": "road", "who": "charognards", "play": "Planchers qui cèdent ; embuscades d’étage en étage."},
-   {"id": "1N.4-roue", "name": "Grande roue figée", "sub": "Parc abandonné", "shape": "mast", "at": [-190, -130], "size": [44, 44], "h": 40, "ground": "road", "point": "viewpoint", "who": "chiens errants", "play": "Repère de la ville ; épreuve d’escalade."},
+   {"id": "1N.4-roue", "name": "Grande roue figée", "sub": "Parc abandonné", "shape": "wheel", "at": [-190, -130], "size": [44, 44], "h": 40, "ground": "road", "point": "viewpoint", "who": "chiens errants", "play": "Repère de la ville ; épreuve d’escalade."},
    {"id": "1N.4-autos", "name": "Autos tamponneuses et stands rouillés", "sub": "Parc abandonné", "shape": "scatter", "at": [-190, -80], "size": [60, 30], "h": 2, "density": 0.25, "ground": "road"},
    {"id": "1N.4-abattoir", "name": "Abattoir", "sub": "Abattoir", "shape": "block", "at": [200, -110], "size": [60, 36], "h": 9, "point": "prime", "who": "chef des charognards", "play": "Combat dans le noir, sous les rails à crochets."},
    {"id": "1N.4-atelier", "name": "Atelier abandonné", "sub": "Atelier abandonné", "shape": "block", "at": [200, 20], "size": [36, 24], "h": 7, "point": "cache", "who": "charognards (armurerie)", "play": "Source de composants."},
@@ -129,7 +129,7 @@
    {"id": "2.6-baseball", "name": "Terrain de baseball de quartier", "sub": "Parc", "shape": "pad", "at": [110, -40], "size": [70, 70], "ground": "sand"},
    {"id": "2.6-erables", "name": "Bosquet d’érables", "sub": "Parc", "shape": "grove", "at": [-80, -70], "size": [90, 60], "tree": "tree", "flora": "maple", "density": 0.22, "who": "cerfs à l’aube, écureuils", "play": "Couvert par les troncs et les couronnes."},
    {"id": "2.6-gare", "name": "Gare basse du téléphérique", "sub": "Parc", "shape": "block", "at": [20, -110], "size": [20, 14], "h": 8, "light": "lamps", "point": "transport", "play": "Départ du téléphérique K1 vers la montagne et le lac."},
-   {"id": "2.6-pylone", "name": "Premier pylône du téléphérique", "sub": "Parc", "shape": "mast", "at": [20, -170], "size": [10, 10], "h": 18, "light": "beacon-red"}
+   {"id": "2.6-pylone", "name": "Premier pylône du téléphérique", "sub": "Parc", "shape": "mast", "at": [20, -170], "size": [10, 10], "h": 18, "light": "beacon-red", "existing": true}
   ]},
   "3.1": {"island": "ember", "role": "generic", "summary": "Le volcan : le radar du cordon sur la lèvre du cratère, les coulées figées et le camp des pilleurs d’obsidienne ; le sommet reste libre.", "props": ["blocs d’obsidienne", "capteurs sismiques", "panneaux de danger"], "places": [
    {"id": "3.1-radar", "name": "Radar du cordon", "sub": "Cratère", "shape": "mast", "at": [-260, -200], "size": [20, 20], "h": 22, "ground": "rock", "light": "beacon-red", "point": "sabotage", "who": "gardes du radar", "play": "Sabotage du radar (I-MP-06)."},

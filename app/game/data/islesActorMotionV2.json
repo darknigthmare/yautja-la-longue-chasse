@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "source": "Story ISLES-IA-ANIM-2 (13 décembre 2026) : deuxième passe sur l'IA et les animations des Isles. Couvert et dégâts, recherche en équipe, sens de la faune (bruit des pas, odeur portée par le vent, traces), télégraphe des boss (anneau et signal synthétisé). Branchement de l'odeur sur le vent du monde (rafales, pluie) le 14 décembre 2026. Valeurs de réglage seulement ; les règles restent dans app/game/isles/.",
+  "people": {
+    "coverDamage": {"hide": 0.35, "peek": 0.65, "cover": 0.85},
+    "teamSearch": {"meters": 25, "max": 6}
+  },
+  "fauna": {
+    "stepsMeters": 9,
+    "stepsCloakedFactor": 0.5,
+    "smellMeters": 22,
+    "smellUpwindFactor": 2,
+    "smellDownwindFactor": 0.25,
+    "smellCloaked": true,
+    "trailEveryMeters": 3,
+    "trailSeconds": 40,
+    "trailPoints": 24,
+    "trackMeters": 2.5,
+    "trackFollowSeconds": 6,
+    "sniffSeconds": 1.2,
+    "wind": {
+      "note": "Odeur et vent du monde (islesEcosystemWindV1 : direction et vitesse par île, par bloc d'heures, tirées de la graine de la partie). Sous `calmSpeed` m/s l'odeur se répand en rond (`smellMeters`). Le vent oriente la portée : ×`smellUpwindFactor` pour l'animal sous le vent du chasseur, ×`crosswindFactor` en travers, ×`smellDownwindFactor` au vent ; l'effet est entier à `fullSpeed` m/s. Rafales : le temps du monde est coupé en tranches de `gustSeconds` s ; une tranche sur `gustChance` porte une rafale qui monte puis retombe (vitesse ×`gustSpeedFactor` au sommet) et porte l'odeur plus loin sous le vent (×`gustReach`). `weather` : l'odeur lavée ou exaltée par type de temps (pluie, orage...). `noteSeconds` : écart minimal entre deux messages « le vent porte ton odeur ».",
+      "calmSpeed": 1,
+      "fullSpeed": 6,
+      "crosswindFactor": 0.8,
+      "gustSeconds": 8,
+      "gustChance": 0.3,
+      "gustSpeedFactor": 1.8,
+      "gustReach": 1.3,
+      "weather": {"pluie": 0.6, "orage": 0.5, "neige": 0.8, "blizzard": 0.4, "tempete": 0.3, "tempete-de-sable": 0.3, "cendres": 0.5, "canicule": 1.15, "brouillard": 1.1},
+      "noteSeconds": 20
+    }
+  },
+  "telegraph": {
+    "ringColor": "#ff5a2a",
+    "ringRadius": 1.4,
+    "ringGrow": 1.2,
+    "ringOpacity": 0.75,
+    "sound": {"frequency": 92, "endFrequency": 182, "duration": 0.42, "gain": 0.16, "filterFrequency": 900, "noiseGain": 0.05, "maxMeters": 70}
+  }
+}

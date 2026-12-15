@@ -1,0 +1,426 @@
+{
+  "startedAt": "2026-12-14T19:35:29.149Z",
+  "publicRoot": "/home/user/yautja-la-longue-chasse/public",
+  "runs": [
+    {
+      "name": "1280x720",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            85,
+            44
+          ],
+          [
+            "capteurs",
+            101,
+            44
+          ],
+          [
+            "chasses",
+            100,
+            44
+          ],
+          [
+            "theatres",
+            104,
+            44
+          ],
+          [
+            "cap",
+            66,
+            44
+          ],
+          [
+            "couloirs",
+            103,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,left,,0px,0px,238,318 planet-oseris-ii,right,,0px,0px,326,401 moon-khepri,right,,52px,-52px,158,234 belt-saal,right,,0px,-9px,495,571 planet-oseris-vi,right,,0px,0px,405,481 moon-saal-ridge,left,,-26px,0px,412,488",
+          "transform": "translate(0px, 0px) scale(1)"
+        },
+        "overlapsAtStart": [],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [],
+        "framingWithReleve": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,left,,0px,0px,259,335 planet-oseris-ii,right,,0px,0px,343,423 moon-khepri,right,,61px,-61px,167,243 belt-saal,right,,0px,0px,524,600 planet-oseris-vi,right,,0px,0px,424,500 moon-saal-ridge,right,,0px,70px,512,588",
+          "transform": "translate(-84px, 0px) scale(1)"
+        },
+        "overlapsWithReleve": [],
+        "compactSingleDrawer": false,
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [],
+        "framingWithTwoDrawers": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.82",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,true,0px,0px,161,227 planet-oseris-ii,right,true,0px,0px,230,299 moon-khepri,right,true,53px,53px,193,259 belt-saal,right,true,0px,0px,379,444 planet-oseris-vi,right,true,0px,0px,297,362 moon-saal-ridge,left,true,-32px,0px,303,368",
+          "transform": "translate(103px, -55px) scale(0.82)"
+        },
+        "overlapsWithTwoDrawers": [],
+        "foldedCard": {
+          "floating": 0,
+          "actions": [
+            "enter"
+          ]
+        },
+        "drawerBoxes": [
+          [
+            "releve",
+            884,
+            158,
+            384,
+            550
+          ],
+          [
+            "couloirs",
+            12,
+            449,
+            860,
+            259
+          ]
+        ],
+        "couloirsTallPressed": "true",
+        "couloirsTallHeight": 446,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs",
+        "noScrollWithTheatres": true,
+        "theatresOpenAfterOutsideClick": "false",
+        "hiddenNodesGalaxy": [],
+        "framingGalaxy": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.82",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "sector-oseris-crown,right,,0px,0px,151,231 sector-naraka-rift,right,,0px,0px,79,154 sector-pelagos-cluster,right,,0px,0px,330,405 sector-acheron-marches,right,,0px,0px,493,568 sector-tempest-veil,right,,0px,0px,445,521 sector-eryndor-reaches,right,,0px,0px,289,364 sector-aruun-horizon,left,,0px,-42px,250,325",
+          "transform": "translate(115px, 65px) scale(0.82)"
+        }
+      },
+      "shots": [
+        "1280x720-01-carte-systeme-etiquettes.jpg",
+        "1280x720-02-survol-fiche-etiquettes.jpg",
+        "1280x720-03-tiroir-releve-etiquettes.jpg",
+        "1280x720-04-releve-et-couloirs-etiquettes.jpg",
+        "1280x720-04b-couloirs-agrandi-etiquettes.jpg",
+        "1280x720-05-tiroir-capteurs-clavier-etiquettes.jpg",
+        "1280x720-06-tiroir-theatres-etiquettes.jpg",
+        "1280x720-07-tiroir-cap-etiquettes.jpg",
+        "1280x720-08-carte-galaxie-etiquettes.jpg"
+      ]
+    },
+    {
+      "name": "1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            85,
+            44
+          ],
+          [
+            "capteurs",
+            101,
+            44
+          ],
+          [
+            "chasses",
+            100,
+            44
+          ],
+          [
+            "theatres",
+            104,
+            44
+          ],
+          [
+            "cap",
+            66,
+            44
+          ],
+          [
+            "couloirs",
+            103,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,,0px,0px,377,457 planet-oseris-ii,right,,0px,0px,507,583 moon-khepri,right,,0px,-43px,297,373 belt-saal,right,,0px,0px,777,853 planet-oseris-vi,right,,0px,0px,627,703 moon-saal-ridge,left,,-9px,0px,637,713",
+          "transform": "translate(0px, 0px) scale(1)"
+        },
+        "overlapsAtStart": [],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [],
+        "framingWithReleve": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,,0px,0px,399,475 planet-oseris-ii,right,,0px,0px,526,606 moon-khepri,right,,0px,-43px,317,393 belt-saal,right,,0px,0px,797,873 planet-oseris-vi,right,,0px,0px,647,723 moon-saal-ridge,left,,-9px,0px,658,734",
+          "transform": "translate(0px, 0px) scale(1)"
+        },
+        "overlapsWithReleve": [],
+        "compactSingleDrawer": false,
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [],
+        "framingWithTwoDrawers": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,,0px,0px,213,289 planet-oseris-ii,right,,0px,0px,340,420 moon-khepri,right,,70px,-70px,100,176 belt-saal,right,,0px,0px,611,687 planet-oseris-vi,right,,0px,0px,461,537 moon-saal-ridge,left,,-9px,0px,472,548",
+          "transform": "translate(48px, -204px) scale(1)"
+        },
+        "overlapsWithTwoDrawers": [],
+        "foldedCard": {
+          "floating": 0,
+          "actions": [
+            "enter"
+          ]
+        },
+        "drawerBoxes": [
+          [
+            "releve",
+            1468,
+            158,
+            440,
+            910
+          ],
+          [
+            "couloirs",
+            12,
+            688,
+            1444,
+            380
+          ]
+        ],
+        "couloirsTallPressed": "true",
+        "couloirsTallHeight": 669,
+        "afterFirstEscape": {
+          "releve": "true",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs",
+        "noScrollWithTheatres": true,
+        "theatresOpenAfterOutsideClick": "false",
+        "hiddenNodesGalaxy": [],
+        "framingGalaxy": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "1",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "sector-oseris-crown,right,,0px,9px,207,299 sector-naraka-rift,right,,0px,0px,62,150 sector-pelagos-cluster,right,,0px,0px,522,609 sector-acheron-marches,right,,0px,0px,820,907 sector-tempest-veil,right,,0px,0px,733,820 sector-eryndor-reaches,right,,0px,0px,447,535 sector-aruun-horizon,left,,0px,-17px,428,515",
+          "transform": "translate(-96px, 12px) scale(1)"
+        }
+      },
+      "shots": [
+        "1920x1080-01-carte-systeme-etiquettes.jpg",
+        "1920x1080-02-survol-fiche-etiquettes.jpg",
+        "1920x1080-03-tiroir-releve-etiquettes.jpg",
+        "1920x1080-04-releve-et-couloirs-etiquettes.jpg",
+        "1920x1080-04b-couloirs-agrandi-etiquettes.jpg",
+        "1920x1080-05-tiroir-capteurs-clavier-etiquettes.jpg",
+        "1920x1080-06-tiroir-theatres-etiquettes.jpg",
+        "1920x1080-07-tiroir-cap-etiquettes.jpg",
+        "1920x1080-08-carte-galaxie-etiquettes.jpg"
+      ]
+    },
+    {
+      "name": "mobile-paysage-844x390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noScrollAtStart": true,
+        "railTargetsPx": [
+          [
+            "releve",
+            44,
+            44
+          ],
+          [
+            "capteurs",
+            44,
+            44
+          ],
+          [
+            "chasses",
+            44,
+            44
+          ],
+          [
+            "theatres",
+            44,
+            44
+          ],
+          [
+            "cap",
+            44,
+            44
+          ],
+          [
+            "couloirs",
+            44,
+            44
+          ]
+        ],
+        "hiddenNodesAtStart": [],
+        "framingAtStart": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.7",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,left,true,0px,62px,174,230 planet-oseris-ii,right,true,12px,0px,158,211 moon-khepri,right,true,25px,0px,118,171 belt-saal,right,true,0px,0px,226,280 planet-oseris-vi,left,true,-62px,62px,238,291 moon-saal-ridge,right,true,50px,50px,231,285",
+          "transform": "translate(127px, 47px) scale(0.7)"
+        },
+        "overlapsAtStart": [],
+        "nodeCount": 6,
+        "nodeIndex": 1,
+        "hoverPreview": "true",
+        "lockedActions": [
+          "trace",
+          "details"
+        ],
+        "focusAfterOpen": "H2#stellar-drawer-releve-title",
+        "hiddenNodesWithReleve": [],
+        "framingWithReleve": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.52",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,left,true,0px,0px,184,242 planet-oseris-ii,right,true,33px,0px,207,268 moon-khepri,right,true,100px,-100px,118,176 belt-saal,right,true,0px,33px,279,336 planet-oseris-vi,left,true,0px,33px,251,308 moon-saal-ridge,right,true,134px,134px,313,371",
+          "transform": "translate(119px, 130px) scale(0.52)"
+        },
+        "overlapsWithReleve": [],
+        "compactSingleDrawer": true,
+        "noScrollWithDrawers": true,
+        "hiddenNodesWithTwoDrawers": [],
+        "framingWithTwoDrawers": {
+          "fits": "true",
+          "hidden": "0",
+          "scale": "0.64",
+          "hiddenNodes": "0",
+          "labelCollisions": "0",
+          "placements": "planet-oseris-iv,right,true,0px,0px,137,189 planet-oseris-ii,right,true,27px,0px,166,220 moon-khepri,right,true,0px,95px,200,251 belt-saal,right,true,0px,0px,229,281 planet-oseris-vi,right,true,-27px,27px,214,266 moon-saal-ridge,right,true,0px,109px,277,329",
+          "transform": "translate(380px, 58px) scale(0.64)"
+        },
+        "overlapsWithTwoDrawers": [],
+        "drawerBoxes": [
+          [
+            "couloirs",
+            12,
+            122,
+            405,
+            260
+          ]
+        ],
+        "afterFirstEscape": {
+          "releve": "false",
+          "couloirs": "false"
+        },
+        "focusAfterFirstEscape": "BUTTON#couloirs",
+        "keyboardFocusInDrawer": "H2#stellar-drawer-capteurs-title",
+        "tabTarget": "capteurs",
+        "sensorControls": {
+          "buttons": [
+            "Avancer la veille des patrouilles",
+            "Émettre un balayage (+16)",
+            "Silence radar (−40)"
+          ],
+          "progress": true,
+          "status": "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."
+        },
+        "focusReturnedTo": "BUTTON#capteurs"
+      },
+      "shots": [
+        "mobile-paysage-844x390-01-carte-systeme-etiquettes.jpg",
+        "mobile-paysage-844x390-03-tiroir-releve-etiquettes.jpg",
+        "mobile-paysage-844x390-04-releve-et-couloirs-etiquettes.jpg",
+        "mobile-paysage-844x390-05-tiroir-capteurs-clavier-etiquettes.jpg"
+      ]
+    }
+  ],
+  "errors": [],
+  "missingAssets": [
+    "/game/planetary-v1/planetary-new-worlds-a-v1.png"
+  ],
+  "missingAssetCount": 1
+}

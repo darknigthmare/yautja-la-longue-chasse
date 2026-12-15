@@ -80,6 +80,9 @@ export interface IslesProfileV1 {
   /** The systems of the Bible (islesBibleSaveV1.ts): season, standing, reputation rewards, trophy room, ship, scenes, side
    * missions, tribunal, Grayhaven. Absent from the profiles written before it, and from those that never met them. */
   bibleV1?: IslesBibleSaveV1;
+  /** The Bible suite of the world (islesBibleSuiteHostV1.ts: rewards, trials, rivals, Thar-Kesh, Grayhaven, settings,
+   * onboarding, siege, island missions). Opaque here; only the host normalizes it. Absent from older profiles. */
+  bibleSuiteV1?: unknown;
   /** The game of the « Infestation » mode under way (islesInfestationPlayV1.islesInfestationSessionSaveV1): a game without
    * a time limit, played over several sessions. Kept opaque here; absent from older profiles and once the game is over. */
   infestationV1?: unknown;
@@ -197,6 +200,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
     ...(cordon ? {cordon} : {}),
     ...(bible ? {bibleV1: bible} : {}),
+    ...(value.bibleSuiteV1 && typeof value.bibleSuiteV1 === "object" && !Array.isArray(value.bibleSuiteV1) ? {bibleSuiteV1: value.bibleSuiteV1} : {}),
     ...(isInfestationSave(value.infestationV1) ? {infestationV1: value.infestationV1} : {}),
     ...(isFreeHuntNights(value.infestationFreeHuntV1) ? {infestationFreeHuntV1: {...(value.infestationFreeHuntV1 as {lastRollNight: number | null; lastEventNight: number | null})}} : {}),
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
