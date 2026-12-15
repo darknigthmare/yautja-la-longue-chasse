@@ -1,0 +1,522 @@
+{
+  "sourceCommit": "550ceb16100fbabe974af1ec1e0bc63065001926",
+  "sourceTree": "cfe1a64773e146d52a5ec0258f67b0f4d117db8a",
+  "pathsInGitDiff": 201,
+  "checkedRuntimeFiles": 102,
+  "unchanged": 9163,
+  "changed": {
+    ".github/workflows/assets-raccords-20261120.yml": {
+      "bytes": 19946,
+      "sha256": "e298aab22c8d89bb5c302570c722bd4c10f41118c237d76d5ddb832278b5fe08",
+      "gitBlob": "dce7cfe27c83ba3b90c95d17f87dfd7b4c3923ef"
+    },
+    ".github/workflows/hunt-closure-v112.yml": {
+      "bytes": 28846,
+      "sha256": "f4ca156ce49360354a8ed3949b7b5f32e3f0d281cafd6e71fc8a494f06491424",
+      "gitBlob": "560d11bfed3c4cdc650cc311fdfe9739f67e239e"
+    },
+    ".github/workflows/modular-weapons-gameplay.yml": {
+      "bytes": 29794,
+      "sha256": "916ec26378fa1016276bc14b53efac385659ce62467db4a74eae552d4838242b",
+      "gitBlob": "167e24ae2d7ed4c87437270690e3284568b3c994"
+    },
+    "app/dev/client.tsx": {
+      "bytes": 13894,
+      "sha256": "2ef9b0422d771e16e428237a9b530783f301f326fe00e24ae62b624f9d68b343",
+      "gitBlob": "e9dc50a74e5c9f2244684296977c279232a6cca1"
+    },
+    "app/dev/progress-20261214.json": {
+      "bytes": 102837,
+      "sha256": "f8a901af03abfb8220e344e58ec8974a271719bfbd4acb5083b3a9cedfb63d69",
+      "gitBlob": "9286663569bca37fed524254bbc4c31908ceb8d4"
+    },
+    "app/dev/progress-panel.tsx": {
+      "bytes": 8682,
+      "sha256": "99176db2b3ea8e23696398f8323a09a50e4ce14f0d3e1a2c7d812fc635bc10cf",
+      "gitBlob": "51a008a85da3499b815b1114acb233c02d5d7447"
+    },
+    "app/dev/updates.ts": {
+      "bytes": 28961,
+      "sha256": "456c2e632d280101883bf0e1bbe6dc51f40cf45ed2ff44c9a5f29c2fa9124b9c",
+      "gitBlob": "dbdbbe83c3cf6ba60dc4c19c5b3dd81df33d490f"
+    },
+    "app/game/ClanWarRts25dV234.tsx": {
+      "bytes": 83949,
+      "sha256": "f3f0ef121273b626aa978fa391fd76ead73cee7cbd3766521ee12a26da189bd9",
+      "gitBlob": "e42eebdb501e70faf523bce3fe48017ee91156ee"
+    },
+    "app/game/ClanWarRtsMissionPanelV243.tsx": {
+      "bytes": 25273,
+      "sha256": "278d075e5c92052950c1a1047ab8b9f46e066a0b031e11d20d46e7c33d904758",
+      "gitBlob": "353d3c99753f8ff2b308596f2328249b770c55b3"
+    },
+    "app/game/CompanionResidencePanel.tsx": {
+      "bytes": 69030,
+      "sha256": "020d8439c3fc675b138dafb3d89a80d390269e965792e3b853f41382e04a2c9d",
+      "gitBlob": "2fbedeb586e4276ad8e8e2de5796fd0859a99f56"
+    },
+    "app/game/HomeworldOpenWorldV225.tsx": {
+      "bytes": 102321,
+      "sha256": "f16204696100c1077c1c988db70d16c75358dfb5f66bd1e2f963dda48ceededc",
+      "gitBlob": "0862b367777c9c5fc6a25a447b3c063fcf88aeaa"
+    },
+    "app/game/HomeworldQuestPanelV245.module.css": {
+      "bytes": 3207,
+      "sha256": "5ca5b8c8b710bd8a946742ad512f8cf6a086e3466a29550a8a8ed1ace529f41f",
+      "gitBlob": "ae353cb90a60209f4e9d4a403ea882e02573ebfe"
+    },
+    "app/game/HomeworldQuestPanelV245.tsx": {
+      "bytes": 17342,
+      "sha256": "4e4f945d9881e3260e8671c2d413ee9d4d509d44f8fcc569d8adf9c510d100b9",
+      "gitBlob": "ce637003e2fa9658a6e041045da07561a4f5e3ec"
+    },
+    "app/game/HoundKennelPanelV147.tsx": {
+      "bytes": 11656,
+      "sha256": "95893f350388b863521d638e8a4082b2a40f22cbc9e54faf3500b2eba284576d",
+      "gitBlob": "90c3ff747aaf83db07a878b893aed4c2dca728e4"
+    },
+    "app/game/IslesBibleSuitePanel.module.css": {
+      "bytes": 4187,
+      "sha256": "9a5dd3535ce45bb333c13d85a546949563005e707ca531a6b86185181947554e",
+      "gitBlob": "d988ee0feb4a30078dff1eb9b97bf87ec8d4e690"
+    },
+    "app/game/IslesBibleSuitePanel.tsx": {
+      "bytes": 15781,
+      "sha256": "fece01c1e028dcf5b440a98cdd7defd02af2524d683ba81edfb735b4f9179eb2",
+      "gitBlob": "405404949cb8158f3a7cbe1418f5a9ed68463695"
+    },
+    "app/game/IslesModeV1.module.css": {
+      "bytes": 45878,
+      "sha256": "d7d37aa190e49584a75c79af821a80b6f49e0cad9b8e5447c5882b8f1297290c",
+      "gitBlob": "ef2845be3aed058bbd8b430b125db2d7f2404023"
+    },
+    "app/game/IslesModeV1.tsx": {
+      "bytes": 487804,
+      "sha256": "ad0f127ec4f30f8a09ea06e102a5a6f281b68c1b8037e2f83d049467b4957422",
+      "gitBlob": "b3c30be07d65ff75bf3ae777667b6333e5b2df5d"
+    },
+    "app/game/LastLooksPanel.module.css": {
+      "bytes": 6375,
+      "sha256": "afd80867ebf8e638d159005f3b0749bd0b92c98d9bc776e3678b8733121f9ddb",
+      "gitBlob": "3e39ff8a5782d3850a46e9d5505d5a1748d63a41"
+    },
+    "app/game/LastLooksPanel.tsx": {
+      "bytes": 23485,
+      "sha256": "972514cfdc415dd6f1ec742e59295050bdef4688fb53af549ce044931b3ecaa7",
+      "gitBlob": "faf676a3a52e47db65e74e96e04e77fd16a1eb46"
+    },
+    "app/game/audioFiles.ts": {
+      "bytes": 20505,
+      "sha256": "99792e0b35c0e2dc085da6b34393bedd7bf022d6c01b968ab49cdcc5d284af7a",
+      "gitBlob": "fc8c843f0cc270e4e48ec7b92af52311a2df11b1"
+    },
+    "app/game/clanWarRts25dRendererV234.ts": {
+      "bytes": 104994,
+      "sha256": "571121187a0702881862ff08cc77f6fcb0c6d285120e03ebd9534cbe966ed6e6",
+      "gitBlob": "39f5ba2cd163ec81736bdc5a1dbdb5a6afa8e427"
+    },
+    "app/game/data/islesActorMotionV2.json": {
+      "bytes": 4027,
+      "sha256": "4feb9db3575c2766f0d42df39a61558a2c67bacd0035dc4583c28c1f2f8ffb63",
+      "gitBlob": "631128b2a14fd57d8815382ebb3cd9f809ac51c0"
+    },
+    "app/game/facialMixerV269.ts": {
+      "bytes": 12133,
+      "sha256": "e0046e880d079b67549efc26da5e73f9ca7571cf0952bf3dfe54f97a5d751f09",
+      "gitBlob": "de65cf54443cfb905f8ab380e03340fa66ec09e5"
+    },
+    "app/game/huntFacePerformance.ts": {
+      "bytes": 12765,
+      "sha256": "0da5711812e15a6198a641d4ad6d1d373bcfd90576ab8e2c0cace1ae164469da",
+      "gitBlob": "0347b3f1876a794814632c1110ad2ce65b0f2a0e"
+    },
+    "app/game/isles/hud/IslesBiomaskHudV1.module.css": {
+      "bytes": 18609,
+      "sha256": "ac3a3237eb309c803fb5ca2442a6b2875fee462cfab1bf48f30a8782ebcc4576",
+      "gitBlob": "89a79be95a273b2d2a2ed563a0963d475e91a27b"
+    },
+    "app/game/isles/hud/IslesBiomaskHudV1.tsx": {
+      "bytes": 13161,
+      "sha256": "4291271af020e3e4bd30c1bd5ef10c61018320c878d0815475879c187ad9ba93",
+      "gitBlob": "7b2a4d6a820652275b2eb5a51a2ae3b0b4c2e8e7"
+    },
+    "app/game/isles/hud/IslesHudSettingsV1.tsx": {
+      "bytes": 2507,
+      "sha256": "642b6e1ab25951cac79d8c645c1eb8dcec968a88872df29651fd0385dd90850a",
+      "gitBlob": "0cd6916ad9db3a4c1f5a802521a82d0033c75685"
+    },
+    "app/game/isles/hud/islesHudFeedV1.ts": {
+      "bytes": 9619,
+      "sha256": "1fc5ccefcf523610d29ced2e1433ed99d0e80326bff7dedfeb19ac16dacdf9d6",
+      "gitBlob": "1692ca0689cac8108396e4e864b5f607f2c02674"
+    },
+    "app/game/isles/hud/islesHudPrefsV1.ts": {
+      "bytes": 2894,
+      "sha256": "509d4ffd8ea64b217609266eb4bead6b7acdf210120915c1a4406342fc643e1d",
+      "gitBlob": "77f326f5dcdc8a32915c091a02702c0f09a14ddb"
+    },
+    "app/game/isles/hud/islesHudStateV1.ts": {
+      "bytes": 5864,
+      "sha256": "23c66e82862004418d13e3206879861c38cddc5535429cb917f0554cd5c76a33",
+      "gitBlob": "544af66acc45facca04afda0d341013bfd5cbcce"
+    },
+    "app/game/isles/hud/islesHudTokensV1.ts": {
+      "bytes": 2200,
+      "sha256": "2e03167adb16009d89c8c5d3f718b074bf645da0eb31d93bc276b505d4bbdec8",
+      "gitBlob": "619db71a146ea0379074dfcd12fe6e3ea62c0a73"
+    },
+    "app/game/isles/islesActorPoseV1.ts": {
+      "bytes": 11089,
+      "sha256": "1e380eb013c024441f9a575a83d301ab535886e130ef7afea724dc3c7aedd33f",
+      "gitBlob": "345ae1e8835daa3cffc999dbd12e02b95e1e88d7"
+    },
+    "app/game/isles/islesActorSensesV2.ts": {
+      "bytes": 17957,
+      "sha256": "ea87a3a54c5101bb8c5b1b8c7adf3124977f9d3e265ea10ab91b9569effd2455",
+      "gitBlob": "473c9b5368ab6e924f60ad790d4be58ad70af1dd"
+    },
+    "app/game/isles/islesArchipelagoGenV1.ts": {
+      "bytes": 81312,
+      "sha256": "c6d6e08b65cdef19c9339c9d2e47ef5d6a808d67e8b1b1497023530da983c0c9",
+      "gitBlob": "9f2bd3d79796ed580332d9e24afa907cc1aaf5fa"
+    },
+    "app/game/isles/islesFaunaV1.ts": {
+      "bytes": 63529,
+      "sha256": "acc3f9cf353605a9da030cf9237a228f6d059b5d103d8f487d30ce47ee6ba973",
+      "gitBlob": "dd9408b685e572d9aec9ea6d8e96b1b83660307b"
+    },
+    "app/game/isles/islesPoseRigV1.ts": {
+      "bytes": 3927,
+      "sha256": "ccd8f9f587c82d7b053fa234bd91fbb9090649f95b11f84a5389906965b98840",
+      "gitBlob": "7e7c4999de8ff7c79cc2daee92815559c5d98949"
+    },
+    "app/game/isles/islesSceneV1.ts": {
+      "bytes": 194435,
+      "sha256": "729921a5250bfacf190f3612f3329a1a1594cb3b30cacc4c275a9238691298c9",
+      "gitBlob": "8af90185382d3cdadb05ecd628c25896da95775c"
+    },
+    "app/game/sound.ts": {
+      "bytes": 57115,
+      "sha256": "709377aafc9c067a56c5765b59297a88e386c57a14f44a6d40c14560b795c56f",
+      "gitBlob": "e95d41bfe9ad7b93e85bc5adced7a3b871e111ee"
+    },
+    "app/game/systems/companionDepartureV29.ts": {
+      "bytes": 13698,
+      "sha256": "f79d81093a2e29fe4fa03cf199dc7b2a45e4d2afbdf2d4f4949367703fb02786",
+      "gitBlob": "ae12c8f1b0df91c47316582ba6cf41aa31e46749"
+    },
+    "app/game/systems/homeworldAtlasLandmarksV83.ts": {
+      "bytes": 10948,
+      "sha256": "6d873452108d593d1ce7553b63f8dccf8dd0b3ccadb348c89acf8ac3f2789155",
+      "gitBlob": "6ea3e189dbb9e7eef4fbe4d95c3074275fe196a7"
+    },
+    "app/game/systems/homeworldInstanceAwareNavigationV242.ts": {
+      "bytes": 12235,
+      "sha256": "8e94decdd4cc54c0c2f0f4b1bf4fd199d41a4eadd93503a8e18a882443607770",
+      "gitBlob": "9f03351e2c9572abfe4abe82e4253206a4b15b0f"
+    },
+    "app/game/systems/homeworldInstanceNavigationV241.ts": {
+      "bytes": 9215,
+      "sha256": "8a04eda49247a4cafaad56d5a7df32fadaa115017b7c579d4c035719bd347275",
+      "gitBlob": "92b065e2527d5ba4b0f4c161fd62fee5070ac8ee"
+    },
+    "app/game/systems/homeworldOpenWorldV225.ts": {
+      "bytes": 84065,
+      "sha256": "27b4837d3196b30aa3d64b1ee860dea7ef53c5517e13a7c6e2f119fce4a4105b",
+      "gitBlob": "d9dbb00bc05e324baddac18d76ae8350cd777f40"
+    },
+    "app/game/systems/homeworldWayfindingV111.ts": {
+      "bytes": 23418,
+      "sha256": "c001c46a2bbaa1f4cec42565f46c1aad5b2497b90f888f027f355ea820100379",
+      "gitBlob": "0dfede08e5cbe39056ecdf47078afa80d1efb430"
+    },
+    "app/game/systems/homeworldWayfindingV98.ts": {
+      "bytes": 12908,
+      "sha256": "80cc17e47c4ba580ba31beb27cf8e56961e8f372fbd2586b350fce8b03afec63",
+      "gitBlob": "7cc8fb7e312eabddc0265921cf8f7da590ed16bf"
+    },
+    "app/game/systems/houndKennelV147.ts": {
+      "bytes": 15664,
+      "sha256": "47c31eb7c9bb75a58f989cad5e626595f73b5c9b0d2e976774f850b47714e12d",
+      "gitBlob": "3fcc18b60c6c0841d1243d54fc99840e4eae38aa"
+    },
+    "app/game/systems/yautjaVocalAudio.ts": {
+      "bytes": 8031,
+      "sha256": "e29146a0497eb99c772d8577174c7665fb9320d16ec9e9a230533ae3e68f4699",
+      "gitBlob": "33529403a484acdd941e35cbbbaa71324ae06fde"
+    },
+    "public/audio/manifest.json": {
+      "bytes": 28933,
+      "sha256": "da5f507ff0311bf250eda75300fd992f5566f99601f26e7989cfbe24daec1901",
+      "gitBlob": "cec683ead66af1866cc72642a38128469fe4467e"
+    },
+    "scripts/materialize-bible-runtime-20261203.mjs": {
+      "bytes": 25132,
+      "sha256": "dc5f905bd9514504d24ac2de8cdc390d325fd8387252a3ab4f3c57e59f89e1e6",
+      "gitBlob": "0a509d9f437d94642434f150be3ca77834672248"
+    },
+    "scripts/qa-dev-travel-browser.mjs": {
+      "bytes": 76599,
+      "sha256": "6dd8c2b336782a21ab72aa5a6cf6a71b64f0232854986ef3ae7ca5289ba31f86",
+      "gitBlob": "d71bce0eb16f019a67074e6aac05ac643e04ec58"
+    },
+    "scripts/qa-isles-biomask-lifecycle-v1.mjs": {
+      "bytes": 12111,
+      "sha256": "ea953835ee613a69d334b3476386b7a6215cdd3cddef07911cf46c3ce652f9d6",
+      "gitBlob": "ac37cc64c9a8c105ab857602779cd27b15f24f99"
+    },
+    "scripts/qa-isles-biomask-peer-v3.mjs": {
+      "bytes": 37592,
+      "sha256": "b744379ead942089e0ed3500f0b41e1c04a94e9a40a5f664de09741c0e94c8ba",
+      "gitBlob": "36fae93f7a0e56211113dc431c6bc4ec349041d2"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "bytes": 392970,
+      "sha256": "665695134b871d8755684f7280d4ed64d05cdd8659b70a67a47dc319c8989492",
+      "gitBlob": "1c092ab128d92bfcc04e3c59ca29599c305c1fcc"
+    },
+    "tests/amengi-native-hunt-v1.test.mjs": {
+      "bytes": 31165,
+      "sha256": "6da49f55e13f725f613ea723621b163595d0cbacbd642b95eaba1b25f14f6595",
+      "gitBlob": "295317c63424efba711a8361eb8654998eaa2ac7"
+    },
+    "tests/audio-pack-v54.test.mjs": {
+      "bytes": 8742,
+      "sha256": "63faddbe59da2ec2cb5f081ffe4777e68e1ba98aeef81eba5775faec391e7752",
+      "gitBlob": "2683cd96b136e8f5d90ea6e2fa1df57a51b7e905"
+    },
+    "tests/companion-residence.test.mjs": {
+      "bytes": 190026,
+      "sha256": "e47d2f0cf4144ec24a8eefc41c67dd7faa9f8e36196d1e46a00e10b520ad39ae",
+      "gitBlob": "38b3fa80438a2d1200f06efdc41e1062550c8c39"
+    },
+    "tests/homeworld-quests-v245.test.mjs": {
+      "bytes": 63638,
+      "sha256": "b82081fa2891117e0cd8a928186713d10123a91568fa94f2afdb09fbf60a95a4",
+      "gitBlob": "8db69a06df53b99f31b5913e6c81e91fbc2fd2d8"
+    },
+    "tests/runtime-audio-mimicry-20261209.test.mjs": {
+      "bytes": 27541,
+      "sha256": "e8daf3cb1a810cd8c376f5f1b8db77b96ec5889f536aa3158c5b96ad1f344ac7",
+      "gitBlob": "8af5bb4d25a6e51be2fbab7ba4355dec23152c20"
+    },
+    "tests/runtime-replacements-20261203.test.mjs": {
+      "bytes": 17768,
+      "sha256": "44440fb2d2541e17416ade011368cad637320a2683e83ca8b835b83b9a554f20",
+      "gitBlob": "12e9acbc83271df57bc19d331cde75b09aa14c91"
+    }
+  },
+  "added": {
+    "app/dev/guided-routes.module.css": {
+      "bytes": 1906,
+      "sha256": "ed684804b1e7c9f7bf7481b0f4ad1b2bac711cad4cfcb7b861bc42f9ce419e47",
+      "gitBlob": "394815845ef47eb26b147b66c1bb8b15fdaba656"
+    },
+    "app/dev/guided-routes.tsx": {
+      "bytes": 6586,
+      "sha256": "ff73587f9a3848f58e723ab3dd1187e1a534659cbcc9d7bfd05937423d1d0e29",
+      "gitBlob": "f10676098546990f64263a2d43d5e7e2c344ecf4"
+    },
+    "app/game/HoundDepartureV147.tsx": {
+      "bytes": 2492,
+      "sha256": "46b4dffc42749415acd7f52c2282494646bab248883b6919a9c623a537f6981e",
+      "gitBlob": "efb361977e7d9b3ad8da855250800be03b5ab9d8"
+    },
+    "app/game/data/islesBibleSuite2V1.json": {
+      "bytes": 1579,
+      "sha256": "e210e6756159d6a219f688e29861d768789abe4d1dad5c9c12d441ac9ef445e8",
+      "gitBlob": "a39a091d09864d3caf97757bee9095d34f0f873c"
+    },
+    "app/game/data/islesLieuxMondeV1.json": {
+      "bytes": 8641,
+      "sha256": "9d1745f82414946490595258e4a97378573d025d51e422a9c07c2de5e8703420",
+      "gitBlob": "d4ec346b812a8816f6aabb80254c73f981d22b6a"
+    },
+    "app/game/isles/hud/islesHudDeviceV2.ts": {
+      "bytes": 2289,
+      "sha256": "c72fba5959cb2145a2e1c4eb3785868308feddff205fd5c6d1c6537a547b0d1a",
+      "gitBlob": "249ade9821ea1ccc62f17bc63814e6c9834b74dc"
+    },
+    "app/game/isles/hud/islesHudLayoutV2.ts": {
+      "bytes": 12082,
+      "sha256": "86d3e079d4a92bc3ce317a4fe65f2d19fd8d0d3d42b95988fa5955f768cda21f",
+      "gitBlob": "317c1ac147ab8e0303b1f3bb53f13164b1a44064"
+    },
+    "app/game/isles/islesBibleSuite2V1.ts": {
+      "bytes": 7207,
+      "sha256": "21674150e62ddcd255bed1afcf79589247243d127f390a2a4f78a03da1d82cb4",
+      "gitBlob": "61dc96f56bb4117593a309e40b6c06c1dfede33c"
+    },
+    "app/game/isles/islesLieuxMondeV1.ts": {
+      "bytes": 11495,
+      "sha256": "4580556d74a29baa57c9b8161d4545ea44771adecd63b875c181a7f82e17d770",
+      "gitBlob": "1421028d15f9cf1566d1a8edd2679fb2a39b6eb3"
+    },
+    "app/game/systems/clanWarRtsFieldMissionsV244.ts": {
+      "bytes": 45587,
+      "sha256": "dc1b35fae6b03f299129c7da5e1ddfdce1da2c054f7f3431e242b0605d2fe691",
+      "gitBlob": "6eba9c575f3abd77967a06c6188c48002cf05506"
+    },
+    "app/game/systems/clanWarRtsFieldPlansV244.ts": {
+      "bytes": 14015,
+      "sha256": "782b436dfc6af0150a472579b769b6811f1ffe2c697a57900a3fbdeac6eb9aaa",
+      "gitBlob": "fd374cf1cf22d42c854ad5e422a807c384533d7c"
+    },
+    "app/game/systems/homeworldSurfaceGuidanceV245.ts": {
+      "bytes": 5839,
+      "sha256": "5584f4702d5d990ece0dff1bf628574f3428ea89531adb47d3acc504b58948e7",
+      "gitBlob": "9232abfed2ed2e22c6e71ecea97e399fe28917a7"
+    },
+    "app/game/systems/lastLooksPlates.ts": {
+      "bytes": 8911,
+      "sha256": "75a3a69729addc50e558d97f70ff191ce41fac1f8c4a18d87bbf3293c5324964",
+      "gitBlob": "b679aa070c9f719bcc864cc7135948dfda2db1f7"
+    },
+    "public/audio/sfx/canopy-grab/field.wav": {
+      "gitBlob": "3bea498fdb4e419860ff043338ff0df8827df313",
+      "bytes": 11564,
+      "sha256": "ff2c5a69d7c9d679f33def4d8b9a7ac9bb4f365cb0059066d2ed52deb5f63588"
+    },
+    "public/audio/sfx/canopy-release/field.wav": {
+      "gitBlob": "ede09abec834b22d76dc55c46e5658d08dbecbb4",
+      "bytes": 13004,
+      "sha256": "8d95dda810d1baf843bd541997387e1327469a2274c04b5715cda2d1e9a84988"
+    },
+    "public/audio/sfx/field-secure/field.wav": {
+      "gitBlob": "7b959d897b46f3bb2a443959a5c21adf41452c21",
+      "bytes": 13964,
+      "sha256": "bad01930094c766fb5bcf799d02a5ba4120fe08f213bc87997b401cd030e832a"
+    },
+    "public/audio/sfx/field-work/field.wav": {
+      "gitBlob": "7e4b9bb1818bcb335409a37421ad118b1c902e50",
+      "bytes": 9164,
+      "sha256": "e6e3a332a09b623fe7c6f03781e1a00d482097a1a2f5b8dd56e0add3faa7d20b"
+    },
+    "public/audio/sfx/mask-flash/field.wav": {
+      "gitBlob": "3ce0f4565a7626c1dac00260a0a839f436879430",
+      "bytes": 8204,
+      "sha256": "7fb39908f158aae0026a745dbe2967889cf82aed874b44d52818749a8dcfaed3"
+    },
+    "public/audio/sfx/vacuum-energy/field.wav": {
+      "gitBlob": "b46532920c5722e7fbba2629e596e7040c6adf91",
+      "bytes": 12524,
+      "sha256": "b9513ad10213a5643d2e99e27d0a735109433d47b01d4d84b6b2a17416608372"
+    },
+    "public/audio/sfx/vacuum-field-active/field.wav": {
+      "gitBlob": "18fff40a1a8605d14471453d10c303eb4daa0cdb",
+      "bytes": 19724,
+      "sha256": "44b2b30b31ed3f9a003cc1980949452d6c03b2b20c062b994cd98e086592d6bc"
+    },
+    "public/audio/sfx/vacuum-field-clear/field.wav": {
+      "gitBlob": "ac3df6281b679df25367b16698293ef37d5e1a80",
+      "bytes": 17324,
+      "sha256": "1c893f0c9128b5967a1eee9cf80ff36370c1f9e40f1f19b1f5c1e8566d82d692"
+    },
+    "public/audio/sfx/vacuum-field-warning/field.wav": {
+      "gitBlob": "4556d87cf3e5c875492be17ae27181b471ad1524",
+      "bytes": 17324,
+      "sha256": "56b0046477a67a183c0ba4b16fa3b43ec95276ecabf56e1e8a9f7ddd6dffc15a"
+    },
+    "public/audio/sfx/vacuum-impact/field.wav": {
+      "gitBlob": "2e4fe8c69a269e1dcfbd165547a85657e1ee4806",
+      "bytes": 15404,
+      "sha256": "c485c2424bfbad1b75bc1c1604664a72d5f8ba56e1ed2b91a11b43aa093f4cd3"
+    },
+    "public/audio/sfx/vacuum-step/field.wav": {
+      "gitBlob": "8e6353d9c4dcb286d32744c35d711ec4b848d3a6",
+      "bytes": 7724,
+      "sha256": "9b03422a6c5bb0a16956ab04a69fc51206592afb7d77beb11101378be9896e3d"
+    },
+    "public/audio/sfx/yautja-breath-01/field.wav": {
+      "gitBlob": "09d9e1fd5aa16b196df1ea91e4d369e689252698",
+      "bytes": 67244,
+      "sha256": "9128320984783bfdf216dc4f9473752e777c6ef605c42ded7a83b502a904bcf3"
+    },
+    "public/audio/sfx/yautja-breath-02/field.wav": {
+      "gitBlob": "5447bc4a107e46dad9ee6b6e2320273bfe218c75",
+      "bytes": 67244,
+      "sha256": "a241e9739a5fb34165276ac3497e4381f90caf2903df4d76b8fae1d0b0faf4a8"
+    },
+    "public/audio/sfx/yautja-breath-03/field.wav": {
+      "gitBlob": "9da23ca79f9a482eb5e52d00a9f7616e99ca2774",
+      "bytes": 67244,
+      "sha256": "82d2b7bc44e673edf4696b077fc06953579f8fd2a4b658b407b46aad11f25759"
+    },
+    "public/audio/sfx/yautja-click-01/field.wav": {
+      "gitBlob": "1c3862affc8fe4edb335f02368efb81a4f3d6032",
+      "bytes": 52844,
+      "sha256": "f874d82413fb827cfcb9b84498378c6efae90198b7eba71dd15c054f761946f6"
+    },
+    "public/audio/sfx/yautja-click-02/field.wav": {
+      "gitBlob": "e86f860270d343afa57e1fa327c9a6632694cd24",
+      "bytes": 52844,
+      "sha256": "abd39b5ce7b7dba424acf91192997449a84560e9dc313f3052c949d91d588d7f"
+    },
+    "public/audio/sfx/yautja-click-03/field.wav": {
+      "gitBlob": "8805afbc8b5f7c69dbea25341388856608a8457a",
+      "bytes": 52844,
+      "sha256": "bc42dcd5a722f1484929a1772adf1bdf1d56371169010915752b03fb54fac6b9"
+    },
+    "public/audio/sfx/yautja-growl-01/field.wav": {
+      "gitBlob": "dc892b5f5a9355947c11ac8335e875e939c6eecc",
+      "bytes": 76844,
+      "sha256": "97358a1c8e423274bb465b060ce8e8dfa9298f494fd7058aa076324bb82a5bbd"
+    },
+    "public/audio/sfx/yautja-growl-02/field.wav": {
+      "gitBlob": "61aa2fa8d09c5ddfacbda8986e7bb465f3e45d8c",
+      "bytes": 76844,
+      "sha256": "41ae532de2a57d542a077d140572492bb159471cc79289c6d465bec19102be3c"
+    },
+    "public/audio/sfx/yautja-growl-03/field.wav": {
+      "gitBlob": "a98ef7f83d4818579894acfae14f20826100b768",
+      "bytes": 76844,
+      "sha256": "f4ca8240aa8b5ccc1aa42ec0d613a65d0561805d90989003777476f177ee065e"
+    },
+    "public/audio/sfx/yautja-pain-01/field.wav": {
+      "gitBlob": "ad2e9ec1f31a9dc04597827c09840355d54c0212",
+      "bytes": 36044,
+      "sha256": "74256aaa3deaf281de50336ab91545297f6f64b5b4b490003bf70a7e30fcaac3"
+    },
+    "public/audio/sfx/yautja-pain-02/field.wav": {
+      "gitBlob": "05c883e12db605053cc577f64c2ad47ef099003d",
+      "bytes": 36044,
+      "sha256": "3ee4248e645c4e1434d1cc79f2d09f5c8247b47334a1d991f49495ef807e6d01"
+    },
+    "public/audio/sfx/yautja-pain-03/field.wav": {
+      "gitBlob": "1e2e1e319e1e8175bd133d4fff670fce2ed4855d",
+      "bytes": 36044,
+      "sha256": "0314976a0ea3ebd1c5c60dbebc98069d1bfc4ab9b04e2eb5b7d55acc386d9b8c"
+    },
+    "public/audio/sfx/yautja-roar-01/field.wav": {
+      "gitBlob": "554663645eeb1cf883713db9d8f5bcb77f9196b3",
+      "bytes": 100844,
+      "sha256": "a431302f81d3afbe1e8cbd00fc7cd962368134c7031faf02f33ba76ed700cf55"
+    },
+    "public/audio/sfx/yautja-roar-02/field.wav": {
+      "gitBlob": "7bdc945210e271c57cba84f73c275b9afbaa09c6",
+      "bytes": 100844,
+      "sha256": "acd430672f563da8a0a57cd0812fb7a1e7f440b637f43a5d50ecdf73f04dc11e"
+    },
+    "public/audio/sfx/yautja-roar-03/field.wav": {
+      "gitBlob": "fbc15f7d73d54ec56b2a8b81193c1c207c95f109",
+      "bytes": 100844,
+      "sha256": "6e7e93fbdef601a7411d2cc7c5622859646b0e713bb6782c93f8c302ef250f11"
+    },
+    "scripts/build-field-audio.mjs": {
+      "bytes": 9728,
+      "sha256": "e43143a75453756f28835296283affc86d61f6a17fdd626c82300f2bbae07346",
+      "gitBlob": "566b0267e1f1a4c7de02863c759702da9af7e30a"
+    },
+    "scripts/lib/runtime-audio-field-20261215.mjs": {
+      "bytes": 5264,
+      "sha256": "0298df6cd5d45988b8aa4c351dc0cd4e2b9863353f90dfa95d48d19628e31b54",
+      "gitBlob": "21342a66d64bddf0ae2f8aaf9b3a547a0fd46edf"
+    },
+    "tests/field-audio.test.mjs": {
+      "bytes": 6979,
+      "sha256": "b95cb9a44cd0e9c15e41bbc3116dfe09044aaef4b3a7f16338afffa1b8e59fe3",
+      "gitBlob": "9ebf7a07ef4918d6e8922558b86c9fe1d7e05fb3"
+    }
+  },
+  "removed": 0
+}
