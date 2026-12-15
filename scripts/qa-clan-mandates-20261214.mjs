@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
+import { loadRtsV243, runRts17NativeV243 } from "./qa-clan-war-rts17-v243.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const { entries } = JSON.parse(await readFile(new URL("../app/game/clanWarBibleV6Source.json", import.meta.url), "utf8"));
@@ -14,6 +15,20 @@ const mandates = entries.filter(row => row.sheet === "Scénarios RTS").sort((a, 
 const maps = new Map(entries.filter(row => row.sheet === "Cartes des escarmouches").map(row => [row.id, row.title]));
 assert.equal(mandates.length, 24);
 assert.equal(new Set(mandates.map(row => row.id)).size, 24);
+
+// Build both receipts from public commands. The browser must restore these
+// local reports without writing to the active checkpoint or the campaign.
+const api = await loadRtsV243();
+const native = runRts17NativeV243(api);
+const victory = api.serializeWarRts25dV243(native.state);
+const safe = api.restoreWarRts25dV243(native.snapshots["same-patient-returned"], api.DEFAULT_WAR_RULES_V6);
+assert.ok(safe);
+const withdraw = api.commandWarRts25dV243(safe, { kind: "retreat" });
+assert.ok(withdraw.accepted, withdraw.message);
+assert.equal(withdraw.state.phase, "retreat");
+const retreat = api.serializeWarRts25dV243(withdraw.state);
+assert.equal(api.restoreWarRts25dV243(retreat, api.DEFAULT_WAR_RULES_V6)?.phase, "retreat");
+const key = "yautja.clan-war.rts25d.v243";
 
 const bundle = await build({
   absWorkingDir: root, bundle: true, write: false, platform: "browser", format: "iife",
@@ -46,6 +61,13 @@ async function check(browser, width, height, touch) {
     const page = await context.newPage(), errors = [];
     page.on("pageerror", error => errors.push(error.message));
     page.setDefaultTimeout(15000);
+    const slots = {
+      [key]: retreat, [key + ".archive.invalid"]: "{",
+      ...(touch ? { [key + ".archive.first"]: victory, [key + ".archive.second"]: victory } : {}),
+    };
+    await page.addInitScript(records => {
+      for (const [name, raw] of Object.entries(records)) localStorage.setItem(name, raw);
+    }, slots);
     await page.goto(start);
     const game = page.getByTestId("clan-rts25d-v234");
     const briefing = game.getByRole("dialog", { name: "Briefing de la mission" });
@@ -91,6 +113,7 @@ async function check(browser, width, height, touch) {
     }
 
     const first = mandates[0], last = mandates.at(-1);
+    await briefing.getByRole("button", { name: "Reprendre la position enregistrée" }).waitFor();
     let overflow = await readCard(briefing, first, first.id);
     await activate(briefing.getByRole("button", { name: "Déployer les détachements" }));
     await page.waitForFunction(() => Number(document.querySelector("[data-rts-time]")?.dataset.rtsTime) > 0);
@@ -105,6 +128,35 @@ async function check(browser, width, height, touch) {
     assert.equal(paused.paused, "true");
     assert.ok(Number(paused.time) > 0);
     assert.deepEqual(await select.locator("option").evaluateAll(options => options.map(o => o.value)), mandates.map(row => row.id));
+
+    const next = pause.getByRole("button", { name: "Voir le suivant sans victoire" });
+    const retry = pause.getByRole("button", { name: "Voir un repli ou une défaite" });
+    const expectedCount = touch ? "1" : "0";
+    assert.equal(await pause.locator("[data-rts-victories]").getAttribute("data-rts-victories"), expectedCount);
+    const currentTrace = () => pause.locator("[data-rts-outcomes]").innerText();
+    assert.match(await currentTrace(), /Sortie entamée/);
+    assert.match(await pause.locator("[data-rts-live-progress]").innerText(), /\d+ \/ \d+ objectifs · \d+:\d+/);
+    await select.selectOption("W3-RTS16");
+    assert.equal(await pause.locator("[data-rts-live-progress]").count(), 0);
+    await activate(next);
+    assert.equal(await select.inputValue(), touch ? "W3-RTS18" : "W3-RTS17");
+    if (touch) {
+      assert.equal(await retry.isDisabled(), true, "A victory supersedes a retreat for recommended retries");
+      await select.selectOption("W3-RTS17");
+      assert.match(await currentTrace(), /Victoire · Repli/);
+    } else {
+      await select.selectOption(first.id);
+      await activate(retry);
+      assert.equal(await select.inputValue(), "W3-RTS17");
+      assert.equal(await currentTrace(), "Repli");
+    }
+    assert.deepEqual(await state(), paused);
+    await select.selectOption(last.id);
+    await activate(next);
+    assert.equal(await select.inputValue(), first.id, "Search wraps around the public roster");
+    assert.equal(await select.evaluate(node => node === document.activeElement), true);
+    // Begin the ordinary Tab sequence again after using the shortcuts.
+    await pause.getByRole("button", { name: "Reprendre le commandement" }).focus();
 
     // Reach the native selector by Tab, then browse every mandate without preparing one.
     const focused = locator => locator.evaluate(node => node === document.activeElement);
@@ -125,9 +177,11 @@ async function check(browser, width, height, touch) {
     overflow = Math.max(overflow, await readCard(briefing, last, last.id));
     assert.deepEqual(await state(), { id: last.id, time: "0.00", selection: "", paused: "true" });
     assert.ok((await briefing.locator(":scope > p").allTextContents()).includes(last.title));
+    assert.deepEqual(await page.evaluate(() => ({ ...localStorage })), slots, "No checkpoint or archive changed");
+    assert.equal(await briefing.locator("[data-rts-victories]").getAttribute("data-rts-victories"), expectedCount);
     assert.deepEqual(errors, []);
     return { width, height, cards: mandates.length, keyboard: true, preparedBy: touch ? "tap" : "Enter",
-      activeBefore: first.id, activeAfter: last.id, pausedTimePreserved: true, overflowPx: overflow };
+      localWins: Number(expectedCount), retreatObserved: true, positionsIntact: true, activeBefore: first.id, activeAfter: last.id, pausedTimePreserved: true, overflowPx: overflow };
   } finally {
     await context.close();
   }

@@ -6,6 +6,11 @@
 .mandatePreview strong{color:var(--gold);font-size:13px;font-weight:500}
 .mandatePreview p{margin:2px 0;color:var(--ink);line-height:1.45}
 .mandateCurrent{color:var(--green)}
+.mandateOutcomes{color:#d6c79d;border-top:1px solid #a0a77638;margin-top:4px;padding-top:5px}
+.mandateTrail{grid-column:1/-1;display:grid;gap:5px;min-width:0;font-size:12px;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+.mandateTrail strong{font-size:13px;font-weight:500;color:var(--green)}
+.mandateTrail>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:7px}
+.mandateTrail button{min-height:44px;min-width:0;padding:7px 9px;font-size:12px;white-space:normal}
 .exit{border:0!important;background:transparent!important;font-size:11px;color:#b5c29f!important;text-align:center}.menu .menuNote{font-size:10px;color:#83987c;text-align:center}.srOnly{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden;margin:-1px}
 @media(min-width:1500px){.commandDeck{grid-template-columns:260px minmax(300px,1fr) minmax(440px,1fr);padding-left:24px;padding-right:24px}.squad strong{font-size:12px}.orderGrid button{font-size:12px}.formation button{font-size:12px}.deckTitle{font-size:11px}.objective{width:360px}.objectiveTask strong{font-size:14px}.objectiveTask p{font-size:12px}}
 @media(max-width:1000px){.topbar{padding:10px 14px;gap:10px;height:65px}.identity svg{width:29px}.identity strong{font-size:12px}.identity span{font-size:8px}.resources{gap:16px}.resources b{font-size:16px}.resources small{font-size:8px}.resources time{font-size:13px;margin:0}.topActions button{padding:5px 8px}.commandDeck{grid-template-columns:190px minmax(190px,1fr) minmax(260px,1.1fr);height:205px;padding:10px}.minimap{height:126px}.minimapBlock{padding-right:10px}.squadPanel{padding:0 10px}.selectionPanel{padding-left:10px}.orderGrid button{font-size:9px;padding:5px;gap:4px}.orderGrid button>span{font-size:15px}.groupRow small{display:none}.objective{top:84px;left:16px;width:285px;padding:15px}.objective h3{font-size:17px}.cameraTools{top:82px;right:16px}.feedback{bottom:216px;font-size:11px}.help{bottom:215px}.deckTitle{letter-spacing:.06em;font-size:9px}.formation>span{font-size:8px}.formation button{padding:3px 6px;font-size:9px}}

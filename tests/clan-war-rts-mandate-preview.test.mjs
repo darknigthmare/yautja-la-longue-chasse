@@ -1,4 +1,5 @@
 import test from "node:test";
+import { loadRtsV243, runRts17NativeV243 } from "../scripts/qa-clan-war-rts17-v243.mjs";
 import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -58,4 +59,39 @@ test("Une variante importée garde ses propres objectifs sans révéler le déro
   const missing = render(id, { rules: { ...rules, entries: entries.filter(row => row.id !== id) } });
   assert.match(missing, /Mandat absent des règles chargées/);
   assert.match(missing, /<button [^>]*disabled=""/);
+});
+
+test("Les traces distinguent un départ, un rapport répété, un ancien contrat et une archive incompatible", async () => {
+  const api = await loadRtsV243();
+  const id = "W3-RTS17";
+  const slot = raw => ({ key: "test", raw });
+  const empty = render(id, { snapshot: api.createWarRts25dV243(id, rules) });
+  assert.match(empty, /Aucune trace de sortie conservée/);
+  assert.match(empty, /data-rts-victories="0"/);
+  const { snapshots, state } = runRts17NativeV243(api);
+  const position = slot(snapshots["same-sled-in-traction"]);
+  const won = slot(api.serializeWarRts25dV243(state));
+  const before = structuredClone(state);
+  const underway = render(id, { slot: position });
+  assert.match(underway, /Sortie entamée/);
+  assert.match(underway, /data-rts-victories="0"/);
+  const html = render(id, { slot: won, snapshot: state, archives: [won, { ...won, key: "old" }, slot("{"), position] });
+  assert.match(html, /Mandats remportés · 1 \/ 24/);
+  assert.match(html, /Victoire · Sortie entamée/);
+  assert.doesNotMatch(html, /W3-RTS17-TRACKED-01/);
+  assert.deepEqual(state, before);
+  const foreign = render(id, { slot: won, archives: [won], snapshot: state,
+    rules: { ...rules, metadata: { ...rules.metadata, sha256: "1".repeat(64) } } });
+  assert.match(foreign, /data-rts-victories="0"/);
+  assert.match(foreign, /Aucune trace de sortie conservée/);
+  const old = api.stepWarRts25dV243(api.restoreWarRts25dV243(
+    api.serializeWarRts25dV242(api.createWarRts25dV242(id, rules)), rules), 0.1);
+  const historical = render(id, { slot: slot(api.serializeWarRts25dV243(old)) });
+  assert.match(historical, /data-rts-victories="0"/);
+  assert.match(historical, /Anciennes règles/);
+  const forged = JSON.parse(won.raw);
+  forged.missionV243.survivor.id = "invented";
+  const rejected = render(id, { archives: [slot(JSON.stringify(forged)), slot("invalid")] });
+  assert.match(rejected, /Aucune trace de sortie conservée/);
+  assert.match(rejected, /data-rts-victories="0"/);
 });
