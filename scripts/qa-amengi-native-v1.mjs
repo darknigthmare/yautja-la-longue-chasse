@@ -248,8 +248,8 @@ async function field(page) {
     focus: document.activeElement?.tagName,
   }));
 }
-async function advanceObserved(page, seconds = .2) {
-  const start = (await field(page)).elapsed;
+async function advanceObserved(page, seconds = .2, observedAt) {
+  const start = observedAt ?? (await field(page)).elapsed;
   await page.waitForFunction(({ start, seconds }) => {
     const node = document.querySelector('[data-hunt-native-elapsed]');
     return !node || Number(node.getAttribute('data-hunt-native-elapsed')) >= start + seconds ||
@@ -275,7 +275,7 @@ async function walkTo(page, targetX) {
 }
 // A target inside the obstacle cannot be left of its own left edge.
 // Pick a real flank, keep a margin beyond the opponent's stopping range,
-// and switch flanks on the second attempt instead of repeating the loop.
+// and change the approach on a second attempt.
 function coverFlank(level, cover, state, target, count) {
   const right = cover.x + cover.width;
   const leftRoom = cover.x - Math.max(100, ...level.world.covers
@@ -287,20 +287,65 @@ function coverFlank(level, cover, state, target, count) {
     ...level.world.covers.filter(other => other.x > cover.x).map(other => other.x - 70),
     ...closed.map(site => site.x)) - right;
   const inside = target.x >= cover.x && target.x <= right;
+  // A boss whose patrol ends inside a rock can get pinned against it.
+  // Draw it towards the open part of its patrol before changing sides.
+  const actor = level.authoredScene.actors.find(item => item.id === target.id);
+  const pinned = actor?.boss && actor.patrol &&
+    [actor.patrol.minX, actor.patrol.maxX].some(x => x >= cover.x && x <= right);
   let side = inside ? (state.x < cover.x + cover.width / 2 ? 1 : -1) : target.x < cover.x ? -1 : 1;
-  if (inside) {
-    const actor = level.authoredScene.actors.find(item => item.id === target.id);
+  if (pinned) {
+    side = actor.patrol.maxX - right > cover.x - actor.patrol.minX ? 1 : -1;
+  } else if (inside) {
     if (actor) side = actor.x < cover.x + cover.width / 2 ? 1 : -1;
     if (count === 2) side = -side;
-    if ((side > 0 ? rightRoom : leftRoom) < 320 && (side > 0 ? leftRoom : rightRoom) > 320) side = -side;
   }
-  const distance = Math.min(inside ? (count === 1 ? 480 : 415) : 260, side > 0 ? rightRoom : leftRoom);
+  if ((inside || pinned) && (side > 0 ? rightRoom : leftRoom) < 320 &&
+      (side > 0 ? leftRoom : rightRoom) > 320) side = -side;
+  const desired = pinned ? (count === 1 ? 510 : 450) : inside ? (count === 1 ? 480 : 415) : 260;
+  const distance = Math.min(desired, side > 0 ? rightRoom : leftRoom);
   assert(distance > 0, 'No walkable flank for ' + cover.id);
-  return { count, side, clearX: side > 0 ? right + distance : cover.x - distance, margin: Math.min(140, distance / 3) };
+  const margin = pinned ? Math.min(300, distance * .6) : Math.min(140, distance / 3);
+  return { count, side, clearX: side > 0 ? right + distance : cover.x - distance, margin };
+}
+// Leave the gap between two nearby guards through a clear, level exit.
+// Prefer the short way out and never dodge towards a rock or a closed gate.
+function evasionSide(level, state) {
+  if (Math.abs(state.feet - level.world.floorY) > 2) return 0;
+  const near = state.actors.filter(a => a.active && a.alive && a.disposition === 'hostile' &&
+    Math.abs(a.y - state.feet) < 45 && Math.abs(a.x - state.x) < 190);
+  if (!near.some(a => a.x < state.x) || !near.some(a => a.x > state.x)) return 0;
+  const closed = level.authoredScene.objectives.flatMap(objective => objective.sites)
+    .filter(site => site.opensGateIds?.length && !state.sites.some(item => item.id === site.id && item.complete));
+  return [-1, 1].map(side => ({ side, gap: Math.max(...near.map(a => side * (a.x - state.x))) }))
+    .sort((a, b) => a.gap - b.gap)
+    .find(({ side, gap }) => {
+      const end = state.x + side * Math.max(210, gap + 100);
+      const lo = Math.min(state.x, end), hi = Math.max(state.x, end);
+      return lo >= 100 && hi <= level.world.width - 100 &&
+        !level.world.covers.some(c => c.x <= hi && c.x + c.width >= lo) &&
+        !closed.some(site => site.x >= lo && site.x <= hi);
+    })?.side ?? 0;
+}
+async function evade(page, state, side) {
+  const direction = side > 0 ? 'KeyD' : 'KeyQ';
+  await page.keyboard.down(direction);
+  try {
+    await page.keyboard.down('KeyS');
+    try {
+      await page.keyboard.press('Space');
+      await page.waitForFunction(({ x, side, started }) => {
+        const node = document.querySelector('[data-hunt-native-x]');
+        return !node || Number(node.getAttribute('data-hunt-native-health')) <= 0 ||
+          (Number(node.getAttribute('data-hunt-native-x')) - x) * side >= 145 ||
+          Number(node.getAttribute('data-hunt-native-elapsed')) >= started + .75;
+      }, { x: state.x, side, started: state.elapsed }, { timeout: 45000 });
+    } finally { await page.keyboard.up('KeyS'); }
+  } finally { await page.keyboard.up(direction); }
 }
 async function fight(page, actorIds, level) {
   const started = (await field(page)).elapsed;
   let previousX = null, previousTargetHealth = null;
+  let evasions = 0, lastEvasion = -Infinity, crossings = 0;
   const engaged = new Set(actorIds), escapeAttempts = new Map();
   const coverAt = (x, feet) => level.world.covers.find(cover =>
     feet >= cover.y && feet <= cover.y + cover.height + 24 &&
@@ -409,29 +454,50 @@ async function fight(page, actorIds, level) {
         assert(!remaining.length || remaining.some(actor => !coverAt(actor.x, actor.y)), 'No exposed target after bounded lure');
         continue;
       }
+      const exitSide = chapter && evasions < 3 && state.elapsed - lastEvasion > 2
+        ? evasionSide(level, state) : 0;
+      if (exitSide) {
+        lastEvasion = state.elapsed;
+        evasions++;
+        console.log('Avoiding encirclement:', JSON.stringify({ x: state.x, side: exitSide }));
+        await evade(page, state, exitSide);
+        previousX = null; previousTargetHealth = null;
+        continue;
+      }
       const direction = target.x >= state.x ? 'KeyD' : 'KeyQ';
       const gap = Math.abs(target.x - state.x);
       // Leave room for target movement between the last public observation and
       // the keyboard event, especially when an injured guard retreats.
       const approachRange = chapter ? 65 : 45;
       const sign = direction === 'KeyD' ? 1 : -1;
-      if (gap > approachRange) {
+      // Once a boss has followed us out far enough, pass it on foot so the
+      // next pursuit leads away from the rock. Keep the same movement timeout.
+      const boss = chapter && level.authoredScene.actors.find(a => a.id === target.id && a.boss);
+      const pass = !!boss && crossings < 2 && gap < 340 && Math.abs(target.y - state.feet) < 45 &&
+        level.world.covers.some(cover => {
+          const edge = sign > 0 ? cover.x : cover.x + cover.width;
+          const limit = sign > 0 ? boss.patrol.maxX : boss.patrol.minX;
+          const room = (edge - target.x) * sign;
+          return limit >= cover.x && limit <= cover.x + cover.width && room >= 180 && room <= 430;
+        });
+      if (gap > approachRange || pass) {
+        if (pass) crossings++;
         const stuck = previousX !== null && Math.abs(state.x - previousX) < 4 && target.health === previousTargetHealth;
         await page.keyboard.down(direction);
         if (stuck) await page.keyboard.down('Space');
         // Follow the moving target until ordinary melee range. The bounded
         // movement window permits a fresh decision if an obstacle intervenes.
         try {
-          await page.waitForFunction(({ targetId, sign, range, started }) => {
+          await page.waitForFunction(({ targetId, sign, range, started, pass }) => {
             const node = document.querySelector('[data-hunt-native-x]');
             if (!node || Number(node.getAttribute('data-hunt-native-health')) <= 0) return true;
             const actor = JSON.parse(node.getAttribute('data-hunt-authored-actors') ?? '[]')
               .find(item => item.id === targetId && item.alive && item.active);
             if (!actor) return true;
             const delta = actor.x - Number(node.getAttribute('data-hunt-native-x'));
-            return Math.abs(delta) <= range || delta * sign < 0 ||
+            return (pass ? delta * sign < -30 : Math.abs(delta) <= range || delta * sign < 0) ||
               Number(node.getAttribute('data-hunt-native-elapsed')) >= started + 1;
-          }, { targetId: target.id, sign, range: approachRange, started: state.elapsed }, { timeout: 45000 });
+          }, { targetId: target.id, sign, range: approachRange, started: state.elapsed, pass }, { timeout: 45000 });
         } finally {
           await page.keyboard.up(direction);
           if (stuck) await page.keyboard.up('Space');
@@ -463,7 +529,8 @@ async function fight(page, actorIds, level) {
         console.log('Combat input J:', JSON.stringify({ target: target.id, playerX: strike.x, facing: strike.facing,
           targetX: liveTarget.x, health: liveTarget.health, elapsed: strike.elapsed }));
         await page.keyboard.press('KeyJ');
-        await advanceObserved(page, .55);
+        // Count the input round trip against the wait, using only the game's clock.
+        await advanceObserved(page, .55, chapter ? strike.elapsed : undefined);
       }
       if (canHeal && state.health < 48) await page.keyboard.press('KeyH');
       previousX = state.x; previousTargetHealth = target.health;
