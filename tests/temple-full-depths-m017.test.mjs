@@ -258,3 +258,91 @@ test('a fifteen-room royal archive can finish its original route without acquiri
   assert.equal(extension.rescue, undefined);
   assert.equal(saves.parseSaveImport(saves.exportSave(archive.save)).failure, null);
 });
+
+function playVanneWithActors(stop) {
+  const { stepSoloV70WithActorsM017 } = runtime.load('app/game/systems/templeActorsM017.ts');
+  let { save, state } = templeCampaignRoute({ origin: waiting, stop });
+  let actors = null;
+  function step(controls) {
+    const prior = state;
+    const out = stepSoloV70WithActorsM017(state, actors, controls, templeEnvironment);
+    assert.equal(out.receipts.length, 0);
+    state = out.state;
+    actors = out.actors;
+    if (p.soloV70NeedsImmediateCheckpoint(prior, state) || state.tick - save.soloV70.checkpoint.tick >= 120) {
+      save = p.withSoloV70Checkpoint(save, state, stamp);
+      assert(save, 'the physical state must be accepted at the normal checkpoint cadence');
+    }
+  }
+  return { step, get state() { return state; }, get save() { return save; } };
+}
+
+test('a late jump from below the Vanne ledge stays within the checkpoint travel budget', () => {
+  const route = playVanneWithActors('drone');
+  const { step } = route;
+  for (let i = 0; i < 800 && route.state.room !== 8; i++) step(templeInput(route.state));
+  assert.equal(route.state.room, 8);
+  assert.equal(route.state.player.x, 80);
+  const entry = route.save;
+  const start = entry.soloV70.checkpoint;
+  step({}); // Rearm controls after the door.
+  assert.equal(route.state.tick, start.tick);
+  for (let tick = 1; tick <= 120; tick++) {
+    const previousX = route.state.player.x;
+    // Sample the telegraph one control interval later than the frame-by-frame route.
+    step({ move: 1, jump: tick === 73 });
+    assert.ok(Math.abs(route.state.player.x - previousX) <= 3.5, 'no lateral warp at tick ' + tick);
+    if (tick === 78) {
+      assert.ok(route.state.player.vy < 0 && route.state.player.y > 360, 'rising beneath the ledge');
+      const warped = structuredClone(route.state);
+      warped.walked += 537 - warped.player.x;
+      warped.player.x = 537;
+      assert(p.normalizeSoloV70State(warped));
+      assert.equal(p.withSoloV70Checkpoint(entry, warped, stamp), null, 'the old lateral warp is still rejected');
+    }
+  }
+  assert.equal(route.state.walked - start.walked, 420);
+  assert.deepEqual([route.state.player.x, route.state.player.y], [500, 360]);
+  assert.equal(route.save.soloV70.checkpoint.tick, start.tick + 120);
+  const imported = saves.parseSaveImport(saves.exportSave(route.save));
+  assert.equal(imported.failure, null);
+  assert.deepEqual(imported.save.soloV70.checkpoint.player, route.state.player);
+});
+
+test('the quarantine valve keeps time through defeat and retry, but not during pause', () => {
+  const route = playVanneWithActors('quarantine');
+  const { step } = route;
+  step({});
+  for (let i = 0; i < 300 && !route.state.valveTimer; i++) {
+    step(route.state.player.x > 202 ? { move: -1 } : { interact: true });
+  }
+  assert.equal(route.state.valveTimer, 600);
+  // Cross the service passage without jumping or defending against the crawlers.
+  for (let i = 0; i < 500 && route.state.failedAt === null; i++) {
+    step({ move: route.state.player.x < 555 ? 1 : 0 });
+  }
+  const defeated = route.state;
+  assert.equal(defeated.health, 0);
+  assert.equal(defeated.failedAt, defeated.tick);
+  assert.ok(defeated.valveTimer > 121);
+  const paused = p.stepSoloV70(defeated, {}, { ...templeEnvironment, paused: true }).state;
+  assert.equal(paused.tick, defeated.tick);
+  assert.equal(paused.valveTimer, defeated.valveTimer);
+
+  // Wait long enough for the regular autosave before retrying.
+  const before = route.save;
+  for (let i = 0; i < 120; i++) step({});
+  const checkpoint = route.save.soloV70.checkpoint;
+  assert.equal(checkpoint.tick, defeated.tick + 120);
+  assert.equal(checkpoint.valveTimer, defeated.valveTimer - 120);
+  const frozen = { ...checkpoint, valveTimer: defeated.valveTimer };
+  assert.equal(p.withSoloV70Checkpoint(before, frozen, stamp), null, 'time cannot be forged back');
+  step({ interact: true });
+  assert.equal(route.state.health, 6);
+  assert.equal(route.state.attempts, defeated.attempts + 1);
+  assert.equal(route.state.valveTimer, defeated.valveTimer - 121);
+  const imported = saves.parseSaveImport(saves.exportSave(route.save));
+  assert.equal(imported.failure, null);
+  assert.equal(imported.save.soloV70.checkpoint.valveTimer, route.state.valveTimer);
+  assert.deepEqual(imported.save.soloV70.receipts, before.soloV70.receipts);
+});

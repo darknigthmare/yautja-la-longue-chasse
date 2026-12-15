@@ -219,14 +219,16 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
         {armed && <button type="button" disabled={!canAct} {...controls("disarm")} data-native-intent="disarm">
           Désarmer · {route.consoleDeck ?? "Console"} · maintenir</button>}
         {preparing && <button type="button" disabled={!canAct} onClick={() => pulse("cancelSabotage")}>Renoncer au sabotage</button>}
+        {carrying && <button type="button" disabled={!canAct} onClick={() => { clear(); pulse("dropPassenger"); }}
+          data-native-intent="drop-passenger">Déposer · {carrying.name}</button>}
         {crewPending && <>
           <button type="button" disabled={!canAct} onClick={() => pulse("recallCrew")}>Rassembler les acolytes</button>
-          <button type="button" disabled={!canAct} onClick={() => pulse("carryCrew")} data-native-intent="carry-crew">Porter un acolyte blessé</button>
+          {!carrying && <button type="button" disabled={!canAct} onClick={() => pulse("carryCrew")} data-native-intent="carry-crew">Porter un acolyte blessé</button>}
         </>}
         {captivesPending && <>
           {captives.some(person => person.status === "restrained") &&
             <button type="button" disabled={!canAct} onClick={() => pulse("releaseCaptive")} data-native-intent="release">Libérer le captif proche</button>}
-          <button type="button" disabled={!canAct} onClick={() => pulse("carryCaptive")} data-native-intent="carry-captive">Porter un captif blessé</button>
+          {!carrying && <button type="button" disabled={!canAct} onClick={() => pulse("carryCaptive")} data-native-intent="carry-captive">Porter un captif blessé</button>}
         </>}
       </div>
       {action && <div className={instruments.hold} data-native-hold-progress>

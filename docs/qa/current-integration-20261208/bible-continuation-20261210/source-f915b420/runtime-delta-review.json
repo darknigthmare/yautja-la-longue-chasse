@@ -1,0 +1,457 @@
+{
+  "sourceCommit": "f915b4207ba576a8a69b3d85073a2eef06ef71e8",
+  "sourceTree": "9fb19b27b3f4ea20122c713690b4a892248c0e9b",
+  "pathsInGitDiff": 380,
+  "checkedRuntimeFiles": 89,
+  "unchanged": 9134,
+  "changed": {
+    "app/game/AmengiCampaignV1.module.css": {
+      "gitBlob": "456ff3d02b361b35ca17b9ab7ba8922b33694d9b",
+      "sha256": "671f5072a168874b4748e7c6297e8885cc8db3b67888a0860b91345c02f62951",
+      "bytes": 5546
+    },
+    "app/game/AmengiCampaignV1.tsx": {
+      "gitBlob": "16f386e91b890d0897926ecb4c56738ee11d7369",
+      "sha256": "088fb7275b3a10371b44478409e02f87d1b69de8d7e5500e9b3e14bc42c9e71f",
+      "bytes": 18935
+    },
+    "app/game/ClanWarRts25dV234.module.css": {
+      "gitBlob": "34fcfd39c8498a0ab7f2401d62c9e33561d967b9",
+      "sha256": "520413f74c0a474b3863c4d27e2bdea1d28f5c5eb47d7081aecf3a865de54978",
+      "bytes": 29501
+    },
+    "app/game/ClanWarRts25dV234.tsx": {
+      "gitBlob": "ca1ae67b2ace936ad192e0a6460e96dbdd4f1742",
+      "sha256": "711765eaa6a64b25c66214dd6d26bd885721b4e80cabbf7675ba2cc48a2825a2",
+      "bytes": 83796
+    },
+    "app/game/GalaxyMapPanel.tsx": {
+      "gitBlob": "97330bce3a6f046d93dc4de87bdda2b8161c7858",
+      "sha256": "9543086aa0763e0a793dfe29a7b39073dacd1f08046b9b1fbdf9d3aad6f1ff81",
+      "bytes": 123298
+    },
+    "app/game/IslesModeV1.module.css": {
+      "gitBlob": "9550603797ba949aba6a683209d130cb7b0dec85",
+      "sha256": "a4057023eb338a150c91ce493aad9d08d087e5981803431c53405f93ad23fc7a",
+      "bytes": 33216
+    },
+    "app/game/IslesModeV1.tsx": {
+      "gitBlob": "d6ac5846fee231964942116c2008cc54128ee82a",
+      "sha256": "4570007f21b00e6449c9443a4c2e2dd50e4d6384057d10fe2b5c239fc39fb616",
+      "bytes": 474652
+    },
+    "app/game/OrbitalSignalsV175.module.css": {
+      "gitBlob": "cb5ebc09f5fd1548113cbedad22b4a2bb571f3f4",
+      "sha256": "485d0c74d3b5ec613e989eaa0b81936ee95c570ae1cdc9446c88002cd960720a",
+      "bytes": 3242
+    },
+    "app/game/data/islesBibleWorldV1.json": {
+      "gitBlob": "450474480915f7a216fd0284338a0cf417dcf375",
+      "sha256": "5aa6702c7ab881cbe9124ebcf5cc627aefe1dbf7cc64fc50ccb9e64bb521c9a3",
+      "bytes": 98754
+    },
+    "app/game/data/islesHunterTravelV1.json": {
+      "gitBlob": "73abe8001727da2d3717e1693e0e99765d596f15",
+      "sha256": "6ff95ef24d3f4b400061c2e53c0f096330b99a9a8fb721d3372196e022f6caed",
+      "bytes": 3270
+    },
+    "app/game/data/islesInfestationDnaV1.json": {
+      "gitBlob": "e5dfc1fa8d7193b43fd0325ed6f6aa934ad515d6",
+      "sha256": "c68ace0afae54e9950a58d9f635c8baf59c83730764943a2fe22db0228b51dbc",
+      "bytes": 29049
+    },
+    "app/game/data/islesLivingLookV1.json": {
+      "gitBlob": "7177ca82c36966c904e808fbaa0744237a50f5cb",
+      "sha256": "971b2acca04ed4b517f7ed61970f5ab6248803606f356aa7fc57bd5dac1ead0a",
+      "bytes": 11673
+    },
+    "app/game/data/islesLivingWorldV1.json": {
+      "gitBlob": "4f2ef9baff5b00860f23bb0e767be64d6e926793",
+      "sha256": "f6f823e2929c8d5b850b75c0f763b3946853fa902419f5dcd396a2dd6ef52255",
+      "bytes": 99555
+    },
+    "app/game/data/islesStoryAnnexesV2.json": {
+      "gitBlob": "766c51729eddd01e5a959453a134d9c3359f90a0",
+      "sha256": "e5399a7d0631404f64fe1801311299b73f77c9b50e25aeb68479515a8f286fa0",
+      "bytes": 36493
+    },
+    "app/game/data/islesStoryV2.json": {
+      "gitBlob": "62ca66d6c993d2d03e0ab6c964e2db730c3842dd",
+      "sha256": "6425ae8fd2fa36c96eca5d0a334f23229ae82e4d260b4c9b9519c5b727c4bfb9",
+      "bytes": 16635
+    },
+    "app/game/isles/islesActorPoseV1.ts": {
+      "gitBlob": "7946a312eac4a0928a74ac2370abc42c375ce1f1",
+      "sha256": "a127de1cd18cff548653bac2bbf40a7d5a7753a8fd694fb4e33bd44b37b005b0",
+      "bytes": 10777
+    },
+    "app/game/isles/islesArchipelagoFeaturesV1.ts": {
+      "gitBlob": "4911e3e32920dab2e2981aa3c6d0ec782930c8ae",
+      "sha256": "b0d8c29affa24cb6c65d54ebde5671e6fc0146bb9d2ff62874606a1864794d15",
+      "bytes": 38068
+    },
+    "app/game/isles/islesArchipelagoGenV1.ts": {
+      "gitBlob": "2baa5138237b0576c35a457b80101d0f9bfc0569",
+      "sha256": "63d68bf237e25fa40d81be979719902ebe86f0bb59ec92bda8f14a0554e0885e",
+      "bytes": 74688
+    },
+    "app/game/isles/islesAudioEngineV1.ts": {
+      "gitBlob": "da2a1e8dbd3b66a4033c8c33e70536244d5f9151",
+      "sha256": "102f2bdf1a018e1d6c06b61ff350f308cc0987cfb91aa1052618fb6c26bd04e2",
+      "bytes": 13786
+    },
+    "app/game/isles/islesBibleRuntimeV1.ts": {
+      "gitBlob": "e6d441b13d7ca7a6271fc8415463d2acc5a01815",
+      "sha256": "7e1dd58f1e61829babdd7e6a42465e39ccff61f61c4943bcf9f849def7174ba4",
+      "bytes": 35647
+    },
+    "app/game/isles/islesBibleWorldZonesV1.ts": {
+      "gitBlob": "62374452701f68505fc19d7b6a593f42c1342d39",
+      "sha256": "854a200b15974e706274f353da9ec042abcff87a6c6e4281571ac1290055ad88",
+      "bytes": 24778
+    },
+    "app/game/isles/islesFaunaV1.ts": {
+      "gitBlob": "73243cc126f6b9398efa6ac7bf6cbecddb115eca",
+      "sha256": "f53dbb50f90a91b72cc8d2d943b08e320d46406a0058909ac8f1ca164b84f8d8",
+      "bytes": 61210
+    },
+    "app/game/isles/islesLivingLookV1.ts": {
+      "gitBlob": "96e5893a392429074a1325f0bc8c99a5e07185df",
+      "sha256": "3bdd5b16f5b418bea65e67bd2e7f5547f82c3137d6bd5966636bab38e05410f1",
+      "bytes": 6373
+    },
+    "app/game/isles/islesPeopleV1.ts": {
+      "gitBlob": "03f6022638ebe760f5e5d02f396501fbc03f9901",
+      "sha256": "c508e31baf8258b29eecc13a04b89d7ec8506b9038a82828cc0ecab2e41de93d",
+      "bytes": 87800
+    },
+    "app/game/isles/islesPropsV1.ts": {
+      "gitBlob": "d1d6a70b0f426e096a77e3d7f1c823a0ac821267",
+      "sha256": "30cc0e0b377009021e67554bedaf7c485a5c8c0faebaa979a94d761e97ec7264",
+      "bytes": 24233
+    },
+    "app/game/isles/islesRealtimeV1.ts": {
+      "gitBlob": "a8142b9688a4c590138499203d6753afce429d0d",
+      "sha256": "83c10948e01eb833cfe2554ef187e9327d45891dec03f7170774623160ddb9ca",
+      "bytes": 42252
+    },
+    "app/game/isles/islesSaveV1.ts": {
+      "gitBlob": "33a7b9357dfe864583c73cdbbd59a648c01baf36",
+      "sha256": "aae6eddfbe8f7f72cb2bacc94769c1884ba5d8b9f1e4e0f59432062ec4e5b8eb",
+      "bytes": 14938
+    },
+    "app/game/isles/islesSceneV1.ts": {
+      "gitBlob": "f88af075f188ff46989d243c5b66fcef5051b281",
+      "sha256": "1f21ddc972017101616943d378f7fcf49c94347784c9a56173faaa056ac492ef",
+      "bytes": 194291
+    },
+    "app/game/isles/islesStoryCableCarV2.ts": {
+      "gitBlob": "aa3797791829c1c27cd991489bae63395884f85a",
+      "sha256": "37d65eaabac94ff167c3b4e7e43e86ae8382f06b63e61a381b5b3b3d0929fcc8",
+      "bytes": 24730
+    },
+    "app/game/isles/islesTransportV1.ts": {
+      "gitBlob": "d2b7c8d8ecdc217ac7d7124c433ffedee93c4957",
+      "sha256": "2fd2fdd31d3d9c15557d3ed5d0c8c0d48f7cb3e45f545898f5be3b7182251e14",
+      "bytes": 31607
+    },
+    "app/game/systems/firstHuntSoloV70.ts": {
+      "gitBlob": "814ace640b564516474804ff830f77488a2aa6c9",
+      "sha256": "da009a436e714ef02f272361c7fdb4a3ef5a408c5691d64df5759f745d671dab",
+      "bytes": 55990
+    },
+    "app/game/systems/orbitalSignalsV175.ts": {
+      "gitBlob": "6553b1a38ed81a7dd0de2bfc05372cb7a5a2f6da",
+      "sha256": "a322ee8d8cc15a49dc954bb69548b4e8bea563121179eaaa51709d4519efb33e",
+      "bytes": 12524
+    },
+    "app/game/templeActorsM017Rendering.ts": {
+      "gitBlob": "29c78116e4fa8a0c5f56b4bb34a770b1b4e63783",
+      "sha256": "66e57842be8def57e56f3b1d21906148dcc1821742a10406231ef475d4479f95",
+      "bytes": 8475
+    },
+    "scripts/qa-amengi-native-v1.mjs": {
+      "gitBlob": "67984d0f486cc134fc77e81186469d8d7e28e2f7",
+      "sha256": "75983b6c8babea6ce893a6d2dc416005a93eaf6a2cbd2bcc70769561850b0efc",
+      "bytes": 60504
+    },
+    "scripts/qa-clan-mandates-20261214.mjs": {
+      "gitBlob": "d08a6d7935cc7f74a0f5f35607b4f03cbf10b33d",
+      "sha256": "6cddf6cff1060860c2a8a7ab7af3267444640760532be80d0b5152451def5a2e",
+      "bytes": 11998
+    },
+    "scripts/qa-hunt-campaign-browser-v112.mjs": {
+      "gitBlob": "b57bfac55a3bb340014dec9f545b1b64ee447303",
+      "sha256": "84a6915d67aa45db817f50419106cbf311eb331efbf27a667d6a522a70191a53",
+      "bytes": 56225
+    },
+    "scripts/qa-oseris-trophy-return-20261128.mjs": {
+      "gitBlob": "dc9b52eb22c67919ac8621a72772dbef8665bf43",
+      "sha256": "88900717facfe8a94292d9eecd3c031ef72f6653343208edb3f54b8edbeb3551",
+      "bytes": 53698
+    },
+    "scripts/qa-phg-hunt-p0p1-20261109.mjs": {
+      "gitBlob": "9f8ce2814e175ade838a21ff6e699591dd2ffd28",
+      "sha256": "095a05f47774302a623c846096e16b596c7f092b32c73187393acc71224e8064",
+      "bytes": 26627
+    },
+    "scripts/qa-skinning-canopy-durable-browser-20261109.mjs": {
+      "gitBlob": "70253abfd8951d000e67c86055d53740481d5571",
+      "sha256": "8bc69340cd6914123a5ac351ce281131c4bdc9cb61878912b6a0ed33360d474d",
+      "bytes": 64075
+    },
+    "scripts/qa-temple-mobile-m017.mjs": {
+      "gitBlob": "26320c50582ed2f3e280e489d5ee8dcad8c5203d",
+      "sha256": "82bd8c1b760999f08c214939fe62cffccc17f9f0dda921a39d3f0a4b85b3d950",
+      "bytes": 8181
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "gitBlob": "19e02ab9efd729982b9867a90cff92fc3ef53bdc",
+      "sha256": "6f43d7f2f67288d7adbd0dff2de4510dbe62af741992c7248b36990420e96dcf",
+      "bytes": 391382
+    },
+    "tests/amengi-campaign-save-v1.test.mjs": {
+      "gitBlob": "ec69f9a5200cbefcb272114d006bdd7ccd472a97",
+      "sha256": "5e9edaec01a978f637b00e7b440cdb57c60b3af9de618d9c476e17a40a9fa735",
+      "bytes": 11305
+    },
+    "tests/clan-war-rts-mandate-preview.test.mjs": {
+      "gitBlob": "713f646461adb4aa802d9ec181c35dc1dec140bd",
+      "sha256": "02a571e9190adfce895fd58b2a23cf59b0a63c5283c6cc91f425dabb8dae3a13",
+      "bytes": 5381
+    },
+    "tests/isles-biomask-profile-v3.test.mjs": {
+      "gitBlob": "2abce5e0c1dc33d4355a81d50a1da20d57ff426a",
+      "sha256": "05824ac22beba4d241b3dec59e7eec41a35de80734eea4665b00835f6ac5f57e",
+      "bytes": 8621
+    },
+    "tests/space-route-progress-sys02.test.mjs": {
+      "gitBlob": "ba0471aa152b697d2305db3caab8d77d176a2887",
+      "sha256": "a7501489736baf4f8ba5cb061a0a59425a928b0b4b5acf03c056bc30f18a38d7",
+      "bytes": 52878
+    },
+    "tests/temple-full-depths-m017.test.mjs": {
+      "gitBlob": "64e6368a6f25c3a68c7ead42baa133f984a28b27",
+      "sha256": "6839cf8db9c2acd8f371ba3a6446392edf3a3e7737f0a4434fcadc2315187d58",
+      "bytes": 19235
+    },
+    "app/dev/progress-panel.tsx": {
+      "bytes": 8677,
+      "sha256": "33496c0894413991e80429aa7fa8d401c5f759c64dbb6fce521f92547cfa0cfe",
+      "gitBlob": "741acbee3aa50e41d45eb3bc981c7360ff4afc77"
+    },
+    "app/dev/progress.module.css": {
+      "bytes": 4707,
+      "sha256": "c5842b9f5f864c77bca781ca026094c29a9f3deb1ccee8181a1ee41e2d841407",
+      "gitBlob": "becaf1d77350842b6711822e1ad651c4014142a1"
+    },
+    "app/dev/progress-20261214.json": {
+      "bytes": 102163,
+      "sha256": "760173e1909717e85d86138e2f771523e800198d2d0f5ef3f2c70c853b3141ac",
+      "gitBlob": "71979f441c96353e2143e8647241b83b20be26a4"
+    }
+  },
+  "added": {
+    "app/game/IslesBibleSuitePanel.module.css": {
+      "gitBlob": "379a217a5ead1933a99e1cab38f93eb0e7af48cb",
+      "sha256": "6da2b940ad336b99e08f36d2e89ad9371b63badceddaa8eac881193f1d3b85c3",
+      "bytes": 4164
+    },
+    "app/game/IslesBibleSuitePanel.tsx": {
+      "gitBlob": "2890ef7e86de9264876fc6612b3a0810a63697ce",
+      "sha256": "d09c90b33a2fe3505e420cfd771566ae3b2d21cc343f5eac19482931b6e7b017",
+      "bytes": 15758
+    },
+    "app/game/StellarAtlasDrawerV1.tsx": {
+      "gitBlob": "e37b18369f2059dd24a9eaf219409e533c9b623b",
+      "sha256": "9312a07b7893cd2e20805d20ff47e0be4a950327b4d57e1ea4b594b1f2fee0a3",
+      "bytes": 2970
+    },
+    "app/game/StellarAtlasHudV1.module.css": {
+      "gitBlob": "41c89d06cb03c6ae52a4a3ef2cf30bafff7e2764",
+      "sha256": "413fe7cfac319429bb167b93a6c3d79096cef2866c108e01218d1830e3245f47",
+      "bytes": 29773
+    },
+    "app/game/data/islesActorMotionV2.json": {
+      "gitBlob": "985b72f621dc32af4680b8a4d1e7b8ac4a5012d2",
+      "sha256": "d6aba5875e628779dc56370ce9a7845c3eb7edd0d22d13f9b61958e8c3ab9c07",
+      "bytes": 2378
+    },
+    "app/game/data/islesBibleSuiteFeelV1.json": {
+      "gitBlob": "98abdf1165453fc9b853129d8cdbf8d7179556de",
+      "sha256": "884b3bfb6da3f1f0657e4a1df1cd60274a19b546a1caa91012fbd4fc8bd27e29",
+      "bytes": 661
+    },
+    "app/game/data/islesBibleSuiteRewardsV1.json": {
+      "gitBlob": "a8e5311e74d0ae4e6e99fbd3d60804e76b50b38a",
+      "sha256": "a317d117b6586aca3dd961d1bc9bb0f08e2611e60b6ed7a83e24e2f72f3ebeb8",
+      "bytes": 3173
+    },
+    "app/game/data/islesBibleSuiteSetsV1.json": {
+      "gitBlob": "b3b69a67ee80b91fb50e7aee6c4ef896b99dda1b",
+      "sha256": "47697c8d6e07475478f0198663f1443712f574ffbc9ff5c25f902bffac4eec51",
+      "bytes": 1232
+    },
+    "app/game/data/islesLieuxMobilierV1.json": {
+      "gitBlob": "29266946ed90c63172f39c91b997a49215844438",
+      "sha256": "4fb8151c4cad3077d44eae7b98e73b0dbdb39e206d497264b8884deca4697aab",
+      "bytes": 9423
+    },
+    "app/game/data/islesVerticaliteV1.json": {
+      "gitBlob": "b30d5d47b4dd318f6bc8cb1aa61156ac8d8e68ba",
+      "sha256": "e19e23589d017e29c8e6d3efffcde191f5bab3e9222ddb870fd074f768f106ce",
+      "bytes": 11423
+    },
+    "app/game/isles/islesActorSensesV2.ts": {
+      "gitBlob": "1675520f1c11c8fcf5e9f44c3870b528d1f27a1b",
+      "sha256": "f9bca40c1442c1225bdf6af9fcb1dbab84ca2fecdbb4312ec7a27d5a5faff2c2",
+      "bytes": 13544
+    },
+    "app/game/isles/islesBibleSuiteEventsV1.ts": {
+      "gitBlob": "88c6716082b85454f108045bef134863a5368414",
+      "sha256": "eb320815505b982261ee2078329f459ee9c81091aebfe3c1e3842739862a6d8f",
+      "bytes": 26476
+    },
+    "app/game/isles/islesBibleSuiteFeelV1.ts": {
+      "gitBlob": "6b193ae64e17edae0bc25a2cb38f86c615461e99",
+      "sha256": "f4d9d5ad09421225538796c8d70cb5413dfa575a9a9ec7e489a509ff07182dd0",
+      "bytes": 3612
+    },
+    "app/game/isles/islesBibleSuiteGrayhavenV1.ts": {
+      "gitBlob": "8002daac5d5c332ad642e3b33376387d91efdc53",
+      "sha256": "33ecaa19649df950d24441baf78e87562409c817d9055e9efdafc61f6628a4fa",
+      "bytes": 51115
+    },
+    "app/game/isles/islesBibleSuiteHostV1.ts": {
+      "gitBlob": "858f96212598b22189ead4fe8d078b7fd7512edf",
+      "sha256": "a4d9e426f2e1d8d24ea75f6abf08a154cf908a0b9ab49de1faaa050d06520407",
+      "bytes": 61752
+    },
+    "app/game/isles/islesBibleSuiteHuntersV1.ts": {
+      "gitBlob": "e6b957b75a31bcf35e81fa1e8db38dc3766d177c",
+      "sha256": "1822a6fe46576b9d44385c8864a03814b1df8073509b15dba19f386f73eb2343",
+      "bytes": 47972
+    },
+    "app/game/isles/islesBibleSuiteInteriorsV1.ts": {
+      "gitBlob": "7fa0ce80a5df259ab3c10f8f530bff396b926cae",
+      "sha256": "ee47e8410d94a70a85362dde6ba14825f375e3ac5f879e9d6fec81e9e3070afa",
+      "bytes": 44804
+    },
+    "app/game/isles/islesBibleSuiteIslandsV1.ts": {
+      "gitBlob": "4c77948dae06a38b022d7685e8e0d48cf2d5e793",
+      "sha256": "6368f53045340a905d3c8e1b664d76c8bde59df40915b7822b5eec232bc1cce1",
+      "bytes": 35094
+    },
+    "app/game/isles/islesBibleSuiteOnboardingV1.ts": {
+      "gitBlob": "4bce1cd780da257bf7e53f876525a4a6c0989ed4",
+      "sha256": "7851df8747e004eb4f64825178d49e1cefd087e67276d02125acc502abc22c04",
+      "bytes": 33853
+    },
+    "app/game/isles/islesBibleSuitePadV1.ts": {
+      "gitBlob": "48439e272cde4eadce9406e323127ddaa9881e07",
+      "sha256": "ecdb3dec13481c4a1d0f159b414563a044393722d0b2d869e1282f325edfa45f",
+      "bytes": 5569
+    },
+    "app/game/isles/islesBibleSuiteRadioV1.ts": {
+      "gitBlob": "46fbf8eef3695db1e5d8f13b043f1177da1e6804",
+      "sha256": "5e717213b60264ce354f7802a3411605690fc8efd26ead3ed0bd4917c0e740ae",
+      "bytes": 10855
+    },
+    "app/game/isles/islesBibleSuiteRewardsV1.ts": {
+      "gitBlob": "e40932180efe3a53ad86d56c6c7d280abab39ed3",
+      "sha256": "940d275bf7482963cd55fe35672c5301b6b14c5832f1614a70dde6dd2755b2a0",
+      "bytes": 15887
+    },
+    "app/game/isles/islesBibleSuiteRoomV1.ts": {
+      "gitBlob": "c5442df6fbed74feaf269f082649f720f91929a8",
+      "sha256": "70ec7a906e1b242199de825bb76e96f3d0ea23439aba03fda4638fce17702d8a",
+      "bytes": 7767
+    },
+    "app/game/isles/islesBibleSuiteSetsV1.ts": {
+      "gitBlob": "3e73112791ea0d830b99da674f1d3ee2feb62994",
+      "sha256": "07f4c916e690415babb77571656dc009d7e08bb126964aef62087597973ff668",
+      "bytes": 6333
+    },
+    "app/game/isles/islesBibleSuiteSettingsV1.ts": {
+      "gitBlob": "123fbda51ebc5397341222848d110d102995cebf",
+      "sha256": "f7e2c0a5c76136298f25738d1278fba367bb88030752750700feab2cd0645be6",
+      "bytes": 51954
+    },
+    "app/game/isles/islesBibleSuiteSiegeV1.ts": {
+      "gitBlob": "2dd26d0c28b18bd2bff22c5bca02457e1b180b74",
+      "sha256": "b2c571e44b7a08c72e10a65e7b9c6e64ef605b8fb3cfca31e0c592221af1f861",
+      "bytes": 31787
+    },
+    "app/game/isles/islesBibleSuiteTrialsV1.ts": {
+      "gitBlob": "517d6bf6c447eeb4671f19b632b76b24493e9366",
+      "sha256": "50a55560d2dafe12c4aae371872efda80e47393e2f3ea9209e7ec3787b866ded",
+      "bytes": 22915
+    },
+    "app/game/isles/islesBibleSuiteUiV1.ts": {
+      "gitBlob": "00223c633ca208badcbf52e72f281fb3d5b25cea",
+      "sha256": "c57fdaad948a40ffc1a631df40241f919a6c6900ef72954e06dbcd5c88568b61",
+      "bytes": 21789
+    },
+    "app/game/isles/islesBibleSuiteWorldV1.ts": {
+      "gitBlob": "0008fb29cebb628a03157e0ee8ca07a1c65a6876",
+      "sha256": "0282681f5d0a5ef7a06be5b6e97d342f136d6338adac3e0e144234b748bd9dae",
+      "bytes": 21898
+    },
+    "app/game/isles/islesLieuxMobilierV1.ts": {
+      "gitBlob": "48831889ee952d14a2ce9f21fee408b3689deb24",
+      "sha256": "7f9d15f3b5042ba90b42bbb69e15a1f7a491f27de1e08fdbc746a0be5cae1413",
+      "bytes": 7050
+    },
+    "app/game/isles/islesVerticaliteV1.ts": {
+      "gitBlob": "8ffeb2fb9874c1d2749d20f3524c521bebbc6c7d",
+      "sha256": "9dfe6851fe68362363113f1fdc05b58628aa3c5d9ea866649aec813eee63db0b",
+      "bytes": 12553
+    },
+    "app/game/systems/stellarAtlasHudV1.ts": {
+      "gitBlob": "ef93ef0ec41828c1454bb18e5ba4c5e7b83f3e17",
+      "sha256": "4c4acb770b953219fa7831ec7cec03cf0587d2191b953aee266667829e2f84e7",
+      "bytes": 38320
+    },
+    "scripts/qa-atlas-stellaire-aaa-20261215.mjs": {
+      "gitBlob": "0bb791dafb387163c8792ff6fca72e0fbf1cff5c",
+      "sha256": "816b0d0a13b3edadb7ec799c529df9297aced25eab4c73def6461699c4e573c7",
+      "bytes": 20624
+    },
+    "scripts/qa-clan-war-rts17-v243.mjs": {
+      "gitBlob": "a4037acd67d86fe0adfdfab28c781099f57738fb",
+      "sha256": "b8f57a2e8b627e123288832e44b74d4d9c06cd53356697195257995621ec038d",
+      "bytes": 8832
+    },
+    "scripts/qa-dev-travel-browser.mjs": {
+      "bytes": 73989,
+      "sha256": "2118848898c8c30823d80fbe2fa1143869b2615c013757bde3534c786e3faae4",
+      "gitBlob": "ab59ee6b909ec4ad212aa9f08b18f697abd0fa2a"
+    },
+    "scripts/qa-orbital-signals-v175-browser.mjs": {
+      "gitBlob": "51581089a5b6b767ff8cce66475812d04c93e4e0",
+      "sha256": "5a06654bc2e62ce08d0774ee298e97127feecd9b6ff479f4a6d2d25b82df1e01",
+      "bytes": 25412
+    },
+    "tests/homeworld-quests-v245.test.mjs": {
+      "gitBlob": "d68256846b37bde1b16d1bd569c8b34b6d43dc98",
+      "sha256": "df568ca4c27449dc8ea1be52009ccfe8dc30763d7012877a22743f3814824722",
+      "bytes": 57161
+    },
+    "tests/orbital-signals-v175.test.mjs": {
+      "gitBlob": "fb6cfb94b6a031ec72c4c999c2b17dac2731cee7",
+      "sha256": "09342f84b30c2a100c0ed5dbe513552bb123ee2c3f21dbc3c8e80b070f8121f4",
+      "bytes": 10849
+    },
+    "tests/stellar-atlas-hud-v1.test.mjs": {
+      "gitBlob": "9ba86f6fedd825ffbca711ad0e55a3d905f99171",
+      "sha256": "c68ddc7306cba03e104183f0f809132e41fc5da8dd922305b88fce8681028121",
+      "bytes": 22007
+    },
+    "tests/temple-actors-m017.test.mjs": {
+      "gitBlob": "1f740704e9b42741b0bd45a9bbb5bbc696154819",
+      "sha256": "d48bd6ac9571d269548e279ecffcf107cf211417f9f8ba0fb966a06e6b41e5e1",
+      "bytes": 13309
+    }
+  },
+  "removed": 0
+}

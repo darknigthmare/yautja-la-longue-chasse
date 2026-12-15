@@ -92,23 +92,42 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
   const chooseRegion = (regionId: string) => {
     setSelectedRegionId(regionId); setInsertionSiteId('landing'); setAllocateCampKit(false); setRefused(false);
   };
+  // A return can record the route even if the hunter left without extracting.
+  // Read only the normalized journal belonging to this campaign.
+  const surveyed = regions.map(region => ({
+    region, open: planetaryRegionAvailableV2(priorBody, region.id),
+    progress: planetaryRegionProgressV2(priorBody, region.id),
+  }));
+  const mapped = surveyed.reduce((n, r) => n + r.progress.completedRouteIds.length, 0);
+  const returned = surveyed.filter(r => r.progress.extractions > 0).length;
+  const next = surveyed.find(r => r.open && !r.progress.extractions) ??
+    surveyed.find(r => r.open && r.progress.completedRouteIds.length < 2);
   return <section className={styles.dossier} data-planetary-dossier-v1={body.id}>
     <p className={styles.eyebrow}>Régions et campements</p>
+    <p data-planetary-survey-v2>Voies reconnues sur ce monde · {mapped} / {regions.length * 2}
+      <br />Régions avec retour par navette · {returned} / {regions.length}</p>
+    {next && next.region.id !== selected.id && <button type="button" disabled={suspended}
+      data-planetary-resume-region-v2={next.region.id} onClick={() => chooseRegion(next.region.id)}>
+      {next.progress.extractions ? 'Reprendre la voie manquante' : 'Poursuivre le relevé'} · {next.region.name}
+    </button>}
     <div className={styles.regions} role="group" aria-label="Région à explorer">
-      {regions.map(region => {
-        const open = planetaryRegionAvailableV2(priorBody, region.id);
-        const progress = planetaryRegionProgressV2(priorBody, region.id);
+      {surveyed.map(({ region, open, progress }) => {
         return <button key={region.id} type="button" data-planetary-region-v2={region.id}
           aria-pressed={selected.id === region.id} disabled={suspended}
           onClick={() => chooseRegion(region.id)}>
-          <strong>{region.index}. {region.name}</strong>
-          <span>{region.kind === 'interior' ? 'Intérieur avec retour par le porche' : 'Région de surface'}</span>
-          <em>{progress.extractions > 0 ? 'Relevé rapporté' : open ? 'Accès ouvert' : 'Relevé précédent requis'}</em>
+          <strong>{region.index}. {open ? region.name : 'Région non révélée'}</strong>
+          {open && <span>{region.kind === 'interior' ? 'Intérieur avec retour par le porche' : 'Région de surface'}
+            {' · '}{progress.completedRouteIds.length} / 2 voies</span>}
+          <em>{!open ? 'Relevé précédent requis' : progress.extractions > 0 ? 'Relevé rapporté' :
+            progress.visited ? 'Visite sans extraction' : 'Accès ouvert'}</em>
         </button>;
       })}
     </div>
+    {!available ? <p className={styles.warning} role="status">Rapporte le relevé de la région {selected.index - 1} à la navette pour ouvrir cet accès.</p> : <>
     <h3>{selected.name}</h3>
-    <p>{selected.description} {selected.ecology}</p>
+    <p>{selected.description} {prior.visited ? selected.ecology : 'Aucune visite enregistrée par le clan.'}</p>
+    {prior.visits > 0 && <p data-planetary-latest-v2>Dernière sortie · {prior.lastOutcome === 'success'
+      ? 'retour par navette' : prior.lastOutcome === 'abandoned' ? 'repli sans extraction' : 'expédition échouée'}</p>}
     <p>{conditions?.lightLabel} · {selected.kind === 'interior' ? 'Galerie abritée des rafales ; arrivée à l’extérieur.' : conditions?.windLabel}</p>
     <p className={styles.warning}>{interiorDanger(selected, definition.danger)}</p>
     <dl className={styles.stats}>
@@ -186,17 +205,17 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
       <p className={styles.warning}>Lors d’un abandon hors navette ou d’une défaite, les doses portées sont perdues.
         Les doses déjà déposées dans un camp y restent.</p>
     </div>
-    {!available && <p className={styles.warning}>Rapporte le relevé de la région {selected.index - 1} à la navette pour ouvrir cet accès.</p>}
     <div className={styles.routes}>{definition.routes.map(route => <button key={route.id} type="button"
       data-planetary-route-v1={route.id} disabled={suspended || !access.allowed || !available || !journal}
       onClick={() => setRefused(!onBegin(body.id, route.id, approach, { regionId: selected.id,
         insertionSiteId, allocateCampKit: allocateCampKit && installationAllowed,
         ...(FIELD_SUPPLY_IDS_V3.some(id => campCargo[id] > 0) ? { campCargo: { ...campCargo } } : {}) }))}>
       <strong>{route.id === 'low' ? selected.lowRoute : selected.highRoute}</strong><span>{route.description}</span>
-      {prior.completedRouteIds.includes(route.id) && <em>Relevé déjà rapporté</em>}
+      {prior.completedRouteIds.includes(route.id) && <em>Voie déjà reconnue</em>}
     </button>)}</div>
     <p role="status">{access.reason}</p>
     {refused && <p className={styles.warning} role="alert">Le départ n’a pas été confirmé. Vérifie le message de sauvegarde puis réessaie.</p>}
+    </>}
   </section>;
 }
 

@@ -295,6 +295,8 @@ export const STELLAR_HUD_TOKENS_V1 = Object.freeze({
   textShadow: "0 1px 2px rgba(0,0,0,.85)",
   /** Reserved band under the game's own top bar (62 px) plus a margin. */
   topBand: "70px",
+  // Portrait fallback until the rail has been measured in layout.
+  barHeight: "124px",
   /** Minimum touch target for every HUD control. */
   target: "44px",
   /** Side drawer width: readable at 1280×720 and capped on wide screens. */
@@ -660,6 +662,36 @@ function labelLayoutPass(input: StellarLabelInputV1): StellarLabelLayoutV1 {
         const area = cost(inflate(candidate.rect));
         if (area === 0) { placements[id] = candidate.placement; placed.push({ id, rect: candidate.rect }); return; }
         if (!best || area < best.area) best = { ...candidate, area };
+      }
+    }
+    // On narrow charts a card or the zoom strip can cover every regular
+    // offset. Project the smallest label onto the measured edges. Prefer
+    // the nearest clear site while keeping the true destination unchanged.
+    if (width <= 640 && (!best || cost(best.rect) > 0)) {
+      const variants = candidates(0, 0);
+      const compact = variants.filter(v => v.placement.compact);
+      const bare = compact.filter(v => v.placement.bare);
+      const options = bare.length ? bare : compact.length ? compact : variants;
+      const boundaries = [...obstacles, ...placed.map(entry => entry.rect)];
+      let nearest = Infinity;
+      for (const icon of options) {
+        const { left, right, top, bottom } = icon.rect;
+        const xs = new Set([0, Math.ceil(margin - left), Math.floor(width - margin - right)]);
+        const ys = new Set([0, Math.ceil(margin - top), Math.floor(height - margin - bottom)]);
+        for (const box of boundaries) {
+          xs.add(Math.floor(box.left - right - gap)).add(Math.ceil(box.right - left + gap));
+          ys.add(Math.floor(box.top - bottom - gap)).add(Math.ceil(box.bottom - top + gap));
+        }
+        for (const dx of xs) for (const dy of ys) {
+          const distance = dx * dx + dy * dy;
+          if (distance >= nearest || left + dx < margin || right + dx > width - margin) continue;
+          const rect = { left: left + dx, right: right + dx, top: top + dy, bottom: bottom + dy };
+          if (!allowed(rect)) continue;
+          const area = cost(rect);
+          if (area > 0 && best && area >= best.area) continue;
+          if (!area) nearest = distance;
+          best = { rect, placement: { ...icon.placement, dx, dy }, area };
+        }
       }
     }
     // Best spot only misses the breathing gap: no collision. No allowed spot at all: it stays put and counts.

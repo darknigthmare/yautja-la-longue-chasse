@@ -117,6 +117,7 @@ test("tokens copy the Isles biomask HUD values and map to --sah-* properties", (
   const variables = hud.stellarHudCssVarsV1();
   assert.equal(Object.keys(variables).length, Object.keys(tokens).length);
   assert.equal(variables["--sah-side-width"], tokens.sideWidth);
+  assert.equal(variables["--sah-bar-height"], tokens.barHeight);
 
   const css = fs.readFileSync("app/game/StellarAtlasHudV1.module.css", "utf8");
   const used = new Set(css.match(/--sah-[a-z0-9-]+/g));
@@ -315,4 +316,37 @@ test("the HUD stylesheet is a pure CSS module, as the Next production build requ
   const localByDefault = require("next/dist/compiled/postcss-modules-local-by-default");
   const file = "app/game/StellarAtlasHudV1.module.css";
   await postcss([localByDefault({ mode: "pure" })]).process(fs.readFileSync(file, "utf8"), { from: file });
+});
+
+test("portrait signals clear a target card even beyond the usual label offsets", () => {
+  const occluders = [
+    { left: 12, right: 308, top: 70, bottom: 194 },
+    { left: 12, right: 308, top: 571, bottom: 828 },
+  ];
+  const marker = { id: "pelagos", x: 64, y: 84, width: 168, height: 44, compactWidth: 44 };
+  const input = { stage: { width: 320, height: 844 }, framing: { scale: 1, x: 0, y: 0 },
+    zoom: 1, nodes: [], markers: [marker], occluders };
+  const layout = hud.stellarLabelLayoutV1(input);
+  assert.equal(layout.collisions, 0);
+  assert.equal(layout.placements.pelagos.compact, true);
+  assert.equal(hud.stellarLabelNeedsLeaderV1(layout.placements.pelagos), true);
+  assert.ok(layout.rects[0].rect.bottom < occluders[1].top);
+  assert.equal(hud.stellarLabelLayoutV1({ ...input, occluders: [] }).placements.pelagos.dy, 0);
+  const covered = [{ left: 0, top: 0, right: 320, bottom: 844 }];
+  assert.ok(hud.stellarLabelLayoutV1({ ...input, occluders: covered }).collisions > 0);
+});
+
+test("the route to Naraka stays reachable below a stacked navigation bar and zoom strip", () => {
+  const occluders = [
+    { left: 0, right: 320, top: 0, bottom: 194 },
+    { left: 12, right: 290, top: 198, bottom: 246 },
+    { left: 12, right: 308, top: 590, bottom: 828 },
+  ];
+  const sector = { id: "naraka", x: 50, y: 18, width: 168, compactWidth: 135, anchor: 33, height: 64, locked: false };
+  const layout = hud.stellarLabelLayoutV1({ stage: { width: 320, height: 844 }, framing: { scale: 1, x: 0, y: 0 },
+    zoom: 1, nodes: [sector], markers: [], occluders, preferCompact: true });
+  assert.equal(layout.collisions, 0);
+  assert.ok(layout.rects[0].rect.top > 246);
+  assert.ok(layout.rects[0].rect.bottom < 590);
+  assert.ok(hud.stellarLabelNeedsLeaderV1(layout.placements.naraka));
 });

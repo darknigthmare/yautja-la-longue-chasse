@@ -1,0 +1,2795 @@
+{
+  "asOf": "2026-12-15",
+  "main": "bcde34cf4f2a69bbd674cf9efd339c9ecd350272",
+  "basis": "513d5f0004afb11f43762dcf0dd4fd23ce655740",
+  "prs": [
+    {
+      "id": 349,
+      "name": "feat(isles) : lieux et monde — place des bourgs, routes rurales réelles, lisières, lieux meublés",
+      "sha": "b0fa051091d9a68591aa6803e8667054592f6b31",
+      "base": "main",
+      "branch": "claude/isles-lieux-monde-1797286449",
+      "draft": false
+    },
+    {
+      "id": 348,
+      "name": "feat(isles) : Bible suite 2 — ouragan, légendaires de saison, relève au repaire",
+      "sha": "dff4906e500f610e75aac085fd53d881866c68ad",
+      "base": "main",
+      "branch": "claude/isles-bible-suite2-1797280294",
+      "draft": false
+    },
+    {
+      "id": 347,
+      "name": "feat(isles) : HUD Bio-mask épuré, contextuel et à tiroirs",
+      "sha": "52da887b1a89b49ecc73295d96edb38fdb8c7b01",
+      "base": "main",
+      "branch": "claude/isles-hud-biomask-1797277341",
+      "draft": false
+    },
+    {
+      "id": 346,
+      "name": "feat(isles) : la faune réagit à l'odeur portée par le vent (IA lot 3)",
+      "sha": "fd9c6232d99b393347cdfdb2911950801adc02cc",
+      "base": "main",
+      "branch": "claude/isles-ia3-1797274588",
+      "draft": false
+    },
+    {
+      "id": 343,
+      "name": "Progression du jeu, enquêtes terrestres en temps réel et secours à bord",
+      "sha": "549f78cad312b01ce708f0ae72c1476774f050ab",
+      "base": "codex/boarding-realtime-20261213",
+      "branch": "codex/progression-jeu-20261214",
+      "draft": false
+    },
+    {
+      "id": 341,
+      "name": "Abordage du clan en chasse 2D, secours au sas et essais jouables sur /dev",
+      "sha": "513d5f0004afb11f43762dcf0dd4fd23ce655740",
+      "base": "main",
+      "branch": "codex/boarding-realtime-20261213",
+      "draft": false
+    },
+    {
+      "id": 331,
+      "name": "Jungle Hunter V6 : apparence partagée, skins d’armes et raccords morphologiques",
+      "sha": "3f132911b587346c148174a20d2a79a1cf47dc45",
+      "base": "main",
+      "branch": "feature/jh87-shared-appearance-v4-20261211",
+      "draft": true
+    },
+    {
+      "id": 330,
+      "name": "Plasmacasters V2 : double Wolf, articulations et atelier",
+      "sha": "49a6733e11155d0ae594ad9444ca34349ef499c6",
+      "base": "main",
+      "branch": "feat/plasmacaster-articulation-20261211",
+      "draft": false
+    },
+    {
+      "id": 327,
+      "name": "Clan Leader : poignet droit exclusif, chargement complet et occlusion arrière (V266)",
+      "sha": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "base": "codex/bible-continuation-phase2-20261210",
+      "branch": "codex/official-arsenal-v266-20261211",
+      "draft": true
+    },
+    {
+      "id": 326,
+      "name": "Forge : dépôt et remise du Flaying Tool au poste physique",
+      "sha": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "base": "codex/bible-continuation-phase2-20261210",
+      "branch": "feature/field-tool-post-v2-20261211",
+      "draft": true
+    },
+    {
+      "id": 324,
+      "name": "Réserve : grands secteurs et largage 2D ; anatomie et établi corrigés",
+      "sha": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "base": "integration/resume-github-3-20261210",
+      "branch": "fix/reserve-anatomie-etabli-20261211",
+      "draft": true
+    },
+    {
+      "id": 323,
+      "name": "FPS fixe et mobile · Duels, gestes, passages, optiques et mémoire du biomask",
+      "sha": "8514df207b70322758e99a7c1e5422982b70aa2a",
+      "base": "main",
+      "branch": "feature/fps-continuation-20261210",
+      "draft": true
+    },
+    {
+      "id": 319,
+      "name": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "sha": "d30d20b3003cce3eb67387a4041019618ee1e897",
+      "base": "main",
+      "branch": "feature/biomask-lifecycle-v1-20261210",
+      "draft": false
+    },
+    {
+      "id": 318,
+      "name": "Personnages modulaires V258–V266 : Young, guidage Canopy et entretien Forge",
+      "sha": "b8d8109c47959e554095170f6f77a6c7ee30eaa2",
+      "base": "main",
+      "branch": "fix/modular-characters-recovery-v258-20261210",
+      "draft": true
+    }
+  ],
+  "mainPartial": [
+    "SYS03-R1-05",
+    "SYS06-R1-01",
+    "SYS06-R1-02",
+    "SYS06-R1-03",
+    "SYS06-R1-04",
+    "SYS06-R1-05",
+    "SYS06-R1-06",
+    "SYS06-R1-07",
+    "SYS17-R2-01",
+    "SYS17-R2-02",
+    "SYS17-R2-03",
+    "SYS17-R2-04",
+    "SYS17-R2-05",
+    "SYS17-R2-10",
+    "SYS09-R3-03",
+    "SYS14-R4-01",
+    "SYS14-R4-02",
+    "SYS14-R4-03",
+    "SYS14-R4-04",
+    "SYS14-R4-05",
+    "SYS14-R4-12",
+    "SYS08-R6-08"
+  ],
+  "newEvidence": [
+    {
+      "id": "SYS02-R1-QA-001",
+      "note": "Les droits remis au chantier ne permettent pas encore un départ",
+      "kind": "Modèle",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-004",
+      "note": "Trois voyageurs consentants dépassent les deux places à bord",
+      "kind": "Capacité",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-006",
+      "note": "Le fret prêté reste au prêteur après arrimage",
+      "kind": "Propriété",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-007",
+      "note": "Le plein de l’aller seul ne garantit pas la réserve du retour",
+      "kind": "Réserve",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-008",
+      "note": "Après annulation et relecture, le débit est remboursé une seule fois",
+      "kind": "Registre V87 simulé",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-011",
+      "note": "Pour atteindre Tempest, chaque liaison doit être réellement parcourue",
+      "kind": "Modèle",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-012",
+      "note": "Le risque apparaît sur Pelagos–Tempest et l’accord W3-S18 est propre à cette liaison",
+      "kind": "Rendu serveur et reprise",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-017",
+      "note": "Le tirage initial, même absent, survit à un export et une reprise",
+      "kind": "Modèle",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-018",
+      "note": "Incident en attente, progression et repli bloqués dans le modèle et le panneau",
+      "kind": "Modèle et rendu serveur",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-019",
+      "note": "Deux commandes A et une reprise ne produisent qu’un retard et un reçu",
+      "kind": "Commandes et stockage",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-024",
+      "note": "À propulsion nulle, la balise survit à la reprise sans arrivée automatique",
+      "kind": "Modèle et reprise",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-026",
+      "note": "Un casier vide empêche la réparation de la coque diagnostiquée",
+      "kind": "Casier",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-027",
+      "note": "Une seule réparation et un seul débit après reprise",
+      "kind": "Reprise et économie",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-034",
+      "note": "L’échec d’écriture empêche la validation d’un choix et le débit du kit",
+      "kind": "Stockage simulé",
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49241417050/job/151488603317"
+    },
+    {
+      "id": "SYS02-R1-QA-035",
+      "note": "Un carnet futur bloque le repli sur la copie de secours et la réécriture",
+      "kind": "Import et stockage",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-036",
+      "note": "Une autre campagne propriétaire du même modèle ne peut reprendre le voyage",
+      "kind": "Import et identité",
+      "source": "281e2f2594e17beaa3b5f209f1bcd26f96a7b76e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49203968211/job/151367775348"
+    },
+    {
+      "id": "SYS02-R1-QA-003",
+      "kind": "Chromium et modèle",
+      "note": "Le manifeste confirmé dans Chromium est refusé sans débit si le soigneur manque au sas. Quand sa présence est signalée, les deux voyageurs sont inscrits et cinq unités sont débitées une seule fois. Le test fournit les présences.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-009",
+      "kind": "Modèle et sauvegarde",
+      "note": "Après déplacement, deux tentatives d’annulation laissent deux unités de carburant sur sept dans le registre V87. Séparément, la reprise V159 conserve la coque immobilisée, le trajet et ses étapes sans modifier les marques ni l’inventaire.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-013",
+      "kind": "Modèle et rendu React",
+      "note": "La console indique une puis deux attaches engagées. Le moteur refuse d’avancer, de reculer ou de préparer le retour sans déplacer la coque. Une fois amarrée, elle reste immobile.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-015",
+      "kind": "Chromium et sauvegarde",
+      "note": "Après trois relevés aux positions fournies, le bouton d’accostage du relais du Pèlerin ouvre le sas. La campagne enregistre l’amarrage puis le départ, sans déclencher de descente ni d’expédition planétaire.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-016",
+      "kind": "Modèle et rendu React",
+      "note": "Les quatre géantes gazeuses restent limitées à l’orbite. Aucun terrain ni départ ne s’affiche, et le moteur refuse les deux voies de descente. Une destination de reconnaissance affiche bien sa voie basse.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-030",
+      "kind": "Chromium et horloge orbitale",
+      "note": "Avec la visibilité de l’onglet et les instants simulés dans Chromium, 600 intervalles d’une seconde en arrière-plan laissent l’horloge orbitale inchangée. Elle reprend au premier intervalle actif sans rattraper les dix minutes.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-031",
+      "kind": "Campagne et rendu React",
+      "note": "Après trois arrivées, le départ suivant attend une décision. Le dialogue indique les chapitres de loyauté qui deviendront inaccessibles sans révéler le dénouement. Annuler conserve la sauvegarde à l’identique.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-033",
+      "kind": "Campagne et sauvegarde",
+      "note": "À la quatrième arrivée, en 1987, le lien du chasseur historique est suspendu. La restriction temporelle de son représentant mémoriel, doté d’une identité distincte, est levée. Aucun des deux ne rejoint automatiquement l’escouade.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-038",
+      "kind": "Campagne et sauvegarde",
+      "note": "Après une arrivée naturelle, un second transfert est refusé si la chasse est déjà active. Marques, honneur, missions, inventaire et trophées restent inchangés. Le test simule la présence de la chasse et observe le transfert avant le lancement du jeu sur le terrain.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-039",
+      "kind": "Chromium et sauvegarde",
+      "note": "Pour un pilote seul, le bouton Passer déclenche un seul transfert. La destination, la configuration de chasse, les occupants, l’inventaire, les marques et la coque à 45 % correspondent à ceux de l’arrivée naturelle. Le test se déroule sans médias.",
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    }
+  ],
+  "families": {
+    "Contrats terrestres": [
+      "T-CT-01A",
+      "T-CT-01B",
+      "T-CT-01C",
+      "T-CT-02A",
+      "T-CT-02B",
+      "T-CT-02C",
+      "T-CT-03A",
+      "T-CT-03B",
+      "T-CT-03C",
+      "T-CT-04A",
+      "T-CT-04B",
+      "T-CT-04C",
+      "T-CT-05A",
+      "T-CT-05B",
+      "T-CT-05C",
+      "T-CT-06A",
+      "T-CT-06B",
+      "T-CT-06C",
+      "T-CT-07A",
+      "T-CT-07B",
+      "T-CT-07C",
+      "T-CT-08A",
+      "T-CT-08B",
+      "T-CT-08C",
+      "T-CT-09A",
+      "T-CT-09B",
+      "T-CT-09C",
+      "T-CT-10A",
+      "T-CT-10B",
+      "T-CT-10C",
+      "T-CT-11A",
+      "T-CT-11B",
+      "T-CT-11C",
+      "T-CT-12A",
+      "T-CT-12B",
+      "T-CT-12C",
+      "T-CT-13A",
+      "T-CT-13B",
+      "T-CT-13C",
+      "T-CT-14A",
+      "T-CT-14B",
+      "T-CT-14C",
+      "T-CT-15A",
+      "T-CT-15B",
+      "T-CT-15C",
+      "T-CT-16A",
+      "T-CT-16B",
+      "T-CT-16C",
+      "T-CT-17A",
+      "T-CT-17B",
+      "T-CT-17C",
+      "T-CT-18A",
+      "T-CT-18B",
+      "T-CT-18C",
+      "T-CT-19A",
+      "T-CT-20A",
+      "T-CT-20B",
+      "T-CT-20C",
+      "T-CT-20D",
+      "T-CT-20E"
+    ],
+    "Rites, héritage et fin de voie": [
+      "L-02_L-03_L-04",
+      "FIN_DE_VOIE",
+      "TEMPLE_RAPPORT_M017_20261128",
+      "LOT_XVIII_QUETES_LIGNEE"
+    ],
+    "Origines et formation": [
+      "O6_M01_PREMIER_CHOC",
+      "O6_M02_SACS_COHORTE",
+      "O6_M03_ATELIERS_COHORTE",
+      "O6_M30_PREMIERE_LECON_E1",
+      "O6_M04_RIVALITE",
+      "O6_M05_PETITE_PISTE",
+      "STORY5_TR_O6_06_DEPART",
+      "O6_M06_QUATRE_OMBRES",
+      "O6_ELITE_ATELIER_M29_20261128"
+    ],
+    "Chasses et exploration": [
+      "CHASSES_4_8_ENTREES_ET_BOSS",
+      "LEURRE_BOSS",
+      "ACHERON_VIDE",
+      "LOT_XVI_DESCENTE",
+      "LOT_XVI_SUNDARBANS",
+      "LOT_XVI_ROCHE_VOILEE",
+      "LOT_XVI_PANTANAL",
+      "LOT_XVIII_THAR_KESH",
+      "LOT_XVIII_ARGOS_EVASION"
+    ],
+    "The Isles, PIT et campagnes annexes": [
+      "PIT_MASQUES_BRISES",
+      "TERRE_ISLES",
+      "ISLES_VERDANT_ARCHIPEL_20261128",
+      "L20_CAMPAGNES_MAUSOLEE"
+    ],
+    "Warp et autres époques": [
+      "WARP_AUTRES_EPOQUES_ET_PROTOTYPE",
+      "WARP_W01_GUET_20261128",
+      "WARP_W03_PORT_20261129",
+      "LOT_XVI_W04",
+      "LOT_XVII_WARP_W05",
+      "LOT_XVII_WARP_GREYBACK",
+      "LOT_XVIII_WARP_W04",
+      "L20_WARP_REJOUABLES"
+    ],
+    "Carte stellaire et vaisseaux": [
+      "LOT_XVI_LIVREE",
+      "LOT_XVI_ANCRAGE",
+      "LOT_XIX_SIGNAUX_ORBITAUX",
+      "L20_ORBITE_DOUZE_SYSTEMES"
+    ],
+    "Équipement de chasse": [
+      "PLASMACASTER_VERROU_20261128",
+      "LAMES_POIGNET_RIPOSTE_20261128",
+      "SMART_DISC_GUIDAGE_RAPPEL_20261128",
+      "WRISTCOMP_RELEVE_PISTE_20261128",
+      "BACKPACK_MEDICOMP_CHASSE_20261128"
+    ],
+    "Atelier, récolte, canopée et galerie": [
+      "FORGE_CARTE_RECOLTE_CANOPEE",
+      "LOT_XVI_GALERIE"
+    ],
+    "Personnalisation et optique": [
+      "PERSONNALISATION_BRASSARD_V139_20261128",
+      "PERSONNALISATION_DREADS_20261129",
+      "PERSONNALISATION_PEAU_20261129",
+      "PERSONNALISATION_BIOMASQUE_20261129",
+      "PERSONNALISATION_ARMURE_20261129",
+      "PERSONNALISATION_CHOIX_ATELIER_20261129",
+      "OPTIQUE_LASER_BIOMASQUE_20261129",
+      "L20_PERSONNALISATION_180_214"
+    ],
+    "Montures et véhicules": [
+      "MOBILITE_MOTO_LIVRAISON_FORGES",
+      "MOBILITE_ADOPTION_KHA_RHA",
+      "MOBILITE_SKIMMER_PORTEUR_20261128",
+      "MOBILITE_QUATRE_MONTURES_20261128",
+      "LOT_XVI_MONTURES",
+      "MONT-SWAMP-STRIDER",
+      "MONT-NIGHT-STALKER",
+      "MONT-BLOOD-BEAST",
+      "MONT-GRANDE-BETE",
+      "MONT-BONE-BISON",
+      "MONT-RAZORWING",
+      "MONT-CLIFF-LEAPER",
+      "MONT-BURROW-WYRM",
+      "MONT-ASH-HORN",
+      "MONT-STORM-RUNNER"
+    ],
+    "Chenil, compagnons et équipiers": [
+      "CHENIL_COMPAGNONS_ADOPTION",
+      "CHENIL_APTITUDES_BRECHE_20261128",
+      "EQUIPIERS_TRIADE_YAUTJA_20261128",
+      "CHENIL_SILEX_RHAZOR_20261128",
+      "LOT_XVI_CHENIL"
+    ],
+    "Langue, noms et glossaire": [
+      "GLOSSAIRE_V147",
+      "NOMS_YAUTJA_20261128",
+      "LANGUE_YAUTJA_ATTESTEE_20261128"
+    ],
+    "Sons, décors et effets": [
+      "SON_AMBIANCES_PLANETAIRES",
+      "SON_MUSIQUES",
+      "VFX_DANGERS",
+      "DECORS_V19"
+    ],
+    "Sprites et fidélité visuelle": [
+      "L20_SPRITES_CHARGEMENT",
+      "L20_ART_FIDELITE"
+    ],
+    "Coopération en campagne": [
+      "COOP_DE_CAMPAGNE"
+    ],
+    "Page de développement": [
+      "BANC_DEVELOPPEUR_20261128",
+      "L20_BANC_DEV"
+    ]
+  },
+  "earthCommit": "7d97fc27c025a4e0d09eada5639b4591d647dabc",
+  "checks": {
+    "earthQA": {
+      "run": 49240690598,
+      "job": 151486213218,
+      "source": "7d97fc27c025a4e0d09eada5639b4591d647dabc"
+    },
+    "worldQA": {
+      "run": 49241417050,
+      "job": 151488603665,
+      "source": "7d3844c1727b3a161c8406dc5e6dffc753908f51"
+    },
+    "mandateQA": {
+      "run": 49463897594,
+      "job": 152267463692,
+      "source": "164908815956a25a0ef0e6a975d4cd0047d56580"
+    },
+    "voyageQA": {
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    "memoryQA": {
+      "run": 49241839567,
+      "job": 151489991275,
+      "source": "c9dc5f136ed60554866da50566dd94cc63cf5886"
+    },
+    "clanBrowser": {
+      "run": 49463897594,
+      "job": 152267463692,
+      "source": "164908815956a25a0ef0e6a975d4cd0047d56580"
+    },
+    "planetBrowser": {
+      "run": 49243986201,
+      "job": 151497155053,
+      "source": "2a460e96c480514dd48d32866322871ea84653cb"
+    },
+    "amengiQA": {
+      "run": 49240690598,
+      "job": 151486213527,
+      "source": "7d97fc27c025a4e0d09eada5639b4591d647dabc"
+    },
+    "templeActors": {
+      "run": 49472423973,
+      "job": 152295818543,
+      "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47"
+    },
+    "templeMobile": {
+      "run": 49472423973,
+      "job": 152295818543,
+      "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47"
+    },
+    "atlasTest": {
+      "run": 49472897995,
+      "job": 152297408743,
+      "source": "680e4a48f8b5d7df751cbc06c5a75228efcb7e15"
+    },
+    "orbitField": {
+      "run": 49483936008,
+      "job": 152333979236,
+      "source": "2dfb527966e075364093c325442dba25ea544fff"
+    },
+    "amengiJournal": {
+      "run": 49464453148,
+      "job": 152269331720,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    "orbitBrowser": {
+      "source": "2dfb527966e075364093c325442dba25ea544fff",
+      "run": 49483936008,
+      "job": 152333979598
+    },
+    "homeField": {
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b",
+      "run": 49463639885,
+      "job": 152266601630
+    }
+  },
+  "observed": "2dfb527966e075364093c325442dba25ea544fff",
+  "survey": [
+    {
+      "bodyId": "planet-oseris-ii",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-nivalis-c",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-ferrum-6",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-naraka-theta",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-serekh-prime",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-thalassa-8",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-mycora-nox",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-acheron-tau",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-kaail-prime",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-kaail-rook",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-vardos-iii",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-carcer-7",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-umbra-terminus",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-noctis-4",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-aeris",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-fulmen",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-oseris-vi",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-nivalis-r",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-cinder-ashen",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-naraka-rho",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-serekh-kyre",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-pelagos-n",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-mycora-delta",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-acheron-eta",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-kaail-mora",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-vardos-vii",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-umbra-vesper",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-tempest-ravel",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-eryndor-v",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-eryndor-ii",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-sequoia-ix",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-sequoia-vi",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-khar-sul",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-khar-sul-vesh",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-aruun-prime",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-aruun-sere",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-velsith-iv",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-velsith-rim",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-thren-ii",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    {
+      "bodyId": "planet-thren-vaal",
+      "confirmed": [
+        "1-low",
+        "2-low",
+        "3-low",
+        "1-high",
+        "2-high",
+        "3-high"
+      ],
+      "failed": [],
+      "skipped": []
+    }
+  ],
+  "worldTotals": {
+    "coverage": "all",
+    "expectedWorlds": 40,
+    "worldsWithExtraction": 40,
+    "worldsWithAllRequestedRoutes": 40,
+    "expectedApproaches": 240,
+    "completedApproaches": 240,
+    "failedApproaches": 0,
+    "blockedApproaches": 0,
+    "unaccountedApproaches": 0,
+    "distinctApproachesIncludingRegression": 240,
+    "totalCatalogueApproaches": 240,
+    "status": "complete",
+    "success": true,
+    "sourceSha256": {
+      "huntCanvas": "ed4c67330e81fede94af0e9e430f3a7e3dee035f0888b1da8d852c16404033ca",
+      "domain": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d",
+      "contacts": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2",
+      "codec": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3",
+      "nativeDecoder": "af84353fe457979509bb6b78023bd277c5ae170b906e16a2987e20c14b8db4c5",
+      "sprites": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e",
+      "helper": "030ddca75851cdf7964e0367e1e9dbe73be480bcbe12bf7fab50d96ac350ce1f",
+      "test": "952c8e73ac8dcf969dd3ac99c7a19de646ce5fb1c3dcd7263ee21920aa07e573",
+      "destinations": "80a9a78e63a0755a98b90ee3fddbcbffa546a326d47fd7f3d801fd081a232e9f",
+      "regions": "0ee397069b839a434e2a815474946a8ed5a91dfd8c95395c22105c63043e1a6c",
+      "geometry": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa"
+    }
+  },
+  "temple": {
+    "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47",
+    "admission": "Earlier chapters are prepared by their production reducers. V90 pauses at observe before the triad-first Temple. V70 starts with no receipt.",
+    "input": "Chromium mobile emulation with real touch contacts from DevTools Protocol.",
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "checks": [
+      {
+        "phase": "briefing",
+        "room": 0,
+        "tick": 11
+      },
+      {
+        "phase": "ascent",
+        "room": 0,
+        "tick": 28
+      },
+      {
+        "phase": "oath",
+        "room": 0,
+        "tick": 254
+      },
+      {
+        "phase": "signs",
+        "room": 1,
+        "tick": 625
+      },
+      {
+        "phase": "arsenal",
+        "room": 2,
+        "tick": 1153
+      },
+      {
+        "phase": "belvedere",
+        "room": 3,
+        "tick": 1516
+      },
+      {
+        "phase": "counterweight",
+        "room": 4,
+        "tick": 1849
+      },
+      {
+        "phase": "humans",
+        "room": 5,
+        "tick": 2303
+      },
+      {
+        "phase": "configuration",
+        "room": 6,
+        "tick": 2593
+      },
+      {
+        "phase": "separation",
+        "room": 7,
+        "tick": 2873
+      },
+      {
+        "phase": "drone",
+        "room": 7,
+        "tick": 3211
+      },
+      {
+        "phase": "quarantine",
+        "room": 8,
+        "tick": 8170
+      }
+    ],
+    "pageErrors": [],
+    "passed": true,
+    "valveSamples": 1413,
+    "receipts": [
+      "briefed",
+      "upper-entry",
+      "triad-oath",
+      "signs-read",
+      "arsenal-opened",
+      "belvedere-serviced",
+      "counterweight-aligned",
+      "human-truce",
+      "second-configuration",
+      "triad-rejoined",
+      "drone-confined",
+      "quarantine-valves"
+    ],
+    "proof": {
+      "version": 1,
+      "sealedEnergy": {
+        "tick": 1361,
+        "configuration": 1,
+        "positions": [
+          465,
+          398.49999999999926,
+          334.69999999999976
+        ]
+      },
+      "threshold": {
+        "tick": 8648,
+        "configuration": 2,
+        "positions": [
+          981,
+          914.6999999999953,
+          850.8999999999958
+        ]
+      }
+    }
+  },
+  "chapters": [
+    {
+      "targetKey": "AME-P-M03",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02"
+      ],
+      "objectives": [
+        "AME-P-M03-step-01",
+        "AME-P-M03-step-02",
+        "AME-P-M03-step-03",
+        "AME-P-M03-step-04",
+        "AME-P-M03-step-05",
+        "AME-P-M03-extract"
+      ],
+      "next": "AME-P-M04",
+      "elapsed": 119,
+      "reload": true,
+      "run": 49463639885,
+      "job": 152266601337,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "targetKey": "AME-P-M04",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03"
+      ],
+      "objectives": [
+        "AME-P-M04-step-01",
+        "AME-P-M04-step-02",
+        "AME-P-M04-step-03",
+        "AME-P-M04-step-04",
+        "AME-P-M04-step-05",
+        "AME-P-M04-step-06",
+        "AME-P-M04-extract"
+      ],
+      "next": "AME-P-M05",
+      "elapsed": 97,
+      "reload": true,
+      "run": 49463639885,
+      "job": 152266601402,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "targetKey": "AME-P-M05",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04"
+      ],
+      "objectives": [
+        "AME-P-M05-step-01",
+        "AME-P-M05-step-02",
+        "AME-P-M05-step-03",
+        "AME-P-M05-step-04",
+        "AME-P-M05-step-05",
+        "AME-P-M05-extract"
+      ],
+      "next": "AME-P-M06",
+      "elapsed": 123,
+      "reload": true,
+      "run": 49466335379,
+      "job": 152275585125,
+      "source": "0b48b964ac1a75610bf601ded2a93a93c9b80ef3"
+    },
+    {
+      "targetKey": "AME-P-M06",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05"
+      ],
+      "objectives": [
+        "AME-P-M06-step-01",
+        "AME-P-M06-step-02",
+        "AME-P-M06-step-03",
+        "AME-P-M06-step-04",
+        "AME-P-M06-step-05",
+        "AME-P-M06-extract"
+      ],
+      "next": "AME-P-M07",
+      "elapsed": 110,
+      "reload": true,
+      "run": 49466335379,
+      "job": 152275585333,
+      "source": "0b48b964ac1a75610bf601ded2a93a93c9b80ef3"
+    },
+    {
+      "targetKey": "AME-P-M07",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06"
+      ],
+      "objectives": [
+        "AME-P-M07-step-01",
+        "AME-P-M07-step-02",
+        "AME-P-M07-step-03",
+        "AME-P-M07-step-04",
+        "AME-P-M07-step-05",
+        "AME-P-M07-step-06",
+        "AME-P-M07-extract"
+      ],
+      "next": "AME-P-M08",
+      "elapsed": 103,
+      "reload": true,
+      "run": 49477304313,
+      "job": 152311907987,
+      "source": "65e2153f23dd1b32599114162eb964b7145a6909"
+    },
+    {
+      "targetKey": "AME-P-M08",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07"
+      ],
+      "objectives": [
+        "AME-P-M08-step-01",
+        "AME-P-M08-step-02",
+        "AME-P-M08-step-03",
+        "AME-P-M08-step-04",
+        "AME-P-M08-step-05",
+        "AME-P-M08-extract"
+      ],
+      "next": "AME-P-M09",
+      "elapsed": 92,
+      "reload": true,
+      "run": 49466335379,
+      "job": 152275585113,
+      "source": "0b48b964ac1a75610bf601ded2a93a93c9b80ef3"
+    },
+    {
+      "targetKey": "AME-P-M09",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-P-M08"
+      ],
+      "objectives": [
+        "AME-P-M09-step-01",
+        "AME-P-M09-step-02",
+        "AME-P-M09-step-03",
+        "AME-P-M09-step-04",
+        "AME-P-M09-step-05",
+        "AME-P-M09-step-06",
+        "AME-P-M09-extract"
+      ],
+      "next": "AME-P-M10",
+      "elapsed": 113,
+      "reload": true,
+      "run": 49478821855,
+      "job": 152316951132,
+      "source": "65e2153f23dd1b32599114162eb964b7145a6909"
+    },
+    {
+      "targetKey": "AME-P-M10",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-P-M08",
+        "AME-P-M09"
+      ],
+      "objectives": [
+        "AME-P-M10-step-01",
+        "AME-P-M10-step-02",
+        "AME-P-M10-step-03",
+        "AME-P-M10-step-04",
+        "AME-P-M10-step-05",
+        "AME-P-M10-extract"
+      ],
+      "next": null,
+      "elapsed": 74,
+      "reload": true,
+      "run": 49473847763,
+      "job": 152300535493,
+      "source": "e3998fb0ef5b13ae4afee0066039025ee669f00b"
+    },
+    {
+      "targetKey": "AME-A-M02",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01"
+      ],
+      "objectives": [
+        "AME-A-M02-step-01",
+        "AME-A-M02-step-02",
+        "AME-A-M02-step-03",
+        "AME-A-M02-step-04",
+        "AME-A-M02-step-05",
+        "AME-A-M02-extract"
+      ],
+      "next": "AME-A-M03",
+      "elapsed": 94,
+      "reload": true,
+      "run": 49472423973,
+      "job": 152295818250,
+      "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47"
+    },
+    {
+      "targetKey": "AME-A-M03",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02"
+      ],
+      "objectives": [
+        "AME-A-M03-step-01",
+        "AME-A-M03-step-02",
+        "AME-A-M03-step-03",
+        "AME-A-M03-step-04",
+        "AME-A-M03-step-05",
+        "AME-A-M03-step-06",
+        "AME-A-M03-extract"
+      ],
+      "next": "AME-A-M04",
+      "elapsed": 72,
+      "reload": true,
+      "run": 49467249411,
+      "job": 152278611511,
+      "source": "0eedc0e506f9af3e48534cc88a32129030767ca1"
+    },
+    {
+      "targetKey": "AME-A-M04",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03"
+      ],
+      "objectives": [
+        "AME-A-M04-step-01",
+        "AME-A-M04-step-02",
+        "AME-A-M04-step-03",
+        "AME-A-M04-step-04",
+        "AME-A-M04-step-05",
+        "AME-A-M04-extract"
+      ],
+      "next": "AME-A-M05",
+      "elapsed": 66,
+      "reload": true,
+      "run": 49473847763,
+      "job": 152300535040,
+      "source": "e3998fb0ef5b13ae4afee0066039025ee669f00b"
+    },
+    {
+      "targetKey": "AME-A-M05",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03",
+        "AME-A-M04"
+      ],
+      "objectives": [
+        "AME-A-M05-step-01",
+        "AME-A-M05-step-02",
+        "AME-A-M05-step-03",
+        "AME-A-M05-step-04",
+        "AME-A-M05-step-05",
+        "AME-A-M05-extract"
+      ],
+      "next": "AME-A-M06",
+      "elapsed": 111,
+      "reload": true,
+      "run": 49473847763,
+      "job": 152300535550,
+      "source": "e3998fb0ef5b13ae4afee0066039025ee669f00b"
+    },
+    {
+      "targetKey": "AME-A-M06",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03",
+        "AME-A-M04",
+        "AME-A-M05"
+      ],
+      "objectives": [
+        "AME-A-M06-step-01",
+        "AME-A-M06-step-02",
+        "AME-A-M06-step-03",
+        "AME-A-M06-step-04",
+        "AME-A-M06-step-05",
+        "AME-A-M06-step-06",
+        "AME-A-M06-extract"
+      ],
+      "next": "AME-A-M07",
+      "elapsed": 109,
+      "reload": true,
+      "run": 49466335379,
+      "job": 152275585221,
+      "source": "0b48b964ac1a75610bf601ded2a93a93c9b80ef3"
+    },
+    {
+      "targetKey": "AME-A-M07",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03",
+        "AME-A-M04",
+        "AME-A-M05",
+        "AME-A-M06"
+      ],
+      "objectives": [
+        "AME-A-M07-step-01",
+        "AME-A-M07-step-02",
+        "AME-A-M07-step-03",
+        "AME-A-M07-step-04",
+        "AME-A-M07-step-05",
+        "AME-A-M07-step-06",
+        "AME-A-M07-extract"
+      ],
+      "next": "AME-A-M08",
+      "elapsed": 126,
+      "reload": true,
+      "run": 49477304313,
+      "job": 152311907467,
+      "source": "65e2153f23dd1b32599114162eb964b7145a6909"
+    },
+    {
+      "targetKey": "AME-A-M08",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03",
+        "AME-A-M04",
+        "AME-A-M05",
+        "AME-A-M06",
+        "AME-A-M07"
+      ],
+      "objectives": [
+        "AME-A-M08-step-01",
+        "AME-A-M08-step-02",
+        "AME-A-M08-step-03",
+        "AME-A-M08-step-04",
+        "AME-A-M08-step-05",
+        "AME-A-M08-extract"
+      ],
+      "next": "AME-A-M09",
+      "elapsed": 138,
+      "reload": true,
+      "run": 49477304313,
+      "job": 152311908069,
+      "source": "65e2153f23dd1b32599114162eb964b7145a6909"
+    },
+    {
+      "targetKey": "AME-A-M09",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03",
+        "AME-A-M04",
+        "AME-A-M05",
+        "AME-A-M06",
+        "AME-A-M07",
+        "AME-A-M08"
+      ],
+      "objectives": [
+        "AME-A-M09-step-01",
+        "AME-A-M09-step-02",
+        "AME-A-M09-step-03",
+        "AME-A-M09-step-04",
+        "AME-A-M09-step-05",
+        "AME-A-M09-extract"
+      ],
+      "next": "AME-A-M10",
+      "elapsed": 103,
+      "reload": true,
+      "run": 49478821855,
+      "job": 152316951549,
+      "source": "65e2153f23dd1b32599114162eb964b7145a6909"
+    },
+    {
+      "targetKey": "AME-A-M10",
+      "prepared": [
+        "AME-P-M01",
+        "AME-P-M02",
+        "AME-P-M03",
+        "AME-P-M04",
+        "AME-P-M05",
+        "AME-P-M06",
+        "AME-P-M07",
+        "AME-A-M01",
+        "AME-A-M02",
+        "AME-A-M03",
+        "AME-A-M04",
+        "AME-A-M05",
+        "AME-A-M06",
+        "AME-A-M07",
+        "AME-A-M08",
+        "AME-A-M09"
+      ],
+      "objectives": [
+        "AME-A-M10-step-01",
+        "AME-A-M10-step-02",
+        "AME-A-M10-step-03",
+        "AME-A-M10-step-04",
+        "AME-A-M10-step-05",
+        "AME-A-M10-step-06",
+        "AME-A-M10-step-07",
+        "AME-A-M10-extract"
+      ],
+      "next": null,
+      "elapsed": 70,
+      "reload": true,
+      "run": 49466335379,
+      "job": 152275585111,
+      "source": "0b48b964ac1a75610bf601ded2a93a93c9b80ef3"
+    }
+  ],
+  "pilots": [
+    {
+      "id": "ash-marches-q04",
+      "region": "ash-marches",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 34554,
+      "quarry": 4,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s2": "b"
+      },
+      "distance": 74135.15833335725,
+      "health": 76,
+      "segments": 402,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "ash-marches-q08",
+      "region": "ash-marches",
+      "profile": "respite",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 33271,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 72484.21083334305,
+      "health": 100,
+      "segments": 365,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601686,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "cold-crown-q05",
+      "region": "cold-crown",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 28102,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 61991.81666668386,
+      "health": 95.25999999999982,
+      "segments": 307,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "cold-crown-q06",
+      "region": "cold-crown",
+      "profile": "respite",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 33058,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 73583.40833336237,
+      "health": 92.75799999999973,
+      "segments": 279,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601686,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "first-city-ruins-q06",
+      "region": "first-city-ruins",
+      "profile": "respite",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 18610,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 35796.93333332938,
+      "health": 91,
+      "segments": 471,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772266,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "first-city-ruins-q07",
+      "region": "first-city-ruins",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 19804,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 36656.78333332963,
+      "health": 82,
+      "segments": 563,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "first-city-ruins-q08",
+      "region": "first-city-ruins",
+      "profile": "respite",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 20526,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 39368.58333332937,
+      "health": 91,
+      "segments": 491,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772029,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "forbidden-reserve-q05",
+      "region": "forbidden-reserve",
+      "profile": "hunt",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 41556,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 88010.27500002072,
+      "health": 100,
+      "segments": 520,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772029,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "glass-desert-q05",
+      "region": "glass-desert",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 31249,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 65351.7583333675,
+      "health": 62.16999999999925,
+      "segments": 426,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "glass-desert-q07",
+      "region": "glass-desert",
+      "profile": "respite",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 41580,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 91675.47500001677,
+      "health": 45.81999999999795,
+      "segments": 375,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601686,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "leviathan-coast-q01",
+      "region": "leviathan-coast",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 36733,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 79787.19566670018,
+      "health": 100,
+      "segments": 426,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "leviathan-coast-q06",
+      "region": "leviathan-coast",
+      "profile": "respite",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 33453,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 74479.17733335916,
+      "health": 100,
+      "segments": 292,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601686,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "luminous-marshes-q05",
+      "region": "luminous-marshes",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 36903,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 79137.03948333838,
+      "health": 100,
+      "segments": 372,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "luminous-marshes-q07",
+      "region": "luminous-marshes",
+      "profile": "respite",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 35624,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 76464.12484999822,
+      "health": 100,
+      "segments": 308,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601686,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "pillar-jungle-q04",
+      "region": "pillar-jungle",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 29920,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 61978.092649996026,
+      "health": 100,
+      "segments": 425,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "pillar-jungle-q05",
+      "region": "pillar-jungle",
+      "profile": "respite",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 30776,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 63618.05643332788,
+      "health": 100,
+      "segments": 434,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772266,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "pillar-jungle-q08",
+      "region": "pillar-jungle",
+      "profile": "respite",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 32194,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 66556.74873331835,
+      "health": 100,
+      "segments": 446,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772029,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "storm-chain-q04",
+      "region": "storm-chain",
+      "profile": "hunt",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 32969,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 67706.55833333878,
+      "health": 84.84499999999973,
+      "segments": 496,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772029,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "storm-chain-q06",
+      "region": "storm-chain",
+      "profile": "hunt",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 7,
+      "expectedActs": 7,
+      "ticks": 29992,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 62631.191666653074,
+      "health": 90.63999999999965,
+      "segments": 445,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772266,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "storm-chain-q08",
+      "region": "storm-chain",
+      "profile": "respite",
+      "choice": 2,
+      "pilot": "detour",
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 37888,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s4": "b"
+      },
+      "distance": 81197.98333334364,
+      "health": 89.19999999999959,
+      "segments": 467,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49473313507,
+      "job": 152298772029,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04"
+    },
+    {
+      "id": "thermal-caves-q01",
+      "region": "thermal-caves",
+      "profile": "hunt",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 34746,
+      "quarry": 3,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 73676.13400001949,
+      "health": 98.30000000000001,
+      "segments": 451,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601630,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    },
+    {
+      "id": "thermal-caves-q06",
+      "region": "thermal-caves",
+      "profile": "respite",
+      "choice": 2,
+      "success": true,
+      "acts": 6,
+      "expectedActs": 6,
+      "ticks": 32230,
+      "quarry": 0,
+      "preparedPrerequisites": [],
+      "choices": {
+        "s3": "b"
+      },
+      "distance": 70453.10700000916,
+      "health": 97.73333333333335,
+      "segments": 345,
+      "saved": true,
+      "duplicateRefused": true,
+      "run": 49463639885,
+      "job": 152266601686,
+      "source": "805f44b834f2df62ccf53dab5522ae94736fa88b"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "forbidden-reserve-q04",
+      "job": 152298772266,
+      "run": 49473313507,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04",
+      "kind": "Monde natal",
+      "note": "1 acte sur 6 accompli. Le chasseur a perdu toute sa vitalité en surface avant le deuxième acte. Un spécimen échappé était à proximité. Le retour au hall reste à vérifier."
+    },
+    {
+      "id": "forbidden-reserve-q06",
+      "job": 152298772266,
+      "run": 49473313507,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04",
+      "kind": "Monde natal",
+      "note": "1 acte sur 6 accompli. Le chasseur a perdu toute sa vitalité en surface avant le deuxième acte. Un spécimen échappé était à proximité. Le retour au hall reste à vérifier."
+    },
+    {
+      "id": "forbidden-reserve-q07",
+      "job": 152298772029,
+      "run": 49473313507,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04",
+      "kind": "Monde natal",
+      "note": "1 acte sur 6 accompli. Le chasseur a perdu toute sa vitalité en surface avant le deuxième acte. Un spécimen échappé était à proximité. Le retour au hall reste à vérifier."
+    },
+    {
+      "id": "storm-chain-q05",
+      "job": 152298772266,
+      "run": 49473313507,
+      "source": "db70a5abd01fd67fc0be840249be07972d64ee04",
+      "kind": "Monde natal",
+      "note": "1 acte sur 6 accompli. Le chasseur a perdu toute sa vitalité en surface avant le deuxième acte. Deux planeurs des crêtes étaient à proximité. Le retour au hall reste à vérifier."
+    }
+  ],
+  "additionalTravel": [
+    {
+      "id": "SYS02-R1-QA-003",
+      "kind": "Chromium et modèle",
+      "note": "Le manifeste confirmé dans Chromium est refusé sans débit si le soigneur manque au sas. Quand sa présence est signalée, les deux voyageurs sont inscrits et cinq unités sont débitées une seule fois. Le test fournit les présences.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-009",
+      "kind": "Modèle et sauvegarde",
+      "note": "Après déplacement, deux tentatives d’annulation laissent deux unités de carburant sur sept dans le registre V87. Séparément, la reprise V159 conserve la coque immobilisée, le trajet et ses étapes sans modifier les marques ni l’inventaire.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-013",
+      "kind": "Modèle et rendu React",
+      "note": "La console indique une puis deux attaches engagées. Le moteur refuse d’avancer, de reculer ou de préparer le retour sans déplacer la coque. Une fois amarrée, elle reste immobile.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-015",
+      "kind": "Chromium et sauvegarde",
+      "note": "Après trois relevés aux positions fournies, le bouton d’accostage du relais du Pèlerin ouvre le sas. La campagne enregistre l’amarrage puis le départ, sans déclencher de descente ni d’expédition planétaire.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-016",
+      "kind": "Modèle et rendu React",
+      "note": "Les quatre géantes gazeuses restent limitées à l’orbite. Aucun terrain ni départ ne s’affiche, et le moteur refuse les deux voies de descente. Une destination de reconnaissance affiche bien sa voie basse.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-025",
+      "kind": "Campagne et sauvegarde",
+      "note": "Le relais du Pèlerin exige la reconnaissance préalable. Après une escale normale, la reprise conserve l’amélioration et son unique reçu de 150 marques. Le déroutement vers une station neutre après un appel de détresse reste à vérifier.",
+      "credit": false,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-030",
+      "kind": "Chromium et horloge orbitale",
+      "note": "Avec la visibilité de l’onglet et les instants simulés dans Chromium, 600 intervalles d’une seconde en arrière-plan laissent l’horloge orbitale inchangée. Elle reprend au premier intervalle actif sans rattraper les dix minutes.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-031",
+      "kind": "Campagne et rendu React",
+      "note": "Après trois arrivées, le départ suivant attend une décision. Le dialogue indique les chapitres de loyauté qui deviendront inaccessibles sans révéler le dénouement. Annuler conserve la sauvegarde à l’identique.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-032",
+      "kind": "Campagne et rendu React",
+      "note": "Une projection de rang avec changement d’époque signale le recrutement qui expirera et permet d’annuler sans écrire. Aucun rite de rang actuel ne déclenche ce saut. Le passage complet par un rite reste à vérifier.",
+      "credit": false,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-033",
+      "kind": "Campagne et sauvegarde",
+      "note": "À la quatrième arrivée, en 1987, le lien du chasseur historique est suspendu. La restriction temporelle de son représentant mémoriel, doté d’une identité distincte, est levée. Aucun des deux ne rejoint automatiquement l’escouade.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-038",
+      "kind": "Campagne et sauvegarde",
+      "note": "Après une arrivée naturelle, un second transfert est refusé si la chasse est déjà active. Marques, honneur, missions, inventaire et trophées restent inchangés. Le test simule la présence de la chasse et observe le transfert avant le lancement du jeu sur le terrain.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-039",
+      "kind": "Chromium et sauvegarde",
+      "note": "Pour un pilote seul, le bouton Passer déclenche un seul transfert. La destination, la configuration de chasse, les occupants, l’inventaire, les marques et la coque à 45 % correspondent à ceux de l’arrivée naturelle. Le test se déroule sans médias.",
+      "credit": true,
+      "run": 49464453148,
+      "job": 152269331309,
+      "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    }
+  ],
+  "orbitViews": [
+    {
+      "width": 320,
+      "gestures": 90,
+      "refusals": 90,
+      "reloads": 4,
+      "routes": 24,
+      "profilePreserved": true,
+      "hits": 17,
+      "systems": [
+        {
+          "id": "system-oseris",
+          "encounters": [
+            "oseris-sonde",
+            "oseris-detresse"
+          ]
+        },
+        {
+          "id": "system-nivalis",
+          "encounters": [
+            "nivalis-sonde",
+            "nivalis-detresse"
+          ]
+        },
+        {
+          "id": "system-cinder",
+          "encounters": [
+            "cinder-forge-sonde",
+            "releve-system-cinder"
+          ]
+        },
+        {
+          "id": "system-pelagos",
+          "encounters": [
+            "pelagos-watcher-detresse",
+            "releve-system-pelagos"
+          ]
+        },
+        {
+          "id": "system-aruun",
+          "encounters": [
+            "releve-system-aruun"
+          ]
+        },
+        {
+          "id": "system-velsith",
+          "encounters": [
+            "releve-system-velsith"
+          ]
+        },
+        {
+          "id": "system-thren",
+          "encounters": [
+            "releve-system-thren"
+          ]
+        },
+        {
+          "id": "system-khar-sul",
+          "encounters": [
+            "releve-system-khar-sul"
+          ]
+        },
+        {
+          "id": "system-sequoia",
+          "encounters": [
+            "releve-system-sequoia"
+          ]
+        },
+        {
+          "id": "system-eryndor",
+          "encounters": [
+            "releve-system-eryndor"
+          ]
+        },
+        {
+          "id": "system-kaail",
+          "encounters": [
+            "kaail-harde-detresse",
+            "releve-system-kaail"
+          ]
+        },
+        {
+          "id": "system-vardos",
+          "encounters": [
+            "vardos-chantier-detresse",
+            "releve-system-vardos"
+          ]
+        },
+        {
+          "id": "system-umbra",
+          "encounters": [
+            "umbra-pulsar-sonde",
+            "releve-system-umbra"
+          ]
+        },
+        {
+          "id": "system-tempest",
+          "encounters": [
+            "tempest-geante-detresse",
+            "releve-system-tempest"
+          ]
+        },
+        {
+          "id": "system-mycora",
+          "encounters": [
+            "mycora-derive-sonde",
+            "releve-system-mycora"
+          ]
+        },
+        {
+          "id": "system-naraka",
+          "encounters": [
+            "naraka-ghar-detresse",
+            "releve-system-naraka"
+          ]
+        },
+        {
+          "id": "system-serekh",
+          "encounters": [
+            "serekh-pelerin-sonde",
+            "releve-system-serekh"
+          ]
+        },
+        {
+          "id": "system-acheron",
+          "encounters": [
+            "acheron-cite-sonde",
+            "releve-system-acheron"
+          ]
+        }
+      ],
+      "source": "2dfb527966e075364093c325442dba25ea544fff",
+      "run": 49483936008,
+      "job": 152333979627
+    },
+    {
+      "width": 390,
+      "gestures": 90,
+      "refusals": 90,
+      "reloads": 4,
+      "routes": 24,
+      "profilePreserved": true,
+      "hits": 17,
+      "systems": [
+        {
+          "id": "system-oseris",
+          "encounters": [
+            "oseris-sonde",
+            "oseris-detresse"
+          ]
+        },
+        {
+          "id": "system-nivalis",
+          "encounters": [
+            "nivalis-sonde",
+            "nivalis-detresse"
+          ]
+        },
+        {
+          "id": "system-cinder",
+          "encounters": [
+            "cinder-forge-sonde",
+            "releve-system-cinder"
+          ]
+        },
+        {
+          "id": "system-pelagos",
+          "encounters": [
+            "pelagos-watcher-detresse",
+            "releve-system-pelagos"
+          ]
+        },
+        {
+          "id": "system-aruun",
+          "encounters": [
+            "releve-system-aruun"
+          ]
+        },
+        {
+          "id": "system-velsith",
+          "encounters": [
+            "releve-system-velsith"
+          ]
+        },
+        {
+          "id": "system-thren",
+          "encounters": [
+            "releve-system-thren"
+          ]
+        },
+        {
+          "id": "system-khar-sul",
+          "encounters": [
+            "releve-system-khar-sul"
+          ]
+        },
+        {
+          "id": "system-sequoia",
+          "encounters": [
+            "releve-system-sequoia"
+          ]
+        },
+        {
+          "id": "system-eryndor",
+          "encounters": [
+            "releve-system-eryndor"
+          ]
+        },
+        {
+          "id": "system-kaail",
+          "encounters": [
+            "kaail-harde-detresse",
+            "releve-system-kaail"
+          ]
+        },
+        {
+          "id": "system-vardos",
+          "encounters": [
+            "vardos-chantier-detresse",
+            "releve-system-vardos"
+          ]
+        },
+        {
+          "id": "system-umbra",
+          "encounters": [
+            "umbra-pulsar-sonde",
+            "releve-system-umbra"
+          ]
+        },
+        {
+          "id": "system-tempest",
+          "encounters": [
+            "tempest-geante-detresse",
+            "releve-system-tempest"
+          ]
+        },
+        {
+          "id": "system-mycora",
+          "encounters": [
+            "mycora-derive-sonde",
+            "releve-system-mycora"
+          ]
+        },
+        {
+          "id": "system-naraka",
+          "encounters": [
+            "naraka-ghar-detresse",
+            "releve-system-naraka"
+          ]
+        },
+        {
+          "id": "system-serekh",
+          "encounters": [
+            "serekh-pelerin-sonde",
+            "releve-system-serekh"
+          ]
+        },
+        {
+          "id": "system-acheron",
+          "encounters": [
+            "acheron-cite-sonde",
+            "releve-system-acheron"
+          ]
+        }
+      ],
+      "source": "2dfb527966e075364093c325442dba25ea544fff",
+      "run": 49483936008,
+      "job": 152333979598
+    },
+    {
+      "width": 1440,
+      "gestures": 90,
+      "refusals": 90,
+      "reloads": 4,
+      "routes": 24,
+      "profilePreserved": true,
+      "hits": 17,
+      "systems": [
+        {
+          "id": "system-oseris",
+          "encounters": [
+            "oseris-sonde",
+            "oseris-detresse"
+          ]
+        },
+        {
+          "id": "system-nivalis",
+          "encounters": [
+            "nivalis-sonde",
+            "nivalis-detresse"
+          ]
+        },
+        {
+          "id": "system-cinder",
+          "encounters": [
+            "cinder-forge-sonde",
+            "releve-system-cinder"
+          ]
+        },
+        {
+          "id": "system-pelagos",
+          "encounters": [
+            "pelagos-watcher-detresse",
+            "releve-system-pelagos"
+          ]
+        },
+        {
+          "id": "system-aruun",
+          "encounters": [
+            "releve-system-aruun"
+          ]
+        },
+        {
+          "id": "system-velsith",
+          "encounters": [
+            "releve-system-velsith"
+          ]
+        },
+        {
+          "id": "system-thren",
+          "encounters": [
+            "releve-system-thren"
+          ]
+        },
+        {
+          "id": "system-khar-sul",
+          "encounters": [
+            "releve-system-khar-sul"
+          ]
+        },
+        {
+          "id": "system-sequoia",
+          "encounters": [
+            "releve-system-sequoia"
+          ]
+        },
+        {
+          "id": "system-eryndor",
+          "encounters": [
+            "releve-system-eryndor"
+          ]
+        },
+        {
+          "id": "system-kaail",
+          "encounters": [
+            "kaail-harde-detresse",
+            "releve-system-kaail"
+          ]
+        },
+        {
+          "id": "system-vardos",
+          "encounters": [
+            "vardos-chantier-detresse",
+            "releve-system-vardos"
+          ]
+        },
+        {
+          "id": "system-umbra",
+          "encounters": [
+            "umbra-pulsar-sonde",
+            "releve-system-umbra"
+          ]
+        },
+        {
+          "id": "system-tempest",
+          "encounters": [
+            "tempest-geante-detresse",
+            "releve-system-tempest"
+          ]
+        },
+        {
+          "id": "system-mycora",
+          "encounters": [
+            "mycora-derive-sonde",
+            "releve-system-mycora"
+          ]
+        },
+        {
+          "id": "system-naraka",
+          "encounters": [
+            "naraka-ghar-detresse",
+            "releve-system-naraka"
+          ]
+        },
+        {
+          "id": "system-serekh",
+          "encounters": [
+            "serekh-pelerin-sonde",
+            "releve-system-serekh"
+          ]
+        },
+        {
+          "id": "system-acheron",
+          "encounters": [
+            "acheron-cite-sonde",
+            "releve-system-acheron"
+          ]
+        }
+      ],
+      "source": "680e4a48f8b5d7df751cbc06c5a75228efcb7e15",
+      "run": 49472666339,
+      "job": 152296636158
+    }
+  ]
+}

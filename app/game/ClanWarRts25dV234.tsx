@@ -38,6 +38,117 @@ const bounded = (n: number, min: number, max: number) => Math.max(min, Math.min(
 const timeLabel = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 type Formation = "line" | "wedge" | "column";
 type Gesture = { start: FieldPointV234; last: FieldPointV234; mode: "select" | "pan" | "plan"; shifted: boolean; pointerId: number };
+type MandateOutcome = WarRtsStateV243["phase"] | "legacy";
+type MandateTrace = { id: string; source: string; outcome: MandateOutcome };
+const outcomeLabels: Record<MandateOutcome, string> = {
+  victory: "Victoire", retreat: "Repli", defeat: "Défaite", active: "Sortie entamée", legacy: "Anciennes règles",
+};
+const outcomeOrder = ["victory", "retreat", "defeat", "active", "legacy"] as const;
+const noArchives: readonly RtsCheckpointSlotV238[] = [];
+
+// These local records never apply campaign progress or award a second victory
+// when an exported report also exists in the primary slot and several archives.
+function mandateTrace(state: WarRtsStateV243): MandateTrace | null {
+  if (state.time <= 0) return null;
+  const id = state.mission.id, mode = warRtsMissionContractV243(state).mode;
+  const current = mode === (isWarRtsPhysicalMissionV243(id) ? "physical" : "baseline");
+  return { id, source: state.sourceSha, outcome: current ? state.phase : "legacy" };
+}
+
+function readMandateTraces(rules: WarRulesV6, slots: readonly RtsCheckpointSlotV238[]) {
+  const traces: MandateTrace[] = [];
+  const seen = new Set<string>();
+  for (const { raw } of slots) {
+    if (seen.has(raw)) continue;
+    seen.add(raw);
+    const state = restoreWarRts25dV243(raw, rules);
+    const trace = state && mandateTrace(state);
+    if (trace) traces.push(trace);
+  }
+  return traces;
+}
+
+interface MandatePickerProps {
+  snapshot?: WarRtsStateV243;
+  slot?: RtsCheckpointSlotV238 | null;
+  archives?: readonly RtsCheckpointSlotV238[];
+  reports?: readonly MandateTrace[];
+  rules: WarRulesV6;
+  currentId: string;
+  missionChoice: string;
+  saving: boolean;
+  onSelect(id: string): void;
+  onPrepare(id: string): void;
+}
+
+/** Read the public brief from the loaded workbook. Only confirmation prepares a new game. */
+export function RtsMandatePickerV234({ rules, currentId, missionChoice, saving, onSelect, onPrepare,
+  snapshot, slot, archives = noArchives, reports = [] }: MandatePickerProps) {
+  const previewId = useId();
+  const mandates = useMemo(() => new Map(rules.entries
+    .filter(row => row.sheet === "Scénarios RTS")
+    .map(row => [row.id, row] as const)), [rules.entries]);
+  const selector = useRef<HTMLSelectElement>(null);
+  const savedTraces = useMemo(() => readMandateTraces(rules, archives), [rules, archives]);
+  const saved = useMemo(() => slot && readMandateTraces(rules, [slot])[0], [rules, slot]);
+  const current = useMemo(() => snapshot && mandateTrace(snapshot), [snapshot]);
+  const live = snapshot && current?.source === rules.metadata.sha256 && snapshot.mission.id === missionChoice
+    ? warRtsMissionObjectivesV243(snapshot) : null;
+  const outcomes = new Map<string, Set<MandateOutcome>>();
+  for (const trace of [...savedTraces, ...reports, saved, current]) {
+    if (!trace || trace.source !== rules.metadata.sha256 || !mandates.has(trace.id)) continue;
+    const records = outcomes.get(trace.id) ?? new Set<MandateOutcome>();
+    records.add(trace.outcome);
+    outcomes.set(trace.id, records);
+  }
+  const known = WAR_SOURCE_RTS_IDS_V129.filter(id => mandates.has(id));
+  const won = (id: string) => outcomes.get(id)?.has("victory") ?? false;
+  const nextIndex = known.findIndex(id => id === missionChoice) + 1;
+  const remaining = [...known.slice(nextIndex), ...known.slice(0, nextIndex)].filter(id => id !== missionChoice && !won(id));
+  const retry = remaining.find(id => outcomes.get(id)?.has("retreat") || outcomes.get(id)?.has("defeat"));
+  const show = (id: string) => { onSelect(id); selector.current?.focus(); };
+  const labels = (id: string) => outcomeOrder.filter(key => outcomes.get(id)?.has(key)).map(key => outcomeLabels[key]);
+  const victories = known.filter(won).length;
+  const selected = mandates.get(missionChoice);
+  const field = (column: "C" | "D" | "E" | "G" | "H") =>
+    String(selected?.fields.find(item => item.column === column)?.value ?? "").trim();
+  const mapId = field("C");
+  const mapName = rules.entries.find(row => row.sheet === "Cartes des escarmouches" && row.id === mapId)?.title;
+  const rank = field("D"), objective = field("E"), command = field("G"), supply = field("H");
+
+  return <div className={styles.missionPicker}>
+    <label>Choisir un mandat
+      <select ref={selector} value={missionChoice} aria-describedby={previewId} onChange={event => onSelect(event.target.value)}>
+        {WAR_SOURCE_RTS_IDS_V129.map(id => <option value={id} key={id} disabled={!mandates.has(id)}>
+          {id} · {mandates.get(id)?.title ?? "Indisponible"}{isWarRtsPhysicalMissionV243(id) ? " · contrat physique" : " · objectifs génériques"}{outcomes.has(id) && " · " + labels(id)[0]}
+        </option>)}
+      </select>
+    </label>
+    <div className={styles.mandatePreview} id={previewId} role="status" aria-atomic="true" data-rts-mandate-preview={missionChoice}>
+      {selected ? <>
+        <strong>{selected.title}</strong>
+        <span>{mapName ?? mapId}{rank && <> · Rang minimal {rank}</>}</span>
+        <p>{objective}</p>
+        <span>{command && <>{command} PC max.</>}{command && supply && " · "}{supply && <>Ravitaillement de départ {supply}</>}</span>
+        <span className={styles.mandateOutcomes} data-rts-outcomes={missionChoice}>
+          {outcomes.has(missionChoice) ? labels(missionChoice).join(" · ") : "Aucune trace de sortie conservée"}
+          {live && snapshot && <span data-rts-live-progress> · {live.filter(entry => entry.completed).length} / {live.length} objectifs · {timeLabel(snapshot.time)}</span>}
+        </span>
+        {currentId !== missionChoice && <span className={styles.mandateCurrent}>Mandat en cours · {currentId}</span>}
+      </> : "Mandat absent des règles chargées."}
+    </div>
+    <button type="button" disabled={saving || !selected} onClick={() => onPrepare(missionChoice)}>Préparer ce mandat</button>
+    <div className={styles.mandateTrail}>
+      <strong data-rts-victories={victories}>Mandats remportés · {victories} / {known.length}</strong>
+      <span>La session, la position enregistrée et les archives lisibles témoignent de vos sorties. Les victoires sous d’anciennes règles restent à part.</span>
+      <div>
+        <button type="button" disabled={!remaining.length} onClick={() => show(remaining[0])}>Voir le suivant sans victoire</button>
+        <button type="button" disabled={!retry} onClick={() => { if (retry) show(retry); }}>Voir un repli ou une défaite</button>
+      </div>
+    </div>
+  </div>;
+}
+
 interface Props { rules: WarRulesV6; active?: boolean; onClose?: () => void; initialMissionId?: string; standalone?: boolean; createSceneAudio?: () => SceneAudioPort | RecordedSceneAudioPort | null }
 function initialize(id: string, rules: WarRulesV6) { const state = createWarRts25dV243(id, rules); return { ...state, paused: true }; }
 type CheckpointStoreV238 = ReturnType<typeof createRtsCheckpointStoreV238<WarRtsStateV243>>;
@@ -104,6 +215,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const [menu, setMenu] = useState<"briefing" | "pause" | null>("briefing");
   const menuRef = useRef(menu);
   const [missionChoice, setMissionChoice] = useState(initialMissionId);
+  const [reports, setReports] = useState<MandateTrace[]>([]);
   const [feedback, setFeedback] = useState("Les détachements attendent votre signal.");
   const [saveNotice, setSaveNotice] = useState("");
   const [savedAvailable, setSavedAvailable] = useState(false);
@@ -334,9 +446,13 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   const refreshCheckpoint = useCallback(() => {
     try {
       const store = checkpointStore(), view = store.inspect();
-      setCheckpointView(view); setSavedAvailable(view.readable); setCheckpointArchives(store.archives());
+      setCheckpointView(view); setSavedAvailable(view.readable);
+      const archives = store.archives();
+      setCheckpointArchives(previous => previous.length === archives.length && previous.every((slot, index) =>
+        slot.key === archives[index].key && slot.raw === archives[index].raw) ? previous : archives);
       return view;
-    } catch { setCheckpointView({ slot: null, readable: false, canWrite: false, automatic: false, issue: "unavailable" }); setSaveNotice(checkpointMessages.unavailable); return null; }
+    } catch { setCheckpointArchives([]); setSavedAvailable(false);
+      setCheckpointView({ slot: null, readable: false, canWrite: false, automatic: false, issue: "unavailable" }); setSaveNotice(checkpointMessages.unavailable); return null; }
   }, [checkpointStore]);
   function startCheckpointSession() {
     try { checkpointStore().startNew(); } catch { /* Local storage must not block playing or importing. */ }
@@ -362,7 +478,20 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
     const stored = slot ?? refreshCheckpoint()?.slot;
     if (stored) downloadCheckpoint(stored.raw, `yautja-rts-position-conservee-${new Date().toISOString().slice(0, 10)}`);
   }
+  // A quick restart can precede the next automatic save. Retain only the
+  // distinct outcomes seen in this session, never a copy of a battle.
+  function rememberReport() {
+    if (stateRef.current.phase === "active") return;
+    const report = mandateTrace(stateRef.current);
+    if (!report) return;
+    setReports(previous => {
+      const sameRules = previous.filter(item => item.source === report.source);
+      if (sameRules.some(item => item.id === report.id && item.outcome === report.outcome)) return previous;
+      return [...sameRules, report];
+    });
+  }
   function applyResumed(state: WarRtsStateV243, notice: string) {
+    rememberReport();
     loadGeneration.current++;
     resetRtsPresentationV237(canvasRef.current);
     updateSnapshot({ ...state, paused: true }); setSelected(state.units.filter(u => u.side === "ally" && u.hp > 0 && u.status === "active" && warRtsUnitAvailableV243(state, u) && warRtsUnitLevelV243(state, u) === 0).map(u => u.id));
@@ -386,7 +515,7 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
   function restart(id: string) {
     loadGeneration.current++;
     try {
-      const state = initialize(id, rules); startCheckpointSession(); setSaveNotice(""); resetRtsPresentationV237(canvasRef.current); updateSnapshot(state); setSelected([]); setGroups({});
+      const state = initialize(id, rules); rememberReport(); startCheckpointSession(); setSaveNotice(""); resetRtsPresentationV237(canvasRef.current); updateSnapshot(state); setSelected([]); setGroups({});
       setLogisticsOpen(false); setTacticsOpen(false); setMissionOpen(false); setMissionTargetId(null); cancelPlanning(); setSelectedPostId(null);
       camera.current = { x: state.terrain.start.x + 100, y: state.terrain.start.y - 80, zoom: 1.05, level: 0 };
       setActiveLevel(0); setZoomLabel(105); armAttack(false); setMissionChoice(id); setFeedback("Les détachements sont en place. Donnez le signal du départ."); setMenu("briefing");
@@ -793,7 +922,9 @@ export default function ClanWarRts25dV234({ rules, active = true, onClose, initi
         </section>
         {help && <div className={styles.inlineHelp} id={controlsId} tabIndex={0} aria-label="Aide aux commandes">{instructions}</div>}
         {!physicalMission && (sourceObjective?.requiresPower || sourceObjective?.requiresPressure) && <div className={styles.menuButtons}>{sourceObjective.requiresPower && <button type="button" onClick={() => { command({ kind: "power", unitIds: [...selectionRef.current] }); }}>Actionner le circuit</button>}{sourceObjective.requiresPressure && <button type="button" onClick={() => { command({ kind: "stabilize", unitIds: [...selectionRef.current] }); }}>Stabiliser la pression</button>}</div>}
-        <div className={styles.missionPicker}><label>Choisir un mandat<select value={missionChoice} onChange={event => setMissionChoice(event.target.value)}>{WAR_SOURCE_RTS_IDS_V129.map(id => <option value={id} key={id}>{id} · {rules.entries.find(row => row.sheet === "Scénarios RTS" && row.id === id)?.title ?? id}{isWarRtsPhysicalMissionV243(id) ? " · contrat physique" : " · objectifs génériques"}</option>)}</select></label><button type="button" onClick={() => restart(missionChoice)}>Préparer ce mandat</button></div>
+        <RtsMandatePickerV234 rules={rules} currentId={snapshot.mission.id} missionChoice={missionChoice}
+          snapshot={snapshot} reports={reports} slot={checkpointView?.slot} archives={checkpointArchives}
+          saving={saving} onSelect={setMissionChoice} onPrepare={restart} />
         {onClose && <button type="button" className={styles.exit} disabled={saving} onClick={() => { void returnToClan(); }}>Retour au commandement du clan</button>}
         {onClose && snapshot.time > 0 && checkpointView && !checkpointView.automatic && <button type="button" className={styles.exit} disabled={saving} onClick={onClose}>Quitter sans enregistrer cette partie</button>}
         <a className={styles.atelierLink} href="/clan-war/atelier" target="_blank" rel="noopener noreferrer">Atelier visuel · sprites et effets <span aria-label="dans un nouvel onglet">↗</span></a>

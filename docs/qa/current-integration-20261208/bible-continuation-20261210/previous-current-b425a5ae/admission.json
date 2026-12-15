@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-14T08:56:15Z",
+  "baseCommit": "07d8a5988dd4d709a697a3f977e94f1e91c93f12",
+  "sourceCommit": "b425a5ae18753e9fe9b1a0f2747b0b97d98bef15",
+  "sourceTree": "fd37aaaf4040bad72108ab4471879f1580791e78",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9183,
+    "entryBytes": 3617469997,
+    "bytes": 1772131,
+    "sha256": "4284b234c43a4855d817e7313b36b03152b838339f9fae71cec90a981600ffed",
+    "gitBlob": "0f40ea65832ce80b40a76090168e595b37d320cf"
+  },
+  "officialProduction": {
+    "workflowRunId": 49246972222,
+    "jobId": 151507227886,
+    "artifactId": 16732503661,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b425a5ae/generator-receipt.json"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "1c51d484fe65416a88549dccb06e089e8e311275",
+    "inventoryGitBlob": "55ae4eacc2269362f2ea40278bed94f1b03ea63b",
+    "changedRows": 17,
+    "unchangedRows": 9163,
+    "added": 3,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-1c51d484/",
+  "sourceChanges": "Campaign statistics and /dev filters, archive browsing, paused mandate preview, regional discovery, and extended browser and native tests.",
+  "publicationChanges": "Review and inventory only. No change to the reviewed inputs.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}

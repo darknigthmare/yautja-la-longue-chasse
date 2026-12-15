@@ -269,6 +269,34 @@ test("V13 native one-slot pickup saves the attached body and rejects a second ca
   assert.equal(r.inspectShipBoardingResumeV4(forged,owner).status,"invalid-save");
 });
 
+test("V13 a deposited captive remains on the deck after native archive reload",()=>{
+  const f=fixture(),player=f.state.player,captive=f.state.boardingCaptivesV10[0];
+  player.x=f.state.world.spawn.x;
+  Object.assign(captive,{x:player.x,y:f.state.world.floorY-captive.height,health:0,
+    status:"downed",grounded:true,velocityX:0,velocityY:0});
+  f.report=r.resultFor(f.state,authored.mission,"hunter","success");
+  f.base=r.shipBoardingOutcomeV1(f.report,"attack");
+  returning(f);
+  const session=f.state.boardingReturnV13;
+  session.escape=r.commandBoardingNativePassengersV13(session.escape,f.state,plain({carryCaptive:true}));
+  const carried=capture(f);assert.ok(carried);
+  assert.equal(session.escape.captivesV10[0].status,"carried");
+  session.escape=r.commandBoardingNativePassengersV13(session.escape,f.state,plain({dropPassenger:true}));
+  const dropped=capture(f);assert.ok(dropped);
+  assert.equal(r.boardingNativeResumeCanAdvanceV13(carried,dropped),true);
+  const decoded=r.deserializeActiveHuntCheckpoint(dropped.nativeV13.snapshot,authored.level);assert.ok(decoded);
+  const resumed=r.restoreCheckpoint(f.state,decoded.checkpoint,"resume");
+  const actor=resumed.boardingCaptivesV10[0];
+  assert.equal(actor.id,captive.id);
+  assert.equal(actor.health,0);
+  assert.equal(actor.x,captive.x);
+  assert.equal(actor.y+actor.height,f.state.world.floorY);
+  assert.equal(resumed.boardingReturnV13.escape.captivesV10[0].status,"downed");
+  const again=r.commandBoardingNativePassengersV13(resumed.boardingReturnV13.escape,
+    resumed,plain({carryCaptive:true}));
+  assert.equal(again.captivesV10[0].status,"carried");
+});
+
 test("V13 real native embarkation and hatch closure resume at the original insertion centre",()=>{
   const f=fixture(),player=f.state.player;
   player.x=f.state.world.spawn.x;player.velocityX=0;player.velocityY=0;

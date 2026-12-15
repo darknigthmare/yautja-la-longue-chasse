@@ -161,3 +161,19 @@
   margin-top: 0.5rem;
   color: #f4e2bb;
 }
+
+.trails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-block: 0 0.65rem;
+  padding-block: 0.45rem;
+  border-block: 1px solid #35524c;
+  color: #b7d9d1;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.trails b {
+  color: #f4e2bb;
+  font-variant-numeric: tabular-nums;
+}

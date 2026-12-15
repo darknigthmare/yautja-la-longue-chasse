@@ -2921,13 +2921,14 @@ function makeGameState(
   const recoverCount = objectiveByKind(mission, "recover")?.targetCount ?? 0;
   const scanStartX = world.width * 0.11;
   const scanEndX = world.width * 0.37;
+  const evidence = mission.earthEvidenceV1;
   const scanNodes = Array.from({ length: scanCount }, (_, index) => ({
     id: `trace-${index + 1}`,
-    x:
+    x: evidence?.scans[index].x ?? (
       scanCount === 1
         ? (scanStartX + scanEndX) / 2
-        : scanStartX + (scanEndX - scanStartX) * (index / (scanCount - 1)),
-    y: index % 2 === 0 ? FLOOR_Y - 36 : 395,
+        : scanStartX + (scanEndX - scanStartX) * (index / (scanCount - 1))),
+    y: evidence?.scans[index].y ?? (index % 2 === 0 ? FLOOR_Y - 36 : 395),
     scanned: false,
   }));
   const recoveryStartX = world.width * 0.44;
@@ -2942,8 +2943,8 @@ function makeGameState(
   );
   const recoveryNodes = Array.from({ length: recoverCount }, (_, index) => ({
     id: `technology-${index + 1}`,
-    x: recoveryNodeXs[index],
-    y: FLOOR_Y - 34,
+    x: evidence?.interaction.x ?? recoveryNodeXs[index],
+    y: evidence?.interaction.y ?? FLOOR_Y - 34,
     recovered: false,
   }));
   const usesV7Roster = isEnemyV7RosterEncounter(
@@ -5745,6 +5746,9 @@ function currentObjective(
   }
   if (state.phase === "tracking") {
     const done = state.scanNodes.filter((node) => node.scanned).length;
+    const site = mission.earthEvidenceV1?.scans[done];
+    if (site) return { glyph: "scanner", title: site.label, detail: (done + 1) + "/" + state.scanNodes.length +
+      (site.y < state.world.floorY - 100 ? " · Sur la passerelle" : " · Au sol") + " · Scanner à proximité [V]" };
     return {
       glyph: "scanner",
       title: scanObjective?.label ?? "Analyser la zone",
@@ -5754,6 +5758,8 @@ function currentObjective(
     };
   }
   if (state.phase === "target") {
+    if (mission.earthEvidenceV1) return { glyph: "recuperer", title: mission.earthEvidenceV1.interaction.label,
+      detail: evidenceWindowOpen(mission, state.elapsed) ? "Interagir au repère [E] · passage libre" : mission.earthEvidenceV1.window.label };
     if (
       recoverObjective &&
       !state.completedObjectives.has(recoverObjective.id)
@@ -10892,7 +10898,7 @@ function renderGame(
     }
   }
 
-  if (!state.customLevel?.authoredScene && !state.reserveCaptureV2 && !state.enforcerPursuitV5 && !state.boss.active && state.phase !== "extraction") {
+  if (!mission.earthEvidenceV1 && !state.customLevel?.authoredScene && !state.reserveCaptureV2 && !state.enforcerPursuitV5 && !state.boss.active && state.phase !== "extraction") {
     context.save();
     context.globalAlpha = 0.75;
     context.fillStyle = `${palette.danger}66`;
@@ -14382,6 +14388,8 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
   };
 
   for (const [index, node] of state.scanNodes.entries()) {
+    if (mission.earthEvidenceV1 && (node.scanned || !player.grounded || player.climbing ||
+        distance(center, node) > 110 || index !== state.scanNodes.findIndex(item => !item.scanned))) continue;
     if (distance(center, node) > scan.traceRange) continue;
     observations.push({
       id: `signature:${node.id}`, kind: "signature", label: `Signature ${index + 1}`,
@@ -14904,6 +14912,12 @@ function interact(
       (node) => !node.recovered && distance(playerCenter, node) <= 105,
     );
     if (nearby) {
+      if (mission.earthEvidenceV1) {
+        if (!state.player.grounded || state.player.climbing) { announce(state, "Prends appui au sol.", 2); return; }
+        if (!evidenceWindowOpen(mission, state.elapsed)) { announce(state, mission.earthEvidenceV1.window.label, 2); return; }
+        nearby.recovered = true;
+        return;
+      }
       nearby.recovered = true;
       addHonor(
         state,
@@ -15053,6 +15067,11 @@ function interact(
   announce(state, "Rien à activer à portée.", 1.4, "routine");
 }
 
+function evidenceWindowOpen(mission: MissionDefinition, elapsed: number) {
+  const window = mission.earthEvidenceV1?.window;
+  return !window || window.open.includes(Math.floor(elapsed / window.secondsPerTurn) % window.period);
+}
+
 function updateObjectiveFlow(
   state: GameState,
   mission: MissionDefinition,
@@ -15085,6 +15104,10 @@ function updateObjectiveFlow(
       "objective",
       scanObjective?.id ?? null,
     );
+    if (mission.earthEvidenceV1) {
+      announce(state, mission.earthEvidenceV1.interaction.label, 4, "narrative");
+      return;
+    }
     const rememberedSector = state.preyPreviousV1?.lastSeenR4
       ? preySectorLabelR4(state.preyPreviousV1.lastSeenR4.sectorId) : null;
     announce(state, rememberedSector
@@ -15121,6 +15144,15 @@ function updateObjectiveFlow(
     );
   }
 
+  if (mission.earthEvidenceV1) {
+    if (scanObjective && recoverObjective && state.completedObjectives.has(scanObjective.id) &&
+        state.completedObjectives.has(recoverObjective.id)) {
+      state.phase = "extraction";
+      state.dropShip ??= createDropShipArrival();
+      announce(state, mission.earthEvidenceV1.report + " Rejoins le dépôt.", 5, "narrative");
+    }
+    return;
+  }
   const supportReady =
     (!recoverObjective || state.completedObjectives.has(recoverObjective.id)) &&
     (!huntObjective || state.completedObjectives.has(huntObjective.id));

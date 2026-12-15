@@ -16,7 +16,7 @@ export interface TempleArenaV205Props {
   readonly allies: readonly TempleActorV205[];
   readonly mechanism: { readonly column: number; readonly lane: number; readonly done: boolean };
   readonly passageLane: number;
-  readonly threat: { readonly lane: number; readonly attack: "charge" | "sweep" | null; readonly opening?: "telegraph" | "covered" | "supported"; readonly condition?: "touché" | "mort" } | null;
+  readonly threat: { readonly lane: number; readonly attack: "charge" | "sweep" | null; readonly impact?: boolean; readonly opening?: "telegraph" | "covered" | "supported"; readonly condition?: "touché" | "mort" } | null;
   readonly purge: boolean;
   readonly sealedPassage?: boolean;
   readonly woundedWaiting?: boolean;
@@ -38,9 +38,9 @@ function Yautja({ role, pose = "idle" }: {
   </g>;
 }
 
-function Xeno({ attack, opening, condition }: NonNullable<TempleArenaV205Props["threat"]>) {
+function Xeno({ attack, opening, condition, impact }: NonNullable<TempleArenaV205Props["threat"]>) {
   const pose = condition ?? (attack === "charge" ? "charge-annonce" : attack === "sweep" ? "balayage-annonce" : "idle");
-  return <g className={styles.xeno} data-attack={condition ? "none" : attack ?? "none"} data-opening={opening ?? "none"}>
+  return <g className={styles.xeno} data-impact={impact ? "true" : undefined} data-attack={condition ? "none" : attack ?? "none"} data-opening={opening ?? "none"}>
     <ellipse rx="34" ry="7" className={styles.shadow} />
     <image className={styles.xenoBody} href={`/game/temple/v205/kainde-amedha/${pose}.webp`}
       x="-94" y="-118" width="188" height="126" />

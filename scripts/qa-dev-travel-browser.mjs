@@ -34,10 +34,13 @@ if (process.env.DEV_TRAVEL_QA_SOURCE_COMMIT) {
   assert.equal(sourceCommit, process.env.DEV_TRAVEL_QA_SOURCE_COMMIT, 'Requested source commit differs from the checkout.');
 }
 const sourceFiles = [
+  'app/dev/progress-20261214.json',
   ...(await fs.readdir(path.join(root, 'app/dev'))).filter(file => /\.(tsx?|css)$/.test(file)).map(file => `app/dev/${file}`),
   'app/game/HomeworldHub.tsx', 'app/game/HomeworldRegionV68.tsx',
   'app/game/ShipInterior25D.tsx', 'app/game/ShipInterior25D.module.css', 'app/game/systems/shipInterior25d.ts',
   'app/game/ClanShipHub.tsx', 'app/game/ClanShipInterior.tsx', 'app/game/HuntCanvas.tsx', 'app/game/ShipHub.tsx',
+  'app/game/HuntSupportFacilityPanelV2.tsx', 'app/game/HuntSupportFacilitySceneV2.tsx', 'app/game/FieldSupplyPanelV3.tsx',
+  'app/game/systems/huntSupportFacilitiesV2.ts', 'app/game/systems/fieldSupplyV3.ts', 'app/game/systems/clanShipInterior.ts',
   'app/game/WolfCastleScene.tsx', 'app/game/PlanetArrivalCinematic.tsx',
   'app/game/systems/wolfCastle.ts', 'app/game/systems/planetArrival.ts', 'app/game/systems/planetArrivalRun.ts',
   'app/game/systems/planetInsertion.ts', 'app/game/systems/shipInsertionEnergy.ts', 'app/game/systems/huntInsertion.ts',
@@ -72,13 +75,15 @@ const report = {
   url: route.href,
   runtime: 'actual Next /dev route and production scene components',
   browserMode: headless ? 'headless' : 'headed',
-  scope: 'Direct travel, real movement and mission startup, Wolf castle rooms and approach, eight destination arrivals and four explicit insertion variants including a paid cloaked approach, natural and skipped handoffs, reset, URL entry, keyboard and touch, and campaign storage isolation. No complete campaign, art approval or performance qualification.',
+  scope: 'Direct travel, nine Clan Ship rooms, temporary scout preparation and Wolf supplies, real movement and mission startup, Wolf castle rooms and approach, eight destination arrivals and four explicit insertion variants including a paid cloaked approach, natural and skipped handoffs, reset, URL entry, keyboard and touch, and campaign storage isolation. No complete campaign, art approval or performance qualification.',
   checks: [], captures: [], errors: [], consoleErrors: [], storageOperations: [], databaseOpens: [],
-  storageChecks: [], roomVisits: [], movement: [], huntObservations: [], missingAssets: [],
+  storageChecks: [], roomVisits: [], supportVisits: [], movement: [], huntObservations: [], missingAssets: [],
   castleVisits: [], arrivalVisits: [], arrivalTransitions: [], arrivalResets: [], arrivalPauses: [], requestedAssets: [],
 };
 const missing = new Set();
 const requested = new Set();
+// Some campaign items use public/assets rather than public/game.
+const isSceneAsset = pathname => pathname.startsWith('/game/') || pathname.startsWith('/assets/');
 const loaded = new Set();
 let browser, page, protectedState, emptyContext, server, diagnosticPage;
 let serverExit = null;
@@ -189,15 +194,15 @@ async function observeContext(context, name) {
     target.setDefaultTimeout(30000);
     target.on('pageerror', error => report.errors.push({ check: currentCheck, context: name, message: error.message }));
     target.on('console', message => {
-      if (message.type() === 'error') report.consoleErrors.push({ check: currentCheck, context: name, message: message.text() });
+      if (message.type() === 'error') report.consoleErrors.push({ check: currentCheck, context: name, url: message.location().url, message: message.text() });
     });
     target.on('request', request => {
       const pathname = new URL(request.url()).pathname;
-      if (pathname.startsWith('/game/')) requested.add(pathname);
+      if (isSceneAsset(pathname)) requested.add(pathname);
     });
     target.on('response', response => {
-      if (!response.url().includes('/game/')) return;
       const pathname = new URL(response.url()).pathname;
+      if (!isSceneAsset(pathname)) return;
       if (response.status() >= 400 || (response.request().resourceType() === 'image' && response.headers()['content-type']?.includes('text/html'))) {
         missing.add(pathname);
       } else if (response.status() >= 200 && response.status() < 400) loaded.add(pathname);
@@ -287,7 +292,10 @@ async function clanReady(room, target = page) {
   assert.ok(info.imageWidth > 0, 'The active Clan Ship backdrop must decode to nonempty pixels.');
   assert.ok(Number.isFinite(info.x) && Number.isFinite(info.y), 'Clan Ship actor coordinates must be finite.');
   assert.deepEqual(info.unavailable, [], `Missing visible Clan Ship props in ${room}.`);
-  assert.equal(info.image, `/game/clan-ship/interiors/${room}-v1.webp`, 'Each arrival must display its real room backdrop.');
+  const background = room === 'voliere' ? '/assets/hunt-support-facilities-v2/aviary-room.png'
+    : room === 'reconnaissance' ? '/assets/hunt-support-facilities-v2/drone-bay-room.png'
+    : `/game/clan-ship/interiors/${room}-v1.webp`;
+  assert.equal(info.image, background, 'Each arrival must display its real room backdrop.');
   report.roomVisits.push(info);
   return info;
 }
@@ -311,6 +319,51 @@ async function decodeRenderedImages(target, selector) {
   });
   assert.ok(images.length > 0 && images.every(image => image.width > 0 && image.height > 0), `${selector}: native scene images must decode to nonempty pixels.`);
   return images;
+}
+
+async function trySupportPost(room) {
+  const aviary = room === 'voliere';
+  const kind = aviary ? 'clan-wing-scout-original' : 'witch-scout-drone-phg';
+  const clan = clanRegion();
+  const panel = clan.locator('[data-hunt-support-facility-panel]');
+  const unit = panel.locator(`[data-support-facility-unit="${kind}"]`);
+  const action = type => unit.locator(`[data-support-facility-action="${type}"]`);
+  const balance = marks => panel.getByText(String(marks), { exact: true }).waitFor();
+  await panel.locator('summary').click();
+  await balance(1000);
+  if (await panel.getAttribute('data-support-facility-near') !== 'true') {
+    assert.equal(await action('obtain').isDisabled(), true);
+    await panel.locator('[data-support-facility-approach]').click();
+  }
+  await panel.and(page.locator('[data-support-facility-near="true"]')).waitFor();
+  await action('obtain').click();
+  await balance(aviary ? 982 : 992);
+  const occupant = clan.locator(`[data-support-facility-occupant="${kind}"]`);
+  await decodeRenderedImages(page, occupant);
+  if (!aviary) {
+    await action('restock').click();
+    await panel.locator('[data-support-operation="restock"]').waitFor();
+    await unit.getByText('3 unités', { exact: true }).waitFor();
+    await panel.locator('[data-field-supply-restock="wolf-cleaner"][data-field-supply-quantity="1"]').first().click();
+    await panel.locator('[data-field-supply="wolf-cleaner"][data-field-supply-stock="1"]').waitFor();
+    await decodeRenderedImages(page, clan.locator('[data-field-supply-case="open"][data-field-supply-cleaner="1"]'));
+  }
+  await action('assign').click();
+  await unit.getByText('Préparé pour la chasse', { exact: true }).waitFor();
+  const remaining = aviary ? 982 : 985;
+  await balance(remaining);
+  const images = await decodeRenderedImages(page, panel);
+  await noHorizontalOverflow(page, room);
+  await capture('clan-' + room + '-support');
+
+  await page.locator('[data-dev-reset]').click();
+  await occupant.waitFor({ state: 'detached' });
+  await clanReady(room);
+  await panel.locator('summary').click();
+  await balance(1000);
+  await action('obtain').waitFor();
+  if (!aviary) await panel.locator('[data-field-supply="wolf-cleaner"][data-field-supply-stock="0"]').waitFor();
+  report.supportVisits.push({ room, kind, remaining, decodedPanelImages: images.length, reset: true });
 }
 
 const activeCastleSelector = '[data-wolf-castle-status]:not([inert]):not([aria-hidden="true"])';
@@ -584,7 +637,7 @@ try {
 
   await check('Hidden /dev route opens directly with noindex and a complete destination catalogue', async () => {
     await page.goto(route.href, { waitUntil: 'domcontentloaded', timeout: 120000 });
-    await page.locator('[data-dev-catalogue]').waitFor({ timeout: 120000 });
+    await page.locator('[data-dev-interactive="true"] [data-dev-catalogue]').waitFor({ timeout: 120000 });
     assert.ok((await page.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex'));
     assert.equal(await page.locator('[data-dev-launch]').count(), seeded.destinations.length);
     for (const id of ['ship', 'clan-hangar', 'homeworld-port', 'mission-jungle-vey', 'wolf-approach', 'wolf-royal-audience', 'arrival-jungle-vey']) {
@@ -592,6 +645,77 @@ try {
     }
     await noHorizontalOverflow(page, 'Desktop catalogue');
     await capture('01-desktop-catalogue');
+    const progress = page.locator('[data-dev-progress]');
+    await progress.locator('summary').first().click();
+    await progress.locator('[data-progress-report]').waitFor();
+    const total = progress.locator('[data-progress-count]');
+    assert.match(await total.innerText(), /^246 résultats/);
+    const priority = progress.locator('[data-progress-priority]');
+    const p0 = progress.locator('button[data-progress-level="P0"]');
+    await p0.click();
+    assert.equal(await priority.inputValue(), 'P0');
+    assert.match(await total.innerText(), /^139 résultats/);
+    await p0.click();
+    assert.equal(await priority.inputValue(), '');
+    assert.match(await total.innerText(), /^246 résultats/);
+
+    const systems = progress.locator('details[data-progress-systems]');
+    await systems.locator('summary').first().click();
+    assert.equal(await systems.locator('button[data-progress-lot]').count(), 22);
+    await systems.locator('button[data-progress-lot="SYS-02"]').click();
+    assert.equal(await progress.locator('[data-progress-system]').inputValue(), 'SYS-02');
+    assert.match(await total.innerText(), /^12 résultats/);
+    await progress.locator('[data-progress-reset]').click();
+    assert.equal(await progress.locator('[data-progress-system]').inputValue(), '');
+    assert.match(await total.innerText(), /^246 résultats/);
+    if (await systems.evaluate(element => element.open)) await systems.locator('summary').first().click();
+
+    const search = progress.locator('[data-progress-search]');
+    await search.fill('SYS-19');
+    assert.match(await total.innerText(), /^12 résultats/);
+    await search.fill('INT-01');
+    assert.match(await total.innerText(), /^6 résultats/);
+    await search.clear();
+    await progress.locator('[data-progress-system]').selectOption("SYS-19");
+    await progress.locator('[data-progress-priority]').selectOption("P0");
+    assert.match(await total.innerText(), /6 en cours/);
+    await progress.locator('[data-progress-search]').fill('sys19-r6-06');
+    const rescue = progress.locator('[data-progress-task="SYS19-R6-06"]');
+    await rescue.locator('summary').click();
+    assert.match(await rescue.locator('p').innerText(), /Un seul corps porté/);
+    await progress.locator('[data-progress-reset]').click();
+    const selectDomain = progress.locator('[data-progress-domain]');
+    const history = progress.locator('details[data-progress-history]');
+    await history.locator('summary').first().click();
+    const changes = history.locator('button[data-progress-change]');
+    assert.ok(await changes.count() > 0);
+    await history.locator('button[data-progress-change="Voyages"]').click();
+    assert.equal(await selectDomain.inputValue(), 'Voyages');
+    if (await history.evaluate(element => element.open)) await history.locator('summary').first().click();
+    assert.match(await progress.innerText(), /119 \/ 146/);
+    const details = progress.locator('[data-progress-detail]');
+    for (const [domain, count] of [['Voyages', 27], ['Temple', 15], ['The Isles', 48], ['Capteurs', 18], ['Atlas', 9]]) {
+      await selectDomain.selectOption(domain);
+      if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
+      const entries = details.locator('[data-progress-entry]');
+      await entries.first().waitFor();
+      assert.equal(await entries.count(), count, domain + ' detail rows');
+    }
+    await selectDomain.selectOption('Exploration');
+    await details.locator('summary').click();
+    await details.locator('[data-progress-find]').fill('Nivalis-C');
+    assert.equal(await details.locator('[data-progress-entry]').count(), 1);
+    assert.match(await details.locator('[data-progress-entry]').innerText(), /6 \/ 6 extractions/);
+    await selectDomain.selectOption('Clan');
+    await details.locator('summary').click();
+    assert.equal(await details.locator('[data-progress-entry]').count(), 24);
+    await details.locator('[data-progress-find]').fill('générique');
+    assert.equal(await details.locator('[data-progress-entry]').count(), 8);
+    await details.locator('[data-progress-find]').fill('W3-RTS24');
+    assert.match(await details.locator('[data-progress-entry]').innerText(), /soute des noms repris/i);
+    await noHorizontalOverflow(page, 'Desktop progress');
+    await capture('01b-progress');
+    await progress.locator('summary').first().click();
   });
 
   await check('Category and accent-insensitive search filter actual destination buttons', async () => {
@@ -640,10 +764,15 @@ try {
     await page.locator('[data-dev-service-back]').click();
   });
 
-  await check('All seven Clan Ship room arrivals mount the real interior and their authored scenery', async () => {
-    for (const room of ['hangar', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins']) {
-      await jump('clan-' + room);
+  await check('All nine Clan Ship rooms, their authored scenery and both temporary support posts', async () => {
+    const rooms = seeded.destinations.filter(entry => entry.kind === 'clan' && entry.id !== 'clan-docking');
+    assert.equal(rooms.length, 9);
+    assert.deepEqual(rooms.map(entry => entry.roomId).sort(),
+      ['archives', 'armurerie', 'conseil', 'entrainement', 'hangar', 'reconnaissance', 'soins', 'trophees', 'voliere']);
+    for (const { id, roomId: room } of rooms) {
+      await jump(id);
       await clanReady(room);
+      if (room === 'voliere' || room === 'reconnaissance') await trySupportPost(room);
       await assertStorageUnchanged(page, protectedState, 'direct-clan-' + room);
     }
     await jump('clan-hangar');
@@ -959,6 +1088,17 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await noHorizontalOverflow(page, 'Mobile catalogue');
     await capture('07-mobile-catalogue');
+    const progress = page.locator('[data-dev-progress]');
+    await progress.locator('summary').first().tap();
+    await progress.locator('[data-progress-domain]').selectOption('Quêtes');
+    await progress.locator('[data-progress-detail] summary').tap();
+    assert.equal(await progress.locator('[data-progress-entry]').count(), 8);
+    await noHorizontalOverflow(page, 'Mobile progress detail');
+    await progress.locator('[data-progress-state]').selectOption("Partiel");
+    assert.match(await progress.locator('[data-progress-count]').innerText(), /^29 résultats/);
+    await noHorizontalOverflow(page, 'Mobile progress');
+    await capture('07b-progress');
+    await progress.locator('summary').first().tap();
     await page.locator('[data-dev-launch="clan-hangar"]').tap();
     await clanReady('hangar');
     await noHorizontalOverflow(page, 'Mobile Clan Ship');
@@ -1025,7 +1165,7 @@ try {
   // Duplicate compact, existing evidence after the browser has closed so a
   // remote review can inspect CI output without changing any native capture.
   if (process.env.GITHUB_ACTIONS === 'true') {
-    const review = JSON.stringify(Object.fromEntries(["schema","startedAt","finishedAt","sourceCommit","checkoutCommit","workingTreeDirty","sourceHashes","browserVersion","passed","passedChecks","failedChecks","checks","arrivalVisits","arrivalPauses","arrivalResets","arrivalTransitions","huntObservations","storageChecks","storageOperations","databaseOpens","errors","consoleErrors","missingAssets","failure","failureState","failureStateError"]
+    const review = JSON.stringify(Object.fromEntries(["schema","startedAt","finishedAt","sourceCommit","checkoutCommit","workingTreeDirty","sourceHashes","browserVersion","passed","passedChecks","failedChecks","checks","roomVisits","supportVisits","arrivalVisits","arrivalPauses","arrivalResets","arrivalTransitions","huntObservations","storageChecks","storageOperations","databaseOpens","errors","consoleErrors","missingAssets","failure","failureState","failureStateError"]
       .filter(key => report[key] !== undefined).map(key => [key, report[key]])));
     const chunkSize = 12_000, parts = Math.ceil(review.length / chunkSize);
     for (let part = 0; part < parts; part++) console.log('QA_REVIEW_JSON ' + JSON.stringify({

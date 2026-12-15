@@ -15,6 +15,7 @@ export type HuntSupportFacilityCheckpointReasonV2 = 'leave' | 'pause' | 'blur' |
 /** The campaign owner supplies every resource and commits actions before this
  * view can display them. Only panel visibility and feedback are local state. */
 export interface HuntSupportFacilityControlledV2 {
+  temporarySession?: boolean;
   state: HuntSupportFacilitiesV2;
   clanMarks: number;
   unlockedKinds: readonly HuntScoutKindV1[];
@@ -168,7 +169,9 @@ export default memo(function HuntSupportFacilityPanelV2({ controlled, observatio
           {aviary ? 'Rejoindre la baie de reconnaissance' : 'Rejoindre la volière'}</button>
         <button type="button" data-support-facility-exit onClick={event => exit(event.currentTarget)}>Retour dans la salle</button>
       </div>
-      <p className={styles.status} role="status" aria-live="polite">{message || 'Les ressources et opérations affichées proviennent du registre de ta campagne.'}</p>
+      <p className={styles.status} role="status" aria-live="polite">{message || (controlled.temporarySession
+        ? 'Essai temporaire. Réinitialiser ou changer de destination dans /dev efface les préparatifs.'
+        : 'Les ressources et opérations affichées proviennent du registre de ta campagne.')}</p>
     </div>}
   </details>;
 });

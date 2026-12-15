@@ -81,7 +81,7 @@ test("recent search combines terms, ignores French accents and preserves the acc
   assert.deepEqual(recent.filterDevRecentAdditions("arsenal tentacule", "campaign").map(item => item.id), ["arsenal-articulated"]);
   assert.deepEqual(recent.filterDevRecentAdditions("arsenal tentacule", "session").map(item => item.id), ["arsenal-reference-links-v264"]);
   for (const [query, id] of [["Amengi P01", "amengi-campaigns"], ["arsenal tentacule Wolf", "arsenal-articulated"],
-    ["voliere drone", "hunt-support-facilities"], ["compagnons embarquement", "companion-departure"], ["1987 bivouac", "predator-1987"],
+    ["compagnons embarquement", "companion-departure"], ["1987 bivouac", "predator-1987"],
     ["radio SYS17", "contact-radio-v1"], ["service Flaying", "field-tool-service-v1"]]) {
     assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign").map(item => item.id), [id]);
     assert.deepEqual(recent.filterDevRecentAdditions(query, "session"), []);
@@ -202,6 +202,25 @@ test("FPS guide counts active foregrounds by hand family without counting retire
     assert.ok(paths.includes("/game/assets/fps/materials-v2/" + family + "-burner.png"));
     assert.deepEqual(paths.filter(src => src.includes("/reference-v1/")).sort(),
       ["computer", "medicomp", "wristblades"].map(name => "/game/assets/fps/reference-v1/" + family + "-" + name + ".png"));
+  }
+});
+
+test("the support guide offers both physical posts in a temporary session and preserves its campaign link", () => {
+  for (const access of ["all", "campaign", "session"]) {
+    const filters = { query: "voliere drone", access };
+    const results = recent.filterDevRecentAdditions(filters.query, access);
+    assert.deepEqual(results.map(item => item.id), ["hunt-support-facilities"]);
+    const guide = results[0];
+    const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true, filters,
+      onFiltersChange: assert.fail, onSelect: assert.fail });
+    assert.equal(html.includes('href="/"'), access !== "session");
+    assert.equal(html.includes('data-dev-recent-launch="clan-voliere"'), access !== "campaign");
+    assert.equal(html.includes('data-dev-recent-launch="clan-reconnaissance"'), access === "session");
+    if (access === "session") {
+      assert.match(guide.scope, /1 000 marques/);
+      assert.deepEqual([guide.action, guide.alternateSession].map(action =>
+        destinations.resolveDevDestination(action.destinationId).roomId), ["voliere", "reconnaissance"]);
+    } else assert.equal(guide.action.href, "/");
   }
 });
 

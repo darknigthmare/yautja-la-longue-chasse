@@ -90,7 +90,87 @@ test("L'import refuse les signaux inventés, les gestes hors portée et les reç
   }
 });
 
-test("Le graphe de vol dessert quarante-deux repères distincts, sur écran large et étroit", () => {
+const registry = qa.load("app/game/galaxyRegistry.ts").GALAXY_SYSTEM_REGISTRY;
+const authored = {
+  oseris: ["oseris-sonde", "oseris-detresse"],
+  nivalis: ["nivalis-sonde", "nivalis-detresse"],
+  cinder: ["cinder-forge-sonde"],
+  naraka: ["naraka-ghar-detresse"],
+  serekh: ["serekh-pelerin-sonde"],
+  pelagos: ["pelagos-watcher-detresse"],
+  mycora: ["mycora-derive-sonde"],
+  acheron: ["acheron-cite-sonde"],
+  kaail: ["kaail-harde-detresse"],
+  vardos: ["vardos-chantier-detresse"],
+  umbra: ["umbra-pulsar-sonde"],
+  tempest: ["tempest-geante-detresse"],
+};
+const surveys = [
+  "cinder", "naraka", "serekh", "pelagos", "mycora", "acheron", "kaail", "vardos",
+  "umbra", "tempest", "eryndor", "sequoia", "khar-sul", "aruun", "velsith", "thren",
+];
+const expected = Object.entries(authored).flatMap(([name, ids]) =>
+  ids.map(id => ({ id, systemId: "system-" + name })));
+for (const name of surveys) expected.push({ id: "releve-system-" + name, systemId: "system-" + name });
+
+test("Les 14 signaux historiques et les 16 relevés gardent leur système et leur séquence propres", () => {
+  const systems = [...new Set(expected.map(signal => signal.systemId))];
+  assert.equal(systems.length, 18);
+  assert.deepEqual(registry.map(system => system.id).sort(), systems.sort());
+  assert.equal(signals.ORBITAL_SIGNALS_V175.length, 30);
+  for (const systemId of systems) {
+    const local = signals.orbitalSignalsInV175(systemId);
+    assert.deepEqual(local.map(signal => signal.id).sort(),
+      expected.filter(signal => signal.systemId === systemId).map(signal => signal.id).sort(), systemId);
+    for (const signal of local) {
+      assert.equal(signal.systemId, systemId);
+      const orders = signal.id.startsWith("releve-") ? ["analyser", "aligner", "relayer"]
+        : signal.id.endsWith("-sonde") ? ["analyser", "aligner", "recuperer"]
+        : ["analyser", "rejoindre", "relayer"];
+      assert.deepEqual(signal.steps.map(step => step.order), orders, signal.id);
+    }
+  }
+});
+
+test("Les 30 dossiers restent complets après les vols V159 et la réimportation de la campagne", () => {
+  let state = routes.createSpaceRoutesV159(OWNER);
+  for (const system of registry) {
+    const plan = routes.planSpaceRouteV159(state.currentSystemId, system.id);
+    assert.ok(plan, system.id);
+    for (const { route, toSystemId } of plan.segments) {
+      state = act(state, { kind: "engage", routeId: route.id });
+      for (let turn = 0; state.trip && turn < 12; turn += 1) {
+        state = act(state, routes.pendingSpaceIncidentV159(state)
+          ? { kind: "choose", option: 0 } : { kind: "advance" });
+      }
+      assert.equal(state.trip, null, route.id);
+      assert.equal(state.currentSystemId, toSystemId);
+    }
+    assert.equal(state.currentSystemId, system.id);
+    for (const signal of signals.orbitalSignalsInV175(system.id)) {
+      for (let index = 0; index < signal.steps.length; index += 1) {
+        state = act(state, gesture(signal, index));
+      }
+      refuse(state, gesture(signal, 2));
+    }
+  }
+  const imported = importCampaign(state);
+  assert.ok(imported.save, imported.failure);
+  assert.deepEqual(imported.save.spaceRoutesV159, state);
+  const journal = imported.save.spaceRoutesV159.orbitalSignals;
+  const progress = signals.orbitalProgressV175(journal, probe.systemId);
+  assert.deepEqual(progress.galaxy, { complete: 30, total: 30, observations: 90, steps: 90 });
+  assert.equal(progress.local.complete, progress.local.total);
+  assert.equal(progress.local.observations, progress.local.steps);
+  assert.deepEqual(journal.map(item => item.signalId).sort(), expected.map(signal => signal.id).sort());
+  for (const item of journal) {
+    const signal = signals.ORBITAL_SIGNALS_V175.find(candidate => candidate.id === item.signalId);
+    assert.equal(item.shipId, SHIP);
+    assert.deepEqual(item.observations.map(entry => entry.order), signal.steps.map(step => step.order), item.signalId);
+  }
+});
+
+test("Le graphe de vol dessert 90 repères distincts, sur écran large et étroit", () => {
   const flight = qa.load("app/game/galaxyFlight.ts");
   const seen = new Set();
   for (const signal of signals.ORBITAL_SIGNALS_V175) {
@@ -114,15 +194,29 @@ test("Le graphe de vol dessert quarante-deux repères distincts, sur écran larg
       }
     }
   }
-  // Four original V175 signals are immutable. SPACE-03 adds one original
-  // telemetric, three-gesture patrol per other authored system.
-  assert.equal(signals.orbitalSignalsInV175("system-oseris").length, 2);
-  assert.equal(signals.orbitalSignalsInV175("system-nivalis").length, 2);
-  const registry = qa.load("app/game/galaxyRegistry.ts").GALAXY_SYSTEM_REGISTRY;
-  for (const system of registry) {
-    assert(signals.orbitalSignalsInV175(system.id).length > 0, system.id);
-  }
-  assert.equal(signals.ORBITAL_SIGNALS_V175.length, 14);
-  assert.equal(seen.size, signals.ORBITAL_SIGNALS_V175.reduce((total, signal) =>
-    total + signal.steps.length, 0));
+  assert.equal(seen.size, 90);
+});
+
+test("Le carnet orbital distingue une piste suivie, un signal résolu et une autre escale", () => {
+  const read = signals.orbitalProgressV175;
+  const empty = read(undefined, probe.systemId);
+  assert.deepEqual(empty, read([], probe.systemId));
+  assert.equal(empty.local.complete, 0);
+  assert.equal(empty.galaxy.observations, 0);
+  let state = act(null, gesture(probe, 0));
+  const first = read(state.orbitalSignals, probe.systemId);
+  assert.equal(first.local.complete, 0);
+  assert.equal(first.local.observations, 1);
+  assert.equal(first.galaxy.observations, 1);
+  assert.equal(read([...state.orbitalSignals, ...state.orbitalSignals], probe.systemId), null);
+  assert.equal(read([{ ...state.orbitalSignals[0], observations: [gesture(probe, 2).observation] }], probe.systemId), null);
+  state = act(act(state, gesture(probe, 1)), gesture(probe, 2));
+  state = act(state, gesture(distress, 0));
+  const here = read(state.orbitalSignals, probe.systemId);
+  const there = read(state.orbitalSignals, winterProbe.systemId);
+  assert.equal(here.local.complete, 1);
+  assert.equal(here.local.observations, 4);
+  assert.deepEqual(here.galaxy, there.galaxy);
+  assert.equal(there.local.observations, 0);
+  assert.equal(there.local.complete, 0);
 });

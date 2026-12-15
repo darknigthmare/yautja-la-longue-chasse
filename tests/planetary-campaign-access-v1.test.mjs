@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 import { playShipAcquisitionV161 } from './helpers/ship-receipt-v161.mjs';
 
@@ -127,4 +129,56 @@ test('invalid clocks, projected coordinates and non-reconnaissance bodies fail c
     assert.equal(access(ready, approach, TIME, id).allowed, false);
   const corrupted = { ...ready.spaceRoutesV159, currentSystemId: 'invented-system' };
   assert.equal(access({ ...ready, spaceRoutesV159: corrupted }).allowed, false);
+});
+
+test('Le dossier du monde ne livre ni les lieux fermés ni une extraction après un repli', () => {
+  const { PlanetaryDestinationDossierV1 } = qa.load('app/game/PlanetaryExpeditionV1.tsx');
+  const { planetaryRegionsV2 } = qa.load('app/game/systems/planetaryRegionsV2.ts');
+  const api = qa.load('app/game/systems/planetaryExpeditionV2.ts');
+  const regions = planetaryRegionsV2(BODY);
+  const escaped = value => renderToStaticMarkup(createElement('i', null, value)).slice(3, -4);
+  function render(journal) {
+    const save = { ...ready, inventory: { unlockedGearIds: [] }, planetaryExpeditionsV1: journal && JSON.parse(JSON.stringify(journal)) };
+    const before = JSON.stringify(save);
+    const html = renderToStaticMarkup(createElement(PlanetaryDestinationDossierV1,
+      { body, save, approach, elapsedGameMs: TIME, suspended: false, onBegin: () => assert.fail('Unexpected departure') }));
+    assert.equal(JSON.stringify(save), before);
+    return html;
+  }
+  function visit(previous, index, routeId, outcome) {
+    const departure = api.beginPlanetaryExpeditionV2(previous, OWNER, { bodyId: BODY, regionId: regions[index].id, routeId });
+    assert.ok(departure.accepted, departure.message);
+    const active = departure.state.active, level = api.buildPlanetaryExpeditionLevelV2(active);
+    const scene = level.authoredScene;
+    const change = api.settlePlanetaryExpeditionV2(departure.state, OWNER, active.runId, {
+      missionId: level.world.missionId, outcome, elapsedSeconds: 120,
+      completedObjectiveIds: [...scene.objectives.map(o => o.id), ...(outcome === 'success' ? [scene.extractionObjectiveId] : [])],
+    });
+    assert.ok(change.accepted, change.message);
+    return change.state;
+  }
+  const initial = render();
+  assert.match(initial, /Voies reconnues sur ce monde · 0 \/ 6/);
+  assert.equal((initial.match(/Région non révélée/g) ?? []).length, 2);
+  assert.ok(!initial.includes(escaped(regions[0].ecology)));
+  for (const region of regions.slice(1)) assert.ok(!initial.includes(escaped(region.name)));
+  const retreat = visit(undefined, 0, 'low', 'abandoned');
+  const partial = render(retreat);
+  assert.match(partial, /repli sans extraction/);
+  assert.match(partial, /Voie déjà reconnue/);
+  assert.doesNotMatch(partial, /Relevé rapporté/);
+  assert.match(partial, /Régions avec retour par navette · 0 \/ 3/);
+  assert.ok(partial.includes(escaped(regions[0].ecology)));
+  const first = visit(retreat, 0, 'low', 'success');
+  const next = render(first);
+  assert.match(next, /Voies reconnues sur ce monde · 1 \/ 6/);
+  assert.ok(next.includes(escaped(regions[1].name)));
+  assert.ok(!next.includes(escaped(regions[2].name)));
+  assert.ok(next.includes('data-planetary-resume-region-v2="' + regions[1].id + '"'));
+  const all = visit(visit(first, 1, 'high', 'success'), 2, 'low', 'success');
+  const complete = render(all);
+  assert.match(complete, /Régions avec retour par navette · 3 \/ 3/);
+  assert.match(complete, /Voies reconnues sur ce monde · 3 \/ 6/);
+  assert.doesNotMatch(complete, /Région non révélée/);
+  assert.match(render({ ...all, ownerCreatedAt: '2026-01-01T10:00:00.000Z' }), /Voies reconnues sur ce monde · 0 \/ 6/);
 });

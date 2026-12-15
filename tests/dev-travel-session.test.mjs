@@ -62,6 +62,30 @@ function mountSession(id) {
     get save() { return environment.saveRef.current; } };
 }
 
+test('support callbacks read the latest active Clan Ship owner and reject a suspended or expired session', () => {
+  const run = mountSession('clan-voliere'), host = run.environment;
+  const read = sessionHandler('readSupportSave', { ...host, save: run.save });
+  assert.equal(read(), run.save);
+  const updated = { ...run.save, profile: { ...run.save.profile, clanMarks: 982 } };
+  host.replaceSave(updated);
+  assert.equal(read(), updated);
+  host.serviceRef.current = 'settings';
+  assert.equal(read(), null);
+  host.serviceRef.current = null;
+  run.controls.focused = false;
+  assert.equal(read(), null);
+  run.controls.focused = true;
+  assert.equal(read(), updated);
+  host.saveRef.current = { ...updated, createdAt: 'foreign-owner' };
+  assert.equal(read(), null);
+  host.saveRef.current = updated;
+  host.sessionAliveRef.current = false;
+  assert.equal(read(), null);
+
+  const outside = mountSession('ship');
+  assert.equal(sessionHandler('readSupportSave', { ...outside.environment, save: outside.save })(), null);
+});
+
 test('all native arrivals and explicit insertion variants pause, resume and hand off once without changing a campaign document', () => {
   for (const destination of api.DEV_DESTINATIONS.filter(entry => entry.kind === 'arrival')) {
     const run = mountSession(destination.id), host = run.environment;

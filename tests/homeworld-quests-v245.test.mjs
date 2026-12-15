@@ -75,7 +75,7 @@ function stream(baseline, restored) {
   return { get state() { return state; }, segments, events, step(input = idle, ticks = 1) {
     for (let tick = 0; tick < ticks; tick++) {
       const recorded = W.recordTravelInputV231(segments, input, state.tick);
-      assert.equal(recorded.recorded, true, JSON.stringify({ limit: recorded.limit, tick: state.tick, segments: segments.length,
+      if (!recorded.recorded) assert.fail(JSON.stringify({ limit: recorded.limit, tick: state.tick, segments: segments.length,
         at: { x: state.x, y: state.y }, quests: state.questsV245?.progress, log: state.log }));
       const result = W.stepOpenWorldV225(state, input, baseline.levels); state = result.state; events.push(...result.events); this.watch?.(state, segments);
       assert.ok(state.health > 0, `physical V245 outing survives: ${state.log}`);
@@ -118,9 +118,10 @@ function clearNearQuarry(run, radius = 680) {
 function walk(run, points, combat = false) {
   for (const target of points) {
     let remaining = 15000, stalled = 0;
+    const exact = run.surfacePilot && !combat;
     // Close local waypoints before changing direction at a corridor corner.
     // Exterior road markers tolerate the wider arrival radius.
-    while (distance(run.state, target) > (combat ? 12 : 46) && remaining-- > 0) {
+    while (distance(run.state, target) > (combat ? 12 : exact ? 9 : 46) && remaining-- > 0) {
       if (combat && run.state.tick % 60 === 0) {
         const before = { x: run.state.x, y: run.state.y }; clearNearQuarry(run);
         if (distance(before, run.state) > 30) {
@@ -132,7 +133,8 @@ function walk(run, points, combat = false) {
       }
       const desired = Math.atan2(target.y - run.state.y, target.x - run.state.x);
       const error = Math.atan2(Math.sin(desired - run.state.heading), Math.cos(desired - run.state.heading));
-      const aligned = Math.abs(error) < .15;
+      const stopping = exact && distance(run.state, target) <= 5 + run.state.speed ** 2 / (2 * 240);
+      const aligned = Math.abs(error) < .15 && !stopping;
       // One moving turn is about .07 rad. A smaller deadband would alternate
       // steering every tick and exhaust the command budget unnaturally.
       run.step({ ...idle, throttle: aligned ? 1 : 0, steer: Math.abs(error) > .06 ? Math.sign(error) : 0,
@@ -160,11 +162,98 @@ function crossPortal(run, portal) {
   assert.equal(I.instanceInteractionV241(run.state)?.ready, true, I.instanceInteractionV241(run.state)?.reason);
   run.step(hold); run.step(idle);
 }
+// At road junctions, closing the last few metres matters. The transport
+// planner's centre line can cross a later V241 structure, or pass through a
+// sleeping herd. Take short, swept detours on foot, never alter position,
+// enemy state or time. These probes select waypoints only. stepOpenWorldV225
+// remains the authority for every transition, collision and loss of health.
+function outdoorWaypoints(state, target) {
+  let path = N.planInstanceAwareTraversalV242(state, target);
+  if (path.status === 'unreachable' && path.message.startsWith('Un obstacle coupe ce raccord.')) {
+    // Use the road network only as bearings when its last connector was
+    // rejected. Validate the actual exterior legs below, including the door.
+    const roads = loader.load('app/game/systems/homeworldTraversalMultimodalV239.ts');
+    const approach = target.approach ?? target;
+    path = roads.planTraversalMultimodalV239(state, approach);
+    assert.ok(['ready', 'arrived'].includes(path.status), path.message);
+    return [...path.points.slice(1), ...(approach !== target ? [target] : [])];
+  }
+  assert.ok(['ready', 'arrived'].includes(path.status), path.message);
+  return path.points.slice(1);
+}
+
+function localBypass(state, destination, avoid) {
+  const heading = Math.atan2(destination.y - state.y, destination.x - state.x);
+  const length = distance(state, destination);
+  const point = (along, offset = 0) => ({
+    x: state.x + along * Math.cos(heading) - offset * Math.sin(heading),
+    y: state.y + along * Math.sin(heading) + offset * Math.cos(heading),
+  });
+  function obstruction(a, b) {
+    const span = distance(a, b);
+    const steps = Math.max(1, Math.ceil(span / 20));
+    let from = a;
+    for (let i = 1; i <= steps; i++) {
+      const p = { x: a.x + (b.x - a.x) * i / steps, y: a.y + (b.y - a.y) * i / steps };
+      // Keep an extra margin except right at an already narrow threshold.
+      const radius = distance(p, state) < 55 || distance(p, destination) < 55 ? 10 : 18;
+      if (W.openCollisionV225(p, radius, state, from) || R.sampleRoadTerrainV237(p).damage > 0)
+        return { along: span * i / steps, margin: 0 };
+      const nearby = avoid.find(e => distance(e, p) < e.margin);
+      if (nearby) return { along: span * i / steps, margin: nearby.margin };
+      from = p;
+    }
+    return null;
+  }
+  const blocked = obstruction(state, destination);
+  if (!blocked) return [];
+  // Check a bounded dogleg around the first obstruction. Replan after the
+  // detour so the rest of the road need not be clear in a single sweep.
+  const pad = blocked.margin;
+  for (const width of [64, 128, 256, 480, 820, 1300]) {
+    const before = Math.max(0, blocked.along - width - 100);
+    const after = Math.min(length, blocked.along + 2 * pad + width + 100);
+    for (const side of [1, -1]) {
+      const offset = (pad + width) * side;
+      const corner = point(before, offset);
+      const end = point(after);
+      for (const middle of [[point((before + after) / 2, offset)], [corner, point(after, offset)]]) {
+        const legs = [state, ...(before > 60 ? [point(before)] : []), ...middle, end];
+        if (legs.every((p, i) => !i || !obstruction(legs[i - 1], p))) return legs.slice(1);
+      }
+    }
+  }
+  // A target can itself lie inside an animal's range. Keep the ordinary
+  // difficulty and rely on actual movement if no safe avoidance was found.
+  return [];
+}
+
+function travelOutdoors(run, target) {
+  const points = outdoorWaypoints(run.state, target);
+  const avoid = Object.entries(run.state.enemies).flatMap(([id, enemy]) => {
+    if (enemy.phase !== 'dormant' || enemy.hp <= 0 || id.startsWith('pillard#')) return [];
+    const definition = W.enemyDefV227(id, run.state);
+    if (!definition) return [];
+    return [{ x: enemy.x, y: enemy.y, margin: Math.max(0,
+      Math.min(definition.aggro + 75, distance(enemy, run.state) - 24, distance(enemy, target) - 24)) }];
+  });
+  for (const [index, point] of points.entries()) {
+    if (index < points.length - 1 && avoid.some(e => distance(e, point) < e.margin)) continue;
+    for (let attempts = 0; attempts < 5 && distance(run.state, point) > 12; attempts++) {
+      const detour = localBypass(run.state, point, avoid);
+      if (!detour.length) break;
+      walk(run, detour);
+    }
+    walk(run, [point]);
+  }
+}
+
 function travelTo(run, site) {
   for (let transitions = 0; transitions < 8; transitions++) {
     const zone = I.activeInstanceZoneV241(run.state);
     if ((zone?.id ?? null) === site.zoneId) {
       if (zone) localWalk(run, site);
+      else if (run.surfacePilot) travelOutdoors(run, site);
       else { const path = N.planInstanceAwareTraversalV242(run.state, site); assert.ok(['ready', 'arrived'].includes(path.status), path.message); walk(run, path.points.slice(1)); }
       return;
     }
@@ -176,8 +265,12 @@ function travelTo(run, site) {
     const entry = I.instanceEntrancesV241({ huntsVersion: 242 }).find(item => item.zoneId === site.zoneId)
       ?? I.instanceEntrancesV241({ huntsVersion: 242 }).find(item => item.kind === 'cave' && item.region === site.regionId);
     assert.ok(entry, 'entry for ' + site.zoneId);
-    const path = N.planInstanceAwareTraversalV242(run.state, entry); assert.ok(['ready', 'arrived'].includes(path.status), path.message);
-    walk(run, path.points.slice(1)); run.step(idle);
+    if (run.surfacePilot) travelOutdoors(run, entry);
+    else {
+      const path = N.planInstanceAwareTraversalV242(run.state, entry); assert.ok(['ready', 'arrived'].includes(path.status), path.message);
+      walk(run, path.points.slice(1));
+    }
+    run.step(idle);
     assert.equal(I.instanceInteractionV241(run.state)?.ready, true, I.instanceInteractionV241(run.state)?.reason);
     run.step(hold); run.step(idle); assert.equal(run.state.instancesV241.activeZoneId, entry.zoneId);
   }
@@ -477,6 +570,25 @@ test('V245 keeps V244 recognition as a separate legacy ledger without inventing 
   }
 });
 
+function playNativeStory(run, quest, choice, completedStage) {
+  for (let index = 0; index < quest.stages.length; index++) {
+    const progress = run.state.questsV245.progress[quest.id], stage = Q.effectiveQuestStageV245(quest, progress), site = Q.questStageSiteV245(quest, progress);
+    assert.equal(progress?.stage ?? 0, index); travelTo(run, site); clearNearQuarry(run); run.step(idle);
+    if (stage.activity === 'hunt') { clearNearQuarry(run, 900); assert.equal(run.state.questsV245.progress[quest.id].stage, index + 1); }
+    else {
+      const interaction = Q.questInteractionForWorldV245(run.state);
+      assert.equal(interaction?.site.questId, quest.id, JSON.stringify({ site, index, interaction: interaction?.site, log: run.state.log }));
+      assert.equal(interaction.ready, true, interaction.reason);
+      if (stage.activity === 'choose') { run.step({ ...idle, questChoice: choice }); run.step(idle); }
+      else if (stage.activity === 'talk' || stage.activity === 'return') for (let line = 0; line < stage.dialogue.length; line++) { run.step(hold); run.step(idle); }
+      else run.step(hold, ticksFor(stage.activity));
+    }
+    run.step(idle); assert.equal(run.state.questsV245.progress[quest.id].stage, index + 1, quest.id + ':' + stage.id);
+    completedStage(index, stage);
+  }
+  assert.equal(HC.huntReturnSecuredV242(run.state), true);
+}
+
 let recorded;
 function physicalRun() {
   if (recorded) return recorded;
@@ -489,22 +601,9 @@ function physicalRun() {
     if (kind && !checkpoints[kind]) checkpoints[kind] = { checkpoint: { ...checkpoint, sequence: kind === 'speech' ? 1 : 2, segments: clone(segments) }, state: clone(state) };
   };
   let inside;
-  for (let index = 0; index < quest.stages.length; index++) {
-    const progress = run.state.questsV245.progress[quest.id], stage = Q.effectiveQuestStageV245(quest, progress), site = Q.questStageSiteV245(quest, progress);
-    assert.equal(progress?.stage ?? 0, index); travelTo(run, site); clearNearQuarry(run); run.step(idle);
-    if (stage.activity === 'hunt') { clearNearQuarry(run, 900); assert.equal(run.state.questsV245.progress[quest.id].stage, index + 1); }
-    else {
-      const interaction = Q.questInteractionForWorldV245(run.state);
-      assert.equal(interaction?.site.questId, quest.id, JSON.stringify({ site, index, interaction: interaction?.site, log: run.state.log }));
-      assert.equal(interaction.ready, true, interaction.reason);
-      if (stage.activity === 'choose') { run.step({ ...idle, questChoice: 2 }); run.step(idle); }
-      else if (stage.activity === 'talk' || stage.activity === 'return') for (let line = 0; line < stage.dialogue.length; line++) { run.step(hold); run.step(idle); }
-      else run.step(hold, ticksFor(stage.activity));
-    }
-    run.step(idle); assert.equal(run.state.questsV245.progress[quest.id].stage, index + 1, quest.id + ':' + stage.id);
+  playNativeStory(run, quest, 2, index => {
     if (index === quest.stages.length - 2) inside = { ...checkpoint, sequence: 3, segments: clone(run.segments) };
-  }
-  assert.equal(HC.huntReturnSecuredV242(run.state), true);
+  });
   recorded = { save, quest, baseline, checkpoints, inside, returned: { ...checkpoint, sequence: 4, segments: clone(run.segments) }, returnedState: clone(run.state) };
   return recorded;
 }
@@ -541,3 +640,124 @@ test('V245 only secured native return commits the story once, and campaign savin
   const resumed = world(Q.questSetupFromSaveV245(loaded)), transcript = Q.questJournalV245(resumed).find(e => e.quest.id === quest.id).history;
   assert.deepEqual(transcript.find(h => h.stageId === quest.stages.at(-1).id).dialogue, quest.stages.at(-1).dialogue);
 });
+
+// Additional end-to-end coverage is opt-in. Example from the repository root:
+// HOMEWORLD_V245_ROUTES=regions node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
+// Also supports hunts, respite, standalone, all or comma-separated quest IDs.
+// Set HOMEWORLD_V245_REGION to narrow a batch, HOMEWORLD_V245_CHOICE=1 for
+// the other branch. HOMEWORLD_V245_PILOT=detour inspects the outdoor path
+// before walking. Counts are by quest ID, never by attempts or choices.
+function regionalSample(profile) {
+  return regions.map(region => {
+    const candidates = forRegion(region).filter(q => q.actionProfile === profile && !q.prerequisites.length
+      && q.tier === 'surface' && q.id !== first().id);
+    const cost = q => q.stages.length * 10 +
+      q.stages.filter(s => s.location === 'deep').length + Number(q.stages[0].activity === 'talk');
+    const quest = candidates.sort((a, b) => cost(a) - cost(b) || a.number - b.number)[0];
+    assert.ok(quest, 'Missing independent ' + profile + ' quest in ' + region);
+    return quest;
+  });
+}
+
+function nativeSelection(value) {
+  let selected;
+  if (value === 'regions') selected = regionalSample('respite');
+  else if (value === 'hunts') selected = regionalSample('hunt');
+  else if (value === 'standalone') selected = catalogue.filter(q => !q.prerequisites.length);
+  else if (value === 'respite') selected = catalogue.filter(q => q.actionProfile === 'respite');
+  else if (value === 'all') selected = catalogue;
+  else selected = value.split(',').map(id => {
+    const quest = byId(id.trim());
+    assert.ok(quest, 'Unknown V245 quest ' + id);
+    return quest;
+  });
+  assert.equal(new Set(selected.map(q => q.id)).size, selected.length, 'Repeated V245 quest');
+  const region = process.env.HOMEWORLD_V245_REGION;
+  const rows = region ? selected.filter(q => q.regionId === region) : selected;
+  assert.ok(rows.length, 'No matching V245 quests');
+  return rows;
+}
+
+function verifyPilot(quest, choice, result) {
+  // As in the original V245 expedition, campaign rank and cave access are
+  // prepared. When testing a sequel only its ancestors receive fixture data.
+  const save = campaign(), progress = prerequisitesFor(quest);
+  const ancestors = Object.keys(progress);
+  result.preparedPrerequisites = ancestors;
+  if (ancestors.length) save.homeworldQuestsV245 = { ...Q.emptyQuestCampaignV245(owner), progress, completed: ancestors };
+  const baseline = C.createTraversalBaselineV236(save, { modelId: 'foot', isMount: false }, revisions);
+  const checkpoint = C.newTraversalCheckpointV236(baseline, 'v245-run-' + quest.id, 'v245-lease-' + quest.id, owner);
+  const run = stream(baseline);
+  assert.equal(run.state.questsV245.progress[quest.id], undefined);
+  assert.ok(!run.state.questsV245.setup.completed.includes(quest.id));
+  assert.deepEqual(new Set(run.state.questsV245.setup.completed), new Set(ancestors));
+  const db = memory();
+  assert.equal(C.writeTraversalCheckpointV236(checkpoint, null, db).persisted, true);
+  run.surfacePilot = process.env.HOMEWORLD_V245_PILOT === 'detour';
+  run.watch = state => {
+    result.ticks = state.tick;
+    if (state.health <= 0) result.lastPosition = { x: state.x, y: state.y,
+      zone: state.instancesV241.activeZoneId, terrain: R.sampleRoadTerrainV237(state).surface,
+      threats: Object.entries(state.enemies).filter(([, enemy]) => enemy.phase === 'attack'
+        && distance(state, enemy) < 500).map(([id]) => id) };
+  };
+  playNativeStory(run, quest, choice, (index, stage) => {
+    result.acts = index + 1;
+    if (stage.activity === 'hunt') {
+      const ids = Q.questEncounterEnemyIdsV245(quest, stage);
+      assert.ok(ids.length > 0 && ids.every(id => run.state.huntsV242.kills.includes(id)));
+      result.quarry += ids.length;
+    }
+  });
+  const state = run.state, completed = state.questsV245.progress[quest.id];
+  assert.equal(result.acts, quest.stages.length);
+  assert.equal(completed.stage, quest.stages.length);
+  for (const act of quest.stages.filter(s => s.activity === 'choose')) {
+    assert.equal(completed.choices[act.id], act.choices[choice - 1].id);
+  }
+  assert.ok(state.distance > 0 && state.health > 0);
+  assert.equal(I.activeInstanceZoneV241(state)?.kind, 'clan-hall');
+  assert.equal(Q.questJournalV245(state).find(e => e.quest.id === quest.id)?.status, 'ready');
+  const recorded = { ...checkpoint, sequence: 1, segments: run.segments };
+  assert.equal(C.writeTraversalCheckpointV236(recorded, checkpoint, db).persisted, true);
+  const restored = C.readTraversalCheckpointV236(db).checkpoint;
+  assert.deepEqual(restored, recorded);
+  // This transaction replays every recorded input and checks the baseline.
+  // A route that merely reached the final actor earns no receipt.
+  const settlement = C.planTraversalReturnV236(save, restored);
+  assert.equal(settlement.accepted, true, settlement.lines.join('\n'));
+  const next = { ...save, ...settlement.update };
+  assert.ok(next.profile.clanMarks - save.profile.clanMarks >= quest.reward.marks);
+  assert.deepEqual(next.homeworldQuestsV245.completed, [...ancestors, quest.id]);
+  assert.deepEqual(next.homeworldQuestsV245.progress[quest.id], completed);
+  const storage = memory();
+  assert.equal(S.writeSaveWithStatus(next, storage).persisted, true);
+  const loaded = S.loadSaveWithStatus(storage);
+  assert.equal(loaded.loaded, true);
+  assert.deepEqual(loaded.save.homeworldQuestsV245, next.homeworldQuestsV245);
+  assert.equal(C.planTraversalReturnV236(loaded.save, restored).update, null);
+  const reopened = world(Q.questSetupFromSaveV245(loaded.save));
+  const history = Q.questJournalV245(reopened).find(e => e.quest.id === quest.id).history;
+  assert.equal(history.length, quest.stages.length);
+  for (const stage of quest.stages.filter(s => s.dialogue?.length)) {
+    assert.deepEqual(history.find(h => h.stageId === stage.id).dialogue, stage.dialogue);
+  }
+  Object.assign(result, { success: true, choices: completed.choices, distance: state.distance, health: state.health,
+    segments: run.segments.length, visited: state.instancesV241.visitedZones, saved: true, duplicateRefused: true });
+}
+
+if (process.env.HOMEWORLD_V245_ROUTES) {
+  const pilot = process.env.HOMEWORLD_V245_PILOT ?? 'direct';
+  assert.ok(['direct', 'detour'].includes(pilot));
+  const choice = Number(process.env.HOMEWORLD_V245_CHOICE ?? 2);
+  assert.ok(choice === 1 || choice === 2);
+  for (const quest of nativeSelection(process.env.HOMEWORLD_V245_ROUTES)) {
+    test('V245 pilot ' + quest.id + ' · native journey, hall and saved return', () => {
+      const result = { id: quest.id, region: quest.regionId, profile: quest.actionProfile, choice, pilot,
+        success: false, acts: 0, expectedActs: quest.stages.length, ticks: 0, quarry: 0 };
+      try { verifyPilot(quest, choice, result); }
+      catch (error) { result.error = String(error.message).slice(0, 300); throw error; }
+      finally { console.log('HOMEWORLD_V245_ROUTE:' + JSON.stringify(result)); }
+    });
+  }
+}

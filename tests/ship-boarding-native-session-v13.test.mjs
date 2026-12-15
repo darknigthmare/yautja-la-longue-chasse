@@ -272,6 +272,73 @@ test("V13 native crew and captive share one physical carry slot without healing"
   assert.equal(member.health, 0);
 });
 
+test("V13 dropping the same wounded passenger frees one slot without boarding or healing", () => {
+  const state = make({ crew: true });
+  const member = state.insertion.companions[0], captive = state.boardingCaptivesV10[0];
+  atPlayer(state, member, 20); atPlayer(state, captive, 8);
+  wounded(member); wounded(captive);
+  start(state);
+  const receipts = [];
+  r.setNativeCheckpoint(state, () => {
+    const { crewV6, captivesV10 } = state.boardingReturnV13.escape;
+    receipts.push([crewV6[0].status, captivesV10[0].status]);
+    return true;
+  });
+  state.boardingInputV13 = { carryCaptive: true }; tick(state);
+  state.boardingInputV13 = { dropPassenger: true, carryCrew: true }; tick(state, input(), 3);
+  assert.equal(state.boardingCaptivesV10[0], captive);
+  assert.equal(captive.status, "downed");
+  assert.equal(captive.health, 0);
+  assert.equal(captive.grounded, true);
+  assert.equal(Object.hasOwn(captive, "climbing"), false);
+  const spot = captive.x;
+  state.boardingInputV13 = { carryCrew: true }; tick(state);
+  state.boardingInputV13 = {}; tick(state, input(["right"]), 12);
+  assert.equal(captive.x, spot);
+  assert.notEqual(member.x + member.width / 2, captive.x + captive.width / 2);
+  tick(state, input(), 30);
+  state.boardingInputV13 = { dropPassenger: true }; tick(state);
+  assert.equal(state.insertion.companions[0], member);
+  assert.equal(member.health, 0);
+  assert.equal(member.grounded, true);
+  assert.deepEqual(receipts, [
+    ["downed", "carried"], ["downed", "downed"],
+    ["carried", "downed"], ["downed", "downed"],
+  ]);
+  assert.equal(state.boardingReturnV13.escape.hatchSealed, false);
+});
+
+test("V13 a drop needs a stationary hunter and support under the actual passenger", () => {
+  const state = make(), captive = state.boardingCaptivesV10[0];
+  atPlayer(state, captive); wounded(captive);
+  let escape = start(state);
+  const command = intent => {
+    escape = r.commandBoardingNativePassengersV13(escape, state, intent);
+    return escape.captivesV10[0].status;
+  };
+  const drop = { dropPassenger: true };
+  assert.equal(command({ carryCaptive: true }), "carried");
+  const player = state.player;
+  player.velocityX = 45;
+  assert.equal(command(drop), "carried");
+  player.velocityX = 0; player.climbing = true;
+  assert.equal(command(drop), "carried");
+  player.climbing = false; player.grounded = false;
+  assert.equal(command(drop), "carried");
+  player.grounded = true; player.y -= 140;
+  const lip = { id: "catwalk", collision: "one-way", x: player.x - 100,
+    y: player.y + player.height, width: 105, height: 15 };
+  state.world = { ...state.world, platforms: [lip] };
+  assert.equal(command(drop), "carried", "only the wider hunter has support");
+  assert.match(escape.event, /appui stable/);
+  lip.width = 200;
+  assert.equal(command(drop), "downed");
+  assert.equal(captive.y + captive.height, lip.y);
+  assert.equal(captive.x + captive.width / 2, player.x + player.width / 2);
+  assert.equal(captive.velocityX, 0); assert.equal(captive.velocityY, 0);
+  assert.equal(command({ carryCaptive: true }), "carried");
+});
+
 test("V13 an airborne casualty falls natively before grounded pickup", () => {
   const state = make();
   const captive = state.boardingCaptivesV10[0]; atPlayer(state, captive, 20); wounded(captive);

@@ -10,7 +10,7 @@ import { thresholdsTemple as p, playTemple, templeInput, templeEnvironment as en
  * They are transient: respawned from a seed, never written in the save.
  */
 const bundle = await build({
-  stdin: { contents: "export * from './app/game/systems/templeActorsM017';", resolveDir: process.cwd(), loader: 'ts' },
+  stdin: { contents: "export * from './app/game/systems/templeActorsM017'; export * from './app/game/templeActorsM017Rendering';", resolveDir: process.cwd(), loader: 'ts' },
   bundle: true, write: false, platform: 'node', format: 'esm', target: 'es2022', logLevel: 'silent',
 });
 const a = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
@@ -123,12 +123,8 @@ test('determinism: the same seed and inputs give the same run; the engine route 
 test('sprite: the crawler sheet exists with the declared layout and every mode maps to a frame', async () => {
   const sharp = (await import('sharp')).default;
   const { existsSync, statSync, readFileSync } = await import('node:fs');
-  const r = await import('data:text/javascript;base64,' + Buffer.from((await build({
-    stdin: { contents: "export * from './app/game/templeActorsM017Rendering';", resolveDir: process.cwd(), loader: 'ts' },
-    bundle: true, write: false, platform: 'node', format: 'esm', target: 'es2022', logLevel: 'silent',
-  })).outputFiles[0].text).toString('base64'));
-  const L = r.TEMPLE_CRAWLER_SHEET_LAYOUT_M017;
-  const file = 'public' + r.TEMPLE_CRAWLER_SHEET_M017;
+  const L = a.TEMPLE_CRAWLER_SHEET_LAYOUT_M017;
+  const file = 'public' + a.TEMPLE_CRAWLER_SHEET_M017;
   assert.ok(existsSync(file), file);
   assert.ok(statSync(file).size <= 400_000, 'runtime sheet stays under 400 KB');
   const meta = await sharp(file).metadata();
@@ -136,12 +132,12 @@ test('sprite: the crawler sheet exists with the declared layout and every mode m
   assert.equal(L.frames.length * L.frameWidth, L.width);
   assert.deepEqual([...L.frames], ['idle', 'move-a', 'move-b', 'windup', 'lunge', 'hit', 'death']);
   for (const mode of a.TEMPLE_ACTOR_MODES_M017) for (const reduced of [false, true]) for (const tick of [0, 7, 13]) {
-    assert.ok(L.frames.includes(r.templeCrawlerFrameM017(mode, tick, reduced)), mode);
+    assert.ok(L.frames.includes(a.templeCrawlerFrameM017(mode, tick, reduced)), mode);
   }
-  assert.equal(r.templeCrawlerFrameM017('windup', 0, false), 'windup', 'the telegraph has its own coiled frame');
-  assert.equal(r.templeCrawlerFrameM017('strike', 0, false), 'lunge');
-  assert.equal(r.templeCrawlerFrameM017('dead', 0, false), 'death');
-  assert.equal(r.templeCrawlerFrameM017('patrol', 0, false, true), 'idle', 'a pausing patrol stands still');
+  assert.equal(a.templeCrawlerFrameM017('windup', 0, false), 'windup', 'the telegraph has its own coiled frame');
+  assert.equal(a.templeCrawlerFrameM017('strike', 0, false), 'lunge');
+  assert.equal(a.templeCrawlerFrameM017('dead', 0, false), 'death');
+  assert.equal(a.templeCrawlerFrameM017('patrol', 0, false, true), 'idle', 'a pausing patrol stands still');
   // Every frame holds a painted body standing on the ground line (no empty or floating frame).
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let f = 0; f < L.frames.length; f++) {
@@ -156,4 +152,68 @@ test('sprite: the crawler sheet exists with the declared layout and every mode m
   const prov = JSON.parse(readFileSync('art-source/temple-crawler-m017-v1/provenance.json', 'utf8'));
   assert.equal(prov.sheet.file, file);
   assert.deepEqual(prov.sheet.size, [L.width, L.height]);
+});
+
+test('sprite: a seeded patrol walks, rests at its waypoint and resumes on the return leg', () => {
+  const layout = a.TEMPLE_CRAWLER_SHEET_LAYOUT_M017;
+  const originalImage = Object.getOwnPropertyDescriptor(globalThis, 'Image');
+  let decoded = false;
+  class ProbeImage {
+    get complete() { return decoded; }
+    get naturalWidth() { return layout.width; }
+  }
+  function draw(state, set, reduced = false) {
+    const frames = [], legs = [], shells = [];
+    const ctx = {
+      save() {}, restore() {}, translate() {}, scale() {}, beginPath() {}, fill() {}, stroke() {}, moveTo() {}, arc() {},
+      ellipse(...args) { shells.push(args); },
+      lineTo(...args) { legs.push(args); },
+      drawImage(image, sx, sy, w, h) {
+        assert.equal(image.src, a.TEMPLE_CRAWLER_SHEET_M017);
+        assert.deepEqual([sy, w, h], [0, layout.frameWidth, layout.frameHeight]);
+        frames.push(layout.frames[sx / layout.frameWidth]);
+      },
+    };
+    a.drawTempleActorBodiesM017(ctx, state, set, reduced);
+    return { frames, legs, shells };
+  }
+  Object.defineProperty(globalThis, 'Image', { configurable: true, value: ProbeImage });
+  try {
+    let state = vanne(85); // Outside the sight range for the whole patrol.
+    let set = a.spawnTempleActorsM017(state);
+    const first = set.actors[0];
+    const single = { ...set, actors: [first] };
+    const stopped = { ...set, actors: [{ ...first, x: first.patrol[first.target] }] };
+    const later = { ...state, tick: state.tick + 3 };
+    // While decoding, the procedural body obeys the same pause and motion settings.
+    assert.notDeepEqual(draw(state, single).legs, draw(later, single).legs);
+    assert.deepEqual(draw(state, single, true), draw(later, single, true));
+    assert.deepEqual(draw(state, stopped), draw(later, stopped));
+
+    decoded = true;
+    const strides = new Set();
+    let rests = 0, resumed = false;
+    for (let tick = 0; tick < 440; tick++) {
+      const before = set.actors[0];
+      ({ actors: set, state } = a.stepTempleActorsM017(set, state, { ...state, tick: state.tick + 1 }, {}));
+      const actor = set.actors[0];
+      const frame = draw(state, set).frames[0];
+      assert.equal(actor.mode, 'patrol');
+      if (actor.target !== before.target) continue; // The turn itself consumes a tick.
+      if (actor.x === before.x) {
+        assert.equal(frame, 'idle');
+        rests++;
+      } else if (Math.abs(actor.patrol[actor.target] - actor.x) >= 2) {
+        assert.ok(actor.pauseTicks > 0, 'the next rest is already scheduled while walking');
+        assert.equal(draw(state, set, true).frames[0], 'move-a');
+        strides.add(frame);
+        if (rests) { resumed = true; break; }
+      }
+    }
+    assert.ok(rests > 0 && resumed);
+    assert.deepEqual([...strides].sort(), ['move-a', 'move-b']);
+  } finally {
+    if (originalImage) Object.defineProperty(globalThis, 'Image', originalImage);
+    else delete globalThis.Image;
+  }
 });

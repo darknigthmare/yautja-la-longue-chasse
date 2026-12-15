@@ -20,8 +20,71 @@ const imagePlugin = { name: 'qa-static-next-image', setup(compiler) {
   compiler.onLoad({ filter: /.*/, namespace: 'qa' }, () => ({ loader: 'tsx', resolveDir: root,
     contents: 'import React from "react";export default function Image({src,alt,width,height,loading,style,className}){return <img src={typeof src==="string"?src:src?.src} alt={alt||""} width={width} height={height} loading={loading} style={style} className={className}/>;}' }));
 } };
+// One additional chapter per isolated browser job, e.g.
+// QA_AMENGI_GROUP=chapter QA_AMENGI_CHAPTER=P03 node scripts/qa-amengi-native-v1.mjs
+// The preparation page advances only the prerequisite chain. It never mounts
+// the game. On a separate navigation the unmodified fixture loads the save.
+const chapter = process.env.QA_AMENGI_CHAPTER;
+if (chapter !== undefined || process.env.QA_AMENGI_GROUP === 'chapter') {
+  assert.match(chapter ?? '', /^(P0[3-9]|P10|A0[2-9]|A10)$/);
+  assert.equal(process.env.QA_AMENGI_GROUP, 'chapter');
+}
+const targetKey = chapter && 'AME-' + chapter[0] + '-M' + chapter.slice(1);
+function prepareChapter(target, model, loadCampaign, writeCampaign, huntFor) {
+  const key = 'amengi-native-campaign-qa';
+  const initial = loadCampaign(localStorage, key);
+  if (!initial.loaded || initial.save.amengiCampaignV1?.runSequence) throw Error('Expected a fresh campaign');
+  let save = initial.save;
+  const owner = save.createdAt, plans = [], seen = new Set([target]);
+  function visit(id) {
+    const mission = model.amengiCampaignMissionV1(id);
+    if (!mission) throw Error('Unknown chapter ' + id);
+    for (const prior of mission.prerequisiteMissionIds) {
+      if (seen.has(prior)) throw Error('Unexpected duplicate or cyclic chapter prerequisite');
+      seen.add(prior);
+      visit(prior);
+    }
+    if (id !== target) plans.push(mission);
+  }
+  visit(target);
+  if (!plans.length || plans.some(mission => mission.id === target)) throw Error('Invalid prerequisite set');
+  const write = progress => {
+    if (!progress) throw Error('Invalid prerequisite transition');
+    const result = writeCampaign({ ...save, amengiCampaignV1: progress }, localStorage, key);
+    if (!result.persisted) throw Error('Prerequisite save refused: ' + result.failure);
+    save = result.save;
+  };
+  for (const [index, mission] of plans.entries()) {
+    const previous = save.amengiCampaignV1;
+    const time = Date.parse(owner) + (index + 1) * 10000;
+    const runId = model.amengiNextRunIdV1(previous, owner, mission.id);
+    write(model.beginAmengiMissionV1(previous, owner, mission.id, runId, new Date(time).toISOString()));
+    write(model.recordAmengiMissionReportV1(save.amengiCampaignV1, owner, runId, {
+      missionId: mission.hostMissionId, outcome: 'success', kills: 0, scans: 0, elapsedSeconds: 1,
+      completedAt: new Date(time + 1000).toISOString(),
+      completedObjectiveIds: mission.runtimeObjectives.map(step => step.id),
+    }));
+  }
+  const progress = save.amengiCampaignV1;
+  if (progress.activeRun || progress.records[target] || !model.amengiMissionAvailableV1(progress, owner, target))
+    throw Error('Target must be available and unplayed');
+  const mission = model.amengiCampaignMissionV1(target);
+  document.body.textContent = JSON.stringify({ prepared: plans.map(item => item.id),
+    checkpoints: huntFor(target).level.escort?.convoy?.checkpoints ?? [],
+    objectives: mission.runtimeObjectives.map(item => item.id) });
+}
+const entry = chapter ? { stdin: { resolveDir: root, sourcefile: 'qa-amengi-prerequisites.js', contents: `
+  import { createAmengiNativeHuntV1 } from './app/game/systems/amengiNativeHuntV1';
+  import * as model from './app/game/systems/amengiCampaignV1';
+  import { loadSaveWithStatus, writeSaveWithStatus } from './app/game/save';
+  if (location.search === '?prepare') {
+    (${prepareChapter.toString()})(${JSON.stringify(targetKey)}, model, loadSaveWithStatus, writeSaveWithStatus, createAmengiNativeHuntV1);
+  } else {
+    require('./tests/browser/amengi-campaign-v1.fixture.tsx');
+  }
+` } } : { entryPoints: ['tests/browser/amengi-campaign-v1.fixture.tsx'] };
 const bundle = await build({ absWorkingDir: root,
-  entryPoints: ['tests/browser/amengi-campaign-v1.fixture.tsx'], bundle: true,
+  ...entry, bundle: true,
   platform: 'browser', format: 'iife', jsx: 'automatic', outfile: 'amengi-native-qa.js', write: false,
   define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'warning',
   loader: { '.png': 'file', '.webp': 'file', '.jpg': 'file', '.mp3': 'file', '.ogg': 'file', '.wav': 'file' },
@@ -53,6 +116,7 @@ const server = createServer(async (req, res) => {
 });
 const report = {
   scope: 'Actual AmengiCampaignV1, HuntCanvas, Homeworld threshold and SaveGame serializer; synthetic campaign owner, not the complete GameClient. Memory prerequisites are seeded separately from the native controls under test.',
+  ...(chapter ? { chapter: targetKey, prerequisiteMode: 'campaign-model-only', claim: 'Only the selected chapter is played with browser controls.' } : {}),
   checks: [], errors: [], missingAssets: [], captures: [],
 };
 report.sourceInputs = Object.fromEntries(await Promise.all([
@@ -184,8 +248,8 @@ async function field(page) {
     focus: document.activeElement?.tagName,
   }));
 }
-async function advanceObserved(page, seconds = .2) {
-  const start = (await field(page)).elapsed;
+async function advanceObserved(page, seconds = .2, observedAt) {
+  const start = observedAt ?? (await field(page)).elapsed;
   await page.waitForFunction(({ start, seconds }) => {
     const node = document.querySelector('[data-hunt-native-elapsed]');
     return !node || Number(node.getAttribute('data-hunt-native-elapsed')) >= start + seconds ||
@@ -209,9 +273,79 @@ async function walkTo(page, targetX) {
   } finally { await page.keyboard.up(key); }
   assert((await field(page)).health > 0, 'Pilot died while walking');
 }
+// A target inside the obstacle cannot be left of its own left edge.
+// Pick a real flank, keep a margin beyond the opponent's stopping range,
+// and change the approach on a second attempt.
+function coverFlank(level, cover, state, target, count) {
+  const right = cover.x + cover.width;
+  const leftRoom = cover.x - Math.max(100, ...level.world.covers
+    .filter(other => other.x < cover.x).map(other => other.x + other.width + 70));
+  const closed = level.authoredScene.objectives.flatMap(objective => objective.sites)
+    .filter(site => site.opensGateIds?.length && site.x >= right &&
+      !state.sites.some(item => item.id === site.id && item.complete));
+  const rightRoom = Math.min(level.world.width - 100,
+    ...level.world.covers.filter(other => other.x > cover.x).map(other => other.x - 70),
+    ...closed.map(site => site.x)) - right;
+  const inside = target.x >= cover.x && target.x <= right;
+  // A boss whose patrol ends inside a rock can get pinned against it.
+  // Draw it towards the open part of its patrol before changing sides.
+  const actor = level.authoredScene.actors.find(item => item.id === target.id);
+  const pinned = actor?.boss && actor.patrol &&
+    [actor.patrol.minX, actor.patrol.maxX].some(x => x >= cover.x && x <= right);
+  let side = inside ? (state.x < cover.x + cover.width / 2 ? 1 : -1) : target.x < cover.x ? -1 : 1;
+  if (pinned) {
+    side = actor.patrol.maxX - right > cover.x - actor.patrol.minX ? 1 : -1;
+  } else if (inside) {
+    if (actor) side = actor.x < cover.x + cover.width / 2 ? 1 : -1;
+    if (count === 2) side = -side;
+  }
+  if ((inside || pinned) && (side > 0 ? rightRoom : leftRoom) < 320 &&
+      (side > 0 ? leftRoom : rightRoom) > 320) side = -side;
+  const desired = pinned ? (count === 1 ? 510 : 450) : inside ? (count === 1 ? 480 : 415) : 260;
+  const distance = Math.min(desired, side > 0 ? rightRoom : leftRoom);
+  assert(distance > 0, 'No walkable flank for ' + cover.id);
+  const margin = pinned ? Math.min(300, distance * .6) : Math.min(140, distance / 3);
+  return { count, side, clearX: side > 0 ? right + distance : cover.x - distance, margin };
+}
+// Leave the gap between two nearby guards through a clear, level exit.
+// Prefer the short way out and never dodge towards a rock or a closed gate.
+function evasionSide(level, state) {
+  if (Math.abs(state.feet - level.world.floorY) > 2) return 0;
+  const near = state.actors.filter(a => a.active && a.alive && a.disposition === 'hostile' &&
+    Math.abs(a.y - state.feet) < 45 && Math.abs(a.x - state.x) < 190);
+  if (!near.some(a => a.x < state.x) || !near.some(a => a.x > state.x)) return 0;
+  const closed = level.authoredScene.objectives.flatMap(objective => objective.sites)
+    .filter(site => site.opensGateIds?.length && !state.sites.some(item => item.id === site.id && item.complete));
+  return [-1, 1].map(side => ({ side, gap: Math.max(...near.map(a => side * (a.x - state.x))) }))
+    .sort((a, b) => a.gap - b.gap)
+    .find(({ side, gap }) => {
+      const end = state.x + side * Math.max(210, gap + 100);
+      const lo = Math.min(state.x, end), hi = Math.max(state.x, end);
+      return lo >= 100 && hi <= level.world.width - 100 &&
+        !level.world.covers.some(c => c.x <= hi && c.x + c.width >= lo) &&
+        !closed.some(site => site.x >= lo && site.x <= hi);
+    })?.side ?? 0;
+}
+async function evade(page, state, side) {
+  const direction = side > 0 ? 'KeyD' : 'KeyQ';
+  await page.keyboard.down(direction);
+  try {
+    await page.keyboard.down('KeyS');
+    try {
+      await page.keyboard.press('Space');
+      await page.waitForFunction(({ x, side, started }) => {
+        const node = document.querySelector('[data-hunt-native-x]');
+        return !node || Number(node.getAttribute('data-hunt-native-health')) <= 0 ||
+          (Number(node.getAttribute('data-hunt-native-x')) - x) * side >= 145 ||
+          Number(node.getAttribute('data-hunt-native-elapsed')) >= started + .75;
+      }, { x: state.x, side, started: state.elapsed }, { timeout: 45000 });
+    } finally { await page.keyboard.up('KeyS'); }
+  } finally { await page.keyboard.up(direction); }
+}
 async function fight(page, actorIds, level) {
   const started = (await field(page)).elapsed;
   let previousX = null, previousTargetHealth = null;
+  let evasions = 0, lastEvasion = -Infinity, crossings = 0;
   const engaged = new Set(actorIds), escapeAttempts = new Map();
   const coverAt = (x, feet) => level.world.covers.find(cover =>
     feet >= cover.y && feet <= cover.y + cover.height + 24 &&
@@ -234,12 +368,16 @@ async function fight(page, actorIds, level) {
     // A melee guard stops before reaching the hunter. Leave enough distance
     // for the guard's centre to clear the rock too; never repeat an unbounded
     // reposition whose destination still satisfies its own trigger.
-    const clearX = target.x < cover.x ? Math.max(100, cover.x - 260)
-      : Math.min(level.world.width - 100, cover.x + cover.width + 260);
+    const exit = chapter ? coverFlank(level, cover, state, target, count) : {
+      clearX: target.x < cover.x ? Math.max(100, cover.x - 260)
+        : Math.min(level.world.width - 100, cover.x + cover.width + 260),
+    };
+    const { clearX } = exit;
     console.log('Combat reposition:', JSON.stringify({ cover: cover.id, target: target.id, reason, from: state.x, to: clearX }));
     await walkTo(page, clearX);
     await advanceObserved(page, .55);
     previousX = null; previousTargetHealth = null;
+    return exit;
   };
   const canHeal = await page.locator('[data-amengi-era]').getAttribute('data-amengi-era') === 'present';
   await page.keyboard.press('Digit1');
@@ -247,11 +385,28 @@ async function fight(page, actorIds, level) {
     for (let attempt = 0; attempt < 340; attempt++) {
       // Stop before reading: protocol/render latency must not keep the hunter
       // running through a target while the controller decides its next action.
-      await page.keyboard.up('KeyQ'); await page.keyboard.up('KeyD');
+      // Chapter movements always release in finally. Avoid two empty protocol trips on every frame.
+      if (!chapter) { await page.keyboard.up('KeyQ'); await page.keyboard.up('KeyD'); }
       let state = await field(page);
       assert(state.health > 0, 'Pilot died during a real fight');
       let target = candidates(state)[0];
       if (!target) return;
+      if (chapter && Math.abs(state.feet - target.y) > 64) {
+        const platform = level.world.platforms.find(p => Math.abs(target.y - p.y) <= 2 &&
+          target.x >= p.x && target.x <= p.x + p.width);
+        if (platform) {
+          // A patrol on an upper gallery cannot be reached from the ground.
+          await reachSite(page, { x: platform.x + platform.width / 2, y: platform.y, id: target.id }, level);
+          continue;
+        }
+        const ledge = level.world.platforms.find(p => Math.abs(state.feet - p.y) <= 2 &&
+          state.x >= p.x && state.x <= p.x + p.width);
+        if (ledge && target.y === level.world.floorY && target.x >= ledge.x && target.x <= ledge.x + ledge.width) {
+          await walkTo(page, target.x < ledge.x + ledge.width / 2 ? ledge.x - 80 : ledge.x + ledge.width + 80);
+          await advanceObserved(page, .65);
+          continue;
+        }
+      }
       if (attempt % 8 === 0) console.log('Combat observation:', JSON.stringify({ playerX: state.x, facing: state.facing, health: state.health, elapsed: state.elapsed, focus: state.focus, target }));
       assert(state.elapsed - started < 85, `Combat did not resolve: ${JSON.stringify(target)}`);
       const playerCover = coverAt(state.x, state.feet), targetCover = coverAt(target.x, target.y);
@@ -260,8 +415,28 @@ async function fight(page, actorIds, level) {
         continue;
       }
       if (targetCover) {
-        await escapeCover(targetCover, target, state, 'target-inside');
+        const exit = await escapeCover(targetCover, target, state, 'target-inside');
         const lureStarted = (await field(page)).elapsed;
+        if (chapter) {
+          const { side, margin } = exit;
+          await page.waitForFunction(({ id, edge, side, margin, started }) => {
+            const node = document.querySelector('[data-hunt-native-x]');
+            if (!node || Number(node.getAttribute('data-hunt-native-health')) <= 0) return true;
+            const guard = JSON.parse(node.getAttribute('data-hunt-authored-actors')).find(item => item.id === id);
+            return !guard?.alive || !guard.active || (guard.x - edge) * side >= margin ||
+              Number(node.getAttribute('data-hunt-native-elapsed')) >= started + 5.5;
+          }, { id: target.id, edge: side > 0 ? targetCover.x + targetCover.width : targetCover.x,
+            side, margin, started: lureStarted }, { timeout: 60000 });
+          const lured = await field(page);
+          assert(lured.health > 0, 'Pilot died while drawing a guard out of cover');
+          const guard = lured.actors.find(item => item.id === target.id && item.active && item.alive);
+          console.log('Observed flank:', JSON.stringify({ from: state.x, x: lured.x, guard: guard?.x, side, margin }));
+          if (exit.count === 2) {
+            const remaining = candidates(lured);
+            assert(!remaining.length || remaining.some(actor => !coverAt(actor.x, actor.y)), 'No exposed target after bounded lure');
+          }
+          continue;
+        }
         await page.waitForFunction(({ covers, engagedIds, started }) => {
           const node = document.querySelector('[data-hunt-native-x]');
           if (!node || Number(node.getAttribute('data-hunt-native-health')) <= 0) return true;
@@ -279,29 +454,50 @@ async function fight(page, actorIds, level) {
         assert(!remaining.length || remaining.some(actor => !coverAt(actor.x, actor.y)), 'No exposed target after bounded lure');
         continue;
       }
+      const exitSide = chapter && evasions < 3 && state.elapsed - lastEvasion > 2
+        ? evasionSide(level, state) : 0;
+      if (exitSide) {
+        lastEvasion = state.elapsed;
+        evasions++;
+        console.log('Avoiding encirclement:', JSON.stringify({ x: state.x, side: exitSide }));
+        await evade(page, state, exitSide);
+        previousX = null; previousTargetHealth = null;
+        continue;
+      }
       const direction = target.x >= state.x ? 'KeyD' : 'KeyQ';
       const gap = Math.abs(target.x - state.x);
       // Leave room for target movement between the last public observation and
       // the keyboard event, especially when an injured guard retreats.
-      const approachRange = 45;
+      const approachRange = chapter ? 65 : 45;
       const sign = direction === 'KeyD' ? 1 : -1;
-      if (gap > approachRange) {
+      // Once a boss has followed us out far enough, pass it on foot so the
+      // next pursuit leads away from the rock. Keep the same movement timeout.
+      const boss = chapter && level.authoredScene.actors.find(a => a.id === target.id && a.boss);
+      const pass = !!boss && crossings < 2 && gap < 340 && Math.abs(target.y - state.feet) < 45 &&
+        level.world.covers.some(cover => {
+          const edge = sign > 0 ? cover.x : cover.x + cover.width;
+          const limit = sign > 0 ? boss.patrol.maxX : boss.patrol.minX;
+          const room = (edge - target.x) * sign;
+          return limit >= cover.x && limit <= cover.x + cover.width && room >= 180 && room <= 430;
+        });
+      if (gap > approachRange || pass) {
+        if (pass) crossings++;
         const stuck = previousX !== null && Math.abs(state.x - previousX) < 4 && target.health === previousTargetHealth;
         await page.keyboard.down(direction);
         if (stuck) await page.keyboard.down('Space');
         // Follow the moving target until ordinary melee range. The bounded
         // movement window permits a fresh decision if an obstacle intervenes.
         try {
-          await page.waitForFunction(({ targetId, sign, range, started }) => {
+          await page.waitForFunction(({ targetId, sign, range, started, pass }) => {
             const node = document.querySelector('[data-hunt-native-x]');
             if (!node || Number(node.getAttribute('data-hunt-native-health')) <= 0) return true;
             const actor = JSON.parse(node.getAttribute('data-hunt-authored-actors') ?? '[]')
               .find(item => item.id === targetId && item.alive && item.active);
             if (!actor) return true;
             const delta = actor.x - Number(node.getAttribute('data-hunt-native-x'));
-            return Math.abs(delta) <= range || delta * sign < 0 ||
+            return (pass ? delta * sign < -30 : Math.abs(delta) <= range || delta * sign < 0) ||
               Number(node.getAttribute('data-hunt-native-elapsed')) >= started + 1;
-          }, { targetId: target.id, sign, range: approachRange, started: state.elapsed }, { timeout: 45000 });
+          }, { targetId: target.id, sign, range: approachRange, started: state.elapsed, pass }, { timeout: 45000 });
         } finally {
           await page.keyboard.up(direction);
           if (stuck) await page.keyboard.up('Space');
@@ -326,14 +522,15 @@ async function fight(page, actorIds, level) {
       }
       // Re-read the distance after turning. Overlapping bodies can straddle the
       // hunter's centre, so a centre-sign veto would cancel valid close strikes.
-      const strike = await field(page), liveTarget = strike.actors.find(actor => actor.id === target.id && actor.alive && actor.active);
+      const strike = chapter && state.facing === strikeSign ? state : await field(page), liveTarget = strike.actors.find(actor => actor.id === target.id && actor.alive && actor.active);
       assert(strike.health > 0, 'Pilot died before a melee input');
       if (liveTarget && Math.abs(liveTarget.x - strike.x) <= 150 &&
           !coverAt(strike.x, strike.feet) && !coverAt(liveTarget.x, liveTarget.y)) {
         console.log('Combat input J:', JSON.stringify({ target: target.id, playerX: strike.x, facing: strike.facing,
           targetX: liveTarget.x, health: liveTarget.health, elapsed: strike.elapsed }));
         await page.keyboard.press('KeyJ');
-        await advanceObserved(page, .55);
+        // Count the input round trip against the wait, using only the game's clock.
+        await advanceObserved(page, .55, chapter ? strike.elapsed : undefined);
       }
       if (canHeal && state.health < 48) await page.keyboard.press('KeyH');
       previousX = state.x; previousTargetHealth = target.health;
@@ -343,6 +540,23 @@ async function fight(page, actorIds, level) {
 }
 async function reachSite(page, site, level) {
   const current = await field(page);
+  // A ground site can be closer to the rim than half the hunter's width.
+  // Walking to its centre then leaves part of the body on the platform.
+  // Clear the lip, observe the landing and approach the site from below.
+  if (chapter && site.y === level.world.floorY && current.feet < site.y - 26) {
+    const ledge = level.world.platforms.find(p => Math.abs(current.feet - p.y) <= 2 &&
+      current.x > p.x - 36 && current.x < p.x + p.width + 36 &&
+      site.x >= p.x - 64 && site.x <= p.x + p.width + 64);
+    if (ledge) {
+      const exit = site.x < ledge.x + ledge.width / 2 ? ledge.x - 90 : ledge.x + ledge.width + 90;
+      console.log('Stepping off platform:', JSON.stringify({ id: site.id, from: current.x, exit, to: site.x }));
+      await walkTo(page, exit);
+      await page.waitForFunction(y => {
+        const node = document.querySelector('[data-hunt-native-y]');
+        return node && Math.abs(Number(node.getAttribute('data-hunt-native-y')) + 58 - y) <= 2;
+      }, site.y, { timeout: 45000 });
+    }
+  }
   if (site.y < level.world.floorY - 30 && Math.abs(current.feet - site.y) > 26) {
     const platform = level.world.platforms.find(item => Math.abs(item.y - site.y) < 2 && site.x >= item.x && site.x <= item.x + item.width);
     assert(platform, `No authored platform for ${site.id}`);
@@ -370,7 +584,7 @@ async function reachSite(page, site, level) {
     return node && Math.abs(Number(node.getAttribute('data-hunt-native-y')) + 58 - y) <= 24;
   }, site.y, { timeout: 45000 });
 }
-async function playRoute(page, missionKey, capturePrefix) {
+async function playRoute(page, missionKey, capturePrefix, checkpoints = []) {
   const levels = await page.locator('#qa-amengi-levels').evaluate(node => JSON.parse(node.textContent));
   const level = levels[missionKey], observations = [];
   await openHunt(page, missionKey);
@@ -378,6 +592,21 @@ async function playRoute(page, missionKey, capturePrefix) {
   for (const objective of level.authoredScene.objectives) {
     console.log('Playing:', missionKey, objective.id, objective.action);
     if (objective.action === 'defeat') await fight(page, objective.targetActorIds, level);
+    else if (objective.action === 'escort') {
+      assert(checkpoints.length >= 2, 'Missing authored convoy checkpoints');
+      for (const x of checkpoints) {
+        const state = await field(page);
+        const guards = state.actors.filter(a => a.active && a.alive && a.disposition === 'hostile' &&
+          a.x <= x + 300).map(a => a.id);
+        if (guards.length) await fight(page, guards, level);
+        await walkTo(page, x + 80);
+        await page.waitForFunction(x => {
+          const node = document.querySelector('[data-hunt-escort-convoy-x]');
+          return node && Number(node.getAttribute('data-hunt-escort-convoy-x')) >= x &&
+            Number(node.getAttribute('data-hunt-escort-integrity')) > 0;
+        }, x, { timeout: 90000 });
+      }
+    }
     else {
       for (const site of objective.sites) {
         // Clear an actual threatening actor before approaching a guarded site.
@@ -398,6 +627,7 @@ async function playRoute(page, missionKey, capturePrefix) {
           const node = document.querySelector('[data-hunt-authored-sites]');
           return node && JSON.parse(node.getAttribute('data-hunt-authored-sites')).some(item => item.id === id && item.complete);
         }, site.id, { timeout: 90000 });
+        if (objective.sitePolicy === 'any') break;
       }
     }
     await page.waitForFunction(id => (document.querySelector('[data-hunt-authored-completed]')?.getAttribute('data-hunt-authored-completed') ?? '').split(',').includes(id), objective.id, { timeout: 20000 });
@@ -583,6 +813,122 @@ try {
     }
     finally { await context.close(); }
   }, 'route');
+  // Keep the longer two-sortie qualification separately selectable from the single-route jobs.
+  await run('P02 chain from a fresh journal through the workshop to the cisterns', async () => {
+    const { page, context } = await pageFor('', { width: 1100, height: 900 });
+    const workshop = page.locator('[data-amengi-select="AME-P-M02"]');
+    const cisterns = page.locator('[data-amengi-select="AME-P-M03"]');
+    try {
+      await page.locator('[data-amengi-start="AME-P-M01"]').waitFor();
+      const baseline = await saved(page);
+      assert.deepEqual(baseline.amengiCampaignV1?.completedMissionIds ?? [], []);
+      assert.equal(await workshop.getAttribute('data-amengi-unlocked'), 'false');
+      assert.equal(await cisterns.getAttribute('data-amengi-unlocked'), 'false');
+
+      const prerequisite = await playRoute(page, 'AME-P-M01', '11-p02-prerequisite');
+      const first = (await saved(page)).amengiCampaignV1;
+      assert.deepEqual(first.completedMissionIds, ['AME-P-M01']);
+      assert.equal(await workshop.getAttribute('data-amengi-unlocked'), 'true');
+      assert.equal(await cisterns.getAttribute('data-amengi-unlocked'), 'false');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('[data-amengi-start="AME-P-M02"]').waitFor();
+      assert.deepEqual((await saved(page)).amengiCampaignV1, first);
+
+      const evidence = await playRoute(page, 'AME-P-M02', '12-p02');
+      const after = await saved(page), progress = after.amengiCampaignV1;
+      const steps = ['AME-P-M02-step-01', 'AME-P-M02-step-02', 'AME-P-M02-step-03', 'AME-P-M02-step-04', 'AME-P-M02-step-05'];
+      assert.deepEqual(evidence.observations.map(item => item.id), steps);
+      assert(Math.abs(evidence.observations[1].position.feet - 396) <= 24, 'Workshop must be reached on its raised platform');
+      assert.equal(evidence.receipt.report.outcome, 'success');
+      assert.deepEqual(evidence.receipt.report.completedObjectiveIds, [...steps, 'AME-P-M02-extract']);
+      assert.equal(progress.ownerCreatedAt, baseline.createdAt);
+      assert.equal(progress.activeRun, null);
+      assert.equal(progress.runSequence, 2);
+      assert.deepEqual(progress.completedMissionIds, ['AME-P-M01', 'AME-P-M02']);
+      assert.deepEqual(progress.receipts.map(item => [item.missionKey, item.sequence]), [['AME-P-M01', 1], ['AME-P-M02', 2]]);
+      assert.deepEqual(progress.receipts[0], prerequisite.receipt);
+      assert.notEqual(prerequisite.receipt.runId, evidence.receipt.runId);
+      assert.equal(progress.records['AME-P-M02'].attempts, 1);
+      for (const field of ['profile', 'appearance', 'loadout', 'inventory', 'settings', 'spaceRoutesV159']) assert.deepEqual(after[field], baseline[field], field);
+
+      assert.equal(await cisterns.getAttribute('data-amengi-unlocked'), 'true');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      const next = page.locator('[data-amengi-start="AME-P-M03"]');
+      await next.waitFor();
+      assert.equal(await next.isEnabled(), true);
+      assert.deepEqual((await saved(page)).amengiCampaignV1, progress);
+      await capture(page, '13-p03-unlocked', true);
+      return { ...evidence, prerequisite, seededPresentMissions: 0, reloadedNextMission: 'AME-P-M03' };
+    } catch (error) {
+      console.log('P02 chain final observation:', await field(page).catch(() => null));
+      await capture(page, 'p02-chain-failure', true).catch(() => {}); throw error;
+    }
+    finally { await context.close(); }
+  }, 'continuation');
+  if (chapter) await run(chapter + ' native controls, return and campaign reload', async () => {
+    const { page, context } = await pageFor('', { width: 1100, height: 900 });
+    const memory = chapter.startsWith('A'), number = Number(chapter.slice(1));
+    const next = number === 10 ? null : targetKey.slice(0, -2) + String(number + 1).padStart(2, '0');
+    const card = key => page.locator('[data-amengi-select="' + key + '"]');
+    const start = key => page.locator('[data-amengi-start="' + key + '"]');
+    const prefix = (memory ? 'memory-' : 'present-') + chapter.toLowerCase();
+    const ids = (era, count) => Array.from({ length: count }, (_, n) => 'AME-' + era + '-M' + String(n + 1).padStart(2, '0'));
+    const expected = memory ? [...ids('P', 7), ...ids('A', number - 1)] : ids('P', number - 1);
+    try {
+      await start('AME-P-M01').waitFor();
+      const initial = await saved(page);
+      assert.deepEqual(initial.amengiCampaignV1?.completedMissionIds ?? [], []);
+      await page.goto(url + '?prepare', { waitUntil: 'domcontentloaded' });
+      const { prepared, objectives, checkpoints } = await page.evaluate(() => JSON.parse(document.body.textContent));
+      assert.deepEqual(prepared, expected);
+      assert.equal(objectives.at(-1), targetKey + '-extract');
+      await page.goto(url + (memory ? '?memory=1' : ''), { waitUntil: 'domcontentloaded' });
+      await start(targetKey).waitFor();
+      assert.equal(await start(targetKey).isEnabled(), true);
+      const baseline = await saved(page), history = baseline.amengiCampaignV1;
+      assert.equal(baseline.createdAt, initial.createdAt);
+      assert.deepEqual(history.completedMissionIds, expected);
+      assert.equal(history.records[targetKey], undefined);
+      assert.equal(history.activeRun, null);
+      assert.deepEqual(history.receipts.map(item => item.missionKey), expected);
+      if (next) assert.equal(await card(next).getAttribute('data-amengi-unlocked'), 'false');
+      const evidence = await playRoute(page, targetKey, prefix, checkpoints);
+      const after = await saved(page), progress = after.amengiCampaignV1;
+      assert.equal(progress.ownerCreatedAt, initial.createdAt);
+      assert.equal(progress.activeRun, null);
+      assert.equal(progress.runSequence, expected.length + 1);
+      assert.deepEqual(progress.completedMissionIds, [...expected, targetKey]);
+      assert.deepEqual(progress.receipts.slice(0, -1), history.receipts);
+      assert.equal(progress.records[targetKey].attempts, 1);
+      assert.equal(evidence.receipt.sequence, progress.runSequence);
+      assert.equal(evidence.receipt.missionKey, targetKey);
+      assert.equal(evidence.receipt.report.outcome, 'success');
+      assert(evidence.receipt.report.elapsedSeconds > 0);
+      assert.deepEqual(evidence.receipt.report.completedObjectiveIds, objectives);
+      assert.deepEqual(evidence.observations.map(item => item.id), objectives.slice(0, -1));
+      for (const key of ['profile', 'appearance', 'loadout', 'inventory', 'settings', 'spaceRoutesV159'])
+        assert.deepEqual(after[key], baseline[key], key);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await card(targetKey).waitFor();
+      assert.deepEqual((await saved(page)).amengiCampaignV1, progress);
+      if (next) {
+        assert.equal(await card(next).getAttribute('data-amengi-unlocked'), 'true');
+        assert.equal(await start(next).isEnabled(), true);
+      } else {
+        await card(targetKey).click();
+        assert.equal(await start(targetKey).isEnabled(), true);
+        assert.equal(await start(targetKey).innerText().then(t => t.toLowerCase()), 'reprendre ce passage');
+      }
+      await capture(page, prefix + '-reloaded', true);
+      console.log('AMENGI_CHAPTER_RETURN', JSON.stringify({ targetKey, prepared, objectives, next,
+        elapsed: evidence.receipt.report.elapsedSeconds, reload: true }));
+      return { ...evidence, preparedPrerequisites: prepared, reloadedNextMission: next, actualChaptersPlayed: [targetKey] };
+    } catch (error) {
+      console.log('Chapter failure:', targetKey, await field(page).catch(() => null));
+      await capture(page, prefix + '-failure', true).catch(() => {});
+      throw error;
+    } finally { await context.close(); }
+  }, 'chapter');
 } finally {
   report.missingAssets = [...new Set(report.missingAssets)];
   await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2));

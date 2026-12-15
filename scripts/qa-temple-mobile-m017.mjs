@@ -22,7 +22,7 @@ const output = resolve(process.env.M017_TOUCH_OUTPUT ?? "outputs/qa-temple-mobil
 const viewport = { width: 393, height: 852 };
 const report = {
   source: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
-  admission: "Earlier chapters and V90 are completed by their production reducers. V70 has its starting state and no receipt.",
+  admission: "Earlier chapters are prepared by their production reducers. V90 pauses at observe before the triad-first Temple. V70 starts with no receipt.",
   input: "Chromium mobile emulation with real touch contacts from DevTools Protocol.",
   viewport, checks: [], pageErrors: [], passed: false,
 };
@@ -79,7 +79,13 @@ try {
   await boot();
   assert.equal(await page.evaluate(() => matchMedia("(pointer: coarse)").matches), true);
   assert.equal((await saved()).soloV70.receipts.length, 0);
+  const physicalFrame = s => ({
+    phase: s.phase, room: s.room, roomEnteredAt: s.roomEnteredAt, tick: s.tick, attempts: s.attempts, x: s.player.x, y: s.player.y,
+    walked: s.walked, health: s.health, drone: s.drone.mode, age: s.drone.age,
+  });
+  let previous = null;
   let lastPhase = "";
+  report.valveSamples = 0;
   for (let index = 0; index < 5200; index++) {
     let state = await read();
     if (state.riteAdmission?.threshold) break;
@@ -90,8 +96,21 @@ try {
       state = await read();
       report.checks.push({ phase: state.phase, room: state.room, tick: state.tick });
     }
+    const frame = physicalFrame(state);
+    if (previous && frame.room === 8 && previous.room === 8 && frame.phase === "drone" &&
+        frame.attempts === previous.attempts && frame.tick > previous.tick) {
+      const limit = (frame.tick - previous.tick) * 3.5 + 0.1;
+      assert(Math.abs(frame.x - previous.x) <= limit && frame.walked - previous.walked <= limit,
+        "The chamber must not push a hunter through a platform edge " + JSON.stringify({ previous, frame }));
+      report.valveSamples++;
+    }
+    previous = frame;
     const alert = scene.getByRole("alert");
-    if (await alert.isVisible()) throw Error(await alert.innerText());
+    if (await alert.isVisible()) {
+      const last = (await saved()).soloV70.checkpoint;
+      report.refusal = { stored: physicalFrame(last), displayed: frame };
+      throw Error(await alert.innerText());
+    }
     const action = templeInput({ ...state, previousJump: held.has("jump"),
       previousInteract: held.has("interact"), previousCommand: held.has("blade") });
     const next = [];
@@ -111,6 +130,7 @@ try {
   assert.equal(proof.sealedEnergy.positions.length, 3);
   assert.equal(proof.threshold.positions.length, 3);
   assert.ok(parseSaveImport(exportSave(qualified)).save);
+  assert(report.valveSamples > 0, "Observe the chamber between consecutive input samples.");
   report.receipts = qualified.soloV70.receipts.map(receipt => receipt.id);
   report.proof = proof;
   await shot("01-seuil-du-temple");

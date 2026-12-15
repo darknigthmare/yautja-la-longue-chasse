@@ -1,9 +1,9 @@
 "use client";
 
 import { LastLooksPanel, useLastLooksAvailable } from "./LastLooksPanel";
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { SaveGame } from "./types";
-import { BLOODED_ROOMS, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
+import { BLOODED_ROOMS, bloodedAttackDelayM017, bloodedEncounterV174, bloodedHuntRecordM017, inspectBloodedTempleV174, templePassageLaneV174, type TempleActionV174, type TempleCommandV174 } from "./systems/bloodedTempleV174";
 import { shipAcquisitionAuthorityV161 } from "./systems/shipReceiptV161";
 import styles from "./BloodedTempleV174.module.css";
 import TempleArenaV205 from "./TempleArenaV205";
@@ -32,6 +32,47 @@ export function BloodedHuntReportM017({ record }: { record: ReturnType<typeof bl
   </div>;
 }
 
+/** Keyed by the journal revision. An unrelated rerender must not restart the tell.
+ * On resume keep the balance. Reopening the dossier gives a full visible warning. */
+function AttackWarningM017({ delay, suspended, onImpact }: {
+  delay: number; suspended: boolean; onImpact: () => boolean;
+}) {
+  const remaining = useRef(delay);
+  const [seconds, setSeconds] = useState(Math.ceil(delay / 1000));
+  const impact = useEffectEvent(() => !suspended && onImpact());
+  useEffect(() => {
+    if (suspended || remaining.current <= 0) return;
+    let previous = Date.now();
+    function resync() { previous = Date.now(); }
+    const timer = window.setInterval(() => {
+      const now = Date.now();
+      // Never catch up after a sleeping tab, a blurred window or a long frame.
+      const delta = Math.min(250, Math.max(0, now - previous));
+      previous = now;
+      if (document.hidden || !document.hasFocus()) return;
+      remaining.current = Math.max(0, remaining.current - delta);
+      setSeconds(Math.ceil(remaining.current / 1000));
+      if (!remaining.current) {
+        if (impact()) window.clearInterval(timer);
+        else {
+          // A refused write leaves the journal unchanged. Give the player
+          // a new warning instead of leaving this encounter stuck at zero.
+          remaining.current = delay;
+          setSeconds(Math.ceil(delay / 1000));
+        }
+      }
+    }, 100);
+    document.addEventListener("visibilitychange", resync);
+    window.addEventListener("focus", resync);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", resync);
+      window.removeEventListener("focus", resync);
+    };
+  }, [suspended, delay]);
+  return <span role="timer" data-temple-impact-seconds={seconds}>Impact dans {seconds} s</span>;
+}
+
 export default function BloodedTempleV174({ save, suspended, onCommand, onClose }: Props) {
   const lastLooksAvailable = useLastLooksAvailable();
   const temple = inspectBloodedTempleV174(save.bloodedTempleV174, save.createdAt);
@@ -50,6 +91,7 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
     huntRecord?.hunts.find(hunt => hunt.role === role)?.hunter;
   const hunter = "hunter" in room ? nameFor(room.hunter) : null;
   const encounter = state?.version === 2 ? bloodedEncounterV174(view) : null;
+  const attackDelay = bloodedAttackDelayM017(view, state?.version);
   const deadline = view.deadline;
   useEffect(() => {
     if (deadline === null) return;
@@ -57,7 +99,7 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
     return () => window.clearInterval(timer);
   }, [deadline]);
   function act(action: TempleActionV174) {
-    if (suspended) return;
+    if (suspended) return false;
     setClock(Date.now());
     const result = onCommand({ action, expectedRevision: state?.events.length ?? 0 });
     setFeedback(result.notice);
@@ -65,6 +107,7 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
       const hit = action === "strike" && (state?.version === 2 ? view.supportReady : view.guarded);
       setGesture({ action, hit, room: view.room });
     }
+    return result.ok;
   }
   const button = (action: TempleActionV174, label: string, disabled = false) => (
     <button type="button" className="ghost-button" data-blooded-action={typeof action === "string" ? action : "mark-" + action.mark}
@@ -131,6 +174,8 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
         <p className={styles.report}>
           <span>Preuves des chasseurs · {view.proofs.length}/3</span>
           <span>Endurance · {view.vitality}/3</span>
+          {attackDelay !== null && <AttackWarningM017 key={state?.events.length} delay={attackDelay}
+            suspended={suspended} onImpact={() => act("xeno-impact")} />}
           {deadline !== null && <span>Purge · {Math.max(0, Math.ceil((deadline - clock) / 1000))} s</span>}
         </p>
         <TempleArenaV205 roomName={room.name} purge={deadline !== null}
@@ -143,7 +188,7 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           sealedPassage={view.room === 0 && !view.plate}
           woundedWaiting={view.room === 5 && !view.carriesWounded}
           mechanism={{ column: 2, lane: room.lane, done: view.prepared }} passageLane={templePassageLaneV174(view)}
-          threat={"hunter" in room ? { lane: room.lane, attack: encounter?.attack ?? null, opening,
+          threat={"hunter" in room ? { lane: room.lane, attack: encounter?.attack ?? null, opening, impact: action === "xeno-impact",
             condition: view.enemy === 0 ? "mort" : currentGesture?.hit ? "touché" : undefined } : null} />
         <div className={styles.floor} role="img" aria-label={"Voie " + (view.lane + 1) + ", position " + (view.column + 1) + " sur 6"}>
           {[0, 1].flatMap(lane => Array.from({ length: 6 }, (_, column) => {
@@ -161,6 +206,7 @@ export default function BloodedTempleV174({ save, suspended, onCommand, onClose 
           }))}
         </div>
         {opening && encounter && view.vitality > 0 && <p className={styles.opening} aria-live="polite">
+          {attackDelay !== null && "Réagis avant l’impact ou recule. "}
           {opening === "supported" ? (encounter.fighter === "joueur" ? "L’appui est en place. Frappe dans l’ouverture."
             : `${hunter ?? encounter.fighter} est au poste de frappe. Donne le signal.`)
             : opening === "covered" ? `Place l’appui de ${nameFor(encounter.support) ?? encounter.support} pendant l’ouverture.`

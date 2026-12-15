@@ -338,13 +338,36 @@ export function earthContractTargetV1(contract: EarthFieldContract): string {
   return D.contracts.beasts[contract.id]?.label ?? contract.hunt?.target ?? contract.goals[contract.goals.length - 1]?.label ?? contract.title;
 }
 
+/** The register sends the hunter to copy evidence, never to hunt the
+ * archaeologist or the terminal. Preserve the hunt's normal checkpoint slots. */
+function evidenceRoute(contract: EarthFieldContract): MissionDefinition["earthEvidenceV1"] {
+  if (contract.id !== "T-CT-09C" && contract.id !== "T-CT-15B") return undefined;
+  const last = contract.goals.at(-1);
+  if (!last?.window || contract.goals.length < 2) throw Error("Incomplete Earth evidence route " + contract.id);
+  const marker = (goal: EarthFieldContract["goals"][number]) => ({
+    x: D.world.headWidth + (goal.at.x + .5) * D.world.columnWidth,
+    y: (goal.at.lane === 2 ? FLOOR_Y : D.world.laneY[goal.at.lane]) - 36,
+    label: goal.action,
+  });
+  return {
+    scans: contract.goals.slice(0, -1).map(marker), interaction: marker(last),
+    window: { ...last.window, secondsPerTurn: D.secondsPerTurn }, report: last.report,
+  };
+}
+
 /** A field contract as a level, built from its own tiles, hazards, goals and target. */
 export function createEarthContractActionV1(contractId: string, argosDuel = false): EarthRealtimeLevelV1 | null {
   const contract = earthFieldContract(contractId, argosDuel || contractId === EARTH_ARGOS_CONTRACT_ID);
   if (!contract) return null;
   return cached(`contract|${contract.id}|${contract.argosDuel ? 1 : 0}`, () => {
     const newYork = contract.id === EARTH_NEW_YORK_SKINNER_CONTRACT_ID_V1;
-    const spec = newYork ? {
+    const evidence = evidenceRoute(contract);
+    const mine = contract.id === "T-CT-09C";
+    const spec = evidence ? {
+      ...D.contracts, waves: [], speciesLabels: {},
+      terrain: { ...D.contracts.terrain, material: mine ? "metal" : "stone", platformMaterial: mine ? "metal" : "stone",
+        climbable: "ladder", deck: { ...D.contracts.terrain.deck, mudDepth: 0 } },
+    } : newYork ? {
       ...D.contracts, hostMissionId: 'volcano-bad-blood',
       terrain: { ...D.contracts.terrain, material: 'metal', platformMaterial: 'metal', climbable: 'ladder',
         deck: { ...D.contracts.terrain.deck, mudDepth: 0 } },
@@ -362,7 +385,7 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
         label: hazard.label, periodTurns: hazard.period, active: hazard.active,
       })),
     }));
-    const target = earthContractTargetV1(contract);
+    const target = evidence ? (mine ? "Feuillet du Patient" : "Copies des pilleurs") : earthContractTargetV1(contract);
     const argos = contract.id === EARTH_ARGOS_CONTRACT_ID;
     const text: MissionText = {
       title: `${contract.id} · ${contract.title}`, subtitle: fill(spec.text.subtitle, { region: contract.region }), location: contract.region,
@@ -379,6 +402,27 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
       roster: rosterFor(spec, species, beast ? { ...labels, [beast.species]: beast.label } : labels, beast?.species),
       backdrop: spec.backdrops.byRegion[contract.region] ?? spec.backdrops.default,
     };
+    if (evidence) {
+      mission.earthEvidenceV1 = evidence;
+      const proof = (kind: ObjectiveKind, label: string, description: string, targetCount = 1) => ({
+        id: id + "-" + kind, kind, label, description, targetCount, required: true, honorBonus: 0,
+      });
+      mission.objectives = [
+        proof("scan", mine ? "Localiser le dossier" : "Protéger les gravures",
+          "À pied, utilise le scanner sur chaque repère dans cet ordre. " + evidence.scans.map(s => s.label).join(" · "), evidence.scans.length),
+        proof("recover", evidence.interaction.label, evidence.window.label + " Utilise la commande Interagir au repère."),
+        proof("extract", spec.objectives.extract!.label, spec.objectives.extract!.description),
+      ];
+      level.backdrop = mine
+        ? { variant: "ship-hull", palette: { bulkhead: "#141b1c", rib: "#343f40", conduit: "#606a5c", emergency: "#c97b38" } }
+        : { variant: "natural-cavern" };
+      const material = mine ? "reserve-metal" : "carved-stone";
+      level.materials = { ledge: material, cover: material, ground: mine ? "cave-basalt" : material };
+      // These intervals are signals of activity, never damage from a civilian.
+      level.world.hazards = level.world.hazards.map(hazard => ({ ...hazard,
+        damagePerSecond: 0, movementMultiplier: 1, noisePerSecond: 0, revealsCloak: false }));
+      return finishLevel(spec, mission, level, [mine ? "Station d’écoute ARGOS" : "Hanne Lund · civile à préserver"]);
+    }
     if (newYork) {
       // These zones are optical cameras. Electrical power gates their alarm;
       // standing in the field never inflicts the old host's electrical damage.
@@ -444,7 +488,12 @@ export function earthArgosActionOutcomeV1(result: HuntOutcome | null | undefined
 export function earthContractActionOutcomeV1(result: HuntOutcome | null | undefined, contractId: string,
   choices: Record<string, string> = {}): EarthContractActionResultV1 {
   const contract = earthFieldContract(contractId, contractId === EARTH_ARGOS_CONTRACT_ID);
-  const stage = result?.outcome === "success" ? "archived"
+  // A generic success alone cannot prove a sequence of observations or the return.
+  const evidence = contract && evidenceRoute(contract);
+  const completed = new Set(result?.completedObjectiveIds ?? []);
+  const confirmed = !evidence || createEarthContractActionV1(contractId)?.mission.objectives
+    .every(objective => completed.has(objective.id));
+  const stage = result?.outcome === "success" && confirmed ? "archived"
     : contract?.argosDuel && diedIn(result) ? "captured" : "withdrawn";
   return { mission: "contract", contractId, stage, choices: stage === "archived" ? { ...choices } : {} };
 }
@@ -724,6 +773,12 @@ export function settleEarthRealtimeV1(value: unknown, access: EarthOkavangoAcces
 export function earthRealtimeDebriefV1(receipt: EarthRealtimeResultV1): DebriefText {
   if (receipt.mission === "okavango") return D.okavango.text.debrief[receipt.outcome];
   if (receipt.mission === "argos") return D.argos.text.debrief[receipt.outcome];
+  if (receipt.stage === "archived" && receipt.contractId === "T-CT-09C") {
+    return { title: "Le feuillet du Patient", body: "La copie est revenue avec toi. Le terminal d’ARGOS reste intact. Confie le feuillet au registre du clan." };
+  }
+  if (receipt.stage === "archived" && receipt.contractId === "T-CT-15B") {
+    return { title: "Les gravures du Mustang", body: "Les copies des pilleurs ont disparu. La paroi sacrée demeure. Hanne Lund a gardé ses notes." };
+  }
   return D.contracts.text.debrief[receipt.stage];
 }
 

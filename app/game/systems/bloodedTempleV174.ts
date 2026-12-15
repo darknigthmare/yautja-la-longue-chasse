@@ -18,7 +18,7 @@ export const BLOODED_ROOMS = [
 
 type Hunter = "joueur" | "pisteur" | "garde";
 export type TempleStage = "council" | "temple" | "mark" | "complete";
-const ACTIONS = ["present", "left", "right", "lane", "interact", "guard", "dodge", "signal", "strike",
+const ACTIONS = ["present", "left", "right", "lane", "interact", "guard", "dodge", "signal", "strike", "xeno-impact",
   "next", "retry", "clear-mark", "seal-mark", "return-tools", "celebrate-cohort", "visit-quietly", "greet-witness", "present-hunt-record"] as const;
 type ActionKind = (typeof ACTIONS)[number];
 export type TempleActionV174 = ActionKind | { mark: number };
@@ -77,7 +77,15 @@ export function bloodedEncounterV174(view: TempleViewV174) {
   return { fighter: place.hunter, support: place.support, attack: place.attacks[place.attacks.length - view.enemy] };
 }
 
-function step(view: TempleViewV174, event: Event, version: BloodedTempleV174["version"]) {
+/** Only an exposed hunter in the challenged lane can draw a live attack.
+ * V1 journals keep their untimed protocol. No encounter runs while the dossier is closed. */
+export function bloodedAttackDelayM017(view: TempleViewV174, version: BloodedTempleV174["version"] | undefined) {
+  if (version !== 2 || view.vitality <= 0 || view.guarded || view.supportReady ||
+      view.column !== 3 || view.lane !== BLOODED_ROOMS[view.room].lane || !bloodedEncounterV174(view)) return null;
+  return 6000;
+}
+
+function step(view: TempleViewV174, event: Event, version: BloodedTempleV174["version"], previousAt: number) {
   const { action, at } = event;
   if (view.stage === "complete") {
     if (!view.ceremony && (action === "celebrate-cohort" || action === "visit-quietly")) {
@@ -129,6 +137,12 @@ function step(view: TempleViewV174, event: Event, version: BloodedTempleV174["ve
   const place = BLOODED_ROOMS[view.room];
   const atMechanism = view.column === 2 && view.lane === place.lane;
   const atTension = view.column === 3 && view.lane === place.lane;
+  if (action === "xeno-impact") {
+    // Replay the single consequence, never the wall time spent outside the game.
+    const delay = bloodedAttackDelayM017(view, version);
+    if (delay === null || at - previousAt < delay) return reject("La créature n’a pas atteint la triade.");
+    return accepted({ ...view, vitality: view.vitality - 1 });
+  }
   if (action === "lane") {
     if (view.column > 2 && view.column < 5) return reject("Change de voie devant les mécanismes ou près de la sortie.");
     return accepted({ ...view, lane: 1 - view.lane, guarded: false, supportReady: false });
@@ -217,7 +231,7 @@ export function inspectBloodedTempleV174(value: unknown, owner: string) {
     const action = canonicalAction(event.action);
     if (!action || !Number.isSafeInteger(event.at) || event.at < previousAt || event.at > 8640000000000000) return empty("invalid-save");
     const parsed = { action, at: event.at };
-    const result = step(view, parsed, version);
+    const result = step(view, parsed, version, previousAt);
     if (!result.ok) return empty("invalid-save");
     view = result.view;
     previousAt = parsed.at;
@@ -295,7 +309,7 @@ export function advanceBloodedTempleV174(save: SaveGame, command: TempleCommandV
   }
   const event = { action, at };
   const version = current.state?.version ?? 2;
-  const result = step(current.view, event, version);
+  const result = step(current.view, event, version, events.at(-1)?.at ?? Date.parse(save.createdAt));
   if (!result.ok) return result;
   const bloodedTempleV174: BloodedTempleV174 = { version, owner: save.createdAt, events: [...events, event] };
   let prologue = save.prologue;
@@ -321,5 +335,8 @@ export function advanceBloodedTempleV174(save: SaveGame, command: TempleCommandV
   return { ok: true as const, update: { bloodedTempleV174, prologue },
     notice: action === "return-tools" ? "Les témoins reconnaissent ta marque Blooded."
       : action === "present-hunt-record" ? "Le témoin a reçu les trois prises de la triade."
+        : action === "xeno-impact" ? (result.view.vitality > 0
+          ? "Le Xénomorphe a touché le trio. Endurance restante · " + result.view.vitality + " sur 3."
+          : "La triade décroche. Reformez-vous à l’entrée de la salle.")
         : result.view.vitality < current.view.vitality ? "Le Xénomorphe repousse le trio." : "Geste consigné." };
 }

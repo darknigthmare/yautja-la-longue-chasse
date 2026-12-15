@@ -46,14 +46,21 @@ try {
   page.setDefaultTimeout(30000);
   const scene = page.locator("[data-blooded-temple-v174]");
   const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+  async function openNavigation(player) {
+    await player.locator("[data-homeworld-viewport]").waitFor({ timeout: 90000 });
+    const wheel = player.locator("[data-homeworld-hub] [data-action-wheel-v201]");
+    const hub = wheel.locator(":scope > button[aria-expanded]");
+    if (await hub.getAttribute("aria-expanded") !== "true") await hub.click();
+    await wheel.getByRole("button", { name: "Navigation", exact: true }).click();
+  }
   async function openTemple(page = primaryPage) {
+    await page.bringToFront();
     await page.locator("[data-campaign-menu]").waitFor({ timeout: 90000 });
     const campaign = page.locator('[data-menu-section="campaign"]');
     if (await campaign.isVisible()) await campaign.click();
     await page.locator('[data-menu-action="continue"]').click();
     await page.locator("[data-campaign-session]").waitFor({ timeout: 90000 });
-    await page.locator("[data-homeworld-viewport]").waitFor({ timeout: 90000 });
-    await page.getByRole("button", { name: "Navigation", exact: true }).click();
+    await openNavigation(page);
     await page.locator("[data-open-quatza-homeworld]").click({ timeout: 30000 });
     await page.locator("[data-open-blooded-temple-v174]").click();
     await page.locator("[data-blooded-temple-v174]").scrollIntoViewIfNeeded();
@@ -79,11 +86,31 @@ try {
     await act("right");
     if ("hunter" in room) {
       await scene.locator('[data-blooded-ally="' + room.support + '"]').waitFor();
+      if (index === 1) {
+        // Let the creature act without any player command. Then finish the usual three duels.
+        await page.bringToFront();
+        const prior = (await read()).bloodedTempleV174;
+        const delay = temple.bloodedAttackDelayM017(temple.inspectBloodedTempleV174(prior, prior.owner).view, prior.version);
+        assert.ok(delay > 0);
+        await scene.locator("[data-temple-impact-seconds]").waitFor();
+        await page.waitForFunction(({ key, count }) =>
+          JSON.parse(localStorage.getItem(key)).bloodedTempleV174.events.length > count,
+          { key, count: prior.events.length }, { timeout: delay + 15000 });
+        const after = (await read()).bloodedTempleV174;
+        assert.equal(after.events.length, prior.events.length + 1);
+        assert.equal(after.events.at(-1).action, "xeno-impact");
+        assert.ok(after.events.at(-1).at - prior.events.at(-1).at >= delay);
+        const hit = temple.inspectBloodedTempleV174(after, after.owner);
+        assert.equal(hit.view.vitality, 2);
+        assert.deepEqual(hit.view.proofs, []);
+        report.autonomousImpact = { room: room.name, vitality: hit.view.vitality, delay };
+      }
       for (const [wave, attack] of room.attacks.entries()) {
         await page.locator('[data-blooded-opening="telegraph"][data-blooded-attack="' + attack + '"]').waitFor();
         assert.equal(await scene.locator('[data-blooded-action="signal"]').isEnabled(), false);
         await act(attack === "charge" ? "guard" : "dodge");
         await page.locator('[data-blooded-opening="covered"]').waitFor();
+        assert.equal(await scene.locator("[data-temple-impact-seconds]").count(), 0);
         await act("signal");
         const placed = scene.locator('[data-blooded-ally="' + room.support + '"][data-blooded-ally-column="3"]');
         await placed.waitFor();
@@ -135,6 +162,7 @@ try {
   alternate.on("pageerror", error => report.errors.push(error.message));
   report.ceremonies = [];
   for (const [player, action, choice] of [[page, "celebrate-cohort", "cohort"], [alternate, "visit-quietly", "quiet"]]) {
+    await player.bringToFront();
     if (player === alternate) {
       await player.goto("http://127.0.0.1:4217");
       await openTemple(player);
@@ -160,16 +188,14 @@ try {
     await court.screenshot({ path: resolve(output, "reconnaissance-" + choice + ".png"), animations: "disabled" });
     report.ceremonies.push({ choice, witness: true, resumedAt: 1 });
   }
-  await page.getByRole("button", { name: "Revenir au dossier", exact: true }).click();
+  await page.bringToFront();
+  await scene.getByRole("button", { name: "Revenir au dossier", exact: true }).click();
   await page.locator("[data-open-blooded-temple-v174]").waitFor();
   await page.locator('[data-blooded-hunt-record="witnessed"]').waitFor();
-  const close = page.getByRole("button", { name: "Retour", exact: true });
+  const close = page.locator("[data-clan-chronicle]").getByRole("button", { name: "Retour", exact: true });
   await close.click();
-  await page.locator("[data-homeworld-viewport]").waitFor();
-  const nav = page.getByRole("button", { name: "Navigation", exact: true });
-  const shipyard = page.getByRole("button", { name: "Chantier naval · inspection", exact: true });
-  if (!(await shipyard.isVisible())) await nav.click();
-  await shipyard.click();
+  await openNavigation(page);
+  await page.getByRole("button", { name: "Chantier naval · inspection", exact: true }).click();
   const dock = page.locator('[data-ship-acquisition="v89"]');
   await dock.waitFor();
   await dock.screenshot({ path: resolve(output, "chantier-naval.png"), animations: "disabled" });

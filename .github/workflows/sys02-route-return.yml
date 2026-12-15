@@ -64,6 +64,7 @@ on:
       - "app/game/SpaceRouteIncidentBattleHandoffV1.tsx"
       - "app/game/GameClient.tsx"
       - "app/game/SpaceRoutesPanelV159.tsx"
+      - "tests/space-route-progress-sys02.test.mjs"
       - "tests/space-route-return-sys02.test.mjs"
       - "tests/space-route-hull-sys02.test.mjs"
       - "tests/space-hull-supply-r1d.test.mjs"
@@ -294,6 +295,7 @@ jobs:
       - name: SYS-02 reversed route, safe thrust, durable return and SSR
         run: >-
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/space-route-progress-sys02.test.mjs
           tests/space-route-return-sys02.test.mjs
           tests/space-route-hull-sys02.test.mjs
           tests/space-hull-supply-r1d.test.mjs

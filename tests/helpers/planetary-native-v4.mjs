@@ -22,6 +22,7 @@ export * from './systems/planetaryExpeditionV1';
 export * from './systems/planetaryExpeditionV2';
 export * from './systems/planetaryExpeditionV3';
 export * from './systems/planetaryExpeditionV4';
+export { PLANETARY_DESTINATIONS_V1 } from './systems/planetaryDestinationsV1';
 export * from './systems/planetaryRegionsV2';
 export * from './systems/planetaryFaunaV3';
 export * from './systems/planetaryFaunaV4';

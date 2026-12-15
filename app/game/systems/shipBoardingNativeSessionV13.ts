@@ -1,4 +1,5 @@
 import type { WorldBlueprint, WorldRect } from "./worldBlueprints";
+import { overlapsSolidPlatform, resolvePlatformMotion } from "./platformCollision";
 import { huntInsertionLineOfSight, type HuntInsertionState } from "./huntInsertion";
 import { freeBoardingCaptiveV10, type BoardingCaptiveActorV10 } from "./shipBoardingCaptivesV10";
 import type { BoardingEscapeInputV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
@@ -16,6 +17,8 @@ export interface BoardingNativeSessionV13 {
 export interface BoardingNativeInputV13 extends BoardingEscapeInputV2 {
   /** Renunciation is possible only before physically arming the console. */
   cancelSabotage?: boolean;
+  /** Return the current casualty to a real support, without healing or boarding. */
+  dropPassenger?: boolean;
   /** Retry a refused durable event; acceptance still leaves an explicit pause. */
   retryCheckpoint?: boolean;
 }
@@ -186,34 +189,50 @@ export function commandBoardingNativePassengersV13(
     freeBoardingCaptiveV10(onDeck, actors.player, actors.world, actors.brokenPillarIds);
   }
   // A simultaneous hatch interaction must observe the release on this tick.
-  let next = projectBoardingNativeEscapeV13(escape, actors);
+  const next = projectBoardingNativeEscapeV13(escape, actors);
   if (input.recallCrew) for (const member of actors.insertion.companions) {
     if (member.status === "active") member.order = "follow";
   }
   const crew = next.crewV6?.map(actor => ({ ...actor }));
   const captives = next.captivesV10?.map(actor => ({ ...actor }));
-  let carrying = !!crew?.some(actor => actor.status === "carried") ||
-    !!captives?.some(actor => actor.status === "carried");
-  if (input.carryCrew) {
-    if (carrying) next = { ...next, event: "Tu portes déjà un blessé. Ramène-le au sas avant d'en prendre un autre." };
-    else {
-      const passenger = crew?.find(actor => actor.status === "downed" &&
-        actors.insertion.companions.some(member => member.id === actor.id && nativePickupReachV13(member, actors)));
-      if (passenger) { passenger.status = "carried"; carrying = true; }
+  const carriedCrew = crew?.some(actor => actor.status === "carried");
+  const carriedCaptive = captives?.some(actor => actor.status === "carried");
+  if (!input.dropPassenger && (input.carryCrew || input.carryCaptive)) {
+    if (!carriedCrew && !carriedCaptive) {
+      const member = input.carryCrew && crew?.find(actor => actor.status === "downed" &&
+        actors.insertion.companions.some(body => body.id === actor.id && nativePickupReachV13(body, actors)));
+      const passenger = member || (input.carryCaptive && captives?.find(actor => actor.status === "downed" &&
+        actors.boardingCaptivesV10?.some(body => body.id === actor.id && nativePickupReachV13(body, actors))));
+      if (passenger) {
+        passenger.status = "carried";
+        next.event = "Tu portes un blessé. Ramène-le au sas ou dépose-le sur un appui stable.";
+      }
+    } else if (carriedCrew && input.carryCaptive || carriedCaptive && input.carryCrew) {
+      next.event = "Tu portes déjà un blessé. Dépose-le ou embarque-le avant d’en prendre un autre.";
     }
   }
-  if (input.carryCaptive) {
-    if (carrying) next = { ...next, event: "Tu portes déjà un blessé. Ramène-le au sas avant d'en prendre un autre." };
-    else {
-      const passenger = captives?.find(actor => actor.status === "downed" &&
-        actors.boardingCaptivesV10?.some(captive => captive.id === actor.id && nativePickupReachV13(captive, actors)));
-      if (passenger) { passenger.status = "carried"; carrying = true; }
+  // Test the attached casualty's own footprint. At the lip of a catwalk the
+  // wider hunter can still be grounded while a narrower body has no support.
+  function drop(body: NativeBodyV13): "carried" | "downed" {
+    const { player, world } = actors;
+    if (!player.grounded || player.climbing || Math.abs(player.velocityX) >= 1 ||
+        Math.abs(player.velocityY) >= 1 || overlapsSolidPlatform(body, world.platforms) ||
+        !resolvePlatformMotion(body, body, world.platforms, world.floorY).grounded) {
+      next.event = "Impossible de déposer le blessé ici. Immobilise-toi sur un appui stable.";
+      return "carried";
     }
+    body.velocityX = 0;
+    body.velocityY = 0;
+    next.event = "Blessé déposé. Il reste sur ce pont et doit encore rejoindre le sas.";
+    return "downed";
   }
   const atHatch = boardingNativeAtHatchV13(actors);
   for (const passenger of crew ?? []) {
     const body = actors.insertion.companions.find(member => member.id === passenger.id)!;
-    if (passenger.status === "carried") Object.assign(body, boardingNativeCarriedPoseV13(body, actors.player, actors.world));
+    if (passenger.status === "carried") {
+      Object.assign(body, boardingNativeCarriedPoseV13(body, actors.player, actors.world));
+      if (input.dropPassenger) { passenger.status = drop(body); continue; }
+    }
     if (atHatch && input.interact && (passenger.status === "active" || passenger.status === "carried") &&
         nativePassengerAtHatchV13(body, actors)) passenger.status = "embarked";
     if (atHatch && input.leaveCrew && passenger.status !== "embarked") {
@@ -226,6 +245,7 @@ export function commandBoardingNativePassengersV13(
     if (passenger.status === "carried") {
       const { x, y, velocityX, velocityY, grounded } = boardingNativeCarriedPoseV13(body, actors.player, actors.world);
       Object.assign(body, { x, y, velocityX, velocityY, grounded });
+      if (input.dropPassenger) { passenger.status = drop(body); continue; }
     }
     if (atHatch && input.interact && (passenger.status === "freed" || passenger.status === "carried") &&
         nativePassengerAtHatchV13(body, actors)) passenger.status = "embarked";

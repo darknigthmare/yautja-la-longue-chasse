@@ -88,6 +88,19 @@ test("Passengers stay distinct from completed embarkations, even when folded", (
   assert.match(render(sample({ ...home, progress: home.hatchAtV13 }, { interact: true })), /aria-label="Fermeture du sas"/);
 });
 
+test("Drop names the one carried passenger and is unavailable during a paused return", () => {
+  const carrying = { ...home, crewV6: [{ id: "karhek", status: "downed", health: 0 }],
+    captivesV10: [{ id: "barge-ecorcheuse-captive-01", status: "carried", health: 0 }] };
+  assert.match(render(carrying), /data-native-intent="drop-passenger">Déposer · Captif de la soute/);
+  assert.doesNotMatch(render(carrying), /data-native-intent="carry-(crew|captive)"/);
+  assert.match(render(carrying, { paused: true }), /<button[^>]*disabled[^>]*data-native-intent="drop-passenger"/);
+  assert.equal(hud.heldInput(new Map([["dropPassenger", new Set(["pulse"])]])).dropPassenger, true);
+  const dropped = render({ ...carrying, captivesV10: [{ ...carrying.captivesV10[0], status: "downed" }] });
+  assert.doesNotMatch(dropped, /data-native-intent="drop-passenger"/);
+  assert.match(dropped, /data-native-intent="carry-crew"/);
+  assert.match(dropped, /data-native-intent="carry-captive"/);
+});
+
 test("One held boost gives thrust and releasing it preserves an independent hold", () => {
   const sealed = { ...home, hatchSealed: true, hatchSeconds: home.hatchRequiredSeconds };
   const held = new Map([["sprint", new Set(["pointer:2"])]]);

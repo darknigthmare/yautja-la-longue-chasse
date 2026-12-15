@@ -44,6 +44,13 @@ function crawlerSheet(): HTMLImageElement | null {
   return crawlerSheetImage.complete && crawlerSheetImage.naturalWidth > 0 ? crawlerSheetImage : null;
 }
 
+// The engine samples the length of the *next* rest as soon as the
+// patrol leaves a waypoint. Only its arrival (within 2 world px, as in
+// stepTempleActorsM017) means the actor has actually stopped walking.
+function atPatrolStopM017(actor: TempleActorM017) {
+  return actor.mode === "patrol" && Math.abs(actor.patrol[actor.target] - actor.x) < 2;
+}
+
 /** Body scale of the procedural fallback (about 60 px long before scaling). */
 const SCALE = 1.9;
 /** Procedural fallback body (the first M017 shapes), origin at the feet. */
@@ -51,7 +58,9 @@ function drawFallbackBodyM017(ctx: CanvasRenderingContext2D, s: Pick<SoloV70Stat
     const { x, y, facing, mode } = actor;
     const dead = mode === "dead";
     const crouch = mode === "windup" ? 6 : mode === "strike" ? -4 : 0;
-    const wobble = reducedMotion || dead ? 0 : Math.sin((s.tick + x) / 5) * 1.5;
+    const still = dead || reducedMotion || atPatrolStopM017(actor);
+    const walking = !still && (mode === "patrol" || mode === "stalk" || mode === "flee");
+    const wobble = still ? 0 : Math.sin((s.tick + x) / 5) * 1.5;
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(SCALE, SCALE);
@@ -60,7 +69,7 @@ function drawFallbackBodyM017(ctx: CanvasRenderingContext2D, s: Pick<SoloV70Stat
     // Legs: three pairs of resin hooks.
     ctx.strokeStyle = dead ? "#4a4640" : "#2c2a24"; ctx.lineWidth = 3;
     if (!dead) for (let i = -1; i <= 1; i++) {
-      const lx = i * 12, lift = Math.sin((s.tick / 3) + i) * (mode === "patrol" || mode === "stalk" || mode === "flee" ? 3 : 0);
+      const lx = i * 12, lift = walking ? Math.sin(s.tick / 3 + i) * 3 : 0;
       ctx.beginPath(); ctx.moveTo(lx, -12 + crouch); ctx.lineTo(lx - 8, -4 - lift); ctx.lineTo(lx - 12, 0); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(lx, -12 + crouch); ctx.lineTo(lx + 8, -4 + lift); ctx.lineTo(lx + 12, 0); ctx.stroke();
     }
@@ -90,7 +99,7 @@ export function drawTempleActorBodiesM017(ctx: CanvasRenderingContext2D, s: Solo
   set.actors.forEach((actor, i) => {
     if (!image) { drawFallbackBodyM017(ctx, s, actor, reducedMotion); return; }
     const { x, y, facing, mode } = actor;
-    const frame = L.frames.indexOf(templeCrawlerFrameM017(mode, s.tick + i * 7, reducedMotion, mode === "patrol" && actor.pauseTicks > 0));
+    const frame = L.frames.indexOf(templeCrawlerFrameM017(mode, s.tick + i * 7, reducedMotion, atPatrolStopM017(actor)));
     const arc = mode === "strike" && !reducedMotion ? Math.sin(Math.min(1, actor.modeTicks / TEMPLE_ACTORS_DATA_M017.decision.strikeTicks) * Math.PI) : 0;
     ctx.save();
     // Contact shadow, thinner while the lunge is in the air.
