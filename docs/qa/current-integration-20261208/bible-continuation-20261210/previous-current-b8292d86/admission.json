@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-15T04:37:18Z",
+  "baseCommit": "bcde34cf4f2a69bbd674cf9efd339c9ecd350272",
+  "sourceCommit": "b8292d86cac5ae0e105597432bbea21d0112c335",
+  "sourceTree": "42b05555d2d8e106b24dc9bbd6129f31ed8e7251",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9205,
+    "entryBytes": 3618036614,
+    "bytes": 1776020,
+    "gitBlob": "16fb0778646c278d0734c6528632eda3821aff52",
+    "sha256": "c69fa98898f090f7740765e9204fbba3e2b5e8dab2165c5f785597dc962d02a6"
+  },
+  "officialProduction": {
+    "workflowRunId": 49463484211,
+    "jobId": 152266109480,
+    "artifactId": 16843908385,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b8292d86/generator-receipt.json"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "7df140f30d35822f4d19104f1a2bbbb577c430e9",
+    "inventoryGitBlob": "afd798715a30b3a717ab4053c03cd2babce8fc46",
+    "changedRows": 31,
+    "unchangedRows": 9153,
+    "added": 21,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-7df140f3/",
+  "sourceChanges": "Intégration de l’abordage en temps réel avec les PR #342, #344 et #345 de main. Les lieux des îles et l’atlas sont conservés.",
+  "publicationChanges": "Review and inventory only. No change to the reviewed inputs.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}
