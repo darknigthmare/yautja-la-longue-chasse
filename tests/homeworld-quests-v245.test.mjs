@@ -137,7 +137,9 @@ function clearNearQuarry(run, radius = 680) {
       && enemy.phase === 'pursuit' && gap < 380 && Math.abs(error) < .2;
     const closing = !regroup && (blocked || gap > enemy.radius + 65) && Math.abs(error) < .22;
     const escaping = regroup || !blocked && gap < enemy.radius + 20;
-    const threat = foes.some(foe => (run.shelterPilot ? foe.phase === 'strike' && !foe.strikeHit : foe.phase === 'windup' && foe.phaseTicks <= 6) && H.huntShapeContainsV242(H.huntAttackShapeV242(foe), run.state));
+    const shards = run.shelterPilot && run.state.huntsV242.zones[zoneId].regionalCombatV243?.hazards
+      .some(h => h.kind === 'shards' && h.phase === 'active' && !h.hit && H.huntShapeContainsV242(h.shape, run.state));
+    const threat = shards || foes.some(foe => (run.shelterPilot ? foe.phase === 'strike' && !foe.strikeHit : foe.phase === 'windup' && foe.phaseTicks <= 6) && H.huntShapeContainsV242(H.huntAttackShapeV242(foe), run.state));
     run.step({ ...idle, throttle: escaping ? -1 : closing ? 1 : 0, steer: Math.abs(error) > .06 ? Math.sign(error) : 0,
       brake: !(closing || escaping), melee: !blocked && Math.abs(error) < .35 && (!run.shelterPilot || gap <= enemy.radius + 108),
       ranged: !blocked && Math.abs(error) < .2 && run.state.energy >= (run.shelterPilot ? 54 : 76),
@@ -187,6 +189,8 @@ function walk(run, points, combat = false) {
   for (const target of points) {
     let remaining = 15000, stalled = 0, corrections = 0;
     const exact = run.surfacePilot && !combat;
+    const origin = run.state, span = distance(origin, target);
+    const follow = run.shelterPilot && combat && span > 1200 && I.activeInstanceZoneV241(origin)?.kind === 'elite-wilds';
     // Close local waypoints before changing direction at a corridor corner.
     // Exterior road markers tolerate the wider arrival radius.
     while (distance(run.state, target) > (combat ? 12 : exact ? 9 : 46) && remaining-- > 0) {
@@ -196,7 +200,11 @@ function walk(run, points, combat = false) {
           walk(run, localRoute(run, target), combat); continue;
         }
       }
-      const desired = Math.atan2(target.y - run.state.y, target.x - run.state.x);
+      // Follow each long segment up close so a small heading error cannot
+      // carry the walker hundreds of units off the checked path.
+      const t = follow ? Math.min(1, (distance(origin, run.state) + 360) / span) : 1;
+      const desired = Math.atan2(target.y + (origin.y - target.y) * (1 - t) - run.state.y,
+        target.x + (origin.x - target.x) * (1 - t) - run.state.x);
       const error = Math.atan2(Math.sin(desired - run.state.heading), Math.cos(desired - run.state.heading));
       const stopping = exact && distance(run.state, target) <= 5 + run.state.speed ** 2 / (2 * 240);
       const aligned = Math.abs(error) < .15 && !stopping;
