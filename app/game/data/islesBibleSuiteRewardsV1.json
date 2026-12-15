@@ -1,0 +1,42 @@
+{
+ "note": "Récompenses et matériaux des Îles (suite de la Bible, 13 décembre 2026, ISLES_SUITE_REWARDS_20261213.md). Os et cuir de la faune, composants de la technologie humaine, fragments de l'autel comptés. Améliorations des repaires : 3 niveaux, coûts croissants (x1,8 environ), chaque niveau ajoute un service ; un repaire ouvert (découvert ou gagné) est une destination du vaisseau (service voyage, niveau 0).",
+ "stockCap": 999,
+ "fragmentsTotal": 50,
+ "drops": {
+  "note": "Par classe de faune (islesLivingWorldV1.json `fauna.*.class`) : `bone` et `leather` garantis, `extra` chance d'une unité de plus de chaque. `blade` : cuir en plus pour une mise à mort à la lame (peau intacte). Légendaire : tout x `legendaryFactor`. Une mise à mort fautive ne rapporte rien.",
+  "animals": {
+   "apex": {"bone": 3, "leather": 3, "extra": 0.5},
+   "prédateur": {"bone": 2, "leather": 2, "extra": 0.4},
+   "gros gibier": {"bone": 1, "leather": 2, "extra": 0.3},
+   "petit gibier": {"bone": 0, "leather": 1, "extra": 0.3},
+   "venimeux": {"bone": 1, "leather": 0, "extra": 0.5},
+   "oiseau": {"bone": 0, "leather": 0, "extra": 0},
+   "bétail": {"bone": 0, "leather": 0, "extra": 0},
+   "dressé": {"bone": 0, "leather": 0, "extra": 0},
+   "nuisible": {"bone": 0, "leather": 0, "extra": 0}
+  },
+  "speciesClass": {"requin": "apex", "alligator": "apex", "crocodile": "apex", "ours": "apex", "ours-polaire": "apex", "lion": "apex", "puma": "prédateur", "loup": "prédateur", "panthere": "prédateur", "anaconda": "prédateur", "python": "prédateur", "sanglier": "gros gibier", "cerf": "gros gibier", "ragondin": "petit gibier", "tortue": "petit gibier"},
+  "bladeLeather": 1,
+  "legendaryFactor": 2,
+  "people": {
+   "note": "Seul un humain armé porte de la technologie utile ; un désarmé ne donne rien. Les enfants (lycéen, enfant) ne sont jamais des proies : rien, jamais.",
+   "armed": {"components": 1, "extra": 0.35},
+   "specialists": {"components": 2, "extra": 0.5},
+   "specialistTypes": ["soldat-argos", "argos", "mercenaire", "chasseur-engage", "garde-securite-privee", "militaire"],
+   "never": ["lyceen", "enfant"]
+  }
+ },
+ "upgrades": {
+  "note": "Coût de chaque niveau d'un repaire (os, cuir, composants) et le service qu'il ajoute. Niveau 0 : le repaire ouvert, service voyage (si le vaisseau s'y pose).",
+  "levels": [
+   {"level": 1, "cost": {"bone": 4, "leather": 4, "components": 2}, "service": "heal", "label": "Soin : se soigner entièrement au repaire"},
+   {"level": 2, "cost": {"bone": 8, "leather": 7, "components": 5}, "service": "recharge", "label": "Recharge : batterie, plasma et munitions pleines"},
+   {"level": 3, "cost": {"bone": 14, "leather": 12, "components": 9}, "service": "trophies", "label": "Trophées : un socle de plus dans la salle et le vaisseau vient plus vite", "trophySlots": 1, "shipCallFactor": 0.75}
+  ],
+  "serviceLabels": {"travel": "Voyage", "heal": "Soin", "recharge": "Recharge", "trophies": "Trophées"}
+ },
+ "reveal": {
+  "note": "`revealMap` dévoile les zones de l'île de la mission ; `from` : îles vues de plus (du cratère d'Ember, tout l'archipel : « * »).",
+  "from": {"ember": ["*"]}
+ }
+}

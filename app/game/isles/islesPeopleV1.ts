@@ -5,10 +5,12 @@
  * the hunter come alive; who was killed is remembered for twenty game minutes, everything else is forgotten.
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
 import {visibleIslesCompanionTargetV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
+import {islesVerticaliteRegardFactorV1, type IslesVerticaliteRegardV1} from "./islesVerticaliteV1";
 import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
   type IslesShotContactV3, type IslesShotTargetV3 } from "./islesShotContactV3";
 import {islesPersonPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {islesCoverDamageFactorV2, islesTeamSearchAngleV2, islesTeamSearchSlotV2, type IslesPeopleReactionsV2} from "./islesActorSensesV2";
 import {islesFindCoverV1, islesSearchLeadV1, islesShoutHeardV1, type IslesPeopleReactionsV1, type IslesPeopleShoutV1} from "./islesPeopleTacticsV1";
 
 /** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
@@ -179,6 +181,9 @@ export interface IslesPeopleRulesV1 {
   /** Reactions of Story ISLES-IA-ANIM (flinch, cover, cries, cowering, search lead, rival tactics); off when absent
    * (islesPeopleWithReactionsV1 of islesPeopleTacticsV1 switches them on). */
   reactionsV1?: IslesPeopleReactionsV1;
+  /** Second pass (Story ISLES-IA-ANIM-2): cover takes part of a ranged blow, armed searchers share the ground by sectors;
+   * off when absent (islesPeopleWithReactionsV2 of islesActorSensesV2). */
+  reactionsV2?: IslesPeopleReactionsV2;
 }
 
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
@@ -205,7 +210,9 @@ export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanio
    * admits a generic health contact, never a guessed head/biomask contact. */
   shotTargetV3?: IslesShotTargetV3;
   /** Id of the vehicle the hunter stands on: from inside a closed vehicle nobody sees its roof. */
-  riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[] }
+  riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[];
+  /** How people look upwards at a perched hunter (islesVerticaliteV1.json `regardHaut`, ISLES-VERTICALITE); absent: as on the ground. */
+  regardHaut?: IslesVerticaliteRegardV1 }
 
 export type IslesPeopleRoleV1 = "civil" | "armed";
 export type IslesPeoplePeriodV1 = "day" | "night";
@@ -612,10 +619,11 @@ function stroll(c: StepContext, p: IslesPersonV1, reach: number, speed: number):
  * (somebody on their guard looks all around), and with a clear line between the eyes and the body. */
 function perceives(c: StepContext, p: IslesPersonV1, range: number, dx: number, dz: number, d: number): boolean {
   const {t, player} = c;
-  if (d > range) return false;
+  const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
+  // Somebody who suspects nothing seldom looks up at a perched hunter (ISLES-VERTICALITE).
+  if (d > range * islesVerticaliteRegardFactorV1(player.regardHaut, p.y + t.eyeHeight, player.y, d, wary)) return false;
   // From inside a closed vehicle, its own roof is out of sight.
   if (p.aboard && !p.aboardOpen && player.riding === p.aboard) return false;
-  const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
   if (d > t.nearMeters && !wary && (Math.sin(p.yaw) * dx + Math.cos(p.yaw) * dz) / d < c.rules.perception.coneDot) return false;
   return clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, player.x, player.y + (player.aimHeight ?? t.targetHeight), player.z);
 }
@@ -688,7 +696,9 @@ function searching(c: StepContext, p: IslesPersonV1, speed: number): void {
     return;
   }
   const centerX = called ? alert.x : p.lastX, centerZ = called ? alert.z : p.lastZ;
-  const angle = c.random() * Math.PI * 2, far = Math.sqrt(c.random()) * (called ? Math.max(t.searchMeters, alert.searchRadius * t.responderSearchShare) : t.searchMeters);
+  // Second pass: armed searchers around the same point each take their own sector (the same draw of the generator).
+  const team = c.rules.reactionsV2 && p.armed && !called ? islesTeamSearchSlotV2(c.living, p, c.rules.reactionsV2.teamSearch) : null;
+  const angle = team ? islesTeamSearchAngleV2(team, c.random()) : c.random() * Math.PI * 2, far = Math.sqrt(c.random()) * (called ? Math.max(t.searchMeters, alert.searchRadius * t.responderSearchShare) : t.searchMeters);
   p.goalX = centerX + Math.sin(angle) * far; p.goalZ = centerZ + Math.cos(angle) * far; p.timer = t.searchLegSeconds;
 }
 
@@ -1162,7 +1172,9 @@ export function damageIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopl
   if (!target || target.dead) return {state, killed: false, honor: 0, fault: false, type: target?.type ?? null, label: target?.label ?? null};
   // A minor or a child is never wounded, whatever reaches it.
   if (rules.types[target.type]?.minor || islesPeopleChildV1(rules, target.type)) return {state, killed: false, honor: 0, fault: false, type: target.type, label: target.label};
-  const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, amount)), killed = health <= 0;
+  // Second pass: a body behind cover takes only part of a ranged blow.
+  const taken = rules.reactionsV2 ? Math.max(0, amount) * islesCoverDamageFactorV2(target.react, rules.reactionsV2.coverDamage, context.blade) : amount;
+  const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, taken)), killed = health <= 0;
   if (!killed) {
     const hit: IslesPersonV1 = {...target, health, struck: true};
     return {state: {...state, people: state.people.map(person => person === target ? hit : person)}, killed, honor: 0, fault: false, type: target.type, label: target.label};

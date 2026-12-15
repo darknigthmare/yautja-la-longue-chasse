@@ -66,7 +66,15 @@
  },
  "cableCar": {
   "note": "combat du téléphérique dans une cabine en mouvement (I-AN-23 ; I-MP-03 : « Vance attend le joueur dans une cabine du téléphérique en marche »). Ligne K1 de islesLivingWorldV1.json (téléphérique du mont Hollow, 2.6 → 2.2) ; vitesse, dimensions et arrêt en gare repris de `transports.telepherique`. Positions des combattants en repère de la cabine : `u` le long du câble, `v` en travers, niveau `floor` (dans la cabine, entre les parois) ou `roof` (sur le toit, sans parois : façon yautja, on s'agrippe au bord à moins de `gripMeters`). `fight` : la cabine s'arrête une fois, à `stopAtFraction` du trajet, pendant `stopSeconds` au plus (le moment fort : « la cabine s'arrête au-dessus du vide »), et balance. `fall` : chute sans dégât jusqu'à `safeMeters`, mortelle à `lethalMeters`.",
-  "line": "K1", "from": {"zone": "2.6", "height": 14}, "to": {"zone": "2.2", "height": 190}, "sagMeters": 18,
+  "line": "K1", "from": {"zone": "2.6", "height": 8}, "to": {"zone": "2.2", "height": 6}, "sagMeters": 18,
+  "route": {
+   "note": "Ligne K1 posée sur le relief (ISLES-BIBLE-SUITE ; ISLES_MONDE_VIVANT §2.6 « pylônes et câble qui montent vers le nord », §2.2 « gare du téléphérique (haute), pylônes du téléphérique »). La cabine se range au nord de la gare basse du parc (2.6-gare, quai à 8 m), passe le premier pylône de la Bible (2.6-pylone), franchit le col et se range au sud de la gare basse de la ligne haute du belvédère (quai à 6 m), qui sert de gare haute à K1. Les pylônes sont des portiques : deux jambes de part et d'autre du câble, la cabine passe entre elles. Chaque pylône est placé le plus loin possible (portée ≤ `maxSpanMeters`) en gardant `clearanceMeters` entre le plancher de la cabine et le sol ou la cime des arbres, sous la flèche de la portée (`sagRatio` × portée) ; hors de `stationMeters` autour des quais. À quai, le plancher de la cabine est à la hauteur du toit de la gare lu en `platform` (8 m et 6 m au-dessus de leur terrasse, `height` de `from`/`to`).",
+   "from": {"at": [20, -120], "platform": [12, -110]}, "to": {"at": [-143, 172], "platform": [-140, 160]},
+   "via": [{"zone": "2.6", "at": [20, -170]}],
+   "clearanceMeters": 10, "stationMeters": 30, "hangerMeters": 1.2, "sampleMeters": 2, "maxSpanMeters": 400, "sagRatio": 0.015,
+   "pylon": {"minMeters": 12, "maxMeters": 60, "maxLegMeters": 120, "legGapMeters": 9, "legHalfMeters": 0.9, "capMeters": 0.6, "beamMeters": 0.6, "color": "#5c6168"},
+   "grounds": ["grass", "mud", "rock", "snow", "sand", "savanna", "crop", "bush", "reed", "tree", "pine", "palm", "cactus", "deadtree", "jungle"]
+  },
   "speed": 6, "dwellSeconds": 30,
   "cabin": {"length": 5, "width": 3, "height": 3, "wallMargin": 0.3},
   "boardMeters": 2.5, "gripMeters": 0.6,

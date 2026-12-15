@@ -85,7 +85,7 @@ try {
   if (await shortcuts.getAttribute("open") === null) await shortcuts.locator("summary").click();
   await shortcuts.locator('[data-ship-shortcut="galaxy-map"]').click();
   await page.locator("[data-galaxy-v10-level]").waitFor();
-  const galaxy = page.locator(".galaxy-v10-breadcrumbs button").first();
+  const galaxy = page.locator('nav[aria-label="Position galactique"] button').first();
   if (await galaxy.isEnabled()) await galaxy.click();
   for (const label of [route.sector.name, route.system.name, route.body.name]) {
     await page.locator(".galaxy-v10-spatial-map button").filter({ hasText: label }).first().click();

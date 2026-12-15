@@ -152,6 +152,10 @@ export interface IslesBibleEffectsV1 {
   trophies: {kind: string; label: string; honor: number}[];
   /** The ship arrived at a lair: set the hunter there. */
   arrived: IslesHunterLairV1 | null;
+  /** Rewards of the side missions (Bible I-AN): fragments of the altar and components gained, lairs opened (ids of
+   * islesHunterTravelV1.json), trials unlocked, and the islands whose map a mission revealed. The mode hands them to
+   * applyIslesSuiteRewardV1 (islesBibleSuiteRewardsV1). */
+  fragments: number; components: number; lairs: string[]; trials: string[]; revealMap: string[];
 }
 
 /** What plays on screen. */
@@ -230,10 +234,17 @@ const CAST_NEAR_METERS = 300;
 const CAST_RING = 7;
 
 function emptyEffects(): IslesBibleEffectsV1 {
-  return {honor: 0, reputation: 0, faults: 0, alert: 0, alertAtLeast: 0, codex: [], honored: [], trophies: [], arrived: null};
+  return {honor: 0, reputation: 0, faults: 0, alert: 0, alertAtLeast: 0, codex: [], honored: [], trophies: [], arrived: null,
+    fragments: 0, components: 0, lairs: [], trials: [], revealMap: []};
 }
 
-function addEffects(into: IslesBibleEffectsV1, e: IslesStoryEffectsV2) {
+/** Adds effects; `island` is the island of the side mission that gave them (where `revealMap` reveals the map). */
+function addEffects(into: IslesBibleEffectsV1, e: IslesStoryEffectsV2, island?: string | null) {
+  into.fragments += Math.max(0, e.fragments ?? 0);
+  into.components += Math.max(0, e.components ?? 0);
+  if (e.lair && !into.lairs.includes(e.lair)) into.lairs.push(e.lair);
+  if (e.trial && !into.trials.includes(e.trial)) into.trials.push(e.trial);
+  if (e.revealMap && island && !into.revealMap.includes(island)) into.revealMap.push(island);
   into.honor += e.honor ?? 0;
   into.reputation += e.reputation ?? 0;
   if (e.fault) into.faults += 1;
@@ -393,7 +404,7 @@ export function stepIslesBibleRuntimeV1(rt: IslesBibleRuntimeV1, input: IslesBib
     else if (event.type === "highlight" || event.type === "objectiveLost" || event.type === "failed") notes.push(title + " · " + event.text);
     else if (event.type === "choiceAwaited") session.choice = {annex: event.annex, title, options: event.options};
     else if (event.type === "chosen") { session.choice = null; if (event.text) notes.push(title + " · " + event.text); }
-    else if (event.type === "effects") addEffects(effects, event.effects);
+    else if (event.type === "effects") addEffects(effects, event.effects, R.annexes.annexes.find(item => item.id === event.annex)?.island ?? null);
     else if (event.type === "done") { if (session.choice?.annex === event.annex) session.choice = null; notes.push("Mission annexe accomplie : " + title + (event.kept ? " (objectif tenu)" : "") + "."); }
   }
   if (session.choice && !annexes.active[session.choice.annex]) session.choice = null;

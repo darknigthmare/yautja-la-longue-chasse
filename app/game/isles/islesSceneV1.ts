@@ -6,7 +6,7 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Uint8BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, SphereGeometry, MeshPhongMaterial, DataTexture, RGBAFormat, Fog, Points, PointsMaterial, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
+  BackSide, DoubleSide, RingGeometry, SphereGeometry, MeshPhongMaterial, DataTexture, RGBAFormat, Fog, Points, PointsMaterial, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -20,6 +20,7 @@ import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./islesActorPoseV1";
 import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
+import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
@@ -42,6 +43,8 @@ import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
 import archipelagoData from "../data/islesArchipelagoV1.json";
+import verticaliteData from "../data/islesVerticaliteV1.json";
+import {islesVerticalitePropShapesV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
@@ -110,6 +113,8 @@ export interface IslesViewEntityV1 {
   /** Body pose of a person, an animal or a boss (islesActorPoseV1): eased, then applied by islesPoseRigV1. Absent: the
    * plain upright or lying body. */
   pose?: IslesBodyPoseV1;
+  /** 0..1 telegraph of a boss attack about to strike (islesActorSensesV2): a ring on the ground that grows and brightens. */
+  telegraph?: number;
 }
 
 export interface IslesViewStateV1 {
@@ -125,6 +130,11 @@ export interface IslesViewStateV1 {
   thermal: boolean;
   /** Preferred shared spectral mode; thermal remains a compatibility input for old fixtures. */
   vision?: VisionRenderMode;
+  /** Colour-blind ramp of the thermal vision: five RGB stops (0–1) flattened, from cold to hot; null or absent: the usual
+   * thermal colours. Applied in the shaders to the thermal response only (islesBibleSuiteFeelV1 islesSuiteThermalRampV1). */
+  thermalRamp?: readonly number[] | null;
+  /** Camera shake of the impacts and explosions, metres added to the eye (islesBibleSuiteFeelV1); absent or null: none. */
+  cameraShake?: {x: number; y: number; z: number} | null;
   /** Night lowers the light (the reverse hunt draws day or night at the start). */
   night?: boolean;
   /** 0 day … 1 night, with the twilights (islesAmbientV1.islesNightFactorV1); `night` alone stands for 0 or 1. */
@@ -396,7 +406,20 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
   wardrobe: {parts: [B([1.6, 2, 0.6], ["#6b4a2f", "#e8e4dc", "#8a6a4a"], [0, 0, -0.65]), B([0.03, 1.8, 0.02], ["#2a2a2e"], [0, 0.1, -0.34])]},
   "locker-bench": {parts: [B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [-0.6, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0.6, 0, -0.65]),
     B([1.8, 0.06, 0.4], ["#8a5a2f"], [0, 0.45, 0.1]), B([0.06, 0.45, 0.35], STEEL, [0.75, 0, 0.1]), B([0.06, 0.45, 0.35], STEEL, [-0.75, 0, 0.1]), B([0.5, 0.5, 0.4], ["#f2d020"], [0.6, 1.92, -0.65])]},
+  // ISLES-LIEUX-MOBILIER, at true size: a 65 cm manhole cover, a 2 m bike rack of three hoops, a 1.6 m recycling bank,
+  // a stair down to the metro behind its railing and its sign, a lifeguard tower on legs, a 1.5 m charging post.
+  manhole: {parts: [C([0.65, 0.03, 0.65], ["#3a3a3c", "#4a4640"])]},
+  "bike-rack": {align: true, parts: [B([0.06, 0.8, 0.7], STEEL, [0, 0, -0.8]), B([0.06, 0.8, 0.7], STEEL, [0, 0, 0]), B([0.06, 0.8, 0.7], STEEL, [0, 0, 0.8]), B([0.04, 0.04, 2], STEEL, [0, 0.02, 0])]},
+  "recycling-bin": {align: true, parts: [B([1.3, 1.6, 1.3], ["#3a7a3a", "#2f5f9a", "#d8b020"]), B([0.5, 0.12, 0.25], ["#26282b"], [0, 1.3, 0.62])]},
+  "metro-entrance": {align: true, parts: [B([1.6, 0.04, 3], ["#26282b"]), B([0.06, 1, 3], ["#4a5a52"], [0.85, 0, 0]), B([0.06, 1, 3], ["#4a5a52"], [-0.85, 0, 0]),
+    B([1.76, 1, 0.06], ["#4a5a52"], [0, 0, -1.5]), C([0.12, 3, 0.12], ["#4a5a52"], [0.9, 0, 1.4]), B([0.6, 0.6, 0.1], ["#2f5f9a"], [0.9, 2.5, 1.4])]},
+  "lifeguard-tower": {parts: [C([0.12, 2, 0.12], WOOD, [0.7, 0, 0.7]), C([0.12, 2, 0.12], WOOD, [-0.7, 0, 0.7]), C([0.12, 2, 0.12], WOOD, [0.7, 0, -0.7]),
+    C([0.12, 2, 0.12], WOOD, [-0.7, 0, -0.7]), B([1.8, 0.12, 1.8], WOOD, [0, 2, 0]), B([1.5, 1.4, 1.5], ["#e8e4dc", "#c8302a"], [0, 2.12, -0.1]),
+    B([2, 0.1, 2], ["#c8302a"], [0, 3.55, 0]), B([0.6, 2, 0.08], WOOD, [0, 0, 1.15])]},
+  "ev-charger": {parts: [B([0.5, 1.5, 0.3], ["#e8e8e4", "#3a4a5a"]), B([0.3, 0.3, 0.02], ["#2a6a9a"], [0, 1, 0.16]), B([0.5, 0.06, 0.4], CONCRETE)]},
 };
+// Perches of ISLES-VERTICALITE: their shapes come from the data; the marker of a footprint draws nothing (so no crate).
+Object.assign(PROP_SHAPES, islesVerticalitePropShapesV1(verticaliteData as unknown as IslesVerticaliteV1));
 
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
   water: "#3a5a52", ford: "#5d7a5e", sand: "#d8c48a", grass: "#6f9a4a", jungle: "#3f6b34", mud: "#7a6345",
@@ -424,6 +447,9 @@ function createCutawayUniforms(): Uniforms {
     uIslesCut: {value: [2.6, 0.35, 0.25, 1]},
     uIslesPitch: {value: [Math.sin(0.61), Math.cos(0.61)]},
     uIslesVision: {value: 0},
+    // Colour-blind ramp of the thermal vision only (ISLES-BIBLE-SUITE-2): five stops, on when uIslesThermalRampOn > 0.5.
+    uIslesThermalRamp: {value: [0, 1, 2, 3, 4].map(() => new Vector3())},
+    uIslesThermalRampOn: {value: 0},
     uIslesCanopy: {value: [0, 0]},
     // Below or inside: on (x), cut plane (y), self-light of the lava (z), surface hidden north of this z in metres (w, 0: none);
     // colour of the cut tops.
@@ -458,9 +484,19 @@ float islesAccent(vec3 w, float wall) {
 `;
 
 
+/** The colour-blind ramp (state.thermalRamp) remaps the luminance of the thermal response, and only in thermal vision:
+ * normal sight, the other visions, the sky and the HUD keep their colours (ISLES-BIBLE-SUITE-2). */
+const THERMAL_RAMP_APPLY = "\nif (uIslesThermalRampOn > 0.5 && uIslesVision > 0.5 && uIslesVision < 1.5) gl_FragColor.rgb = islesThermalRamp(dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722)));";
+
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
 uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesVision; uniform vec3 uIslesVisionPalette[8]; uniform vec2 uIslesCanopy;
+uniform vec3 uIslesThermalRamp[5]; uniform float uIslesThermalRampOn;
+vec3 islesThermalRamp(float l) {
+  float t = clamp(l, 0.0, 1.0) * 4.0; int i = int(min(floor(t), 3.0)); float f = t - float(i);
+  return i == 0 ? mix(uIslesThermalRamp[0], uIslesThermalRamp[1], f) : i == 1 ? mix(uIslesThermalRamp[1], uIslesThermalRamp[2], f)
+    : i == 2 ? mix(uIslesThermalRamp[2], uIslesThermalRamp[3], f) : mix(uIslesThermalRamp[3], uIslesThermalRamp[4], f);
+}
 uniform vec4 uIslesUnder; uniform float uIslesUnderCut; uniform vec3 uIslesUnderCap;
 varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
@@ -533,7 +569,7 @@ if (uIslesVision > 0.5) {
   float textureLight = clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
   int band = uIslesVision < 1.5 ? 0 : uIslesVision < 2.5 ? 2 : uIslesVision < 3.5 ? 4 : 6;
   gl_FragColor.rgb = mix(uIslesVisionPalette[band], uIslesVisionPalette[band + 1], textureLight);
-}`) + "\n#include <tonemapping_fragment>");
+}`) + THERMAL_RAMP_APPLY + "\n#include <tonemapping_fragment>");
   };
   material.customProgramCacheKey = () => (hot ? "isles-hot" : "isles-cold") + (cut ? "-cut" : "") + (canopy ? "-canopy" : "") + (terrain ? "-terrain" : "") + (nativePalette ? "-native-palette" : "");
   return material;
@@ -908,6 +944,62 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
     const hx = wide * 0.38, hy = tall + deep * 0.62 + L * 0.1, hz = trunk * 0.5 + L * 0.06;
     if (shape.detail === "curved") for (const side of [-1, 1]) { add(L * 0.12, L * 0.03, L * 0.03, side * (hx + L * 0.04), hy, hz, 0, horn); add(L * 0.03, L * 0.1, L * 0.03, side * (hx + L * 0.1), hy + L * 0.04, hz, 0, horn); }
     else if (shape.detail === "short") for (const side of [-1, 1]) add(L * 0.07, L * 0.025, L * 0.025, side * (hx + L * 0.02), hy, hz, side * 0.5, horn);
+  } else if (shape.kind === "quadruped") {
+    // A small four-legged body (ISLES-IA-ANIM-2): fox, cat, rat, coypu, squirrel, rabbit, armadillo. `detail` gives the ears
+    // and the tail; the legs hang from named joints so the poses trot them.
+    const d = shape.detail ?? "", rabbit = d === "rabbit", armadillo = d === "armadillo";
+    const tall = L * (rabbit ? 0.2 : armadillo ? 0.12 : 0.24), deep = L * (armadillo ? 0.24 : 0.2), wide = L * 0.18, trunk = L * 0.48;
+    legs(wide * 0.38, trunk * 0.36, -trunk * 0.36, tall, L * 0.06);
+    add(wide, deep, trunk, 0, tall + deep / 2, 0);
+    const headY = tall + deep * 0.85, headZ = trunk * 0.5 + L * 0.06;
+    add(wide * 0.8, L * 0.13, L * 0.14, 0, headY, headZ);
+    add(wide * 0.4, L * 0.07, L * 0.1, 0, headY - L * 0.02, headZ + L * 0.1, 0, marked);
+    const earH = L * (rabbit ? 0.2 : d === "rodent" || armadillo ? 0.05 : 0.09), earW = L * (d === "rodent" ? 0.07 : 0.04);
+    for (const side of [-1, 1]) add(earW, earH, L * 0.03, side * wide * 0.28, headY + L * 0.065 + earH / 2, headZ - L * 0.02, side * (d === "fox" ? -0.15 : -0.05));
+    if (d === "fox" || d === "squirrel") add(L * 0.1, L * 0.1, L * 0.34, 0, tall + deep * (d === "squirrel" ? 1.4 : 0.7), -trunk * 0.5 - L * 0.12, 0, marked, d === "squirrel" ? -1.1 : -0.35);
+    else if (d === "rabbit") add(L * 0.08, L * 0.08, L * 0.06, 0, tall + deep * 0.7, -trunk * 0.5 - L * 0.03, 0, marked);
+    else if (armadillo) { for (let i = 0; i < 4; i++) add(wide * 1.06, deep * 1.05, trunk * 0.08, 0, tall + deep / 2, (i - 1.5) * trunk * 0.2, 0, marked); add(L * 0.05, L * 0.05, L * 0.3, 0, tall + deep * 0.3, -trunk * 0.5 - L * 0.14, 0, hide, 0.25); }
+    else add(L * (d === "rodent" ? 0.025 : 0.045), L * (d === "rodent" ? 0.025 : 0.045), L * 0.42, 0, tall + deep * 0.6, -trunk * 0.5 - L * 0.2, 0, hide, d === "cat" ? -0.5 : 0.15);
+  } else if (shape.kind === "lizard") {
+    // A salamander or an iguana: belly near the ground, legs splayed out to the sides, a long tapering tail.
+    const tall = L * 0.07, wide = L * 0.12, trunk = L * 0.4;
+    legs(wide * 0.75, trunk * 0.35, -trunk * 0.35, tall, L * 0.045);
+    add(wide, L * 0.08, trunk, 0, tall + L * 0.04, 0);
+    add(wide * 0.8, L * 0.07, L * 0.13, 0, tall + L * 0.05, trunk * 0.5 + L * 0.06);
+    for (let i = 0; i < 4; i++) add(wide * (0.7 - i * 0.15), L * (0.06 - i * 0.01), L * 0.12, Math.sin(i * 0.9) * L * 0.03, tall + L * 0.03, -trunk * 0.5 - L * (0.06 + i * 0.115));
+    if (shape.mark) add(wide * 0.3, L * 0.02, trunk * 0.9, 0, tall + L * 0.085, 0, 0, marked);
+  } else if (shape.kind === "primate") {
+    // A monkey: crouched trunk, long arms, short legs, a curled tail; limbs on the named joints of a person.
+    const hip = L * 0.32, trunk = L * 0.42, joint = (name: string, x: number, y: number, z: number, w: number, h: number) => {
+      const pivot = new Group(); pivot.name = name; pivot.position.set(x, y, z); group.add(pivot);
+      const mesh = new Mesh(new BoxGeometry(w, h, w), hide); mesh.position.y = -h / 2; mesh.castShadow = true; pivot.add(mesh);
+    };
+    joint("legL", -L * 0.1, hip, 0, L * 0.09, hip); joint("legR", L * 0.1, hip, 0, L * 0.09, hip);
+    add(L * 0.3, trunk, L * 0.22, 0, hip + trunk / 2, L * 0.04, 0, hide, 0.35);
+    joint("armL", -L * 0.2, hip + trunk * 0.85, L * 0.12, L * 0.07, L * 0.48); joint("armR", L * 0.2, hip + trunk * 0.85, L * 0.12, L * 0.07, L * 0.48);
+    const head = new Group(); head.name = "head"; head.position.set(0, hip + trunk + L * 0.02, L * 0.14); group.add(head);
+    const skull = new Mesh(new BoxGeometry(L * 0.2, L * 0.18, L * 0.18), hide); skull.position.y = L * 0.08; skull.castShadow = true; head.add(skull);
+    const face = new Mesh(new BoxGeometry(L * 0.14, L * 0.1, L * 0.04), marked); face.position.set(0, L * 0.07, L * 0.09); head.add(face);
+    add(L * 0.04, L * 0.04, L * 0.4, 0, hip * 0.7, -L * 0.25, 0, hide, -0.6); add(L * 0.04, L * 0.2, L * 0.04, 0, hip * 0.95, -L * 0.42);
+  } else if (shape.kind === "turtle") {
+    // A tortoise: a domed shell in two tiers, the head and four stumpy legs out from under it.
+    legs(L * 0.26, L * 0.22, -L * 0.22, L * 0.1, L * 0.1);
+    add(L * 0.62, L * 0.14, L * 0.74, 0, L * 0.15, 0, 0, marked); add(L * 0.46, L * 0.1, L * 0.54, 0, L * 0.27, 0);
+    add(L * 0.14, L * 0.12, L * 0.2, 0, L * 0.13, L * 0.44);
+    add(L * 0.06, L * 0.05, L * 0.1, 0, L * 0.1, -L * 0.4);
+  } else if (shape.kind === "crab") {
+    // A crab: a wide flat shell, three legs a side bent outwards, two claws in front in the second colour.
+    add(L * 0.6, L * 0.18, L * 0.42, 0, L * 0.22, 0);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) add(L * 0.36, L * 0.05, L * 0.05, side * L * 0.42, L * 0.14, (i - 1) * L * 0.13, side * 0.55);
+      add(L * 0.12, L * 0.1, L * 0.2, side * L * 0.24, L * 0.22, L * 0.32, 0, marked);
+      add(L * 0.04, L * 0.04, L * 0.08, side * L * 0.18, L * 0.38, L * 0.12);
+    }
+  } else if (shape.kind === "ray") {
+    // A ray: a thin diamond of a body, a long whip of a tail.
+    const wing = new Mesh(new BoxGeometry(L * 0.62, L * 0.05, L * 0.62), hide); wing.position.set(0, L * 0.05, 0); wing.rotation.y = Math.PI / 4; wing.castShadow = true; group.add(wing);
+    add(L * 0.16, L * 0.07, L * 0.4, 0, L * 0.08, 0, 0, marked);
+    add(L * 0.025, L * 0.025, L * 0.7, 0, L * 0.05, -L * 0.62);
   } else if (shape.kind === "flat") {
     add(L * 0.75, L * 0.16, L * 0.8, 0, L * 0.09, 0); add(L * 0.16, L * 0.1, L * 0.2, 0, L * 0.08, L * 0.48);
   } else {
@@ -1483,7 +1575,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
   interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
-    poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string }
+    poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
+    /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
+    telegraphV2?: Mesh }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -1829,6 +1923,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
     slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;slot.groundShadow=undefined;
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
+    if(slot.telegraphV2){scene.remove(slot.telegraphV2);slot.telegraphV2.geometry.dispose();(slot.telegraphV2.material as Material).dispose();slot.telegraphV2=undefined;}
   };
 
   /** Tint, fog, shafts and specks under the sea (state.underwater), or back to clear water. Runs after applyUnderground;
@@ -1972,6 +2067,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const eyeY = ray.origin.y + standingLift(state.feet.x, state.feet.y, state.feet.z);
       firstPersonView.position.set(ray.origin.x, eyeY, ray.origin.z); firstPersonView.up.set(0, 1, 0);
       firstPersonView.lookAt(ray.origin.x + basis.forward.x, eyeY + basis.forward.y, ray.origin.z + basis.forward.z);
+      if (state.cameraShake) firstPersonView.position.set(ray.origin.x + state.cameraShake.x, eyeY + state.cameraShake.y, ray.origin.z + state.cameraShake.z);
       toCam.set(-basis.forward.x, -basis.forward.y, -basis.forward.z);
       right.set(basis.right.x, basis.right.y, basis.right.z); screenUp.set(basis.up.x, basis.up.y, basis.up.z);
     } else {
@@ -1981,6 +2077,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       view.updateProjectionMatrix();
       view.position.set(state.target.x + toCam.x * camera.distance, state.target.y + toCam.y * camera.distance, state.target.z + toCam.z * camera.distance);
       view.up.set(0, 1, 0); view.lookAt(state.target.x, state.target.y, state.target.z);
+      // The shake moves the eye without turning it (the cut-away and the light keep following the hunter).
+      if (state.cameraShake) view.position.set(view.position.x + state.cameraShake.x, view.position.y + state.cameraShake.y, view.position.z + state.cameraShake.z);
     }
     sun.position.set(state.target.x - 30, state.target.y + 60, state.target.z + 20);
     sun.target.position.set(state.target.x, state.target.y, state.target.z);
@@ -1993,6 +2091,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     uniforms.uIslesPitch.value = [sp, cp];
     const vision = state.vision ?? (state.thermal ? "thermal" : "normal");
     uniforms.uIslesVision.value = ISLES_VISION_INDEX_V268[vision];
+    const ramp = state.thermalRamp;
+    uniforms.uIslesThermalRampOn.value = ramp && ramp.length >= 15 ? 1 : 0;
+    if (ramp && ramp.length >= 15) (uniforms.uIslesThermalRamp.value as Vector3[]).forEach((stop, i) => stop.set(ramp[i * 3], ramp[i * 3 + 1], ramp[i * 3 + 2]));
     // On the ground the canopy opens in a 14 m circle; on the canopy itself it stays whole.
     uniforms.uIslesCanopy.value = !firstPerson && state.feet.y < 4 ? [14, 3] : [0, 0];
     sea.material.color.set("#2a6f86");
@@ -2071,6 +2172,22 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         object.rotation.set(0, entity.facing, 0);
         object.position.y = entity.y + standingLift(entity.x, entity.y, entity.z);
         applyIslesBodyPoseV1(object, slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", ISLES_POSE_TUNING_V1.crouchSquash);
+      }
+      // The telegraph of a boss attack: a ring on the ground under it, growing and brightening as the blow comes.
+      if ((entity.telegraph ?? 0) > 0 || slot.telegraphV2) {
+        const strength = Math.max(0, Math.min(1, entity.telegraph ?? 0)), look = ISLES_BOSS_TELEGRAPH_V2;
+        if (!slot.telegraphV2 && strength > 0) {
+          slot.telegraphV2 = new Mesh(new RingGeometry(0.78, 1, 40), new MeshBasicMaterial({color: look.ringColor, transparent: true, depthWrite: false,
+            side: DoubleSide, blending: AdditiveBlending}));
+          slot.telegraphV2.rotation.x = -Math.PI / 2; slot.telegraphV2.renderOrder = 3; scene.add(slot.telegraphV2);
+        }
+        const ring = slot.telegraphV2;
+        if (ring) {
+          ring.visible = strength > 0;
+          ring.position.set(entity.x, entity.y + standingLift(entity.x, entity.y, entity.z) + 0.06, entity.z);
+          ring.scale.setScalar(look.ringRadius * (entity.scale ?? 1) * (1 + look.ringGrow * strength));
+          (ring.material as MeshBasicMaterial).opacity = look.ringOpacity * (0.35 + 0.65 * strength);
+        }
       }
       if (entity.kind === "human" || entity.kind === "npc" || slot.patrol) {
         // An unarmed person of the archipelago (`surrendered`) carries nothing; a patrol keeps its weapon in the outside view.

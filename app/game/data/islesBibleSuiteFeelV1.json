@@ -1,0 +1,10 @@
+{
+  "note": "Secousse de caméra de la suite de la Bible (ISLES-BIBLE-SUITE-2), sous le réglage « Secousses » (accessibilité, 0 à 100 %) : un coup reçu ou une explosion ajoute du « trauma » (0 à 1) qui décroît ; l'œil se décale de maxMeters × trauma² × réglage. À 0 %, aucun effet et aucun coup n'est retenu. Impact : force = dégâts / vie maximale × impactPerHealth. Explosion : force × max(0, 1 − distance / explosionReach).",
+  "maxMeters": 0.9,
+  "decayPerSecond": 1.1,
+  "impactPerHealth": 2.5,
+  "impactMin": 0.35,
+  "explosion": {"lava": 0.7, "vehicle": 0.85, "default": 0.6},
+  "explosionReach": 60,
+  "frequency": [23, 29, 17]
+}
