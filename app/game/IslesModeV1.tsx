@@ -99,7 +99,9 @@ import {IslesFilDeChassePanelV1} from "./isles/IslesFilDeChassePanelV1";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
 import verticaliteJson from "./data/islesVerticaliteV1.json";
-import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./isles/islesVerticaliteV1";
+import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePercheV1, islesVerticalitePrisesClimbV1, type IslesVerticaliteV1} from "./isles/islesVerticaliteV1";
+import traverseeJson from "./data/islesTraverseeV1.json";
+import {islesTraverseeCouloirV1, islesTraverseeIndiceV1, islesTraverseeSpeedV1, islesTraverseeWeatherV1, type IslesTraverseeHereV1, type IslesTraverseeRulesV1} from "./isles/islesTraverseeV1";
 import lieuxMondeJson from "./data/islesLieuxMondeV1.json";
 import {islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
@@ -351,6 +353,10 @@ const bibleNihon = bibleNihonJson as unknown as IslesBibleNihonV1;
 const archipelagoJson = islesBibleSourceWithNihonV1(archipelagoBaseJson as unknown as IslesArchipelagoSourceV1, bibleNihon) as unknown as typeof archipelagoBaseJson;
 /** Perches, holds and the look upwards of ISLES-VERTICALITE. */
 const verticalite = verticaliteJson as unknown as IslesVerticaliteV1;
+/** Traversal corridors of ISLES-LOT-B (LD5): canopy, power lines, streams. */
+const traversee = traverseeJson as unknown as IslesTraverseeRulesV1;
+/** Seed of the streamed archipelago (createArchipelagoWorldV1 below): it lays the power lines the corridors read. */
+const ARCHIPELAGO_SEED_V1 = 900;
 const livingJson = islesLieuxMondeLivingV1(islesVerticaliteLivingV1(islesLieuxLivingV1(islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
   bibleLifeJson as unknown as IslesBibleLifeV1), lieuxMobilierJson as unknown as IslesLieuxMobilierV1), verticalite), lieuxMondeJson as unknown as IslesLieuxMondeV1) as unknown as typeof livingBaseJson;
 const bibleWorld = islesBibleWorldWithNihonV1(bibleWorldJson as unknown as IslesBibleWorldV1, bibleNihon);
@@ -584,6 +590,8 @@ interface HudV1 {
     events: string[];
     /** The mission under way: its title, the text of its step and the distance to its point. */
     mission: string | null; fog: number; flash: boolean; altitude: number;
+    /** ISLES-LOT-B (LD5): the line of the worn Bio-mask in a traversal corridor; absent elsewhere (no permanent marker). */
+    couloir?: string | null;
     /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
     saison?: string; saisonTeinte?: string; sol?: string;
     /** ISLES-LOT-N (GD1, GD7, GD9): the view of the drawer « Fil de chasse » (free hunt of the archipelago only). */
@@ -981,6 +989,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {w?.chat.length ? <ul className={styles.motion} data-isles-chat>{w.chat.map((line, i) => <li key={i}><b>{line.name}</b> : {line.text}</li>)}</ul> : null}
       {w ? <p className={styles.motion} data-isles-hunt>Vie {Math.round(w.health * 100)} % · honneur {w.honor} · réputation {w.reputation} · {w.people} personnes · {w.animals} animaux · {w.vehicles} véhicules{w.log.length ? " · " + w.log[w.log.length - 1] : ""}</p> : null}
       {w?.track ? <p className={styles.motion} data-isles-track>Piste : {w.track}</p> : null}
+      {w?.couloir ? <p className={styles.motion} data-isles-couloir>{w.couloir}</p> : null}
       {w?.vieLines?.map((line, i) => <p key={i} className={styles.motion} data-isles-vie>{line}</p>)}
       {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
         {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
@@ -1214,7 +1223,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const places = generatedInsides.length ? {...handPlaces, list: [...handPlaces.list, ...generatedInsides]} : handPlaces;
     // Filled by the generator when it asks for its columns (below); typed by assertion so that the callback assignment is seen.
     let cableRoute = null as IslesStoryCableRouteV2 | null;
-    const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900,
+    const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, ARCHIPELAGO_SEED_V1,
       // Vegetation belts and field systems of islesTerrainNatureV1.json (ISLES-VIE-B).
       {...livingJson, floraBelts: natureJson.flora, farmland: natureJson.farmland} as unknown as IslesLivingSourceV1,
       places, {...islesBibleGeneratorV1(bibleWorld, archipelagoJson.seed, archipelagoJson.tileMeters), columns: (bare, zoneAt) => {
@@ -1265,6 +1274,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const remoteMaskAudio=createIslesRemoteBiomaskAudioV4({createChannel:()=>audio.createSceneAudio(),nowMs:()=>performance.now()});
     const effects=normalizeYautjaEffectsPreferences(hunter.appearance.effectsV267);
     const cloakProfile=effects.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(hunter.appearance.biomaskId):effects.cloakProfile;
+    /** ISLES-LOT-B (LD5): the traversal corridor under the hunter this frame (null outside one). */
+    let couloirIci: IslesTraverseeHereV1 | null = null;
     // Historical maskWorn is the electronics gate; physical rendering uses the lifecycle below.
     let maskWorn=false,selectedVision:VisionMode="normal",vision:VisionRenderMode="normal",maskFlashAt=-100;
     const maskOptics=createYautjaMaskOpticsV270();
@@ -3097,10 +3108,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(fpsControl.mode!=="isometric")actor={...actor,facing:fpsControl.yaw};
       const input = moveInput();
       const fieldLoad=islesFieldcraftViewV268(fieldcraft,fieldInput()).load;
-      const stepMovement={...movement,walkSpeed:movement.walkSpeed*fieldLoad.movementMultiplier,runSpeed:movement.runSpeed*fieldLoad.movementMultiplier,
+      // ISLES-LOT-B (LD5): the corridor under the hunter (canopy, power line, stream) quickens his pace or hides him.
+      const sampleProp=map.sample?(x:number,z:number)=>(map.sample!(x,z) as {prop?:string}).prop:null;
+      couloirIci=archipelago?islesTraverseeCouloirV1(traversee,verticalite,ARCHIPELAGO_SEED_V1,{kindAt:(x,z)=>kindAtV1(map,x,z),heightAt:(x,z)=>heightAtV1(map,x,z),propAt:sampleProp},
+        actor,islesVerticalitePercheV1(verticalite,(x,z)=>heightAtV1(map,x,z),actor).perche):null;
+      const couloirPace=islesTraverseeSpeedV1(couloirIci);
+      const stepMovement={...movement,walkSpeed:movement.walkSpeed*fieldLoad.movementMultiplier*couloirPace,runSpeed:movement.runSpeed*fieldLoad.movementMultiplier*couloirPace,
         climbSpeed:movement.climbSpeed*fieldLoad.movementMultiplier,jumpSpeed:movement.jumpSpeed*fieldLoad.jumpMultiplier,
         // At the foot of a lattice perch (a water tower, a crane, a billboard), its holds lead to the top (ISLES-VERTICALITE).
-        climbMaxHeight:islesVerticaliteClimbMaxV1(verticalite,map.sample?(x,z)=>(map.sample!(x,z) as {prop?:string}).prop:null,(x,z)=>heightAtV1(map,x,z),actor,movement.climbMaxHeight)};
+        // A giant tree of the canopy or a rock face gives natural holds (ISLES-LOT-B): the larger of both climbs holds.
+        climbMaxHeight:Math.max(islesVerticaliteClimbMaxV1(verticalite,sampleProp,(x,z)=>heightAtV1(map,x,z),actor,movement.climbMaxHeight),
+          islesVerticalitePrisesClimbV1(verticalite,(x,z)=>kindAtV1(map,x,z),(x,z)=>heightAtV1(map,x,z),actor,{x:input.moveX,z:input.moveZ},movement.climbMaxHeight))};
       if (!first) { input.jump = false; input.cloak = false; }
       const beforeActor=actor,beforeHealth=health();
       const dead=beforeHealth<=0||!!free?.player.dead||!!match?.outcome;
@@ -3635,7 +3653,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (seconds < qaRevealUntil) living.people = {...living.people, people: islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius).people};
         const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
-          noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, w.type), dt,
+          noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, islesTraverseeWeatherV1({humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, couloirIci), w.type), dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -5506,7 +5524,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             })() : null,
             suite: suite && worldProfile ? {hud: suiteHudNow ?? islesBibleSuiteUiStepV1(suiteUi, suite, null, seconds, suiteQuality), quality: suiteQuality,
               panel: suitePanelOpenRef.current ? islesBibleSuitePanelViewV1(suite, suitePanelCtx()) : null} : null,
-            track: living?.trackText ?? null, vieLines: living?.vieLines.slice() ?? []};
+            track: living?.trackText ?? null, vieLines: living?.vieLines.slice() ?? [],
+            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn)};
         })() : undefined,
         // The free-hunt event counts no lives (a death there is the free hunt's): its HUD shows none.
         infestation: infestation ? {...((own: IslesInfestationHudV1) => { const world = infestationRoomWorld(); return world ? islesInfestationRoomHudV1(own, world, hunterId, actor) : own; })(
