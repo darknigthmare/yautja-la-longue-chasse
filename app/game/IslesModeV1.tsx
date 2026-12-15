@@ -265,6 +265,10 @@ import {ISLES_BIBLE_SUITE_HOST_V1, createIslesBibleSuiteV1, islesBibleSuiteFilte
   islesBibleSuiteSpottedV1, type IslesBibleSuiteStateV1, type IslesBibleSuiteWorldV1} from "./isles/islesBibleSuiteHostV1";
 import {ISLES_BIBLE_SUITE_UI_V1, islesSuiteCacheLootV1, islesSuiteMarkerColorV1, islesSuiteOutlineV1, islesSuiteTradeableTrophyV1} from "./isles/islesBibleSuiteUiV1";
 import {ISLES_SUITE_HUNTERS_RULES_V1, islesSuiteTharBossRulesV1} from "./isles/islesBibleSuiteHuntersV1";
+// Thar-Kesh as a rival, his skirmishes and his ritual duel (Story ISLES-LOT-G, decision IA6).
+import badBloodRivalJson from "./data/islesBadBloodRivalV1.json";
+import {beginIslesBadBloodSortieV1, endIslesBadBloodEncounterV1, islesBadBloodEncounterEndV1, islesBadBloodRivalBossRulesV1, islesBadBloodRivalSaveV1,
+  normalizeIslesBadBloodRivalV1, stepIslesBadBloodRivalV1, type IslesBadBloodRivalEventV1, type IslesBadBloodRivalRulesV1} from "./isles/islesBadBloodRivalV1";
 import {ISLES_SUITE_EVENTS_V1} from "./isles/islesBibleSuiteEventsV1";
 import {addIslesSuiteMaterialsV1} from "./isles/islesBibleSuiteRewardsV1";
 // ISLES-LOT-L (GD3, GD5): armurerie, échanges entre clans et entretien du vaisseau (islesArmurerieEchangesV1).
@@ -442,6 +446,8 @@ const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
 // The Bible suite: the road kinds of the living lines traced by the infra file (sea and air lines have no road).
 /** Thar-Kesh as a boss of islesBossV1 (his real health and phases, for the boss bar). */
+const badBloodRivalRules = badBloodRivalJson as unknown as IslesBadBloodRivalRulesV1;
+const badBloodRivalBossIds = new Set([badBloodRivalRules.encounters.bossId, badBloodRivalRules.duel.bossId]);
 const suiteTharDef = islesSuiteTharBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, ISLES_SUITE_HUNTERS_RULES_V1.thar).bosses[ISLES_SUITE_HUNTERS_RULES_V1.thar.id];
 /** Local key of the graphics quality of the suite's draw lists (a device preference, not a world's). */
 const SUITE_QUALITY_KEY = "islesV1.suiteQuality";
@@ -2287,6 +2293,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       zones: islesBibleSuiteZonesV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, bibleWorld),
       legacy: {reputation: islesReputationV1(worldProfile, freeRules.reputation), missionsDone: worldProfile.missions}, hunters: 1}) : null;
     let suiteOut: IslesBibleSuiteOutV1 | null = null, suiteSaved = "";
+    // Thar-Kesh as a rival (islesBadBloodRivalV1): from the profile's `badBloodRivalV1`; the island of the sortie under way, the
+    // blows that reached him in the fight under way, his step at 1 Hz. `withRival` adds his skirmish and duel to the bosses.
+    let rival = worldProfile && suite ? normalizeIslesBadBloodRivalV1(worldProfile.badBloodRivalV1, badBloodRivalRules, seed ^ 0x0bad) : null;
+    let rivalSortie = "", rivalAge = 1, rivalSaved = "";
+    const rivalHits = {blade: 0, plasma: 0};
+    const withRival = (rules: IslesBossesRulesV1): IslesBossesRulesV1 => rival ? islesBadBloodRivalBossRulesV1(rules, badBloodRivalRules, ISLES_SUITE_HUNTERS_RULES_V1.thar, rival) : rules;
     const suiteUi = createIslesBibleSuiteUiV1();
     // What happened since the last suite step (the Bible block runs at most five times a second; the suite every frame).
     const suiteKills: IslesBibleSuiteKillV1[] = [], suiteVehicles: {x: number; z: number}[] = [];
@@ -3929,7 +3941,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (worldProfile) {
           // The Hale arc first; else the duel of Grayhaven, when the campaign I-GH stands at Mara's step.
           const wanted = islesMissionBossV1(missionRules, living.mission) ?? (gray.phase === "active" ? islesMissionBossV1(grayCampaign.missions, gray.mission) : null);
-          if (!wanted) { if (living.boss?.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1 && !suiteBossIds.has(living.boss?.boss ?? "")) living.boss = null; grayMara = null; }
+          if (!wanted) { if (living.boss?.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1 && !suiteBossIds.has(living.boss?.boss ?? "") && !badBloodRivalBossIds.has(living.boss?.boss ?? "")) living.boss = null; grayMara = null; }
           else if (!living.boss || living.boss.boss !== wanted.boss) {
             if (wanted.kind === "boss" && !living.bossDefeated.includes(wanted.boss)) {
               const point = bossPoint(wanted);
@@ -3946,7 +3958,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                   }
                   grayMara = createIslesGrayhavenMaraV1(bossRules, grayCampaign, roof, hash); living.boss = grayMara.boss; bossStatusIncarnation++;
                 }
-                else if (wanted.boss === siegeRules.boss.id) bossRules = islesBossRulesWithTacticsV1(islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules));
+                else if (wanted.boss === siegeRules.boss.id) bossRules = withRival(islesBossRulesWithTacticsV1(islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules)));
                 if (wanted.boss !== grayCampaign.mara.boss.id) { living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash); bossStatusIncarnation++; }
               }
             }
@@ -4615,7 +4627,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (wantAlert > alertNow) living.people = islesPeopleTrespassV1(living.people, peopleRules, wantAlert, actor.x, actor.z);
           // Bosses: Varenne (the siege boss of islesBossV1), or Thar-Kesh (fought inside the host, drawn at render.thar.fight).
           if (o.bossStart && o.bossStart.id === siegeRules.boss.id && living.boss?.boss !== o.bossStart.id) {
-            bossRules = islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules);
+            bossRules = withRival(islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules));
             living.boss = createIslesBossV1(bossRules, o.bossStart.id, {x: o.bossStart.x, y: heightAtV1(map, ...tileAtV1(map, o.bossStart.x, o.bossStart.z)), z: o.bossStart.z}, seed ^ 0x5e1e6e);
             suiteBossIds.add(o.bossStart.id); bossStatusIncarnation++;
           }
@@ -4624,6 +4636,90 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (o.recharge) suiteRecharge();
           if (o.nihonOpen) note("Le ferry de Calder à Nihon reprend la mer : Nihon est ouverte.");
           suiteCombatForbidden = o.combatForbidden ? o.hud.combatForbidden ?? "Combat interdit ici." : null;
+          // Thar-Kesh as a rival (islesBadBloodRivalV1): a sortie on each island landed on; at 1 Hz his signs, a stolen prey, a skirmish,
+          // the duel; the fight is the engine of the bosses (above) and ends when he breaks off, falls, or the hunter goes or falls.
+          if (rival) {
+            const rivalEvents: IslesBadBloodRivalEventV1[] = [], rivalBefore = rival;
+            const rivalFight = living.boss && badBloodRivalBossIds.has(living.boss.boss) ? living.boss : null;
+            if (rivalFight) for (const hit of bossHits) rivalHits[hit.weapon] += 1;
+            if (rival.encounter && rivalFight) {
+              const ended = islesBadBloodEncounterEndV1(rival, badBloodRivalRules, bossRules, rivalFight,
+                {distance: Math.hypot(rivalFight.x - actor.x, rivalFight.z - actor.z), hunterDown: living.health <= 0 || living.deadFor > 0});
+              if (ended) {
+                const out = endIslesBadBloodEncounterV1(rival, badBloodRivalRules, {outcome: ended, worldHours: hours, hits: {...rivalHits}});
+                rival = out.state; rivalEvents.push(...out.events); rivalHits.blade = 0; rivalHits.plasma = 0;
+                if (ended !== "defeated") living.boss = null;
+              }
+            } else if (!rival.encounter && rivalFight && (rivalFight.status !== "fighting" ? Math.hypot(rivalFight.x - actor.x, rivalFight.z - actor.z) > 60 : true)) {
+              // His body stays until the hunter has gone; a fight left without an encounter (a reload) is cleared.
+              living.boss = null;
+            } else if (rival.encounter && !rivalFight) {
+              // The fight was taken by another boss or never placed: it never happened.
+              rival = endIslesBadBloodEncounterV1(rival, badBloodRivalRules, {outcome: "hunterFell", worldHours: hours, hits: {blade: 0, plasma: 0}}).state;
+            }
+            const unlocked = suite.thar.status !== "dormant";
+            if (islandId && (islandId !== rivalSortie || (rival.status === "dormant" && unlocked))) {
+              rivalSortie = islandId;
+              const out = beginIslesBadBloodSortieV1(rival, badBloodRivalRules, {island: islandId, worldHours: hours, unlocked, tharIsland: suite.thar.island,
+                trophies: worldProfile.trophies.slice(-30).map(trophy => ({kind: trophy.kind, label: trophy.label})), zones: suite.zones});
+              rival = out.state; rivalEvents.push(...out.events);
+            }
+            rivalAge += dt;
+            if (rivalAge >= 1 && !rival.encounter) {
+              rivalAge = 0;
+              const kills = living.fauna.animals.filter(animal => animal.dead && Math.abs(animal.x - actor.x) < 400 && Math.abs(animal.z - actor.z) < 400)
+                .map(animal => ({id: animal.id, label: animal.label || animal.species, x: animal.x, z: animal.z}));
+              const out = stepIslesBadBloodRivalV1(rival, badBloodRivalRules, {worldHours: hours, island: islandId || null, zone: place?.zone ?? null, player: {x: actor.x, z: actor.z},
+                honor: worldProfile.honor, badBlood: !!bible && islesBibleViewV1(bible, {nowMs: 0, worldSeconds}).standing.badBlood, alert: alertNow,
+                busy: !!inside || living.deadFor > 0 || !!living.boss || suite.thar.status === "fighting", unlocked, tharStatus: suite.thar.status,
+                contractsDone: worldProfile.bountiesClaimed.length + (worldProfile.archipelagoHunt?.done.length ?? 0), kills, zones: suite.zones});
+              rival = out.state; rivalEvents.push(...out.events);
+            }
+            for (const event of rivalEvents) {
+              if (event.type === "sign" || event.type === "preyStolen") {
+                const sign = event.sign;
+                suiteProps.set(sign.id, {id: sign.id, kind: "prop", type: sign.kind === "desecrated-trophy" ? "trophee-profane-thar-kesh" : "proie-volee-thar-kesh", x: sign.x, z: sign.z, label: badBloodRivalRules.rival.name});
+                if (event.type === "preyStolen") {
+                  living.fauna = {...living.fauna, animals: living.fauna.animals.filter(animal => animal.id !== event.kill)};
+                  note(sign.text);
+                }
+              } else if (event.type === "signCold") suiteProps.delete(event.sign);
+              else if (event.type === "signFound") { note(event.text); suiteProps.delete(event.sign); }
+              else if (event.type === "skirmish" || event.type === "duelStart") {
+                // Where he stands: the point drawn, or the nearest walkable one around the hunter at the same distance.
+                const meters = Math.hypot(event.x - actor.x, event.z - actor.z), angle = Math.atan2(event.x - actor.x, event.z - actor.z);
+                let at: {x: number; z: number} | null = null;
+                for (let k = 0; k < 8 && !at; k++) {
+                  const a = angle + k * Math.PI / 4, x = event.type === "duelStart" && k === 0 ? event.x : actor.x + Math.sin(a) * meters, z = event.type === "duelStart" && k === 0 ? event.z : actor.z + Math.cos(a) * meters;
+                  if (isWalkableV1(map, ...tileAtV1(map, x, z))) at = {x, z};
+                }
+                if (!at || living.boss) { rival = endIslesBadBloodEncounterV1(rival, badBloodRivalRules, {outcome: "hunterFell", worldHours: hours, hits: {blade: 0, plasma: 0}}).state; continue; }
+                bossRules = withRival(bossRules); rivalHits.blade = 0; rivalHits.plasma = 0;
+                const id = event.type === "duelStart" ? badBloodRivalRules.duel.bossId : badBloodRivalRules.encounters.bossId;
+                living.boss = createIslesBossV1(bossRules, id, {x: at.x, y: heightAtV1(map, ...tileAtV1(map, at.x, at.z)), z: at.z}, seed ^ Math.floor(hours * 60));
+                bossStatusIncarnation++;
+                note(event.text);
+              } else if (event.type === "duelSummoned") {
+                note(event.text);
+                const index = suiteMapMarks.findIndex(mark => mark.label === badBloodRivalRules.rival.name);
+                if (index >= 0) suiteMapMarks.splice(index, 1);
+                suiteMapMarks.push({x: event.x, z: event.z, label: badBloodRivalRules.rival.name, tone: "bounty"});
+              } else if (event.type === "rivalDefeated") {
+                // The engine of the bosses gave the honour; the scratched mask goes to the trophies, the suite's Thar-Kesh is closed.
+                worldProfile.trophies.push({id: "rival:" + event.trophy.kind + ":" + Math.round(worldSeconds), kind: event.trophy.kind, label: event.trophy.label, honor: event.honor,
+                  takenAtSeconds: worldSeconds, place: placeLabel(), named: event.trophy.label});
+                suite = {...suite, thar: {...suite.thar, status: "defeated", fight: null, result: {honor: event.honor, trophy: event.trophy, atHour: hours}}};
+                const index = suiteMapMarks.findIndex(mark => mark.label === badBloodRivalRules.rival.name);
+                if (index >= 0) suiteMapMarks.splice(index, 1);
+                note(event.text);
+              } else note(event.text);
+            }
+            // The profile keeps him as soon as he changes (like the residents): the next save writes him.
+            if (rival !== rivalBefore && rival.status !== "dormant") {
+              const kept = islesBadBloodRivalSaveV1(rival), savedRival = JSON.stringify(kept);
+              if (savedRival !== rivalSaved) { rivalSaved = savedRival; worldProfile.badBloodRivalV1 = kept; worldDirty = true; }
+            }
+          }
           // The save of the suite is compared once a second (or at once when something was granted): no string per frame.
           suiteSaveAge += dt;
           if (suiteSaveAge >= 1 || o.notes.length || o.honor || o.trophies.length || o.items.length) {
@@ -4951,9 +5047,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       // A boss of the Hale arc: Kost, or Hale in his armour (a person of a strong colour until their models exist).
       if (living?.boss && living.boss.status !== "resolved") {
         const b = living.boss;
-        const enforcer = b.boss === ISLES_HUNTER_ENFORCER_BOSS_V1;
-        list.push({id: "boss:" + b.boss, kind: enforcer ? "yautja" : "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
-          color: enforcer ? enforcerSpec.color ?? "#2e3238" : b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: enforcer ? enforcerSpec.scale ?? 1.1 : b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
+        const enforcer = b.boss === ISLES_HUNTER_ENFORCER_BOSS_V1, rivalBoss = badBloodRivalBossIds.has(b.boss);
+        list.push({id: "boss:" + b.boss, kind: enforcer || rivalBoss ? "yautja" : "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
+          color: rivalBoss ? badBloodRivalRules.rival.color : enforcer ? enforcerSpec.color ?? "#2e3238" : b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: rivalBoss ? badBloodRivalRules.rival.scale : enforcer ? enforcerSpec.scale ?? 1.1 : b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
           alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting"),
           pose: islesBossFightPoseV1(b), telegraph: islesBossTelegraphV2(b.windup, b.windup ? b.cooldowns[b.windup] : undefined, ISLES_BOSS_TACTICS_V1[b.boss]?.telegraphSeconds ?? 0)});
       }
