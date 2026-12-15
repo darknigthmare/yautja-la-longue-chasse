@@ -107,6 +107,8 @@
 .mapHint{margin:0;text-align:center;color:#c3d0c9}
 .mapFrame[data-isles-map-frame]{cursor:crosshair}
 
+/* ISLES-LOT-D (GD8): faint wash of the in-game season over the landscape (islesMeteoSaisonsV1 tint), under the weather veil. */
+.saison { position: absolute; inset: 0; pointer-events: none; background: var(--isles-saison, transparent); transition: background 4s linear; }
 /* Weather veil over the scene: fog thickens it, rain and snow streak it, lightning flashes it. */
 .weather { position: absolute; inset: 0; pointer-events: none; background: rgb(200 208 214 / calc(var(--isles-fog, 0) * 0.5)); transition: background 2s linear; }
 .weather[data-weather="pluie"], .weather[data-weather="orage"], .weather[data-weather="tempete"] {
