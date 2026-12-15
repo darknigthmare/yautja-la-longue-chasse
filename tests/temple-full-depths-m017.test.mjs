@@ -258,3 +258,47 @@ test('a fifteen-room royal archive can finish its original route without acquiri
   assert.equal(extension.rescue, undefined);
   assert.equal(saves.parseSaveImport(saves.exportSave(archive.save)).failure, null);
 });
+
+test('a late jump from below the Vanne ledge stays within the checkpoint travel budget', () => {
+  const { stepSoloV70WithActorsM017 } = runtime.load('app/game/systems/templeActorsM017.ts');
+  let { save, state } = templeCampaignRoute({ origin: waiting, stop: 'drone' });
+  let actors = null;
+  function step(controls) {
+    const prior = state;
+    const out = stepSoloV70WithActorsM017(state, actors, controls, templeEnvironment);
+    assert.equal(out.receipts.length, 0);
+    state = out.state;
+    actors = out.actors;
+    if (p.soloV70NeedsImmediateCheckpoint(prior, state) || state.tick - save.soloV70.checkpoint.tick >= 120) {
+      save = p.withSoloV70Checkpoint(save, state, stamp);
+      assert(save, 'the actual movement must be accepted at the normal checkpoint cadence');
+    }
+  }
+  for (let i = 0; i < 800 && state.room !== 8; i++) step(templeInput(state));
+  assert.equal(state.room, 8);
+  assert.equal(state.player.x, 80);
+  const entry = save;
+  const start = entry.soloV70.checkpoint;
+  step({}); // Rearm controls after the door.
+  assert.equal(state.tick, start.tick);
+  for (let tick = 1; tick <= 120; tick++) {
+    const previousX = state.player.x;
+    // Sample the telegraph one control interval later than the frame-by-frame route.
+    step({ move: 1, jump: tick === 73 });
+    assert.ok(Math.abs(state.player.x - previousX) <= 3.5, 'no lateral warp at tick ' + tick);
+    if (tick === 78) {
+      assert.ok(state.player.vy < 0 && state.player.y > 360, 'rising beneath the ledge');
+      const warped = structuredClone(state);
+      warped.walked += 537 - warped.player.x;
+      warped.player.x = 537;
+      assert(p.normalizeSoloV70State(warped));
+      assert.equal(p.withSoloV70Checkpoint(entry, warped, stamp), null, 'the old lateral warp is still rejected');
+    }
+  }
+  assert.equal(state.walked - start.walked, 420);
+  assert.deepEqual([state.player.x, state.player.y], [500, 360]);
+  assert.equal(save.soloV70.checkpoint.tick, start.tick + 120);
+  const imported = saves.parseSaveImport(saves.exportSave(save));
+  assert.equal(imported.failure, null);
+  assert.deepEqual(imported.save.soloV70.checkpoint.player, state.player);
+});

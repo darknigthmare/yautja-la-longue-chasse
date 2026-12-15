@@ -427,7 +427,15 @@ export function stepSoloV70(state:SoloV70State,input:SoloV70Input,env:SoloV70Env
  // Gallery slabs have a real upper contact plane and a thin side edge. Their
  // service passage remains usable below, including after configuration III.
  // Nef bridges allow a jump through the underside without a lateral collision.
- for(const p of soloV70Platforms(s))if(!p.oneWay&&a.y>p.y+.01&&a.y<p.y+28&&a.x>p.x-17&&a.x<p.x+p.width+17){a.x=clamp(oldX<=p.x-17?p.x-17:p.x+p.width+17,65,1055);a.vx=0;}
+ for (const p of soloV70Platforms(s)) {
+   const left = p.x - 17, right = p.x + p.width + 17;
+   if (p.oneWay || a.y <= p.y + .01 || a.y >= p.y + 28 || a.x <= left || a.x >= right) continue;
+   // Only a horizontal crossing hits an edge. Rising into the slab from
+   // the service passage must not move the hunter to its opposite side.
+   if (oldX > left && oldX < right) continue;
+   a.x = clamp(oldX <= left ? left : right, 65, 1055);
+   a.vx = 0;
+ }
  a.vy=Math.min(16,a.vy+.52);let y=a.y+a.vy;for(const p of soloV70Platforms(s))if(a.vy>=0&&oldY<=p.y+.01&&y>=p.y&&a.x>p.x-17&&a.x<p.x+p.width+17){y=p.y;a.vy=0;}if(y>=430){y=430;a.vy=0;}a.y=y;s.walked+=Math.abs(a.x-oldX);
  s.valveTimer=Math.max(0,s.valveTimer-1);s.hurtTimer=Math.max(0,s.hurtTimer-1);s.attackTimer=Math.max(0,s.attackTimer-1);s.attackCooldown=Math.max(0,s.attackCooldown-1);s.acid.ttl=Math.max(0,s.acid.ttl-1);
  const plateTargets=soloV70PlateTargets(s);s.companions.forEach((c,i)=>{if (i === 0 && rescueTarget) {
