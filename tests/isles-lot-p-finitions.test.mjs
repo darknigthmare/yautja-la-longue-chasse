@@ -17,3 +17,15 @@ test("I-SC-01: an open field panel moves the scene dialog into the free band on 
   assert.match(block, /max-width:calc\(100% - var\(--isles-field-panel-w\) - 48px\)/, "the dialog ends 12px short of the panel");
   assert.match(block, /-webkit-line-clamp:3/, "the narrower dialog keeps a third line");
 });
+
+test("the armoury toggle is clear of the drawer rail in the Bio-mask layout", async () => {
+  const play = await css();
+  const rail = play.match(/\.play\[data-isles-hud-layout=biomask\] \.rail\{position:absolute;right:8px;top:50%[^}]*z-index:5/);
+  assert.ok(rail, "the rail stays on the right edge, centred, above the toggles");
+  const rules = [...play.matchAll(/(@media\(max-height:480px\)\{)?\.play\[data-isles-hud-layout=biomask\] \.armurerieToggle\{([^}]*)\}/g)];
+  const base = rules.find(rule => !rule[1]), compact = rules.find(rule => rule[1]);
+  assert.ok(base && compact, "one placement for tall screens, one for short ones");
+  assert.match(base[2], /right:76px/, "left of the 60px-wide rail, as the clan box");
+  assert.doesNotMatch(base[2], /right:8px/, "never under the rail on a tall screen");
+  assert.match(compact[2], /top:calc\(var\(--isles-hud-top,60px\) \+ 190px\)/, "below the rail where the rail climbs to the top");
+});
