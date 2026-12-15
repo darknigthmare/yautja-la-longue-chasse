@@ -273,6 +273,31 @@ async function walkTo(page, targetX) {
   } finally { await page.keyboard.up(key); }
   assert((await field(page)).health > 0, 'Pilot died while walking');
 }
+// A target inside the obstacle cannot be left of its own left edge.
+// Pick a real flank, keep a margin beyond the opponent's stopping range,
+// and switch flanks on the second attempt instead of repeating the loop.
+function coverFlank(level, cover, state, target, count) {
+  const right = cover.x + cover.width;
+  const leftRoom = cover.x - Math.max(100, ...level.world.covers
+    .filter(other => other.x < cover.x).map(other => other.x + other.width + 70));
+  const closed = level.authoredScene.objectives.flatMap(objective => objective.sites)
+    .filter(site => site.opensGateIds?.length && site.x >= right &&
+      !state.sites.some(item => item.id === site.id && item.complete));
+  const rightRoom = Math.min(level.world.width - 100,
+    ...level.world.covers.filter(other => other.x > cover.x).map(other => other.x - 70),
+    ...closed.map(site => site.x)) - right;
+  const inside = target.x >= cover.x && target.x <= right;
+  let side = inside ? (state.x < cover.x + cover.width / 2 ? 1 : -1) : target.x < cover.x ? -1 : 1;
+  if (inside) {
+    const actor = level.authoredScene.actors.find(item => item.id === target.id);
+    if (actor) side = actor.x < cover.x + cover.width / 2 ? 1 : -1;
+    if (count === 2) side = -side;
+    if ((side > 0 ? rightRoom : leftRoom) < 320 && (side > 0 ? leftRoom : rightRoom) > 320) side = -side;
+  }
+  const distance = Math.min(inside ? (count === 1 ? 480 : 415) : 260, side > 0 ? rightRoom : leftRoom);
+  assert(distance > 0, 'No walkable flank for ' + cover.id);
+  return { count, side, clearX: side > 0 ? right + distance : cover.x - distance, margin: Math.min(140, distance / 3) };
+}
 async function fight(page, actorIds, level) {
   const started = (await field(page)).elapsed;
   let previousX = null, previousTargetHealth = null;
@@ -298,12 +323,16 @@ async function fight(page, actorIds, level) {
     // A melee guard stops before reaching the hunter. Leave enough distance
     // for the guard's centre to clear the rock too; never repeat an unbounded
     // reposition whose destination still satisfies its own trigger.
-    const clearX = target.x < cover.x ? Math.max(100, cover.x - 260)
-      : Math.min(level.world.width - 100, cover.x + cover.width + 260);
+    const exit = chapter ? coverFlank(level, cover, state, target, count) : {
+      clearX: target.x < cover.x ? Math.max(100, cover.x - 260)
+        : Math.min(level.world.width - 100, cover.x + cover.width + 260),
+    };
+    const { clearX } = exit;
     console.log('Combat reposition:', JSON.stringify({ cover: cover.id, target: target.id, reason, from: state.x, to: clearX }));
     await walkTo(page, clearX);
     await advanceObserved(page, .55);
     previousX = null; previousTargetHealth = null;
+    return exit;
   };
   const canHeal = await page.locator('[data-amengi-era]').getAttribute('data-amengi-era') === 'present';
   await page.keyboard.press('Digit1');
@@ -311,7 +340,8 @@ async function fight(page, actorIds, level) {
     for (let attempt = 0; attempt < 340; attempt++) {
       // Stop before reading: protocol/render latency must not keep the hunter
       // running through a target while the controller decides its next action.
-      await page.keyboard.up('KeyQ'); await page.keyboard.up('KeyD');
+      // Chapter movements always release in finally. Avoid two empty protocol trips on every frame.
+      if (!chapter) { await page.keyboard.up('KeyQ'); await page.keyboard.up('KeyD'); }
       let state = await field(page);
       assert(state.health > 0, 'Pilot died during a real fight');
       let target = candidates(state)[0];
@@ -340,8 +370,28 @@ async function fight(page, actorIds, level) {
         continue;
       }
       if (targetCover) {
-        await escapeCover(targetCover, target, state, 'target-inside');
+        const exit = await escapeCover(targetCover, target, state, 'target-inside');
         const lureStarted = (await field(page)).elapsed;
+        if (chapter) {
+          const { side, margin } = exit;
+          await page.waitForFunction(({ id, edge, side, margin, started }) => {
+            const node = document.querySelector('[data-hunt-native-x]');
+            if (!node || Number(node.getAttribute('data-hunt-native-health')) <= 0) return true;
+            const guard = JSON.parse(node.getAttribute('data-hunt-authored-actors')).find(item => item.id === id);
+            return !guard?.alive || !guard.active || (guard.x - edge) * side >= margin ||
+              Number(node.getAttribute('data-hunt-native-elapsed')) >= started + 5.5;
+          }, { id: target.id, edge: side > 0 ? targetCover.x + targetCover.width : targetCover.x,
+            side, margin, started: lureStarted }, { timeout: 60000 });
+          const lured = await field(page);
+          assert(lured.health > 0, 'Pilot died while drawing a guard out of cover');
+          const guard = lured.actors.find(item => item.id === target.id && item.active && item.alive);
+          console.log('Observed flank:', JSON.stringify({ from: state.x, x: lured.x, guard: guard?.x, side, margin }));
+          if (exit.count === 2) {
+            const remaining = candidates(lured);
+            assert(!remaining.length || remaining.some(actor => !coverAt(actor.x, actor.y)), 'No exposed target after bounded lure');
+          }
+          continue;
+        }
         await page.waitForFunction(({ covers, engagedIds, started }) => {
           const node = document.querySelector('[data-hunt-native-x]');
           if (!node || Number(node.getAttribute('data-hunt-native-health')) <= 0) return true;
@@ -363,7 +413,7 @@ async function fight(page, actorIds, level) {
       const gap = Math.abs(target.x - state.x);
       // Leave room for target movement between the last public observation and
       // the keyboard event, especially when an injured guard retreats.
-      const approachRange = 45;
+      const approachRange = chapter ? 65 : 45;
       const sign = direction === 'KeyD' ? 1 : -1;
       if (gap > approachRange) {
         const stuck = previousX !== null && Math.abs(state.x - previousX) < 4 && target.health === previousTargetHealth;
@@ -406,7 +456,7 @@ async function fight(page, actorIds, level) {
       }
       // Re-read the distance after turning. Overlapping bodies can straddle the
       // hunter's centre, so a centre-sign veto would cancel valid close strikes.
-      const strike = await field(page), liveTarget = strike.actors.find(actor => actor.id === target.id && actor.alive && actor.active);
+      const strike = chapter && state.facing === strikeSign ? state : await field(page), liveTarget = strike.actors.find(actor => actor.id === target.id && actor.alive && actor.active);
       assert(strike.health > 0, 'Pilot died before a melee input');
       if (liveTarget && Math.abs(liveTarget.x - strike.x) <= 150 &&
           !coverAt(strike.x, strike.feet) && !coverAt(liveTarget.x, liveTarget.y)) {
