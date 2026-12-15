@@ -46,7 +46,8 @@ export interface HomeworldRoutePlanV109 {
 }
 
 export const homeworldDestinationKeyV109 = (target: HomeworldAtlasLandmarkV83 | null | undefined) => target
-  ? JSON.stringify([target.id, target.levelId, target.buildingId, target.pointId, target.regionId, target.position.x, target.position.y]) : '';
+  ? JSON.stringify([target.id, target.levelId, target.buildingId, target.pointId, target.regionId, target.position.x, target.position.y,
+      ...(target.approach ? [target.approach.x, target.approach.y] : [])]) : '';
 
 export interface HomeworldRouteRequestV109 {
   ownerCreatedAt: string;
@@ -180,9 +181,10 @@ export function homeworldRoutePlanV111(save: SaveGame, origin: HomeworldRouteOri
       if(savedEntrance)departureBuilding=currentBuilding;
       if(!homeworldExteriorArrivalAllowedV110(origin.levelId,exteriorFrom,save.homeworld.cargoV108,save.createdAt))return refusal('unavailable','Le point de sortie est occupé. Rejoins le seuil intérieur pour consulter la reprise du dernier point sûr.');
     }
-    // Exterior people/objects are solid. The same +55 public approach used by
-    // runtime proximity reaches them without placing the hunter at their centre.
-    const approach = !target.buildingId && target.category !== 'region' ? { x: target.position.x, y: target.position.y + 55 } : target.position;
+    // The two kennel attendants stand on opposite sides of the same aisle.
+    // Preserve each authored interaction stand, including in the worker.
+    const approach = target.approach ?? (!target.buildingId && target.category !== 'region'
+      ? { x: target.position.x, y: target.position.y + 55 } : target.position);
     // An actual exit has just persisted this same public stand. Keep that
     // provenance when the floor changes before the worker's next proposal.
     if(!currentRoom){
@@ -217,8 +219,8 @@ export function homeworldRoutePlanV111(save: SaveGame, origin: HomeworldRouteOri
         stages.push({ levelId: segment.levelId, interiorId: null, points: segment.points.map(point => ({ ...point })), distance: segment.distance, kind: 'connector', radius: 28,
           connectorId: connector.id, nextLevelId: end.levelId,
           instruction: `${connector.kind === 'lift' ? 'Interagis pour appeler la cabine ou embarquer' : 'Interagis pour emprunter le passage'} : ${connector.name} → ${end.levelId}.` });
-      } else stages.push({ levelId: segment.levelId, interiorId: null, points: segment.points.map(point => ({ ...point })), distance: segment.distance, kind: target.buildingId ? 'enter' : 'interact', radius: target.id === 'archive-plaque-resume-v109' || /^objective-.+-resume-v11[01]$/.test(target.id) ? 3 : 24,
-        instruction: target.buildingId ? 'À la porte éclairée, interagis pour entrer.' : target.category === 'region' ? 'Au seuil, interagis pour demander le passage.' : 'Interagis sur place pour consulter ce poste.' });
+      } else stages.push({ levelId: segment.levelId, interiorId: null, points: segment.points.map(point => ({ ...point })), distance: segment.distance, kind: target.buildingId ? 'enter' : 'interact', radius: target.approach ? 8 : target.id === 'archive-plaque-resume-v109' || /^objective-.+-resume-v11[01]$/.test(target.id) ? 3 : 24,
+        instruction: target.approach ? 'Interagis avec le personnel du chenil.' : target.buildingId ? 'À la porte éclairée, interagis pour entrer.' : target.category === 'region' ? 'Au seuil, interagis pour demander le passage.' : 'Interagis sur place pour consulter ce poste.' });
     }
     if(departure){const first=stages.find(stage=>stage.interiorId===null&&stage.levelId===origin.levelId);if(first)(first as DoorStageV111).doorDepartureV111=departure;}
     if (target.buildingId && target.pointId) {

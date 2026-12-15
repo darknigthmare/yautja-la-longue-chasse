@@ -89,7 +89,8 @@ export function residentHoundAdmittedV147(admissions: KennelAdmissionsV147, id: 
 /** The accepted campaign contact and installed habitat authorize the animal on this hull. */
 export function residentKennelAdmissionsV147(save: CompanionCampaign, shipId: ShipId): ResidentHoundIdV147[] {
   return companionResidencePresence(save, { kind: "personal", shipId }).flatMap(entry =>
-    isResidentHoundIdV147(entry.id) && (entry.availability === "ready" || entry.availability === "recovering") ? [entry.id] : []);
+    isResidentHoundIdV147(entry.id) && (entry.serviceAvailable ||
+      (entry.location === "medical" && entry.availability === "recovering")) ? [entry.id] : []);
 }
 
 export function brecheAdmittedV147(save: CompanionCampaign, shipId: ShipId): boolean {
@@ -100,6 +101,22 @@ export function activeKennelHoundV147(save: CompanionCampaign, shipId: ShipId) {
   const hound = activeHoundV147(save.houndsV147);
   if (!hound || !isResidentHoundIdV147(hound.catalogueId)) return hound;
   return residentKennelAdmissionsV147(save, shipId).includes(hound.catalogueId) ? hound : null;
+}
+
+/** A choice survives an injury or hull change. Only the field admission can
+ * promise the selected animal for a hunt. Never select a substitute here. */
+export function houndKennelDepartureV147(save: CompanionCampaign, shipId: ShipId) {
+  const roster = save.houndsV147;
+  const selected = roster?.hounds.find(hound => hound.id === roster.activeHoundId && hound.condition !== "dead");
+  const wounded = roster?.hounds.filter(hound => hound.condition === "wounded") ?? [];
+  const admissions = wounded.some(hound => isResidentHoundIdV147(hound.catalogueId))
+    ? residentKennelAdmissionsV147(save, shipId) : [];
+  const care = wounded.filter(hound => !isResidentHoundIdV147(hound.catalogueId) ||
+    admissions.includes(hound.catalogueId));
+  const status = !selected ? "choose" : activeKennelHoundV147(save, shipId)?.id === selected.id
+    ? "ready" : care.includes(selected) ? "wounded" : "unavailable";
+  const [registerId, careId] = HOUND_KENNEL_CONTACT_IDS_V147;
+  return { selected, status, care, destinationId: care.length ? careId : registerId } as const;
 }
 
 export type KennelCandidateStatusV147 = "available" | "recruited" | "fallen";

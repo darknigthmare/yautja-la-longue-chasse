@@ -130,10 +130,16 @@ function clearNearQuarry(run, radius = 680) {
     } else pursuit = null;
     const angle = Math.atan2(target.y - run.state.y, target.x - run.state.x);
     const error = Math.atan2(Math.sin(angle - run.state.heading), Math.cos(angle - run.state.heading));
-    const closing = (blocked || gap > enemy.radius + 65) && Math.abs(error) < .22, escaping = !blocked && gap < enemy.radius + 20;
-    const threat = foes.some(foe => foe.phase === 'windup' && foe.phaseTicks <= 6 && H.huntShapeContainsV242(H.huntAttackShapeV242(foe), run.state));
+    // Slow the approach when several patrol members converge. Reserve
+    // energy for a dodge and let the whole strike fit its protected window.
+    const regroup = run.shelterPilot && !blocked && foes.length > 1 && enemy.role === 'guard'
+      && enemy.phase === 'pursuit' && gap < 380 && Math.abs(error) < .2;
+    const closing = !regroup && (blocked || gap > enemy.radius + 65) && Math.abs(error) < .22;
+    const escaping = regroup || !blocked && gap < enemy.radius + 20;
+    const threat = foes.some(foe => (run.shelterPilot ? foe.phase === 'strike' && !foe.strikeHit : foe.phase === 'windup' && foe.phaseTicks <= 6) && H.huntShapeContainsV242(H.huntAttackShapeV242(foe), run.state));
     run.step({ ...idle, throttle: escaping ? -1 : closing ? 1 : 0, steer: Math.abs(error) > .06 ? Math.sign(error) : 0,
-      brake: !(closing || escaping), melee: !blocked && Math.abs(error) < .35, ranged: !blocked && Math.abs(error) < .2 && run.state.energy >= 76,
+      brake: !(closing || escaping), melee: !blocked && Math.abs(error) < .35 && (!run.shelterPilot || gap <= enemy.radius + 108),
+      ranged: !blocked && Math.abs(error) < .2 && run.state.energy >= (run.shelterPilot ? 54 : 76),
       dodge: threat && run.state.huntsV242.dodgeCooldown === 0 && run.state.energy >= 20 });
   }
   assert.fail('native commands defeat the nearby quarry');
@@ -207,10 +213,12 @@ function localWalk(run, target) {
 }
 // Follow the same shelter marker offered by the journal. This optional
 // pilot still has to reach the feature and earn the ordinary E interaction.
-function restBeforeExit(run) {
+function restAtCamp(run) {
   const zone = I.activeInstanceZoneV241(run.state);
-  if (zone?.kind !== 'cave' || run.state.health > 75 || run.state.instancesV241.restedZones.includes(zone.id)) return;
-  const shelter = zone.features.find(feature => feature.kind === 'rest');
+  const base = zone?.kind === 'elite-wilds';
+  if (!base && zone?.kind !== 'cave' || run.state.health > (base ? 95 : 75)) return;
+  const shelter = zone.features.find(feature => feature.kind === 'rest' && (!base || distance(run.state, feature) < 500)
+    && !run.state.instancesV241.restedZones.includes(base ? feature.id : zone.id));
   if (!shelter) return;
   localWalk(run, shelter); clearNearQuarry(run); run.step(idle);
   const action = I.instanceInteractionV241(run.state);
@@ -219,10 +227,10 @@ function restBeforeExit(run) {
   const before = run.state.health;
   run.step(hold); run.step(idle);
   assert.equal(run.state.health, Math.min(100, before + 25));
-  assert.ok(run.state.instancesV241.restedZones.includes(zone.id));
+  assert.ok(run.state.instancesV241.restedZones.includes(base ? shelter.id : zone.id));
 }
 function crossPortal(run, portal) {
-  if (run.shelterPilot && portal.kind === 'exit') restBeforeExit(run);
+  if (run.shelterPilot && portal.kind === 'exit') restAtCamp(run);
   localWalk(run, portal); clearNearQuarry(run); run.step(idle);
   assert.equal(I.instanceInteractionV241(run.state)?.ready, true, I.instanceInteractionV241(run.state)?.reason);
   run.step(hold); run.step(idle);
@@ -325,6 +333,7 @@ function travelTo(run, site) {
     run.step(idle);
     assert.equal(I.instanceInteractionV241(run.state)?.ready, true, I.instanceInteractionV241(run.state)?.reason);
     run.step(hold); run.step(idle); assert.equal(run.state.instancesV241.activeZoneId, entry.zoneId);
+    if (run.shelterPilot && entry.kind === 'elite-wilds') restAtCamp(run);
   }
   assert.fail('quest destination can be reached through native thresholds');
 }
@@ -628,6 +637,11 @@ function playNativeStory(run, quest, choice, completedStage) {
     assert.equal(progress?.stage ?? 0, index); travelTo(run, site); clearNearQuarry(run); run.step(idle);
     if (stage.activity === 'hunt') { clearNearQuarry(run, 900); assert.equal(run.state.questsV245.progress[quest.id].stage, index + 1); }
     else {
+      // The final encounter can displace the traveller after the last
+      // waypoint. Walk back to the actual site before interacting.
+      if (run.surfacePilot && site.zoneId && distance(run.state, site) > 40) {
+        localWalk(run, site); run.step({ ...idle, brake: true }, 50);
+      }
       const interaction = Q.questInteractionForWorldV245(run.state);
       assert.equal(interaction?.site.questId, quest.id, JSON.stringify({ site, index, interaction: interaction?.site, log: run.state.log }));
       assert.equal(interaction.ready, true, interaction.reason);
@@ -698,8 +712,8 @@ test('V245 only secured native return commits the story once, and campaign savin
 // Also supports first8 (q01–q08 per region), hunts, respite, standalone, all or comma-separated quest IDs.
 // Set HOMEWORLD_V245_REGION to narrow a batch, HOMEWORLD_V245_CHOICE=1 for
 // the other branch. HOMEWORLD_V245_PILOT=detour inspects the outdoor path
-// before walking. The shelter pilot also takes an available rest before
-// leaving a cave with at least 25 health missing. Counts are by quest ID.
+// before walking. The shelter pilot also uses available cave and elite camp
+// rests and times dodges for strikes. Counts are by quest ID.
 function regionalSample(profile) {
   return regions.map(region => {
     const candidates = forRegion(region).filter(q => q.actionProfile === profile && !q.prerequisites.length
