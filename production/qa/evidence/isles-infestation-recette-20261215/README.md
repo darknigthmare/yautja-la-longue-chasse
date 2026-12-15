@@ -40,6 +40,14 @@ La chronologie est le panneau de la campagne rendu seul (sauvegarde par défaut 
 - Écran de fin (`05`) : le dialogue est posé sur le panneau du HUD d'Infestation et la carte de quête « I-SC-01 » ;
   les boutons « Rejouer / Quitter » recouvrent cette carte. Lisible, mais à relire en revue artistique.
 - Crochets QA : `infestation.fast` ne passe aucun être vivant au jeu (`live: []`), les parasites n'y trouvent pas d'hôte ;
-  une ruche née d'œufs restés dormants retire les adultes du terrain, et `purge` ne peut alors plus amener la victoire.
-  Ce sont des limites de la recette, pas du jeu ; elles expliquent l'ordre suivi ci-dessus.
+  dans nos passages, une ruche née d'œufs restés dormants a retiré du terrain les adultes posés loin d'elle, et `purge`
+  n'a plus amené la victoire. Une fin obtenue par `fast` (hors du pas de la page) ne clôt pas le rite : la clôture
+  (`closeInfestationRite`, `app/game/IslesModeV1.tsx`) n'est appelée que lorsque le pas de la page voit la partie finir.
+  Ce sont des limites des crochets de recette, pas des défauts observés en jeu ; elles expliquent l'ordre suivi ci-dessus.
+
+## Recette antérieure rejouée
+
+`scripts/qa-isles-infestation-v1.mjs` (inchangé : il ne suppose aucune recharge passive du lance-braise) rejoué le
+2026-12-15 sur cette base, sorties hors dépôt : 10 étapes passées, ruche `ruche-1` (45 cellules de résine, 8 formes ADN),
+pisteur « 9 hôtes pris · piste fraîche · résine proche », fin « victoire / purge » à 1 440 s de jeu, aucune erreur de page.
 - Revue artistique et performance mesurée : non faites.
