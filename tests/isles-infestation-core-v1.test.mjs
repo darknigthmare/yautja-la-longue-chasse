@@ -341,6 +341,12 @@ test('défaite : île submergée quand la part de résine atteint le seuil', () 
   assert.equal(other.outcome.reason, 'ile-submergee');
 });
 
+test('foyer de chasse libre : resinDefeat=false, la résine ne fait jamais perdre l’île', () => {
+  const sim = newSim([]), state = F.createInfestationV1({}, 3, worldOf(sim), R);
+  state.resinDefeat = false; sim.resin = 0.99; run(state, sim, null, 5);
+  assert.notEqual(state.outcome?.reason, 'ile-submergee');
+});
+
 test('Semeur : capsule, pontes de 3 à 6 œufs de plus en plus rapprochées, retrait réserve vide', () => {
   for (const difficulty of ['apprenti', 'chasseur', 'ancien']) {
     const level = R.difficulty.levels[difficulty], sim = newSim([], {x: 20, z: 200});
