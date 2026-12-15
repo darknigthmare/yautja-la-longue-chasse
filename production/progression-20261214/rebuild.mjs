@@ -64,7 +64,14 @@ const paths = {
   "amengiJournal": "tests/amengi-campaign-save-v1.test.mjs",
   "homeField": "tests/homeworld-quests-v245.test.mjs",
   "orbitField": "tests/orbital-signals-v175.test.mjs",
-  "orbitBrowser": "scripts/qa-orbital-signals-v175-browser.mjs"
+  "orbitBrowser": "scripts/qa-orbital-signals-v175-browser.mjs",
+  "guided": "app/dev/guided-routes.tsx",
+  "selector": "app/game/hunterAppearanceControlsV178.ts",
+  "field": "app/game/systems/clanWarRtsFieldPlansV244.ts",
+  "plates": "app/game/systems/lastLooksPlates.ts",
+  "fieldQA": "tests/clan-war-rts-field-missions-v244.test.mjs",
+  "audioQA": "tests/field-audio.test.mjs",
+  "platesQA": "scripts/qa-last-looks-plates.mjs"
 };
 
 const root = new URL("../../", import.meta.url);
@@ -171,7 +178,7 @@ const assigned = new Set(meta.mainPartial);
 const opened = row => row.implementation_status === "partially-implemented";
 unique(r7,"task_id",246);
 unique(cov,"system_id",19);
-requireThat(assigned.size === 22 && r7.filter(r=>assigned.has(r.task_id) && opened(r)).length === assigned.size, "Vérifier le relevé main");
+requireThat(assigned.size === 29 && r7.filter(r=>assigned.has(r.task_id) && opened(r)).length === assigned.size, "Vérifier le relevé main");
 requireThat(r7.every(r=>["P0","P1","P2"].includes(r.priority) && (opened(r) || r.implementation_status==="not-implemented")), "Nouveau statut R7 à prendre en compte");
 const integration = {"INT-01":"Expédition, piste et secours","INT-02":"Convoi, abordage et poste","INT-03":"Rivalité du PIT et responsabilité"};
 const systems = Object.fromEntries(cov.map(c=>[c.system_id,c.title]));
@@ -193,7 +200,7 @@ const totals = details(r7);
 unique(space,"id",146);
 const baseline = r=>["TESTE_AUTOMATIQUE","TESTE_NAVIGATEUR_HARNESS"].includes(r.statut);
 const evidence = new Map(meta.newEvidence.map(e=>[e.id,e]));
-requireThat(evidence.size===meta.newEvidence.length && space.filter(r=>r.statut==="A_FAIRE" && evidence.has(r.id)).length===evidence.size, "Preuves SYS02 non uniques ou cas déjà comptés");
+requireThat(evidence.size===meta.newEvidence.length && space.filter(r=>!baseline(r) && evidence.has(r.id)).length===evidence.size, "Preuves SYS02 non uniques ou cas déjà comptés");
 for (const item of evidence.values()) {
   requireThat(/^[0-9a-f]{40}$/.test(item.source) && item.url.startsWith(link+"/actions/runs/") &&
     item.kind && item.note, "Révision ou preuve manquante pour "+item.id);
@@ -214,8 +221,10 @@ const bodyApproved = subset(pit,p=>p.review?.status==="validated");
 const authored = row=>row.sources.length>0;
 const sound = audio.entries;
 const rtsTotal = Number(sources.war.match(/kind==="rts"\)\.length,(\d+)\)/)?.[1]);
-const rtsUnique = Number(sources.rts.match(/WAR_RTS_PHYSICAL_MISSION_IDS_V243\.length, (\d+)/)?.[1]);
-requireThat(rtsTotal===24 && rtsUnique===16 && sources.verdant.includes("I-MP-01"),"Vérifier les contrats de modes");
+const priorRts = Number(sources.rts.match(/WAR_RTS_PHYSICAL_MISSION_IDS_V243\.length, (\d+)/)?.[1]);
+requireThat(rtsTotal===24 && priorRts===16 && sources.verdant.includes("I-MP-01"),"Vérifier les contrats de modes");
+const fieldIds = new Set([...sources.field.matchAll(/^  "(W3-RTS\d\d)": \{/gm)].map(m=>m[1]));
+const rtsUnique = priorRts+fieldIds.size;
 const looks = sources.looks.match(/Les deux dénouements des regards ([\d ,et]+) ont été/);
 const readLooks = new Set(looks?.[1].match(/\d+/g)).size;
 requireThat(readLooks === 11 && unique(lore.entries,"id",48).every(e=>e.production.runtimeStatus==="audit-only"), "Revoir les preuves");
@@ -240,7 +249,9 @@ const documented = m => m.browserFullRouteQualified || (m.id==="AME-P-M02" && !!
 const objectiveCount = rows => rows.reduce((n,m)=>n+m.objectives.length,0);
 const completedAm = am.filter(documented);
 const chapterLink = m => episode(m) ? receiptLink(episode(m)) : m.browserFullRouteQualified || !documented(m) ? src("amengi") : proofLink("amengiQA");
-const illustrated = sources.memoryPanel.match(/const illustrated = \[([^\]]+)\]/)?.[1].match(/regard-\d+/g) ?? [];
+const illustrated = sources.plates.match(/const recordings = new Set\(\[([^\]]+)\]/)?.[1].match(/regard-\d+/g) ?? [];
+const plateDetails = [...sources.plates.matchAll(/^  "(regard-\d+)": \[/gm)].map(m=>m[1]);
+requireThat(sources.memoryPanel.includes("lastLookPlate(quest, frame)") && plateDetails.length === 34 && memories.every(q=>illustrated.includes(q.id) || plateDetails.includes(q.id)), "Répartition des Regards");
 requireThat(new Set(illustrated).size===6 && illustrated.length===6 && illustrated.every(id=>memories.some(q=>q.id===id)), "Revoir les images du lecteur");
 const chronicle = {homeworld:"Monde natal",earth:"Terre",reserve:"Réserve",ship:"Vaisseau de clan",warp:"Warp",pit:"The PIT",clan:"Guerre des clans",temple:"Temple"};
 const earlier = new Set(unique(oldMemories,"id",9).map(q=>q.id));
@@ -253,34 +264,35 @@ const cycles = group(memories,q=>q.sector).map(([key,quests])=>({
   total:quests.reduce((n,q)=>n+q.endings.length,0),legacy:subset(quests,q=>earlier.has(q.id)),
   revised:subset(quests,q=>recent.has(q.id)),url:proofLink("memoryQA")
 }));
-const pilots = new Map(unique(meta.pilots,"id",22).map(p=>[p.id,p]));
-const setbacks = new Map(unique(meta.unresolved,"id",4).map(p=>[p.id,p]));
+const pilots = new Map(unique(meta.pilots,"id").map(p=>[p.id,p]));
+const setbacks = new Map(unique(meta.unresolved,"id").map(p=>[p.id,p]));
 const routesHome = home.map(q=>{
   const pilot = pilots.get(q.id), loss = setbacks.get(q.id);
   const historic = q.title===homeQA.nativeRoute.nativeQuest;
-  if (pilot) requireThat(!historic && !loss && pilot.success && pilot.saved && pilot.duplicateRefused &&
+  if (pilot) requireThat(!loss && pilot.success && pilot.saved && pilot.duplicateRefused &&
     pilot.acts===pilot.expectedActs && pilot.region===q.regionId && pilot.profile===q.actionProfile &&
     pilot.ticks>0 && pilot.distance>0, "Trajet incomplet ou double comptage "+q.id);
   return {
     key:q.id,region:q.regionId,title:q.title,arc:q.arc?.title||"Indépendante",stage:q.stages.length,
-    type:q.actionProfile==="hunt"?"Chasse":"Respiration",route:historic||!!pilot,
-    state:historic?"Documenté V245":pilot?"Documenté":loss?"À rejouer":"À vérifier",
+    type:q.actionProfile==="hunt"?"Chasse":"Respiration",route:!!pilot,
+    state:pilot?"Documenté":loss?"À rejouer":"À vérifier",
     url:pilot||loss?receiptLink(pilot||loss):historic?src("homeQA"):src("home"),
     ticks:pilot?.ticks??"",note:loss?.note??(pilot?"Retour sauvegardé, second crédit refusé":"")
   };
 });
 const checkHome = homeQA.catalogue;
-requireThat(homeQA.status==="passed-scoped"&&home.length===checkHome.quests && subset(routesHome,q=>q.route)===1+pilots.size &&
+requireThat(homeQA.status==="passed-scoped"&&home.length===checkHome.quests && subset(routesHome,q=>q.route)===pilots.size && pilots.size+setbacks.size<=home.length &&
   regional.reduce((n,r)=>n+r.steps,0)===checkHome.stages && checkHome.decisions*2===checkHome.alternatives,"Recouper les quêtes V245");
 const generic = new Map([...clanAudit.matchAll(/^\| (RTS\d\d),[^|]+\| MAP\d+ \| ([^|]+) \| Reste générique/gm)].map(m=>["W3-"+m[1],m[2].trim()]));
+requireThat(generic.size===8 && [...generic.keys()].every(id=>fieldIds.has(id)), "Les contrats V244 remplacent les huit mandats historiques");
 const contracts = unique(mandates.entries.filter(e=>/^W3-RTS\d\d$/.test(e.id)),"id",rtsTotal).map(e=>{
   const field = c => e.fields.find(f=>f.column===c)?.value;
   requireThat(field("C") && field("D") && field("E"), "Mandat incomplet "+e.id);
   return {key:e.id,map:field("C"),rank:field("D"),name:e.title,goal:field("E"),
-    state:generic.has(e.id)?"Générique":"Dédié",gate:generic.get(e.id)??"Rejouer les deux issues et la reprise aux commandes.",
-    url:src("clanAudit")};
+    state:"Dédié",gate:fieldIds.has(e.id)?"V244 · Deux choix parcourus dans le moteur. Vérifier la lisibilité en situation.":"Rejouer les deux issues et la reprise aux commandes.",
+    url:fieldIds.has(e.id)?src("field"):src("clanAudit")};
 });
-requireThat(rtsTotal-generic.size===rtsUnique && subset(contracts,c=>c.state==="Dédié")===rtsUnique,"Vérifier la liste de contrats");
+requireThat(rtsTotal===rtsUnique && rtsTotal-generic.size===priorRts && subset(contracts,c=>c.state==="Dédié")===rtsUnique,"Vérifier la liste de contrats");
 const survey = orbits.rows.filter(o=>o.role==="survey-expedition");
 const checksByWorld = unique(meta.survey,"bodyId",survey.length);
 const expeditions = survey.map(body=>{
@@ -316,7 +328,7 @@ metric("Inventaire","Lignes raccordées",n,register.length,"Chaque identifiant d
 metric("Inventaire","Missions raccordées",subset(missions,joined),missions.length,"Seul le Temple des Trois Ombres reste partiel. Vérifier la chasse, les animations et le tactile physique.","inventory");
 metric("Inventaire","Fiches transverses raccordées",subset(extras,joined),extras.length,"Ces fiches portent aussi sur les options, l’art, les modes et les suites de campagne.","inventory");
 metric("R7","Travaux entamés sur main",totals.main,r7.length,"Base "+meta.main.slice(0,8)+". Un travail entamé reste à valider.","r7");
-metric("R7","Travaux entamés avec #341",totals.partial,r7.length,"Sept lignes d’abordage avancées, sans changement des critères de clôture.","r7");
+metric("R7","Travaux entamés au relevé",totals.partial,r7.length,"Le classement de chaque ligne vient du registre. Les essais sont présentés séparément.","r7");
 metric("R7","Critères entièrement clos",totals.closed,r7.length,"Approfondissements R7 seulement. Le jeu antérieur à R7 est hors de cette mesure.","r7");
 metric("Voyages","Scénarios avec preuve dans le registre",spaceBefore,space.length,"Matrice SYS02 R1, modèle et navigateur isolé. Les recettes partielles ne sont pas validées.","space");
 if (evidence.size) metric("Voyages","Avec les nouveaux tests SYS02",spaceNow,space.length,"Contrôles du modèle, du stockage, du rendu serveur et de Chromium. Voir chaque preuve dans la feuille Voyages.","space");
@@ -325,19 +337,20 @@ metric("Amengi","Parcours documentés jusqu’au retour",completedAm.length,am.l
 metric("Amengi","Objectifs des parcours documentés",objectiveCount(completedAm),objectiveCount(am),"Seuls les objectifs des chapitres parcourus en entier sont comptés, extraction comprise.","amengi");
 const objectiveTypes = rows=>new Set(rows.flatMap(r=>r.objectives.map(o=>o.kind)));
 metric("Amengi","Types d’objectifs des parcours documentés",objectiveTypes(completedAm).size,objectiveTypes(am).size,"Une famille est couverte si au moins une mission parcourue la contient. Les variantes d’un même objectif restent à vérifier séparément.","amengi");
-metric("Monde natal","Quêtes documentées aux commandes",subset(routesHome,q=>q.route),home.length,"Le rapport V245 décrit « "+homeQA.nativeRoute.nativeQuest+" » en "+homeQA.nativeRoute.acts+" actes. Les "+homeQA.verification.browserScenarios+" scénarios navigateur sont comptés à part. Les 22 autres retours passent par le moteur avec des entrées simulées.","homeQA");
+metric("Monde natal","Quêtes documentées aux commandes",subset(routesHome,q=>q.route),home.length,"Une issue par quête traversée, avec retour au hall, sauvegarde et refus du doublon. Les prérequis sont préparés pour "+subset(meta.pilots,p=>p.preparedPrerequisites.length>0)+" départs. Le parcours historique reste exclu du calcul.","homeField");
 metric("Monde natal","Branches de décision auditées",checkHome.auditedPaths,checkHome.alternatives,"Contrôle des "+checkHome.decisions+" décisions du catalogue. Ne garantit pas l’accès physique à tous les lieux.","homeQA");
 metric("Quêtes","Dénouements du cycle historique au clavier",80,80,"Campagne antérieure à 390 et 1 250 px. La série plus récente porte sur "+readLooks+" quêtes, dont certaines ont été réécrites.","looks");
 metric("Quêtes","Dénouements actuels relus au mémorial",cycles.reduce((n,r)=>n+r.total,0),80,"Chronique isolée dans Chromium, première issue à 390 px, seconde à 1 280 px. Registres préparés, sans rejouer les quêtes.","memoryQA");
 metric("Quêtes","Anciens témoignages préservés en lecture",earlier.size,oldMemories.length,"Vérification du titre et de la première issue dans les sauvegardes antérieures aux neuf réécritures.","memoryQA");
-metric("Quêtes","Souvenirs illustrés dans le lecteur",illustrated.length,memories.length,"Trois images pour chacun des six dossiers illustrés. Les autres ont une transcription. Ce choix peut être intentionnel.","memoryPanel");
+metric("Quêtes","Souvenirs avec trois images originales",illustrated.length,memories.length,"Six triptyques. Les autres dossiers utilisent des repères contextuels et des détails du récit.","plates");
+metric("Quêtes","Dossiers avec repères ou images",illustrated.length+plateDetails.length,memories.length,"Images pour les six récits illustrés. Les autres utilisent des repères de lieu et des passages du récit sans inventer la vue du porteur.","plates");
 metric("Terre","Enquêtes à pied dans le moteur",2,2,"ARGOS et Mustang. Commandes simulées de l’insertion au retour, sans repositionner le chasseur. Les autres contrats terrestres sont hors de ce test.","earthQA");
 metric("Exploration","Approches du relevé V2",worldV2.completedApproaches,worldV2.attemptedApproaches,"Essai historique de parcours et de reprise. Chaque voie est reprise séparément pour les contacts V4.","worldV2");
 metric("Exploration","Extractions V4 avec retour enregistré",extracted,journeys.length,"Voies haute et basse sur trois régions par monde. Le premier relevé V4 testait "+worldV4.completedApproaches+" approches. Commandes du moteur, stockage en mémoire et départs reproductibles.","worldQA");
 metric("Exploration","Mondes avec six retours V4",coveredWorlds,expeditions.length,"Un seul échec suffit à laisser le monde ouvert. Les menus orbitaux, le tactile et la fidélité visuelle demandent des essais distincts.","worldQA");
 metric("Clan","Fiches de mandat consultables",contracts.length,rtsTotal,"Aperçu de la carte, du rang et de l’objectif. La préparation du mandat ne se déclenche pas à la sélection.","mandateQA");
-for (const [rank,list] of group(contracts,c=>c.rank)) metric("Clan","Contrats dédiés · "+rank,subset(list,c=>c.state==="Dédié"),list.length,"La carte et le texte du mandat existent aussi pour les scénarios génériques. Les deux issues sont à rejouer séparément.","clanAudit");
-metric("Clan","Scénarios RTS avec contrat physique dédié",rtsUnique,rtsTotal,"Les contrats sont distincts des 108 dossiers narratifs, RTS et trimodes. Huit scénarios restent à spécialiser.","rts");
+for (const [rank,list] of group(contracts,c=>c.rank)) metric("Clan","Contrats dédiés · "+rank,subset(list,c=>c.state==="Dédié"),list.length,"Seuls les contrats en jeu sont comptés. Comparer les deux choix en situation.","field");
+metric("Clan","Scénarios RTS avec contrat physique dédié",rtsUnique,rtsTotal,"Les contrats sont distincts des 108 dossiers narratifs, RTS et trimodes. V244 spécialise les huit derniers contrats. Il reste à comparer les deux choix de chacun à l’écran.","field");
 metric("PIT","Packs optionnels sélectionnables",subset(packs.packs,p=>p.selectable),packs.packs.length,"Le catalogue marque le choix possible. Vérifier les licences du joueur et le chargement des packs séparément.","packs");
 metric("PIT","Études graphiques validées",bodyApproved,pit.length,"Ce lot de deux combattants ne préjuge pas de la validation de chaque duel.","pit");
 metric("Audio","Emplacements avec fichier",subset(sound,authored),sound.length,"Les autres emplacements utilisent "+subset(sound,e=>!authored(e)&&e.fallback==="procedural")+" replis procéduraux et "+subset(sound,e=>!authored(e)&&e.fallback==="silence")+" silences. Un repli peut être volontaire.","audio");
@@ -386,13 +399,13 @@ sheet("Contenu","02   /   Contenu répertorié · volumes sans pourcentage d’a
 sheet("Rangs","03   /   Campagne · inventaire du 3 décembre",[
   ["key","Rang",30],["total","Missions",14],["joined","Raccordées",17],["partial","Partielles",16],["rate","Raccordement",20],["notes","Raccordées avec note",28]
 ],ranks.concat([{key:"Ensemble",...scope(missions)}]));
-const summaryColumns=[["key","Lot",15],["total","Total",11],["main","Partiel main",15],["partial","Avec #341",14],["delta","Évolution",13],["todo","À démarrer",16],["closed","Clos",12],["rate","Entamé",14]];
+const summaryColumns=[["key","Lot",15],["total","Total",11],["main","Partiel main",15],["partial","Au relevé",14],["delta","Évolution",13],["todo","À démarrer",16],["closed","Clos",12],["rate","Entamé",14]];
 sheet("Priorités","04   /   Approfondissements R7 · aucune ligne P3 dans ce registre",summaryColumns,priorities.concat([{key:"Total",...totals}]));
 sheet("Systèmes","05   /   19 systèmes et 3 intégrations · entamé sur total, puis premier critère à vérifier",[
   summaryColumns[0],["name","Système",33],...summaryColumns.slice(1),["p0","P0",11],["p1","P1",11],["p2","P2",11],["next","Identifiant",21],["work","Travail prioritaire",49],["gate","Critère de validation",75]
 ],services);
 sheet("Exigences R7","06   /   Registre R7 · état des deux versions, dépendances et critères",[
-  ["task_id","ID source",22],["area","Système",31],["priority","Priorité",11],["base","Main",16],["state","Avec #341",17],["work","Exigence",55],["dependencies","Dépendances",42],["acceptance","Preuve attendue",75],["source_document","Document",48]
+  ["task_id","ID source",22],["area","Système",31],["priority","Priorité",11],["base","Main",16],["state","Au relevé",17],["work","Exigence",55],["dependencies","Dépendances",42],["acceptance","Preuve attendue",75],["source_document","Document",48]
 ],r7.map(t=>({...t,area:systems[t.system_id],base:assigned.has(t.task_id)?"Partiel":"À démarrer",state:opened(t)?"Partiel":"À démarrer",url:link+"/blob/"+meta.basis+"/"+paths.r7.slice(0,paths.r7.lastIndexOf("/")+1)+t.source_document})));
 const columns=[["id","Identifiant",28],["name","Intitulé ou livraison",45],["state","État historique",20],["remaining","Réserve consignée ou note",68],["detail","Observation à la date du relevé",90]];
 sheet("Missions","07   /   Missions · les fiches décimales conservent leur identité",[columns[0],["rank","Rang",21],...columns.slice(1)],allFiches.slice(0,missions.length));
@@ -421,9 +434,9 @@ sheet("Audit","15   /   Priorités historiques du 9 décembre · vérifier les �
 sheet("Historique","16   /   Évolution des 68 missions · les fiches transverses varient en nombre",[
   ["key","Inventaire",19],["size","Fiches",13],["yes","Raccordées",16],["some","Partielles",16],["adjacent","Voisines",14],["none","Sans raccord",17],["rate","Raccordement",18],["cross","Transverses",19],["sha","Révision citée",48]
 ],origins);
-sheet("Branches","17   /   PR ouvertes au relevé · aucune somme des fichiers ni des fonctionnalités",[
+sheet("Branches","17   /   PR examinées en début de passe · aucune somme des fichiers ni des fonctionnalités",[
   ["id","PR",12],["name","Objet",74],["base","Base",19],["branch","Branche",55],["sha","Tête GitHub",48],["state","État observé",20]
-],meta.prs.map(p=>({...p,state:p.draft?"Brouillon":"Ouverte",url:link+"/pull/"+p.id})));
+],meta.prs.map(p=>({...p,state:p.result??(p.draft?"Brouillon":"Ouverte"),url:link+"/pull/"+p.id})));
 sheet("Sources","18   /   Documents et données · les liens sont figés sur les sources examinées",[
   ["key","Clé",24],["path","Chemin",95],["url","Lien GitHub",85]
 ],references);
@@ -449,12 +462,14 @@ sheet("Quêtes V245","25   /   Parcours jusqu’au retour · preuve initiale et 
   ["key","Quête",35],["region","Région",24],["title","Titre",48],["arc","Arc",42],["type","Profil",20],["stage","Étapes",14],["state","Aux commandes",23],["ticks","Pas moteur",16],["note","Contrôle",65]
 ],routesHome);
 const evolution = [
-  ["Voyages","Scénarios SYS02 documentés",109,spaceNow,space.length,"voyageQA","Dix preuves de plus. Les essais incomplets 025 et 032 restent ouverts."],
-  ["Monde natal","Quêtes V245 avec retour",1,subset(routesHome,r=>r.route),home.length,"homeField","Les nouveaux trajets se terminent au hall avec sauvegarde et refus d’un second crédit."],
-  ["Amengi","Missions documentées jusqu’au retour",3,completedAm.length,am.length,"amengiJournal","Les dix-sept nouveaux trajets sont isolés. Un parcours continu de toute la campagne reste à vérifier."],
+  ["Voyages","Scénarios SYS02 documentés",119,spaceNow,space.length,"voyageQA","Une preuve par cas couvert. Les essais partiels restent dans la liste des travaux ouverts."],
+  ["Monde natal","Quêtes V245 avec retour",23,subset(routesHome,r=>r.route),home.length,"homeField","Tous les trajets retenus se terminent au hall avec sauvegarde et refus d’un second crédit."],
+  ["Amengi","Missions documentées jusqu’au retour",20,completedAm.length,am.length,"amengiJournal","Les dix-sept nouveaux trajets sont isolés. Un parcours continu de toute la campagne reste à vérifier."],
   ["Exploration","Approches distinctes avec extraction V4",240,extracted,journeys.length,"worldQA","Trois régions et deux voies pour chacun des quarante mondes."],
   ["Terre","Enquêtes du lot avec trajet continu",2,2,2,"earthQA","Les essais au repère restent distincts du trajet."],
-  ["Clan","Contrats physiques spécialisés",rtsUnique,rtsUnique,rtsTotal,"clanAudit","Les 24 aperçus ne modifient pas les règles des scénarios encore génériques."],
+  ["Clan","Contrats physiques spécialisés",priorRts,rtsUnique,rtsTotal,"fieldQA","Les deux branches de chacun des huit nouveaux mandats sont essayées séparément."],
+  ["Audio","Emplacements avec fichiers",41,subset(sound,authored),sound.length,"audio","Bruitage et vocalisations de synthèse. Écoute artistique à prévoir."],
+  ["Temple","Étapes avec reçu tactile",12,meta.temple.receipts.length,15,"templeMobile","Une fenêtre Chromium au format mobile. Un téléphone reste à éprouver."],
   ["R7","Exigences intégralement closes",0,totals.closed,r7.length,"r7","Les essais supplémentaires ne suffisent pas à satisfaire tous les critères R7."]
 ].map(([key,title,previous,current,total,source,detail])=>({
   key,title,previous,current,delta:current-previous,total,rate:pct(current,total),detail,
@@ -591,14 +606,14 @@ metric("Capteurs","Largeurs avec reprise et profil préservé",formats.length,3,
 const proofs = sources.templeRoute.match(/export const SOLO_V70_PROOFS = \[([^\]]+)\]/)?.[1].split(",").map(t=>t.trim().replaceAll("'",""));
 const temple = meta.temple;
 requireThat(proofs?.length===15 && new Set(proofs).size===15 && temple.passed && !temple.pageErrors.length &&
-  temple.source===meta.checks.templeMobile.source && temple.receipts.length===temple.checks.length &&
+  temple.source===meta.checks.templeMobile.source && temple.receipts.length===temple.checks.length && temple.receipts.length===12 &&
   temple.receipts.every((p,i)=>p===proofs[i] && temple.checks[i].tick>(temple.checks[i-1]?.tick??0)) &&
   [temple.proof.sealedEnergy,temple.proof.threshold].every(p=>p.positions.length===3 && p.positions.every(Number.isFinite)),
   "Séquence tactile ou positions de la triade à vérifier");
-metric("Temple","Étapes attestées au tactile",temple.receipts.length,proofs.length,"Triade au seuil, Chromium mobile émulé. Le retour, le rapport et l’attestation manquent dans ce parcours.","templeMobile");
+metric("Temple","Étapes attestées au tactile",temple.receipts.length,proofs.length,"Le dernier essai entièrement réussi atteint le seuil. Dans la tentative suivante, le rapport est obtenu mais la reprise est refusée.","templeMobile");
 const attempts = [
   ...meta.chapters.map(c=>({...c,id:c.targetKey,kind:"Amengi",note:c.objectives.length+" objectifs, extraction puis reprise. Prérequis préparés · "+c.prepared.join(", ")})),
-  ...meta.pilots.map(p=>({...p,kind:"Monde natal",note:p.acts+" actes en "+p.ticks+" pas. Retour au hall sauvegardé, second crédit refusé. Prérequis préparés · "+(p.preparedPrerequisites.join(", ")||"aucun")})),
+  ...meta.pilots.map(p=>({...p,kind:"Monde natal",note:p.acts+" actes, "+p.quarry+" proies, "+Math.round(p.health)+" PV au retour, "+p.ticks+" pas. Retour au hall sauvegardé, second crédit refusé. Prérequis préparés · "+(p.preparedPrerequisites.join(", ")||"aucun")})),
   ...meta.unresolved.map(p=>({...p,credit:false})),
   ...meta.additionalTravel,
   ...formats.map(v=>({...v,id:v.width+" px",kind:"Capteurs",note:v.gestures+" interactions, "+v.refusals+" refus à distance, "+v.routes+" routes, "+v.reloads+" reprises et "+v.hits+" couloirs sélectionnables. Profil conservé."}))
@@ -621,6 +636,78 @@ const stagesTemple = proofs.map((key,i)=>{
 sheet("Temple","32   /   Les Trois Ombres · parcours tactile à 393 × 852, jusqu’au seuil de la triade",[
   ["key","Étape V70",43],["state","Tactile",27],["phase","Phase",30],["room","Salle",15],["tick","Pas moteur",17]
 ],stagesTemple);
+
+// The new tabs join existing evidence by source ID. A successful visit to a
+// scene does not change the R7 planning register or certify a reference image.
+const taskLinks = r7.map(row=>({...row,system:systems[row.system_id],state:opened(row)?"Partiel":"À démarrer",
+  url:link+"/blob/"+meta.observed+"/"+paths.r7.slice(0,paths.r7.lastIndexOf("/")+1)+row.source_document}));
+const fields = [["task_id","Exigence",23],["system","Système",34],["priority","Priorité",13],["state","Registre R7",19],["work","Travail",54],["dependencies","Dépendances",49],["acceptance","Critère à vérifier",72]];
+const selectTasks = (...keys)=>taskLinks.filter(t=>keys.includes(t.system_id));
+sheet("Raccordements","33   /   Les trois parcours transversaux · liens vers la spécification de chaque exigence",fields,
+  selectTasks("INT-01","INT-02","INT-03"));
+const scenes = [...sources.guided.matchAll(/\["(dev-[\w-]+)", "([^"]+)"\]/g)].map(([,id,goal])=>{
+  const label=sources.dev.split('id: "' + id + '"')[1]?.split('label: "')[1]?.split('"')[0];
+  requireThat(label && !label.includes("\n"), "Exercice absent "+id);
+  return {id,label,goal,path:"/dev?lieu="+id,url:src("guided")};
+});
+unique(scenes,"id",20);
+sheet("Continuité","34   /   Parcours guidés · les exercices de /dev sont temporaires et isolés",[
+  ["id","Scène",33],["label","Accès",48],["goal","À observer",80],["path","URL relative",43]
+],scenes);
+const anatomy=[...sources.selector.matchAll(/\{id:"([^"]+)",label:"([^"]+)",detail:"([^"]+)"/g)].map(([,id,label,detail])=>({
+  id,label,detail,url:src("selector"),scene:"dev-hunter-appearance"
+}));
+unique(anatomy,"id",8);
+sheet("Personnalisation","35   /   Morphologies et têtes · contrôler chaque sélection dans l’atelier puis en situation",[
+  ["id","Option",27],["label","Apparence",42],["detail","Portée du sélecteur",70],["scene","Exercice",36]
+],anatomy);
+const pendingArt = sprites.assets.filter(a=>!a.preferredVersion).map(a=>({
+  key:a.id,label:a.label,pack:a.packId,region:a.regionId||"",role:a.roleLabel||a.role||"",
+  file:a.src,other:a.supersededByIdentityId||"",state:a.supersededByIdentityId?"Remplacement documenté":"Emploi à vérifier",
+  url:link+"/blob/"+meta.observed+"/public"+a.src
+}));
+sheet("Sprites à vérifier","36   /   Entrées V85 non prioritaires · un doublon de catalogue peut encore être utilisé en jeu",[
+  ["key","Entrée",44],["pack","Lot",26],["label","Nom",44],["region","Région",27],["role","Rôle",28],["state","Vérification",33],["other","Successeur déclaré",35],["file","Ressource",75]
+],pendingArt);
+const frames = mounts.mounts.flatMap(m=>m.clips.map(c=>({
+  key:m.name,action:c.id,rateHz:c.fps,count:c.frames.length,duration:c.frames.reduce((t,f)=>t+f.durationMs,0),
+  pose:subset(c.frames,f=>["saddle","ground","handBack","handFront","footBack","footFront"].every(k=>Number.isFinite(f.anchors?.[k]?.x)&&Number.isFinite(f.anchors?.[k]?.y))),
+  direction:m.sourceFacing,scale:m.riderScale,loop:c.loop?"Boucle":"Unique",url:src("mounts")
+})));
+sheet("Animations","37   /   Montures · présence des six points de contact par pose, avant revue en mouvement",[
+  ["key","Monture",35],["action","Mouvement",25],["count","Poses",13],["pose","Six points définis",22],["duration","Durée (ms)",16],["rateHz","Images/s",14],["loop","Lecture",16],["direction","Orientation",18],["scale","Échelle",14]
+],frames);
+sheet("Lore","38   /   Décisions culturelles · les règles du clan jouable dépendent de la scène et de ses témoins",[
+  ["id","Audit",18],["domain","Domaine",42],["lore","Précaution culturelle",76],["action","Mise en situation",69]
+],sources.audit.map(t=>({...t,url:src("audit")})));
+sheet("Compagnons","39   /   Personnes et soins · attribution, présence et retour",fields,selectTasks("SYS-04","SYS-07"));
+sheet("Mobilité","40   /   Montures, véhicules et voyages · droits et transfert",fields,selectTasks("SYS-10","SYS-02"));
+sheet("Économie","41   /   Ateliers, acquisition et propriété",fields,selectTasks("SYS-08","SYS-09"));
+sheet("Guerre","42   /   Occupation et abordage · les mandats jouables figurent dans Mandats",fields,selectTasks("SYS-05","SYS-19"));
+const saves=qaRows.filter(r=>/sauvegarde|[ée]criture|recharg|reprise|fermeture|restaur|import|interruption|persistan/i.test([r.scenario,r.attendu,r.phase,r.domaine].join(" ")));
+sheet("Sauvegardes","43   /   Voyages · refus, fermeture et reprise repérés dans le scénario ou le résultat attendu",[
+  ["id","Cas",24],["scenario","Situation",53],["attendu","Résultat attendu",66],["proof","Preuve",28],["note","Observation",71]
+],saves);
+const regressions = meta.regressions.map(r=>({...r,url:receiptLink(r)}));
+sheet("Régressions","44   /   Trajets interrompus et contre-essais · détail des réussites dans Essais",[
+  ["id","Trajet",36],["reason","Observation lors de l’échec",72],["result","Dernier contrôle",42],["source","Premier essai",46],["job","Journal initial",21]
+],regressions);
+const decks = [a16,a17].flatMap(a=>a.assets.map(x=>({
+  key:x.id,path:x.runtimeUrl,dimensions:x.width+" × "+x.height,box:x.alphaBounds.join(", "),pivot:x.pivot.join(", "),
+  state:a.artisticApproval==="pending-human-review"?"À examiner en scène":a.artisticApproval,url:link+"/blob/"+meta.observed+"/public"+x.runtimeUrl
+})));
+sheet("Fidélité artistique","45   /   Abordage · bornes et pivots déclarés, validation humaine séparée",[
+  ["key","Image",36],["dimensions","Dimensions",22],["box","Zone alpha",32],["pivot","Pivot",20],["state","Relecture",30],["path","Fichier",76]
+],decks);
+const devices = [...meta.fragments.map(v=>({scene:"Derniers Regards",width:v.width,scope:v.fragments+" fragments, "+v.details+" détails et "+v.decodedFiles+" fichiers décodés",url:proofLink("platesQA")})),...formats.map(v=>({scene:"Signaux orbitaux",width:v.width,scope:v.gestures+" gestes, "+v.reloads+" reprises",url:receiptLink(v)})),
+  {scene:"Temple",width:temple.viewport.width,scope:temple.receipts.length+" étapes attestées",url:proofLink("templeMobile")}];
+sheet("Tests matériels","46   /   Chromium · tailles de fenêtre testées et vérifications physiques encore ouvertes",[
+  ["scene","Scène",35],["width","Largeur (px)",20],["scope","Contrôle navigateur",47],["physical","Appareil réel",36]
+],devices.map(v=>({...v,physical:"À éprouver sur matériel"})));
+sheet("Progression globale","47   /   Avancement par domaine · un même élément peut figurer dans plusieurs périmètres",[
+  ["key","Domaine",28],["title","Mesure comparable",52],["previous","Précédent",16],["current","Relevé",13],["delta","Évolution",15],["total","Périmètre",17],["rate","Taux",14],["next","À vérifier",58]
+],evolution.map(e=>({...e,next:meta.next[e.key]??e.detail})));
+requireThat(sheets.length===47 && new Set(sheets.map(s=>s.name)).size===sheets.length && sheets.every(s=>s.rows.length),"Feuille manquante ou vide");
 
 const breakdown = [
   ...isleDetails,
@@ -646,7 +733,7 @@ const ui = {
 const report = {title:"La Longue Chasse · Suivi de production",asOf:meta.asOf,scope:"Campagne, registres techniques et production visuelle",release:"20261215",sheets};
 const excel = renderWorkbook(report,{
  applicationName:"Yautja · Suivi de production",
- subtitle:"15 décembre 2026   /   main "+ui.main+"   /   PR #341 "+ui.basis+"   /   essais "+ui.observed+"   /   Ne pas additionner les pourcentages.",
+ subtitle:"15 décembre 2026   /   main "+ui.main+"   /   Référence "+ui.basis+"   /   essais "+ui.observed+"   /   Ne pas additionner les pourcentages.",
  displayRow:(_sheet,row)=>row,
  styleValue:(v,alternate,k)=>k==="rate"?8:["Raccordé","Documenté","Fichier"].includes(v)?5:v==="Partiel"?6:v==="À démarrer"||v==="À vérifier"?7:alternate?4:0,
  rowLinks:(row,sheet)=>row.url?[{key:sheet.columns[0].key,url:row.url,tooltip:"Ouvrir la source"}]:[],
@@ -657,35 +744,20 @@ const lines = [
   "# La Longue Chasse · progression au 15 décembre 2026","",
   "[Télécharger le classeur de "+sheets.length+" feuilles](./PROGRESSION.xlsx) · [Règles de lecture et vérifications](./README.md)","",
   "**"+n+" lignes raccordées sur "+register.length+" ("+pct(n,register.length)+")** dans l’inventaire du 3 décembre. Parmi elles, "+scope(register).notes+" portent encore une note de suivi. Les éléments ont des durées et des coûts différents. Il serait trompeur d’en déduire un pourcentage de finition du jeu.","",
-  "Base observée [main "+ui.main+"]("+link+"/tree/"+meta.main+") · [#341 "+ui.basis+"]("+link+"/tree/"+meta.basis+") examinée séparément. Les preuves supplémentaires sont attribuées à leurs révisions. Les lignes de différentes tables peuvent concerner les mêmes éléments.","",
-  "## Écart depuis le [bilan précédent]("+link+"/tree/"+meta.prs.find(p=>p.id===343).sha+"/production/progression-20261214)","",
-  "| Mesure | Avant | Maintenant | Gain | Périmètre |","|---|---:|---:|---:|---|",
-  ...evolution.map(e=>"| ["+e.title+"]("+e.url+") | "+e.previous+" / "+e.total+" | "+e.current+" / "+e.total+" | +"+e.delta+" | "+e.detail+" |"),"",
-  "## Parcours vérifiés le 15 décembre","",
-  "- **Amengi** · "+completedAm.length+" adaptations, "+objectiveCount(completedAm)+" objectifs. Les 17 parcours ajoutés ont été joués séparément, avec les prérequis préparés, puis rechargés. Vérifier encore les deux campagnes d’une traite. Le [journal]("+proofLink("amengiJournal")+") conserve séparément les sceaux du présent et ceux de la mémoire ancestrale.",
-  "- **Signaux orbitaux** · "+formats.map(v=>"["+v.width+" px]("+receiptLink(v)+")").join(", ")+". Dans chaque format, les 30 rencontres des 18 systèmes donnent 90 interactions et 90 refus à distance. Les 24 routes, les quatre reprises et le profil sont contrôlés. Les mêmes parcours ne sont comptés qu’une fois.",
-  "- **Temple** · [Chromium mobile à 393 × 852]("+proofLink("templeMobile")+") confirme "+temple.receipts.length+" étapes sur "+proofs.length+" et les trois positions au seuil. Le parcours ne valide ni le dénouement ni l’usage sur un téléphone physique.",
-  "- **Mandats** · [le registre du clan]("+proofLink("clanBrowser")+") distingue les victoires des replis. Un second passage ne doit pas verser deux fois la même récompense.","",
-  "### Monde natal · résultats par région","",
-  "| Région | Quêtes avec retour | Dont chasses | Dont respirations | Restantes |","|---|---:|---:|---:|---:|",
-  ...regional.map(({key})=>{
-    const rows=routesHome.filter(q=>q.region===key);
-    return "| "+key+" | "+reached(rows)+" / "+rows.length+" | "+reached(rows.filter(q=>q.type==="Chasse"))+" | "+reached(rows.filter(q=>q.type==="Respiration"))+" | "+(rows.length-reached(rows))+" |";
-  }),"",
-  "Les nouvelles traversées simulent les commandes du jeu dans le moteur. L’essai exige la sauvegarde du retour et le refus d’un deuxième crédit. Les quatre essais suivants sont exclus des réussites.","",
+  "Le relevé compare [main "+ui.main+"]("+link+"/tree/"+meta.main+") et les [essais "+ui.observed+"]("+link+"/tree/"+meta.observed+"). Le bilan de la [PR #343]("+link+"/pull/343) sert de point de départ. Le classeur contient les sources et les journaux.","",
+  "## Le retour du chasseur","",
+  "- **Monde natal** · "+pilots.size+" quêtes sur "+home.length+" ont un retour sauvegardé. Le lot comporte "+meta.pilots.reduce((a,p)=>a+p.acts,0)+" actes et "+meta.pilots.reduce((a,p)=>a+p.quarry,0)+" proies. Une branche par quête, avec "+subset(meta.pilots,p=>p.preparedPrerequisites.length>0)+" départs à prérequis préparés. Le relevé antérieur en comptait 23.",
+  "- **Temple** · [Le dernier contrôle tactile abouti]("+proofLink("templeMobile")+") couvre "+temple.receipts.length+" étapes. [La reprise suivante]("+proofLink("templeAttempt")+") atteint les quinze reçus puis bloque au retour. Ce contrôle reste ouvert. [Le premier voyage]("+proofLink("firstTrip")+") a réussi dans un test séparé du moteur.",
+  "- **Clans** · "+rtsUnique+" contrats spécialisés sur "+rtsTotal+". [Les huit derniers]("+proofLink("fieldQA")+") ont chacun deux choix joués dans le moteur. Les 44 tests sont réussis. Une erreur de compilation séparée dans le panneau des voyages fait échouer le contrôle global de cette révision.",
+  "- **Derniers Regards** · Les "+illustrated.length+" triptyques sont conservés. Les "+plateDetails.length+" autres dossiers ont des repères de lieu et 102 détails contextuels. [Les étapes 6 et 8 du contrôle]("+proofLink("platesQA")+") valident la lecture de 120 fragments aux deux largeurs. Un test indépendant du chenil échoue dans ce même journal.",
+  "- **Sons** · [49 tests automatisés réussis]("+proofLink("audioQA")+"). "+subset(sound,authored)+" emplacements alimentés sur "+sound.length+". Les onze effets de terrain et les quinze vocalisations de synthèse demandent une écoute en situation.",
+  "- **Voyages** · "+spaceNow+" cas avec preuve sur "+space.length+". Les "+(space.length-spaceNow)+" autres restent ouverts. Le détail de chaque essai figure dans le classeur.",
+  "- **Exploration** · "+extracted+" extractions sur "+journeys.length+" approches. Les campagnes Amengi ont "+completedAm.length+" retours documentés sur "+am.length+" missions. Les départs préparés ne démontrent pas une campagne continue.",
+  "- **Personnalisation** · [153 tests de la reprise de la proposition 331]("+proofLink("appearanceQA")+") passent sur une révision distincte. Cette reprise reste à intégrer.",
+  "- **Page de développement** · Six séries et vingt scènes dans les parcours guidés. F8 revient au catalogue. Les remarques sont oubliées au rechargement.","",
+  "Les pourcentages concernent des ensembles différents. Les preuves de trajet, les ressources et les validations visuelles ne s’additionnent pas. Les épreuves sur appareil physique et les décisions artistiques restent séparées.","",
   ...meta.unresolved.map(p=>"- ["+p.id+"]("+receiptLink(p)+") · "+p.note),"",
-  "### Deux contrôles de voyage encore incomplets","",
-  ...meta.additionalTravel.filter(t=>!t.credit).map(t=>"- ["+t.id+"]("+receiptLink(t)+") · "+t.note),"",
-  "## Ce qui progresse dans cette version","",
-  "- **Amengi** · [depuis un journal vierge]("+proofLink("amengiQA")+"), P01 puis P02 ont été terminés aux commandes dans Chromium. Les parcours suivants sont documentés séparément.",
-  "- **Carte stellaire** · [le dossier de reconnaissance]("+proofLink("planetBrowser")+") sépare les voies reconnues des régions avec extraction. Un repli ne débloque pas la suite. Les noms des régions verrouillées y restent cachés.",
-  "- **Exploration** · [les "+extracted+" extractions sur "+journeys.length+"]("+proofLink("worldQA")+") couvrent "+coveredWorlds+" mondes en V4. Le contrôle porte sur les déplacements, les objectifs, la navette et l’écriture du retour. Les résultats V2 restent séparés.",
-  "- **Mémorial** · [les huit secteurs]("+proofLink("memoryQA")+") distinguent les traces découvertes des souvenirs achevés. Les 80 issues actuelles et neuf versions anciennes ont été relues à partir de registres préparés.",
-  "- **Guerre de clans** · [les 24 mandats]("+proofLink("clanBrowser")+") se consultent sans interrompre la partie en pause. "+generic.size+" attendent encore leurs règles propres. Les scénarios "+[...generic.keys()].join(", ")+" sont détaillés dans le classeur.",
-  "- **Temple des Trois Ombres** · les trois affrontements de la triade avancent en temps réel. L’avertissement est suspendu si le jeu perd le focus. Les acteurs dans la scène de chasse et le téléphone physique restent à qualifier.",
-  "- **Abordage** · le chasseur peut déposer un blessé sur un appui stable et revenir le chercher. Seul le retour au sas compte pour l’évacuation.",
-  "- **Vaisseau du clan** · les postes de la volière et de la baie de reconnaissance partagent un budget temporaire dans `/dev`. On peut tester les deux ateliers sans engager la campagne.",
-  "- **Voyages** · "+spaceNow+" scénarios disposent maintenant d’une preuve sur "+space.length+". Les "+(space.length-spaceNow)+" autres se répartissent entre "+subset(qaRows,r=>r.statut.startsWith("PARTIEL_")||r.proof==="Partiel")+" cas partiels et "+subset(qaRows,r=>r.statut==="A_FAIRE"&&r.proof==="Ouvert")+" cas sans preuve retenue.","",
+
   "## Évolution de la campagne","",
   "| Relevé | Missions raccordées | Taux | Partielles | Voisines | Sans raccord | Transverses raccordées |",
   "|---|---:|---:|---:|---:|---:|---:|",
@@ -705,10 +777,10 @@ const lines = [
   "**"+fieldProfile.length+" sur "+earth.length+"** ont une définition de chasse ou de duel dédiée sur la branche examinée. On trouve "+subset(fieldProfile,r=>r.source==="earthV208")+" entrées dans les [fiches V208]("+src("earthV208")+") et "+subset(fieldProfile,r=>r.source==="earthOther")+" autres [identifiants de chasse]("+src("earthOther")+"). Une définition ne prouve ni le dénouement ni l’écriture du retour.","",
   "Dans les [deux enquêtes en temps réel]("+earthTest+"), la mine ARGOS (09C) et les gravures du Mustang (15B), la preuve doit être récupérée au bon moment avant le départ de la navette. La paroi et Hanne Lund restent intactes. Deux [trajets continus dans le moteur]("+proofLink("earthQA")+") complètent les essais aux repères. La lisibilité sur appareil et le retour dans une campagne navigateur restent à vérifier.","",
   "Les [quatre variantes de Patagonie]("+src("earthDoc")+") 20A, 20B, 20C et 20E exigent une vérification distincte des conditions de partie, du duel ou de la chasse libre. La variante 20D figure déjà dans les 54 définitions.","",
-  "## Approfondissements par priorité","","| Niveau | Exigences | Partielles sur main | Avec #341 | À démarrer | Closes |","|---|---:|---:|---:|---:|---:|",
+  "## Approfondissements par priorité","","| Niveau | Exigences | Partielles sur main | Au relevé | À démarrer | Closes |","|---|---:|---:|---:|---:|---:|",
   ...priorities.map(r=>"| "+r.key+" | "+r.total+" | "+r.main+" | "+r.partial+" | "+r.todo+" | "+r.closed+" |"),"",
   "Le registre R7 ne prévoit aucune ligne P3. Un zéro ici indique l’absence de preuve pour cette extension. Un système de base peut déjà être jouable.","",
-  "## Les 19 systèmes et les trois opérations transversales","","| Lot | Entamé avec #341 | P0 | P1 | P2 | Premier travail à vérifier |","|---|---:|---:|---:|---:|---|",
+  "## Les 19 systèmes et les trois opérations transversales","","| Lot | Entamé au relevé | P0 | P1 | P2 | Premier travail à vérifier |","|---|---:|---:|---:|---:|---|",
   ...services.map(s=>"| "+s.key+" · "+s.name+" | "+s.partial+" / "+s.total+" | "+s.p0+" | "+s.p1+" | "+s.p2+" | "+s.next+" · "+s.work.replaceAll("|","/")+" |"),"",
   "## Nouveaux contrôles de voyage","",
   "Sur les "+space.length+" scénarios, "+spaceBefore+" disposaient déjà d’une preuve dans le registre. Les "+evidence.size+" nouveaux cas portent le cumul à "+spaceNow+". Sept recettes partielles historiques et deux essais incomplets restent à part. Le journal d’origine reste inchangé.","",

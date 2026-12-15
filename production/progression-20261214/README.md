@@ -2,17 +2,17 @@
 
 [Lire le bilan du 15 décembre 2026](BILAN.md) · [Classeur Excel](PROGRESSION.xlsx) · [Versions et preuves](references.json)
 
-Le dossier garde sa date de création pour conserver les liens. [Relevé précédent](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/549f78cad312b01ce708f0ae72c1476774f050ab/production/progression-20261214) · [Sources examinées](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/2dfb527966e075364093c325442dba25ea544fff). Dans le classeur et le tableau de bord, les dénominateurs diffèrent selon les lignes. Ne pas moyenner les taux.
+Le dossier garde sa date de création pour conserver les liens. [Relevé précédent](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/cde86b6f5930ccc532108f51677fa5cac17885f6/production/progression-20261214/) · [Sources examinées](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/4e7cd8e0f3cd32a2259a97dc44f9de26ad525f7b). Chaque mesure a son propre dénominateur. Une moyenne ne décrit pas l’avancement du jeu.
 
 ## Nouveautés du relevé
 
-Dans le panneau de suivi, comparer les sept domaines, choisir P0, P1 ou P2 et filtrer par système. Un second appui sur la priorité active ramène au registre complet. La liste détaillée comprend aussi The Isles, le Temple, les capteurs et l’atlas.
+Les 47 feuilles comprennent le détail des trajets, les échecs et les reprises, les choix de personnalisation, les animations, les emplacements audio et les preuves de sauvegarde. Dans **Progression globale**, comparer les neuf domaines. La feuille **Branches** distingue les fusions et les travaux gardés à part.
 
-La feuille **Essais** donne la révision et le journal des 58 contrôles ajoutés, y compris les quatre échecs du monde natal et les deux voyages partiels. Les trajets Amengi isolés sont préparés avant le départ. La feuille **Temple** s’arrête au seuil de la triade en émulation tactile. Sur la carte stellaire, vérifier que les commandes de zoom et de recentrage laissent chaque couloir sélectionnable. Les colonnes de **Signaux** indiquent les rencontres communes aux trois formats. Les feuilles **Mobilier**, **Perchoirs** et **Atlas** séparent les règles de placement, les ascensions et le chargement des ressources.
+La feuille **Essais** donne les révisions et les journaux. Les feuilles **Quêtes V245** et **Régressions** distinguent une sortie jouée de l’audit des décisions. Les départs Amengi sont préparés. Le relevé du Temple utilise Chromium en mode tactile. La feuille **Tests matériels** indique les contrôles restant à faire sur un appareil physique.
 
 ## Où jouer et quoi vérifier
 
-Dans `/dev`, ouvrir **Suivi de production**. Le premier menu change le périmètre des chiffres. Pour les voyages, ouvrir la liste des 27 scénarios restants. Dans Exploration, rechercher un monde comme Nivalis-C. Dans Clan, rechercher « générique » pour repérer les huit mandats dont la mise en scène physique reste à construire. Les filtres suivants explorent les 246 exigences R7. Sélectionner la priorité P0 et rechercher `SYS-19`, puis ouvrir `SYS19-R6-06` pour lire le critère de secours. Effacer les filtres pour retrouver les autres systèmes.
+Dans `/dev`, ouvrir **Parcours guidés**, choisir une série et entrer dans une scène. F8 ou **Lieux** ramène à la liste. Noter le résultat puis poursuivre. Les remarques restent dans cet onglet jusqu’au rechargement. **Effacer cette série** préserve les autres. Dans **Suivi de production**, rechercher Nivalis-C en exploration ou V244 dans la rubrique Clan.
 
 | Parcours | Action à essayer | Limite à retenir |
 |---|---|---|
@@ -38,17 +38,17 @@ Quatre essais ciblés initialisent le joueur près des points à vérifier. Deux
 ## Comment lire les chiffres
 
 - **Inventaires des 22 et 27 novembre, puis du 3 décembre**. Une mission raccordée peut demander des essais complémentaires. Le dernier relevé compte chaque fiche une seule fois, y compris les identifiants regroupés. Les 17 familles transverses sont un classement proposé pour ce bilan. Le fichier des références associe chacune à ses identifiants exacts.
-- **Approfondissements R7**. Les exigences sont réparties entre 19 systèmes et trois intégrations. « À démarrer » indique l’état du chantier supplémentaire dans ce registre. Les versions jouables antérieures restent possibles. Le comparatif distingue les 22 exigences entamées sur [main](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/21b9dd018d5cc66ad6f1d2b5c580429e87647bf7) des 29 entamées sur [la branche de la PR #341](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/631fafb16eeeabc5fd8926ede0f139461fa25a48).
-- **Matrice des voyages**. Les 71 cas automatisés et 22 cas exécutés dans un navigateur isolé sont repris du registre. Les [26 contrôles supplémentaires](../../tests/space-route-progress-sys02.test.mjs) sont indexés par scénario et révision dans la feuille Voyages. On conserve l’état d’origine à côté du résultat. Le cas 018 vérifie un rendu serveur, le 019 vérifie une commande répétée avec reprise. Les sept cas partiels historiques, les essais incomplets 025 et 032 et les 18 cas sans preuve retenue restent ouverts.
+- Le registre R7 recense 246 exigences supplémentaires dans 19 systèmes et trois opérations transversales. Les 29 lignes partielles restent à qualifier. Les essais ponctuels ne changent pas le classement du registre.
+- Le registre de voyage compte 71 cas automatisés et 22 cas en navigateur isolé. Les preuves complémentaires sont rattachées à leur scénario et à leur révision. La feuille **Voyages** conserve l’état d’origine et met à part les contrôles partiels.
 - **Contenus et fidélité**. Une entrée de catalogue, un fichier disponible et une validation artistique mesurent des choses différentes. Les noms et marques du clan restent ceux du jeu. Les références V5 en relecture, les études graphiques et les montures animées demandent un examen de leur contexte et de leur rendu en mouvement avant toute approbation.
-- **Branches**. La feuille conserve les 14 demandes de fusion ouvertes au début de cette passe, dont la version précédente de cette PR. Leur contenu peut se recouper. Seule la branche de base indiquée est utilisée pour les calculs, avec le comparatif explicite de main et les preuves de test séparées.
+- Les 14 propositions de départ comportent des recouvrements. Le classeur se fonde sur les sources du jeu, avec des liens vers les essais sur chaque révision.
 
 ## Ce qui a été rejoué
 
 - La version V4 est vérifiée sur trois régions et deux voies par monde. Le scénario active les contacts puis contrôle la navette, le reçu, la cache, la voie et la relecture par le mécanisme de sauvegarde avec stockage en mémoire. Les trois parcours de référence ne sont pas ajoutés une deuxième fois. Les feuilles **Mondes** et **Trajets V4** exposent les 240 résultats, issus des lignes `PLANETARY_V4_WORLD` et du récapitulatif de la CI archivés dans `references.json`. Une nouvelle génération du classeur utilise ces observations figées.
 - La feuille **Regards** distingue les 80 dénouements du cycle historique, les onze quêtes de la dernière série documentée et la lecture actuelle des archives préparées. Pour le contrôle actuel, les premières issues sont relues à 390 px, les secondes à 1 280 px. Les neuf dossiers antérieurs sont ouverts dans leur édition originale. La lecture seule ne certifie pas les manipulations sur le terrain.
-- Le test de mandat charge le composant de la route en isolation, sans les médias. Le clavier parcourt les 24 fiches sur les deux largeurs. La préparation est confirmée au toucher émulé puis à la touche Entrée. Les 16 contrats physiques spécialisés et les huit génériques sont distingués dans **Mandats**.
-- La feuille **Quêtes V245** indique pour chaque quête si elle a été traversée aux commandes dans le relevé initial ou dans les essais du moteur. Les 22 trajets supplémentaires vérifient aussi la sauvegarde et le refus d’un second crédit. Le nombre de décisions auditées ne mesure pas ce taux.
+- Les 24 aperçus de mandat sont distincts des missions. Le moteur conserve 16 contrats V243. Pour les huit contrats V244, les essais parcourent les deux choix de chaque mission avec des commandes simulées.
+- Chaque quête V245 validée a un retour enregistré et un refus de double récompense. Les prérequis préparés sont indiqués. Des choix alternatifs peuvent rester à jouer. Une simulation du moteur ne vaut pas une partie continue au clavier.
 
 ## Reproduire le relevé
 
@@ -69,6 +69,10 @@ node --test tests/planetary-campaign-access-v1.test.mjs tests/planetary-regions-
 QA_AMENGI_GROUP=continuation QA_AMENGI_ONLY='P02 chain' node scripts/qa-amengi-native-v1.mjs
 node --test tests/space-route-progress-sys02.test.mjs tests/earth-evidence-native-v1.test.mjs
 node --experimental-strip-types --test --test-concurrency=1 tests/blooded-temple-v174.test.mjs tests/ship-boarding-native-{session,resume,hud}-v13.test.mjs tests/dev-travel-support-facilities.test.mjs
+node --experimental-strip-types --test --test-concurrency=1 tests/field-audio.test.mjs tests/last-looks-plates.test.mjs tests/clan-war-rts-field-missions-v244.test.mjs
+node scripts/qa-homeworld-quest-guidance-v245.mjs
+HOMEWORLD_V245_PILOT=detour HOMEWORLD_V245_ROUTES=first8 HOMEWORLD_V245_REGION=cold-crown node --test --test-name-pattern='V245 pilot' tests/homeworld-quests-v245.test.mjs
+node --experimental-strip-types scripts/qa-last-looks-plates.mjs
 npm run typecheck
 node scripts/qa-blooded-temple-v174.mjs
 ```

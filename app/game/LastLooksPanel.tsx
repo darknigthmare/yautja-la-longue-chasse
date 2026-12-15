@@ -45,7 +45,7 @@ function phaseLabel(phase?: LookPhase) {
 /** Context plates belong to the clan atlas. Only a recording can fill the optical frame. */
 function FieldPlate({ plate }: { plate: Exclude<LastLookPlate, { kind: "recording" }> }) {
   return <div className={styles.plate} data-memory-plate={plate.kind}>
-    {"src" in plate && <img src={plate.src} alt="" decoding="async" />}
+    {"src" in plate && <picture><img src={plate.src} alt="" decoding="async" /></picture>}
     {plate.kind === "lanes" && <>
       <svg viewBox={`0 0 ${plate.tiles[0].length * 18} 60`} role="img"
         aria-label={`Signal du masque sur la voie ${plate.lane + 1}, case ${plate.x + 1}`}>
@@ -94,7 +94,9 @@ function MemoryFrame({ quest, frame }: { quest: LookQuest; frame: number }) {
   return <figure className={styles.frame} aria-label={`Fragment ${frame + 1} sur 3`}>
     <div className={styles.readout}>OPTIQUE &nbsp;·&nbsp; {String(frame + 1).padStart(2, "0")} / 03
       {!legacy && <span> · {quest.owner}</span>}</div>
-    {plate?.kind === "recording" ? <img key={frame} className={styles.frameArt} src={plate.src} alt="" />
+    {plate?.kind === "recording" ? <picture key={frame}>
+      <img className={styles.frameArt} src={plate.src} alt="" />
+    </picture>
       : plate && <FieldPlate plate={plate} />}
     <figcaption>{legacy
       ? <><small>Relevé optique transcrit</small>{quest.memory[frame]}</>

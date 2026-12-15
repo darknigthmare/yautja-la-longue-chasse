@@ -36,6 +36,7 @@
   overflow-wrap: anywhere;
 }
 .frame:has(.frameArt, .plate) .readout { grid-column: 1 / -1; grid-row: 1; line-height: 1.5; }
+.frame picture { display: contents; }
 .frame:has(.frameArt) .frameArt {
   position: static;
   z-index: auto;
