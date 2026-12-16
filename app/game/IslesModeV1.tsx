@@ -67,6 +67,7 @@ import {createIslesRemoteBiomaskAudioV4,type IslesRemoteBiomaskPeerV4} from "./i
 import {islesBiomaskSfxEventV4} from "./isles/islesBiomaskSfxV4";
 import {publishIslesVocalOnsetV272} from "./isles/islesVocalOnsetV272";
 import {createIslesFrameSchedulerV277, createIslesLocalHandshakeV277} from "./isles/islesFrameSchedulerV277";
+import {createIslesQaFlashYieldV277} from "./isles/islesQaFlashYieldV277";
 import {createYautjaMaskOpticsV270,type YautjaMaskFlashCauseV270} from "./biomaskOpticsV270";
 import {createIslesWorldClockV269} from "./isles/islesWorldClockV269";
 import {createIslesNetClientV1,islesRoomUrlV1} from "./isles/islesNetClientV1";
@@ -1823,6 +1824,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let appearanceSent=false,localNetSpawned=false,netStateAt=-1;
     let flashSequence=0,lastNetworkFlash=-100,faceSequence=0,lastNetworkReceipt:YautjaVocalReceipt|null=null;
     let lastNetworkCue:IslesHunterPresentationFrameV269["faceCue"];
+    /** QA only (window.__islesV1.qaYieldDrawAfterFlash): inert unless the browser harness arms it (islesQaFlashYieldV277). */
+    const qaFlashYield=createIslesQaFlashYieldV277();
     const presentationFrame=():IslesHunterPresentationFrameV269=>{
       const frame=localHunterFrame();
       if(maskFlashAt!==lastNetworkFlash){lastNetworkFlash=maskFlashAt;if(maskFlashAt>=0)flashSequence++;}
@@ -1899,7 +1902,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(visualClient?.status==="open"){
         if(!appearanceSent&&nativeAppearance)appearanceSent=visualClient.sendAppearance(nativeAppearance);
         if(networkNow-netStateAt>=ISLES_REALTIME_TIMING_V1.stateSeconds){
-          netStateAt=networkNow;visualClient.sendPresentation(presentationFrame());
+          netStateAt=networkNow;const sentFrame=presentationFrame();qaFlashYield.sent(sentFrame,visualClient.sendPresentation(sentFrame));
           visualClient.sendBiomask({world:biomask.world,paused:pausedNow,item:biomask.item});
           localNet?.sendInput(actor);
         }
@@ -5768,6 +5771,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(fpsControl.mode==="isometric"){let turn = wantYaw - yaw; turn = Math.atan2(Math.sin(turn), Math.cos(turn));yaw += turn * Math.min(1, dt * 10);}
       else yaw=islesFpsViewV1(fpsControl).yaw+Math.PI;
       zoomShown += (cameraTuning.zoomHalfHeights[zoom] - zoomShown) * Math.min(1, dt * 8);
+      // QA only: the harness asked this sender to leave the shared software GPU to the receiving page for the
+      // one image after it published a new mask-flash pulse (islesQaFlashYieldV277). Never armed for a player.
+      if (qaFlashYield.takeSkip()) { frameSchedulerV277.schedule(frame); return; }
       const renderFrom = nowMs();
       const list = entities();
       const hourNow = worldHour() % 24;
@@ -5918,6 +5924,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
         forceWeather: (type: string | null) => { qaWeather = type; return type; },
+        /** QA only: arms (true) or disarms (false) the one-image draw yield of this sender after it publishes a new
+         * mask-flash pulse, so a second page sharing the software GPU draws within the 0.56 s pulse (islesQaFlashYieldV277).
+         * Off by default; simulation, packets, their clock and the pulse duration are unchanged. */
+        qaYieldDrawAfterFlash: (enabled: boolean) => qaFlashYield.setEnabled(enabled === true),
         /** ISLES-LOT-D (QA): the season under way, the ground under the hunter, and a play time to jump to (seconds of the seasons). */
         saison: () => ({...islesSaisonAtV1(saisonsRules, saisonSeconds), seconds: saisonSeconds, sol, solEffet}),
         setSaisonSeconds: (value: number) => { if (Number.isFinite(value) && value >= 0) saisonSeconds = Math.min(1e9, value); return saisonSeconds; },
