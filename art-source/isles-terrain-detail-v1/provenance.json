@@ -1,0 +1,97 @@
+{
+ "public/game/assets/isles/terrain-detail-v1/grass.webp": {
+  "sha256": "f1973d41b13cee467f1122d5611a846d0122862c3c62968d43ed70818f296d9e",
+  "bytes": 120682,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-16T09:47:52.071Z",
+  "finish": "grass",
+  "prompt": "Ground of a temperate island meadow seen from above: short mixed grass blades, a few clover leaves, thin dry stems and small patches of bare soil between the tufts. Seamless tileable square texture, orthographic top-down view straight onto the ground, even flat overcast lighting, no cast shadows, no perspective, no horizon, PBR albedo style, natural muted colours, fine detail spread evenly over the whole square with no focal point and no large single feature, original photographic-looking material study. No text, no letters, no logos, no signs, no people, no animals, no objects, no frame, no border.",
+  "request": {
+   "size": "1024x1024",
+   "quality": "medium"
+  },
+  "source": {
+   "sha256": "d9f3f814793bd3b4fdf7f69ee957f92825a365f45501aaca89c8f72da9fb8df4",
+   "bytes": 3170732,
+   "kept": false
+  },
+  "postprocess": "sharp: resize 1024→512 lanczos3, half-offset edge blend (makeTileableV1), WebP q80",
+  "story": "ISLES-LOT-AA"
+ },
+ "public/game/assets/isles/terrain-detail-v1/mud.webp": {
+  "sha256": "d622151164cf67aa61256a3c85f5d8fe384c32c5a1f793491037f1be71ed144e",
+  "bytes": 81290,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-16T09:48:33.989Z",
+  "finish": "mud",
+  "prompt": "Wet dark river-bank mud seen from above: smooth sticky silt, shallow puddle sheen, small footprint-free dimples, a few rotten leaves and twigs pressed in. Seamless tileable square texture, orthographic top-down view straight onto the ground, even flat overcast lighting, no cast shadows, no perspective, no horizon, PBR albedo style, natural muted colours, fine detail spread evenly over the whole square with no focal point and no large single feature, original photographic-looking material study. No text, no letters, no logos, no signs, no people, no animals, no objects, no frame, no border.",
+  "request": {
+   "size": "1024x1024",
+   "quality": "medium"
+  },
+  "source": {
+   "sha256": "d12e8e9952402595dacbf5ee00281c059e807a9b094833138870f5918ffece08",
+   "bytes": 2737513,
+   "kept": false
+  },
+  "postprocess": "sharp: resize 1024→512 lanczos3, half-offset edge blend (makeTileableV1), WebP q80",
+  "story": "ISLES-LOT-AA"
+ },
+ "public/game/assets/isles/terrain-detail-v1/road.webp": {
+  "sha256": "f264a66fbade6056a1e91783ce0b9e89988c5bb2d864ddacee820d4df2a445c1",
+  "bytes": 97818,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-16T09:48:07.045Z",
+  "finish": "road",
+  "prompt": "Worn grey asphalt road surface seen from above: fine aggregate, small cracks, faint tar patches, a little dust and grit, no painted lines. Seamless tileable square texture, orthographic top-down view straight onto the ground, even flat overcast lighting, no cast shadows, no perspective, no horizon, PBR albedo style, natural muted colours, fine detail spread evenly over the whole square with no focal point and no large single feature, original photographic-looking material study. No text, no letters, no logos, no signs, no people, no animals, no objects, no frame, no border.",
+  "request": {
+   "size": "1024x1024",
+   "quality": "medium"
+  },
+  "source": {
+   "sha256": "798563a5c79f7a8974c6dd0606632aab7cd5bca7c478d9ef2a98c17dfb48cc1f",
+   "bytes": 3085336,
+   "kept": false
+  },
+  "postprocess": "sharp: resize 1024→512 lanczos3, half-offset edge blend (makeTileableV1), WebP q80",
+  "story": "ISLES-LOT-AA"
+ },
+ "public/game/assets/isles/terrain-detail-v1/rock.webp": {
+  "sha256": "dbeac5a207bb739eaf808bb821896620756ffe0d2bbfd8980f8fd2a965de28f2",
+  "bytes": 92788,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-16T09:48:16.184Z",
+  "finish": "rock",
+  "prompt": "Weathered grey-brown basalt rock surface seen from above: granular stone, fine fissures, small lichen flecks, chips and pits. Seamless tileable square texture, orthographic top-down view straight onto the ground, even flat overcast lighting, no cast shadows, no perspective, no horizon, PBR albedo style, natural muted colours, fine detail spread evenly over the whole square with no focal point and no large single feature, original photographic-looking material study. No text, no letters, no logos, no signs, no people, no animals, no objects, no frame, no border.",
+  "request": {
+   "size": "1024x1024",
+   "quality": "medium"
+  },
+  "source": {
+   "sha256": "e251462e78ee8d7658f96549ad9e295b6d0ff1f441f11faea66de0b805143c3f",
+   "bytes": 3074450,
+   "kept": false
+  },
+  "postprocess": "sharp: resize 1024→512 lanczos3, half-offset edge blend (makeTileableV1), WebP q80",
+  "story": "ISLES-LOT-AA"
+ },
+ "public/game/assets/isles/terrain-detail-v1/sand.webp": {
+  "sha256": "03fa88fc77024e7244a2d74a34bef14d2a0e7aa994603ab8571d295cfba374ef",
+  "bytes": 81722,
+  "model": "gpt-image-2.6-flare",
+  "created": "2026-12-16T09:48:23.899Z",
+  "finish": "sand",
+  "prompt": "Dry beach and desert sand seen from above: fine sand grains with soft wind ripples, a few tiny pebbles and shell fragments. Seamless tileable square texture, orthographic top-down view straight onto the ground, even flat overcast lighting, no cast shadows, no perspective, no horizon, PBR albedo style, natural muted colours, fine detail spread evenly over the whole square with no focal point and no large single feature, original photographic-looking material study. No text, no letters, no logos, no signs, no people, no animals, no objects, no frame, no border.",
+  "request": {
+   "size": "1024x1024",
+   "quality": "medium"
+  },
+  "source": {
+   "sha256": "63bbbd53edd61962e7960b0e8a3b87709900da6210d18a674117e7e933091177",
+   "bytes": 3067499,
+   "kept": false
+  },
+  "postprocess": "sharp: resize 1024→512 lanczos3, half-offset edge blend (makeTileableV1), WebP q80",
+  "story": "ISLES-LOT-AA"
+ }
+}
