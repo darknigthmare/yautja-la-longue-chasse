@@ -1,0 +1,737 @@
+{
+  "story": "ISLES-LOT-X",
+  "startedAt": "2026-12-16T08:05:00.930Z",
+  "viewport": "960x540@1",
+  "missions": [],
+  "bounties": [
+    {
+      "id": "le-banni",
+      "name": "Le Banni",
+      "island": "solana",
+      "zone": "11.5",
+      "person": {
+        "armed": true,
+        "type": "prime-le-banni",
+        "label": "Le Banni"
+      },
+      "fight": {
+        "target": "person:prime:le-banni",
+        "blows": 18,
+        "healthSeen": [
+          432,
+          402,
+          372,
+          342,
+          312,
+          282,
+          252,
+          222,
+          192,
+          162,
+          132,
+          102
+        ],
+        "heals": 0,
+        "killed": true,
+        "log": [
+          "Le Banni abattu · honneur + 108 · duel ouvert",
+          "Prime : Le Banni est tombé. Honneur + 400.",
+          "Chasse close : Le Banni · 0 min, plus courte que prévu.",
+          "Os + 0, cuir + 0, composants + 1."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 508,
+      "log": [
+        "Le Banni abattu · honneur + 108 · duel ouvert",
+        "Prime : Le Banni est tombé. Honneur + 400.",
+        "Chasse close : Le Banni · 0 min, plus courte que prévu.",
+        "Os + 0, cuir + 0, composants + 1."
+      ]
+    },
+    {
+      "id": "le-guetteur-de-la-lande",
+      "name": "Le Guetteur de la lande",
+      "island": "highland",
+      "zone": "7.4",
+      "person": {
+        "armed": true,
+        "type": "prime-le-guetteur-de-la-lande",
+        "label": "Le Guetteur de la lande"
+      },
+      "fight": {
+        "target": "person:prime:le-guetteur-de-la-lande",
+        "blows": 6,
+        "healthSeen": [
+          162,
+          132,
+          102,
+          72,
+          42,
+          12
+        ],
+        "heals": 1,
+        "killed": true,
+        "log": [
+          "Le Guetteur de la lande abattu · honneur + 28 · duel ouvert",
+          "Prime : Le Guetteur de la lande est tombé. Honneur + 300.",
+          "Chasse close : Le Guetteur de la lande · 0 min, plus courte que prévu.",
+          "Os + 0, cuir + 0, composants + 1."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 328,
+      "log": [
+        "Le Guetteur de la lande abattu · honneur + 28 · duel ouvert",
+        "Prime : Le Guetteur de la lande est tombé. Honneur + 300.",
+        "Chasse close : Le Guetteur de la lande · 0 min, plus courte que prévu.",
+        "Os + 0, cuir + 0, composants + 1."
+      ]
+    },
+    {
+      "id": "corwin-ashby",
+      "name": "Corwin Ashby",
+      "island": "halcyon-cay",
+      "zone": "8.1",
+      "person": {
+        "armed": true,
+        "type": "prime-corwin-ashby",
+        "label": "Corwin Ashby"
+      },
+      "fight": {
+        "target": "person:prime:corwin-ashby",
+        "blows": 7,
+        "healthSeen": [
+          198,
+          168,
+          138,
+          108,
+          78,
+          48,
+          18
+        ],
+        "heals": 0,
+        "killed": true,
+        "log": [
+          "Corwin Ashby abattu · honneur + 23 · duel ouvert",
+          "Prime : Corwin Ashby est tombé. Honneur + 300.",
+          "Chasse close : Corwin Ashby · 0 min, plus courte que prévu.",
+          "Os + 0, cuir + 0, composants + 1."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 323,
+      "log": [
+        "Corwin Ashby abattu · honneur + 23 · duel ouvert",
+        "Prime : Corwin Ashby est tombé. Honneur + 300.",
+        "Chasse close : Corwin Ashby · 0 min, plus courte que prévu.",
+        "Os + 0, cuir + 0, composants + 1."
+      ]
+    },
+    {
+      "id": "le-charognard-du-mur",
+      "name": "Le Charognard du mur",
+      "island": "grayhaven",
+      "zone": "1N.2",
+      "person": {
+        "armed": true,
+        "type": "prime-le-charognard-du-mur",
+        "label": "Le Charognard du mur"
+      },
+      "fight": {
+        "target": "person:prime:le-charognard-du-mur",
+        "blows": 6,
+        "healthSeen": [
+          144,
+          114,
+          84,
+          54,
+          24
+        ],
+        "heals": 1,
+        "killed": true,
+        "log": [
+          "Os + 0, cuir + 0, composants + 2.",
+          "Signalé : alerte 1",
+          "Escouade de charognard de la quarantaine : repli !",
+          "charognard de la quarantaine prend le commandement de l'escouade."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 300,
+      "log": [
+        "Os + 0, cuir + 0, composants + 2.",
+        "Signalé : alerte 1",
+        "Escouade de charognard de la quarantaine : repli !",
+        "charognard de la quarantaine prend le commandement de l'escouade."
+      ]
+    },
+    {
+      "id": "l-effaceur",
+      "name": "L'Effaceur",
+      "island": "grayhaven",
+      "zone": "1N.3",
+      "person": {
+        "armed": true,
+        "type": "prime-l-effaceur",
+        "label": "L'Effaceur"
+      },
+      "fight": {
+        "target": "person:prime:l-effaceur",
+        "blows": 11,
+        "healthSeen": [
+          252,
+          222,
+          192,
+          162,
+          132,
+          102,
+          72,
+          42,
+          12
+        ],
+        "heals": 3,
+        "killed": true,
+        "log": [
+          "Prime : L'Effaceur est tombé. Honneur + 350.",
+          "Chasse close : L'Effaceur · 0 min, plus courte que prévu.",
+          "Fil ARGOS · Les oreilles d'ARGOS : On parle d'une ombre qui tue à Grayhaven. ARGOS envoie des gens écouter dans les bars et les ports.",
+          "Os + 0, cuir + 0, composants + 2."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 350,
+      "log": [
+        "Chasse close : L'Effaceur · 0 min, plus courte que prévu.",
+        "Fil ARGOS · Les oreilles d'ARGOS : On parle d'une ombre qui tue à Grayhaven. ARGOS envoie des gens écouter dans les bars et les ports.",
+        "Os + 0, cuir + 0, composants + 2.",
+        "Radio : « Contact ! » L'escouade de agent d’ARGOS converge."
+      ]
+    },
+    {
+      "id": "predicateur",
+      "name": "Le Prédicateur",
+      "island": "verdant",
+      "zone": "9.4",
+      "person": {
+        "armed": true,
+        "type": "prime-predicateur",
+        "label": "Le Prédicateur"
+      },
+      "fight": {
+        "target": "person:prime:predicateur",
+        "blows": 6,
+        "healthSeen": [
+          180,
+          150,
+          120,
+          90,
+          60,
+          30
+        ],
+        "heals": 0,
+        "killed": true,
+        "log": [
+          "Chasse close : Le Prédicateur · 0 min, plus courte que prévu.",
+          "Os + 0, cuir + 0, composants + 1.",
+          "Escouade de braconnier : repli !",
+          "braconnier prend le commandement de l'escouade."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 300,
+      "log": [
+        "Chasse close : Le Prédicateur · 0 min, plus courte que prévu.",
+        "Os + 0, cuir + 0, composants + 1.",
+        "Escouade de braconnier : repli !",
+        "braconnier prend le commandement de l'escouade."
+      ]
+    },
+    {
+      "id": "freres-kade",
+      "name": "Les Frères Kade",
+      "island": "saltmarsh",
+      "zone": "12.2",
+      "person": {
+        "armed": true,
+        "type": "prime-freres-kade",
+        "label": "Les Frères Kade"
+      },
+      "fight": {
+        "target": "person:prime:freres-kade",
+        "blows": 6,
+        "healthSeen": [
+          162,
+          132,
+          102,
+          72,
+          42,
+          12
+        ],
+        "heals": 1,
+        "killed": true,
+        "log": [
+          "La saison amène un grand animal : Rôdeur-des-Crues.",
+          "La saison amène un grand animal : Rôdeur-des-Crues.",
+          "La saison amène un grand animal : Rôdeur-des-Crues.",
+          "La saison amène un grand animal : Rôdeur-des-Crues."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 300,
+      "log": [
+        "La saison amène un grand animal : Rôdeur-des-Crues.",
+        "La saison amène un grand animal : Rôdeur-des-Crues.",
+        "La saison amène un grand animal : Rôdeur-des-Crues.",
+        "La saison amène un grand animal : Rôdeur-des-Crues."
+      ]
+    },
+    {
+      "id": "la-veuve",
+      "name": "La Veuve",
+      "island": "shallows",
+      "zone": "10.4",
+      "person": {
+        "armed": true,
+        "type": "prime-la-veuve",
+        "label": "La Veuve"
+      },
+      "fight": {
+        "target": "person:prime:la-veuve",
+        "blows": 6,
+        "healthSeen": [
+          162,
+          132,
+          102,
+          72,
+          42,
+          12
+        ],
+        "heals": 0,
+        "killed": true,
+        "log": [
+          "Prime : La Veuve est tombé. Honneur + 300.",
+          "Os + 0, cuir + 0, composants + 1.",
+          "Escouade de contrebandier : repli !",
+          "contrebandier prend le commandement de l'escouade."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 300,
+      "log": [
+        "Prime : La Veuve est tombé. Honneur + 300.",
+        "Os + 0, cuir + 0, composants + 1.",
+        "Escouade de contrebandier : repli !",
+        "contrebandier prend le commandement de l'escouade."
+      ]
+    },
+    {
+      "id": "lourd",
+      "name": "Lourd",
+      "island": "redmesa",
+      "zone": "1S.4",
+      "person": {
+        "armed": true,
+        "type": "prime-lourd",
+        "label": "Lourd"
+      },
+      "fight": {
+        "target": "person:prime:lourd",
+        "blows": 7,
+        "healthSeen": [
+          198,
+          168,
+          138,
+          108,
+          78,
+          48,
+          18
+        ],
+        "heals": 0,
+        "killed": true,
+        "log": [
+          "Signalé : alerte 3",
+          "Lourd abattu · honneur + 0 · tuerie à la chaîne : le clan n’honore pas un massacre",
+          "Prime : Lourd est tombé. Honneur + 300.",
+          "Os + 0, cuir + 0, composants + 2."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 300,
+      "log": [
+        "Signalé : alerte 3",
+        "Lourd abattu · honneur + 0 · tuerie à la chaîne : le clan n’honore pas un massacre",
+        "Prime : Lourd est tombé. Honneur + 300.",
+        "Os + 0, cuir + 0, composants + 2."
+      ]
+    },
+    {
+      "id": "torres",
+      "name": "Torres",
+      "island": "tallgrass",
+      "zone": "14.1",
+      "person": {
+        "armed": true,
+        "type": "prime-torres",
+        "label": "Torres"
+      },
+      "fight": {
+        "target": "person:prime:torres",
+        "blows": 6,
+        "healthSeen": [
+          180,
+          150,
+          120,
+          90,
+          60,
+          30
+        ],
+        "heals": 0,
+        "killed": true,
+        "log": [
+          "Prime : Torres est tombé. Honneur + 300.",
+          "Os + 0, cuir + 0, composants + 1.",
+          "Escouade de chasseur de gros gibier : repli !",
+          "chasseur de gros gibier prend le commandement de l'escouade."
+        ]
+      },
+      "claimed": true,
+      "honorGained": 300,
+      "log": [
+        "Prime : Torres est tombé. Honneur + 300.",
+        "Os + 0, cuir + 0, composants + 1.",
+        "Escouade de chasseur de gros gibier : repli !",
+        "chasseur de gros gibier prend le commandement de l'escouade."
+      ]
+    }
+  ],
+  "campaign": {
+    "steps": [
+      {
+        "at": "début",
+        "chapter": "CH-10",
+        "primes": [],
+        "flags": [],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après le-banni",
+        "chapter": "CH-12",
+        "primes": [
+          "le-banni"
+        ],
+        "flags": [],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après le-guetteur-de-la-lande",
+        "chapter": "CH-13",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande"
+        ],
+        "flags": [
+          "cordonDown"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après corwin-ashby",
+        "chapter": "CH-14",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby"
+        ],
+        "flags": [
+          "cordonDown"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après le-charognard-du-mur",
+        "chapter": "CH-14",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après l-effaceur",
+        "chapter": "CH-15",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après predicateur",
+        "chapter": "CH-15",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur",
+          "predicateur"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après freres-kade",
+        "chapter": "CH-15",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur",
+          "predicateur",
+          "freres-kade"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après la-veuve",
+        "chapter": "CH-15",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur",
+          "predicateur",
+          "freres-kade",
+          "la-veuve"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après lourd",
+        "chapter": "CH-15",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur",
+          "predicateur",
+          "freres-kade",
+          "la-veuve",
+          "lourd"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "après torres",
+        "chapter": "fin",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur",
+          "predicateur",
+          "freres-kade",
+          "la-veuve",
+          "lourd",
+          "torres"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone",
+          "longueChasseClose"
+        ],
+        "scene": "I-SC-01"
+      },
+      {
+        "at": "fin des primes",
+        "chapter": "fin",
+        "primes": [
+          "le-banni",
+          "le-guetteur-de-la-lande",
+          "corwin-ashby",
+          "le-charognard-du-mur",
+          "l-effaceur",
+          "predicateur",
+          "freres-kade",
+          "la-veuve",
+          "lourd",
+          "torres"
+        ],
+        "flags": [
+          "cordonDown",
+          "vashtarJudged",
+          "haleArcEnded",
+          "siegeDone",
+          "longueChasseClose"
+        ],
+        "scene": "I-SC-01"
+      }
+    ],
+    "flagsSet": [
+      "cordonDown",
+      "vashtarJudged",
+      "haleArcEnded",
+      "siegeDone"
+    ],
+    "bountiesKnown": [
+      "predicateur",
+      "freres-kade",
+      "la-veuve",
+      "le-banni",
+      "lourd",
+      "torres",
+      "nadia-brandt",
+      "le-banquier",
+      "le-dentiste",
+      "doc",
+      "skov",
+      "spark",
+      "le-charognard-du-mur",
+      "l-effaceur",
+      "le-peseur",
+      "le-passeur",
+      "le-guetteur-de-la-lande",
+      "corwin-ashby"
+    ],
+    "altar": {
+      "x": 32053,
+      "z": 43217,
+      "id": "9.1",
+      "label": "L’autel yautja"
+    },
+    "sceneBeforeAltar": {
+      "id": "I-SC-01",
+      "title": "Arrivée aux Îles",
+      "speaker": null,
+      "text": "Rejoindre l'autel de Verdant.",
+      "wait": true,
+      "progress": 0
+    },
+    "passed": [
+      "I-SC-01",
+      "I-SC-01",
+      "I-SC-01",
+      "I-SC-13",
+      "I-SC-13",
+      "I-SC-02",
+      "I-SC-02"
+    ],
+    "sceneAfterAltar": null,
+    "end": {
+      "chapter": "fin",
+      "primes": [
+        "le-banni",
+        "le-guetteur-de-la-lande",
+        "corwin-ashby",
+        "le-charognard-du-mur",
+        "l-effaceur",
+        "predicateur",
+        "freres-kade",
+        "la-veuve",
+        "lourd",
+        "torres"
+      ],
+      "flags": [
+        "cordonDown",
+        "vashtarJudged",
+        "haleArcEnded",
+        "siegeDone",
+        "longueChasseClose",
+        "longueChasseDite"
+      ],
+      "scene": null,
+      "codex": [
+        "Le terrain commun",
+        "Le cordon d'ARGOS",
+        "La Longue Chasse"
+      ],
+      "longueChasse": true,
+      "dite": true,
+      "log": [
+        "Contrats du jour déjà lus.",
+        "Contrats du jour déjà lus.",
+        "Ils ont perdu votre trace.",
+        "Contrats du jour déjà lus."
+      ]
+    },
+    "shots": [
+      "campagne-fin.jpg"
+    ]
+  },
+  "errors": [],
+  "hooks": "Crochets utilisés : travel/place (déplacement), actor().facing (orientation), setHour/forceWeather/quietCordon/profilePatch (mise en place), forceLegendary seulement si le légendaire appelé par l'étape ne s'est pas montré. Jamais missionKill*, qaHuntKill ni missionStart.",
+  "note": "SwiftShader (logiciel) : aucune mesure de performance.",
+  "view": {
+    "mode": "isometric",
+    "weapon": "combistick"
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png"
+  ]
+}

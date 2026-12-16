@@ -288,7 +288,7 @@ async function playCampaign() {
   camp.altar = altar;
   camp.sceneBeforeAltar = await q(q => q.bible()?.view?.scene ?? null);
   if (altar) { await goTo(altar.x + 3, altar.z + 3);
-    for (let i = 0; i < 16; i++) { await press("g"); await page.waitForTimeout(1500);
+    for (let i = 0; i < 40; i++) { await press("g"); await page.waitForTimeout(1500);
       const now = await q(q => ({scene: q.bible()?.view?.scene?.id ?? null, codex: q.profile().codex}));
       // An earlier scene of the queue (I-SC-01 on a fresh profile) is passed with "/" so that I-SC-14 comes.
       if (now.scene && now.scene !== "I-SC-14") { camp.passed = [...(camp.passed ?? []), now.scene]; await press("/"); continue; }
