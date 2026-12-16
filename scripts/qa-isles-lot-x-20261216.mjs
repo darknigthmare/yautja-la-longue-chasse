@@ -68,7 +68,9 @@ let browser, page;
 const q = (body, arg) => page.evaluate(([source, value]) => new Function("q", "arg", "return (" + source + ")(q, arg)")(window.__islesV1, value), [body.toString(), arg]);
 const text = () => page.evaluate(() => document.body.innerText);
 const groundAt = async (x, z) => (await q((q, p) => q.mapTileAt(p.x, p.z), {x, z}))?.height ?? 0;
-const goTo = async (x, z) => { await q((q, p) => q.travel(p.x, p.z), {x, z}); await page.waitForTimeout(1500); await q((q, p) => q.place(p.x, p.z, p.y), {x, z, y: await groundAt(x, z)}); await page.waitForTimeout(600); };
+/** The hunter is set down at a point (QA place). The ship of the map (travel) is not used: each flight wears it (lot L) and a long
+ * recipe grounds it ("Le vaisseau est immobilisé"), which then stopped every later move of the first runs. */
+const goTo = async (x, z) => { await q((q, p) => q.place(p.x, p.z, p.y), {x, z, y: await groundAt(x, z)}); await page.waitForTimeout(1800); };
 const press = async (key, hold = 160) => { await page.keyboard.down(key); await page.waitForTimeout(hold); await page.keyboard.up(key); await page.waitForTimeout(120); };
 const maskOn = async () => {
   for (let i = 0; i < 6; i++) { const m = await q(q => q.missionMask()); if (m.masked) return m; await press(m.maskWorn ? "x" : "o"); await page.waitForTimeout(700); }
@@ -94,9 +96,14 @@ const fight = async (id, {seconds = 60} = {}) => {
     rec.healthSeen.push(Math.round(b.health));
     const me = await q(q => ({x: q.actor().x, z: q.actor().z}));
     const dx = b.x - me.x, dz = b.z - me.z, d = Math.hypot(dx, dz) || 1;
-    if (d > 1.6 || d < .5) { const px = b.x - dx / d * 1.1, pz = b.z - dz / d * 1.1; await q((q, p) => q.place(p.x, p.z, p.y), {x: px, z: pz, y: b.y}); }
+    // Without any contact, the hunter comes round by another side (he may have been set on a roof above the body).
+    const side = Math.floor(rec.blows / 8) * Math.PI / 2, stale = rec.blows % 8 === 0 && rec.blows > 0 && new Set(rec.healthSeen.slice(-8)).size === 1;
+    if (d > 1.6 || d < .5 || stale) { const px = b.x - Math.sin(side) * 1.1, pz = b.z - Math.cos(side) * 1.1; await q((q, p) => q.place(p.x, p.z, p.y), {x: px, z: pz, y: b.y}); }
     await q((q, p) => { const a = q.actor(); a.facing = Math.atan2(p.x - a.x, p.z - a.z); }, b);
     await press("e", 90); rec.blows++;
+    if (rec.blows === 12 && new Set(rec.healthSeen).size === 1) rec.noDamage = await q((q, id) => ({contacts: (q.weaponFeedback?.()?.contacts ?? []).filter(c => c.targetId === id).length,
+      actor: {x: q.actor().x, y: q.actor().y, z: q.actor().z, facing: q.actor().facing}, body: q.subjects().find(s => s.id === id), mode: q.firstPerson().mode,
+      hud: document.body.innerText.split("\n").filter(line => /interdit|trêve|fête|combat/i.test(line)).slice(0, 4)}), id);
     await page.waitForTimeout(260);
     const hp = await q(q => q.living()?.health ?? 0), max = await q(q => q.firstPerson().maxHealth);
     if (hp < max * .35) { await q(q => q.calm()); rec.heals++; }
@@ -115,6 +122,14 @@ async function playMission(pick) {
   report.missions.push(entry);
   const before = await q(q => ({honor: q.profile().honor, legendaries: [...q.profile().legendariesTaken]}));
   await q((q, w) => q.forceWeather(w), pick.weather); await page.waitForTimeout(800);
+  // A night mission (`night`) is found and played at night: the cue shows by day, but G there only says to come back at night.
+  if (def.night) {
+    await q(q => q.setHour(13)); await page.waitForTimeout(300);
+    const cueDay = (await q((q, i) => q.missionCuesAll(i), def.island)).find(c => c.id === def.id);
+    if (cueDay) { await goTo(cueDay.x + 2, cueDay.z + 1); await maskOn(); await press("g"); await page.waitForTimeout(800);
+      entry.dayCue = {started: (await q(q => q.missionState()))?.id === def.id, told: (await logTail()).find(line => /nuit/.test(line)) ?? null}; }
+    await q(q => q.setHour(23)); await page.waitForTimeout(500);
+  }
   const cue = (await q((q, i) => q.missionCuesAll(i), def.island)).find(c => c.id === def.id);
   entry.cue = cue ?? null;
   if (!cue) { entry.blocked = "repère introuvable (cordon, météo ou saison)"; return; }
@@ -197,6 +212,94 @@ async function playMission(pick) {
     steps: entry.steps.map(s => s.kind + (s.fight ? (s.fight.killed ? ":tué" : ":vivant") : "") + (s.stuck ? ":bloqué" : ""))}));
 }
 
+/** Le dernier chapitre ouvert, d'après le profil (primes prises, missions) et les drapeaux connus de la recette. */
+const FIL = JSON.parse(await readFile(resolve(root, "app/game/data/islesFilDeChasseV1.json"), "utf8"));
+const filBundle = await build({stdin: {contents: 'export * from "./app/game/isles/islesFilDeChasseV1";', resolveDir: root, loader: "ts"},
+  bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent"});
+const FILJS = await import("data:text/javascript;base64," + Buffer.from(filBundle.outputFiles[0].text).toString("base64"));
+const chapterNow = async () => {
+  const p = await q(q => ({missions: q.profile().missions, primes: q.profile().bountiesClaimed ?? [], cordonFlags: q.profile().cordon?.flags ?? [],
+    bibleFlags: q.bible()?.runtime?.scenes?.flags ?? [], cordonStage: q.cordon().stage ?? 0, scene: q.bible()?.view?.scene?.id ?? null}));
+  const out = FILJS.islesFilChapitreV1({...FIL, chapitres: FIL.chapitres}, {missions: p.missions, flags: [...p.cordonFlags, ...p.bibleFlags], cordonStage: p.cordonStage, primes: p.primes});
+  return {chapter: out.chapitre?.id ?? "fin", primes: p.primes, flags: [...p.cordonFlags, ...p.bibleFlags].filter(f => /cordonDown|vashtar|haleArc|siegeDone|longueChasse/.test(f)), scene: p.scene};
+};
+
+/** Takes one bounty for real: goes to its zone, waits for "prime:<id>" and fights it with the blade. */
+async function takeBounty(id) {
+  const rec = {id};
+  const info = (await q(q => q.huntBounties())).find(b => b.id === id);
+  if (!info) { rec.blocked = "prime inconnue des règles du jour"; return rec; }
+  Object.assign(rec, {name: info.name, island: info.island, zone: info.zone});
+  const before = await q(q => ({honor: q.profile().honor, claimed: [...(q.profile().bountiesClaimed ?? [])]}));
+  const open = await q((q, island) => q.huntBounties().filter(b => b.island === island && !(q.profile().bountiesClaimed ?? []).includes(b.id)).map(b => b.id), info.island);
+  if (open[0] !== id) { rec.blocked = "une autre prime de l'île passe d'abord : " + open[0]; return rec; }
+  const site = await q((q, z) => q.archipelago().sites.find(s => s.id === z), info.zone);
+  if (!site) { rec.blocked = "zone " + info.zone + " introuvable"; return rec; }
+  let person = null;
+  for (let i = 0; i < 10 && !person; i++) {
+    if (i % 3 === 0) await goTo(site.x + 5 * i, site.z + 5 * i);
+    await page.waitForTimeout(1000);
+    person = await personById("prime:" + id);
+  }
+  if (!person) { rec.blocked = "prime jamais placée près de la zone " + info.zone; return rec; }
+  rec.person = {armed: person.armed, type: person.type, label: person.label};
+  rec.fight = await fight(person.id, {seconds: 75});
+  await page.waitForTimeout(1200);
+  const after = await q(q => ({honor: q.profile().honor, claimed: [...(q.profile().bountiesClaimed ?? [])]}));
+  rec.claimed = after.claimed.includes(id) && !before.claimed.includes(id);
+  rec.honorGained = after.honor - before.honor;
+  rec.log = await logTail();
+  if (!rec.claimed) rec.blocked ??= rec.fight.killed ? "tuée mais prime non réclamée" : "pas tuée dans le temps imparti";
+  console.log(JSON.stringify({bounty: id, claimed: rec.claimed, blocked: rec.blocked ?? null, honor: rec.honorGained}));
+  return rec;
+}
+
+/** CH-10..CH-15 up to I-SC-14: the bounties are taken for real; the flags of other chains (cordon, judgement of Vash'Tar, end of
+ * Hale, siege) are set by the recipe and reported as such. */
+async function playCampaign() {
+  const camp = {steps: [], flagsSet: []};
+  report.campaign = camp;
+  await q(q => { q.setHour(12); q.calm(); });
+  camp.steps.push({at: "début", ...(await chapterNow())});
+  const wanted = ["le-banni", "le-guetteur-de-la-lande", "corwin-ashby", "le-charognard-du-mur", "l-effaceur"];
+  const all = (await q(q => q.huntBounties())).map(b => b.id);
+  camp.bountiesKnown = all;
+  const order = [...wanted, ...all.filter(id => !wanted.includes(id))];
+  for (const id of order) {
+    if ((await q(q => (q.profile().bountiesClaimed ?? []).length)) >= 10 && !wanted.includes(id)) break;
+    if (id === "le-banni") { /* CH-10 wants three bounties first; le Banni counts among them. */ }
+    const rec = await takeBounty(id);
+    report.bounties.push(rec);
+    camp.steps.push({at: "après " + id, ...(await chapterNow())});
+    if (id === "le-banni") {
+      // CH-12: the cordon is broken by its own chain (six sabotages or the ending "Le laisser à ARGOS"): flag set by the recipe.
+      await q(q => q.profilePatch({cordon: {...(q.profile().cordon ?? {}), flags: [...new Set([...(q.profile().cordon?.flags ?? []), "cordonDown"])]}}));
+      camp.flagsSet.push("cordonDown");
+    }
+    if (id === "corwin-ashby") {
+      await q(q => q.profilePatch({cordon: {...(q.profile().cordon ?? {}), flags: [...new Set([...(q.profile().cordon?.flags ?? []), "vashtarJudged", "haleArcEnded", "siegeDone"])]}}));
+      camp.flagsSet.push("vashtarJudged", "haleArcEnded", "siegeDone");
+    }
+  }
+  await page.waitForTimeout(2500);
+  camp.steps.push({at: "fin des primes", ...(await chapterNow())});
+  // I-SC-14 waits for the hunter at the altar of Verdant: G within 20 m of it.
+  const altar = await q(q => { const s = q.archipelago().sites.find(x => /autel/i.test(x.label ?? "") || x.id === "9.1"); return s ? {x: s.x, z: s.z, id: s.id, label: s.label} : null; });
+  camp.altar = altar;
+  camp.sceneBeforeAltar = await q(q => q.bible()?.view?.scene ?? null);
+  if (altar) { await goTo(altar.x + 3, altar.z + 3);
+    for (let i = 0; i < 16; i++) { await press("g"); await page.waitForTimeout(1500);
+      const now = await q(q => ({scene: q.bible()?.view?.scene?.id ?? null, codex: q.profile().codex}));
+      // An earlier scene of the queue (I-SC-01 on a fresh profile) is passed with "/" so that I-SC-14 comes.
+      if (now.scene && now.scene !== "I-SC-14") { camp.passed = [...(camp.passed ?? []), now.scene]; await press("/"); continue; }
+      if (now.codex.includes("La Longue Chasse")) break; } }
+  camp.sceneAfterAltar = await q(q => q.bible()?.view?.scene ?? null);
+  camp.end = {...(await chapterNow()), codex: await q(q => q.profile().codex.slice(-3)), longueChasse: await q(q => q.profile().codex.includes("La Longue Chasse")),
+    dite: await q(q => (q.bible()?.runtime?.scenes?.flags ?? []).includes("longueChasseDite")), log: await logTail()};
+  const e = {shots: []}; await shot(e, "campagne-fin"); camp.shots = e.shots;
+  console.log(JSON.stringify({campaign: camp.steps.map(s => s.at + "→" + s.chapter), scene: camp.sceneAfterAltar?.id ?? null, end: camp.end.chapter}));
+}
+
 try {
   browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH ?? "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]});
@@ -218,6 +321,7 @@ try {
   for (const pick of PICK) if (!only || only.has(pick.id.slice(5))) {
     try { await playMission(pick); } catch (error) { report.missions.push({id: pick.id, failure: String(error?.message ?? error)}); console.error(pick.id, error); }
   }
+  if (!only || only.has("campagne")) { try { await playCampaign(); } catch (error) { report.campaignFailure = String(error?.stack ?? error); console.error(error); } }
 } catch (error) {
   report.failure = String(error?.stack ?? error); console.error(error);
 } finally {

@@ -90,6 +90,13 @@ export interface IslesMissionStateV1 {
   kills?: number; prey?: number;
 }
 
+/** Lot X: whether the hunter stands close enough to a cue for G to read it (the radius of its `discover`, at least the
+ * interact radius). The mode gives such a G to the mission before a passing vehicle. */
+export function islesMissionCueInReachV1(rules: Pick<IslesMissionsRulesV1, "interactRadius">, cue: {x: number; z: number; mission: Pick<IslesMissionV1, "discover">},
+  hunter: {x: number; z: number}): boolean {
+  return Math.hypot(hunter.x - cue.x, hunter.z - cue.z) <= Math.max(cue.mission.discover?.radius ?? 0, rules.interactRadius);
+}
+
 /** Lot X: what G at the cue of a night mission tells by day (the mission does not start). */
 export const ISLES_MISSION_NIGHT_CUE_V1 = "La piste ne se suit qu'à la nuit tombée : revenir de nuit.";
 
@@ -209,7 +216,7 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
       // Lot R (LD10): a mission to find starts with G at its cue, seen through the Bio-mask.
       if (!ctx.interact || !ctx.masked) return {state, events, honor: 0};
       const reached = islesMissionCuesV1(rules, reputation, done, ctx.islandId, ctx.zoneAt, ctx.weather, ctx.season)
-        .filter(cue => Math.hypot(ctx.hunter.x - cue.x, ctx.hunter.z - cue.z) <= Math.max(cue.mission.discover?.radius ?? 0, rules.interactRadius));
+        .filter(cue => islesMissionCueInReachV1(rules, cue, ctx.hunter));
       const found = reached.find(cue => !cue.mission.night || ctx.night);
       // Lot X: the cue of a night mission shows by day too; G there said nothing. It now tells the hunter to come back at night.
       if (!found && reached.length) events.push({type: "read", mission: reached[0].mission.id,

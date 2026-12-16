@@ -148,7 +148,7 @@ import bossesJson from "./data/islesBossesV1.json";
 import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
 import {createIslesMissionStateV1, islesMissionBossV1, islesMissionCuesV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionsGrandesV1, islesMissionsMergeV1,
-  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1, islesMissionsWithSignatureV1, islesMissionLegendaryV1, islesMissionPreyV1} from "./isles/islesMissionsV1";
+  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1, islesMissionsWithSignatureV1, islesMissionLegendaryV1, islesMissionPreyV1, islesMissionCueInReachV1} from "./isles/islesMissionsV1";
 import huntJson from "./data/islesArchipelagoHuntV1.json";
 import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
   islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
@@ -3547,7 +3547,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             // At the start of a trial of the Bible suite (its G hint shown last frame), G starts the trial: a passing vehicle does not take it.
             const trialStart = !!suiteOut?.render.trialRings.some(trial => trial.start && trial.rings.length > 0
               && Math.hypot(trial.rings[0].x - actor.x, trial.rings[0].z - actor.z) <= ISLES_BIBLE_SUITE_HOST_V1.trialStartMeters);
-            const near = trialStart ? undefined : living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
+            // ISLES-LOT-X: G at the cue of a mission to find (Bio-mask in a vision, no mission under way) reads the cue; a vehicle
+            // passing by (a night truck at the abattoir of Steelwater) took that G before, and the mission never started.
+            const cueAtHand = !living.mission.id && maskWorn && vision !== "normal" && missionCuesNear().some(cue => islesMissionCueInReachV1(missionRules, cue, actor));
+            const near = trialStart || cueAtHand ? undefined : living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
             if (near) {
               // A Yautja does not sit in a vehicle: he clings to its roof, its flank or its underside, from the nearest point of its body.
               const sin = Math.sin(near.yaw), cos = Math.cos(near.yaw), dx = actor.x - near.x, dz = actor.z - near.z;

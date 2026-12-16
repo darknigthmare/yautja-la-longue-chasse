@@ -77,3 +77,12 @@ test('la bête appelée par l\'étape est un adulte ordinaire de son espèce, po
   assert.equal(hit.killed, true);
   assert.equal(hit.species, 'ours-brun');
 });
+
+test('repère à portée : le rayon de sa découverte, au moins le rayon d\'interaction (le G va au repère avant un véhicule)', () => {
+  const mission = RULES.list.find(item => item.id === 'I-IL-SW-01');
+  const cue = {x: 100, z: 100, mission};
+  const radius = Math.max(mission.discover.radius, RULES.interactRadius);
+  assert.equal(F.islesMissionCueInReachV1(RULES, cue, {x: 100 + radius - 0.1, z: 100}), true);
+  assert.equal(F.islesMissionCueInReachV1(RULES, cue, {x: 100 + radius + 0.1, z: 100}), false);
+  assert.equal(F.islesMissionCueInReachV1(RULES, {x: 0, z: 0, mission: {}}, {x: RULES.interactRadius, z: 0}), true);
+});
