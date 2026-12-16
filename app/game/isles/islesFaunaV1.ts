@@ -1006,6 +1006,27 @@ export function islesFaunaSpawnLegendaryV1(state: IslesFaunaStateV1, rules: Isle
   return state;
 }
 
+/** ISLES-LOT-X: puts one adult of `species` (an ordinary animal of the species, id `id`, its own group) on the nearest ground
+ * it stands on around a point, for the `prey` step of a mission whose species the populations did not bring near its zone.
+ * Nothing changes when the id is already there or the species is unknown. Pure. */
+export function islesFaunaSpawnMissionPreyV1(state: IslesFaunaStateV1, rules: IslesFaunaRulesV1, world: IslesFaunaWorldV1,
+  species: string, at: {x: number; z: number}, id: string): IslesFaunaStateV1 {
+  const spec = rules.species[species];
+  if (!spec || state.animals.some(animal => animal.id === id)) return state;
+  const profile = islesFaunaProfileV1(species, spec), map = world.map, tile = map.tileMeters, cx = Math.floor(at.x / tile), cz = Math.floor(at.z / tile);
+  for (let ring = 0; ring <= 60; ring++) for (let dz = -ring; dz <= ring; dz++) for (let dx = -ring; dx <= ring; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
+    if (!stands(profile, kindAtV1(map, cx + dx, cz + dz))) continue;
+    const x = (cx + dx + 0.5) * tile, z = (cz + dz + 0.5) * tile;
+    const animal: IslesFaunaAnimalV1 = {id, group: id, species, label: spec.label, honor: spec.honor, damage: spec.damage, speed: spec.speed, temper: spec.temper,
+      active: spec.active, swims: profile.swims, waterOnly: profile.waterOnly, flies: profile.flies, x, y: heightAtV1(map, cx + dx, cz + dz), z, yaw: 0,
+      homeX: x, homeZ: z, goalX: x, goalZ: z, health: spec.health, maxHealth: spec.health, state: "idle", airborne: false, altitude: 0, hurt: false, struck: false,
+      dead: false, timer: 0, alarm: 0, attackTimer: 0, turn: 1, prey: null, migrate: 0};
+    return {...state, animals: [...state.animals, animal]};
+  }
+  return state;
+}
+
 /** Animals for the renderer, the map and the thermal view. */
 /** `options.poses` adds the act and the body pose of each animal (islesActorPoseV1). */
 export function islesFaunaViewV1(state: IslesFaunaStateV1, options: {poses?: boolean} = {}): IslesFaunaViewV1[] {

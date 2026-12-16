@@ -140,7 +140,7 @@ import {islesSaisonAtV1, islesSaisonFaunaRulesV1, islesSaisonMeteoRulesV1, isles
   islesSolHistoriqueV1, islesSolV1, type IslesMeteoSaisonsRulesV1, type IslesSolEffetV1, type IslesSolV1} from "./isles/islesMeteoSaisonsV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
-import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
+import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFaunaLegendaryDayV1, islesFaunaSpawnLegendaryV1, islesFaunaSpawnMissionPreyV1, islesFaunaViewV1, stepIslesFaunaV1, type IslesFaunaLegendaryV1,
   type IslesFaunaRulesV1} from "./isles/islesFaunaV1";
 import missionsJson from "./data/islesMissionsV1.json";
 import missionsIlesJson from "./data/islesMissionsIlesV1.json";
@@ -148,7 +148,7 @@ import bossesJson from "./data/islesBossesV1.json";
 import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
 import {createIslesMissionStateV1, islesMissionBossV1, islesMissionCuesV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionsGrandesV1, islesMissionsMergeV1,
-  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1, islesMissionsWithSignatureV1, islesMissionLegendaryV1} from "./isles/islesMissionsV1";
+  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1, islesMissionsWithSignatureV1, islesMissionLegendaryV1, islesMissionPreyV1} from "./isles/islesMissionsV1";
 import huntJson from "./data/islesArchipelagoHuntV1.json";
 import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
   islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
@@ -3662,6 +3662,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             else { const rest = {...legendStart}; delete rest[legend.id]; legendStart = rest; }
           }
         });
+        // ISLES-LOT-X: the `prey` step of the mission under way: when the populations brought no beast of its species near its zone,
+        // one adult of it is put there, so that the step never hangs on the draw of the fauna (it counts as any beast of the species).
+        {
+          const prey = islesMissionPreyV1(missionRules, living.mission), at = prey && prey.island === islandId && !inside ? zoneAt(prey.zone) : null;
+          if (prey && at && Math.hypot(actor.x - at.x, actor.z - at.z) < (missionRules.discovery?.preyCallMeters ?? 250)
+            && !living.fauna.animals.some(animal => !animal.dead && animal.species === prey.species && Math.hypot(animal.x - actor.x, animal.z - actor.z) < (missionRules.discovery?.preyCallMeters ?? 250)))
+            living.fauna = islesFaunaSpawnMissionPreyV1(living.fauna, faunaRules, archipelago, prey.species, at, prey.id);
+        }
         // The legendaries of the season (islesBibleSuite2V1, Bible 18.1): the same engine, drawn apart from those of the islands.
         suite2Legends = islesSuite2SeasonLegendsV1(ISLES_SUITE2_RULES_V1, (seasonsRulesJson as unknown as IslesSeasonsRulesV1).list.find(item => item.id === (suite2SeasonForced ?? suite2SeasonNow().id)) ?? null,
           bible?.scenes.flags ?? []);
