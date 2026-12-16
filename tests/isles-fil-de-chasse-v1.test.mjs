@@ -112,6 +112,9 @@ test("GD7 · une chasse s'engage sur sa cible, une grande cible remplace une ord
   assert.equal(sorties(out, "chasseClose")[0].verdict, "court");
 });
 
+/** Dix primes prises (dont une nouvelle tête) : fixture du dénouement CH-15 (Story ISLES-LOT-S). */
+const DIX_PRIMES = ["predicateur", "freres-kade", "la-veuve", "le-banni", "lourd", "torres", "nadia-brandt", "le-banquier", "le-dentiste", "le-dentiste~2"];
+
 test("GD9 · chapitre courant : premier non fini ; un chapitre plus loin fini vaut pour les précédents (anciennes sauvegardes)", () => {
   const p = (extra = {}) => ({missions: {}, flags: [], cordonStage: 1, ...extra});
   assert.equal(k.islesFilChapitreV1(rules, p()).chapitre.id, "CH-01");
@@ -124,7 +127,11 @@ test("GD9 · chapitre courant : premier non fini ; un chapitre plus loin fini va
   const late = k.islesFilChapitreV1(rules, p({flags: ["haleArcEnded"]}));
   assert.equal(late.chapitre.id, "CH-08");
   assert.equal(late.index, 7);
-  const all = k.islesFilChapitreV1(rules, p({flags: ["siegeDone"]}));
+  // Lot S : le siège clôt CH-09, la campagne se poursuit jusqu'au dénouement de CH-15.
+  const siege = k.islesFilChapitreV1(rules, p({flags: ["siegeDone"]}));
+  assert.equal(siege.chapitre.id, "CH-10");
+  assert.equal(siege.index, 9);
+  const all = k.islesFilChapitreV1(rules, p({flags: ["siegeDone", "haleArcEnded", "vashtarJudged"], primes: DIX_PRIMES}));
   assert.equal(all.chapitre, null);
   assert.equal(all.index, rules.chapitres.length);
 });
@@ -270,7 +277,7 @@ test("vue du tiroir : boucle active, chapitre, arcs ouverts et chasse en cours",
   assert.equal(vue.chasse.minutes, 25);
   assert.equal(vue.chasse.fourchette, "60–120 min");
   assert.equal(vue.chasse.phase, "approche");
-  const fin = k.islesFilVueV1(rules, k.createIslesFilV1(), {progression: {missions: {}, flags: ["siegeDone"], cordonStage: 6}, day: 0, ile: id => id,
+  const fin = k.islesFilVueV1(rules, k.createIslesFilV1(), {progression: {missions: {}, flags: ["siegeDone", "haleArcEnded", "vashtarKept"], cordonStage: 6, primes: DIX_PRIMES}, day: 0, ile: id => id,
     contexte: {portes: 0, honneur: 0, contratsOuverts: 0, mission: null, evenements: []}});
   assert.equal(fin.chapitre, null);
   assert.equal(fin.campagneAchevee, true);

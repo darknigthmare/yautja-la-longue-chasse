@@ -3,7 +3,7 @@
  * are used in both cameras and all biomask modes. */
 import {
   Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping,
-  RGBAFormat, ShaderMaterial, TextureLoader, type MeshLambertMaterial, type Scene, type Texture,
+  RGBAFormat, ShaderMaterial, TextureLoader, Vector4, type MeshLambertMaterial, type Scene, type Texture,
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import type {IslesTileKindV1} from "./islesMapV1";
@@ -138,10 +138,34 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
 // units on flat roofs; courses of tiles on pitched red roofs. Arithmetic
 // hash only: no texture is needed outside the eye-level camera.
 uniform float uIslesOverview;
+uniform vec4 uIslesGround[9];
 float islesHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float islesValue(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(islesHash(i), islesHash(i + vec2(1., 0.)), f.x), mix(islesHash(i + vec2(0., 1.)), islesHash(i + vec2(1., 1.)), f.x), f.y);
+}
+// Story ISLES-LOT-T: open ground seen from above. Mottling, dark stains or
+// patches (asphalt repairs, puddles, wet mud) and a dusty verge where a road
+// meets grass, so paths read for the hunt. uIslesGround[finish]: mottle,
+// size in metres, stain, verge (islesTerrainLookV1 "overview.ground").
+vec3 islesGroundOverview(vec3 paint, vec2 p, float kind) {
+  vec4 d = kind < 1.5 ? uIslesGround[1] : kind < 2.5 ? uIslesGround[2] : kind < 6.5 ? uIslesGround[6] : kind < 7.5 ? uIslesGround[7] : uIslesGround[8];
+  if (kind > 2.5 && kind < 5.5) return paint;
+  if (d.x + d.z + d.w <= 0.) return paint;
+  vec2 q = p / d.y;
+  float n = islesValue(q) * 0.65 + islesValue(q * 2.7 + 5.3) * 0.35;
+  float shade = 1. + (n - 0.5) * 2. * d.x;
+  shade *= 1. - smoothstep(0.6, 0.78, islesValue(q * 0.43 + 11.7)) * d.z;
+  shade *= 0.97 + 0.06 * islesHash(floor(p * 2.));
+  vec2 within = fract(p / uIslesTile);
+  vec4 edges = vec4(1. - within.x, within.x, 1. - within.y, within.y) * uIslesTile;
+  float verge = islesEdge(floor(floor(vIslesFinish.y + 0.5) / 16.), edges);
+  vec3 dust = mix(paint, vec3(0.63, 0.58, 0.48), 0.55);
+  return mix(paint, dust, d.w * (1. - smoothstep(0.15, 0.9 + 0.5 * n, verge))) * shade;
+}
 vec3 islesTerrainOverview(vec3 paint, vec2 p) {
   float kind = floor(vIslesFinish.x + 0.5);
-  if (kind != 4.) return paint;
+  if (kind != 4.) return vIslesUpright > 0.5 || kind < 0.5 ? paint : islesGroundOverview(paint, p, kind);
   bool tiled = paint.r > paint.b * 1.6;
   if (vIslesUpright > 0.5) {
     float unitScale = floor(vIslesFinish.y + 0.5) * 0.1;
@@ -258,10 +282,12 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
   return sky;
 }
 
-export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color) {
+/** `groundDetail`: nine (mottle, metres, stain, verge) of the overview ground, by finish code (Story ISLES-LOT-T); none: plain. */
+export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color, groundDetail?: readonly (readonly number[])[]) {
   const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0};
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
+    uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
   let sky: ReturnType<typeof makeSky> | undefined;

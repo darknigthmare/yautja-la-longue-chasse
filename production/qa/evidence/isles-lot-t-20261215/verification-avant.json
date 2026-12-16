@@ -1,0 +1,363 @@
+{
+  "story": "ISLES-LOT-T",
+  "phase": "avant",
+  "startedAt": "2026-12-15T22:00:59.328Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "zone": "1N.4",
+      "hour": 11,
+      "what": "Grayhaven, Ashgrove : façades et toits de ville morte, chaussée",
+      "site": "Ashgrove, ville abandonnée",
+      "measure": {
+        "frames": 35,
+        "meanMs": 86.2,
+        "p95Ms": 150,
+        "heapMB": 215,
+        "drawCalls": 97,
+        "renderTriangles": 174664,
+        "terrainTriangles": 77600,
+        "instances": 6591,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 145,
+          "resources": 2047,
+          "liveByKind": {
+            "object": 1199,
+            "geometry": 536,
+            "material": 296,
+            "texture": 8,
+            "target": 1,
+            "other": 1,
+            "skeleton": 2,
+            "image": 4
+          },
+          "disposedByKind": {
+            "object": 569,
+            "geometry": 282,
+            "material": 136,
+            "skeleton": 2
+          }
+        }
+      },
+      "file": "avant-1N-4.png"
+    },
+    {
+      "zone": "1S.1",
+      "hour": 11,
+      "what": "Redmesa, canyons : sol de désert, transitions roche et sable",
+      "site": "Désert ouvert et canyons",
+      "measure": {
+        "frames": 32,
+        "meanMs": 97.4,
+        "p95Ms": 116.7,
+        "heapMB": 141,
+        "drawCalls": 193,
+        "renderTriangles": 103552,
+        "terrainTriangles": 80948,
+        "instances": 1314,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 63,
+          "resources": 711,
+          "liveByKind": {
+            "object": 428,
+            "geometry": 180,
+            "material": 86,
+            "texture": 8,
+            "target": 1,
+            "other": 1,
+            "skeleton": 3,
+            "image": 4
+          },
+          "disposedByKind": {
+            "object": 1948,
+            "geometry": 915,
+            "material": 477,
+            "skeleton": 3
+          }
+        }
+      },
+      "file": "avant-1S-1.png"
+    },
+    {
+      "zone": "2.1",
+      "hour": 11,
+      "what": "Hollowpine, forêt de pins : sous-bois, sentiers",
+      "site": "Forêt de pins",
+      "measure": {
+        "frames": 34,
+        "meanMs": 90.2,
+        "p95Ms": 166.7,
+        "heapMB": 175,
+        "drawCalls": 110,
+        "renderTriangles": 96864,
+        "terrainTriangles": 73074,
+        "instances": 8225,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 91,
+          "resources": 2101,
+          "liveByKind": {
+            "object": 1393,
+            "geometry": 430,
+            "material": 239,
+            "texture": 10,
+            "target": 1,
+            "other": 1,
+            "skeleton": 21,
+            "image": 6
+          },
+          "disposedByKind": {
+            "object": 2321,
+            "geometry": 1064,
+            "material": 527,
+            "skeleton": 5
+          }
+        }
+      },
+      "file": "avant-2-1.png"
+    },
+    {
+      "zone": "4.1",
+      "hour": 11,
+      "what": "Calder, Downtown : façades et toits, rues",
+      "site": "Downtown, le centre d’affaires",
+      "measure": {
+        "frames": 24,
+        "meanMs": 129.2,
+        "p95Ms": 216.7,
+        "heapMB": 262,
+        "drawCalls": 427,
+        "renderTriangles": 297618,
+        "terrainTriangles": 87076,
+        "instances": 2973,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 292,
+          "resources": 5447,
+          "liveByKind": {
+            "object": 3129,
+            "geometry": 1453,
+            "material": 834,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 9,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 3991,
+            "geometry": 1653,
+            "material": 835,
+            "skeleton": 24
+          }
+        }
+      },
+      "file": "avant-4-1.png"
+    },
+    {
+      "zone": "6.4",
+      "hour": 11,
+      "what": "Eastbank, Gull Pier : rivage, eau, front de mer",
+      "site": "Gull Pier et les boutiques du front de mer",
+      "measure": {
+        "frames": 35,
+        "meanMs": 88.1,
+        "p95Ms": 166.8,
+        "heapMB": 310,
+        "drawCalls": 110,
+        "renderTriangles": 63944,
+        "terrainTriangles": 75070,
+        "instances": 2548,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 85,
+          "resources": 1526,
+          "liveByKind": {
+            "object": 907,
+            "geometry": 364,
+            "material": 227,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 6905,
+            "geometry": 3059,
+            "material": 1597,
+            "skeleton": 27
+          }
+        }
+      },
+      "file": "avant-6-4.png"
+    },
+    {
+      "zone": "9.3",
+      "hour": 11,
+      "what": "Verdant, le fleuve : berges, eau, jungle",
+      "site": "Le fleuve",
+      "measure": {
+        "frames": 28,
+        "meanMs": 107.7,
+        "p95Ms": 216.6,
+        "heapMB": 386,
+        "drawCalls": 109,
+        "renderTriangles": 389734,
+        "terrainTriangles": 167682,
+        "instances": 17374,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 55,
+          "resources": 627,
+          "liveByKind": {
+            "object": 409,
+            "geometry": 106,
+            "material": 84,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 7597,
+            "geometry": 3376,
+            "material": 1746,
+            "skeleton": 27
+          }
+        }
+      },
+      "file": "avant-9-3.png"
+    },
+    {
+      "zone": "12.1",
+      "hour": 11,
+      "what": "Saltmarsh, bayous : vase, roseaux, eau",
+      "site": "Les bayous",
+      "measure": {
+        "frames": 28,
+        "meanMs": 112.5,
+        "p95Ms": 233.3,
+        "heapMB": 325,
+        "drawCalls": 91,
+        "renderTriangles": 210384,
+        "terrainTriangles": 87822,
+        "instances": 6006,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 57,
+          "resources": 641,
+          "liveByKind": {
+            "object": 404,
+            "geometry": 118,
+            "material": 89,
+            "texture": 13,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 9
+          },
+          "disposedByKind": {
+            "object": 7791,
+            "geometry": 3435,
+            "material": 1752,
+            "skeleton": 27
+          }
+        }
+      },
+      "file": "avant-12-1.png"
+    },
+    {
+      "zone": "13.1",
+      "hour": 11,
+      "what": "Frost Isle, Northwick : neige, toits",
+      "site": "Northwick",
+      "measure": {
+        "frames": 34,
+        "meanMs": 91.2,
+        "p95Ms": 150,
+        "heapMB": 263,
+        "drawCalls": 130,
+        "renderTriangles": 92262,
+        "terrainTriangles": 113060,
+        "instances": 1247,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 93,
+          "resources": 1621,
+          "liveByKind": {
+            "object": 951,
+            "geometry": 397,
+            "material": 241,
+            "texture": 14,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 10
+          },
+          "disposedByKind": {
+            "object": 8832,
+            "geometry": 3877,
+            "material": 1935,
+            "skeleton": 27
+          }
+        }
+      },
+      "file": "avant-13-1.png"
+    },
+    {
+      "zone": "14.1",
+      "hour": 18,
+      "what": "Tallgrass, savane au crépuscule : herbe sèche, lumière",
+      "site": "La savane",
+      "measure": {
+        "frames": 35,
+        "meanMs": 87.6,
+        "p95Ms": 166.7,
+        "heapMB": 282,
+        "drawCalls": 101,
+        "renderTriangles": 161768,
+        "terrainTriangles": 71366,
+        "instances": 6005,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 61,
+          "resources": 870,
+          "liveByKind": {
+            "object": 533,
+            "geometry": 188,
+            "material": 116,
+            "texture": 14,
+            "target": 1,
+            "other": 1,
+            "skeleton": 7,
+            "image": 10
+          },
+          "disposedByKind": {
+            "object": 9564,
+            "geometry": 4225,
+            "material": 2088,
+            "skeleton": 27
+          }
+        }
+      },
+      "file": "avant-14-1.png"
+    }
+  ],
+  "legendaries": [],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre avant et après, pas une performance joueur. Seuls les crochets QA (window.__islesV1) sont utilisés.",
+  "finishedAt": "2026-12-15T22:02:56.166Z"
+}

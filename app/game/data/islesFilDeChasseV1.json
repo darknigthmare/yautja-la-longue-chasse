@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "ISLES_DECISIONS_DESIGN_20261215 : GD1 (trois boucles en parallèle), GD7 (durée selon la cible), GD9 (campagne en chapitres et arcs nés des chasses, sur le fil rouge ARGOS, Hale, Bad Blood). Story ISLES-LOT-N.",
-  "note": "Fil de chasse (app/game/isles/islesFilDeChasseV1.ts). Ce fichier coordonne des systèmes existants sans les dupliquer : les chapitres se lisent dans les missions accomplies (islesMissionsV1.json, islesGrayhavenCampaignV1.json, islesSiegeIronhookV1.json), les drapeaux des scènes (islesStoryScenesV2.json) et l'étape du cordon (islesCordonV1.json). `boucles` : chaque événement du mode nourrit une boucle ; la boucle active est celle qui a reçu un événement depuis moins de `focusSecondes`, sinon celle de la chasse engagée, sinon `boucleParDefaut`. `duree` : fourchette en minutes de jeu réel par palier ; une cible engage une chasse (`cibles`), les missions de `grandesMissions` sont du palier « grande ». Phases : avant `approcheRatio` × minimum, « approche » ; avant le minimum, « traque » ; jusqu'au maximum, « dénouement » ; au-delà, « prolongée ». `arcs` : un modèle s'ouvre sur une île (ou une fois pour l'archipel si `parIle` est faux) quand `declencheur.compte` événements qui répondent au filtre arrivent en `declencheur.fenetreJours` jours de jeu ; il se résout par `resolution` (un compte d'événements, ou `calmeJours` jours sans événement du déclencheur), échoue par `echec`, ou s'éteint après `expireJours`. `jamaisCibles` : types que le fil ignore toujours (les enfants ne sont jamais ciblés, blessés ni hôtes : aucun arc ne naît ni ne se résout par eux). Noms et coutumes originaux ; valeurs de départ, à valider en jeu.",
+  "note": "Fil de chasse (app/game/isles/islesFilDeChasseV1.ts). Ce fichier coordonne des systèmes existants sans les dupliquer : les chapitres se lisent dans les missions accomplies (islesMissionsV1.json, islesGrayhavenCampaignV1.json, islesSiegeIronhookV1.json), les drapeaux des scènes (islesStoryScenesV2.json) et l'étape du cordon (islesCordonV1.json). `boucles` : chaque événement du mode nourrit une boucle ; la boucle active est celle qui a reçu un événement depuis moins de `focusSecondes`, sinon celle de la chasse engagée, sinon `boucleParDefaut`. `duree` : fourchette en minutes de jeu réel par palier ; une cible engage une chasse (`cibles`), les missions de `grandesMissions` sont du palier « grande ». Phases : avant `approcheRatio` × minimum, « approche » ; avant le minimum, « traque » ; jusqu'au maximum, « dénouement » ; au-delà, « prolongée ». `arcs` : un modèle s'ouvre sur une île (ou une fois pour l'archipel si `parIle` est faux) quand `declencheur.compte` événements qui répondent au filtre arrivent en `declencheur.fenetreJours` jours de jeu ; il se résout par `resolution` (un compte d'événements, ou `calmeJours` jours sans événement du déclencheur), échoue par `echec`, ou s'éteint après `expireJours`. `jamaisCibles` : types que le fil ignore toujours (les enfants ne sont jamais ciblés, blessés ni hôtes : aucun arc ne naît ni ne se résout par eux). Noms et coutumes originaux ; valeurs de départ, à valider en jeu. Lot S (CH-10 à CH-15, dénouement GD9) : une condition peut aussi exiger `flagsAll` (tous ces drapeaux), `primes` (ces primes prises ; une nouvelle tête compte pour la sienne) et `primesMin` (au moins ce nombre de primes prises, têtes revenues comprises, lues dans `bountiesClaimed` du profil).",
   "fils": {
     "argos": {"label": "ARGOS", "texte": "L'agence qui ferme l'archipel et veut ce que les chasseurs savent."},
     "hale": {"label": "Hale", "texte": "Le vieil homme qui veut être digne d'une chasse qu'il a vue en 1997."},
@@ -37,6 +37,7 @@
   },
   "grandesMissions": ["I-MP-07", "I-MP-08", "I-GH-06", "I-GH-08", "I-SG-01"],
   "jamaisCibles": ["enfant", "lyceen"],
+  "denouement": {"flag": "longueChasseClose", "scene": "I-SC-14", "note": "Lot S : quand CH-15 est clos, le mode lève ce drapeau une fois ; la scène finale (islesStoryScenesFinV1.json) le prend pour déclencheur."},
   "chapitres": [
     {"id": "CH-01", "titre": "L'arrivée", "fil": "argos",
       "objectif": "Rejoindre l'autel de Verdant et voir le cordon d'ARGOS refermé sur le nord.",
@@ -64,7 +65,26 @@
       "fini": [{"missions": ["I-GH-08"]}, {"flagsAny": ["grayhavenEnded"]}]},
     {"id": "CH-09", "titre": "Le siège d'Ironhook", "fil": "argos",
       "objectif": "Prendre à ARGOS ce qu'il sait des chasseurs, dans sa base d'Ironhook.",
-      "fini": [{"missions": ["I-SG-01"]}, {"flagsAny": ["siegeDone"]}]}
+      "fini": [{"missions": ["I-SG-01"]}, {"flagsAny": ["siegeDone"]}]},
+    {"id": "CH-10", "titre": "Les têtes nommées", "fil": "hale",
+      "objectif": "Prendre trois primes nommées : des Oomans armés qui ont loué leur fusil à Hale ou à ARGOS. Les noms se lisent à l'autel et au repaire.",
+      "fini": [{"primesMin": 3}]},
+    {"id": "CH-11", "titre": "Le Banni des collines", "fil": "bad-blood",
+      "objectif": "À Solana, prendre le Banni, celui du peuple qui tue sans règle. Le clan ne le juge plus : il le fait chasser.",
+      "fini": [{"primes": ["le-banni"]}]},
+    {"id": "CH-12", "titre": "Le cordon brisé", "fil": "argos",
+      "objectif": "Ouvrir le nord jusqu'à la cinquième étape du cordon : ARGOS ne ferme plus l'archipel.",
+      "fini": [{"cordonMin": 5}, {"flagsAny": ["cordonDown"]}]},
+    {"id": "CH-13", "titre": "Les mains de Hale", "fil": "hale",
+      "objectif": "Prendre le guetteur que Hale paie sur la lande de Highland, puis Corwin Ashby, le chef de sa garde à Halcyon Cay.",
+      "fini": [{"primes": ["le-guetteur-de-la-lande", "corwin-ashby"]}]},
+    {"id": "CH-14", "titre": "Le sang de Grayhaven", "fil": "bad-blood",
+      "objectif": "Que Vash'Tar soit jugé, et que l'Effaceur d'ARGOS, qui brûle les traces de la quarantaine, tombe les armes à la main.",
+      "fini": [{"flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"], "primes": ["l-effaceur"]}]},
+    {"id": "CH-15", "titre": "La Longue Chasse", "fil": "argos",
+      "objectif": "Clore les trois fils : Hale a eu sa fin, Vash'Tar son jugement, Ironhook est tombée. Dix primes prises disent au clan que la chasse a été longue et propre.",
+      "fini": [{"primesMin": 10, "flagsAll": ["haleArcEnded"], "flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"], "missions": ["I-SG-01"]},
+        {"primesMin": 10, "flagsAll": ["haleArcEnded", "siegeDone"], "flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"]}]}
   ],
   "arcs": {
     "maxOuverts": 3,
