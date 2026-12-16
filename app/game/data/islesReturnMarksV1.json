@@ -1,0 +1,19 @@
+{
+ "note": "Lot Z (Story ISLES-LOT-Z, docs/campagne/ISLES_LOT_Z_MARQUES_VERIFIABLES_20261216.md) : marques de retour vérifiées par Supabase. `verify` active la vérification quand le doyen est connecté à un compte ; `unverifiedSeat` : marques d'un siège non inscrit dans une manche vérifiée (`zero` : 0 marque, décision de l'utilisateur ; `cap` : marques déclarées plafonnées, comme au lot V). `checkSeconds` : délai entre deux contrôles du doyen au salon ; `heartbeatSeconds` : signe de vie du doyen pendant la manche (doit rester sous `server.hostSilentSeconds`) ; `transferRetrySeconds` et `transferAttempts` : reprise de l'hôte côté serveur après le départ du doyen ; `timeoutMs` : délai maximal d'un appel. `server` recopie les constantes du SQL (supabase/migrations/20261216120000_yautja_isles_return_marks_z.sql) ; un test vérifie qu'elles concordent. `rpc` : noms des fonctions.",
+ "verify": true,
+ "unverifiedSeat": "zero",
+ "checkSeconds": 2,
+ "heartbeatSeconds": 20,
+ "transferRetrySeconds": 15,
+ "transferAttempts": 8,
+ "timeoutMs": 5000,
+ "server": {"maxMarks": 3, "matchHours": 2, "settleMinSeconds": 120, "opensPerHour": 20, "hostSilentSeconds": 60, "transfersPerMatch": 5, "transfersPerHour": 10},
+ "rpc": {
+  "open": "yautja_isles_return_match_open",
+  "join": "yautja_isles_return_marks_join",
+  "check": "yautja_isles_return_marks_check",
+  "settle": "yautja_isles_return_marks_settle",
+  "transfer": "yautja_isles_return_match_transfer_host"
+ },
+ "labels": {"verified": "vérifié", "unverified": "non vérifié"}
+}
