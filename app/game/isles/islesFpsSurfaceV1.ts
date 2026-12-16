@@ -3,7 +3,7 @@
  * are used in both cameras and all biomask modes. */
 import {
   Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping,
-  RGBAFormat, ShaderMaterial, TextureLoader, Vector3, Vector4, type MeshLambertMaterial, type Scene, type Texture,
+  RGBAFormat, ShaderMaterial, TextureLoader, Vector3, Vector4, DataArrayTexture, ImageLoader, type MeshLambertMaterial, type Scene, type Texture,
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import type {IslesTileKindV1} from "./islesMapV1";
@@ -18,6 +18,13 @@ export const ISLES_FINISH_V1: Partial<Record<IslesTileKindV1, number>> = {
   grass: 1, jungle: 1, savanna: 1, road: 2, rail: 2, wall: 3, building: 4, roof: 4, ruin: 5, pillar: 5,
   rock: 6, sand: 7, snow: 7, water: 8, ford: 8, mud: 8,
 };
+
+/** A 1×1 single-layer array bound until the detail textures are packed (a sampler2DArray must never be unbound). */
+function placeholderArray() {
+  const texture = new DataArrayTexture(new Uint8Array([128, 128, 128, 255]), 1, 1, 1);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 // Repeated, filtered value noise. No per-frame RNG, readback or canvas, and
 // no extra network request when zooming or streaming the next zone.
@@ -300,10 +307,8 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     uIslesAT: {value: new Vector4(...initialAt.main)}, uIslesATMacro: {value: new Vector4(...initialAt.macro)},
     uIslesATDist: {value: new Vector4(...initialAt.distance)}, uIslesATGrit: {value: initialAt.grit},
     uIslesATDetail: {value: initialAt.detail.map(d => new Vector4(...d))}, uIslesATMean: {value: initialAt.mean.map(m => new Vector3(...m))},
-    uIslesATTex0: {value: null as Texture | null}, uIslesATTex1: {value: null as Texture | null}, uIslesATTex2: {value: null as Texture | null},
-    uIslesATTex3: {value: null as Texture | null}, uIslesATTex4: {value: null as Texture | null},
+    uIslesATDetailTex: {value: resources.texture(placeholderArray()) as Texture},
   };
-  const atSamplers = [atUniforms.uIslesATTex0, atUniforms.uIslesATTex1, atUniforms.uIslesATTex2, atUniforms.uIslesATTex3, atUniforms.uIslesATTex4];
   const refreshAt = () => { const v = atValues(); atUniforms.uIslesAT.value.set(...v.main); v.detail.forEach((d, i) => atUniforms.uIslesATDetail.value[i].set(...d)); };
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
@@ -342,17 +347,26 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     return enabled ? horizon : skyColor;
   }
   let detailsRequested = false;
+  /** Loads the five detail images and packs them into one array texture (layer = slot). A failed image leaves its layer off. */
   function loadDetails() {
     if (detailsRequested || typeof document === "undefined" || typeof document.createElementNS !== "function") return;
     detailsRequested = true;
-    const loader = new TextureLoader();
-    ISLES_ANTI_TILING_FINISHES_V1.forEach((finishName, i) => {
-      const map = resources.texture(loader.load(at.detail.path + at.detail.finishes[finishName].file, texture => {
-        if (resources.closed) return;
-        atSamplers[i].value = texture; detailLoaded[i] = true; refreshAt();
-      }, undefined, () => { detailLoaded[i] = false; refreshAt(); }));
-      map.wrapS = map.wrapT = RepeatWrapping;
-      map.anisotropy = 4;
+    const size = 512, canvas = document.createElement("canvas"); canvas.width = canvas.height = size;
+    const context = canvas.getContext("2d", {willReadFrequently: true});
+    if (!context) return;
+    const loader = new ImageLoader();
+    Promise.all(ISLES_ANTI_TILING_FINISHES_V1.map(name => loader.loadAsync(at.detail.path + at.detail.finishes[name].file).catch(() => null))).then(images => {
+      if (resources.closed) return;
+      const bytes = new Uint8Array(size * size * 4 * images.length);
+      images.forEach((image, i) => {
+        if (!image) return;
+        context.clearRect(0, 0, size, size); context.drawImage(image, 0, 0, size, size);
+        bytes.set(context.getImageData(0, 0, size, size).data, i * size * size * 4); detailLoaded[i] = true;
+      });
+      const texture = resources.texture(new DataArrayTexture(bytes, size, size, images.length));
+      texture.wrapS = texture.wrapT = RepeatWrapping; texture.magFilter = LinearFilter; texture.minFilter = LinearMipmapLinearFilter;
+      texture.generateMipmaps = true; texture.needsUpdate = true;
+      atUniforms.uIslesATDetailTex.value = texture; refreshAt();
     });
   }
   /** Quality of the anti-tiling (islesAntiTilingV1): `off` restores the exact look before lot AA. */

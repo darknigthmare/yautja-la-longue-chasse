@@ -32,7 +32,7 @@ export interface IslesAntiTilingSettingsV1 {
   detail: {path: string; finishes: Record<IslesAntiTilingFinishV1, IslesAntiTilingDetailV1>};
 }
 
-/** Order of the detail slots in the shader (uIslesATTex0..4). */
+/** Order of the detail layers in the shader (layers of uIslesATDetailTex). */
 export const ISLES_ANTI_TILING_FINISHES_V1: readonly IslesAntiTilingFinishV1[] = ["grass", "road", "rock", "sand", "mud"];
 const LEVELS: readonly IslesAntiTilingLevelV1[] = ["off", "low", "high"];
 
@@ -116,6 +116,34 @@ export function islesAntiTilingFetchesV1(settings: IslesAntiTilingSettingsV1, le
   return settings.levels[level].fetches;
 }
 
+/** GLSL of the stochastic sampler for one sampler type (islesATCell<suffix>, islesATSample<suffix>); `coord` wraps a uv expression. */
+function islesATSamplerGlslV1(suffix: string, sampler: string, coord: (uv: string) => string): string {
+  return `
+// Implicit derivatives, not textureGrad: the offset is constant within a vertex's sample, so the mip level is right except on
+// one-pixel lines along the triangle edges, where that vertex weighs almost nothing; textureGrad tripled the cost in the recipe.
+vec4 islesATCell${suffix}(${sampler} tex, float layer, vec2 uv, vec2 vertex) {
+  vec2 h = islesATHash2(vertex);
+  vec3 o = uIslesAT.w > 0.5 ? fract(h.xyx * vec3(2., 4., 8.)) : vec3(0.);
+  return texture(tex, ${coord("islesATOrient(uv, o) + h * 7.31")});
+}
+// The repeated map without its repetition. mean: mean value of the map, to keep its contrast after blending.
+vec4 islesATSample${suffix}(${sampler} tex, float layer, vec2 uv, vec4 mean) {
+  if (uIslesAT.x < 0.5) return texture(tex, ${coord("uv")});
+  if (uIslesAT.x < 1.5) {
+    float l = islesATValue(uv * 0.37) * 8., f = fract(l), ia = floor(l);
+    vec4 a = texture(tex, ${coord("uv + fract(vec2(0.37, 0.71) * ia) * 7.")}), b = texture(tex, ${coord("uv + fract(vec2(0.37, 0.71) * (ia + 1.)) * 7.")});
+    vec4 d = a - b;
+    return mix(a, b, smoothstep(0.2, 0.8, f - 0.1 * (d.x + d.y + d.z)));
+  }
+  vec3 w; vec2 v1, v2, v3;
+  islesHexGrid(uv * uIslesAT.y, w, v1, v2, v3);
+  w = exp2(log2(max(w, 1e-5)) * uIslesAT.z); w /= dot(w, vec3(1.));
+  vec4 c = islesATCell${suffix}(tex, layer, uv, v1) * w.x + islesATCell${suffix}(tex, layer, uv, v2) * w.y + islesATCell${suffix}(tex, layer, uv, v3) * w.z;
+  // Variance-preserving blend (Heitz & Neyret): the mix of three samples would otherwise wash out.
+  return clamp(mean + (c - mean) * inversesqrt(max(dot(w, w), 1e-3)), 0., 1.);
+}`;
+}
+
 /**
  * GLSL of the system (fragment, WebGL2 / GLSL ES 3.00 as compiled by three). Uses `islesViewDistance`, set by the caller
  * from vViewPosition before islesAntiTiling is called. uIslesAT.x: 0 off, 1 low, 2 high.
@@ -127,14 +155,11 @@ uniform vec4 uIslesATDist;
 uniform float uIslesATGrit;
 uniform vec4 uIslesATDetail[5];
 uniform vec3 uIslesATMean[5];
-uniform sampler2D uIslesATTex0;
-uniform sampler2D uIslesATTex1;
-uniform sampler2D uIslesATTex2;
-uniform sampler2D uIslesATTex3;
-uniform sampler2D uIslesATTex4;
+uniform highp sampler2DArray uIslesATDetailTex;
 float islesViewDistance;
-float islesATHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-vec2 islesATHash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+// Arithmetic hashes (Hoskins, "hash without sine"): no trigonometry per fragment.
+float islesATHash(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec2 islesATHash2(vec2 p) { vec3 q = fract(p.xyx * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }
 float islesATValue(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(islesATHash(i), islesATHash(i + vec2(1., 0.)), f.x), mix(islesATHash(i + vec2(0., 1.)), islesATHash(i + vec2(1., 1.)), f.x), f.y);
@@ -145,45 +170,32 @@ void islesHexGrid(vec2 st, out vec3 w, out vec2 v1, out vec2 v2, out vec2 v3) {
   if (z > 0.) { w = vec3(z, f.y, f.x); v1 = b; v2 = b + vec2(0., 1.); v3 = b + vec2(1., 0.); }
   else { w = vec3(-z, 1. - f.y, 1. - f.x); v1 = b + 1.; v2 = b + vec2(1., 0.); v3 = b + vec2(0., 1.); }
 }
-vec4 islesATCell(sampler2D tex, vec2 uv, vec2 dx, vec2 dy, vec2 vertex) {
-  vec2 h = islesATHash2(vertex);
-  float a = uIslesAT.w > 0.5 ? h.y * 6.2831853 : 0.;
-  mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a));
-  return textureGrad(tex, r * uv + h * 7.31, r * dx, r * dy);
-}
-// The repeated map without its repetition. mean: mean value of the map, to keep its contrast after blending.
-vec4 islesATSample(sampler2D tex, vec2 uv, vec4 mean) {
-  vec2 dx = dFdx(uv), dy = dFdy(uv);
-  if (uIslesAT.x < 0.5) return texture(tex, uv);
-  if (uIslesAT.x < 1.5) {
-    float l = islesATValue(uv * 0.37) * 8., f = fract(l), ia = floor(l);
-    vec4 a = textureGrad(tex, uv + sin(vec2(3., 7.) * ia), dx, dy), b = textureGrad(tex, uv + sin(vec2(3., 7.) * (ia + 1.)), dx, dy);
-    vec4 d = a - b;
-    return mix(a, b, smoothstep(0.2, 0.8, f - 0.1 * (d.x + d.y + d.z)));
-  }
-  vec3 w; vec2 v1, v2, v3;
-  islesHexGrid(uv * uIslesAT.y, w, v1, v2, v3);
-  w = pow(w, vec3(uIslesAT.z)); w /= dot(w, vec3(1.));
-  vec4 c = islesATCell(tex, uv, dx, dy, v1) * w.x + islesATCell(tex, uv, dx, dy, v2) * w.y + islesATCell(tex, uv, dx, dy, v3) * w.z;
-  // Variance-preserving blend (Heitz & Neyret): the mix of three samples would otherwise wash out.
-  return clamp(mean + (c - mean) * inversesqrt(max(dot(w, w), 1e-3)), 0., 1.);
-}
+// One of the eight symmetries of the square (swap, mirror x, mirror y) instead of a free rotation: no sin/cos, same effect on
+// isotropic ground maps.
+vec2 islesATOrient(vec2 v, vec3 o) { v = o.x > 0.5 ? v.yx : v; return v * vec2(o.y > 0.5 ? -1. : 1., o.z > 0.5 ? -1. : 1.); }
+${islesATSamplerGlslV1("2D", "sampler2D", uv => uv)}
+${islesATSamplerGlslV1("Array", "highp sampler2DArray", uv => `vec3(${uv}, layer)`)}
 float islesATMacro(vec2 p) {
   vec2 q = p / uIslesATMacro.x;
   return islesATValue(q) * 0.6 + islesATValue(q * 2.3 + 7.1) * 0.25 + islesATValue(p / uIslesATMacro.y + 3.7) * 0.15;
 }
-// Height grit of the ground (was texture2D(uIslesPlate, p * 0.19).r - 0.32).
+// Height grit of the ground (was texture2D(uIslesPlate, p * 0.19).r - 0.32). Past the far distance the cheaper two-fetch
+// sampler is enough: the repetition of the grit is no longer resolved there.
 float islesGroundGrit(vec2 p) {
-  return islesATSample(uIslesPlate, p * uIslesATGrit, vec4(0.32)).r - 0.32;
+  if (uIslesAT.x > 1.5 && islesViewDistance > uIslesATDist.y) {
+    vec2 uv = p * uIslesATGrit; float l = islesATValue(uv * 0.37) * 8., f = fract(l), ia = floor(l);
+    return mix(texture(uIslesPlate, uv + fract(vec2(0.37, 0.71) * ia) * 7.).r, texture(uIslesPlate, uv + fract(vec2(0.37, 0.71) * (ia + 1.)) * 7.).r, smoothstep(0.2, 0.8, f)) - 0.32;
+  }
+  return islesATSample2D(uIslesPlate, 0., p * uIslesATGrit, vec4(0.32)).r - 0.32;
 }
 vec3 islesATDetail(vec3 paint, vec2 p, int slot, float fade) {
   vec4 d = uIslesATDetail[slot];
   if (d.z < 0.5 || fade <= 0.) return paint;
   vec3 mean = uIslesATMean[slot]; vec2 uv = p / d.x; vec4 m = vec4(mean, 1.);
-  vec3 c = slot == 0 ? islesATSample(uIslesATTex0, uv, m).rgb : slot == 1 ? islesATSample(uIslesATTex1, uv, m).rgb
-    : slot == 2 ? islesATSample(uIslesATTex2, uv, m).rgb : slot == 3 ? islesATSample(uIslesATTex3, uv, m).rgb : islesATSample(uIslesATTex4, uv, m).rgb;
+  // One array texture for the five finishes: a single code path, whatever the finish of the fragment.
+  vec3 c = islesATSampleArray(uIslesATDetailTex, float(slot), uv, m).rgb;
   // Ratio to the mean colour, in sRGB then linearised: the tile colour stays, the texture adds its blades, grains and cracks.
-  vec3 ratio = pow(clamp(c / mean, 0., 3.), vec3(2.2));
+  vec3 ratio = clamp(c / mean, 0., 3.); ratio *= ratio;  // gamma 2 approximation of the sRGB curve
   return paint * mix(vec3(1.), ratio, d.y * fade);
 }
 vec3 islesAntiTiling(vec3 paint, vec2 p, float kind, float upright) {

@@ -75,7 +75,7 @@ test('the sharpened blend stays normalised and favours the nearest vertex', () =
 });
 
 test('the shader text declares the uniforms the surface binds, and the off path is the old fetch', () => {
-  for (const name of ['uIslesAT', 'uIslesATMacro', 'uIslesATDist', 'uIslesATGrit', 'uIslesATDetail[5]', 'uIslesATMean[5]', 'uIslesATTex4', 'islesViewDistance'])
+  for (const name of ['uIslesAT', 'uIslesATMacro', 'uIslesATDist', 'uIslesATGrit', 'uIslesATDetail[5]', 'uIslesATMean[5]', 'uIslesATDetailTex', 'islesViewDistance'])
     assert.ok(A.ISLES_ANTI_TILING_GLSL_V1.includes(name), name);
   assert.match(A.ISLES_ANTI_TILING_GLSL_V1, /if \(uIslesAT\.x < 0\.5\) return texture\(tex, uv\);/);
 });
