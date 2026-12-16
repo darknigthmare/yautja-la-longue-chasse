@@ -1,0 +1,168 @@
+{
+  "story": "ISLES-LOT-W",
+  "startedAt": "2026-12-16T06:53:17.912Z",
+  "viewport": "960x540@1",
+  "missions": [
+    {
+      "id": "I-IL-HL-01",
+      "island": "highland",
+      "title": "Le grand cerf de la lande",
+      "steps": [],
+      "shots": [],
+      "cue": null,
+      "error": "repère introuvable (cordon ou météo)"
+    },
+    {
+      "id": "I-IL-EB-01",
+      "island": "eastbank",
+      "title": "Le fauve de l'orage",
+      "steps": [
+        {
+          "step": 1,
+          "kind": "legendary",
+          "point": {
+            "x": 35425,
+            "z": 34765
+          },
+          "calledByStep": true,
+          "legend": {
+            "x": 35436.40209684672,
+            "z": 34776.40209684672,
+            "state": "hunt"
+          },
+          "hudStep": "I-IL-EB-01 Le fauve de l'orage · Affronter Sultane devant son ancien enclos, la nuit. · 42 m",
+          "hudLegend": [
+            "I-IL-EB-01 Le fauve de l'orage · Affronter Sultane devant son ancien enclos, la nuit. · 42 m",
+            "Mission I-IL-EB-01 Le fauve de l'orage · Affronter Sultane devant son ancien enclos, la nuit. · 42 m"
+          ],
+          "log": [
+            "La forêt retrouve son calme.",
+            "Une bande de punks prend une rame du métro en otage de sa peur.",
+            "chasseur en danger : vous êtes parti avant la fin.",
+            "Sol : sol boueux."
+          ]
+        }
+      ],
+      "shots": [
+        "I-IL-EB-01-1-decouverte.jpg",
+        "I-IL-EB-01-2-legendaire.jpg",
+        "I-IL-EB-01-3-denouement.jpg"
+      ],
+      "cue": {
+        "id": "I-IL-EB-01",
+        "x": 35455,
+        "z": 34755,
+        "zone": "6.2"
+      },
+      "mask": {
+        "maskWorn": true,
+        "vision": "thermal",
+        "masked": true
+      },
+      "hudCue": "Repère Bio-mask · Une cage ouverte, la serrure arrachée · 5 m (G)",
+      "started": true,
+      "done": true,
+      "codex": [
+        "Le terrain commun",
+        "Le fauve de l'orage"
+      ],
+      "log": [
+        "chasseur en danger : vous êtes parti avant la fin.",
+        "Sol : sol boueux.",
+        "Mission accomplie : Le fauve de l'orage · honneur + 1120 (2 objectifs tenus)",
+        "Sultane, une ruse : se cache et ressort derrière le chasseur"
+      ]
+    },
+    {
+      "id": "I-IL-SO-01",
+      "island": "solana",
+      "title": "Le loup de la garrigue",
+      "steps": [
+        {
+          "step": 1,
+          "kind": "prey",
+          "point": {
+            "x": 26105,
+            "z": 24765
+          }
+        },
+        {
+          "step": 2,
+          "kind": "legendary",
+          "point": {
+            "x": 26105,
+            "z": 24765
+          },
+          "calledByStep": true,
+          "legend": {
+            "x": 26111.66801694664,
+            "z": 24771.66801694664,
+            "state": "flee"
+          },
+          "hudStep": "I-IL-SO-01 Le loup de la garrigue · Le loup évitait un territoire : abattre le Solitaire des Garrigues, la nuit. · 42 m",
+          "hudLegend": [],
+          "log": [
+            "attaque de punks : vous êtes parti avant la fin.",
+            "Un trait de plasma claque à côté de toi. Thar-Kesh te teste, puis se fond dans le feuillage.",
+            "Thar-Kesh · L’affût",
+            "Le Solitaire des Garrigues, une ruse : se terre dans le maquis après sa charge"
+          ]
+        }
+      ],
+      "shots": [
+        "I-IL-SO-01-1-decouverte.jpg",
+        "I-IL-SO-01-2-legendaire.jpg",
+        "I-IL-SO-01-3-denouement.jpg"
+      ],
+      "cue": {
+        "id": "I-IL-SO-01",
+        "x": 26135,
+        "z": 24785,
+        "zone": "11.3"
+      },
+      "mask": {
+        "maskWorn": true,
+        "vision": "thermal",
+        "masked": true
+      },
+      "hudCue": "Repère Bio-mask · Une chèvre égorgée sous un olivier · 5 m (G)",
+      "started": true,
+      "done": true,
+      "codex": [
+        "Le fauve de l'orage",
+        "Le loup de la garrigue"
+      ],
+      "log": [
+        "Thar-Kesh · L’affût",
+        "Le Solitaire des Garrigues, une ruse : se terre dans le maquis après sa charge",
+        "Mission accomplie : Le loup de la garrigue · honneur + 1050 (2 objectifs tenus)",
+        "Le chasseur tombe."
+      ]
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance. Déplacements par les crochets QA travel/place ; la prise du légendaire est signalée par missionKillLegendary (lame) après observation de son apparition.",
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}

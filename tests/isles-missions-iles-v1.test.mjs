@@ -13,7 +13,9 @@ const SOURCE = json('app/game/data/islesArchipelagoV1.json'), LIVING = json('app
 const BUILT = json('app/game/data/islesBuiltPlacesV1.json'), SAISONS = json('app/game/data/islesMeteoSaisonsV1.json');
 const PLACES = ['islesUndergroundInteriorsV1', 'islesUndergroundCavesV1', 'islesUndergroundMetroV1']
   .flatMap(file => json('app/game/data/' + file + '.json').places);
-const RULES = F.islesMissionsMergeV1(BASE, ILES);
+const MIND = json('app/game/data/islesLegendaryMindV1.json');
+// Lot W : la proie signature vient de la liste unique du lot C (islesLegendaryMindV1.json).
+const RULES = F.islesMissionsWithSignatureV1(F.islesMissionsMergeV1(BASE, ILES), MIND.islands);
 const ISLANDS = ['grayhaven', 'redmesa', 'hollowpine', 'ember', 'calder', 'steelwater', 'eastbank', 'highland', 'halcyon-cay', 'verdant',
   'solana', 'saltmarsh', 'frost-isle', 'tallgrass'];
 const zonesOf = id => SOURCE.islands.find(island => island.id === id)?.zones.map(zone => zone.id) ?? [];
@@ -49,9 +51,10 @@ test('les lieux existent : île, zones de l’île, lieux souterrains de l’îl
 
 test('la chasse : proie signature de la faune de l’île, météo et saisons connues, palier et fil reconnus', () => {
   const weathers = Object.keys(LIVING.weatherTypes), seasons = SAISONS.cycle.order;
-  for (const mission of ILES.list) {
+  for (const mission of RULES.list.filter(item => item.id.startsWith('I-IL-'))) {
     const fauna = LIVING.islands[mission.island].fauna;
     assert.ok(fauna.includes(mission.signature), mission.id + ' signature ' + mission.signature);
+    assert.equal(mission.signature, MIND.islands[mission.island].signature.species, mission.id + ' signature hors lot C');
     for (const step of mission.steps.filter(item => item.kind === 'prey')) assert.ok(fauna.includes(step.species), mission.id + ' proie ' + step.species);
     for (const w of mission.when?.weather ?? []) assert.ok(weathers.includes(w), mission.id + ' météo ' + w);
     for (const s of mission.when?.season ?? []) assert.ok(seasons.includes(s), mission.id + ' saison ' + s);
