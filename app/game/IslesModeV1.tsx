@@ -188,6 +188,9 @@ import {weaponModelChargeRatio,resolveWeaponModelAttack} from "./systems/weaponM
 import {drawFpsBiomaskHudV1,fpsBiomaskHudChargeBarV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";
 import {hunterLaserHex} from "./hunterLaserOptics";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
+import {CLOUD_SESSION_KEY_V71, parseCloudSessionV71} from "./systems/cloudAccountRestV71";
+import {ISLES_RETURN_MARKS_RULES_V1, createIslesReturnMarksControllerV1, createIslesReturnMarksRpcV1, islesReturnLobbyMarksV1, islesReturnMarksModeV1,
+  islesReturnSettlementV1} from "./isles/islesReturnMarksV1";
 import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, islesRoomCodeParseV1, islesRoomCodeV1, islesRoomMarkersV1, islesRoomMissionV1, islesRoomSeedV1,
   islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1, type IslesRealtimeMessageV1, type IslesRealtimeOutgoingV1,
   type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
@@ -1625,6 +1628,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let asymResultLine: string | null = null, asymResultUntil = 0, asymFallSent = 0;
     const asymGate = createIslesAsymGateV1(roomModesRules), asymKeys: string[] = [], asymSeenAt = new Map<string, {x: number; z: number}>();
     const asymMe = () => asymMatch?.players.find(p => p.id === hunterId) ?? null;
+    // Lot Z (islesReturnMarksV1): the return marks checked by the server when this client has an account. Without one, offline or
+    // when the server fails, the lot V behaviour stays, shown « non vérifié ». The server's value overwrites the local copy.
+    const returnSession = (() => { try { const session = parseCloudSessionV71(globalThis.localStorage?.getItem(CLOUD_SESSION_KEY_V71) ?? null); return session && session.expiresAt * 1000 > Date.now() ? session : null; } catch { return null; } })();
+    const returnLog: string[] = [], returnNow = () => performance.now() / 1000;
+    const returnMarks = realtime && roomCode ? createIslesReturnMarksControllerV1({
+      rpc: returnSession && islesReturnMarksModeV1({rules: ISLES_RETURN_MARKS_RULES_V1, online: true, signedIn: true}) === "verified"
+        ? createIslesReturnMarksRpcV1({url: cloudConfigJson.url, publishableKey: cloudConfigJson.publishableKey, accessToken: returnSession.accessToken}) : null,
+      roomRules: roomModesRules, seat: hunterId, room: roomCode, uuid: () => globalThis.crypto?.randomUUID?.() ?? "", clock: returnNow,
+      onOwnMarks: marks => { if (!worldProfile) return; if (marks) worldProfile.asymReturnV1 = marks; else delete worldProfile.asymReturnV1; worldDirty = true; },
+      log: line => { if (returnLog.length < 4) returnLog.push(line); }}) : null;
     /** True while this hunter plays a human of a running match: no cloak, no leap, no plasma; rifle, lamp, thermal, dog. */
     const asymHumanNow = () => asymMe()?.side === "human";
     const asymRandomSeed = () => { const out = new Uint32Array(1); globalThis.crypto?.getRandomValues?.(out); return out[0] || Math.floor(Math.random() * 4294967295); };
@@ -1645,12 +1658,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** One step of the match from syncRoom: messages, the eldest's authority, this hunter's actions, takeover and the end. */
     const asymSync = (client: IslesRealtimeClientV1, taken: readonly IslesRealtimeMessageV1[], hunters: readonly {id: string; name: string}[], remotesNow: AsymRemotesV1,
       eldestId: string | null, note: (text: string) => void, gainHonor: (amount: number, why: string) => void) => {
-      const nowS = performance.now() / 1000, present = hunters.map(item => item.id), nameOf = (id: string) => hunters.find(item => item.id === id)?.name ?? "un chasseur";
+      const nowS = performance.now() / 1000, present = hunters.map(item => item.id);
+      if (returnMarks) { returnMarks.tick(nowS, !!asymMatch); for (const line of returnLog.splice(0)) note(line); }
+      const nameOf = (id: string) => hunters.find(item => item.id === id)?.name ?? "un chasseur";
       const posOf = (id: string) => { if (id === hunterId) return {x: actor.x, z: actor.z}; const other = remotesNow.find(item => item.id === id); return other ? {x: other.state.x, z: other.state.z} : null; };
       const dist = (a: string, b: string) => { const p = posOf(a), q = posOf(b); return p && q ? Math.hypot(p.x - q.x, p.z - q.z) : Infinity; };
       const lobbyAgain = () => { asymLobby = {...asymLobby, phase: "lobby", seats: asymLobby.seats.map(seat => ({...seat, ready: false}))}; client.send({type: "asymLobby", lobby: asymLobby}); asymLobbySentAt = seconds; };
       const finish = (winner: IslesAsymSideV1, kind: IslesAsymOutcomeKindV1, state: IslesAsymSnapV1) => {
         const me = state.players.find(p => p.id === hunterId);
+        // Lot Z: the server's host settles the marks (spared +1, played 0); the eldest that took the match over asks for the host.
+        returnMarks?.finish(islesReturnSettlementV1(state.players, kind), asymHolder === hunterId);
         asymResultLine = (winner === "yautja" ? "Victoire des yautja · " : "Victoire des humains · ") + islesAsymOutcomeTextV1(kind) + (me ? " · ton honneur de manche : " + me.honor : "");
         asymResultUntil = nowS + AM.resultSeconds; note(asymResultLine);
         if (me) {
@@ -1866,7 +1883,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             : challenge.a === hunterId ? "Défi « " + label + " » proposé à " + other : other + " te propose « " + label + " »");
         }
       } else if (roomModeId === "asymetrique") {
-        for (const seat of asymLobby.seats) lines.push(nameOf(seat.id) + " · " + roomModesRules.asymmetric.roles[seat.role].label + (seat.ready ? " · prêt" : ""));
+        for (const seat of asymLobby.seats) lines.push(nameOf(seat.id) + " · " + roomModesRules.asymmetric.roles[seat.role].label + (seat.ready ? " · prêt" : "")
+          + (seat.side === "human" && (seat.marks || seat.verified) ? " · " + (seat.marks ?? 0) + " marque(s) de retour (" + (seat.verified ? ISLES_RETURN_MARKS_RULES_V1.labels.verified : ISLES_RETURN_MARKS_RULES_V1.labels.unverified) + ")" : ""));
         if (asymMatch) lines.push(...asymLines(nameOf));
         else {
           const can = islesAsymCanStartV1(asymLobby, roomModesRules);
@@ -2002,7 +2020,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (!role) { note("Choisis d’abord un rôle."); continue; }
           // Lot V: the return marks of this profile go with the seat; the eldest caps them and a yautja pays them on the trophy.
           const marks = worldProfile?.asymReturnV1 ?? 0;
-          if (realtime.eldest()) asymLobby = islesAsymSeatV1(asymLobby, roomModesRules, {from: hunterId, role, ready, marks});
+          const own = returnMarks ? returnMarks.seatMarks(hunterId, marks) : {marks, verified: false};
+          if (realtime.eldest()) asymLobby = islesAsymSeatV1(asymLobby, roomModesRules, {from: hunterId, role, ready, marks: own.marks, verified: own.verified});
           else realtime.send({type: "asymSeat", role, ready, ...(marks ? {marks} : {})});
         }
       }
@@ -2050,7 +2069,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (message.to === hunterId) note(nameOf(message.from) + (message.action === "accept" ? " accepte ton défi d’honneur." : " refuse ton défi d’honneur."));
           }
         } else if (message.type === "asymSeat" && realtime.eldest() && roomModeId === "asymetrique") {
-          asymLobby = islesAsymSeatV1(asymLobby, roomModesRules, {from: message.from, role: message.role, ready: message.ready, marks: message.marks});
+          const marks = returnMarks ? returnMarks.seatMarks(message.from, message.marks) : {marks: message.marks, verified: false};
+          asymLobby = islesAsymSeatV1(asymLobby, roomModesRules, {from: message.from, role: message.role, ready: message.ready, marks: marks.marks, verified: marks.verified});
+        } else if (message.type === "asymVerify" && message.from === eldestId && message.from !== hunterId) {
+          // Lot Z: the eldest's verified match: register this seat, or take the server's host of a match to settle.
+          returnMarks?.follow({match: message.verify, host: message.host});
         } else if (message.type === "asymLobby" && !realtime.eldest()) {
           asymLobby = islesAsymLobbyFollowV1(asymLobby, message, eldestId);
         } else if (message.type === "trophy" && bibleMode && !message.fault) {
@@ -2108,7 +2131,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       // The eldest holds the asymmetric lobby: seats of those still present, said again every 2 s.
       if (realtime.eldest() && roomModeId === "asymetrique") {
         asymLobby = islesAsymLobbyPresenceV1(asymLobby, present);
-        if (seconds - asymLobbySentAt > 2) { asymLobbySentAt = seconds; realtime.send({type: "asymLobby", lobby: asymLobby}); }
+        if (returnMarks) {
+          if (asymLobby.phase === "lobby" && !asymMatch) returnMarks.hostOpen(returnNow());
+          if (asymLobby.phase === "lobby") asymLobby = islesReturnLobbyMarksV1(asymLobby, (seat, claimed) => returnMarks.seatMarks(seat, claimed));
+        }
+        if (seconds - asymLobbySentAt > 2) {
+          asymLobbySentAt = seconds; realtime.send({type: "asymLobby", lobby: asymLobby});
+          const verify = returnMarks?.announce();
+          if (verify) realtime.send({type: "asymVerify", verify: verify.match, host: verify.host});
+        }
       }
       if (roomModeId === "asymetrique" || asymMatch) asymSync(realtime, taken, hunters, remotesNow, eldestId, note, gainHonor);
       for (const message of taken) {
