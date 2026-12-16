@@ -8,7 +8,8 @@
  * Scenes, at 960×540 and 1920×1080:
  *  - Calder 4.1 Downtown at 11 h with fourteen people searching for the hunter: four close (labels) and ten on a ring 36-46 m
  *    away, all around and behind him (edge chevrons);
- *  - the Infestation mode started from its menu card: its panel against the drawer tabs, the Bible button and the HUD groups.
+ *  - the Infestation mode started from its menu card (also at 720×405): its panel against the drawer tabs, the Bible button, the
+ *    HUD groups (the navigation group apart), the top bar, the mission cards and the story card of the Bible (« I-SC-01 »).
  * Measures, from the DOM: pairs of marker boxes that overlap, pairs closer than 6 px when one is a chevron, markers over the glyph
  * rows of the visor and over a fixed panel; for Infestation, what its panel overlaps. The live scene moves between two runs, so
  * the same counts are also taken on a fixed scene: the marker layout of the phase run in Node on the panels measured in the page
@@ -34,13 +35,14 @@ const assets = resolve(process.env.ISLES_ASSET_ROOT ?? (existsSync("/home/user/y
 await mkdir(out, {recursive: true});
 
 /** Phase « avant »: the three files lot Y changed, from the base commit. */
-const BEFORE_FILES = ["app/game/isles/hud/islesHudMarkerLayoutV1.ts", "app/game/isles/hud/islesHudTokensV1.ts", "app/game/isles/hud/IslesBiomaskHudV1.tsx"];
+const BEFORE_FILES = ["app/game/isles/hud/islesHudMarkerLayoutV1.ts", "app/game/isles/hud/islesHudTokensV1.ts", "app/game/isles/hud/IslesBiomaskHudV1.tsx",
+  "app/game/isles/IslesInfestationV1.module.css"];
 const before = {name: "isles-lot-y-avant", setup(b) {
   if (phase !== "avant") return;
-  b.onLoad({filter: /app[\\/]game[\\/]isles[\\/]hud[\\/](islesHudMarkerLayoutV1\.ts|islesHudTokensV1\.ts|IslesBiomaskHudV1\.tsx)$/}, loaded => {
+  b.onLoad({filter: /app[\\/]game[\\/]isles[\\/](hud[\\/](islesHudMarkerLayoutV1\.ts|islesHudTokensV1\.ts|IslesBiomaskHudV1\.tsx)|IslesInfestationV1\.module\.css)$/}, loaded => {
     const path = BEFORE_FILES.find(file => loaded.path.replace(/\\/g, "/").endsWith(file));
     return {contents: execFileSync("git", ["show", base + ":" + path], {cwd: root, encoding: "utf8", maxBuffer: 64 << 20}),
-      loader: path.endsWith(".tsx") ? "tsx" : "ts", resolveDir: dirname(loaded.path)};
+      loader: path.endsWith(".css") ? "local-css" : path.endsWith(".tsx") ? "tsx" : "ts", resolveDir: dirname(loaded.path)};
   });
 }};
 const bundle = await build({absWorkingDir: root, entryPoints: ["tests/browser/isles-hud-aaa.fixture.tsx"], bundle: true, write: false,
@@ -72,7 +74,9 @@ function fixedScene(width, height, top, panels, glyphs) {
     if (overlapsFixed(boxes[i].r, boxes[j].r)) overlapping++;
     else if ((boxes[i].edge || boxes[j].edge) && overlapsFixed(boxes[i].r, boxes[j].r, 6)) tooClose++;
   }
-  return {labels: layout.labels.length, chevrons: layout.edges.length, hidden: layout.hidden.length, overlapping, tooClose,
+  const accounted = [...layout.labels, ...layout.edges].reduce((n, m) => n + m.count, 0) + layout.hidden.length;
+  return {marks: fixedMarks(width, height).length, accounted, labels: layout.labels.length, chevrons: layout.edges.filter(e => !e.overflow).length,
+    overflowChips: (layout.overflow ?? []).length, overflowMarks: (layout.overflow ?? []).reduce((n, c) => n + c.count, 0), hidden: layout.hidden.length, overlapping, tooClose,
     overGlyphs: boxes.filter(b => glyphs.some(g => overlapsFixed(b.r, g))).length, overPanels: boxes.filter(b => panels.some(p => overlapsFixed(b.r, p))).length};
 }
 const js = bundle.outputFiles.find(file => file.path.endsWith(".js")), css = bundle.outputFiles.find(file => file.path.endsWith(".css"));
@@ -175,7 +179,7 @@ try {
   await page.waitForFunction(() => !!window.__islesV1?.infestation, null, {timeout: 180000});
   await page.locator("[data-isles-infestation-hud]").waitFor({timeout: 60000});
   await wait(4000);
-  for (const viewport of VIEWPORTS) {
+  for (const viewport of [{width: 720, height: 405}, ...VIEWPORTS]) {
     const tag = viewport.width + "x" + viewport.height;
     await page.setViewportSize(viewport); await wait(2500);
     const file = await shot("infestation-" + tag);
@@ -186,7 +190,9 @@ try {
       const named = selector => [...document.querySelectorAll(selector)].filter(n => !node.contains(n)).map(n => n.getBoundingClientRect()).filter(b => b.width > 0 && hit(b)).length;
       return {box: [r.left, r.top, r.right, r.bottom].map(v => Math.round(v)), inside: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
         overTabs: named("[data-isles-hud-rail] button"), overBible: named("[data-isles-suite-toggle]"), overHudGroups: named("[data-isles-hud-v1] [data-group]"),
-        overTopBar: named("header")};
+        overNav: named("[data-isles-hud-v1] [data-group=nav]"), overTopBar: named("header"),
+        storyCard: document.querySelector("[data-isles-scene]")?.getAttribute("data-isles-scene") ?? null, overStoryCard: named("[data-isles-scene]"),
+        overMissionCards: named("[data-isles-hud-context-stack] > *"), scrolls: node.scrollHeight > node.clientHeight + 1};
     });
     report.scenes.push({scene: "Infestation, panneau du mode", viewport: tag, file, panel});
     console.log(phase, "infestation", tag, JSON.stringify(panel));
