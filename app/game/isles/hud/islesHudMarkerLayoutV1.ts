@@ -73,19 +73,27 @@ export function islesEdgePointV1(x: number, y: number, options: Pick<IslesMarker
   const angle = Math.atan2(dy, dx) * 180 / Math.PI;
   const sx = dx === 0 ? Infinity : (dx > 0 ? right - cx : left - cx) / dx, sy = dy === 0 ? Infinity : (dy > 0 ? lower - cy : upper - cy) / dy;
   const s = Math.max(0, Math.min(sx, sy));
-  let px = clamp(cx + dx * s, left, right), py = clamp(cy + dy * s, upper, lower);
-  // On a side (vertical when the ray met a left/right side first), a chevron slides along it, off the panels.
-  const vertical = sx <= sy;
-  for (let pass = 0; pass < panels.length + 1; pass++) {
-    const box = {left: px - half, top: py - half, right: px + half, bottom: py + half};
-    const hit = panels.map(p => inflate(p, panelGap)).find(p => overlaps(box, p));
-    if (!hit) break;
-    const options2 = vertical ? [hit.top - half, hit.bottom + half].filter(v => v >= upper && v <= lower).map(v => [px, v])
-      : [hit.left - half, hit.right + half].filter(v => v >= left && v <= right).map(v => [v, py]);
-    if (!options2.length) break;
-    [px, py] = options2.sort((a, b) => Math.hypot(a[0] - px, a[1] - py) - Math.hypot(b[0] - px, b[1] - py))[0];
-  }
-  return {x: px, y: py, angle};
+  const px = clamp(cx + dx * s, left, right), py = clamp(cy + dy * s, upper, lower);
+  // On a side (vertical when the ray met a left/right side first), a chevron slides along it, off the panels: first toward
+  // the nearer free side of the panel it falls on, past the touching panels; when that way ends against the frame, the other way.
+  const vertical = sx <= sy, solid = panels.map(p => inflate(p, panelGap));
+  const hitAt = (x0: number, y0: number) => solid.find(p => overlaps({left: x0 - half, top: y0 - half, right: x0 + half, bottom: y0 + half}, p));
+  const slide = (way: number): number[] | null => {
+    let [qx, qy] = [px, py];
+    for (let pass = 0; pass <= solid.length; pass++) {
+      const hit = hitAt(qx, qy);
+      if (!hit) return [qx, qy];
+      const v = vertical ? (way < 0 ? hit.top - half : hit.bottom + half) : (way < 0 ? hit.left - half : hit.right + half);
+      if (vertical ? v < upper || v > lower : v < left || v > right) return null;
+      if (vertical) qy = v; else qx = v;
+    }
+    return null;
+  };
+  const first = hitAt(px, py);
+  if (!first) return {x: px, y: py, angle};
+  const nearer = vertical ? (py - first.top < first.bottom - py ? -1 : 1) : (px - first.left < first.right - px ? -1 : 1);
+  const [fx, fy] = slide(nearer) ?? slide(-nearer) ?? [px, py];
+  return {x: fx, y: fy, angle};
 }
 
 /**

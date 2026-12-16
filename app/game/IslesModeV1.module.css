@@ -472,6 +472,6 @@
 .play:has([data-isles-armurerie-panel]) .clanDrawer [data-isles-bible]{display:none}
 /* ISLES-LOT-U: a state whose body is off screen is a small chip on the safe frame: its mark, a count when several merged,
  * and a chevron pointing toward the bodies (--edge-angle, screen axes). Never a cut word. */
-.labels span[data-edge=true]{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;box-sizing:border-box;padding:0 12px 0 6px;letter-spacing:.04em}
+.labels span[data-edge=true]{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:22px;box-sizing:border-box;padding:0 12px;letter-spacing:.04em}
 .labels span[data-edge=true]::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-4px 0 0 -4px;border:solid currentColor;border-width:2px 2px 0 0;
-  transform:rotate(calc(var(--edge-angle,0deg) + 45deg)) translate(13px,-13px) rotate(0deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.9))}
+  transform:rotate(calc(var(--edge-angle,0deg) + 45deg)) translate(12px,-12px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.9))}

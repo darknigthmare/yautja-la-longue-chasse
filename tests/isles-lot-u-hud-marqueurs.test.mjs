@@ -95,3 +95,18 @@ test("collapseIslesMarksV1 keeps the first mark and never merges marks without a
   const out = M.collapseIslesMarksV1([{id: 1, x: 0, y: 0}, {id: 2, x: 1, y: 1}, {id: 3, group: "g", x: 0, y: 0}, {id: 4, group: "g", x: 5, y: 0}], 10);
   assert.deepEqual(out.map(o => [o.mark.id, o.count]), [[1, 1], [2, 1], [3, 2]]);
 });
+
+test("a chevron slides past a rail of touching panels instead of bouncing between two of them", () => {
+  const rail = [0, 1, 2, 3, 4].map(i => ({left: 884, top: 160 + i * 44, right: 950, bottom: 200 + i * 44}));
+  const o = options({panels: rail}), e = M.layoutIslesWorldMarkersV1([mark("a", 1300, 250, {visible: false})], o).edges[0];
+  const half = o.edgeSize / 2, box = {left: e.x - half, top: e.y - half, right: e.x + half, bottom: e.y + half};
+  for (const p of rail) assert.ok(!overlaps(box, p), "chevron over a rail tab at y " + e.y);
+});
+
+test("a chevron blocked one way along the side (rail, Bible, weapon down to the frame) slides the other way", () => {
+  const panels = [[884, 162, 952, 202], [884, 206, 952, 246], [884, 250, 952, 290], [884, 294, 952, 334], [884, 338, 952, 378], [891, 428, 948, 456], [748, 466, 948, 528]]
+    .map(([left, top, right, bottom]) => ({left, top, right, bottom}));
+  const o = options({panels}), e = M.islesEdgePointV1(2000, 600, o), half = o.edgeSize / 2;
+  const box = {left: e.x - half, top: e.y - half, right: e.x + half, bottom: e.y + half};
+  for (const p of panels) assert.ok(!overlaps(box, p), "chevron over a panel at y " + e.y);
+});
