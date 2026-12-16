@@ -51,6 +51,12 @@
      "species": "mutant",
      "count": 2,
      "text": "Abattre deux mutants de la meute."
+    },
+    {
+     "kind": "legendary",
+     "zone": "1N.4",
+     "legendary": "cendre",
+     "text": "La meute fuyait quelque chose : trouver Cendre autour du marché d'Ashgrove, la nuit, et l'abattre."
     }
    ],
    "objectives": [
@@ -194,10 +200,10 @@
      "text": "Prendre une corniche haute pour voir sans être vu."
     },
     {
-     "kind": "prey",
+     "kind": "legendary",
      "zone": "1S.1",
-     "species": "puma",
-     "text": "Abattre le puma des canyons."
+     "legendary": "fantome-des-canyons",
+     "text": "Abattre le Fantôme-des-Canyons."
     }
    ],
    "objectives": [
@@ -533,6 +539,12 @@
      "zone": "3.1",
      "species": "salamandre",
      "text": "Abattre la grande salamandre des tubes."
+    },
+    {
+     "kind": "legendary",
+     "zone": "3.1",
+     "legendary": "bouc-de-basalte",
+     "text": "Sur les pentes au-dessus des tubes, un grand bouc défend son passage : abattre le Bouc de Basalte, de jour."
     }
    ],
    "objectives": [
@@ -877,6 +889,12 @@
      "zone": "5.3",
      "type": "contrebandier",
      "text": "Prendre le contremaître du trafic."
+    },
+    {
+     "kind": "legendary",
+     "zone": "5.3",
+     "legendary": "molosse-de-l-abattoir",
+     "text": "Le molosse garde encore la cour de l'usine : l'affronter, la nuit."
     }
    ],
    "objectives": [
@@ -1019,10 +1037,10 @@
      "text": "Entrer dans le parc du zoo."
     },
     {
-     "kind": "prey",
+     "kind": "legendary",
      "zone": "6.2",
-     "species": "fauve-du-zoo",
-     "text": "Affronter le fauve échappé."
+     "legendary": "sultane-de-bayview",
+     "text": "Affronter Sultane devant son ancien enclos, la nuit."
     }
    ],
    "objectives": [
@@ -1141,10 +1159,11 @@
      "text": "Traverser la lande, à contre-vent."
     },
     {
-     "kind": "prey",
+     "kind": "legendary",
      "zone": "7.1",
-     "species": "cerf-des-landes",
-     "text": "Abattre le grand cerf."
+     "legendary": "seize-cors",
+     "text": "Affronter le Seize-Cors, à l'aube.",
+     "read": "Seize andouillers. Le grand mâle de la lande est tombé ; on comptera ses bois au vaisseau."
     }
    ],
    "objectives": [
@@ -1348,6 +1367,12 @@
      "spare": true,
      "text": "Trouver le guide de la chasse : le tuer, ou l'épargner (G).",
      "spared": "Le guide baisse son arme : « Le vieux n'est plus à Calder. Il dort ici, sous la serre. »"
+    },
+    {
+     "kind": "legendary",
+     "zone": "8.2",
+     "legendary": "dent-de-corail",
+     "text": "Devant la plage, une grande nageoire suit les invités : abattre Dent-de-Corail, la nuit."
     }
    ],
    "objectives": [
@@ -1402,10 +1427,10 @@
      "text": "Suivre sa piste jusqu'aux grottes (G à l'entrée)."
     },
     {
-     "kind": "prey",
+     "kind": "legendary",
      "zone": "9.8",
-     "species": "jaguar",
-     "text": "Abattre le jaguar de la canopée."
+     "legendary": "roi-de-verdant",
+     "text": "Abattre le Roi-de-Verdant, le jaguar de la canopée."
     }
    ],
    "objectives": [
@@ -1612,6 +1637,12 @@
      "zone": "11.3",
      "species": "loup",
      "text": "Abattre le loup de la garrigue."
+    },
+    {
+     "kind": "legendary",
+     "zone": "11.3",
+     "legendary": "solitaire-des-garrigues",
+     "text": "Le loup évitait un territoire : abattre le Solitaire des Garrigues, la nuit."
     }
    ],
    "objectives": [
@@ -1752,10 +1783,10 @@
      "text": "Rester immobile dans les roseaux (maintenir G)."
     },
     {
-     "kind": "prey",
+     "kind": "legendary",
      "zone": "12.1",
-     "species": "alligator",
-     "text": "Affronter le vieux du bayou."
+     "legendary": "machoire-noire",
+     "text": "Affronter Mâchoire-Noire, le vieux du bayou."
     }
    ],
    "objectives": [
@@ -1896,10 +1927,10 @@
      "read": "Il traîne une patte. Une balle ARGOS, vieille d'un hiver. Il ne craint plus rien."
     },
     {
-     "kind": "prey",
+     "kind": "legendary",
      "zone": "13.3",
-     "species": "ours-polaire",
-     "text": "Abattre l'ours de la banquise."
+     "legendary": "roi-des-glaces",
+     "text": "Abattre le Roi-des-Glaces."
     }
    ],
    "objectives": [

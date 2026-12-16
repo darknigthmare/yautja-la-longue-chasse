@@ -2710,6 +2710,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
      * and the missions found at a cue. */
     const qaMissionPrey: {species: string; weapon: "blade" | "plasma"}[] = [], qaMissionKills: {target: boolean; weapon: "blade" | "plasma"}[] = [];
     const qaMissionLog: string[] = [];
+    /** Lot W, QA only (window.__islesV1.missionKillLegendary): legendaries told taken to the mission under way at the next step. */
+    const qaMissionLegend: {id: string; weapon: "blade" | "plasma"}[] = [];
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
     // ISLES-LOT-D (LD8, GD8): the weather rules of the season under way (rebuilt when it changes) and the ground of the
@@ -3420,6 +3422,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const missionKills: {id: string; type: string; weapon?: "blade" | "plasma"}[] = [];
         // Lot R: beasts killed this step, for the `prey` step of a mission (with the ones the recipe adds).
         const missionPrey: {species: string; weapon?: "blade" | "plasma"}[] = qaMissionPrey.splice(0);
+        /** Lot W: the legendaries taken this step, told to the `legendary` step of the mission under way. */
+        const missionLegend: {id: string; weapon?: "blade" | "plasma"}[] = qaMissionLegend.splice(0);
         for (const queued of qaMissionKills.splice(0)) if (living.mission.id) missionKills.push({id: queued.target ? islesMissionTargetIdV1({id: living.mission.id} as never, living.mission.step) : "qa", type: "qa", weapon: queued.weapon});
         // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
         const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
@@ -3644,7 +3648,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         living.fauna = stepped.state;
         // The legendary of the island, on the days it is met, once the hunter comes near its zone (once per game).
         if (worldProfile) [...(livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]), ...islandLegends].forEach((legend, index) => {
-          if (legend.island !== islandId || worldProfile.legendariesTaken.includes(legend.id) || islesStoryLegendaryHeldV2(storyHuntRules, legend.id, worldProfile.missions) || !islesFaunaLegendaryDayV1(legend, index, Math.floor(worldHour() / 24), seed)
+          if (legend.island !== islandId || worldProfile.legendariesTaken.includes(legend.id) || islesStoryLegendaryHeldV2(storyHuntRules, legend.id, worldProfile.missions)
+            // ISLES-LOT-W: the `legendary` step of the mission under way calls it at its hours, whatever the day.
+            || (islesMissionLegendaryV1(missionRules, living.mission) !== legend.id && !islesFaunaLegendaryDayV1(legend, index, Math.floor(worldHour() / 24), seed))
             || !islesLegendaryIslandDueV1(legendRulesJson as unknown as IslesLegendaryRulesV1, legend.id, {hour: worldHour() % 24})) return;
           // ISLES-LOT-C: after enough escapes it waits in another territory. ISLES-LOT-T: out of its hours, at rest at its den.
           const where = islesLegendaryPlaceV1(legend.id, worldHour() % 24, worldProfile.legendaryMemoryV1, legend.zone), at = zoneAt(where.zone);
@@ -4047,6 +4053,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: worth, place: placeLabel()});
             if (hit.killed && worth > 0 && hit.species) huntKills.push({target: hit.species, weapon: impact.melee ? "blade" : "plasma", seen: !unseen});
             if (hit.killed && !faultHonor && hit.species) missionPrey.push({species: hit.species, weapon: impact.melee ? "blade" : "plasma"});
+            if (hit.killed && legend) missionLegend.push({id: legend.id, weapon: impact.melee ? "blade" : "plasma"}); // ISLES-LOT-W
             if (hit.killed) realtime?.send({type: "kill", target: target.id, kind: "animal"});
             if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur") + (styledBeast ? islesHonorStyleNoteV1(styledBeast.verdict) : "")); } else note(name + " touché");
           }
@@ -4259,7 +4266,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             bossDefeated: living.bossDefeated, choice: living.bossChoice ?? undefined, night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo,
             interact: gFree, interactHeld: held("KeyG") && !living.riding, dt, zoneAt, killed: missionKills, civilianHurt: missionCivilianHurt,
             alert: islesPeopleAlertV1(living.people).level, reported: missionReported, target,
-            masked: maskWorn && vision !== "normal", weather: living.weather?.type ?? null, season: islesSaisonAtV1(saisonsRules, saisonSeconds).id, preyKilled: missionPrey});
+            masked: maskWorn && vision !== "normal", weather: living.weather?.type ?? null, season: islesSaisonAtV1(saisonsRules, saisonSeconds).id, preyKilled: missionPrey,
+            legendaryKilled: missionLegend, legendariesTaken: worldProfile.legendariesTaken});
           living.mission = stepped.state;
           for (const event of stepped.events) {
             if (event.type === "started" || event.type === "step" || event.type === "done") bibleEvents.push({type: "mission", mission: event.mission, status: event.type,
@@ -5925,6 +5933,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         missionMask: () => ({maskWorn, vision, masked: maskWorn && vision !== "normal"}),
         missionState: () => living ? {...living.mission} : null,
         missionKillPrey: (species: string, weapon: "blade" | "plasma" = "blade") => { qaMissionPrey.push({species, weapon}); },
+        missionKillLegendary: (id: string, weapon: "blade" | "plasma" = "blade") => { qaMissionLegend.push({id, weapon}); },
         missionKillTarget: (weapon: "blade" | "plasma" = "blade") => { qaMissionKills.push({target: true, weapon}); },
         missionPoint: () => { const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
           return current && living ? islesMissionPointV1(current.steps[living.mission.step], living.mission, zoneAt, missionPlaceAt) : null; },
