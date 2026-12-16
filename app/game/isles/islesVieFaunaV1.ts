@@ -144,7 +144,8 @@ export function stepIslesVieFaunaV1(state: IslesVieFaunaStateV1, rules: IslesVie
  * of members of its group. Legendaries and animals of no group are adults. */
 export function islesVieMemberV1(rules: IslesVieRulesV1, animal: {id: string; group: string; species: string}, groupSize: number, day: number): IslesEcosystemMemberV1 {
   const index = Number(animal.id.slice(animal.group.length + 1));
-  if (!animal.group || !Number.isInteger(index) || animal.id.startsWith("leg:")) return {role: "adulte", scale: 1, atDen: false, label: islesVieLabelV1(rules, animal.species)};
+  // ISLES-LOT-X: an animal that is its own group (a beast put for a mission step) has no member index: an adult too.
+  if (!animal.group || animal.id === animal.group || !Number.isInteger(index) || animal.id.startsWith("leg:")) return {role: "adulte", scale: 1, atDen: false, label: islesVieLabelV1(rules, animal.species)};
   return islesEcosystemMemberV1(rules.eco, animal.species, animal.group, index, Math.max(1, groupSize), Math.floor(day));
 }
 

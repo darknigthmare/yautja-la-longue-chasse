@@ -1,0 +1,622 @@
+{
+  "story": "ISLES-LOT-T",
+  "phase": "apres",
+  "startedAt": "2026-12-15T22:05:53.708Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "zone": "1N.4",
+      "hour": 11,
+      "what": "Grayhaven, Ashgrove : façades et toits de ville morte, chaussée",
+      "site": "Ashgrove, ville abandonnée",
+      "measure": {
+        "frames": 34,
+        "meanMs": 92.2,
+        "p95Ms": 166.7,
+        "heapMB": 230,
+        "drawCalls": 97,
+        "renderTriangles": 174664,
+        "terrainTriangles": 77600,
+        "instances": 6591,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 144,
+          "resources": 2021,
+          "liveByKind": {
+            "object": 1185,
+            "geometry": 528,
+            "material": 292,
+            "texture": 8,
+            "target": 1,
+            "other": 1,
+            "skeleton": 2,
+            "image": 4
+          },
+          "disposedByKind": {
+            "object": 583,
+            "geometry": 290,
+            "material": 140,
+            "skeleton": 2
+          }
+        }
+      },
+      "file": "apres-1N-4.png"
+    },
+    {
+      "zone": "1S.1",
+      "hour": 11,
+      "what": "Redmesa, canyons : sol de désert, transitions roche et sable",
+      "site": "Désert ouvert et canyons",
+      "measure": {
+        "frames": 37,
+        "meanMs": 82.4,
+        "p95Ms": 150,
+        "heapMB": 145,
+        "drawCalls": 205,
+        "renderTriangles": 103696,
+        "terrainTriangles": 80948,
+        "instances": 1314,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 63,
+          "resources": 711,
+          "liveByKind": {
+            "object": 428,
+            "geometry": 180,
+            "material": 86,
+            "texture": 8,
+            "target": 1,
+            "other": 1,
+            "skeleton": 3,
+            "image": 4
+          },
+          "disposedByKind": {
+            "object": 1976,
+            "geometry": 931,
+            "material": 485,
+            "skeleton": 3
+          }
+        }
+      },
+      "file": "apres-1S-1.png"
+    },
+    {
+      "zone": "2.1",
+      "hour": 11,
+      "what": "Hollowpine, forêt de pins : sous-bois, sentiers",
+      "site": "Forêt de pins",
+      "measure": {
+        "frames": 36,
+        "meanMs": 87,
+        "p95Ms": 133.4,
+        "heapMB": 188,
+        "drawCalls": 110,
+        "renderTriangles": 96864,
+        "terrainTriangles": 73074,
+        "instances": 8225,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 89,
+          "resources": 1978,
+          "liveByKind": {
+            "object": 1303,
+            "geometry": 412,
+            "material": 226,
+            "texture": 10,
+            "target": 1,
+            "other": 1,
+            "skeleton": 19,
+            "image": 6
+          },
+          "disposedByKind": {
+            "object": 2427,
+            "geometry": 1106,
+            "material": 552,
+            "skeleton": 6
+          }
+        }
+      },
+      "file": "apres-2-1.png"
+    },
+    {
+      "zone": "4.1",
+      "hour": 11,
+      "what": "Calder, Downtown : façades et toits, rues",
+      "site": "Downtown, le centre d’affaires",
+      "measure": {
+        "frames": 28,
+        "meanMs": 109.5,
+        "p95Ms": 200,
+        "heapMB": 280,
+        "drawCalls": 464,
+        "renderTriangles": 298062,
+        "terrainTriangles": 87076,
+        "instances": 2973,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 292,
+          "resources": 5487,
+          "liveByKind": {
+            "object": 3161,
+            "geometry": 1457,
+            "material": 837,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 10,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 3939,
+            "geometry": 1653,
+            "material": 832,
+            "skeleton": 22
+          }
+        }
+      },
+      "file": "apres-4-1.png"
+    },
+    {
+      "zone": "6.4",
+      "hour": 11,
+      "what": "Eastbank, Gull Pier : rivage, eau, front de mer",
+      "site": "Gull Pier et les boutiques du front de mer",
+      "measure": {
+        "frames": 38,
+        "meanMs": 80.7,
+        "p95Ms": 116.7,
+        "heapMB": 310,
+        "drawCalls": 119,
+        "renderTriangles": 64052,
+        "terrainTriangles": 75070,
+        "instances": 2548,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 84,
+          "resources": 1492,
+          "liveByKind": {
+            "object": 889,
+            "geometry": 354,
+            "material": 221,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 6997,
+            "geometry": 3123,
+            "material": 1632,
+            "skeleton": 26
+          }
+        }
+      },
+      "file": "apres-6-4.png"
+    },
+    {
+      "zone": "9.3",
+      "hour": 11,
+      "what": "Verdant, le fleuve : berges, eau, jungle",
+      "site": "Le fleuve",
+      "measure": {
+        "frames": 25,
+        "meanMs": 126,
+        "p95Ms": 183.4,
+        "heapMB": 227,
+        "drawCalls": 109,
+        "renderTriangles": 389734,
+        "terrainTriangles": 167682,
+        "instances": 17374,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 55,
+          "resources": 627,
+          "liveByKind": {
+            "object": 409,
+            "geometry": 106,
+            "material": 84,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 7671,
+            "geometry": 3430,
+            "material": 1775,
+            "skeleton": 26
+          }
+        }
+      },
+      "file": "apres-9-3.png"
+    },
+    {
+      "zone": "12.1",
+      "hour": 11,
+      "what": "Saltmarsh, bayous : vase, roseaux, eau",
+      "site": "Les bayous",
+      "measure": {
+        "frames": 26,
+        "meanMs": 117.3,
+        "p95Ms": 166.7,
+        "heapMB": 236,
+        "drawCalls": 105,
+        "renderTriangles": 210552,
+        "terrainTriangles": 87822,
+        "instances": 6006,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 57,
+          "resources": 641,
+          "liveByKind": {
+            "object": 404,
+            "geometry": 118,
+            "material": 89,
+            "texture": 13,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 9
+          },
+          "disposedByKind": {
+            "object": 7865,
+            "geometry": 3489,
+            "material": 1781,
+            "skeleton": 26
+          }
+        }
+      },
+      "file": "apres-12-1.png"
+    },
+    {
+      "zone": "13.1",
+      "hour": 11,
+      "what": "Frost Isle, Northwick : neige, toits",
+      "site": "Northwick",
+      "measure": {
+        "frames": 31,
+        "meanMs": 98.9,
+        "p95Ms": 133.4,
+        "heapMB": 343,
+        "drawCalls": 139,
+        "renderTriangles": 92370,
+        "terrainTriangles": 113060,
+        "instances": 1247,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 93,
+          "resources": 1621,
+          "liveByKind": {
+            "object": 951,
+            "geometry": 397,
+            "material": 241,
+            "texture": 14,
+            "target": 1,
+            "other": 1,
+            "skeleton": 6,
+            "image": 10
+          },
+          "disposedByKind": {
+            "object": 9004,
+            "geometry": 3981,
+            "material": 1982,
+            "skeleton": 26
+          }
+        }
+      },
+      "file": "apres-13-1.png"
+    },
+    {
+      "zone": "14.1",
+      "hour": 18,
+      "what": "Tallgrass, savane au crépuscule : herbe sèche, lumière",
+      "site": "La savane",
+      "measure": {
+        "frames": 27,
+        "meanMs": 111.7,
+        "p95Ms": 133.3,
+        "heapMB": 362,
+        "drawCalls": 101,
+        "renderTriangles": 161768,
+        "terrainTriangles": 71366,
+        "instances": 6005,
+        "zones": 49,
+        "resources": {
+          "closed": false,
+          "scopes": 62,
+          "resources": 934,
+          "liveByKind": {
+            "object": 579,
+            "geometry": 198,
+            "material": 123,
+            "texture": 14,
+            "target": 1,
+            "other": 1,
+            "skeleton": 8,
+            "image": 10
+          },
+          "disposedByKind": {
+            "object": 9736,
+            "geometry": 4329,
+            "material": 2135,
+            "skeleton": 26
+          }
+        }
+      },
+      "file": "apres-14-1.png"
+    }
+  ],
+  "legendaries": [
+    {
+      "id": "bouc-de-basalte",
+      "zone": "3.1",
+      "hour": 11,
+      "forced": {
+        "id": "bouc-de-basalte",
+        "kind": "animal",
+        "x": 27145,
+        "z": 34133,
+        "health": 113,
+        "maxHealth": 113,
+        "damage": 13,
+        "place": {
+          "zone": "3.1",
+          "moved": false,
+          "resting": false,
+          "phase": null
+        }
+      },
+      "before": {
+        "phase": "crete",
+        "start": null
+      },
+      "after": {
+        "phase": "cogne",
+        "memory": {
+          "met": 1,
+          "wounded": 0,
+          "escaped": 0,
+          "zone": "3.1",
+          "day": 8
+        },
+        "person": null
+      },
+      "log": [
+        "Repaire découvert : Le tunnel de lave fermé · le vaisseau peut t’y porter.",
+        "Le Bouc de Basalte t’a vu. Il ne l’oubliera pas.",
+        "Ruse de Le Bouc de Basalte : fuit vers les crêtes pour prendre la hauteur",
+        "Ruse de Le Bouc de Basalte : toise depuis la crête avant de cogner"
+      ],
+      "file": "legendaire-bouc-de-basalte.png"
+    },
+    {
+      "id": "molosse-de-l-abattoir",
+      "zone": "5.3",
+      "hour": 23,
+      "forced": {
+        "id": "molosse-de-l-abattoir",
+        "kind": "animal",
+        "x": 41077,
+        "z": 41307,
+        "health": 125,
+        "maxHealth": 125,
+        "damage": 18,
+        "place": {
+          "zone": "5.3",
+          "moved": false,
+          "resting": false,
+          "phase": null
+        }
+      },
+      "before": {
+        "phase": "aboie",
+        "start": null
+      },
+      "after": {
+        "phase": "mord",
+        "memory": {
+          "met": 1,
+          "wounded": 0,
+          "escaped": 0,
+          "zone": "5.3",
+          "day": 8
+        },
+        "person": null
+      },
+      "log": [
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Le Molosse de l’abattoir t’a vu. Il ne l’oubliera pas.",
+        "Ruse de Le Molosse de l’abattoir : aboie pour garder sa cour"
+      ],
+      "file": "legendaire-molosse-de-l-abattoir.png"
+    },
+    {
+      "id": "dent-de-corail",
+      "zone": "8.2",
+      "hour": 12,
+      "forced": {
+        "id": "dent-de-corail",
+        "kind": "animal",
+        "x": 27391,
+        "z": 39675,
+        "health": 300,
+        "maxHealth": 300,
+        "damage": 36,
+        "place": {
+          "zone": "8.4",
+          "moved": false,
+          "resting": true,
+          "phase": "gite"
+        }
+      },
+      "before": {
+        "phase": "gite",
+        "start": "gite"
+      },
+      "after": {
+        "phase": "gite",
+        "memory": {
+          "met": 1,
+          "wounded": 0,
+          "escaped": 0,
+          "zone": "8.2",
+          "day": 9
+        },
+        "person": null
+      },
+      "log": [
+        "Le vent porte votre odeur : pélicans flaire l’air.",
+        "Radio : « Contact ! » L'escouade de agent d’ARGOS converge.",
+        "Envol : pélicans",
+        "Des pélicans s’envolent : votre position est trahie."
+      ],
+      "file": "legendaire-dent-de-corail.png"
+    },
+    {
+      "id": "cendre",
+      "zone": "1N.4",
+      "hour": 13,
+      "forced": {
+        "id": "cendre",
+        "kind": "animal",
+        "x": 3421,
+        "z": 28115,
+        "health": 425,
+        "maxHealth": 425,
+        "damage": 33,
+        "place": {
+          "zone": "1N.5",
+          "moved": false,
+          "resting": true,
+          "phase": "gite"
+        }
+      },
+      "before": {
+        "phase": "gite",
+        "start": "gite"
+      },
+      "after": {
+        "phase": "gite",
+        "memory": {
+          "met": 1,
+          "wounded": 0,
+          "escaped": 0,
+          "zone": "1N.4",
+          "day": 9
+        },
+        "person": null
+      },
+      "log": [
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Cendre t’a vu. Il ne l’oubliera pas.",
+        "Radio : « Contact ! » L'escouade de soldat converge."
+      ],
+      "file": "legendaire-cendre.png"
+    },
+    {
+      "id": "seize-cors",
+      "zone": "7.1",
+      "hour": 7,
+      "forced": {
+        "id": "seize-cors",
+        "kind": "animal",
+        "x": 37949,
+        "z": 8267,
+        "health": 176,
+        "maxHealth": 176,
+        "damage": 16,
+        "place": {
+          "zone": "7.1",
+          "moved": false,
+          "resting": false,
+          "phase": null
+        }
+      },
+      "before": {
+        "phase": "detale",
+        "start": null
+      },
+      "after": {
+        "phase": "detale",
+        "memory": {
+          "met": 1,
+          "wounded": 0,
+          "escaped": 0,
+          "zone": "7.1",
+          "day": 10
+        },
+        "person": null
+      },
+      "log": [
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Le Seize-Cors t’a vu. Il ne l’oubliera pas.",
+        "Ruse de Le Seize-Cors : détale de loin, à contre-vent"
+      ],
+      "file": "legendaire-seize-cors.png"
+    },
+    {
+      "id": "boucher-de-calder",
+      "zone": "4.10",
+      "hour": 23,
+      "forced": {
+        "id": "boucher-de-calder",
+        "kind": "person",
+        "x": 34265,
+        "z": 28795,
+        "health": 270,
+        "maxHealth": 270,
+        "place": {
+          "zone": "4.10",
+          "moved": false,
+          "resting": false,
+          "phase": null
+        }
+      },
+      "before": {
+        "phase": null,
+        "start": null
+      },
+      "after": {
+        "phase": null,
+        "memory": {
+          "met": 1,
+          "wounded": 0,
+          "escaped": 0,
+          "zone": "4.10",
+          "day": 10
+        },
+        "person": {
+          "met": true,
+          "wounded": false,
+          "escaped": false,
+          "lastHealth": 270,
+          "name": "Le Boucher de Calder",
+          "fled": false
+        }
+      },
+      "log": [
+        "Signalé : alerte 1",
+        "Renforts : 3 (armee)",
+        "Un chats errants a flairé le sang et remonte votre piste.",
+        "Un chats errants a flairé le sang et remonte votre piste."
+      ],
+      "file": "legendaire-boucher-de-calder.png"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre avant et après, pas une performance joueur. Seuls les crochets QA (window.__islesV1) sont utilisés.",
+  "finishedAt": "2026-12-15T22:09:09.912Z"
+}

@@ -78,9 +78,10 @@ export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted
           const chosen = hound.id === activeId;
           const blocked = isResidentHoundIdV147(hound.catalogueId) && !residentHoundAdmittedV147(admissions, hound.catalogueId);
           return <li key={hound.id} data-hound-id={hound.id} data-condition={hound.condition} data-chosen={chosen}>
-            <div className={styles.row}><strong>{hound.name}</strong><span>{CONDITION_LABEL[hound.condition]}</span></div>
+            <div className={styles.row}><strong>{hound.name}</strong><span>{blocked && hound.condition === "ready"
+              ? "Indisponible sur cette coque" : CONDITION_LABEL[hound.condition]}</span></div>
             {aptitude && <p className={styles.bond}>{HOUND_APTITUDES_V147[aptitude].label}</p>}
-            {blocked && <p className={styles.notice}>{hound.name} attend un habitat sur le vaisseau engagé.</p>}
+            {blocked && <p className={styles.notice}>Au quai, vérifie l’accord et l’habitat de {hound.name} sur la coque choisie.</p>}
             <p className={styles.bond}>Lien {hound.bond} / {HOUND_BOND_MAX_V147}{next !== null ? ` · prochain seuil ${next}` : ""} · Ordres : {orders}</p>
             {forgeSave && onForgeHarness && <details data-hound-forge-harness-v18={hound.id}>
               <summary>Forger un harnais de chasse · {hound.forgeHarnessV18?"installé":"à débloquer"}</summary>
@@ -109,11 +110,11 @@ export default function HoundKennelPanelV147({ hounds, clanMarks, brecheAdmitted
               })}
             </details>}
             <div className={styles.actions}>
-              {hound.condition === "ready" && (chosen
+              {chosen
                 ? <button type="button" disabled={disabled} data-hound-kennel-action="unchoose"
                     onClick={() => onAction({ type: "choose", houndId: null })}>Laisser au chenil</button>
-                : <button type="button" disabled={disabled || blocked} data-hound-kennel-action="choose"
-                    onClick={() => onAction({ type: "choose", houndId: hound.id })}>Emmener à la prochaine chasse</button>)}
+                : hound.condition === "ready" && <button type="button" disabled={disabled || blocked} data-hound-kennel-action="choose"
+                    onClick={() => onAction({ type: "choose", houndId: hound.id })}>Emmener à la prochaine chasse</button>}
               {hound.condition === "wounded" &&
                 <button type="button" disabled={disabled || blocked} data-hound-kennel-action="heal"
                   onClick={() => onAction({ type: "heal", houndId: hound.id })}>Faire soigner</button>}

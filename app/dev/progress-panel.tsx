@@ -87,7 +87,7 @@ export default function ProgressPanel() {
       </label>
     </div>
     <details className={styles.detail} data-progress-history>
-      <summary>Évolution depuis le 14 décembre · {report.changes.length} domaines</summary>
+      <summary>Évolution depuis le bilan précédent · {report.changes.length} domaines</summary>
       <p>Choisis un domaine pour voir ses indicateurs. La flèche relie le relevé du 14 à celui du 15 décembre.</p>
       <div className={styles.shortcuts}>
         {report.changes.map(item =>

@@ -6,7 +6,7 @@
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import {islesAnimalPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
-import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
+import {islesFaunaSmellReachV2, islesFaunaStepsReachV2, islesScentDriftV2, islesScentHeadingV2, islesScentOutcomeV2, islesScentPoseV2, islesTrailStepV2, islesTrailUnderV2, type IslesFaunaSensesV2, type IslesScentAirV2, type IslesTrailPointV2} from "./islesActorSensesV2";
 import {islesFlankPointV1, islesHerdFleeDirectionV1, islesMemberRankV1, type IslesFaunaBehaviourV1} from "./islesFaunaTacticsV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
@@ -104,6 +104,9 @@ export interface IslesFaunaRulesV1 {
   /** Senses of Story ISLES-IA-ANIM-2 (steps heard, smell on the wind, trail of the hunter); off when absent
    * (islesFaunaWithSensesV2 of islesActorSensesV2 switches them on). */
   sensesV2?: IslesFaunaSensesV2;
+  /** Signature prey of the islands (islesLegendaryMindV1, Story ISLES-LOT-C): island → species → factor on its weight in
+   * the draw of a cell. None: the class weights only. */
+  signatureV1?: Record<string, Record<string, number>>;
   /** Whether a group of a cell shows up (the populations of islesVieFaunaV1); every group when absent. */
   presentV1?: (group: IslesFaunaGroupV1) => boolean;
 }
@@ -119,6 +122,8 @@ export interface IslesFaunaLegendaryV1 {
   id: string; name: string; species: string; island: string; zone: string; chance: number;
   /** Factors on the health, the damage and the honour of its species. */
   health: number; damage: number; honor: number;
+  /** Honour the factor applies to when its species is worth none (a harmless species made dangerous: Story ISLES-LOT-C). */
+  honorBase?: number;
 }
 
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
@@ -215,6 +220,9 @@ export interface IslesFaunaAnimalV1 {
   /** Senses (only with `rules.sensesV2`): seconds left of sniffing the air, of following the trail, the point it heads for,
    * and the clock of the newest trail point already followed. */
   sniff?: number; track?: number; trackX?: number; trackZ?: number; trackedAt?: number;
+  /** The readable reaction to the smell (`sensesV2.scentReaction`): the clock of the state when it caught the smell, the
+   * heading the smell came from, and the seconds left of working up the wind or of standing its ground. */
+  scentAt?: number; scentYaw?: number; approach?: number; stand?: number;
 }
 
 /** Everything the fauna remembers. Plain data: it can be saved or sent as it is. */
@@ -381,7 +389,8 @@ export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorl
   const town = land > 0 && built / land > t.settledShare;
   const nearSite = world.sites.some(site => Math.hypot(site.x - centerX, site.z - centerZ) <= t.livestockSiteMeters);
   const holder = {rng: hashInt(cellX, cellZ, seed, 977)}, random = () => draw(holder);
-  const weightOf = (id: string) => t.classWeights[rules.species[id].class] ?? t.classWeights.default ?? 1;
+  const signature = rules.signatureV1?.[island];
+  const weightOf = (id: string) => (t.classWeights[rules.species[id].class] ?? t.classWeights.default ?? 1) * (signature?.[id] ?? 1);
 
   /** Named places where people live or work, close enough to matter to this cell. */
   const peopled = world.sites.filter(site => site.stamp !== undefined && site.stamp !== "none"
@@ -723,22 +732,49 @@ function pursue(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d
 /** Senses of the second pass (islesActorSensesV2): the steps and the smell of the hunter alarm the animal, which first stops
  * to sniff the air toward him; a fresh trail is followed by a predator and frightens a prey. True when the step is taken. */
 function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, resting: boolean): boolean {
-  const sv = c.sv!, {t, player} = c;
+  const sv = c.sv!, {t, player} = c, sr = sv.scentReaction;
   if (!sees && !a.hurt) {
     const steps = islesFaunaStepsReachV2(sv, player, c.weather.noiseCover), smell = islesFaunaSmellReachV2(sv, player, a, c.weather.wind);
     const heard = steps > 0 && d <= steps, smelled = smell > 0 && d <= smell;
     if (heard || smelled) {
       if (a.alarm <= 0) {
         a.sniff = sv.sniffSeconds;
-        if (!heard) c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+        delete a.scentAt; delete a.scentYaw;
+        if (!heard) {
+          c.events.push({type: "scented", animalId: a.id, species: a.species, drift: islesScentDriftV2(sv, player, a, c.weather.wind).drift});
+          // The readable reaction: it stops dead, then sniffs facing where the smell comes from.
+          if (sr) { a.sniff = sr.sniffSeconds; a.scentAt = c.now; a.scentYaw = islesScentHeadingV2(sv, player, a, c.weather.wind); a.approach = 0; a.stand = 0; }
+        }
       }
       a.alarm = Math.max(a.alarm, t.alarmSeconds);
     }
   }
   if ((a.sniff ?? 0) > 0) {
     a.sniff = Math.max(0, (a.sniff ?? 0) - c.dt);
-    if (!sees && !a.hurt) { a.state = "alert"; a.act = "sniff"; a.yaw = Math.atan2(player.x - a.x, player.z - a.z); return true; }
-    a.sniff = 0;
+    if (!sees && !a.hurt) {
+      if (a.sniff > 0 || !sr || a.scentYaw === undefined) {
+        a.state = "alert"; a.act = "sniff"; a.yaw = a.scentYaw ?? Math.atan2(player.x - a.x, player.z - a.z); return true;
+      }
+      // Done sniffing: the outcome of its species or temper (a flight is the existing one of its temper, below).
+      const then = islesScentOutcomeV2(sr, a.species, a.temper);
+      delete a.act;
+      if (then === "approach") a.approach = sr.approachSeconds; else if (then === "stand") a.stand = sr.standSeconds;
+    } else a.sniff = 0;
+  }
+  // A reaction that ran its course leaves no act behind (the rules without behaviourV1 do not clear it each step).
+  if ((a.act === "approach" && !((a.approach ?? 0) > 0)) || (a.act === "stand" && !((a.stand ?? 0) > 0))) delete a.act;
+  if (sr && ((a.approach ?? 0) > 0 || (a.stand ?? 0) > 0)) {
+    if (sees || a.hurt || a.scentYaw === undefined) { a.approach = 0; a.stand = 0; delete a.act; }
+    else if ((a.approach ?? 0) > 0) {
+      // Works up the wind, slow and nose up, toward where the smell comes from (not straight at the hunter).
+      a.approach = Math.max(0, (a.approach ?? 0) - c.dt); a.state = "wander"; a.act = "approach";
+      if (!walk(c, a, Math.sin(a.scentYaw), Math.cos(a.scentYaw), a.speed * sr.approachFactor)) a.yaw = a.scentYaw;
+      return true;
+    } else {
+      // Stands its ground facing the smell; then it goes back to its grazing, the alarm fading on its own.
+      a.stand = Math.max(0, (a.stand ?? 0) - c.dt); a.state = "alert"; a.act = "stand"; a.yaw = a.scentYaw;
+      return true;
+    }
   }
   if (sees || a.alarm > 0 || resting || a.hurt) { a.track = 0; return false; }
   const predator = a.temper === "hunter" || a.temper === "pack" || a.temper === "tracker";
@@ -746,7 +782,7 @@ function sense(c: StepContext, a: IslesFaunaAnimalV1, d: number, sees: boolean, 
   if (under && under.found.at > (a.trackedAt ?? -Infinity)) {
     a.trackedAt = under.head.at;
     if (predator) { a.track = sv.trackFollowSeconds; a.trackX = under.head.x; a.trackZ = under.head.z; }
-    else { a.alarm = t.alarmSeconds; a.sniff = sv.sniffSeconds; a.act = "sniff"; a.state = "alert"; return true; }
+    else { a.alarm = t.alarmSeconds; a.sniff = sv.sniffSeconds; delete a.scentAt; delete a.scentYaw; a.act = "sniff"; a.state = "alert"; return true; }
   }
   if (predator && (a.track ?? 0) > 0 && a.trackX !== undefined && a.trackZ !== undefined) {
     a.track = Math.max(0, (a.track ?? 0) - c.dt);
@@ -960,11 +996,32 @@ export function islesFaunaSpawnLegendaryV1(state: IslesFaunaStateV1, rules: Isle
     const kind: string = kindAtV1(map, cx + dx, cz + dz);
     if (!stands(profile, kind)) continue;
     const x = (cx + dx + 0.5) * tile, z = (cz + dz + 0.5) * tile, health = Math.round(species.health * legend.health);
-    const animal: IslesFaunaAnimalV1 = {id, group: id, species: legend.species, label: legend.name, honor: Math.round(species.honor * legend.honor),
+    const animal: IslesFaunaAnimalV1 = {id, group: id, species: legend.species, label: legend.name, honor: Math.round((species.honor || legend.honorBase || 0) * legend.honor),
       damage: Math.round(species.damage * legend.damage), speed: species.speed, temper: species.temper === "pack" ? "hunter" : species.temper, active: species.active,
       swims: profile.swims, waterOnly: profile.waterOnly, flies: profile.flies, x, y: heightAtV1(map, cx + dx, cz + dz), z, yaw: 0,
       homeX: x, homeZ: z, goalX: x, goalZ: z, health, maxHealth: health, state: "idle", airborne: false, altitude: 0, hurt: false, struck: false, dead: false,
       timer: 0, alarm: 0, attackTimer: 0, turn: 1, prey: null, migrate: 0, legendary: legend.id};
+    return {...state, animals: [...state.animals, animal]};
+  }
+  return state;
+}
+
+/** ISLES-LOT-X: puts one adult of `species` (an ordinary animal of the species, id `id`, its own group) on the nearest ground
+ * it stands on around a point, for the `prey` step of a mission whose species the populations did not bring near its zone.
+ * Nothing changes when the id is already there or the species is unknown. Pure. */
+export function islesFaunaSpawnMissionPreyV1(state: IslesFaunaStateV1, rules: IslesFaunaRulesV1, world: IslesFaunaWorldV1,
+  species: string, at: {x: number; z: number}, id: string): IslesFaunaStateV1 {
+  const spec = rules.species[species];
+  if (!spec || state.animals.some(animal => animal.id === id)) return state;
+  const profile = islesFaunaProfileV1(species, spec), map = world.map, tile = map.tileMeters, cx = Math.floor(at.x / tile), cz = Math.floor(at.z / tile);
+  for (let ring = 0; ring <= 60; ring++) for (let dz = -ring; dz <= ring; dz++) for (let dx = -ring; dx <= ring; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
+    if (!stands(profile, kindAtV1(map, cx + dx, cz + dz))) continue;
+    const x = (cx + dx + 0.5) * tile, z = (cz + dz + 0.5) * tile;
+    const animal: IslesFaunaAnimalV1 = {id, group: id, species, label: spec.label, honor: spec.honor, damage: spec.damage, speed: spec.speed, temper: spec.temper,
+      active: spec.active, swims: profile.swims, waterOnly: profile.waterOnly, flies: profile.flies, x, y: heightAtV1(map, cx + dx, cz + dz), z, yaw: 0,
+      homeX: x, homeZ: z, goalX: x, goalZ: z, health: spec.health, maxHealth: spec.health, state: "idle", airborne: false, altitude: 0, hurt: false, struck: false,
+      dead: false, timer: 0, alarm: 0, attackTimer: 0, turn: 1, prey: null, migrate: 0};
     return {...state, animals: [...state.animals, animal]};
   }
   return state;
@@ -976,6 +1033,7 @@ export function islesFaunaViewV1(state: IslesFaunaStateV1, options: {poses?: boo
   const now = state.seconds ?? 0;
   return state.animals.map(a => ({id: a.id, species: a.species, label: a.label, model: a.species, x: a.x, y: a.y, z: a.z, yaw: a.yaw,
     state: a.state, airborne: a.airborne, dead: a.dead, health01: a.maxHealth > 0 ? Math.max(0, Math.min(1, a.health / a.maxHealth)) : 0,
-    ...(options.poses ? {...(a.act ? {act: a.act} : {}), pose: islesAnimalPoseV1({state: a.state, dead: a.dead, airborne: a.airborne, act: a.act,
-      biteAgo: a.bitAt === undefined ? undefined : now - a.bitAt, diedAgo: a.diedAt === undefined ? undefined : now - a.diedAt})} : {})}));
+    ...(options.poses ? {...(a.act ? {act: a.act} : {}), pose: islesScentPoseV2(islesAnimalPoseV1({state: a.state, dead: a.dead, airborne: a.airborne, act: a.act,
+      biteAgo: a.bitAt === undefined ? undefined : now - a.bitAt, diedAgo: a.diedAt === undefined ? undefined : now - a.diedAt}),
+      a.dead || a.airborne ? undefined : a.act, a.scentAt === undefined ? undefined : now - a.scentAt)} : {})}));
 }

@@ -2,6 +2,7 @@
  * V237/V239 remain immutable. This wrapper adds only verified entrance legs
  * and, where a doorway is pedestrian, an advisory stop and real F transition.
  */
+import { guideSurfaceV245 } from './homeworldSurfaceGuidanceV245';
 import { instanceEntrancesV241, type InstanceEntranceV241 } from './homeworldInstancesV241';
 import { openCollisionV225, traversalMobilityActionV238, type OpenWorldStateV225, type Vec } from './homeworldOpenWorldV225';
 import { sampleRoadTerrainV237 } from './homeworldRoadNetworkV237';
@@ -70,8 +71,8 @@ function compose(base: TraversalRouteV237, prefix: readonly TraversalRoutePointV
   if (points.length === 1) points.push({ ...points[0] });
   if (points.length < 2) return blocked(base, 'Aucun raccord sûr au seuil n’a pu être confirmé.');
   const length = points.slice(1).reduce((sum, p, i) => sum + distance(points[i], p), 0);
-  const route = routeAroundParkedTransportV238({ ...base, points, target: { x: target.x, y: target.y }, targetId: target.siteId ?? null,
-    distance: length, status: length <= 36 ? 'arrived' : 'ready', next: points[1], nextLabel: points[1].label }, state);
+  const route = guideSurfaceV245(routeAroundParkedTransportV238({ ...base, points, target: { x: target.x, y: target.y }, targetId: target.siteId ?? null,
+    distance: length, status: length <= 36 ? 'arrived' : 'ready', next: points[1], nextLabel: points[1].label }, state), state);
   if (!accepted(route)) return route;
   const budget: SweepBudgetV243 = { remaining: INSTANCE_AWARE_SWEEP_LIMITS_V243.segmentsPerQuery, exhausted: false };
   for (let i = 1; i < route.points.length; i++) {
@@ -93,7 +94,10 @@ export function planInstanceAwareTraversalV242(state: OpenWorldStateV225, target
   if (state.huntsVersion !== 242 || state.instancesVersion !== 241 || state.instancesV241?.activeZoneId)
     return planTraversalMultimodalV239(state, target, previousTransfer);
   const source = sourceOf(state, state, LOCAL_RANGE), destination = sourceOf(state, target, 110);
-  if (!source && !destination) return planTraversalMultimodalV239(state, target, previousTransfer);
+  if (!source && !destination) {
+    const route = planTraversalMultimodalV239(state, target, previousTransfer);
+    return route.multimodalV239 ? route : guideSurfaceV245(route, state);
+  }
   const start = source?.approach ?? state, end = destination?.approach ?? target;
   const context = { ...state, x: start.x, y: start.y };
   const previous = previousTransfer?.transfer.roadId.startsWith('v242-entrance:') ? undefined : previousTransfer;

@@ -1,0 +1,103 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "story": "ISLES-LIEUX-MONDE",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "targets": [
+  {
+   "name": "01-place-centrale-maple-hollow",
+   "what": "place centrale de Maple Hollow (2.4), 68 m de côté",
+   "x": 21203,
+   "z": 17111
+  },
+  {
+   "name": "02-route-rurale-accotements",
+   "what": "route rurale 2.7 → 2.4 (7 m, accotements de 2 m)",
+   "x": 15411,
+   "z": 17267
+  },
+  {
+   "name": "03-lisiere-bourg-foret",
+   "what": "lisière bourg → forêt de Maple Hollow : haie, accotement en herbe, rideau d’arbres",
+   "x": 21567,
+   "z": 17115
+  },
+  {
+   "name": "04-lisiere-village-foret",
+   "what": "lisière pavillons → forêt (2.3) : clôtures de fond de jardin puis arbres",
+   "x": 17029,
+   "z": 17373
+  },
+  {
+   "name": "05-lisiere-scierie-grillage",
+   "what": "scierie (2.1) : aire gravillonnée et grillage d’enceinte",
+   "x": 8801,
+   "z": 7677
+  }
+ ],
+ "steps": [
+  {
+   "step": "caméra",
+   "camera": "Vue N-E · repérage · Naturelle"
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-place-centrale-maple-hollow.jpg",
+   "what": "place centrale de Maple Hollow (2.4), 68 m de côté",
+   "actor": {
+    "x": 21203,
+    "z": 17111,
+    "place": "2.4 Petite ville de Maple Hollow"
+   },
+   "place": "Hollowpine · forêt de pins · 2.4 Petite ville de Maple Hollow",
+   "sha256": "60a2dcf11a3a137fdf78480e9c49b49faa31cd4adb18c094c0b96cac863d9a6f"
+  },
+  {
+   "file": "02-route-rurale-accotements.jpg",
+   "what": "route rurale 2.7 → 2.4 (7 m, accotements de 2 m)",
+   "actor": {
+    "x": 15411,
+    "z": 17267,
+    "place": "2.3 Maple Hollow, zone résidentielle"
+   },
+   "place": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle",
+   "sha256": "ffd17aaf17d07d3e3f0011c8fc6ac7c09d1c67a6cca752be788ac5209fd7e939"
+  },
+  {
+   "file": "03-lisiere-bourg-foret.jpg",
+   "what": "lisière bourg → forêt de Maple Hollow : haie, accotement en herbe, rideau d’arbres",
+   "actor": {
+    "x": 21567,
+    "z": 17115,
+    "place": "2.4 Petite ville de Maple Hollow"
+   },
+   "place": "Hollowpine · forêt de pins · 2.4 Petite ville de Maple Hollow",
+   "sha256": "687763e1db09307667491eeaa1d55dfe686a01592e7afd4d979361e85cf5c089"
+  },
+  {
+   "file": "04-lisiere-village-foret.jpg",
+   "what": "lisière pavillons → forêt (2.3) : clôtures de fond de jardin puis arbres",
+   "actor": {
+    "x": 17029,
+    "z": 17373,
+    "place": "2.3 Maple Hollow, zone résidentielle"
+   },
+   "place": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle",
+   "sha256": "e69ebb57ed987abf8399b696e9ace9dd9b0f2e5566ab3b4580cb74f017cc6bfe"
+  },
+  {
+   "file": "05-lisiere-scierie-grillage.jpg",
+   "what": "scierie (2.1) : aire gravillonnée et grillage d’enceinte",
+   "actor": {
+    "x": 8801,
+    "z": 7677,
+    "place": "2.1 Forêt de pins"
+   },
+   "place": "Hollowpine · forêt de pins · 2.1 Forêt de pins",
+   "sha256": "3a0ec17d438d3bd8f7cd709ab70478b2a23bf85637fde7f5f8dbe2b29a623943"
+  }
+ ],
+ "errors": [],
+ "seconds": 44
+}

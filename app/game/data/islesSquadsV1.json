@@ -1,0 +1,95 @@
+{
+ "note": "Lot E de The Isles (décisions IA1, IA7, IA8 et LD9 du 15 décembre 2026). Moteur : app/game/isles/islesSquadsV1.ts ; il se branche sur l'alerte à cinq niveaux des humains (islesPeopleV1 : armée au niveau 4, ARGOS au niveau 5), sur les zones interdites (`people.restricted` de islesLivingWorldV1.json) et sur la météo (`weatherTypes`). Aucun mineur dans les escouades, les postes ou les vagues : `islesSquadsCheckV1` refuse tout type `minor`/`child` et tout type non armé (sauf les chiens).",
+ "squads": {
+  "note": "IA1. Les humains armés proches (`meters`) forment une escouade de `minSize` à `maxSize` membres ; le chef est le plus haut `rank` (puis la santé, puis l'id). Rôles dans l'ordre de `roles`, le chef d'abord. `couverture` tient sa position et tire de loin ; `flanc-gauche`/`flanc-droit` contournent le dernier point connu à `flank.degrees` de l'axe du chef, à `flank.meters`, avant de converger ; la radio passe par le chef (`radio.meters`, délai `radio.delaySeconds`) et met les membres qui ne voient rien en recherche sur le point signalé. Repli : chef abattu, ou pertes à partir de `retreat.lossShare` de l'effectif ; le suivant au rang prend le commandement.",
+  "meters": 32,
+  "minSize": 2,
+  "maxSize": 6,
+  "exclude": ["chien"],
+  "rank": {"argos": 6, "swat": 5, "militaire": 4, "gardien-prison": 3, "garde-prive": 3, "policier": 2, "garde-forestier": 2, "douanier": 2, "vigile": 1},
+  "roles": ["chef", "couverture", "flanc-gauche", "flanc-droit", "assaut", "assaut"],
+  "flank": {"degrees": 75, "meters": 20, "arriveMeters": 3},
+  "radio": {"meters": 420, "delaySeconds": 1.5, "searchSeconds": 30},
+  "retreat": {"lossShare": 0.5, "seconds": 6}
+ },
+ "detection": {
+  "note": "IA7. Quatre moyens : les chiens (leur flair, `scent` des types, multiplié par `chiens`), le thermique et les drones d'ARGOS, les pièges et capteurs des zones interdites, et la météo. `weather[type]` multiplie chaque moyen ; la fumée (`smoke` 0..1, locale, ou `smokeWeather` pour les cendres et le sable) mélange vers `smoke`. La pluie lave la piste (chiens 0,55) et brouille les capteurs sismiques, mais aide le thermique (contraste 1,15, celui de `weatherTypes`). La fumée aveugle les yeux et les optiques mais pas le thermique. `vision` ne s'applique qu'à la vue humaine et à l'optique des drones (la météo de base est déjà dans `humanSight`).",
+  "weather": {
+   "clair": {"vision": 1, "chiens": 1, "thermique": 1, "drones": 1, "capteurs": 1},
+   "pluie": {"vision": 1, "chiens": 0.55, "thermique": 1.15, "drones": 0.75, "capteurs": 0.7},
+   "orage": {"vision": 1, "chiens": 0.4, "thermique": 1.2, "drones": 0.45, "capteurs": 0.5},
+   "brouillard": {"vision": 1, "chiens": 1.1, "thermique": 1.1, "drones": 0.7, "capteurs": 1},
+   "neige": {"vision": 1, "chiens": 0.8, "thermique": 1.5, "drones": 0.8, "capteurs": 0.9},
+   "blizzard": {"vision": 1, "chiens": 0.5, "thermique": 1.6, "drones": 0.35, "capteurs": 0.6},
+   "tempete-de-sable": {"vision": 1, "chiens": 0.5, "thermique": 0.7, "drones": 0.4, "capteurs": 0.6},
+   "canicule": {"vision": 1, "chiens": 0.8, "thermique": 0.45, "drones": 1, "capteurs": 1},
+   "cendres": {"vision": 1, "chiens": 0.7, "thermique": 0.6, "drones": 0.7, "capteurs": 1},
+   "tempete": {"vision": 1, "chiens": 0.35, "thermique": 1.2, "drones": 0.25, "capteurs": 0.45}
+  },
+  "smoke": {"vision": 0.35, "chiens": 0.6, "thermique": 1, "drones": 0.8, "capteurs": 1},
+  "smokeWeather": {"cendres": 0.5, "tempete-de-sable": 0.3},
+  "raiseSeconds": 8,
+  "drones": {
+   "note": "Drones thermiques d'ARGOS en orbite autour du point d'alerte. `byLevel` : nombre selon l'alerte (l'armée en lance un au niveau 4) ; un palier de la traque peut en demander plus. Portée au sol : optique `opticalMeters` × vision, thermique `thermalMeters` × thermique ; un chasseur camouflé n'est vu qu'au thermique ; le tout × `drones` (vent, pluie). Rien sous un toit ni sous terre. Après une détection, un drone se tait `cooldownSeconds`.",
+   "byLevel": {"4": 1, "5": 2},
+   "orbitMeters": 55,
+   "speed": 11,
+   "height": 35,
+   "opticalMeters": 32,
+   "thermalMeters": 44,
+   "cooldownSeconds": 8
+  },
+  "sensors": {
+   "note": "Autour de chaque zone interdite, `count` dispositifs sur un cercle de `ringMeters`, en alternant `kinds`. `capteur` : détecteur de mouvement (un chasseur qui bouge à moins de `meters` × capteurs, camouflé ou non). `piege` : fil tendu (à moins de `trapMeters`, qu'il bouge ou non, camouflé ou non ; la météo n'y fait rien). Réarmés après `rearmSeconds`. Actifs seulement quand le chasseur est à moins de `forbidden.guardMeters` du centre.",
+   "count": 6,
+   "ringMeters": 110,
+   "kinds": ["capteur", "piege"],
+   "meters": 10,
+   "trapMeters": 2.5,
+   "rearmSeconds": 20
+  }
+ },
+ "lockdown": {
+  "note": "IA8. À l'alerte `level` (5, ARGOS), l'île où se trouve le chasseur est bouclée : le vaisseau ne vient pas, et quitter l'île (autre île ou mer) est vu par les vedettes du bouclage, qui déplacent l'alerte sur lui. Puis la traque monte par paliers (`after` secondes depuis le bouclage) : drones en plus et vague d'ARGOS lancée à `waveMeters` du point d'alerte. Le bouclage se lève quand l'alerte retombe sous `level` (repaire, mort).",
+  "level": 5,
+  "waveMeters": 70,
+  "tiers": [
+   {"after": 0, "label": "Bouclage", "drones": 2, "wave": {}},
+   {"after": 45, "label": "Ratissage", "drones": 2, "wave": {"argos": 3, "chien": 1}},
+   {"after": 120, "label": "Traque", "drones": 3, "wave": {"argos": 4, "chien": 2}},
+   {"after": 240, "label": "Chasse à l'homme", "drones": 4, "wave": {"argos": 5, "swat": 1}}
+  ]
+ },
+ "forbidden": {
+  "note": "LD9. Les zones interdites restent toujours ouvertes : rien n'en bloque l'entrée (l'alerte monte, comme avant, au niveau de `people.restricted.zones`). Mais elles sont très gardées : à moins de `guardMeters`, le poste de garde de la zone est en place (`posts`, à `postMeters` du centre) ; un garde abattu ne revient qu'après `respawnSeconds`.",
+  "open": true,
+  "guardMeters": 260,
+  "postMeters": 28,
+  "respawnSeconds": 900,
+  "posts": {
+   "1N.2": {"militaire": 4, "argos": 1, "chien": 1},
+   "1S.5": {"militaire": 5, "chien": 2},
+   "I.1": {"militaire": 6, "chien": 2},
+   "I.2": {"militaire": 4, "chien": 1},
+   "I.3": {"argos": 4, "militaire": 2},
+   "I.4": {"militaire": 4, "chien": 1},
+   "B.1": {"gardien-prison": 5, "chien": 2}
+  }
+ },
+ "text": {
+  "everySeconds": 6,
+  "radio": "Radio : « Contact ! » L'escouade de {leader} converge.",
+  "flank": "Une escouade vous prend à revers.",
+  "fallback": "Escouade de {leader} : repli !",
+  "command": "{leader} prend le commandement de l'escouade.",
+  "drone": "Un drone d'ARGOS vous a repéré",
+  "capteur": "Un capteur de mouvement s'est déclenché",
+  "piege": "Fil tendu : un piège a donné l'alarme",
+  "lockdown": "ARGOS boucle l'île : personne n'en sort.",
+  "tier": "ARGOS · {label} : {count} agents lâchés",
+  "tierQuiet": "ARGOS · {label}",
+  "lifted": "Le bouclage d'ARGOS est levé.",
+  "breach": "Le bouclage vous a vu quitter l'île : la traque suit.",
+  "post": "Zone interdite gardée : {count} gardes en poste."
+ }
+}

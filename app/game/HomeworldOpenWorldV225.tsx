@@ -31,7 +31,7 @@ import { cloneTraversalNavigationIntentV239, type TraversalNavigationIntentV239 
 import { roadNetworkAtV237, roadNetworkRoutesV237, roadNetworkMidpointV237, ROAD_NETWORK_STYLES_V237 } from './systems/homeworldRoadNetworkV237';
 import { parkedTransportWaypointV238 } from './systems/homeworldTraversalTransportGuidanceV238';
 import { activeInstanceZoneV241, instanceEntrancesV241, instanceInteractionV241, instanceZoneMetadataV241, instanceZoneV241 } from './systems/homeworldInstancesV241';
-import { advanceInstanceRouteV241, cloneInstanceNavigationIntentV241, planInstanceRouteV241, type InstanceNavigationIntentV241, type InstanceWaypointV241, type InstanceRouteV241 } from './systems/homeworldInstanceNavigationV241';
+import { advanceInstanceRouteV241, cloneInstanceNavigationIntentV241, planLocalJourneyV245, type InstanceNavigationIntentV241, type InstanceWaypointV241, type InstanceRouteV241 } from './systems/homeworldInstanceNavigationV241';
 import { instanceAssetsStateV241, releaseInstanceAssetsV241, requestInstanceAssetsV241, retryInstanceAssetsV241, subscribeInstanceAssetsV241 } from './homeworldInstanceAssetsV241';
 import HomeworldInstancePanelV241 from './HomeworldInstancePanelV241';
 import { eliteAccessV242, type HuntsSetupV242 } from './systems/homeworldHuntsV242';
@@ -182,7 +182,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const localWaypoint = activeZone && localIntent?.zoneId === activeZone.id ? localIntent.target : null;
   const [localRoute, setLocalRoute] = useState<InstanceRouteV241 | null>(() => {
     const zone = activeInstanceZoneV241(initial), saved = cloneInstanceNavigationIntentV241(restored?.navigationV241);
-    return zone && saved?.zoneId === zone.id && saved.target ? planInstanceRouteV241(zone.id, initial, saved.target, initial.mode === 'foot' ? 12 : 22, initial.mode) : null;
+    return zone && saved?.zoneId === zone.id && saved.target ? planLocalJourneyV245(zone.id, initial, saved.target) : null;
   });
   const localRouteRef = useRef(localRoute);
   const localReplanTick = useRef(initial.tick);
@@ -278,11 +278,11 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     const zone = activeInstanceZoneV241(stateRef.current); if (!zone) return;
     const next = cloneInstanceNavigationIntentV241({ zoneId: zone.id, target });
     if (!next) return;
-    const route = next.target ? planInstanceRouteV241(zone.id, stateRef.current, next.target, stateRef.current.mode === 'foot' ? 12 : 22, stateRef.current.mode) : null;
+    const route = next.target ? planLocalJourneyV245(zone.id, stateRef.current, next.target) : null;
     localRouteRef.current = route; localReplanTick.current = stateRef.current.tick; setLocalRoute(route);
     localIntentRef.current = next; setLocalIntent(next); preserve();
   };
-  const guideQuest = (target: RegionalQuestSiteV244 | RegionalQuestSiteV245) => {
+  const guideQuest = (target: Pick<RegionalQuestSiteV244 | RegionalQuestSiteV245, 'zoneId' | 'label' | 'x' | 'y'>) => {
     const zone = activeInstanceZoneV241(stateRef.current);
     if (zone?.id === target.zoneId) { chooseLocalWaypoint(target); return; }
     if (zone) {
@@ -552,7 +552,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       if (activeLocal && route && route.zoneId === activeLocal.id
         && (events.some(event => event.type === 'mobility' && event.accepted)
           || stateRef.current.tick - localReplanTick.current >= 30 && advanceInstanceRouteV241(route, stateRef.current, activeLocal.id).status === 'off-route')) {
-        const nextRoute = planInstanceRouteV241(activeLocal.id, stateRef.current, route.target, stateRef.current.mode === 'foot' ? 12 : 22, stateRef.current.mode);
+        const nextRoute = planLocalJourneyV245(activeLocal.id, stateRef.current, route.target);
         localRouteRef.current = nextRoute; localReplanTick.current = stateRef.current.tick; setLocalRoute(nextRoute);
       }
       for (const ev of events) {
@@ -915,7 +915,14 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           {mapTab === 'journal' && hud.questVersion === 244 && <HomeworldQuestPanelV244 world={hud}
             region={activeZone?.region ?? selectedRegion} disabled={suspended} onGuide={guideQuest} />}
           {mapTab === 'journal' && hud.questVersion === 245 && <HomeworldQuestPanelV245 world={hud}
-            region={activeZone?.region ?? selectedRegion} disabled={suspended} onGuide={guideQuest} />}
+            region={activeZone?.region ?? selectedRegion} disabled={suspended} onGuide={guideQuest}
+            guidance={activeZone ? localWaypoint && localProgress && {
+              label: localWaypoint.label, distance: localProgress.status === 'ready' ? localProgress.distance : null,
+              message: localProgress.status === 'arrived' ? 'Tu es au repère.' : localProgress.message,
+            } : waypoint && navigation && {
+              label: waypoint.label, distance: routeStatus === 'ready' ? routeDistance : null,
+              message: routeStatus === 'ready' && !transferStage ? navigation.message : routeMessage ?? navigation.message,
+            }} />}
           {mapTab === 'journal' && hud.huntsV242 && <HomeworldHuntJournalV242 hunts={hud.huntsV242} region={activeZone?.region ?? selectedRegion}
             zoneId={activeZone?.id} onGuide={target => { if (target.zoneId === activeZone?.id) chooseLocalWaypoint(target); }} />}
           {mapTab === 'journal' && hud.huntContentVersion === 243 && hud.huntContentV243 && <HomeworldHuntDiscoveryPanelV243

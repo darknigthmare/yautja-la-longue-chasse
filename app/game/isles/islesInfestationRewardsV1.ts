@@ -28,7 +28,13 @@ export interface InfestationRewardRulesV1 {
   trophy: {skull: string; queen: string; bornOfYautja: string; kindPrefix: string; hall: string; queenHonor: number; bornOfYautjaHonor: number};
   cosmetics: InfestationCosmeticV1[];
   bestiary: {points: Record<InfestationBestiaryFactV1, number>; caps: Record<InfestationBestiaryFactV1, number>;
-    tiers: {id: string; label: string; at: number; reveals: InfestationFormFieldV1[]}[]; unknown: string};
+    tiers: {id: string; label: string; at: number; reveals: InfestationFormFieldV1[]}[]; unknown: string;
+    /** What the Bio-mask notes during a run: a form is seen within `seenMeters`, tracked (tracker on) within `trackedMeters`. */
+    watch: {seenMeters: number; trackedMeters: number; everySeconds: number};
+    fieldLabels: Record<InfestationFormFieldV1, string>;
+    carnet: {title: string; empty: string; unknownText: string};
+    /** The cosmetics in the armoury (lot I2): slot names, the deed each counts, the note of the panel. */
+    parures: {slots: Record<InfestationCosmeticSlotV1, string>; stats: Record<InfestationCareerStatV1, string>; difficulty: string; note: string}};
 }
 
 /** The rules of the data file. */
@@ -55,8 +61,13 @@ export type InfestationDeedV1 =
 export type InfestationHonorLineIdV1 = "kills" | "rare" | "queen" | "queen-moult" | "born-of-yautja" | "egg" | "nest" | "mercy" | "extraction" | "hive" | "hive-early";
 const LINES: readonly InfestationHonorLineIdV1[] = ["kills", "rare", "queen", "queen-moult", "born-of-yautja", "egg", "nest", "mercy", "extraction", "hive", "hive-early"];
 
-/** The deeds of one run, by line, and the forms killed. Saved with the run. */
-export interface InfestationLedgerV1 { version: 1; lines: Partial<Record<InfestationHonorLineIdV1, {count: number; honor: number}>>; forms: Record<string, number> }
+/** The trophy a form gives at the close of the rite: its skull, the crest of a queen, the skull of the twin blood. */
+export type InfestationTrophyTemplateV1 = "skull" | "queen" | "born-of-yautja";
+const TROPHY_RANK: Record<InfestationTrophyTemplateV1, number> = {skull: 0, queen: 1, "born-of-yautja": 2};
+/** The deeds of one run, by line, and the forms killed. Saved with the run. `trophies`: the trophy each form killed gives
+ * (the worthiest when the same form fell as a queen and as a common body); absent from older saves. */
+export interface InfestationLedgerV1 { version: 1; lines: Partial<Record<InfestationHonorLineIdV1, {count: number; honor: number}>>; forms: Record<string, number>;
+  trophies?: Record<string, InfestationTrophyTemplateV1> }
 
 /** Honour of one deed and the line of the report it belongs to. */
 export function infestationDeedHonorV1(rules: InfestationRewardRulesV1, deed: InfestationDeedV1): {line: InfestationHonorLineIdV1; honor: number} {
@@ -82,8 +93,15 @@ export function createInfestationLedgerV1(): InfestationLedgerV1 { return {versi
 /** Writes a deed in the ledger of the run. */
 export function recordInfestationDeedV1(ledger: InfestationLedgerV1, rules: InfestationRewardRulesV1, deed: InfestationDeedV1): InfestationLedgerV1 {
   const {line, honor} = infestationDeedHonorV1(rules, deed), before = ledger.lines[line] ?? {count: 0, honor: 0};
-  return {version: 1, lines: {...ledger.lines, [line]: {count: before.count + 1, honor: before.honor + honor}},
+  const next: InfestationLedgerV1 = {version: 1, lines: {...ledger.lines, [line]: {count: before.count + 1, honor: before.honor + honor}},
     forms: deed.type === "kill" ? {...ledger.forms, [deed.formId]: (Object.hasOwn(ledger.forms, deed.formId) ? ledger.forms[deed.formId] : 0) + 1} : ledger.forms};
+  const trophies = ledger.trophies ?? {};
+  if (deed.type === "kill" && idText(deed.formId)) {
+    const template: InfestationTrophyTemplateV1 = deed.bornOfYautja ? "born-of-yautja" : deed.queen ? "queen" : "skull";
+    const held = Object.hasOwn(trophies, deed.formId) ? trophies[deed.formId] : null;
+    next.trophies = !held || TROPHY_RANK[template] > TROPHY_RANK[held] ? {...trophies, [deed.formId]: template} : trophies;
+  } else if (ledger.trophies) next.trophies = ledger.trophies;
+  return next;
 }
 
 /** Reads a saved ledger; null when it cannot be trusted. */
@@ -97,7 +115,14 @@ export function normalizeInfestationLedgerV1(value: unknown): InfestationLedgerV
   const entries = Object.entries(value.forms);
   if (entries.length > 512) return null;
   for (const [id, kills] of entries) { if (!idText(id) || !count(kills)) return null; forms[id] = kills; }
-  return {version: 1, lines, forms};
+  if (value.trophies === undefined) return {version: 1, lines, forms};
+  if (!record(value.trophies) || Object.keys(value.trophies).length > 512) return null;
+  const trophies: Record<string, InfestationTrophyTemplateV1> = {};
+  for (const [id, template] of Object.entries(value.trophies)) {
+    if (!idText(id) || typeof template !== "string" || !Object.hasOwn(TROPHY_RANK, template)) return null;
+    trophies[id] = template as InfestationTrophyTemplateV1;
+  }
+  return {version: 1, lines, forms, trophies};
 }
 
 export interface InfestationOutcomeV1 { victory: boolean; difficulty: string }

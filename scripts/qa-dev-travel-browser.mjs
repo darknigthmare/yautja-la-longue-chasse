@@ -692,9 +692,12 @@ try {
     await history.locator('button[data-progress-change="Voyages"]').click();
     assert.equal(await selectDomain.inputValue(), 'Voyages');
     if (await history.evaluate(element => element.open)) await history.locator('summary').first().click();
-    assert.match(await progress.innerText(), /119 \/ 146/);
+    const reportSource = JSON.parse(await fs.readFile(path.join(root, 'app/dev/progress-20261214.json'), 'utf8'));
+    const travel = reportSource.changes.find(row => row.key === 'Voyages');
+    assert.ok(travel && travel.total === 146 && travel.current >= 119);
+    assert.ok((await progress.innerText()).includes(travel.current + ' / ' + travel.total));
     const details = progress.locator('[data-progress-detail]');
-    for (const [domain, count] of [['Voyages', 27], ['Temple', 15], ['The Isles', 48], ['Capteurs', 18], ['Atlas', 9]]) {
+    for (const [domain, count] of [['Voyages', travel.total - travel.current], ['Temple', 15], ['The Isles', 48], ['Capteurs', 18], ['Atlas', 9]]) {
       await selectDomain.selectOption(domain);
       if (!await details.evaluate(element => element.open)) await details.locator('summary').click();
       const entries = details.locator('[data-progress-entry]');
@@ -709,13 +712,47 @@ try {
     await selectDomain.selectOption('Clan');
     await details.locator('summary').click();
     assert.equal(await details.locator('[data-progress-entry]').count(), 24);
-    await details.locator('[data-progress-find]').fill('générique');
+    await details.locator('[data-progress-find]').fill('V244');
     assert.equal(await details.locator('[data-progress-entry]').count(), 8);
     await details.locator('[data-progress-find]').fill('W3-RTS24');
     assert.match(await details.locator('[data-progress-entry]').innerText(), /soute des noms repris/i);
     await noHorizontalOverflow(page, 'Desktop progress');
     await capture('01b-progress');
     await progress.locator('summary').first().click();
+  });
+
+  await check('Guided routes open a real scene, recover focus with F8 and keep findings confined to their series', async () => {
+    const panel = page.locator('[data-dev-guided]');
+    await panel.locator('summary').click();
+    const choose = panel.locator('[data-route-select]');
+    const routes = await choose.locator('option').evaluateAll(options => options.map(option => option.value));
+    assert.equal(routes.length, 6);
+    const ids = [];
+    for (const routeId of routes) {
+      await choose.selectOption(routeId);
+      assert.equal(await panel.locator('[data-route-open]:disabled').count(), 0);
+      ids.push(...await panel.locator('[data-route-open]').evaluateAll(launch => launch.map(item => item.dataset.routeOpen)));
+    }
+    assert.equal(ids.length, 20);
+    assert.equal(new Set(ids).size, 20);
+    await choose.selectOption('retour');
+    const first = panel.locator('[data-route-stop="dev-orbital-signals"]');
+    await panel.locator('[data-route-next]').click();
+    await page.locator('[data-dev-orbital-signals]').waitFor({ timeout: 120000 });
+    await page.keyboard.press('F8');
+    await page.locator('[data-route-open="dev-orbital-signals"]:focus').waitFor();
+    await first.getByRole('button', { name: 'À revoir' }).click();
+    assert.match(await panel.locator('[data-route-count]').innerText(), /1 à revoir/);
+    await first.getByRole('button', { name: 'Conforme' }).click();
+    await choose.selectOption('rites');
+    assert.match(await panel.locator('[data-route-count]').innerText(), /^0 \/ 3/);
+    await choose.selectOption('retour');
+    assert.match(await panel.locator('[data-route-count]').innerText(), /1 \/ 3 conformes · 0 à revoir/);
+    await panel.locator('[data-route-reset]').click();
+    assert.equal(await first.getByRole('button', { name: 'Conforme' }).count(), 0);
+    assert.match(await panel.locator('[data-route-count]').innerText(), /^0 \/ 3/);
+    await panel.locator('summary').click();
+    await noHorizontalOverflow(page, 'Guided routes');
   });
 
   await check('Category and accent-insensitive search filter actual destination buttons', async () => {
@@ -1088,6 +1125,11 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await noHorizontalOverflow(page, 'Mobile catalogue');
     await capture('07-mobile-catalogue');
+    const guided = page.locator('[data-dev-guided]');
+    await guided.locator('summary').tap();
+    await guided.locator('[data-route-select]').selectOption('retour');
+    await noHorizontalOverflow(page, 'Guided routes on mobile');
+    await guided.locator('summary').tap();
     const progress = page.locator('[data-dev-progress]');
     await progress.locator('summary').first().tap();
     await progress.locator('[data-progress-domain]').selectOption('Quêtes');

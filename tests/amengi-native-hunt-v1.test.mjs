@@ -226,14 +226,14 @@ test('leap bounds and the rendered host barrier exclude authored scenes while re
   const start = source.lastIndexOf('  if (', rectangle);
   const end = source.indexOf('\n  }', rectangle) + '\n  }'.length;
   assert.ok(rectangle > start && end > rectangle);
-  const paint = new Function('state', 'palette', 'context', source.slice(start, end));
-  const visible = state => {
+  const paint = new Function('state', 'mission', 'palette', 'context', source.slice(start, end));
+  const visible = (state, mission = r.MISSION_BY_ID['desert-sandmaw']) => {
     const calls = [];
     const context = { save() {}, restore() {}, setLineDash() {},
       fillRect(...rect) { calls.push(rect); }, strokeRect() {} };
-    paint(state, { danger: '#ff0000' }, context); return calls.length;
+    paint(state, mission, { danger: '#ff0000' }, context); return calls.length;
   };
-  assert.equal(visible(authored.state), 0);
+  assert.equal(visible(authored.state, authored.mission), 0);
   assert.equal(visible(legacy), 1);
   assert.equal(visible({ ...legacy, phase: 'extraction' }), 0);
   assert.equal(visible({ ...legacy, boss: { ...legacy.boss, active: true } }), 0);

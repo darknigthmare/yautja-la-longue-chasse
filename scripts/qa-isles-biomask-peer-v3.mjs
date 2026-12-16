@@ -16,6 +16,8 @@ import sharp from 'sharp';
 import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 import {createIslesRoomServerV1} from './serve-isles-room-v1.mjs';
 
+/** ISLES-HUD-BIOMASK-V2: on-demand panels live in drawers; open one through its rail button (no-op when already open or in the full HUD). */
+const openHudDrawer = async (target, id) => { if (await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-drawer') !== id && await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-layout') === 'biomask') await target.locator(`[data-isles-hud-drawer-toggle=${id}]`).click(); };
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),out=resolve(root,process.env.ISLES_BIOMASK_PEER_OUTPUT??'production/biomask-lifecycle-v3/network-browser');
 const twoUi=process.env.ISLES_BIOMASK_TWO_UI==='1';
 const probeOnly=process.env.ISLES_BIOMASK_PROBE_ONLY==='1';
@@ -271,7 +273,7 @@ try{
   // red; Feral stays natural. Compare each actual canvas to its own palette in
   // the later pure-copy probe, never equate these two different observations.
   await focus(a);await a.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==='stowed'&&!window.__islesV1.biomask()?.mask.operation);
-  await a.locator('[data-isles-biomask-panel] summary').click();await a.getByRole('button',{name:'Déposer le masque',exact:true}).click();
+  await openHudDrawer(a, 'etat');await a.locator('[data-isles-biomask-panel] summary').click();await a.getByRole('button',{name:'Déposer le masque',exact:true}).click();
   await a.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==='ground'&&!window.__islesV1.biomask()?.mask.operation);
   await b.waitForFunction(id=>window.__islesV1.nativeCapture(`remote-biomask:${id}`)!==null,owner);
   const dropped=await snapshot(a),maskCapture=await shot(b,'03-exact-remote-ground-mask',`remote-biomask:${owner}`),localCapture=await shot(a,'04-owner-ground-mask','local-biomask');

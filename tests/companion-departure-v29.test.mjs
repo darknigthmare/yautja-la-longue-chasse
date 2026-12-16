@@ -388,9 +388,19 @@ test('a truly completed independent alliance is not presented as a missing assig
       { ownerSaveCreatedAt: OWNER, missionId, encounterRun, runId });
     assert.equal(settled.accepted, true, settled.message);
     save = { ...progressed, expeditionRoster: roster, companionResidence: settled.state };
+    const awaiting = offer(save, id);
+    assert.equal(awaiting.ready, true, 'a pending reply is not a departure veto');
+    assert.match(awaiting.reason, /rapport de chasse personnelle/);
+    assert.equal(awaiting.nextAction.kind, 'archives');
+    assert.deepEqual(awaiting.nextAction.location, { site: 'personal', roomId: 'clan-archives', host: PERSONAL });
+    const visiting = offer(dock(save, 'aboard', 'hangar'), id);
+    assert.deepEqual(visiting.nextAction.location, { site: 'clan', roomId: 'archives', host: CLAN });
     const choice = chapter.choiceOptions.find(option => option.accepted && option.ending === 'independent')
       ?? chapter.choiceOptions.find(option => option.accepted);
-    save = perform(save, { type: 'loyalty-respond', id, choiceId: choice.id }, 'clan-archives');
+    const reply = { type: 'loyalty-respond', id, choiceId: choice.id };
+    assert.equal(reduce(save, reply, 'launch-airlock').result.accepted, false);
+    save = perform(save, reply, 'clan-archives');
+    assert.notEqual(offer(save, id).nextAction?.kind, 'archives');
   }
   assert.equal(save.companionResidence.loyalty.find(arc => arc.id === id).status, 'independent');
   save = reload(perform(save, { type: 'reserve', id }));
@@ -407,7 +417,10 @@ test('historical departures, foreign registries and unavailable ownership never 
   historic = { ...historic, profile: { ...historic.profile, rankId: 'elite', acquiredRankIdV166: 'elite', honor: 7000 } };
   const id = 'pred-jungle-pre1987';
   historic = install(recruitPilot(id, historic), id);
-  assert.equal(offer(historic, id).ready, true);
+  const beforeDeparture = offer(historic, id);
+  assert.equal(beforeDeparture.ready, true);
+  assert.match(beforeDeparture.reason, /prochaine arrivée sur la ligne principale, en 1987/);
+  assert.doesNotMatch(offer(chronology(historic, 2), id).reason, /prochaine arrivée/);
   const departed = offer(chronology(historic, 4), id);
   assert.equal(departed.status, 'historical-unavailable');
   assert.equal(departed.nextAction, null); allLegacyFalse(departed);

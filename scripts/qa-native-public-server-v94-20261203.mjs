@@ -73,7 +73,17 @@ export function createPinnedNativePublicServerV94({ root, sourceCommit = process
       return refuse(response, 500, "Native Git resource verification failed");
     }
   }
+  /** In-flight same-origin requests per observed page (Request objects), so a
+   * proof can let lazy loads (GLB models, audio) finish before teardown. */
+  const inFlight = new WeakMap();
   function observe(page, origin) {
+    const pending = new Set();
+    inFlight.set(page, pending);
+    const sameOrigin = request => new URL(request.url()).origin === origin;
+    page.on("request", request => { if (sameOrigin(request)) pending.add(request); });
+    page.on("requestfinished", request => pending.delete(request));
+    page.on("requestfailed", request => pending.delete(request));
+    page.on("close", () => pending.clear());
     page.on("response", response => {
       if (new URL(response.url()).origin === origin && response.status() >= 400) {
         httpErrors.push({ status: response.status(), url: response.url() });
@@ -86,6 +96,27 @@ export function createPinnedNativePublicServerV94({ root, sourceCommit = process
   async function ready(page) {
     await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0), null, { timeout: 15000 });
   }
+  /** Waits (bounded) until no same-origin request of an observed page has been
+   * in flight for `quietMs`. It never throws and never filters failures: the
+   * result is evidence, and `assertSuccessful` stays the only verdict. */
+  async function settled(page, { timeout = 30000, quietMs = 750, poll = 50 } = {}) {
+    const pending = inFlight.get(page);
+    assert.ok(pending, "settled() requires observe(page, origin) first");
+    const started = Date.now();
+    let quietSince = pending.size ? null : started;
+    for (;;) {
+      const now = Date.now();
+      if (pending.size) quietSince = null;
+      else if (quietSince === null) quietSince = now;
+      if (quietSince !== null && now - quietSince >= quietMs) {
+        return { settled: true, waitedMilliseconds: now - started, pending: [] };
+      }
+      if (now - started >= timeout) {
+        return { settled: false, waitedMilliseconds: now - started, pending: [...pending].map(request => request.url()) };
+      }
+      await new Promise(resolve => setTimeout(resolve, poll));
+    }
+  }
   function evidence() {
     return { sourceCommit, publicPrefixes: [...prefixes], scope: "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
       assets: [...assets.values()], serverErrors: [...serverErrors], httpErrors: [...httpErrors] };
@@ -95,5 +126,5 @@ export function createPinnedNativePublicServerV94({ root, sourceCommit = process
     assert.deepEqual(httpErrors, [], "Requested native resources must return successfully");
     assert.ok(assets.size > 0, "The fixture must exercise actual committed artwork");
   }
-  return { serve, observe, ready, evidence, assertSuccessful };
+  return { serve, observe, ready, settled, evidence, assertSuccessful };
 }

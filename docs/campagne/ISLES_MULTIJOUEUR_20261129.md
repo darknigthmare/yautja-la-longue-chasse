@@ -36,6 +36,19 @@ Chaque message est vérifié à l'arrivée : type, bornes des nombres et longueu
 
 Les réglages sont dans `app/game/data/islesRoomV1.json`. Les valeurs (75 %, 40 m, 20 s) sont des valeurs de départ, à valider en jeu.
 
+## 2 ter. Humains contre yautja en ligne (lot O, GD6)
+
+- **Autorité.** Chaque joueur reste maître de sa position (`state` à 10 Hz). Le doyen (`hunters[0]`) fait seul autorité sur la manche : départ, vie, statut, honneur, coups, fuites, redditions, couteaux, fin et résultat. Il applique les fonctions pures de `islesRoomModesV1.ts` et diffuse `asymSnap` deux fois par seconde (`seq` croissant).
+- **Coups vérifiés par le doyen.** Distance entre les dernières positions connues ≤ portée de l'arme + vitesse max × 0,3 s ; dégâts plafonnés par arme ; 4 coups par seconde et par joueur au plus ; arme du rôle seulement.
+- **Victoire.** Les yautja gagnent avec 2 trophées pris sur des humains armés avant la fin du temps. Les humains gagnent s'ils tiennent jusqu'au bout, s'ils s'extraient ou si tous les yautja tombent. Tuer tout le monde ne rapporte rien de plus.
+- **Reddition et couteau caché.** Un humain qui se rend est désarmé : l'achever est une faute (disgrâce du yautja), l'épargner rapporte de l'honneur. À la reddition, le doyen tire à partir d'une graine qu'il garde pour lui si l'humain garde un couteau (35 %). Il ne le dit qu'à cet humain (`asymSecret`). En dégainant, l'humain redevient armé ; un yautja tué au couteau rapporte un bonus.
+- **Départ du doyen.** Le suivant reprend la manche si le dernier instantané a moins de 3 s, sinon la manche est annulée, sans résultat ni honneur. Les couteaux cachés pas encore dégainés sont alors perdus. Un joueur déconnecté passe `left`.
+- **Messages.** `asymStart`, `asymSnap`, `asymHit`, `asymEscape`, `asymReveal`, `asymSurrender`, `asymKnife`, `asymSecret`, `asymResult`, puis `asymLobby`. Chaque message porte `match` (entier de 1 à 100000) et a des bornes vérifiées. Un client plus ancien les ignore.
+- **Côté humain.** F fusil, L lampe, X thermique (ARGOS seulement), Y chien s'il suit, Z se rendre, J couteau caché, G sortie. Pas de camouflage, de saut ni de plasma. Les autres voient l'avatar ARGOS « unité tactique ».
+- **Enfants.** Jamais un rôle ni une cible.
+
+Valeurs dans `app/game/data/islesRoomModesV1.json` (`asymmetric.match`, `asymmetric.tools`), à valider en jeu.
+
 ## 3. Ce qui reste à chacun
 
 - **Le monde vivant autour de soi.** Chaque chasseur simule les gens et les animaux qui l'entourent. Ces simulations sont déterministes par cellule : deux chasseurs proches voient les mêmes personnes au départ. Leurs gestes peuvent ensuite diverger, et seules les morts sont partagées.
@@ -48,3 +61,4 @@ Les réglages sont dans `app/game/data/islesRoomV1.json`. Les valeurs (75 %, 40 
 - La qualité dépend du quota Realtime du projet Supabase.
 - La part des compagnons dépend de ce que déclare le tueur. Un client modifié peut favoriser un ami, mais pas dépasser l'honneur de la mise à mort.
 - Les intérieurs et les souterrains sont partagés comme le reste : on y voit un compagnon s'il est dans le même lieu.
+- Manche asymétrique : sans serveur, un doyen modifié peut tricher (coups, couteaux, résultat). `asymSecret` passe par le canal commun : un client modifié peut le lire. Ce mode est fait pour jouer entre amis.

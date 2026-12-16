@@ -1,7 +1,7 @@
 {
   "version": 1,
   "story": "ISLES-VERTICALITE",
-  "source": "Verticalité utile des Isles (14 décembre 2026) : perchoirs réels par type de lieu, prises du chasseur, regard des humains vers le haut. Les toits bas (≤ 12 m au-dessus du chasseur), les arbres et les terrasses du relief étaient déjà escaladables (islesTuningV1.json, movement.climbMaxHeight et climbable) ; ces données ajoutent ce qui manquait.",
+  "source": "Verticalité utile des Isles (14 décembre 2026) : perchoirs réels par type de lieu, prises du chasseur, regard des humains vers le haut. Les toits bas (≤ 12 m au-dessus du chasseur), les arbres et les terrasses du relief étaient déjà escaladables (islesTuningV1.json, movement.climbMaxHeight et climbable) ; ces données ajoutent ce qui manquait. Lot B (LD2, LD5, 15 décembre 2026) : antennes relais, éoliennes et pylônes de lignes électriques, prises naturelles des arbres géants et des falaises, et aucun perchoir qui donne sur un lieu d’enfants (`interdits.enfants`, `vueTuiles`).",
   "tileMeters": 2,
   "marqueur": "perch-part",
   "structures": {
@@ -135,11 +135,105 @@
         {"shape": "box", "size": [0.6, 0.04, 0.04], "colors": ["#3a3d40"], "at": [1, 4.25, -1]},
         {"shape": "box", "size": [0.6, 0.04, 0.04], "colors": ["#3a3d40"], "at": [1, 5, -1]}
       ]
+    },
+    "antenne": {
+      "label": "relais de téléphonie sur pylône treillis",
+      "prop": "relay-mast",
+      "rayonTuiles": 1,
+      "hauteur": 30,
+      "reel": {"min": 20, "max": 80, "why": "Pylônes autostables de relais de téléphonie : treillis de 2 à 4 m de côté à la base, 25 à 50 m en campagne et jusqu’à 80 m ; une plateforme de travail sous les panneaux d’antennes, une échelle à crinoline le long du fût."},
+      "stamps": ["village", "town", "suburb", "industrial", "farm", "croft", "airfield", "polar-station", "geothermal", "mine"],
+      "celluleTuiles": 90,
+      "part": 0.5,
+      "sols": ["grass", "sand", "mud", "savanna", "snow", "road"],
+      "treillis": true,
+      "parts": [
+        {"shape": "box", "size": [3.4, 0.4, 3.4], "colors": ["#a9a59c"]},
+        {"shape": "box", "size": [0.2, 30, 0.2], "colors": ["#9aa0a6"], "at": [1.2, 0, 1.2]},
+        {"shape": "box", "size": [0.2, 30, 0.2], "colors": ["#9aa0a6"], "at": [-1.2, 0, 1.2]},
+        {"shape": "box", "size": [0.2, 30, 0.2], "colors": ["#9aa0a6"], "at": [1.2, 0, -1.2]},
+        {"shape": "box", "size": [0.2, 30, 0.2], "colors": ["#9aa0a6"], "at": [-1.2, 0, -1.2]},
+        {"shape": "box", "size": [2.6, 0.12, 0.12], "colors": ["#868c92"], "at": [0, 10, 1.2]},
+        {"shape": "box", "size": [2.6, 0.12, 0.12], "colors": ["#868c92"], "at": [0, 10, -1.2]},
+        {"shape": "box", "size": [0.12, 0.12, 2.6], "colors": ["#868c92"], "at": [1.2, 20, 0]},
+        {"shape": "box", "size": [0.12, 0.12, 2.6], "colors": ["#868c92"], "at": [-1.2, 20, 0]},
+        {"shape": "box", "size": [4.6, 0.15, 4.6], "colors": ["#5b6066"], "at": [0, 29.85, 0]},
+        {"shape": "box", "size": [4.6, 0.06, 0.06], "colors": ["#3a3d40"], "at": [0, 31, 2.3]},
+        {"shape": "box", "size": [4.6, 0.06, 0.06], "colors": ["#3a3d40"], "at": [0, 31, -2.3]},
+        {"shape": "box", "size": [0.35, 2.2, 0.12], "colors": ["#e6e4de"], "at": [0, 30, 1.9]},
+        {"shape": "box", "size": [0.35, 2.2, 0.12], "colors": ["#e6e4de"], "at": [0, 30, -1.9]},
+        {"shape": "box", "size": [0.12, 2.2, 0.35], "colors": ["#e6e4de"], "at": [1.9, 30, 0]},
+        {"shape": "box", "size": [0.12, 2.2, 0.35], "colors": ["#e6e4de"], "at": [-1.9, 30, 0]},
+        {"shape": "box", "size": [0.5, 30, 0.08], "colors": ["#3a3d40"], "at": [0, 0, 1.45]}
+      ]
+    },
+    "eolienne": {
+      "label": "éolienne bipale de ferme",
+      "prop": "wind-turbine",
+      "rayonTuiles": 0,
+      "hauteur": 30,
+      "reel": {"min": 18, "max": 120, "why": "Éoliennes de ferme et de petits parcs : mât tubulaire de 18 à 40 m (jusqu’à 120 m en grand parc), nacelle de 3 à 4 m de haut ; une échelle intérieure mène à la nacelle et une trappe à son toit. Un rotor bipale à l’arrêt se met à l’horizontale."},
+      "stamps": ["farm", "ranch", "croft", "geothermal", "polar-station", "industrial"],
+      "celluleTuiles": 70,
+      "part": 0.6,
+      "sols": ["grass", "sand", "mud", "savanna", "snow", "road"],
+      "treillis": true,
+      "parts": [
+        {"shape": "cylinder", "size": [3, 0.5, 3], "colors": ["#a9a59c"]},
+        {"shape": "cylinder", "size": [1.9, 28, 1.9], "colors": ["#e8e8e4", "#dcdcd6"], "at": [0, 0.5, 0]},
+        {"shape": "box", "size": [0.7, 2, 0.08], "colors": ["#7d8287"], "at": [0, 0.5, 0.96]},
+        {"shape": "box", "size": [2, 2, 5.5], "colors": ["#eeeeea"], "at": [0, 28, 0.6]},
+        {"shape": "box", "size": [1.1, 1.1, 1], "colors": ["#d6d6d0"], "at": [0, 28.45, -2.6]},
+        {"shape": "box", "size": [12.5, 0.5, 0.22], "colors": ["#f2f2ee"], "at": [-6.8, 28.75, -2.7]},
+        {"shape": "box", "size": [12.5, 0.5, 0.22], "colors": ["#f2f2ee"], "at": [6.8, 28.75, -2.7]},
+        {"shape": "box", "size": [0.06, 0.9, 0.06], "colors": ["#3a3d40"], "at": [0, 30, 2.8]}
+      ]
+    },
+    "pylone": {
+      "label": "pylône de ligne électrique 63 kV",
+      "prop": "power-pylon",
+      "propFin": "power-pylon-end",
+      "rayonTuiles": 1,
+      "hauteur": 18,
+      "reel": {"min": 15, "max": 50, "why": "Pylônes treillis des lignes de 63 à 90 kV : 15 à 30 m, base de 4 à 6 m ; les monteurs y grimpent par les cornières jusqu’aux consoles. Portées réelles de 100 à 300 m."},
+      "stamps": ["farm", "ranch", "croft", "industrial", "geothermal", "refinery", "mine"],
+      "sauvage": true,
+      "ligne": {"espacementTuiles": 60, "bandeTuiles": 260, "part": 0.45, "why": "Une ligne par bande de 520 m dans 45 % des bandes, d’ouest en est ; un pylône toutes les 120 m (portée courte de 63 kV, raccourcie pour que la ligne se lise d’un pylône à l’autre). Le câble n’est tiré que vers un pylône voisin debout : une ligne interrompue par l’eau, une ville ou un lieu d’enfants s’arrête net."},
+      "celluleTuiles": 260,
+      "part": 0.45,
+      "sols": ["grass", "sand", "mud", "savanna", "snow"],
+      "treillis": true,
+      "parts": [
+        {"shape": "box", "size": [0.6, 0.3, 0.6], "colors": ["#a9a59c"], "at": [2.2, 0, 2.2]},
+        {"shape": "box", "size": [0.6, 0.3, 0.6], "colors": ["#a9a59c"], "at": [-2.2, 0, 2.2]},
+        {"shape": "box", "size": [0.6, 0.3, 0.6], "colors": ["#a9a59c"], "at": [2.2, 0, -2.2]},
+        {"shape": "box", "size": [0.6, 0.3, 0.6], "colors": ["#a9a59c"], "at": [-2.2, 0, -2.2]},
+        {"shape": "box", "size": [0.22, 6, 0.22], "colors": ["#8a9096"], "at": [2, 0, 2]},
+        {"shape": "box", "size": [0.22, 6, 0.22], "colors": ["#8a9096"], "at": [-2, 0, 2]},
+        {"shape": "box", "size": [0.22, 6, 0.22], "colors": ["#8a9096"], "at": [2, 0, -2]},
+        {"shape": "box", "size": [0.22, 6, 0.22], "colors": ["#8a9096"], "at": [-2, 0, -2]},
+        {"shape": "box", "size": [4.2, 0.15, 4.2], "colors": ["#7d8287"], "at": [0, 6, 0]},
+        {"shape": "box", "size": [1.6, 12, 1.6], "colors": ["#8a9096", "#7d8287"], "at": [0, 6, 0]},
+        {"shape": "box", "size": [0.8, 0.4, 9], "colors": ["#6f757b"], "at": [0, 13.6, 0]},
+        {"shape": "box", "size": [6, 0.3, 6], "colors": ["#6f757b"], "at": [0, 17.7, 0]},
+        {"shape": "box", "size": [0.3, 2, 0.3], "colors": ["#6f757b"], "at": [0, 18, 0]},
+        {"shape": "box", "size": [0.25, 1.2, 0.25], "colors": ["#c9d1d6"], "at": [0, 12.4, 4]},
+        {"shape": "box", "size": [0.25, 1.2, 0.25], "colors": ["#c9d1d6"], "at": [0, 12.4, -4]},
+        {"shape": "box", "size": [0.25, 1.2, 0.25], "colors": ["#c9d1d6"], "at": [0, 16.5, 2.6]},
+        {"shape": "box", "size": [120, 0.06, 0.06], "colors": ["#2a2c2e"], "at": [60.0, 12.4, 4], "role": "cable"},
+        {"shape": "box", "size": [120, 0.06, 0.06], "colors": ["#2a2c2e"], "at": [60.0, 12.4, -4], "role": "cable"},
+        {"shape": "box", "size": [120, 0.06, 0.06], "colors": ["#2a2c2e"], "at": [60.0, 16.5, 2.6], "role": "cable"},
+        {"shape": "box", "size": [120, 0.04, 0.04], "colors": ["#2a2c2e"], "at": [60.0, 19.95, 0], "role": "cable"}
+      ]
     }
   },
   "interdits": {
     "stamps": ["school", "park", "beach", "waterpark", "zoo", "fair", "church", "amphitheatre", "pyramid", "argos-camp", "quarantine-wall", "prison"],
-    "why": "Aucun perchoir dans les lieux d’enfants (école, parc, plage, parc aquatique, zoo, fête foraine) : un enfant n’est jamais une cible ni mis en danger par la chasse. Rien non plus dans les lieux de culte, les lieux fermés ou gardés, dont les tours existent déjà."
+    "why": "Aucun perchoir dans les lieux d’enfants (école, parc, plage, parc aquatique, zoo, fête foraine) : un enfant n’est jamais une cible ni mis en danger par la chasse. Rien non plus dans les lieux de culte, les lieux fermés ou gardés, dont les tours existent déjà.",
+    "enfants": ["school", "park", "beach", "waterpark", "zoo", "fair"],
+    "vueTuiles": 40,
+    "vuePasTuiles": 4,
+    "vueWhy": "Aucun perchoir ne donne sur un lieu d’enfants : rien ne se dresse à moins de 80 m (40 tuiles) d’une école, d’un parc, d’une plage, d’un parc aquatique, d’un zoo ou d’une fête foraine. Le champ est sondé toutes les 4 tuiles (8 m), moins que le plus petit de ces lieux."
   },
   "perche": {
     "minAuDessusMetres": 3.5,
@@ -152,5 +246,17 @@
     "calme": 0.45,
     "alerte": 0.8,
     "why": "Un passant qui ne se méfie de rien regarde devant lui et rarement au-dessus de 20° : il ne voit un chasseur perché qu’à 45 % de sa portée ordinaire. Une personne en alerte, en fuite ou au combat lève les yeux, mais garde 80 % de sa portée. Inspiré de la canopée de Predator (1987) et des toits de Predator 2, où le chasseur observe d’en haut."
+  },
+  "prises": {
+    "arbres": {
+      "kinds": ["tree", "pine", "palm"],
+      "maxMetres": 50,
+      "why": "Écorce, branches basses et lianes : le chasseur gravit un tronc jusqu’à la cime, comme dans la canopée de Predator (1987), y compris les géants de la jungle (30 à 45 m). Ni le cactus (épines) ni l’arbre mort (bois cassant)."
+    },
+    "falaises": {
+      "kinds": ["rock"],
+      "maxMetres": 30,
+      "why": "Une paroi rocheuse offre fissures et corniches : le chasseur la gravit jusqu’à 30 m d’un seul tenant, au-delà il cherche une terrasse intermédiaire. Les talus d’herbe, de sable ou de neige restent à la prise ordinaire (12 m)."
+    }
   }
 }

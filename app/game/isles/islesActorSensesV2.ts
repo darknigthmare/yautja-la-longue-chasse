@@ -6,6 +6,7 @@
 import motionJson from "../data/islesActorMotionV2.json";
 import {islesLookHashV1} from "./islesLivingLookV1";
 import {islesPeopleWithReactionsV1, type IslesPeopleReactionsV1} from "./islesPeopleTacticsV1";
+import type {IslesBodyPoseV1} from "./islesActorPoseV1";
 
 /** Share of a ranged blow that still reaches a person, by what its body is doing (`react`): crouched behind cover, peeking
  * out of it, running to it. A blade at arm's length is never stopped by cover. */
@@ -36,6 +37,28 @@ export interface IslesFaunaSensesV2 {
   trackMeters: number; trackFollowSeconds: number; sniffSeconds: number;
   /** How the wind of the world, its gusts and the weather shape the smell (absent: a unit wind vector acts in full). */
   wind?: IslesScentWindTuningV2;
+  /** The readable reaction to the smell (freeze, sniff, then flee, approach or stand); absent: the sniff of the second pass. */
+  scentReaction?: IslesScentReactionTuningV2;
+}
+
+/** What an animal does once it has sniffed the hunter's smell: run (the flight of its temper), work up the wind toward the
+ * smell, or stand its ground facing it. */
+export type IslesScentOutcomeV2 = "flee" | "approach" | "stand";
+
+/** Channels of the body pose a phase of the reaction sets (absent: the pose of the state is kept); `strideFactor` slows the
+ * legs of a walking phase. */
+export interface IslesScentPoseV2 { lean?: number; crouch?: number; tilt?: number; ears?: number; look?: number; strideFactor?: number }
+
+/** The readable reaction to the smell (`fauna.scentReaction` of islesActorMotionV2.json, Story ISLES-IA-ANIM-V3). */
+export interface IslesScentReactionTuningV2 {
+  /** Stopped dead, head up, ears pricked, for the first `freezeSeconds` of the `sniffSeconds` of sniffing. */
+  freezeSeconds: number; sniffSeconds: number;
+  /** The nose pumping the air: a nod of `bobLean` radians, `bobHz` times a second. */
+  bobHz: number; bobLean: number;
+  /** Outcome by temper, then by species (the species wins). */
+  outcome: Record<string, string>; species: Record<string, string>;
+  approachSeconds: number; approachFactor: number; standSeconds: number;
+  poses: Record<string, IslesScentPoseV2>;
 }
 
 /** Smell and the wind of the world (`fauna.wind` of islesActorMotionV2.json). */
@@ -190,4 +213,49 @@ export function islesBossTelegraphV2(windup: string | null | undefined, left: nu
 export function islesBossTelegraphGainV2(meters: number, tuning: IslesBossTelegraphTuningV2 = ISLES_BOSS_TELEGRAPH_V2): number {
   const max = Math.max(1, tuning.sound.maxMeters);
   return meters >= max ? 0 : tuning.sound.gain * (1 - Math.max(0, meters) / max * 0.7);
+}
+
+/** What the animal does once it has sniffed: its species' own outcome, else its temper's, else it flees (a temper not listed
+ * takes the flight of the second pass). */
+export function islesScentOutcomeV2(tuning: IslesScentReactionTuningV2, species: string, temper: string): IslesScentOutcomeV2 {
+  const then = tuning.species[species] ?? tuning.outcome[temper];
+  return then === "approach" || then === "stand" ? then : "flee";
+}
+
+/** Heading (yaw) an animal turns to when it smells the hunter: into the wind it smells him on (the side the smell comes from,
+ * not the hunter himself: the nose does not see), straight at him in still air, where the smell spreads round. */
+export function islesScentHeadingV2(senses: IslesFaunaSensesV2, hunter: {x: number; z: number}, nose: {x: number; z: number},
+  wind?: IslesScentAirV2 | null): number {
+  const {strength} = islesScentDriftV2(senses, hunter, nose, wind);
+  if (wind && strength > 0 && Math.hypot(wind.x, wind.z) > 1e-6) return Math.atan2(-wind.x, -wind.z);
+  return Math.atan2(hunter.x - nose.x, hunter.z - nose.z);
+}
+
+/** The phase of the reaction a body shows for its act: `freeze` then `sniff` (from `ago`, seconds since it caught the smell;
+ * unknown: sniff), `approach`, `stand`; null for any other act. */
+export function islesScentPhaseV2(tuning: IslesScentReactionTuningV2, act: string | undefined, ago: number | undefined): string | null {
+  if (act === "sniff") return ago !== undefined && ago >= 0 && ago < tuning.freezeSeconds ? "freeze" : "sniff";
+  return act === "approach" || act === "stand" ? act : null;
+}
+
+/** The pose of an animal reacting to the smell: the channels of its phase over the pose of its state, the nose nodding while it
+ * sniffs. `ago`: seconds since it caught the smell. Returns the base pose itself for any other act. Pure. */
+export function islesScentPoseV2(base: IslesBodyPoseV1, act: string | undefined, ago: number | undefined,
+  tuning: IslesScentReactionTuningV2 | undefined = ISLES_FAUNA_SENSES_V2.scentReaction): IslesBodyPoseV1 {
+  if (!tuning) return base;
+  const phase = islesScentPhaseV2(tuning, act, ago), look = phase ? tuning.poses[phase] : undefined;
+  if (!phase || !look) return base;
+  const pose: IslesBodyPoseV1 = {...base};
+  if (look.lean !== undefined) pose.lean = look.lean;
+  if (look.crouch !== undefined) pose.crouch = look.crouch;
+  if (look.tilt !== undefined) pose.tilt = look.tilt;
+  if (look.look !== undefined) pose.look = look.look;
+  if (look.ears !== undefined) pose.ears = Math.max(0, Math.min(1, look.ears));
+  if (look.strideFactor !== undefined) { pose.stride *= look.strideFactor; pose.swing *= look.strideFactor; }
+  if (phase === "freeze") { pose.stride = 0; pose.swing = 0; }
+  if (phase === "sniff" && ago !== undefined && ago >= tuning.freezeSeconds) {
+    pose.stride = 0; pose.swing = 0;
+    pose.lean += tuning.bobLean * Math.sin(2 * Math.PI * tuning.bobHz * (ago - tuning.freezeSeconds));
+  }
+  return pose;
 }

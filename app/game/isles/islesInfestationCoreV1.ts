@@ -190,6 +190,8 @@ export interface InfestationStateV1 {
   /** Hôtes morts de l'infestation (naissance, délivrance) : jamais repris, même si le monde tarde à les retirer. */
   spentHosts: string[];
   resinShare: number;
+  /** False for a nest of the free hunt: the resin never ends the game (absent: the rule `end.resinDefeatShare` holds). */
+  resinDefeat?: boolean;
   outcome: {result: "victoire" | "defaite"; reason: InfestationEndReasonV1; at: number} | null;
   stats: InfestationStatsV1;
 }
@@ -653,7 +655,7 @@ export function infestationLivingCountV1(state: InfestationStateV1): {eggs: numb
 function checkOutcome(ctx: Context): void {
   const {state, rules, world} = ctx, seeder = state.seeder;
   if (state.outcome) return;
-  if (state.resinShare >= rules.end.resinDefeatShare) { finish(state, rules, ctx.events, "defaite", "ile-submergee", seeder.x, seeder.z); return; }
+  if (state.resinDefeat !== false && state.resinShare >= rules.end.resinDefeatShare) { finish(state, rules, ctx.events, "defaite", "ile-submergee", seeder.x, seeder.z); return; }
   if (seeder.phase === "gone" && infestationLivingCountV1(state).total === 0 && (world.otherLivingCount?.() ?? 0) === 0)
     finish(state, rules, ctx.events, "victoire", "purge", seeder.x, seeder.z);
 }

@@ -111,6 +111,20 @@ export function planInstanceRouteV241(zoneId: string, from: Vec, target: Instanc
     message: arrived ? 'Approche le repère et utilise E.' : 'Suis les galeries et les passages dégagés.' };
 }
 
+/** Quest journeys can resume hard against a wall after a pursuit. A wider
+ * comfort margin must not strand a pedestrian whose real 10-unit footprint
+ * fits. Keep the historical planner and its checks for every attempt. */
+export function planLocalJourneyV245(zoneId: string, from: Vec & { mode: 'foot' | 'vehicle' | 'mount'; questVersion?: 244 | 245 },
+  target: InstanceWaypointV241, margin: 12 | 30 | 40 = 12): InstanceRouteV241 {
+  const preferred = planInstanceRouteV241(zoneId, from, target, from.mode === 'foot' ? margin : 22, from.mode);
+  if (preferred.status !== 'blocked' || from.mode !== 'foot' || from.questVersion !== 245) return preferred;
+  if (margin > RADIUS) {
+    const regular = planInstanceRouteV241(zoneId, from, target, RADIUS);
+    if (regular.status !== 'blocked') return regular;
+  }
+  return planInstanceRouteV241(zoneId, from, target, 10);
+}
+
 export function advanceInstanceRouteV241(route: InstanceRouteV241, point: Vec, zoneId: string) {
   const blocked = { status: 'blocked' as const, distance: 0, next: null, message: 'Ce repère appartient à un autre niveau.' };
   if (route.zoneId !== zoneId) return blocked;

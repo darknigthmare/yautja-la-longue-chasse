@@ -48,7 +48,7 @@ import {islesVerticalitePropShapesV1, type IslesVerticaliteV1} from "./islesVert
 import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
-import {createIslesSurfaceV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
+import {createIslesBuiltGroupsV1, createIslesSurfaceV1, islesBuiltHashV1, islesGroundDetailUniformV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
 
 /** Night lights and level of detail (app/game/data/islesAmbientV1.json, decisions of 6 December 2026). */
 const NIGHT = ambientJson.night;
@@ -628,6 +628,25 @@ const rgbOf = (hex: string): [number, number, number] => { const c = new Color(h
 const PAVEMENT_RGB = rgbOf("#b3afa5"), CROSSING_RGB = rgbOf("#e2dfd4"), ASPHALT_RGB = rgbOf("#5a5b5e"), CAR_PARK_RGB = rgbOf("#67686a");
 const KIND_RGB = Object.fromEntries(Object.entries(KIND_COLORS).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<IslesTileKindV1, [number, number, number]>;
 const BARE_RGB = Object.fromEntries(Object.entries(LOOK.bare).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<string, [number, number, number]>;
+// Story ISLES-LOT-T: colours of the built volumes drawn per building (islesTerrainLookV1 `overview.built`).
+const BUILT_LOOK = LOOK.overview?.built;
+const FACADE_RGB = (BUILT_LOOK?.facades ?? []).map(rgbOf), FLAT_ROOF_RGB = (BUILT_LOOK?.flatRoofs ?? []).map(rgbOf), ROOF_RGB = (BUILT_LOOK?.roofs ?? []).map(rgbOf);
+const BUILT_GROUPS = new WeakMap<IslesSurfaceV1, (ix: number, iz: number) => [number, number]>();
+/** The facade and the top colours of the building a cell belongs to, or null for a cell that is not built (or no palette). */
+function builtColorsV1(surface: IslesSurfaceV1, columns: number, rows: number, ix: number, iz: number, kind: IslesTileKindV1, step: number):
+  {top: readonly number[]; face: readonly number[]} | null {
+  if ((kind !== "building" && kind !== "roof") || !FACADE_RGB.length) return null;
+  let groups = BUILT_GROUPS.get(surface);
+  if (!groups) {
+    groups = createIslesBuiltGroupsV1((x, z) => { if (x < 0 || z < 0 || x >= columns || z >= rows) return null; const c = surface.cell(x, z);
+      return c.kind === "building" || c.kind === "roof" ? c : null; }, BUILT_LOOK?.maxCells ?? 4096);
+    BUILT_GROUPS.set(surface, groups);
+  }
+  // The key is in tiles, so that a far zone (larger cells) draws a building in the colour of its near zone.
+  const [fx, fz] = groups(ix, iz), h = islesBuiltHashV1(fx * step, fz * step), h2 = islesBuiltHashV1(fz * step + 7, fx * step + 3);
+  const tops = kind === "roof" ? ROOF_RGB : FLAT_ROOF_RGB;
+  return {face: FACADE_RGB[Math.floor(h * FACADE_RGB.length) % FACADE_RGB.length], top: tops.length ? tops[Math.floor(h2 * tops.length) % tops.length] : KIND_RGB[kind]};
+}
 /** Grounds that dry out in patches (the warm tint of islesTerrainLookV1 `dryTint`). */
 const DRYING = new Set<IslesTileKindV1>(["grass", "jungle", "savanna", "mud", "sand"]);
 
@@ -686,7 +705,8 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
       const mark = step === 1 && kind === "road" && map.sample ? (map.sample(px, pz) as {mark?: number}).mark ?? 0 : 0;
       return mark === 1 ? PAVEMENT_RGB : mark === 2 ? CROSSING_RGB : mark === 3 ? ASPHALT_RGB : mark === 5 ? CAR_PARK_RGB : KIND_RGB[kind];
     };
-    const own = paint(ix, iz, cell.kind);
+    const built = builtColorsV1(surface, Math.ceil(map.width / step), Math.ceil(map.depth / step), ix, iz, cell.kind, step);
+    const own = built ? built.top : paint(ix, iz, cell.kind);
     spectral = islesTerrainVisionColorsV268(cell.kind, true);
     // Close-up finish of the ground: shadow at the foot of a wall or cliff next door, verge where grass meets a road,
     // and the darker foot of a tree, shrub or crate standing on the tile (near zones only).
@@ -753,7 +773,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
       spectral = outer;
     }
     // Sheer faces: wherever the edge of this cell stands above the edge of its neighbour (a wall, a cliff, a quay).
-    const face = cell.soft ? BARE_RGB[cell.kind] ?? BARE_RGB.default : own;
+    const face = cell.soft ? BARE_RGB[cell.kind] ?? BARE_RGB.default : built ? built.face : own;
     const sides: [number, number, [number, number][]][] = [
       [1, 0, [[2, 0], [2, 1], [2, 2]]], [-1, 0, [[0, 0], [0, 1], [0, 2]]], [0, 1, [[0, 2], [1, 2], [2, 2]]], [0, -1, [[0, 0], [1, 0], [2, 0]]],
     ];
@@ -890,6 +910,7 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
   const marked = shape.mark ? lambert(shape.mark, uniforms, true) : hide;
   const add = (w: number, h: number, l: number, x: number, y: number, z: number, roll = 0, material = hide, pitch = 0) => {
     const mesh = new Mesh(new BoxGeometry(w, h, l), material); mesh.position.set(x, y, z); mesh.rotation.z = roll; mesh.rotation.x = pitch; mesh.castShadow = true; group.add(mesh);
+    return mesh;
   };
   /** Four legs under a body `wide` across, between `front` and `back` along it, `tall` high. Each hangs from a named joint
    * (`leg0`…`leg3`) the poses swing (islesPoseRigV1). */
@@ -955,7 +976,8 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
     add(wide * 0.8, L * 0.13, L * 0.14, 0, headY, headZ);
     add(wide * 0.4, L * 0.07, L * 0.1, 0, headY - L * 0.02, headZ + L * 0.1, 0, marked);
     const earH = L * (rabbit ? 0.2 : d === "rodent" || armadillo ? 0.05 : 0.09), earW = L * (d === "rodent" ? 0.07 : 0.04);
-    for (const side of [-1, 1]) add(earW, earH, L * 0.03, side * wide * 0.28, headY + L * 0.065 + earH / 2, headZ - L * 0.02, side * (d === "fox" ? -0.15 : -0.05));
+    // Named ears: the poses prick them up when the animal catches a smell (islesPoseRigV1).
+    for (const side of [-1, 1]) add(earW, earH, L * 0.03, side * wide * 0.28, headY + L * 0.065 + earH / 2, headZ - L * 0.02, side * (d === "fox" ? -0.15 : -0.05)).name = side < 0 ? "earL" : "earR";
     if (d === "fox" || d === "squirrel") add(L * 0.1, L * 0.1, L * 0.34, 0, tall + deep * (d === "squirrel" ? 1.4 : 0.7), -trunk * 0.5 - L * 0.12, 0, marked, d === "squirrel" ? -1.1 : -0.35);
     else if (d === "rabbit") add(L * 0.08, L * 0.08, L * 0.06, 0, tall + deep * 0.7, -trunk * 0.5 - L * 0.03, 0, marked);
     else if (armadillo) { for (let i = 0; i < 4; i++) add(wide * 1.06, deep * 1.05, trunk * 0.08, 0, tall + deep / 2, (i - 1.5) * trunk * 0.2, 0, marked); add(L * 0.05, L * 0.05, L * 0.3, 0, tall + deep * 0.3, -trunk * 0.5 - L * 0.14, 0, hide, 0.25); }
@@ -1062,7 +1084,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
 
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
   const skyColor = new Color();
-  const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor);
+  const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor, islesGroundDetailUniformV1(LOOK.overview));
   // The water tiles are drawn flat at -1.5 m: a low tide never lowers the sea down to them.
   const SEA_DROP_MAX = 1.2;
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));

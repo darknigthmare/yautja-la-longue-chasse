@@ -13,6 +13,8 @@ import { build } from "esbuild";
 import { chromium } from "playwright-core";
 import { createPinnedNativePublicServerV94 } from "./qa-native-public-server-v94-20261203.mjs";
 
+/** ISLES-HUD-BIOMASK-V2: on-demand panels live in drawers; open one through its rail button (no-op when already open or in the full HUD). */
+const openHudDrawer = async (target, id) => { if (await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-drawer') !== id && await target.locator('[data-isles-play-v1]').getAttribute('data-isles-hud-layout') === 'biomask') await target.locator(`[data-isles-hud-drawer-toggle=${id}]`).click(); };
 const root=resolve(dirname(fileURLToPath(import.meta.url)),".."),out=resolve(root,process.env.ISLES_BIOMASK_OUTPUT??"production/biomask-lifecycle-v2/isles/gameplay");
 await mkdir(out,{recursive:true});
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex"),sources={};
@@ -82,7 +84,7 @@ try{
     const after=await snapshot();assert.equal(after.vision,"thermal");return{before,frozen,after};
   });
   await check("actual deposit and G recovery transfer one fixed native ground object",async()=>{
-    await page.locator("[data-isles-biomask-panel] summary").click();await page.getByRole("button",{name:"Déposer le masque",exact:true}).click();
+    await openHudDrawer(page, "etat");await page.locator("[data-isles-biomask-panel] summary").click();await page.getByRole("button",{name:"Déposer le masque",exact:true}).click();
     await page.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==="ground"&&!window.__islesV1.biomask()?.mask.operation);
     await page.waitForFunction(()=>window.__islesV1.nativeCapture("local-biomask")!==null,null,{timeout:30000});
     const dropped=await snapshot();await capture("02-native-mask-ground");

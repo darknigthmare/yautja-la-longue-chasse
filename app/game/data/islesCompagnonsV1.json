@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "story": "ISLES-LOT-K",
+  "decision": "IA10",
+  "note": "Compagnons convocables selon la fonction. Le chien est une bête de meute originale du chenil du clan (corps massif et rapide, corne fendue reconnaissable), pas un design de franchise. Le membre du clan est un élève ou un aîné qui ne rejoint qu'une chasse précise et repart ensuite. Aucun compagnon ne cible un enfant ni une personne non armée ou désarmée. Distances en mètres, durées en secondes.",
+  "limites": {"simultanes": 2, "parType": 1},
+  "fonctions": {
+    "pister": {"compagnon": "chien", "label": "Pister une odeur"},
+    "marquer": {"compagnon": "chien", "label": "Marquer les proies"},
+    "attaquer": {"compagnon": "chien", "label": "Lancer sur une cible armée"},
+    "couvrir": {"compagnon": "clan", "label": "Appeler un membre du clan en couverture"}
+  },
+  "chien": {
+    "nom": "Kreth Corne-Fendue",
+    "marque": "corne gauche fendue",
+    "recharge": 45,
+    "parSortie": 6,
+    "pointsDeVie": 60,
+    "vitesse": 7.5,
+    "laisse": 26,
+    "suivre": 2.2,
+    "odorat": {"portee": 34, "sousLeVent": 1.8, "contreLeVent": 0.35, "ventCalme": 0.6, "calme": 0.5, "sang": 1.6},
+    "marquage": {"portee": 14, "secondes": 12, "intervalle": 1.5},
+    "attaque": {"portee": 1.6, "degats": 14, "intervalle": 1.1, "abandon": 40},
+    "bruitMorsure": 6
+  },
+  "clan": {
+    "recharge": 180,
+    "parSortie": 2,
+    "alerteMin": 3,
+    "legendaireDistance": 120,
+    "dureeMax": 240,
+    "grace": 20,
+    "vitesse": 6.2,
+    "suivre": 4.5,
+    "couverture": {"portee": 22, "degats": 18, "intervalle": 1.6, "decamoufle": 2.5},
+    "bruitTir": 12,
+    "membres": {
+      "eleve": {"memberId": "cadet-sable", "nom": "Saar-Kesh", "rang": "élève", "pointsDeVie": 78, "degats": 1},
+      "aine": {"memberId": "lance-fendue", "nom": "Lance-Fendue", "rang": "aîné", "pointsDeVie": 125, "degats": 1.4}
+    }
+  },
+  "messages": {
+    "recharge": "Le {compagnon} ne répond pas encore : {secondes} s.",
+    "limite": "Trop de compagnons déjà en chasse.",
+    "parSortie": "Le {compagnon} a déjà répondu autant que le clan le permet pour cette sortie.",
+    "contexte": "Le clan ne se déplace que pour une proie légendaire ou une alerte {alerte} et plus.",
+    "fonction": "Fonction inconnue.",
+    "chienDuChenil": "Ton chien du chenil est déjà à tes côtés : donne-lui l’ordre depuis l’escouade.",
+    "cibleInterdite": "Le code interdit cette cible : ni enfant, ni non-armé, ni désarmé.",
+    "aucuneCible": "Aucune cible armée à portée.",
+    "absent": "Aucun compagnon de ce type n’est en chasse."
+  }
+}
