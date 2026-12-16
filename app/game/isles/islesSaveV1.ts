@@ -128,6 +128,9 @@ export interface IslesProfileV1 {
   /** Manches « Humains contre yautja » jouées en salle (lot O, GD6, Story ISLES-LOT-O-ASYM) : jouées, gagnées côté yautja,
    * gagnées côté humain. Additif : absent des anciens profils et tant qu'aucune manche n'a eu de résultat. */
   asymRecordV1?: IslesAsymRecordV1;
+  /** Marques de retour (lot V, Story ISLES-LOT-V) : humain rendu et épargné jusqu'à la fin d'une manche ; sa prochaine manche
+   * gagnée comme humain les paie (islesAsymReturnV1). Additif : absent tant qu'il n'y en a aucune. Entier de 1 à 9. */
+  asymReturnV1?: number;
   /** Mode « Infestation », lots I1 + I2 (islesInfestationRiteV1) : la carrière du rite (faits cumulés, cosmétiques donnés).
    * Additif : absent des anciens profils et tant qu'aucun rite n'a été clos. */
   infestationCareerV1?: InfestationCareerV1;
@@ -263,6 +266,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   const fil = normalizeIslesFilSaveV1(value.filV1);
   const armurerie = value.armurerieV1 === undefined ? null : normalizeIslesArmurerieV1(value.armurerieV1);
   const asymRecord = normalizeIslesAsymRecordV1(value.asymRecordV1);
+  const asymReturn = typeof value.asymReturnV1 === "number" && Number.isFinite(value.asymReturnV1) ? Math.max(0, Math.min(9, Math.floor(value.asymReturnV1))) : 0;
   const infestationCareer = normalizeInfestationCareerV1(value.infestationCareerV1);
   const infestationBestiary = normalizeInfestationBestiaryV1(value.infestationBestiaryV1);
   const ritesClosed = strings(value.infestationRitesClosedV1, 32, 64);
@@ -301,6 +305,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(fil ? {filV1: fil} : {}),
     ...(armurerie && !islesArmurerieVideV1(armurerie) ? {armurerieV1: armurerie} : {}),
     ...(asymRecord ? {asymRecordV1: asymRecord} : {}),
+    ...(asymReturn ? {asymReturnV1: asymReturn} : {}),
     ...(infestationCareer ? {infestationCareerV1: infestationCareer} : {}),
     ...(infestationBestiary ? {infestationBestiaryV1: infestationBestiary} : {}),
     ...(ritesClosed.length ? {infestationRitesClosedV1: ritesClosed} : {}),

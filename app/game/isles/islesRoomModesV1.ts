@@ -36,7 +36,10 @@ export interface IslesRoomModesRulesV1 {
     /** The online match (Story ISLES-LOT-O-ASYM): victory, honour, hidden knife, eldest's snapshots and the checks of the blows. */
     match: {trophiesToWin: number; humanKillHonor: number; hiddenKnifeChance: number; hiddenKnifeKillBonus: number; spareHonor: number; snapHz: number;
       takeoverSnapSeconds: number; lagToleranceSeconds: number; maxSpeed: number; hitsPerSecond: number; revealSeconds: number; resultSeconds: number;
-      minIntervalMs: Record<string, number>};
+      minIntervalMs: Record<string, number>;
+      /** Lot V: the mark of a surrendered human spared to the end (at most `returnMarkMax` kept by his profile); his next match
+       * won as a human pays `returnWinHonor` per mark, and spends them all, won or lost. Absent: no mark. */
+      returnMarkMax?: number; returnWinHonor?: number};
     /** Range (m) and highest damage of each weapon, the hidden knife, the cones of the rifle and lamp, the reach of each means
      * of revealing a yautja, and the way out. */
     tools: {weapons: Record<string, {range: number; damage: number}>; knifeDrawSeconds: number; rifleSeconds: number; rifleCone: number;
@@ -438,6 +441,30 @@ export function islesAsymSettleV1(match: IslesAsymMatchV1, rules: IslesRoomModes
   return {...match, players: match.players.map(p => p.side === "yautja" && p.status === "active" ? {...p, honor: p.honor + gain} : p)};
 }
 
+/** Eldest (lot V, ISLES-LOT-V): a player of the match died in the world (fall, water, beast, army), not under a blow of the
+ * other side. He is down: a human down lets the yautja win when no human is left standing (« le yautja gagne aussi si l'humain
+ * meurt »), a yautja down lets the humans win when no yautja is left (« l'humain gagne si le yautja est tué »). No trophy, no
+ * honour and never a fault: nobody struck him. Refused for a player out of play or unknown. */
+export function islesAsymFallV1(match: IslesAsymMatchV1, _rules: IslesRoomModesRulesV1, input: {id: string}): {state: IslesAsymMatchV1; fallen: boolean} {
+  const player = match.players.find(p => p.id === input.id);
+  if (!player || player.status !== "active") return {state: match, fallen: false};
+  return {state: {...match, players: match.players.map(p => p === player ? {...p, health: 0, status: "down" as const} : p)}, fallen: true};
+}
+
+/** Lot V: what the end of a match does to the return marks of the local player (kept by his profile). A human who surrendered
+ * and was spared to the end (still in play, knife never drawn) gains one mark, up to `returnMarkMax`: he may come back later.
+ * A human who comes back with marks and plays a match to its result spends them: won, each pays `returnWinHonor`; lost,
+ * they are gone. An abandonment changes nothing; a yautja keeps his marks for a later match as a human. */
+export function islesAsymReturnV1(marks: number, me: IslesAsymPlayerV1 | null, outcome: Pick<IslesAsymOutcomeV1, "winner" | "kind">, rules: IslesRoomModesRulesV1):
+  {marks: number; bonus: number; spared: boolean} {
+  const max = Math.max(0, Math.floor(rules.asymmetric.match.returnMarkMax ?? 0)), per = Math.max(0, rules.asymmetric.match.returnWinHonor ?? 0);
+  const held = Number.isFinite(marks) ? Math.max(0, Math.min(max, Math.floor(marks))) : 0;
+  if (!me || me.side !== "human" || outcome.kind === "abandon" || max === 0) return {marks: held, bonus: 0, spared: false};
+  const spared = me.status === "active" && me.surrendered && me.knife !== "drawn";
+  if (spared) return {marks: Math.min(max, held + 1), bonus: 0, spared: true};
+  return {marks: 0, bonus: outcome.winner === "human" ? held * per : 0, spared: false};
+}
+
 /** What the next eldest does when the eldest leaves during a match: resume from the last snapshot when it is younger than
  * `takeoverSnapSeconds`; else the match is void (no result, no honour). */
 export function islesAsymTakeoverV1(rules: IslesRoomModesRulesV1, input: {snapAgeSeconds: number}): "resume" | "void" {
@@ -525,6 +552,8 @@ export type IslesRoomModesMessageV1 =
   | {type: "asymReveal"; from: string; match: number; to: string; means: IslesAsymRevealMeansV1}
   /** Asymmetric, a human: lays down his weapon. */
   | {type: "asymSurrender"; from: string; match: number}
+  /** Asymmetric, a player (lot V): he died in the world, not under a blow of the match. */
+  | {type: "asymFall"; from: string; match: number}
   /** Asymmetric, a surrendered human: draws his hidden knife. */
   | {type: "asymKnife"; from: string; match: number}
   /** Asymmetric, eldest to the human `to` alone: he kept a hidden knife (the other clients ignore it). */
@@ -538,7 +567,7 @@ const ACTIONS = ["propose", "accept", "refuse", "withdraw"] as const;
 const PHASES = ["lobby", "running", "over"] as const;
 const STATUSES: readonly IslesAsymStatusV1[] = ["active", "down", "escaped", "disgraced", "left"];
 const MEANS: readonly IslesAsymRevealMeansV1[] = ["lamp", "thermal", "dog"];
-const ASYM_MATCH_EVENTS = ["asymStart", "asymSnap", "asymHit", "asymEscape", "asymReveal", "asymSurrender", "asymKnife", "asymSecret", "asymResult"] as const;
+const ASYM_MATCH_EVENTS = ["asymStart", "asymSnap", "asymHit", "asymEscape", "asymReveal", "asymSurrender", "asymKnife", "asymSecret", "asymResult", "asymFall"] as const;
 /** The events of a running asymmetric match (each carries its `match`, 1..100000). */
 export const ISLES_ASYM_MATCH_EVENTS_V1: readonly string[] = ASYM_MATCH_EVENTS;
 const num = (value: unknown, min: number, max: number): value is number => typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
@@ -617,5 +646,5 @@ export function islesRoomModesParseV1(event: unknown, payload: unknown, rules: I
     if (!state || (payload.winner !== "yautja" && payload.winner !== "human") || !has(OUTCOME_TEXT, payload.kind)) return null;
     return {type: "asymResult", from, match, winner: payload.winner, kind: payload.kind, state};
   }
-  return {type: event as "asymEscape" | "asymSurrender" | "asymKnife", from, match};
+  return {type: event as "asymEscape" | "asymSurrender" | "asymKnife" | "asymFall", from, match};
 }
