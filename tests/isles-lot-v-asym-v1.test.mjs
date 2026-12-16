@@ -94,3 +94,74 @@ test('la sauvegarde garde les marques de retour (champ additif, borné)', () => 
   assert.equal('asymReturnV1' in M.migrateIslesProfileV1(M.defaultIslesProfileV1()), false);
   assert.equal('asymReturnV1' in M.migrateIslesProfileV1({...M.defaultIslesProfileV1(), asymReturnV1: 'x'}), false);
 });
+
+// Décision de l'utilisateur (lot V) : la plus grosse récompense du revenu va aux deux camps. Le yautja qui prend le trophée
+// d'un humain armé revenu avec N marques gagne `returnHuntHonor` × N en plus ; marques plafonnées par le doyen.
+/** A match where `h1` came back with `marks` declared at his seat. */
+function startWithMarks(marks) {
+  let lobby = M.createIslesAsymLobbyV1(rules);
+  lobby = M.islesAsymSeatV1(lobby, rules, {from: 'y', role: 'yautja', ready: true, marks: 2});
+  lobby = M.islesAsymSeatV1(lobby, rules, {from: 'h1', role: 'argos', ready: true, marks});
+  const made = M.createIslesAsymMatchV1(lobby, rules);
+  assert.ok(made);
+  return made;
+}
+/** Blows of the yautja's blade on `h1` until he falls (spaced past the rate limit). */
+function bladeDown(match) {
+  let state = match, out;
+  for (let i = 0; i < 10; i++) {
+    out = M.islesAsymHitV1(state, rules, {from: 'y', to: 'h1', damage: rules.asymmetric.tools.weapons.blade.damage, weapon: 'blade'});
+    state = {...out.state, time: out.state.time + 1};
+    if (out.downed) return out;
+  }
+  throw new Error('h1 debout');
+}
+
+test('les marques déclarées au siège sont plafonnées par le doyen, gardées pour un humain seulement', () => {
+  assert.ok(X.returnHuntHonor > 0);
+  const match = startWithMarks(99);
+  assert.equal(match.players.find(p => p.id === 'h1').marks, X.returnMarkMax);
+  assert.equal('marks' in match.players.find(p => p.id === 'y'), false, 'un yautja ne porte pas de marques');
+  assert.equal('marks' in startWithMarks(0).players.find(p => p.id === 'h1'), false, 'absent à zéro');
+  for (const raw of [-3, 'x', NaN, undefined]) assert.equal(M.islesAsymMarksOfV1(raw, rules), 0);
+  assert.equal(M.islesAsymMarksOfV1(2.7, rules), 2);
+});
+
+test('le yautja qui prend le trophée d’un humain armé revenu gagne returnHuntHonor par marque', () => {
+  const out = bladeDown(startWithMarks(2));
+  assert.equal(out.fault, false);
+  assert.equal(out.honor, rules.asymmetric.yautjaKillHonor + 2 * X.returnHuntHonor);
+  assert.equal(out.state.players.find(p => p.id === 'y').honor, out.honor);
+  assert.equal(out.state.trophies, 1);
+  assert.equal(bladeDown(startWithMarks(0)).honor, rules.asymmetric.yautjaKillHonor, 'sans marque, le trophée ordinaire');
+});
+
+test('aucun bonus sur un humain rendu et désarmé : c’est une faute', () => {
+  const s = M.islesAsymSurrenderV1(startWithMarks(3), rules, {id: 'h1', seed: seedFor('h1', false)}).state;
+  const h1 = s.players.find(p => p.id === 'h1');
+  assert.equal(M.islesAsymReturnHuntHonorV1(h1, rules), 0);
+  const out = bladeDown(s);
+  assert.equal(out.fault, true); assert.equal(out.honor, 0);
+});
+
+test('sans returnHuntHonor dans les données, aucun bonus', () => {
+  const bare = structuredClone(rules); delete bare.asymmetric.match.returnHuntHonor;
+  const h1 = startWithMarks(3).players.find(p => p.id === 'h1');
+  assert.equal(M.islesAsymReturnHuntHonorV1(h1, bare), 0);
+  assert.equal(M.islesAsymReturnHuntHonorV1({...h1, side: 'yautja'}, rules), 0);
+});
+
+test('les marques passent le siège, la salle d’attente et l’instantané, plafonnées à la réception', () => {
+  const seat = M.islesRoomModesParseV1('asymSeat', {from: 'h1', role: 'argos', ready: true, marks: 50}, rules);
+  assert.equal(seat.marks, X.returnMarkMax);
+  assert.equal('marks' in M.islesRoomModesParseV1('asymSeat', {from: 'h1', role: 'argos', ready: true}, rules), false);
+  const match = startWithMarks(2);
+  const snap = M.islesAsymSnapOfV1(match);
+  const forged = {...snap, players: snap.players.map(p => p.id === 'h1' ? {...p, marks: 40} : p)};
+  const got = M.islesRoomModesParseV1('asymSnap', {from: 'y', match: 1, seq: 1, exit: {x: 0, z: 0}, state: forged}, rules);
+  assert.equal(got.state.players.find(p => p.id === 'h1').marks, X.returnMarkMax);
+  assert.equal(M.islesRoomModesParseV1('asymSnap', {from: 'y', match: 1, seq: 1, exit: {x: 0, z: 0}, state: snap}, rules).state.players.find(p => p.id === 'h1').marks, 2);
+  let lobby = M.createIslesAsymLobbyV1(rules);
+  lobby = M.islesAsymSeatV1(lobby, rules, {from: 'h1', role: 'argos', ready: false, marks: 1});
+  assert.equal(M.islesRoomModesParseV1('asymLobby', {from: 'y', lobby}, rules).lobby.seats[0].marks, 1);
+});

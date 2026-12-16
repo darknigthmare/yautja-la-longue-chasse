@@ -33,11 +33,13 @@ Tests existants relus : `tests/isles-infestation-*.test.mjs` (16 fichiers), `tes
 | I5 | « Nuit du Semis » : la fiche Infestation la dit validée telle quelle (section 2) | `ISLES_INFESTATION_20261213.md` | — |
 | O1, O2 | **Mort dans le monde** pendant une manche (chute, eau, bête, armée) : le client du joueur le dit une fois au doyen (`asymFall`), qui le met à terre sans trophée, sans honneur et sans faute. Un humain mort : le yautja gagne quand plus aucun humain n'est debout ; un yautja mort : les humains gagnent quand plus aucun yautja n'est debout | `islesAsymFallV1`, message `asymFall` (contrôlé, porte de débit), `asymSync` | `asymmetric.match.minIntervalMs.asymFall` |
 | O3 | Le joueur humain d'une manche **se voit lui-même** en « unité tactique » ARGOS, comme les autres le voient | entité `me` de `IslesModeV1.tsx` | — |
-| O5 | **Marques de retour** : un humain rendu et épargné jusqu'à la fin d'une manche (en jeu, couteau jamais dégainé) gagne une marque (au plus 3). Sa prochaine manche jouée comme humain et gagnée par les humains rapporte `returnWinHonor` (50) par marque ; perdue, les marques s'effacent ; un abandon ne change rien ; joué en yautja, elles attendent | `islesAsymReturnV1`, `finish` de `asymSync` | `asymmetric.match.returnMarkMax`, `returnWinHonor` |
+| O5 | **Marques de retour** : un humain rendu et épargné jusqu'à la fin d'une manche (en jeu, couteau jamais dégainé) gagne une marque (au plus 3). Sa prochaine manche jouée comme humain et gagnée par les humains rapporte `returnWinHonor` (50) par marque ; perdue, les marques s'effacent ; un abandon ne change rien ; joué en yautja, elles attendent. **La récompense va aux deux camps** (décision de l'utilisateur) : le yautja qui prend le trophée d'un humain **armé** revenu avec N marques gagne `returnHuntHonor` (25) × N d'honneur en plus ; l'humain rendu et désarmé ne rapporte rien (pas de trophée sur un désarmé). Les marques sont annoncées avec le siège (`asymSeat.marks`, facultatif), plafonnées par le doyen à `returnMarkMax`, puis portées par le siège, le joueur de la manche et les instantanés | `islesAsymReturnV1`, `islesAsymMarksOfV1`, `islesAsymReturnHuntHonorV1` (appelé par `islesAsymHitV1`), `finish` et `apply` de `asymSync` | `asymmetric.match.returnMarkMax`, `returnWinHonor`, `returnHuntHonor` |
 
 Sauvegarde : un seul champ additif, `asymReturnV1` (entier 1 à 9, absent sinon) dans `yautja.isles.profile.v1`
 (`islesSaveV1.ts`). Les crânes du foyer utilisent les champs existants (`trophies`, `infestationBestiaryV1`,
-`infestationRitesClosedV1`). Le protocole de salle reste au numéro 1 : un client sans le lot V ignore `asymFall`.
+`infestationRitesClosedV1`). Le protocole de salle reste au numéro 1 : un client sans le lot V ignore `asymFall`. Le champ
+`marks` (siège, joueur de manche, instantané) est facultatif et absent à zéro : un ancien client l'ignore, et le doyen ne
+croit jamais plus de `returnMarkMax` marques (le nombre reste déclaré par le profil du joueur, sans preuve possible côté doyen).
 
 ## 3. Vérifications
 
@@ -57,10 +59,10 @@ Sauvegarde : un seul champ additif, `asymReturnV1` (entier 1 à 9, absent sinon)
    plusieurs humains jouent, la manche continue tant qu'un humain reste debout (règle existante `trophiesToWin` inchangée).
    Le code du clan est gardé : abattre un humain rendu et désarmé reste une faute qui donne la victoire aux humains. **À valider.**
 2. **Symétrie** : un yautja mort dans le monde compte comme « yautja tué » (victoire des humains, texte `yautja-abattus`). **À valider.**
-3. **« L'humain peut revenir plus tard pour une plus grosse récompense »** est lu comme une récompense **pour l'humain** :
-   marques de retour gardées par son profil, payées à sa prochaine manche gagnée comme humain (50 d'honneur par marque, 3 au
-   plus), perdues s'il perd. Autre lecture possible : un trophée plus digne pour le yautja qui le reprend plus tard (non fait :
-   il faudrait annoncer les marques dans la salle d'attente, donc changer le protocole). **À valider, avec les valeurs.**
+3. **« L'humain peut revenir plus tard pour une plus grosse récompense »** : **décidé, la récompense va aux deux camps.**
+   L'humain garde ses marques de retour (profil), payées à sa prochaine manche gagnée comme humain (50 d'honneur par marque,
+   3 au plus), perdues s'il perd ; le yautja qui prend le trophée de cet humain armé gagne 25 d'honneur de plus par marque.
+   Seules les valeurs (`returnWinHonor`, `returnHuntHonor`, `returnMarkMax`) restent à régler en jeu.
 4. **Reprise par le joueur suivant** : gardée telle quelle (reprise si le dernier instantané a moins de 3 s, sinon manche
    annulée ; le couteau caché connu du seul doyen parti est perdu). Une reprise systématique ou la transmission du couteau
    demanderaient un changement de protocole. **À valider.**
