@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-15T15:16:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "e9b65f29925812665af07377f59ccba1bf6bd06d",
+  "sourceTree": "deb4a2c1cd1ab8658e843c8c4e625ae85a7a30eb",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9223,
+    "entryBytes": 3618584574,
+    "bytes": 1779114,
+    "gitBlob": "75f500bd09ea657099c1f24e75c1080288e40fb4",
+    "sha256": "a546ccd2bb15b6f9f885e9634d5b95808fe159c43718f0a0a88d2c62c9722b68"
+  },
+  "officialProduction": {
+    "workflowRunId": 49569306019,
+    "jobId": 152630149452,
+    "artifactId": 16895699382,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-e9b65f29/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described f915b420"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "f915b4207ba576a8a69b3d85073a2eef06ef71e8",
+    "inventoryGitBlob": "b0b67b3fe6f8704717e0086d87826b5de335f818",
+    "changedRows": 3,
+    "unchangedRows": 9220,
+    "added": 0,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-f915b420/",
+  "sourceChanges": "The Isles V277 frame scheduler drains the network queue before the next frame and the multiclient join no longer waits for the Playwright epilogue. 0 inventory rows are new, 3 change, 0 are removed.",
+  "publicationChanges": "Review and inventory only. No change to the reviewed inputs.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  },
+  "targetedGameplayEvidence": {
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
+  }
+}
