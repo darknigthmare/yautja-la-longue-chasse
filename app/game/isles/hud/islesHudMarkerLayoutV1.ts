@@ -141,8 +141,8 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
 }
 
 /** Selector of the fixed HUD panels the world markers keep off (inside the play root): top bar, drawer rail and open drawers,
- * Bible toggle, contextual mission cards, prompts, and the Bio-mask groups (compass and objective, vitals, weapon). */
+ * Bible toggle, contextual mission cards, prompts, the Bio-mask groups (compass and objective, vitals, weapon), its banner and notices. */
 export const ISLES_HUD_MARKER_PANELS_V1 = [
   "header", "[data-isles-hud-rail] button", "details[open]", "[data-isles-suite-toggle]", "[data-isles-hud-context-stack] > *",
-  "footer [role=status] > *", "[data-isles-hud-v1] [data-group]",
+  "footer [role=status] > *", "[data-isles-hud-v1] [data-group]", "[data-isles-hud-banner]", "[data-isles-hud-notices] > *",
 ].join(",");
