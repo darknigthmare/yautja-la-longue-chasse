@@ -79,6 +79,8 @@ export const ISLES_HUD_MARKERS_V1 = Object.freeze({
   collapseEdgePixels: 72,
   /** Size (square) of an edge chevron box: the chip (its mark and a count « ×N ») and its chevron fit inside. */
   edgeSize: 46,
+  /** ISLES-LOT-Y: pixels kept between an edge chevron and the labels or the other chevrons; it slides along its side to keep them. */
+  edgeSpacing: 6,
   /** Width estimate of a character before the label is measured: names, then the upper-case spaced biomask states. */
   charWidth: 6.4,
   stateCharWidth: 8.4,

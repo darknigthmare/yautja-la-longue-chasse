@@ -5,7 +5,9 @@
  * - every marker stays whole inside the safe frame (`margin` from each edge, under `top`) and off the fixed HUD panels;
  * - a mark allowed at the edge (a biomask state) whose point is outside the safe frame becomes a chevron on the frame,
  *   pointing from the screen centre toward its point, never a cut word;
- * - marks of the same kind (same `group`) close to each other merge into one, with a count.
+ * - marks of the same kind (same `group`) close to each other merge into one, with a count;
+ * - ISLES-LOT-Y: an edge chevron keeps `edgeSpacing` from the labels and from the other chevrons by sliding along its side
+ *   (the labels keep their places); one that finds no free place on its side is hidden, never drawn over another marker.
  */
 
 /** A rectangle in screen pixels (a fixed HUD panel). */
@@ -34,6 +36,8 @@ export interface IslesPlacedEdgeV1 { kind: "edge"; id: string; text: string; ton
 export interface IslesMarkerLayoutOptionsV1 {
   width: number; height: number; top: number; margin: number; panelGap: number;
   labelHeight: number; gap: number; maxShift: number; collapsePixels: number; collapseEdgePixels: number; edgeSize: number;
+  /** ISLES-LOT-Y: pixels kept between an edge chevron and the labels or the other chevrons (0 when absent). */
+  edgeSpacing?: number;
   /** Fixed HUD panels, in the same pixels. */
   panels: readonly IslesHudRectV1[];
   /** Width of a label box (measured or estimated). */
@@ -135,14 +139,35 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
   }
   // Edge chevrons: placed on the frame, then merged by group along it.
   const atEdge = edgeMarks.map(mark => ({...mark, ...islesEdgePointV1(mark.x, mark.y, options)}));
-  const edges = collapseIslesMarksV1(atEdge, collapseEdgePixels).map(({mark, count}): IslesPlacedEdgeV1 =>
-    ({kind: "edge", id: mark.id, text: count > 1 ? "×" + count : "", tone: mark.tone, x: mark.x, y: mark.y, angle: mark.angle, count}));
+  // ISLES-LOT-Y: then each chevron, in priority order, slides along its side to the nearest place free of the panels, of the
+  // labels and of the chevrons already placed (with `edgeSpacing`); without one it is hidden.
+  const spacing = options.edgeSpacing ?? 0, half = options.edgeSize / 2, edges: IslesPlacedEdgeV1[] = [], taken: IslesHudRectV1[] = [];
+  const left = margin + half, right = width - margin - half, upper = frameTop + half, lower = height - margin - half;
+  const square = (x: number, y: number): IslesHudRectV1 => ({left: x - half, top: y - half, right: x + half, bottom: y + half});
+  const near = placed.map(p => inflate(p, spacing));
+  const clear = (x: number, y: number) => { const b = square(x, y);
+    return !solid.some(p => overlaps(b, p)) && !near.some(p => overlaps(b, p)) && !taken.some(p => overlaps(b, p)); };
+  for (const {mark, count} of collapseIslesMarksV1(atEdge, collapseEdgePixels)) {
+    const vertical = Math.abs(mark.x - left) < 0.5 || Math.abs(mark.x - right) < 0.5, lo = vertical ? upper : left, hi = vertical ? lower : right;
+    const start = vertical ? mark.y : mark.x, at = (v: number): [number, number] => vertical ? [mark.x, v] : [v, mark.y];
+    let spot: [number, number] | null = clear(...at(start)) ? at(start) : null;
+    for (let d = 2; spot === null && (start - d >= lo || start + d <= hi); d += 2) {
+      if (start - d >= lo && clear(...at(start - d))) spot = at(start - d);
+      else if (start + d <= hi && clear(...at(start + d))) spot = at(start + d);
+    }
+    if (spot === null) { hidden.push(mark.id); continue; }
+    taken.push(inflate(square(...spot), spacing));
+    edges.push({kind: "edge", id: mark.id, text: count > 1 ? "×" + count : "", tone: mark.tone, x: spot[0], y: spot[1], angle: mark.angle, count});
+  }
   return {labels, edges, hidden};
 }
 
 /** Selector of the fixed HUD panels the world markers keep off (inside the play root): top bar, drawer rail and open drawers,
- * Bible toggle, contextual mission cards, prompts, the Bio-mask groups (compass and objective, vitals, weapon), its banner and notices. */
+ * Bible toggle, contextual mission cards, prompts, the Bio-mask groups (compass and objective, vitals, weapon), its banner and notices,
+ * and (ISLES-LOT-Y) the decorative glyph rows of the visor. */
 export const ISLES_HUD_MARKER_PANELS_V1 = [
   "header", "[data-isles-hud-rail] button", "details[open]", "[data-isles-suite-toggle]", "[data-isles-hud-context-stack] > *",
   "footer [role=status] > *", "[data-isles-hud-v1] [data-group]", "[data-isles-hud-banner]", "[data-isles-hud-notices] > *",
+  // ISLES-LOT-Y: the decorative glyph rows of the visor, on the left and right sides of the frame.
+  "[data-isles-hud-glyphs]",
 ].join(",");

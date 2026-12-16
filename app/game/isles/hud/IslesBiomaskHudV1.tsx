@@ -120,8 +120,8 @@ export function IslesBiomaskHudV1({hud, presentation, cloakMax, accessibility}: 
     {lens && <div className={styles.lens} data-tint={tint} data-jammed={hud.reverse?.jammed ? "true" : "false"} aria-hidden="true"/>}
     {lens && <div className={styles.visor} data-isles-hud-visor aria-hidden="true">
       <i className={styles.corner}/><i className={styles.corner}/><i className={styles.corner}/><i className={styles.corner}/>
-      <span className={styles.glyphRow} data-side="left"><b/><b/><b/><b/><b/></span>
-      <span className={styles.glyphRow} data-side="right"><b/><b/><b/><b/><b/></span>
+      <span className={styles.glyphRow} data-side="left" data-isles-hud-glyphs><b/><b/><b/><b/><b/></span>
+      <span className={styles.glyphRow} data-side="right" data-isles-hud-glyphs><b/><b/><b/><b/><b/></span>
       <span className={styles.reticle} data-mode={iso ? "ring" : "fine"}><i/><i/><i/><i/></span>
     </div>}
     {(critical || pulse) && <div className={styles.edge} data-critical={critical ? "true" : "false"} data-pulse={pulse ? "true" : "false"} aria-hidden="true"/>}
