@@ -227,6 +227,9 @@ try{
   // be slower, so one public flash may be consumed before any completed render. Only after the
   // witness proves that miss on a completed render, and the sender's own pulse has ended, is a
   // new public KeyL edge issued. Same single 45 s budget; the latch condition is unchanged.
+  // Game-side QA hook, this step only: the sender leaves the shared software GPU to the witness page for the one
+  // image after it publishes a new flash pulse (islesQaFlashYieldV277). Pulse, budget and latch are unchanged.
+  assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(true)),true);
   const opticsDeadline=Date.now()+45000,opticsLeft=()=>({timeout:Math.max(1,opticsDeadline-Date.now())});let opticsAttempts=0;
   for(;;){
     assert.equal(await b.evaluate(()=>window.__islesRuntimeTraceV272.armOptics('second-cloaked-flash','remote')),true);opticsAttempts++;await key(a,'press','KeyL');
@@ -234,6 +237,7 @@ try{
     if(await b.evaluate(()=>window.__islesRuntimeTraceV272.observedOptics().includes('second-cloaked-flash')))break;
     await a.waitForFunction(()=>window.__islesV1.face().maskFlashAt<0,null,opticsLeft());
   }
+  assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(false)),false);
   const optics=await b.evaluate(()=>window.__islesRuntimeTraceV272.observations().find(item=>item.name==='second-cloaked-flash'));
   await shot(b,'07b-remote-cloaked-lenses');
   check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,pulseObservedAt:optics.state,publicFlashes:opticsAttempts,unrenderedFlashes:opticsAttempts-1,scope:'Active optical telemetry latched after a real update; the separately timed scene capture may follow the pulse. Not an isolated pixel-difference certification.'});
