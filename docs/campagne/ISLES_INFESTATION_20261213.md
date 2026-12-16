@@ -24,6 +24,9 @@ Le mode à part se rejoue autant qu'on veut : il met en scène le rite, il n'ajo
 
 ## 2. Entrée proposée pour la Bible — « La Nuit du Semis »
 
+**Validée telle quelle par l'utilisateur (décision relevée au lot V, 16 décembre 2026, Story ISLES-LOT-V)** : le jour, le
+nom, le rang et l'absence d'année restent ceux ci-dessous ; l'île du rite reste au choix.
+
 > **Nuit du Semis — 13 décembre, présent fixe (années 2020).** Le clan jouable tient une fois sur l'archipel le rite du
 > Semis. Un engin semeur du clan, largué en capsule, roule sur une île et dépose des œufs sur sa route. Les chasseurs
 > le suivent sans jamais le toucher et purgent tout ce qui naît de lui. L'île est purgée avant l'aube du dernier
@@ -95,7 +98,9 @@ Dans la fiction, un foyer est un reste : un œuf qu'un engin d'essai du clan a l
   ne donne d'effet à la saison ; le foyer prend désormais la saison du monde (le mode à part garde celle choisie au
   menu) et la porte dans les réglages de la partie, prête pour une règle future.
 - **Tests** : `tests/isles-infestation-kit-chronology-v1.test.mjs`, `-core-`, `-play-`, `-room-`, `-free-hunt-`.
-- **Non fait** : pas de capture navigateur (HUD, fin à l'aube, chronologie).
+- **Non fait** : pas de capture de la chronologie. Le HUD du foyer et sa fin à l'aube ont été capturés au lot V
+  (`production/qa/evidence/isles-lot-v-20261216/`), qui ajoute aussi les crânes du foyer purgé pour le vaisseau et le
+  carnet ([lot V](ISLES_LOT_V_INFESTATION_DUEL_20261216.md)).
 
 ## 4. Équipement du rite (réponse 44)
 
