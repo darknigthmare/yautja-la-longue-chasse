@@ -1,0 +1,59 @@
+{
+  "story": "ISLES-LOT-V",
+  "startedAt": "2026-12-16T06:51:13.730Z",
+  "viewport": "960x540@1",
+  "steps": [
+    {
+      "name": "chasse-libre",
+      "profile": {
+        "trophies": 0,
+        "asymReturnV1": null,
+        "closed": 0
+      },
+      "file": "01-chasse-libre-corps-du-chasseur.png"
+    },
+    {
+      "name": "foyer-force-de-nuit",
+      "event": {
+        "eggs": 3,
+        "capped": false,
+        "island": "verdant",
+        "seeder": {
+          "phase": "orbit",
+          "x": 28722.44169343263,
+          "z": 41892.01880755834,
+          "heading": 0,
+          "timer": 1.9500000000000215,
+          "reserve": 36,
+          "lays": 0,
+          "interval": 0,
+          "targetX": 28722.44169343263,
+          "targetZ": 41892.01880755834
+        },
+        "eggsOnIsland": 0,
+        "outcome": null
+      },
+      "hudNodes": 0,
+      "file": "02-foyer-de-nuit-hud.png"
+    },
+    {
+      "name": "foyer-a-l-aube",
+      "event": null,
+      "gone": true,
+      "log": [
+        "Un dealer tient le coin d'une rue de Richou.",
+        "trafic attaqué : vous êtes parti avant la fin.",
+        "attaque de punks : vous êtes parti avant la fin.",
+        "L’aube se lève : le foyer s’est éteint, il n’en reste rien."
+      ],
+      "file": "03-foyer-eteint-a-l-aube.png"
+    },
+    {
+      "name": "champs-additifs-du-profil",
+      "asymReturnV1": 2
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel). Seuls les crochets QA (window.__islesV1) sont utilisés.",
+  "finishedAt": "2026-12-16T06:51:46.495Z"
+}

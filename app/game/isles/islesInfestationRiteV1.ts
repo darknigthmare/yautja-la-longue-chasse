@@ -246,3 +246,22 @@ export function islesInfestationWornLabelsV1(worn: IslesInfestationWornV1 | unde
     return cosmetic ? [cosmetic.label] : [];
   });
 }
+
+/** Lot V (Story ISLES-LOT-V; docs/campagne/ISLES_LOT_V_INFESTATION_DUEL_20261216.md): the spoils of a nest of the free hunt
+ * that the hunter purged. Its honour is credited as before by the mode; this adds what the rite of the menu already gave and
+ * the nest did not: one trophy per form killed, for the ship's trophy room (`profile.trophies`, its place the island of the
+ * nest), and the skull taken in the bestiary of the mask. Nothing for a nest lost or gone at dawn, nothing twice for one run
+ * (`infestationRitesClosedV1`). No career, no cosmetics: those stay the rite's (the nest is not the rite). */
+export function islesInfestationOutbreakSpoilsV1<P extends IslesInfestationRiteProfileV1>(profile: P, run: {runId: string; ledger: InfestationLedgerV1; purged: boolean;
+  place: string; worldSeconds: number}, options: {labelOf: (formId: string) => string; rules?: InfestationRewardRulesV1}): {profile: P; trophies: IslesTrophyV1[]} {
+  const rules = options.rules ?? ISLES_INFESTATION_REWARD_RULES_V1;
+  const closed = Array.isArray(profile.infestationRitesClosedV1) ? profile.infestationRitesClosedV1 : [];
+  if (!run.purged || !run.runId || closed.includes(run.runId)) return {profile, trophies: []};
+  const forms = Object.entries(run.ledger.trophies ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const trophies = forms.map(([formId, template], index) => islesInfestationRiteTrophyV1(rules, formId, template, options.labelOf(formId), run.place, run.worldSeconds, run.runId, index));
+  const before = islesInfestationBestiaryOfV1(profile);
+  let bestiary = before;
+  for (const [formId] of forms) bestiary = recordInfestationBestiaryV1(bestiary, rules, formId, "trophy", run.worldSeconds);
+  return {trophies, profile: {...profile, trophies: [...profile.trophies, ...trophies], infestationRitesClosedV1: [...closed, run.runId].slice(-ISLES_INFESTATION_RITES_REMEMBERED_V1),
+    ...(bestiary !== before || profile.infestationBestiaryV1 !== undefined ? {infestationBestiaryV1: bestiary} : {})}};
+}
