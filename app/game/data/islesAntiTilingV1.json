@@ -3,7 +3,7 @@
   "quality": "high",
   "levels": {
     "off": {"code": 0, "fetches": 1},
-    "low": {"code": 1, "fetches": 2},
+    "low": {"code": 1, "fetches": 4},
     "high": {"code": 2, "fetches": 6}
   },
   "hex": {"cellsPerRepeat": 1.6, "blendExponent": 5, "rotate": true},
