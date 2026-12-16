@@ -1,0 +1,171 @@
+{
+  "story": "ISLES-LOT-Y",
+  "phase": "apres",
+  "base": "HEAD",
+  "startedAt": "2026-12-16T09:46:58.301Z",
+  "scenes": [
+    {
+      "scene": "Calder 4.1, quatorze personnes en fouille (quatre proches, dix sur un anneau de 36-46 m)",
+      "viewport": "960x540",
+      "placed": 14,
+      "file": "apres-chevrons-960x540.jpg",
+      "counts": {
+        "markers": 2,
+        "chevrons": 2,
+        "overlapping": 0,
+        "tooClose": 0,
+        "overGlyphs": 0,
+        "overPanels": 0
+      },
+      "markers": [
+        {
+          "text": "×2",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            7,
+            330,
+            59,
+            352
+          ]
+        },
+        {
+          "text": "×3",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            901,
+            124,
+            953,
+            146
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "Scène fixe (disposition de la phase, panneaux mesurés dans la page)",
+      "viewport": "960x540",
+      "counts": {
+        "labels": 4,
+        "chevrons": 5,
+        "hidden": 8,
+        "overlapping": 0,
+        "tooClose": 0,
+        "overGlyphs": 0,
+        "overPanels": 0
+      }
+    },
+    {
+      "scene": "Calder 4.1, quatorze personnes en fouille (quatre proches, dix sur un anneau de 36-46 m)",
+      "viewport": "1920x1080",
+      "placed": 14,
+      "file": "apres-chevrons-1920x1080.jpg",
+      "counts": {
+        "markers": 4,
+        "chevrons": 1,
+        "overlapping": 0,
+        "tooClose": 0,
+        "overGlyphs": 0,
+        "overPanels": 0
+      },
+      "markers": [
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            1590,
+            815,
+            1673,
+            834
+          ]
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            71,
+            717,
+            154,
+            735
+          ]
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            1828,
+            409,
+            1910,
+            427
+          ]
+        },
+        {
+          "text": "×2",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            1861,
+            364,
+            1913,
+            386
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "Scène fixe (disposition de la phase, panneaux mesurés dans la page)",
+      "viewport": "1920x1080",
+      "counts": {
+        "labels": 4,
+        "chevrons": 10,
+        "hidden": 4,
+        "overlapping": 0,
+        "tooClose": 0,
+        "overGlyphs": 0,
+        "overPanels": 0
+      }
+    },
+    {
+      "scene": "Infestation, panneau du mode",
+      "viewport": "960x540",
+      "file": "apres-infestation-960x540.jpg",
+      "panel": {
+        "box": [
+          506,
+          114,
+          872,
+          436
+        ],
+        "inside": true,
+        "overTabs": 0,
+        "overBible": 0,
+        "overHudGroups": 1,
+        "overTopBar": 0
+      }
+    },
+    {
+      "scene": "Infestation, panneau du mode",
+      "viewport": "1920x1080",
+      "file": "apres-infestation-1920x1080.jpg",
+      "panel": {
+        "box": [
+          1466,
+          639,
+          1832,
+          976
+        ],
+        "inside": true,
+        "overTabs": 0,
+        "overBible": 0,
+        "overHudGroups": 0,
+        "overTopBar": 0
+      }
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel). Seuls les crochets QA (window.__islesV1) sont utilisés ; qaSearchers place des gens en fouille autour du chasseur.",
+  "finishedAt": "2026-12-16T09:48:02.675Z"
+}
