@@ -7,7 +7,8 @@
  *   pointing from the screen centre toward its point, never a cut word;
  * - marks of the same kind (same `group`) close to each other merge into one, with a count;
  * - ISLES-LOT-Y: an edge chevron keeps `edgeSpacing` from the labels and from the other chevrons by sliding along its side
- *   (the labels keep their places); one that finds no free place on its side is hidden, never drawn over another marker.
+ *   (the labels keep their places); one that finds no free place on its side joins a chevron of the same kind it touches
+ *   (its count grows), or else is hidden, never drawn over another marker nor mixed with another kind.
  */
 
 /** A rectangle in screen pixels (a fixed HUD panel). */
@@ -140,8 +141,8 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
   // Edge chevrons: placed on the frame, then merged by group along it.
   const atEdge = edgeMarks.map(mark => ({...mark, ...islesEdgePointV1(mark.x, mark.y, options)}));
   // ISLES-LOT-Y: then each chevron, in priority order, slides along its side to the nearest place free of the panels, of the
-  // labels and of the chevrons already placed (with `edgeSpacing`); without one it is hidden.
-  const spacing = options.edgeSpacing ?? 0, half = options.edgeSize / 2, edges: IslesPlacedEdgeV1[] = [], taken: IslesHudRectV1[] = [];
+  // labels and of the chevrons already placed (with `edgeSpacing`); without one it joins a touching chevron of its group, or is hidden.
+  const spacing = options.edgeSpacing ?? 0, half = options.edgeSize / 2, edges: IslesPlacedEdgeV1[] = [], taken: IslesHudRectV1[] = [], groups: (string | undefined)[] = [];
   const left = margin + half, right = width - margin - half, upper = frameTop + half, lower = height - margin - half;
   const square = (x: number, y: number): IslesHudRectV1 => ({left: x - half, top: y - half, right: x + half, bottom: y + half});
   const near = placed.map(p => inflate(p, spacing));
@@ -155,8 +156,14 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
       if (start - d >= lo && clear(...at(start - d))) spot = at(start - d);
       else if (start + d <= hi && clear(...at(start + d))) spot = at(start + d);
     }
-    if (spot === null) { hidden.push(mark.id); continue; }
-    taken.push(inflate(square(...spot), spacing));
+    if (spot === null) {
+      const host = mark.group === undefined ? -1 : taken.findIndex((t, i) => groups[i] === mark.group && overlaps(square(mark.x, mark.y), t));
+      if (host < 0) { hidden.push(mark.id); continue; }
+      const joined = edges[host].count + count;
+      edges[host] = {...edges[host], count: joined, text: "×" + joined};
+      continue;
+    }
+    taken.push(inflate(square(...spot), spacing)); groups.push(mark.group);
     edges.push({kind: "edge", id: mark.id, text: count > 1 ? "×" + count : "", tone: mark.tone, x: spot[0], y: spot[1], angle: mark.angle, count});
   }
   return {labels, edges, hidden};

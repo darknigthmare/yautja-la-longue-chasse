@@ -101,3 +101,15 @@ test("the layout stays deterministic", () => {
   const o = options(), marks = [...LABELS, ...RING];
   assert.deepEqual(M.layoutIslesWorldMarkersV1(marks, o), M.layoutIslesWorldMarkersV1(marks, o));
 });
+
+test("a chevron with no free place joins a touching chevron of its own kind (its count grows)", () => {
+  // A side 104 px long (centres 63 to 167) holds two chevrons; the third of a kind already placed there merges, the third of another kind is hidden.
+  const o = options({panels: [], height: 200, collapseEdgePixels: 0});
+  const same = M.layoutIslesWorldMarkersV1([odd(0, -300, 100), odd(1, -300, 100), mark("s", -300, 100, {visible: false, group: odd(0, 0, 0).group})], o);
+  assert.equal(same.hidden.length, 0);
+  assert.equal(same.edges.reduce((n, e) => n + e.count, 0), 3);
+  const joined = same.edges.find(e => e.count === 2);
+  assert.ok(joined && joined.text === "×2" && joined.id === "m0");
+  const other = M.layoutIslesWorldMarkersV1([odd(0, -300, 100), odd(1, -300, 100), odd(2, -300, 100)], o);
+  assert.deepEqual(other.hidden, ["m2"]);
+});
