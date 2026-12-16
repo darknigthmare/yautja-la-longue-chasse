@@ -85,7 +85,7 @@ import saltmarshMapJson from "./data/islesMapSaltmarshV1.json";
 import hollowpineMapJson from "./data/islesMapHollowpineV1.json";
 import calderDocksMapJson from "./data/islesMapCalderDocksV1.json";
 import dustwaterMapJson from "./data/islesMapDustwaterV1.json";
-import {spreadLabelsV1} from "./isles/islesLabelLayoutV1";
+import {ISLES_HUD_MARKER_PANELS_V1,layoutIslesWorldMarkersV1,type IslesHudRectV1} from "./isles/hud/islesHudMarkerLayoutV1";
 import freeRulesJson from "./data/islesFreeHuntV1.json";
 import verdantWorldJson from "./data/islesVerdantWorldV1.json";
 import modelsJson from "./data/islesModelsV1.json";
@@ -313,7 +313,7 @@ import {IslesHudSettingsV1} from "./isles/hud/IslesHudSettingsV1";
 import {useIslesHudPrefsV1} from "./isles/hud/islesHudPrefsV1";
 import {useIslesHudDeviceV2} from "./isles/hud/islesHudDeviceV2";
 import {ISLES_HUD_DRAWERS_V2, islesHudAbilitiesShownV2, islesHudContextCardsV2, islesHudDrawerForCodeV2, islesHudTintV2, toggleIslesHudDrawerV2, type IslesHudDrawerV2} from "./isles/hud/islesHudLayoutV2";
-import {ISLES_HUD_KEYS_V2} from "./isles/hud/islesHudTokensV1";
+import {ISLES_HUD_KEYS_V2,ISLES_HUD_MARKERS_V1} from "./isles/hud/islesHudTokensV1";
 import {createIslesHudFeedV1,islesEnemyStateMarksV1,islesHudFeedSnapshotV1,recordIslesIncomingHitV1,recordIslesOutgoingHitV1,type IslesHudFeedSnapshotV1} from "./isles/hud/islesHudFeedV1";
 import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestationChildTypeV1, islesInfestationHudV1, islesInfestationHunterDiedV1, islesInfestationIslandsV1,
   islesInfestationSaveResumableV1, islesInfestationSessionSaveV1, islesInfestationStartV1, islesInfestationStrikeV1, islesInfestationStruggleV1, islesInfestationTargetsV1,
@@ -5359,8 +5359,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       return list;
     };
 
+    // ISLES-LOT-U: fixed HUD panels the world markers avoid (measured at most every panelRefreshMs) and measured label widths.
+    let markerPanels: IslesHudRectV1[] = [], markerPanelsAt = -Infinity;
+    const markerWidths = new Map<string, number>();
+    const markerWidth = (text: string, tone: string) => markerWidths.get(tone + "|" + text) ?? (tone.startsWith("state-")
+      ? text.length * ISLES_HUD_MARKERS_V1.stateCharWidth + ISLES_HUD_MARKERS_V1.statePadding : text.length * ISLES_HUD_MARKERS_V1.charWidth + ISLES_HUD_MARKERS_V1.padding);
     const labels = () => {
-      const wanted: {id: string; text: string; x: number; y: number; tone: string}[] = [];
+      const wanted: {id: string; text: string; x: number; y: number; tone: string; visible?: boolean; edge?: boolean; group?: string}[] = [];
       const groundMask=islesGroundBiomaskV1(biomask);
       if(groundMask&&Math.hypot(groundMask.x-actor.x,groundMask.z-actor.z)<18){
         const at=scene.project(groundMask.x,groundMask.y+.35,groundMask.z);
@@ -5407,18 +5412,35 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       }
       // ISLES-HUD-AAA: behaviour the online biomask reads on nearby bodies (engaged, searching, wounded).
       for(const mark of islesEnemyStateMarksV1(subjects(),actor,{maskOnline:maskWorn})){const at=scene.project(mark.x,(mark.y??standY(mark.x,mark.z))+2.9,mark.z);
-        if(at.visible)wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state});}
-      // Names never cover each other nor slide under the top bar.
-      const bar = labelLayer.parentElement?.querySelector("header")?.getBoundingClientRect(), layer = labelLayer.getBoundingClientRect();
-      const placed = spreadLabelsV1(wanted, {top: (bar ? bar.bottom - layer.top : 0) + 22, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140,
-        // ISLES-LOT-Q: a marker (« FOUILLE ») is kept whole inside the screen.
-        width: layer.width || undefined, margin: 8});
-      while (labelLayer.children.length < placed.length) labelLayer.appendChild(document.createElement("span"));
+        // ISLES-LOT-U: off screen, the state becomes a chevron on the frame; close states of one kind merge with a count.
+        wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state,visible:at.visible,edge:true,group:"state-"+mark.state+"|"+mark.text});}
+      // Names never cover each other nor slide under the top bar; ISLES-LOT-U: nor leave the safe frame, nor cover a fixed panel.
+      const root = labelLayer.parentElement, layer = labelLayer.getBoundingClientRect(), nowMs = performance.now();
+      if (root && nowMs - markerPanelsAt >= ISLES_HUD_MARKERS_V1.panelRefreshMs) {
+        markerPanelsAt = nowMs;
+        markerPanels = [...root.querySelectorAll(ISLES_HUD_MARKER_PANELS_V1)].map(node => node.getBoundingClientRect())
+          .filter(r => r.width > 0 && r.height > 0).map(r => ({left: r.left - layer.left, top: r.top - layer.top, right: r.right - layer.left, bottom: r.bottom - layer.top}));
+      }
+      const bar = root?.querySelector("header")?.getBoundingClientRect();
+      const layout = layoutIslesWorldMarkersV1(wanted.map(item => ({...item, visible: item.visible ?? true})), {...ISLES_HUD_MARKERS_V1,
+        width: layer.width || window.innerWidth, height: layer.height || window.innerHeight, top: bar ? bar.bottom - layer.top : 0,
+        panels: markerPanels, widthOf: markerWidth});
+      const drawn = [...layout.labels, ...layout.edges];
+      while (labelLayer.children.length < drawn.length) labelLayer.appendChild(document.createElement("span"));
       [...labelLayer.children].forEach((node, i) => {
-        const span = node as HTMLSpanElement, label = placed[i];
+        const span = node as HTMLSpanElement, label = drawn[i];
         if (!label) { span.hidden = true; return; }
         span.hidden = false; span.textContent = label.text; span.dataset.tone = label.tone;
+        if (label.kind === "edge") {
+          span.dataset.edge = "true"; span.style.setProperty("--edge-angle", label.angle.toFixed(0) + "deg");
+          span.style.transform = `translate(${label.x.toFixed(1)}px, ${label.y.toFixed(1)}px) translate(-50%, -50%)`;
+          return;
+        }
+        delete span.dataset.edge;
         span.style.transform = `translate(${label.x.toFixed(1)}px, ${label.y.toFixed(1)}px) translate(-50%, -100%)`;
+        // The real width replaces the estimate from the next frame on (read once per text).
+        const key = label.tone + "|" + label.text;
+        if (!markerWidths.has(key) && span.offsetWidth > 0) { if (markerWidths.size > 400) markerWidths.clear(); markerWidths.set(key, span.offsetWidth); }
       });
     };
 
@@ -5895,6 +5917,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         tide: () => { const island = archipelago?.placeAt(actor.x, actor.z)?.islandId ?? null;
           return {island, ...islesTerrainTideStateV1(natureJson.tides as unknown as IslesTerrainTideRulesV1, island, worldHour())}; },
         events: () => living ? living.events.map(event => ({id: event.rule.id, from: event.from, to: event.to, forced: event.forced})) : [],
+        /** ISLES-LOT-U (QA only): puts the nearest living people at the given offsets (metres) from the hunter, searching for him,
+         * so that the world markers (« Fouille ») and the edge chevrons can be observed. Returns how many were placed. */
+        qaSearchers: (offsets: [number, number][]) => { if (!living) return 0;
+          const list = living.people.people.filter(p => !p.dead).sort((a, b) => Math.hypot(a.x - actor.x, a.z - actor.z) - Math.hypot(b.x - actor.x, b.z - actor.z));
+          offsets.forEach(([dx, dz], i) => { const p = list[i]; if (!p) return; p.x = p.goalX = p.lastX = actor.x + dx; p.z = p.goalZ = p.lastZ = actor.z + dz;
+            p.y = heightAtV1(map, ...tileAtV1(map, p.x, p.z)); p.state = "search"; p.mind = 600; p.timer = 600; });
+          return Math.min(offsets.length, list.length); },
         calm: () => { if (living) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); living.health = armor.maxHealth; living.deadFor = 0; } },
         living: () => living && {honor: living.honor, health: living.health, log: living.log, vehicles: living.vehicles, riding: living.riding, weather: living.weather, hour: worldHour(), stops: living.network.stops, lines: living.network.lines.map(l => ({id: l.id, kind: l.kind, vehicles: l.vehicles}))},
         vehiclesAt: (time: number, x: number, z: number, radius: number) => living ? islesVehiclesAtV1(living.network, time, {x, z, radius}) : [],

@@ -108,5 +108,6 @@ test("LOT-Q D4: a world marker is kept whole inside the screen", async () => {
   assert.equal(right.x, options.width - options.margin - half("FOUILLE"), "pulled in from the right edge");
   assert.equal(middle.x, 480, "a marker inside the screen does not move");
   assert.equal(L.spreadLabelsV1([{text: "A", x: -40, y: 300}], {...options, width: undefined})[0].x, -40, "no width, no clamp");
-  assert.match(await readFile("app/game/IslesModeV1.tsx", "utf8"), /width: layer\.width \|\| undefined, margin: 8\}/);
+  // ISLES-LOT-U: the play layer now lays its markers out with layoutIslesWorldMarkersV1 (safe frame, panels, chevrons).
+  assert.match(await readFile("app/game/IslesModeV1.tsx", "utf8"), /layoutIslesWorldMarkersV1\(wanted\.map/);
 });
