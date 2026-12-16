@@ -91,6 +91,22 @@ Intervalles d’image moyens / p95 en ms (SwiftShader, rendu logiciel sans GPU, 
 | 4.1 Calder | 205 / 433 | 253 / 467 | 229 / 483 | 181 / 400 | 199 / 400 |
 | 14.1 Tallgrass | 208 / 233 | 255 / 317 | 255 / 317 | 214 / 250 | 245 / 300 |
 
+**Réduction du coût (LOD, commit bb57fcf4).** Le jeu construit la grille hexagonale une seule fois, et le grain comme le détail
+s’en servent. Il ne lit plus un échantillon dont le poids passe sous un seuil qui grandit avec la distance (`lod.cutNear` → `lod.cutFar`,
+de `lod.nearMeters` à `lod.farMeters`). Les lectures passent par `textureLod`, et le détail n’est plus lu là où son poids est nul.
+Mesure : Redmesa 1S.1 en 960×540, médiane de trois alternances off/high, fenêtres de 4 s. Rapports :
+`perf-lod-avant-1S.1.json` et `perf-lod-apres-1S.1.json`.
+
+| Vue | off | high | surcoût |
+|---|---|---|---|
+| Sol, avant | 161,5 | 266,7 | +65 % |
+| Sol, après | 211,7 | 284,4 | **+34 %** |
+| Horizon, avant | 112,5 | 107,0 | aucun |
+| Horizon, après | 115,3 | 108,6 | aucun |
+
+Dans cette mesure, la vue horizon ne montre aucun surcoût, ni avant ni après. Le +108 % du premier tableau ne se reproduit pas.
+Le temps `off` varie d’environ 50 ms d’un passage à l’autre : seul le rapport high/off d’un même passage a un sens.
+
 En rendu logiciel, chaque lecture de texture se paie sur le processeur. Un GPU réel absorbe bien mieux six lectures filtrées : il
 faut mesurer sur matériel cible avant de conclure. Si le coût dépasse le budget, passer `quality` à `low`, ou réduire la distance
 de détail (`distance.far`).
