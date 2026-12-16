@@ -274,6 +274,20 @@ export function islesBossChoiceV1(rules: IslesBossesRulesV1, state: IslesBossSta
   return {state: {...state, status: "resolved", choice}, effects};
 }
 
+/** The part a blow goes for (ISLES-RETOUR-DU-CHASSEUR, `parts[].damageTaken` of the boss data): the first part still holding.
+ * A blade blow goes for it only when the data lets the blade damage it (Hale's shoulder gun, Petrov's jammer, Mara's
+ * bracelet); otherwise it lands on the body. A ranged shot always meets the part first, even one immune to it (Mara's
+ * bracelet shrugs plasma off). A status pulse never retargets a part. Unknown definition: the ranged shot keeps meeting the
+ * first live part, the blade the body. */
+export function islesBossHitTargetV1(defParts: readonly IslesBossPartV1[] | undefined, parts: Readonly<Record<string, number>>,
+  weapon: IslesBossWeaponV1, status = false): string | undefined {
+  if (status) return undefined;
+  if (!defParts) return weapon === "plasma" ? Object.entries(parts).find(([, left]) => left > 0)?.[0] : undefined;
+  const part = defParts.find(item => (parts[item.id] ?? 0) > 0);
+  if (!part) return undefined;
+  return weapon === "plasma" || (part.damageTaken[weapon] ?? 0) > 0 ? part.id : undefined;
+}
+
 /** One step of a fight. Order: the clock, the blows given to the boss, the phases, what the boss sees, where it goes, its
  * attacks, the gas; then, while it waits for the choice, a blow finishes it and walking away leaves it to the cold. */
 export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossStateV1, input: IslesBossInputV1, dt: number): IslesBossStepV1 {
