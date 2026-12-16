@@ -253,6 +253,8 @@ async function runBrowser(caseName){
     if(caseName==="crossbolt")await crossbolt({page,wait,key,snapshot,capture,check,observe,report});
     else if(caseName==="burn")await burn({page,wait,key,snapshot,capture,check,observe,fixture,report});
     else await activation({page,wait,key,snapshot,capture,check,observe,fixture});
+    // Lazy model/audio loads started by the scene must finish before leaving, otherwise teardown aborts them (ERR_ABORTED).
+    report.networkSettledBeforeLeave=await native.settled(page);await observe("network-settled-before-leave");
     await page.getByRole("button",{name:"Quitter",exact:true}).click();await wait(()=>!window.__islesV1);
     const campaign=await page.evaluate(()=>{const f=window.__islesPhgV284Fixture;return{unchanged:localStorage.getItem(f.campaignKey)===f.before,active:!!window.__islesV1};});
     assert.equal(campaign.unchanged,true);assert.equal(campaign.active,false);check("leaving destroys the scene without changing the campaign snapshot",campaign);
