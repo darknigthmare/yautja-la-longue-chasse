@@ -8,7 +8,7 @@
  * - marks of the same kind (same `group`) close to each other merge into one, with a count;
  * - ISLES-LOT-Y: an edge chevron keeps `edgeSpacing` from the labels and from the other chevrons by sliding along its side
  *   (the labels keep their places); one that finds no free place on its side joins a chevron of the same kind it touches
- *   (its count grows), or else is hidden, never drawn over another marker nor mixed with another kind.
+ *   (its count grows), or else goes to the « +N » overflow chip of that side, never drawn over another marker.
  */
 
 /** A rectangle in screen pixels (a fixed HUD panel). */
@@ -31,7 +31,22 @@ export interface IslesWorldMarkV1 {
 export interface IslesPlacedLabelV1 { kind: "label"; id: string; text: string; tone: string; x: number; y: number; count: number }
 
 /** An edge chevron: `angle` in degrees, screen axes (0 = right, 90 = down), from the screen centre toward the marks. */
-export interface IslesPlacedEdgeV1 { kind: "edge"; id: string; text: string; tone: string; x: number; y: number; angle: number; count: number }
+export interface IslesPlacedEdgeV1 {
+  kind: "edge"; id: string; text: string; tone: string; x: number; y: number; angle: number; count: number;
+  /** ISLES-LOT-Y: the « +N » overflow chip of a side (its `angle` is the outward normal of the side). */
+  overflow?: true;
+}
+
+/** ISLES-LOT-Y: a side of the safe frame. */
+export type IslesHudSideV1 = "top" | "right" | "bottom" | "left";
+/** ISLES-LOT-Y: the sides in the order their overflow chips are placed. */
+export const ISLES_HUD_SIDES_V1: readonly IslesHudSideV1[] = Object.freeze(["top", "right", "bottom", "left"]);
+
+/**
+ * ISLES-LOT-Y: the chevrons of a side that found no free place, gathered into one « +N » chip at its far end (also drawn in
+ * `edges`). `count` is the number of marks; `tone` and `group` are those of the most severe of them (first in priority order).
+ */
+export interface IslesEdgeOverflowV1 { side: IslesHudSideV1; count: number; tone: string; group?: string; ids: string[]; x: number; y: number }
 
 /** Sizes of the layout; see ISLES_HUD_MARKERS_V1 for their meaning. `top` is the highest label top allowed (bottom of the top bar). */
 export interface IslesMarkerLayoutOptionsV1 {
@@ -45,8 +60,12 @@ export interface IslesMarkerLayoutOptionsV1 {
   widthOf: (text: string, tone: string) => number;
 }
 
-/** What the layer draws: labels and chevrons, plus the ids hidden because no free place was found off the panels. */
-export interface IslesMarkerLayoutV1 { labels: IslesPlacedLabelV1[]; edges: IslesPlacedEdgeV1[]; hidden: string[] }
+/**
+ * What the layer draws: labels and chevrons (with the overflow chips), plus the ids hidden: labels that found no free place
+ * within `maxShift`, and, a degenerate case, the chevrons of a side whose whole length is covered (panels and labels) so that
+ * not even its overflow chip fits.
+ */
+export interface IslesMarkerLayoutV1 { labels: IslesPlacedLabelV1[]; edges: IslesPlacedEdgeV1[]; hidden: string[]; overflow: IslesEdgeOverflowV1[] }
 
 const overlaps = (a: IslesHudRectV1, b: IslesHudRectV1) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 const inflate = (r: IslesHudRectV1, d: number): IslesHudRectV1 => ({left: r.left - d, top: r.top - d, right: r.right + d, bottom: r.bottom + d});
@@ -141,32 +160,62 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
   // Edge chevrons: placed on the frame, then merged by group along it.
   const atEdge = edgeMarks.map(mark => ({...mark, ...islesEdgePointV1(mark.x, mark.y, options)}));
   // ISLES-LOT-Y: then each chevron, in priority order, slides along its side to the nearest place free of the panels, of the
-  // labels and of the chevrons already placed (with `edgeSpacing`); without one it joins a touching chevron of its group, or is hidden.
-  const spacing = options.edgeSpacing ?? 0, half = options.edgeSize / 2, edges: IslesPlacedEdgeV1[] = [], taken: IslesHudRectV1[] = [], groups: (string | undefined)[] = [];
+  // labels and of the chevrons already placed (with `edgeSpacing`); without one it joins a touching chevron of its group, or
+  // goes to the overflow chip of its side.
+  const spacing = options.edgeSpacing ?? 0, half = options.edgeSize / 2;
   const left = margin + half, right = width - margin - half, upper = frameTop + half, lower = height - margin - half;
   const square = (x: number, y: number): IslesHudRectV1 => ({left: x - half, top: y - half, right: x + half, bottom: y + half});
   const near = placed.map(p => inflate(p, spacing));
+  interface Seat { id: string; tone: string; group?: string; rank: number; count: number; side: IslesHudSideV1; x: number; y: number; angle: number }
+  const seats: Seat[] = [], spill = new Map<IslesHudSideV1, Seat[]>();
   const clear = (x: number, y: number) => { const b = square(x, y);
-    return !solid.some(p => overlaps(b, p)) && !near.some(p => overlaps(b, p)) && !taken.some(p => overlaps(b, p)); };
-  for (const {mark, count} of collapseIslesMarksV1(atEdge, collapseEdgePixels)) {
-    const vertical = Math.abs(mark.x - left) < 0.5 || Math.abs(mark.x - right) < 0.5, lo = vertical ? upper : left, hi = vertical ? lower : right;
-    const start = vertical ? mark.y : mark.x, at = (v: number): [number, number] => vertical ? [mark.x, v] : [v, mark.y];
-    let spot: [number, number] | null = clear(...at(start)) ? at(start) : null;
-    for (let d = 2; spot === null && (start - d >= lo || start + d <= hi); d += 2) {
-      if (start - d >= lo && clear(...at(start - d))) spot = at(start - d);
-      else if (start + d <= hi && clear(...at(start + d))) spot = at(start + d);
+    return !solid.some(p => overlaps(b, p)) && !near.some(p => overlaps(b, p)) && !seats.some(t => overlaps(b, inflate(square(t.x, t.y), spacing))); };
+  const sideOf = (x: number, y: number): IslesHudSideV1 => Math.abs(x - left) < 0.5 ? "left" : Math.abs(x - right) < 0.5 ? "right" : Math.abs(y - upper) < 0.5 ? "top" : "bottom";
+  const along = (side: IslesHudSideV1) => side === "left" || side === "right"
+    ? {lo: upper, hi: lower, at: (v: number, fixed: number): [number, number] => [fixed, v]}
+    : {lo: left, hi: right, at: (v: number, fixed: number): [number, number] => [v, fixed]};
+  islesCollapsed: for (const [rank, {mark, count}] of collapseIslesMarksV1(atEdge, collapseEdgePixels).entries()) {
+    const side = sideOf(mark.x, mark.y), {lo, hi, at} = along(side), vertical = side === "left" || side === "right";
+    const start = vertical ? mark.y : mark.x, fixed = vertical ? mark.x : mark.y;
+    const seat = (spot: [number, number]) => { seats.push({id: mark.id, tone: mark.tone, group: mark.group, rank, count, side, x: spot[0], y: spot[1], angle: mark.angle}); };
+    if (clear(...at(start, fixed))) { seat(at(start, fixed)); continue; }
+    for (let d = 2; start - d >= lo || start + d <= hi; d += 2) {
+      if (start - d >= lo && clear(...at(start - d, fixed))) { seat(at(start - d, fixed)); continue islesCollapsed; }
+      if (start + d <= hi && clear(...at(start + d, fixed))) { seat(at(start + d, fixed)); continue islesCollapsed; }
     }
-    if (spot === null) {
-      const host = mark.group === undefined ? -1 : taken.findIndex((t, i) => groups[i] === mark.group && overlaps(square(mark.x, mark.y), t));
-      if (host < 0) { hidden.push(mark.id); continue; }
-      const joined = edges[host].count + count;
-      edges[host] = {...edges[host], count: joined, text: "×" + joined};
-      continue;
-    }
-    taken.push(inflate(square(...spot), spacing)); groups.push(mark.group);
-    edges.push({kind: "edge", id: mark.id, text: count > 1 ? "×" + count : "", tone: mark.tone, x: spot[0], y: spot[1], angle: mark.angle, count});
+    const host = mark.group === undefined ? undefined : seats.find(t => t.group === mark.group && overlaps(square(mark.x, mark.y), inflate(square(t.x, t.y), spacing)));
+    if (host) { host.count += count; continue; }
+    const list = spill.get(side) ?? []; list.push({id: mark.id, tone: mark.tone, group: mark.group, rank, count, side, x: mark.x, y: mark.y, angle: mark.angle}); spill.set(side, list);
   }
-  return {labels, edges, hidden};
+  // Overflow: the chevrons of a side without a place gather into one « +N » chip at the far end of that side (bottom or right
+  // first), placed by the same rules; when the side has no place for it, its lowest-priority chevron joins the overflow.
+  const overflow: IslesEdgeOverflowV1[] = [], chips: IslesPlacedEdgeV1[] = [];
+  const NORMAL: Record<IslesHudSideV1, number> = {top: -90, right: 0, bottom: 90, left: 180};
+  for (const side of ISLES_HUD_SIDES_V1) {
+    const list = spill.get(side);
+    if (!list) continue;
+    const {lo, hi, at} = along(side), fixed = side === "left" ? left : side === "right" ? right : side === "top" ? upper : lower;
+    let spot: [number, number] | null = null;
+    for (;;) {
+      for (let v = hi; spot === null && v >= lo; v -= 2) if (clear(...at(v, fixed))) spot = at(v, fixed);
+      if (spot) break;
+      let worst = -1;
+      seats.forEach((t, i) => { if (t.side === side && t.rank !== Infinity && (worst < 0 || t.rank > seats[worst].rank)) worst = i; });
+      if (worst < 0) break;
+      list.push(...seats.splice(worst, 1));
+    }
+    if (spot === null) { hidden.push(...list.map(t => t.id)); continue; }
+    list.sort((a, b) => a.rank - b.rank);
+    const count = list.reduce((n, t) => n + t.count, 0), lead = list[0];
+    const chip: IslesEdgeOverflowV1 = {side, count, tone: lead.tone, group: lead.group, ids: list.map(t => t.id), x: spot[0], y: spot[1]};
+    overflow.push(chip);
+    // The overflow chip takes the place of the side's next seat, so the chevrons of other sides keep off it.
+    seats.push({id: "overflow:" + side, tone: lead.tone, group: undefined, rank: Infinity, count: 0, side, x: spot[0], y: spot[1], angle: NORMAL[side]});
+    chips.push({kind: "edge", id: "overflow:" + side, text: "+" + count, tone: lead.tone, x: spot[0], y: spot[1], angle: NORMAL[side], count, overflow: true});
+  }
+  const edges: IslesPlacedEdgeV1[] = [...seats.filter(t => t.rank !== Infinity).sort((a, b) => a.rank - b.rank).map((t): IslesPlacedEdgeV1 =>
+    ({kind: "edge", id: t.id, text: t.count > 1 ? "×" + t.count : "", tone: t.tone, x: t.x, y: t.y, angle: t.angle, count: t.count})), ...chips];
+  return {labels, edges, hidden, overflow};
 }
 
 /** Selector of the fixed HUD panels the world markers keep off (inside the play root): top bar, drawer rail and open drawers,
