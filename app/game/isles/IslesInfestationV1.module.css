@@ -5,7 +5,9 @@
 .form label{display:grid;gap:4px;font-size:.85rem;color:#a9bab1}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .saved{color:#d9c24a!important}
-.panel{position:absolute;bottom:64px;right:12px;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 220px);overflow:auto;padding:10px 12px;border-radius:8px;
+/* ISLES-LOT-U: the panel stays inside the safe frame, left of the drawer rail (68 px + gap) and above the Bible toggle, the
+ * vitals and the weapon block; it scrolls rather than covering them. */
+.panel{position:absolute;bottom:104px;right:88px;width:min(340px,calc(100vw - 112px));max-height:calc(100vh - 240px);overflow:auto;padding:10px 12px;border-radius:8px;
   border:1px solid rgba(185,212,58,.35);background:rgba(12,14,10,.84);color:#e7efe9;display:grid;gap:4px;font-size:12px;pointer-events:auto}
 .panel h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9d43a}
 .count{margin:0;font-size:13px}
