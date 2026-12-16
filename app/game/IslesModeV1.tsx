@@ -94,7 +94,7 @@ import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingBaseJson from "./data/islesLivingWorldV1.json";
 import meteoSaisonsJson from "./data/islesMeteoSaisonsV1.json";
-import {createIslesFilV1, exportIslesFilV1, ISLES_FIL_RULES_V1, islesFilVueV1, stepIslesFilV1, type IslesFilEvenementV1, type IslesFilVueV1} from "./isles/islesFilDeChasseV1";
+import {createIslesFilV1, exportIslesFilV1, ISLES_FIL_RULES_V1, islesFilDenouementDuV1, islesFilVueV1, stepIslesFilV1, type IslesFilEvenementV1, type IslesFilVueV1} from "./isles/islesFilDeChasseV1";
 import {IslesFilDeChassePanelV1} from "./isles/IslesFilDeChassePanelV1";
 import lieuxMobilierJson from "./data/islesLieuxMobilierV1.json";
 import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxMobilierV1";
@@ -151,7 +151,7 @@ import {createIslesMissionStateV1, islesMissionBossV1, islesMissionPointV1, isle
 import huntJson from "./data/islesArchipelagoHuntV1.json";
 import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
   islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
-  islesHuntSourcesV1, islesHuntViewV1, type IslesHuntRulesV1, type IslesHuntViewV1} from "./isles/islesArchipelagoHuntV1";
+  islesHuntSourcesV1, islesHuntViewV1, type IslesHuntRulesV1, type IslesHuntSourcesV1, type IslesHuntViewV1} from "./isles/islesArchipelagoHuntV1";
 import {ISLES_UNDERGROUND_REACH_V1, islesSouterrainsV2NetworksV1, islesUndergroundPlacesV1} from "./isles/islesUndergroundRegistryV1";
 import souterrainsV2Json from "./data/islesSouterrainsV2.json";
 import {islesSouterrainFloodV2, type IslesSouterrainsRulesV2} from "./isles/islesSouterrainsV2";
@@ -298,7 +298,8 @@ import {ISLES_SUITE2_RULES_V1, createIslesSuite2RespawnV1, islesSuite2IsSeasonFa
 import type {IslesSeasonEventsRulesV1} from "./isles/islesSeasonEventsV1";
 import suiteTravelJson from "./data/islesHunterTravelV1.json";
 import type {IslesBibleInfraV1} from "./isles/islesBibleWorldInfraV1";
-import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
+import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryHuntRulesV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, islesStoryVerdantContractsV2,
+  type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
 import {islesStoryPeopleRulesV2, type IslesStoryAnnexesRulesV2} from "./isles/islesStoryAnnexesV2";
 import annexBibleJson from "./data/islesStoryAnnexesV2.json";
 import {grabIslesHunterClingV1, islesHunterClingAnchorsV1, islesHunterClingPointV1, stepIslesHunterClingV1, type IslesHunterClingRulesV1, type IslesHunterClingStateV1} from "./isles/islesHunterClingV1";
@@ -420,8 +421,8 @@ const DEFAULT_AUDIO_MIX: IslesAudioMixV1 = {masterVolume: 0.8, musicVolume: 0.65
 const WET_KINDS = new Set(["water", "ford"]), FOREST_KINDS = new Set(["jungle", "tree", "pine", "palm", "bush"]), BUILT_KINDS = new Set(["building", "roof", "wall", "road"]);
 const models = modelsJson.models as Record<string, IslesModelSpecV1>;
 // Free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): contracts of the day and bounties, on the rules of the free hunt of Verdant.
-const huntRules = huntJson as unknown as IslesHuntRulesV1;
-const huntSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Parameters<typeof islesHuntSourcesV1>[1]);
+const huntBaseRules = huntJson as unknown as IslesHuntRulesV1;
+const huntBaseSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Parameters<typeof islesHuntSourcesV1>[1]);
 // The sea zone and its rigs are cordon stages too: their names, never their ids, reach the player (QA recette 2026-12-06).
 const islandNames = new Map<string, string>([...archipelagoJson.islands, archipelagoJson.chain, ...archipelagoJson.islets, archipelagoJson.seaZone, ...archipelagoJson.seaZone.rigs].map(land => [land.id, land.name] as [string, string]));
 const SIM_DT = 1 / 60;
@@ -490,6 +491,21 @@ function prepareSuiteWorldV1(seed: number): IslesBibleSuiteWorldV1 {
 // The Bible (step B, 13 December 2026): the decisive prey of I-MP-02 (Hale's Pride), the named people of the side missions,
 // riding as a Yautja (he clings, he does not sit), the long swim and the grapple, the cable car of Mount Hollow.
 const storyHuntRules = storyBibleJson as unknown as IslesStoryHuntRulesV2;
+/** Story ISLES-LOT-S: every bounty of islesStoryV2.json with those of the archipelago (their people types are made once from it). */
+const huntAllRules = islesStoryHuntRulesV2(huntBaseRules, storyHuntRules, {reputation: Number.MAX_SAFE_INTEGER, day: 0, night: true,
+  flags: storyHuntRules.bounties.list.flatMap(bounty => bounty.requiresFlag ? [bounty.requiresFlag] : [])});
+/** Story ISLES-LOT-S: the rules of the hunt of the day (islesStoryHuntRulesV2: bounties of the Bible and of the clan, contracts of the
+ * clan by island, gated by reputation, night and flags), set again by the game loop when its context changes. */
+let huntRules: IslesHuntRulesV1 = huntAllRules;
+let huntSources: IslesHuntSourcesV1 = huntBaseSources;
+let huntRulesKey = "";
+function islesHuntRulesOfDayV1(ctx: {reputation: number; day: number; night: boolean; flags: readonly string[]}): void {
+  const key = ctx.reputation + ":" + ctx.day + ":" + ctx.night + ":" + ctx.flags.join(",");
+  if (key === huntRulesKey) return;
+  huntRulesKey = key;
+  huntRules = islesStoryHuntRulesV2(huntBaseRules, storyHuntRules, ctx);
+  huntSources = {...huntBaseSources, free: {...huntBaseSources.free, contracts: islesStoryVerdantContractsV2(huntBaseSources.free.contracts, storyHuntRules, ctx.reputation)}};
+}
 const clingRules = clingJson as unknown as IslesHunterClingRulesV1;
 const swimRules = swimGrappleJson as unknown as IslesHunterSwimGrappleRulesV1;
 const cableRules = storyBibleJson.cableCar as unknown as IslesStoryCableCarRulesV2;
@@ -1516,7 +1532,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1), and so are the visitors a rumour
     // draws (IA2, islesRumeursPeopleRulesV1: curious people and journalists unarmed, bounty hunters armed).
     const peopleRules = islesPeopleWithReactionsV2(islesStoryPeopleRulesV2(islesRumeursPeopleRulesV1(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), ISLES_RUMEURS_V1), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntAllRules), ISLES_RUMEURS_V1), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -2468,6 +2484,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let grayChoice: NonNullable<IslesBibleHudV1["grayhaven"]>["choice"] = null, grayLines: string[] = [];
     let grayBeasts: IslesGrayhavenBeastStateV1[] = [], grayBeastDay = -1;
     const grayBeastHits: {id: string; damage: number; blade: boolean}[] = [], qaMaraHits: {damage: number; weapon: "blade" | "plasma"; target?: string}[] = [];
+    /** ISLES-LOT-S (QA only): kills queued by `qaHuntKill`, told to the hunt of the archipelago on the next frame. */
+    const qaHuntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
+    /** Story ISLES-LOT-S: the flag of the ending (islesFilDeChasseV1.json, `denouement`) was told to the Bible this session. */
+    let longueChasseRaised = false;
     // Blows given to the boss of the moment by the QA hook bossHit (the Enforcer, Hale, Kost).
     const qaBossHits: {damage: number; weapon: "blade" | "plasma"; target: string}[] = [];
     // The animals, vehicles and things of the side missions (islesBibleAnnexActorsV1), and the blows given to them.
@@ -3381,6 +3401,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const missionKills: {id: string; type: string}[] = [];
         // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
         const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
+        huntKills.push(...qaHuntKills.splice(0));
         const eventLog = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         // The world event of the season (islesBibleSuite2V1, Bible 18.2) joins them as facets: its lines are told by its own log.
         const baseEvents = islesActiveEventsV1(eventsRules, seed, worldHour(), living.forcedEvents);
@@ -3935,7 +3956,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               honorStyle = styled.memory;
               const shared = shareKill(human.id, "person", styled.verdict.honor, !!hit.fault), gained = bible ? islesBibleHonorGainV1(bible, shared) : shared;
               living.honor += gained;
-              if (!hit.fault && hit.honor > 0) huntKills.push({target: islesHuntKillTargetV1(huntRules, hit.type ?? ""), weapon: impact.melee ? "blade" : "plasma", seen: seenByOthers, person: human.id});
+              if (!hit.fault && hit.honor > 0) huntKills.push({target: islesHuntKillTargetV1(huntAllRules, hit.type ?? ""), weapon: impact.melee ? "blade" : "plasma", seen: seenByOthers, person: human.id});
               if (!hit.fault && hit.honor > 0) living.trophies = recordIslesKillV1(living.trophies, human.id, {kind: hit.type ?? "humain", label: hit.label ?? "adversaire", honor: hit.honor, place: placeLabel()});
               if (worldProfile) {
                 worldProfile.honor = Math.max(0, worldProfile.honor + gained);
@@ -4254,6 +4275,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // or at a lair for the island under the hunter, and the bounty of that island.
         if (hunt && worldProfile && living.deadFor <= 0) {
           const huntClock = islesHuntClockV1(freeRules.clock, worldHour());
+          islesHuntRulesOfDayV1({reputation: islesReputationV1(worldProfile, freeRules.reputation), day: huntClock.day, night: huntClock.night, flags: suiteFlags()});
           let board = islesHuntNewDayV1(hunt, huntClock.day);
           if (board !== hunt && hunt.accepted.length) note("Un nouveau jour : de nouveaux contrats sont gravés à l’autel et aux repaires.");
           const huntIsland = inside ? archipelago.placeAt(inside.entrance.x, inside.entrance.z)?.islandId ?? "" : islandId;
@@ -4314,6 +4336,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const filHeard = filEvents.length;
           const filOut = stepIslesFilV1(ISLES_FIL_RULES_V1, fil, {dt, day: Math.floor(worldHour() / 24), events: filEvents.splice(0), ile: id => islandNames.get(id) ?? id});
           fil = filOut.state;
+          // Story ISLES-LOT-S: CH-15 closed, the flag of the ending is raised once; the final scene I-SC-14 takes it as its trigger.
+          if (bible && !longueChasseRaised) {
+            const due = islesFilDenouementDuV1(ISLES_FIL_RULES_V1, {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])],
+              cordonStage, primes: worldProfile.bountiesClaimed ?? []});
+            if (due) { bibleEvents.push({type: "flag", flag: due}); longueChasseRaised = true; }
+          }
           for (const out of filOut.sorties) {
             if (out.type === "arcOuvert") note("Fil " + out.fil + " · " + out.titre + " : " + out.texte);
             else if (out.type === "arcClos") {
@@ -5249,7 +5277,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if (living) for (const person of islesPeopleViewV1(living.people, {poses: true})) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
         // A bounty wears the clothes of the type it is made from (a hunter of big game, a smuggler, a Bad Blood).
-        const anonymous = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
+        const anonymous = livingLooks.person(islesHuntKillTargetV1(huntAllRules, person.type), person.id, person.armed);
         // A resident wears its own clothes for the moment of its day (islesVieResidentsV1).
         const outfit = islesVieOutfitV1(living.residents, vieResidents, person.id, {hour: worldHour() % 24, day: worldHour() / 24}, {rain: living.weather?.type === "pluie"});
         const worn = outfit ? {...anonymous, coat: outfit.coat, legs: outfit.legs ?? anonymous.legs, ...(outfit.hat ? {hat: outfit.hat} : {})} : anonymous;
@@ -5501,7 +5529,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             saison: islesSaisonAtV1(saisonsRules, saisonSeconds).label, saisonTeinte: islesSaisonTeinteCssV1(islesSaisonTeinteV1(saisonsRules, islesSaisonAtV1(saisonsRules, saisonSeconds))),
             sol: place?.underground ? undefined : solEffet.label || undefined,
             fil: worldProfile && living ? islesFilVueV1(ISLES_FIL_RULES_V1, fil, {day: Math.floor(worldHour() / 24), ile: id => islandNames.get(id) ?? id,
-              progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage},
+              progression: {missions: worldProfile.missions, flags: [...suiteFlags(), ...(worldProfile.cordon?.flags ?? [])], cordonStage, primes: worldProfile.bountiesClaimed ?? []},
               contexte: {portes: living.trophies.carried.length, honneur: worldProfile.honor,
                 contratsOuverts: hunt ? hunt.accepted.filter(id => !hunt?.done.includes(id)).length : 0,
                 mission: missionRules.list.find(item => item.id === living.mission.id)?.title ?? null,
@@ -5995,6 +6023,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         mapTileAt: (x: number, z: number) => { const [tx, tz] = tileAtV1(map, x, z); return {kind: kindAtV1(map, tx, tz), height: heightAtV1(map, tx, tz)}; },
         annexHit: (id: string, damage: number, blade = false) => { annexHits.push({id, damage, blade}); },
         profilePatch: (patch: Partial<IslesProfileV1>) => { if (worldProfile) Object.assign(worldProfile, patch); },
+        // ISLES-LOT-S (QA only): a worthy kill told to the hunt of the archipelago on the next frame (contracts of the day, bounty
+        // claimed when `person` is `prime:<id>`), as a kill in the world is; the game clock gives night and dawn or dusk.
+        qaHuntKill: (kill: {target: string; weapon?: "blade" | "plasma"; seen?: boolean; person?: string}) => {
+          qaHuntKills.push({target: kill.target, weapon: kill.weapon ?? "plasma", seen: kill.seen ?? false, person: kill.person}); },
         // Mode « Infestation » (scripts/qa-isles-infestation-v1.mjs): the game, its HUD, and fast play without drawing.
         forceInfestationEvent: () => { qaForceInfestationEvent = true; infestationRollAt = -Infinity; },
         infestationEvent: () => infestation && infestationEvent ? {eggs: infestationEvent.eggs, capped: infestationEvent.capped, island: infestation.settings.islandId,

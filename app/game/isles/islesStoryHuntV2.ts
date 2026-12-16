@@ -13,7 +13,9 @@ import type {IslesBossDefV1, IslesBossesRulesV1, IslesBossWeaponV1} from "./isle
 import type {IslesMissionStepV1, IslesMissionsRulesV1} from "./islesMissionsV1";
 
 /** A bounty of the Bible added here: it may go out at night only, and need a flag of the world (Ironhook open). */
-export type IslesStoryBountyV2 = IslesHuntBountyRuleV1 & {nightOnly?: boolean; requiresFlag?: string};
+export type IslesStoryBountyV2 = IslesHuntBountyRuleV1 & {nightOnly?: boolean; requiresFlag?: string;
+  /** A bounty the clan adds beyond the twelve of the Bible (Story ISLES-LOT-S): one on each island at least. */
+  clan?: boolean};
 
 /** A contract of the altar of Verdant (islesFreeHuntV1.json, `contracts.templates`), with its rank of reputation. */
 export interface IslesStoryVerdantTemplateV2 { id: string; minReputation: number; target: string; condition: IslesHuntConditionV1; reward: number; count?: number; text: string }

@@ -23,7 +23,11 @@ export type IslesHuntConditionV1 = "blade" | "night" | "dawnDusk" | "unseen" | "
 
 /** A contract of the islands other than Verdant: which prey of the island (`pick`), how, and for how much. `{label}` in the
  * text is replaced by the name of the prey. */
-export interface IslesHuntTemplateV1 { id: string; pick: "apex" | "game" | "armed"; condition: IslesHuntConditionV1; reward: number; count?: number; text: string }
+export interface IslesHuntTemplateV1 { id: string; pick: "apex" | "game" | "armed"; condition: IslesHuntConditionV1; reward: number; count?: number; text: string;
+  /** Only drawn on these islands (Story ISLES-LOT-S); every island when absent. */
+  islands?: string[];
+  /** This prey only, when it is among the worthy prey of the island (animals: `apex` or `game`; people: `armed`). */
+  target?: string }
 
 /** A bounty: a named armed person of an island, stronger than its base type, with an escort of that type. */
 export interface IslesHuntBountyRuleV1 {
@@ -146,7 +150,9 @@ export function islesHuntContractsV1(rules: IslesHuntRulesV1, src: IslesHuntSour
   } else {
     const prey = islandPrey(rules, src, island);
     for (const t of rules.contracts.templates) {
-      const pool = prey[t.pick];
+      if (t.islands && !t.islands.includes(island)) continue;
+      const pool = t.target === undefined ? prey[t.pick]
+        : (t.pick === "armed" ? prey.armed : [...prey.apex, ...prey.game]).filter(id => id === t.target);
       if (!pool.length) continue;
       const target = pool[hashString(seed + ":" + day + ":" + island + ":" + t.id) % pool.length];
       const label = t.pick === "armed" ? src.types[target].label : src.species[target].label;
