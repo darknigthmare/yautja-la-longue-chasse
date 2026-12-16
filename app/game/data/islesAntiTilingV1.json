@@ -6,7 +6,8 @@
     "low": {"code": 1, "fetches": 4},
     "high": {"code": 2, "fetches": 6}
   },
-  "hex": {"cellsPerRepeat": 1.6, "blendExponent": 5, "rotate": true},
+  "hex": {"cellMeters": 0.4, "blendExponent": 5, "rotate": true},
+  "lod": {"cutNear": 0.03, "cutFar": 0.3, "nearMeters": 6, "farMeters": 30, "mipBias": -0.25, "detailMinWeight": 0.02},
   "grit": {"scale": 0.19},
   "macro": {"meters": 46, "detailMeters": 11, "albedoNear": 0.08, "albedoFar": 0.17},
   "distance": {"near": 7, "far": 42},

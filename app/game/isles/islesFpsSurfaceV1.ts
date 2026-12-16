@@ -3,7 +3,7 @@
  * are used in both cameras and all biomask modes. */
 import {
   Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping,
-  RGBAFormat, ShaderMaterial, TextureLoader, Vector3, Vector4, DataArrayTexture, ImageLoader, type MeshLambertMaterial, type Scene, type Texture,
+  RGBAFormat, ShaderMaterial, TextureLoader, Vector2, Vector3, Vector4, DataArrayTexture, ImageLoader, type MeshLambertMaterial, type Scene, type Texture,
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import type {IslesTileKindV1} from "./islesMapV1";
@@ -306,6 +306,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
   const atUniforms = {
     uIslesAT: {value: new Vector4(...initialAt.main)}, uIslesATMacro: {value: new Vector4(...initialAt.macro)},
     uIslesATDist: {value: new Vector4(...initialAt.distance)}, uIslesATGrit: {value: initialAt.grit},
+    uIslesATLod: {value: new Vector4(...initialAt.lod)}, uIslesATTune: {value: new Vector2(...initialAt.tune)},
     uIslesATDetail: {value: initialAt.detail.map(d => new Vector4(...d))}, uIslesATMean: {value: initialAt.mean.map(m => new Vector3(...m))},
     uIslesATDetailTex: {value: resources.texture(placeholderArray()) as Texture},
   };
@@ -394,7 +395,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       shader.fragmentShader = SURFACE
         + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
+          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
           + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" : ""));
     };
     return material;
