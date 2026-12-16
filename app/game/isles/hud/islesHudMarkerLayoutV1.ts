@@ -1,0 +1,140 @@
+/**
+ * The Isles V1 · layout of the world markers of the labels layer (ISLES-LOT-U).
+ * Pure, in screen pixels. A label is drawn centred on `x` with its bottom on `y` (translate(-50%, -100%)); an edge chevron is
+ * drawn centred on `x`, `y`. Rules:
+ * - every marker stays whole inside the safe frame (`margin` from each edge, under `top`) and off the fixed HUD panels;
+ * - a mark allowed at the edge (a biomask state) whose point is outside the safe frame becomes a chevron on the frame,
+ *   pointing from the screen centre toward its point, never a cut word;
+ * - marks of the same kind (same `group`) close to each other merge into one, with a count.
+ */
+
+/** A rectangle in screen pixels (a fixed HUD panel). */
+export interface IslesHudRectV1 { left: number; top: number; right: number; bottom: number }
+
+/** A marker wanted this frame, in the order of priority (nearest first). */
+export interface IslesWorldMarkV1 {
+  id: string; text: string; tone: string;
+  /** Projected point (pixels); may lie outside the screen. */
+  x: number; y: number;
+  /** The projection is valid and the point in front of the view. */
+  visible: boolean;
+  /** May become an edge chevron when its point is outside the safe frame; without it, such a mark is dropped. */
+  edge?: boolean;
+  /** Marks sharing a group merge when close; without it, the mark never merges. */
+  group?: string;
+}
+
+/** A label drawn in the frame. `count` > 1 when several marks merged into it (its text then ends with « ×N »). */
+export interface IslesPlacedLabelV1 { kind: "label"; id: string; text: string; tone: string; x: number; y: number; count: number }
+
+/** An edge chevron: `angle` in degrees, screen axes (0 = right, 90 = down), from the screen centre toward the marks. */
+export interface IslesPlacedEdgeV1 { kind: "edge"; id: string; text: string; tone: string; x: number; y: number; angle: number; count: number }
+
+/** Sizes of the layout; see ISLES_HUD_MARKERS_V1 for their meaning. `top` is the highest label top allowed (bottom of the top bar). */
+export interface IslesMarkerLayoutOptionsV1 {
+  width: number; height: number; top: number; margin: number; panelGap: number;
+  labelHeight: number; gap: number; maxShift: number; collapsePixels: number; collapseEdgePixels: number; edgeSize: number;
+  /** Fixed HUD panels, in the same pixels. */
+  panels: readonly IslesHudRectV1[];
+  /** Width of a label box (measured or estimated). */
+  widthOf: (text: string, tone: string) => number;
+}
+
+/** What the layer draws: labels and chevrons, plus the ids hidden because no free place was found off the panels. */
+export interface IslesMarkerLayoutV1 { labels: IslesPlacedLabelV1[]; edges: IslesPlacedEdgeV1[]; hidden: string[] }
+
+const overlaps = (a: IslesHudRectV1, b: IslesHudRectV1) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const inflate = (r: IslesHudRectV1, d: number): IslesHudRectV1 => ({left: r.left - d, top: r.top - d, right: r.right + d, bottom: r.bottom + d});
+const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+const counted = (text: string, count: number) => count > 1 ? text + " ×" + count : text;
+
+/** Merges marks of the same group within `radius` pixels into the first (highest priority) one, with a count. */
+export function collapseIslesMarksV1<T extends {group?: string; x: number; y: number}>(marks: readonly T[], radius: number): {mark: T; count: number}[] {
+  const out: {mark: T; count: number}[] = [];
+  for (const mark of marks) {
+    const host = mark.group === undefined ? undefined
+      : out.find(item => item.mark.group === mark.group && Math.hypot(item.mark.x - mark.x, item.mark.y - mark.y) <= radius);
+    if (host) host.count++; else out.push({mark, count: 1});
+  }
+  return out;
+}
+
+/**
+ * Where a chevron sits on the safe frame for a point outside it: on the ray from the screen centre toward the point, at the
+ * frame inset by half a chevron, then slid along its side off the panels. Returns the centre and the angle (degrees).
+ */
+export function islesEdgePointV1(x: number, y: number, options: Pick<IslesMarkerLayoutOptionsV1, "width" | "height" | "top" | "margin" | "edgeSize" | "panels" | "panelGap">):
+  {x: number; y: number; angle: number} {
+  const {width, height, top, margin, edgeSize, panels, panelGap} = options, half = edgeSize / 2;
+  const left = margin + half, right = width - margin - half, upper = Math.max(top, margin) + half, lower = height - margin - half;
+  const cx = width / 2, cy = (upper + lower) / 2;
+  let dx = x - cx, dy = y - cy;
+  if (!Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) { dx = 0; dy = -1; }
+  const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+  const sx = dx === 0 ? Infinity : (dx > 0 ? right - cx : left - cx) / dx, sy = dy === 0 ? Infinity : (dy > 0 ? lower - cy : upper - cy) / dy;
+  const s = Math.max(0, Math.min(sx, sy));
+  let px = clamp(cx + dx * s, left, right), py = clamp(cy + dy * s, upper, lower);
+  // On a side (vertical when the ray met a left/right side first), a chevron slides along it, off the panels.
+  const vertical = sx <= sy;
+  for (let pass = 0; pass < panels.length + 1; pass++) {
+    const box = {left: px - half, top: py - half, right: px + half, bottom: py + half};
+    const hit = panels.map(p => inflate(p, panelGap)).find(p => overlaps(box, p));
+    if (!hit) break;
+    const options2 = vertical ? [hit.top - half, hit.bottom + half].filter(v => v >= upper && v <= lower).map(v => [px, v])
+      : [hit.left - half, hit.right + half].filter(v => v >= left && v <= right).map(v => [v, py]);
+    if (!options2.length) break;
+    [px, py] = options2.sort((a, b) => Math.hypot(a[0] - px, a[1] - py) - Math.hypot(b[0] - px, b[1] - py))[0];
+  }
+  return {x: px, y: py, angle};
+}
+
+/**
+ * Lays the world markers out for one frame. Labels keep their x clamped in the frame and slide up first, then down, to a place
+ * free of other labels and of the panels; one that finds none within `maxShift` is hidden. Edge marks (outside the frame)
+ * become chevrons, merged by group along the frame. Pure: same input, same output.
+ */
+export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], options: IslesMarkerLayoutOptionsV1): IslesMarkerLayoutV1 {
+  const {width, height, top, margin, panelGap, labelHeight, gap, maxShift, collapsePixels, collapseEdgePixels, panels, widthOf} = options;
+  const frameTop = Math.max(top, margin), inFrame = (m: IslesWorldMarkV1) =>
+    m.visible && m.x >= margin && m.x <= width - margin && m.y >= frameTop && m.y <= height - margin;
+  const labelMarks: IslesWorldMarkV1[] = [], edgeMarks: IslesWorldMarkV1[] = [];
+  for (const mark of marks) {
+    if (!Number.isFinite(mark.x) || !Number.isFinite(mark.y)) continue;
+    if (inFrame(mark)) labelMarks.push(mark);
+    else if (mark.edge) edgeMarks.push(mark);
+    else if (mark.visible) labelMarks.push(mark);
+  }
+  // Labels: merge, then place, the lowest on screen first (it keeps its place).
+  const solid = panels.map(p => inflate(p, panelGap));
+  const placed: IslesHudRectV1[] = [], labels: IslesPlacedLabelV1[] = [], hidden: string[] = [];
+  const merged = collapseIslesMarksV1(labelMarks, collapsePixels);
+  const order = [...merged].sort((a, b) => b.mark.y - a.mark.y || a.mark.x - b.mark.x);
+  const lowest = height - margin, highest = frameTop + labelHeight;
+  for (const {mark, count} of order) {
+    const text = counted(mark.text, count), w = widthOf(text, mark.tone);
+    const x = clamp(mark.x, margin + w / 2, width - margin - w / 2);
+    const box = (y: number): IslesHudRectV1 => ({left: x - w / 2, top: y - labelHeight, right: x + w / 2, bottom: y});
+    const free = (y: number) => { const b = box(y); return !solid.some(p => overlaps(b, p)) && !placed.some(p => overlaps(inflate(b, gap), p)); };
+    const start = clamp(mark.y, highest, lowest);
+    let y: number | null = free(start) ? start : null;
+    for (let shift = 2; y === null && shift <= maxShift; shift += 2) {
+      if (start - shift >= highest && free(start - shift)) y = start - shift;
+      else if (start + shift <= lowest && free(start + shift)) y = start + shift;
+    }
+    if (y === null) { hidden.push(mark.id); continue; }
+    placed.push(box(y));
+    labels.push({kind: "label", id: mark.id, text, tone: mark.tone, x, y, count});
+  }
+  // Edge chevrons: placed on the frame, then merged by group along it.
+  const atEdge = edgeMarks.map(mark => ({...mark, ...islesEdgePointV1(mark.x, mark.y, options)}));
+  const edges = collapseIslesMarksV1(atEdge, collapseEdgePixels).map(({mark, count}): IslesPlacedEdgeV1 =>
+    ({kind: "edge", id: mark.id, text: count > 1 ? "×" + count : "", tone: mark.tone, x: mark.x, y: mark.y, angle: mark.angle, count}));
+  return {labels, edges, hidden};
+}
+
+/** Selector of the fixed HUD panels the world markers keep off (inside the play root): top bar, drawer rail and open drawers,
+ * Bible toggle, contextual mission cards, prompts, and the Bio-mask groups (compass and objective, vitals, weapon). */
+export const ISLES_HUD_MARKER_PANELS_V1 = [
+  "header", "[data-isles-hud-rail] button", "details[open]", "[data-isles-suite-toggle]", "[data-isles-hud-context-stack] > *",
+  "footer [role=status] > *", "[data-isles-hud-v1] [data-group]",
+].join(",");
