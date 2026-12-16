@@ -125,10 +125,17 @@ test("a chevron with no free place joins a touching chevron of its own kind; one
   assert.equal(clashes(other, o).pairs, 0);
 });
 
-test("a side wholly covered by panels is the one degenerate case left in hidden", () => {
+test("a side wholly covered by panels passes its chevrons on to the overflow chip of the next side clockwise", () => {
   const o = options({panels: [{left: 0, top: 0, right: 80, bottom: 540}]}), out = M.layoutIslesWorldMarkersV1([odd(0, -300, 270), odd(1, -300, 300)], o);
+  assert.deepEqual(out.hidden, []);
+  assert.deepEqual(out.overflow.map(c => [c.side, c.count, c.ids, c.tone]), [["top", 2, ["m0", "m1"], odd(0, 0, 0).tone]]);
+  assert.equal(clashes(out, {...o, panels: o.panels}).pairs, 0);
+});
+
+test("only when every side is wholly covered are chevrons hidden (the degenerate case)", () => {
+  const o = options({panels: [{left: 0, top: 0, right: 960, bottom: 540}]}), out = M.layoutIslesWorldMarkersV1([odd(0, -300, 270), odd(1, 1300, 300)], o);
   assert.deepEqual(out.hidden, ["m0", "m1"]);
-  assert.deepEqual(out.edges, []);
+  assert.deepEqual([out.edges, out.overflow], [[], []]);
 });
 
 test("in dense rings at both sizes, the counts add up, nothing overlaps and the layout is deterministic", () => {

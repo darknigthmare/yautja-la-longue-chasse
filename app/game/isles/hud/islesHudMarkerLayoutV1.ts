@@ -44,7 +44,8 @@ export const ISLES_HUD_SIDES_V1: readonly IslesHudSideV1[] = Object.freeze(["top
 
 /**
  * ISLES-LOT-Y: the chevrons of a side that found no free place, gathered into one « +N » chip at its far end (also drawn in
- * `edges`). `count` is the number of marks; `tone` and `group` are those of the most severe of them (first in priority order).
+ * `edges`), with the overflow of a wholly covered side passed on clockwise. `count` is the number of marks; `tone` and `group`
+ * are those of the most severe of them (first in priority order).
  */
 export interface IslesEdgeOverflowV1 { side: IslesHudSideV1; count: number; tone: string; group?: string; ids: string[]; x: number; y: number }
 
@@ -62,8 +63,8 @@ export interface IslesMarkerLayoutOptionsV1 {
 
 /**
  * What the layer draws: labels and chevrons (with the overflow chips), plus the ids hidden: labels that found no free place
- * within `maxShift`, and, a degenerate case, the chevrons of a side whose whole length is covered (panels and labels) so that
- * not even its overflow chip fits.
+ * within `maxShift`, and, a degenerate case, the chevrons that no overflow chip could take because every side of the frame is
+ * wholly covered (panels and labels) so that not even a chip fits on any of them.
  */
 export interface IslesMarkerLayoutV1 { labels: IslesPlacedLabelV1[]; edges: IslesPlacedEdgeV1[]; hidden: string[]; overflow: IslesEdgeOverflowV1[] }
 
@@ -188,12 +189,17 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
     const list = spill.get(side) ?? []; list.push({id: mark.id, tone: mark.tone, group: mark.group, rank, count, side, x: mark.x, y: mark.y, angle: mark.angle}); spill.set(side, list);
   }
   // Overflow: the chevrons of a side without a place gather into one « +N » chip at the far end of that side (bottom or right
-  // first), placed by the same rules; when the side has no place for it, its lowest-priority chevron joins the overflow.
-  const overflow: IslesEdgeOverflowV1[] = [], chips: IslesPlacedEdgeV1[] = [];
+  // first), placed by the same rules; when the side has no place for it, its lowest-priority chevron joins the overflow. A side
+  // wholly covered (no chip fits even without chevrons) passes its overflow on to the next side clockwise, around the frame twice.
+  const overflow: IslesEdgeOverflowV1[] = [];
   const NORMAL: Record<IslesHudSideV1, number> = {top: -90, right: 0, bottom: 90, left: 180};
-  for (const side of ISLES_HUD_SIDES_V1) {
-    const list = spill.get(side);
-    if (!list) continue;
+  const bySide = new Map<IslesHudSideV1, {chip: IslesEdgeOverflowV1; list: Seat[]}>();
+  let carry: Seat[] = [];
+  for (let turn = 0; turn < 2 * ISLES_HUD_SIDES_V1.length; turn++) {
+    const side = ISLES_HUD_SIDES_V1[turn % ISLES_HUD_SIDES_V1.length], own = bySide.get(side);
+    if (own) { own.list.push(...carry); carry = []; continue; }
+    const list = [...(turn < ISLES_HUD_SIDES_V1.length ? spill.get(side) ?? [] : []), ...carry];
+    if (!list.length) continue;
     const {lo, hi, at} = along(side), fixed = side === "left" ? left : side === "right" ? right : side === "top" ? upper : lower;
     let spot: [number, number] | null = null;
     for (;;) {
@@ -204,14 +210,21 @@ export function layoutIslesWorldMarkersV1(marks: readonly IslesWorldMarkV1[], op
       if (worst < 0) break;
       list.push(...seats.splice(worst, 1));
     }
-    if (spot === null) { hidden.push(...list.map(t => t.id)); continue; }
+    if (spot === null) { carry = list; continue; }
+    carry = [];
+    const chip: IslesEdgeOverflowV1 = {side, count: 0, tone: "", ids: [], x: spot[0], y: spot[1]};
+    bySide.set(side, {chip, list}); overflow.push(chip);
+    // The overflow chip takes a seat, so the chips of the next sides keep off it.
+    seats.push({id: "overflow:" + side, tone: "", group: undefined, rank: Infinity, count: 0, side, x: spot[0], y: spot[1], angle: NORMAL[side]});
+  }
+  hidden.push(...carry.map(t => t.id));
+  const chips: IslesPlacedEdgeV1[] = [];
+  for (const {chip, list} of [...bySide.values()]) {
     list.sort((a, b) => a.rank - b.rank);
-    const count = list.reduce((n, t) => n + t.count, 0), lead = list[0];
-    const chip: IslesEdgeOverflowV1 = {side, count, tone: lead.tone, group: lead.group, ids: list.map(t => t.id), x: spot[0], y: spot[1]};
-    overflow.push(chip);
-    // The overflow chip takes the place of the side's next seat, so the chevrons of other sides keep off it.
-    seats.push({id: "overflow:" + side, tone: lead.tone, group: undefined, rank: Infinity, count: 0, side, x: spot[0], y: spot[1], angle: NORMAL[side]});
-    chips.push({kind: "edge", id: "overflow:" + side, text: "+" + count, tone: lead.tone, x: spot[0], y: spot[1], angle: NORMAL[side], count, overflow: true});
+    const lead = list[0];
+    Object.assign(chip, {count: list.reduce((n, t) => n + t.count, 0), tone: lead.tone, group: lead.group, ids: list.map(t => t.id)});
+    if (chip.group === undefined) delete chip.group;
+    chips.push({kind: "edge", id: "overflow:" + chip.side, text: "+" + chip.count, tone: chip.tone, x: chip.x, y: chip.y, angle: NORMAL[chip.side], count: chip.count, overflow: true});
   }
   const edges: IslesPlacedEdgeV1[] = [...seats.filter(t => t.rank !== Infinity).sort((a, b) => a.rank - b.rank).map((t): IslesPlacedEdgeV1 =>
     ({kind: "edge", id: t.id, text: t.count > 1 ? "×" + t.count : "", tone: t.tone, x: t.x, y: t.y, angle: t.angle, count: t.count})), ...chips];
