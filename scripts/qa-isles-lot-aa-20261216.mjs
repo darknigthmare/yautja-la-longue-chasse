@@ -48,6 +48,8 @@ const PLACES = [{zone: "1S.1"}, {zone: "2.1"}, {zone: "4.1"}, {zone: "14.1"}];
 const report = {story: "ISLES-LOT-AA", startedAt: new Date().toISOString(), viewport: "960x540@1", places: [], errors: [],
   note: "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre off et high, pas une performance joueur."};
 const at = level => page.evaluate(l => window.__islesAntiTilingV1?.set(l), level);
+// A capture under the fall screen says nothing about the ground: noted in the report, not hidden.
+const fallen = async () => (await page.locator("text=LE CHASSEUR EST TOMBÉ").count()) > 0;
 const atState = () => page.evaluate(() => window.__islesAntiTilingV1?.state() ?? null);
 let browser, page;
 const q = (body, value) => page.evaluate(([s, v]) => { try { return new Function("q", "arg", "return (" + s + ")(q, arg)")(window.__islesV1, v); } catch (e) { return {hookError: String(e)}; } }, [body.toString(), value]);
@@ -92,12 +94,12 @@ try {
       e.fpsPose = await q(q => { const f = q.firstPerson(); return {mode: f.mode, pitch: f.pitch, yaw: f.yaw}; });
       await at("high"); await page.waitForFunction(() => (window.__islesAntiTilingV1?.state().detailLoaded ?? []).every(Boolean), null, {timeout: 20000}).catch(() => {});
       e.antiTiling = await atState();
-      for (const level of ["off", "low", "high"]) { await at(level); await wait(600); e[level] = await measure(); e[level + "Shot"] = await shot(`${level === "off" ? "avant" : level === "low" ? "apres-low" : "apres"}-${tag}-sol`); }
+      for (const level of ["off", "low", "high"]) { await q(q => q.calm?.()); await at(level); await wait(600); e[level] = await measure(); e[level + "Fallen"] = await fallen(); e[level + "Shot"] = await shot(`${level === "off" ? "avant" : level === "low" ? "apres-low" : "apres"}-${tag}-sol`); }
       for (let i = 0; i < 8; i++) { const f = await q(q => q.firstPerson().pitch); if (f >= -0.12) break; await page.keyboard.down("ArrowUp"); await wait(250); await page.keyboard.up("ArrowUp"); } await wait(800);
-      for (const level of ["off", "high"]) { await at(level); await wait(600); e[level + "Horizon"] = await measure(); e[level + "HorizonShot"] = await shot(`${level === "off" ? "avant" : "apres"}-${tag}-horizon`); }
+      for (const level of ["off", "high"]) { await q(q => q.calm?.()); await at(level); await wait(600); e[level + "Horizon"] = await measure(); e[level + "HorizonFallen"] = await fallen(); e[level + "HorizonShot"] = await shot(`${level === "off" ? "avant" : "apres"}-${tag}-horizon`); }
       await at("high");
     } catch (err) { e.error = String(err?.message ?? err).slice(0, 300); }
     report.places.push(e); console.log(JSON.stringify(e));
   }
 } catch (err) { report.errors.push(String(err?.message ?? err).slice(0, 300)); }
-finally { await writeFile(resolve(out, `verification-${phase}.json`), JSON.stringify(report, null, 2)); await browser?.close(); server.close(); }
+finally { await writeFile(resolve(out, `verification-${phase}${only ? "-" + [...only].join("_") : ""}.json`), JSON.stringify(report, null, 2)); await browser?.close(); server.close(); }
