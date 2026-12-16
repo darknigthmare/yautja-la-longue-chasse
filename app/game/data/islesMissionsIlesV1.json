@@ -2,7 +2,8 @@
  "note": "Lot R (15 décembre 2026) : missions scénarisées par île (docs/campagne/ISLES_LOT_R_MISSIONS_ILES_20261215.md), au format de islesMissionsV1.json. Champs ajoutés, tous optionnels : `discover` (repère Bio-mask LD10 : zone, offset en mètres, radius, cue, read ; la mission démarre quand le chasseur, masque en vision, presse G au repère), `when` (météo `weather` ou saison `season` requises pour la découvrir, LD8), `palier` (durée GD7 : ordinaire ou grande), `fil` (argos, hale ou bad-blood), `lieu` (type de lieu construit de islesBuiltPlacesV1.json ou id d'un lieu souterrain). Étape `prey` : une bête de l'espèce tuée sur l'île (count). Objectifs `blade` (proie ou cible achevée à la lame) et `noMassacre` (au plus `max` morts hors cible), GD10. Lot W (16 décembre 2026) : la proie signature de chaque île n'est plus recopiée ici ; elle vient de islesLegendaryMindV1.json (`islands.<île>.signature.species`, lot C), résolue au chargement par islesMissionsWithSignatureV1. Étape `legendary` : le légendaire nommé (`legendary`, id de islesLivingWorldV1.json) est pris ; tant qu'elle est en cours, il se montre à son heure sans attendre son jour.",
  "discovery": {
   "cueMeters": 140,
-  "color": "#e9d27a"
+  "color": "#e9d27a",
+  "preyCallMeters": 250
  },
  "list": [
   {

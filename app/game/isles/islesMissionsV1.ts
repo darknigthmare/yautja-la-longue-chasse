@@ -74,7 +74,9 @@ export interface IslesMissionV1 {
 export interface IslesMissionsRulesV1 {
   interactRadius: number; spareRadius: number; objectiveBonus: number; list: IslesMissionV1[];
   /** Lot R: how far the cue of a mission to find shows through the Bio-mask, and its colour. */
-  discovery?: {cueMeters: number; color: string};
+  discovery?: {cueMeters: number; color: string;
+    /** Lot X: within this many metres of the zone of a `prey` step, a beast of its species is put there when none is near. */
+    preyCallMeters?: number};
 }
 
 /** The mission under way: its step, the seconds held or listened at the step, the point the last `reach` was completed at,
@@ -87,6 +89,16 @@ export interface IslesMissionStateV1 {
   /** Lot R: people killed during the mission besides its target, and beasts of the `prey` step under way. */
   kills?: number; prey?: number;
 }
+
+/** Lot X: whether the hunter stands close enough to a cue for G to read it (the radius of its `discover`, at least the
+ * interact radius). The mode gives such a G to the mission before a passing vehicle. */
+export function islesMissionCueInReachV1(rules: Pick<IslesMissionsRulesV1, "interactRadius">, cue: {x: number; z: number; mission: Pick<IslesMissionV1, "discover">},
+  hunter: {x: number; z: number}): boolean {
+  return Math.hypot(hunter.x - cue.x, hunter.z - cue.z) <= Math.max(cue.mission.discover?.radius ?? 0, rules.interactRadius);
+}
+
+/** Lot X: what G at the cue of a night mission tells by day (the mission does not start). */
+export const ISLES_MISSION_NIGHT_CUE_V1 = "La piste ne se suit qu'à la nuit tombée : revenir de nuit.";
 
 export function createIslesMissionStateV1(): IslesMissionStateV1 {
   return {id: null, step: 0, seconds: 0, anchor: null, lost: [], spared: false};
@@ -203,8 +215,12 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
     if (!mission) {
       // Lot R (LD10): a mission to find starts with G at its cue, seen through the Bio-mask.
       if (!ctx.interact || !ctx.masked) return {state, events, honor: 0};
-      const found = islesMissionCuesV1(rules, reputation, done, ctx.islandId, ctx.zoneAt, ctx.weather, ctx.season)
-        .find(cue => (!cue.mission.night || ctx.night) && Math.hypot(ctx.hunter.x - cue.x, ctx.hunter.z - cue.z) <= Math.max(cue.mission.discover?.radius ?? 0, rules.interactRadius));
+      const reached = islesMissionCuesV1(rules, reputation, done, ctx.islandId, ctx.zoneAt, ctx.weather, ctx.season)
+        .filter(cue => islesMissionCueInReachV1(rules, cue, ctx.hunter));
+      const found = reached.find(cue => !cue.mission.night || ctx.night);
+      // Lot X: the cue of a night mission shows by day too; G there said nothing. It now tells the hunter to come back at night.
+      if (!found && reached.length) events.push({type: "read", mission: reached[0].mission.id,
+        text: "Repère : " + (reached[0].mission.discover?.cue ?? reached[0].mission.title) + ". " + ISLES_MISSION_NIGHT_CUE_V1});
       if (!found) return {state, events, honor: 0};
       const m = found.mission;
       events.push({type: "read", mission: m.id, text: "Repère : " + (m.discover?.read ?? "")});
@@ -330,6 +346,15 @@ export function islesMissionsWithSignatureV1(rules: IslesMissionsRulesV1, island
     if (species) return {...mission, signature: species};
     const rest = {...mission}; delete rest.signature; return rest;
   })};
+}
+
+/** Lot X: the beast the `prey` step under way waits for, its zone and island, and the id one more of it would take when the
+ * populations brought none near the zone (`mission:<id>:<step>:<beasts taken>`), or null. The game puts that beast near the
+ * zone, so that a mission never hangs on the luck of the draw of the fauna. */
+export function islesMissionPreyV1(rules: IslesMissionsRulesV1, state: IslesMissionStateV1): {species: string; zone: string; island: string; id: string} | null {
+  const mission = rules.list.find(item => item.id === state.id), step = mission?.steps[state.step];
+  if (!mission || step?.kind !== "prey") return null;
+  return {species: step.species, zone: step.zone, island: mission.island, id: "mission:" + mission.id + ":" + state.step + ":" + (state.prey ?? 0)};
 }
 
 /** Lot W: the legendary the step under way calls for (a `legendary` step), or null. While it is, the legendary shows up at
