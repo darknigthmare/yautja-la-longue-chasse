@@ -1,5 +1,5 @@
 {
- "note": "Lot R (15 décembre 2026) : missions scénarisées par île (docs/campagne/ISLES_LOT_R_MISSIONS_ILES_20261215.md), au format de islesMissionsV1.json. Champs ajoutés, tous optionnels : `discover` (repère Bio-mask LD10 : zone, offset en mètres, radius, cue, read ; la mission démarre quand le chasseur, masque en vision, presse G au repère), `when` (météo `weather` ou saison `season` requises pour la découvrir, LD8), `signature` (proie signature de l'île, LD7), `palier` (durée GD7 : ordinaire ou grande), `fil` (argos, hale ou bad-blood), `lieu` (type de lieu construit de islesBuiltPlacesV1.json ou id d'un lieu souterrain). Étape `prey` : une bête de l'espèce tuée sur l'île (count). Objectifs `blade` (proie ou cible achevée à la lame) et `noMassacre` (au plus `max` morts hors cible), GD10.",
+ "note": "Lot R (15 décembre 2026) : missions scénarisées par île (docs/campagne/ISLES_LOT_R_MISSIONS_ILES_20261215.md), au format de islesMissionsV1.json. Champs ajoutés, tous optionnels : `discover` (repère Bio-mask LD10 : zone, offset en mètres, radius, cue, read ; la mission démarre quand le chasseur, masque en vision, presse G au repère), `when` (météo `weather` ou saison `season` requises pour la découvrir, LD8), `palier` (durée GD7 : ordinaire ou grande), `fil` (argos, hale ou bad-blood), `lieu` (type de lieu construit de islesBuiltPlacesV1.json ou id d'un lieu souterrain). Étape `prey` : une bête de l'espèce tuée sur l'île (count). Objectifs `blade` (proie ou cible achevée à la lame) et `noMassacre` (au plus `max` morts hors cible), GD10. Lot W (16 décembre 2026) : la proie signature de chaque île n'est plus recopiée ici ; elle vient de islesLegendaryMindV1.json (`islands.<île>.signature.species`, lot C), résolue au chargement par islesMissionsWithSignatureV1. Étape `legendary` : le légendaire nommé (`legendary`, id de islesLivingWorldV1.json) est pris ; tant qu'elle est en cours, il se montre à son heure sans attendre son jour.",
  "discovery": {
   "cueMeters": 140,
   "color": "#e9d27a"
@@ -13,7 +13,6 @@
     "reputation": 2
    },
    "brief": "Derrière le mur de quarantaine, une meute de chairs tordues sort du site de l'incident. ARGOS la laisse vivre pour l'étudier.",
-   "signature": "mutant",
    "palier": "ordinaire",
    "fil": "argos",
    "lieu": "quarantine-wall",
@@ -77,7 +76,6 @@
     "after": "I-MP-05"
    },
    "brief": "Le reçu de Moreau nomme un pillard du port d'Ashgrove. Il a dépouillé un des nôtres. Il ne vendra plus rien.",
-   "signature": "mutant",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "harbor",
@@ -163,7 +161,6 @@
     "reputation": 1
    },
    "brief": "Un vieux puma règne sur les canyons. La tempête de sable efface les odeurs : c'est l'heure où il chasse, et où l'on peut le chasser.",
-   "signature": "puma",
    "palier": "ordinaire",
    "when": {
     "weather": [
@@ -226,7 +223,6 @@
     "reputation": 4
    },
    "brief": "Sous le désert, des hommes en treillis déplacent des caisses marquées ARGOS. Quelque chose y respire encore.",
-   "signature": "puma",
    "palier": "ordinaire",
    "fil": "argos",
    "lieu": "redmesa-underground",
@@ -307,7 +303,6 @@
     "reputation": 1
    },
    "brief": "Un ours brun a pris la forêt de pins pour la sienne. Les bûcherons n'y vont plus. Lui ne fuit personne.",
-   "signature": "ours-brun",
    "palier": "ordinaire",
    "lieu": "sawmill",
    "discover": {
@@ -368,7 +363,6 @@
     "reputation": 3
    },
    "brief": "Un braconnier pose des collets empoisonnés autour des fermes. Il tue sans regarder ce qu'il tue.",
-   "signature": "ours-brun",
    "palier": "ordinaire",
    "lieu": "farm",
    "discover": {
@@ -439,7 +433,6 @@
     "reputation": 4
    },
    "brief": "Au-dessus du lac, la neige garde tout. Une meute de loups y suit un chasseur engagé par Hale. Qui chasse qui ?",
-   "signature": "ours-brun",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "lake",
@@ -506,7 +499,6 @@
     "reputation": 2
    },
    "brief": "Sous le volcan, des salamandres géantes vivent dans la chaleur. ARGOS y a posé des capteurs ; quelqu'un a nourri les bêtes.",
-   "signature": "salamandre",
    "palier": "ordinaire",
    "fil": "argos",
    "lieu": "ember-lava-tubes",
@@ -566,7 +558,6 @@
     "reputation": 4
    },
    "brief": "Quand les cendres tombent, un contrebandier fait passer des caisses par les bains. La vue thermique y voit mal ; lui aussi.",
-   "signature": "salamandre",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "geothermal",
@@ -647,7 +638,6 @@
     "reputation": 3
    },
    "brief": "Une galerie de service du métro est fermée depuis des années. Des hommes y descendent chaque nuit, armés.",
-   "signature": "puma",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "calder-metro-service",
@@ -725,7 +715,6 @@
     "reputation": 1
    },
    "brief": "Au nord de la ville, un puma descend des collines jusqu'au barrage. La ville le croit légende.",
-   "signature": "puma",
    "palier": "ordinaire",
    "lieu": "lake",
    "discover": {
@@ -775,7 +764,6 @@
     "reputation": 5
    },
    "brief": "La nuit, le brouillard monte du port. Un tueur d'Old Harbor se sert de lui pour tuer des dockers. Il se croit seul à voir dedans.",
-   "signature": "puma",
    "palier": "ordinaire",
    "lieu": "harbor",
    "night": true,
@@ -841,7 +829,6 @@
     "reputation": 3
    },
    "brief": "À l'usine de viande, on ne découpe pas que du bœuf. Des cages arrivent la nuit, et des fauves en sortent pour être vendus.",
-   "signature": "chien-de-garde",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "factory",
@@ -920,7 +907,6 @@
     "reputation": 5
    },
    "brief": "Sur l'île du hangar, ARGOS garde ce que le lot 9 est devenu. Les fumées couvrent l'approche.",
-   "signature": "chien-de-garde",
    "palier": "grande",
    "fil": "argos",
    "lieu": "airfield",
@@ -1006,7 +992,6 @@
     "reputation": 2
    },
    "brief": "L'orage a ouvert les cages du zoo. Un grand fauve rôde dans le parc vide. Les Oomans veulent l'abattre de loin ; lui mérite mieux.",
-   "signature": "fauve-du-zoo",
    "palier": "ordinaire",
    "lieu": "zoo",
    "when": {
@@ -1063,7 +1048,6 @@
     "reputation": 6
    },
    "brief": "Dans les collecteurs d'Eastbank, un renégat du clan tue des Oomans désarmés et laisse leurs crânes en offrande. C'est une honte pour le clan.",
-   "signature": "fauve-du-zoo",
    "palier": "grande",
    "fil": "bad-blood",
    "night": true,
@@ -1130,7 +1114,6 @@
     "reputation": 1
    },
    "brief": "Un cerf des landes aux bois immenses traverse la lande dans le brouillard. Les bergers disent qu'il ne se laisse pas approcher.",
-   "signature": "cerf-des-landes",
    "palier": "ordinaire",
    "lieu": "croft",
    "when": {
@@ -1187,7 +1170,6 @@
     "reputation": 4
    },
    "brief": "Le gardien du phare allume un feu qui n'est pas le sien. Des bateaux sans nom accostent sous les falaises.",
-   "signature": "cerf-des-landes",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "lighthouse",
@@ -1253,7 +1235,6 @@
     "reputation": 5
    },
    "brief": "Le manoir de Hale a une serre que personne n'entretient plus. Ses vitres sont noires. Ce qu'elle cache vient du lot 9.",
-   "signature": "requin",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "halcyon-manor",
@@ -1329,7 +1310,6 @@
     "reputation": 6
    },
    "brief": "Hale lâche ses invités armés dans sa jungle privée pour un safari. Leur guide sait ce qu'il fait. Les invités, non.",
-   "signature": "requin",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "manor",
@@ -1394,7 +1374,6 @@
     "reputation": 2
    },
    "brief": "Un jaguar noir chasse depuis la canopée. Le clan l'a déjà manqué deux fois. Il est digne.",
-   "signature": "jaguar",
    "palier": "grande",
    "lieu": "verdant-caves",
    "discover": {
@@ -1452,7 +1431,6 @@
     "reputation": 2
    },
    "brief": "Le camp des braconniers remplit des cages pour un acheteur de l'archipel. Leur chef ne quitte jamais son fusil.",
-   "signature": "jaguar",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "camp",
@@ -1524,7 +1502,6 @@
     "reputation": 4
    },
    "brief": "Des archéologues creusent près de l'autel. Leurs gardes portent l'insigne d'ARGOS. Ils cherchent nos morts.",
-   "signature": "jaguar",
    "palier": "ordinaire",
    "fil": "argos",
    "lieu": "dig",
@@ -1604,7 +1581,6 @@
     "reputation": 1
    },
    "brief": "Un loup solitaire tient la garrigue. La canicule brouille la vue thermique : il faut le lire à l'œil.",
-   "signature": "loup",
    "palier": "ordinaire",
    "lieu": "farm",
    "when": {
@@ -1661,7 +1637,6 @@
     "reputation": 4
    },
    "brief": "Parmi les colonnes tombées, des pilleurs vendent des pièces à des collectionneurs. L'un d'eux porte une arme du clan.",
-   "signature": "loup",
    "palier": "ordinaire",
    "lieu": "amphitheatre",
    "night": true,
@@ -1739,7 +1714,6 @@
     "reputation": 2
    },
    "brief": "Un alligator immense hante les bayous. L'eau partout trahit le camouflage : c'est lui qui voit le premier.",
-   "signature": "alligator",
    "palier": "ordinaire",
    "lieu": "stilt-village",
    "when": {
@@ -1807,7 +1781,6 @@
     "reputation": 4
    },
    "brief": "La milice de la raffinerie enterre des fûts dans le delta. Les poissons meurent ; ARGOS paie la milice.",
-   "signature": "alligator",
    "palier": "ordinaire",
    "fil": "argos",
    "lieu": "refinery",
@@ -1885,7 +1858,6 @@
     "reputation": 4
    },
    "brief": "Sur le glacier, un ours polaire plus grand que tous les autres. Le froid tue le chasseur lent ; la neige garde chaque trace.",
-   "signature": "ours-polaire",
    "palier": "grande",
    "when": {
     "weather": [
@@ -1953,7 +1925,6 @@
     "reputation": 5
    },
    "brief": "La station polaire n'étudie pas la glace. Sous ses modules, ARGOS garde des carottes de glace où dorment des choses anciennes.",
-   "signature": "ours-polaire",
    "palier": "ordinaire",
    "fil": "argos",
    "lieu": "polar-station",
@@ -2029,7 +2000,6 @@
     "reputation": 2
    },
    "brief": "À la saison sèche, tout vient boire au même point d'eau. Un vieux lion y règne. Lui seul est digne.",
-   "signature": "lion",
    "palier": "grande",
    "lieu": "lake",
    "when": {
@@ -2098,7 +2068,6 @@
     "reputation": 3
    },
    "brief": "Un chasseur de trophées tue les bêtes du safari pour leurs têtes et laisse la viande. Hale lui a payé le voyage.",
-   "signature": "lion",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "ranch",
@@ -2165,7 +2134,6 @@
     "reputation": 5
    },
    "brief": "Un avion de brousse se pose de nuit avec des caisses pour Halcyon Cay. Le pilote ne sait pas ce qu'il transporte.",
-   "signature": "lion",
    "palier": "ordinaire",
    "fil": "hale",
    "lieu": "airfield",

@@ -12,6 +12,10 @@
  * a mission found on the spot through a cue of the Bio-mask (`discover`, LD10), open only in some weather or season (`when`,
  * LD8), a `prey` step (a beast of the signature species of the island killed, LD7), and two objectives of GD10: `blade`
  * (the prey or the target finished with the blade) and `noMassacre` (no more than `max` dead besides the target).
+ *
+ * Lot W (docs/campagne/ISLES_LOT_W_PROIES_LEGENDAIRES_20261216.md): the signature prey of an island has one source, the
+ * `islands` of islesLegendaryMindV1.json (lot C), filled into the missions at load (islesMissionsWithSignatureV1); and a
+ * `legendary` step ends when the named legendary of islesLivingWorldV1.json is taken (now or before: it never comes back).
  */
 import type {IslesEventZoneV1} from "./islesEventsV1";
 
@@ -32,7 +36,9 @@ export type IslesMissionStepV1 =
   /** The final choice after a boss: it ends when the world reports one of `options` in `choice`. */
   | {kind: "choice"; zone: string; boss: string; options: string[]; text: string}
   /** Lot R: `count` beasts of `species` killed by the hunter on the island of the mission (LD7). */
-  | {kind: "prey"; zone: string; species: string; count?: number; text: string; read?: string};
+  | {kind: "prey"; zone: string; species: string; count?: number; text: string; read?: string}
+  /** Lot W: the legendary `legendary` (an adult of islesLivingWorldV1.json `legendaries`) is taken. */
+  | {kind: "legendary"; zone: string; legendary: string; text: string; read?: string};
 
 export type IslesMissionObjectiveV1 =
   | {kind: "noCivilianHurt"; text: string}
@@ -60,7 +66,8 @@ export interface IslesMissionV1 {
   discover?: IslesMissionDiscoverV1;
   /** Lot R (LD8): weather types or seasons the mission can be found in (either list absent: any). */
   when?: {weather?: string[]; season?: string[]};
-  /** Lot R: signature prey of the island (LD7), duration tier (GD7), thread of the Bible, kind of place it plays in. */
+  /** Lot R: signature prey of the island (LD7, filled from islesLegendaryMindV1.json by islesMissionsWithSignatureV1, lot W),
+   * duration tier (GD7), thread of the Bible, kind of place it plays in. */
   signature?: string; palier?: "ordinaire" | "grande"; fil?: "argos" | "hale" | "bad-blood"; lieu?: string;
 }
 
@@ -157,6 +164,9 @@ export interface IslesMissionContextV1 {
   /** Lot R: the Bio-mask is worn in a vision (cues show), the weather and the season of the island, the beasts killed this step. */
   masked?: boolean; weather?: string | null; season?: string | null;
   preyKilled?: {species: string; weapon?: "blade" | "plasma"}[];
+  /** Lot W: the legendaries taken this step (and by which weapon), and all those taken in the profile. */
+  legendaryKilled?: {id: string; weapon?: "blade" | "plasma"}[];
+  legendariesTaken?: readonly string[];
 }
 
 export type IslesMissionEventV1 =
@@ -217,7 +227,8 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
   const kills = (next.kills ?? 0) + ctx.killed.filter(item => item.id !== targetId).length;
   // GD10: the prey or the target finished this step by another weapon than the blade.
   const notBlade = (stepNow?.kind === "target" && ctx.killed.some(item => item.id === targetId && item.weapon !== undefined && item.weapon !== "blade"))
-    || (stepNow?.kind === "prey" && (ctx.preyKilled ?? []).some(item => item.species === stepNow.species && item.weapon !== undefined && item.weapon !== "blade"));
+    || (stepNow?.kind === "prey" && (ctx.preyKilled ?? []).some(item => item.species === stepNow.species && item.weapon !== undefined && item.weapon !== "blade"))
+    || (stepNow?.kind === "legendary" && (ctx.legendaryKilled ?? []).some(item => item.id === stepNow.legendary && item.weapon !== undefined && item.weapon !== "blade"));
   mission.objectives.forEach((objective, index) => {
     if (lost.includes(index)) return;
     const broken = objective.kind === "noCivilianHurt" ? ctx.civilianHurt : objective.kind === "alertMax" ? ctx.alert > objective.level
@@ -277,6 +288,10 @@ export function stepIslesMissionV1(rules: IslesMissionsRulesV1, state: IslesMiss
       if (complete && step.read) events.push({type: "read", mission: mission.id, text: step.read});
       break;
     }
+    case "legendary":
+      complete = (ctx.legendaryKilled ?? []).some(item => item.id === step.legendary) || (ctx.legendariesTaken ?? []).includes(step.legendary);
+      if (complete && step.read) events.push({type: "read", mission: mission.id, text: step.read});
+      break;
   }
   const withChoice = choice !== undefined ? {choice} : {};
   if (!complete) return {state: {...next, seconds, anchor, spared}, events, honor: 0};
@@ -305,4 +320,21 @@ export function islesMissionBossV1(rules: IslesMissionsRulesV1, state: IslesMiss
   const at = step.kind === "boss" ? {offset: step.offset ?? [0, 0] as [number, number], ...(step.place !== undefined ? {place: step.place} : {}),
     ...(step.tile ? {tile: step.tile} : {})} : {offset: [0, 0] as [number, number]};
   return {mission: mission.id, step: state.step, kind: step.kind, boss: step.boss, zone: step.zone, ...at};
+}
+
+/** Lot W: the missions with the signature prey of their island taken from the one list of islesLegendaryMindV1.json
+ * (`islands.<id>.signature.species`); a mission of an island the list does not know keeps none. The rules are not changed. */
+export function islesMissionsWithSignatureV1(rules: IslesMissionsRulesV1, islands: Record<string, {signature: {species: string}}>): IslesMissionsRulesV1 {
+  return {...rules, list: rules.list.map(mission => {
+    const species = islands[mission.island]?.signature.species;
+    if (species) return {...mission, signature: species};
+    const rest = {...mission}; delete rest.signature; return rest;
+  })};
+}
+
+/** Lot W: the legendary the step under way calls for (a `legendary` step), or null. While it is, the legendary shows up at
+ * its hours without waiting for its day. */
+export function islesMissionLegendaryV1(rules: IslesMissionsRulesV1, state: IslesMissionStateV1): string | null {
+  const step = rules.list.find(item => item.id === state.id)?.steps[state.step];
+  return step?.kind === "legendary" ? step.legendary : null;
 }
