@@ -2339,7 +2339,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for(const slot of pool.values())removeSlot(slot);pool.clear();nativePool.dispose();
       infestationKit?.dispose();infestationKit=null;infestationRim?.dispose();infestationRim=null;infestationHiveMaterial?.dispose();infestationHiveMaterial=null;
       for(const zone of loaded.values())dropZone(zone);loaded.clear();
-      modelCache.dispose();modelLoading.abort();modelDimensions.clear();
+      // No modelLoading.abort(): three's FileLoader shares one fetch per URL across every
+      // LoadingManager, so aborting here would fail the same model for a live scene.
+      // The closed cache releases any template that resolves late.
+      modelCache.dispose();modelDimensions.clear();
       renderResources.dispose();propMaterials.clear();scene.clear();
       modularPainter=null;hunterTexture=null;hunterOpticsTexture=null;
       renderer.dispose();
