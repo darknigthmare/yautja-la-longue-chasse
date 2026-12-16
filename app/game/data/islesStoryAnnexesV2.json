@@ -39,7 +39,7 @@
    "cast": [{"tag": "cage", "kind": "prop", "type": "cage", "count": 5, "anchor": "an01-camp"}, {"tag": "garde", "kind": "person", "type": "braconnier", "count": 4, "anchor": "an01-camp"}],
    "steps": [{"text": "Ouvrir les 5 cages (G).", "until": {"type": "interact", "tag": "cage"}, "count": 5},
     {"text": "Tuer les gardes du camp.", "until": {"type": "killed", "tag": "garde"}, "count": 4, "highlight": "Les animaux libérés attaquent le camp."}],
-   "objective": {"text": "Aucun animal tué par vous.", "lostOn": [{"type": "killed", "kind": "animal", "by": "hunter"}], "fails": false},
+   "objective": {"text": "Aucun animal tué par vous.", "lostOn": [{"type": "killed", "kind": "animal", "by": "hunter"}], "ignore": [{"type": "killed", "missionTarget": true}], "fails": false},
    "reward": {"honor": 200, "bonusHonor": 80}},
   {"id": "I-AN-02", "title": "L'archéologue", "island": "verdant", "brief": "Aux fouilles, un pilleur armé menace Dre Mokoena.", "opens": {"reputation": 1},
    "trigger": {"until": {"type": "at", "anchor": "an02-fouilles", "withinMeters": 100}},

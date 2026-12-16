@@ -105,6 +105,8 @@ export interface IslesBibleKillV1 {
   id: string; kind: "person" | "animal";
   /** People type or species. */
   type: string; x: number; z: number; blade: boolean; armed: boolean; honor: number; label: string; fault: boolean; seen: boolean; legendary?: string;
+  /** ISLES-LOT-AB: the beast the main mission under way asks for (its legendary, its prey): told to the side missions. */
+  missionTarget?: boolean;
 }
 
 /** What the mode tells the runtime each frame. */
@@ -288,7 +290,7 @@ export function islesBibleWorldEventsV1(rt: IslesBibleRuntimeV1, input: IslesBib
   }
   for (const kill of input.kills ?? []) {
     const of = islesStoryCastOfIdV2(kill.id);
-    const base = {type: "killed", kind: kill.kind, by: "hunter", weapon: kill.blade ? "blade" : "plasma", armed: kill.armed};
+    const base = {type: "killed", kind: kill.kind, by: "hunter", weapon: kill.blade ? "blade" : "plasma", armed: kill.armed, ...(kill.missionTarget ? {missionTarget: true} : {})};
     if (of) { events.push({...base, tag: of.tag, annex: of.annex}); continue; }
     let tagged = false;
     for (const annexId of Object.keys(rt.annexes.active)) for (const cast of R.annexes.annexes.find(item => item.id === annexId)?.cast ?? []) {
