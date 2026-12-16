@@ -89,6 +89,9 @@ export interface IslesBossDefV1 {
   health: number;
   /** The boss never goes further than this from the origin of its arena. */
   leash: number;
+  /** Radius in metres of the body sphere that ranged shots and splashes test (centre 1 m above its feet); absent, the
+   * generic 0.55 m of the arsenal. Hale is broader: armour plates and the shoulder gun (ISLES-RETOUR-DU-CHASSEUR). */
+  hitRadius?: number;
   parts: IslesBossPartV1[];
   phases: IslesBossPhaseV1[];
   /** Killed: honour, trophy. */

@@ -36,7 +36,7 @@
    "defeat": {"honor": 150, "trophy": {"kind": "kost", "label": "Kost", "honor": 150}, "text": "Rhea Kost tombe. Son viseur thermique s'éteint."}
   },
   "hale": {
-   "id": "hale", "label": "Augustin Hale", "mission": "I-MP-08", "health": 600, "leash": 150,
+   "id": "hale", "label": "Augustin Hale", "mission": "I-MP-08", "health": 600, "leash": 150, "hitRadius": 0.9,
    "parts": [
     {"id": "shoulderGun", "label": "l'arme yautja d'épaule", "health": 150, "damageTaken": {"blade": 1, "plasma": 1}}
    ],
