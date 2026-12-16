@@ -130,14 +130,14 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
     'Local WS authority keeps its existing speed limits; the charged leap is exercised through the realtime path.',
     'Software Chromium evidence does not certify target-device performance or artistic 1:1 franchise fidelity.']};
 const check=(name,detail={})=>{report.checks.push({name,status:'PASS',...detail});console.log('PASS '+name);};
-let browser,localService,failure,browserCDP,diagnosticTimer,diagnosticBusy=false;const pages=[];let captureNeedsUpdate=false;
+let localService,failure,diagnosticTimer,diagnosticBusy=false;const pages=[],browsers=[],browserCDPs=[];let captureNeedsUpdate=false;
 const captureBarrier=async()=>{if(!captureNeedsUpdate)return;(report.captureBarriers??=[]).push(await awaitRecentIslesUpdateV272(pages));captureNeedsUpdate=false;};
 const key=async(page,method,...args)=>{await captureBarrier();return page.keyboard[method](...args);};
 const sampleProcesses=async()=>{
-  if(diagnosticBusy||!browserCDP)return;diagnosticBusy=true;
+  if(diagnosticBusy||!browserCDPs.length)return;diagnosticBusy=true;
   try{
-    const processInfo=await browserCDP.send('SystemInfo.getProcessInfo'),processes=[];
-    for(const entry of processInfo.processInfo){try{const status=await readFile('/proc/'+entry.id+'/status','utf8');processes.push({pid:entry.id,type:entry.type,cpuTime:entry.cpuTime,rssKiB:Number(/^VmRSS:\s+(\d+)/m.exec(status)?.[1]??0),peakKiB:Number(/^VmHWM:\s+(\d+)/m.exec(status)?.[1]??0)});}catch{}}
+    const processes=[];
+    for(const [browserIndex,cdp]of browserCDPs.entries())for(const entry of (await cdp.send('SystemInfo.getProcessInfo')).processInfo){try{const status=await readFile('/proc/'+entry.id+'/status','utf8');processes.push({browser:browserIndex,pid:entry.id,type:entry.type,cpuTime:entry.cpuTime,rssKiB:Number(/^VmRSS:\s+(\d+)/m.exec(status)?.[1]??0),peakKiB:Number(/^VmHWM:\s+(\d+)/m.exec(status)?.[1]??0)});}catch{}}
     const mem=await readFile('/proc/meminfo','utf8');report.processSamples.push({at:new Date().toISOString(),availableKiB:Number(/^MemAvailable:\s+(\d+)/m.exec(mem)?.[1]??0),processes});
   }catch(error){report.diagnosticFailure=String(error);}finally{diagnosticBusy=false;}
 };
@@ -148,17 +148,26 @@ try{
   await new Promise((ok,fail)=>{localService.server.once('error',fail);localService.server.listen(0,'127.0.0.1',ok);});
   const localUrl='ws://127.0.0.1:'+localService.server.address().port+'/isles';
   observeLocalService374(localService,report);
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH??'/tmp/chromium',headless:true,
+  // One browser per scene. With --in-process-gpu both pages of a single browser share one
+  // SwiftShader GPU thread, so their frames strictly alternate (CI: ~1.2 s cycle, ~200 ms of
+  // script each). The observer's next frame then always started 580-715 ms after the sender's
+  // flash packet, beyond the unchanged 0.56 s pulse, and every retry missed in the same phase.
+  // Separate browsers give each scene its own GPU thread; flags, viewports and budgets are unchanged.
+  const launchOptions={executablePath:process.env.CHROMIUM_EXECUTABLE_PATH??'/tmp/chromium',headless:true,
     args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--in-process-gpu','--no-zygote',
-      '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling']});
-  report.browser=browser.version();report.viewport={width:1100,height:800,deviceScaleFactor:1};
-  browserCDP=await browser.newBrowserCDPSession();
-  browserCDP.on('Target.targetCrashed',event=>report.crashes.push({at:new Date().toISOString(),...event}));
-  await browserCDP.send('Target.setDiscoverTargets',{discover:true});
+      '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling']};
+  for(const id of ['a','b']){
+    const instance=await chromium.launch(launchOptions);browsers.push(instance);
+    const cdp=await instance.newBrowserCDPSession();browserCDPs.push(cdp);
+    cdp.on('Target.targetCrashed',event=>report.crashes.push({at:new Date().toISOString(),browser:id,...event}));
+    await cdp.send('Target.setDiscoverTargets',{discover:true});
+  }
+  report.browser=browsers[0].version();report.browsers=browsers.map(instance=>instance.version());report.browserTopology='one browser process per scene';
+  report.viewport={width:1100,height:800,deviceScaleFactor:1};
   await sampleProcesses();diagnosticTimer=setInterval(()=>void sampleProcesses(),2000);
   const pending=new Map();let lastNative=Date.now();
-  for(const id of ['a','b']){
-    const context=await browser.newContext({viewport:{width:1100,height:800},deviceScaleFactor:1});
+  for(const [index,id] of ['a','b'].entries()){
+    const context=await browsers[index].newContext({viewport:{width:1100,height:800},deviceScaleFactor:1});
     await context.addInitScript(installLocalTransportDiagnostics374);
     await context.addInitScript(installIslesRuntimeObserverV272,{label:id});const page=await context.newPage();pages.push(page);page.setDefaultTimeout(45000);
     page.on('crash',()=>report.crashes.push({at:new Date().toISOString(),page:id,event:'page-crash'}));
@@ -398,6 +407,6 @@ finally{
   report.processSummary={samples:report.processSamples.length,peakSummedRssKiB:Math.max(0,...report.processSamples.map(s=>s.processes.reduce((sum,p)=>sum+p.rssKiB,0))),minimumAvailableKiB:Math.min(...report.processSamples.map(s=>s.availableKiB)),scope:'CDP-listed browser processes; summed RSS can double-count shared pages. Not GPU bytes or a target-device performance benchmark.'};
   report.nativeAssets=native.evidence();report.nativeAudio=audio.evidence();report.status=failure?'FAIL':'PASS';
   await writeFile(resolve(out,'verification.json'),JSON.stringify(report)+'\n');
-  await browser?.close();relay.close();await localService?.stop();await new Promise(done=>server.close(done));
+  for(const instance of browsers)await instance.close().catch(()=>{});relay.close();await localService?.stop();await new Promise(done=>server.close(done));
 }
 if(failure)process.exitCode=1;else console.log(JSON.stringify({status:'PASS',checks:report.checks.length,output:out}));
