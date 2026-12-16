@@ -1,6 +1,6 @@
 -- Lot Z (Story ISLES-LOT-Z): verifiable return marks of The Isles (docs/campagne/ISLES_LOT_Z_MARQUES_VERIFIABLES_20261216.md).
 -- Additive Yautja-only storage. No existing table, auth setting or other game's table changes.
--- NOT APPLIED: shown to the user for review first.
+-- Applied to the Yautja Supabase project on 2026-12-16 (migration yautja_isles_return_marks_z), after the user reviewed this SQL.
 -- Server limits (mirrored in app/game/data/islesReturnMarksV1.json "server", checked by tests/isles-lot-z-marques-verifiables.test.mjs):
 --   maxMarks 3 · matchHours 2 · settleMinSeconds 120 · opensPerHour 20 · hostSilentSeconds 60 · transfersPerMatch 5 · transfersPerHour 10
 

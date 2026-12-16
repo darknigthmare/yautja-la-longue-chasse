@@ -3,9 +3,11 @@
 *16 décembre 2026 · Story ISLES-LOT-Z.* Suite du [lot V](ISLES_LOT_V_INFESTATION_DUEL_20261216.md) (marques de retour du
 mode « Humains contre yautja », `app/game/isles/islesRoomModesV1.ts`).
 
-> **État : code écrit, migration non appliquée.** Le SQL ci-dessous (copie exacte du fichier de migration) n'est **pas
-> appliqué**. L'utilisateur le relit avant toute application sur le projet Supabase. Aucune API Supabase n'a été appelée
-> pendant ce lot.
+> **État : migration appliquée le 16 décembre 2026**, après relecture du SQL par l'utilisateur (migration
+> `yautja_isles_return_marks_z`). Le SQL ci-dessous est une copie exacte du fichier de migration. Avec les nouveaux
+> éléments, l'analyse de sécurité Supabase ne signale que les deux cas prévus : trois tables sans politique, accessibles
+> uniquement par les fonctions, et des fonctions SECURITY DEFINER appelables par les comptes connectés (aucune par `anon`).
+> La recette à deux navigateurs avec de vrais comptes reste à faire.
 
 ## 1. Le problème
 
@@ -101,7 +103,7 @@ Fichier : `supabase/migrations/20261216120000_yautja_isles_return_marks_z.sql`. 
 ```sql
 -- Lot Z (Story ISLES-LOT-Z): verifiable return marks of The Isles (docs/campagne/ISLES_LOT_Z_MARQUES_VERIFIABLES_20261216.md).
 -- Additive Yautja-only storage. No existing table, auth setting or other game's table changes.
--- NOT APPLIED: shown to the user for review first.
+-- Applied to the Yautja Supabase project on 2026-12-16 (migration yautja_isles_return_marks_z), after the user reviewed this SQL.
 -- Server limits (mirrored in app/game/data/islesReturnMarksV1.json "server", checked by tests/isles-lot-z-marques-verifiables.test.mjs):
 --   maxMarks 3 · matchHours 2 · settleMinSeconds 120 · opensPerHour 20 · hostSilentSeconds 60 · transfersPerMatch 5 · transfersPerHour 10
 
