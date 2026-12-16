@@ -3,10 +3,11 @@
  * are used in both cameras and all biomask modes. */
 import {
   Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping,
-  RGBAFormat, ShaderMaterial, TextureLoader, Vector4, type MeshLambertMaterial, type Scene, type Texture,
+  RGBAFormat, ShaderMaterial, TextureLoader, Vector3, Vector4, type MeshLambertMaterial, type Scene, type Texture,
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import type {IslesTileKindV1} from "./islesMapV1";
+import {ISLES_ANTI_TILING_FINISHES_V1, ISLES_ANTI_TILING_GLSL_V1, ISLES_ANTI_TILING_V1, islesAntiTilingUniformValuesV1, type IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
 
 type Finish = "terrain" | "foliage" | "bark" | "crate" | "metal" | "water";
 
@@ -64,7 +65,8 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
   // perspective division, including on long grazing triangles.
   float kind = floor(vIslesFinish.x + 0.5);
   vec4 fleck = islesGrain(p * 4.1), clouds = islesGrain(p * 0.52);
-  float relief = islesGrit(p) * 2.4 + (fleck.g - 0.5) * 0.28;
+  // Story ISLES-LOT-AA: the height grit is sampled without repetition (islesAntiTilingV1).
+  float relief = islesGroundGrit(p) * 2.4 + (fleck.g - 0.5) * 0.28;
   if (vIslesUpright > 0.5) {
     // Mineral cliff faces are continuous. Buildings get a separate scale
     // of panel joints, pilasters, rain marks, sill and coping stones.
@@ -121,7 +123,10 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
     // Both sides of the same grass/dirt boundary share world coordinates.
     float dryness = fleck.g * 0.24 + clouds.r * 0.35 + clouds.b * 0.41;
     float fray = relief * 0.21 + (fleck.r - 0.5) * 0.38 + (dryness - 0.5) * 0.48;
-    float grass = smoothstep(-0.15, 0.17, (kind == 1. ? verge : -verge) + fray);
+    // Story ISLES-LOT-AA: the grass/track border wanders with a large-scale noise and widens, instead of following the tile edges.
+    float soft = 0.;
+    if (uIslesAT.x > 0.5) { fray += (islesATValue(p / 3.1 + 1.7) - 0.5) * 2. * uIslesATDist.z; soft = uIslesATDist.w; }
+    float grass = smoothstep(-0.15 - soft, 0.17 + soft, (kind == 1. ? verge : -verge) + fray);
     float stalks = islesGrain(p * vec2(23., 14.) + fleck.xy + p.yx * vec2(12., -3.)).b;
     vec3 weed = kind == 1. ? paint : vec3(0.16, 0.30, 0.064);
     vec3 dust = kind == 2. ? paint : vec3(0.26, 0.21, 0.16);
@@ -283,8 +288,23 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
 }
 
 /** `groundDetail`: nine (mottle, metres, stain, verge) of the overview ground, by finish code (Story ISLES-LOT-T); none: plain. */
-export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color, groundDetail?: readonly (readonly number[])[]) {
+export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color, groundDetail?: readonly (readonly number[])[],
+  antiTiling: IslesAntiTilingLevelV1 = ISLES_ANTI_TILING_V1.quality) {
   const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0};
+  // Story ISLES-LOT-AA: anti-tiling of the ground (islesAntiTilingV1.json); detail textures load with the eye-level view.
+  const at = ISLES_ANTI_TILING_V1, detailLoaded = ISLES_ANTI_TILING_FINISHES_V1.map(() => false);
+  let atLevel = antiTiling;
+  const atValues = () => islesAntiTilingUniformValuesV1(at, atLevel, detailLoaded);
+  const initialAt = atValues();
+  const atUniforms = {
+    uIslesAT: {value: new Vector4(...initialAt.main)}, uIslesATMacro: {value: new Vector4(...initialAt.macro)},
+    uIslesATDist: {value: new Vector4(...initialAt.distance)}, uIslesATGrit: {value: initialAt.grit},
+    uIslesATDetail: {value: initialAt.detail.map(d => new Vector4(...d))}, uIslesATMean: {value: initialAt.mean.map(m => new Vector3(...m))},
+    uIslesATTex0: {value: null as Texture | null}, uIslesATTex1: {value: null as Texture | null}, uIslesATTex2: {value: null as Texture | null},
+    uIslesATTex3: {value: null as Texture | null}, uIslesATTex4: {value: null as Texture | null},
+  };
+  const atSamplers = [atUniforms.uIslesATTex0, atUniforms.uIslesATTex1, atUniforms.uIslesATTex2, atUniforms.uIslesATTex3, atUniforms.uIslesATTex4];
+  const refreshAt = () => { const v = atValues(); atUniforms.uIslesAT.value.set(...v.main); v.detail.forEach((d, i) => atUniforms.uIslesATDetail.value[i].set(...d)); };
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
     uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
@@ -309,13 +329,37 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         // Raw channels are height and foliage masks, never display colours.
         load("/game/assets/fps/terrain-v1/surface.png", uniforms.uIslesPlate);
         load("/game/props/v4/foreground-ferns.png", uniforms.uIslesFern);
+        // Story ISLES-LOT-AA: detail albedo per finish, sRGB values read raw (the shader divides by their sRGB mean). A missing
+        // or failed file leaves its slot off: that finish keeps the look it had before.
+        if (atLevel !== "off") loadDetails();
       }
     }
     if (sky) sky.visible = enabled;
+    if (enabled && sky && atLevel !== "off") loadDetails();
     uniforms.uIslesSurface.value = enabled ? 1 : 0;
     night.value = nightFactor;
     if (enabled) horizon.set("#648181").lerp(nightMist, nightFactor);
     return enabled ? horizon : skyColor;
+  }
+  let detailsRequested = false;
+  function loadDetails() {
+    if (detailsRequested || typeof document === "undefined" || typeof document.createElementNS !== "function") return;
+    detailsRequested = true;
+    const loader = new TextureLoader();
+    ISLES_ANTI_TILING_FINISHES_V1.forEach((finishName, i) => {
+      const map = resources.texture(loader.load(at.detail.path + at.detail.finishes[finishName].file, texture => {
+        if (resources.closed) return;
+        atSamplers[i].value = texture; detailLoaded[i] = true; refreshAt();
+      }, undefined, () => { detailLoaded[i] = false; refreshAt(); }));
+      map.wrapS = map.wrapT = RepeatWrapping;
+      map.anisotropy = 4;
+    });
+  }
+  /** Quality of the anti-tiling (islesAntiTilingV1): `off` restores the exact look before lot AA. */
+  function setAntiTiling(level: IslesAntiTilingLevelV1) {
+    atLevel = level; refreshAt();
+    if (level !== "off" && sky) loadDetails();
+    return atLevel;
   }
   function finish(material: MeshLambertMaterial, style: Finish) {
     const initial = material.onBeforeCompile, key = material.customProgramCacheKey();
@@ -323,7 +367,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     material.customProgramCacheKey = () => key + "-surface-" + style;
     material.onBeforeCompile = function(shader, renderer) {
       initial.call(this, shader, renderer);
-      Object.assign(shader.uniforms, uniforms);
+      Object.assign(shader.uniforms, uniforms, terrain ? atUniforms : {});
       shader.vertexShader = "varying vec2 vIslesSurfaceUV;\n"
         + (terrain ? "attribute vec4 islesFinish; varying vec4 vIslesFinish; varying float vIslesUpright;\n" : "")
         + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + (terrain ? `
@@ -331,15 +375,15 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
           vIslesUpright = 1. - abs(normal.y);
           vIslesSurfaceUV = normal.y > 0.5 ? position.xz : vec2(abs(normal.x) > 0.5 ? position.z : position.x, position.y);
         ` : "vIslesSurfaceUV = uv;"));
-      const sample = terrain ? "islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV)"
+      const sample = terrain ? "islesAntiTiling(islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV), vIslesSurfaceUV, floor(vIslesFinish.x + 0.5), vIslesUpright)"
         : "islesInstanceFinish(diffuseColor.rgb, " + (style === "water" ? "vIslesWorld.xz" : "vIslesSurfaceUV") + ")";
       shader.fragmentShader = SURFACE
-        + (terrain ? TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
+        + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\nif (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
+          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
           + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" : ""));
     };
     return material;
   }
-  return {finish, enable};
+  return {finish, enable, setAntiTiling, antiTiling: () => ({level: atLevel, detailLoaded: [...detailLoaded]})};
 }

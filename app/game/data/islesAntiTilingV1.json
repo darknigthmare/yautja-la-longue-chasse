@@ -1,0 +1,24 @@
+{
+  "story": "ISLES-LOT-AA",
+  "quality": "high",
+  "levels": {
+    "off": {"code": 0, "fetches": 1},
+    "low": {"code": 1, "fetches": 2},
+    "high": {"code": 2, "fetches": 6}
+  },
+  "hex": {"cellsPerRepeat": 1.6, "blendExponent": 5, "rotate": true},
+  "grit": {"scale": 0.19},
+  "macro": {"meters": 46, "detailMeters": 11, "albedoNear": 0.08, "albedoFar": 0.17},
+  "distance": {"near": 7, "far": 42},
+  "verge": {"wanderMeters": 0.55, "softness": 0.42},
+  "detail": {
+    "path": "/game/assets/isles/terrain-detail-v1/",
+    "finishes": {
+      "grass": {"code": 1, "file": "grass.webp", "meters": 1.7, "strength": 0.75, "mean": [0.418, 0.430, 0.217]},
+      "road": {"code": 2, "file": "road.webp", "meters": 2.3, "strength": 0.6, "mean": [0.418, 0.408, 0.401]},
+      "rock": {"code": 6, "file": "rock.webp", "meters": 2.6, "strength": 0.7, "mean": [0.407, 0.382, 0.352]},
+      "sand": {"code": 7, "file": "sand.webp", "meters": 2.1, "strength": 0.65, "mean": [0.686, 0.607, 0.508]},
+      "mud": {"code": 8, "file": "mud.webp", "meters": 1.9, "strength": 0.7, "mean": [0.306, 0.252, 0.217]}
+    }
+  }
+}

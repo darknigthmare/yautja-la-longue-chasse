@@ -1,0 +1,197 @@
+/**
+ * Story ISLES-LOT-AA — ground without visible repetition (islesAntiTilingV1.json), for the eye-level terrain finish of
+ * islesFpsSurfaceV1. Three layers, all in world metres:
+ * - stochastic sampling of the repeated maps: hex tiling after Heitz & Neyret (2018) in Mikkelsen's practical form (three
+ *   fetches, each hex vertex with its own random offset and rotation, sharpened barycentric blend, variance kept) at `high`;
+ *   two fetches mixed along a low-frequency index (Quilez's "texture repetition", technique 3) at `low`; the old single fetch at `off`;
+ * - a macro variation: low-frequency value noise on the albedo, stronger far away, where the detail fades out;
+ * - a detail albedo per finish (grass, road, rock, sand, mud: the GPT Image textures of terrain-detail-v1), near the camera only,
+ *   loaded lazily; a finish whose texture is missing keeps the previous look.
+ * The terrain is a Lambert material: it has no roughness channel, so only the albedo varies.
+ * Pure helpers here are unit-tested (tests/isles-anti-tiling-v1.test.ts); the GLSL mirrors islesHexGridV1.
+ */
+import settingsJson from "../data/islesAntiTilingV1.json";
+
+/** Quality levels: `off` is the exact path before lot AA. */
+export type IslesAntiTilingLevelV1 = "off" | "low" | "high";
+/** Finishes that receive a detail texture (codes of ISLES_FINISH_V1). */
+export type IslesAntiTilingFinishV1 = "grass" | "road" | "rock" | "sand" | "mud";
+
+/** One detail layer: finish code, file under `detail.path`, size of one repeat in metres, strength, mean colour of the texture (sRGB 0..1). */
+export interface IslesAntiTilingDetailV1 { code: number; file: string; meters: number; strength: number; mean: [number, number, number] }
+
+/** Settings of islesAntiTilingV1.json. */
+export interface IslesAntiTilingSettingsV1 {
+  quality: IslesAntiTilingLevelV1;
+  levels: Record<IslesAntiTilingLevelV1, {code: number; fetches: number}>;
+  hex: {cellsPerRepeat: number; blendExponent: number; rotate: boolean};
+  grit: {scale: number};
+  macro: {meters: number; detailMeters: number; albedoNear: number; albedoFar: number};
+  distance: {near: number; far: number};
+  verge: {wanderMeters: number; softness: number};
+  detail: {path: string; finishes: Record<IslesAntiTilingFinishV1, IslesAntiTilingDetailV1>};
+}
+
+/** Order of the detail slots in the shader (uIslesATTex0..4). */
+export const ISLES_ANTI_TILING_FINISHES_V1: readonly IslesAntiTilingFinishV1[] = ["grass", "road", "rock", "sand", "mud"];
+const LEVELS: readonly IslesAntiTilingLevelV1[] = ["off", "low", "high"];
+
+const positive = (value: unknown, name: string): number => {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) throw new Error(`islesAntiTilingV1: ${name} must be a positive number`);
+  return value;
+};
+const share = (value: unknown, name: string): number => {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1) throw new Error(`islesAntiTilingV1: ${name} must be within 0..1`);
+  return value;
+};
+
+/** Checks the settings (throws with the faulty field) and returns them typed. */
+export function parseIslesAntiTilingV1(raw: unknown): IslesAntiTilingSettingsV1 {
+  const s = raw as IslesAntiTilingSettingsV1;
+  if (!s || !LEVELS.includes(s.quality)) throw new Error("islesAntiTilingV1: quality must be off, low or high");
+  LEVELS.forEach((level, index) => { if (s.levels?.[level]?.code !== index) throw new Error(`islesAntiTilingV1: levels.${level}.code must be ${index}`); });
+  positive(s.hex?.cellsPerRepeat, "hex.cellsPerRepeat"); positive(s.hex.blendExponent, "hex.blendExponent"); positive(s.grit?.scale, "grit.scale");
+  positive(s.macro?.meters, "macro.meters"); positive(s.macro.detailMeters, "macro.detailMeters");
+  share(s.macro.albedoNear, "macro.albedoNear"); share(s.macro.albedoFar, "macro.albedoFar");
+  positive(s.distance?.near, "distance.near");
+  if (positive(s.distance.far, "distance.far") <= s.distance.near) throw new Error("islesAntiTilingV1: distance.far must exceed distance.near");
+  if (typeof s.verge?.wanderMeters !== "number" || s.verge.wanderMeters < 0) throw new Error("islesAntiTilingV1: verge.wanderMeters must be >= 0");
+  share(s.verge.softness, "verge.softness");
+  for (const finish of ISLES_ANTI_TILING_FINISHES_V1) {
+    const d = s.detail?.finishes?.[finish];
+    if (!d || !Number.isInteger(d.code) || typeof d.file !== "string" || !d.file) throw new Error(`islesAntiTilingV1: detail.finishes.${finish} is incomplete`);
+    positive(d.meters, `detail.finishes.${finish}.meters`); share(d.strength, `detail.finishes.${finish}.strength`);
+    if (!Array.isArray(d.mean) || d.mean.length !== 3 || d.mean.some(v => !(v > 0 && v <= 1))) throw new Error(`islesAntiTilingV1: detail.finishes.${finish}.mean must be three values in (0, 1]`);
+  }
+  return s;
+}
+
+/** The project settings (islesAntiTilingV1.json), checked once at load. */
+export const ISLES_ANTI_TILING_V1: IslesAntiTilingSettingsV1 = parseIslesAntiTilingV1(settingsJson);
+
+/** Level to use: a valid override (QA, settings menu) or the configured default. */
+export function islesAntiTilingLevelV1(settings: IslesAntiTilingSettingsV1, override?: unknown): IslesAntiTilingLevelV1 {
+  return LEVELS.includes(override as IslesAntiTilingLevelV1) ? override as IslesAntiTilingLevelV1 : settings.quality;
+}
+
+/** Shader slot of a finish code (ISLES_FINISH_V1), or -1 when the finish has no detail layer. */
+export function islesAntiTilingSlotV1(settings: IslesAntiTilingSettingsV1, finishCode: number): number {
+  return ISLES_ANTI_TILING_FINISHES_V1.findIndex(finish => settings.detail.finishes[finish].code === finishCode);
+}
+
+/** Uniform values (plain numbers) of a level; `loaded[i]` tells whether the detail texture of slot i is ready. */
+export function islesAntiTilingUniformValuesV1(settings: IslesAntiTilingSettingsV1, level: IslesAntiTilingLevelV1, loaded: readonly boolean[] = []) {
+  return {
+    main: [settings.levels[level].code, settings.hex.cellsPerRepeat, settings.hex.blendExponent, settings.hex.rotate ? 1 : 0] as [number, number, number, number],
+    macro: [settings.macro.meters, settings.macro.detailMeters, settings.macro.albedoNear, settings.macro.albedoFar] as [number, number, number, number],
+    distance: [settings.distance.near, settings.distance.far, settings.verge.wanderMeters, settings.verge.softness] as [number, number, number, number],
+    grit: settings.grit.scale,
+    detail: ISLES_ANTI_TILING_FINISHES_V1.map((finish, i) => {
+      const d = settings.detail.finishes[finish];
+      return [d.meters, d.strength, loaded[i] ? 1 : 0, d.code] as [number, number, number, number];
+    }),
+    mean: ISLES_ANTI_TILING_FINISHES_V1.map(finish => [...settings.detail.finishes[finish].mean] as [number, number, number]),
+  };
+}
+
+/**
+ * Hex grid of the stochastic sampler at point (x, y) in repeats × cellsPerRepeat: the three vertices of the enclosing triangle
+ * of the skewed grid and their barycentric weights (non-negative, sum 1). Mirror of islesHexGrid in ISLES_ANTI_TILING_GLSL_V1.
+ */
+export function islesHexGridV1(x: number, y: number): {weights: [number, number, number]; vertices: [[number, number], [number, number], [number, number]]} {
+  const sx = x * 3.46410162, sy = (-0.57735027 * x + 1.15470054 * y) * 3.46410162;
+  const bx = Math.floor(sx), by = Math.floor(sy), fx = sx - bx, fy = sy - by, z = 1 - fx - fy;
+  if (z > 0) return {weights: [z, fy, fx], vertices: [[bx, by], [bx, by + 1], [bx + 1, by]]};
+  return {weights: [-z, 1 - fy, 1 - fx], vertices: [[bx + 1, by + 1], [bx + 1, by], [bx, by + 1]]};
+}
+
+/** Sharpened, normalised blend weights (GLSL: pow then divide by the sum). */
+export function islesHexBlendV1(weights: readonly [number, number, number], exponent: number): [number, number, number] {
+  const w = weights.map(v => Math.max(0, v) ** exponent) as [number, number, number], sum = w[0] + w[1] + w[2];
+  return sum > 0 ? [w[0] / sum, w[1] / sum, w[2] / sum] : [1 / 3, 1 / 3, 1 / 3];
+}
+
+/** Texture fetches per terrain fragment for the repeated plate and the detail layer at a level (near the camera). */
+export function islesAntiTilingFetchesV1(settings: IslesAntiTilingSettingsV1, level: IslesAntiTilingLevelV1): number {
+  return settings.levels[level].fetches;
+}
+
+/**
+ * GLSL of the system (fragment, WebGL2 / GLSL ES 3.00 as compiled by three). Uses `islesViewDistance`, set by the caller
+ * from vViewPosition before islesAntiTiling is called. uIslesAT.x: 0 off, 1 low, 2 high.
+ */
+export const ISLES_ANTI_TILING_GLSL_V1 = `
+uniform vec4 uIslesAT;
+uniform vec4 uIslesATMacro;
+uniform vec4 uIslesATDist;
+uniform float uIslesATGrit;
+uniform vec4 uIslesATDetail[5];
+uniform vec3 uIslesATMean[5];
+uniform sampler2D uIslesATTex0;
+uniform sampler2D uIslesATTex1;
+uniform sampler2D uIslesATTex2;
+uniform sampler2D uIslesATTex3;
+uniform sampler2D uIslesATTex4;
+float islesViewDistance;
+float islesATHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec2 islesATHash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+float islesATValue(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(islesATHash(i), islesATHash(i + vec2(1., 0.)), f.x), mix(islesATHash(i + vec2(0., 1.)), islesATHash(i + vec2(1., 1.)), f.x), f.y);
+}
+void islesHexGrid(vec2 st, out vec3 w, out vec2 v1, out vec2 v2, out vec2 v3) {
+  vec2 s = vec2(st.x, -0.57735027 * st.x + 1.15470054 * st.y) * 3.46410162;
+  vec2 b = floor(s), f = s - b; float z = 1. - f.x - f.y;
+  if (z > 0.) { w = vec3(z, f.y, f.x); v1 = b; v2 = b + vec2(0., 1.); v3 = b + vec2(1., 0.); }
+  else { w = vec3(-z, 1. - f.y, 1. - f.x); v1 = b + 1.; v2 = b + vec2(1., 0.); v3 = b + vec2(0., 1.); }
+}
+vec4 islesATCell(sampler2D tex, vec2 uv, vec2 dx, vec2 dy, vec2 vertex) {
+  vec2 h = islesATHash2(vertex);
+  float a = uIslesAT.w > 0.5 ? h.y * 6.2831853 : 0.;
+  mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a));
+  return textureGrad(tex, r * uv + h * 7.31, r * dx, r * dy);
+}
+// The repeated map without its repetition. mean: mean value of the map, to keep its contrast after blending.
+vec4 islesATSample(sampler2D tex, vec2 uv, vec4 mean) {
+  vec2 dx = dFdx(uv), dy = dFdy(uv);
+  if (uIslesAT.x < 0.5) return texture(tex, uv);
+  if (uIslesAT.x < 1.5) {
+    float l = islesATValue(uv * 0.37) * 8., f = fract(l), ia = floor(l);
+    vec4 a = textureGrad(tex, uv + sin(vec2(3., 7.) * ia), dx, dy), b = textureGrad(tex, uv + sin(vec2(3., 7.) * (ia + 1.)), dx, dy);
+    vec4 d = a - b;
+    return mix(a, b, smoothstep(0.2, 0.8, f - 0.1 * (d.x + d.y + d.z)));
+  }
+  vec3 w; vec2 v1, v2, v3;
+  islesHexGrid(uv * uIslesAT.y, w, v1, v2, v3);
+  w = pow(w, vec3(uIslesAT.z)); w /= dot(w, vec3(1.));
+  vec4 c = islesATCell(tex, uv, dx, dy, v1) * w.x + islesATCell(tex, uv, dx, dy, v2) * w.y + islesATCell(tex, uv, dx, dy, v3) * w.z;
+  // Variance-preserving blend (Heitz & Neyret): the mix of three samples would otherwise wash out.
+  return clamp(mean + (c - mean) * inversesqrt(max(dot(w, w), 1e-3)), 0., 1.);
+}
+float islesATMacro(vec2 p) {
+  vec2 q = p / uIslesATMacro.x;
+  return islesATValue(q) * 0.6 + islesATValue(q * 2.3 + 7.1) * 0.25 + islesATValue(p / uIslesATMacro.y + 3.7) * 0.15;
+}
+// Height grit of the ground (was texture2D(uIslesPlate, p * 0.19).r - 0.32).
+float islesGroundGrit(vec2 p) {
+  return islesATSample(uIslesPlate, p * uIslesATGrit, vec4(0.32)).r - 0.32;
+}
+vec3 islesATDetail(vec3 paint, vec2 p, int slot, float fade) {
+  vec4 d = uIslesATDetail[slot];
+  if (d.z < 0.5 || fade <= 0.) return paint;
+  vec3 mean = uIslesATMean[slot]; vec2 uv = p / d.x; vec4 m = vec4(mean, 1.);
+  vec3 c = slot == 0 ? islesATSample(uIslesATTex0, uv, m).rgb : slot == 1 ? islesATSample(uIslesATTex1, uv, m).rgb
+    : slot == 2 ? islesATSample(uIslesATTex2, uv, m).rgb : slot == 3 ? islesATSample(uIslesATTex3, uv, m).rgb : islesATSample(uIslesATTex4, uv, m).rgb;
+  // Ratio to the mean colour, in sRGB then linearised: the tile colour stays, the texture adds its blades, grains and cracks.
+  vec3 ratio = pow(clamp(c / mean, 0., 3.), vec3(2.2));
+  return paint * mix(vec3(1.), ratio, d.y * fade);
+}
+vec3 islesAntiTiling(vec3 paint, vec2 p, float kind, float upright) {
+  if (uIslesAT.x < 0.5 || (kind > 2.5 && kind < 5.5) || kind < 0.5) return paint;
+  float fade = 1. - smoothstep(uIslesATDist.x, uIslesATDist.y, islesViewDistance);
+  paint *= 1. + (islesATMacro(p) - 0.5) * 2. * mix(uIslesATMacro.w, uIslesATMacro.z, fade);
+  int slot = kind < 1.5 ? 0 : kind < 2.5 ? 1 : kind < 6.5 ? 2 : kind < 7.5 ? 3 : 4;
+  if (upright > 0.5 && slot != 2) return paint;
+  return islesATDetail(paint, p, slot, fade);
+}
+`;
