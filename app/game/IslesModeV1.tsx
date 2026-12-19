@@ -73,6 +73,8 @@ import {createYautjaMaskOpticsV270,type YautjaMaskFlashCauseV270} from "./biomas
 import {createIslesWorldClockV269} from "./isles/islesWorldClockV269";
 import {createIslesNetClientV1,islesRoomUrlV1} from "./isles/islesNetClientV1";
 import tuningJson from "./data/islesTuningV1.json";
+import wolfToolsJson from "./data/islesWolfToolsV1.json";
+import {createIslesWolfV1, islesWolfCleanTargetV1, islesWolfSampleTargetV1, islesWolfSampledV1, islesWolfSpeciesV1, islesWolfTrailTextV1, islesWolfTrailV1, type IslesWolfRulesV1} from "./isles/islesWolfToolsV1";
 import testMapJson from "./data/islesMapTestV1.json";
 import verdantMapJson from "./data/islesMapVerdantV1.json";
 import rulesJson from "./data/islesReverseHuntV1.json";
@@ -163,7 +165,7 @@ import {islesSouterrainAccessesV2, islesSouterrainHereV2, islesSouterrainHudLine
 import {islesUndergroundEntrancesV1, islesUndergroundOriginV1, islesUndergroundSpawnV1, type IslesUndergroundKindV1} from "./isles/islesUndergroundV1";
 import {islesActiveEventsV1, islesEventHazardDamageV1, islesEventsKeyV1, islesEventWeatherV1, islesPeopleRulesWithEventsV1, type IslesActiveEventV1,
   type IslesEventsRulesV1} from "./isles/islesEventsV1";
-import {createIslesPeopleV1, islesPeopleDayV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./isles/islesPeopleV1";
+import {createIslesPeopleV1, islesPeopleDayV1, damageIslesPeopleV1, islesDriverReactionsV1, islesPeopleRepopulateZonesV1, islesPeopleRemoteDeathV1, islesPeopleSpawnNamedV1, islesPeopleAfterDeathV1, islesPeopleAlertV1, islesPeopleClearAlertV1, islesPeopleTrespassV1, islesPeopleForceServiceV1, islesPeopleDissolveBodyV1, islesPeopleViewV1, stepIslesPeopleV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./isles/islesPeopleV1";
 import {createIslesTransportNetworkV1, islesNearestStopV1, islesRideStepV1, islesVehicleDeckV1, islesVehicleDelaysStepV1, islesVehiclesAtV1, withIslesLinePathV1,
   type IslesLivingTransportV1, type IslesVehicleDelayV1, type IslesVehicleV1} from "./isles/islesTransportV1";
 import {nearestWalkableV1} from "./isles/islesPathV1";
@@ -306,7 +308,7 @@ import {ISLES_SUITE2_RULES_V1, createIslesSuite2RespawnV1, islesSuite2IsSeasonFa
 import type {IslesSeasonEventsRulesV1} from "./isles/islesSeasonEventsV1";
 import suiteTravelJson from "./data/islesHunterTravelV1.json";
 import type {IslesBibleInfraV1} from "./isles/islesBibleWorldInfraV1";
-import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryHuntRulesV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, islesStoryVerdantContractsV2,
+import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryHuntRulesV2, islesStoryLegendaryHeldV2, islesStoryLegendaryHooksV2, type IslesStoryLegendaryHookV2, islesStoryMissionRulesV2, islesStoryVerdantContractsV2,
   type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
 import {islesStoryPeopleRulesV2, type IslesStoryAnnexesRulesV2} from "./isles/islesStoryAnnexesV2";
 import annexBibleJson from "./data/islesStoryAnnexesV2.json";
@@ -467,7 +469,9 @@ const localLeaderboard = () => createIslesLeaderboardV1({rules: leaderboardRules
   store: {read: key => { try { return window.localStorage.getItem(key); } catch { return null; } }, write: (key, value) => { try { window.localStorage.setItem(key, value); } catch { /* full or closed */ } }}});
 /** Lot R: the missions of each island (islesMissionsIlesV1.json) added to those of the Hale arc. */
 // Lot W: the signature prey of each island comes from the one list of lot C (islesLegendaryMindV1.json).
-const ISLES_MISSIONS_V1 = islesMissionsWithSignatureV1(islesMissionsMergeV1(missionsJson as unknown as IslesMissionsRulesV1, missionsIlesJson as unknown as IslesMissionsRulesV1), LEGEND_MIND.islands);
+// ISLES-LOT-AD: the legendaries hooked from islesStoryV2.json (`legendaryHooks`: Vieille-Griffe at the end of I-IL-HP-01).
+const ISLES_MISSIONS_V1 = islesStoryLegendaryHooksV2(islesMissionsWithSignatureV1(islesMissionsMergeV1(missionsJson as unknown as IslesMissionsRulesV1, missionsIlesJson as unknown as IslesMissionsRulesV1), LEGEND_MIND.islands),
+  (storyBibleJson as unknown as {legendaryHooks?: {list: IslesStoryLegendaryHookV2[]}}).legendaryHooks);
 /** Lot R (GD7): the great missions of the islands count as great targets in the drawer « Fil de chasse ». */
 const ISLES_FIL_RULES_LIVE_V1 = {...ISLES_FIL_RULES_V1, grandesMissions: [...new Set([...ISLES_FIL_RULES_V1.grandesMissions, ...islesMissionsGrandesV1(ISLES_MISSIONS_V1)])]};
 const seasonKeyNow = () => { const now = islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()); return now.season.id + ":" + now.cycle; };
@@ -1308,6 +1312,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const hudFeedV1=createIslesHudFeedV1();
     let bossStatusIncarnation=0;
     let lastWeaponShotAt=-100;
+    // ISLES-LOT-AD: the calibration of Wolf's syringe (islesWolfToolsV1); a session thing, never saved.
+    const wolfRules=wolfToolsJson as IslesWolfRulesV1;let wolf=createIslesWolfV1();
     let lastWeaponShotId:(typeof hunter.loadout.weaponIds)[number]|null=null;
     let plasmaLock:IslesPlasmaLockV284|null=null;
     let pendingRecon:"recall"|"hold"|"follow"|"recover"|"scout"|"patrol"|undefined;
@@ -3372,7 +3378,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         guidanceEnabled:aiming&&maskWorn&&!(match&&match.yautja.jammedFor>0),
         maskWorn,jammed:!!match&&match.yautja.jammedFor>0,reconCommand,
         switchWeapon:first&&once("KeyU"),gear,heal:first&&once("KeyH"),parry:first&&once("KeyP"),dodge:first&&once("AltLeft"),locked:actionLocked||fieldBusy||maskBusy,
-        moving:Math.hypot(input.moveX,input.moveZ)>.05,rangedLocked:dueling,plasma:freeRules.player});
+        moving:Math.hypot(input.moveX,input.moveZ)>.05,rangedLocked:dueling,plasma:freeRules.player,
+        // ISLES-LOT-AD: Wolf's tools act on the tracks of the ecosystem and on the human bodies of the open world only.
+        ...(living&&gear!==undefined?{wolf:{sample:islesWolfSampleTargetV1(wolfRules,actor,living.vie.tracks.tracks),
+          clean:islesWolfCleanTargetV1(wolfRules,actor,islesPeopleViewV1(living.people).filter(person=>person.dead),living.trophies)}}:{})});
+      if(living&&arsenal.wolf?.sampled){wolf=islesWolfSampledV1(wolfRules,wolf,arsenal.wolf.sampled.species,seconds);
+        living.log.push(wolfRules.text.sampled.replace("{species}",islesVieLabelV1(vieRules,arsenal.wolf.sampled.species)).replace("{seconds}",String(wolfRules.sample.seconds)));if(living.log.length>4)living.log.shift();}
+      if(living&&arsenal.wolf?.cleaned){living.people=islesPeopleDissolveBodyV1(living.people,arsenal.wolf.cleaned.id);living.log.push(wolfRules.text.cleaned);if(living.log.length>4)living.log.shift();}
       recordIslesWeaponActivationsV284(weaponFeedback,arsenal.activations,seconds,actor.facing);
       if(arsenal.fired.length){lastWeaponShotAt=seconds;lastWeaponShotId=arsenal.fired[arsenal.fired.length-1];}
       if(arsenal.activations.some(activation=>activation.kind==="targeting"||activation.kind==="recon"))flashMask("scan");
@@ -3820,6 +3832,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             // ISLES-LOT-D (LD8): mud and snow keep the footprints longer, a ford in flood keeps none.
             surfaceAt: (x, z) => islesSolEffetV1(saisonsRules, sol, kindAtV1(map, Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))).trackSurface ?? "default"});
           living.trackText = islesVieNearestTrackV1(living.vie, vieRules, actor);
+          // ISLES-LOT-AD: a mask calibrated by Wolf's syringe reads the trail of its species when no track is underfoot.
+          const wolfSpecies = islesWolfSpeciesV1(wolf, seconds);
+          if (wolfSpecies && !living.trackText && maskWorn) living.trackText = islesWolfTrailTextV1(wolfRules, islesWolfTrailV1(wolfRules, wolf, living.vie.tracks.tracks, actor, seconds), islesVieLabelV1(vieRules, wolfSpecies), seconds, wolf);
           // The profile keeps the populations of each new game day (written with the next save).
           if (worldProfile && !standaloneRiteQuiet && living.vie.pop.days !== daysBefore) { worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie); worldProfile.ecosystemeV2 = exportIslesEcosystemeV2(ecoV2, ecoV2Rules); }
         }

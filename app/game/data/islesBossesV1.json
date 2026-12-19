@@ -48,7 +48,7 @@
      "sight": {"range": 60, "cloakedRange": 60, "cloakedMovingRange": 60},
      "speed": 2.8, "keepRange": 30, "damageTaken": {"blade": 0.25, "plasma": 0.25}, "holdHealth": 0.7,
      "attacks": [
-      {"id": "canon-epaule", "label": "canon à plasma d'épaule", "range": 55, "damage": 28, "cadence": 2.5, "accuracy": 0.6, "cloakedFactor": 1, "movingFactor": 0.75}
+      {"id": "canon-epaule", "label": "canon à plasma d'épaule", "range": 55, "damage": 28, "cadence": 2.5, "accuracy": 0.5, "cloakedFactor": 1, "movingFactor": 0.75}
      ]},
     {"id": "broken", "label": "L'armure brisée",
      "text": "L'arme d'épaule éclate. Hale prend ses armes d'Ooman.",
@@ -57,7 +57,7 @@
      "speed": 3.2, "keepRange": 12, "damageTaken": {"blade": 1, "plasma": 1}, "holdHealth": 0.25,
      "attacks": [
       {"id": "fusil-a-pompe", "label": "fusil à pompe", "range": 10, "damage": 26, "cadence": 1.4, "accuracy": 0.7, "cloakedFactor": 1, "movingFactor": 0.85},
-      {"id": "fusil", "label": "fusil de chasse", "range": 40, "damage": 12, "cadence": 0.9, "accuracy": 0.5, "cloakedFactor": 1, "movingFactor": 0.8}
+      {"id": "fusil", "label": "fusil de chasse", "range": 40, "damage": 12, "cadence": 0.9, "accuracy": 0.4, "cloakedFactor": 1, "movingFactor": 0.8}
      ]},
     {"id": "old-man", "label": "Le vieil homme",
      "text": "L'armure tombe. Un vieil homme, seul dans la neige, sans arme.",

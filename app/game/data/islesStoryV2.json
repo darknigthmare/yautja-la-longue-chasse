@@ -80,6 +80,12 @@
    {"id": "dent-de-corail", "lot": "T", "name": "Dent-de-Corail", "island": "halcyon-cay", "kind": "requin de récif", "existing": "dent-de-corail", "text": "la nuit, devant la plage", "condition": {"night": true}}
   ]
  },
+ "legendaryHooks": {
+  "note": "lot AD (19 décembre 2026, docs/campagne/ISLES_LOT_AD_MANQUANTS_20261219.md § 5) : légendaires accrochés à une mission des îles sans toucher à islesMissionsIlesV1.json. Comme la proie décisive, l'étape est ajoutée au chargement (islesStoryLegendaryHooksV2, islesStoryHuntV2.ts) : `step` (une étape `legendary` de islesMissionsV1.ts) vient à la fin de la mission `mission`, sauf si une étape de la mission nomme déjà ce légendaire. Règles du lot W : la mission allongée garde sa récompense ; tant que l'étape est en cours le légendaire se montre à ses heures sans attendre son jour ; déjà pris, l'étape se valide d'elle-même. Vieille-Griffe (I-PNJ-26, « Le Gardien du barrage ») : l'ourse de Hollowpine, zone 2.2 (montagne et lac), active de 16 h à 23 h.",
+  "list": [
+   {"mission": "I-IL-HP-01", "step": {"kind": "legendary", "zone": "2.2", "legendary": "vieille-griffe", "text": "Les griffures les plus hautes ne sont pas de cet ours : abattre Vieille-Griffe, qui fouille les berges du lac en fin de journée.", "read": "Vieille-Griffe tombe au bord du lac. La forêt de pins n'a plus de maîtresse."}}
+  ]
+ },
  "decisivePrey": {
   "note": "décision du 13 décembre 2026 : Hale's Pride est la proie décisive d'I-MP-02 (la fiche le donnait en option). La mission ne se termine plus sans lui : une étape `boss` est insérée avant le départ, et le lion se bat avec le moteur des boss (islesBossV1.ts). Vie et dégâts : le lion (170, 22) × la majoration du légendaire (2,5 et 1,5). Honneur : 28 × 4. L'objectif de la fiche (« Hale's Pride au corps à corps ») devient un supplément d'honneur si le dernier coup est porté à la lame. Tant que la mission n'est pas accomplie, le légendaire `legendary` de islesLivingWorldV1.json ne doit pas être tiré à part.",
   "mission": "I-MP-02", "beforeKind": "leave", "legendary": "hales-pride", "bladeBonusHonor": 60,
@@ -149,13 +155,20 @@
   "hunter": {"health": 240, "regenPerSecond": 2, "regenDelay": 8, "strikeDamage": 45, "strikeRange": 2.6, "strikeSeconds": 0.7, "plasmaDamage": 55, "plasmaRange": 34, "plasmaSeconds": 0.6, "plasmaHeat": 34, "plasmaCoolPerSecond": 12, "plasmaOverheat": 100, "speed": 7},
   "profiles": {
    "adroit": {"cloaked": true, "movingShare": 0.8, "strikeHitRate": 0.75, "plasmaHitRate": 0.8, "aimsPart": true, "climbsGas": true, "gasReactionSeconds": 2, "retreatBelow": 0.3, "returnAbove": 0.7, "retreatMeters": 70, "plasmaKeepMeters": 26, "warmBelow": 0.1, "warmTo": 0.6},
-   "imprudent": {"cloaked": false, "movingShare": 0, "strikeHitRate": 0.6, "plasmaHitRate": 0.6, "aimsPart": true, "climbsGas": false, "gasReactionSeconds": 0, "retreatBelow": 0, "returnAbove": 0, "retreatMeters": 0, "plasmaKeepMeters": 26, "warmBelow": 0, "warmTo": 0}
+   "imprudent": {"cloaked": false, "movingShare": 0, "strikeHitRate": 0.6, "plasmaHitRate": 0.6, "aimsPart": true, "climbsGas": false, "gasReactionSeconds": 0, "retreatBelow": 0, "returnAbove": 0, "retreatMeters": 0, "plasmaKeepMeters": 26, "warmBelow": 0, "warmTo": 0},
+   "maladroit": {"cloaked": false, "movingShare": 0, "strikeHitRate": 0.4, "plasmaHitRate": 0.4, "aimsPart": true, "climbsGas": false, "gasReactionSeconds": 0, "retreatBelow": 0, "returnAbove": 0, "retreatMeters": 0, "plasmaKeepMeters": 26, "warmBelow": 0, "warmTo": 0}
   },
   "scenarios": {
    "kost": {"weapon": "blade", "heat": false},
    "hale": {"weapon": "plasma", "heat": true, "blizzard": true, "sourceMeters": 72},
    "hales-pride": {"weapon": "blade", "heat": false}
   },
-  "criteria": {"beatable": {"profile": "adroit", "minWinRate": 0.8}, "dangerous": {"profile": "adroit", "minDamageShare": 0.25, "carelessProfile": "imprudent", "carelessMinDamageShare": 0.5, "carelessMaxWinRate": 0.6}}
+  "criteria": {"beatable": {"profile": "adroit", "minWinRate": 0.8}, "dangerous": {"profile": "adroit", "minDamageShare": 0.25, "carelessProfile": "imprudent", "carelessMinDamageShare": 0.5, "carelessMaxWinRate": 0.6}},
+  "bounds": {
+   "note": "lot AD (19 décembre 2026, docs/campagne/ISLES_LOT_AD_MANQUANTS_20261219.md § 3) : bornes d'un combat de boss joué par la simulation. `bosses` : tous les boss que le jeu fait tourner sur islesBossV1 (l'arc Hale, la proie décisive, le major Petrov du siège joué seul, Mara la Grise sans le compte à rebours de son bracelet, qui est un autre moteur). Gagnable : le profil `skilledProfile` gagne au moins `criteria.beatable.minWinRate` des combats, en `skilledMinSeconds` à `skilledMaxSeconds` secondes en moyenne (plus court, ce n'est pas un combat ; plus long, c'est une corvée), en y laissant de `skilledMinDamageShare` à `skilledMaxDamageShare` de sa vie. Perdable : le profil `clumsyProfile` (`maladroit` : l'imprudent, qui ne touche que quatre fois sur dix) perd au moins `clumsyMinLosses` combat sur `seeds`. Bornes proposées, à valider en jeu.",
+   "bosses": ["kost", "hale", "hales-pride", "varenne", "mara"],
+   "skilledProfile": "adroit", "skilledMinSeconds": 10, "skilledMaxSeconds": 180, "skilledMinDamageShare": 0.15, "skilledMaxDamageShare": 0.85,
+   "clumsyProfile": "maladroit", "clumsyMinLosses": 1
+  }
  }
 }
