@@ -106,6 +106,9 @@ export interface IslesProfileV1 {
   ecosystemeV2?: IslesEcosystemeSaveV2;
   /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
   residentsV1?: IslesVieResidentsSaveV1;
+  /** The last lair of the surface visited, where the hunter rises after a death (islesBibleSuite2V1, ISLES-FINITIONS-MONDE):
+   * its text and its point. Absent from older profiles and before any lair is visited: he rises at his arrival point. */
+  suite2RespawnV1?: {lair: string; x: number; z: number};
   /** What each legendary remembers of the hunter (islesLegendaryMindV1, Story ISLES-LOT-C): encounters, wounds, escapes.
    * Absent from older profiles and while no legendary has met him. */
   legendaryMemoryV1?: IslesLegendaryMemoryV1;
@@ -171,6 +174,15 @@ export function normalizeIslesAsymRecordV1(raw: unknown): IslesAsymRecordV1 | nu
 export function recordIslesAsymMatchV1(record: IslesAsymRecordV1 | undefined, won: "yautja" | "human" | null): IslesAsymRecordV1 {
   const base = normalizeIslesAsymRecordV1(record) ?? {played: 0, wonYautja: 0, wonHuman: 0};
   return {played: Math.min(1e6, base.played + 1), wonYautja: base.wonYautja + (won === "yautja" ? 1 : 0), wonHuman: base.wonHuman + (won === "human" ? 1 : 0)};
+}
+
+/** Reads the stored last lair; anything that is not one gives none. */
+function migrateSuite2Respawn(raw: unknown): {lair: string; x: number; z: number} | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  if (typeof value.lair !== "string" || !value.lair || value.lair.length > 120) return null;
+  if (typeof value.x !== "number" || typeof value.z !== "number" || !Number.isFinite(value.x) || !Number.isFinite(value.z)) return null;
+  return {lair: value.lair, x: value.x, z: value.z};
 }
 
 /** What the profile keeps of the cordon. */
@@ -256,6 +268,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
   const residents = migrateIslesVieResidentsV1(value.residentsV1);
+  const suite2Respawn = migrateSuite2Respawn(value.suite2RespawnV1);
   const legendaryMemory = normalizeIslesLegendaryMemoryV1(value.legendaryMemoryV1);
   const ecosystemeV2 = migrateIslesEcosystemeV2(value.ecosystemeV2);
   const civilsMemoire = migrateIslesCivilsMemoireV1(value.civilsMemoireV1);
@@ -297,6 +310,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
     ...(ecosystemeV2 ? {ecosystemeV2} : {}),
     ...(residents ? {residentsV1: residents} : {}),
+    ...(suite2Respawn ? {suite2RespawnV1: suite2Respawn} : {}),
     ...(legendaryMemory ? {legendaryMemoryV1: legendaryMemory} : {}),
     ...(value.badBloodRivalV1 && typeof value.badBloodRivalV1 === "object" && !Array.isArray(value.badBloodRivalV1) ? {badBloodRivalV1: value.badBloodRivalV1} : {}),
     ...(civilsMemoire ? {civilsMemoireV1: civilsMemoire} : {}),

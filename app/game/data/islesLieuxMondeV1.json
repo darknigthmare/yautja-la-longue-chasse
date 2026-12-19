@@ -72,5 +72,9 @@
     "nihon": {"zone": ["boat", "net-rack", "drying-rack", "bench", "well", "flower-bed", "bike", "hay", "trough", "flagpole"], "road": ["car", "bike", "motorbike", "sign", "cart"],
       "wild": ["rock-pile", "stump", "boulder", "hay"], "wildDensity": 0.0012, "why": "Nihon n'avait aucune liste : Minato et le phare étaient vides. Barques et filets qui sèchent, bottes de riz, bassins de pierre (puits, abreuvoirs), bannières (mâts)"}
   },
-  "parkings": {"stamps": ["mall"], "why": "la cour asphaltée de Bayview (6.1) faisait 39 ha vides : un centre commercial est entouré de son parking"}
+  "parkings": {"stamps": ["mall"], "why": "la cour asphaltée de Bayview (6.1) faisait 39 ha vides : un centre commercial est entouré de son parking",
+    "plan": {"rangees": 7, "voitureRang": 1, "lampeRang": 5, "planteRang": 6, "plantePas": 4, "plantes": ["planter", "street-tree", "planter"], "occupation": 0.55,
+      "why": "ISLES-FINITIONS-MONDE : un module de 14 m par rangée, soit 2 m × 14 m = 28 m² par place, allées comprises (cible 25 à 30 m², avant 16 m² environ avec des rangées de 8 m) : place de 4 m peinte du milieu du rang 0 au milieu du rang 2, voiture sur le rang 1, allée de 7 m (rangs 2 à 5, lampadaires sur le rang 5), puis une bande plantée de 2 m (rang 6 : jardinières et arbres d'alignement tous les 4 tuiles) ; `occupation` : part des places prises"}},
+  "vehicules": {"margeBord": 0.4, "chaussee": {"pickup": "track", "motoneige": "track"}, "defaut": "road",
+    "why": "ISLES-FINITIONS-MONDE : un véhicule de route serre à droite au milieu de sa demi-chaussée (1,75 m sur une route de 7 m), sans que son flanc dépasse le bord de la bande roulante moins `margeBord` ; sur la piste de 4,4 m, un pick-up de 2 m de large roule à 0,8 m de l'axe, son flanc à 0,4 m du bord (avant : 1,75 m, son flanc mordait de 0,55 m sur la berme). `chaussee` : type de route que suit chaque transport (celui du générateur), `defaut` pour les autres"}
 }

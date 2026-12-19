@@ -104,7 +104,7 @@ import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePe
 import traverseeJson from "./data/islesTraverseeV1.json";
 import {islesTraverseeCouloirV1, islesTraverseeIndiceV1, islesTraverseeSpeedV1, islesTraverseeWeatherV1, type IslesTraverseeHereV1, type IslesTraverseeRulesV1} from "./isles/islesTraverseeV1";
 import lieuxMondeJson from "./data/islesLieuxMondeV1.json";
-import {islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
+import {islesLieuxMondeKeepRightV1, islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
 import bibleWorldJson from "./data/islesBibleWorldV1.json";
 import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
 import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
@@ -298,6 +298,8 @@ import suiteInfraJson from "./data/islesBibleWorldInfraV1.json";
 // Suite 2 of the Bible (docs/isles/bible-couverture-suite2.md): world event and legendaries of the season, rise at the last lair.
 import seasonEventsJson from "./data/islesSeasonEventsV1.json";
 import {ISLES_SUITE2_RULES_V1, createIslesSuite2RespawnV1, islesSuite2IsSeasonFacetV1, islesSuite2LairClearsAlertV1, islesSuite2LegendDueV1, islesSuite2RespawnV1,
+  islesSuite2FloodCutsV1, islesSuite2FloodDecorV1, islesSuite2FloodDepthV1, islesSuite2FloodNoteV1, islesSuite2FloodWadeV1, islesSuite2FloodZonesV1,
+  islesSuite2LegendLookV1, islesSuite2RespawnRestoreV1, islesSuite2RespawnSaveV1, type IslesSuite2FloodBarrierV1, type IslesSuite2FloodZoneV1,
   islesSuite2SeasonEventsV1, islesSuite2SeasonLegendsV1, islesSuite2SeasonLogV1, stepIslesSuite2RespawnV1, type IslesSuite2LairV1,
   type IslesSuite2SeasonEventsV1} from "./isles/islesBibleSuite2V1";
 import type {IslesSeasonEventsRulesV1} from "./isles/islesSeasonEventsV1";
@@ -1575,6 +1577,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const legendRusesSaid = new Set<string>();
     const islandLegends = islesLegendaryIslandFaunaV1(legendRulesJson as unknown as IslesLegendaryRulesV1);
     const suite2SeasonNow = () => islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()).season;
+    // The flood of the season (ISLES-FINITIONS-MONDE): the zones under water, the barriers of the roads it cuts, those told.
+    let suite2Flood: {zones: IslesSuite2FloodZoneV1[]; barriers: IslesSuite2FloodBarrierV1[]; cutRoads: number} = {zones: [], barriers: [], cutRoads: 0};
+    const suite2FloodTold = new Set<string>();
     const worldClock=createIslesWorldClockV269();
     let scentNoteAt = -Infinity;
     /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
@@ -1584,7 +1589,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
-      let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground);
+      // Road vehicles keep right by the width of their carriageway (ISLES-FINITIONS-MONDE: a pick-up on a track of 4.4 m).
+      let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground,
+        {keepRightByKind: islesLieuxMondeKeepRightV1(lieuxMondeJson as unknown as IslesLieuxMondeV1, livingJson.transports as unknown as Record<string, {class: string; width?: number}>)});
       // Boats, ferries and the cargo ship follow their sea routes, from quay to quay (scripts/build-isles-sea-routes-v1.mjs).
       for (const [lineId, points] of Object.entries(livingJson.seaRoutes.lines as unknown as Record<string, [number, number][]>)) network = withIslesLinePathV1(network, lineId, points.map(([x, z]) => ({x, z, y: 0})));
       // Planes and helicopters follow their air corridors, round the ground higher than their cruise (scripts/build-isles-air-routes-v1.mjs).
@@ -2170,6 +2177,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
     const worldProfile = archipelago && loaded ? loaded.profile : null;
+    // The last lair visited is kept by the profile (ISLES-FINITIONS-MONDE); an older profile has none.
+    if (worldProfile) suite2Respawn = islesSuite2RespawnRestoreV1(ISLES_SUITE2_RULES_V1, worldProfile.suite2RespawnV1, suite2Lairs);
     // Mode « Infestation »: the game on the chosen island; near the hunter its hosts are the living people and animals of the scene.
     const makeInfestation = (settings: IslesInfestationPlayV1["settings"], saved: unknown, placeHunter: boolean): IslesInfestationSessionV1 | null => !archipelago || !living ? null : (() => {
       const cellMeters = livingJson.people.population.cellMeters, faunaCell = ISLES_FAUNA_TUNING_V1.cellMeters, clock = {hour: settings.hour, day: 0};
@@ -3483,6 +3492,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const seasonEvents = islesSuite2SeasonEventsV1(ISLES_SUITE2_RULES_V1, seasonEventsJson as unknown as IslesSeasonEventsRulesV1,
           suite2SeasonForced ?? suite2SeasonNow().id, worldHour(), seed, suite2SeasonForcedAt);
         if (seasonEvents.key !== suite2Season.key) for (const line of islesSuite2SeasonLogV1(suite2Season.active, seasonEvents.active)) eventLog(line);
+        if (archipelago && (seasonEvents.key !== suite2Season.key || JSON.stringify(seasonEvents.flood ?? {}) !== JSON.stringify(suite2Season.flood ?? {}))) {
+          const zones = islesSuite2FloodZonesV1(ISLES_SUITE2_RULES_V1, seasonEvents.flood, archipelago.sites, id => archipelago.siteAltitude(id));
+          suite2Flood = {zones, ...islesSuite2FloodCutsV1(ISLES_SUITE2_RULES_V1, zones, zones.length ? archipelago.roads() : [], map.tileMeters, (tx, tz) => archipelago.tileAt(tx, tz).height)};
+        }
         suite2Season = seasonEvents;
         const events = [...baseEvents, ...seasonEvents.facets], eventsKey = islesEventsKeyV1(events);
         if (eventsKey !== living.eventsKey) {
@@ -3654,9 +3667,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           actor = {...actor, cloakEnergy: Math.max(0, energy), cloaked: actor.cloaked && energy > 0};
         } else {
           if (living.riding) { living.riding = null; cling = null; }
-          // Below ground in a network V2, the water of the weather slows the pace (1 elsewhere: unchanged).
+          // In the flood water of the season the hunter wades (ISLES-FINITIONS-MONDE); below ground in a network V2, the water of
+          // the weather slows the pace (1 elsewhere: unchanged).
+          const wade = islesSuite2FloodWadeV1(ISLES_SUITE2_RULES_V1, islesSuite2FloodDepthV1(suite2Flood.zones, actor.x, actor.z, actor.y));
           const souterrainMove = souterrainHere()?.moveFactor ?? 1;
-          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...stepMovement, walkSpeed: stepMovement.walkSpeed * groundPace * souterrainMove, runSpeed: stepMovement.runSpeed * groundPace * souterrainMove,
+          if (living.deadFor <= 0) actor = stepIslesActorV1(actor, input, map, {...stepMovement, walkSpeed: stepMovement.walkSpeed * groundPace * souterrainMove * wade, runSpeed: stepMovement.runSpeed * groundPace * souterrainMove * wade,
             swimSpeed: stepMovement.swimSpeed * swimFactor},
             {...cloak, drainPerSecond: cloak.drainPerSecond * w.cloakDrain, runDrainPerSecond: cloak.runDrainPerSecond * w.cloakDrain}, dt).actor;
           // The long swim (islesHunterSwimGrappleV1): endurance and breath; an exhausted swimmer slows down, and drowns once out of breath.
@@ -3921,7 +3936,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           }
         }
         // The last lair of the surface visited, where the hunter rises after a death (islesBibleSuite2V1, Bible 11.4).
-        if (living.deadFor <= 0) suite2Respawn = stepIslesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, suite2Lairs, actor, peopleRules.lairs.radiusMeters);
+        if (living.deadFor <= 0) {
+          const lairBefore = suite2Respawn.lastLair;
+          suite2Respawn = stepIslesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, suite2Lairs, actor, peopleRules.lairs.radiusMeters);
+          // Kept in the profile of the Isles (ISLES-FINITIONS-MONDE), written with the next save.
+          if (worldProfile && suite2Respawn.lastLair !== lairBefore) { const kept = islesSuite2RespawnSaveV1(ISLES_SUITE2_RULES_V1, suite2Respawn); if (kept) { worldProfile.suite2RespawnV1 = kept; worldDirty = true; } }
+          const flooded = islesSuite2FloodNoteV1(ISLES_SUITE2_RULES_V1, suite2Flood.barriers, actor, suite2FloodTold);
+          if (flooded) { suite2FloodTold.add(flooded.id); note(flooded.text); }
+        }
         // Back alive at a lair: every mark of the alert is cleared, level 5 included. Rising there after a death is not coming back alive.
         if (living.deadFor <= 0 && islesPeopleAlertV1(living.people).level > 0 && islesSuite2LairClearsAlertV1(suite2Respawn)) {
           const lair = lairSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.lairs.radiusMeters);
@@ -5270,6 +5292,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           facing: 0, color: "#cca66d"});
       }
       // The props of the sabotages of the cordon (buoys, relay boxes, the dam), near the hunter on the surface.
+      // The flood water of the season and the barriers of the roads it cuts (ISLES-FINITIONS-MONDE).
+      if (!inside) for (const piece of islesSuite2FloodDecorV1(ISLES_SUITE2_RULES_V1, suite2Flood.zones, suite2Flood.barriers, actor, (x, z) => heightAtV1(map, ...tileAtV1(map, x, z)))) list.push({...piece, kind: "decor"});
       if (worldProfile && !inside) for (const prop of islesCordonSabotagePropsV1(cordonRules, worldProfile.cordon?.sabotages ?? [])) {
         if (Math.hypot(prop.x - actor.x, prop.z - actor.z) > 600) continue;
         list.push({id: prop.id, kind: "decor", x: prop.x, y: heightAtV1(map, ...tileAtV1(map, prop.x, prop.z)) + prop.lift, z: prop.z, facing: prop.facing, size: prop.size, color: prop.color});
@@ -5404,10 +5428,12 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // A young of the year is drawn smaller; a species of the ecosystem has its own boxes.
         const raw = rawAnimals.get(animal.id), member = raw ? islesVieMemberV1(vieRules, raw, groupSizes.get(raw.group) ?? 1, worldHour() / 24) : null;
         const parts = islesVieFormPartsV1(vieRules, animal.species), shape = parts && coat.shape ? {...coat.shape, parts} : coat.shape;
-        // ISLES-LOT-T: a legendary is larger than its species and wears its own tint.
-        const legendLook = islesLegendaryLookV1(raw?.legendary);
+        // A season legendary is larger, wears its own coat and its scars (ISLES-FINITIONS-MONDE); a legendary of ISLES-LOT-T is
+        // larger than its species and wears its own tint.
+        const seasonLook = islesSuite2LegendLookV1(ISLES_SUITE2_RULES_V1, animal.id);
+        const legendLook = seasonLook ?? islesLegendaryLookV1(raw?.legendary);
         list.push({id: animal.id, kind: "animal", model: shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
-          tint: legendLook?.tint ?? coat.tint, shape, scale: coat.scale * (member?.scale ?? 1) * (legendLook?.scale ?? 1), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+          tint: legendLook?.tint ?? coat.tint, shape, scale: coat.scale * (member?.scale ?? 1) * (legendLook?.scale ?? 1), ...(seasonLook?.scars ? {scars: seasonLook.scars} : {}), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
           running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge", pose: animal.pose});
       }
       if (free) {
@@ -6144,9 +6170,21 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Suite 2 (recipe): the season events and legendaries under way, where the hunter would rise; force a season and its strong time; fall.
         suite2: () => ({season: suite2SeasonForced ?? suite2SeasonNow().id, events: suite2Season.active.map(event => ({id: event.rule.id, standing: event.standing,
           phase: event.surge?.phase.id ?? null})), stops: [...suite2Season.stops], facets: suite2Season.facets.map(facet => facet.rule.id),
-          legends: suite2Legends.map(legend => ({...legend, at: zoneAt(legend.zone)})), respawn: {...suite2Respawn}, lairs: suite2Lairs}),
+          legends: suite2Legends.map(legend => ({...legend, at: zoneAt(legend.zone)})), respawn: {...suite2Respawn}, lairs: suite2Lairs,
+          flood: {zones: suite2Flood.zones, barriers: suite2Flood.barriers, cutRoads: suite2Flood.cutRoads}, saved: worldProfile?.suite2RespawnV1 ?? null}),
         suite2Season: (id: string | null, surge?: string) => { suite2SeasonForced = id; if (surge) suite2SeasonForcedAt = {...suite2SeasonForcedAt, [surge]: worldHour()}; },
         suite2Fall: () => { if (living && living.deadFor <= 0) living.health = 0; },
+        /** QA (ISLES-FINITIONS-MONDE recipe): the nearest ordinary animal of `species` brought `offset` m east of a legendary, for a
+         * side-by-side capture; without one near, an ordinary animal of the species is put there (id `qa:` + species). */
+        suite2Beside: (legendId: string, species: string, offset: number) => {
+          const leg = living?.fauna.animals.find(a => a.id === legendId);
+          if (!leg || !living) return null;
+          const other = living.fauna.animals.filter(a => a.species === species && !a.id.startsWith("leg:") && !a.dead && Math.hypot(a.x - leg.x, a.z - leg.z) < 200)
+            .sort((a, b) => Math.hypot(a.x - leg.x, a.z - leg.z) - Math.hypot(b.x - leg.x, b.z - leg.z))[0];
+          const placed = {...(other ?? {...leg, id: "qa:" + species, group: "qa:" + species, legendary: undefined, label: species}), x: leg.x + offset, y: leg.y, z: leg.z, yaw: leg.yaw};
+          living.fauna = {...living.fauna, animals: [...living.fauna.animals.filter(a => a !== other && a.id !== placed.id), placed]};
+          return {id: placed.id, ordinaryOfTheWorld: !!other};
+        },
         hurtHunter: (damage: number) => { if (living && living.deadFor <= 0) { living.health = Math.max(1, living.health - damage); living.hurtAt = seconds; } },
         suitePanel: (open: boolean) => { setSuitePanelOpen(open); },
         suiteStartSiege: () => { if (suite) suite = startIslesBibleSuiteSiegeV1(suite, {hunters: siegeHunters()}); return suite?.siege?.status ?? null; },

@@ -43,6 +43,9 @@ export interface IslesTransportTuningV1 {
   groundSearchMeters: number;
   /** Road vehicles keep to the right: distance (m) between the middle of the road and the middle of the vehicle. */
   keepRightMeters: number;
+  /** The same distance by kind of transport, from the width of the carriageway it follows (islesLieuxMondeKeepRightV1,
+   * ISLES-FINITIONS-MONDE: a pick-up on a track of 4.4 m); `keepRightMeters` for a kind left out. */
+  keepRightByKind?: Record<string, number>;
 }
 
 /** Default tuning: 30 m ramps, 6 m/s², 6 vehicles per line, 15 % climb, 12 m under the cable, street level within 600 m,
@@ -357,7 +360,7 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
   // The side follows the heading, so the turn made at a terminus carries the vehicle over to the other lane. With y up and
   // the heading (sin yaw, cos yaw), the right of the driver is (-cos yaw, sin yaw) (ISLES-VIE-B: checked on screen; the
   // sign was the left before).
-  const heading = yaw - (leg.reverse && moving ? Math.PI : 0), right = line.cls === "route" ? tuning.keepRightMeters : 0;
+  const heading = yaw - (leg.reverse && moving ? Math.PI : 0), right = line.cls === "route" ? tuning.keepRightByKind?.[line.kind] ?? tuning.keepRightMeters : 0;
   return {id: line.id + "#" + (number + 1), lineId: line.id, kind: line.kind, cls: line.cls,
     x: point.x - Math.cos(heading) * right, y: floorHeight(tuning, line, leg, done, point.y), z: point.z + Math.sin(heading) * right, yaw: wrapAngle(yaw), speed,
     stopped: !moving, stopId: moving ? null : line.stopIds[at], nextStopId: line.stopIds[moving || held ? leg.to : next.to],
