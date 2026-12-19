@@ -21,7 +21,9 @@ const SEED = 20261215, DAY = 3;
 const NOUVEAUX = ['CH-10', 'CH-11', 'CH-12', 'CH-13', 'CH-14', 'CH-15'];
 /** Tous les textes des données de The Isles, pour vérifier qu'un drapeau de chapitre est bien posé quelque part. */
 const DATA = (await Promise.all(['islesStoryScenesV2', 'islesStoryAnnexesV2', 'islesGrayhavenCampaignV1', 'islesGrayhavenSiegeV1', 'islesBossesV1',
-  'islesCordonV1', 'islesStoryV2'].map(name => readFile('app/game/data/' + name + '.json', 'utf8')))).join('\n');
+  'islesCordonV1', 'islesStoryV2'].map(name => readFile('app/game/data/' + name + '.json', 'utf8')))).join('\n')
+  // Lot AB : la récompense du siège de la suite (siege-ironhook-done) est posée par le code de la suite, pas par une donnée JSON.
+  + '\n' + await readFile('app/game/isles/islesBibleSuiteSiegeV1.ts', 'utf8');
 const allBounties = K.islesStoryHuntRulesV2(HUNT, STORY, {reputation: 10, day: 0, night: true, flags: ['ironhookOpen']}).bounties.list;
 const p = (extra = {}) => ({missions: {}, flags: [], cordonStage: 1, primes: [], ...extra});
 

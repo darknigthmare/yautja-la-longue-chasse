@@ -1,0 +1,385 @@
+{
+  "story": "ISLES-LOT-AB",
+  "startedAt": "2026-12-16T09:48:59.767Z",
+  "viewport": "960x540@1",
+  "chains": {
+    "hale": {
+      "choice": "cold",
+      "steps": [
+        {
+          "at": "station",
+          "mission": {
+            "id": "I-MP-08",
+            "step": 1,
+            "seconds": 0,
+            "anchor": {
+              "x": 23969,
+              "y": 261,
+              "z": 1677
+            },
+            "lost": [],
+            "spared": false
+          }
+        },
+        {
+          "at": "salle radio",
+          "mission": {
+            "id": "I-MP-08",
+            "step": 2,
+            "seconds": 0,
+            "anchor": {
+              "x": 23969,
+              "y": 261,
+              "z": 1677
+            },
+            "lost": [],
+            "spared": false
+          },
+          "log": [
+            "La station · Détruire le terminal, ou attendre sans bouger.",
+            "La station · Le chercheur choisit lui-même d'effacer les images.",
+            "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier.",
+            "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule."
+          ]
+        }
+      ],
+      "shots": [
+        "hale-combat.jpg",
+        "hale-fin.jpg"
+      ],
+      "blows": 0,
+      "fired": 201,
+      "before": {
+        "stage": 4,
+        "flags": [],
+        "closed": [
+          "CH-02",
+          "CH-03",
+          "CH-04",
+          "CH-05",
+          "CH-06",
+          "CH-08"
+        ],
+        "open": "CH-09"
+      },
+      "bossSeen": {
+        "boss": "hale",
+        "health": 600,
+        "status": "fighting"
+      },
+      "trace": [
+        {
+          "t": 207,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 208,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 209,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 210,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 211,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 213,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 214,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 215,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 216,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 217,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 219,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 220,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 221,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 222,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 223,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 224,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 225,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 227,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 228,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 229,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 230,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 231,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 232,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 234,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 235,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 236,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 237,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 239,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 240,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        },
+        {
+          "t": 241,
+          "hp": 600,
+          "phase": 0,
+          "parts": {
+            "shoulderGun": 120
+          }
+        }
+      ],
+      "healthSeen": [
+        600
+      ],
+      "bossEnd": {
+        "status": "fighting",
+        "phase": 0,
+        "health": 600,
+        "parts": {
+          "shoulderGun": 120
+        },
+        "defeated": []
+      },
+      "choiceMade": null,
+      "log": [
+        "Un renard arctique a flairé le sang et remonte votre piste.",
+        "Un renard arctique a flairé le sang et remonte votre piste.",
+        "Un renard arctique a flairé le sang et remonte votre piste.",
+        "Un renard arctique a flairé le sang et remonte votre piste."
+      ],
+      "mission": null,
+      "scene": null,
+      "after": {
+        "stage": 4,
+        "flags": [
+          "haleHuntBegun",
+          "haleHuntBegun"
+        ],
+        "closed": [
+          "CH-01",
+          "CH-02",
+          "CH-03",
+          "CH-04",
+          "CH-05",
+          "CH-06",
+          "CH-08"
+        ],
+        "open": "CH-09"
+      }
+    }
+  },
+  "errors": [],
+  "heals": 88,
+  "hooks": "Crochets utilisés : place (déplacement), actor().facing (orientation), setHour/profilePatch/quietCordon (mise en place, comptés), calm (soin, compté). Jamais missionKill*, qaHuntKill, missionStart, bossHit, grayPatch ni pose de drapeau de chapitre.",
+  "note": "SwiftShader (logiciel) : aucune mesure de performance.",
+  "setup": {
+    "missionsDone": 63,
+    "kept": [
+      "I-MP-08",
+      "I-SG-01"
+    ]
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png"
+  ]
+}
