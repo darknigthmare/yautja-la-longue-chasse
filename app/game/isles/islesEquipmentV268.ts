@@ -1,5 +1,7 @@
 /** Shared arsenal rules in metres. The Isles owns collision and honour, the main hunt owns weapon identities. */
 import { WEAPONS } from "../data";
+import wolfToolsJson from "../data/islesWolfToolsV1.json";
+import type {IslesWolfInputV1, IslesWolfReceiptV1, IslesWolfRulesV1} from "./islesWolfToolsV1";
 import type { DifficultyId, GearId, Loadout, PlayerInventory, WeaponId } from "../types";
 import {effectiveArmorStats,effectiveWeaponStats,effectiveGearStats,type EffectiveArmorStats,type EffectiveWeaponStats,type EffectiveGearStats} from "../systems/arsenal";
 import { hunterWeaponChargeRatio, hunterMeleeWeaponFor, hunterWeaponImpactControl, resolveHunterWeaponAttack, stepSmartDiscFlight,
@@ -76,6 +78,8 @@ export interface IslesEquipmentInputV268 {
   /** FPS ray receipt. Absence preserves the facing-cone gear selection. */
   manualGearAim?:{point:IslesPointV268;targetId:string|null};
   plasma?: {plasmaHeat:number;plasmaCoolPerSecond:number;plasmaOverheat:number};
+  /** Lot AD: what Wolf's tools would act on at contact (islesWolfToolsV1). Absent: the tools stay unavailable in this scene. */
+  wolf?: IslesWolfInputV1;
 }
 export interface IslesEquipmentStepV268 {
   hits: IslesWeaponHitV268[]; events: ("slash" | "plasma" | "netgun" | "snare" | "scan" | "weapon-switch" | "medicomp" | "hit" | "objective")[];
@@ -83,8 +87,11 @@ export interface IslesEquipmentStepV268 {
   activations:IslesWeaponActivationV284[];
   /** Successful gear uses in this step only; no extra persistent inventory. */
   acceptedGear?:GearId[];
+  /** Lot AD: what one of Wolf's tools did this step (a track sampled, a body dissolved). */
+  wolf?: IslesWolfReceiptV1;
 }
 const PX = ISLES_HUNT_PIXELS_PER_METRE_V268;
+const WOLF = wolfToolsJson as IslesWolfRulesV1;
 const distance = (a: IslesPointV268, b: IslesPointV268) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const unit = (value: number) => Math.max(0, Math.min(1, value));
 export interface IslesEquipmentOptionsV268 {
@@ -373,9 +380,24 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   }
   if(input.gear!==undefined&&!rangedBusy){
     const id=input.loadout.gearIds[input.gear],g=state.gearStats[id];
-    if(id==="wolf-trace-syringe"||id==="wolf-cleaner")state.message="Cet outil de Wolf demande un prélèvement ou un traitement de traces ; son usage n’est pas encore disponible dans les Îles. Charge conservée.";
+    const wolfTool=id==="wolf-trace-syringe"||id==="wolf-cleaner";
+    // Lot AD: Wolf's tools act on what the scene found at contact (islesWolfToolsV1). A scene that says nothing of tracks and
+    // bodies (`wolf` absent) keeps the former answer, and the charge.
+    if(wolfTool&&!input.wolf)state.message="Cet outil de Wolf demande un prélèvement ou un traitement de traces ; son usage n’est pas encore disponible dans les Îles. Charge conservée.";
     else if((state.charges[id]??0)<=0)state.message="Aucune charge disponible.";
     else if((state.gearCooldowns[id]??0)>0)state.message="Équipement en récupération.";
+    else if(wolfTool){
+      const wolf=input.wolf!,sample=id==="wolf-trace-syringe"?wolf.sample:null,clean=id==="wolf-cleaner"?wolf.clean:null;
+      if(id==="wolf-trace-syringe"&&!sample)state.message=WOLF.text.noTrace;
+      else if(id==="wolf-cleaner"&&(!clean||"blocked" in clean))state.message=clean?WOLF.text.trophyFirst:WOLF.text.noBody;
+      else{
+        state.charges[id]!--;state.gearCooldowns[id]=g.cooldownSeconds;
+        out.wolf=sample?{sampled:sample}:{cleaned:clean as {id:string}};
+        out.noise=Math.max(out.noise,sample?WOLF.sample.noiseMeters:WOLF.clean.noiseMeters);
+        out.events.push(sample?"scan":"objective");state.message="";
+        (out.acceptedGear??=[]).push(id);
+      }
+    }
     else{
       state.charges[id]!--;state.gearCooldowns[id]=g.cooldownSeconds;
       if(id==="netgun"){

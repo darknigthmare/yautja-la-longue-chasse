@@ -264,6 +264,8 @@ export interface IslesPersonV1 {
   health: number; maxHealth: number;
   state: IslesPeopleMoodV1;
   dead: boolean;
+  /** Lot AD: the body was dissolved (Wolf's liquid, islesWolfToolsV1): nobody notices it and the world no longer shows it. */
+  dissolved?: boolean;
   /** Order of the death among the bodies of this state (0 while alive). */
   serial: number;
   /** Highest `serial` of the bodies this person already reacted to. */
@@ -1291,7 +1293,7 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   next.seconds = stepNow;
   const shouts = rx ? (state.shoutsV1 ?? []).map(shout => ({...shout, ttl: shout.ttl - seconds})).filter(shout => shout.ttl > 0) : [];
   const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
-    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead),
+    bodies: next.people.filter(person => person.dead && !person.dissolved).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead),
     rx, now: stepNow, shouts, civils: rules.civilsV1 ?? null, seed: state.seed};
   alert.hold = Math.max(0, alert.hold - seconds);
   let watched = false;
@@ -1417,9 +1419,17 @@ export function islesPeopleRepopulateZonesV1(state: IslesPeopleStateV1, zones: I
 
 /** People for the renderer, the map and the thermal view. */
 /** `options.poses` adds the body pose of each person (islesActorPoseV1); `options.rules` marks the minors. */
+/** Lot AD: the state with the body `id` dissolved (Wolf's liquid): it leaves the view of the world and the bodies people
+ * notice. Only a dead person can be dissolved; anyone else, or an unknown id, returns the state unchanged. Pure. */
+export function islesPeopleDissolveBodyV1<S extends Pick<IslesPeopleStateV1, "people">>(state: S, id: string): S {
+  const body = state.people.find(person => person.id === id);
+  if (!body || !body.dead || body.dissolved) return state;
+  return {...state, people: state.people.map(person => person === body ? {...person, dissolved: true} : person)};
+}
+
 export function islesPeopleViewV1(state: IslesPeopleStateV1, options: {poses?: boolean; rules?: Pick<IslesPeopleRulesV1, "types">} = {}): IslesPeopleViewV1[] {
   const now = state.seconds ?? 0;
-  return state.people.map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
+  return state.people.filter(p => !p.dissolved).map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
     state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing, aboard: p.aboard,
     ...(options.poses ? {pose: islesPeopleScentPoseV2(islesPersonPoseV1({state: p.state, armed: p.armed, dead: p.dead, react: p.react, flinch: p.flinch, look: p.look,
       shotAgo: p.shotAt === undefined ? undefined : now - p.shotAt, diedAgo: p.diedAt === undefined ? undefined : now - p.diedAt}), p.scentAct ? p.react : undefined)} : {}),

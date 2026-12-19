@@ -135,6 +135,24 @@ export function islesStoryMissionRulesV2(missions: IslesMissionsRulesV1, rules: 
   })};
 }
 
+/** Lot AD: a legendary hooked to a mission of the islands from islesStoryV2.json (`legendaryHooks`). */
+export interface IslesStoryLegendaryHookV2 { mission: string; step: Extract<IslesMissionStepV1, {kind: "legendary"}> }
+
+/** Lot AD: the missions with the hooked legendaries — each `step` is added at the end of its mission, unless a step of the
+ * mission already names that legendary (the mission file hooked it itself) or the mission is unknown. Without hooks, the
+ * rules are returned as they are. The reward is not changed (rule of lot W). */
+export function islesStoryLegendaryHooksV2(missions: IslesMissionsRulesV1, hooks: {list: IslesStoryLegendaryHookV2[]} | null | undefined): IslesMissionsRulesV1 {
+  if (!hooks?.list.length) return missions;
+  let changed = false;
+  const list = missions.list.map(mission => {
+    const added = hooks.list.filter(hook => hook.mission === mission.id && !mission.steps.some(step => step.kind === "legendary" && step.legendary === hook.step.legendary));
+    if (!added.length) return mission;
+    changed = true;
+    return {...mission, steps: [...mission.steps, ...added.map(hook => hook.step)]};
+  });
+  return changed ? {...missions, list} : missions;
+}
+
 /** The bosses with the decisive prey among them (islesBossV1 then runs its fight). */
 export function islesStoryBossRulesV2(bosses: IslesBossesRulesV1, rules: IslesStoryHuntRulesV2): IslesBossesRulesV1 {
   return {...bosses, bosses: {...bosses.bosses, [rules.decisivePrey.boss.id]: rules.decisivePrey.boss}};

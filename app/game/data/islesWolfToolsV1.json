@@ -1,0 +1,16 @@
+{
+  "note": "Lot AD (19 décembre 2026, docs/campagne/ISLES_LOT_AD_MANQUANTS_20261219.md § 4) : les deux outils de Wolf dans les Îles (app/game/isles/islesWolfToolsV1.ts). Distances en mètres, durées en secondes. Les valeurs reprennent celles du jeu principal (app/game/systems/fieldGadgetsV1.ts) converties à 40 px par mètre : contact 86 px, portée de lecture 520 px, calibrage 45 s, bruits 110 px (prélèvement) et 220 px (dissolution) ; le test les compare. Les charges et la recharge restent celles de l'arsenal (GEAR_BY_ID). `sample` : la seringue calibre le Bio-masque sur l'espèce d'une trace fraîche (islesEcosystemTracksV1) ; tant que le calibrage tient, la piste de cette espèce à `scanMeters` au plus est lue. `clean` : le dissolvant fait disparaître une dépouille humaine au contact dont le trophée est pris ou qui n'en donne pas ; les gens ne la remarquent plus.",
+  "contactMeters": 2.15,
+  "sample": {"seconds": 45, "scanMeters": 13, "noiseMeters": 2.75},
+  "clean": {"noiseMeters": 5.5},
+  "text": {
+    "noTrace": "Seringue de Wolf : approchez une trace fraîche pour prélever. Charge conservée.",
+    "noBody": "Dissolvant de Wolf : aucune dépouille à portée. Charge conservée.",
+    "trophyFirst": "Dissolvant de Wolf : prenez d'abord le trophée de cette proie. Charge conservée.",
+    "sampled": "Signature calibrée : {species}. Le masque relève sa piste pendant {seconds} s.",
+    "cleaned": "La dépouille se dissout. Personne ne la trouvera.",
+    "trail": "Signature de Wolf · {species} · piste à {meters} m · cap {heading} · {seconds} s",
+    "noTrail": "Signature de Wolf · {species} · aucune piste à portée · {seconds} s"
+  },
+  "headings": ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"]
+}
