@@ -4,7 +4,9 @@
  "note": "Chaque zone a ses lieux : `at` = centre en mètres depuis l’ancre de la zone [est, sud] ; `size` = emprise en mètres [le long de l’angle, en travers] ; `angle` en degrés (0 = est, 90 = sud) ; `h` hauteur en mètres ; `sea` = bâti sur l’eau ; `existing` = déjà dessiné par le lieu nommé de la zone (repère seulement) ; `point` = interaction (lair, fragment, viewpoint, sabotage, cache, entrance, exchange, prime, transport, meat). Les hauteurs sont relatives à la terrasse de la zone. Lu par app/game/isles/islesBibleWorldZonesV1.ts.",
  "rules": {
   "seaReachMeters": 500, "shoreMarginMeters": 0, "gapMeters": 2, "maxOffsetMeters": 900, "gateMeters": 6,
-  "ruinGapShare": 0.3, "mastPadMeters": 8, "stackBaseMeters": 22, "stackShaftMeters": 8, "deckHeight": 1
+  "ruinGapShare": 0.3, "mastPadMeters": 8, "stackBaseMeters": 22, "stackShaftMeters": 8, "deckHeight": 1,
+  "isletBlendMeters": 120,
+  "hull": {"freeboard": 2.5, "deck": 1.5, "side": "building", "bowShare": 0.3, "cabinFrom": 0.08, "cabinTo": 0.32, "cabinHeight": 6, "gangwayMeters": 2}
  },
  "shapes": {
   "block": {"label": "bâtiment plein de `h` mètres"},
@@ -16,7 +18,8 @@
   "deep": {"label": "eau profonde (étang, piscine, bassin des chutes)"},
   "grove": {"label": "bosquet : arbres du type `tree` à la densité `density`, dessinés avec la forme `flora`"},
   "field": {"label": "champ en rangs droits"},
-  "deck": {"label": "ponton, quai sur pilotis ou viaduc : tablier à `h` mètres"},
+  "deck": {"label": "ponton, quai sur pilotis ou viaduc : tablier à `h` mètres, du sol `ground` (dalle si absent)"},
+  "hull": {"label": "bateau à quai : coque effilée vers l’étrave (côté +u), pavois franc autour d’un pont du sol `ground`, passerelle à l’arrière, mât de `h` mètres au milieu si `h` est donné ; réglages dans `rules.hull`"},
   "rows": {"label": "rangées de petits bâtiments `cell` séparés par des allées de `lane` mètres"},
   "mound": {"label": "butte de roche (ou de glace si `ground` = snow) qui monte à `h` mètres"},
   "stack": {"label": "cheminée d’usine : fût de `h` mètres sur un socle bâti"},
@@ -152,8 +155,8 @@
   ]},
   "3.3": {"island": "ember", "role": "plan", "summary": "Le bassin du Vieux Port, tout en mer : le caboteur à quai et son mât de charge, le ponton flottant des caseyeurs et leur barge, la vedette du port et le feu d’entrée.", "props": ["casiers", "bouées", "aussières"],
    "note": "Lot AG : aucun lieu de terre (la terre gardée autour de l’ancre ne s’élargit pas, le bassin reste ouvert). Tout est en mer, hors des appontements, des bateaux à quai et des rochers que le lieu nommé dessine. Une zone qui porte un lieu en mer est posée au niveau de la mer par le générateur : le Vieux Port descend de la terrasse de son ancre jusqu’à ses pontons.", "places": [
-   {"id": "3.3-caboteur", "name": "Caboteur à quai", "sub": "Bassin du Vieux Port", "shape": "mast", "at": [290, -130], "size": [44, 10], "h": 16, "angle": 90, "ground": "road", "sea": true, "light": "lamps", "point": "viewpoint", "who": "marins (civils), un homme de quart", "play": "Du mât de charge, à 16 m : les quais, les grues et la rue du port."},
-   {"id": "3.3-ponton", "name": "Ponton flottant des caseyeurs", "sub": "Bassin du Vieux Port", "shape": "deck", "at": [-185, -246], "size": [130, 4], "sea": true, "play": "D’un bout d’appontement à l’autre sans passer par la rue du port."},
+   {"id": "3.3-caboteur", "name": "Caboteur à quai", "sub": "Bassin du Vieux Port", "shape": "hull", "at": [291, -130], "size": [44, 10], "h": 16, "angle": 90, "ground": "rail", "sea": true, "light": "lamps", "point": "viewpoint", "who": "marins (civils), un homme de quart", "play": "Du mât de charge, à 16 m : les quais, les grues et la rue du port."},
+   {"id": "3.3-ponton", "name": "Ponton flottant des caseyeurs", "sub": "Bassin du Vieux Port", "shape": "deck", "at": [-185, -246], "size": [130, 4], "ground": "rail", "sea": true, "play": "D’un bout d’appontement à l’autre sans passer par la rue du port."},
    {"id": "3.3-barge", "name": "Barge des caseyeurs", "sub": "Bassin du Vieux Port", "shape": "block", "at": [-185, -256], "size": [12, 8], "h": 3.5, "sea": true, "light": "windows", "point": "prime", "who": "caseyeurs (civils) ; un receleur la nuit", "play": "Un avis de prime est cloué à la cabine."},
    {"id": "3.3-vedette", "name": "Vedette du port", "sub": "Bassin du Vieux Port", "shape": "block", "at": [60, -272], "size": [12, 4], "h": 2.5, "sea": true, "light": "lamps", "who": "le patron de la vedette (civil)", "play": "Sa corne et sa radio donnent l’alerte : on la contourne à la nage, sous le vent."},
    {"id": "3.3-feu", "name": "Feu d’entrée du port", "sub": "Bassin du Vieux Port", "shape": "mast", "at": [420, -200], "size": [8, 8], "h": 9, "ground": "rock", "sea": true, "light": "nav-red", "point": "viewpoint", "play": "Sur la tourelle, à 9 m : on compte ce qui entre et ce qui sort du port."}
@@ -488,8 +491,8 @@
   ]},
   "13.1": {"island": "frost-isle", "role": "plan", "summary": "Le bassin de Northwick, tout en mer : le chalutier à quai et son mât, le ponton flottant et la baraque du mareyeur, le canot du veilleur et la balise du chenal.", "props": ["casiers", "bouées", "glace pilée"],
    "note": "Lot AG : aucun lieu de terre (la terre gardée autour de l’ancre ne s’élargit pas, le bassin reste ouvert). Tout est en mer, hors des appontements, des bateaux à quai et de la grève que le lieu nommé dessine. Le port est déjà au niveau de la mer (grève de Northwick).", "places": [
-   {"id": "13.1-chalutier", "name": "Chalutier à quai", "sub": "Bassin de Northwick", "shape": "mast", "at": [-190, 100], "size": [26, 8], "h": 14, "angle": 90, "ground": "road", "sea": true, "light": "lamps", "point": "viewpoint", "who": "pêcheurs (civils)", "play": "Du mât, à 14 m : les quais, la rue du port et la grève."},
-   {"id": "13.1-ponton", "name": "Ponton flottant de Northwick", "sub": "Bassin de Northwick", "shape": "deck", "at": [-295, 246], "size": [130, 4], "sea": true, "play": "D’un bout d’appontement à l’autre sans passer par la rue du port."},
+   {"id": "13.1-chalutier", "name": "Chalutier à quai", "sub": "Bassin de Northwick", "shape": "hull", "at": [-190, 100], "size": [26, 8], "h": 14, "angle": 90, "ground": "rail", "sea": true, "light": "lamps", "point": "viewpoint", "who": "pêcheurs (civils)", "play": "Du mât, à 14 m : les quais, la rue du port et la grève."},
+   {"id": "13.1-ponton", "name": "Ponton flottant de Northwick", "sub": "Bassin de Northwick", "shape": "deck", "at": [-295, 246], "size": [130, 4], "ground": "rail", "sea": true, "play": "D’un bout d’appontement à l’autre sans passer par la rue du port."},
    {"id": "13.1-mareyeur", "name": "Baraque du mareyeur", "sub": "Bassin de Northwick", "shape": "block", "at": [-295, 256], "size": [10, 8], "h": 3.5, "sea": true, "light": "windows", "point": "prime", "who": "le mareyeur, des pêcheurs (civils)", "play": "Un avis de prime est cloué à la porte."},
    {"id": "13.1-veilleur", "name": "Canot du veilleur", "sub": "Bassin de Northwick", "shape": "block", "at": [60, 290], "size": [8, 3], "h": 2, "sea": true, "light": "lamps", "who": "le veilleur du port (civil)", "play": "Sa cloche de brume réveille tout Northwick : on le contourne à la nage, sous le vent."},
    {"id": "13.1-balise", "name": "Balise du chenal", "sub": "Bassin de Northwick", "shape": "mast", "at": [180, 320], "size": [8, 8], "h": 6, "ground": "rock", "sea": true, "light": "nav-green", "point": "viewpoint", "play": "Sur la tourelle, à 6 m : on compte les chalutiers qui rentrent."}
@@ -548,7 +551,7 @@
    {"id": "NV.1-esplanade", "name": "Esplanade", "sub": "Îlot du Navigateur", "shape": "pad", "at": [0, 50], "size": [60, 60], "ground": "road", "light": "lamps"},
    {"id": "NV.1-musee", "name": "Petit musée", "sub": "Îlot du Navigateur", "shape": "block", "at": [-60, 40], "size": [24, 16], "h": 6, "light": "windows", "point": "cache"},
    {"id": "NV.1-kiosque", "name": "Kiosque", "sub": "Îlot du Navigateur", "shape": "block", "at": [50, 10], "size": [6, 6], "h": 3},
-   {"id": "NV.1-debarcadere", "name": "Débarcadère", "sub": "Îlot du Navigateur", "shape": "deck", "at": [-200, 60], "size": [40, 5], "sea": true, "light": "lamps", "point": "transport"},
+   {"id": "NV.1-debarcadere", "name": "Débarcadère", "sub": "Îlot du Navigateur", "shape": "deck", "at": [-590, 0], "size": [40, 5], "ground": "rail", "sea": true, "light": "lamps", "point": "transport"},
    {"id": "NV.1-avis", "name": "Panneau des avis de recherche", "sub": "Îlot du Navigateur", "shape": "block", "at": [-150, 60], "size": [4, 2], "h": 2.5, "light": "lamps", "point": "prime", "play": "Les avis de recherche de la baie de Calder y sont placardés : une prime s’y lit."}
   ]},
   "BR.1": {"island": "breakwater", "name": "Les Brisants", "at": [8.16, 9.58], "role": "islet", "summary": "Deux rochers battus par la mer, une balise et une cache entre Eastbank et Steelwater.", "props": ["bouée", "chaîne", "bois flotté"], "places": [
@@ -557,7 +560,7 @@
    {"id": "BR.1-rocher-sud", "name": "Rocher du sud", "sub": "Les Brisants", "shape": "mound", "at": [30, 60], "size": [40, 30], "h": 4},
    {"id": "BR.1-cache", "name": "Cache des Brisants", "sub": "Les Brisants", "shape": "scatter", "at": [50, 0], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache"},
    {"id": "BR.1-phoques", "name": "Reposoir des phoques", "sub": "Les Brisants", "shape": "pad", "at": [-70, -110], "size": [16, 10], "ground": "rock", "point": "meat", "who": "phoques", "play": "Viande fraîche à mi-chemin de la nage ; les phoques plongent au premier bruit."},
-   {"id": "BR.1-epave", "name": "Épave du caseyeur", "sub": "Les Brisants", "shape": "block", "at": [90, 120], "size": [14, 5], "h": 2.5, "angle": 30, "sea": true, "play": "Une coque drossée sur les rochers : on y reprend souffle hors de vue des bateaux."}
+   {"id": "BR.1-epave", "name": "Épave du caseyeur", "sub": "Les Brisants", "shape": "block", "at": [244, 603], "size": [14, 5], "h": 2.5, "angle": 30, "sea": true, "play": "Une coque drossée sur les rochers : on y reprend souffle hors de vue des bateaux."}
   ]},
   "GR.1": {"island": "gull-rock", "name": "Rocher aux Mouettes", "at": [10.21, 9.31], "role": "islet", "summary": "Un îlot nu : la cabane d’un pêcheur, sa cale et le feu de camp des contrebandiers.", "props": ["casiers", "filets", "fûts"],
    "people": {"day": {"pecheur": 1}, "night": {"contrebandier": 3}, "perCell": 0.3}, "places": [
@@ -565,7 +568,7 @@
    {"id": "GR.1-feu", "name": "Feu de camp", "sub": "Rocher aux Mouettes", "shape": "pad", "at": [20, 20], "size": [10, 10], "ground": "sand", "light": "campfire", "point": "exchange", "who": "contrebandiers", "play": "Rendez-vous en canot."},
    {"id": "GR.1-sechoir", "name": "Séchoir à poisson", "sub": "Rocher aux Mouettes", "shape": "scatter", "at": [-20, 16], "size": [10, 6], "h": 2, "density": 0.4, "ground": "rock"},
    {"id": "GR.1-rocher", "name": "Rocher des nids", "sub": "Rocher aux Mouettes", "shape": "mound", "at": [-40, -50], "size": [50, 36], "h": 8, "point": "viewpoint", "who": "mouettes, macareux", "play": "Du haut des nids, à 8 m : on compte les canots qui accostent la nuit sans être vu du feu."},
-   {"id": "GR.1-cale", "name": "Cale de mise à l’eau", "sub": "Rocher aux Mouettes", "shape": "deck", "at": [60, 70], "size": [20, 3], "sea": true},
+   {"id": "GR.1-cale", "name": "Cale de mise à l’eau", "sub": "Rocher aux Mouettes", "shape": "deck", "at": [288, 288], "size": [20, 3], "angle": 45, "ground": "rail", "sea": true},
    {"id": "GR.1-casiers", "name": "Casiers des contrebandiers", "sub": "Rocher aux Mouettes", "shape": "scatter", "at": [70, -30], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache", "play": "Ce que les canots laissent entre deux rendez-vous."}
   ]},
   "CE.1": {"island": "cinder-rocks", "name": "Les Cendres", "at": [7.6, 9.55], "role": "islet", "summary": "Un îlot de scories noires : fumerolles, la station de prélèvement d’ARGOS, ses capteurs et une cache.", "props": ["fûts d’échantillons", "bâches", "câbles"],

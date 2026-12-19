@@ -1,0 +1,256 @@
+{
+  "story": "ISLES-LOT-AH",
+  "startedAt": "2026-12-19T20:27:52.363Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "place": "3.3-caboteur",
+      "name": "Caboteur à quai",
+      "zone": "3.3",
+      "shape": "hull",
+      "h": 16,
+      "at": {
+        "x": 28831.2,
+        "z": 32026.2
+      },
+      "fallen": false,
+      "shot": "3.3-caboteur.jpg"
+    },
+    {
+      "place": "3.3-caboteur",
+      "name": "Caboteur à quai",
+      "zone": "3.3",
+      "shape": "hull",
+      "h": 16,
+      "at": {
+        "x": 28832,
+        "z": 32009
+      },
+      "fallen": false,
+      "shot": "3.3-caboteur-poupe.jpg"
+    },
+    {
+      "place": "13.1-chalutier",
+      "name": "Chalutier à quai",
+      "zone": "13.1",
+      "shape": "hull",
+      "h": 14,
+      "at": {
+        "x": 20524.8,
+        "z": 4078.8
+      },
+      "fallen": false,
+      "shot": "13.1-chalutier.jpg"
+    },
+    {
+      "place": "13.1-chalutier",
+      "name": "Chalutier à quai",
+      "zone": "13.1",
+      "shape": "hull",
+      "h": 14,
+      "at": {
+        "x": 20525,
+        "z": 4067
+      },
+      "fallen": false,
+      "shot": "13.1-chalutier-poupe.jpg"
+    },
+    {
+      "place": "3.3-barge",
+      "name": "Barge des caseyeurs",
+      "zone": "3.3",
+      "shape": "block",
+      "h": 3.5,
+      "at": {
+        "x": 28355.2,
+        "z": 31900.2
+      },
+      "fallen": false,
+      "shot": "3.3-barge.jpg"
+    },
+    {
+      "place": "NV.1-avis",
+      "name": "Panneau des avis de recherche",
+      "zone": "NV.1",
+      "shape": "block",
+      "h": 2.5,
+      "at": {
+        "x": 41859.4,
+        "z": 27469.4
+      },
+      "fallen": false,
+      "shot": "NV.1-avis.jpg"
+    },
+    {
+      "place": "NV.1-statue",
+      "name": "Statue du Navigateur",
+      "zone": "NV.1",
+      "shape": "mast",
+      "h": 30,
+      "at": {
+        "x": 42016.4,
+        "z": 27416.4
+      },
+      "fallen": false,
+      "shot": "NV.1-statue.jpg"
+    },
+    {
+      "place": "NV.1-debarcadere",
+      "name": "Débarcadère",
+      "zone": "NV.1",
+      "shape": "deck",
+      "h": null,
+      "at": {
+        "x": 41420.8,
+        "z": 27410.8
+      },
+      "fallen": false,
+      "shot": "NV.1-debarcadere.jpg"
+    },
+    {
+      "place": "BR.1-epave",
+      "name": "Épave du caseyeur",
+      "zone": "BR.1",
+      "shape": "block",
+      "h": 2.5,
+      "at": {
+        "x": 32894.8,
+        "z": 38933.8
+      },
+      "fallen": false,
+      "shot": "BR.1-epave.jpg"
+    },
+    {
+      "place": "BR.1-balise",
+      "name": "Balise des Brisants",
+      "zone": "BR.1",
+      "shape": "mast",
+      "h": 14,
+      "at": {
+        "x": 32650.8,
+        "z": 38330.8
+      },
+      "fallen": false,
+      "shot": "BR.1-balise.jpg"
+    },
+    {
+      "place": "BR.1-rocher-nord",
+      "name": "Rocher du nord",
+      "zone": "BR.1",
+      "shape": "mound",
+      "h": 6,
+      "at": {
+        "x": 32642,
+        "z": 38282
+      },
+      "fallen": false,
+      "shot": "BR.1-rocher-nord.jpg"
+    },
+    {
+      "place": "GR.1-cabane",
+      "name": "Cabane de pêcheur",
+      "zone": "GR.1",
+      "shape": "block",
+      "h": 3,
+      "at": {
+        "x": 40849.4,
+        "z": 37249.4
+      },
+      "fallen": false,
+      "shot": "GR.1-cabane.jpg"
+    },
+    {
+      "place": "GR.1-rocher",
+      "name": "Rocher des nids",
+      "zone": "GR.1",
+      "shape": "mound",
+      "h": 8,
+      "at": {
+        "x": 40822,
+        "z": 37212
+      },
+      "fallen": false,
+      "shot": "GR.1-rocher.jpg"
+    },
+    {
+      "place": "GR.1-casiers",
+      "name": "Casiers des contrebandiers",
+      "zone": "GR.1",
+      "shape": "scatter",
+      "h": 1,
+      "at": {
+        "x": 40919.4,
+        "z": 37219.4
+      },
+      "fallen": false,
+      "shot": "GR.1-casiers.jpg"
+    },
+    {
+      "place": "GR.1-cale",
+      "name": "Cale de mise à l’eau",
+      "zone": "GR.1",
+      "shape": "deck",
+      "h": null,
+      "at": {
+        "x": 41137.4,
+        "z": 37537.4
+      },
+      "fallen": false,
+      "shot": "GR.1-cale.jpg"
+    },
+    {
+      "place": "CE.1-station",
+      "name": "Station de prélèvement d’ARGOS",
+      "zone": "CE.1",
+      "shape": "rows",
+      "h": 2.5,
+      "at": {
+        "x": 30453.6,
+        "z": 38173.6
+      },
+      "fallen": false,
+      "shot": "CE.1-station.jpg"
+    },
+    {
+      "place": "CE.1-bouche",
+      "name": "Bouche éteinte",
+      "zone": "CE.1",
+      "shape": "mound",
+      "h": 7,
+      "at": {
+        "x": 30397.8,
+        "z": 38097.8
+      },
+      "fallen": false,
+      "shot": "CE.1-bouche.jpg"
+    },
+    {
+      "place": "PE.1-cratere",
+      "name": "Cratère envahi",
+      "zone": "PE.1",
+      "shape": "grove",
+      "h": null,
+      "at": {
+        "x": 24215,
+        "z": 29815
+      },
+      "fallen": false,
+      "shot": "PE.1-cratere.jpg"
+    },
+    {
+      "place": "PE.1-aiguille",
+      "name": "Aiguille de basalte",
+      "zone": "PE.1",
+      "shape": "mound",
+      "h": 9,
+      "at": {
+        "x": 24323.6,
+        "z": 29843.6
+      },
+      "fallen": false,
+      "shot": "PE.1-aiguille.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance."
+}
