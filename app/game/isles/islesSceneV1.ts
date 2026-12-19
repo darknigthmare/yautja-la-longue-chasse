@@ -22,6 +22,7 @@ import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./is
 import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
 import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
+import type {IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
@@ -1085,6 +1086,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
   const skyColor = new Color();
   const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor, islesGroundDetailUniformV1(LOOK.overview));
+  // Story ISLES-LOT-AA, QA only (QA build under webdriver): switch the ground anti-tiling (off = the look before lot AA).
+  if (process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && typeof navigator !== "undefined" && navigator.webdriver && typeof window !== "undefined")
+    (window as unknown as {__islesAntiTilingV1?: unknown}).__islesAntiTilingV1 = {set: (level: IslesAntiTilingLevelV1) => surfaces.setAntiTiling(level), state: () => surfaces.antiTiling()};
   // The water tiles are drawn flat at -1.5 m: a low tide never lowers the sea down to them.
   const SEA_DROP_MAX = 1.2;
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
