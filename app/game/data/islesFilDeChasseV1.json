@@ -65,7 +65,7 @@
       "fini": [{"missions": ["I-GH-08"]}, {"flagsAny": ["grayhavenEnded"]}]},
     {"id": "CH-09", "titre": "Le siège d'Ironhook", "fil": "argos",
       "objectif": "Prendre à ARGOS ce qu'il sait des chasseurs, dans sa base d'Ironhook.",
-      "fini": [{"missions": ["I-SG-01"]}, {"flagsAny": ["siegeDone"]}]},
+      "fini": [{"missions": ["I-SG-01"]}, {"flagsAny": ["siegeDone", "siege-ironhook-done"]}]},
     {"id": "CH-10", "titre": "Les têtes nommées", "fil": "hale",
       "objectif": "Prendre trois primes nommées : des Oomans armés qui ont loué leur fusil à Hale ou à ARGOS. Les noms se lisent à l'autel et au repaire.",
       "fini": [{"primesMin": 3}]},
@@ -84,7 +84,8 @@
     {"id": "CH-15", "titre": "La Longue Chasse", "fil": "argos",
       "objectif": "Clore les trois fils : Hale a eu sa fin, Vash'Tar son jugement, Ironhook est tombée. Dix primes prises disent au clan que la chasse a été longue et propre.",
       "fini": [{"primesMin": 10, "flagsAll": ["haleArcEnded"], "flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"], "missions": ["I-SG-01"]},
-        {"primesMin": 10, "flagsAll": ["haleArcEnded", "siegeDone"], "flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"]}]}
+        {"primesMin": 10, "flagsAll": ["haleArcEnded", "siegeDone"], "flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"]},
+        {"primesMin": 10, "flagsAll": ["haleArcEnded", "siege-ironhook-done"], "flagsAny": ["vashtarJudged", "vashtarKept", "vashtarErased"]}]}
   ],
   "arcs": {
     "maxOuverts": 3,

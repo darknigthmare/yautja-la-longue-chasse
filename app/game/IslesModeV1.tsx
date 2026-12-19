@@ -146,10 +146,10 @@ import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFa
 import missionsJson from "./data/islesMissionsV1.json";
 import missionsIlesJson from "./data/islesMissionsIlesV1.json";
 import bossesJson from "./data/islesBossesV1.json";
-import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
+import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesBossHitTargetV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
 import {createIslesMissionStateV1, islesMissionBossV1, islesMissionCuesV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionsGrandesV1, islesMissionsMergeV1,
-  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1, islesMissionsWithSignatureV1, islesMissionLegendaryV1, islesMissionPreyV1, islesMissionCueInReachV1} from "./isles/islesMissionsV1";
+  islesMissionTargetIdV1, stepIslesMissionV1, type IslesMissionsRulesV1, islesMissionsWithSignatureV1, islesMissionLegendaryV1, islesMissionWantsBeastV1, islesMissionPreyV1, islesMissionCueInReachV1} from "./isles/islesMissionsV1";
 import huntJson from "./data/islesArchipelagoHuntV1.json";
 import {createIslesHuntBoardV1, islesHuntBoardContractsV1, islesHuntBoardPlaceV1, islesHuntBountyPointV1, islesHuntBountyRadioV1, islesHuntBountySpawnsV1, islesHuntBountyZoneV1, islesHuntClaimBountyV1,
   islesHuntClockV1, islesHuntContractsV1, islesHuntHonorV1, islesHuntKillTargetV1, islesHuntKillV1, islesHuntNewDayV1, islesHuntOpenBountiesV1, islesHuntPeopleRulesV1, islesHuntReadV1,
@@ -3993,10 +3993,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if(!impact.status&&impact.contact!=="status")recordFieldDamage(impact);
           if(impact.targetId==="boss"&&living.boss){
             // A status pulse retains the wounded body. It cannot retarget a new armour part.
-            const part=impact.contact!=="status"?Object.entries(living.boss.parts).find(([,left])=>left>0)?.[0]:undefined;
-            // Mara's bracelet is torn off by the blade (islesGrayhavenCampaignV1): a blow of the blade goes for it, plasma does not.
-            const bladePart=living.boss.boss===grayCampaign.mara.boss.id&&impact.melee&&part?part:undefined;
-            bossHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma",...(!impact.melee&&part?{target:part}:bladePart?{target:bladePart}:{})});
+            // The data of each part says which weapon can break it (islesBossHitTargetV1): Hale's shoulder gun and Petrov's jammer
+            // take the blade as Mara's bracelet does; plasma still meets the part first.
+            const bossWeapon:IslesBossWeaponV1=impact.melee?"blade":"plasma";
+            const part=islesBossHitTargetV1((living.boss.boss===grayCampaign.mara.boss.id?grayCampaign.mara.boss:bossRules.bosses[living.boss.boss])?.parts,living.boss.parts,bossWeapon,impact.contact==="status");
+            bossHits.push({damage:impact.amount,weapon:bossWeapon,...(part?{target:part}:{})});
             bossHitSources.push(impact);
             const last=bossHits[bossHits.length-1];
             if(living.boss.boss===siegeRules.boss.id)realtime?.send({type:"bossHit",boss:living.boss.boss,damage:last.damage,weapon:last.weapon,...(last.target?{part:last.target}:{})});
@@ -4108,7 +4109,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const shared = hit.killed ? shareKill(target.id, "animal", styledBeast?.verdict.honor ?? 0, false) : 0, gained = bible ? islesBibleHonorGainV1(bible, shared) : shared;
             if (hit.killed) { const body = living.fauna.animals.find(animal => animal.id === target.id);
               bibleKills.push({id: target.id, kind: "animal", type: hit.species ?? "", x: body?.x ?? actor.x, z: body?.z ?? actor.z, blade: impact.melee, armed: false, honor: worth,
-                label: name, fault: false, seen: !unseen, ...(legend ? {legendary: legend.id} : {})}); }
+                label: name, fault: false, seen: !unseen, ...(legend ? {legendary: legend.id} : {}),
+                ...(islesMissionWantsBeastV1(missionRules, living.mission, {species: hit.species, legendary: legend?.id, island: struck ? archipelago.placeAt(struck.x, struck.z)?.islandId : undefined}) ? {missionTarget: true} : {})}); } // ISLES-LOT-AB
             if (hit.killed && worldProfile && gained) { worldProfile.honor = Math.max(0, worldProfile.honor + gained); worldDirty = true; }
             if (hit.killed) living.trophies = recordIslesKillV1(living.trophies, target.id, {kind: hit.species ?? "animal", label: name, honor: worth, place: placeLabel()});
             if (hit.killed && worth > 0 && hit.species) huntKills.push({target: hit.species, weapon: impact.melee ? "blade" : "plasma", seen: !unseen});

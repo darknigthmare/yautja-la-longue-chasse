@@ -146,3 +146,25 @@ test('islesRemoteFlashAnchorV269 is pure and bounded',()=>{
   assert.equal(A({...base,flashAt:-100}),-100);assert.equal(A({...base,nowS:2}),1.9,'live pulse untouched');
   assert.equal(A({...base,prevS:5}),1.9,'a clock step back clamps the previous frame to now: no rescue');
 });
+
+test('0.5 fps: a flash packet received between two frames is drawn although its view is older than freshMs',()=>{
+  // CI multiclient trace: frames ~2 s apart, flash packet ~1.2 s old at the next frame (freshMs 750).
+  const map=G.createIslesRemoteHuntersV269(),slow={fresh:false,ageMs:1210};
+  flashFrame(map,97500,null,{view:{...slow,receivedAt:96260}});
+  const shown=flashFrame(map,99570,98.356,{view:{...slow,receivedAt:98356}});
+  assert.notEqual(shown.maskFlashAt,-100,'new packet since the previous frame keeps its one-shot optics');
+  assert.equal(shown.pose,'idle','pose and motion still follow the freshMs rule');
+  assert.equal(flashFrame(map,101570,98.356,{view:{...slow,ageMs:3210,receivedAt:98356}}).maskFlashAt,-100,'drawn once, then consumed');
+  const silent=G.createIslesRemoteHuntersV269();
+  flashFrame(silent,97500,null,{view:{...slow,receivedAt:96260}});
+  assert.equal(flashFrame(silent,99570,96.26,{view:{...slow,ageMs:3310,receivedAt:96260}}).maskFlashAt,-100,'a peer silent since before the previous frame stays stale');
+});
+
+test('islesRemoteOpticsFreshV269 is pure and strict about the previous frame',()=>{
+  const f=G.islesRemoteOpticsFreshV269;
+  assert.equal(f({fresh:true,receivedAt:0,prevNowMs:null}),true);
+  assert.equal(f({fresh:false,receivedAt:5,prevNowMs:null}),false);
+  assert.equal(f({fresh:false,receivedAt:5,prevNowMs:5}),false);
+  assert.equal(f({fresh:false,receivedAt:5.1,prevNowMs:5}),true);
+  assert.equal(f({fresh:false,receivedAt:NaN,prevNowMs:5}),false);
+});
