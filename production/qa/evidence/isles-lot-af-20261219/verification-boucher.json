@@ -1,0 +1,179 @@
+{
+  "story": "ISLES-LOT-AF",
+  "startedAt": "2026-12-19T19:28:27.293Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "boucher": {
+      "shots": [
+        "e-boucher-1-radio-troisieme-crime.jpg",
+        "e-boucher-2-filature.jpg",
+        "e-boucher-3-hachoir.jpg",
+        "e-boucher-4-rompt.jpg"
+      ],
+      "trace": [
+        {
+          "t": 0,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": false,
+          "hp": 270,
+          "me": 160
+        },
+        {
+          "t": 4.3,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 160
+        },
+        {
+          "t": 7.9,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 140
+        },
+        {
+          "t": 11.2,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 140
+        },
+        {
+          "t": 13,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 7.5,
+          "seeing": true,
+          "hp": 270,
+          "me": 120
+        },
+        {
+          "t": 15.3,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.9,
+          "seeing": true,
+          "hp": 270,
+          "me": 114
+        },
+        {
+          "t": 21.1,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.7,
+          "seeing": true,
+          "hp": 150,
+          "me": 114
+        },
+        {
+          "t": 21.8,
+          "phase": "fond",
+          "mode": "vanish",
+          "state": "flee",
+          "d": 2.6,
+          "seeing": true,
+          "hp": 120,
+          "me": 114
+        }
+      ],
+      "dayBefore": {
+        "crimes": null,
+        "conduct": {},
+        "person": null
+      },
+      "presentBeforeThird": false,
+      "thirdCrime": {
+        "count": 3,
+        "night": 0
+      },
+      "radioLog": [
+        "Chasse engagée : Le Boucher de Calder · 60–120 min.",
+        "Un dealer tient le coin d'une rue de Richou.",
+        "Mission annexe · Le Boucher — La radio a signalé trois crimes. La police ne trouve pas le tueur.",
+        "Le Boucher · Traquer le Boucher jusqu'à son repaire, sous Calder."
+      ],
+      "radioBanner": "Radio des Îles — Un quartier de Calder sous la coupe d'un gang, cette nuit encore.",
+      "metLine": false,
+      "spawnedByGame": true,
+      "person": {
+        "label": "Le Boucher de Calder",
+        "type": "gangster-docks",
+        "health": 270,
+        "maxHealth": 270,
+        "x": 34265,
+        "z": 28773
+      },
+      "shadow": {
+        "t": 3.4,
+        "d": 9,
+        "log": [
+          "Le Boucher · Traquer le Boucher jusqu'à son repaire, sous Calder.",
+          "Le Boucher de Calder t’a vu. Il ne l’oubliera pas.",
+          "Le Boucher · Prendre le Boucher.",
+          "Le Boucher · Dans son repaire, une victime vivante."
+        ]
+      },
+      "strike": {
+        "t": 14,
+        "d": 2.2800000000861473,
+        "log": [
+          "Signalé : alerte 1",
+          "Renforts : 2 (police)",
+          "Un chats errants a flairé le sang et remonte votre piste.",
+          "Le Boucher de Calder sort son hachoir et vient au contact."
+        ]
+      },
+      "vanish": {
+        "t": 21.8,
+        "d": 9.400899233434757,
+        "mode": "vanish",
+        "state": "flee",
+        "log": [
+          "Le Boucher de Calder touché",
+          "Le Boucher de Calder, une ruse : se fond dans la ville dès qu’il est blessé",
+          "Le Boucher de Calder rompt et se fond dans la ville.",
+          "Radio : « Contact ! » L'escouade de Le Boucher de Calder converge."
+        ]
+      },
+      "phases": [
+        "suit",
+        "hachoir",
+        "fond"
+      ],
+      "hunterStruckBack": true,
+      "alert": {
+        "level": 0,
+        "x": 34265,
+        "z": 28782,
+        "searchRadius": 0
+      },
+      "log": [
+        "Le Boucher de Calder touché",
+        "Le Boucher de Calder, une ruse : se fond dans la ville dès qu’il est blessé",
+        "Le Boucher de Calder rompt et se fond dans la ville.",
+        "Radio : « Contact ! » L'escouade de Le Boucher de Calder converge."
+      ]
+    }
+  },
+  "errors": [],
+  "heals": 3,
+  "hooks": "Crochets de mise en place (comptés dans chaque scène) : place, actor().facing, setHour, forceWeather, profilePatch, calm (soin), wolf() et boucher() (lecture), missionStart (scène griffe : la mission est ouverte à sa dernière étape ; scène hale : seulement si `bossStepByHook`), boucherCrimes (scène boucher : deux crimes déjà signalés), forceLegendary (seulement si noté `forced`). Les gestes sont au clavier : 9, 0, E, F, T, G.",
+  "note": "SwiftShader (rendu logiciel) : aucune mesure de performance.",
+  "gear": []
+}
