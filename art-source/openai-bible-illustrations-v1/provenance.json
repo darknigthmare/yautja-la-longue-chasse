@@ -1,0 +1,995 @@
+{
+  "set": "openai-bible-illustrations-v1",
+  "story": "ART-OPENAI-BIBLE-VAGUES",
+  "date": "2026-12-19",
+  "api": "OpenAI Images API, POST /v1/images/generations",
+  "quality": "high",
+  "output_format": "png -> webp (quality 90, alphaQuality 100)",
+  "models": {
+    "opaque": "gpt-image-2"
+  },
+  "apiRequests": 84,
+  "generator": "scripts/generate-openai-bible-illustrations-v1.mjs",
+  "prompts": "prompts.jsonl",
+  "ledger": "ledger.jsonl",
+  "rawPngs": "supprimés après conversion (sha256 dans ledger.jsonl et ci-dessous)",
+  "files": {
+    "ILL-01": {
+      "file": "illustrations/ILL-01.webp",
+      "title": "Le camp du pack",
+      "family": "illustrations",
+      "counterpartOf": "public/game/cinematics/batch-01-20261105/arrival-ship-ground-wash-ruins.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-01 — Le pack"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "f884c6f6fd4efaffff107d7cf9f5c3ef9869e9c0d786e7bd91d2519c9fd40bbb",
+      "webpSha256": "6386bff629a36a2fc710afb454aa3de0a163f4713821294179f50c2f4a09df19",
+      "generatedAt": "2026-12-19T16:24:02.903Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-02": {
+      "file": "illustrations/ILL-02.webp",
+      "title": "Le trio sur la piste du Quatza-Rij",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-02 — Le Quatza-Rij à trois"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "863bb9b813548c89515c865fa1881227a208c9bbe8eca05913a5bcdab57c572e",
+      "webpSha256": "18d4fdc5e2be0e2e465e32c8ff773ed7e7df75db5927dc21e65fba28b6c3afe8",
+      "generatedAt": "2026-12-19T16:22:27.503Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-03": {
+      "file": "illustrations/ILL-03.webp",
+      "title": "La cérémonie du masque",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-03 — La cérémonie du masque"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "a0470bc58fecb03d8199433fcd79ef9b8e1f0834b67fbb6f956a4a4ed7cee50f",
+      "webpSha256": "be78c27f3fdf1ab1fd61bc305280d1cdb4666fe4a8d58fb55cb30cd1f14d57a8",
+      "generatedAt": "2026-12-19T17:19:24.768Z",
+      "attempts": 2,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1 ; v3b: v3 Elders wore metal bio-masks instead of hide-and-bone ceremonial masks"
+    },
+    "ILL-04": {
+      "file": "illustrations/ILL-04.webp",
+      "title": "La pyramide sous la glace",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-04 — La pyramide des Kainde Amedha",
+        "docs/campagne/culture-yautja/EPREUVE_DE_BOUVETOYA.md"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "9f4c59f54693b808cd986812111cfbaa4b34ba1d3bb7af81c1eef8386a8266c6",
+      "webpSha256": "d44844f8d820f38334f9b454472ffe50b7427cc55d943477971eca48cffd2d9a",
+      "generatedAt": "2026-12-19T16:26:53.816Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-05": {
+      "file": "illustrations/ILL-05.webp",
+      "title": "Le Quatza-Rij seul",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-05 — Le Quatza-Rij seul"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "f6d0175f2b5a3e5085aa08fcff89a5ba14d66942f8b813daca312d8a75728380",
+      "webpSha256": "b61a66712af9b71b5f5684186278883ba4cd9ce8b8de613f10f0a21f64c7dae8",
+      "generatedAt": "2026-12-19T16:25:31.857Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-06": {
+      "file": "illustrations/ILL-06.webp",
+      "title": "Un Ancien reçoit le vainqueur du duel",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Un Ancien reçoit le vainqueur du duel"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "6ab982259c4af08b07ed89bc9293c61932c14ec420621cebc48a46e0f7995bc3",
+      "webpSha256": "947a866f2abcb74055d59a6b45e3201c7bfa8de87119fcb692165c25a615dd0a",
+      "generatedAt": "2026-12-19T16:26:57.224Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-07": {
+      "file": "illustrations/ILL-07.webp",
+      "title": "La piste s'interrompt au bord de l'eau",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Une piste s’interrompt au bord d’eau"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "44576b199b50e7fda6cf31d47a7906d68627ad6635d9e3fbe690515b0a704a7c",
+      "webpSha256": "c727b02fa4741a3c2e14b095f308846ab5047ea54fd02e24dc9bdb1e3946bef3",
+      "generatedAt": "2026-12-19T16:28:28.831Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-08": {
+      "file": "illustrations/ILL-08.webp",
+      "title": "La chasseuse à la forge",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Une chasseuse entre à la forge avec une prothèse"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "aa70addb16e72c5ad6b4a9d8abfef6a95665b45eb5369a0fd6fd91e2f333b564",
+      "webpSha256": "361cbfa0545b8d4b278125b09fde13ac3cc124e395f45390d6fdb5885a22f396",
+      "generatedAt": "2026-12-19T16:28:33.131Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-09": {
+      "file": "illustrations/ILL-09.webp",
+      "title": "Le navire de clan",
+      "family": "illustrations",
+      "counterpartOf": "public/game/ships/v12/bullet-ship.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "efefd7b5c2d320ee1a04ce7036bd64018a42174ad479e83ae35e632480c3a2cc",
+      "webpSha256": "62642d4b0b7a72af367f153bf34a9731d27292b4750ba457477a1b01eea1c083",
+      "generatedAt": "2026-12-19T16:30:55.019Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-10": {
+      "file": "illustrations/ILL-10.webp",
+      "title": "Le rite du Puits de Résine",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "e09050212c040fc75b32a6d5651bd9717f8b911728c9851060ed8125e28f36c4",
+      "webpSha256": "35e4c49d5f0da4659d04a7e21767f51a2b48856d73d64b2073dce39ebb3c165b",
+      "generatedAt": "2026-12-19T16:30:06.986Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": "v3 (vague illustrations) : redo au look des films demandé par l'utilisateur ; le pilote v2 reste dans openai-bible-pilote-v1"
+    },
+    "ILL-11": {
+      "file": "illustrations/ILL-11.webp",
+      "title": "La marque à l'acide",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-04 — La pyramide des Kainde Amedha"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "123f9cc654c1372c5b6fed31f0f3d27a7b317acd7087b03d12dc37d46d41edbb",
+      "webpSha256": "300299ed8ddb0396e54a210d5fc8e1b1dfe5fb8ead6e3d9bfdd1d15a85ec69f8",
+      "generatedAt": "2026-12-19T17:19:23.678Z",
+      "attempts": 2,
+      "softenedAfterRefusal": false,
+      "revision": "v3b: wording softened by hand after two safety refusals"
+    },
+    "ILL-12": {
+      "file": "illustrations/ILL-12.webp",
+      "title": "Les rites d'ascension",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-06 — Les rites du clan (Elite, modèle AVP 2010)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "97655e97e25eb1fc6d40b34d618fccd3b4d6191e8b6e1dd9154f1b0cd8a8ced1",
+      "webpSha256": "73f2227e1b0c364d0fee39b1c00ff9ffe8b339c37f7ad6a4478f6597dc43c25a",
+      "generatedAt": "2026-12-19T16:33:17.150Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-13": {
+      "file": "illustrations/ILL-13.webp",
+      "title": "La première reine",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-07 — La reine"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "f9a14d4bc1e3f5f2c8559cd7c841d6d4fa1a29b68ca015e43eb1d49ee0022ec5",
+      "webpSha256": "319a4a0c298f8a921648a772568d1920010b31f5f317a6e326a6f702abda0685",
+      "generatedAt": "2026-12-19T16:36:07.512Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-14": {
+      "file": "illustrations/ILL-14.webp",
+      "title": "La voie du Défi",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "dec0bb5cf378d5d1be6be9b25aff97a4f843fb4aba96d8f1719f5185f1e8d506",
+      "webpSha256": "2d385905febbff71b9c5a82373083e5f40cd1da5d6dcad2cf5c4cadc55ee0330",
+      "generatedAt": "2026-12-19T16:34:40.070Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-15": {
+      "file": "illustrations/ILL-15.webp",
+      "title": "La voie de la Succession",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "05c5475756cd6526123674d309297afacf77daeacd507309a77d510706f24dc1",
+      "webpSha256": "5d1e2e7978c8a4f4a51079ac084af634cd0e2f226ee3742f26312bb11bc8f1c0",
+      "generatedAt": "2026-12-19T16:36:10.950Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-16": {
+      "file": "illustrations/ILL-16.webp",
+      "title": "La voie de la Fondation",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "c1a1990462d7107036dff7fbb61a9c6aed1eceff642c158e9f0a1618dd142a15",
+      "webpSha256": "6a255bdc01a3d0e12e8e0be240fa0dc258a5cb1086e22ac44fb564966687e1b3",
+      "generatedAt": "2026-12-19T16:37:39.218Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-17": {
+      "file": "illustrations/ILL-17.webp",
+      "title": "La diplomatie des Temple Guards",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "50224c054776c34afe81e7465be25465d97de25c3358c7ebee0b3a5f4827f5ad",
+      "webpSha256": "a8298370ae267d601ab5187cf5d5b4763f8a051f102730325c8caabd0d5c8482",
+      "generatedAt": "2026-12-19T16:37:38.540Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-18": {
+      "file": "illustrations/ILL-18.webp",
+      "title": "Le débarquement sur le monde-ruche",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Fin de jeu : Reine Mère, Adjudicator, Black God"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "3ad51248ce9f559ed5a7e54d56feae229a1b666e89f38683c9d0561f2bc25bbe",
+      "webpSha256": "a658c83e02848ed1fd831708a7f5433aab4bc5c34bf46bf68f4ca76419452312",
+      "generatedAt": "2026-12-19T16:40:36.115Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-19": {
+      "file": "illustrations/ILL-19.webp",
+      "title": "Le duel de la Reine Mère",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Combat contre la Reine Mère"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "18fbf8e47d4d50dbe5cf439f9b950bcd3fe548c464b2244617ada93dc59cfd95",
+      "webpSha256": "e3ef801598455b94ef884129cc53a64a0c9a5820d627f07d2d97554d8d768e06",
+      "generatedAt": "2026-12-19T16:39:15.993Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-20": {
+      "file": "illustrations/ILL-20.webp",
+      "title": "Le Black God",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Combat du Black God : déroulé"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "c467c817f76487ea452be5d8cc2c50397757db43d7b7f22605e393c866d1c865",
+      "webpSha256": "6065d54bd82f8e962d85ad53b31fdda605772512df6e43c567d386574170da6f",
+      "generatedAt": "2026-12-19T16:40:53.942Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-21": {
+      "file": "illustrations/ILL-21.webp",
+      "title": "Le Temple des Trois Ombres",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M017 — Le Temple des Trois Ombres"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "d8ba914a0f6081f5566810cfec5ad6f44d0111401a270d1056769b7133a7bc69",
+      "webpSha256": "981ba0a44b479ca9266414400c44b9776e81153bf6bb5765061c4f9834a60668",
+      "generatedAt": "2026-12-19T16:41:58.631Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-22": {
+      "file": "illustrations/ILL-22.webp",
+      "title": "Une coque vraiment acquise",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M021 — Une coque vraiment acquise"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "e1793e5b2bd747b278039eea849b92fb7e552a4291a83e26f78d558d47bb4a1c",
+      "webpSha256": "1751afd14b332bc26dbae4f35d1e57f222b6f36d22c7b46263815aa9d46ae50d",
+      "generatedAt": "2026-12-19T16:43:43.244Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-23": {
+      "file": "illustrations/ILL-23.webp",
+      "title": "Oseris-IV · Sang dans la canopée",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.1 — Sang dans la canopée · Oseris-IV (jungle)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "2b16f2b209577b975e06390ac781787464b23aff28cde951d65ab64cc2418d19",
+      "webpSha256": "8f1505dd7c85427b3641584173ec74fee1d880ebf7d38d2ee0b9b621b426e34d",
+      "generatedAt": "2026-12-19T16:43:41.316Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-24": {
+      "file": "illustrations/ILL-24.webp",
+      "title": "Nivalis-K · Chaleur sous la glace",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.2 — Chaleur sous la glace · Nivalis-K (glace)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "6645af809cf9339bfb396b129e00487ee94d54f9a682aa50df201d1723303e4f",
+      "webpSha256": "1f330c8ce40984140facf17dbbb7154f1bc870e2ad7e44a19989146002a32e76",
+      "generatedAt": "2026-12-19T16:45:08.421Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-25": {
+      "file": "illustrations/ILL-25.webp",
+      "title": "Cinder-12 · Le dernier rite",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.3 — Le dernier rite · Cinder-12 (volcan)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "160927986e865aca6f06a35fc90e9351a42729ca1b7b3adc5f59bb796f1ba71a",
+      "webpSha256": "fcb71f0dd150276dff55463b7daffb4237ca81b47cc366d1349a43986a07d857",
+      "generatedAt": "2026-12-19T16:45:08.903Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-26": {
+      "file": "illustrations/ILL-26.webp",
+      "title": "Naraka-Delta · Les gueules du delta",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.4 — Les gueules du delta · Naraka-Delta (marais)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "e8c8469ee06b504829e2ad0acc910338d4bfbfa0a052076b7577d086bd18d19e",
+      "webpSha256": "e25d0906e7bb0887a8ff0cddcbbbb473120223c5c47895f96a07f52f886cc91d",
+      "generatedAt": "2026-12-19T16:48:08.423Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-27": {
+      "file": "illustrations/ILL-27.webp",
+      "title": "Serekh-9 · Le chant sous les dunes",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.5 — Le chant sous les dunes · Serekh-9 (désert)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "265e9e346eea70317d7c04d18a17e8db2621fc8d45628ae646db946290579f82",
+      "webpSha256": "64bb8e87f66b68f2341ad20ab6da905ca4824daff53b5a325b291b6affa9673e",
+      "generatedAt": "2026-12-19T16:48:08.225Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-28": {
+      "file": "illustrations/ILL-28.webp",
+      "title": "Pelagos-M · Sous l'œil de la tempête",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.6 — Sous l'œil de la tempête · Pelagos-M (océan)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "1451c2620b7f626f3bb1acd6fdf27c52a7fc1292255db334854e79afa2323fa7",
+      "webpSha256": "551797227692736cbe4d1bb9f462b7e282ffef26d7c5b90a5a4669cd561b07ca",
+      "generatedAt": "2026-12-19T16:51:22.674Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-29": {
+      "file": "illustrations/ILL-29.webp",
+      "title": "Mycora-V · La forêt qui se souvient",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.7 — La forêt qui se souvient · Mycora-V (fongique)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "9655ef6fadae4a85b03b3b1cca4839d99f65e9e757b5cee1ecc6232cfab77f5f",
+      "webpSha256": "8bc9222b0f1a1da6a0c7d67a56d43b417e15d350bf1e24a1e40bd12a74181ddf",
+      "generatedAt": "2026-12-19T17:21:04.201Z",
+      "attempts": 2,
+      "softenedAfterRefusal": false,
+      "revision": "v3b: wording softened by hand after two safety refusals"
+    },
+    "ILL-30": {
+      "file": "illustrations/ILL-30.webp",
+      "title": "Acheron-Sigma · Les chasseurs de pierre",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.8 — Les chasseurs de pierre · Acheron-Sigma (ruines)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "76d565718ac238ff3bab9f423e3abbe9555337715e1ce5efba2bbdcfe03d0bba",
+      "webpSha256": "1cfba23d7d02b151e348880a2a3a441700e534ba5a1fe27548dd488f051c5da2",
+      "generatedAt": "2026-12-19T16:52:54.271Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-31": {
+      "file": "illustrations/ILL-31.webp",
+      "title": "Okavango · La veillée sous le baobab",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Okavango · Qui décide au pied du baobab ?"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "415d626f743a3f2c1e47f4fae2d4f13650e0f9f39d1281f6892d7b0524169d51",
+      "webpSha256": "3e966645d8f493fa9b295e5f9210340169c236e387066f1b860becadd76a1106",
+      "generatedAt": "2026-12-19T16:52:56.429Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-32": {
+      "file": "illustrations/ILL-32.webp",
+      "title": "Okavango · La dernière ouverture",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Okavango · Qui décide au pied du baobab ?",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Quatre scènes des Derniers Regards"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "85e1107a005650516fefe4a0c28043926aea41ed9e5b7d63b5873edb29522f74",
+      "webpSha256": "6534814cef5f2eb67dc08308b1ad4c53c5901212f277c78b212032519de2e32c",
+      "generatedAt": "2026-12-19T17:20:54.491Z",
+      "attempts": 2,
+      "softenedAfterRefusal": false,
+      "revision": "v3b: wording softened by hand after two safety refusals"
+    },
+    "ILL-34": {
+      "file": "illustrations/ILL-34.webp",
+      "title": "La galerie du vaisseau",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Dans la galerie du vaisseau · Qui la plaque doit-elle nommer ?"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "6c3761a4eae5dca1aa033ae8a22d739abb383bf040d8d7a4d6749824c50b397b",
+      "webpSha256": "f310562b9b8894d69f0c436a33f0e3b55c5d81883fd2b57d81f7928f381bb8df",
+      "generatedAt": "2026-12-19T16:58:38.457Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-35": {
+      "file": "illustrations/ILL-35.webp",
+      "title": "Une récupération aux Citernes",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Une récupération aux Citernes · Ce que le novice veut prouver"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "b2f725b7725e144093d4fa1f03477c958339623e033b3321758af5ff7082c324",
+      "webpSha256": "cccb19a7499417548f47e2d6b387073b918b6a41973fbf1d3281fb75dc2df532",
+      "generatedAt": "2026-12-19T16:57:28.311Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-36": {
+      "file": "illustrations/ILL-36.webp",
+      "title": "La prise encore vivante",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#La prise encore vivante · Quand l'intervention change de but"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "3417d628eec0b0a778b990049765f42c1b764c2a22b67d9ef36e91c0cf7cca2c",
+      "webpSha256": "7680cd0f7fe8282b7ffa94513226d2817f4b774e4fc441d3a88ec00357dd98e2",
+      "generatedAt": "2026-12-19T17:00:30.896Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-37": {
+      "file": "illustrations/ILL-37.webp",
+      "title": "La pièce promise",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#La pièce promise · Présence, dette et mérite"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "2ac05a0a3a4b122a202deb7f135337396781641fbf60232b78082fbbe900f1e9",
+      "webpSha256": "26374b89c667223e4c2c952e3d359edff766078563af576576e35f7df7ea11e3",
+      "generatedAt": "2026-12-19T17:22:36.636Z",
+      "attempts": 2,
+      "softenedAfterRefusal": false,
+      "revision": "v3b: wording softened by hand after two safety refusals"
+    },
+    "ILL-38": {
+      "file": "illustrations/ILL-38.webp",
+      "title": "Le chasseur derrière la vitre",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Le chasseur derrière la vitre · Sauver quelqu'un qui a son propre but"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "0851a3e1636b0909a51ee9b1ccc005c3f623b9ee077e7abc83f0bcce66e27a67",
+      "webpSha256": "8aac8bab0d01bc8183d51933c58635d788ea5922c4f7559bf01344cb7d92e742",
+      "generatedAt": "2026-12-19T17:25:12.473Z",
+      "attempts": 2,
+      "softenedAfterRefusal": true,
+      "revision": "v3b: wording softened by hand after two safety refusals"
+    },
+    "ILL-39": {
+      "file": "illustrations/ILL-39.webp",
+      "title": "Former sans remplacer",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Former sans remplacer · Le mérite du novice",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#R2-M024.1 — Sang dans la canopée · Oseris-IV (jungle)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "0a71e876c9fa4cb81906a523d58eafc3763668b2003ad584e49c848be9dd3e48",
+      "webpSha256": "fef2d0c79db2529a58c0eb820a2df129fa24eed5a8cc8696273864e769c6ec70",
+      "generatedAt": "2026-12-19T17:03:15.687Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-40": {
+      "file": "illustrations/ILL-40.webp",
+      "title": "La marque retournée",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Quatre scènes des Derniers Regards"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "30311dc0f362e912a5247ce13f6c07c612f6a2cdded8813025db17625bd99775",
+      "webpSha256": "20a3085ed3d6708d317cf0f80a66c7e44f0f7a9da246933575a7d3d3d2c681af",
+      "generatedAt": "2026-12-19T17:04:37.259Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-41": {
+      "file": "illustrations/ILL-41.webp",
+      "title": "Sa'ren remet le masque",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md#Le Serment des Trois Cendres",
+        "docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md#Distribution et feuille de modèle"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "3457e5e647edff1bfcb63ff5e7325e087760908744366916515615993c3e1a74",
+      "webpSha256": "62925348058a2047088ebb2ba351ee49f10f227a67540f08208ab7ffd11ae716",
+      "generatedAt": "2026-12-19T17:06:11.928Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-42": {
+      "file": "illustrations/ILL-42.webp",
+      "title": "La forge de Vharak",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md#Le serment",
+        "docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md#Distribution et feuille de modèle"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "bad50c730109adc933d99d960ca4fe88b3c1bd12f82f2ea04e3f86917c856190",
+      "webpSha256": "0aa91d8a65455b92eb335bf54b714afa360d32d24c06b272b7f935e8a4c26e1f",
+      "generatedAt": "2026-12-19T17:06:05.286Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-43": {
+      "file": "illustrations/ILL-43.webp",
+      "title": "Le verdict sur le quai",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/LE_SERMENT_DES_TROIS_CENDRES.md#Rencontre finale et épilogues"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "a5386cc757708a49ee2bdeeb58994a710c0b889ab90d043b2d9ec337abe10345",
+      "webpSha256": "506187d4d0c58504ece10bdbb36da36e6a008a6d1d3e4fb5fe68783b68980c06",
+      "generatedAt": "2026-12-19T17:25:44.252Z",
+      "attempts": 2,
+      "softenedAfterRefusal": false,
+      "revision": "v3b: v3 showed Keshra and the travellers as humans"
+    },
+    "ILL-44": {
+      "file": "illustrations/ILL-44.webp",
+      "title": "Verdant · L'autel de chasse",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/MODE_THE_ISLES_20261121.md#3.3 Pourquoi les Yautja y viennent"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "1df2e4e5f81e20bf1f0f7aab5df210fd07912a45e5f99367d7b33d2eb6385ea7",
+      "webpSha256": "31f1dd00c5621e9642ef3b0e5790c10c58373c1111c44d37bcbdf17a7b7c8132",
+      "generatedAt": "2026-12-19T17:09:32.646Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-45": {
+      "file": "illustrations/ILL-45.webp",
+      "title": "Halcyon Cay · Arrivée par la mer",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md#Les deux boss de la fin de l'arc (29 novembre 2026)",
+        "docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "08cd73e414c8a698b58616872157c88369877f4e3a58ad7cb6bd01785ac614cd",
+      "webpSha256": "8d2059dcf9a3d92a33a295e9c1472d7579e28f9d2be3bea210d0f82bf02eb110",
+      "generatedAt": "2026-12-19T17:09:11.844Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-46": {
+      "file": "illustrations/ILL-46.webp",
+      "title": "Rhea Kost dans la salle des trophées",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md#Les deux boss de la fin de l'arc (29 novembre 2026)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "2c50ee81fe21484b264d8319011b6496de9f276799ce2865ca47876c8779a3a8",
+      "webpSha256": "8965500c22e5b5c432253e51763879d2904c5291210944df571b0d99d17dd874",
+      "generatedAt": "2026-12-19T17:12:10.179Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-47": {
+      "file": "illustrations/ILL-47.webp",
+      "title": "La chasse de Hale",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md#Les deux boss de la fin de l'arc (29 novembre 2026)"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "c208faf661893f8f6925d04e311a81b49143258ce3f2a74e3a9d8ebd38c77892",
+      "webpSha256": "1143ea18f431b539589ec2ae5aa2b2a30a45b980161b96c05da3cf7752f12cd0",
+      "generatedAt": "2026-12-19T17:12:45.443Z",
+      "attempts": 1,
+      "softenedAfterRefusal": true,
+      "revision": null
+    },
+    "ILL-48": {
+      "file": "illustrations/ILL-48.webp",
+      "title": "Le siège d'Ironhook · La digue",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md#3.1 Le siège d'Ironhook en détail"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "2cfca41d3dd588c8a8fb9ca5c752c2fee427a1ec9d53f3f64812d035f553f1d1",
+      "webpSha256": "f29124a6b111c8d7b2cb7d6db3b6e59a463529231f243a3e276008150caf2670",
+      "generatedAt": "2026-12-19T17:13:42.352Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-49": {
+      "file": "illustrations/ILL-49.webp",
+      "title": "Le labo ARGOS · Major Petrov",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md#3.1 Le siège d'Ironhook en détail"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "93094646ad6ea64e7a050f2da17a51a830410ce55ca58a01fd9e2a8f5b283033",
+      "webpSha256": "9ab6b12e112cb94e0547f943d030d62994b6c40a97b54900d2d004761bf1e760",
+      "generatedAt": "2026-12-19T17:14:13.759Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-50": {
+      "file": "illustrations/ILL-50.webp",
+      "title": "Le Caporal",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_SUITE_ISLANDS_20261213.md",
+        "docs/campagne/ISLES_PROMPTS_IMAGE_20261122.md"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "418d08ee1da30822a528c7bbe3badc9ee01ba049203f88e2e55d90ffd6f12e0a",
+      "webpSha256": "e240adf5d35142bbfec7938b1d33495f5b67a39e3874a6aaddf95caa8c3102b6",
+      "generatedAt": "2026-12-19T17:15:08.887Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-51": {
+      "file": "illustrations/ILL-51.webp",
+      "title": "La Nuit du Semis",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_INFESTATION_20261213.md#2. Entrée proposée pour la Bible — « La Nuit du Semis »"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "fb26785c95e4584b21c3aee3171af6103c69ef9ec3b6025433153f0db32667f4",
+      "webpSha256": "4b4b7b5adba3133815a6b6bf01d37adb16d25679c2de838724727cc19e37d27c",
+      "generatedAt": "2026-12-19T17:16:56.180Z",
+      "attempts": 1,
+      "softenedAfterRefusal": false,
+      "revision": null
+    },
+    "ILL-52": {
+      "file": "illustrations/ILL-52.webp",
+      "title": "Grayhaven · Le mur de quarantaine",
+      "family": "illustrations",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md",
+        "docs/campagne/ISLES_GRAYHAVEN_FICHES_20261122.md"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "f7d40b36824633156ba3b58602bc82b7aa4ff428474ea2083b3c1af13528c2e6",
+      "webpSha256": "9b92ba1750e5851b011b5719dafbe8dc2fa05fa8a5aa998602beeeea51d36783",
+      "generatedAt": "2026-12-19T17:28:32.804Z",
+      "attempts": 2,
+      "softenedAfterRefusal": true,
+      "revision": "v3b: v3 drew Mara and the scavengers like hunters"
+    }
+  }
+}
