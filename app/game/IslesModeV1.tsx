@@ -103,6 +103,7 @@ import {islesLieuxLivingV1, type IslesLieuxMobilierV1} from "./isles/islesLieuxM
 import verticaliteJson from "./data/islesVerticaliteV1.json";
 import {islesVerticaliteClimbMaxV1, islesVerticaliteLivingV1, islesVerticalitePercheV1, islesVerticalitePrisesClimbV1, type IslesVerticaliteV1} from "./isles/islesVerticaliteV1";
 import traverseeJson from "./data/islesTraverseeV1.json";
+import {createIslesLevelDesignPlayHostV1} from "./isles/islesLevelDesignPlayHostV1";
 import {islesTraverseeCouloirV1, islesTraverseeIndiceV1, islesTraverseeSpeedV1, islesTraverseeWeatherV1, type IslesTraverseeHereV1, type IslesTraverseeRulesV1} from "./isles/islesTraverseeV1";
 import lieuxMondeJson from "./data/islesLieuxMondeV1.json";
 import {islesLieuxMondeKeepRightV1, islesLieuxMondeLivingV1, type IslesLieuxMondeV1} from "./isles/islesLieuxMondeV1";
@@ -630,6 +631,8 @@ interface HudV1 {
     mission: string | null; fog: number; flash: boolean; altitude: number;
     /** ISLES-LOT-B (LD5): the line of the worn Bio-mask in a traversal corridor; absent elsewhere (no permanent marker). */
     couloir?: string | null;
+    /** ISLES-LOT-AE: the line of the level-design grid here (perch, alarm point, quiet traversal, extraction). */
+    grille?: string | null;
     /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
     saison?: string; saisonTeinte?: string; sol?: string;
     /** ISLES-LOT-N (GD1, GD7, GD9): the view of the drawer « Fil de chasse » (free hunt of the archipelago only). */
@@ -1087,6 +1090,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       {w?.mission ? <p className={styles.contextCard} data-isles-mission>Mission {w.mission}</p> : null}
       {w?.boss ? <p className={styles.contextCard} data-isles-boss>{w.boss}</p> : null}
       {w?.cordon?.sabotage ? <p className={styles.contextCard} data-isles-sabotage>{w.cordon.sabotage.prompt} <meter min={0} max={1} value={w.cordon.sabotage.progress} /></p> : null}
+      {w?.grille ? <p className={styles.contextCard} data-isles-grille data-tone={w.grille.includes("alarme") ? "alert" : undefined}>{w.grille}</p> : null}
       {w?.riding ? <p className={styles.contextCard} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>
         : w?.doorway ? <p className={styles.contextCard} data-isles-doorway><kbd>G</kbd> {w.doorway}</p>
         : w?.boardable ? <p className={styles.contextCard} data-isles-boardable><kbd>G</kbd> monter sur : {w.boardable}</p>
@@ -1317,6 +1321,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const cloakProfile=effects.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(hunter.appearance.biomaskId):effects.cloakProfile;
     /** ISLES-LOT-B (LD5): the traversal corridor under the hunter this frame (null outside one). */
     let couloirIci: IslesTraverseeHereV1 | null = null;
+    // ISLES-LOT-AE: the level-design grid in play (perches, alarm points, quiet traversals, extraction).
+    const grille = archipelago ? createIslesLevelDesignPlayHostV1(archipelago.sites) : null;
     // Historical maskWorn is the electronics gate; physical rendering uses the lifecycle below.
     let maskWorn=false,selectedVision:VisionMode="normal",vision:VisionRenderMode="normal",maskFlashAt=-100;
     const maskOptics=createYautjaMaskOpticsV270();
@@ -3235,6 +3241,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const sampleProp=map.sample?(x:number,z:number)=>(map.sample!(x,z) as {prop?:string}).prop:null;
       couloirIci=archipelago?islesTraverseeCouloirV1(traversee,verticalite,ARCHIPELAGO_SEED_V1,{kindAt:(x,z)=>kindAtV1(map,x,z),heightAt:(x,z)=>heightAtV1(map,x,z),propAt:sampleProp},
         actor,islesVerticalitePercheV1(verticalite,(x,z)=>heightAtV1(map,x,z),actor).perche):null;
+      if(grille)couloirIci=grille.step({actor,seconds,inside:!!inside,nuit:!islesPeopleDayV1(worldHour()%24),heightAt:(x,z)=>heightAtV1(map,x,z),propAt:sampleProp,couloir:couloirIci,sabotages:worldProfile?.cordon?.sabotages});
       const couloirPace=islesTraverseeSpeedV1(couloirIci);
       const stepMovement={...movement,walkSpeed:movement.walkSpeed*fieldLoad.movementMultiplier*couloirPace,runSpeed:movement.runSpeed*fieldLoad.movementMultiplier*couloirPace,
         climbSpeed:movement.climbSpeed*fieldLoad.movementMultiplier,jumpSpeed:movement.jumpSpeed*fieldLoad.jumpMultiplier,
@@ -3838,6 +3845,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, islesTraverseeWeatherV1({humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility, wind: scentAir}, couloirIci), w.type), dt,
           living.vehicles);
         living.people = lived.state;
+        if (grille) { const rung = grille.alarm(living.people, peopleRules, seconds); living.people = rung.people; if (rung.text) note(rung.text); }
         spent("people", peopleFrom);
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by); living.hurtAt = seconds;} }
@@ -4046,7 +4054,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const victim = living.people.people.find(person => person.id === human?.id);
             const seenByOthers = living.people.people.some(person => person.id !== human.id && !person.dead && person.seeing);
             const healthBefore=victim?.health??0;
-            const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, impact.amount, {blade: impact.melee&&(!impact.source||impact.source==="hunter")});
+            const embuscade = grille?.frappe(seconds, !!victim?.seeing, !impact.source || impact.source === "hunter");
+            if (embuscade?.text) note(embuscade.text);
+            const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, impact.amount * (embuscade?.degats ?? 1), {blade: impact.melee&&(!impact.source||impact.source==="hunter"), unseen: embuscade?.unseen});
             living.people = hit.state;
             confirmWeaponContact(impact,healthBefore,true);
             if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog && !peopleRules.types[victim.type]?.minor && !peopleRules.types[victim.type]?.child) { missionCivilianHurt = true; bibleCivil = true; }
@@ -5589,7 +5599,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         }
       }
       // ISLES-HUD-AAA: behaviour the online biomask reads on nearby bodies (engaged, searching, wounded).
-      for(const mark of islesEnemyStateMarksV1(subjects(),actor,{maskOnline:maskWorn})){const at=scene.project(mark.x,(mark.y??standY(mark.x,mark.z))+2.9,mark.z);
+      for(const mark of islesEnemyStateMarksV1(subjects(),actor,{maskOnline:maskWorn,range:grille?.lecture()})){const at=scene.project(mark.x,(mark.y??standY(mark.x,mark.z))+2.9,mark.z);
         // ISLES-LOT-U: off screen, the state becomes a chevron on the frame; close states of one kind merge with a count.
         wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state,visible:at.visible,edge:true,group:"state-"+mark.state+"|"+mark.text});}
       // Names never cover each other nor slide under the top bar; ISLES-LOT-U: nor leave the safe frame, nor cover a fixed panel.
@@ -5784,7 +5794,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             suite: suite && worldProfile ? {hud: suiteHudNow ?? islesBibleSuiteUiStepV1(suiteUi, suite, null, seconds, suiteQuality), quality: suiteQuality,
               panel: suitePanelOpenRef.current ? islesBibleSuitePanelViewV1(suite, suitePanelCtx()) : null} : null,
             track: living?.trackText ?? null, vieLines: living?.vieLines.slice() ?? [],
-            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn)};
+            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn), grille: grille?.ligne(maskWorn, seconds) ?? null};
         })() : undefined,
         // The free-hunt event counts no lives (a death there is the free hunt's): its HUD shows none.
         infestation: infestation ? {...((own: IslesInfestationHudV1) => { const world = infestationRoomWorld(); return world ? islesInfestationRoomHudV1(own, world, hunterId, actor) : own; })(
@@ -5825,7 +5835,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           ...(worldProfile ? islesHuntOpenBountiesV1(huntRules, worldProfile.bountiesClaimed).flatMap(bounty => {
             const at = zoneAt(islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour()));
             return at ? [{x: at.x, z: at.z, label: "Prime · " + bounty.name, tone: "bounty" as const}] : [];
-          }) : []), ...suiteMapMarks, ...islesSquadsMarksV1(squads, ISLES_SQUADS_RULES_V1, restrictedSites, actor), {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
+          }) : []), ...suiteMapMarks, ...(grille && !inside ? grille.marques(actor.x, actor.z) : []), ...islesSquadsMarksV1(squads, ISLES_SQUADS_RULES_V1, restrictedSites, actor), {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
       }
       if (free && world) {
         const marks: IslesMapMark[] = world.sites
@@ -6030,6 +6040,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
+        // ISLES-LOT-AE (QA only, read-only): what the level-design grid reads where the hunter stands, and its points.
+        grille: () => grille && {...grille.etat(), ligne: grille.ligne(maskWorn, seconds), lecture: grille.lecture() ?? null, points: grille.points},
         // The sea bed under a point and the dive under way (ISLES-VIE-B recipe).
         wrecks: () => islesTerrainWrecksV1(seabedRules, (archipelagoJson as {scale: number}).scale).map(item => ({id: item.id, kind: item.kind, x: item.x, z: item.z, depth: item.depth, drawn: wreckParts.filter(part => part.id.startsWith("epave:" + item.id + ":")).length})),
         seabed: (x: number, z: number) => { const cell = seaCellUnder(x, z); return cell ? {depth: cell.depth, floor: cell.floor, zone: cell.zone, kind: archipelago?.tileAt(...tileAtV1(map, x, z)).kind ?? null} : null; },

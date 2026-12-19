@@ -1,0 +1,367 @@
+{
+  "story": "ISLES-LOT-AE",
+  "startedAt": "2026-12-19T19:01:19.930Z",
+  "viewport": "960x540@1",
+  "scenes": [
+    {
+      "scene": "perchoir",
+      "point": "hc-corniche-haut",
+      "hour": 11,
+      "want": "perchoir",
+      "at": {
+        "x": 24927,
+        "z": 38729
+      },
+      "here": {
+        "perchoir": {
+          "id": "hc-corniche-haut",
+          "label": "Corniche nord",
+          "hauteur": 11,
+          "domine": "le parc entier par-dessus le mur nord"
+        },
+        "traversee": null,
+        "alarme": null,
+        "extraction": null
+      },
+      "ligne": "Perchoir · Corniche nord · 11 m · vue sur le parc entier par-dessus le mur nord · embuscade prête",
+      "lecture": 72.5,
+      "embuscade": "hc-corniche-haut",
+      "alert": 0,
+      "y": 77,
+      "grounded": true,
+      "hud": "Perchoir · Corniche nord · 11 m · vue sur le parc entier par-dessus le mur nord · embuscade prête",
+      "ok": true,
+      "fallen": false,
+      "shot": "perchoir.jpg"
+    },
+    {
+      "scene": "alarme",
+      "point": "hc-chenil",
+      "hour": 11,
+      "want": "alarme",
+      "at": {
+        "x": 24231,
+        "z": 39443
+      },
+      "here": {
+        "perchoir": null,
+        "traversee": null,
+        "alarme": {
+          "id": "hc-chenil",
+          "label": "Chiens du chenil",
+          "distance": 17.204650534085253,
+          "dedans": true,
+          "cran": 1
+        },
+        "extraction": null
+      },
+      "ligne": "Bio-mask · alarme · Chiens du chenil · être vu ici monte l’alerte de 1",
+      "lecture": null,
+      "embuscade": null,
+      "alert": 0,
+      "y": 69,
+      "grounded": true,
+      "hud": "Bio-mask · alarme · Chiens du chenil · être vu ici monte l’alerte de 1",
+      "ok": true,
+      "fallen": false,
+      "shot": "alarme.jpg"
+    },
+    {
+      "scene": "extraction",
+      "point": "hc-bateau",
+      "hour": 11,
+      "want": "extraction",
+      "at": {
+        "x": 23249,
+        "z": 39113
+      },
+      "here": {
+        "perchoir": null,
+        "traversee": {
+          "id": "hc-corniche",
+          "label": "Sentier de la corniche nord, de l’embarcadère au-dessus du parc",
+          "type": "sentier",
+          "couloir": {
+            "label": "sentier",
+            "indice": "Bio-mask · sentier à couvert : le relief vous cache, le sol tassé étouffe vos pas.",
+            "vitesse": 1.08,
+            "vue": 0.9,
+            "bruit": 0.15,
+            "odeur": 1,
+            "etat": "sol",
+            "why": "Sentier, corniche ou piste hors des routes : sol tassé (pas 8 % plus vif, 15 % du bruit couvert), relief ou talus qui coupent les regards (vue des gens × 0,9)."
+          }
+        },
+        "alarme": null,
+        "extraction": {
+          "id": "hc-bateau",
+          "label": "Bateau privé vers Verdant",
+          "cible": {
+            "genre": "vaisseau",
+            "commande": "callShip"
+          }
+        }
+      },
+      "ligne": "Extraction · Bateau privé vers Verdant · Y : appeler le vaisseau",
+      "lecture": null,
+      "embuscade": null,
+      "alert": 0,
+      "y": 0,
+      "grounded": true,
+      "hud": "Extraction · Bateau privé vers Verdant · Y : appeler le vaisseau",
+      "ok": true,
+      "fallen": false,
+      "shot": "extraction.jpg"
+    },
+    {
+      "scene": "traversee",
+      "point": "hc-corniche",
+      "hour": 11,
+      "want": "traversee",
+      "at": {
+        "x": 24013,
+        "z": 39233
+      },
+      "here": {
+        "perchoir": null,
+        "traversee": {
+          "id": "hc-corniche",
+          "label": "Sentier de la corniche nord, de l’embarcadère au-dessus du parc",
+          "type": "sentier",
+          "couloir": {
+            "label": "sentier",
+            "indice": "Bio-mask · sentier à couvert : le relief vous cache, le sol tassé étouffe vos pas.",
+            "vitesse": 1.08,
+            "vue": 0.9,
+            "bruit": 0.15,
+            "odeur": 1,
+            "etat": "sol",
+            "why": "Sentier, corniche ou piste hors des routes : sol tassé (pas 8 % plus vif, 15 % du bruit couvert), relief ou talus qui coupent les regards (vue des gens × 0,9)."
+          }
+        },
+        "alarme": null,
+        "extraction": null
+      },
+      "ligne": "Bio-mask · sentier à couvert : le relief vous cache, le sol tassé étouffe vos pas.",
+      "lecture": null,
+      "embuscade": null,
+      "alert": 0,
+      "y": 36,
+      "grounded": true,
+      "hud": "Bio-mask · sentier à couvert : le relief vous cache, le sol tassé étouffe vos pas.",
+      "ok": true,
+      "fallen": false,
+      "shot": "traversee.jpg"
+    },
+    {
+      "scene": "nuit-projecteur",
+      "point": "8.1-poste",
+      "hour": 23,
+      "want": "alarme",
+      "at": {
+        "x": 24233,
+        "z": 39395
+      },
+      "here": {
+        "perchoir": null,
+        "traversee": null,
+        "alarme": {
+          "id": "8.1-poste",
+          "label": "Poste du portail",
+          "distance": 20,
+          "dedans": true,
+          "cran": 1
+        },
+        "extraction": null
+      },
+      "ligne": "Bio-mask · alarme · Poste du portail · être vu ici monte l’alerte de 1",
+      "lecture": null,
+      "embuscade": null,
+      "alert": 0,
+      "y": 69,
+      "grounded": true,
+      "hud": "Bio-mask · alarme · Poste du portail · être vu ici monte l’alerte de 1",
+      "ok": true,
+      "fallen": false,
+      "shot": "nuit-projecteur.jpg"
+    },
+    {
+      "scene": "nuit-perchoir",
+      "point": "hc-corniche-haut",
+      "hour": 23,
+      "want": "perchoir",
+      "at": {
+        "x": 24927,
+        "z": 38729
+      },
+      "here": {
+        "perchoir": {
+          "id": "hc-corniche-haut",
+          "label": "Corniche nord",
+          "hauteur": 11,
+          "domine": "le parc entier par-dessus le mur nord"
+        },
+        "traversee": null,
+        "alarme": null,
+        "extraction": null
+      },
+      "ligne": "Perchoir · Corniche nord · 11 m · vue sur le parc entier par-dessus le mur nord · embuscade prête",
+      "lecture": 72.5,
+      "embuscade": "hc-corniche-haut",
+      "alert": 0,
+      "y": 77,
+      "grounded": true,
+      "hud": "Perchoir · Corniche nord · 11 m · vue sur le parc entier par-dessus le mur nord · embuscade prête",
+      "ok": true,
+      "fallen": false,
+      "shot": "nuit-perchoir.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, pas une mesure de performance.",
+  "points": {
+    "total": 248,
+    "halcyon": [
+      {
+        "rubrique": "perchoirs",
+        "id": "8.1-belvedere",
+        "x": 25337,
+        "z": 39153,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "8.3-passerelle",
+        "x": 25693,
+        "z": 39315,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "8.4-fanal",
+        "x": 23359,
+        "z": 39073,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "structure-chateau-eau",
+        "x": 24777,
+        "z": 39353,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "structure-antenne",
+        "x": 24777,
+        "z": 39353,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "hc-toits",
+        "x": 24777,
+        "z": 39353,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "hc-corniche-haut",
+        "x": 24927,
+        "z": 38713,
+        "joue": true
+      },
+      {
+        "rubrique": "perchoirs",
+        "id": "hc-pavillons",
+        "x": 24177,
+        "z": 39613,
+        "joue": true
+      },
+      {
+        "rubrique": "alarmes",
+        "id": "8.1-poste",
+        "x": 24217,
+        "z": 39383,
+        "joue": true
+      },
+      {
+        "rubrique": "alarmes",
+        "id": "8.4-garde",
+        "x": 23329,
+        "z": 39143,
+        "joue": true
+      },
+      {
+        "rubrique": "alarmes",
+        "id": "hc-chenil",
+        "x": 24217,
+        "z": 39433,
+        "joue": true
+      },
+      {
+        "rubrique": "alarmes",
+        "id": "hc-cameras",
+        "x": 24777,
+        "z": 39353,
+        "joue": true
+      },
+      {
+        "rubrique": "traversees",
+        "id": "lien-9-halcyon-cay-verdant",
+        "x": 28103,
+        "z": 41029,
+        "joue": false
+      },
+      {
+        "rubrique": "traversees",
+        "id": "8.3-passerelle",
+        "x": 25693,
+        "z": 39315,
+        "joue": true
+      },
+      {
+        "rubrique": "traversees",
+        "id": "hc-corniche",
+        "x": 24013,
+        "z": 39233,
+        "joue": true
+      },
+      {
+        "rubrique": "traversees",
+        "id": "hc-canopee",
+        "x": 26505,
+        "z": 39527,
+        "joue": false
+      },
+      {
+        "rubrique": "traversees",
+        "id": "hc-lagon",
+        "x": 25353,
+        "z": 39397,
+        "joue": true
+      },
+      {
+        "rubrique": "extraction",
+        "id": "halcyon-aven",
+        "x": 25553,
+        "z": 39373,
+        "joue": true
+      },
+      {
+        "rubrique": "extraction",
+        "id": "hc-bateau",
+        "x": 23249,
+        "z": 39113,
+        "joue": true
+      },
+      {
+        "rubrique": "extraction",
+        "id": "hc-nage",
+        "x": 27457,
+        "z": 39681,
+        "joue": true
+      }
+    ]
+  }
+}
