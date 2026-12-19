@@ -1,0 +1,63 @@
+{
+  "story": "ISLES-LOT-AF",
+  "startedAt": "2026-12-19T19:27:50.187Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "solvent": {
+      "shots": [
+        "b-dissolvant-1-refus-trophee.jpg",
+        "b-dissolvant-2-depouille-reglee.jpg",
+        "b-dissolvant-3-dissoute.jpg"
+      ],
+      "blows": 4,
+      "zone": "9.4",
+      "target": {
+        "id": "an:I-AN-01:garde:3",
+        "type": "braconnier",
+        "label": "braconnier",
+        "x": 30781,
+        "z": 43539,
+        "y": 170.5,
+        "d": 1.4142135623730951
+      },
+      "healthSeen": [
+        0
+      ],
+      "killed": true,
+      "body": {
+        "x": 30780.547663450106,
+        "z": 43540.73097142256,
+        "dead": true
+      },
+      "refusedLog": [
+        "braconnier abattu · honneur + 23 · duel ouvert",
+        "Os + 0, cuir + 0, composants + 1.",
+        "Signalé : alerte 1",
+        "Signalé : alerte 1"
+      ],
+      "refused": true,
+      "trophiesBefore": {
+        "kill": true,
+        "taken": false
+      },
+      "trophiesAfter": {
+        "kill": true,
+        "taken": true
+      },
+      "log": [
+        "Signalé : alerte 1",
+        "Signalé : alerte 1",
+        "Trophée pris : braconnier. Rapportez-le à un repaire pour le garder.",
+        "La dépouille se dissout. Personne ne la trouvera."
+      ],
+      "cleaned": true,
+      "bodyAfter": null,
+      "bodyGoneFromView": true
+    }
+  },
+  "errors": [],
+  "heals": 2,
+  "hooks": "Crochets de mise en place (comptés dans chaque scène) : place, actor().facing, setHour, forceWeather, profilePatch, calm (soin), wolf() et boucher() (lecture), missionStart (scène griffe : la mission est ouverte à sa dernière étape ; scène hale : seulement si `bossStepByHook`), boucherCrimes (scène boucher : deux crimes déjà signalés), forceLegendary (seulement si noté `forced`). Les gestes sont au clavier : 9, 0, E, F, T, G.",
+  "note": "SwiftShader (rendu logiciel) : aucune mesure de performance.",
+  "gear": []
+}

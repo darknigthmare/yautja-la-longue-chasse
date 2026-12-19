@@ -1,0 +1,14 @@
+{
+ "note": "Lot AF des Îles (Story ISLES-LOT-AF ; islesReverseHuntTrainingV1.ts) : I-IA-15, « Yautja de Chasse inversée en IA — mode entraînement côté humain » (ISLES_PRODUCTION_COMPLETE § 10). Le chasseur d'entraînement joue par les mêmes entrées qu'un joueur (déplacement, camouflage, lame, plasma, trophée, duel, autodestruction) : il ne triche ni sur les dégâts ni sur les règles. Un niveau règle ce qu'il perçoit et ce qu'il ose. `senseMeters` : rayon où son masque lui donne un humain ; `reactionSeconds` : délai avant le premier coup sur une nouvelle cible ; `cloak`, `plasma`, `trophy`, `duel`, `selfDestruct` : ce dont il se sert ; `plasmaMinMeters` : en deçà il vient à la lame ; `retreatBelow` : part de vie sous laquelle il rompt, `retreatSeconds` durant, une fois toutes les `retreatAgainSeconds` ; `trophyClearMeters` : aucun humain armé debout dans ce rayon pour prélever. Valeurs de départ, à régler au jeu. Le code est le même à tous les niveaux : jamais de coup sur un humain rendu ou désarmé.",
+ "default": "chasseur",
+ "repathSeconds": 1.5,
+ "cloakRetrySeconds": 2,
+ "arriveMeters": 3,
+ "strikeShare": 0.85,
+ "plasmaShare": 0.9,
+ "levels": {
+  "jeune-sang": {"name": "Jeune-sang", "senseMeters": 22, "reactionSeconds": 1.2, "cloak": false, "plasma": false, "plasmaMinMeters": 8, "retreatBelow": 0, "retreatSeconds": 0, "retreatAgainSeconds": 60, "trophy": true, "trophyClearMeters": 6, "duel": true, "selfDestruct": false},
+  "chasseur": {"name": "Chasseur", "senseMeters": 40, "reactionSeconds": 0.6, "cloak": true, "plasma": true, "plasmaMinMeters": 8, "retreatBelow": 0.3, "retreatSeconds": 10, "retreatAgainSeconds": 45, "trophy": true, "trophyClearMeters": 12, "duel": true, "selfDestruct": false},
+  "ancien": {"name": "Ancien", "senseMeters": 70, "reactionSeconds": 0.25, "cloak": true, "plasma": true, "plasmaMinMeters": 6, "retreatBelow": 0.45, "retreatSeconds": 14, "retreatAgainSeconds": 30, "trophy": true, "trophyClearMeters": 18, "duel": true, "selfDestruct": true}
+ }
+}

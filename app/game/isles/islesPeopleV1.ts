@@ -244,8 +244,23 @@ export interface IslesPeopleGroupV1 {
 /** What a person is doing. `alert`: has noticed something and watches it; `search`: looks for the hunter around a point. */
 export type IslesPeopleMoodV1 = "idle" | "walk" | "flee" | "alert" | "combat" | "search" | "dead";
 
+/** Lot AF (Story ISLES-LOT-AF): the conduct of a named armed person, set from outside at every step (islesBoucherV1) and
+ * run by the state machine of the armed people. `rest`: nothing of its own. `shadow`: while it knows where the hunter is
+ * it keeps between two shares of its own sight range (`keepSight`: night, weather and cloak shorten it) of him, facing him,
+ * without striking. `strike`: it engages at once, with `weapon` in place
+ * of the weapon of its type. `vanish`: it runs from the hunter and does not fight. `speedFactor`, `damageFactor`: on the
+ * numbers of its type. `silent`: it never gives the alarm. */
+export interface IslesPersonConductV1 {
+  mode: "rest" | "shadow" | "strike" | "vanish";
+  keepSight?: [number, number];
+  weapon?: Pick<IslesPeopleTypeV1, "melee" | "range" | "fireSeconds" | "accuracy">;
+  speedFactor?: number; damageFactor?: number; silent?: boolean;
+}
+
 /** A living (or freshly killed) person near the hunter. Position is the feet, in metres; y is up. */
 export interface IslesPersonV1 {
+  /** Lot AF: the conduct given to a legendary person (islesBoucherV1); absent for everybody else. */
+  conduct?: IslesPersonConductV1;
   riteInvestigateV268?:{x:number;z:number;remaining:number};
   restrainedForV268?:number;
   /** `cellX:cellZ:d|n:groupIndex:memberIndex` for the people of a cell, `r<n>` for reinforcements. */
@@ -862,15 +877,46 @@ function escorted(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1): bo
   return true;
 }
 
+/** Lot AF: the numbers of a type under a conduct (speed and damage factors; the weapon of the `strike` mode). */
+function conductKind(kind: IslesPeopleTypeV1, led: IslesPersonConductV1): IslesPeopleTypeV1 {
+  return {...kind, ...(led.mode === "strike" ? led.weapon : undefined), speed: kind.speed * (led.speedFactor ?? 1),
+    ...(kind.damage !== undefined ? {damage: Math.round(kind.damage * (led.damageFactor ?? 1))} : {})};
+}
+
+/** Lot AF: what a conduct does in place of the armed role. True when the step is taken. `vanish` runs from where the hunter
+ * was last known; `shadow` keeps its distance from that point while the trail is fresh (a blow, or a lost trail, hands the
+ * step back to the role); `strike` skips the watching and engages as soon as the hunter is known. */
+function conducted(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, led: IslesPersonConductV1, sight: number, sees: boolean, struck: boolean): boolean {
+  const t = c.t, known = sees || struck || p.unseen < t.loseSeconds;
+  if (led.mode === "vanish") {
+    const ax = p.x - p.lastX, az = p.z - p.lastZ;
+    p.state = "flee";
+    if (Math.hypot(ax, az) > 0.01) walk(c, p, ax, az, kind.speed * t.runFactor); else walk(c, p, Math.sin(p.yaw), Math.cos(p.yaw), kind.speed * t.runFactor);
+    return true;
+  }
+  if (led.mode === "shadow" && known && !struck) {
+    const [near, far] = (led.keepSight ?? [0, 1]).map(share => share * sight), lx = p.lastX - p.x, lz = p.lastZ - p.z, ld = Math.hypot(lx, lz);
+    p.state = "alert"; p.timer = t.heedSeconds;
+    // Too far, it hurries so as not to lose its prey; too near, it backs away at a walk.
+    if (ld > far) walk(c, p, lx, lz, kind.speed * t.chaseFactor);
+    else if (ld < near) walk(c, p, -lx, -lz, kind.speed * t.walkFactor);
+    if (ld > 0.01) p.yaw = Math.atan2(lx, lz);
+    return true;
+  }
+  if (led.mode === "strike" && known && p.state !== "combat") { p.state = "combat"; p.fireTimer = Math.max(p.fireTimer, (kind.fireSeconds ?? t.defaultFireSeconds) * t.drawFactor); }
+  return false;
+}
+
 /** An armed person: patrols; watches a hunter just seen, then reports and engages (fires within range, closes in otherwise);
  * loses the trail after 8 s without seeing it and searches around the last known point; goes to look at a noise or a body. */
-function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null): void {
+function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null, sight = 0): void {
   const {t, player} = c, per = c.rules.perception;
+  if (p.conduct && conducted(c, p, kind, p.conduct, sight, sees, struck)) return;
   if (p.state !== "combat" && (struck || sees)) {
     if (struck || p.seen >= per.reportSeconds - EPSILON) { p.state = "combat"; p.fireTimer = Math.max(p.fireTimer, (kind.fireSeconds ?? t.defaultFireSeconds) * t.drawFactor); }
     else { p.state = "alert"; if (d > 0.01) p.yaw = Math.atan2(dx, dz); return; }
   }
-  if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0) report(c, p);
+  if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0 && !p.conduct?.silent) report(c, p);
   if (p.state === "combat") {
     // A rival that broke off keeps running out of sight until its retreat is over.
     if (c.rx && (p.retreat ?? 0) > 0) {
@@ -1056,7 +1102,7 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
     c.events.push({type: "armed", by: p.id, provoked: p.provoked});
   }
   if (c.rules.scentV2 && smells(c, p, kind, d, sees, struck, body, c.rules.scentV2)) return;
-  if (p.armed || kind.dog) gunman(c, p, kind, dx, dz, d, sees, struck, body); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
+  if (p.armed || kind.dog) gunman(c, p, p.conduct ? conductKind(kind, p.conduct) : kind, dx, dz, d, sees, struck, body, range); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
 }
 
 /** Ends the reaction to the smell under way. */

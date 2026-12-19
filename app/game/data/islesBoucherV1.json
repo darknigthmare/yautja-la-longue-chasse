@@ -1,0 +1,33 @@
+{
+ "note": "Lot AF des Îles (Story ISLES-LOT-AF ; islesBoucherV1.ts ; docs/campagne/ISLES_LOT_AF_BOUCHER_IA_20261219.md). Le Boucher de Calder (I-PNJ-28, annexe I-AN-17) : « tueur en série armé, recherché par la police », « nuit, après 3 crimes signalés à la radio ». `crimes` : la radio de l'archipel signale au plus un crime par nuit de jeu, à une heure tirée de la graine dans la part `nightShare` de la nuit (heures `nightHours` de islesLegendaryV1.json) ; le nombre voulu est `condition.crimesMin` du légendaire (jamais recopié ici) ; `max` : au-delà la radio se tait ; `takenFlags` : drapeaux de l'annexe qui disent qu'il est pris. `conducts` : la conduite d'une personne légendaire, phase par phase ; les phases, leurs passages, leurs facteurs de vitesse et de dégâts sont ceux de islesLegendaryMindV1.json (lot C), exécutés ici par l'IA des personnes. `mode` : `rest` (au gîte), `shadow` (suit à distance, entre deux parts `keepSight` de sa propre portée de vue — 12 m la nuit à découvert, moins sous camouflage ou par mauvais temps —, sans frapper ni donner l'alerte), `strike` (vient au contact avec `weapon`), `vanish` (rompt et court). `strikeAfterSeconds` : secondes de filature, proie connue, avant de venir frapper. `silent` : il est recherché, il n'appelle pas la police. `weapon` : le hachoir, sur le modèle de la hache du bûcheron (islesLivingWorldV1.json : portée 2,5 m, précision 0,7).",
+ "id": "boucher-de-calder",
+ "crimes": {
+  "topic": "boucher-crime",
+  "island": "calder",
+  "max": 6,
+  "nightShare": [0.15, 0.8],
+  "showSeconds": 10,
+  "takenFlags": ["legendaryBoucherTaken"],
+  "station": "Radio des Îles",
+  "lines": [
+   "Calder : une personne portée disparue depuis hier soir sur les quais d’Old Harbor. La police lance un appel à témoins.",
+   "Calder : une deuxième disparition près des docks. Les enquêteurs parlent d’un même auteur et n’ont aucun suspect.",
+   "Calder : troisième affaire en quelques nuits. Les habitants l’appellent déjà « le Boucher ». La police ne le trouve pas.",
+   "Calder : une nouvelle disparition cette nuit. La police conseille de ne pas rentrer seul.",
+   "Calder : l’homme que la ville appelle « le Boucher » court toujours. Les patrouilles sont doublées autour d’Old Harbor."
+  ],
+  "met": "Trois crimes signalés à Calder : la nuit, le Boucher sort."
+ },
+ "conducts": {
+  "boucher-de-calder": {
+   "silent": true,
+   "phases": {
+    "gite": {"mode": "rest"},
+    "suit": {"mode": "shadow", "keepSight": [0.6, 0.9], "strikeAfterSeconds": 14, "strikeGo": "hachoir"},
+    "hachoir": {"mode": "strike", "line": "{name} sort son hachoir et vient au contact."},
+    "fond": {"mode": "vanish", "line": "{name} rompt et se fond dans la ville."}
+   },
+   "weapon": {"melee": true, "range": 2.4, "fireSeconds": 1.2, "accuracy": 0.7}
+  }
+ }
+}
