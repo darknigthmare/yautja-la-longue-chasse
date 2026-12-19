@@ -58,8 +58,17 @@ export interface IslesScentReactionTuningV2 {
   /** Outcome by temper, then by species (the species wins). */
   outcome: Record<string, string>; species: Record<string, string>;
   approachSeconds: number; approachFactor: number; standSeconds: number;
+  /** Seconds an animal remembers the smell once its flight reached safety, or its approach or stand ran out: meanwhile the
+   * smell no longer stops it to sniff, so a prey at a safe distance does not sniff and run again in a loop (absent: no memory). */
+  memorySeconds?: number;
+  /** Line of the journal by what the animal does (`{animal}`: the name of its species); absent: the line of the second pass. */
+  notes?: Partial<Record<IslesScentNoteOutcomeV2, string>>;
   poses: Record<string, IslesScentPoseV2>;
 }
+
+/** What the journal says the animal does once it caught the smell: the outcome of its temper, or `watch` for a prey already
+ * beyond the distance it would run from (it stays on its guard, it does not run). */
+export type IslesScentNoteOutcomeV2 = IslesScentOutcomeV2 | "watch";
 
 /** Smell and the wind of the world (`fauna.wind` of islesActorMotionV2.json). */
 export interface IslesScentWindTuningV2 {
@@ -86,7 +95,25 @@ export interface IslesBossTelegraphTuningV2 {
   sound: {frequency: number; endFrequency: number; duration: number; gain: number; filterFrequency: number; noiseGain: number; maxMeters: number};
 }
 
+/** How an adult reacts to the smell of the hunter carried by the wind: an armed person (hunter, guard, police) investigates,
+ * a civilian worries then walks away; `none`: no reaction. */
+export type IslesPeopleScentRoleV2 = "investigate" | "worry" | "none";
+
+/** The smell of the hunter reaching people (`people.scent` of islesActorMotionV2.json, Story ISLES-FINITIONS-IA-HUD). The wind,
+ * gusts and weather are those of the fauna (`fauna.wind`); only the reach of a human nose differs. */
+export interface IslesPeopleScentV2 {
+  smellMeters: number;
+  /** Role by whether the person carries a weapon now, then by type (the type wins). */
+  roles: {armed: string; civil: string}; types: Record<string, string>;
+  investigateMeters: number; investigateSeconds: number;
+  worrySeconds: number; awayMeters: number; awaySeconds: number;
+  memorySeconds: number; noteSeconds: number;
+  notes: Partial<Record<Exclude<IslesPeopleScentRoleV2, "none">, string>>;
+  poses: Record<string, IslesScentPoseV2 & {guard?: number}>;
+}
+
 export const ISLES_PEOPLE_REACTIONS_V2: IslesPeopleReactionsV2 = motionJson.people;
+export const ISLES_PEOPLE_SCENT_V2: IslesPeopleScentV2 = motionJson.people.scent;
 export const ISLES_FAUNA_SENSES_V2: IslesFaunaSensesV2 = motionJson.fauna;
 export const ISLES_BOSS_TELEGRAPH_V2: IslesBossTelegraphTuningV2 = motionJson.telegraph;
 
@@ -94,6 +121,46 @@ export const ISLES_BOSS_TELEGRAPH_V2: IslesBossTelegraphTuningV2 = motionJson.te
 export function islesPeopleWithReactionsV2<T extends object>(rules: T, reactions?: IslesPeopleReactionsV1, second: IslesPeopleReactionsV2 = ISLES_PEOPLE_REACTIONS_V2):
   T & {reactionsV1: IslesPeopleReactionsV1; reactionsV2: IslesPeopleReactionsV2} {
   return {...islesPeopleWithReactionsV1(rules, reactions), reactionsV2: second};
+}
+
+/** Rules of the people with their reaction to the smell switched on (free hunt). The rules are not changed. */
+export function islesPeopleWithScentV2<T extends object>(rules: T, scent: IslesPeopleScentV2 = ISLES_PEOPLE_SCENT_V2): T & {scentV2: IslesPeopleScentV2} {
+  return {...rules, scentV2: scent};
+}
+
+/** The reaction of a person of `type` to the smell. A child or a minor never reacts: it is never drawn into the hunt (rule
+ * of the code, not of the data). Otherwise the role of its type, else of whether it carries a weapon now. */
+export function islesPeopleScentRoleV2(scent: IslesPeopleScentV2, type: string, kind: {child?: boolean; minor?: boolean} | undefined, armed: boolean): IslesPeopleScentRoleV2 {
+  if (!kind || kind.child || kind.minor) return "none";
+  const role = scent.types[type] ?? (armed ? scent.roles.armed : scent.roles.civil);
+  return role === "investigate" || role === "worry" ? role : "none";
+}
+
+/** Reach of the smell of the hunter for a person at `nose`: the reach of the fauna with the human `smellMeters`. */
+export function islesPeopleSmellReachV2(scent: IslesPeopleScentV2, hunter: {x: number; z: number; cloaked: boolean}, nose: {x: number; z: number},
+  wind?: IslesScentAirV2 | null, senses: IslesFaunaSensesV2 = ISLES_FAUNA_SENSES_V2): number {
+  return islesFaunaSmellReachV2({...senses, smellMeters: scent.smellMeters}, hunter, nose, wind);
+}
+
+/** The line of the journal for a person who caught the smell (`{person}`: the name of its type). Pure. */
+export function islesPeopleScentNoteV2(scent: IslesPeopleScentV2 | undefined, person: string, role: IslesPeopleScentRoleV2): string | null {
+  const line = role === "none" ? undefined : scent?.notes[role];
+  return line ? line.split("{person}").join(person) : null;
+}
+
+/** The pose of a person reacting to the smell (`react` investigate, worry or away): the channels of the reaction over the pose
+ * of its state. Returns the base pose itself for any other reaction. Pure. */
+export function islesPeopleScentPoseV2(base: IslesBodyPoseV1, react: string | undefined, scent: IslesPeopleScentV2 | undefined = ISLES_PEOPLE_SCENT_V2): IslesBodyPoseV1 {
+  const look = react && scent ? scent.poses[react] : undefined;
+  if (!look) return base;
+  const pose: IslesBodyPoseV1 = {...base};
+  if (look.lean !== undefined) pose.lean = look.lean;
+  if (look.crouch !== undefined) pose.crouch = look.crouch;
+  if (look.tilt !== undefined) pose.tilt = look.tilt;
+  if (look.look !== undefined) pose.look = look.look;
+  if (look.guard !== undefined) pose.guard = look.guard;
+  if (look.strideFactor !== undefined) { pose.stride *= look.strideFactor; pose.swing *= look.strideFactor; }
+  return pose;
 }
 
 /** Rules of the fauna with the senses switched on. The rules are not changed. */
@@ -220,6 +287,13 @@ export function islesBossTelegraphGainV2(meters: number, tuning: IslesBossTelegr
 export function islesScentOutcomeV2(tuning: IslesScentReactionTuningV2, species: string, temper: string): IslesScentOutcomeV2 {
   const then = tuning.species[species] ?? tuning.outcome[temper];
   return then === "approach" || then === "stand" ? then : "flee";
+}
+
+/** The line of the journal for an animal that caught the smell: the note of its outcome with its name, or the line of the
+ * second pass when the tuning has no note for it. Pure. */
+export function islesScentNoteV2(tuning: IslesScentReactionTuningV2 | undefined, animal: string, outcome: IslesScentNoteOutcomeV2 | undefined): string {
+  const line = outcome ? tuning?.notes?.[outcome] : undefined;
+  return line ? line.split("{animal}").join(animal) : "Le vent porte votre odeur : " + animal + " flaire l’air.";
 }
 
 /** Heading (yaw) an animal turns to when it smells the hunter: into the wind it smells him on (the side the smell comes from,

@@ -7,6 +7,10 @@
 .stack>*{box-sizing:border-box;max-width:100%}
 .radio{margin:0;padding:5px 12px;border-radius:6px;
   border:1px solid var(--line);border-left:3px solid #ffb547;background:rgba(6,10,8,.82);color:#efe6cf;font-size:calc(12px * var(--suite-text,1));pointer-events:none}
+/* ISLES-FINITIONS-IA-HUD: a radio line that ended fades out over --ih-radio-fade (ISLES_HUD_BIOMASK_V2.radioFadeSeconds). */
+.radio[data-isles-suite-radio-leaving]{animation:radioOut var(--ih-radio-fade,900ms) ease-out forwards}
+@keyframes radioOut{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.radio[data-isles-suite-radio-leaving]{animation:none;opacity:0}}
 .subtitle{width:100%;margin:0;padding:8px 14px;border-radius:8px;
   background:rgba(0,0,0,.78);color:#f2f2ee;text-align:center;line-height:1.45;font-size:calc(14px * var(--suite-text,1));pointer-events:none}
 .subtitle b{color:#eedbb6}

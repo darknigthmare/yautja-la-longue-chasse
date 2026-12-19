@@ -29,7 +29,8 @@ import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
-import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesWindGustV2} from "./isles/islesActorSensesV2";
+import {ISLES_FAUNA_SENSES_V2, islesBossTelegraphGainV2, islesBossTelegraphV2, islesFaunaWithSensesV2, islesPeopleWithReactionsV2, islesScentAirV2, islesScentNoteV2, islesWindGustV2,
+  ISLES_PEOPLE_SCENT_V2, islesPeopleScentNoteV2, islesPeopleWithScentV2} from "./isles/islesActorSensesV2";
 import {islesEcosystemWindV1} from "./isles/islesEcosystemSensesV1";
 import {islesFaunaWithBehaviourV1} from "./isles/islesFaunaTacticsV1";
 import {ISLES_BOSS_TACTICS_V1, islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
@@ -321,7 +322,8 @@ import {IslesHudSettingsV1} from "./isles/hud/IslesHudSettingsV1";
 import {useIslesHudPrefsV1} from "./isles/hud/islesHudPrefsV1";
 import {useIslesHudDeviceV2} from "./isles/hud/islesHudDeviceV2";
 import {ISLES_HUD_DRAWERS_V2, islesHudAbilitiesShownV2, islesHudContextCardsV2, islesHudDrawerForCodeV2, islesHudTintV2, toggleIslesHudDrawerV2, type IslesHudDrawerV2} from "./isles/hud/islesHudLayoutV2";
-import {ISLES_HUD_KEYS_V2,ISLES_HUD_MARKERS_V1} from "./isles/hud/islesHudTokensV1";
+import {ISLES_HUD_KEYS_V2, ISLES_HUD_MARKERS_V1, ISLES_HUD_PAD_V2} from "./isles/hud/islesHudTokensV1";
+import {createIslesHudPadV2, islesHudPadDrawerV2, stepIslesHudPadV2} from "./isles/hud/islesHudPadV2";
 import {createIslesHudFeedV1,islesEnemyStateMarksV1,islesHudFeedSnapshotV1,recordIslesIncomingHitV1,recordIslesOutgoingHitV1,type IslesHudFeedSnapshotV1} from "./isles/hud/islesHudFeedV1";
 import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestationChildTypeV1, islesInfestationHudV1, islesInfestationHunterDiedV1, islesInfestationIslandsV1,
   islesInfestationSaveResumableV1, islesInfestationSessionSaveV1, islesInfestationStartV1, islesInfestationStrikeV1, islesInfestationStruggleV1, islesInfestationTargetsV1,
@@ -894,7 +896,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
   const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
 
-  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen}),
+  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen, hudDrawerRef, setHudDrawer}),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
     [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
 
@@ -1145,7 +1147,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
         onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
         onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
         onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
-      <p className={styles.hudKeys} data-isles-hud-help>Interface du biomask · {ISLES_HUD_DRAWERS_V2.map(item => <span key={item.id}><kbd>{item.code}</kbd> {item.label} </span>)}· maintenir <kbd>²</kbd> aptitudes · <kbd>Échap</kbd> ferme le tiroir</p>
+      <p className={styles.hudKeys} data-isles-hud-help>Interface du biomask · {ISLES_HUD_DRAWERS_V2.map(item => <span key={item.id}><kbd>{item.code}</kbd> {item.label} </span>)}· maintenir <kbd>²</kbd> aptitudes · <kbd>Échap</kbd> ferme le tiroir · manette <kbd>{ISLES_HUD_PAD_V2.labels.modifier} + {ISLES_HUD_PAD_V2.labels.next}</kbd> tiroir suivant, <kbd>{ISLES_HUD_PAD_V2.labels.modifier} + {ISLES_HUD_PAD_V2.labels.close}</kbd> ou <kbd>{ISLES_HUD_PAD_V2.labels.pause}</kbd> le ferme</p>
       {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter (maintenu dans l’eau : plonger) · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
     </footer>
     {hud&&!photo&&<nav className={styles.rail} data-isles-hud-rail aria-label="Tiroirs du biomask">
@@ -1235,11 +1237,14 @@ interface IslesPlayEffectEnvV1 {
   setMapMarks: Dispatch<SetStateAction<IslesMapMark[]>>;
   setMapExtent: Dispatch<SetStateAction<{x: number; z: number}>>;
   setSuitePanelOpen: Dispatch<SetStateAction<boolean>>;
+  /** ISLES-FINITIONS-IA-HUD: the open drawer of the Bio-mask HUD, read and set by the pad. */
+  hudDrawerRef: RefObject<IslesHudDrawerV2 | null>;
+  setHudDrawer: Dispatch<SetStateAction<IslesHudDrawerV2 | null>>;
 }
 
 /** The play loop of IslesPlayV1 (scene, input, simulation, network, save), set up when the mode opens; returns its teardown. */
 function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
-  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen} = env;
+  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen, hudDrawerRef, setHudDrawer} = env;
     const canvas = canvasRef.current, labelLayer = labelsRef.current;
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
@@ -1543,8 +1548,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
     // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1), and so are the visitors a rumour
     // draws (IA2, islesRumeursPeopleRulesV1: curious people and journalists unarmed, bounty hunters armed).
-    const peopleRules = islesPeopleWithReactionsV2(islesStoryPeopleRulesV2(islesRumeursPeopleRulesV1(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntAllRules), ISLES_RUMEURS_V1), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
+    const peopleRules = islesPeopleWithReactionsV2(islesPeopleWithScentV2(islesStoryPeopleRulesV2(islesRumeursPeopleRulesV1(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntAllRules), ISLES_RUMEURS_V1), annexBibleJson as unknown as IslesStoryAnnexesRulesV2)));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -1581,7 +1586,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let suite2Flood: {zones: IslesSuite2FloodZoneV1[]; barriers: IslesSuite2FloodBarrierV1[]; cutRoads: number} = {zones: [], barriers: [], cutRoads: 0};
     const suite2FloodTold = new Set<string>();
     const worldClock=createIslesWorldClockV269();
-    let scentNoteAt = -Infinity;
+    let scentNoteAt = -Infinity, peopleScentNoteAt = -Infinity;
     /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
     let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
     /** QA only (window.__islesV1.qaReveal): until this clock time, the unarmed adults near the hunter keep facing him. Never set for a player. */
@@ -2701,6 +2706,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const keys = new Set<string>(), pressed = new Set<string>();
     const keyboardCodes=new Map<string,readonly string[]>();
     let gamepadCodes=new Set<string>(),gamepadNeedsNeutral=true,gamepadPauseWasHeld=false;
+    // ISLES-FINITIONS-IA-HUD: the drawers on the LB layer of the pad (islesHudPadV2).
+    let hudPadState=createIslesHudPadV2();
     let rotation = 0, zoom = cameraTuning.defaultZoom, yaw = viewBasisV1(0, cameraTuning).yaw, zoomShown = cameraTuning.zoomHalfHeights[zoom];
     let fpsControl=createIslesFpsControlV1(),fpsAim:ReturnType<typeof aimIslesFpsV1>|null=null,lastFpsAttack=-100,fpsReticle:{x:number;y:number}|null=null;
     let fpsHud:FpsBiomaskHudFrameV1|null=null;
@@ -2868,6 +2875,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const pollGamepad=(lookDelta:number)=>{
       let pad:Gamepad|null=null;
       try{pad=Array.from(navigator.getGamepads?.()??[]).find(p=>p?.connected)??null;}catch{/* Unsupported browser. */}
+      const hudPad=stepIslesHudPadV2(hudPadState,pad,lookDelta);hudPadState=hudPad.state;
+      if(hudPad.command&&!pausedNow){const command=hudPad.command;setHudDrawer(open=>islesHudPadDrawerV2(open,command));}
+      pad=hudPad.pad as Gamepad|null;
       // In the archipelago: the player's own pad (hunt accessibility) until the suite's pad bindings are edited, plus the suite's
       // LB layer and radial menu for the actions without a button; once edited, the suite's bindings (islesBibleSuitePadV1).
       let codes:Set<string>;
@@ -2875,7 +2885,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         suiteRadial=stepped.radial?{entries:stepped.radial.entries.map(entry=>ISLES_ACTIONS_V1.find(action=>action.id===entry.action)?.label??entry.action),pick:stepped.radial.pick}:null;}
       else codes=islesGamepadCodesV268(pad,hunter.settings.huntAccessibility);
       const pauseHeld=codes.has("Escape");
-      if(pauseHeld&&!gamepadPauseWasHeld)setPause(!pausedNow);
+      if(pauseHeld&&!gamepadPauseWasHeld){if(hudDrawerRef.current&&!pausedNow)setHudDrawer(null);else setPause(!pausedNow);}
       gamepadPauseWasHeld=pauseHeld;codes.delete("Escape");
       if(pausedNow||gamepadNeedsNeutral){
         if(!pauseHeld&&codes.size===0&&(fpsControl.mode==="isometric"||!pad||Math.abs(pad.axes[2]??0)<=.18&&Math.abs(pad.axes[3]??0)<=.18))gamepadNeedsNeutral=false;
@@ -3784,7 +3794,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         for (const event of stepped.events) {
           if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
-          if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note("Le vent porte votre odeur : " + islesVieLabelV1(vieRules, event.species) + " flaire l’air."); }
+          if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note(islesScentNoteV2(ISLES_FAUNA_SENSES_V2.scentReaction, islesVieLabelV1(vieRules, event.species), event.outcome)); }
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
         }
         // Lot H (IA4): the zones around the hunter, then the chain reactions (scavengers, betraying birds, blood).
@@ -3825,7 +3835,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (seconds < qaRevealUntil) living.people = {...living.people, people: islesQaRevealV1(living.people.people, peopleRules.types, actor, qaRevealRadius).people};
         const lived = stepIslesPeopleV1(living.people, civilRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           // Birds taking off near the hunter betray him (lot H): their flight carries as far as a noise.
-          noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, islesTraverseeWeatherV1({humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, couloirIci), w.type), dt,
+          noise: Math.max(arsenal.noise||0, ecoV2Noise)||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding, regardHaut: verticalite.regardHaut}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, islesDetectionPeopleWeatherV1(ISLES_SQUADS_RULES_V1, islesTraverseeWeatherV1({humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility, wind: scentAir}, couloirIci), w.type), dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
@@ -3838,6 +3848,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (event.type === "panic") zoneIncident("panique", actor.x, actor.z);
           if (event.type === "panic" && islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, actor.cloaked ? "apercu-camoufle" : "apercu", worldHour() * 60, peopleRules.alert.max).state;
           if (event.type === "lost") note("Ils ont perdu votre trace.");
+          // ISLES-FINITIONS-IA-HUD: an adult caught the smell on the wind (one line every `noteSeconds` at most).
+          if (event.type === "scented" && seconds - peopleScentNoteAt >= ISLES_PEOPLE_SCENT_V2.noteSeconds) {
+            const line = islesPeopleScentNoteV2(ISLES_PEOPLE_SCENT_V2, living.people.people.find(person => person.id === event.by)?.label ?? "passant", event.role);
+            if (line) { peopleScentNoteAt = seconds; note(line); }
+          }
           if (event.type === "armed") {
             const who = living.people.people.find(person => person.id === event.by);
             note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
@@ -6166,6 +6181,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           props: [...suiteProps.values()], marks: suiteMapMarks.slice(), siegeVehicles: suiteSiegeVehicles(), world: suiteWorld && {routes: suiteWorld.routes.length, points: suiteWorld.points.length,
             underground: suiteWorld.underground.map(place => place.id)}},
         suiteCommand: (command: IslesBibleSuiteCommandV1) => { suiteCommands.push(command); },
+        // ISLES-FINITIONS-IA-HUD (QA): a radio line on air until null is given (then it fades out).
+        suiteRadio: (text: string | null) => { if (suite) suite.radioLine = text ? {topic: "qa", text, until: Infinity} : null; },
         /** QA: a blow taken by the hunter, through the same path as the game's (health lost, then the shake reads it). */
         // Suite 2 (recipe): the season events and legendaries under way, where the hunter would rise; force a season and its strong time; fall.
         suite2: () => ({season: suite2SeasonForced ?? suite2SeasonNow().id, events: suite2Season.active.map(event => ({id: event.rule.id, standing: event.standing,
