@@ -1,0 +1,19 @@
+{
+  "note": "Scène finale originale de The Isles (Story ISLES-LOT-S, décision du 15 décembre 2026) : elle n'est pas dans la Bible des missions et vit hors de islesStoryScenesV2.json, dont les treize scènes restent reprises mot pour mot. Jouée par le même moteur (app/game/isles/islesStoryScenesV2.ts), ajoutée aux scènes par islesBibleRuntimeV1.ts. Déclencheur : le drapeau `longueChasseClose`, levé par le mode quand le chapitre CH-15 « La Longue Chasse » est clos (islesFilDeChasseV1.json, `denouement`). Relue avec docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md. Qui : Sœur-de-Pierre, gardienne de l'autel de Verdant, terrain commun où aucun clan ne commande. Ce qu'elle sait : les fins de Hale et le jugement de Vash'Tar se sont dits devant elle à l'autel ; le silence des bouées et les barques qui passent au nord, elle les voit et les entend depuis la pyramide ; les primes, elle les lit dans les marques gravées sur la pierre. Ce qu'elle ignore : ce que le chasseur a ressenti, et ce qu'ARGOS a gardé. Coutume originale de la gardienne : le trait de clôture, tracé au charbon d'os sous toutes les marques d'un chasseur, une seule fois, par la gardienne et non par lui ; la longue chasse est close quand un autre en témoigne. Pas d'abandon : la scène s'ouvre loin de l'autel et y attend le chasseur. Ce qui change : le codex garde « La Longue Chasse », le drapeau `longueChasseDite` reste ; les contrats et les primes continuent.",
+  "scenes": [
+    {"id": "I-SC-14", "title": "Le trait de clôture", "moment": "après le chapitre 15", "durationSeconds": 80, "written": true,
+      "trigger": {"type": "flag", "flag": "longueChasseClose"},
+      "beats": [
+        {"kind": "image", "text": "Au nord, les bouées d'ARGOS se sont tues. Les marques de vos primes couvrent un pan entier de l'autel de Verdant.", "seconds": 8},
+        {"kind": "await", "text": "Rejoindre l'autel de Verdant.", "until": {"type": "at", "anchor": "autel", "withinMeters": 20}},
+        {"kind": "image", "text": "Sœur-de-Pierre attend sur la dernière marche. Elle a broyé du charbon d'os dans une coupe de pierre.", "seconds": 7},
+        {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Cette nuit, des barques sont passées vers le nord sans qu'une lumière les suive. Le cordon ne compte plus personne.", "seconds": 10},
+        {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Le vieil homme a eu la fin que tu lui as laissée. Vash'Tar a été jugé ici, devant cette pierre.", "seconds": 10},
+        {"kind": "await", "text": "Poser la main sur l'autel (G).", "until": {"type": "interact", "tag": "autel"}},
+        {"kind": "image", "text": "Elle trace au charbon d'os un seul trait sous toutes vos marques, de la première à la dernière. Une gardienne ne le trace qu'une fois pour un même chasseur.", "seconds": 10},
+        {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Tu as chassé longtemps sans rompre le code. C'est moi qui le dis, devant la pierre, pas toi.", "seconds": 9},
+        {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Les îles restent. Les Oomans armés reviendront. Les contrats aussi, si tu les veux.", "seconds": 8}
+      ],
+      "outcome": {"flags": ["longueChasseDite"], "codex": ["La Longue Chasse"]}}
+  ]
+}

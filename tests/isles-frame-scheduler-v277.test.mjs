@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createIslesFrameSchedulerV277, createIslesLocalHandshakeV277, ISLES_LONG_FRAME_MS_V277} from '../app/game/isles/islesFrameSchedulerV277.ts';
+import {createIslesFrameSchedulerV277, createIslesLocalHandshakeV277, islesFrameDriverV277, ISLES_DRAIN_FALLBACK_MS_V277, ISLES_LONG_FRAME_MS_V277} from '../app/game/isles/islesFrameSchedulerV277.ts';
 
 function host() {
   let next = 0;
@@ -211,4 +211,61 @@ test('native visuals are read only until the completed native frame arms local o
   gate.statusChanged('open'); gate.afterNativeRender(obsoleteRead);
   gate.dispose(); gate.afterNativeRender(obsoleteRead);
   assert.equal(reads, 2);
+});
+
+/** Fake browser host: background tasks and timers are queued, never timed. */
+function browserHost({postTask = true} = {}) {
+  let next = 100;
+  const frames = new Map(), timers = new Map(), background = [], cleared = [];
+  const host = {
+    requestAnimationFrame(callback) { const handle = next++; frames.set(handle, callback); return handle; },
+    cancelAnimationFrame(handle) { frames.delete(handle); },
+    setTimeout(callback, ms) { const handle = next++; timers.set(handle, {callback, ms}); return handle; },
+    clearTimeout(handle) { cleared.push(handle); timers.delete(handle); },
+  };
+  if (postTask) host.scheduler = {postTask(callback, options) {
+    const entry = {callback, options}; background.push(entry);
+    return new Promise((resolve, reject) => { entry.resolve = resolve; options.signal.addEventListener('abort', () => reject(new Error('aborted'))); });
+  }};
+  const runTimer = handle => { const timer = timers.get(handle); timers.delete(handle); timer.callback(); };
+  const runBackground = () => { const entry = background.shift(); if (!entry.options.signal.aborted) { entry.callback(); entry.resolve(); } };
+  return {host, frames, timers, background, cleared, runTimer, runBackground};
+}
+
+test('after a slow draw the next frame waits for the drained normal-priority queue', () => {
+  const b = browserHost(), scheduler = createIslesFrameSchedulerV277(islesFrameDriverV277(b.host)), seen = [];
+  scheduler.schedule(timestamp => seen.push(timestamp), ISLES_LONG_FRAME_MS_V277 + 1);
+  assert.equal(b.frames.size, 0);
+  assert.equal(b.background.length, 1); assert.equal(b.background[0].options.priority, 'background');
+  const [[fallback, timer]] = b.timers; assert.equal(timer.ms, ISLES_DRAIN_FALLBACK_MS_V277);
+  b.runBackground();
+  assert.equal(b.frames.size, 1); assert.equal(b.timers.size, 0); assert.deepEqual(b.cleared, [fallback]);
+  b.frames.values().next().value(2000.5); assert.deepEqual(seen, [2000.5]);
+  scheduler.dispose();
+});
+
+test('a host that keeps posting tasks cannot stall the draw beyond the bounding timer', () => {
+  const b = browserHost(), scheduler = createIslesFrameSchedulerV277(islesFrameDriverV277(b.host));
+  scheduler.schedule(() => {}, 400);
+  const [[fallback]] = b.timers; b.runTimer(fallback);
+  assert.equal(b.frames.size, 1); assert.equal(b.background[0].options.signal.aborted, true);
+  b.runBackground(); assert.equal(b.frames.size, 1, 'the aborted background task requests no second frame');
+  scheduler.dispose();
+});
+
+test('without Prioritized Task Scheduling the driver keeps the 0 ms task boundary', () => {
+  const b = browserHost({postTask: false}), scheduler = createIslesFrameSchedulerV277(islesFrameDriverV277(b.host));
+  scheduler.schedule(() => {}, 400);
+  const [[handle, timer]] = b.timers; assert.equal(timer.ms, 0);
+  b.runTimer(handle); assert.equal(b.frames.size, 1);
+  scheduler.dispose();
+});
+
+test('scene exit cancels both the background yield and its bounding timer', () => {
+  const b = browserHost(), scheduler = createIslesFrameSchedulerV277(islesFrameDriverV277(b.host));
+  scheduler.schedule(() => {}, 400);
+  const [[fallback]] = b.timers;
+  scheduler.dispose();
+  assert.equal(b.background[0].options.signal.aborted, true); assert.deepEqual(b.cleared, [fallback]);
+  b.runBackground(); assert.equal(b.frames.size, 0);
 });

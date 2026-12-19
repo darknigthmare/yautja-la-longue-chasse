@@ -108,7 +108,9 @@ test('crue : les routes basses de Saltmarsh sont coupées et barrées sur la rou
   told.add(first.id);
   assert.notEqual(A.islesSuite2FloodNoteV1(R, barriers, b0, told)?.id, first.id);
   // Le jeu ralentit le chasseur dans l'eau et dessine la crue.
-  assert.match(mode, /walkSpeed: stepMovement\.walkSpeed \* w\.moveFactor \* wade/);
+  // codex (lots Y à AB) multiplie déjà la météo par le sol (groundPace = w.moveFactor × sol) et l’eau des réseaux souterrains.
+  assert.match(mode, /const groundPace = w\.moveFactor \* /);
+  assert.match(mode, /walkSpeed: stepMovement\.walkSpeed \* groundPace \* souterrainMove \* wade/);
   assert.match(mode, /islesSuite2FloodDecorV1\(ISLES_SUITE2_RULES_V1, suite2Flood\.zones, suite2Flood\.barriers/);
 });
 

@@ -7,7 +7,7 @@ import {valueNoiseV1, type IslesWorldSiteV1} from "./islesWorldGenV1";
 import {ISLES_FEATURE_HOLD_V1, ISLES_FEATURE_OVER_WATER_V1, ISLES_FEATURE_RADIUS_V1, isIslesFeatureV1, islesFeatureTileV1,
   type IslesFeatureKindV1, type IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
-import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
+import {islesUndergroundAtV1, islesUndergroundBiomeLabelV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
 import {ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
@@ -1064,7 +1064,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
         if (!at) return null;
         const island = source.islands.find(item => item.id === at.place.island) ?? source.islets.find(item => item.id === at.place.island);
         const zone = [...(island?.zones ?? [])].find(item => item.id === at.place.zone);
-        return {islandId: at.place.island, island: island?.name ?? at.place.island, biome: "souterrain", zone: at.place.zone + " " + (zone?.name ?? at.place.label), underground: at.place.id};
+        return {islandId: at.place.island, island: island?.name ?? at.place.island, biome: islesUndergroundBiomeLabelV1(at.place), zone: at.place.zone + " " + (zone?.name ?? at.place.label), underground: at.place.id};
       }
       const own = owner(x / tile, z / tile);
       if (!own) return null;

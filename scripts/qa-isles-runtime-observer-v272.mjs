@@ -7,6 +7,10 @@ export function installIslesRuntimeObserverV272({label}) {
   const trace={label,timeOrigin:performance.timeOrigin,limits,updates:[],network:[],events:[],marks:[],errors:[],dropped:{},overhead:{}};
   let serial=0,lastUpdate=-Infinity,lastRender=-Infinity,lastGame=null,renderGeneration=0,renderIndex=0,phase='loading',opticsArm=null,voicesArm=null;
   const observations=new Map(),voiceObservations=new Map(),missedOptics=[];
+  // QA listeners run right after a completed render, inside that same frame callback.
+  // A RAF poller registered before the game's own request runs before it in the next
+  // frame and only ever sees the previous image; these hooks do not depend on that order.
+  const renderHooks=new Set();
   const push=(kind,value)=>{const list=trace[kind];list.push({index:++serial,...value});if(list.length>limits[kind]){list.shift();trace.dropped[kind]=(trace.dropped[kind]??0)+1;}};
   const measure=(kind,start)=>{const ms=performance.now()-start,v=trace.overhead[kind]??{count:0,totalMs:0,maxMs:0};v.count++;v.totalMs+=ms;v.maxMs=Math.max(v.maxMs,ms);trace.overhead[kind]=v;};
   const clock=()=>{const now=performance.now();return{nowMs:now,epochMs:performance.timeOrigin+now,wallMs:Date.now()};};
@@ -104,6 +108,7 @@ export function installIslesRuntimeObserverV272({label}) {
             }
           }
         }
+        for(const hook of [...renderHooks])try{hook();}catch(error){fault(error);}
       }}catch(error){fault(error);}measure('postUpdateObservation',start);
     }
   });};
@@ -120,6 +125,8 @@ export function installIslesRuntimeObserverV272({label}) {
     voiceObservations:()=>[...voiceObservations.values()],
     report:()=>({...trace,phase,lastUpdate,lastRender,renderGeneration,renderIndex,optics:[...observations.values()],missedOptics,voices:[...voiceObservations.values()]}),
     lastObservedUpdate:()=>trace.updates.at(-1)??null,
+    /** Bounded one-owner-per-barrier listener, called after each completed render. */
+    afterRender(hook){if(typeof hook!=='function'||renderHooks.size>=8)return null;renderHooks.add(hook);return()=>{renderHooks.delete(hook);};},
     observations:()=>[...observations.values()],
     snapshot:state,
   };

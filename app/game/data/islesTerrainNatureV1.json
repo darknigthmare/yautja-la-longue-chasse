@@ -408,6 +408,8 @@
   "huntingGrounds": {
     "note": "Un lieu de chasse par zone. Le genre vient du type de lieu (`byStamp`), sinon du biome (les genres tournent d’une zone à l’autre).",
     "ringMeters": [90, 260],
+    "residentialNote": "ISLES-LOT-Q : distance minimale à l’ancre d’une zone habitée, au-delà des maisons et des rues (rayon du lieu + marge, au plus ringMeters[1]) ; la rue n’est pas un affût.",
+    "residentialMeters": {"village": 175, "church": 175, "croft": 195, "lodge": 215, "suburb": 260, "manor": 260},
     "kinds": {
       "affut": {"label": "Affût", "use": "poste fixe sous couvert, vue sur une coulée", "cover": 0.8, "prey": "gibier de passage"},
       "point-d-eau": {"label": "Point d’eau", "use": "le gibier vient boire à l’aube et au crépuscule", "cover": 0.5, "prey": "troupeaux et prédateurs"},

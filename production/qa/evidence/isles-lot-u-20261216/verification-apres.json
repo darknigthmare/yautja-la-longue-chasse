@@ -1,0 +1,273 @@
+{
+  "story": "ISLES-LOT-U",
+  "phase": "apres",
+  "base": "HEAD",
+  "startedAt": "2026-12-16T06:57:13.624Z",
+  "scenes": [
+    {
+      "scene": "Calder 4.1 Downtown, 11 h",
+      "viewport": "960x540",
+      "file": "apres-calder-4-1-960x540.png",
+      "markers": [
+        {
+          "text": "×3",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            7,
+            295,
+            59,
+            317
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "×3",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            901,
+            124,
+            953,
+            146
+          ],
+          "cut": false,
+          "coversPanel": false
+        }
+      ],
+      "summary": {
+        "markers": 2,
+        "cut": 0,
+        "overPanels": 0,
+        "chevrons": 2
+      }
+    },
+    {
+      "scene": "Calder 4.1, six personnes en fouille (deux proches, quatre à 38-44 m)",
+      "viewport": "960x540",
+      "placed": 6,
+      "file": "apres-reperes-hors-ecran-960x540.png",
+      "markers": [
+        {
+          "text": "Fouille ×2",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            31,
+            340,
+            134,
+            359
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            868,
+            138,
+            950,
+            157
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "×2",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            901,
+            124,
+            953,
+            146
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "",
+          "tone": "state-searching",
+          "edge": true,
+          "box": [
+            10,
+            281,
+            56,
+            303
+          ],
+          "cut": false,
+          "coversPanel": false
+        }
+      ],
+      "summary": {
+        "markers": 4,
+        "cut": 0,
+        "overPanels": 0,
+        "chevrons": 2
+      }
+    },
+    {
+      "scene": "Calder 4.1 Downtown, 11 h",
+      "viewport": "1920x1080",
+      "file": "apres-calder-4-1-1920x1080.png",
+      "markers": [
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            1030,
+            955,
+            1112,
+            974
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            118,
+            699,
+            201,
+            717
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Engagé",
+          "tone": "state-alerted",
+          "edge": false,
+          "box": [
+            1799,
+            657,
+            1881,
+            676
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            1828,
+            408,
+            1910,
+            426
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Engagé ×2",
+          "tone": "state-alerted",
+          "edge": false,
+          "box": [
+            862,
+            444,
+            964,
+            463
+          ],
+          "cut": false,
+          "coversPanel": false
+        }
+      ],
+      "summary": {
+        "markers": 5,
+        "cut": 0,
+        "overPanels": 0,
+        "chevrons": 0
+      }
+    },
+    {
+      "scene": "Calder 4.1, six personnes en fouille (deux proches, quatre à 38-44 m)",
+      "viewport": "1920x1080",
+      "placed": 6,
+      "file": "apres-reperes-hors-ecran-1920x1080.png",
+      "markers": [
+        {
+          "text": "Engagé",
+          "tone": "state-alerted",
+          "edge": false,
+          "box": [
+            1034,
+            956,
+            1115,
+            974
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Engagé",
+          "tone": "state-alerted",
+          "edge": false,
+          "box": [
+            1803,
+            656,
+            1884,
+            674
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Engagé ×2",
+          "tone": "state-alerted",
+          "edge": false,
+          "box": [
+            915,
+            459,
+            1017,
+            478
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            1828,
+            409,
+            1910,
+            427
+          ],
+          "cut": false,
+          "coversPanel": false
+        },
+        {
+          "text": "Fouille",
+          "tone": "state-searching",
+          "edge": false,
+          "box": [
+            739,
+            131,
+            822,
+            149
+          ],
+          "cut": false,
+          "coversPanel": false
+        }
+      ],
+      "summary": {
+        "markers": 5,
+        "cut": 0,
+        "overPanels": 0,
+        "chevrons": 0
+      }
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel). Seuls les crochets QA (window.__islesV1) sont utilisés ; qaSearchers place des gens en fouille autour du chasseur.",
+  "finishedAt": "2026-12-16T06:57:54.044Z"
+}

@@ -18,9 +18,10 @@ import {
 } from "./islesInfestationCoreV1";
 import {islesInfestationHiveSheltersV1, ISLES_INFESTATION_HIVE_RULES_V1, type IslesInfestationExitV1, type IslesInfestationShelterV1} from "./islesInfestationHiveV1";
 import {islesInfestationResinCellsV1} from "./islesInfestationResinV1";
+import {islesInfestationChildV1} from "./islesInfestationDnaV1";
 import {
   applyInfestationAcidV1, createInfestationFireToolV1, createInfestationTrackerV1, createInfestationWearV1, infestationBladeDamageMultiplierV1,
-  infestationTrackerViewV1, normalizeInfestationWearV1, refuelInfestationFireToolV1, stepInfestationFireToolV1, stepInfestationTrackerV1, ISLES_INFESTATION_KIT_RULES_V1,
+  infestationTrackerViewV1, normalizeInfestationWearV1, refuelInfestationFireToolV1, repairInfestationWearV1, stepInfestationFireToolV1, stepInfestationTrackerV1, ISLES_INFESTATION_KIT_RULES_V1,
   type InfestationFireToolV1, type InfestationTrackerV1, type InfestationTrackerViewV1, type InfestationWearV1,
 } from "./islesInfestationKitV1";
 import type {InfestationCueIdV1} from "./islesInfestationAudioV1";
@@ -33,7 +34,6 @@ export interface IslesInfestationPlayRulesV1 {
   offscreen: {nearMeters: number; chancePerSecond: number; minHunterMeters: number};
   deliverReachMeters: number; queenReachMeters: number; trailSeconds: number; trailStepSeconds: number;
   scales: Record<string, number>;
-  childWords: string[];
   excludedIslands: string[];
   exits: {seaClasses: string[]; airClasses: string[]};
   size: Record<string, string>;
@@ -53,7 +53,9 @@ export interface IslesInfestationArchipelagoV1 {
 export interface IslesInfestationIslandSourceV1 { id: string; name: string; outline: [number, number][]; parts?: [number, number][][] }
 
 /** Un être vivant de la scène, près du chasseur (gens et faune de islesPeopleV1 / islesFaunaV1). */
-export interface IslesInfestationLiveBeingV1 { id: string; species: string; person: boolean; armed?: boolean; x: number; z: number; altitude?: number }
+export interface IslesInfestationLiveBeingV1 { id: string; species: string; person: boolean; armed?: boolean; x: number; z: number; altitude?: number;
+  /** A child (the caller may say so; its type says so anyway): never a host, never a target. */
+  child?: boolean }
 
 /** Réglages choisis au menu. */
 export type IslesInfestationPlaySettingsV1 = InfestationSettingsV1;
@@ -72,6 +74,10 @@ export interface IslesInfestationSessionV1 {
   log: string[];
   /** Dernière issue annoncée (pour ne l'annoncer qu'une fois). */
   announced: boolean;
+  /** Identifiant de la partie (gardé par la sauvegarde) : la clôture du rite ne crédite qu'une fois une même partie. */
+  runId: string;
+  /** The hunter stood at a lair's forge at the last step (the HUD says the kit is being restored). */
+  atForge?: boolean;
 }
 
 /** Ce que la scène doit faire après un pas. */
@@ -139,10 +145,16 @@ export function islesInfestationExitsV1(transport: {lines: readonly {id: string;
   return out;
 }
 
-/** Vrai pour un type de personne qui désigne un enfant (jamais hôte, jamais cible). */
-export function islesInfestationChildTypeV1(type: string, rules = ISLES_INFESTATION_PLAY_RULES_V1): boolean {
-  const words = plain(type);
-  return rules.childWords.some(word => words.includes(word));
+/** Vrai pour un type de personne qui désigne un enfant (jamais hôte, jamais cible). Une seule liste pour tout le mode :
+ * celle de l'ADN (islesInfestationChildV1), avec les drapeaux `child`/`minor` du monde vivant. */
+export function islesInfestationChildTypeV1(type: string): boolean {
+  return islesInfestationChildV1(type);
+}
+
+/** What the scene marks `protected`: a person who is a child (by type, or flagged by the caller). Never a host, never a
+ * target, never burnt (the fire tool and the room's actions skip a `protected` target). */
+export function islesInfestationProtectedV1(being: {species: string; person: boolean; child?: boolean}): boolean {
+  return being.person && (Boolean(being.child) || islesInfestationChildTypeV1(being.species));
 }
 
 /** Ce qu'il faut pour monter une partie sur l'archipel réel. */
@@ -160,6 +172,8 @@ export interface IslesInfestationSessionSpecV1 {
   transport?: {lines: readonly {id: string; cls: string; stopIds: readonly string[]}[]; stops: readonly {id: string; x: number; z: number}[]};
   /** Une sauvegarde de islesInfestationSessionSaveV1, pour reprendre. */
   saved?: unknown;
+  /** Identifiant d'une partie nouvelle (celui d'une partie reprise vient de sa sauvegarde). */
+  runId?: string;
 }
 
 /** Population choisie : « rare » garde une part des êtres comptés, « dense » en double une part (décalée de quelques mètres). */
@@ -191,6 +205,7 @@ export function createIslesInfestationSessionV1(spec: IslesInfestationSessionSpe
   const session = {settings, seed: savedSession?.version === 1 && Number.isFinite(savedSession.seed) ? Number(savedSession.seed) : spec.seed, islandName: source.name,
     island: base, game: null as unknown as IslesInfestationGameV1, wear: createInfestationWearV1(), fire: createInfestationFireToolV1(ISLES_INFESTATION_KIT_RULES_V1.fire),
     tracker: createInfestationTrackerV1(), trackerView: null, trails: {}, live: new Map<string, IslesInfestationGameBeingV1>(), reported: new Set<string>(), log: [], announced: false,
+    runId: typeof savedSession?.runId === "string" && savedSession.runId.length <= 64 ? savedSession.runId : (spec.runId ?? "").slice(0, 64),
     hunterAt: {x: (bounds.minX + bounds.maxX) / 2, z: (bounds.minZ + bounds.maxZ) / 2}} as IslesInfestationSessionV1 & {hunterAt: {x: number; z: number}};
   // Près du chasseur, les hôtes sont les êtres vivants de la scène ; plus loin, les êtres comptés.
   const liveRadius = rules.liveRadiusMeters;
@@ -229,6 +244,9 @@ export interface IslesInfestationStepInputV1 {
   dead?: readonly IslesInfestationLiveBeingV1[];
   /** The other hunters of a room, as the host of the room has them (islesInfestationRoomLinkV1): the creatures hunt them too. */
   others?: readonly {id: string; x: number; z: number; alive: boolean; cloaked?: boolean}[];
+  /** The hunter stands at a lair (its forge) or at the ship: only there the fire tool refuels and the forge mends the
+   * blades and the armour (kit data, `fire.note` and `acid.note`; doc section 4). Elsewhere nothing comes back. */
+  atForge?: boolean;
 }
 
 const CUE_BY_EVENT: Record<string, InfestationCueIdV1> = {"egg-open": "egg-open", signal: "leap-warning", hatch: "hiss", attack: "clicks", birth: "hiss", molt: "hiss",
@@ -241,8 +259,13 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
   const game = session.game, hunter = input.hunter;
   (session as IslesInfestationSessionV1 & {hunterAt: {x: number; z: number}}).hunterAt = {x: hunter.x, z: hunter.z};
   session.live = new Map();
+  /** Children near the hunter: never in the game, handed to the fire tool as `protected` so its flame skips them. */
+  const shielded: {id: string; kind: string; x: number; z: number; protected: true}[] = [];
   for (const being of input.live) {
-    if (islesInfestationChildTypeV1(being.species, rules) && being.person) continue;
+    if (islesInfestationProtectedV1(being)) {
+      if (far(being.x, being.z, hunter.x, hunter.z) <= rules.liveRadiusMeters) shielded.push({id: "child:" + being.id, kind: "person", x: being.x, z: being.z, protected: true});
+      continue;
+    }
     if (far(being.x, being.z, hunter.x, hunter.z) > rules.liveRadiusMeters) continue;
     const id = "live:" + (being.person ? "p:" : "f:") + being.id;
     session.live.set(id, {id, species: being.species, person: being.person, kind: (being.person ? (being.armed ? ISLES_INFESTATION_GAME_RULES_V1.census.armedKind : "civil") : "faune") as IslesInfestationGameBeingV1["kind"],
@@ -266,8 +289,11 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
       ...game.core.eggs.map(egg => ({id: "egg:" + egg.id, kind: "egg", x: egg.x, z: egg.z})),
       ...game.core.parasites.map(item => ({id: "parasite:" + item.id, kind: "parasite", x: item.x, z: item.z})),
       ...game.core.creatures.map(item => ({id: "creature:" + item.id, kind: item.stage === "larve" ? "larva" : "creature", x: item.x, z: item.z})),
+      // Resin that holds a living host (a cocoon glued in it) is spared: the host must be freed first.
       ...islesInfestationResinCellsV1(game.hive.resin, game.grid, hunter.x, hunter.z, K.fire.rangeMeters + game.grid.cellMeters)
-        .map(cell => ({id: "resin:" + cell.index, kind: "resin", x: cell.x, z: cell.z, radius: game.grid.cellMeters / 2})),
+        .map(cell => ({id: "resin:" + cell.index, kind: "resin", x: cell.x, z: cell.z, radius: game.grid.cellMeters / 2,
+          ...(islesInfestationResinHoldsHostV1(game, cell, game.grid.cellMeters) ? {holdsHost: true} : {})})),
+      ...shielded,
     ];
     const step = stepInfestationFireToolV1(session.fire, K.fire, {dt, firing: Boolean(input.firing) && hunter.alive, x: hunter.x, z: hunter.z, facing: hunter.facing, raining: input.raining, targets});
     session.fire = step.state;
@@ -281,7 +307,11 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
         if (kind === "egg" || kind === "parasite" || kind === "creature") result.events.push(...islesInfestationGameStrikeV1(game, {kind, id}, burn.amount));
       }
     }
-  } else if (session.fire.fuel < K.fire.fuelSeconds) session.fire = refuelInfestationFireToolV1(session.fire, K.fire, dt * 0.05);
+  }
+  // The lair's forge (or the ship): the fire tool refuels and the blades and armour are mended; nowhere else.
+  session.atForge = Boolean(input.atForge);
+  if (session.atForge && !session.fire.burning && session.fire.fuel < K.fire.fuelSeconds) session.fire = refuelInfestationFireToolV1(session.fire, K.fire, dt);
+  if (session.atForge) session.wear = repairInfestationWearV1(session.wear, K.acid, dt);
   // Hors champ : un être compté près d'un œuf l'ouvre parfois (les êtres comptés ne font que tourner autour de leur place).
   const O = rules.offscreen;
   for (const egg of game.core.eggs) {
@@ -325,6 +355,13 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
     result.removed.push({id: id.slice(7), person: id.startsWith("live:p:")});
   }
   return result;
+}
+
+/** True when a resin cell holds a living host: a cocoon of a living hive lies within half a cell of its centre. The
+ * fire tool never burns such a cell (doc section 4). */
+export function islesInfestationResinHoldsHostV1(game: Pick<IslesInfestationGameV1, "hive">, cell: {x: number; z: number}, cellMeters: number): boolean {
+  const reach = cellMeters * 0.75;
+  return game.hive.hives.some(hive => hive.alive && hive.cocoons.some(cocoon => far(cocoon.x, cocoon.z, cell.x, cell.z) <= reach));
 }
 
 /** Ce que relève une impulsion du pisteur. */
@@ -508,6 +545,8 @@ export interface IslesInfestationHudV1 {
   gestation: {remaining: number; total: number} | null;
   extraction: {remaining: number; total: number; self: boolean} | null;
   fire: {fuel: number; max: number; burning: boolean};
+  /** At a lair's forge: the fire tool refuels, the blades and armour are mended (nowhere else). */
+  forge: boolean;
   tracker: {on: boolean; summary: string; markers: number; danger: number};
   wear: {armor: number; blade: number};
   honor: number;
@@ -531,7 +570,7 @@ export function islesInfestationHudV1(session: IslesInfestationSessionV1, hunter
     grab: grab ? {taps: grab.taps, needed: grab.needed, remaining: grab.remaining} : null,
     gestation: own ? {remaining: own.remaining, total: own.total} : null,
     extraction: extraction ? {remaining: extraction.remaining, total: extraction.total, self: extraction.self} : null,
-    fire: {fuel: session.fire.fuel, max: ISLES_INFESTATION_KIT_RULES_V1.fire.fuelSeconds, burning: session.fire.burning},
+    fire: {fuel: session.fire.fuel, max: ISLES_INFESTATION_KIT_RULES_V1.fire.fuelSeconds, burning: session.fire.burning}, forge: Boolean(session.atForge),
     tracker: {on: session.tracker.on, summary: session.trackerView?.summary ?? "", markers: session.trackerView?.markers.length ?? 0, danger: session.trackerView?.danger ?? 0},
     wear: {armor: session.wear.armor, blade: integrity}, honor: islesInfestationGameHonorV1(game).total, outcome, log: session.log.slice(-4)};
 }
@@ -540,12 +579,15 @@ export function islesInfestationHudV1(session: IslesInfestationSessionV1, hunter
 export interface IslesInfestationSessionSaveV1 {
   version: 1; islandId: string; seed: number; settings: InfestationSettingsV1; savedAt: number;
   game: IslesInfestationGameSaveV1; wear: InfestationWearV1; fire: {fuel: number};
+  /** Identifiant de la partie (absent des sauvegardes plus anciennes). */
+  runId?: string;
 }
 
 /** La partie à sauvegarder (JSON). */
 export function islesInfestationSessionSaveV1(session: IslesInfestationSessionV1, savedAt = 0): IslesInfestationSessionSaveV1 {
   return {version: 1, islandId: session.settings.islandId, seed: session.seed, settings: {...session.settings}, savedAt,
-    game: islesInfestationGameSaveV1(session.game), wear: JSON.parse(JSON.stringify(session.wear)) as InfestationWearV1, fire: {fuel: session.fire.fuel}};
+    game: islesInfestationGameSaveV1(session.game), wear: JSON.parse(JSON.stringify(session.wear)) as InfestationWearV1, fire: {fuel: session.fire.fuel},
+    ...(session.runId ? {runId: session.runId} : {})};
 }
 
 /** Vrai si une sauvegarde lue est une partie en cours (non finie) qu'on peut reprendre. */

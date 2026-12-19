@@ -251,3 +251,18 @@ test('un repère se voit d’autant plus loin qu’il est haut, que l’œil est
   const hidden = F.islesTerrainVisibleLandmarksV1(L, marks, x, z, {eyeMeters: 40}, mark => mark.id === 'panache-ember');
   assert.equal(hidden.length, clear.length - 1, 'le relief peut cacher un repère');
 });
+
+// ISLES-LOT-Q : l'affût de Maple Hollow était posé dans une rue de la zone résidentielle (recette du lot P).
+test('LOT-Q : le lieu de chasse d’une zone habitée est au-delà de ses maisons et de ses rues', () => {
+  const grounds = F.islesTerrainHuntingGroundsV1(H, source);
+  let checked = 0;
+  for (const zone of ALL_ZONES) {
+    const least = H.residentialMeters[zone.stamp];
+    if (least === undefined) continue;
+    const ground = F.islesTerrainHuntingGroundV1(grounds, zone.id), far = Math.hypot(ground.x - zone.at[0] * KM, ground.z - zone.at[1] * KM);
+    assert.ok(far >= Math.min(least, H.ringMeters[1]) - 1e-6, zone.id + ' (' + zone.stamp + ') : à ' + far + ' m de l’ancre');
+    checked++;
+  }
+  assert.ok(checked >= 5, checked + ' zones habitées vérifiées');
+  assert.ok(ALL_ZONES.some(zone => zone.id === '2.3' && H.residentialMeters[zone.stamp]), 'Maple Hollow est une zone habitée');
+});

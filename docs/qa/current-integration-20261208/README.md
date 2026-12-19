@@ -1,9 +1,11 @@
-# Inventaire du jeu · 550ceb16
+# Inventaire du jeu · b21a173a
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49514628891/job/152437958188) a produit et reproduit l’inventaire du commit `550ceb16100fbabe974af1ec1e0bc63065001926`. Les 9265 fichiers représentent 3619973480 octets. L’inventaire pèse 1786470 octets et son empreinte SHA-256 est `79dd69de3de0f1c1dd97541130eac6a3cfbd0e069ab5f8897700763c955596e7`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49758607679) a produit puis reproduit **9311 fichiers** pour la source `b21a173addc59f01ab02246bf9c427ac5dde6082`. Les entrées représentent 3620820053 octets. L’inventaire pèse 1794430 octets. Son empreinte SHA-256 est `a5245ca819fe523a7f554a323211df3fc173139a980de52171721fdff4073411`.
 
-La [revue indépendante](root-review.json) vérifie les 60 fichiers modifiés et les 42 ajouts à l’inventaire à partir des objets Git de cette révision. Les 9163 lignes inchangées ont été comparées à l’inventaire [précédent](bible-continuation-20261210/previous-current-f915b420/). Aucun fichier n’a été retiré.
+La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`705b2e9f`) ligne par ligne. Sur les 9311 entrées, 9120 sont identiques, 103 ont changé, 88 sont nouvelles et 0 ont disparu. Les 191 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9120 lignes identiques n’ont pas été hachées de nouveau.
 
-[Reçu original](bible-continuation-20261210/source-550ceb16/generator-receipt.json) · [Détail des empreintes](bible-continuation-20261210/source-550ceb16/runtime-delta-review.json) · [Admission](admission.json)
+The Isles: fusion de main (#352, #356) et lots R à X (combats réels, proies et légendaires, retour du chasseur, HUD, flash V277, synchronisation PHG).
 
-Cette vérification porte sur les sources du jeu et du suivi de production. Les essais navigateur, le jugement artistique et la clôture des chantiers de campagne restent séparés.
+Le [reçu du producteur](bible-continuation-20261210/source-b21a173a/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-b21a173a/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
+
+Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-705b2e9f/) sont conservés sans changement.

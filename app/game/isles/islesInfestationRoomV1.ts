@@ -477,8 +477,8 @@ export interface InfestationRoomHitContextV1 {
   players: readonly string[];
   /** Last known place of each hunter (its realtime state). */
   hunters: readonly {id: string; x: number; z: number}[];
-  /** Targets of the host's game. */
-  targets: readonly {id: string; x: number; z: number}[];
+  /** Targets of the host's game. `protected` (a child): never struck, whoever asks. */
+  targets: readonly {id: string; x: number; z: number; protected?: boolean}[];
 }
 export interface InfestationRoomHitStepV1 { state: InfestationRoomHostStateV1; accepted: {by: string; target: string; damage: number; weapon: string; contact: InfestationHitContactV1; distance: number} | null;
   refused?: "unknown-player" | "leading" | "unknown-target" | "reach" | "rate" }
@@ -491,7 +491,7 @@ export function hostInfestationRoomHitV1(state: InfestationRoomHostStateV1, rule
   if (!context.players.includes(from)) return {state, accepted: null, refused: "unknown-player"};
   if (Object.hasOwn(state.controllers, from)) return {state, accepted: null, refused: "leading"};
   const target = context.targets.find(item => item.id === message.target), hunter = context.hunters.find(item => item.id === from);
-  if (!target) return {state, accepted: null, refused: "unknown-target"};
+  if (!target || target.protected) return {state, accepted: null, refused: "unknown-target"};
   if (!hunter || Math.hypot(target.x - hunter.x, target.z - hunter.z) > hit.reachMeters) return {state, accepted: null, refused: "reach"};
   const window = state.hits && Object.hasOwn(state.hits, from) ? state.hits[from] : null;
   const fresh = !window || context.now - window.at >= 1, count = fresh ? 1 : window.count + 1;

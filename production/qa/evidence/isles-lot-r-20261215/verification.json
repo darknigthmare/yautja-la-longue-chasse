@@ -1,0 +1,268 @@
+{
+  "story": "ISLES-LOT-R",
+  "decisions": [
+    "LD7",
+    "LD8",
+    "LD10",
+    "GD7",
+    "GD10"
+  ],
+  "startedAt": "2026-12-15T22:12:57.033Z",
+  "viewport": "960x540@1",
+  "missions": [
+    {
+      "id": "I-IL-TG-02",
+      "island": "tallgrass",
+      "title": "Le safari-camp",
+      "steps": [
+        {
+          "step": 1,
+          "kind": "target",
+          "point": {
+            "x": 13409,
+            "z": 42165
+          }
+        }
+      ],
+      "shots": [
+        "I-IL-TG-02-1-repere.jpg",
+        "I-IL-TG-02-2-lancee.jpg",
+        "I-IL-TG-02-3-cible.jpg",
+        "I-IL-TG-02-4-denouement.jpg"
+      ],
+      "cue": {
+        "id": "I-IL-TG-02",
+        "x": 13384,
+        "z": 42190,
+        "zone": "14.3"
+      },
+      "cueNear": [
+        "I-IL-TG-02"
+      ],
+      "mask": {
+        "maskWorn": true,
+        "vision": "thermal",
+        "masked": true
+      },
+      "hudCue": "Repère Bio-mask · Têtes coupées sous une bâche · 5 m (G)",
+      "attempts": 1,
+      "afterG": {
+        "state": {
+          "id": "I-IL-TG-02",
+          "step": 1,
+          "seconds": 0,
+          "anchor": {
+            "x": 13388,
+            "y": 0,
+            "z": 42193
+          },
+          "lost": [],
+          "spared": false
+        },
+        "log": [
+          "Mission : Le safari-camp — Un chasseur de trophées tue les bêtes du safari pour leurs têtes et laisse la viande. Hale lui a payé le voyage.",
+          "Entrer au safari-camp.",
+          "Chasse engagée : Le safari-camp · 20–40 min.",
+          "Affronter le chasseur de trophées."
+        ]
+      },
+      "started": true,
+      "found": true,
+      "hudStart": "I-IL-TG-02 Le safari-camp · Affronter le chasseur de trophées. · 35 m",
+      "targetSpawned": true,
+      "done": true,
+      "codex": [
+        "Le terrain commun",
+        "Le chasseur sans honneur"
+      ],
+      "log": [
+        "Chasse engagée : Le safari-camp · 20–40 min.",
+        "Affronter le chasseur de trophées.",
+        "Mission accomplie : Le safari-camp · honneur + 1520 (3 objectifs tenus)",
+        "Chasse close : Le safari-camp · 0 min, plus courte que prévu."
+      ]
+    },
+    {
+      "id": "I-IL-HL-01",
+      "island": "highland",
+      "title": "Le grand cerf de la lande",
+      "steps": [
+        {
+          "step": 1,
+          "kind": "prey",
+          "point": {
+            "x": 37949,
+            "z": 8245
+          }
+        }
+      ],
+      "shots": [
+        "I-IL-HL-01-1-repere.jpg",
+        "I-IL-HL-01-2-lancee.jpg",
+        "I-IL-HL-01-4-denouement.jpg"
+      ],
+      "cue": {
+        "id": "I-IL-HL-01",
+        "x": 37909,
+        "z": 8275,
+        "zone": "7.1"
+      },
+      "cueNear": [
+        "I-IL-HL-01"
+      ],
+      "mask": {
+        "maskWorn": true,
+        "vision": "thermal",
+        "masked": true
+      },
+      "hudCue": "Repère Bio-mask · Un frottis de bois sur un muret · 5 m (G)",
+      "attempts": 1,
+      "afterG": {
+        "state": {
+          "id": "I-IL-HL-01",
+          "step": 1,
+          "seconds": 0,
+          "anchor": {
+            "x": 37913,
+            "y": 240,
+            "z": 8278
+          },
+          "lost": [],
+          "spared": false,
+          "prey": 0
+        },
+        "log": [
+          "Mission : Le grand cerf de la lande — Un cerf des landes aux bois immenses traverse la lande dans le brouillard. Les bergers disent qu'il ne se laisse pas approcher.",
+          "Traverser la lande, à contre-vent.",
+          "Chasse engagée : Le grand cerf de la lande · 20–40 min.",
+          "Abattre le grand cerf."
+        ]
+      },
+      "started": true,
+      "found": true,
+      "hudStart": "I-IL-HL-01 Le grand cerf de la lande · Abattre le grand cerf. · 49 m",
+      "done": true,
+      "codex": [
+        "Le terrain commun",
+        "Le chasseur sans honneur",
+        "Le grand cerf de la lande"
+      ],
+      "log": [
+        "Chasse engagée : Le grand cerf de la lande · 20–40 min.",
+        "Abattre le grand cerf.",
+        "Mission accomplie : Le grand cerf de la lande · honneur + 980 (2 objectifs tenus)",
+        "Chasse close : Le grand cerf de la lande · 0 min, plus courte que prévu."
+      ]
+    },
+    {
+      "id": "I-IL-CA-02",
+      "island": "calder",
+      "title": "Le puma du barrage",
+      "steps": [
+        {
+          "step": 1,
+          "kind": "prey",
+          "point": {
+            "x": 35925,
+            "z": 19429
+          }
+        }
+      ],
+      "shots": [
+        "I-IL-CA-02-1-repere.jpg",
+        "I-IL-CA-02-2-lancee.jpg",
+        "I-IL-CA-02-4-denouement.jpg"
+      ],
+      "cue": {
+        "id": "I-IL-CA-02",
+        "x": 35955,
+        "z": 19469,
+        "zone": "4.9"
+      },
+      "cueNear": [
+        "I-IL-CA-02"
+      ],
+      "mask": {
+        "maskWorn": true,
+        "vision": "thermal",
+        "masked": true
+      },
+      "hudCue": "Repère Bio-mask · Poils accrochés au grillage du barrage · 5 m (G)",
+      "attempts": 1,
+      "afterG": {
+        "state": {
+          "id": "I-IL-CA-02",
+          "step": 1,
+          "seconds": 0,
+          "anchor": {
+            "x": 35959,
+            "y": 47.650001525878906,
+            "z": 19472
+          },
+          "lost": [],
+          "spared": false,
+          "prey": 0
+        },
+        "log": [
+          "Mission : Le puma du barrage — Au nord de la ville, un puma descend des collines jusqu'au barrage. La ville le croit légende.",
+          "Monter aux collines du nord.",
+          "Chasse engagée : Le puma du barrage · 20–40 min.",
+          "Abattre le puma du barrage."
+        ]
+      },
+      "started": true,
+      "found": true,
+      "hudStart": "I-IL-CA-02 Le puma du barrage · Abattre le puma du barrage. · 55 m",
+      "done": true,
+      "codex": [
+        "Le chasseur sans honneur",
+        "Le grand cerf de la lande",
+        "Le puma du barrage"
+      ],
+      "log": [
+        "Chasse engagée : Le puma du barrage · 20–40 min.",
+        "Abattre le puma du barrage.",
+        "Mission accomplie : Le puma du barrage · honneur + 1050 (2 objectifs tenus)",
+        "Chasse close : Le puma du barrage · 0 min, plus courte que prévu."
+      ]
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : aucune mesure de performance. Déplacements par les crochets QA travel/place ; mise à mort de la proie et de la cible signalée par les crochets missionKillPrey/missionKillTarget (lame).",
+  "cordon": {
+    "stage": 4,
+    "closed": [
+      "grayhaven",
+      "blackrock",
+      "ironhook"
+    ]
+  },
+  "picked": [
+    "I-IL-TG-02",
+    "I-IL-HL-01",
+    "I-IL-CA-02"
+  ],
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}

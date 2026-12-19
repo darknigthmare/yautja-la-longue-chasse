@@ -111,6 +111,12 @@ export function createIslesRenderResourcesV270() {
 
 type ModelAsset = {scene: Object3D; scenes?: Object3D[]};
 
+/** True for the `AbortError` a fetch (or three's FileLoader) rejects with when its signal aborts.
+ * @example isIslesAbortErrorV270(new DOMException("aborted", "AbortError")) // true */
+export function isIslesAbortErrorV270(error: unknown): boolean {
+  return typeof error === "object" && error !== null && (error as {name?: unknown}).name === "AbortError";
+}
+
 /** Loaded templates own shared GPU resources until the cache closes. A bind is
  * admitted only while the entity scope is live, before any model clone is made. */
 export function createIslesModelCacheV270<T extends ModelAsset>(load: (url: string) => Promise<T>, resources: ReturnType<typeof createIslesRenderResourcesV270>) {
@@ -120,7 +126,14 @@ export function createIslesModelCacheV270<T extends ModelAsset>(load: (url: stri
     if (closed || templates.closed) return Promise.resolve(null);
     let result = pending.get(url);
     if (!result) {
-      result = Promise.resolve().then(() => closed || templates.closed ? null : load(url)).then(asset => {
+      // three's FileLoader merges same-URL requests across every loader and ties the
+      // fetch to the manager that started it, so another scene's teardown can abort
+      // a download this live cache is waiting on. Retry such an abort once.
+      const attempt = () => closed || templates.closed ? null : load(url);
+      result = Promise.resolve().then(attempt).catch((error: unknown) => {
+        if (isIslesAbortErrorV270(error) && !closed && !templates.closed) return attempt();
+        throw error;
+      }).then(asset => {
         if (!asset) return null;
         for (const root of new Set([asset.scene, ...(asset.scenes ?? [])])) templates.tree(root);
         return closed || templates.closed ? null : asset;

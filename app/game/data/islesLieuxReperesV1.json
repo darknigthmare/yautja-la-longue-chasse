@@ -1,0 +1,45 @@
+{
+  "note": "Lieux et repères des Isles (islesLieuxReperesV1.ts ; story ISLES-LOT-A, 15 décembre 2026 ; décisions LD1, LD3, LD4 et LD10). `repartition` : règle de densité lue sur le monde généré (LD1) ; `entailles` : marques d'affût vues au Bio-mask (LD3) ; `interieurs` : aménagement généré des bâtiments non faits main (LD4) ; `reperes` : quand un repère de la chasse s'affiche (LD10). `visionsBioMask` : modes de vision du Bio-mask (tout sauf `normal`).",
+  "story": "ISLES-LOT-A",
+  "visionsBioMask": ["thermal", "electro", "predtech", "native-red"],
+  "repartition": {
+    "bourgs": {"stamps": ["town", "village", "city", "suburb", "stilt-village"], "coteMaxMetres": 1500, "routesMin": 1,
+      "why": "un bourg naît d'un carrefour ou d'un havre : il touche au moins une route du réseau, ou se tient à moins de 1,5 km du rivage"},
+    "fermes": {"stamps": ["farm", "ranch", "croft"], "isoleMinMetres": 1500,
+      "habites": ["town", "village", "city", "suburb", "stilt-village", "farm", "ranch", "croft", "manor", "lodge", "motel", "school", "harbor", "port", "marina"],
+      "why": "une exploitation se tient au milieu de ses terres : aucun autre lieu habité à moins de 1,5 km (Harvest Flats 7,6 km, le ranch de Tallgrass 5,7 km, le croft de la lande 2,4 km)"},
+    "nature": {"biomes": ["forêt de pins", "marais", "jungle", "mangroves"], "wildDensityMax": 0.0015,
+      "why": "forêts et marais presque vides : leurs objets épars sont au plus deux fois plus rares que sur les terres ouvertes (savane 0,003, lande 0,002) ; les lieux s'y tiennent au bord des routes et des côtes (règle des bourgs)"}
+  },
+  "entailles": {
+    "coutume": "Entailles d'attente : coutume propre au clan de la campagne. Un chasseur qui a tenu un affût et en a tiré une proie digne grave, sur un tronc ou une roche à quelques pas, trois entailles parallèles ; la plus longue est du côté de l'affût. Il ne les signe pas : elles disent seulement « ici on attend ». Taillées à la lame de poignet et frottées d'un résidu que seul le Bio-mask fait ressortir, elles restent invisibles aux humains et vieillissent avec le bois.",
+    "parAffut": 2,
+    "distanceMetres": [6, 14],
+    "hauteurMetres": [0.9, 1.8],
+    "traits": 3,
+    "traitMetres": [0.22, 0.4],
+    "ecartMetres": 0.07,
+    "ageAns": [4, 60],
+    "porteeMetres": 16,
+    "visions": ["thermal", "electro", "predtech", "native-red"],
+    "couleurs": ["#d6ead0", "#9fb39a"],
+    "supports": ["tree", "pine", "palm", "jungle", "rock", "ruin", "wall"],
+    "why": "deux marques par affût, vues à 16 m au plus et seulement au Bio-mask : un indice qu'on cherche, pas un balisage"
+  },
+  "interieurs": {
+    "horsLieu": ["cabin", "house", "barn"],
+    "faitsMain": "Les bâtiments principaux gardent leur intérieur fait main : `sites` de islesBuiltInteriorsV1.json, intérieurs de la suite de la Bible (islesBibleSuiteInteriorsV1.ts) et intérieurs de islesUndergroundInteriorsV1.json.",
+    "why": "un bâtiment d'un lieu prend un type du programme de ce lieu (islesBuiltPlacesV1.json), tiré au poids du nombre maximal de chaque type ; un bâtiment hors de tout lieu est une cabane, une maison ou une grange"
+  },
+  "reperes": {
+    "regles": {
+      "fragment": {"bioMask": true, "porteeMetres": 60, "why": "un fragment d'autel se repère à sa chaleur résiduelle, au balayage"},
+      "trace": {"bioMask": true, "porteeMetres": 80, "why": "les pistes de la mission apparaissent au balayage"},
+      "radio": {"bioMask": true, "porteeMetres": 120, "why": "la radio émet : le Bio-mask électro la capte"},
+      "repaire": {"bioMask": true, "porteeMetres": 120, "why": "l'odeur du repaire se lit au Bio-mask"},
+      "epreuve-depart": {"bioMask": true, "porteeMetres": 120, "why": "le départ de l'épreuve est une marque du clan, vue au Bio-mask"},
+      "largage": {"bioMask": true, "porteeMetres": 250, "why": "un colis largué est chaud et émet : vu au balayage"},
+      "epreuve-anneau": {"bioMask": false, "contexte": "épreuve en cours", "porteeMetres": null, "why": "l'anneau suivant n'existe que pendant l'épreuve"}
+    }
+  }
+}
