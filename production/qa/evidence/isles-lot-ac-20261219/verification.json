@@ -1,0 +1,87 @@
+{
+  "story": "ISLES-LOT-AC",
+  "startedAt": "2026-12-19T18:36:22.310Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "place": "8.1-corniche",
+      "name": "Corniche nord",
+      "zone": "8.1",
+      "shape": "mound",
+      "h": 18,
+      "at": {
+        "x": 24927,
+        "z": 38747
+      },
+      "fallen": false,
+      "shot": "8.1-corniche.jpg"
+    },
+    {
+      "place": "8.1-poste",
+      "name": "Poste du portail",
+      "zone": "8.1",
+      "shape": "block",
+      "h": 3.5,
+      "at": {
+        "x": 24217,
+        "z": 39409
+      },
+      "fallen": false,
+      "shot": "8.1-poste.jpg"
+    },
+    {
+      "place": "8.3-passerelle",
+      "name": "Passerelle de la fosse",
+      "zone": "8.3",
+      "shape": "deck",
+      "h": 5,
+      "at": {
+        "x": 25693,
+        "z": 39331
+      },
+      "fallen": false,
+      "shot": "8.3-passerelle.jpg"
+    },
+    {
+      "place": "3.2-forage",
+      "name": "Derrick du forage n° 3",
+      "zone": "3.2",
+      "shape": "mast",
+      "h": 24,
+      "at": {
+        "x": 28825,
+        "z": 35585
+      },
+      "fallen": false,
+      "shot": "3.2-forage.jpg"
+    },
+    {
+      "place": "3.4-sismographe",
+      "name": "Mât du sismographe",
+      "zone": "3.4",
+      "shape": "mast",
+      "h": 12,
+      "at": {
+        "x": 27681,
+        "z": 34275
+      },
+      "fallen": false,
+      "shot": "3.4-sismographe.jpg"
+    },
+    {
+      "place": "13.2-crete",
+      "name": "Crête de congères",
+      "zone": "13.2",
+      "shape": "mound",
+      "h": 10,
+      "at": {
+        "x": 23535,
+        "z": 1587
+      },
+      "fallen": false,
+      "shot": "13.2-crete.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance."
+}

@@ -748,6 +748,17 @@
      "text": "Monter aux collines du nord."
     },
     {
+     "kind": "hold",
+     "zone": "4.9",
+     "offset": [
+      40,
+      40
+     ],
+     "radius": 15,
+     "seconds": 8,
+     "text": "Tenir l'affût au-dessus du grillage du barrage (maintenir G)."
+    },
+    {
      "kind": "prey",
      "zone": "4.9",
      "species": "puma",
@@ -806,6 +817,17 @@
      "seconds": 8,
      "text": "Écouter le port dans le brouillard.",
      "read": "Un pas lourd, un sifflement. Il chasse. Mal."
+    },
+    {
+     "kind": "clue",
+     "zone": "4.2",
+     "offset": [
+      -10,
+      30
+     ],
+     "radius": 8,
+     "text": "Suivre le sang jusqu'à la porte d'un entrepôt (G).",
+     "read": "Une traînée, puis une main posée sur la brique. Il traîne ses morts à l'abri du brouillard."
     },
     {
      "kind": "target",
@@ -928,7 +950,7 @@
    "brief": "Sur l'île du hangar, ARGOS garde ce que le lot 9 est devenu. Les fumées couvrent l'approche.",
    "palier": "grande",
    "fil": "argos",
-   "lieu": "airfield",
+   "lieu": "industrial",
    "night": true,
    "discover": {
     "zone": "5.10",
@@ -1036,6 +1058,17 @@
      "zone": "6.2",
      "radius": 90,
      "text": "Entrer dans le parc du zoo."
+    },
+    {
+     "kind": "clue",
+     "zone": "6.2",
+     "offset": [
+      35,
+      -1
+     ],
+     "radius": 10,
+     "text": "Lire les traces du fauve dans l'allée vide (G).",
+     "read": "Des empreintes larges, sans hâte. Elle revient chaque nuit devant son ancien enclos."
     },
     {
      "kind": "legendary",
@@ -1160,6 +1193,17 @@
      "text": "Traverser la lande, à contre-vent."
     },
     {
+     "kind": "hold",
+     "zone": "7.1",
+     "offset": [
+      -30,
+      30
+     ],
+     "radius": 15,
+     "seconds": 8,
+     "text": "Tenir l'affût derrière un muret, sous le vent (maintenir G)."
+    },
+    {
      "kind": "legendary",
      "zone": "7.1",
      "legendary": "seize-cors",
@@ -1229,6 +1273,12 @@
      "zone": "7.4",
      "type": "contrebandier",
      "text": "Prendre le chef des contrebandiers au phare."
+    },
+    {
+     "kind": "leave",
+     "zone": "7.4",
+     "meters": 250,
+     "text": "Quitter le phare avant que le bateau sans nom n'accoste."
     }
    ],
    "objectives": [
@@ -1482,6 +1532,14 @@
     }
    },
    "steps": [
+    {
+     "kind": "listen",
+     "zone": "9.4",
+     "radius": 45,
+     "seconds": 8,
+     "text": "Écouter le camp depuis la lisière.",
+     "read": "« Six cages pour Halcyon avant la pluie. Le chef dort avec son fusil. »"
+    },
     {
      "kind": "clue",
      "zone": "9.4",
@@ -1747,7 +1805,6 @@
    },
    "brief": "Un alligator immense hante les bayous. L'eau partout trahit le camouflage : c'est lui qui voit le premier.",
    "palier": "ordinaire",
-   "lieu": "stilt-village",
    "when": {
     "weather": [
      "brouillard",
@@ -2130,6 +2187,17 @@
      "zone": "14.3",
      "radius": 70,
      "text": "Entrer au safari-camp."
+    },
+    {
+     "kind": "clue",
+     "zone": "14.3",
+     "offset": [
+      -15,
+      25
+     ],
+     "radius": 8,
+     "text": "Lire le carnet de chasse sous la tente (G).",
+     "read": "Des têtes cochées, un prix en face de chacune. En bas de la page : « Voyage offert par A. Hale »."
     },
     {
      "kind": "target",
