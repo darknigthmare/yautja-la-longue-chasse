@@ -44,7 +44,8 @@ export interface IslesLevelDesignPlayRulesV1 {
     /** Range of the Bio-mask reading of states from a perch. */
     lecture: {baseMetres: number; parMetre: number; maxMetres: number};
     /** First strike: damage factor, counted unseen, seconds it holds after leaving the perch, seconds before the next. */
-    frappe: {degats: number; sansTemoin: boolean; delaiSecondes: number; rearmeSecondes: number};
+    /** `vueAuDepart` (lot AI): once the perch is left, the sight of the victim is the one of the last step spent on the perch (the host keeps it). */
+    frappe: {degats: number; sansTemoin: boolean; delaiSecondes: number; rearmeSecondes: number; vueAuDepart?: boolean};
   };
   alarme: {
     rayonMetres: number; rayonZoneMetres: number;
