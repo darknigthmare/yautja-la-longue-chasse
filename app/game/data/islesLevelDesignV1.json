@@ -83,16 +83,23 @@
    "traversees": [
     {"id": "em-tunnels", "type": "souterrain", "zones": ["3.2", "3.1"], "label": "Tunnels de lave, de Sulfur Springs au flanc sud du volcan"},
     {"id": "em-lacets", "type": "sentier", "zones": ["3.3", "3.4", "3.1"], "label": "Lacets du sentier, du Vieux Port à l’observatoire puis au cratère"},
-    {"id": "em-ligne", "type": "ligne", "zones": ["3.2"], "label": "Ligne électrique de la centrale géothermique"}
+    {"id": "em-ligne", "type": "ligne", "zones": ["3.2"], "label": "Ligne électrique de la centrale géothermique"},
+    {"id": "em-toits-port", "type": "toits", "zones": ["3.3"], "label": "Toits des entrepôts du Vieux Port, le long de la rue du port"},
+    {"id": "em-pilotis", "type": "nage", "zones": ["3.3"], "label": "Sous les pilotis du Vieux Port, à la nage d’un appontement à l’autre"}
    ],
    "perchoirs": [
     {"id": "em-tours", "zone": "3.2", "label": "Tours de refroidissement de la centrale", "hauteurMetres": 24, "domine": "la centrale, les bassins et le village thermal", "place": "3.2-centrale"},
     {"id": "em-coupole", "zone": "3.4", "label": "Toit de la coupole de l’observatoire", "hauteurMetres": 9, "domine": "les lacets du sentier et le refuge des volcanologues", "place": "3.4-coupole"},
-    {"id": "em-conduite", "zone": "3.2", "label": "Conduite de vapeur", "hauteurMetres": 4, "domine": "le champ de forage et la ronde des gardes", "place": "3.2-conduite"}
+    {"id": "em-conduite", "zone": "3.2", "label": "Conduite de vapeur", "hauteurMetres": 4, "domine": "le champ de forage et la ronde des gardes", "place": "3.2-conduite"},
+    {"id": "em-grues", "zone": "3.3", "label": "Grues du Vieux Port", "hauteurMetres": 18, "domine": "les quais, les appontements et la rue du port"},
+    {"id": "em-entrepots", "zone": "3.3", "label": "Toits des entrepôts du Vieux Port", "hauteurMetres": 9, "domine": "la rue du port et l’arrière des quais"}
    ],
-   "alarmes": [{"id": "em-sirene", "zone": "3.2", "declencheur": "Sirène de la centrale géothermique : une vanne ouverte ou un garde qui donne l’alerte la fait hurler", "place": "3.2-garde"}],
+   "alarmes": [
+    {"id": "em-sirene", "zone": "3.2", "declencheur": "Sirène de la centrale géothermique : une vanne ouverte ou un garde qui donne l’alerte la fait hurler", "place": "3.2-garde"},
+    {"id": "em-vedette", "zone": "3.3", "declencheur": "Vedette du Vieux Port : son patron donne de la corne et appelle le cordon par radio", "place": "3.3-vedette"}
+   ],
    "extraction": [{"id": "em-ferry", "zone": "3.3", "label": "Ferry du Vieux Port vers Saltmarsh", "type": "ferry"}],
-   "nuit": "La nuit, le panache rougeoie et se voit de tout l’archipel, les touristes de Sulfur Springs sont partis et les pilleurs d’obsidienne montent travailler sur les coulées."
+   "nuit": "La nuit, le panache rougeoie et se voit de tout l’archipel, les touristes de Sulfur Springs sont partis et les pilleurs d’obsidienne montent travailler sur les coulées ; au Vieux Port, les pêcheurs sont rentrés et les contrebandiers chargent au bout des appontements."
   },
   "calder": {
    "traversees": [
@@ -202,19 +209,23 @@
   "frost-isle": {
    "traversees": [
     {"id": "fi-piste", "type": "sentier", "zones": ["13.1", "13.2"], "label": "Piste de motoneige, de Northwick à la station polaire"},
-    {"id": "fi-banquise", "type": "glace", "zones": ["13.1", "13.3"], "label": "Banquise d’hiver, du port au front du glacier"}
+    {"id": "fi-banquise", "type": "glace", "zones": ["13.1", "13.3"], "label": "Banquise d’hiver, du port au front du glacier"},
+    {"id": "fi-toits-port", "type": "toits", "zones": ["13.1"], "label": "Toits des entrepôts de Northwick, le long de la rue du port"},
+    {"id": "fi-pilotis", "type": "nage", "zones": ["13.1"], "label": "Sous les pilotis de Northwick, à la nage d’un appontement à l’autre"}
    ],
    "perchoirs": [
     {"id": "fi-dome", "zone": "13.2", "label": "Dôme radar de la station", "hauteurMetres": 12, "domine": "les modules, le garage et la piste de motoneige", "place": "13.2-station"},
     {"id": "fi-crete", "zone": "13.2", "label": "Crête de congères", "hauteurMetres": 10, "domine": "la station, sous le vent", "place": "13.2-crete"},
-    {"id": "fi-grues", "zone": "13.1", "label": "Grues du port de Northwick", "hauteurMetres": 18, "domine": "les quais et la rue du port"}
+    {"id": "fi-grues", "zone": "13.1", "label": "Grues du port de Northwick", "hauteurMetres": 18, "domine": "les quais et la rue du port"},
+    {"id": "fi-entrepots", "zone": "13.1", "label": "Toits des entrepôts de Northwick", "hauteurMetres": 9, "domine": "la rue du port et la grève"}
    ],
    "alarmes": [
     {"id": "fi-chenil", "zone": "13.2", "declencheur": "Chiens de traîneau du chenil : ils aboient à l’odeur du chasseur", "place": "13.2-chenil"},
-    {"id": "fi-sirene", "zone": "13.2", "declencheur": "Sirène de la station polaire : les gardes privés s’enferment et tirent des fusées éclairantes"}
+    {"id": "fi-sirene", "zone": "13.2", "declencheur": "Sirène de la station polaire : les gardes privés s’enferment et tirent des fusées éclairantes"},
+    {"id": "fi-veilleur", "zone": "13.1", "declencheur": "Veilleur du port de Northwick, dans son canot : sa cloche de brume fait sortir les pêcheurs", "place": "13.1-veilleur"}
    ],
    "extraction": [{"id": "fi-ferry", "zone": "13.1", "label": "Ferry du nord, de Northwick vers Hollowpine", "type": "ferry"}],
-   "nuit": "La nuit polaire, la neige garde chaque trace et un corps chaud se voit de très loin ; la station et le port sont les seules lumières, l’ours blanc chasse au bord de la banquise."
+   "nuit": "La nuit polaire, la neige garde chaque trace et un corps chaud se voit de très loin ; la station et le port sont les seules lumières, l’ours blanc chasse au bord de la banquise ; à Northwick, il ne reste qu’un pêcheur de veille et la lampe du canot du veilleur."
   },
   "tallgrass": {
    "terrain": "piste-jungle",

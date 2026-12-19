@@ -1,0 +1,87 @@
+{
+  "story": "ISLES-LOT-AG",
+  "startedAt": "2026-12-19T20:01:01.955Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "place": "3.3-caboteur",
+      "name": "Caboteur à quai",
+      "zone": "3.3",
+      "shape": "mast",
+      "h": 16,
+      "at": {
+        "x": 28830.2,
+        "z": 32026.2
+      },
+      "fallen": false,
+      "shot": "3.3-caboteur.jpg"
+    },
+    {
+      "place": "3.3-barge",
+      "name": "Barge des caseyeurs",
+      "zone": "3.3",
+      "shape": "block",
+      "h": 3.5,
+      "at": {
+        "x": 28355.2,
+        "z": 31900.2
+      },
+      "fallen": false,
+      "shot": "3.3-barge.jpg"
+    },
+    {
+      "place": "3.3-feu",
+      "name": "Feu d’entrée du port",
+      "zone": "3.3",
+      "shape": "mast",
+      "h": 9,
+      "at": {
+        "x": 28960.2,
+        "z": 31956.2
+      },
+      "fallen": false,
+      "shot": "3.3-feu.jpg"
+    },
+    {
+      "place": "13.1-chalutier",
+      "name": "Chalutier à quai",
+      "zone": "13.1",
+      "shape": "mast",
+      "h": 14,
+      "at": {
+        "x": 20526.2,
+        "z": 4080.2
+      },
+      "fallen": false,
+      "shot": "13.1-chalutier.jpg"
+    },
+    {
+      "place": "13.1-mareyeur",
+      "name": "Baraque du mareyeur",
+      "zone": "13.1",
+      "shape": "block",
+      "h": 3.5,
+      "at": {
+        "x": 20421.2,
+        "z": 4236.2
+      },
+      "fallen": false,
+      "shot": "13.1-mareyeur.jpg"
+    },
+    {
+      "place": "13.1-balise",
+      "name": "Balise du chenal",
+      "zone": "13.1",
+      "shape": "mast",
+      "h": 6,
+      "at": {
+        "x": 20896.2,
+        "z": 4300.2
+      },
+      "fallen": false,
+      "shot": "13.1-balise.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance."
+}
