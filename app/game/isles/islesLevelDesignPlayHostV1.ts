@@ -62,8 +62,10 @@ export interface IslesLevelDesignPlayHostV1 {
   /** After the people's step: an alarm point rings when the hunter is seen within it. Returns the people (alert raised
    * through islesPeopleTrespassV1) and the line to log, if any. */
   alarm(people: IslesPeopleStateV1, rules: IslesPeopleRulesV1, seconds: number): {people: IslesPeopleStateV1; text: string | null};
-  /** A blow lands on a person: damage factor and `unseen` of the first strike of an ambush (1 and undefined otherwise). */
-  frappe(seconds: number, victimSeeing: boolean, byHunter: boolean): {degats: number; unseen: true | undefined; text: string | null};
+  /** A blow lands on a person: damage factor and `unseen` of the first strike of an ambush (1 and undefined otherwise).
+   * Lot AI, `perchoir.frappe.vueAuDepart`: with `victimId`, once the perch is left, the victim counts as seeing the hunter
+   * only if it saw him at the last step he spent on the perch (a blade lands within the distance where everybody sees). */
+  frappe(seconds: number, victimSeeing: boolean, byHunter: boolean, victimId?: string): {degats: number; unseen: true | undefined; text: string | null};
   /** Range of the Bio-mask reading of states (undefined: the ordinary one). */
   lecture(): number | undefined;
   /** The contextual line of the HUD, or null. */
@@ -83,6 +85,8 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
   const lairNames = new Map(TRAVEL.lairs.map(lair => [lair.id, lair.name]));
   const none: IslesLevelDesignPlayHereV1 = {perchoir: null, traversee: null, alarme: null, extraction: null};
   let state = createIslesLevelDesignPlayV1(), here = none, alert = 0, at = {x: 0, z: 0};
+  /** Lot AI: the people who saw the hunter at the last step he spent on a perch (ids). */
+  let seeingOnPerch = new Set<string>();
   let marksIsland: string | null | undefined, marks: ReturnType<typeof islesLevelDesignPlayMarksV1> = [];
   return {
     points,
@@ -98,6 +102,7 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
     },
     alarm(people, peopleRules, seconds) {
       alert = islesPeopleAlertV1(people).level;
+      if (here.perchoir) seeingOnPerch = new Set(people.people.filter(person => !person.dead && person.seeing).map(person => person.id));
       if (!here.alarme?.dedans) return {people, text: null};
       const rung = islesLevelDesignPlayAlarmV1(rules, state, here, {seconds, detected: people.people.some(person => !person.dead && person.seeing), level: alert, max: peopleRules.alert.max});
       state = rung.state;
@@ -106,8 +111,9 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
       alert = islesPeopleAlertV1(raised).level;
       return {people: raised, text: rung.text};
     },
-    frappe(seconds, victimSeeing, byHunter) {
-      const blow = islesLevelDesignPlayStrikeV1(rules, state, {seconds, victimSeeing, byHunter});
+    frappe(seconds, victimSeeing, byHunter, victimId) {
+      const seeing = rules.perchoir.frappe.vueAuDepart && victimId !== undefined && !here.perchoir && state.embuscade ? seeingOnPerch.has(victimId) : victimSeeing;
+      const blow = islesLevelDesignPlayStrikeV1(rules, state, {seconds, victimSeeing: seeing, byHunter});
       state = blow.state;
       const perch = blow.perchoir ? points.find(point => point.id === blow.perchoir)?.label ?? null : null;
       return {degats: blow.degats, unseen: blow.unseen, text: blow.perchoir ? "Embuscade d’en haut" + (perch ? " · " + perch : "") : null};

@@ -175,6 +175,7 @@ import {groundAtV1, heightAtV1, kindAtV1, isWalkableV1, isTreeKindV1, markerV1, 
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMovementTuningV1, type IslesMoveInputV1} from "./isles/islesMovementV1";
 import {applyReverseWeaponHitV268, createReverseHuntV1, reverseHumanConcealedV1, reverseLabelsV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1, type ReverseRoleIdV1, type ReversePieceIdV1} from "./isles/islesReverseHuntV1";
 import {reverseMapDefV1, reverseMapListV1, reverseMapRulesV1, type ReverseMapsFileV1} from "./isles/islesReverseHuntMapsV1";
+import {createIslesReverseTrainingHostV1, islesReverseTrainingChoicesV1, ISLES_REVERSE_TRAINING_HOST_RULES_V1, type IslesReverseTrainingViewV1} from "./isles/islesReverseTrainingHostV1";
 import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
 import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIslesAsymMatchV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
@@ -614,6 +615,8 @@ interface HudV1 {
     humans: {id: string; name: string; role: ReverseRoleIdV1; status: string; armed: boolean; surrendered: boolean; carrying: string | null; health: number}[];
     pieces: {id: ReversePieceIdV1; name: string; found: boolean; carried: boolean}[];
     extraction: ReverseHuntStateV1["extraction"]["phase"]; eta: number; log: string[]; outcome: ReverseHuntStateV1["outcome"]; seed: number;
+    /** Lot AI: the training hunter of a match that is watched (islesReverseTrainingHostV1), null in an ordinary match. */
+    training: IslesReverseTrainingViewV1 | null;
     /** Alert of a city map (rules.city), null elsewhere. */
     alert: {level: number; name: string} | null;
   };
@@ -760,7 +763,7 @@ interface IslesRoomV1 { code: string; name: string; friendlyFire?: boolean; mode
 const ISLES_ABILITY_KEY_LABELS_V2: Readonly<Record<string, string>> = Object.freeze({Space: "Espace", KeyB: "B", KeyE: "E", KeyF: "F", KeyK: "K", KeyU: "U", KeyC: "C", KeyX: "X", KeyO: "O",
   KeyN: "N", KeyH: "H", KeyP: "P", AltLeft: "Alt", KeyG: "G", KeyT: "T", KeyI: "I", KeyQ: "Q"});
 
-function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfileStorage, embedded, audioSettings, hunter, roomSocket, localRoom, infestation: infestationPlay}: {
+function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, readProfileStorage, embedded, audioSettings, hunter, roomSocket, localRoom, infestation: infestationPlay}: {
   /** Mode « Infestation »: the chosen settings (the game runs on the archipelago, on the chosen island). */
   infestation?: IslesInfestationPlayV1;
   /** Saved volumes of the campaign (save.settings); the defaults of a new save when absent. */
@@ -772,6 +775,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   seed: number;
   /** Chasse inversée: id of the map (islesReverseHuntMapsV1.json); Verdant when absent. */
   reverseMap?: string;
+  /** Chasse inversée, lot AI: level of the training hunter (islesReverseHuntTrainingV1.json) of a match that is watched; absent, the player hunts. */
+  training?: string;
   room?: IslesRoomV1;
   onQuit: () => void;
   readProfileStorage: () => IslesStorageV1 | null;
@@ -904,9 +909,9 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
   const [mapExtent, setMapExtent] = useState({x: verdantMeters, z: verdantMeters});
   const travelRef = useRef<(x: number, z: number) => void>(() => undefined);
 
-  useEffect(() => runIslesPlayEffectV1({kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen, hudDrawerRef, setHudDrawer}),
+  useEffect(() => runIslesPlayEffectV1({kind, seed, training, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen, hudDrawerRef, setHudDrawer}),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
-    [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
+    [kind, seed, training, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
   const maskPresentation=hud?.biomask?sampleBiomaskPresentationV1(hud.biomask):null;
@@ -979,6 +984,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
         <span className={styles.chip} data-isles-timer><b>{clock(r.remaining)}</b> {r.phase}</span>
         <span className={styles.chip} data-isles-reverse-map={reverseDef.id}>{reverseDef.island} · {r.night ? "nuit" : "jour"}{r.rain ? " · pluie" : ""}{r.fog ? " · brouillard" : ""}</span>
         <span className={styles.chip}>Honneur <b>{r.honor}</b></span>
+        {r.training ? <span className={styles.chip} data-isles-training={r.training.levelId} data-isles-training-intent={r.training.intent}>{r.training.line}</span> : null}
         {r.alert ? <span className={styles.chip} data-isles-reverse-alert={r.alert.level} aria-label={"Alerte " + r.alert.level + " : " + r.alert.name}>
           Alerte <b>{r.alert.level}</b> <span className={styles.glyphs}>{[1, 2, 3, 4, 5].map(level => <i key={level} data-on={r.alert!.level >= level} />)}</span> {r.alert.name}</span> : null}
       </> : null}
@@ -1205,6 +1211,7 @@ interface IslesPlayEffectEnvV1 {
   movement: IslesMovementTuningV1;
   cloak: IslesCloakTuningV1;
   reverseDef: ReturnType<typeof reverseMapDefV1>;
+  training?: string;
   rules: ReturnType<typeof reverseMapRulesV1>;
   freeRules: FreeHuntRulesV1;
   pauseRef: RefObject<(value: boolean) => void>;
@@ -1253,7 +1260,7 @@ interface IslesPlayEffectEnvV1 {
 
 /** The play loop of IslesPlayV1 (scene, input, simulation, network, save), set up when the mode opens; returns its teardown. */
 function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
-  const {kind, seed, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen, hudDrawerRef, setHudDrawer} = env;
+  const {kind, seed, training, room, readProfileStorage, audioSettings, hunter, roomSocket, localRoom, infestationChoice, roomCode, roomName, armor, movement, cloak, reverseDef, rules, freeRules, pauseRef, presentationRef, lockPointerRef, fpsHeldObjectRef, fpsOverlayRef, commandRef, fieldCommandRef, supportCommandRef, bibleCommandRef, biomaskCommandRef, biomaskSessionRef, infestationRoomRef, roomModeRef, reconCommandRef, saveBeforeExitRef, discardExitSaveRef, canvasRef, labelsRef, mapRef, localMapRef, captureRequested, prepareAtRack, travelRef, suitePanelOpenRef, suiteCommandRef, gameOverCommandRef, armurerieCommandRef, setPaused, setPresentation, setFpsHeldObject, setFieldOpen, setSupportOpen, setHud, setFailure, setMapOpen, setPhotoNotice, setMapMarks, setMapExtent, setSuitePanelOpen, hudDrawerRef, setHudDrawer} = env;
     const canvas = canvasRef.current, labelLayer = labelsRef.current;
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
@@ -2183,6 +2190,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak, people: reversePeople}, seed) : null;
     // The cold of Frost Isle, the mirrors of Gull Pier and the contamination of Ashgrove (empty on the first six maps).
     const reverseHazards = reverseMapHazardsV2(reverseDef), hazards = match ? createReverseHazardsV2(match, reverseHazards) : null;
+    // Lot AI (I-IA-15): a training match is watched; the hunter of lot AF plays in place of the player (null otherwise).
+    const trainer = match ? createIslesReverseTrainingHostV1(training) : null;
     if (match) actor = match.yautja.actor;
     const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(readProfileStorage()) : null;
     const biomask=createIslesBiomaskV1(hunter.appearance,`${kind}:${map.id}`,biomaskSessionRef.current!==undefined?biomaskSessionRef.current:loaded?.profile.biomasksV1);
@@ -2847,6 +2856,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     };
     pauseRef.current=setPause;
     presentationRef.current=mode=>{
+      if(trainer&&mode!=="isometric"){const notice=trainer.viewNotice;equipment.message=notice;setHud(value=>value?{...value,notice}:value);return;}
       const selected=selectIslesPresentationV1(fpsControl,mode,actor,fpsContext());
       if(selected.reason){equipment.message=selected.reason;setHud(value=>value?{...value,notice:selected.reason!}:value);return;}
       updateFpsControl(selected.state);fpsAim=null;fpsPlasmaLock=null;fpsFirePoint=null;fpsTargetingPose=null;
@@ -2861,6 +2871,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(keys.has(code))return;
       // A running asymmetric match takes its keys first (a human player has no cloak, leap nor plasma).
       if(asymKey(code))return;
+      if(trainer&&!trainer.allowsKey(code))return;
       keys.add(code);pressed.add(code);sound.gesture();void audio.unlock();
       if(suite&&(code==="KeyR"||code==="KeyV"))suiteOnboardingEvents.push({type:code==="KeyR"?"rotate":"zoom"});
       if(code==="KeyR"){if(fpsControl.mode==="isometric")rotation=(rotation+(shift?3:1))%4;else lookFps(shift?-Math.PI/2:Math.PI/2,0);}
@@ -3261,7 +3272,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const dead=beforeHealth<=0||!!free?.player.dead||!!match?.outcome;
       const taking=!!match?.yautja.trophy||!!free?.player.trophy||!!living?.trophies.taking;
       const dueling=match?.yautja.duel.phase==="active";
-      const actionLocked=dead||taking||!!living?.riding;
+      const actionLocked=dead||taking||!!living?.riding||!!trainer;
       if(actionLocked){pendingField.length=0;pendingSupport.length=0;pendingBiomask.length=0;pendingRecon=undefined;}
       if(first&&!actionLocked&&!dueling){
         for(const command of pendingBiomask.splice(0))runBiomaskCommand(command);
@@ -3450,7 +3461,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if(match){match.yautja.actor=actor;match.decoysV268=decoys;match.supportTargetsV268=supportTargets();match.weaponNoiseV268=arsenal.noise;match.thermalVisibilityV268=fieldcraft.mud.thermalVisibility;}
       if(free){free.player.actor=actor;free.decoysV268=decoys;free.supportTargetsV268=supportTargets();free.thermalVisibilityV268=fieldcraft.mud.thermalVisibility;}
       if (match) {
-        stepReverseHuntV1(match, {...input, strike: false, plasma: false, trophyHeld: held("KeyT"),
+        (trainer?.step ?? stepReverseHuntV1)(match, {...input, strike: false, plasma: false, trophyHeld: held("KeyT"),
           selfDestruct: first && once("Enter"), acceptDuel: first && once("KeyY"), thermal}, map, rules, {movement:stepMovement, cloak, people: reversePeople}, dt);
         if (hazards) stepReverseHazardsV2(hazards, match, map, reverseHazards, dt);
         actor = match.yautja.actor;
@@ -4079,7 +4090,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const victim = living.people.people.find(person => person.id === human?.id);
             const seenByOthers = living.people.people.some(person => person.id !== human.id && !person.dead && person.seeing);
             const healthBefore=victim?.health??0;
-            const embuscade = grille?.frappe(seconds, !!victim?.seeing, !impact.source || impact.source === "hunter");
+            const embuscade = grille?.frappe(seconds, !!victim?.seeing, !impact.source || impact.source === "hunter", human.id);
             if (embuscade?.text) note(embuscade.text);
             const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, impact.amount * (embuscade?.degats ?? 1), {blade: impact.melee&&(!impact.source||impact.source==="hunter"), unseen: embuscade?.unseen});
             living.people = hit.state;
@@ -5685,7 +5696,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             surrendered: h.disarmedFor > 0, carrying: h.carrying ? match.pieces.find(p => p.id === h.carrying)!.name : null, health: h.health})),
           pieces: match.pieces.map(p => ({id: p.id, name: p.name, found: p.found, carried: Boolean(p.carrier)})),
           extraction: match.extraction.phase, eta: match.extraction.eta, log: match.log.slice(-5).map(l => clock(l.at) + " · " + l.text),
-          outcome: match.outcome, seed: match.seed,
+          outcome: match.outcome, seed: match.seed, training: trainer?.view(match) ?? null,
           alert: match.city && rules.city ? {level: match.city.people.alert.level, name: rules.city.alertNames[match.city.people.alert.level] ?? ""} : null,
         };
       })() : undefined;
@@ -6066,6 +6077,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
         // ISLES-LOT-AE (QA only, read-only): what the level-design grid reads where the hunter stands, and its points.
+        training: () => trainer && match ? {...trainer.view(match), time: match.time, outcome: match.outcome, health: match.yautja.health, cloaked: match.yautja.actor.cloaked, faults: match.city?.faults ?? 0,
+          humans: match.humans.map(h => ({id: h.id, status: h.status, armed: h.armed, health: h.health, x: h.x, z: h.z}))} : null,
         grille: () => grille && {...grille.etat(), ligne: grille.ligne(maskWorn, seconds), lecture: grille.lecture() ?? null, points: grille.points},
         // The sea bed under a point and the dive under way (ISLES-VIE-B recipe).
         wrecks: () => islesTerrainWrecksV1(seabedRules, (archipelagoJson as {scale: number}).scale).map(item => ({id: item.id, kind: item.kind, x: item.x, z: item.z, depth: item.depth, drawn: wreckParts.filter(part => part.id.startsWith("epave:" + item.id + ":")).length})),
@@ -6385,7 +6398,7 @@ const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
 /** Hub of the mode, then the chosen prototype. */
 export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed, audioSettings, hunter:providedHunter, roomSocket, localRoom}: IslesModeProps) {
   const [hunter]=useState(()=>providedHunter??islesHunterLoadoutV268(defaultSave()));
-  const [play, setPlay] = useState<{kind: PlayKind; seed: number; reverseMap?: string; room?: IslesRoomV1; infestation?: IslesInfestationPlayV1} | null>(null);
+  const [play, setPlay] = useState<{kind: PlayKind; seed: number; reverseMap?: string; training?: string; room?: IslesRoomV1; infestation?: IslesInfestationPlayV1} | null>(null);
   const [reverseMap, setReverseMap] = useState(reverseMaps.order[0]);
   const reverseChoice = reverseMapDefV1(reverseMaps, reverseMap);
   const [hunterName, setHunterName] = useState("Chasseur");
@@ -6486,6 +6499,9 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
         <p className={styles.mapNote}>{reverseChoice.particularity}</p>
         <label>Graine de la partie <input type="number" min={1} max={99999} value={seed} onChange={event => setSeed(Math.max(1, Math.min(99999, Number(event.target.value) || 1)))} /></label>
         <button type="button" data-isles-start="reverse" onClick={() => setPlay({kind: "reverse", seed, reverseMap: reverseChoice.id})}><IslesHudGlyph icon="hunt-hunter"/> Lancer la chasse sur {reverseChoice.island}</button>
+        <p className={styles.mapNote} data-isles-training-lead><b>{ISLES_REVERSE_TRAINING_HOST_RULES_V1.menu.title}</b> · {ISLES_REVERSE_TRAINING_HOST_RULES_V1.menu.lead}</p>
+        {islesReverseTrainingChoicesV1().map(choice => <button key={choice.id} type="button" data-isles-start-training={choice.id} title={choice.summary}
+          onClick={() => setPlay({kind: "reverse", seed, reverseMap: reverseChoice.id, training: choice.id})}>{choice.label}</button>)}
       </article>
     </div>
     {savedProfile && <IslesProfileAtlas profile={savedProfile}/>}
