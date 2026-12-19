@@ -92,7 +92,7 @@ const context = {lairs: travel.lairs.map(l => ({id: l.id, zone: l.zone})), align
 test('interiors: every lair, every todo and every new place below has one, and all of them are valid', () => {
   assert.deepEqual(W.islesSuiteInteriorsValidateV1(W.ISLES_SUITE_INTERIORS_V1, context), []);
   const todo = infra.underground.align.filter(a => a.status === 'todo');
-  assert.equal(todo.length, 18);
+  assert.equal(todo.length, 19); // lot AC : l’aven de Halcyon Cay (8.3)
   assert.ok(W.ISLES_SUITE_INTERIORS_V1.some(i => i.lair === 'nihon-poudriere'));
   for (const item of W.ISLES_SUITE_INTERIORS_V1) assert.ok(item.encounters.every(e => !/enfant|lycéen/i.test(e.who)));
 });

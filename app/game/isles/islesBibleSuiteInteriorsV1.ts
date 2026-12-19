@@ -182,6 +182,17 @@ export const ISLES_SUITE_INTERIORS_V1: readonly IslesSuiteInteriorV1[] = [
     lights: [L("jour", "entree", [15, 20], 4), L("mousse", "abri", [15, 14], 5), L("feu", "repaire", [15, 5], 6)],
     encounters: [unclaimed("sanglier", "abri", "sanglier", "faune", 1, "s’abrite sous la roche avant la prise du repaire")],
     missions: ["lair:petite-ember-cratere", "SU-PEM-01 : dégager l’entrée du vieux repaire"]},
+  // Lot AC (19 December 2026): Halcyon Cay had no lair. A karst shaft under a strangler fig of the private jungle, out of
+  // sight of Hale's cameras; the ship never lands on the island (`ship: false`): one still leaves by boat or by swimming.
+  {id: "halcyon-aven", label: "L’aven sous le figuier", island: "halcyon-cay", zone: "8.3", source: "lair", lair: "halcyon-aven",
+    bible: "aven de la jungle privée, repaire de Halcyon Cay", kind: "cave", size: [36, 30], spawn: [18, 27],
+    entrances: [{zone: "8.3", offset: [-30, 40], label: "Racines du figuier étrangleur (8.3-aven)"}],
+    rooms: [...descent(36, 30, "racines du figuier", "puits de l’aven"), R("salle", "salle de calcaire", [4, 10, 31, 17], -4),
+      R("repaire", "niche du repaire", [4, 2, 18, 9], -4), R("vasque", "vasque d’eau douce", [20, 2, 31, 9], -4.35, {ground: "ford"})],
+    props: [P("râtelier des trophées", "crate", [5, 2, 17, 2], -2.5, [3, 1]), P("colonnes de calcaire", "pillar", [8, 12, 28, 15], -1, [10, 3])],
+    lights: [L("jour", "entree", [18, 26], 4), L("mousse", "salle", [18, 13], 5), L("feu", "repaire", [11, 5], 5)],
+    encounters: [unclaimed("chien", "salle", "chien de garde échappé du chenil", "faune", 1, "adulte ; s’est réfugié dans l’aven avant la prise du repaire")],
+    missions: ["lair:halcyon-aven (pas d’aire pour le vaisseau)"]},
 
   // ---------------------------------------------------------------- places below left `todo`
   {id: "redmesa-argos", label: "Installation souterraine d’ARGOS", island: "redmesa", zone: "1S.6", source: "todo",

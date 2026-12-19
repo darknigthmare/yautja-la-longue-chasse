@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "story": "ISLES-LOT-AC",
+ "note": "Grille de level design des Isles (islesLevelDesignV1.ts ; lot AC, 19 décembre 2026 ; docs/campagne/ISLES_LOT_AC_LEVEL_DESIGN_20261219.md). La grille est RÉSOLUE depuis les données qui dessinent déjà le monde (zones de islesArchipelagoV1.json, lieux de islesBibleWorldV1.json, repaires de islesHunterTravelV1.json, structures de islesVerticaliteV1.json, zones interdites et gens de islesLivingWorldV1.json, missions, lieux souterrains) ; `iles` n’écrit que ce que ces données ne disent pas : couloirs de traversée nommés, perchoirs tenus par un lieu nommé (hauteur en mètres au-dessus du sol alentour, et ce qu’ils dominent), ce qui donne l’alerte, sorties sans repaire, et la variante de nuit. `minimum` : nombre d’entrées qu’une île doit offrir sous chaque rubrique. Aucun perchoir dans un lieu d’enfants ni dans un lieu de culte ou de patrimoine (`interdits` de islesVerticaliteV1.json) : un enfant n’est jamais une cible ni mis en danger par la chasse.",
+ "source": "Bible Yautja_Base, COVERAGE.md ligne 325 (liste de contrôle d’un terrain de chasse) : « sous-lieux, traversées, perchoirs, alarmes, objectifs, extraction, variantes jour/nuit ». Terrains de référence de la bible : aérodrome mêlé de couvert de jungle ; fouilles à cavernes sur plusieurs niveaux ; complexe au-dessus d’une chute ; colonie entourée de marais. Règles de chasse : l’embuscade se tend d’en haut ; pas de déplacement de canopée dans les grottes.",
+ "minimum": {"sousLieux": 3, "traversees": 2, "perchoirs": 2, "alarmes": 1, "objectifs": 1, "extraction": 1, "nuit": 1},
+ "perchoir": {
+  "minMetres": 3.5,
+  "formesBible": ["mast", "block", "mound", "stack", "wheel", "deck", "ruin", "rows"],
+  "point": "viewpoint",
+  "why": "Même seuil que `perche.minAuDessusMetres` de islesVerticaliteV1.json : hors d’atteinte d’une lame, d’une hache ou d’un chien."
+ },
+ "traversee": {
+  "types": {
+   "sentier": "sentier, corniche ou piste",
+   "toits": "ligne de toits",
+   "gue": "gué ou passe à marée basse",
+   "pont": "pont ou passerelle",
+   "souterrain": "passage souterrain",
+   "nage": "bras d’eau à la nage",
+   "glace": "banquise d’hiver"
+  },
+  "formesBible": ["deck"],
+  "why": "Les couloirs `canopee`, `ligne` et `riviere` sont ceux de islesTraverseeV1.json (LD5) ; les autres types nomment un passage qui existe dans le monde sans effet de jeu propre."
+ },
+ "alarme": {"lumieres": ["searchlight"], "why": "Une zone interdite met l’alerte sans témoin (`restricted` de islesLivingWorldV1.json) ; un projecteur tournant balaie le sol la nuit ; le reste est écrit par île."},
+ "objectif": {"point": "prime"},
+ "extraction": {
+  "points": ["transport"],
+  "types": {"bateau": "bateau ou ponton", "nage": "à la nage", "ferry": "ferry", "pont": "pont vers l’île voisine", "gue": "gué vers l’île voisine"}
+ },
+ "terrains": {
+  "piste-jungle": {"label": "Piste sous le couvert", "bible": "aérodrome mêlé de couvert de jungle"},
+  "fouilles-cavernes": {"label": "Fouilles et cavernes", "bible": "fouilles à cavernes sur plusieurs niveaux"},
+  "complexe-cascade": {"label": "Complexe au-dessus d’une chute", "bible": "complexe au-dessus d’une chute d’eau"},
+  "colonie-marais": {"label": "Colonie dans le marais", "bible": "colonie entourée de marais"}
+ },
+ "regles": {
+  "embuscadeHauteur": {"texte": "L’embuscade se tend d’en haut : chaque île offre au moins deux perchoirs à 3,5 m ou plus au-dessus du sol alentour.", "valeur": 3.5},
+  "canopeeSousTerre": {"texte": "Pas de canopée sous terre : une traversée de type canopée ne nomme que des zones de surface, jamais un lieu souterrain.", "valeur": false}
+ },
+ "lieuxMissions": {
+  "I-IL-TG-03": {"zone": "14.5", "lieu": "airfield", "why": "La zone 14.5 porte le tampon générique `camp`, mais islesBibleWorldV1.json y dessine la piste en terre, le hangar et la manche à air de l’aérodrome de brousse."},
+  "I-IL-SO-01": {"zone": "11.3", "lieu": "farm", "why": "La garrigue n’a pas de tampon (`none`) ; islesBibleWorldV1.json y dessine la bergerie, son enclos et sa citerne : une exploitation."},
+  "I-IL-TG-01": {"zone": "14.4", "lieu": "lake", "why": "Le point d’eau n’a pas de tampon (`none`) ; islesBibleWorldV1.json y dessine la mare et ses berges de boue : le lieu d’eau de l’île."},
+  "I-IL-HC-02": {"zone": "8.3", "lieu": "manor", "why": "La ménagerie de la jungle privée (8.3) est une dépendance du manoir de Hale ; l’île n’a qu’un lieu construit nommé."},
+  "I-IL-GH-02": {"zone": "1N.6", "lieu": "harbor", "why": "Le port d’Ashgrove porte le tampon générique `town` ; islesBibleWorldV1.json y dessine les quais morts, les grues et le cargo échoué."},
+  "I-IL-CA-03": {"zone": "4.2", "lieu": "harbor", "why": "Old Harbor porte le tampon `city` ; ses entrepôts des Docks et son marché aux poissons en font le vieux port de Calder."},
+  "I-IL-SW-01": {"zone": "5.3", "lieu": "factory", "why": "Le quartier des usines porte le tampon `industrial` ; `factory` est le type de lieu construit de l’usine de viande."},
+  "I-IL-HP-03": {"zone": "2.2", "lieu": "lake", "why": "La zone « Montagne et lac » porte le tampon de sa tour de guet (`fire-tower`) ; la mission se joue au bord du lac d’altitude."},
+  "I-IL-SM-02": {"zone": "12.3", "lieu": "refinery", "why": "La raffinerie abandonnée de Saltmarsh porte le tampon générique `industrial` ; islesBibleWorldV1.json y dessine ses colonnes, ses cuves et sa torchère."}
+ },
+ "iles": {
+  "grayhaven": {
+   "traversees": [
+    {"id": "gh-ronde", "type": "sentier", "zones": ["1N.2", "1N.1"], "label": "Chemin de ronde abandonné, du mur aux Hauts"},
+    {"id": "gh-metro", "type": "souterrain", "zones": ["1N.4", "1N.6"], "label": "Bouche de métro d’Ashgrove, vers le port"}
+   ],
+   "alarmes": [{"id": "gh-sirene", "zone": "1N.3", "declencheur": "Sirène du camp ARGOS du site de l’incident : un garde qui voit un corps la déclenche"}],
+   "extraction": [{"id": "gh-pont", "zone": "1N.1", "label": "Pont gardé vers Hollowpine", "type": "pont"}],
+   "nuit": "La nuit, la meute sort du site de l’incident et les projecteurs du mur s’allument : le halo de la cuvette guide, mais le mur voit loin."
+  },
+  "redmesa": {
+   "traversees": [
+    {"id": "rm-canyon", "type": "sentier", "zones": ["1S.1", "1S.6"], "label": "Canyon sec, du désert ouvert aux sous-sols"},
+    {"id": "rm-ligne", "type": "ligne", "zones": ["1S.4", "1S.3"], "label": "Ligne électrique de la mine à Dustwater"}
+   ],
+   "perchoirs": [{"id": "rm-arche", "zone": "1S.1", "label": "Arche de grès", "hauteurMetres": 12, "domine": "la source et la piste des canyons", "place": "1S.1-arche"}],
+   "alarmes": [{"id": "rm-bikers", "zone": "1S.2", "declencheur": "Guetteur du repaire de bikers de la Route 9 : il klaxonne et tout le bar sort armé", "place": "1S.2-bikers-cour"}],
+   "nuit": "La nuit, le désert froid rend la chaleur d’un corps visible de loin, le drive-in et le strip-club s’allument sur la Route 9 et la base cachée double ses rondes."
+  },
+  "hollowpine": {
+   "traversees": [
+    {"id": "hp-pinede", "type": "canopee", "zones": ["2.1", "2.2"], "label": "Cimes de la pinède, de la scierie au lac"},
+    {"id": "hp-ligne", "type": "ligne", "zones": ["2.7", "2.1"], "label": "Ligne électrique de Harvest Flats"}
+   ],
+   "perchoirs": [{"id": "hp-tour", "zone": "2.2", "label": "Tour de guet des forestiers", "hauteurMetres": 30, "domine": "le lac, la route forestière et la lisière de la pinède"}],
+   "alarmes": [{"id": "hp-guetteur", "zone": "2.2", "declencheur": "Guetteur de la tour de guet : il signale par radio toute fumée et tout mouvement sur la crête"}],
+   "nuit": "La nuit, Maple Hollow se vide, les gardes forestiers rentrent et les loups descendent vers Harvest Flats ; seules Main Street et la prison restent éclairées."
+  },
+  "ember": {
+   "terrain": "fouilles-cavernes",
+   "traversees": [
+    {"id": "em-tunnels", "type": "souterrain", "zones": ["3.2", "3.1"], "label": "Tunnels de lave, de Sulfur Springs au flanc sud du volcan"},
+    {"id": "em-lacets", "type": "sentier", "zones": ["3.3", "3.4", "3.1"], "label": "Lacets du sentier, du Vieux Port à l’observatoire puis au cratère"},
+    {"id": "em-ligne", "type": "ligne", "zones": ["3.2"], "label": "Ligne électrique de la centrale géothermique"}
+   ],
+   "perchoirs": [
+    {"id": "em-tours", "zone": "3.2", "label": "Tours de refroidissement de la centrale", "hauteurMetres": 24, "domine": "la centrale, les bassins et le village thermal", "place": "3.2-centrale"},
+    {"id": "em-coupole", "zone": "3.4", "label": "Toit de la coupole de l’observatoire", "hauteurMetres": 9, "domine": "les lacets du sentier et le refuge des volcanologues", "place": "3.4-coupole"},
+    {"id": "em-conduite", "zone": "3.2", "label": "Conduite de vapeur", "hauteurMetres": 4, "domine": "le champ de forage et la ronde des gardes", "place": "3.2-conduite"}
+   ],
+   "alarmes": [{"id": "em-sirene", "zone": "3.2", "declencheur": "Sirène de la centrale géothermique : une vanne ouverte ou un garde qui donne l’alerte la fait hurler", "place": "3.2-garde"}],
+   "extraction": [{"id": "em-ferry", "zone": "3.3", "label": "Ferry du Vieux Port vers Saltmarsh", "type": "ferry"}],
+   "nuit": "La nuit, le panache rougeoie et se voit de tout l’archipel, les touristes de Sulfur Springs sont partis et les pilleurs d’obsidienne montent travailler sur les coulées."
+  },
+  "calder": {
+   "traversees": [
+    {"id": "ca-toits", "type": "toits", "zones": ["4.6"], "label": "Toits continus de The Heights"},
+    {"id": "ca-metro", "type": "souterrain", "zones": ["4.1", "4.3", "4.8"], "label": "Métro, de Downtown à Riverside"}
+   ],
+   "perchoirs": [{"id": "ca-refuge", "zone": "4.6", "label": "Toit-refuge de The Heights", "hauteurMetres": 30, "domine": "les terrains de basket et la rue des épiceries", "place": "4.6-refuge"}],
+   "alarmes": [
+    {"id": "ca-banque", "zone": "4.1", "declencheur": "Alarme de la banque de Downtown : la police arrive en force", "place": "4.1-banque"},
+    {"id": "ca-rue", "zone": "4.3", "declencheur": "Un corps vu dans la rue : un passant appelle la police, l’alerte monte d’un cran à chaque témoin"}
+   ],
+   "nuit": "La nuit, les écrans de Lumen Square et les tours de Downtown éclairent les rues comme en plein jour, mais les toits restent noirs ; les gangs et le cartel tiennent Old Harbor, The Heights et Little Harbor."
+  },
+  "steelwater": {
+   "traversees": [
+    {"id": "sw-ligne", "type": "ligne", "zones": ["5.8", "5.3"], "label": "Ligne électrique de la raffinerie au quartier des usines"},
+    {"id": "sw-galeries", "type": "souterrain", "zones": ["5.1", "5.3"], "label": "Galeries techniques sous les entrepôts"}
+   ],
+   "alarmes": [{"id": "sw-raffinerie", "zone": "5.8", "declencheur": "Sirène de la raffinerie lourde : un départ de feu ou un intrus vu près des cuves vide tout le site"}],
+   "nuit": "La nuit, la torchère et les fumées couvrent l’approche du hangar caché, les quais sont laissés aux gangs des docks et les projecteurs d’ARGOS tournent sur l’île du hangar."
+  },
+  "eastbank": {
+   "traversees": [
+    {"id": "eb-collecteurs", "type": "souterrain", "zones": ["6.9", "6.6"], "label": "Collecteurs de la boucle, de la bouche d’égout au parking aérien"},
+    {"id": "eb-cretes", "type": "sentier", "zones": ["6.8"], "label": "Sentier des crêtes boisées"}
+   ],
+   "perchoirs": [
+    {"id": "eb-parking", "zone": "6.6", "label": "Dernier niveau du parking aérien", "hauteurMetres": 15, "domine": "la rue commerçante et les rampes du parking"},
+    {"id": "eb-antenne", "zone": "6.8", "label": "Antenne des hauteurs", "hauteurMetres": 40, "domine": "les crêtes boisées et l’abri des randonneurs", "place": "6.8-antenne"}
+   ],
+   "alarmes": [{"id": "eb-vigiles", "zone": "6.6", "declencheur": "Vigiles et caméras du parking aérien : ils appellent la police dès qu’un homme armé tombe"}],
+   "extraction": [{"id": "eb-pont", "zone": "6.7", "label": "Second pont vers Steelwater, à l’est", "type": "pont"}],
+   "nuit": "La nuit, les parcs ferment et se vident : il ne reste que les vigiles, les gangs de la jetée et les bêtes échappées du zoo ; la grande roue reste allumée et se voit de la mer."
+  },
+  "highland": {
+   "traversees": [
+    {"id": "hl-corniche", "type": "sentier", "zones": ["7.2", "7.4"], "label": "Corniche des falaises, de la tour ancienne au phare"},
+    {"id": "hl-tourbiere", "type": "gue", "zones": ["7.1"], "label": "Tourbière de la lande, à gué"}
+   ],
+   "perchoirs": [{"id": "hl-phare", "zone": "7.4", "label": "Galerie du phare", "hauteurMetres": 33, "domine": "le ponton, la maison du gardien et la grève sous les falaises"}],
+   "alarmes": [
+    {"id": "hl-chiens", "zone": "7.1", "declencheur": "Chiens de berger de la bergerie : ils aboient au vent du chasseur"},
+    {"id": "hl-lampe", "zone": "7.4", "declencheur": "Lampe rouge du phare : le gardien prévient les contrebandiers, qui ne débarquent pas"}
+   ],
+   "nuit": "La nuit et dans le brouillard, les contrebandiers accostent sous les falaises et dans la crypte ; le phare tourne, le Seize-Cors traverse la lande à l’aube."
+  },
+  "halcyon-cay": {
+   "traversees": [
+    {"id": "hc-corniche", "type": "sentier", "zones": ["8.4", "8.1"], "label": "Sentier de la corniche nord, de l’embarcadère au-dessus du parc"},
+    {"id": "hc-canopee", "type": "canopee", "zones": ["8.3", "8.2"], "label": "Cimes de la jungle privée, de la ménagerie à la palmeraie"},
+    {"id": "hc-lagon", "type": "nage", "zones": ["8.2", "8.4"], "label": "Lagon, de la plage privée au quai"}
+   ],
+   "perchoirs": [
+    {"id": "hc-toits", "zone": "8.1", "label": "Toits du manoir", "hauteurMetres": 12, "domine": "la cour du portail, la piscine et l’héliport", "place": "8.1-manoir"},
+    {"id": "hc-corniche-haut", "zone": "8.1", "label": "Corniche nord", "hauteurMetres": 18, "domine": "le parc entier par-dessus le mur nord", "place": "8.1-corniche"},
+    {"id": "hc-pavillons", "zone": "8.1", "label": "Toits des pavillons d’invités", "hauteurMetres": 4.5, "domine": "le poste du portail et le chenil", "place": "8.1-pavillons"}
+   ],
+   "alarmes": [
+    {"id": "hc-chenil", "zone": "8.1", "declencheur": "Chiens du chenil : ils donnent l’alerte avant les gardes", "place": "8.1-chenil"},
+    {"id": "hc-cameras", "zone": "8.1", "declencheur": "Caméras du portail, reliées à la salle de contrôle du manoir"}
+   ],
+   "extraction": [
+    {"id": "hc-bateau", "zone": "8.4", "label": "Bateau privé vers Verdant", "type": "bateau"},
+    {"id": "hc-nage", "zone": "8.2", "label": "Plage privée, vers Verdant", "type": "nage"}
+   ],
+   "nuit": "La nuit, le personnel et les invités ont quitté les jardins, les gardes d’élite sont plus nombreux au manoir et les projecteurs du portail et de l’embarcadère tournent ; la corniche et la jungle privée restent noires."
+  },
+  "verdant": {
+   "terrain": "complexe-cascade",
+   "traversees": [
+    {"id": "vd-fleuve", "type": "riviere", "zones": ["9.3", "9.2"], "label": "Le fleuve, des gués aux chutes"},
+    {"id": "vd-canopee", "type": "canopee", "zones": ["9.8", "9.1"], "label": "Cimes des géants, de la canopée à l’autel"},
+    {"id": "vd-gues", "type": "gue", "zones": ["9.3"], "label": "Gués nord et sud du fleuve"},
+    {"id": "vd-grottes", "type": "souterrain", "zones": ["9.8", "9.5", "9.2"], "label": "Grottes de Verdant : du porche et du puits des fouilles à la résurgence des chutes"}
+   ],
+   "perchoirs": [{"id": "vd-falaise", "zone": "9.2", "label": "Falaise des chutes", "hauteurMetres": 24, "domine": "le bassin, la passerelle et la petite centrale", "place": "9.2-falaise"}],
+   "alarmes": [
+    {"id": "vd-radio", "zone": "9.4", "declencheur": "Poste radio du camp des braconniers : tant qu’il émet, le camp appelle la piste cachée", "place": "9.4-radio"},
+    {"id": "vd-garde", "zone": "9.2", "declencheur": "Garde de la centrale des chutes : un coup de feu résonne dans la gorge", "place": "9.2-centrale"}
+   ],
+   "nuit": "La nuit, les braconniers dorment sous les tentes et un seul veille, le jaguar chasse le long du fleuve et la brume des chutes révèle le camouflage sous la lune."
+  },
+  "solana": {
+   "traversees": [
+    {"id": "so-toits", "type": "toits", "zones": ["11.1"], "label": "Toits-terrasses du village blanc"},
+    {"id": "so-restanques", "type": "sentier", "zones": ["11.2", "11.3"], "label": "Restanques, des terrasses à la garrigue"},
+    {"id": "so-calanque", "type": "nage", "zones": ["11.5"], "label": "Crique des calanques, à la nage jusqu’à la grotte marine"}
+   ],
+   "perchoirs": [{"id": "so-falaise", "zone": "11.5", "label": "Falaise blanche des calanques", "hauteurMetres": 12, "domine": "les cabanons, le ponton et la livraison de nuit", "place": "11.5-falaise"}],
+   "alarmes": [{"id": "so-cloche", "zone": "11.2", "declencheur": "Cloche du monastère : les moines la sonnent pour un intrus dans le cloître, et la famille l’entend au port", "place": "11.2-clocher"}],
+   "nuit": "La nuit, les touristes ont quitté le port et les ruines, la famille livre ses caisses par les calanques et les pilleurs fouillent autour du théâtre."
+  },
+  "saltmarsh": {
+   "terrain": "colonie-marais",
+   "traversees": [
+    {"id": "sm-bayous", "type": "riviere", "zones": ["12.1", "12.2"], "label": "Bayous, de la cabane sur pilotis à Bayou Cross"},
+    {"id": "sm-passerelles", "type": "pont", "zones": ["12.2"], "label": "Passerelles sur pilotis de Bayou Cross"},
+    {"id": "sm-ligne", "type": "ligne", "zones": ["12.3"], "label": "Ligne électrique de la raffinerie abandonnée"}
+   ],
+   "perchoirs": [{"id": "sm-cypres", "zone": "12.1", "label": "Cyprès doyen", "hauteurMetres": 38, "domine": "le bayou, la cabane sur pilotis et le sillon du vieux"}],
+   "alarmes": [
+    {"id": "sm-controle", "zone": "12.3", "declencheur": "Salle de contrôle des contrebandiers de la raffinerie : un guetteur y garde la radio", "place": "12.3-controle"},
+    {"id": "sm-oiseaux", "zone": "12.4", "declencheur": "Envol des oiseaux de la roselière : il trahit toute approche trop vive"}
+   ],
+   "nuit": "La nuit, les alligators chassent en surface, les lampes des contrebandiers s’allument à la raffinerie et l’eau noire trahit moins le camouflage que le jour."
+  },
+  "frost-isle": {
+   "traversees": [
+    {"id": "fi-piste", "type": "sentier", "zones": ["13.1", "13.2"], "label": "Piste de motoneige, de Northwick à la station polaire"},
+    {"id": "fi-banquise", "type": "glace", "zones": ["13.1", "13.3"], "label": "Banquise d’hiver, du port au front du glacier"}
+   ],
+   "perchoirs": [
+    {"id": "fi-dome", "zone": "13.2", "label": "Dôme radar de la station", "hauteurMetres": 12, "domine": "les modules, le garage et la piste de motoneige", "place": "13.2-station"},
+    {"id": "fi-crete", "zone": "13.2", "label": "Crête de congères", "hauteurMetres": 10, "domine": "la station, sous le vent", "place": "13.2-crete"},
+    {"id": "fi-grues", "zone": "13.1", "label": "Grues du port de Northwick", "hauteurMetres": 18, "domine": "les quais et la rue du port"}
+   ],
+   "alarmes": [
+    {"id": "fi-chenil", "zone": "13.2", "declencheur": "Chiens de traîneau du chenil : ils aboient à l’odeur du chasseur", "place": "13.2-chenil"},
+    {"id": "fi-sirene", "zone": "13.2", "declencheur": "Sirène de la station polaire : les gardes privés s’enferment et tirent des fusées éclairantes"}
+   ],
+   "extraction": [{"id": "fi-ferry", "zone": "13.1", "label": "Ferry du nord, de Northwick vers Hollowpine", "type": "ferry"}],
+   "nuit": "La nuit polaire, la neige garde chaque trace et un corps chaud se voit de très loin ; la station et le port sont les seules lumières, l’ours blanc chasse au bord de la banquise."
+  },
+  "tallgrass": {
+   "terrain": "piste-jungle",
+   "traversees": [
+    {"id": "tg-riviere", "type": "riviere", "zones": ["14.1", "14.4"], "label": "Rivière saisonnière, de la savane au point d’eau"},
+    {"id": "tg-pistes", "type": "sentier", "zones": ["14.2", "14.5"], "label": "Piste de terre, du lodge à l’aérodrome de brousse"},
+    {"id": "tg-ligne", "type": "ligne", "zones": ["14.3"], "label": "Ligne électrique du ranch"}
+   ],
+   "perchoirs": [
+    {"id": "tg-baobab", "zone": "14.4", "label": "Baobab du point d’eau", "hauteurMetres": 22, "domine": "la mare et ses berges de boue"},
+    {"id": "tg-tour", "zone": "14.2", "label": "Tour de guet du lodge", "hauteurMetres": 12, "domine": "les bungalows, la piscine vide et la piste"}
+   ],
+   "alarmes": [
+    {"id": "tg-troupeau", "zone": "14.4", "declencheur": "Fuite du troupeau au point d’eau : les chasseurs du lodge regardent d’où elle part"},
+    {"id": "tg-radio", "zone": "14.3", "declencheur": "Radio du safari-camp : le chasseur de trophées appelle le lodge"}
+   ],
+   "nuit": "La nuit, les fauves viennent boire et chassent, les braconniers posent leurs pièges dans la savane et l’avion de brousse se pose sans feux à l’aérodrome."
+  },
+  "shallows": {
+   "traversees": [
+    {"id": "sh-passes", "type": "gue", "zones": ["10.2", "10.3"], "label": "Passes que la marée basse découvre, des mangroves au platier du Meridian"},
+    {"id": "sh-chenaux", "type": "riviere", "zones": ["10.2"], "label": "Chenaux de la mangrove"},
+    {"id": "sh-ponts", "type": "pont", "zones": ["10.1", "10.2"], "label": "Route de pont en pont, de Coral Key aux mangroves"}
+   ],
+   "perchoirs": [
+    {"id": "sh-mats", "zone": "10.3", "label": "Mâts du Meridian", "hauteurMetres": 24, "domine": "le platier, le campement des trafiquants et leurs caisses"},
+    {"id": "sh-phare", "zone": "10.5", "label": "Galerie du phare des Shallows", "hauteurMetres": 33, "domine": "les passes et le relais des bouées sonar"}
+   ],
+   "alarmes": [
+    {"id": "sh-guet", "zone": "10.4", "declencheur": "Guet du ponton des trafiquants : une fusée rouge fait partir les bateaux rapides", "place": "10.4-guet"},
+    {"id": "sh-bouees", "zone": "10.5", "declencheur": "Bouées sonar du cordon : tant que leur relais émet, ARGOS entend ce qui nage dans les passes"}
+   ],
+   "extraction": [{"id": "sh-gue", "zone": "10.2", "label": "Gué à marée basse vers Verdant", "type": "gue"}],
+   "nuit": "La nuit, la marée et la lune commandent : les passes s’ouvrent ou se ferment, les trafiquants chargent au ponton sous leurs lampes et les requins viennent sur le platier."
+  }
+ }
+}
