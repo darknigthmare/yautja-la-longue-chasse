@@ -17,7 +17,22 @@ type Point = [number, number];
 
 /** How a place is drawn. See `shapes` in the data for the meaning of each one. */
 export type IslesBibleShapeV1 = "block" | "mast" | "wheel" | "ruin" | "court" | "pad" | "pool" | "deep" | "grove" | "field" | "deck"
-  | "rows" | "mound" | "stack" | "scatter" | "terrace" | "marker";
+  | "rows" | "mound" | "stack" | "scatter" | "terrace" | "marker" | "hull";
+
+/** How the shape `hull` draws a moored boat (ISLES-LOT-AH), `rules.hull` of islesBibleWorldV1.json. Lengths are measured from
+ * the stern (the −u end of the footprint) as shares of the length; the bow is the +u end. */
+export interface IslesBibleHullRulesV1 {
+  /** Height in metres of the gunwale (the sheer side of the hull) and of the deck inside it. */
+  freeboard: number; deck: number;
+  /** Tile kind of the gunwale: it gives the hull its sheer faces and its tint. */
+  side: IslesTileKindV1;
+  /** Share of the length over which the hull narrows to its stem. */
+  bowShare: number;
+  /** The wheelhouse: from and to (shares of the length from the stern), and its height in metres. */
+  cabinFrom: number; cabinTo: number; cabinHeight: number;
+  /** Width in metres of the gap left in the gunwale amidships, on the +v side: where one comes aboard. */
+  gangwayMeters: number;
+}
 
 /** One place of a zone. */
 export interface IslesBiblePlaceV1 {
@@ -87,7 +102,11 @@ export interface IslesBiblePlanV1 {
 export interface IslesBibleWorldV1 {
   version: number;
   rules: {seaReachMeters: number; shoreMarginMeters: number; gapMeters: number; maxOffsetMeters: number; gateMeters: number;
-    ruinGapShare: number; mastPadMeters: number; stackBaseMeters: number; stackShaftMeters: number; deckHeight: number};
+    ruinGapShare: number; mastPadMeters: number; stackBaseMeters: number; stackShaftMeters: number; deckHeight: number;
+    /** Shape `hull` (ISLES-LOT-AH); `ISLES_BIBLE_HULL_DEFAULT_V1` when absent. */
+    hull?: IslesBibleHullRulesV1;
+    /** Metres over which the levelled ground of an islet joins its natural relief (ISLES-LOT-AH); 0 or absent: no levelling. */
+    isletBlendMeters?: number};
   shapes: Record<string, {label: string}>;
   zones: Record<string, IslesBibleZoneV1>;
   plans: Record<string, IslesBiblePlanV1>;
@@ -104,7 +123,10 @@ export interface IslesBibleNihonV1 {
 }
 
 const SHAPES: readonly IslesBibleShapeV1[] = ["block", "mast", "wheel", "ruin", "court", "pad", "pool", "deep", "grove", "field", "deck",
-  "rows", "mound", "stack", "scatter", "terrace", "marker"];
+  "rows", "mound", "stack", "scatter", "terrace", "marker", "hull"];
+/** Values of the shape `hull` when the data gives none (those of islesBibleWorldV1.json `rules.hull`). */
+export const ISLES_BIBLE_HULL_DEFAULT_V1: IslesBibleHullRulesV1 = {freeboard: 2.5, deck: 1.5, side: "building", bowShare: 0.3, cabinFrom: 0.08, cabinTo: 0.32,
+  cabinHeight: 6, gangwayMeters: 2};
 const TREES: readonly string[] = ["tree", "pine", "palm", "cactus", "deadtree"];
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 
@@ -227,7 +249,20 @@ export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: nu
       return {kind, height: TREE_HEIGHT[kind] ?? 7, base: 0, ground};
     }
     case "field": return mod(iv, 3) === 0 ? flat("mud") : {kind: "crop", height: 0, base: 0, ground: "mud"};
-    case "deck": return flat("road", h || rules.deckHeight);
+    // A deck keeps its paved tint unless the place names another ground (ISLES-LOT-AH: the dark planks of a floating pontoon).
+    case "deck": return flat(place.ground ?? "road", h || rules.deckHeight);
+    case "hull": {
+      // A moored boat (ISLES-LOT-AH): a hull that narrows to its stem at the +u end, a sheer gunwale around a deck, a wheelhouse
+      // aft and, when the place has a height, a mast of `h` metres amidships. One gap in the gunwale lets one come aboard.
+      const H = rules.hull ?? ISLES_BIBLE_HULL_DEFAULT_V1, t = (u + hx) / place.size[0];
+      const half = t > 1 - H.bowShare ? hz * (1 - t) / H.bowShare : hz, side = Math.abs(v);
+      if (side > half) return null;
+      if (h > 0 && Math.hypot(u, v) < T) return flat("pillar", h);
+      if (t >= H.cabinFrom && t < H.cabinTo && side <= half - T) return flat("building", H.cabinHeight);
+      const rim = side > half - T || u + hx < T;
+      if (rim && !(v > 0 && Math.abs(u) < H.gangwayMeters / 2 && t <= 1 - H.bowShare)) return flat(H.side, H.freeboard);
+      return flat(place.ground ?? "road", H.deck);
+    }
     case "rows": {
       const [cw, cd] = place.cell ?? [10, 8], lane = place.lane ?? 6;
       const pu = mod(u + hx, cw + lane), pv = mod(v + hz, cd + lane);
@@ -304,7 +339,10 @@ export function islesBibleGeneratorV1(world: Pick<IslesBibleWorldV1, "zones" | "
   const reach: Record<string, number> = {}, seaReach: Record<string, number> = {};
   for (const [id, zone] of Object.entries(world.zones)) { reach[id] = islesBibleZoneReachV1(zone, tileMeters); seaReach[id] = islesBibleZoneSeaReachV1(zone, tileMeters); }
   const seaLevel = Object.entries(world.zones).filter(([, zone]) => zone.places.some(place => place.sea)).map(([id]) => id);
-  return {reach, seaReach, seaLevel, tile: (zoneId, u, v, onLand) => islesBibleWorldZoneTileV1(world, zoneId, u, v, seed, onLand, tileMeters)};
+  // ISLES-LOT-AH: the ground of an islet is levelled under its places (the generator only does it for a zone without a named place).
+  const blend = world.rules.isletBlendMeters ?? 0;
+  const level = blend > 0 ? {zones: Object.entries(world.zones).filter(([, zone]) => zone.role === "islet").map(([id]) => id), blendTiles: Math.ceil(blend / tileMeters)} : undefined;
+  return {reach, seaReach, seaLevel, ...(level ? {level} : {}), tile: (zoneId, u, v, onLand) => islesBibleWorldZoneTileV1(world, zoneId, u, v, seed, onLand, tileMeters)};
 }
 
 /** The place of the Bible world under a world position in metres (for the HUD: its name and sub-zone), or null. */

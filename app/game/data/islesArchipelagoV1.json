@@ -357,35 +357,50 @@
    "name": "Îlot du Navigateur",
    "center": [10.5, 6.85],
    "radiusKm": 0.2,
-   "note": "statue et point de vue, à l’est de Calder"
+   "note": "statue et point de vue, à l’est de Calder",
+   "zones": [
+    {"id": "NV.1", "name": "Îlot du Navigateur", "at": [10.5, 6.85], "stamp": "none"}
+   ]
   },
   {
    "id": "breakwater",
    "name": "Les Brisants",
    "center": [8.16, 9.58],
    "radiusKm": 0.2,
-   "note": "rochers entre Eastbank et Steelwater"
+   "note": "rochers entre Eastbank et Steelwater",
+   "zones": [
+    {"id": "BR.1", "name": "Les Brisants", "at": [8.16, 9.58], "stamp": "none"}
+   ]
   },
   {
    "id": "gull-rock",
    "name": "Rocher aux Mouettes",
    "center": [10.21, 9.31],
    "radiusKm": 0.17,
-   "note": "îlot à l’est d’Eastbank"
+   "note": "îlot à l’est d’Eastbank",
+   "zones": [
+    {"id": "GR.1", "name": "Rocher aux Mouettes", "at": [10.21, 9.31], "stamp": "none"}
+   ]
   },
   {
    "id": "cinder-rocks",
    "name": "Les Cendres",
    "center": [7.6, 9.55],
    "radiusKm": 0.2,
-   "note": "îlot volcanique de l’arc d’Ember"
+   "note": "îlot volcanique de l’arc d’Ember",
+   "zones": [
+    {"id": "CE.1", "name": "Les Cendres", "at": [7.6, 9.55], "stamp": "none"}
+   ]
   },
   {
    "id": "little-ember",
    "name": "Petite Ember",
    "center": [6.05, 7.45],
    "radiusKm": 0.24,
-   "note": "cône éteint, au nord-ouest d’Ember, sur le même arc"
+   "note": "cône éteint, au nord-ouest d’Ember, sur le même arc",
+   "zones": [
+    {"id": "PE.1", "name": "Petite Ember", "at": [6.05, 7.45], "stamp": "none"}
+   ]
   }
  ],
  "seaZone": {

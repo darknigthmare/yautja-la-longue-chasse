@@ -161,6 +161,9 @@ export interface IslesArchipelagoBibleV1 {
   /** Radius in tiles around each zone anchor within which its places are looked for over the sea (its places at sea
    * included); `reach` when absent. Holds no land. */
   seaReach?: Record<string, number>;
+  /** Zones without a named place (stamp `none`) whose ground is levelled to their terrace out to their `reach`, then joins
+   * the natural relief over `blendTiles` tiles (ISLES-LOT-AH: the five islets, so that their places do not stand in a pit). */
+  level?: {zones: readonly string[]; blendTiles: number};
   /** Columns stood on the natural ground anywhere in the world, away from any zone (the pylons of a cable car line,
    * islesStoryCableCarV2): asked once, lazily, with the bare terrain (`bare`, tiles without any column) and the zone sites in
    * metres. Their tops are absolute altitudes. */
@@ -890,14 +893,22 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       default: land = "rock"; bushes = 0.02;
     }
     // Zones stand on a terrace at the altitude of their anchor; the ground joins it over about 500 m.
-    let reach = Infinity, terraceAt = 0;
+    let reach = Infinity, terraceAt = 0, levelReach = Infinity, levelAt = 0;
     for (const anchor of shape.anchors) {
       const stampKind = anchor.zone.stamp;
-      if (stampKind === "none") continue;
+      if (stampKind === "none") {
+        // ISLES-LOT-AH: a levelled zone of the Bible world (an islet) flattens its ground out to its furthest land place.
+        if (bible?.level?.zones.includes(anchor.zone.id)) {
+          const beyond = Math.hypot(tx - anchor.x, tz - anchor.z) - (bible.reach[anchor.zone.id] ?? 0);
+          if (beyond < levelReach) { levelReach = beyond; levelAt = altitudeOf(anchor); }
+        }
+        continue;
+      }
       const outside = Math.hypot(tx - anchor.x, tz - anchor.z) - (stampKind === "city" ? CITY_REACH : anchor.r);
       if (outside < reach) { reach = outside; terraceAt = altitudeOf(anchor); }
     }
     if (reach < ZONE_BLEND) relief = terraceAt + (relief - terraceAt) * smooth(reach, 0, ZONE_BLEND);
+    if (bible?.level && levelReach < bible.level.blendTiles) relief = levelAt + (relief - levelAt) * smooth(levelReach, 0, bible.level.blendTiles);
     // Roads are graded: the ground is cut or filled down to them and joins the slope again over about 120 m.
     if (edge < ROAD_SHOULDER) relief = roadHeight + (relief - roadHeight) * smooth(edge, 1, ROAD_SHOULDER);
     // A track or a trail over snow land is packed snow, not mud: the snowmobile pistes of Frost Isle stay white (glacier 13.3).

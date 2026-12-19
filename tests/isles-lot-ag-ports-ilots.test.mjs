@@ -26,8 +26,9 @@ const GRID = F.islesLevelDesignGridV1(RULES, INPUTS), TILE = SOURCE.tileMeters;
 /** The two ports the lot AC left without a plan: every zone of an island that carries the harbour stamp. */
 const PORT_STAMP = 'harbor';
 const PORTS = SOURCE.islands.flatMap(island => island.zones.filter(zone => zone.stamp === PORT_STAMP).map(zone => ({island: island.id, zone})));
-/** The islets the archipelago data gives no zone to: their only content is their plan of the Bible world. */
-const ISLETS = SOURCE.islets.filter(islet => !islet.zones);
+/** The islets without a named place: their only content is their plan of the Bible world. Since lot AH the archipelago data
+ * gives each of them one zone of stamp `none` (the anchor of that plan), where it gave none. */
+const ISLETS = SOURCE.islets.filter(islet => (islet.zones ?? []).every(zone => zone.stamp === 'none'));
 /** What the lot adds to each islet (ids of places of islesBibleWorldV1.json). */
 const ISLET_ADDITIONS = {navigator: ['NV.1-avis'], breakwater: ['BR.1-phoques', 'BR.1-epave'], 'gull-rock': ['GR.1-rocher', 'GR.1-casiers'],
   'cinder-rocks': ['CE.1-bouche'], 'little-ember': ['PE.1-aiguille', 'PE.1-sente']};
