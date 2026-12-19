@@ -8,7 +8,14 @@ import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1 } from "./systems/knownYoungBloodCompan
 import { historicalDeparturePendingV1 } from "./systems/historicalDepartureV1";
 import { historicalCompanionDeadlinesV13 } from "./systems/historicalCompanionDeadlinesV13";
 import { inspectExpeditionRoster } from "./systems/planetInsertion";
-import { infestationCampaignEntryV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1 } from "./isles/islesInfestationKitChronologyV1";
+import { infestationCampaignEntryV1, infestationCampaignFlagsOfV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1 } from "./isles/islesInfestationKitChronologyV1";
+import { ISLES_PROFILE_KEY_V1 } from "./isles/islesSaveV1";
+import { useMemo, useSyncExternalStore } from "react";
+
+/** The raw Isles profile of this device (yautja.isles.profile.v1): empty on the server and when storage is unavailable. */
+const readIslesProfileRawV1 = () => { try { return window.localStorage.getItem(ISLES_PROFILE_KEY_V1) ?? ""; } catch { return ""; } };
+const watchIslesProfileV1 = (changed: () => void) => { window.addEventListener("storage", changed); return () => window.removeEventListener("storage", changed); };
+
 
 /** Read-only clock derived from real completed routes, not the browser time.
  * No date buttons or fake "jump to film" purchases. */
@@ -31,7 +38,9 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
     heir.sourceStatus.startsWith("original-memorial") &&
     HISTORICAL_FILM_FATES_V1.some(person=>person.successorId===heir.id&&t.year!==null&&t.year>=person.fateYear));
   // The rite of the Seeding (The Isles · Infestation): a chronology note only, from its rank; it changes nothing in the campaign.
-  const semis=infestationCampaignEntryV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1,{flags:[],rank:save.profile?.rankId??""});
+  const islesRaw=useSyncExternalStore(watchIslesProfileV1,readIslesProfileRawV1,()=>"");
+  const islesFlags=useMemo(()=>infestationCampaignFlagsOfV1(islesRaw),[islesRaw]);
+  const semis=infestationCampaignEntryV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1,{flags:islesFlags,rank:save.profile?.rankId??""});
   return <details data-galactic-chronology-v1
     style={{padding:12,margin:"9px 0",border:"1px solid #56706a",borderRadius:6,
       background:"#14252a",color:"#e4eadc"}}>
@@ -107,8 +116,8 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         Il est déjà indisponible en chasse et invisible à bord après l’événement.
       </p>}
     </div>
-    {semis.reason!=="rank" && <p data-isles-infestation-chronology-v1={semis.flag}>
-      <strong>{semis.dateLabel}</strong> — {semis.summary} Le rite se joue dans le mode Infestation des Îles ; il ne change rien à cette campagne.
+    {semis.reason!=="rank" && <p data-isles-infestation-chronology-v1={semis.flag} data-isles-infestation-rite-done={semis.done?"yes":"no"}>
+      <strong>{semis.dateLabel}</strong> — {semis.summary} {semis.done?"Le rite a été tenu : l’entrée est close.":"Le rite se joue dans le mode Infestation des Îles ; il ne change rien à cette campagne."}
     </p>}
     <p><small>Les autres personnages ont leurs propres continuités : Exalted et Dark sont des invités de fan-game,
       Dek/Thia/Bud appartiennent au futur lointain de Badlands sans année canonique précise. Le modèle ne donne

@@ -37,6 +37,65 @@ export interface IslesTerrainLookV1 {
   spriteFacing: number;
   /** Soft shadow under a 2D body: radius in metres and opacity. */
   spriteShadow: {radius: number; opacity: number};
+  /** Finish of the overview camera (Story ISLES-LOT-T): detail of the ground per finish, colours of the built volumes. */
+  overview?: IslesTerrainOverviewLookV1;
+}
+
+/** Detail of one ground finish seen from above: mottling share and size (metres), dark stains and patches, dusty verge. */
+export interface IslesGroundDetailV1 { mottle: number; meters: number; stain: number; verge: number }
+
+/** The overview finish of islesTerrainLookV1.json (Story ISLES-LOT-T). */
+export interface IslesTerrainOverviewLookV1 {
+  ground: Partial<Record<"grass" | "road" | "rock" | "sand" | "mud", IslesGroundDetailV1>>;
+  built: {maxCells: number; facades: string[]; flatRoofs: string[]; roofs: string[]};
+}
+
+/** Finish codes of the ground (ISLES_FINISH_V1 of islesFpsSurfaceV1) each detail of the overview applies to. */
+export const ISLES_GROUND_DETAIL_FINISH_V1: Record<keyof IslesTerrainOverviewLookV1["ground"], number> = {grass: 1, road: 2, rock: 6, sand: 7, mud: 8};
+
+/** The ground details as nine vec4 (index: finish code; mottle, metres, stain, verge), zeros where none is set. */
+export function islesGroundDetailUniformV1(look: IslesTerrainOverviewLookV1 | undefined): number[][] {
+  const out = Array.from({length: 9}, () => [0, 1, 0, 0]);
+  for (const [name, code] of Object.entries(ISLES_GROUND_DETAIL_FINISH_V1)) {
+    const d = look?.ground[name as keyof IslesTerrainOverviewLookV1["ground"]];
+    if (d) out[code] = [Math.max(0, Math.min(0.5, d.mottle)), Math.max(0.25, d.meters), Math.max(0, Math.min(0.6, d.stain)), Math.max(0, Math.min(0.6, d.verge))];
+  }
+  return out;
+}
+
+/** Hash of a building (Story ISLES-LOT-T): the same number for every cell of one, from its first cell (row then column). */
+export function islesBuiltHashV1(tx: number, tz: number): number {
+  let h = Math.imul(tx * 73856093 ^ tz * 19349663, 0x5bd1e995);
+  h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2d); h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+}
+
+/** Groups the built cells of a ground into buildings: neighbours of the same kind, at the same height for a flat building
+ * (a pitched roof joins whatever its height). Returns the first cell (smallest row, then column) of the building of a cell,
+ * memoised; at most `maxCells` cells are walked (a larger block keeps the first cell found). */
+export function createIslesBuiltGroupsV1(cell: (ix: number, iz: number) => {kind: string; top: number} | null, maxCells: number): (ix: number, iz: number) => [number, number] {
+  const seen = new Map<string, [number, number]>();
+  return (ix, iz) => {
+    const key = ix + ":" + iz, known = seen.get(key);
+    if (known) return known;
+    const start = cell(ix, iz);
+    if (!start) return [ix, iz];
+    const queue: [number, number][] = [[ix, iz]], visited = new Set([key]), members: string[] = [key];
+    let first: [number, number] = [ix, iz];
+    for (let at = 0; at < queue.length && visited.size < maxCells; at++) {
+      const [x, z] = queue[at], here = cell(x, z)!;
+      if (z < first[1] || (z === first[1] && x < first[0])) first = [x, z];
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, nz = z + dz, k = nx + ":" + nz;
+        if (visited.has(k)) continue;
+        const other = cell(nx, nz);
+        if (!other || other.kind !== start.kind || (start.kind !== "roof" && Math.abs(other.top - here.top) > 0.25)) continue;
+        visited.add(k); members.push(k); queue.push([nx, nz]);
+      }
+    }
+    for (const member of members) seen.set(member, first);
+    return first;
+  };
 }
 
 export interface IslesGroundCoverV1 {

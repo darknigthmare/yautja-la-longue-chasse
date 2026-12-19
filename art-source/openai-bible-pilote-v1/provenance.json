@@ -1,0 +1,961 @@
+{
+  "set": "openai-bible-pilote-v1",
+  "story": "ART-OPENAI-BIBLE-PILOTE",
+  "date": "2026-12-19",
+  "api": "OpenAI Images API, POST /v1/images/generations",
+  "quality": "high",
+  "output_format": "png -> webp (quality 90, alphaQuality 100)",
+  "models": {
+    "opaque": "gpt-image-2",
+    "transparent": "gpt-image-2.6-flare"
+  },
+  "apiRequests": 62,
+  "generator": "scripts/generate-openai-bible-pilote-v1.mjs",
+  "prompts": "prompts.jsonl",
+  "ledger": "ledger.jsonl",
+  "rawPngs": "hors dépôt (scratchpad de session), sha256 dans ledger.jsonl",
+  "files": {
+    "HUD-01": {
+      "file": "hud/HUD-01.webp",
+      "title": "Cadre de lentille du biomasque",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/mask-on.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "transparent",
+      "sourcePngSha256": "3932286e7e0680d4fd616aa1634fe0c2798d1e1aaae5a0ae1e05dd557d47c7dd",
+      "webpSha256": "305d4a8bf3ec0c78adae2b3ad56adbba1c756fd1b344f338f2f6a45722208f7b",
+      "generatedAt": "2026-12-19T15:42:07.802Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-02": {
+      "file": "hud/HUD-02.webp",
+      "title": "Réticule en recherche",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/target-searching.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "35aec21afb867e69b3d05f9476228b7a1e1cff99ab4689320a604f4a4c9539ea",
+      "webpSha256": "2188672695e52f2508d722a1fcfd783c99451fcf377da5b46909ff6cef20f715",
+      "generatedAt": "2026-12-19T15:42:09.413Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-03": {
+      "file": "hud/HUD-03.webp",
+      "title": "Réticule verrouillé",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/target-locked.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "a3888cf3c6501e2a60e7aac218ede7feb22367cec3656cdc0baea07e947b9d03",
+      "webpSha256": "0ad0291c0261fe5e23d7efc99179b896e6f4256a5ed6bb7eae3b5c403a92a98b",
+      "generatedAt": "2026-12-19T15:42:07.963Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-04": {
+      "file": "hud/HUD-04.webp",
+      "title": "Surimpression de vision thermique",
+      "family": "hud",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "transparent",
+      "sourcePngSha256": "ef4c2f9037325b6b990f48fd2fbd4e30d4645091db1f0d426199c676c5c66492",
+      "webpSha256": "6ef0db33031272abd355a02f125de6b8b93a9011b2208263b33dbd91e1b98f7e",
+      "generatedAt": "2026-12-19T15:42:17.355Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-05": {
+      "file": "hud/HUD-05.webp",
+      "title": "Planche de glyphes de compte à rebours",
+      "family": "hud",
+      "counterpartOf": "public/game/assets/badlands/recovery-20261204/black-red-glyph-display.png",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "766d56cf9f76c8a357106060bf09bcc640d85cfdc2cfba1f21642eff4fac9647",
+      "webpSha256": "d8110d7ccf01d40e4b08cfe6ec8d49682e609f5e75d3a3933d88d3057ffbabc7",
+      "generatedAt": "2026-12-19T15:42:20.080Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-06": {
+      "file": "hud/HUD-06.webp",
+      "title": "Jauge d'énergie",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/energy.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "3bb02db7fe446e6874c2efd810a8148cf026a7e9f7e2ab3c859ee902dbe88f37",
+      "webpSha256": "562f16da0267ebae4bf5a785c6ce9e8f85da878141175f771598f17d444d5a94",
+      "generatedAt": "2026-12-19T15:42:18.145Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-07": {
+      "file": "hud/HUD-07.webp",
+      "title": "Jauge d'intégrité",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/integrity.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "08a0894001b84a648e4849374010fadee3c410a1f92534d67611982445d501b5",
+      "webpSha256": "f1dc984beb8932395bdaf2d2c288513beacab1254d97debb1ec19cdcd3b17574",
+      "generatedAt": "2026-12-19T15:42:25.972Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-08": {
+      "file": "hud/HUD-08.webp",
+      "title": "Icônes de camouflage actif / coupé",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/cloak-on.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "transparent",
+      "sourcePngSha256": "18e4a867fa4bda67370536b7f89c1ac395ff929127a68c5152b3d781dbee7e54",
+      "webpSha256": "f9c933ec7f49fbccc3d379dc2b3385c4bb50f6fdb735c60d4fd2a922af23e972",
+      "generatedAt": "2026-12-19T15:59:06.256Z",
+      "attempts": 2,
+      "revision": "v2: v1 showed a hooded cloaked figure instead of a hunter silhouette"
+    },
+    "HUD-09": {
+      "file": "hud/HUD-09.webp",
+      "title": "Icône du medicomp",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/field/medicomp.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "f03120e2d431dca378351b34011a8ca6ebefb08e8e29010d37f887d53a4931e4",
+      "webpSha256": "81f7c3f78f670b136bc52df54576c145af6b8dbd6c8017e778e1752424a7356e",
+      "generatedAt": "2026-12-19T15:42:31.829Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "HUD-10": {
+      "file": "hud/HUD-10.webp",
+      "title": "Marqueurs d'objectifs",
+      "family": "hud",
+      "counterpartOf": "public/game/hud/v202/objective-traquer.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Pack, Harek, O1, interface",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "transparent",
+      "sourcePngSha256": "72fc53de1f8f77f2d36223a2f58260bac052b799e784a97a941152009665c988",
+      "webpSha256": "be72b9e72f6f26934e269b673766c9012f2040e028ab6c7a7421663938571ab8",
+      "generatedAt": "2026-12-19T15:42:34.643Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-01": {
+      "file": "ui/UI-01.webp",
+      "title": "Panneau de menu principal",
+      "family": "ui",
+      "counterpartOf": "public/game/assets/v135/gauntlets/city-hunter/03-panel.svg",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1536",
+      "background": "transparent",
+      "sourcePngSha256": "99e01d7c024028824a22de9155237857c992c0f38dfb82955167410c921f0719",
+      "webpSha256": "69997f772bb182fddf86e1e7ee787ea0c5166adb7192177db81b0ae54b7ab012",
+      "generatedAt": "2026-12-19T15:42:38.423Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-02": {
+      "file": "ui/UI-02.webp",
+      "title": "Boutons trois états",
+      "family": "ui",
+      "counterpartOf": "public/game/assets/v135/gauntlets/dek/03-panel.svg",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "transparent",
+      "sourcePngSha256": "34a45575f6b8ed6cfdd6b637ba8c02ea57f2761f0bb6ea956c0a2d8e32acb384",
+      "webpSha256": "2c5478ef22df125bac85a156eb3742f4a5a55a4d4d93746f1cf87a54fdccb456",
+      "generatedAt": "2026-12-19T15:42:41.427Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-03": {
+      "file": "ui/UI-03.webp",
+      "title": "Icône d'armure",
+      "family": "ui",
+      "counterpartOf": "public/game/assets/v2/ui/customization/armor-hunter.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "dd8acad38e8112215e2778cc243051e8ac7fa6091966ce78b8fba29181406479",
+      "webpSha256": "ec8b13587975652cc808d4be9a9aad529acc34bf1c33ba962cd55524c71490cf",
+      "generatedAt": "2026-12-19T15:42:46.819Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-04": {
+      "file": "ui/UI-04.webp",
+      "title": "Icône de voyage",
+      "family": "ui",
+      "counterpartOf": "public/game/hud/isles/den-travel.png",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "2668b9649239548cb5374e851b537957f2ad5c668f8cf7d8df0d42f8552c111d",
+      "webpSha256": "08545ab48b1777ce1b4c470b7e320d73259c1f14af6980d7c630c2cd4b4fa123",
+      "generatedAt": "2026-12-19T15:42:50.394Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-05": {
+      "file": "ui/UI-05.webp",
+      "title": "Icône des trophées",
+      "family": "ui",
+      "counterpartOf": "public/game/hud/isles/den-trophies.png",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "4e35684916911bbc8133b3ec3a6c1bbc1934a53cfdeaf15551cda0921ad395b2",
+      "webpSha256": "8b37dd8e3523c9b4c73aeaed5247c3834c720e72f4fccc256864beff879adc22",
+      "generatedAt": "2026-12-19T15:42:51.353Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-06": {
+      "file": "ui/UI-06.webp",
+      "title": "Icône de sauvegarde",
+      "family": "ui",
+      "counterpartOf": "public/game/hud/isles/den-save.png",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "d850ffa1f2078ceb45b53b8473dd6d343f91b1155138d66ab50020fbac799450",
+      "webpSha256": "09571c86aedd5f13a8a284fc105219849a876b36027d376559db20720c5299e4",
+      "generatedAt": "2026-12-19T15:42:57.693Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-07": {
+      "file": "ui/UI-07.webp",
+      "title": "Fond d'écran du conseil du clan",
+      "family": "ui",
+      "counterpartOf": "public/game/clan-ship/interiors/conseil-v1.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Clans, pyramide, guerre, contrats, vieillissement"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "bffdf423fa17cc4aad6561ba6bba7dccb9290b97df1a4a983282381568fb9c1c",
+      "webpSha256": "acb2026872fde4bfabcaf43a01160bfa519c7aa6ce2b60e893945a0e5cd97251",
+      "generatedAt": "2026-12-19T15:44:10.211Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-08": {
+      "file": "ui/UI-08.webp",
+      "title": "Fond d'écran du navire de clan",
+      "family": "ui",
+      "counterpartOf": "public/game/clan-ship/interiors/hangar-v1.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "91b6b838749b56e2bb9ac930eab16213331ebed12a94092c2b340247ac6d092e",
+      "webpSha256": "c866089e7df473fe1f5797ffca622b60a2e789fb1522d18d6b4982968a79c1b3",
+      "generatedAt": "2026-12-19T15:44:21.809Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-09": {
+      "file": "ui/UI-09.webp",
+      "title": "Médaillon des trois cercles",
+      "family": "ui",
+      "counterpartOf": "public/game/interface/distinctions/pit-title-trophy-keeper.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-03 — La cérémonie du masque",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-08 — Les trois voies du clan",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "2bab8a71088a7601a87c27098326258e4961b42a65a1bbce38d9e07e4fb21815",
+      "webpSha256": "1aead135928bceebcb81e7c017c5e6e76f2b1e526b22a985c0156ea38263f170",
+      "generatedAt": "2026-12-19T15:43:07.256Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "UI-10": {
+      "file": "ui/UI-10.webp",
+      "title": "Insignes de rang",
+      "family": "ui",
+      "counterpartOf": "public/game/interface/distinctions/pit-title-trophy-keeper.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Échelle des rangs (note du 27 juin 2022, complétée)"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "transparent",
+      "sourcePngSha256": "5b5afd4a92afa6ccd41c879e5f594a8d2b513261596008576d37369d5c4178cf",
+      "webpSha256": "0be756d6e75c8ec1841f34b4fbeb1eef67f736d6db3f0f9b3f785ad1e2c442e8",
+      "generatedAt": "2026-12-19T15:43:18.393Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-01": {
+      "file": "planet/PLA-01.webp",
+      "title": "Monde natal des chasseurs",
+      "family": "planet",
+      "counterpartOf": "public/game/assets/v37/tribes/v2/homeworld-darkjungle-v2--fbc392bc9618642d.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Monde natal et hub",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Monde natal — reprise orientée action V245"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "e8fc964bfbbd3a4980146d11c89cffdc4a42da12f195eab56bd44d86f221c19c",
+      "webpSha256": "cae34f6e7b2eedc04325c3878d5f2b07a2bc7b65f2d189a0a710788b55dcc6ef",
+      "generatedAt": "2026-12-19T15:45:19.710Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-02": {
+      "file": "planet/PLA-02.webp",
+      "title": "Mycora-Nox",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-mycora-nox.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "92b767d35cd61e03249f922e09850e017a5233c2c0804bf81f61953c00d3c31f",
+      "webpSha256": "b4cca25b2d35690c5fa5b0169b7bf13602b401aec7993b3e71af6948cbc28642",
+      "generatedAt": "2026-12-19T15:46:07.088Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-03": {
+      "file": "planet/PLA-03.webp",
+      "title": "Serekh-9",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-serekh-9.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "716c1819e881ef18574b711541a9e680f652ded54eae1a5023b4fb60d2657042",
+      "webpSha256": "0938e59e7d2eab313ccc290bf178c6c67fb5d3058bfa1fdb3c4660001a8478e8",
+      "generatedAt": "2026-12-19T15:46:14.976Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-04": {
+      "file": "planet/PLA-04.webp",
+      "title": "Nivalis-K",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-nivalis-k.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "f6f3a2a821693b2dfd853716f3f46f908936f1bb4912081ef8f6dea836003ad3",
+      "webpSha256": "c97140b8531d9416719d97774d34995867cc1899f274299ae03e22fa2c1ae9b5",
+      "generatedAt": "2026-12-19T15:47:16.407Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-05": {
+      "file": "planet/PLA-05.webp",
+      "title": "Kaail-Prime",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-kaail-prime.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "c591aa4fa3e69e3b95727e5ff4adc4b6c8c12c015274a2c8a2d2db9a621e535c",
+      "webpSha256": "3e00496f2bf5b7e8191e715be8d6b8decf95a9465a557ad545c38667780297bb",
+      "generatedAt": "2026-12-19T15:48:08.949Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-06": {
+      "file": "planet/PLA-06.webp",
+      "title": "Oseris-IV",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-oseris-iv.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "6da628e1a17b8172f16abc1af29b3f2e635f8651ebd303e133bac138a51f9b18",
+      "webpSha256": "564776bdc29dde8f81590d3a688469ed48dbe30feb4ba1b1688bfca70699d7b5",
+      "generatedAt": "2026-12-19T15:48:15.997Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-07": {
+      "file": "planet/PLA-07.webp",
+      "title": "Umbra-Terminus",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-umbra-terminus.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "0c087ba17cb59d5d37abd81c77cad595d521e2fcaf523cf01ba5082bcd7137e7",
+      "webpSha256": "fa754f2cbac6d6c0a76bc6dbc44369d612d08c8bd25b95b353a8382aee8e05e0",
+      "generatedAt": "2026-12-19T15:49:11.180Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-08": {
+      "file": "planet/PLA-08.webp",
+      "title": "Cinder-12",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-cinder-12.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "b5fbbefb97a3db2ae40e97f6f73f27056bd40e1e1e14dbe5496f2ae0ac86c239",
+      "webpSha256": "0db77e8dfacea830b2d9c9c9ddef4bfa64e8c16619329599be7d4407a7862ca2",
+      "generatedAt": "2026-12-19T15:50:02.250Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-09": {
+      "file": "planet/PLA-09.webp",
+      "title": "Pelagos-M",
+      "family": "planet",
+      "counterpartOf": "public/game/planets/v10/planet-pelagos-m.webp",
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Direction visuelle et usages préparés",
+        "docs/campagne/planetes-tribus/PLANETES.md#Concordance des noms et des identifiants"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "7a0b73515a32c61fd59a51d65abf4073c3441fa8738ef0653b1d71e01198deb0",
+      "webpSha256": "3fe3f81001a12123527954465d94c21c98e68973156930e53a54bf8951f0cd86",
+      "generatedAt": "2026-12-19T15:50:17.156Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "PLA-10": {
+      "file": "planet/PLA-10.webp",
+      "title": "Xeno Prime",
+      "family": "planet",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/planetes-tribus/PLANETES.md#Xeno Prime et les autres annexes",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-07 — La reine"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "opaque",
+      "sourcePngSha256": "43cbfc2319e67519f0fe563c7abcdf0190de57527baef186d1e663ab59e0eae1",
+      "webpSha256": "cefad5a4f5ca74fad3314ff5ca2faec375ca1fac340f6402526cdf55d602963d",
+      "generatedAt": "2026-12-19T15:51:09.929Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-01": {
+      "file": "trophy/TRO-01.webp",
+      "title": "Crâne à quatre narines",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v17/enemy-trophies/enemy-trophy-crane-a-quatre-narines.webp",
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md#Le manteau osseux de Killer of Killers",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Honneur, Bad Blood et Enforcer"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "f3842422d250e304aebad08a80eeb27ca61440477852406d13c0bea3d2b8ed1f",
+      "webpSha256": "cc5a2e73995033734e979e8a072c089a0c294ed870d24134020a2c215abc8224",
+      "generatedAt": "2026-12-19T15:50:15.685Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-02": {
+      "file": "trophy/TRO-02.webp",
+      "title": "Crâne canin à crête",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v17/enemy-trophies/enemy-trophy-crane-canin-a-crete.webp",
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md#Le manteau osseux de Killer of Killers",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Honneur, Bad Blood et Enforcer"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "8dc8dd935d78a56b6b65594e8980051425186c3b0acee62a87a021d4cfb75dec",
+      "webpSha256": "a619384fbe510f3bd3b0ef541f77f0f9f9b0aa2061f631c5ae1158b00bf4af15",
+      "generatedAt": "2026-12-19T15:50:25.368Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-03": {
+      "file": "trophy/TRO-03.webp",
+      "title": "Crâne écholocateur",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v17/enemy-trophies/enemy-trophy-crane-echolocateur.webp",
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md#Le manteau osseux de Killer of Killers",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Honneur, Bad Blood et Enforcer"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "017a1fe5bca09a8f49428872204b0fc073f82ea4925543d5925d9fa25d0bfd90",
+      "webpSha256": "ea0656492702c5adb0b5f13477a17e1f3d28b14d457963a143152a046202bb7b",
+      "generatedAt": "2026-12-19T15:50:26.607Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-04": {
+      "file": "trophy/TRO-04.webp",
+      "title": "Mâchoire en scie",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v17/enemy-trophies/enemy-trophy-machoire-en-scie.webp",
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md#Le manteau osseux de Killer of Killers",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Honneur, Bad Blood et Enforcer"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "2d6b4795e57f0a7210dbaf0d30383e200d9a2ec0e7055a3379906c9002730793",
+      "webpSha256": "30c046cf7a8d48be398b21367ec57aa6627ea0e926aadd8e235d6dd182aa204d",
+      "generatedAt": "2026-12-19T15:50:37.204Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-05": {
+      "file": "trophy/TRO-05.webp",
+      "title": "Crâne du Quatza-Rij",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v17/enemy-trophies/enemy-trophy-double-machoire-fossilisee.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-02 — Le Quatza-Rij à trois",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-05 — Le Quatza-Rij seul"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "d4ab01c80bbfff489cdc912968730126456146f14844bf1b4eb6c880d5b6e38f",
+      "webpSha256": "c6f701673c2c84821e537a38ee9d6a40ba82e9d923f65518c7d997134d0fa703",
+      "generatedAt": "2026-12-19T15:50:37.879Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-06": {
+      "file": "trophy/TRO-06.webp",
+      "title": "Crâne d'un guerrier armé",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v14/hunter-kit/trophies/trophy-human-skull-spine-badlands.webp",
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md#Le manteau osseux de Killer of Killers",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Honneur, Bad Blood et Enforcer",
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Décision de relecture"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "e6a3e9f18c133599d9203e97d522414e6ec696f640f56e8c18f2ee037cdb188e",
+      "webpSha256": "9e1f1eff21770eb422de6796e36c70c06e7c763b490bc7ceea9e061fbefd92e8",
+      "generatedAt": "2026-12-19T15:50:48.051Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-07": {
+      "file": "trophy/TRO-07.webp",
+      "title": "Plaques d'unité",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v17/enemy-trophies/enemy-trophy-plaque-d-unite.webp",
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md#Le manteau osseux de Killer of Killers",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#Honneur, Bad Blood et Enforcer"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "6c5e0f0240942684dcb5f8b783deca88c3f4a7d6e490967a6ede0fbb39ad325d",
+      "webpSha256": "f714eacf00ef4f2b4f70d9f1f026fb57fb3812367a70617c6e643533bee08d17",
+      "generatedAt": "2026-12-19T15:50:49.345Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-08": {
+      "file": "trophy/TRO-08.webp",
+      "title": "Crâne de bête de ruche",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v16/franchise-trophies/franchise-comic-big-mama-xeno-warrior-skull-pair.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-04 — La pyramide des Kainde Amedha",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-07 — La reine"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "e74a1f4d08deb7b11a5ad2cc749e12c94d6299d06b8a4f7c901389bfd5b7f116",
+      "webpSha256": "ec623fc75b90a8f24098d765a387b84031076092ee613c93ba35413397444490",
+      "generatedAt": "2026-12-19T15:50:58.754Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-09": {
+      "file": "trophy/TRO-09.webp",
+      "title": "Crête de reine de ruche",
+      "family": "trophy",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-07 — La reine"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "c76566ba4c9b9318dc41b85b0c32f4ad0502180a081d43144a54c08754ba6ef6",
+      "webpSha256": "e7b30de64492673bff74afa5b02878852b9a0839578b195138fd463e01742e15",
+      "generatedAt": "2026-12-19T15:51:01.511Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "TRO-10": {
+      "file": "trophy/TRO-10.webp",
+      "title": "Masque brisé d'un Bad Blood",
+      "family": "trophy",
+      "counterpartOf": "public/game/assets/v16/franchise-trophies/franchise-kok-warlord-yautja-skull-mask.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#La voie Bad Blood",
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#La voie Enforcer"
+      ],
+      "model": "gpt-image-2.6-flare",
+      "quality": "high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "sourcePngSha256": "3841ef396b576365caafd6a4348c7bb89610a4141e9dbf22d58b0789cc6a022e",
+      "webpSha256": "1063c94abfb0b6dcbd33596befd8460d39a0f8b3222889f1695fed180b64fc71",
+      "generatedAt": "2026-12-19T15:51:09.555Z",
+      "attempts": 1,
+      "revision": null
+    },
+    "ILL-01": {
+      "file": "illu/ILL-01.webp",
+      "title": "Le camp du pack",
+      "family": "illu",
+      "counterpartOf": "public/game/cinematics/batch-01-20261105/arrival-ship-ground-wash-ruins.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-01 — Le pack"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "5a786f986d59917bcc9d58c95d48943af793e1dca2cb6994b2403368350a63ec",
+      "webpSha256": "19a01f1d561dfc9786c3e3ce001d4cf5538f70430c0858efdfc6175bf95cc187",
+      "generatedAt": "2026-12-19T16:00:32.811Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-02": {
+      "file": "illu/ILL-02.webp",
+      "title": "Le trio sur la piste du Quatza-Rij",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-02 — Le Quatza-Rij à trois"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "e73db98f29bfafffd0af3ef8d9012d7976bc206425b88443480fb3435abe5a38",
+      "webpSha256": "adf1768bef57b82c7102afb648405b48095cb5ff52144574c3f09ec0a013cf12",
+      "generatedAt": "2026-12-19T16:00:29.644Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-03": {
+      "file": "illu/ILL-03.webp",
+      "title": "La cérémonie du masque",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-03 — La cérémonie du masque"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "fcc9b9dbd07815a7ee4c134bbc09d7cb2c22e86dc3614826d10224935d56ac66",
+      "webpSha256": "0a7e1e20c3b576b46e403546e1f4610ba1b040888ff21ed7c70460d362487d53",
+      "generatedAt": "2026-12-19T16:00:39.854Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-04": {
+      "file": "illu/ILL-04.webp",
+      "title": "La pyramide sous la glace",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-04 — La pyramide des Kainde Amedha",
+        "docs/campagne/culture-yautja/EPREUVE_DE_BOUVETOYA.md"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "0522d94923c8e5a513246e8406edd285231fbc31f958459ae54d9a2a1c4f2ec7",
+      "webpSha256": "90fe1d04672e937bf5e2512ddba2fa23fb78b94a527f79183a7ecff617e83eae",
+      "generatedAt": "2026-12-19T16:02:04.270Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-05": {
+      "file": "illu/ILL-05.webp",
+      "title": "Le Quatza-Rij seul",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-05 — Le Quatza-Rij seul"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "5010a307f65ead039b85e4471d844e4823fb658c997071f5f7dff1910d7d4185",
+      "webpSha256": "e1323e81d843807c2043d9276f8d1394f8a015bea96765e77f3d636d2185ebf1",
+      "generatedAt": "2026-12-19T16:09:54.856Z",
+      "attempts": 3,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette; v2b: wording softened after a safety refusal (violence) of the v2 request"
+    },
+    "ILL-06": {
+      "file": "illu/ILL-06.webp",
+      "title": "Un Ancien reçoit le vainqueur du duel",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Un Ancien reçoit le vainqueur du duel"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "3563a9fd50f837bf20872dc33d1810e0002b89fb3166bc6918d1ff283e3e8894",
+      "webpSha256": "fb6a7993cbdf457f4f7faecea282496f68d97a8cd4f39428c815a6e0de1fa283",
+      "generatedAt": "2026-12-19T16:02:11.937Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-07": {
+      "file": "illu/ILL-07.webp",
+      "title": "La piste s'interrompt au bord de l'eau",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Une piste s’interrompt au bord d’eau"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "96c9bd9ae4db0604228b3cdc37ea0a96f72aa2590f2c600b1f0b6ecaa2fbd77d",
+      "webpSha256": "04227520f17cb1ccbc9cc47fdf4dc1ee6a25ef6898130e5c2fe057c44ace1993",
+      "generatedAt": "2026-12-19T16:02:16.212Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-08": {
+      "file": "illu/ILL-08.webp",
+      "title": "La chasseuse à la forge",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Une chasseuse entre à la forge avec une prothèse"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "948402429888f45e8d25218e015cc234509a1ea3f6d169922e6c8c06590b2bce",
+      "webpSha256": "63732dfe7d376c330ff6f99fffab99a6276f7fb3c732cf3cd731d054f46fd6ba",
+      "generatedAt": "2026-12-19T16:03:50.441Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette; v1 unmasked faces were human"
+    },
+    "ILL-09": {
+      "file": "illu/ILL-09.webp",
+      "title": "Le navire de clan",
+      "family": "illu",
+      "counterpartOf": "public/game/ships/v12/bullet-ship.webp",
+      "bibleRefs": [
+        "docs/campagne/BIBLE_DE_CAMPAGNE.md#L-09 — Navire de clan et guerre"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "492f3c7319d850f816a2d063658588b3afbcd7ff322ed713478f5c21ec78c076",
+      "webpSha256": "13026f6ee411b00d3be70b56ed46c9c5bd4656f8c93a685606dc5f4da74a6f78",
+      "generatedAt": "2026-12-19T16:03:43.531Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    },
+    "ILL-10": {
+      "file": "illu/ILL-10.webp",
+      "title": "Le rite du Puits de Résine",
+      "family": "illu",
+      "counterpartOf": null,
+      "bibleRefs": [
+        "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md#Visuels en jeu"
+      ],
+      "model": "gpt-image-2",
+      "quality": "high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "sourcePngSha256": "ea00b28e6eee472b9ad4783fbc371176e989e0102ce2140574fbac8f672f6a17",
+      "webpSha256": "a062ddf52e4a45170c40fae5668c85b0bddf7c5cbcc9be012cdaf3c870d60a6b",
+      "generatedAt": "2026-12-19T16:03:59.807Z",
+      "attempts": 2,
+      "revision": "v2: v1 hunters too close to the film mask/dreadlock silhouette"
+    }
+  }
+}

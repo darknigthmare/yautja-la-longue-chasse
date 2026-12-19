@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "c7c87d1198a7d4de689560c5d62559e90ec276bea7c643e18ce29defde6ad3a7",
+  "version": "019b0f224e4a95aaeaa495d7fda2e82b956d000a184bfeb0d57231baeddeb023",
   "entries": [
     {
       "id": "ui",
@@ -181,7 +181,14 @@
       "id": "mask-flash",
       "category": "sfx",
       "folder": "sfx/mask-flash",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/mask-flash/field.wav?v=7fb39908f158aae0",
+          "mime": "audio/wav",
+          "bytes": 8204,
+          "sha256": "7fb39908f158aae0026a745dbe2967889cf82aed874b44d52818749a8dcfaed3"
+        }
+      ],
       "fallback": "procedural"
     },
     {
@@ -377,28 +384,56 @@
       "id": "field-work",
       "category": "sfx",
       "folder": "sfx/field-work",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/field-work/field.wav?v=e6e3a332a09b623f",
+          "mime": "audio/wav",
+          "bytes": 9164,
+          "sha256": "e6e3a332a09b623fe7c6f03781e1a00d482097a1a2f5b8dd56e0add3faa7d20b"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "field-secure",
       "category": "sfx",
       "folder": "sfx/field-secure",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/field-secure/field.wav?v=bad01930094c766f",
+          "mime": "audio/wav",
+          "bytes": 13964,
+          "sha256": "bad01930094c766fb5bcf799d02a5ba4120fe08f213bc87997b401cd030e832a"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "canopy-grab",
       "category": "sfx",
       "folder": "sfx/canopy-grab",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/canopy-grab/field.wav?v=ff2c5a69d7c9d679",
+          "mime": "audio/wav",
+          "bytes": 11564,
+          "sha256": "ff2c5a69d7c9d679f33def4d8b9a7ac9bb4f365cb0059066d2ed52deb5f63588"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "canopy-release",
       "category": "sfx",
       "folder": "sfx/canopy-release",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/canopy-release/field.wav?v=8d95dda810d1baf8",
+          "mime": "audio/wav",
+          "bytes": 13004,
+          "sha256": "8d95dda810d1baf843bd541997387e1327469a2274c04b5715cda2d1e9a84988"
+        }
+      ],
       "fallback": "procedural"
     },
     {
@@ -433,147 +468,294 @@
       "id": "vacuum-step",
       "category": "sfx",
       "folder": "sfx/vacuum-step",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/vacuum-step/field.wav?v=9b03422a6c5bb0a1",
+          "mime": "audio/wav",
+          "bytes": 7724,
+          "sha256": "9b03422a6c5bb0a16956ab04a69fc51206592afb7d77beb11101378be9896e3d"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "vacuum-impact",
       "category": "sfx",
       "folder": "sfx/vacuum-impact",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/vacuum-impact/field.wav?v=c485c2424bfbad1b",
+          "mime": "audio/wav",
+          "bytes": 15404,
+          "sha256": "c485c2424bfbad1b75bc1c1604664a72d5f8ba56e1ed2b91a11b43aa093f4cd3"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "vacuum-energy",
       "category": "sfx",
       "folder": "sfx/vacuum-energy",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/vacuum-energy/field.wav?v=b9513ad10213a564",
+          "mime": "audio/wav",
+          "bytes": 12524,
+          "sha256": "b9513ad10213a5643d2e99e27d0a735109433d47b01d4d84b6b2a17416608372"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "vacuum-field-warning",
       "category": "sfx",
       "folder": "sfx/vacuum-field-warning",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/vacuum-field-warning/field.wav?v=56b0046477a67a18",
+          "mime": "audio/wav",
+          "bytes": 17324,
+          "sha256": "56b0046477a67a183c0ba4b16fa3b43ec95276ecabf56e1e8a9f7ddd6dffc15a"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "vacuum-field-active",
       "category": "sfx",
       "folder": "sfx/vacuum-field-active",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/vacuum-field-active/field.wav?v=44b2b30b31ed3f9a",
+          "mime": "audio/wav",
+          "bytes": 19724,
+          "sha256": "44b2b30b31ed3f9a003cc1980949452d6c03b2b20c062b994cd98e086592d6bc"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "vacuum-field-clear",
       "category": "sfx",
       "folder": "sfx/vacuum-field-clear",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/vacuum-field-clear/field.wav?v=1c893f0c9128b596",
+          "mime": "audio/wav",
+          "bytes": 17324,
+          "sha256": "1c893f0c9128b5967a1eee9cf80ff36370c1f9e40f1f19b1f5c1e8566d82d692"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-click-01",
       "category": "sfx",
       "folder": "sfx/yautja-click-01",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-click-01/field.wav?v=f874d82413fb827c",
+          "mime": "audio/wav",
+          "bytes": 52844,
+          "sha256": "f874d82413fb827cfcb9b84498378c6efae90198b7eba71dd15c054f761946f6"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-click-02",
       "category": "sfx",
       "folder": "sfx/yautja-click-02",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-click-02/field.wav?v=abd39b5ce7b7dba4",
+          "mime": "audio/wav",
+          "bytes": 52844,
+          "sha256": "abd39b5ce7b7dba424acf91192997449a84560e9dc313f3052c949d91d588d7f"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-click-03",
       "category": "sfx",
       "folder": "sfx/yautja-click-03",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-click-03/field.wav?v=bc42dcd5a722f148",
+          "mime": "audio/wav",
+          "bytes": 52844,
+          "sha256": "bc42dcd5a722f1484929a1772adf1bdf1d56371169010915752b03fb54fac6b9"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-growl-01",
       "category": "sfx",
       "folder": "sfx/yautja-growl-01",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-growl-01/field.wav?v=97358a1c8e423274",
+          "mime": "audio/wav",
+          "bytes": 76844,
+          "sha256": "97358a1c8e423274bb465b060ce8e8dfa9298f494fd7058aa076324bb82a5bbd"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-growl-02",
       "category": "sfx",
       "folder": "sfx/yautja-growl-02",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-growl-02/field.wav?v=41ae532de2a57d54",
+          "mime": "audio/wav",
+          "bytes": 76844,
+          "sha256": "41ae532de2a57d542a077d140572492bb159471cc79289c6d465bec19102be3c"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-growl-03",
       "category": "sfx",
       "folder": "sfx/yautja-growl-03",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-growl-03/field.wav?v=f4ca8240aa8b5ccc",
+          "mime": "audio/wav",
+          "bytes": 76844,
+          "sha256": "f4ca8240aa8b5ccc1aa42ec0d613a65d0561805d90989003777476f177ee065e"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-roar-01",
       "category": "sfx",
       "folder": "sfx/yautja-roar-01",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-roar-01/field.wav?v=a431302f81d3afbe",
+          "mime": "audio/wav",
+          "bytes": 100844,
+          "sha256": "a431302f81d3afbe1e8cbd00fc7cd962368134c7031faf02f33ba76ed700cf55"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-roar-02",
       "category": "sfx",
       "folder": "sfx/yautja-roar-02",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-roar-02/field.wav?v=acd430672f563da8",
+          "mime": "audio/wav",
+          "bytes": 100844,
+          "sha256": "acd430672f563da8a0a57cd0812fb7a1e7f440b637f43a5d50ecdf73f04dc11e"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-roar-03",
       "category": "sfx",
       "folder": "sfx/yautja-roar-03",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-roar-03/field.wav?v=6e7e93fbdef601a7",
+          "mime": "audio/wav",
+          "bytes": 100844,
+          "sha256": "6e7e93fbdef601a7411d2cc7c5622859646b0e713bb6782c93f8c302ef250f11"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-pain-01",
       "category": "sfx",
       "folder": "sfx/yautja-pain-01",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-pain-01/field.wav?v=74256aaa3deaf281",
+          "mime": "audio/wav",
+          "bytes": 36044,
+          "sha256": "74256aaa3deaf281de50336ab91545297f6f64b5b4b490003bf70a7e30fcaac3"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-pain-02",
       "category": "sfx",
       "folder": "sfx/yautja-pain-02",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-pain-02/field.wav?v=3ee4248e645c4e14",
+          "mime": "audio/wav",
+          "bytes": 36044,
+          "sha256": "3ee4248e645c4e1434d1cc79f2d09f5c8247b47334a1d991f49495ef807e6d01"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-pain-03",
       "category": "sfx",
       "folder": "sfx/yautja-pain-03",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-pain-03/field.wav?v=0314976a0ea3ebd1",
+          "mime": "audio/wav",
+          "bytes": 36044,
+          "sha256": "0314976a0ea3ebd1c5c60dbebc98069d1bfc4ab9b04e2eb5b7d55acc386d9b8c"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-breath-01",
       "category": "sfx",
       "folder": "sfx/yautja-breath-01",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-breath-01/field.wav?v=9128320984783bfd",
+          "mime": "audio/wav",
+          "bytes": 67244,
+          "sha256": "9128320984783bfdf216dc4f9473752e777c6ef605c42ded7a83b502a904bcf3"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-breath-02",
       "category": "sfx",
       "folder": "sfx/yautja-breath-02",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-breath-02/field.wav?v=a241e9739a5fb341",
+          "mime": "audio/wav",
+          "bytes": 67244,
+          "sha256": "a241e9739a5fb34165276ac3497e4381f90caf2903df4d76b8fae1d0b0faf4a8"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-breath-03",
       "category": "sfx",
       "folder": "sfx/yautja-breath-03",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-breath-03/field.wav?v=82d2b7bc44e673ed",
+          "mime": "audio/wav",
+          "bytes": 67244,
+          "sha256": "82d2b7bc44e673edf4696b077fc06953579f8fd2a4b658b407b46aad11f25759"
+        }
+      ],
       "fallback": "procedural"
     },
     {

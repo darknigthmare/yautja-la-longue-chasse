@@ -1,0 +1,964 @@
+{
+  "story": "ISLES-LOT-Q",
+  "startedAt": "2026-12-15T20:26:00.821Z",
+  "steps": [
+    {
+      "name": "q2a-dialogue-contexte-960",
+      "part": "2",
+      "read": {
+        "viewport": "960x540",
+        "story": [
+          {
+            "name": "scene",
+            "x": 426,
+            "y": 348,
+            "w": 356,
+            "h": 88,
+            "shown": true,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          }
+        ],
+        "cards": [
+          {
+            "name": "context-0",
+            "x": 12,
+            "y": 449,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1",
+            "x": 12,
+            "y": 480,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": [],
+        "clan": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "shown": false,
+          "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+        },
+        "armoury": null,
+        "labels": [],
+        "layerFound": true
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 426,
+            "y": 348,
+            "w": 356,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-doorway",
+            "x": 12,
+            "y": 449,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1:data-isles-hunt-read",
+            "x": 12,
+            "y": 480,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q2a-dialogue-contexte-960.png",
+      "bytes": 235967
+    },
+    {
+      "name": "q2b-dialogue-contexte-1280",
+      "part": "2",
+      "read": {
+        "viewport": "1280x720",
+        "story": [
+          {
+            "name": "scene",
+            "x": 506,
+            "y": 528,
+            "w": 516,
+            "h": 88,
+            "shown": true,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          }
+        ],
+        "cards": [
+          {
+            "name": "context-0",
+            "x": 12,
+            "y": 629,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1",
+            "x": 12,
+            "y": 660,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": [],
+        "clan": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "shown": false,
+          "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+        },
+        "armoury": null,
+        "labels": [],
+        "layerFound": true
+      },
+      "layout": {
+        "viewport": "1280x720",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 506,
+            "y": 528,
+            "w": 516,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesLe vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc./ passer"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-doorway",
+            "x": 12,
+            "y": 629,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1:data-isles-hunt-read",
+            "x": 12,
+            "y": 660,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q2b-dialogue-contexte-1280.png",
+      "bytes": 317677
+    },
+    {
+      "name": "q3a-tiroir-clan-ouvert",
+      "part": "3",
+      "read": {
+        "viewport": "960x540",
+        "story": [
+          {
+            "name": "scene",
+            "x": 426,
+            "y": 348,
+            "w": 356,
+            "h": 88,
+            "shown": true,
+            "text": "I-SC-01 · Arrivée aux ÎlesSœur-de-Pierre : « Bienvenue sur le terrain commun. Ici, aucun clan ne commande. »/ passer"
+          }
+        ],
+        "cards": [
+          {
+            "name": "context-0",
+            "x": 12,
+            "y": 449,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1",
+            "x": 12,
+            "y": 480,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": [],
+        "clan": {
+          "x": 558,
+          "y": 242,
+          "w": 326,
+          "h": 180,
+          "shown": true,
+          "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+        },
+        "armoury": null,
+        "labels": [],
+        "layerFound": true
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 426,
+            "y": 348,
+            "w": 356,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesSœur-de-Pierre : « Bienvenue sur le terrain commun. Ici, aucun clan ne commande. »/ passer"
+          },
+          {
+            "name": "armurerie-toggle",
+            "x": 795,
+            "y": 428,
+            "w": 89,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Armurerie"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-doorway",
+            "x": 12,
+            "y": 449,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1:data-isles-hunt-read",
+            "x": 12,
+            "y": 480,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q3a-tiroir-clan-ouvert.png",
+      "bytes": 228757
+    },
+    {
+      "name": "q3b-armurerie-ouverte-clan-masque",
+      "part": "3",
+      "read": {
+        "toggle": true,
+        "click": "ok",
+        "expanded": "true",
+        "viewport": "960x540",
+        "story": [
+          {
+            "name": "scene",
+            "x": 18,
+            "y": 348,
+            "w": 442,
+            "h": 88,
+            "shown": true,
+            "text": "I-SC-01 · Arrivée aux ÎlesSœur-de-Pierre : « Bienvenue sur le terrain commun. Ici, aucun clan ne commande. »/ passer"
+          }
+        ],
+        "cards": [
+          {
+            "name": "context-0",
+            "x": 12,
+            "y": 449,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1",
+            "x": 12,
+            "y": 480,
+            "w": 200,
+            "h": 28,
+            "shown": true,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": [],
+        "clan": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "shown": false,
+          "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+        },
+        "armoury": {
+          "x": 478,
+          "y": 64,
+          "w": 470,
+          "h": 336,
+          "shown": true,
+          "text": "Armurerie et échangesFermerOs 0 · cuir 0 · composants 0. Aucune monnaie : les clans échangent des matériaux et se doivent des faveurs.Rejoignez un repaire décou"
+        },
+        "labels": [],
+        "layerFound": true
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 18,
+            "y": 348,
+            "w": 442,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-01 · Arrivée aux ÎlesSœur-de-Pierre : « Bienvenue sur le terrain commun. Ici, aucun clan ne commande. »/ passer"
+          },
+          {
+            "name": "armurerie",
+            "x": 478,
+            "y": 64,
+            "w": 470,
+            "h": 336,
+            "clipped": true,
+            "offscreen": false,
+            "text": "Armurerie et échangesFermerOs 0 · cuir 0 · composants 0. Aucune monnaie : les clans échangent des matériaux et se doivent des faveurs.Rejoignez un repaire découvert : la forge, la soute du vaisseau et les émissaires des clans s’y trouvent.Pièces portéesBrassard : rienCeinture : rienÉpaulière : rienC"
+          },
+          {
+            "name": "armurerie-toggle",
+            "x": 795,
+            "y": 428,
+            "w": 89,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Armurerie"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 223,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · jungle · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-doorway",
+            "x": 12,
+            "y": 449,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G entrer : Porte · cabane"
+          },
+          {
+            "name": "context-1:data-isles-hunt-read",
+            "x": 12,
+            "y": 480,
+            "w": 200,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G lire les contrats gravés ici"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q3b-armurerie-ouverte-clan-masque.png",
+      "bytes": 220897
+    },
+    {
+      "name": "q1-interieur-genere-1",
+      "part": "1",
+      "read": {
+        "entrance": {
+          "place": "interieur-genere:8013:10804",
+          "kind": "interior",
+          "label": "Porte · cabane",
+          "x": 32053,
+          "z": 43217
+        },
+        "door": true,
+        "inside": {
+          "placeId": "interieur-genere:8013:10804",
+          "kind": "interior",
+          "entrance": {
+            "x": 32053,
+            "z": 43217
+          }
+        },
+        "origin": {
+          "placeId": "interieur-genere:8013:10804",
+          "origin": "genere",
+          "source": "interieur-genere",
+          "detail": "LD4 : type tiré du programme du lieu, plan tiré de la graine de la porte",
+          "inside": true,
+          "kind": "interior"
+        },
+        "placeChip": "Verdant · intérieur · 9.1 L’autel yautja",
+        "heap": {
+          "usedMB": 188,
+          "totalMB": 245
+        }
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 236,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Verdant · intérieur · 9.1 L’autel yautja"
+          },
+          {
+            "name": "context-0:data-isles-doorway",
+            "x": 12,
+            "y": 480,
+            "w": 260,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "G sortir"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q1-interieur-genere-1.png",
+      "bytes": 179702
+    },
+    {
+      "name": "q5-affuts-maple-hollow",
+      "part": "5",
+      "read": {
+        "town": {
+          "label": "Maple Hollow, zone résidentielle",
+          "x": 17201,
+          "z": 17201
+        },
+        "perchesNear": 1,
+        "kinds": [
+          "affut"
+        ],
+        "chasse23": {
+          "id": "chasse-2.3",
+          "x": 17301,
+          "z": 17373,
+          "distanceToHunter": 198.4,
+          "distanceToTown": 198,
+          "tiles": [
+            "grass",
+            "grass"
+          ]
+        },
+        "checked": [
+          {
+            "id": "chasse-2.3",
+            "x": 17301,
+            "z": 17373,
+            "distanceToHunter": 198.4,
+            "distanceToTown": 198,
+            "tiles": [
+              "grass",
+              "grass"
+            ]
+          }
+        ],
+        "bad": []
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "scene",
+            "x": 426,
+            "y": 348,
+            "w": 356,
+            "h": 88,
+            "clipped": false,
+            "offscreen": false,
+            "text": "I-SC-02 · Le cordonVoix du vaisseau (glyphes) : « Détection humaine. Repli. »/ passer"
+          },
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 393,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 400,
+            "w": 300,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-hud-context",
+            "x": 12,
+            "y": 431,
+            "w": 300,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          },
+          {
+            "name": "context-2:data-isles-hud-context",
+            "x": 12,
+            "y": 463,
+            "w": 300,
+            "h": 45,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 1 min"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q5-affuts-maple-hollow.png",
+      "bytes": 141556
+    },
+    {
+      "name": "q4-marqueurs-bord-ecran",
+      "part": "4",
+      "read": {
+        "labels": []
+      },
+      "layout": {
+        "viewport": "960x540",
+        "vision": "normal",
+        "boxes": [
+          {
+            "name": "place",
+            "x": 382,
+            "y": 13,
+            "w": 393,
+            "h": 25,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Hollowpine · forêt de pins · 2.3 Maple Hollow, zone résidentielle"
+          },
+          {
+            "name": "context-0:data-isles-events",
+            "x": 12,
+            "y": 400,
+            "w": 440,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "En cours : battue de Hollowpine"
+          },
+          {
+            "name": "context-1:data-isles-hud-context",
+            "x": 12,
+            "y": 431,
+            "w": 440,
+            "h": 28,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+          },
+          {
+            "name": "context-2:data-isles-hud-context",
+            "x": 12,
+            "y": 463,
+            "w": 440,
+            "h": 45,
+            "clipped": false,
+            "offscreen": false,
+            "text": "Arrêt Maple Hollow, zone résidentielle · 7 m · bus vers 2.5 dans 1 min"
+          }
+        ],
+        "overlaps": []
+      },
+      "file": "q4-marqueurs-bord-ecran.png",
+      "bytes": 135075
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (logiciel) : temps et tas JS indicatifs seulement, pas une mesure de performance joueur. Crochets QA existants (window.__islesV1) et touches/clics du joueur.",
+  "perf": {
+    "worldReadyMs": 987,
+    "heapAtReady": {
+      "usedMB": 167,
+      "totalMB": 207
+    },
+    "cdpHeapAtReady": {
+      "usedMB": 65,
+      "totalMB": 132
+    },
+    "timing": {
+      "support": 1.8000000002793968,
+      "road": 194.00000000046566,
+      "vehicles": 204.5,
+      "fauna": 29.999999998137355,
+      "ecosystemeV2": 474.40000000037253,
+      "people": 490.3999999994412,
+      "residents": 1.5,
+      "simulate": 905.8000000002794,
+      "steps": 106,
+      "render": 1406.5000000004657
+    },
+    "heapAtEnd": {
+      "usedMB": 173,
+      "totalMB": 245
+    },
+    "cdpHeapAtEnd": {
+      "usedMB": 109,
+      "totalMB": 172
+    }
+  },
+  "storySamples": [
+    {
+      "t": 0,
+      "viewport": "960x540",
+      "story": [
+        "scene@426,348 356x88"
+      ],
+      "cards": [
+        "12,449 200x28 G entrer : Porte · cabane",
+        "12,480 200x28 G lire les contrats gravés ici"
+      ],
+      "overlaps": []
+    },
+    {
+      "t": 1,
+      "viewport": "960x540",
+      "story": [
+        "scene@426,348 356x88"
+      ],
+      "cards": [
+        "12,449 200x28 G entrer : Porte · cabane",
+        "12,480 200x28 G lire les contrats gravés ici"
+      ],
+      "overlaps": []
+    },
+    {
+      "t": 2,
+      "viewport": "960x540",
+      "story": [
+        "scene@426,348 356x88"
+      ],
+      "cards": [
+        "12,449 200x28 G entrer : Porte · cabane",
+        "12,480 200x28 G lire les contrats gravés ici"
+      ],
+      "overlaps": []
+    },
+    {
+      "t": 3,
+      "viewport": "960x540",
+      "story": [
+        "scene@426,348 356x88"
+      ],
+      "cards": [
+        "12,449 200x28 G entrer : Porte · cabane",
+        "12,480 200x28 G lire les contrats gravés ici"
+      ],
+      "overlaps": []
+    },
+    {
+      "t": 4,
+      "viewport": "960x540",
+      "story": [
+        "scene@426,348 356x88"
+      ],
+      "cards": [
+        "12,449 200x28 G entrer : Porte · cabane",
+        "12,480 200x28 G lire les contrats gravés ici"
+      ],
+      "overlaps": []
+    },
+    {
+      "t": 5,
+      "viewport": "960x540",
+      "story": [
+        "scene@426,348 356x88"
+      ],
+      "cards": [
+        "12,449 200x28 G entrer : Porte · cabane",
+        "12,480 200x28 G lire les contrats gravés ici"
+      ],
+      "overlaps": []
+    }
+  ],
+  "clanAfterArmouryClosed": {
+    "x": 558,
+    "y": 242,
+    "w": 326,
+    "h": 180,
+    "shown": true,
+    "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+  },
+  "entrances": {
+    "total": 113,
+    "generated": 49,
+    "sample": [
+      {
+        "place": "interieur-genere:2460:6175",
+        "kind": "interior",
+        "label": "Porte · casemate",
+        "x": 9863,
+        "z": 24683
+      },
+      {
+        "place": "interieur-genere:3044:5417",
+        "kind": "interior",
+        "label": "Porte · maison",
+        "x": 12181,
+        "z": 21663
+      },
+      {
+        "place": "interieur-genere:2285:10199",
+        "kind": "interior",
+        "label": "Porte · restaurant",
+        "x": 9169,
+        "z": 40855
+      },
+      {
+        "place": "interieur-genere:2255:8810",
+        "kind": "interior",
+        "label": "Porte · commerce",
+        "x": 9017,
+        "z": 35233
+      },
+      {
+        "place": "interieur-genere:2935:7815",
+        "kind": "interior",
+        "label": "Porte · atelier",
+        "x": 11851,
+        "z": 31341
+      },
+      {
+        "place": "interieur-genere:1203:9403",
+        "kind": "interior",
+        "label": "Porte · hangar",
+        "x": 4873,
+        "z": 37495
+      }
+    ]
+  },
+  "mapleStory": {
+    "960": {
+      "viewport": "960x540",
+      "story": [
+        {
+          "name": "scene",
+          "x": 426,
+          "y": 348,
+          "w": 356,
+          "h": 88,
+          "shown": true,
+          "text": "I-SC-02 · Le cordonLe vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge./ passer"
+        }
+      ],
+      "cards": [
+        {
+          "name": "context-0",
+          "x": 12,
+          "y": 400,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "En cours : battue de Hollowpine"
+        },
+        {
+          "name": "context-1",
+          "x": 12,
+          "y": 431,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+        },
+        {
+          "name": "context-2",
+          "x": 12,
+          "y": 463,
+          "w": 300,
+          "h": 45,
+          "shown": true,
+          "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 1 min"
+        }
+      ],
+      "overlaps": [],
+      "clan": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "shown": false,
+        "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+      },
+      "armoury": null,
+      "labels": [],
+      "layerFound": true
+    },
+    "1280": {
+      "viewport": "1280x720",
+      "story": [
+        {
+          "name": "scene",
+          "x": 531,
+          "y": 547,
+          "w": 467,
+          "h": 69,
+          "shown": true,
+          "text": "I-SC-02 · Le cordonLe vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge./ passer"
+        }
+      ],
+      "cards": [
+        {
+          "name": "context-0",
+          "x": 12,
+          "y": 580,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "En cours : battue de Hollowpine"
+        },
+        {
+          "name": "context-1",
+          "x": 12,
+          "y": 611,
+          "w": 300,
+          "h": 28,
+          "shown": true,
+          "text": "Cordon d’ARGOS · étape 1/6 · île fermée"
+        },
+        {
+          "name": "context-2",
+          "x": 12,
+          "y": 643,
+          "w": 300,
+          "h": 45,
+          "shown": true,
+          "text": "Arrêt Maple Hollow, zone résidentielle · 1 m · bus vers 2.5 dans 1 min"
+        }
+      ],
+      "overlaps": [],
+      "clan": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "shown": false,
+        "text": "Saison · L’ouragan (Saltmarsh) · 23 novembre 2026 – 18 janvier 2027 · contrats 0/10 · honneur de saison 0Du clan · fautes 0/3. grappinVaisseau · en veille · Y l"
+      },
+      "armoury": null,
+      "labels": [],
+      "layerFound": true
+    }
+  },
+  "labels": {
+    "sampled": 0,
+    "outside": [],
+    "leftmost": []
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png"
+  ]
+}

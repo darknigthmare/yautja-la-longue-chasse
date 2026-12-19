@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "source": "docs/ISLES_DECISIONS_DESIGN_20261215.md, IA2 et IA3 (lot F). Les réactions elles-mêmes (durées, appels, poids par caractère et par stimulus) restent celles de la section `reactions` de islesResidentsV1.json ; ce fichier les regroupe en quatre modes et règle la mémoire des zones.",
+  "modes": {
+    "fuir": {"label": "fuit", "reactions": ["fuir", "crier", "proteger", "courir-vers-adulte"], "escorts": true},
+    "se-cacher": {"label": "se cache", "reactions": ["se-cacher"], "escorts": true, "coverMeters": 14, "coverTries": 10},
+    "alerter": {"label": "appelle les autorités", "reactions": ["appeler", "filmer", "secourir", "observer"], "escorts": false},
+    "figer": {"label": "reste figé, paniqué", "reactions": ["se-figer", "se-rendre", "s-evanouir", "nier", "pleurer", "tenir-tete"], "escorts": false}
+  },
+  "after": "fuir",
+  "callDelaySeconds": [4, 9],
+  "stimuli": {
+    "note": "ce qui est perçu → stimulus de islesResidentsV1.json ; l'ordre est la priorité quand plusieurs choses arrivent ensemble",
+    "order": ["corps", "tir", "chasseur-camoufle", "chasseur-vu", "cri"]
+  },
+  "temperamentFallback": "metier",
+  "escort": {"meters": 10, "keepMeters": 1.6, "speedFactor": 1.25},
+  "memory": {
+    "max": 100,
+    "decayDays": 3,
+    "forgetBelow": 1,
+    "incidents": {
+      "signalement": {"gain": 12, "cooldownMinutes": 5},
+      "panique": {"gain": 6, "cooldownMinutes": 3},
+      "tir": {"gain": 8, "cooldownMinutes": 2},
+      "civil-tue": {"gain": 45, "cooldownMinutes": 0},
+      "arme-tue": {"gain": 30, "cooldownMinutes": 0},
+      "enfant-effraye": {"gain": 40, "cooldownMinutes": 10},
+      "zone-interdite": {"gain": 15, "cooldownMinutes": 30}
+    },
+    "tiers": [
+      {"id": "calme", "label": "calme", "from": 0,
+        "effects": {"reportSecondsFactor": 1, "alertDecayFactor": 1, "callDelayFactor": 1, "civilianFactor": 1, "nightCivilianFactor": 1, "patrols": 0,
+          "modeBias": {}}},
+      {"id": "mefiante", "label": "méfiante", "from": 20,
+        "effects": {"reportSecondsFactor": 0.8, "alertDecayFactor": 1.3, "callDelayFactor": 0.8, "civilianFactor": 0.9, "nightCivilianFactor": 0.75, "patrols": 1,
+          "modeBias": {"alerter": 1.4, "fuir": 1.2, "figer": 0.8}}},
+      {"id": "tendue", "label": "sur ses gardes", "from": 45,
+        "effects": {"reportSecondsFactor": 0.6, "alertDecayFactor": 1.6, "callDelayFactor": 0.6, "civilianFactor": 0.75, "nightCivilianFactor": 0.5, "patrols": 2,
+          "modeBias": {"alerter": 1.8, "fuir": 1.3, "se-cacher": 1.2, "figer": 0.6}}},
+      {"id": "couvre-feu", "label": "sous couvre-feu", "from": 75,
+        "effects": {"reportSecondsFactor": 0.5, "alertDecayFactor": 2, "callDelayFactor": 0.5, "civilianFactor": 0.6, "nightCivilianFactor": 0.2, "patrols": 3,
+          "modeBias": {"alerter": 2.2, "se-cacher": 1.5, "fuir": 1.3, "figer": 0.5}}}
+    ],
+    "patrolTypeByService": {"police": "policier", "armee": "militaire"}
+  }
+}

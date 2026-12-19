@@ -1,0 +1,82 @@
+{
+  "story": "ISLES-LOT-C",
+  "date": "2026-12-15",
+  "scenes": [
+    {
+      "name": "conduites",
+      "rows": [
+        {
+          "id": "roi-de-verdant",
+          "phase": "bond",
+          "temper": "hunter",
+          "state": "alert",
+          "distance": 10.8
+        },
+        {
+          "id": "hales-pride",
+          "phase": "charge",
+          "temper": "hunter",
+          "state": "alert",
+          "distance": 9.8
+        },
+        {
+          "id": "seize-cors",
+          "phase": "broute",
+          "temper": "flee",
+          "state": "flee",
+          "distance": 35.6
+        },
+        {
+          "id": "solitaire-des-garrigues",
+          "phase": "fouille",
+          "temper": "charge-when-hurt",
+          "state": "rest",
+          "distance": 10.8
+        },
+        {
+          "id": "molosse-de-l-abattoir",
+          "phase": "aboie",
+          "temper": "charge-when-hurt",
+          "state": "alert",
+          "distance": 14.3
+        }
+      ]
+    },
+    {
+      "name": "memoire",
+      "fresh": {
+        "phase": "affut",
+        "temper": "ambush"
+      },
+      "veteran": {
+        "phase": "piege",
+        "temper": "hunter",
+        "trap": {
+          "x": 313,
+          "z": 276,
+          "sprung": false,
+          "time": 3.2000000000000015
+        }
+      },
+      "notes": [
+        "Roi-de-Verdant te reconnaît : 4 rencontre(s).",
+        "Une piste trop nette… Roi-de-Verdant t’attend sur ton chemin."
+      ]
+    },
+    {
+      "name": "rupture",
+      "fresh": {
+        "phase": "charge",
+        "temper": "hunter",
+        "distance": 2
+      },
+      "veteran": {
+        "phase": "rompt",
+        "temper": "flee",
+        "distance": 14.6
+      }
+    }
+  ],
+  "errors": [],
+  "note": "Terrain d’essai plat, rendu SwiftShader ; IA réelle de la faune et du lot C."
+}

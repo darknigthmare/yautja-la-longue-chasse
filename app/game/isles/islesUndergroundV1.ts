@@ -25,6 +25,18 @@ export interface IslesUndergroundPlaceV1 {
   layout?: Record<string, unknown>;
 }
 
+/** Words that keep an interior "souterrain" in the place banner: a bunker, a cellar or an underground car park is below ground. */
+const ISLES_UNDERGROUND_BELOW_WORDS_V1 = /souterrain|bunker|sous-sol|cave\b|parking/i;
+
+/**
+ * Word shown as the biome in the place banner inside a place: "intérieur" for the inside of a building on the surface
+ * (a school, a lodge, a shop), "souterrain" for caves, lava tunnels, the metro, and interiors that are below ground.
+ * Recette des lots 15/12/2026, défaut 2 : le lycée de Hollowpine affichait « souterrain ».
+ */
+export function islesUndergroundBiomeLabelV1(place: Pick<IslesUndergroundPlaceV1, "kind" | "label">): "intérieur" | "souterrain" {
+  return place.kind === "interior" && !ISLES_UNDERGROUND_BELOW_WORDS_V1.test(place.label) ? "intérieur" : "souterrain";
+}
+
 /** A generator: the tile of a place at (u, v), or null for solid rock (outside its rooms and passages). */
 export type IslesUndergroundTileFnV1 = (place: IslesUndergroundPlaceV1, u: number, v: number, seed: number) => IslesWorldTileV1 | null;
 

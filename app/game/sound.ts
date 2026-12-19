@@ -214,6 +214,7 @@ export class GameAudio {
   /** Dedicated owned voice, with receipts driven by the existing AudioContext clock. */
   createYautjaVocalChannel(): YautjaVocalAudio {
     const voice = new YautjaVocalAudio({
+      sampleHash: id => this.fileAudio.recordedSfxHash(id),
       graph: () => this.readyTime() === null || !this.context || !this.effects ? null : { context: this.context, effects: this.effects },
       unlock: () => this.unlock(),
       sample: id => this.fileAudio.getRecordedSfx(id),
@@ -676,6 +677,7 @@ export class GameAudio {
   }
 
   private vacuumFieldCue(id: "vacuum-field-warning" | "vacuum-field-active" | "vacuum-field-clear"): void {
+    if (this.fileAudio.playSfx(id)) return;
     const now = this.readyTime();
     if (now === null) return;
     const notes = id === "vacuum-field-warning" ? [385, 510] : id === "vacuum-field-clear" ? [340, 255] : [145, 92];
@@ -688,6 +690,7 @@ export class GameAudio {
 
   /** Contact transmitted through the suit and signals generated inside its display. */
   private vacuumSuitCue(id: "vacuum-step" | "vacuum-impact" | "vacuum-energy"): void {
+    if (this.fileAudio.playSfx(id)) return;
     const now = this.readyTime();
     if (now === null) return;
     if (id === "vacuum-energy") {

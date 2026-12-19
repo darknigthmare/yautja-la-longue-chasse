@@ -1212,6 +1212,11 @@ test('Silex and Rhazor earn separate agreements, habitats and unique field ident
   assert.equal(hound.name, 'Silex');
   assert.equal(houndRules.houndAptitudeV147(hound.catalogueId), 'guard');
   assert.equal(houndKennel.activeKennelHoundV147(save, carrier), null);
+  const aboard = (campaign, shipId) => qa.render('app/game/HoundDepartureV147.tsx', { save: campaign, shipId });
+  assert.match(aboard(save, SHIP), /data-hound-departure-v147="ready"/);
+  assert.match(aboard(save, SHIP), /Silex · Gardien/);
+  assert.match(aboard(save, carrier), /data-hound-departure-v147="unavailable"/);
+  assert.doesNotMatch(aboard(save, carrier), /peut partir|<button/);
 
   save = pilot(save, 'rhazor');
   assert.equal(residence.companionRecruitmentDefinition('rhazor').missionId, 'ice-cryostalker');
@@ -1248,12 +1253,21 @@ test('Silex and Rhazor earn separate agreements, habitats and unique field ident
   save = { ...save, houndsV147: houndRules.woundHoundV147(save.houndsV147, hound.id, '2026-11-08T11:00:00.000Z').state };
   assert.equal(houndKennel.activeKennelHoundV147(save, carrier), null);
   assert.equal(presence(save, largeHost)[0].availability, 'recovering');
+  const prior = JSON.stringify(save);
+  assert.match(aboard(save, carrier), /data-hound-departure-v147="wounded"/);
+  assert.match(aboard(save, carrier), /Soins gratuits sur place pour Rhazor/);
+  assert.match(aboard(save, SHIP), /data-hound-departure-v147="unavailable"/);
+  assert.doesNotMatch(aboard(save, SHIP), /Soins gratuits|peut partir/);
+  assert.equal(rosterAction(save, { type: 'heal', houndId: hound.id }, SHIP).ok, false);
+  assert.equal(JSON.stringify(save), prior, 'reading a departure never changes the chosen dog or its habitat');
   const care = rosterAction(save, { type: 'heal', houndId: hound.id }, carrier);
   assert(care.ok);
   save = { ...save, houndsV147: houndRules.killHoundV147(care.houndsV147, hound.id, '2026-11-08T12:00:00.000Z').state };
   assert.equal(presence(save, largeHost)[0].avatarVisible, false);
   assert.equal(houndKennel.activeKennelHoundV147(save, carrier), null);
   assert.equal(houndKennel.kennelCandidatesV147(save.houndsV147).find(entry => entry.id === 'rhazor').status, 'fallen');
+  assert.match(aboard(save, carrier), /Aucun chien choisi/);
+  assert.doesNotMatch(aboard(save, carrier), /Rhazor|Silex|peut partir/);
   assert.equal(rosterAction(save, actionFor('rhazor'), carrier).ok, false);
   assert.equal(save.houndsV147.hounds.length, 2);
 });

@@ -91,9 +91,9 @@ export function homeworldRoutePlanV98(save: SaveGame, origin: HomeworldRouteOrig
       if (!addInterior(currentRoom, origin.actor, 'exit', 'exit')) return refusal('unavailable', 'Aucun passage sûr vers la sortie. Rejoins le couloir et recalcule.');
       exteriorFrom = homeworldBuildingDoorwayV64(currentBuilding).approach;
     }
-    // Exterior people/objects are solid. The same +55 public approach used by
-    // runtime proximity reaches them without placing the hunter at their centre.
-    const approach = !target.buildingId && target.category !== 'region' ? { x: target.position.x, y: target.position.y + 55 } : target.position;
+    // Side counters use a dedicated public approach, clear of the attendant.
+    const approach = target.approach ?? (!target.buildingId && target.category !== 'region'
+      ? { x: target.position.x, y: target.position.y + 55 } : target.position);
     const world = worldRoute({ levelId: origin.levelId, point: exteriorFrom }, { levelId: target.levelId, point: approach });
     if (world.status !== 'reachable') return refusal('unavailable', 'Aucun passage sûr calculé. Rejoins une rue ou un palier et recalcule.');
     for (let index = 0; index < world.segments.length; index++) {
@@ -106,7 +106,7 @@ export function homeworldRoutePlanV98(save: SaveGame, origin: HomeworldRouteOrig
         stages.push({ levelId: segment.levelId, interiorId: null, points: segment.points.map(point => ({ ...point })), distance: segment.distance, kind: 'connector', radius: 28,
           connectorId: connector.id, nextLevelId: end.levelId,
           instruction: `${connector.kind === 'lift' ? 'Interagis pour appeler la cabine ou embarquer' : 'Interagis pour emprunter le passage'} : ${connector.name} → ${end.levelId}.` });
-      } else stages.push({ levelId: segment.levelId, interiorId: null, points: segment.points.map(point => ({ ...point })), distance: segment.distance, kind: target.buildingId ? 'enter' : 'interact', radius: 24,
+      } else stages.push({ levelId: segment.levelId, interiorId: null, points: segment.points.map(point => ({ ...point })), distance: segment.distance, kind: target.buildingId ? 'enter' : 'interact', radius: target.approach ? 8 : 24,
         instruction: target.buildingId ? 'À la porte éclairée, interagis pour entrer.' : target.category === 'region' ? 'Au seuil, interagis pour demander le passage.' : 'Interagis sur place pour consulter ce poste.' });
     }
     if (target.buildingId && target.pointId) {

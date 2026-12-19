@@ -6,6 +6,7 @@ import {HOMEWORLD_BUILDINGS_V77,HOMEWORLD_POINTS_V77,HOMEWORLD_DISTRICTS_V77,HOM
 import {homeworldBuildingDoorwayV64} from './homeworldGeometryV64';
 import {homeworldInteriorForPointV64,homeworldInteriorForBuildingV64} from './homeworldInteriorsV64';
 import {homeworldLandmarkLabel,homeworldRegionNames,yautjaLocalLabel} from './yautjaPlaceNames';
+import { HOMEWORLD_CAPITAL_POSTS_V115 } from './homeworldCapitalPopulationV115';
 import {homeworldWayfindingDestinationsV75} from './homeworldWayfindingV75';
 
 export interface HomeworldAtlasLandmarkV83 {
@@ -14,6 +15,8 @@ export interface HomeworldAtlasLandmarkV83 {
  readonly buildingId:string|null;readonly pointId:string|null;readonly regionId:string|null;
  readonly position:{readonly x:number;readonly y:number};readonly access:'open'|'restricted'|'locked';
  readonly reason:string;readonly keywords:readonly string[];
+ /** Side approach when the public counter is not directly below the attendant. */
+ readonly approach?: {readonly x:number; readonly y:number};
 }
 
 /** V75 supplies narrative visibility/descriptions ONLY. Every physical point
@@ -60,7 +63,16 @@ export function homeworldAtlasLandmarksV83(save?:SaveGame):readonly HomeworldAtl
   ...HOMEWORLD_CARGO_V108.racks.map(r=>({id:'cargo-rack-'+r.id+'-v108',label:r.label,detail:'Rangement compatible avec la largeur du lot.',levelId:'0' as const,district:district('port'),category:'service' as const,buildingId:null,pointId:null,regionId:null,position:{x:r.stand.x,y:r.stand.y-55},access:'open' as const,reason:'Le guide conduit au rack ; porte et range le lot sur place.',keywords:['cargaison','rack','rangement']})),
   {id:HOMEWORLD_CARGO_V108.depot.id,label:HOMEWORLD_CARGO_V108.depot.label,detail:'Destination du lot large après autorisation explicite.',levelId:'0',district:district('port'),category:'service',buildingId:null,pointId:null,regionId:null,position:{x:HOMEWORLD_CARGO_V108.depot.stand.x,y:HOMEWORLD_CARGO_V108.depot.stand.y-55},access:'open',reason:'Un repère ne donne ni consentement ni livraison.',keywords:['cargaison','dépôt','large']},
  ]:[];
- return[...points,...buildings,...archive,...comparison,...cargo];
+ const kennel: HomeworldAtlasLandmarkV83[] = HOMEWORLD_CAPITAL_POSTS_V115
+  .filter(post => post.variantRole === 'kennel-handler')
+  .map(post => ({
+   id: post.id, label: post.label, detail: 'Chenil des Pisteurs · CITY-28.',
+   levelId: post.levelId, district: district(post.districtId), category: 'service',
+   buildingId: null, pointId: null, regionId: null, position: post.point, approach: post.approach,
+   access: 'open', reason: 'Parle au personnel sur place pour adopter, choisir ou soigner un chien.',
+   keywords: ['chenil', 'chiens', 'soins', 'adoption', 'compagnons', 'pisteurs'],
+  }));
+ return[...points,...buildings,...archive,...comparison,...cargo,...kennel];
 }
 
 /** Accept IDs from old NPC advice, direct points and the current register.

@@ -175,8 +175,11 @@ try{
   const state=page=>page.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor(),vision:q.vision(),paused:q.paused(),seconds:q.seconds(),face:q.face(),mask:q.mask(),leap:q.leap(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),room:q.room(),localRoom:q.localRoom(),clock:q.roomClock(),field:q.fieldView(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing()};});
   const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
   const shot=async(page,name,nativeId)=>{const captured=await captureIslesPNGWithCostV272(page,nativeId);assert.ok(captured.image);const bytes=Buffer.from(captured.image.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);const {image,...cost}=captured;report.captures.push({file:name+'.png',sha256:sha(bytes),...cost});captureNeedsUpdate=true;return bytes;};
+  // Joining mounts the scene synchronously; it does not navigate. Playwright's default post-click
+  // epilogue is a renderer round trip that waits out that boot (locally ~5 s of the ~6 s to ready;
+  // over 45 s on CI rejoin). The click returns once dispatched; boot keeps its 240 s readiness wait.
   const join=async(page,name,code='K7M2QX')=>{
-    await page.locator('[data-isles-room-name]').fill(name);await page.locator('[data-isles-room-code]').fill(code);await page.locator('[data-isles-room-join]').click();
+    await page.locator('[data-isles-room-name]').fill(name);await page.locator('[data-isles-room-code]').fill(code);await page.locator('[data-isles-room-join]').click({noWaitAfter:true});
     await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.room()?.status==='open',null,{timeout:240000});await focus(page);
   };
   const waitPeer=async page=>{await page.waitForFunction(()=>window.__islesV1.stats().nativeRemoteReady===1,null,{timeout:240000});const s=await state(page);assert.equal(s.stats.nativeRemoteMissing,0);assert.equal(s.stats.hunterMissing,0);return s;};
@@ -191,7 +194,12 @@ try{
     assert.equal(cleanup.audio.closed,true);assert.equal(cleanup.audio.slots,0);assert.equal(cleanup.audio.channels,0);assert.equal(cleanup.audio.active,0);assert.equal(cleanup.campaignUnchanged,true);
   };
   const audioReady=async page=>{await awaitRecentIslesUpdateV272([page]);await page.waitForFunction(()=>window.__islesV1.remoteAudio().peers.some(p=>p.ready)&&window.__islesV1.remotePresentation().peers[0]?.view?.fresh);};
-  const voiceActive=(page,cue)=>page.waitForFunction(cue=>window.__islesV1.remoteAudio().peers.some(p=>p.cue===cue&&p.age!==null)&&window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.vocalCue===cue&&v.vocalAge!==null),cue);
+  // A remote roar can end within one slow SwiftShader frame (CI: active on one completed render,
+  // ended on the next ~1.1 s later), so a separate readback after this wait could see the voice
+  // already finished. The asserted face/audio state is the same snapshot that satisfied the wait;
+  // the predicate and the page's default bound are unchanged.
+  const voiceActive=async(page,cue)=>(await page.waitForFunction(cue=>{const q=window.__islesV1,audio=q.remoteAudio();
+    return audio.peers.some(p=>p.cue===cue&&p.age!==null)&&q.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.vocalCue===cue&&v.vocalAge!==null)?{face:q.face(),audio}:null;},cue)).jsonValue();
   await join(a,'Classique cuivre');await join(b,'Feral turquoise');await focus(a);await focus(b);
   await waitPeer(a);await waitPeer(b);await settle();
   const identities=await Promise.all(pages.map(page=>page.evaluate(()=>({local:window.__islesV1.nativeAppearance(),remote:window.__islesV1.remotePresentation().peers[0].view.profile}))));
@@ -219,6 +227,9 @@ try{
   // be slower, so one public flash may be consumed before any completed render. Only after the
   // witness proves that miss on a completed render, and the sender's own pulse has ended, is a
   // new public KeyL edge issued. Same single 45 s budget; the latch condition is unchanged.
+  // Game-side QA hook, this step only: the sender leaves the shared software GPU to the witness page for the one
+  // image after it publishes a new flash pulse (islesQaFlashYieldV277). Pulse, budget and latch are unchanged.
+  assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(true)),true);
   const opticsDeadline=Date.now()+45000,opticsLeft=()=>({timeout:Math.max(1,opticsDeadline-Date.now())});let opticsAttempts=0;
   for(;;){
     assert.equal(await b.evaluate(()=>window.__islesRuntimeTraceV272.armOptics('second-cloaked-flash','remote')),true);opticsAttempts++;await key(a,'press','KeyL');
@@ -226,6 +237,7 @@ try{
     if(await b.evaluate(()=>window.__islesRuntimeTraceV272.observedOptics().includes('second-cloaked-flash')))break;
     await a.waitForFunction(()=>window.__islesV1.face().maskFlashAt<0,null,opticsLeft());
   }
+  assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(false)),false);
   const optics=await b.evaluate(()=>window.__islesRuntimeTraceV272.observations().find(item=>item.name==='second-cloaked-flash'));
   await shot(b,'07b-remote-cloaked-lenses');
   check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,pulseObservedAt:optics.state,publicFlashes:opticsAttempts,unrenderedFlashes:opticsAttempts-1,scope:'Active optical telemetry latched after a real update; the separately timed scene capture may follow the pulse. Not an isolated pixel-difference certification.'});
@@ -237,8 +249,8 @@ try{
   await key(a,'press','KeyC');check('optical cloak and per-piece spectral response belong to each observer');
   await key(b,'press','KeyO');await a.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn===false));
   await shot(a,'10-native-bare-feral',(await peerB()).id);await audioReady(a);await audioReady(b);
-  await key(b,'press','Backslash');await voiceActive(a,'roar');
-  const aVoice=await state(a);assert.notEqual(aVoice.face.cue,'roar');assert.equal(aVoice.audio.active,1);
+  await key(b,'press','Backslash');const aVoice=await voiceActive(a,'roar');
+  assert.notEqual(aVoice.face.cue,'roar');assert.equal(aVoice.audio.active,1);
   check('a public roar from a complete client plays remotely and drives its native face',{audio:aVoice.audio});
   // Preserve the remote-only check, then let that first public roar finish naturally.
   const isolatedRoar=aVoice.audio.peers.find(peer=>peer.cue==='roar'&&peer.age!==null);
@@ -357,8 +369,8 @@ try{
   await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt===null);
   await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
   await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state',{maskCycle:{stowed:stowedMask,equipped:equippedMask}});
-  await audioReady(a);await audioReady(b);await key(a,'press','Backslash');await voiceActive(b,'roar');
-  const localVoice=await state(b);assert.notEqual(localVoice.face.cue,'roar');assert.equal(localVoice.audio.active,1);
+  await audioReady(a);await audioReady(b);await key(a,'press','Backslash');const localVoice=await voiceActive(b,'roar');
+  assert.notEqual(localVoice.face.cue,'roar');assert.equal(localVoice.audio.active,1);
   check('real local WS voice playback drives the native observer face',{audio:localVoice.audio});
   await key(a,'press','KeyC');await b.waitForFunction(()=>window.__islesV1.localRoom().view.players[0].cloaked);
   await focus(b);await key(b,'press','KeyX');await b.waitForFunction(()=>window.__islesV1.vision()==='thermal');

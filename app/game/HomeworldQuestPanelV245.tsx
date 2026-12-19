@@ -5,6 +5,8 @@ import type { OpenWorldStateV225 } from './systems/homeworldOpenWorldV225';
 import { HOMEWORLD_REGIONS_V68, type HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import { questJournalV245, type RegionalQuestInteractionV245, type RegionalQuestSiteV245,
   type questEncounterForWorldV245 } from './systems/homeworldQuestsV245';
+import { activeInstanceZoneV241, instanceEntrancesV241 } from './systems/homeworldInstancesV241';
+import { huntReturnSecuredV242 } from './systems/homeworldHuntCampaignV242';
 import { regionalQuestByIdV244 } from './systems/homeworldQuestCatalogueV244';
 import type { RegionalQuestActivityV245 } from './systems/homeworldQuestTypesV245';
 import base from './HomeworldQuestPanelV244.module.css';
@@ -93,8 +95,11 @@ export function HomeworldQuestSpeechV245({ world, interaction }: { world: OpenWo
   return null;
 }
 
-export default function HomeworldQuestPanelV245({ world, region, disabled = false, onGuide }: {
-  world: OpenWorldStateV225; region: HomeworldRegionIdV68; disabled?: boolean; onGuide: (site: RegionalQuestSiteV245) => void;
+type Destination = Pick<RegionalQuestSiteV245, 'zoneId' | 'x' | 'y' | 'label'>;
+
+export default function HomeworldQuestPanelV245({ world, region, disabled = false, onGuide, guidance }: {
+  world: OpenWorldStateV225; region: HomeworldRegionIdV68; disabled?: boolean; onGuide: (site: Destination) => void;
+  guidance?: { label: string; distance: number | null; message: string } | null;
 }) {
   const entries = questJournalV245(world, region);
   const [selectedId, setSelectedId] = useState<string | null>(null), [showFinished, setShowFinished] = useState(false);
@@ -103,6 +108,14 @@ export default function HomeworldQuestPanelV245({ world, region, disabled = fals
   const legacy = selected?.status === 'legacy' ? regionalQuestByIdV244(selected.quest.id) : null;
   const current = selected?.stage, shownQuest = legacy ?? selected?.quest;
   const changesPlace = !!selected?.site && selected.site.zoneId !== (world.instancesV241?.activeZoneId ?? null);
+  const zone = activeInstanceZoneV241(world);
+  // Only point to the shelter. E and the native threat check still own rest.
+  const rest = selected?.status === 'active' && zone && world.mode === 'foot' && world.health > 0 && world.health < 100
+    ? zone.features.find(feature => feature.kind === 'rest'
+      && !world.instancesV241?.restedZones.includes(zone.kind === 'elite-wilds' ? feature.id : zone.id)) : null;
+  const secured = selected?.status === 'ready' && huntReturnSecuredV242(world);
+  const hall = selected?.status === 'ready' && !secured && world.health > 0
+    ? instanceEntrancesV241(world).find(entry => entry.region === region && entry.kind === 'clan-hall') : null;
   const finished = entries.filter(entry => ['claimed', 'legacy'].includes(entry.status)).length;
   return <section className={base.journal} aria-label="Chasses et aventures de la région" data-quest-journal-v245={region}>
     <header className={base.heading}><div><span className={base.eyebrow}>Carnet de chasse</span><h3>{HOMEWORLD_REGIONS_V68[region].name}</h3>
@@ -133,6 +146,25 @@ export default function HomeworldQuestPanelV245({ world, region, disabled = fals
               onClick={() => onGuide(selected.site!)}>{changesPlace ? 'Guider vers le prochain passage' : 'Guider vers la prochaine étape'}</button>}
             {changesPlace && <small>Franchis le passage indiqué, puis relance le guidage du carnet.</small>}
           </section>}
+          {rest && zone && <div className={styles.shelter} data-quest-shelter-v245={rest.id}>
+            <div><strong>Vitalité · {Math.max(1, Math.floor(world.health))} / 100</strong>
+              <p>Une fois à l’abri et hors de danger, arrête-toi et appuie sur E pour récupérer.</p></div>
+            <button type="button" className={base.guide} disabled={disabled}
+              onClick={() => onGuide({ zoneId: zone.id, label: rest.label, x: rest.x, y: rest.y })}>Repérer la halte</button>
+          </div>}
+          {selected.status === 'ready' && (secured || hall) && <div className={styles.returnNote} data-quest-return-v245={secured ? 'secured' : 'away'}>
+            {secured ? <p>Tu peux consigner cette chasse ici. Reprends la traversée, ouvre la pause et choisis « Rentrer à la capitale ».</p>
+              : hall && <><p>Pour consigner cette chasse, rejoins le hall du clan ou la capitale avant de rentrer. Un retour de sécurité ne rapporte aucune marque.</p>
+                <button type="button" className={base.guide} disabled={disabled} data-quest-return-guide-v245={hall.id}
+                  onClick={() => onGuide({ zoneId: null, x: hall.x, y: hall.y, label: hall.label })}>
+                  {zone ? 'Repérer le passage vers la surface' : `Rejoindre le hall · ${hall.label}`}</button>
+                {zone && <small>Rouvre le carnet après chaque passage pour poursuivre vers le hall.</small>}
+              </>}
+          </div>}
+          {(current || selected.status === 'ready') && <div role="status" aria-atomic="true" className={styles.route}>
+            {guidance && <><strong>Repère · {guidance.label}{guidance.distance !== null && ` · ${Math.round(guidance.distance).toLocaleString('fr-FR')} u`}</strong>
+              <p>{guidance.message}</p></>}
+          </div>}
           {selected.history.length > 0 && <details className={base.history}><summary>Souvenirs de cette aventure · {selected.completedActs} actes accomplis</summary>
             <ol>{selected.history.map(act => <li key={act.stageId}><strong>{act.title}</strong>{act.revelation && <p>{act.revelation}</p>}
               {act.dialogue.length > 0 && <div className={styles.spoken}>{act.dialogue.map((line, index) => <p key={index}>

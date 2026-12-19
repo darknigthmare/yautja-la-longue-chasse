@@ -1,51 +1,57 @@
 {
   "schemaVersion": 2,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-15T07:24:39Z",
-  "sourceCommit": "f915b4207ba576a8a69b3d85073a2eef06ef71e8",
-  "sourceTree": "9fb19b27b3f4ea20122c713690b4a892248c0e9b",
-  "workflowRunId": 49486711752,
-  "jobId": 152343105741,
-  "artifactId": 16853224778,
+  "reviewedAtUtc": "2026-12-16T10:30:00Z",
+  "sourceCommit": "b21a173addc59f01ab02246bf9c427ac5dde6082",
+  "sourceTree": "38176653ce1f0ab648e265c4023029cedad71a19",
+  "workflowRunId": 49758607679,
+  "jobId": 153287591303,
+  "artifactId": 16980209984,
   "candidate": {
-    "files": 9223,
-    "entryBytes": 3618578484,
-    "bytes": 1779114,
-    "gitBlob": "b0b67b3fe6f8704717e0086d87826b5de335f818",
-    "sha256": "f309595ef70363e76a2fc9e4db396003d0c8fe2c7f97bfb59fc6cb9434e368e8"
+    "files": 9311,
+    "entryBytes": 3620820053,
+    "bytes": 1794430,
+    "sha256": "a5245ca819fe523a7f554a323211df3fc173139a980de52171721fdff4073411",
+    "gitBlob": "b4e9122852999c9f8ce95f54a1da2fe7ec72055f"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-f915b420/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b21a173a/generator-receipt.json"
   },
   "incrementalBase": {
-    "admittedSource": "b425a5ae18753e9fe9b1a0f2747b0b97d98bef15",
-    "inventoryGitBlob": "0f40ea65832ce80b40a76090168e595b37d320cf",
-    "changedRows": 49,
-    "unchangedRows": 9134,
-    "added": 40,
+    "admittedSource": "705b2e9f92a5da88f5f1ba90be644a7d459e1423",
+    "inventoryGitBlob": "7bc72ce928727066fa4775ba017245d792de61b6",
+    "changedRows": 103,
+    "unchangedRows": 9120,
+    "added": 88,
     "removed": 0
   },
-  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-f915b420/runtime-delta-review.json",
+  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b21a173a/runtime-inventory-delta.json",
   "checks": [
     {
-      "name": "Read the source tree and compare each path in the Git diff with the intended blob",
+      "name": "Candidate bytes, SHA-256 and git blob recomputed from the downloaded artifact equal the values of the generator receipt and the inventory committed in the source",
       "result": "PASS"
     },
     {
-      "name": "Recompute UTF-8 lengths, Git IDs and SHA-256 for all new or changed inventory rows from the exact Git revision",
+      "name": "Row comparison against the previously admitted inventory (705b2e9f, blob 7bc72ce9): 103 changed, 88 added, 0 removed, 9120 identical (local delta)",
       "result": "PASS"
     },
     {
-      "name": "Retain unchanged rows byte for byte from the previous admission, without rehashing their payloads",
+      "name": "Every changed or added path is in git diff cd0f363420..b21a173a",
       "result": "PASS"
     },
     {
-      "name": "Compare all candidate totals, bytes, SHA-256 and Git object ID to the official generator receipt after reproduction",
+      "name": "Bytes and SHA-256 of the 191 changed or added files recomputed from the git objects of b21a173a",
       "result": "PASS"
     }
-  ]
+  ],
+  "notCovered": [
+    "The 9120 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-705b2e9f/root-review.json"
 }

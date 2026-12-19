@@ -12,7 +12,8 @@ export interface YautjaFaceVoiceV269 {
   /** The actual receipt, or the stable event object for a deliberately silent preview. */
   token: object;
   cue: YautjaVocalCue;
-  /** Only synthesis has known accents. Recordings/previews keep their generic curve. */
+  /** A rendered take can explicitly carry the same timing as the live synth. */
+  clickTiming?: "v285";
   source?: "synth" | "recording";
   age: number;
   duration: number;
@@ -48,7 +49,7 @@ function jawLayer(family: YautjaFaceSampleV267["family"], jawOpen: number, throa
 }
 function voiceLayer(family: YautjaFaceSampleV267["family"], voice?: YautjaFaceVoiceV269): Layer {
   if (!voice) return neutral();
-  if (voice.cue === "click" && voice.source === "synth") {
+  if (voice.cue === "click" && (voice.source === "synth" || voice.clickTiming === "v285")) {
     const jawOpen = sampleYautjaSynthClickV285(voice.age) * .38;
     if (!jawOpen) return neutral();
     const layer = jawLayer(family, jawOpen, jawOpen * .52), asymmetry = Math.sin(voice.age * 8) * .09;
@@ -113,7 +114,7 @@ export function sampleYautjaFaceMixerV269(mixer: YautjaFaceMixerV269, args: Para
   if (token !== mixer.voiceToken) {
     // The usual 100 ms entry would erase the first 15 ms click attack. Its short
     // entry still begins at the displayed pose and follows the received clock.
-    const entryDuration = validVoice?.cue === "click" && validVoice.source === "synth" ? .015 : .10;
+    const entryDuration = validVoice?.cue === "click" && (validVoice.source === "synth" || validVoice.clickTiming === "v285") ? .015 : .10;
     mixer.blend = first ? undefined : { from: mixer.voice, at: mixer.clock, audioAt: validVoice?.age ?? 0, duration: token ? entryDuration : .16 };
     mixer.voiceToken = token;
   }

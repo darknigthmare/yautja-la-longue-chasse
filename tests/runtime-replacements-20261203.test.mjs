@@ -8,6 +8,7 @@ import os from 'node:os';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission, verifyRuntimeAudioAdmission20261208} from '../scripts/lib/runtime-audio-admission-20261208.mjs';
 import {RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration, runtimeAudioRecordingPins20261208, verifyRuntimeAudioGeneration20261208} from '../scripts/lib/runtime-audio-generation-20261208.mjs';
+import {withHistoricalAudio20261215} from '../scripts/lib/runtime-audio-field-20261215.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const gitBytes = args => execFileSync('git', args, {cwd: root, maxBuffer: 8 * 1024 * 1024});
@@ -51,6 +52,7 @@ const audioInput = {
   historicalPin: historicalRows.get(audioAdmission.path), historicalBytes: historicalAudioBytes,
   currentBytes: currentAudioBytes, headGitBlob: git(['rev-parse', audioAdmission.sourceCommit + ':' + audioAdmission.path]),
 };
+const originalSources = runtimeAudioRecordingPins20261208(gitBytes(['cat-file', 'blob', audioGeneration.current.gitBlob]));
 
 test('intermediate 57-slot audio admission preserves the immutable historical pin and exact source revision', () => {
   assert.equal(audioAdmission.historicalCommit, declaration.historicalMain);
@@ -83,7 +85,8 @@ test('the original audio producer reproduces the intermediate 57-slot bytes with
   await fs.writeFile(sound, soundBytes);
   const producer = await import(pathToFileURL(script).href);
   const slots = await producer.expectedAudioSlots(sound);
-  const result = await producer.buildAudioManifest({root: path.join(root, 'public/audio'), slots, write: false});
+  const result = await withHistoricalAudio20261215(path.join(root, 'public/audio'), originalSources,
+    historicalRoot => producer.buildAudioManifest({root: historicalRoot, slots, write: false}));
   assert.deepEqual(result.ignored, []);
   assert.equal(result.changed, false);
   assert.equal(JSON.stringify(result.manifest, null, 2) + '\n', currentAudioBytes.toString('utf8'));
@@ -132,7 +135,8 @@ test('historical 78-slot audio is reproduced from exact published sources while 
   for (const input of [audioGeneration.script, audioGeneration.sound]) {
     assert.equal(git(['rev-parse', audioGeneration.sourceCommit + ':' + input.path]), input.gitBlob);
   }
-  const receipt = await verifyRuntimeAudioGeneration20261208(generatedAudioInput);
+  const receipt = await withHistoricalAudio20261215(generatedAudioInput.audioRoot, originalSources,
+    audioRoot => verifyRuntimeAudioGeneration20261208({...generatedAudioInput, audioRoot}));
   assert.deepEqual(receipt.historical, {...audioAdmission.previous, sourceCommit: audioAdmission.historicalCommit});
   assert.deepEqual(receipt.previousAdmission.current, {...audioAdmission.current, sourceCommit: audioAdmission.sourceCommit});
   assert.deepEqual(receipt.current, audioGeneration.current);

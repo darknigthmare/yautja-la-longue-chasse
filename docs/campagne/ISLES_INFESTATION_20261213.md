@@ -24,6 +24,9 @@ Le mode à part se rejoue autant qu'on veut : il met en scène le rite, il n'ajo
 
 ## 2. Entrée proposée pour la Bible — « La Nuit du Semis »
 
+**Validée telle quelle par l'utilisateur (décision relevée au lot V, 16 décembre 2026, Story ISLES-LOT-V)** : le jour, le
+nom, le rang et l'absence d'année restent ceux ci-dessous ; l'île du rite reste au choix.
+
 > **Nuit du Semis — 13 décembre, présent fixe (années 2020).** Le clan jouable tient une fois sur l'archipel le rite du
 > Semis. Un engin semeur du clan, largué en capsule, roule sur une île et dépose des œufs sur sa route. Les chasseurs
 > le suivent sans jamais le toucher et purgent tout ce qui naît de lui. L'île est purgée avant l'aube du dernier
@@ -69,6 +72,36 @@ Règle en données (`chronology.freeHunt`), appliquée par `infestationFreeHuntR
 
 Dans la fiction, un foyer est un reste : un œuf qu'un engin d'essai du clan a laissé. Il n'ajoute pas de date.
 
+### 3.1 Ce qui est branché (lots I3 à I6, 15 décembre 2026, Stories ISLES-INFEST-I3 à I6)
+
+- **Foyer conforme (I3)** : `infestationOutbreakStartV1`, `infestationOutbreakApplyV1` et `infestationOutbreakOverV1`
+  (`islesInfestationKitChronologyV1.ts`) appliquent l'échelle `freeHunt.scale` : réserve de l'engin coupée aux œufs du
+  foyer dès que la capsule quitte l'orbite ; une capsule et un passage (le cœur n'a qu'un engin, qui ne revient pas une
+  fois parti ; une échelle sans capsule ni passage ne pond rien) ; pas de défaite par la résine (`resinDefeat: false`,
+  lu par `checkOutcome` du cœur) ; à l'aube de sa nuit (`nightHours`), le foyer disparaît sans victoire ni défaite.
+  Les bêtes que le foyer emporte comptent dans les populations (`ecosystemV1`, `ecosystemeV2`) ; les prises du mode à
+  part n'y comptent jamais (ni ses mises à mort de faune, ni l'avance des jours) : `countsInEcosystem` des données.
+- **Équipement (I4)** : le lance-braise ne se recharge plus partout ; il se recharge, et la forge répare lames et
+  armure (`repairInfestationWearV1`), seulement au repaire (`atForge`, le même test que l'armurerie de terrain). Le
+  vaisseau n'est pas une scène du mode : seule la forge d'un repaire compte. La résine qui retient un hôte vivant
+  (cocon d'une ruche vivante) est marquée `holdsHost` et épargnée. Le HUD montre carburant, lame et armure en jauges, et
+  dit quand la recharge a lieu.
+- **Enfants (I5)** : une seule liste de mots, `exclusions.words.enfant` de `islesInfestationDnaV1.json`, lue par l'ADN et
+  par la scène (`islesInfestationChildV1`, avec les drapeaux `child`/`minor` du monde vivant) ; la seconde liste de
+  `islesInfestationPlayV1.json` est retirée. Un enfant près du chasseur est donné au lance-braise comme cible
+  `protected` (jamais brûlé), n'entre jamais dans la partie, et l'hôte d'une salle refuse tout coup sur une cible
+  `protected`.
+- **Chronologie (I6)** : le premier rite du menu gagné par la purge (`campaign.qualifies`) pose `isles-infestation-rite`
+  une fois dans le profil des Îles (`infestationCampaignFlagsV1`, champ additif) ; la chronologie de la campagne
+  (`GalacticChronologyPanelV1.tsx`) lit ces drapeaux et montre l'entrée close. Le rang Blooded reste vérifié par la
+  chronologie (sauvegarde de la campagne) : les Îles ne le voient pas. **Saison** : aucune règle du kit ni de ce document
+  ne donne d'effet à la saison ; le foyer prend désormais la saison du monde (le mode à part garde celle choisie au
+  menu) et la porte dans les réglages de la partie, prête pour une règle future.
+- **Tests** : `tests/isles-infestation-kit-chronology-v1.test.mjs`, `-core-`, `-play-`, `-room-`, `-free-hunt-`.
+- **Non fait** : pas de capture de la chronologie. Le HUD du foyer et sa fin à l'aube ont été capturés au lot V
+  (`production/qa/evidence/isles-lot-v-20261216/`), qui ajoute aussi les crânes du foyer purgé pour le vaisseau et le
+  carnet ([lot V](ISLES_LOT_V_INFESTATION_DUEL_20261216.md)).
+
 ## 4. Équipement du rite (réponse 44)
 
 L'arsenal habituel de The Isles, plus trois règles propres au mode (`islesInfestationKitV1.ts`).
@@ -109,6 +142,40 @@ bond passe toujours, même sous d'autres sons. Chaque son a un sous-titre.
   qui le donne et qui le remet ou le trace.
 - **Bestiaire** : la fiche d'une forme se révèle par paliers (silhouette, lignée, habitudes, maîtrise) en la voyant, en
   la pistant, en la tuant, en prenant son crâne. Revoir cent fois la même forme n'apprend rien de plus.
+
+### 6.1 Ce qui est branché (lots I1 + I2, 15 décembre 2026, Story ISLES-INFESTATION-I1-I2)
+
+- **Clôture du rite** (`app/game/isles/islesInfestationRiteV1.ts`, appelée par `IslesModeV1.tsx` quand la partie du
+  mode à part se termine, victoire ou défaite) : `closeInfestationRunV1` est appelé ; l'honneur du rapport est crédité
+  au profil des Îles (`yautja.isles.profile.v1`, `honor`) ; la carrière et les cosmétiques donnés vont dans
+  `infestationCareerV1`. Une partie porte un identifiant (`runId`, gardé par sa sauvegarde) et n'est créditée qu'une
+  fois (`infestationRitesClosedV1`, 32 dernières parties). Une partie abandonnée ou en cours ne crédite rien (elle reste
+  sauvegardée). Le foyer de la chasse libre garde son propre crédit d'honneur, inchangé.
+- **Trophées** : un par forme tuée pendant la partie (crâne ; crête pour une reine ; crâne du sang jumeau pour la forme
+  née d'un Yautja — le registre garde le plus digne), ajoutés à `profile.trophies`, le stockage que la salle des
+  trophées du vaisseau range (`islesHunterTrophyRoomV1`). Provenance : le nom de l'île du rite ; date : les secondes du
+  monde. Leur honneur de plaque n'est pas recrédité (l'honneur vient du registre).
+- **Salle** : seuls les faits du joueur local comptent, lus sur sa ligne du tableau de la salle (chaque fait y est
+  attribué une fois par l'hôte) : créatures, reines, hôtes délivrés. Le tableau ne nomme pas les formes : une partie en
+  salle ne donne pas de trophée.
+- **Écran de fin** (`IslesInfestationPanelsV1.tsx`, `IslesInfestationRiteReportV1`) : lignes du registre (faits et
+  honneur), sous-total × difficulté, honneur crédité, trophées et leur provenance, cosmétiques débloqués, fiches du
+  bestiaire qui ont grandi depuis le début de la partie. Un rite déjà clos le dit et ne crédite rien.
+- **Bestiaire** (`observeIslesInfestationBestiaryV1`) : pendant la partie, le Bio-mask note une forme vue
+  (`watch.seenMeters`), pistée pisteur allumé (`watch.trackedMeters`), chaque créature une fois par partie, et chaque
+  mort du registre du chasseur local ; le crâne est noté à la clôture. Profil : `infestationBestiaryV1`. Le **carnet du
+  masque** s'ouvre dans le panneau Bio-mask (`IslesInfestationCarnetPanelV1`) : fiches connues d'abord, paliers
+  silhouette, lignée, habitudes, maîtrise, faits notés, points manquants.
+- **Cosmétiques** : les neuf parures sont dans l'armurerie existante (`IslesArmureriePanelV1`, section « Parures du
+  rite d'Infestation »), chacune avec sa description et le fait qui la donne (« Reines abattues : 1 / 7 »). Une parure
+  gagnée se porte ou se retire n'importe où (aucun avantage) ; le profil garde `infestationWornV1`, relu seulement pour
+  une parure donnée par la carrière, et le panneau Bio-mask affiche les parures portées dans chaque mode des Îles.
+- **Données** : `app/game/data/islesInfestationKitV1.json`, clé `rewards` (`bestiary.watch`, `bestiary.fieldLabels`,
+  `bestiary.carnet`, `bestiary.parures`).
+- **Tests** : `tests/isles-infestation-rite-v1.test.mjs`, `tests/isles-infestation-carnet-v1.test.mjs`,
+  `tests/isles-infestation-parures-v1.test.mjs`.
+- **Non fait** : les parures ne sont pas encore dessinées sur le modèle du chasseur ; pas de capture navigateur de
+  l'écran de fin ni du carnet.
 
 ## 7. Salle (réponses 41 et 42)
 

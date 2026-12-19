@@ -6,6 +6,7 @@ import type { SaveGame } from './types';
 import { MISSION_BY_ID } from './data';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
+import HoundDepartureV147 from './HoundDepartureV147';
 import CadetSparringArenaV24 from './CadetSparringArenaV24';
 import CompanionWardrobePanelV21 from './CompanionWardrobePanelV21';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
@@ -128,6 +129,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <button type="button" disabled={!available} onClick={() => navigate(archiveRoom)}>Rejoindre les archives</button>
         <button type="button" disabled={!available} onClick={() => navigate(refitRoom)}>Rejoindre le quai</button>
       </div>
+      {!!save.houndsV147?.hounds.length && <HoundDepartureV147 save={save} shipId={selectedShipId} className={styles.preparation} />}
       <section className={styles.section} aria-label="Appels et recrutements">
         <GalacticChronologyPanelV1 save={save} />
         <details className={styles.preparation} data-historical-companion-deadlines-v13>

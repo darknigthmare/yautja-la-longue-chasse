@@ -1,0 +1,86 @@
+{
+ "note": "Équipement et économie des Îles (Story ISLES-LOT-L ; décisions GD3 et GD5). Équipement propre au mode, jamais versé à la campagne. Trois voies d'obtention, une par pièce : `rang` (l'armurerie du clan remet la pièce au rang de réputation des Îles indiqué, gardée si une faute fait perdre un niveau), `trophee` (la pièce est faite du trophée rapporté au repaire : proie phare `especes` avec `min` trophées, ou légendaire `legendaire`, reconnu par le nom gravé du trophée), `fabrication` (os, cuir et composants prélevés sur les proies, payés sur les matériaux de la suite de la Bible). Une pièce par emplacement. Effets : `priseTrophee` (facteur sur la durée de prise d'un trophée), `usureVaisseau` (facteur sur l'usure gagnée), `faveurs` (faveurs en plus par échange), `parure` (aucun avantage : apparat). Aucune monnaie humaine : les clans échangent des matériaux et se doivent des faveurs. Valeurs de départ, à valider en jeu.",
+ "lieu": "Les échanges, la fabrication, l'équipement et l'entretien se font au repaire (forge et soute du vaisseau).",
+ "emplacements": [
+  {"id": "brassard", "label": "Brassard"},
+  {"id": "ceinture", "label": "Ceinture"},
+  {"id": "epauliere", "label": "Épaulière"},
+  {"id": "cape", "label": "Cape"}
+ ],
+ "garderSiRangPerdu": true,
+ "pieces": [
+  {"id": "brassard-de-prise", "label": "Brassard de prise", "emplacement": "brassard", "voie": "rang", "rang": 2,
+   "effet": {"type": "priseTrophee", "facteur": 0.8},
+   "texte": "L'armurier du clan remet la lame courte de découpe à qui a rapporté assez de prises dignes : le trophée se prend plus vite."},
+  {"id": "ceinture-de-coque", "label": "Ceinture de coque", "emplacement": "ceinture", "voie": "rang", "rang": 4,
+   "effet": {"type": "usureVaisseau", "facteur": 0.8},
+   "texte": "Les outils de coque portés à la ceinture : le chasseur resserre lui-même les joints après chaque vol."},
+  {"id": "epauliere-d-emissaire", "label": "Épaulière d'émissaire", "emplacement": "epauliere", "voie": "rang", "rang": 6,
+   "effet": {"type": "faveurs", "bonus": 1},
+   "texte": "Le signe que les clans voisins savent lire : celui qui la porte a déjà tenu parole, chaque échange lui vaut une faveur de plus."},
+  {"id": "brassard-dents-de-recif", "label": "Brassard aux dents de récif", "emplacement": "brassard", "voie": "trophee",
+   "trophee": {"phare": "requin de récif", "especes": ["requin"], "min": 2},
+   "effet": {"type": "parure"},
+   "texte": "Deux mâchoires de requin de récif rapportées au repaire, les dents serties sur le cuir. Apparat, sans avantage."},
+  {"id": "epauliere-du-fantome-des-canyons", "label": "Épaulière du Fantôme-des-Canyons", "emplacement": "epauliere", "voie": "trophee",
+   "trophee": {"legendaire": "fantome-des-canyons"},
+   "effet": {"type": "priseTrophee", "facteur": 0.75},
+   "texte": "Taillée dans le crâne du Fantôme-des-Canyons rapporté au repaire : la main qui l'a abattu connaît la découpe."},
+  {"id": "ceinture-de-vieille-griffe", "label": "Ceinture de Vieille-Griffe", "emplacement": "ceinture", "voie": "trophee",
+   "trophee": {"legendaire": "vieille-griffe"},
+   "effet": {"type": "parure"},
+   "texte": "Les griffes de Vieille-Griffe en boucle de ceinture : la prise reste au nom de qui l'a rapportée. Apparat."},
+  {"id": "brassard-du-roi-des-glaces", "label": "Brassard du Roi-des-Glaces", "emplacement": "brassard", "voie": "trophee",
+   "trophee": {"legendaire": "roi-des-glaces"},
+   "effet": {"type": "usureVaisseau", "facteur": 0.75},
+   "texte": "Le cuir épais du Roi-des-Glaces cousu en plaques : il protège les mains du chasseur aux réparations de coque."},
+  {"id": "cape-de-cuir-tanne", "label": "Cape de cuir tanné", "emplacement": "cape", "voie": "fabrication",
+   "cout": {"bone": 2, "leather": 12, "components": 0},
+   "effet": {"type": "parure"},
+   "texte": "Cousue à la forge du repaire avec les cuirs prélevés sur les proies dignes. Apparat."},
+  {"id": "ceinture-a-crochets", "label": "Ceinture à crochets", "emplacement": "ceinture", "voie": "fabrication",
+   "cout": {"bone": 6, "leather": 4, "components": 3},
+   "effet": {"type": "usureVaisseau", "facteur": 0.85},
+   "texte": "Crochets d'os et pièces de récupération : de quoi tenir une coque entre deux révisions."},
+  {"id": "epauliere-osseuse", "label": "Épaulière osseuse", "emplacement": "epauliere", "voie": "fabrication",
+   "cout": {"bone": 10, "leather": 2, "components": 0},
+   "effet": {"type": "parure"},
+   "texte": "Os de gros gibier et d'apex assemblés à la forge. Apparat."}
+ ],
+ "clans": [
+  {"id": "recif-noir", "nom": "Clan du Récif Noir", "emissaire": "Sel-Amer", "rang": 2,
+   "coutume": "Sel-Amer pose l'objet sur la pierre du seuil et recule d'un pas : au Récif Noir, on ne prend rien de la main d'autrui.",
+   "offres": [
+    {"id": "recif-cuir-composants", "donne": {"leather": 4}, "recoit": {"components": 2}, "faveur": 1, "parJour": 2},
+    {"id": "recif-os-composants", "donne": {"bone": 5}, "recoit": {"components": 2}, "faveur": 1, "parJour": 1}
+   ],
+   "services": [
+    {"id": "recif-epave", "label": "Pièces tirées d'une épave", "faveurs": 3, "recoit": {"components": 5}}
+   ]},
+  {"id": "serres-hautes", "nom": "Clan des Serres Hautes", "emissaire": "Pierre-Patiente", "rang": 4,
+   "coutume": "Pierre-Patiente compte les os à voix haute, un par un, devant les deux parties : le compte fait foi, pas la promesse.",
+   "offres": [
+    {"id": "serres-os-cuir", "donne": {"bone": 4}, "recoit": {"leather": 3}, "faveur": 1, "parJour": 2},
+    {"id": "serres-composants-os", "donne": {"components": 2}, "recoit": {"bone": 4}, "faveur": 1, "parJour": 1}
+   ],
+   "services": [
+    {"id": "serres-prelevements", "label": "Prélèvements des hauts plateaux", "faveurs": 3, "recoit": {"bone": 6, "leather": 2}}
+   ]},
+  {"id": "houle-lente", "nom": "Clan de la Houle Lente", "emissaire": "Rame-Usée", "rang": 6,
+   "coutume": "Rame-Usée ne conclut qu'à bord : il touche la coque de la main ouverte avant de parler d'échange.",
+   "offres": [
+    {"id": "houle-composants-cuir", "donne": {"components": 3}, "recoit": {"leather": 4, "bone": 1}, "faveur": 1, "parJour": 1}
+   ],
+   "services": [
+    {"id": "houle-revision", "label": "Révision du vaisseau par les artisans de la Houle Lente", "faveurs": 2, "revision": 40}
+   ]}
+ ],
+ "faveurs": {"max": 6, "note": "Une faveur est une dette du clan envers le chasseur, jamais une monnaie : elle ne s'échange pas d'un clan à l'autre et se plafonne."},
+ "vaisseau": {
+  "note": "Usure de 0 à `max` : `parVol` à chaque voyage du vaisseau, `parJour` par jour de jeu écoulé. À `alerte`, le masque prévient ; à `immobilise`, le vaisseau refuse de voler jusqu'à l'entretien. L'entretien au repaire retire `palier` points pour `cout` (composants et cuir), autant de fois qu'on paie.",
+  "max": 100, "parVol": 6, "parJour": 1, "alerte": 70, "immobilise": 100,
+  "entretien": {"palier": 25, "cout": {"bone": 0, "leather": 1, "components": 3}}
+ },
+ "plafondStock": 999,
+ "jamaisCibles": ["enfant", "lyceen"]
+}
