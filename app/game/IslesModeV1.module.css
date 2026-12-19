@@ -107,6 +107,8 @@
 .mapHint{margin:0;text-align:center;color:#c3d0c9}
 .mapFrame[data-isles-map-frame]{cursor:crosshair}
 
+/* ISLES-LOT-D (GD8): faint wash of the in-game season over the landscape (islesMeteoSaisonsV1 tint), under the weather veil. */
+.saison { position: absolute; inset: 0; pointer-events: none; background: var(--isles-saison, transparent); transition: background 4s linear; }
 /* Weather veil over the scene: fog thickens it, rain and snow streak it, lightning flashes it. */
 .weather { position: absolute; inset: 0; pointer-events: none; background: rgb(200 208 214 / calc(var(--isles-fog, 0) * 0.5)); transition: background 2s linear; }
 .weather[data-weather="pluie"], .weather[data-weather="orage"], .weather[data-weather="tempete"] {
@@ -444,9 +446,46 @@
   .play[data-isles-hud-layout=biomask] .railIcon{display:block;width:12px;height:12px;border:1.5px solid currentColor}
   .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=contrats]{transform:rotate(45deg);width:10px;height:10px}
   .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=clan]{border-radius:50%}
+  .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=fil]{border-width:0 0 1.5px 1.5px;transform:skewX(-18deg)}
   .play[data-isles-hud-layout=biomask] .railIcon[data-drawer=aide]{border:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid currentColor}
   .play[data-isles-hud-layout=biomask] .suiteToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 156px);right:8px}
 }
 /* While the ability bar (held ²) or the key help is up, the story line lifts above it instead of sliding under. */
 .play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown]:not([data-isles-hud-device=touch]) :is([data-isles-suite-subtitle],[data-isles-scene]),
 .play[data-isles-hud-layout=biomask][data-isles-hud-drawer=aide] :is([data-isles-suite-subtitle],[data-isles-scene]){bottom:var(--ih-subtitle-bottom-raised)}
+/* ISLES-LOT-N : tiroir « Fil de chasse » (boucle active surlignée). */
+.filBoucles{list-style:none;padding-left:0}.filBoucles li{padding:.3rem .5rem;border-left:2px solid transparent}.filBoucles li[data-active="1"]{border-left-color:var(--ih-objective,#ffd36a);background:rgba(255,211,106,.07)}.filBoucles small{color:#b9c9b5}
+/* ISLES-LOT-L: armoury toggle under the « Bible » one; in the Bio-mask layout it shows only with the clan drawer open. */
+.armurerieToggle { position: absolute; right: 12px; bottom: 116px; z-index: 3; padding: 5px 12px !important; font-size: 12px; }
+.play[data-isles-hud-layout=biomask]:not([data-isles-hud-drawer=clan]) .armurerieToggle{display:none}
+/* ISLES-LOT-P: the drawer rail (right:8px, centred, z-index 5) covered the toggle placed at right:8px, so a pointer never
+   reached it (Playwright: « <span>Clan</span> … intercepts pointer events »). It sits left of the « Bible » toggle, clear of
+   the rail and under the clan box (right:76px, bottom:118px); on short screens, where the rail climbs to the top, just below it. */
+.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:84px;right:76px}
+@media(max-height:480px){.play[data-isles-hud-layout=biomask] .armurerieToggle{bottom:auto;top:calc(var(--isles-hud-top,60px) + 190px);right:8px}}
+/* ISLES-LOT-P (I-SC-01): a right-hand field panel (« Fil de chasse » F5, armoury, wristcomp, squad) never covers the story
+   line: the scene dialog, the subtitle and the altar dialog re-centre in the free band left of the panel and may take a third
+   line. Below 721px the panel is a full-screen sheet and keeps covering everything, as before. */
+.play{--isles-field-panel-w:min(470px,calc(100% - 24px))}
+@media(min-width:721px) and (max-width:899px){.play{--isles-field-panel-w:44%}.fieldPanel{width:var(--isles-field-panel-w)}}
+@media(min-width:721px){
+  .play:has(.fieldPanel) :is([data-isles-scene],[data-isles-suite-subtitle],[data-isles-hud-caption],[data-isles-gray-choice]){left:calc((100% - var(--isles-field-panel-w) - 12px) / 2);
+    width:auto;min-width:0;max-width:calc(100% - var(--isles-field-panel-w) - 48px)}
+  .play:has(.fieldPanel) :is([data-isles-scene] p,[data-isles-suite-subtitle],[data-isles-hud-caption]){-webkit-line-clamp:3}
+}
+/* ISLES-LOT-Q (recette du lot P, D1 et D3): with context cards up (« En cours : battue… », « Cordon d'ARGOS »), the scene
+   dialog and the subtitle leave them their column: the cards keep at most --ih-context-w on the left, and the story line is
+   centred in the free band on their right (left of the drawer rail), so the two never overlap. With a field panel open the
+   rule of ISLES-LOT-P (I-SC-01) keeps the story line left of the panel instead. */
+.play{--ih-context-w:min(300px,32vw)}
+.play[data-isles-hud-layout=biomask]:has([data-isles-scene],[data-isles-suite-subtitle]) .contextStack{max-width:var(--ih-context-w);min-width:0}
+.play[data-isles-hud-layout=biomask]:has([data-isles-hud-context-stack]>*):not(:has(.fieldPanel)) :is([data-isles-scene],[data-isles-suite-subtitle]){
+  left:calc(var(--ih-context-w) + 24px + (100% - var(--ih-context-w) - 100px) / 2);max-width:calc(100% - var(--ih-context-w) - 100px)}
+/* ISLES-LOT-Q (D2): the armoury opens over the clan drawer; the clan panel behind it is hidden while the armoury is open
+   (its « Appeler le vaisseau » no longer shows under the armoury). Closing the armoury brings the drawer back as it was. */
+.play:has([data-isles-armurerie-panel]) .clanDrawer [data-isles-bible]{display:none}
+/* ISLES-LOT-U: a state whose body is off screen is a small chip on the safe frame: its mark, a count when several merged,
+ * and a chevron pointing toward the bodies (--edge-angle, screen axes). Never a cut word. */
+.labels span[data-edge=true]{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:22px;box-sizing:border-box;padding:0 12px;letter-spacing:.04em}
+.labels span[data-edge=true]::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-4px 0 0 -4px;border:solid currentColor;border-width:2px 2px 0 0;
+  transform:rotate(calc(var(--edge-angle,0deg) + 45deg)) translate(12px,-12px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.9))}

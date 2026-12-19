@@ -57,7 +57,7 @@ export function stepIslesHudPadV2(state: IslesHudPadStateV2, pad: IslesHudPadSna
   return {state: {next, close, held, used}, command, pad: masked};
 }
 
-/** The drawer after `current` in rail order (État, Contrats, Saison et clan, Aide), then none. */
+/** The drawer after `current` in rail order (État, Contrats, Saison et clan, Fil de chasse, Aide), then none. */
 export function islesHudNextDrawerV2(current: IslesHudDrawerV2 | null): IslesHudDrawerV2 | null {
   const at = current === null ? -1 : ISLES_HUD_DRAWERS_V2.findIndex(item => item.id === current);
   return ISLES_HUD_DRAWERS_V2[at + 1]?.id ?? null;

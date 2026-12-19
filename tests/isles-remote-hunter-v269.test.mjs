@@ -88,3 +88,83 @@ test('appearance revision resets transient event anchors for the newly equipped 
   const next=map.entity({...input,presentation:{...view,revision:2,maskFlashAt:null,faceCue:null}});
   assert.equal(next.hunterKitKey,'p1:peer-session-one:2');assert.equal(next.hunterFrame.maskFlashAt,-100);assert.equal(next.hunterFrame.faceCue,undefined);
 });
+
+// Guaranteed presentation of a remote mask flash (islesRemoteFlashAnchorV269).
+const FLASH_S=.56;
+const flashFrame=(map,nowMs,maskFlashAt,over={})=>map.entity({...input,nowMs,seconds:nowMs/1000,
+  presentation:{...view,faceCue:null,maskFlashAt,...(over.view??{})},...(over.input??{})}).hunterFrame;
+
+test('high frame rate: remote flash keeps its source anchor and expires after 0.56 s, never re-anchored',()=>{
+  const map=G.createIslesRemoteHuntersV269(),seen=new Set();let lastLive=null;
+  for(let ms=1000;ms<=2400;ms+=16){
+    const f=flashFrame(map,ms,ms>=1050?1.05:null);seen.add(f.maskFlashAt);
+    if(f.maskFlashAt!==-100){lastLive=ms;assert.ok(f.maskFlashNow-f.maskFlashAt<FLASH_S);}
+  }
+  assert.deepEqual([...seen].sort(),[-100,1.05]);
+  assert.ok(lastLive>=1050+FLASH_S*1000-16&&lastLive<1050+FLASH_S*1000,`last live frame ${lastLive}`);
+});
+
+test('0.5 fps: a flash received and expired between two frames is drawn on the next frame, then expires',()=>{
+  const map=G.createIslesRemoteHuntersV269();
+  assert.equal(flashFrame(map,1000,null).maskFlashAt,-100);
+  const shown=flashFrame(map,3000,1.9);
+  assert.notEqual(shown.maskFlashAt,-100,'the pulse reaches one rendered frame');
+  const age=shown.maskFlashNow-shown.maskFlashAt;
+  assert.ok(age>=0&&age<FLASH_S);assert.ok(Math.abs(age-FLASH_S/2)<1e-9,'sampled at its peak');
+  assert.ok(shown.maskFlashAt>1.9,'re-anchored later than the source, accepted as a newer native optics token');
+  assert.equal(flashFrame(map,5000,1.9).maskFlashAt,-100,'same token expires after its single presentation');
+  assert.equal(flashFrame(map,7000,1.9).maskFlashAt,-100,'and is never replayed');
+  const next=flashFrame(map,9000,8.2);
+  assert.notEqual(next.maskFlashAt,-100,'a new token gets its own guaranteed frame');
+});
+
+test('flash guarantee: a pulse already drawn once, or ended before the previous frame, is not replayed',()=>{
+  const drawn=G.createIslesRemoteHuntersV269();
+  flashFrame(drawn,1000,null);
+  assert.equal(flashFrame(drawn,1500,1.0).maskFlashAt,1.0,'tail of the window drawn normally');
+  assert.equal(flashFrame(drawn,3500,1.0).maskFlashAt,-100);
+  const late=G.createIslesRemoteHuntersV269();
+  flashFrame(late,2000,null);
+  assert.equal(flashFrame(late,2016,1.0).maskFlashAt,-100,'window closed before the previous frame: unchanged behaviour');
+  assert.equal(flashFrame(G.createIslesRemoteHuntersV269(),3000,1.9).maskFlashAt,-100,'no previous frame: no retroactive pulse');
+});
+
+test('flash guarantee never shows a stale, paused, dead or unmasked peer',()=>{
+  for(const over of [{view:{fresh:false,ageMs:1200}},{input:{paused:true}},{input:{state:{...input.state,health:0}}},
+    {view:{frame:{...frame,maskWorn:false}}}]){
+    const map=G.createIslesRemoteHuntersV269();flashFrame(map,1000,null,over);
+    assert.equal(flashFrame(map,3000,1.9,over).maskFlashAt,-100,JSON.stringify(over));
+    assert.equal(flashFrame(map,5000,1.9).maskFlashAt,-100,'consumed token stays consumed when the peer returns');
+  }
+});
+
+test('islesRemoteFlashAnchorV269 is pure and bounded',()=>{
+  const A=G.islesRemoteFlashAnchorV269,base={flashAt:1.9,shown:false,nowS:3,prevS:1,opticsActive:true};
+  assert.equal(A(base),3-FLASH_S/2);
+  assert.equal(A({...base,shown:true}),1.9);assert.equal(A({...base,opticsActive:false}),1.9);
+  assert.equal(A({...base,prevS:null}),1.9);assert.equal(A({...base,prevS:2.5}),1.9);
+  assert.equal(A({...base,flashAt:-100}),-100);assert.equal(A({...base,nowS:2}),1.9,'live pulse untouched');
+  assert.equal(A({...base,prevS:5}),1.9,'a clock step back clamps the previous frame to now: no rescue');
+});
+
+test('0.5 fps: a flash packet received between two frames is drawn although its view is older than freshMs',()=>{
+  // CI multiclient trace: frames ~2 s apart, flash packet ~1.2 s old at the next frame (freshMs 750).
+  const map=G.createIslesRemoteHuntersV269(),slow={fresh:false,ageMs:1210};
+  flashFrame(map,97500,null,{view:{...slow,receivedAt:96260}});
+  const shown=flashFrame(map,99570,98.356,{view:{...slow,receivedAt:98356}});
+  assert.notEqual(shown.maskFlashAt,-100,'new packet since the previous frame keeps its one-shot optics');
+  assert.equal(shown.pose,'idle','pose and motion still follow the freshMs rule');
+  assert.equal(flashFrame(map,101570,98.356,{view:{...slow,ageMs:3210,receivedAt:98356}}).maskFlashAt,-100,'drawn once, then consumed');
+  const silent=G.createIslesRemoteHuntersV269();
+  flashFrame(silent,97500,null,{view:{...slow,receivedAt:96260}});
+  assert.equal(flashFrame(silent,99570,96.26,{view:{...slow,ageMs:3310,receivedAt:96260}}).maskFlashAt,-100,'a peer silent since before the previous frame stays stale');
+});
+
+test('islesRemoteOpticsFreshV269 is pure and strict about the previous frame',()=>{
+  const f=G.islesRemoteOpticsFreshV269;
+  assert.equal(f({fresh:true,receivedAt:0,prevNowMs:null}),true);
+  assert.equal(f({fresh:false,receivedAt:5,prevNowMs:null}),false);
+  assert.equal(f({fresh:false,receivedAt:5,prevNowMs:5}),false);
+  assert.equal(f({fresh:false,receivedAt:5.1,prevNowMs:5}),true);
+  assert.equal(f({fresh:false,receivedAt:NaN,prevNowMs:5}),false);
+});

@@ -69,4 +69,40 @@ export const ISLES_HUD_KEYS_V2 = Object.freeze({
   etat: "F2",
   contrats: "F3",
   clan: "F4",
+  /** ISLES-LOT-N : tiroir « Fil de chasse » (boucle active, chapitre, arcs ouverts). */
+  fil: "F5",
+});
+
+/**
+ * World markers of the labels layer (ISLES-LOT-U): names and biomask states drawn above bodies. Screen pixels, CSS size.
+ * A marker never leaves the safe frame (`margin` from each edge, under the top bar), never covers a fixed HUD panel, and a
+ * biomask state whose body is off screen becomes a small chevron on the frame pointing toward it, never a cut word.
+ */
+export const ISLES_HUD_MARKERS_V1 = Object.freeze({
+  /** Safe frame: pixels kept free from each screen edge. */
+  margin: 10,
+  /** Pixels kept between a marker and a fixed HUD panel. */
+  panelGap: 4,
+  /** Height of a label box. */
+  labelHeight: 22,
+  /** Pixels kept between two labels. */
+  gap: 2,
+  /** A label slides at most this far up or down to find a free place; beyond, it is hidden rather than drawn over a panel. */
+  maxShift: 140,
+  /** Two states of the same kind closer than this on screen merge into one label with a count (« ×3 »). */
+  collapsePixels: 64,
+  /** Two edge chevrons of the same kind closer than this along the frame merge into one with a count. */
+  collapseEdgePixels: 72,
+  /** Size (square) of an edge chevron box: the chip (its mark and a count « ×N ») and its chevron fit inside. */
+  edgeSize: 46,
+  /** ISLES-LOT-Y: pixels kept between an edge chevron and the labels or the other chevrons; it slides along its side to keep them. */
+  edgeSpacing: 6,
+  /** Width estimate of a character before the label is measured: names, then the upper-case spaced biomask states. */
+  charWidth: 6.4,
+  stateCharWidth: 8.4,
+  /** Width added to the estimate (padding, the leading glyph of a state). */
+  padding: 16,
+  statePadding: 30,
+  /** Fixed HUD panels are measured again at most this often (milliseconds). */
+  panelRefreshMs: 250,
 });

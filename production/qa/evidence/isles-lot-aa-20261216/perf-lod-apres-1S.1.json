@@ -1,0 +1,95 @@
+{
+  "story": "ISLES-LOT-AA",
+  "startedAt": "2026-12-16T11:29:22.986Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "zone": "1S.1",
+      "iso": {
+        "frames": 26,
+        "meanMs": 98.7,
+        "p95Ms": 216.7,
+        "drawCalls": 143,
+        "tris": 86532
+      },
+      "isoShot": "iso-1S-1.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.6500000000000004,
+        "yaw": 0
+      },
+      "antiTiling": {
+        "level": "high",
+        "detailLoaded": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "off": {
+        "frames": 20,
+        "meanMs": 211.7,
+        "p95Ms": 333.3,
+        "drawCalls": 139,
+        "tris": 105544
+      },
+      "offRuns": [
+        217.5,
+        190.9,
+        211.7
+      ],
+      "offFallen": false,
+      "offShot": "avant-1S-1-sol.jpg",
+      "high": {
+        "frames": 14,
+        "meanMs": 295.2,
+        "p95Ms": 333.3,
+        "drawCalls": 141,
+        "tris": 105576
+      },
+      "highRuns": [
+        284.4,
+        251,
+        295.2
+      ],
+      "highFallen": false,
+      "highShot": "apres-1S-1-sol.jpg",
+      "offHorizon": {
+        "frames": 41,
+        "meanMs": 98.8,
+        "p95Ms": 150.1,
+        "drawCalls": 151,
+        "tris": 98418
+      },
+      "offHorizonRuns": [
+        145.4,
+        115.3,
+        98.8
+      ],
+      "offHorizonFallen": true,
+      "offHorizonShot": "avant-1S-1-horizon.jpg",
+      "highHorizon": {
+        "frames": 37,
+        "meanMs": 108.6,
+        "p95Ms": 166.7,
+        "drawCalls": 151,
+        "tris": 98418
+      },
+      "highHorizonRuns": [
+        134.4,
+        93.8,
+        108.6
+      ],
+      "highHorizonFallen": false,
+      "highHorizonShot": "apres-1S-1-horizon.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre off et high, pas une performance joueur.",
+  "views": [
+    "isometric",
+    "fps-mobile"
+  ]
+}

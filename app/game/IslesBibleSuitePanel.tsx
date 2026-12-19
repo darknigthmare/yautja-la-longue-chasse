@@ -2,6 +2,7 @@ import {useEffect, useState, type CSSProperties} from "react";
 import type {IslesBibleSuiteHudV1, IslesBibleSuitePanelViewV1, IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
 import {islesSuiteChronoTextV1, islesSuiteThermalTablesV1} from "./isles/islesBibleSuiteUiV1";
 import type {IslesDifficultyIdV1, IslesTextSizeV1, IslesColorModeV1} from "./isles/islesBibleSuiteSettingsV1";
+import type {IslesAiPresetIdV1, IslesAiSliderV1} from "./isles/islesAiDifficultyV1";
 import styles from "./IslesBibleSuitePanel.module.css";
 import {stepIslesHudRadioToastV2, type IslesHudRadioToastV2} from "./isles/hud/islesHudLayoutV2";
 import {ISLES_HUD_BIOMASK_V2} from "./isles/hud/islesHudTokensV1";
@@ -16,7 +17,9 @@ export type IslesBibleSuiteCommandV1 =
       longWindowsSolo: boolean; effects: {shake: number; flashes: number; blur: number}}>}
   | {type: "onboarding"; patch: Partial<{guidedHunt: boolean; tips: boolean}>}
   | {type: "rebind"; action: string; code: string} | {type: "resetBindings"}
-  | {type: "quality"; quality: IslesSuiteQualityV1};
+  | {type: "quality"; quality: IslesSuiteQualityV1}
+  /** Difficulty of the AI (lot J, IA9): a preset, or one slider moved. */
+  | {type: "aiDifficulty"; preset?: IslesAiPresetIdV1; slider?: {id: IslesAiSliderV1; value: number}};
 
 type Tab = "repaires" | "marche" | "epreuves" | "missions" | "reglages";
 const TABS: {id: Tab; label: string}[] = [{id: "repaires", label: "Repaires"}, {id: "marche", label: "Marché de Mara"}, {id: "epreuves", label: "Épreuves"},
@@ -139,6 +142,16 @@ export default function IslesBibleSuitePanel({view, quality, paused, onCommand, 
       {s.rules.map(rule => <label key={rule.id}><input type="radio" name="isles-suite-difficulty" checked={s.difficulty === rule.id} disabled={paused || s.locked || rule.id === "hardcore"}
         onChange={() => onCommand({type: "difficulty", id: rule.id})} /> <b>{rule.label}</b> <small>{rule.text}</small></label>)}
       {s.locked ? <small>Hardcore est fixé à la création de la partie.</small> : <small>Hardcore se choisit seulement en créant une nouvelle partie.</small>}
+      <h4>Difficulté de l’IA</h4>
+      <div data-isles-ai-difficulty={s.ai.preset}>
+        {s.ai.presets.map(preset => <label key={preset.id}><input type="radio" name="isles-ai-preset" checked={s.ai.preset === preset.id} data-isles-ai-preset={preset.id}
+          onChange={() => onCommand({type: "aiDifficulty", preset: preset.id})} /> <b>{preset.label}</b> <small>{preset.text}</small></label>)}
+        {s.ai.preset === "personnalise" ? <small data-isles-ai-custom>{s.ai.presetLabel} : curseurs réglés à la main.</small> : null}
+        {s.ai.sliders.map(slider => <label key={slider.id}>{slider.label} · ×{slider.value.toFixed(2)}
+          <input type="range" min={slider.min} max={slider.max} step={slider.step} value={slider.value} data-isles-ai-slider={slider.id}
+            onChange={event => onCommand({type: "aiDifficulty", slider: {id: slider.id, value: Number(event.target.value)}})} /></label>)}
+        <small>Au-dessus de ×1, le temps de réaction rallonge : l’IA réagit plus tard.</small>
+      </div>
       <h4>Accessibilité</h4>
       <label><input type="checkbox" checked={a.subtitles} onChange={event => onCommand({type: "accessibility", patch: {subtitles: event.target.checked}})} /> Sous-titres</label>
       <label>Taille du texte <select value={a.textSize} onChange={event => onCommand({type: "accessibility", patch: {textSize: event.target.value as IslesTextSizeV1}})}>

@@ -51,7 +51,7 @@ test("LB + ↓ opens the drawers in rail order, LB + ← closes; one command per
   let open = null; const opened = [];
   for (const command of r.commands) if (command) { open = H.islesHudPadDrawerV2(open, command); opened.push(open); }
   assert.deepEqual(opened, ["etat", "contrats", null]);
-  assert.deepEqual([null, "etat", "contrats", "clan", "aide"].map(H.islesHudNextDrawerV2), ["etat", "contrats", "clan", "aide", null]);
+  assert.deepEqual([null, "etat", "contrats", "clan", "fil", "aide"].map(H.islesHudNextDrawerV2), ["etat", "contrats", "clan", "fil", "aide", null]);
   assert.equal(H.islesHudPadDrawerV2("clan", null), "clan");
 });
 

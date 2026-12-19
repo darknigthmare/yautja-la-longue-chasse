@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "705b2e9f92a5da88f5f1ba90be644a7d459e1423",
+  "base": {
+    "sha256": "a546ccd2bb15b6f9f885e9634d5b95808fe159c43718f0a0a88d2c62c9722b68",
+    "bytes": 1779114,
+    "files": 9223
+  },
+  "candidate": {
+    "sha256": "e30b652c05a8ff29e5abf8ad26db05824102a5344b0a05cc000a233b0961b7c4",
+    "gitBlob": "7bc72ce928727066fa4775ba017245d792de61b6",
+    "bytes": 1779115,
+    "files": 9223,
+    "entryBytes": 3618587446
+  },
+  "unchangedCount": 9219,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": ".github/workflows/pod-systems.yml",
+        "bytes": 12188,
+        "sha256": "d636580db2f95505540c592fa3443fa6c553f0550bd5db0f56c11d96a5ed3004"
+      },
+      "after": {
+        "path": ".github/workflows/pod-systems.yml",
+        "bytes": 12188,
+        "sha256": "56cbd651650d205b6a56e8f94c940a5cb91a80f641dff88be471d2e2d0880c88"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-isles-browser-barrier-v272.mjs",
+        "bytes": 2507,
+        "sha256": "c07093221d9e280ca4b70f86f7486f17c4b7b2bc2ebf18e971840092696fd529"
+      },
+      "after": {
+        "path": "scripts/qa-isles-browser-barrier-v272.mjs",
+        "bytes": 3082,
+        "sha256": "dafe89fe7b808aa3064041b9582f68b032a559a42d5be4cb0dbb95c64d8561d2"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-isles-runtime-observer-v272.mjs",
+        "bytes": 14348,
+        "sha256": "f911b7ffc9f739cb8e182b9365391dba30176102bbfbc9c7af22bfa0f101a990"
+      },
+      "after": {
+        "path": "scripts/qa-isles-runtime-observer-v272.mjs",
+        "bytes": 14959,
+        "sha256": "578a9a1ad5b2fc51cc6ed178bfc504ea254abf47e8a6fff2eb69597d6be0f013"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-isles-runtime-observer-v277.test.mjs",
+        "bytes": 8575,
+        "sha256": "22c3a7f77e4d2c8d8b5b8f2d76aa189f01dceb5df12c1e4da7d35342c603abdf"
+      },
+      "after": {
+        "path": "scripts/qa-isles-runtime-observer-v277.test.mjs",
+        "bytes": 10261,
+        "sha256": "b8956eda4a81998e981813de00b6a6b3d5d3a8e3e7c4b621b7ae375ebbb36830"
+      }
+    }
+  ],
+  "removed": []
+}

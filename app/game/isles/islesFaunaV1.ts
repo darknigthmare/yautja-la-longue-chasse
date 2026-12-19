@@ -104,6 +104,9 @@ export interface IslesFaunaRulesV1 {
   /** Senses of Story ISLES-IA-ANIM-2 (steps heard, smell on the wind, trail of the hunter); off when absent
    * (islesFaunaWithSensesV2 of islesActorSensesV2 switches them on). */
   sensesV2?: IslesFaunaSensesV2;
+  /** Signature prey of the islands (islesLegendaryMindV1, Story ISLES-LOT-C): island → species → factor on its weight in
+   * the draw of a cell. None: the class weights only. */
+  signatureV1?: Record<string, Record<string, number>>;
   /** Whether a group of a cell shows up (the populations of islesVieFaunaV1); every group when absent. */
   presentV1?: (group: IslesFaunaGroupV1) => boolean;
 }
@@ -119,6 +122,8 @@ export interface IslesFaunaLegendaryV1 {
   id: string; name: string; species: string; island: string; zone: string; chance: number;
   /** Factors on the health, the damage and the honour of its species. */
   health: number; damage: number; honor: number;
+  /** Honour the factor applies to when its species is worth none (a harmless species made dangerous: Story ISLES-LOT-C). */
+  honorBase?: number;
 }
 
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
@@ -388,7 +393,8 @@ export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorl
   const town = land > 0 && built / land > t.settledShare;
   const nearSite = world.sites.some(site => Math.hypot(site.x - centerX, site.z - centerZ) <= t.livestockSiteMeters);
   const holder = {rng: hashInt(cellX, cellZ, seed, 977)}, random = () => draw(holder);
-  const weightOf = (id: string) => t.classWeights[rules.species[id].class] ?? t.classWeights.default ?? 1;
+  const signature = rules.signatureV1?.[island];
+  const weightOf = (id: string) => (t.classWeights[rules.species[id].class] ?? t.classWeights.default ?? 1) * (signature?.[id] ?? 1);
 
   /** Named places where people live or work, close enough to matter to this cell. */
   const peopled = world.sites.filter(site => site.stamp !== undefined && site.stamp !== "none"
@@ -1014,11 +1020,32 @@ export function islesFaunaSpawnLegendaryV1(state: IslesFaunaStateV1, rules: Isle
     const kind: string = kindAtV1(map, cx + dx, cz + dz);
     if (!stands(profile, kind)) continue;
     const x = (cx + dx + 0.5) * tile, z = (cz + dz + 0.5) * tile, health = Math.round(species.health * legend.health);
-    const animal: IslesFaunaAnimalV1 = {id, group: id, species: legend.species, label: legend.name, honor: Math.round(species.honor * legend.honor),
+    const animal: IslesFaunaAnimalV1 = {id, group: id, species: legend.species, label: legend.name, honor: Math.round((species.honor || legend.honorBase || 0) * legend.honor),
       damage: Math.round(species.damage * legend.damage), speed: species.speed, temper: species.temper === "pack" ? "hunter" : species.temper, active: species.active,
       swims: profile.swims, waterOnly: profile.waterOnly, flies: profile.flies, x, y: heightAtV1(map, cx + dx, cz + dz), z, yaw: 0,
       homeX: x, homeZ: z, goalX: x, goalZ: z, health, maxHealth: health, state: "idle", airborne: false, altitude: 0, hurt: false, struck: false, dead: false,
       timer: 0, alarm: 0, attackTimer: 0, turn: 1, prey: null, migrate: 0, legendary: legend.id};
+    return {...state, animals: [...state.animals, animal]};
+  }
+  return state;
+}
+
+/** ISLES-LOT-X: puts one adult of `species` (an ordinary animal of the species, id `id`, its own group) on the nearest ground
+ * it stands on around a point, for the `prey` step of a mission whose species the populations did not bring near its zone.
+ * Nothing changes when the id is already there or the species is unknown. Pure. */
+export function islesFaunaSpawnMissionPreyV1(state: IslesFaunaStateV1, rules: IslesFaunaRulesV1, world: IslesFaunaWorldV1,
+  species: string, at: {x: number; z: number}, id: string): IslesFaunaStateV1 {
+  const spec = rules.species[species];
+  if (!spec || state.animals.some(animal => animal.id === id)) return state;
+  const profile = islesFaunaProfileV1(species, spec), map = world.map, tile = map.tileMeters, cx = Math.floor(at.x / tile), cz = Math.floor(at.z / tile);
+  for (let ring = 0; ring <= 60; ring++) for (let dz = -ring; dz <= ring; dz++) for (let dx = -ring; dx <= ring; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dz)) !== ring) continue;
+    if (!stands(profile, kindAtV1(map, cx + dx, cz + dz))) continue;
+    const x = (cx + dx + 0.5) * tile, z = (cz + dz + 0.5) * tile;
+    const animal: IslesFaunaAnimalV1 = {id, group: id, species, label: spec.label, honor: spec.honor, damage: spec.damage, speed: spec.speed, temper: spec.temper,
+      active: spec.active, swims: profile.swims, waterOnly: profile.waterOnly, flies: profile.flies, x, y: heightAtV1(map, cx + dx, cz + dz), z, yaw: 0,
+      homeX: x, homeZ: z, goalX: x, goalZ: z, health: spec.health, maxHealth: spec.health, state: "idle", airborne: false, altitude: 0, hurt: false, struck: false,
+      dead: false, timer: 0, alarm: 0, attackTimer: 0, turn: 1, prey: null, migrate: 0};
     return {...state, animals: [...state.animals, animal]};
   }
   return state;

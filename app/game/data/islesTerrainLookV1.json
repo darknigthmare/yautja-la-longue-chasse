@@ -67,5 +67,21 @@
   }
  },
  "spriteFacing": 1,
+ "overviewNote": "lot T (Story ISLES-LOT-T) : finition de la vue de dessus (caméra au-dessus, vision normale ; islesFpsSurfaceV1 `islesTerrainOverview`, islesSceneV1). `ground` : par finition de sol (grass, road, rock, sand pour sable et neige, mud pour vase, gué et eau peu profonde), `mottle` part de marbrure (taches claires et sombres), `meters` taille des taches, `stain` part de taches sombres et de reprises (asphalte rapiécé, flaques, vase humide), `verge` part de la bordure poussiéreuse le long d’un chemin (lisibilité des routes et des sentiers pour la traque). Bruit arithmétique dans le shader : aucune texture ni requête. `built` : couleurs de façade et de toit tirées par bâtiment (cellules voisines de même sorte et de même hauteur), `facades` pour les murs, `flatRoofs` pour les toits plats (`building`), `roofs` pour les toits en pente (`roof`) ; une façade garde le rouge sous 1,6 fois le bleu pour ne pas passer pour un toit de tuiles. Valeurs de départ, à valider par la direction artistique.",
+ "overview": {
+  "ground": {
+   "grass": {"mottle": 0.16, "meters": 3.2, "stain": 0.1, "verge": 0.22},
+   "road": {"mottle": 0.1, "meters": 2.4, "stain": 0.3, "verge": 0.34},
+   "rock": {"mottle": 0.2, "meters": 1.6, "stain": 0.12, "verge": 0},
+   "sand": {"mottle": 0.1, "meters": 4.5, "stain": 0.06, "verge": 0.18},
+   "mud": {"mottle": 0.14, "meters": 2.8, "stain": 0.32, "verge": 0}
+  },
+  "built": {
+   "maxCells": 4096,
+   "facades": ["#8d929c", "#a39d90", "#b4aa96", "#7f8790", "#9a8f84", "#86685c", "#a8a8a0", "#c2b49a", "#6f767d"],
+   "flatRoofs": ["#7b7f86", "#8a8c8a", "#6d7076", "#99958c", "#5f6368"],
+   "roofs": ["#9b4f35", "#8a4530", "#a85d3d", "#5d4a42", "#4f5458", "#7a3f2f"]
+  }
+ },
  "spriteShadow": {"radius": 0.95, "opacity": 0.38}
 }

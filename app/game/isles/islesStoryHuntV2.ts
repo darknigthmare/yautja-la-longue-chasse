@@ -13,7 +13,9 @@ import type {IslesBossDefV1, IslesBossesRulesV1, IslesBossWeaponV1} from "./isle
 import type {IslesMissionStepV1, IslesMissionsRulesV1} from "./islesMissionsV1";
 
 /** A bounty of the Bible added here: it may go out at night only, and need a flag of the world (Ironhook open). */
-export type IslesStoryBountyV2 = IslesHuntBountyRuleV1 & {nightOnly?: boolean; requiresFlag?: string};
+export type IslesStoryBountyV2 = IslesHuntBountyRuleV1 & {nightOnly?: boolean; requiresFlag?: string;
+  /** A bounty the clan adds beyond the twelve of the Bible (Story ISLES-LOT-S): one on each island at least. */
+  clan?: boolean};
 
 /** A contract of the altar of Verdant (islesFreeHuntV1.json, `contracts.templates`), with its rank of reputation. */
 export interface IslesStoryVerdantTemplateV2 { id: string; minReputation: number; target: string; condition: IslesHuntConditionV1; reward: number; count?: number; text: string }
@@ -23,6 +25,8 @@ export interface IslesStoryLegendaryConditionV2 {
   /** The hunter is in this zone; at dusk; in the morning; the weather is one of these; rain stopped a short while ago. */
   zone?: string; dusk?: boolean; morning?: boolean; weather?: string[]; afterRain?: boolean;
   radio?: {topic: string; count: number}; flag?: string;
+  /** At least one of these flags is set (the Caporal: the siege won, `siege-ironhook-done`, or the old `siegeDone`). */
+  flagsAny?: string[];
 }
 
 export interface IslesStoryLegendaryV2 { id: string; pnj: string; name: string; island: string; kind: string; existing?: string; text: string; condition: IslesStoryLegendaryConditionV2 }
@@ -111,7 +115,8 @@ export function islesStoryLegendaryAppearsV2(rules: IslesStoryHuntRulesV2, legen
     (c.zone === undefined || moment.zone === c.zone) && (!c.dusk || within(moment.hour, set.duskHours)) && (!c.morning || within(moment.hour, set.morningHours)) &&
     (c.weather === undefined || (moment.weather !== null && c.weather.includes(moment.weather))) &&
     (!c.afterRain || (moment.hoursSinceRain !== null && moment.hoursSinceRain !== undefined && moment.hoursSinceRain <= set.afterRainHours)) &&
-    (c.radio === undefined || (moment.radio?.[c.radio.topic] ?? 0) >= c.radio.count) && (c.flag === undefined || (moment.flags ?? []).includes(c.flag));
+    (c.radio === undefined || (moment.radio?.[c.radio.topic] ?? 0) >= c.radio.count) && (c.flag === undefined || (moment.flags ?? []).includes(c.flag)) &&
+    (c.flagsAny === undefined || c.flagsAny.some(flag => (moment.flags ?? []).includes(flag)));
 }
 
 /** The legendaries of an island (all of them when absent) that appear now. */

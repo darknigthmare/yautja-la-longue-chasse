@@ -23,7 +23,38 @@ export interface IslesRemoteHunterInputV269 {
   /** V270 start/stop events own the voice; a stale V269 pose must not restart it. */
   vocalManaged?:boolean;
 }
-interface EventTimes {session:string;revision:number;flashToken:number|null;flashAt:number;faceSeq:number;faceAt:number|null;deadAtMs:number|null}
+/** `flashShown`: the current flash token already reached one built (drawn) frame.
+ * `lastNowMs`: observer clock of this peer's previous built frame, or null.
+ * `flashFresh`: the view counts as fresh for optics on this frame (see islesRemoteOpticsFreshV269). */
+interface EventTimes {session:string;revision:number;flashToken:number|null;flashAt:number;flashShown:boolean;lastNowMs:number|null;flashFresh:boolean;faceSeq:number;faceAt:number|null;deadAtMs:number|null}
+
+/** Guaranteed presentation of a remote mask flash (pure, observer-local).
+ * The pulse keeps its source anchor `flashAt` (seconds, observer clock) and
+ * lasts YAUTJA_MASK_FLASH_DURATION_V267. At a normal frame rate a frame always
+ * lands inside that window and nothing changes. At a very low frame rate
+ * (software GPU, overloaded machine) the window can open and close between two
+ * built frames, so the cue would never be drawn. When the window overlapped the
+ * interval since the previous built frame (`prevS`) and this token was never
+ * presented, the pulse is re-anchored once so that this frame samples its peak:
+ * the window effectively ends at max(flashAt + duration, first presenting frame).
+ * Returns the anchor to present, unchanged when no rescue applies. Inactive
+ * optics, invalid anchors and already presented tokens are never rescued. */
+export function islesRemoteFlashAnchorV269(input:{flashAt:number;shown:boolean;nowS:number;prevS:number|null;opticsActive:boolean}):number {
+  const {flashAt,shown,nowS,opticsActive}=input,duration=YAUTJA_MASK_FLASH_DURATION_V267;
+  if(!opticsActive||shown||!Number.isFinite(flashAt)||flashAt<0||!Number.isFinite(nowS)||input.prevS===null||!Number.isFinite(input.prevS))return flashAt;
+  const age=nowS-flashAt,prevS=Math.min(nowS,input.prevS);
+  return age>=duration&&flashAt+duration>prevS?nowS-duration/2:flashAt;
+}
+/** Freshness of a remote view for one-shot optical cues (pure).
+ * Pose and motion use `fresh` (packet younger than freshMs). An observer that
+ * builds a frame only every ~2 s (software GPU) always sees packets older than
+ * freshMs, so a flash would be consumed as stale before any draw. A packet
+ * received strictly after this peer's previous built frame is new to this observer and
+ * stays eligible; a peer that went silent before that frame does not. */
+export function islesRemoteOpticsFreshV269(input:{fresh:boolean;receivedAt:number;prevNowMs:number|null}):boolean {
+  if(input.fresh)return true;
+  return input.prevNowMs!==null&&Number.isFinite(input.prevNowMs)&&Number.isFinite(input.receivedAt)&&input.receivedAt>input.prevNowMs;
+}
 function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):IslesViewEntityV1 {
   const {id,state,presentation:view,seconds,yaw}=input;
   const entity:IslesViewEntityV1={id:"remote:"+id,kind:"yautja",x:state.x,y:state.y,z:state.z,facing:state.facing,
@@ -40,7 +71,7 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
     weaponChargeSeconds:fresh?frame?.weaponChargeSeconds??0:0,weaponHeat:frame?.weaponHeat??0,plasmaHeat:frame?.plasmaHeat??0,
     crossboltLoaded:fresh&&frame?.crossboltLoaded===true,
     aiming:fresh?frame!.aiming:false,aimAngle:frame?.aimAngle??0,bladeExtension:fresh?frame!.bladeExtension:0,
-    maskFlashAt:active&&fresh&&(!mask||biomaskOnlineV1(physical))?times?.flashAt??-100:-100,
+    maskFlashAt:active&&(fresh||!!times?.flashFresh)&&(!mask||biomaskOnlineV1(physical))?times?.flashAt??-100:-100,
     maskFlashNow:input.nowMs/1000,
     faceCue:active&&fresh&&!input.vocalManaged&&view.faceCue&&times?.faceAt!=null?{cue:view.faceCue.cue==="breath"?"idle":view.faceCue.cue,at:times.faceAt}:undefined,
     vocalReceipt:active&&fresh?input.vocalReceipt:undefined,
@@ -69,17 +100,24 @@ export function createIslesRemoteHuntersV269() {
       if(view){
         if(!state||state.session!==view.session||state.revision!==view.revision){
           if(!state&&events.size>=7)return renderRemote({...input,presentation:null},null);
-          state={session:view.session,revision:view.revision,flashToken:null,flashAt:-100,faceSeq:0,faceAt:null,deadAtMs:null};events.set(id,state);
+          state={session:view.session,revision:view.revision,flashToken:null,flashAt:-100,flashShown:false,lastNowMs:null,flashFresh:false,faceSeq:0,faceAt:null,deadAtMs:null};events.set(id,state);
         }
-        const opticsActive=!input.paused&&!view.biomask?.snapshot.paused&&(input.state.health??1)>0&&view.fresh&&
+        // A second build at the same observer instant keeps that frame's verdict.
+        if(state.lastNowMs===null||nowMs!==state.lastNowMs)state.flashFresh=islesRemoteOpticsFreshV269({fresh:view.fresh,receivedAt:view.receivedAt,prevNowMs:state.lastNowMs});
+        else state.flashFresh=state.flashFresh||view.fresh;
+        const opticsActive=!input.paused&&!view.biomask?.snapshot.paused&&(input.state.health??1)>0&&state.flashFresh&&
           (view.biomask?biomaskOnlineV1(view.biomask.snapshot.item?.mask):!!view.frame?.maskWorn);
         if(view.maskFlashAt!==null&&view.maskFlashAt!==state.flashToken){
-          state.flashToken=view.maskFlashAt;state.flashAt=opticsActive?view.maskFlashAt:-100;
+          state.flashToken=view.maskFlashAt;state.flashAt=opticsActive?view.maskFlashAt:-100;state.flashShown=false;
         }
+        // A token received and expired between two slow frames is still drawn once.
+        state.flashAt=islesRemoteFlashAnchorV269({flashAt:state.flashAt,shown:state.flashShown,nowS:nowMs/1000,
+          prevS:state.lastNowMs===null?null:state.lastNowMs/1000,opticsActive});
         const flashAge=nowMs/1000-state.flashAt;
         // Consume inactive or expired events permanently, including while paused
         // or unmasked; a later fresh frame cannot restart the same source pulse.
         if(!opticsActive||!Number.isFinite(flashAge)||flashAge<0||flashAge>=YAUTJA_MASK_FLASH_DURATION_V267)state.flashAt=-100;
+        else state.flashShown=true;
         const faceActive=!input.paused&&(input.state.health??1)>0&&view.fresh&&!!view.frame;
         if(view.faceCue&&view.faceCue.seq!==state.faceSeq){
           state.faceSeq=view.faceCue.seq;
@@ -91,6 +129,7 @@ export function createIslesRemoteHuntersV269() {
       }
       else if(state)state.faceAt=null;
       if(state)state.deadAtMs=(input.state.health??1)>0?null:state.deadAtMs??nowMs;
+      if(state&&Number.isFinite(nowMs))state.lastNowMs=nowMs;
       return renderRemote(input,state);
   };
   return {

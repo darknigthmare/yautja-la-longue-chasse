@@ -3,10 +3,11 @@
  * are used in both cameras and all biomask modes. */
 import {
   Color, DataTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping,
-  RGBAFormat, ShaderMaterial, TextureLoader, type MeshLambertMaterial, type Scene, type Texture,
+  RGBAFormat, ShaderMaterial, TextureLoader, Vector2, Vector3, Vector4, DataArrayTexture, ImageLoader, type MeshLambertMaterial, type Scene, type Texture,
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import type {IslesTileKindV1} from "./islesMapV1";
+import {ISLES_ANTI_TILING_FINISHES_V1, ISLES_ANTI_TILING_GLSL_V1, ISLES_ANTI_TILING_V1, islesAntiTilingUniformValuesV1, type IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
 
 type Finish = "terrain" | "foliage" | "bark" | "crate" | "metal" | "water";
 
@@ -17,6 +18,13 @@ export const ISLES_FINISH_V1: Partial<Record<IslesTileKindV1, number>> = {
   grass: 1, jungle: 1, savanna: 1, road: 2, rail: 2, wall: 3, building: 4, roof: 4, ruin: 5, pillar: 5,
   rock: 6, sand: 7, snow: 7, water: 8, ford: 8, mud: 8,
 };
+
+/** A 1×1 single-layer array bound until the detail textures are packed (a sampler2DArray must never be unbound). */
+function placeholderArray() {
+  const texture = new DataArrayTexture(new Uint8Array([128, 128, 128, 255]), 1, 1, 1);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 // Repeated, filtered value noise. No per-frame RNG, readback or canvas, and
 // no extra network request when zooming or streaming the next zone.
@@ -64,7 +72,8 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
   // perspective division, including on long grazing triangles.
   float kind = floor(vIslesFinish.x + 0.5);
   vec4 fleck = islesGrain(p * 4.1), clouds = islesGrain(p * 0.52);
-  float relief = islesGrit(p) * 2.4 + (fleck.g - 0.5) * 0.28;
+  // Story ISLES-LOT-AA: the height grit is sampled without repetition (islesAntiTilingV1).
+  float relief = islesGroundGrit(p) * 2.4 + (fleck.g - 0.5) * 0.28;
   if (vIslesUpright > 0.5) {
     // Mineral cliff faces are continuous. Buildings get a separate scale
     // of panel joints, pilasters, rain marks, sill and coping stones.
@@ -121,7 +130,10 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
     // Both sides of the same grass/dirt boundary share world coordinates.
     float dryness = fleck.g * 0.24 + clouds.r * 0.35 + clouds.b * 0.41;
     float fray = relief * 0.21 + (fleck.r - 0.5) * 0.38 + (dryness - 0.5) * 0.48;
-    float grass = smoothstep(-0.15, 0.17, (kind == 1. ? verge : -verge) + fray);
+    // Story ISLES-LOT-AA: the grass/track border wanders with a large-scale noise and widens, instead of following the tile edges.
+    float soft = 0.;
+    if (uIslesAT.x > 0.5) { fray += (islesATValue(p / 3.1 + 1.7) - 0.5) * 2. * uIslesATDist.z; soft = uIslesATDist.w; }
+    float grass = smoothstep(-0.15 - soft, 0.17 + soft, (kind == 1. ? verge : -verge) + fray);
     float stalks = islesGrain(p * vec2(23., 14.) + fleck.xy + p.yx * vec2(12., -3.)).b;
     vec3 weed = kind == 1. ? paint : vec3(0.16, 0.30, 0.064);
     vec3 dust = kind == 2. ? paint : vec3(0.26, 0.21, 0.16);
@@ -138,10 +150,34 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
 // units on flat roofs; courses of tiles on pitched red roofs. Arithmetic
 // hash only: no texture is needed outside the eye-level camera.
 uniform float uIslesOverview;
+uniform vec4 uIslesGround[9];
 float islesHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float islesValue(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(islesHash(i), islesHash(i + vec2(1., 0.)), f.x), mix(islesHash(i + vec2(0., 1.)), islesHash(i + vec2(1., 1.)), f.x), f.y);
+}
+// Story ISLES-LOT-T: open ground seen from above. Mottling, dark stains or
+// patches (asphalt repairs, puddles, wet mud) and a dusty verge where a road
+// meets grass, so paths read for the hunt. uIslesGround[finish]: mottle,
+// size in metres, stain, verge (islesTerrainLookV1 "overview.ground").
+vec3 islesGroundOverview(vec3 paint, vec2 p, float kind) {
+  vec4 d = kind < 1.5 ? uIslesGround[1] : kind < 2.5 ? uIslesGround[2] : kind < 6.5 ? uIslesGround[6] : kind < 7.5 ? uIslesGround[7] : uIslesGround[8];
+  if (kind > 2.5 && kind < 5.5) return paint;
+  if (d.x + d.z + d.w <= 0.) return paint;
+  vec2 q = p / d.y;
+  float n = islesValue(q) * 0.65 + islesValue(q * 2.7 + 5.3) * 0.35;
+  float shade = 1. + (n - 0.5) * 2. * d.x;
+  shade *= 1. - smoothstep(0.6, 0.78, islesValue(q * 0.43 + 11.7)) * d.z;
+  shade *= 0.97 + 0.06 * islesHash(floor(p * 2.));
+  vec2 within = fract(p / uIslesTile);
+  vec4 edges = vec4(1. - within.x, within.x, 1. - within.y, within.y) * uIslesTile;
+  float verge = islesEdge(floor(floor(vIslesFinish.y + 0.5) / 16.), edges);
+  vec3 dust = mix(paint, vec3(0.63, 0.58, 0.48), 0.55);
+  return mix(paint, dust, d.w * (1. - smoothstep(0.15, 0.9 + 0.5 * n, verge))) * shade;
+}
 vec3 islesTerrainOverview(vec3 paint, vec2 p) {
   float kind = floor(vIslesFinish.x + 0.5);
-  if (kind != 4.) return paint;
+  if (kind != 4.) return vIslesUpright > 0.5 || kind < 0.5 ? paint : islesGroundOverview(paint, p, kind);
   bool tiled = paint.r > paint.b * 1.6;
   if (vIslesUpright > 0.5) {
     float unitScale = floor(vIslesFinish.y + 0.5) * 0.1;
@@ -258,10 +294,26 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
   return sky;
 }
 
-export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color) {
+/** `groundDetail`: nine (mottle, metres, stain, verge) of the overview ground, by finish code (Story ISLES-LOT-T); none: plain. */
+export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color, groundDetail?: readonly (readonly number[])[],
+  antiTiling: IslesAntiTilingLevelV1 = ISLES_ANTI_TILING_V1.quality) {
   const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0};
+  // Story ISLES-LOT-AA: anti-tiling of the ground (islesAntiTilingV1.json); detail textures load with the eye-level view.
+  const at = ISLES_ANTI_TILING_V1, detailLoaded = ISLES_ANTI_TILING_FINISHES_V1.map(() => false);
+  let atLevel = antiTiling;
+  const atValues = () => islesAntiTilingUniformValuesV1(at, atLevel, detailLoaded);
+  const initialAt = atValues();
+  const atUniforms = {
+    uIslesAT: {value: new Vector4(...initialAt.main)}, uIslesATMacro: {value: new Vector4(...initialAt.macro)},
+    uIslesATDist: {value: new Vector4(...initialAt.distance)}, uIslesATGrit: {value: initialAt.grit},
+    uIslesATLod: {value: new Vector4(...initialAt.lod)}, uIslesATTune: {value: new Vector2(...initialAt.tune)},
+    uIslesATDetail: {value: initialAt.detail.map(d => new Vector4(...d))}, uIslesATMean: {value: initialAt.mean.map(m => new Vector3(...m))},
+    uIslesATDetailTex: {value: resources.texture(placeholderArray()) as Texture},
+  };
+  const refreshAt = () => { const v = atValues(); atUniforms.uIslesAT.value.set(...v.main); v.detail.forEach((d, i) => atUniforms.uIslesATDetail.value[i].set(...d)); };
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
+    uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
   let sky: ReturnType<typeof makeSky> | undefined;
@@ -283,13 +335,46 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         // Raw channels are height and foliage masks, never display colours.
         load("/game/assets/fps/terrain-v1/surface.png", uniforms.uIslesPlate);
         load("/game/props/v4/foreground-ferns.png", uniforms.uIslesFern);
+        // Story ISLES-LOT-AA: detail albedo per finish, sRGB values read raw (the shader divides by their sRGB mean). A missing
+        // or failed file leaves its slot off: that finish keeps the look it had before.
+        if (atLevel !== "off") loadDetails();
       }
     }
     if (sky) sky.visible = enabled;
+    if (enabled && sky && atLevel !== "off") loadDetails();
     uniforms.uIslesSurface.value = enabled ? 1 : 0;
     night.value = nightFactor;
     if (enabled) horizon.set("#648181").lerp(nightMist, nightFactor);
     return enabled ? horizon : skyColor;
+  }
+  let detailsRequested = false;
+  /** Loads the five detail images and packs them into one array texture (layer = slot). A failed image leaves its layer off. */
+  function loadDetails() {
+    if (detailsRequested || typeof document === "undefined" || typeof document.createElementNS !== "function") return;
+    detailsRequested = true;
+    const size = 512, canvas = document.createElement("canvas"); canvas.width = canvas.height = size;
+    const context = canvas.getContext("2d", {willReadFrequently: true});
+    if (!context) return;
+    const loader = new ImageLoader();
+    Promise.all(ISLES_ANTI_TILING_FINISHES_V1.map(name => loader.loadAsync(at.detail.path + at.detail.finishes[name].file).catch(() => null))).then(images => {
+      if (resources.closed) return;
+      const bytes = new Uint8Array(size * size * 4 * images.length);
+      images.forEach((image, i) => {
+        if (!image) return;
+        context.clearRect(0, 0, size, size); context.drawImage(image, 0, 0, size, size);
+        bytes.set(context.getImageData(0, 0, size, size).data, i * size * size * 4); detailLoaded[i] = true;
+      });
+      const texture = resources.texture(new DataArrayTexture(bytes, size, size, images.length));
+      texture.wrapS = texture.wrapT = RepeatWrapping; texture.magFilter = LinearFilter; texture.minFilter = LinearMipmapLinearFilter;
+      texture.generateMipmaps = true; texture.needsUpdate = true;
+      atUniforms.uIslesATDetailTex.value = texture; refreshAt();
+    });
+  }
+  /** Quality of the anti-tiling (islesAntiTilingV1): `off` restores the exact look before lot AA. */
+  function setAntiTiling(level: IslesAntiTilingLevelV1) {
+    atLevel = level; refreshAt();
+    if (level !== "off" && sky) loadDetails();
+    return atLevel;
   }
   function finish(material: MeshLambertMaterial, style: Finish) {
     const initial = material.onBeforeCompile, key = material.customProgramCacheKey();
@@ -297,7 +382,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     material.customProgramCacheKey = () => key + "-surface-" + style;
     material.onBeforeCompile = function(shader, renderer) {
       initial.call(this, shader, renderer);
-      Object.assign(shader.uniforms, uniforms);
+      Object.assign(shader.uniforms, uniforms, terrain ? atUniforms : {});
       shader.vertexShader = "varying vec2 vIslesSurfaceUV;\n"
         + (terrain ? "attribute vec4 islesFinish; varying vec4 vIslesFinish; varying float vIslesUpright;\n" : "")
         + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + (terrain ? `
@@ -305,15 +390,15 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
           vIslesUpright = 1. - abs(normal.y);
           vIslesSurfaceUV = normal.y > 0.5 ? position.xz : vec2(abs(normal.x) > 0.5 ? position.z : position.x, position.y);
         ` : "vIslesSurfaceUV = uv;"));
-      const sample = terrain ? "islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV)"
+      const sample = terrain ? "islesAntiTiling(islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV), vIslesSurfaceUV, floor(vIslesFinish.x + 0.5), vIslesUpright)"
         : "islesInstanceFinish(diffuseColor.rgb, " + (style === "water" ? "vIslesWorld.xz" : "vIslesSurfaceUV") + ")";
       shader.fragmentShader = SURFACE
-        + (terrain ? TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
+        + (terrain ? ISLES_ANTI_TILING_GLSL_V1 + TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\nif (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
+          "#include <color_fragment>\n" + (terrain ? "islesViewDistance = length(vViewPosition);\nislesATPrepare(vIslesSurfaceUV);\n" : "") + "if (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
           + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" : ""));
     };
     return material;
   }
-  return {finish, enable};
+  return {finish, enable, setAntiTiling, antiTiling: () => ({level: atLevel, detailLoaded: [...detailLoaded]})};
 }

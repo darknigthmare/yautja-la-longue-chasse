@@ -191,7 +191,9 @@ export function islesWeaponLoadedV283(state:IslesEquipmentV268, weapon:WeaponId)
     (profile.magazineCapacity <= 0 || (mechanism?.magazineRemaining ??
       (profile.magazineUsesReserve ? Math.min(profile.magazineCapacity,ammo ?? 0) : profile.magazineCapacity)) > 0);
 }
-function segmentEntryV283(p: IslesPointV268,a: IslesPointV268,b: IslesPointV268,radius:number):number|null {
+/** Entry fraction of the swept segment a→b into the sphere (p, radius), or null: the contact test of every projectile step
+ * (no tunnelling, whatever the speed). Exported for the hit-geometry tests. */
+export function segmentEntryV283(p: IslesPointV268,a: IslesPointV268,b: IslesPointV268,radius:number):number|null {
   const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,den=dx*dx+dy*dy+dz*dz;
   const px=p.x-a.x,py=p.y-a.y,pz=p.z-a.z;
   if(den<=1e-12)return Math.hypot(px,py,pz)<=radius?0:null;

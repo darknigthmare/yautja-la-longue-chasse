@@ -9,11 +9,18 @@ import type {IslesBossAttackV1, IslesBossDefV1, IslesBossesRulesV1, IslesBossPha
  * Pure and deterministic: the time and the random generator are given by the caller; nothing here reads a clock or a store.
  * The enemy Bad Blood (« Le Banni », islesArchipelagoHuntV1) is another matter: this module is the player's status only. */
 
-/** How heavy an offence is: a blame, a judgement (grave fault), or the immediate exile. */
-export type IslesHunterFaultGravityV1 = "blame" | "judgement" | "exile";
+/** How heavy an offence is: a loss of honour only, a blame, a judgement (grave fault), or the immediate exile. `loss` is the
+ * first step of a graduated offence (lot I, decision GD2 of ISLES_DECISIONS_DESIGN_20261215.md); older data never names it. */
+export type IslesHunterFaultGravityV1 = "loss" | "blame" | "judgement" | "exile";
 
-/** One offence of the code. `repeatGravity` replaces `gravity` once it has been blamed `blameRepeatAt` times. */
-export interface IslesHunterFaultSpecV1 { label: string; gravity: IslesHunterFaultGravityV1; repeatGravity?: IslesHunterFaultGravityV1 }
+/** One step of a graduated offence (GD2): the gravity of its n-th established repetition, the words the hunter reads, and
+ * (exile only) the game seconds after which the Enforcer of the clan is sent. */
+export interface IslesHunterFaultStepV1 { gravity: IslesHunterFaultGravityV1; text: string; enforcerAfterSeconds?: number }
+
+/** One offence of the code. `repeatGravity` replaces `gravity` once it has been blamed `blameRepeatAt` times.
+ * `ladder` (optional) grades the offence instead: its first established occurrence takes `ladder[0]`, the second `ladder[1]`,
+ * and so on, the last step holding for the following ones; the occurrences are counted in `blames` of the state. */
+export interface IslesHunterFaultSpecV1 { label: string; gravity: IslesHunterFaultGravityV1; repeatGravity?: IslesHunterFaultGravityV1; ladder?: IslesHunterFaultStepV1[] }
 
 /** What a gravity costs: honour added (negative), levels of reputation lost, faults counted towards the status, and
  * whether the exile falls at once. */
@@ -107,6 +114,8 @@ export interface IslesHunterVerdictV1 {
   /** The hunt of redemption under way is lost by this fault. */
   redemptionFailed: boolean;
   message: string;
+  /** Step of the graduated offence (1 for the first), when the offence has a `ladder`; absent otherwise. */
+  ladderStep?: number;
 }
 
 /** What the status changes in play. */
@@ -115,7 +124,7 @@ export interface IslesHunterBadBloodEffectsV1 {
   groupHunts: boolean; pvpTarget: boolean;
 }
 
-const GRAVITIES: readonly IslesHunterFaultGravityV1[] = ["blame", "judgement", "exile"];
+const GRAVITIES: readonly IslesHunterFaultGravityV1[] = ["loss", "blame", "judgement", "exile"];
 const finite = (value: unknown, fallback = 0) => typeof value === "number" && Number.isFinite(value) ? value : fallback;
 const whole = (value: unknown, max: number) => Math.min(max, Math.max(0, Math.floor(finite(value))));
 const between = (range: [number, number], random: () => number) => range[0] + (range[1] - range[0]) * Math.min(1, Math.max(0, random()));
@@ -172,7 +181,11 @@ export function recordIslesHunterFaultV1(state: IslesHunterBadBloodStateV1, rule
   const witnesses = whole(fault.witnesses, 99), traces = fault.traces !== false;
   const established = !rules.evidence.required || witnesses > 0 || traces;
   const blamed = state.blames[fault.kind] ?? 0;
-  const gravity = spec.gravity === "blame" && spec.repeatGravity && established && blamed + 1 >= rules.blameRepeatAt ? spec.repeatGravity : spec.gravity;
+  // A graduated offence (GD2): the step of its repetition; an unestablished one does not climb the ladder.
+  const ladder = spec.ladder?.length ? spec.ladder : null;
+  const step = ladder ? ladder[Math.min(blamed, ladder.length - 1)] : null;
+  const gravity = step && rules.gravity[step.gravity] ? step.gravity
+    : spec.gravity === "blame" && spec.repeatGravity && established && blamed + 1 >= rules.blameRepeatAt ? spec.repeatGravity : spec.gravity;
   const cost = rules.gravity[gravity];
   const entry: IslesHunterFaultRecordV1 = {kind: fault.kind, gravity, atSeconds: Math.max(0, finite(fault.atSeconds)), place: fault.place.slice(0, 80), witnesses, traces, established};
   const record = [...state.record, entry].slice(-rules.recordLimit);
@@ -184,17 +197,22 @@ export function recordIslesHunterFaultV1(state: IslesHunterBadBloodStateV1, rule
   const wasBadBlood = state.status === "bad-blood";
   const becomes = !wasBadBlood && (cost.immediate || count >= rules.badBloodAt);
   const redemptionFailed = wasBadBlood && state.redemption !== null;
+  // Declared by the last step of a ladder, the Enforcer is sent at once (after `enforcerAfterSeconds`), not at a drawn date.
+  const sentAt = becomes && step && typeof step.enforcerAfterSeconds === "number" && Number.isFinite(step.enforcerAfterSeconds)
+    ? entry.atSeconds + Math.max(0, step.enforcerAfterSeconds) : null;
   const next: IslesHunterBadBloodStateV1 = {...state, record, count,
-    blames: spec.gravity === "blame" ? {...state.blames, [fault.kind]: blamed + 1} : state.blames,
+    blames: spec.gravity === "blame" || ladder ? {...state.blames, [fault.kind]: blamed + 1} : state.blames,
     status: becomes ? "bad-blood" : state.status, declaredAtSeconds: becomes ? entry.atSeconds : state.declaredAtSeconds,
-    redemption: redemptionFailed ? null : state.redemption, enforcerAtSeconds: becomes ? null : state.enforcerAtSeconds};
+    redemption: redemptionFailed ? null : state.redemption, enforcerAtSeconds: becomes ? sentAt : state.enforcerAtSeconds};
   const lost = cost.reputationLevels > 0 ? ", réputation − " + cost.reputationLevels : "";
-  const message = becomes ? spec.label + ". " + rules.redemption.judge + " raye ton masque : tu es Bad Blood des Îles jusqu’à une chasse de rachat."
+  const message = step && !redemptionFailed && (!wasBadBlood || becomes) ? spec.label + ". " + step.text
+    + (cost.honor ? " Honneur " + cost.honor + lost + "." : lost ? " Réputation − " + cost.reputationLevels + "." : "")
+    : becomes ? spec.label + ". " + rules.redemption.judge + " raye ton masque : tu es Bad Blood des Îles jusqu’à une chasse de rachat."
     : redemptionFailed ? spec.label + ". La chasse de rachat est perdue : il faudra se rendre de nouveau à l’autel."
       : spec.label + " : " + cost.label + ". Honneur " + cost.honor + lost + "."
         + (!wasBadBlood && cost.counts > 0 ? " Fautes : " + count + " sur " + rules.badBloodAt + "." : "");
   return {state: next, verdict: {kind: fault.kind, gravity, established, honor: cost.honor, reputationLevels: cost.reputationLevels, counted: cost.counts,
-    declared: becomes, redemptionFailed, message}};
+    declared: becomes, redemptionFailed, message, ...(ladder ? {ladderStep: Math.min(blamed, ladder.length - 1) + 1} : {})}};
 }
 
 /** Applies a verdict to the three numbers the profile keeps (`honor`, `reputationPenalty`, `faults` of IslesProfileV1). */
