@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "story": "ISLES-LOT-AE",
+  "note": "La grille de level design en jeu (islesLevelDesignPlayV1.ts ; lot AE, 19 décembre 2026 ; docs/campagne/ISLES_LOT_AE_GRILLE_EN_JEU_20261219.md). Le lot AC a écrit la grille (islesLevelDesignV1.json) ; ce fichier dit ce que ses perchoirs, alarmes, traversées et sorties font en jeu. Rien n’est un système neuf : la vue des gens et le bruit passent par les couloirs de traversée (islesTraverseeV1), l’alerte par ses cinq niveaux (islesPeopleV1), la frappe par les dégâts et l’honneur « sans témoin » existants, la sortie par le vaisseau et les repaires (islesHunterTravelV1). Valeurs de départ, à valider en jeu.",
+  "source": "Bible Yautja_Base : un terrain de chasse se lit par ses perchoirs, traversées, alarmes, objectifs et extraction ; l’embuscade se tend d’en haut ; pas de déplacement de canopée dans les grottes.",
+  "tileMeters": 2,
+  "perchoir": {
+    "rayonMetres": 12,
+    "rayonZoneMetres": 60,
+    "margeMetres": 4,
+    "piedMetres": [8, 16, 24],
+    "partHauteur": 0.5,
+    "sousTerre": false,
+    "vue": 0.75,
+    "lecture": {"baseMetres": 45, "parMetre": 2.5, "maxMetres": 120},
+    "frappe": {"degats": 1.5, "sansTemoin": true, "delaiSecondes": 4, "rearmeSecondes": 20},
+    "why": "Le chasseur tient un perchoir de la grille quand il est dans son emprise (le lieu du monde plus 4 m ; 12 m autour d’un point, 60 m autour de l’ancre d’un lieu nommé sans plan) et que ses pieds sont au-dessus du sol le plus bas à 24 m à la ronde d’au moins la moitié de la hauteur écrite, jamais moins que le seuil de la verticalité (3,5 m). La moitié : le monde construit n’atteint pas toujours la hauteur écrite, et un toit intermédiaire reste une hauteur d’embuscade. Jamais sous terre (règle « canopeeSousTerre » de la grille). Vue des gens × 0,75, en plus du regard rarement levé (regardHaut, 0,45) : un perchoir choisi a un fond, une ombre, un angle. Lecture du Bio-mask : 45 m (portée ordinaire des états) plus 2,5 m par mètre de hauteur, 120 m au plus : à 18 m, 90 m, soit ce que la corniche nord domine. Première frappe lancée du perchoir ou dans les 4 s après l’avoir quitté (le temps d’un bond), sur une proie qui ne voit pas le chasseur : dégâts × 1,5 et mise à mort comptée sans témoin (× 1,2 d’honneur, `unseenFactor` existant). Réarmée 20 s après, depuis un perchoir : une embuscade, pas un poste de tir."
+  },
+  "alarme": {
+    "rayonMetres": 45,
+    "rayonZoneMetres": 90,
+    "avertirMetres": 110,
+    "cran": 1,
+    "delaiSecondes": 12,
+    "origines": {
+      "grille": {"joue": true, "nuitSeulement": false},
+      "monde": {"joue": true, "nuitSeulement": true},
+      "vivant": {"joue": false, "nuitSeulement": false}
+    },
+    "crans": {"ca-banque": 2},
+    "sabotages": {"sh-bouees": "south-buoys"},
+    "why": "Vu (une personne au moins voit le chasseur : l’état `seeing` existant) à moins de 45 m d’un point d’alarme (90 m autour de l’ancre quand l’alarme n’a pas de lieu au plan), l’alerte de l’île monte d’un cran de plus, par `islesPeopleTrespassV1`, au plus une fois toutes les 12 s par point : la sirène, les chiens ou la radio font en un instant ce que des témoins mettent du temps à faire. La banque de Calder monte de deux crans (la police arrive en force). Les projecteurs du monde ne comptent que la nuit. Les zones interdites gardent leur règle propre (`restricted` de islesLivingWorldV1.json) : la grille les annonce seulement. S’en garder : rester hors du rayon, ne pas être vu (camouflage, perchoir, traversée), ou saboter quand un sabotage du cordon existe au même endroit (bouées sonar des Shallows). Le Bio-mask annonce le point à 110 m."
+  },
+  "traversee": {
+    "demiLargeurMetres": 30,
+    "rayonZoneMetres": 120,
+    "existants": ["canopee", "ligne", "riviere"],
+    "types": {
+      "sentier": {"label": "sentier", "indice": "Bio-mask · sentier à couvert : le relief vous cache, le sol tassé étouffe vos pas.", "vitesse": 1.08, "vue": 0.9, "bruit": 0.15, "odeur": 1, "etat": "sol", "why": "Sentier, corniche ou piste hors des routes : sol tassé (pas 8 % plus vif, 15 % du bruit couvert), relief ou talus qui coupent les regards (vue des gens × 0,9)."},
+      "toits": {"label": "ligne de toits", "indice": "Bio-mask · ligne de toits : au-dessus des regards, loin des pas de la rue.", "vitesse": 1, "vue": 0.8, "bruit": 0.1, "odeur": 1, "etat": "perche", "why": "Compte seulement quand le chasseur est en hauteur (perché au sens de la verticalité) : la rue ne lève pas les yeux (vue × 0,8, en plus de regardHaut) et son bruit couvre un peu les pas."},
+      "gue": {"label": "gué", "indice": "Bio-mask · gué : l’eau couvre vos pas et emporte votre odeur.", "vitesse": 1, "vue": 1, "bruit": 0.3, "odeur": 0.5, "etat": "sol", "why": "Proche du couloir « cours d’eau » existant (bruit 0,35, odeur 0,4), un peu moins fort : un gué ou une passe à marée basse n’a pas toujours de courant."},
+      "pont": {"label": "pont ou passerelle", "indice": "Bio-mask · passerelle : un passage étroit, hors des rondes.", "vitesse": 1.05, "vue": 1, "bruit": 0.1, "odeur": 1, "etat": "sol", "why": "Une passerelle va droit (pas 5 % plus vif) mais ne cache rien : la vue reste entière."},
+      "nage": {"label": "bras d’eau", "indice": "Bio-mask · bras d’eau : nagez, l’eau porte peu les bruits et ne garde aucune odeur.", "vitesse": 1, "vue": 0.85, "bruit": 0.25, "odeur": 0.4, "etat": "nage", "why": "Compte seulement à la nage. S’ajoute à l’exposition du nageur déjà calculée par le jeu."},
+      "glace": {"label": "banquise", "indice": "Bio-mask · banquise : la glace porte, le vent couvre vos pas.", "vitesse": 1.05, "vue": 1, "bruit": 0.15, "odeur": 0.8, "etat": "sol", "why": "Terrain nu : on y va vite mais on s’y voit de loin ; le vent du large couvre un peu le bruit et disperse l’odeur."},
+      "souterrain": {"label": "passage souterrain", "indice": "", "vitesse": 1, "vue": 1, "bruit": 0, "odeur": 1, "etat": "aucun", "why": "Sans effet ici : sous terre, les règles des souterrains (islesSouterrainsPlayV2) jouent déjà."}
+    },
+    "why": "Une traversée écrite sans tracé au plan suit la ligne des ancres de ses zones, à 30 m de part et d’autre ; écrite sur une seule zone, elle tient à 120 m de l’ancre ; une passerelle du monde tient sur son tablier. Les couloirs « canopee », « ligne » et « riviere » restent ceux du terrain (islesTraverseeV1) : quand l’un d’eux tient, il l’emporte. Les liaisons entre îles sont situées mais ne donnent rien : un pont gardé n’est pas un trajet discret."
+  },
+  "extraction": {
+    "rayonMetres": 30,
+    "rayonZoneMetres": 60,
+    "touche": "Y",
+    "commande": "callShip",
+    "why": "Une sortie de la grille ne crée pas de voyage : elle mène à celui qui existe. Un repaire est un repaire (islesHunterTravelV1 : y rentrer vivant, c’est rentrer). Un embarquement du monde est un point « transport » de la suite (une fois noté, le vaisseau peut y déposer le chasseur). Une sortie écrite (ferry, pont, gué, bateau, nage) propose d’appeler le vaisseau avec sa touche existante (`callShip`, Y), sous ses règles inchangées : ciel ouvert, aucune alerte (`call.maxAlert`), jamais à Calder ni à Ironhook, un repaire découvert où le vaisseau se pose. Quand le vaisseau ne vient pas sur l’île, la ligne nomme le repaire de l’île."
+  }
+}
