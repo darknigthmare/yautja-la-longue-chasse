@@ -1,0 +1,103 @@
+name: Progression du jeu dbe048b6c
+on:
+  push:
+    branches: ['codex/audit-reprise-3-dbe048b6c']
+    paths: ['.github/workflows/audit-reprise-3-dbe048b6c.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'dbe048b6c2cda10dc7e7bac30091b53dc12cc04b'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  visuels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dbe048b6c2cda10dc7e7bac30091b53dc12cc04b
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.openai/hosting.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+            /app/
+            /desktop/
+            /scripts/
+            /worker/
+            /build/
+            /types/
+            /tests/
+            /docs/**/*.json
+            /public/**/*.json
+            /content/
+            /art-source/openai-bible-*-v1/
+            /art-source/review-openai-bible-v1.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - name: Lire les contreparties référencées
+        run: |
+          set -o pipefail
+          node --input-type=module <<'NODE' | git sparse-checkout add --stdin
+          import {readdirSync,readFileSync} from 'node:fs';
+          const paths = new Set();
+          for(const dir of readdirSync('art-source').filter(s=>/^openai-bible-(pilote|trophees|hud-ui|planetes|illustrations)-v1$/.test(s))) {
+            const j=JSON.parse(readFileSync('art-source/'+dir+'/provenance.json','utf8'));
+            for(const {counterpartOf:p} of Object.values(j.files??j.items??j.images)) if(p){
+              if(!/^public\/game\/(?:[\w-]+\/)+[\w.-]+\.(?:webp|png|svg)$/.test(p)) throw Error('Path');
+              paths.add('/'+p);
+            }
+          }
+          if(paths.size!==169) throw Error('counterparts');
+          console.log([...paths].join('\n'));
+          NODE
+      - run: node art-source/review-openai-bible-v1.mjs --check && node art-source/review-openai-bible-v1.mjs
+      - name: Examiner les deux variantes et les notes sur disque dans Chromium
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {pathToFileURL} from 'node:url';
+          import {resolve} from 'node:path';
+          import {chromium} from 'playwright-core';
+          const browser=await chromium.launch();
+          const p=await browser.newPage(), errors=[];
+          p.on('pageerror',err=>errors.push(err.message));
+          await p.goto(pathToFileURL(resolve("outputs/revue-bible-v1.html")).href);
+          const count=async n=>assert.equal(await p.locator('#items option').count(),n);
+          await count(281);
+          for(const [state,n] of Object.entries({paired:173,missing:108,pilot:11,watch:17})){
+            await p.selectOption('#state',state); await count(n);
+          }
+          await p.selectOption('#state','');
+          await p.selectOption('#family','Trophées'); await count(70);
+          await p.selectOption('#family','');
+          await p.fill('#search','Nivalis-C');
+          await p.locator('#candidate').evaluate(img=>img.decode());
+          await p.locator('#reference').evaluate(img=>img.decode());
+          assert.match(await p.locator('#reference').getAttribute('src'),/planet-nivalis-c/);
+          await p.fill('#search','ILL-01'); await count(2);
+          await p.check('#compare'); await p.locator('#reference').evaluate(img=>img.decode());
+          await p.fill('#note','Revoir la lecture du premier plan');
+          await p.click('#next'); await p.click('#back');
+          assert.equal(await p.inputValue('#note'),'Revoir la lecture du premier plan');
+          const downloaded=p.waitForEvent('download'); await p.click('#download');
+          assert.equal((await downloaded).suggestedFilename(),'revue-bible-v1.json');
+          assert.deepEqual(errors,[]); console.log("281 sources, 169 contreparties, sélection, décodage, comparaison, notes et export OK");
+          await browser.close();
+          NODE
+      - run: node scripts/qa-dev-bible-art-20261220.mjs
+      - run: node node_modules/eslint/bin/eslint.js --max-warnings=0 app/dev/bible-art-review.tsx app/dev/client.tsx app/dev/guided-routes.tsx
+      - run: npm run typecheck
