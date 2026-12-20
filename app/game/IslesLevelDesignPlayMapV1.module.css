@@ -13,6 +13,11 @@
 .anchor{position:absolute;width:3px;height:3px;transform:translate(-50%,-50%) rotate(45deg);background:var(--ih-ink-faint,#7f8f87);opacity:.7}
 .mark{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);display:grid;place-items:center;background:rgba(3,6,5,.78);box-shadow:0 0 0 1px currentColor}
 .mark[data-off]{opacity:.45}
+/* Lot AQ: a mark outside the frame, hung on its edge: dashed outline, its distance written toward the inside of the frame. */
+.mark[data-hors]{box-shadow:none;outline:1px dashed currentColor;outline-offset:0}
+.mark[data-hors] em{position:absolute;top:50%;transform:translateY(-50%);padding:1px 3px;white-space:nowrap;background:rgba(3,6,5,.78);font:700 9px/1 var(--ih-font-mono,ui-monospace,monospace);font-style:normal}
+.mark[data-hors][data-cote=ouest] em{left:calc(100% + 9px)}
+.mark[data-hors][data-cote=est] em{right:calc(100% + 3px)}
 .mark b{position:absolute;right:-7px;top:-7px;min-width:11px;height:11px;display:grid;place-items:center;background:currentColor;font:700 9px/1 var(--ih-font-mono,ui-monospace,monospace)}
 .mark b,.near li b{-webkit-text-fill-color:#07100d}
 .glyph{width:14px;height:14px;display:block}

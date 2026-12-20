@@ -11,7 +11,8 @@ function Glyph({path}: {path: string}) {
  * Lot AM: the plan of the island under the hunter, beside the map of the archipelago (key M). Draws what
  * islesLevelDesignPlayMapV1 laid out: one glyph per known mark of the grid (perch, alarm, traversal, extraction), the
  * hunter, a legend and the nearest marks by name. `terrain` is the canvas of the map of the archipelago and `extent`
- * its size in metres: the part under the frame is copied behind the glyphs (coarse: the coast only). No game rule here.
+ * its size in metres: the part under the frame is copied behind the glyphs (coarse: the coast only). A mark outside the frame
+ * (`hors`, ISLES-LOT-AQ) is drawn on the edge with a dashed outline and its distance. No game rule here.
  */
 export function IslesLevelDesignPlayMapV1({plan, terrain, extent, open}: {plan: IslesLevelDesignPlayMapPlanV1;
   terrain?: RefObject<HTMLCanvasElement | null>; extent?: {x: number; z: number}; open: boolean}) {
@@ -27,14 +28,16 @@ export function IslesLevelDesignPlayMapV1({plan, terrain, extent, open}: {plan: 
   const at = (mark: {u: number; v: number}) => ({left: mark.u * 100 + "%", top: mark.v * 100 + "%"});
   return <aside className={styles.plan} data-isles-grille-carte={plan.island} aria-label={plan.titre}>
     <h3 className={styles.title}>{plan.titre}</h3>
-    <div className={styles.frame} data-isles-grille-carte-frame>
+    <div className={styles.frame} data-isles-grille-carte-frame data-isles-grille-cadre={[x, z, cote].map(value => Math.round(value * 10) / 10).join(",")}>
       <canvas ref={ground} className={styles.ground} width={96} height={96} aria-hidden="true"/>
       <svg className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {plan.marques.map(mark => mark.ligne && <polyline key={mark.id} data-tone={mark.ton} points={mark.ligne.map(p => p.u * 100 + "," + p.v * 100).join(" ")}/>)}
       </svg>
       {plan.ancres.map((anchor, i) => <i key={i} className={styles.anchor} style={at(anchor)} aria-hidden="true"/>)}
       {plan.marques.map(mark => <span key={mark.id} className={styles.mark} data-isles-grille-marque={mark.rubrique} data-id={mark.id} data-tone={mark.ton} data-off={mark.actif ? undefined : ""}
-        style={at(mark)} title={mark.label + (mark.etat ? " · " + mark.etat : "")}><Glyph path={mark.glyphe}/>{mark.numero !== undefined && <b>{mark.numero}</b>}</span>)}
+        data-hors={mark.hors ? "" : undefined} data-cote={mark.hors ? (mark.u > 0.5 ? "est" : "ouest") : undefined}
+        style={at(mark)} title={mark.label + (mark.etat ? " · " + mark.etat : "") + (mark.distance ? " · " + mark.distance : "")}><Glyph path={mark.glyphe}/>{mark.numero !== undefined && <b>{mark.numero}</b>}
+        {mark.hors && mark.distance && <em>{mark.distance}</em>}</span>)}
       <span className={styles.hunter} data-isles-grille-chasseur data-out={plan.chasseur.dedans ? undefined : ""} style={at(plan.chasseur)} title={plan.chasseur.label}/>
     </div>
     {plan.vide ? <p className={styles.empty}>{plan.vide}</p> : <>

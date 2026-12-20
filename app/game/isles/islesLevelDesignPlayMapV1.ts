@@ -25,7 +25,11 @@ export interface IslesLevelDesignPlayMapRulesV1 {
   titre: string; aucune: string; vous: string; horsCadre: string;
   /** Frame: margin around the anchors and marks, least side (metres); least gap between two glyphs (share of the side);
    * distance the hunter must move before the host lays the plan out again. */
-  cadre: {margeMetres: number; /** Margin as a share of the extent, when larger than `margeMetres`. */ margePart?: number; /** Least distance of a glyph to the edge (share of the side). */ bordMin?: number; minMetres: number; ecartMin: number; pasChasseurMetres: number};
+  cadre: {margeMetres: number; /** Margin as a share of the extent, when larger than `margeMetres`. */ margePart?: number; /** Least distance of a glyph to the edge (share of the side). */ bordMin?: number; minMetres: number; ecartMin: number; pasChasseurMetres: number;
+    /** ISLES-LOT-AQ: a mark further from every anchor of the land than `metres`, or than the share `partEtendue` of the extent of
+     * its anchors when that is more, does not stretch the frame: it is hung on the edge, said out of the frame with its distance.
+     * Absent: every known mark is inside the frame, as before the lot. */
+    horsTerre?: {metres: number; partEtendue: number}};
   /** Kinds written for the island (always known), those of them kept only when laid on a place, kinds the worn Bio-mask
    * must have read, and whether a reading is remembered. */
   connaissance: {ecrites: string[]; precisSeulement: string[]; masque: string[]; memoire: boolean};
@@ -47,6 +51,9 @@ export interface IslesLevelDesignPlayMapMarkV1 {
   actif: boolean; etat?: string;
   /** Metres from the hunter, and its number in the legend when it is one of the nearest. */
   metres: number; numero?: number;
+  /** ISLES-LOT-AQ: true when the mark stands outside the frame (`cadre.horsTerre`): its glyph is hung on the edge of the frame,
+   * on its side, and `distance` is what to write beside it (metres from the hunter, as in the legend). */
+  hors?: boolean; distance?: string;
 }
 
 /** The plan of one island, ready to draw. */
@@ -104,14 +111,19 @@ export function islesLevelDesignPlayMapBearingV1(caps: readonly string[], dx: nu
 /**
  * Lays the known marks (islesLevelDesignPlayMapKnownV1) of one island on its plan. `ancres`: the anchors of its zones;
  * `sabotages` and `nuit`: what silences an alarm now. Two glyphs nearer than `cadre.ecartMin` are spread on a circle
- * of that radius, in a fixed order. Null when the island is unknown.
+ * of that radius, in a fixed order. A mark far from every anchor (`cadre.horsTerre`, ISLES-LOT-AQ) is left out of the frame and
+ * hung on its edge. Null when the island is unknown.
  */
 export function islesLevelDesignPlayMapV1(rules: IslesLevelDesignPlayMapRulesV1, known: readonly IslesLevelDesignPlayPointV1[],
   context: {island: string | null; ancres: readonly {x: number; z: number}[]; chasseur: {x: number; z: number}; sabotages: readonly string[]; nuit: boolean}): IslesLevelDesignPlayMapPlanV1 | null {
   if (context.island === null) return null;
   const C = rules.cadre, xs: number[] = [], zs: number[] = [];
   for (const anchor of context.ancres) { xs.push(anchor.x); zs.push(anchor.z); }
-  for (const point of known) { xs.push(point.x); zs.push(point.z); for (const p of point.ligne ?? []) { xs.push(p.x); zs.push(p.z); } }
+  // ISLES-LOT-AQ: the marks that do not stretch the frame, further from every anchor than the threshold of the data.
+  const H = C.horsTerre, spread = xs.length ? Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) : 0;
+  const reach = H && context.ancres.length ? Math.max(H.metres, H.partEtendue * spread) : Infinity;
+  const away = (point: IslesLevelDesignPlayPointV1) => reach < Infinity && Math.min(...context.ancres.map(anchor => Math.hypot(anchor.x - point.x, anchor.z - point.z))) > reach;
+  for (const point of known) { if (away(point)) continue; xs.push(point.x); zs.push(point.z); for (const p of point.ligne ?? []) { xs.push(p.x); zs.push(p.z); } }
   if (!xs.length) { xs.push(context.chasseur.x); zs.push(context.chasseur.z); }
   const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
   const extent = Math.max(maxX - minX, maxZ - minZ), cote = Math.max(C.minMetres, extent + 2 * Math.max(C.margeMetres, extent * (C.margePart ?? 0)));
@@ -125,7 +137,8 @@ export function islesLevelDesignPlayMapV1(rules: IslesLevelDesignPlayMapRulesV1,
   const free = (pu: number, pv: number) => placed.every(other => Math.hypot(other.u - pu, other.v - pv) >= C.ecartMin - 1e-9);
   const marques: IslesLevelDesignPlayMapMarkV1[] = sorted.map(point => {
     const kind = rules.rubriques[point.rubrique];
-    let pu = inset(u(point.x)), pv = inset(v(point.z));
+    const ru = u(point.x), rv = v(point.z), hors = ru < 0 || ru > 1 || rv < 0 || rv > 1;
+    let pu = inset(ru), pv = inset(rv);
     // Spread: rings of `ecartMin`, eight directions each, the first free place wins; past three rings the glyph stays put.
     if (!free(pu, pv)) search: for (let ring = 1; ring <= 3; ring++) for (let k = 0; k < 8; k++) {
       const angle = k * Math.PI / 4, tu = inset(pu + Math.cos(angle) * C.ecartMin * ring), tv = inset(pv + Math.sin(angle) * C.ecartMin * ring);
@@ -137,7 +150,8 @@ export function islesLevelDesignPlayMapV1(rules: IslesLevelDesignPlayMapRulesV1,
     return {id: point.id, rubrique: point.rubrique, label: point.label, ton: kind.ton, glyphe: kind.glyphe, u: pu, v: pv,
       ...(point.forme === "ligne" && point.ligne && point.ligne.length >= 2 ? {ligne: point.ligne.map(p => ({u: clamp(u(p.x)), v: clamp(v(p.z))}))} : {}),
       actif: !muette && !jour, ...(muette ? {etat: rules.etats.muette} : jour ? {etat: rules.etats.nuitSeulement} : {}),
-      metres: Math.hypot(point.x - context.chasseur.x, point.z - context.chasseur.z)};
+      metres: Math.hypot(point.x - context.chasseur.x, point.z - context.chasseur.z),
+      ...(hors ? {hors: true, distance: metres(Math.hypot(point.x - context.chasseur.x, point.z - context.chasseur.z))} : {})};
   });
 
   const byId = new Map(sorted.map(point => [point.id, point]));

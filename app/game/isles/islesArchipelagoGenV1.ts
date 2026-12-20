@@ -62,6 +62,10 @@ export interface IslesLivingSourceV1 {
   verticalite?: IslesVerticaliteV1;
   /** Shoulders of the rural roads, central squares, edges between zones and dunes (islesLieuxMondeV1.json, ISLES-LIEUX-MONDE). */
   monde?: IslesLieuxMondeRulesV1;
+  /** ISLES-LOT-AQ (`roadEndsAt` of islesLivingWorldV1.json): stamps of the named places whose buildings stop the road that
+   * serves them. A road ends at the anchor of its zone, where such a place stands its shaft (a lighthouse, a lookout): without
+   * it the last tiles of the road are cut through the shaft. Absent: the observatory alone, as before the lot. */
+  roadEndsAt?: {stamps: readonly string[]};
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -114,7 +118,8 @@ const LEGACY_PEAK = 100;
 /** Lots along the long side of a city block, and share of the blocks cut by a service alley between their two rows. */
 const CITY_LOTS_ACROSS = 3, CITY_ALLEY_SHARE = 0.6;
 const BUILT_KINDS = new Set<IslesTileKindV1>(["building", "pillar", "wall", "roof", "crate"]);
-/** Named places whose buildings stop the road that serves them (it ends at their door): a dome cannot be crossed. */
+/** Named places whose buildings stop the road that serves them (it ends at their door): a dome cannot be crossed.
+ * The default when the data lists none (`roadEndsAt` of `IslesLivingSourceV1`, ISLES-LOT-AQ). */
 const ROAD_ENDS_AT = new Set<string>(["observatory"]);
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 type TreeKind = "tree" | "pine" | "palm" | "cactus" | "deadtree";
@@ -185,6 +190,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const tile = source.tileMeters, perKm = source.scale * 1000 / tile, seed = source.seed;
   /** Rules of ISLES-LIEUX-MONDE (islesLieuxMondeV1.json): shoulders, central squares, edges between zones, dunes. */
   const monde = living?.monde;
+  /** ISLES-LOT-AQ: named places whose buildings stop the road that serves them, from the data when it lists them. */
+  const roadEndsAt: ReadonlySet<string> = living?.roadEndsAt ? new Set(living.roadEndsAt.stamps) : ROAD_ENDS_AT;
   const width = Math.round(source.sizeKm[0] * perKm), surfaceDepth = Math.round(source.sizeKm[1] * perKm);
   // The places below and inside take a band south of the archipelago (outside the player's map).
   const underground: IslesUndergroundRegistryV1 | null = places && places.list.length ? {startTz: surfaceDepth, slotTiles: places.slotTiles,
@@ -821,7 +828,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const named = feature(shape, tx, tz, true);
     // ISLES-LOT-AN: inside a named place the Bible world lays only what it marks as laid over it (the landings of a flight).
     if (named && !road) { const laid = bibleOver(shape, tx, tz); if (laid) return laid; }
-    if (named && !(road && BUILT_KINDS.has(named.kind) && !ROAD_ENDS_AT.has(featureKind))) return named;
+    if (named && !(road && BUILT_KINDS.has(named.kind) && !roadEndsAt.has(featureKind))) return named;
     if (!named && !road) { const placed = biblePlace(shape, tx, tz, true); if (placed) return placed; }
     // Roads and rails keep their way through the city: avenues cut the blocks, buses stay at street level.
     if (biome === "métropole" && !road) {
