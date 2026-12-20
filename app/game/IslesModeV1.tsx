@@ -2478,6 +2478,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       ...(livingJson.legendaries as unknown as {id: string; species: string}[]).map(legend => legend.id)]);
     /** Lairs the ship may serve: those discovered, and those the suite opened (rewards of missions and trials). */
     const suiteShipLairs = () => suiteOut?.openLairs.length ? [...new Set([...(worldProfile?.lairs ?? []), ...suiteOut.openLairs])] : worldProfile?.lairs ?? [];
+    /** Lot AK: the ship as the extraction line and the ship key of the grid read it (undefined without the Bible runtime). */
+    const grilleVaisseau = (worldSeconds: number) => bible ? {phase: bible.travel.phase, secondes: bible.travel.untilSeconds - worldSeconds, metres: bible.travel.phase === "landed" && bible.travel.pad ? Math.hypot(bible.travel.pad.x - actor.x, bible.travel.pad.z - actor.z) : null,
+      destinations: (suiteOut?.shipDestinations.length ? suiteOut.shipDestinations : islesBibleShipDestinationsV1(suiteShipLairs())).map(lair => ({id: lair.id, name: lair.name}))} : undefined;
     const suiteLairNames: Record<string, string> = Object.fromEntries((suiteTravelJson as unknown as {lairs: {id: string; name: string}[]}).lairs.map(lair => [lair.id, lair.name]));
     const suiteFlags = () => bible ? [...islesBibleFlagsV1(bible), ...gray.flags] : gray.flags;
     const suiteStory = () => ({done: worldProfile?.missions ?? {}, flags: suiteFlags(), sentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null,
@@ -4555,7 +4558,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           else if (pulled.position) actor = {...actor, x: pulled.position.x, y: pulled.position.y, z: pulled.position.z, vx: pulled.velocity?.x ?? 0, vy: pulled.velocity?.y ?? 0,
             vz: pulled.velocity?.z ?? 0, swimming: false, climbing: false};
         }
-        if (first && once("KeyY") && bible) bibleCommands.push({type: "callShip"});
+        // Lot AK: ship landed, the key boards (one lair) or sends to the panel (several); otherwise it calls, as before.
+        if (first && once("KeyY") && bible) { const key = grille?.toucheVaisseau(grilleVaisseau(worldClock.worldSeconds(seconds))); if (key?.texte) eventLog(key.texte); if (!key || key.commande) bibleCommands.push(key?.commande ?? {type: "callShip"}); }
         // The systems of the Bible (islesBibleRuntimeV1), told what happened in this step; at most five times a second when nothing happened.
         bibleAcc += dt;
         if (bible && worldProfile && (bibleAcc >= 0.2 || bibleKills.length || bibleEvents.length || bibleFaults.length || bibleCommands.length || gFree || (first && pressed.has("Slash")))) {
@@ -5830,7 +5834,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             suite: suite && worldProfile ? {hud: suiteHudNow ?? islesBibleSuiteUiStepV1(suiteUi, suite, null, seconds, suiteQuality), quality: suiteQuality,
               panel: suitePanelOpenRef.current ? islesBibleSuitePanelViewV1(suite, suitePanelCtx()) : null} : null,
             track: living?.trackText ?? null, vieLines: living?.vieLines.slice() ?? [],
-            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn), grille: grille?.ligne(maskWorn, seconds) ?? null};
+            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn), grille: grille?.ligne(maskWorn, seconds, grilleVaisseau(worldClock.worldSeconds(seconds))) ?? null};
         })() : undefined,
         // The free-hunt event counts no lives (a death there is the free hunt's): its HUD shows none.
         infestation: infestation ? {...((own: IslesInfestationHudV1) => { const world = infestationRoomWorld(); return world ? islesInfestationRoomHudV1(own, world, hunterId, actor) : own; })(
@@ -6079,7 +6083,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // ISLES-LOT-AE (QA only, read-only): what the level-design grid reads where the hunter stands, and its points.
         training: () => trainer && match ? {...trainer.view(match), time: match.time, outcome: match.outcome, health: match.yautja.health, cloaked: match.yautja.actor.cloaked, faults: match.city?.faults ?? 0,
           humans: match.humans.map(h => ({id: h.id, status: h.status, armed: h.armed, health: h.health, x: h.x, z: h.z}))} : null,
-        grille: () => grille && {...grille.etat(), ligne: grille.ligne(maskWorn, seconds), lecture: grille.lecture() ?? null, points: grille.points},
+        grille: () => grille && {...grille.etat(), ligne: grille.ligne(maskWorn, seconds, grilleVaisseau(worldClock.worldSeconds(seconds))), lecture: grille.lecture() ?? null, points: grille.points},
         // The sea bed under a point and the dive under way (ISLES-VIE-B recipe).
         wrecks: () => islesTerrainWrecksV1(seabedRules, (archipelagoJson as {scale: number}).scale).map(item => ({id: item.id, kind: item.kind, x: item.x, z: item.z, depth: item.depth, drawn: wreckParts.filter(part => part.id.startsWith("epave:" + item.id + ":")).length})),
         seabed: (x: number, z: number) => { const cell = seaCellUnder(x, z); return cell ? {depth: cell.depth, floor: cell.floor, zone: cell.zone, kind: archipelago?.tileAt(...tileAtV1(map, x, z)).kind ?? null} : null; },

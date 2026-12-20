@@ -1,0 +1,390 @@
+{
+  "story": "ISLES-LOT-AK",
+  "startedAt": "2026-12-20T00:35:33.460Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "entrainement": {
+      "shots": [
+        "5-entrainement-menu.jpg",
+        "5-entrainement-jeune-sang-depart.jpg",
+        "5-entrainement-jeune-sang-approche.jpg",
+        "5-entrainement-jeune-sang-combat.jpg",
+        "5-entrainement-jeune-sang-issue.jpg",
+        "5-entrainement-chasseur-depart.jpg",
+        "5-entrainement-chasseur-approche.jpg",
+        "5-entrainement-chasseur-combat.jpg",
+        "5-entrainement-chasseur-trophee.jpg",
+        "5-entrainement-chasseur-issue.jpg",
+        "5-entrainement-ancien-depart.jpg",
+        "5-entrainement-ancien-approche.jpg",
+        "5-entrainement-ancien-combat.jpg",
+        "5-entrainement-ancien-trophee.jpg",
+        "5-entrainement-ancien-issue.jpg",
+        "5-chasse-ordinaire.jpg"
+      ],
+      "checks": {
+        "menu": true,
+        "jeune-sang:puce": true,
+        "jeune-sang:ilJoue": true,
+        "jeune-sang:issue": true,
+        "jeune-sang:sansFaute": true,
+        "jeune-sang:vueDuDessus": true,
+        "jeune-sang:seCamoufle": true,
+        "jeune-sang:aucunTropheeSousLeFeu": true,
+        "jeune-sang:aucunTir": true,
+        "chasseur:puce": true,
+        "chasseur:ilJoue": true,
+        "chasseur:issue": true,
+        "chasseur:sansFaute": true,
+        "chasseur:vueDuDessus": true,
+        "chasseur:seCamoufle": true,
+        "chasseur:aucunTropheeSousLeFeu": false,
+        "ancien:puce": true,
+        "ancien:ilJoue": true,
+        "ancien:issue": true,
+        "ancien:sansFaute": true,
+        "ancien:vueDuDessus": true,
+        "ancien:seCamoufle": true,
+        "ancien:aucunTropheeSousLeFeu": true,
+        "chasseOrdinaireInchangee": true
+      },
+      "hooks": [
+        "training (lecture)",
+        "actor (lecture)",
+        "firstPerson (lecture)"
+      ],
+      "levels": {
+        "jeune-sang": {
+          "intents": {
+            "patrouille": 7.5,
+            "approche": 23.9,
+            "lame": 29.1,
+            "attente": 35.8
+          },
+          "keys": {
+            "cloakedWhilePressing": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "view": "isometric"
+          },
+          "first": {
+            "levelId": "jeune-sang",
+            "level": "Jeune-sang",
+            "intent": "patrouille",
+            "sensed": 0,
+            "coups": 0,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Jeune-sang · fait le tour des repères",
+            "time": 2.033333333333331,
+            "outcome": null,
+            "health": 160,
+            "cloaked": true,
+            "faults": 0,
+            "up": 5,
+            "down": 0,
+            "taken": 0,
+            "x": 132.2716666666678,
+            "z": 51,
+            "view": "isometric"
+          },
+          "chip": "Entraînement · Jeune-sang · fait le tour des repères",
+          "lotAK": {
+            "approche": 4,
+            "approcheCamoufle": 1,
+            "patrouilleCamoufle": 28,
+            "patrouille": 37,
+            "tropheeLectures": 0,
+            "tropheeSousLeFeu": 0,
+            "attenteLectures": 14
+          },
+          "last": {
+            "levelId": "jeune-sang",
+            "level": "Jeune-sang",
+            "intent": "attente",
+            "sensed": 5,
+            "coups": 9,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Jeune-sang · attend · 5 à portée de masque (22 m)",
+            "time": 41.79999999999891,
+            "outcome": {
+              "winner": "humans",
+              "kind": "abattu",
+              "humanScore": 0,
+              "honor": 0,
+              "escaped": 0,
+              "alive": 5
+            },
+            "health": 0,
+            "cloaked": false,
+            "faults": 0,
+            "up": 3,
+            "down": 2,
+            "taken": 0,
+            "x": 68.20594793622774,
+            "z": 112.99973618531754,
+            "view": "isometric"
+          },
+          "wallSeconds": 41,
+          "outcomeDialog": "abattu",
+          "chipEnd": "jeune-sang",
+          "checks": {
+            "puce": true,
+            "ilJoue": true,
+            "issue": true,
+            "sansFaute": true,
+            "vueDuDessus": true,
+            "seCamoufle": true,
+            "aucunTropheeSousLeFeu": true,
+            "aucunTir": true
+          }
+        },
+        "chasseur": {
+          "intents": {
+            "patrouille": 6.8,
+            "approche": 19.9,
+            "plasma": 24.6,
+            "lame": 27.4,
+            "repli": 31.4,
+            "attente": 47.5,
+            "trophée": 58.7
+          },
+          "keys": {
+            "cloakedWhilePressing": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "view": "isometric"
+          },
+          "first": {
+            "levelId": "chasseur",
+            "level": "Chasseur",
+            "intent": "patrouille",
+            "sensed": 0,
+            "coups": 0,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Chasseur · fait le tour des repères",
+            "time": 1.7666666666666653,
+            "outcome": null,
+            "health": 160,
+            "cloaked": true,
+            "faults": 0,
+            "up": 5,
+            "down": 0,
+            "taken": 0,
+            "x": 133.445000000001,
+            "z": 51,
+            "view": "isometric"
+          },
+          "chip": "Entraînement · Chasseur · fait le tour des repères",
+          "lotAK": {
+            "approche": 12,
+            "approcheCamoufle": 5,
+            "patrouilleCamoufle": 28,
+            "patrouille": 51,
+            "tropheeLectures": 13,
+            "tropheeSousLeFeu": 1,
+            "attenteLectures": 16
+          },
+          "last": {
+            "levelId": "chasseur",
+            "level": "Chasseur",
+            "intent": "attente",
+            "sensed": 3,
+            "coups": 5,
+            "tirs": 8,
+            "retenus": 0,
+            "line": "Entraînement · Chasseur · attend · 3 à portée de masque (40 m)",
+            "time": 77.33333333333023,
+            "outcome": {
+              "winner": "humans",
+              "kind": "abattu",
+              "humanScore": 0,
+              "honor": 0,
+              "escaped": 0,
+              "alive": 3
+            },
+            "health": 0,
+            "cloaked": false,
+            "faults": 0,
+            "up": 1,
+            "down": 2,
+            "taken": 2,
+            "x": 72.98291867170569,
+            "z": 101.91410506413716,
+            "view": "isometric"
+          },
+          "wallSeconds": 83,
+          "outcomeDialog": "abattu",
+          "chipEnd": "chasseur",
+          "checks": {
+            "puce": true,
+            "ilJoue": true,
+            "issue": true,
+            "sansFaute": true,
+            "vueDuDessus": true,
+            "seCamoufle": true,
+            "aucunTropheeSousLeFeu": false
+          }
+        },
+        "ancien": {
+          "intents": {
+            "patrouille": 7.3,
+            "approche": 15.2,
+            "attente": 19.7,
+            "plasma": 62.4,
+            "lame": 66.7,
+            "repli": 198.8,
+            "trophée": 302.6
+          },
+          "keys": {
+            "cloakedWhilePressing": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true
+            ],
+            "view": "isometric"
+          },
+          "first": {
+            "levelId": "ancien",
+            "level": "Ancien",
+            "intent": "patrouille",
+            "sensed": 0,
+            "coups": 0,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Ancien · fait le tour des repères",
+            "time": 2.0166666666666644,
+            "outcome": null,
+            "health": 160,
+            "cloaked": true,
+            "faults": 0,
+            "up": 5,
+            "down": 0,
+            "taken": 0,
+            "x": 132.34500000000114,
+            "z": 51,
+            "view": "isometric"
+          },
+          "chip": "Entraînement · Ancien · fait le tour des repères",
+          "lotAK": {
+            "approche": 44,
+            "approcheCamoufle": 11,
+            "patrouilleCamoufle": 39,
+            "patrouille": 56,
+            "tropheeLectures": 10,
+            "tropheeSousLeFeu": 0,
+            "attenteLectures": 447
+          },
+          "last": {
+            "levelId": "ancien",
+            "level": "Ancien",
+            "intent": "attente",
+            "sensed": 0,
+            "coups": 3,
+            "tirs": 8,
+            "retenus": 0,
+            "line": "Entraînement · Ancien · attend",
+            "time": 323.95000000003404,
+            "outcome": {
+              "winner": "yautja",
+              "kind": "autodestruction",
+              "humanScore": 0,
+              "honor": 0,
+              "escaped": 0,
+              "alive": 0
+            },
+            "health": 0,
+            "cloaked": false,
+            "faults": 0,
+            "up": 0,
+            "down": 0,
+            "taken": 5,
+            "x": 49.865061118342375,
+            "z": 105.24523328471544,
+            "view": "isometric"
+          },
+          "wallSeconds": 347,
+          "outcomeDialog": "autodestruction",
+          "chipEnd": "ancien",
+          "checks": {
+            "puce": true,
+            "ilJoue": true,
+            "issue": true,
+            "sansFaute": true,
+            "vueDuDessus": true,
+            "seCamoufle": true,
+            "aucunTropheeSousLeFeu": true
+          }
+        }
+      },
+      "menu": {
+        "lead": "Entraînement · Partie d’observation : le moteur tient le chasseur et l’escouade. Vous suivez le chasseur ; vos touches ne le commandent pas (R tourne la vue, V change le zoom).",
+        "buttons": [
+          {
+            "id": "jeune-sang",
+            "label": "Observer · Jeune-sang",
+            "title": "Jeune-sang : perçoit un humain à 22 m, frappe 1,8 s après l’avoir choisi · camouflage."
+          },
+          {
+            "id": "chasseur",
+            "label": "Observer · Chasseur",
+            "title": "Chasseur : perçoit un humain à 40 m, frappe 0,6 s après l’avoir choisi · camouflage · canon plasma · rompt le contact sous 30 % de vie."
+          },
+          {
+            "id": "ancien",
+            "label": "Observer · Ancien",
+            "title": "Ancien : perçoit un humain à 70 m, frappe 0,25 s après l’avoir choisi · camouflage · canon plasma · rompt le contact sous 45 % de vie · autodestruction quand il tombe."
+          }
+        ]
+      },
+      "ordinary": {
+        "training": null,
+        "moved": 4.4,
+        "chip": 0
+      },
+      "ok": false
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T00:44:16.775Z"
+}

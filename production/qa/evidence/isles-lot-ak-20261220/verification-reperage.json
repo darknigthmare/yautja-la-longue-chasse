@@ -1,0 +1,84 @@
+{
+  "story": "ISLES-LOT-AK",
+  "startedAt": "2026-12-20T00:21:07.583Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "reperage": {
+      "shots": [],
+      "checks": {
+        "fait": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "people (lecture)",
+        "grille (lecture)"
+      ],
+      "perches": [
+        {
+          "id": "hc-toits",
+          "label": "Toits du manoir",
+          "forme": "disque",
+          "rayon": 12,
+          "demi": null,
+          "ecrit": 12,
+          "x": 24777,
+          "z": 39353,
+          "solPied": 71.5,
+          "tenuAuPied": false,
+          "plusProches": [
+            "garde-prive 45 m (y 72) ; garde-prive 46 m (y 70) ; militaire 46 m (y 69) ; militaire 49 m (y 69)"
+          ]
+        }
+      ],
+      "relief": {
+        "centre": {
+          "x": 24777,
+          "z": 39353
+        },
+        "pasMetres": 4,
+        "demiMetres": 60,
+        "sol": 69,
+        "lignes": [
+          "fffffffffffffffffffffffffffffff",
+          "00007000000fffffffff9a000009000",
+          "0000007a000fffffffff000000000a0",
+          "33333333300fffffffff00000090800",
+          "33333333307fffffffff0007a000000",
+          "33333333300fffffffff00000000009",
+          "33333333300fffffffff00000000000",
+          "33333333300fffffffff00000000007",
+          "33333333380fffffffff00000000000",
+          "33333333370fffffffff00090700000",
+          "33333333300fffffffff00090a00a00",
+          "33333333300fffffffff090900a8000",
+          "33333333300fffffffff99008000000",
+          "333333333222ffffffff8000a000000",
+          "3333333332223333ffff00000a00000",
+          "33333333300f3333333322222111090",
+          "33333333300ffff3333322222111110",
+          "33333333300fffffffff00000000110",
+          "33333333309fffffffff00800000000",
+          "33333333300fffffffff00000000070",
+          "33333333300fffffffff00090000000",
+          "33333333300fffffffff000b000b707",
+          "33333333300fffffffff079a0008b66",
+          "33333333300fffffffff00098070807",
+          "33333333300fffffffff00060060000",
+          "33333333306fffffffff00000070000",
+          "33333333370fffffffff0080b000007",
+          "33333333300fffffffff08007090000",
+          "70b00000000fffffffff00900007000",
+          "70009900000fffffffff00090000000",
+          "fffffffffffffffffffffffffffffff"
+        ]
+      },
+      "ok": true
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T00:22:03.535Z"
+}
