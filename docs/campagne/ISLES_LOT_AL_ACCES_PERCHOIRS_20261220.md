@@ -5,16 +5,12 @@ le guet de la zone 10.4, les 19 perchoirs sans accès, `rm-canyon` non reliée, 
 
 ## 0. Note d’avancement (à lire en premier)
 
-**État au moment de l’écriture : le changement est proposé, pas appliqué.** Le protocole du projet demande l’accord de
-l’utilisateur avant de modifier un fichier existant ; l’agent du lot n’a pas pu le demander lui-même. Il a donc :
+**État : le changement est appliqué dans la branche** (commit `fef3029fa2`, fait par le coordinateur du lot à partir des scripts
+de la section 8). Les mesures de ce document ont été prises sur une copie de travail avant l’application ; l’audit et la suite
+de tests n’ont pas été relancés par l’agent du lot dans la branche après le commit. La recette navigateur, elle, a été refaite
+dans la branche (section 9) : volées cadrées, une volée gravie avec les touches.
 
-- écrit dans la branche les seuls fichiers **neufs** nommés par la commande : ce document,
-  `tests/isles-lot-al-acces-perchoirs.test.mjs`, et les captures de `production/qa/evidence/isles-lot-al-20261220/` ;
-- préparé et **mesuré sur une copie de travail** les modifications des fichiers existants, sous forme de deux scripts
-  rejouables (voir section 8 ; gardés avec les captures, l’audit d’après et la comparaison du monde). Tant qu’ils ne sont pas appliqués, **le test du lot échoue dans la branche** (c’est attendu :
-  test d’abord) et les chiffres « après » de ce document sont ceux de la copie.
-
-Fait et mesuré sur la copie : objectifs 1, 3, 4 ; objectif 2 pour 14 perchoirs sur 19. Non fait : 5 perchoirs (section 3),
+Fait : objectifs 1, 3, 4 ; objectif 2 pour 14 perchoirs sur 19. Non fait : 5 perchoirs (section 3),
 la proue des coques (objectif 5).
 
 ## 1. Le guet de la zone 10.4 : cause mesurée
@@ -202,22 +198,56 @@ Tout ce qui suit est mesuré **sur la copie de travail** (branche + les trois sc
 - Limite de l’option `stair` : la volée suppose que le centre du lieu tombe sur un coin de tuile (`at` pair). Pour un `mast` ou
   une `stack` centrés sur une tuile, le premier palier ne toucherait pas le fût ; l’audit le signalerait (accès « aucun »).
 
-### Captures dans le navigateur
+### Captures dans le navigateur (refaites dans la branche après l’application)
 
-`scripts/qa-isles-lot-al-20261220.mjs` (copie dans `production/qa/evidence/isles-lot-al-20261220/proposition/`) : 18 captures,
-aucune erreur de page, chasseur en vie partout. Six ont été regardées ; **deux seulement montrent leur sujet** :
+`node scripts/qa-isles-lot-al-20261220.mjs` (Chromium sans écran, rendu logiciel, de jour, zoom le plus large : demi-hauteur de
+vue 24 m). La recette **lit le sujet dans le jeu qui tourne** (crochet `ground`) au lieu de le supposer : les décalages écrits à
+la main tombaient à 2 ou 4 m du lieu réel, d’où les cadrages manqués du premier passage. Aucune erreur de page.
+`verification.json` porte, pour chaque vue, la position du chasseur, la tuile sous lui, ce que la grille tient, et ce que la
+capture montre. Chaque capture gardée a été regardée ; les autres sont supprimées.
 
-- `10.4-guet` : la zone est bâtie (plancher de caisses brun, pied d’un fût gris au-dessus du chasseur) ; le Bio-mask annonce
-  « Guet du ponton des trafiquants ». Le haut du mât sort du cadre.
-- `4.3-parvis` : la ligne « Extraction · Parvis sud de la gare centrale · voie notée » s’affiche. Mais le chasseur semble posé
-  sur une dalle à lanterneaux, pas sur une chaussée : **« au sol » est mesuré par l’audit, pas montré par la capture**.
-- `1S.1-antenne`, `5.3-cheminee-grande`, `4.6-refuge` : le fût ou la volée sortent du cadre ; ne comptent pas.
-- `3.2-conduite` : on ne voit que le terrain ; la conduite n’est pas dans le cadre ; ne compte pas.
-- Non regardées : les douze autres. **Aucune volée de paliers n’a été vue à l’écran, ni gravie.** Cadrages à refaire.
+| Capture | Ce qu’elle montre |
+| --- | --- |
+| `10.4-guet` | Le mât du guet entier (prisme gris de 9 m), le chasseur à son pied, le plancher de caisses, le camp autour. |
+| `4.3-parvis` | Le chasseur sur la chaussée (tuile `road`, hauteur 0, y = 0) au fond d’une rue entre des tours ; ligne « Extraction · Parvis sud de la gare centrale ». Le sol ne se voit que dans la découpe ronde autour de lui : la rue est étroite. |
+| `1S.1-antenne-volee` | La volée de l’antenne : colonne grise en gradins autour du fût, quatre à cinq paliers, le chasseur sur l’un d’eux ; « Perchoir · Antenne de la mesa du Chef · 32 m ». |
+| `5.3-cheminee-grande-volee` | Le haut de la volée de la Grande : gradins beiges contre le fût, cinq paliers sous le chasseur, posé à 102 m. |
+| `3.2-conduite` | La marche de la conduite : un bloc beige de 2 m au bout sud. **Le tablier se lit comme une piste claire au sol, pas comme une conduite à 4 m.** |
+| `3.2-forage-pied` | Le derrick entier (24 m) et ses trois paliers. |
+| `montee-0-pied` à `montee-4-24m` | La montée (ci-dessous) : le derrick entier, le chasseur sur chaque palier puis au sommet. |
+
+Non montré : **la volée de la tour Hale**. Essayée du pied et d’un palier à 160 m : taillée dans le pourtour de la tour, entre
+des tours aussi hautes, elle ne donne que des façades. Une cheminée de 120 m ne tient pas dans une vue : on en voit un tronçon.
+Non refaites : grande roue, grue, écran, campanile, refuge, colonnes, la Vieille, statue, balise, `5.3-cour`.
+
+### Une volée gravie en jeu, avec les touches
+
+Derrick du forage n° 3 (`3.2-forage`, 24 m). Le chasseur est posé au sol, au pied ; ensuite la recette ne fait que tenir des
+touches (ZQSD) vers la tuile suivante et lire son état. Chemin lu dans le monde : sol, paliers à 6, 12 et 18 m, sommet à 24 m.
+
+| Étape | Hauteur au-dessus du sol | Durée |
+| --- | --- | --- |
+| Palier 1 | 6 m | 2,9 s |
+| Palier 2 | 12 m | 2,7 s |
+| Palier 3 | 18 m | 2,7 s |
+| Sommet du mât | 24 m | 2,6 s |
+
+Les quatre assertions tiennent : chaque palier atteint avec les touches seules, hauteur croissante, arrivée à la hauteur écrite,
+et la grille tient le perchoir `3.2-forage` à l’arrivée (pas au pied). À l’écran, la ligne « Perchoir · Derrick du forage n° 3 »
+s’affiche dès le palier de 12 m (la moitié de la hauteur écrite, règle du lot AE). Une seule volée a été gravie ; les 13 autres
+ne le sont que par la mesure de l’audit.
+
+### Aspect de la volée (jugement)
+
+**Lisible, pas beau.** On comprend d’un coup d’œil qu’on peut monter : des gradins francs qui tournent autour du fût. Mais c’est
+un empilement de prismes du même ton que le fût (gris sur le derrick et l’antenne, beige sur la cheminée) : le derrick et
+l’antenne se lisent comme des piliers de béton à redans, pas comme un treillis ou une antenne avec une échelle. Rien ne dit
+« échelle », « passerelle » ou « métal ». La marche de la conduite se lit comme une caisse posée là. À reprendre par un genre de
+tuile ou un décor propre (barreaux, garde-corps, teinte), si l’on veut que la forme dise ce qu’elle est.
 
 ## 10. Limites
 
-- Aucun perchoir n’a été monté ni tenu en jeu : l’audit est une mesure sur les tuiles (comme au lot AJ).
+- Un seul perchoir a été monté et tenu en jeu (le derrick) ; pour les autres, l’audit reste une mesure sur les tuiles.
 - Le grappin, le bond du chasseur et les treillis ne sont toujours pas comptés par l’audit.
 - La proue des coques (`hull`) reste en escalier : non fait, faute de temps.
 - Culture yautja : rien d’ajouté ; fiche de relecture non remplie. Performance non mesurée. Vérification de types non lancée.

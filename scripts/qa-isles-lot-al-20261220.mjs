@@ -8,7 +8,8 @@
  * rendering: the captures show what is built and where, not the player's performance. Assets missing from the sparse checkout are served
  * from `git show HEAD:public/...`.
  * Usage: node scripts/qa-isles-lot-al-20261220.mjs [place ids, e.g. 10.4-guet,4.3-parvis]
- * Each capture carries its assertions in verification.json: the hunter was carried there, is alive, and the page raised no error.
+ * [shot names, e.g. 10.4-guet,montee]. verification.json carries, for each view, where the hunter stands and the tiles read in the running game, and for
+ * the climb (keys only) each landing reached, the height of the hunter and the perch the grid says he holds.
  */
 import {createServer} from "node:http";
 import {readFile, writeFile, stat, mkdir} from "node:fs/promises";
@@ -50,16 +51,32 @@ await new Promise(d => server.listen(port, "127.0.0.1", d));
 const bibleWorld = JSON.parse(await readFile(resolve(root, "app/game/data/islesBibleWorldV1.json"), "utf8"));
 // Places captured: the id of a place of islesBibleWorldV1.json; the hunter stands `back` metres south-east of its centre.
 // `dx`, `dz` (metres east and south of the centre) replace `back` for a second view of the same place, saved as `shot`.
-const PLACES = [{place: "10.4-guet", back: 12}, {place: "10.4-ponton", back: 16}, {place: "1S.1-antenne", back: 14}, {place: "5.3-cheminee-grande", back: 20},
-  {place: "5.4-cheminee-vieille", back: 20}, {place: "4.6-refuge", dx: 22, dz: 14}, {place: "3.2-conduite", dx: 8, dz: 98}, {place: "1S.2-ecran", dx: 22, dz: 8},
-  {place: "12.3-colonnes", dx: 34, dz: 10}, {place: "1N.4-roue", back: 12}, {place: "1N.6-grue-ouest", back: 12}, {place: "3.2-forage", back: 12}, {place: "4.5-campanile", back: 12},
-  {place: "4.1-hale", dx: 34, dz: 20}, {place: "BR.1-balise", back: 8}, {place: "NV.1-statue", back: 12}, {place: "4.3-parvis", dx: 6, dz: 6}, {place: "5.3-cour", dx: 6, dz: 6}];
-const report = {story: "ISLES-LOT-AL", startedAt: new Date().toISOString(), viewport: "960x540@1", places: [], errors: [],
-  note: "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance."};
+// Views: `place` is a place of islesBibleWorldV1.json. The subject is found in the running game, not assumed: the tiles of `kinds` are read
+// within `r` metres of the centre of the place (moved by `du`, `dv` metres east and south). `pied`: the hunter stands on the ground `back` metres
+// south-east of the lowest of them (the camera looks north-west). `palier`: he stands on the landing at that share of the flight (0 = lowest,
+// 1 = highest), so that the camera follows him up a shaft taller than the view.
+const VIEWS = [
+  {shot: "10.4-guet", place: "10.4-guet", kinds: ["pillar"], r: 8, back: 5},
+  {shot: "4.3-parvis", place: "4.3-parvis", kinds: [], r: 12, back: 0},
+  {shot: "1S.1-antenne-volee", place: "1S.1-antenne", kinds: ["wall"], r: 10, palier: 0.6},
+  {shot: "5.3-cheminee-grande-volee", place: "5.3-cheminee-grande", kinds: ["wall"], r: 12, palier: 0.85},
+  // Tour Hale: tried from the foot and from a landing at 160 m; the flight is cut in the edge of the tower, between towers as tall, and the
+  // view shows only façades. Not kept.
+  {shot: "3.2-conduite", place: "3.2-conduite", dv: 89, kinds: ["wall"], r: 8, back: 4},
+  {shot: "3.2-forage-pied", place: "3.2-forage", kinds: ["wall"], r: 8, back: 5}];
+const report = {story: "ISLES-LOT-AL", startedAt: new Date().toISOString(), viewport: "960x540@1", views: [], climb: null, errors: [], assertions: [],
+  note: "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance. Zoom le plus large du jeu (demi-hauteur 24 m)."};
 let browser, page;
 const q = (body, value) => page.evaluate(([s, v]) => { try { return new Function("q", "arg", "return (" + s + ")(q, arg)")(window.__islesV1, v); } catch (e) { return {hookError: String(e)}; } }, [body.toString(), value]);
 const wait = ms => page.waitForTimeout(ms);
 const fallen = async () => (await page.locator("text=LE CHASSEUR EST TOMBÉ").count()) > 0;
+const actor = () => q(q => { const a = q.actor(); return {x: a.x, y: a.y, z: a.z}; });
+const tile = (x, z) => q((q, p) => { const t = q.ground(p.x, p.z); return t && {kind: t.kind, height: t.height}; }, {x, z});
+const round = v => Math.round(v * 100) / 100;
+/** Tiles read in the running game within `r` metres of a point: [{x, z, kind, height}], at tile centres. */
+const scan = (x, z, r) => q((q, p) => { const list = [], T = 2; for (let tz = Math.floor((p.z - p.r) / T); tz <= Math.floor((p.z + p.r) / T); tz++) for (let tx = Math.floor((p.x - p.r) / T); tx <= Math.floor((p.x + p.r) / T); tx++) {
+  const t = q.ground((tx + 0.5) * T, (tz + 0.5) * T); if (t) list.push({x: (tx + 0.5) * T, z: (tz + 0.5) * T, kind: t.kind, height: t.height}); } return list; }, {x, z, r});
+const tally = tiles => { const out = {}; for (const item of tiles) { const key = item.kind + " " + item.height; out[key] = (out[key] ?? 0) + 1; } return out; };
 try {
   browser = await chromium.launch({executablePath: "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]});
   page = await browser.newPage({viewport: {width: 960, height: 540}, deviceScaleFactor: 1});
@@ -70,22 +87,77 @@ try {
   await page.waitForFunction(() => window.__islesV1?.living?.(), null, {timeout: 120000});
   await wait(2500);
   await q(q => q.forceWeather("clair")); await q(q => q.setHour(11));
+  await page.keyboard.press("KeyV"); // the widest zoom of the isometric view
   const sites = await q(q => q.archipelago().sites.map(s => ({id: s.id, x: s.x, z: s.z})));
-  for (const p of PLACES.filter(p => !only || only.has(p.shot ?? p.place))) {
-    const zoneId = Object.keys(bibleWorld.zones).find(id => bibleWorld.zones[id].places.some(item => item.id === p.place));
-    const place = bibleWorld.zones[zoneId].places.find(item => item.id === p.place), site = sites.find(s => s.id === zoneId);
-    const e = {place: p.place, name: place.name, zone: zoneId, shape: place.shape, h: place.h ?? null};
+  const centreOf = id => { const zoneId = Object.keys(bibleWorld.zones).find(zone => bibleWorld.zones[zone].places.some(item => item.id === id));
+    const place = bibleWorld.zones[zoneId].places.find(item => item.id === id), site = sites.find(s => s.id === zoneId); return {zoneId, place, x: site.x + place.at[0], z: site.z + place.at[1]}; };
+  for (const view of VIEWS.filter(view => !only || only.has(view.shot))) {
+    const c = centreOf(view.place), e = {shot: view.shot + ".jpg", place: view.place, name: c.place.name, shape: c.place.shape, h: c.place.h ?? null};
     try {
-      const at = {x: site.x + place.at[0] + (p.dx ?? p.back * 0.7), z: site.z + place.at[1] + (p.dz ?? p.back * 0.7)}; // the camera looks north-west: stand south-east of the place
-      e.at = at;
-      await q((q, s) => q.travel(s.x, s.z), at); await wait(2500); await q((q, s) => q.place(s.x, s.z), at); await q(q => q.calm?.()); await wait(4000);
-      e.fallen = await fallen();
-      e.shot = (p.shot ?? p.place) + ".jpg";
-      await page.screenshot({path: resolve(out, e.shot), type: "jpeg", quality: 70});
+      const tiles = await scan(c.x + (view.du ?? 0), c.z + (view.dv ?? 0), view.r), found = tiles.filter(item => view.kinds.includes(item.kind)).sort((p, n) => p.height - n.height);
+      const sol = Math.min(...tiles.map(item => item.height));
+      e.sol = sol; e.trouve = found.map(item => ({x: item.x - c.x, z: item.z - c.z, kind: item.kind, auDessusDuSol: round(item.height - sol)}));
+      if (!view.kinds.length) e.autour = tally(tiles);
+      if (view.kinds.length && !found.length) throw new Error("sujet introuvable dans le monde : " + view.kinds.join(", ") + " ; autour : " + JSON.stringify(tally(tiles)));
+      const landing = view.palier === undefined ? null : found[Math.min(found.length - 1, Math.round(view.palier * (found.length - 1)))];
+      const low = found[0] ?? {x: c.x, z: c.z};
+      const at = landing ? {x: landing.x, z: landing.z, y: landing.height} : {x: low.x + view.back, z: low.z + view.back, y: sol}; e.at = at;
+      await q((q, s) => q.travel(s.x, s.z), at); await wait(2500); await q((q, s) => q.place(s.x, s.z, s.y), at); await q(q => q.calm?.()); await wait(4000);
+      const a = await actor(); e.hunter = {x: round(a.x), y: round(a.y), z: round(a.z), auDessusDuSol: round(a.y - sol)}; e.under = await tile(a.x, a.z); e.fallen = await fallen();
+      e.grille = await q(q => { const here = q.grille()?.here; return here ? {perchoir: here.perchoir?.id ?? null, extraction: here.extraction?.id ?? null} : null; });
+      await page.screenshot({path: resolve(out, e.shot), type: "jpeg", quality: 72});
     } catch (err) { e.error = String(err?.message ?? err).slice(0, 300); }
-    e.assertions = [{name: "le chasseur est porté au lieu", ok: !e.error}, {name: "le chasseur est en vie", ok: e.fallen === false}];
-    report.places.push(e); console.log(JSON.stringify(e));
+    report.views.push(e); console.log(JSON.stringify(e));
+  }
+  // The climb, with the keys only: the derrick of drilling n° 3 (a mast of 24 m, landings at 6, 12 and 18 m). The hunter is put on the ground at
+  // the foot, south of the mast (heights are counted from that ground: the terrace of the zone); from there the hooks only read his state. Each leg holds the two keys that best push toward its waypoint.
+  if (!only || only.has("montee")) {
+    const c = centreOf("3.2-forage"), climb = {place: "3.2-forage", legs: [], keys: {}}; report.climb = climb;
+    // The path is read in the running game: the landings (tiles `wall`) from the lowest to the highest, then the tile of the mast beside the last one.
+    const tiles = await scan(c.x, c.z, 8), sol = Math.min(...tiles.map(item => item.height)), beside = (p, n) => Math.abs(p.x - n.x) + Math.abs(p.z - n.z) === 2;
+    const landings = tiles.filter(item => item.kind === "wall").sort((p, n) => p.height - n.height), mast = tiles.filter(item => item.kind === "pillar");
+    const foot = tiles.find(item => item.height === sol && item.kind !== "wall" && item.kind !== "pillar" && beside(item, landings[0])), summit = mast.find(item => beside(item, landings.at(-1)));
+    if (!foot || !summit) throw new Error("montée : pied ou sommet introuvable près de la volée");
+    const LEGS = [...landings, summit].map(item => ({x: item.x, z: item.z, top: round(item.height - sol), kind: item.kind}));
+    climb.chemin = [{x: foot.x - c.x, z: foot.z - c.z, top: 0, kind: foot.kind}, ...LEGS.map(leg => ({x: leg.x - c.x, z: leg.z - c.z, top: leg.top, kind: leg.kind}))];
+    const start = {x: foot.x, z: foot.z, y: sol};
+    await q((q, s) => q.travel(s.x, s.z), start); await wait(2500); await q((q, s) => q.place(s.x, s.z, s.y), start); await q(q => q.calm?.()); await wait(1500);
+    climb.start = await actor(); const base = sol; climb.sol = sol; climb.grilleAuPied = (await q(q => q.grille()?.here?.perchoir ?? null));
+    // Which way each key pushes on screen, measured: W, then D, 350 ms each (the hunter is put back after).
+    for (const code of ["KeyW", "KeyD"]) { const a = await actor(); await page.keyboard.down(code); await wait(350); await page.keyboard.up(code); await wait(250); const b = await actor();
+      climb.keys[code] = {x: round(b.x - a.x), z: round(b.z - a.z)}; await q((q, s) => q.place(s.x, s.z, s.y), start); await wait(400); }
+    const W = climb.keys.KeyW, D = climb.keys.KeyD, dirs = {KeyW: W, KeyS: {x: -W.x, z: -W.z}, KeyD: D, KeyA: {x: -D.x, z: -D.z}};
+    const held = new Set(), hold = async codes => { for (const code of [...held]) if (!codes.includes(code)) { await page.keyboard.up(code); held.delete(code); }
+      for (const code of codes) if (!held.has(code)) { await page.keyboard.down(code); held.add(code); } };
+    await page.screenshot({path: resolve(out, "montee-0-pied.jpg"), type: "jpeg", quality: 72});
+    let failed = null;
+    for (const [index, leg] of LEGS.entries()) {
+      const target = {x: leg.x, z: leg.z}, began = Date.now(), entry = {palier: leg.top, tuile: await tile(target.x, target.z)}; let a = await actor(), peak = a.y;
+      while (Date.now() - began < 14000) {
+        a = await actor(); peak = Math.max(peak, a.y);
+        const dx = target.x - a.x, dz = target.z - a.z;
+        if (Math.hypot(dx, dz) < 0.7 && Math.abs(a.y - base - leg.top) < 0.3) break;
+        const codes = Object.entries(dirs).filter(([, d]) => (d.x * dx + d.z * dz) / (Math.hypot(d.x, d.z) || 1) > 0.25 * Math.hypot(dx, dz)).map(([code]) => code);
+        await hold(codes); await wait(60);
+      }
+      await hold([]); await wait(500); a = await actor();
+      Object.assign(entry, {hunter: {x: round(a.x), y: round(a.y), z: round(a.z)}, auDessusDuSol: round(a.y - base), plusHaut: round(peak - base), ecart: round(Math.hypot(target.x - a.x, target.z - a.z)), secondes: round((Date.now() - began) / 1000),
+        atteint: Math.hypot(target.x - a.x, target.z - a.z) < 1 && Math.abs(a.y - base - leg.top) < 0.3});
+      climb.legs.push(entry); console.log(JSON.stringify(entry));
+      await page.screenshot({path: resolve(out, `montee-${index + 1}-${leg.top}m.jpg`), type: "jpeg", quality: 72});
+      if (!entry.atteint) { failed = entry; break; }
+    }
+    await wait(1200);
+    const here = await q(q => q.grille()?.here ?? null), end = await actor();
+    climb.fin = {hunter: {x: round(end.x), y: round(end.y), z: round(end.z)}, perchoir: here?.perchoir ?? null, fallen: await fallen()};
+    const heights = climb.legs.map(leg => leg.hunter.y);
+    report.assertions.push({name: "montée : chaque palier est atteint avec les touches seules", ok: !failed && climb.legs.length === LEGS.length},
+      {name: "montée : la hauteur du chasseur croît d’un palier à l’autre", ok: heights.length === LEGS.length && heights.every((y, i) => i === 0 || y > heights[i - 1])},
+      {name: "montée : le chasseur finit au sommet du mât, à sa hauteur écrite", ok: Math.abs(end.y - base - c.place.h) < 0.3},
+      {name: "montée : la grille tient le perchoir 3.2-forage à l’arrivée, pas au pied", ok: here?.perchoir?.id === "3.2-forage" && climb.grilleAuPied?.id !== "3.2-forage"});
+    console.log(JSON.stringify(climb.fin));
   }
 } catch (err) { report.errors.push(String(err?.message ?? err).slice(0, 300)); }
-finally { report.assertions = [{name: "aucune erreur de page", ok: report.errors.length === 0}, {name: "chaque lieu demandé est capturé", ok: report.places.length > 0 && report.places.every(p => p.assertions?.every(a => a.ok))}];
+finally {
+  report.assertions.push({name: "aucune erreur de page", ok: report.errors.length === 0}, {name: "chaque vue est prise, le chasseur en vie", ok: report.views.every(view => !view.error && view.fallen === false)});
   await writeFile(resolve(out, `verification${only ? "-" + [...only].join("_") : ""}.json`), JSON.stringify(report, null, 2)); await browser?.close(); server.close(); }
