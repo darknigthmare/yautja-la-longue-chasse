@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9340,
-  "bytes": 3621446240,
+  "bytes": 3621467453,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -215,8 +215,8 @@
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
-      "bytes": 29794,
-      "sha256": "916ec26378fa1016276bc14b53efac385659ce62467db4a74eae552d4838242b"
+      "bytes": 30489,
+      "sha256": "b2ba33c235c43270469ac3ba79f21cc54470db9ff962d9f2b1954e81a24cc169"
     },
     {
       "path": ".github/workflows/official-arsenal-v264-20261210.yml",
@@ -605,13 +605,13 @@
     },
     {
       "path": "app/dev/progress-20261214.json",
-      "bytes": 137185,
-      "sha256": "f641eb170589a7957f1d5c1ca47ba564073b2612d45d5218369713051521f7c9"
+      "bytes": 157308,
+      "sha256": "275c55c308053e74b540f167c84a47d9f4c191dfe4f67115a9abea2c4620baa8"
     },
     {
       "path": "app/dev/progress-panel.tsx",
-      "bytes": 11286,
-      "sha256": "ce21c773d5a4dfc9f93a0c520167374cca7faffa1abf14f924919d77973836fa"
+      "bytes": 11181,
+      "sha256": "ca5be67bf5b9632473e32c4995ffe85e357b351e0ac1b6e46b9f6bd8aada70e4"
     },
     {
       "path": "app/dev/progress.module.css",
@@ -41190,8 +41190,8 @@
     },
     {
       "path": "scripts/qa-isles-multiclient-v272.mjs",
-      "bytes": 43957,
-      "sha256": "17586bba324784f6ae2845dab77dfb98e644d28bf061f819613fa86c2598863a"
+      "bytes": 44457,
+      "sha256": "5afdb23b3e679b60a0068a3e9bd4b8faf07502e70249da2f5e00363d7d1e21d3"
     },
     {
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
