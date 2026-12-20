@@ -1,4 +1,6 @@
 import * as T from 'three';
+import type {ShuttleFrame} from './ShuttleView';
+import {spacePanel} from './SpacePanel';
 import { Panels } from './models';
 import type { PlanetFrame } from './planetFrame';
 
@@ -104,9 +106,10 @@ export class PlanetOptics {
 // The chart and numeric telemetry live in the global HUD. The physical
 // instrument shows attitude, motion, clearance and gear travel without text.
 export class PlanetConsole {
+  private dial?:ReturnType<typeof spacePanel>;
   readonly root=new T.Group();
   private readonly glass=new T.ShaderMaterial({
-    uniforms:{pitch:{value:0},heading:{value:0},power:{value:0},clearance:{value:0},gear:{value:0},brake:{value:0},entry:{value:0},sweep:{value:0},charge:{value:1}},
+    uniforms:{orbital:{value:null as T.Texture|null},swap:{value:0},pitch:{value:0},bank:{value:0},heading:{value:0},power:{value:0},clearance:{value:0},gear:{value:0},brake:{value:0},entry:{value:0},sweep:{value:0},charge:{value:1}},
     vertexShader:`
       varying vec2 coord;
       void main(){
@@ -115,7 +118,9 @@ export class PlanetConsole {
       }`,
     fragmentShader:`
       varying vec2 coord;
-      uniform float pitch,heading,power,clearance,gear,brake,entry,sweep,charge;
+      uniform sampler2D orbital;
+      uniform float swap;
+      uniform float pitch,bank,heading,power,clearance,gear,brake,entry,sweep,charge;
       const vec3 mint=vec3(.28,.99,.76);
       const vec3 amber=vec3(1.,.36,.068);
       float line(float d,float width){return 1.-smoothstep(width,width+max(.012,fwidth(d)),abs(d));}
@@ -124,11 +129,14 @@ export class PlanetConsole {
         vec2 a=abs(p);
         vec3 c=vec3(.004,.014,.025);
         float r=length(p);
-        float h=p.y+clamp(pitch*1.73,-.72,.72);
+        // The amber datum belongs to the airframe. Roll the horizon and
+        // ladder around its centre, keeping the display parallel to the seat.
+        vec2 level=mat2(cos(bank),-sin(bank),sin(bank),cos(bank))*p;
+        float h=level.y+clamp(pitch*1.73,-.72,.72);
         if(r<.812){
           c=h>0.?vec3(.015,.139,.256):vec3(.18,.062,.025);
           c+=line(h,.012)*mint;
-          c+=line(fract(h*3.2)-.5,.022)*.44*step(a.x,.24);
+          c+=line(fract(h*3.2)-.5,.022)*.44*step(abs(level.x),.24);
         }
         c+=line(r-.835,.014)*vec3(.3,.71,.76);
         if(sweep>0.){
@@ -150,6 +158,14 @@ export class PlanetConsole {
           if(p.y>.46&&p.y<.75) c+=.38*line(tick-.5,.03)*mint;
         }
         c+=mix(amber,vec3(1.,.049,.005),entry)*entry*line(a.y-.914,.039)*step(.3,fract(p.x*3.4));
+        // One illuminated surface throughout the transfer. Each row
+        // changes its source once, without shrinking either interface.
+        if(swap>0.){
+          vec2 uv=p/vec2(8.,2.)+.5;
+          float y=1.-uv.y;
+          float reveal=smoothstep(y,y+.07,swap*1.07);
+          c=mix(c,texture2D(orbital,uv).rgb,reveal);
+        }
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }`,
@@ -170,12 +186,31 @@ export class PlanetConsole {
     this.root.position.set(0,2.214,-1.23);
     this.root.rotation.x=-.312;
   }
-  update(f:PlanetFrame,aspect:number,power:number,gear:number,brake:number) {
+  update(f:ShuttleFrame,aspect:number,power:number,gear:number,brake:number) {
     this.root.visible=!f.onFoot&&!f.third||!!f.recall?.seat;
     if(!this.root.visible) return;
-    this.root.scale.x=Math.min(1,aspect*.87);
     const u=this.glass.uniforms;
+    const orbit=f.orbital,swap=orbit?T.MathUtils.smoothstep(f.altitude,161_000,219_000):0;
+    u.swap.value=swap;
+    if(orbit&&swap>0){
+      if(!this.dial){
+        this.dial=spacePanel();
+        this.root.add(this.dial.root);
+        u.orbital.value=this.dial.map;
+      }
+      this.dial.update(f,orbit.helm,true,aspect,orbit.power);
+      this.dial.root.visible=false;
+    }
+    const compact=Math.min(.84,aspect*.92);
+    this.root.scale.set(T.MathUtils.lerp(Math.min(1,aspect*.87),1.25/1.51*compact,swap),
+      T.MathUtils.lerp(1,.2344/.376*(.78+.22*compact),swap),1);
+    // Convert the camera-relative orbital dial to the fixed seat pose.
+    const co=Math.cos(.075),si=Math.sin(.075);
+    this.root.position.set(0,T.MathUtils.lerp(2.214,2.67-.493*co-1.17*si,swap),
+      T.MathUtils.lerp(-1.23,.493*si-1.17*co,swap));
+    this.root.rotation.x=T.MathUtils.lerp(-.312,-.39,swap);
     u.pitch.value=f.pitch;
+    u.bank.value=f.roll??0;
     u.heading.value=f.heading;
     u.power.value=power;
     u.clearance.value=1-T.MathUtils.smoothstep(f.agl,3,90);
@@ -185,12 +220,66 @@ export class PlanetConsole {
     u.sweep.value=f.scan&&f.mask!==false?.04+.96*((f.time*1.6)%1):0;
     u.charge.value=T.MathUtils.clamp((f.charge??100)/100,0,1);
   }
+  dispose(){
+    this.dial?.map.dispose();
+  }
+}
+
+// Narrow ribbons tied to the air-relative velocity. Each is a native
+// three-dimensional strip in the bow flow, with no HUD or full-screen pass.
+function plasmaThreads(){
+  const geometry=new T.InstancedBufferGeometry();
+  geometry.instanceCount=104;
+  geometry.setAttribute('position',new T.Float32BufferAttribute([
+    -1,0,0,1,0,0,-1,.49,0,1,.49,0,-1,1,0,1,1,0,
+  ],3));
+  geometry.setIndex([0,2,1,1,2,3,2,4,3,3,4,5]);
+  const material=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+    uniforms:{amount:{value:0},clock:{value:0},vertical:{value:0},speed:{value:0}},
+    vertexShader:`
+      uniform float amount,clock,vertical,speed;
+      varying vec2 trail;
+      varying float flash;
+      float hash(float n){return fract(sin(n*71.37)*43758.54);}
+      void main(){
+        float id=float(gl_InstanceID)+1.;
+        float seed=hash(id);
+        float angle=id*2.399963;
+        float age=fract(seed+clock*(.74+1.4*speed+.37*hash(id+8.)));
+        float along=position.y;
+        float t=age+.044*(along-.5)*(1.+speed*2.);
+        vec2 radial=vec2(cos(angle),sin(angle));
+        vec2 side=vec2(-radial.y,radial.x);
+        float width=1.9+5.23*sqrt(smoothstep(.0,.37,t))+t*1.82+hash(id+3.);
+        vec2 v=radial*width+side*(.056*position.x+.14*sin(t*16.+id));
+        vec3 point=vec3(v,mix(-7.8,-4.95,vertical)+t*(15.+speed*17.));
+        point.y*=mix(.53,1.,vertical);
+        flash=amount*smoothstep(0.,.115,age)*(1.-smoothstep(.26,.9,age))*(.21+.53*seed);
+        trail=position.xy;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(point,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 trail;
+      varying float flash;
+      void main(){
+        float a=(1.-abs(trail.x))*sin(3.14159265*trail.y)*flash;
+        gl_FragColor=vec4(mix(vec3(1.,.809,.35),vec3(1.,.069,.004),trail.y),a);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const result=new T.Mesh(geometry,material);
+  result.name='planet-plasma-threads';
+  result.frustumCulled=false;
+  material.forceSinglePass=true;
+  return result;
 }
 
 // One open shell, entrained along the velocity vector. A vertical descent
 // lights the underside and trails upwards while horizontal flight sweeps aft.
 const aft=new T.Vector3(0,0,1);
 export class EntryWake {
+  private readonly threads=plasmaThreads();
   readonly shell=new T.Mesh(
     new T.CylinderGeometry(1,1,1,48,32,true).rotateX(Math.PI/2).translate(0,0,.5),
     new T.ShaderMaterial({
@@ -231,6 +320,7 @@ export class EntryWake {
   );
   constructor(){
     this.shell.name='planet-entry-wake';
+    this.shell.add(this.threads);
     this.shell.visible=false;
     this.shell.frustumCulled=false;
     this.shell.material.forceSinglePass=true;
@@ -252,6 +342,12 @@ export class EntryWake {
     if(direction.lengthSq()<1e-8)direction.set(0,1,0);
     direction.normalize();
     u.vertical.value=Math.abs(direction.y);
+    const stream=this.threads.material.uniforms;
+    this.threads.visible=heat>.041;
+    stream.amount.value=heat;
+    stream.vertical.value=u.vertical.value;
+    stream.speed.value=T.MathUtils.smoothstep(Math.hypot(vx,vz,climb),250,8200);
+    stream.clock.value=u.clock.value;
     shell.quaternion.setFromUnitVectors(aft,direction);
     shell.position.copy(ship.position);
     shell.position.y+=2;

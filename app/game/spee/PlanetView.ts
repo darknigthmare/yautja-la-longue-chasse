@@ -1,10 +1,11 @@
 import {satelliteUniforms,updateGlobeDetail} from './globeDetail.ts';
 import * as T from 'three';
-import type { PlanetFrame } from './planetFrame.ts';
 import { type Orbit, earthAsset } from './Orbit.ts';
 import {PlanetCity} from './PlanetCity.ts';
+import {FieldObjects} from './FieldObjects.ts';
 import {PlanetFauna} from './PlanetFauna.ts';
 import type {EcologyFrame} from './planetEcology.ts';
+import type {ShuttleFrame} from './ShuttleView.ts';
 import { PlanetActors } from './PlanetRig.ts';
 import { PlanetGround } from './PlanetTerrain.ts';
 import { PlanetMaps } from './PlanetMaps.ts';
@@ -18,6 +19,8 @@ import { waterPolygons } from './planetWater.ts';
 
 const RAD=Math.PI/180;
 const warmSun=new T.Color(0xfff1de);
+const distantKey=new T.Vector3(-5,4,9).normalize(),distantRim=new T.Vector3(6,9,-8).normalize();
+type OrbitalPass={orbit:Orbit;afterSky?:(camera:T.PerspectiveCamera)=>void};
 
 /** Reuse the live 16° shoreline texture. Existing white land and black ocean
  * remain unchanged. Lakes use blue plus one green step per 32 m MSL. */
@@ -100,6 +103,7 @@ export class PlanetView {
   private scene=new T.Scene();
   private camera=new T.PerspectiveCamera(64,1,.075,1_550_000);
   private size=new T.Vector2();
+  private helmCamera=new T.PerspectiveCamera();
   private sun=new T.Vector3();
   private key=new T.DirectionalLight();
   private ambient=new T.HemisphereLight(0xdbf2ff,0x645c57);
@@ -111,11 +115,15 @@ export class PlanetView {
   private stars=catalog();
   private actors=new PlanetActors();
   private city=new PlanetCity();
+  private field=new FieldObjects();
   private fauna=new PlanetFauna();
   private ground:PlanetGround;
   private backdrop=new T.Group();
   private pending=new AbortController();
   private lastJD=NaN;
+  private source?:boolean;
+  private actorTime=0;
+  private offset=0;
 
   constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps']){
     const maps=this.maps=new PlanetMaps(borrowed,renderer.capabilities.maxTextureSize);
@@ -124,7 +132,7 @@ export class PlanetView {
       ...satelliteUniforms,
       dayMap:{value:maps.day},nightMap:{value:maps.night},reliefMap:{value:maps.relief},noiseMap:{value:maps.noise},
       landMap:{value:maps.shore.map},landCenter:{value:maps.shore.center},
-      mapped:{value:false},thermal:{value:false},deferred:{value:false},
+      globeOpacity:{value:1},mapped:{value:false},thermal:{value:false},deferred:{value:false},
       eye:{value:new T.Vector3()},flatten:{value:WGS84.a/WGS84.b},eyeNorm:{value:0},height:{value:0},
       toEarth:{value:new T.Matrix3()},haze:{value:new T.Color()},mist:{value:0},
       moon:{value:new T.Vector3()},sun:{value:new T.Vector3()},solarRadius:{value:0},cloudOffset:{value:0},
@@ -139,7 +147,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.globe,this.stars,this.ground.root,this.city.root,this.fauna.root,this.clouds);
+    this.backdrop.add(this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.fauna.root,this.clouds);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -180,7 +188,7 @@ export class PlanetView {
     u.cloudOffset.value=((jd-START_JD)%15)/15;
   }
 
-  private viewpoint(f:PlanetFrame,here:Chart){
+  private viewpoint(f:ShuttleFrame,here:Chart){
     const c=this.camera,size=this.renderer.getSize(this.size);
     c.aspect=size.x/Math.max(1,size.y);
     c.fov=c.aspect<1?72:64;
@@ -211,17 +219,44 @@ export class PlanetView {
       }
       c.rotation.set(-Math.atan2(c.position.y-h-pivot,back)+offset,-f.heading,0,'YXZ');
     }
-    this.actors.update(f,this.sun,c);
+    // The survey clock starts at zero while orbital time is mission time.
+    // Carry only the animation phase across the change, never the JD.
+    const source=!!f.orbital;
+    if(this.source!==undefined&&source!==this.source)this.offset=this.actorTime+f.dt-f.time;
+    this.source=source;
+    this.actorTime=f.time+this.offset;
+    this.actors.update(this.offset?{...f,time:this.actorTime}:f,this.sun,c);
+    if(f.manual&&f.third&&f.agl<60&&!f.onFoot){
+      const floor=here.project(c.position.x,c.position.z).y;
+      if(c.position.y<floor+.54){
+        c.position.y=floor+.54;
+        c.lookAt(0,h+2.35,0);
+      }
+    }
     c.updateMatrixWorld();
+    // The carrier remains in a separate metre-scale scene centred on the
+    // helm, whereas the planet uses heights measured above the ellipsoid.
+    this.helmCamera.copy(c,false);
+    this.helmCamera.position.y-=h;
+    this.helmCamera.updateMatrixWorld();
+
   }
 
   invalidateTerrain(){this.ground.invalidate();}
 
-  render(frame:PlanetFrame,eco?:EcologyFrame){
+  // The planet and its vehicle are the same render objects on both sides
+  // of 120 km. Only the distant cartographic sky is faded above 160 km.
+  renderOrbital(frame:ShuttleFrame,orbit:Orbit,afterSky?:OrbitalPass['afterSky']){
+    this.render(frame,undefined,{orbit,afterSky});
+    return this.helmCamera;
+  }
+
+  render(frame:ShuttleFrame,eco?:EcologyFrame,space?:OrbitalPass){
     if(this.pending.signal.aborted)return;
     const {lat,lon,jd,agl}=frame;
     const r=this.renderer,c=this.camera,u=this.globe.material.uniforms;
     const here=tangent(lat,lon);
+    const orbital=space?T.MathUtils.smoothstep(frame.altitude,160_000,226_000):0;
     this.sky(jd);
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
@@ -250,7 +285,10 @@ export class PlanetView {
     stars.localFrame.value.setFromMatrix4(here.inverse);
     stars.pixelRatio.value=r.getPixelRatio();
     const daylight=T.MathUtils.smoothstep(this.sun.y,-.19,.08);
-    stars.exposure.value=1-daylight*(1-T.MathUtils.smoothstep(c.position.y,15000,60000));
+    stars.exposure.value=(1-orbital)*(1-daylight*(1-T.MathUtils.smoothstep(c.position.y,15000,60000)));
+    u.globeOpacity.value=1-orbital;
+    this.globe.material.transparent=this.stars.material.transparent=orbital>0;
+    this.globe.visible=orbital<1;
     this.stars.visible=!!this.stars.geometry.attributes.mag&&!frame.thermal&&stars.exposure.value>.02;
     this.key.position.copy(this.sun);
     // At great heights the small-altitude horizon approximation can light
@@ -262,9 +300,25 @@ export class PlanetView {
     this.key.color.set(0xff9254).lerp(warmSun,T.MathUtils.smoothstep(elevation,-.005,.19));
     this.key.intensity=3.1*direct;
     this.ambient.intensity=.54+daylight*.94;
+    this.fill.position.set(-.6,.4,-.78).normalize();
+    this.fill.color.set(0x9dcafb);
     this.fill.intensity=.55+.47*(1-daylight);
+    this.ambient.color.set(0xdbf2ff);
+    this.ambient.groundColor.set(0x645c57);
+    if(orbital>0){
+      this.key.position.lerp(distantKey,orbital);
+      this.key.color.lerp(new T.Color(0xffdcc0),orbital);
+      this.key.intensity=T.MathUtils.lerp(this.key.intensity,2.1,orbital);
+      this.fill.position.lerp(distantRim,orbital);
+      this.fill.color.lerp(new T.Color(0x9fe0ff),orbital);
+      this.fill.intensity=T.MathUtils.lerp(this.fill.intensity,2.7,orbital);
+      this.ambient.color.lerp(new T.Color(0xc9dfff),orbital);
+      this.ambient.groundColor.lerp(new T.Color(0x737289),orbital);
+      this.ambient.intensity=T.MathUtils.lerp(this.ambient.intensity,1.36,orbital);
+    }
     this.ground.update(frame,this.sun);
     this.city.update(frame);
+    this.field.update(frame);
     this.fauna.update(frame,eco);
     const split=agl>750;
     this.clouds.visible=u.deferred.value=split&&c.position.y>4500&&agl<110000;
@@ -273,6 +327,12 @@ export class PlanetView {
     // range keeps the instruments, pilot and ship precise even at 20,000 km.
     const auto=r.autoClear,reset=r.info.autoReset;
     try{
+      if(space&&orbital>0){
+        space.orbit.render(frame.dt,frame.altitude,frame,jd,this.helmCamera);
+        r.autoClear=false;
+        r.clearDepth();
+        r.info.autoReset=false;
+      }
       c.near=Math.min(500,agl*.018);
       c.updateProjectionMatrix();
       this.actors.root.visible=false;
@@ -280,6 +340,10 @@ export class PlanetView {
       r.info.autoReset=false;
       r.autoClear=false;
       r.clearDepth();
+      if(space?.afterSky){
+        space.afterSky(this.helmCamera);
+        r.clearDepth();
+      }
       c.near=.075;
       c.far=500;
       c.updateProjectionMatrix();
@@ -298,6 +362,7 @@ export class PlanetView {
     this.pending.abort();
     this.actors.dispose();
     this.city.dispose();
+    this.field.dispose();
     this.fauna.dispose();
     this.ground.dispose();
     this.stars.geometry.dispose();

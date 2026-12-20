@@ -1,20 +1,20 @@
 import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recallMotion, stepRecall,
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
-import { WINCH_HOVER } from './planetFrame.ts';
+import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } from './planetFrame.ts';
 import { cityRoof } from './planetObstacles.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
 import { entryHeat, MAX_GRADE, operationInfo, ORBIT, SCAN_COST, SCAN_RADIUS, surveyPost,
   type FlightOperation } from './planetOperation.ts';
-import { wrapLongitude } from './geo.ts';
+import { WGS84, wrapLongitude } from './geo.ts';
 import { advanceGeo, inverseGeo, type LatLon } from './planetGeodesy.ts';
 import type { PlanetFrame } from './planetFrame';
 import { surfaceHeight, surfaceHeightV7, surfacePoint, surfaceWet, withSurfaceV10 } from './planetSurface.ts';
 import { localSun, sunPosition } from './physics.ts';
 
 export type FlightControls={
-  forward:number;right:number;lift:number;yaw:number;pitch:number;sprint:boolean;
+  forward:number;right:number;lift:number;yaw:number;pitch:number;sprint:boolean;roll?:number;
 };
-export type FlightAction='interact'|'view'|'thermal'|'cloak'|'mask'|'fast'|'guide'|'brake'|'turn'|'back'|'ascend'|'descend'|'operation'|'recall';
+export type FlightAction='interact'|'view'|'thermal'|'cloak'|'mask'|'fast'|'guide'|'brake'|'turn'|'back'|'ascend'|'descend'|'operation'|'recall'|'pilot';
 export type PlanetFlight=Omit<PlanetFrame,'dt'|'scan'|'entryHeat'|'recall'> & {
   mask:boolean;charge:number;fast:number;rate:number;vertical:number;course:number;
   orbitEntry:boolean;auto:boolean;target:LatLon|null;landing:boolean;braking:boolean;
@@ -163,6 +163,7 @@ function disembark(s:PlanetFlight) {
   s.ship={lat:s.lat,lon:s.lon,heading:s.heading};
   const exit=advanceGeo(s,s.heading+Math.PI,9);
   s.lat=exit.lat;s.lon=exit.lon;s.heading=exit.heading;s.course=s.heading;
+  if(s.manual)s.roll=0;
   s.onFoot=true;s.altitude=height(s);s.agl=0;s.pitch=-.1;
   s.route=[{lat:s.lat,lon:s.lon}];
 }
@@ -263,6 +264,12 @@ function interruptOperation(s:PlanetFlight) {
 }
 
 export function flightAction(s:PlanetFlight,action:FlightAction) {
+  if(action==='pilot'){
+    if(s.onFoot)return;
+    interruptOperation(s);release(s);s.braking=false;
+    s.manual=!s.manual;s.roll=0;
+    return;
+  }
   if(s.recall){
     if(action==='recall'||action==='back'||action==='brake'){cancelRecall(s);return;}
     if(['interact','guide','operation','ascend','descend'].includes(action))return;
@@ -343,7 +350,9 @@ export function flightInfo(s:PlanetFlight) {
   if(s.recall)operation.enabled=false;
   return {operation,recall,roofClearance:top===null?null:s.altitude-top,
     distance:path?.metres??null,bearing:path?wrap(path.heading-s.heading):null,
-    prompt:recall.active?recall.hint:prompt,enabled:ready&&!recall.active,mode:modes[s.fast],limit:s.onFoot?7.2:limits(s.agl).horizontal,
+    prompt:recall.active?recall.hint:prompt,enabled:ready&&!recall.active,mode:modes[s.fast],
+    manual:atControls(s),velocity:Math.hypot(s.speed,s.vertical),
+    limit:s.onFoot?7.2:atControls(s)?manualLimits(s).horizontal:limits(s.agl).horizontal,
     pad,water:!s.onFoot&&!pad,canReturn:s.orbitEntry&&!s.onFoot&&s.altitude>=100000};
 }
 
@@ -442,25 +451,16 @@ function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,p
   return (old+s.speed)*.5*dt/(1+s.altitude/R);
 }
 
-function fly(s:PlanetFlight,c:FlightControls,elapsed:number) {
-  const env=limits(s.agl);
-  const path=s.auto&&s.target?inverseGeo(s,s.target):null;
-  if(path) s.heading=compass(s.heading+clamp(wrap(path.heading-s.heading),-2*elapsed,2*elapsed));
-  const active=s.auto||s.assist||s.landing||s.speed||s.vertical||c.forward||c.right||c.lift;
-  s.rate=active?Math.min(caps[s.fast],env.rate):1;
-  if(path) s.rate=Math.min(s.rate,1+Math.floor(Math.sqrt(path.metres/5)));
-  const dt=elapsed*s.rate;
-  const altitude=verticalStep(s,c.lift,env.vertical,dt);
-  const distance=s.refusal==='Façade · remonte la coque'?0:horizontalStep(s,c,env.horizontal,dt,path);
-  const arrived=path&&path.metres<=Math.max(.1,distance);
+function sweep(s:PlanetFlight,altitude:number,distance:number,path:ReturnType<typeof inverseGeo>|null,
+  arrived:boolean|null,course=s.course){
   const origin=s.altitude;
   // Below the highest possible terrain, sweep short sections of the
   // projected geodesic instead of checking only the end of a time warp.
   const span=Math.min(origin,altitude)>12000?Infinity:clamp(s.agl*.07,.45,s.agl<2000?8:40);
-  const length=arrived?path.metres:distance;
+  const length=arrived&&path?path.metres:distance;
   const pieces=Math.max(1,Math.ceil(length/span));
   for(let piece=1;piece<=pieces;piece++) {
-    const p=advanceGeo(s,s.course,length/pieces);
+    const p=advanceGeo(s,course,length/pieces);
     const next=arrived&&piece===pieces?s.target!:p;
     const ground=height(next);
     const y=origin+(altitude-origin)*piece/pieces;
@@ -476,15 +476,32 @@ function fly(s:PlanetFlight,c:FlightControls,elapsed:number) {
         release(s);interruptOperation(s);
         s.refusal='Façade · remonte la coque';
       }
-      return dt;
+      return false;
     }
-    s.heading=compass(s.heading+p.heading-s.course);
-    s.course=p.heading;s.lat=next.lat;s.lon=next.lon;
+    const rotation=p.heading-course;
+    s.heading=compass(s.heading+rotation);
+    s.course=course===s.course?p.heading:compass(s.course+rotation);
+    course=p.heading;s.lat=next.lat;s.lon=next.lon;
     const floor=FLOOR+Math.max(0,(deck??0)-ground);
     s.agl=clamp(y-ground,floor,TOP);
     s.altitude=ground+s.agl;
     if(y!==s.altitude&&((s.agl===floor&&s.vertical<0)||(s.agl===TOP&&s.vertical>0))) s.vertical=0;
   }
+  return true;
+}
+
+function fly(s:PlanetFlight,c:FlightControls,elapsed:number) {
+  const env=limits(s.agl);
+  const path=s.auto&&s.target?inverseGeo(s,s.target):null;
+  if(path) s.heading=compass(s.heading+clamp(wrap(path.heading-s.heading),-2*elapsed,2*elapsed));
+  const active=s.auto||s.assist||s.landing||s.speed||s.vertical||c.forward||c.right||c.lift;
+  s.rate=active?Math.min(caps[s.fast],env.rate):1;
+  if(path) s.rate=Math.min(s.rate,1+Math.floor(Math.sqrt(path.metres/5)));
+  const dt=elapsed*s.rate;
+  const altitude=verticalStep(s,c.lift,env.vertical,dt);
+  const distance=s.refusal==='Façade · remonte la coque'?0:horizontalStep(s,c,env.horizontal,dt,path);
+  const arrived=path&&path.metres<=Math.max(.1,distance);
+  if(!sweep(s,altitude,distance,path,arrived))return dt;
   if(arrived) {
     stop(s);
     if(s.operation?.phase==='approach')beginDescent(s);
@@ -507,6 +524,112 @@ function fly(s:PlanetFlight,c:FlightControls,elapsed:number) {
   return dt;
 }
 
+function atControls(s:PlanetFlight){
+  return !!s.manual&&!s.onFoot&&!s.landing&&!s.assist&&!s.auto;
+}
+
+function ramp(v:number){
+  const u=clamp(v,0,1);
+  return u*u*(3-2*u);
+}
+
+function manualLimits(s:PlanetFlight){
+  const base=limits(s.agl);
+  // Blend the atmospheric envelope into the orbital one well before crossing
+  // the interface. An incoming orbital velocity must not hit a different cap.
+  const orbit=ramp((s.altitude-30000)/70000);
+  const ceiling=(v:number)=>Math.min(SKIFF_LIMIT,v+(SKIFF_LIMIT-v)*orbit);
+  return {horizontal:ceiling(base.horizontal),vertical:ceiling(base.vertical),
+    rate:Math.min(128,Math.max(base.rate,Math.floor(128*orbit)))};
+}
+
+const fringe=Math.exp(-ATMOSPHERE/8500);
+function stickMotion(s:PlanetFlight,c:FlightControls,wall:number,dt:number){
+  const heading=compass(s.heading+c.yaw*wall*.78);
+  const pitch=clamp(s.pitch+c.pitch*wall*.78,-MAX_PITCH,MAX_PITCH);
+  const roll=bankAngle(s.roll??0,c,wall);
+  const oldEast=s.speed*Math.sin(s.course),oldNorth=s.speed*Math.cos(s.course);
+  let east=oldEast,north=oldNorth,up=s.vertical;
+  if(s.braking){
+    const scale=Math.hypot(s.speed,up)<.25?0:Math.max(0,1-2*dt);
+    east*=scale;north*=scale;up*=scale;
+  }else{
+    // Hover jets balance gravity. Forward and reverse act along the nose.
+    // Lateral and lift jets keep a level reference for fine pad approaches.
+    const precision=ramp((s.agl-FLOOR)/420);
+    const acceleration=(10+38*precision)*(c.sprint?2+4*precision:1);
+    const thrust=dt*acceleration,forward=c.forward*Math.cos(pitch);
+    const sin=Math.sin(heading),cos=Math.cos(heading);
+    east+=thrust*(forward*sin+c.right*cos);
+    north+=thrust*(forward*cos-c.right*sin);
+    up+=thrust*(c.lift+c.forward*Math.sin(pitch));
+    // A bank curves the flight path in dense air, not the existing inertial
+    // vector in vacuum. This rotation changes direction without adding energy.
+    const density=Math.max(0,(Math.exp(-s.altitude/8500)-fringe)/(1-fringe));
+    const turn=9.80665*Math.tan(roll)*density*ramp(s.speed/45)*dt/Math.max(10,s.speed);
+    const x=east*Math.cos(turn)+north*Math.sin(turn);
+    north=north*Math.cos(turn)-east*Math.sin(turn);east=x;
+    // Integrate quadratic air resistance without reversing its sign at high
+    // time factors. A low-speed stabiliser damps the last metres over a pad.
+    const speed=Math.hypot(east,north,up);
+    const hover=ramp(1-s.agl/70);
+    const coast=!c.forward&&!c.right&&!c.lift;
+    const drag=density*(.04+.0012*speed)+hover*(coast?1.15:.24);
+    const factor=Math.max(speed/SKIFF_LIMIT,1+drag*dt);
+    east/=factor;north/=factor;up/=factor;
+    const env=manualLimits(s);
+    // When descending into a lower envelope, brake excess speed over time
+    // instead of instantaneously clipping the incoming vector.
+    const excess=(v:number,cap:number)=>v<=cap?v:cap+(v-cap)*Math.exp(-(2+6*hover)*dt);
+    const side=Math.hypot(east,north);
+    if(side>env.horizontal){
+      const k=excess(side,env.horizontal)/side;
+      east*=k;north*=k;
+    }
+    up=Math.sign(up)*excess(Math.abs(up),env.vertical);
+    if(coast&&Math.hypot(east,north,up)<.015&&density>.01)east=north=up=0;
+  }
+  const altitude=s.altitude+(s.vertical+up)*dt*.5;
+  const dx=(oldEast+east)*dt*.5,dz=(oldNorth+north)*dt*.5;
+  const distance=Math.hypot(dx,dz)*WGS84.a/(WGS84.a+(altitude+s.altitude)*.5);
+  return {heading,pitch,roll,east,north,up,distance,altitude,bearing:Math.atan2(dx,dz)};
+}
+
+/** Resolve the crossing in wall time. Evaluate trial steps from the same
+ * state, then apply one position, orientation and velocity update. */
+function flyManual(s:PlanetFlight,c:FlightControls,seconds:number,linked:boolean){
+  if(linked&&s.altitude>=ATMOSPHERE&&s.vertical>0)return {wall:0,simulated:0,crossed:true};
+  const moving=s.speed||s.vertical||c.forward||c.right||c.lift;
+  s.rate=moving&&!s.braking?Math.min(caps[s.fast],manualLimits(s).rate):1;
+  const count=Math.ceil(seconds*s.rate/.25),slice=seconds/count;
+  for(let i=0;i<count;i++){
+    let wall=slice;
+    let v=stickMotion(s,c,wall,wall*s.rate);
+    const crossed=linked&&s.altitude<=ATMOSPHERE&&v.altitude>=ATMOSPHERE&&v.up>0;
+    if(crossed){
+      let lo=0,hi=wall;
+      for(let j=0;j<36;j++){
+        const mid=(lo+hi)*.5;
+        if(stickMotion(s,c,mid,mid*s.rate).altitude<ATMOSPHERE)lo=mid;
+        else hi=mid;
+      }
+      wall=hi;v=stickMotion(s,c,wall,wall*s.rate);
+      v.altitude=ATMOSPHERE;
+    }
+    s.heading=v.heading;s.pitch=v.pitch;s.roll=v.roll;
+    s.speed=Math.hypot(v.east,v.north);
+    if(s.speed)s.course=compass(Math.atan2(v.east,v.north));
+    s.vertical=v.up;
+    sweep(s,v.altitude,v.distance,null,false,v.bearing);
+    if(crossed){
+      const used=i*slice+wall;
+      return {wall:used,simulated:used*s.rate,crossed:true};
+    }
+    if(!s.speed&&!s.vertical)s.braking=false;
+  }
+  return {wall:seconds,simulated:seconds*s.rate,crossed:false};
+}
+
 function extract(s:PlanetFlight,dt:number){
   s.rate=s.fast===3?2:1;
   const elapsed=dt*s.rate;
@@ -524,25 +647,34 @@ function extract(s:PlanetFlight,dt:number){
   return elapsed;
 }
 
-export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number) {
+/** For a linked skiff, return the unused wall seconds at the upward
+ * handoff. Undefined means the entire frame remains in Earth flight. */
+export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=false):number|undefined {
   if(!Number.isFinite(dt)||dt<0) return;
   // The host can apply a drag before the first frame after closing the map.
   if(dt===0) {s.heading=compass(s.heading);return;}
   const seconds=Math.min(dt,1),count=Math.ceil(seconds*60),slice=seconds/count;
-  if(c.forward||c.right||c.lift) {
+  if(c.forward||c.right||c.lift||s.manual&&c.roll&&!s.onFoot) {
     if(s.recall)cancelRecall(s);
     else {interruptOperation(s);release(s);s.braking=false;delete s.recovery;}
   }
   for(let i=0;i<count;i++) {
-    s.heading=compass(s.heading+c.yaw*slice);
-    s.pitch=clamp(s.pitch+c.pitch*slice,-1.55,1.55);
+    const motion=atControls(s)?flyManual(s,c,slice,linked):null;
+    if(!motion){
+      s.heading=compass(s.heading+c.yaw*slice);
+      const cap=s.manual?MAX_PITCH:1.55;
+      s.pitch=clamp(s.pitch+c.pitch*slice,-cap,cap);
+      if(s.roll)s.roll=bankAngle(s.roll,{yaw:0,right:0},slice);
+    }
     // Arriving resets the next rate to one. Keep this interval's duration.
-    const simulated=s.recall?extract(s,slice):s.onFoot?walk(s,c,slice):fly(s,c,slice);
-    s.time+=slice;
+    const simulated=motion?.simulated??(s.recall?extract(s,slice):s.onFoot?walk(s,c,slice):fly(s,c,slice));
+    const wall=motion?.wall??slice;
+    s.time+=wall;
     s.jd+=simulated/86400;
     const drain=(s.thermal?.65:0)+(s.cloak?3:0);
-    s.charge=clamp(s.charge+slice*(drain?-drain:1.6),0,100);
+    s.charge=clamp(s.charge+wall*(drain?-drain:1.6),0,100);
     if(!s.charge) s.thermal=s.cloak=false;
+    if(motion?.crossed)return Math.max(0,seconds-i*slice-wall);
   }
 }
 
@@ -550,6 +682,7 @@ export function flightFrame(s:PlanetFlight,dt:number):PlanetFrame {
   const {lat,lon,heading,pitch,altitude,agl,jd,speed,thermal,onFoot,third,cloak,time,ship}=s;
   return {lat,lon,heading,pitch,altitude,agl,jd,speed,dt,thermal,onFoot,third,cloak,time,ship:ship?{...ship}:null,
     mask:s.mask,charge:s.charge,vertical:s.vertical,entryHeat:entryHeat(s),
+    manual:atControls(s),roll:s.roll??0,course:s.course,
     ...(s.recall?recallMotion(s):{})};
 }
 
@@ -557,7 +690,7 @@ const legacyFields=new Set([
   'lat','lon','heading','pitch','altitude','agl','jd','speed','thermal','onFoot','third','ship','cloak','time',
   'mask','charge','fast','rate','vertical','course','orbitEntry','auto','target','landing','braking','assist','guideAltitude','route',
 ]);
-const fields=new Set([...legacyFields,'recovery','obstacle','operation','refusal','recall','recallIssue']);
+const fields=new Set([...legacyFields,'recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll']);
 const validPoint=(p:LatLon)=>!!p&&typeof p==='object'&&finite(p.lat,-90,90)&&finite(p.lon,-180,180)&&p.lon<180;
 const validAngle=(v:number)=>finite(v,0,TAU)&&v<TAU;
 const oldHeight=(p:LatLon)=>surfaceHeightV7(p.lat,p.lon);
@@ -590,7 +723,9 @@ function validFlight(value:unknown,legacy:boolean,ignoreBuildings=false):value i
   const keys=legacy?legacyFields:fields;
   const dry=(p:LatLon)=>legacy?oldHeight(p)>0:!wet(p);
   if(!validPoint(s)||Object.keys(s).some(key=>!keys.has(key))||
-    !validAngle(s.heading)||!validAngle(s.course)||!finite(s.pitch,-1.55,1.55)||
+    !validAngle(s.heading)||!validAngle(s.course)||!finite(s.pitch,-MAX_PITCH,MAX_PITCH)||
+    s.manual!==undefined&&typeof s.manual!=='boolean'||
+    s.roll!==undefined&&(!finite(s.roll,-MAX_BANK,MAX_BANK)||(!s.manual||s.onFoot)&&s.roll!==0)||
     !dateOK(s.jd)||!finite(s.time,0,1e10)||!finite(s.altitude,0,TOP+12000)||
     !finite(s.agl,0,TOP)||!finite(s.guideAltitude,FLOOR,TOP+12000)||
     !finite(s.speed,0,s.onFoot?7.2:16000)||!finite(s.vertical,-16000,16000)||

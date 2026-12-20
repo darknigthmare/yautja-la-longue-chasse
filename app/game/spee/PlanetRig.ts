@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {flightCamera,orbitalPower,type ShuttleFrame} from './ShuttleView';
 import { geoToENU } from './geo';
 import { surfaceHeight, surfaceWet } from './planetSurface';
 import { landingPad } from './planetFlight';
@@ -440,7 +441,7 @@ export class PlanetActors {
     return hover;
   }
 
-  update(f:PlanetFrame,sun:T.Vector3,camera:T.PerspectiveCamera) {
+  update(f:ShuttleFrame,sun:T.Vector3,camera:T.PerspectiveCamera) {
     const {ship,attitude}=this;
     const prev=this.previous;
     const consecutive=prev&&f.time>=prev.time&&f.time-prev.time<.5;
@@ -453,13 +454,14 @@ export class PlanetActors {
     const flying=!f.onFoot;
     this.seated=f.recall?.seat?0:flying&&consecutive?this.seated+dt:Infinity;
     const position={lat:f.lat,lon:f.lon,altitude:0};
-    const delta=f.speed>0&&consecutive&&!switching?geoToENU({...prev,altitude:0},position):null;
+    const course=flying?f.course:undefined;
+    const delta=course===undefined&&f.speed>0&&consecutive&&!switching?geoToENU({...prev,altitude:0},position):null;
     const travel=delta?Math.hypot(delta.east,delta.north):0;
-    const vx=travel>1e-6?-delta!.east/travel:sin(f.heading);
-    const vz=travel>1e-6?delta!.north/travel:-cos(f.heading);
+    const vx=travel>1e-6?-delta!.east/travel:sin(course??f.heading);
+    const vz=travel>1e-6?delta!.north/travel:-cos(course??f.heading);
     const recall=flying?undefined:f.recall;
     const velocity=flying?f.speed:recall?.speed??0;
-    const climb=recall?.vertical??(dt&&consecutive&&!switching?(f.altitude-prev.altitude)/dt:0);
+    const climb=recall?.vertical??f.vertical??(dt&&consecutive&&!switching?(f.altitude-prev.altitude)/dt:0);
     const speed=Math.min(velocity,38);
     const yaw=recall&&f.ship?f.ship.heading:f.heading;
     const sign=recall?.phase==='returning'?-1:1;
@@ -488,14 +490,21 @@ export class PlanetActors {
         if(this.seated<.61)ship.rotateX(.15*(1-smoothstep(this.seated,0,.61)));
         ship.position.set(0,-2.67,0).applyQuaternion(ship.quaternion).add(camera.position);
       }
+      flightCamera(f,camera,ship,this.bank);
     }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
     this.winch.update(f,ship,this.scout);
     const bay=recall&&recoveryPath(recall);
     const mount=bay&&mounting(bay.walk,0,WELL_Z);
     const indoor=!!bay&&bay.seat>0;
     const inside=flying&&!f.third||indoor;
-    this.seat.update(inside,!f.third,camera.aspect,flying?attitude.drive:0,
-      flying?attitude.roll+this.bank:0,flying?attitude.brake:0,indoor?mount!.grab:1,
+    // Derive the same engine state on both sides of the atmospheric limit.
+    const blend=flying?smoothstep(f.altitude,28_000,110_000):0;
+    const power=f.orbital?.power??orbitalPower(Math.hypot(velocity,climb));
+    const drive=lerp(attitude.drive,power,blend);
+    const brake=lerp(attitude.brake,f.orbital?.brake??0,blend);
+    const roll=f.roll===undefined?attitude.roll+this.bank:-f.roll;
+    this.seat.update(inside,!f.third,camera.aspect,flying?drive:0,
+      flying?roll*(1-smoothstep(f.altitude,170000,225000)):0,flying?brake:0,indoor?mount!.grab:1,
       bay?Math.max(mount!.rest,1-bay.slide):1,!!f.scan);
     const config=landingConfiguration(agl);
     const active=agl>0;
@@ -508,9 +517,8 @@ export class PlanetActors {
     // external view, power follows the wearer to the deployed vehicle.
     this.shipVision.update(f.thermal&&!indoor&&(f.third||f.onFoot),flying&&f.third?this.cloak:0,f.time);
     this.wake.update(f,ship,vx*velocity,f.vertical??climb,vz*velocity);
-    const drive=attitude.drive;
-    const lift=active?clamp(.42+climb*.014,.22,1)*smoothstep(agl,0,1):0;
-    this.instruments.update(f,camera.aspect,Math.max(Math.abs(drive),lift),config.gear,attitude.brake);
+    const lift=active?lerp(clamp(.42+climb*.014,.22,1)*smoothstep(agl,0,1),power*.16,blend):0;
+    this.instruments.update(f,camera.aspect,Math.max(Math.abs(drive),lift),config.gear,brake);
     if(!ship.visible||flying&&!f.third) this.effects.hide();
     else {
       // Match the projected ring to the local terrain gradient without
@@ -530,7 +538,7 @@ export class PlanetActors {
         time:f.time,dust:this.ground,
         environment:{density:1.225*Math.exp(-Math.max(0,f.altitude)/8100),gravity:9.81,
           vacuum:f.altitude>100000,ground:this.fix?.wet?'#99cad0':'#b59972'},
-        ship:{model:ship,thrust:lift,cruise:flying||recall?drive:0,brake:flying||recall?attitude.brake:0,
+        ship:{model:ship,thrust:lift,cruise:flying||recall?drive:0,brake:flying||recall?brake:0,
           velocity:{x:dx*velocity,y:climb,z:dz*velocity}},
         landing:projectPad?{ground:this.ground,height:this.grade!,clearance:agl,size:7.95,
           active:active&&!!this.fix?.clear}:undefined,
@@ -545,6 +553,7 @@ export class PlanetActors {
   dispose() {
     this.root.removeFromParent();
     this.effects.dispose();
+    this.instruments.dispose();
     this.shipVision.dispose();
     this.hunterVision.dispose();
     this.observer.view.clear();

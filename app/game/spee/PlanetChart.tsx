@@ -12,7 +12,7 @@ import { surveyPad } from './planetSurvey';
 import css from './PlanetChart.module.css';
 
 type Props = {
-  here:LatLon & {jd:number;heading:number;target:LatLon|null};
+  here:LatLon & {manual?:boolean;jd:number;heading:number;target:LatLon|null};
   onGo:(p:LatLon)=>void;
   onClose:()=>void;
 };
@@ -229,7 +229,7 @@ export function PlanetChart({here,onGo,onClose}:Props) {
             :<p className={css.warning}>{lat===undefined?'Latitude de −90° à 90°':'Longitude de −180° à 180°'}</p>}
           </div>
           <button type="submit" className={css.go} data-testid="planet-chart-go" disabled={!canGo}>
-            Lancer le guidage <span aria-hidden="true">→</span>
+            {here.manual?'Marquer le point':'Lancer le guidage'} <span aria-hidden="true">→</span>
           </button>
         </form>
       </div>

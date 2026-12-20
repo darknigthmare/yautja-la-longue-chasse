@@ -10,6 +10,32 @@ Le [modèle de vol](../../app/game/spee/planetFlight.ts) partage les coordonnée
 4. À pied, s’éloigner puis choisir **Vers la coque**. La flèche indique la direction de la navette. À moins de 13 m de son centre, **Remonter à bord** replace le pilote aux commandes à 3 m du sol.
 5. **Monter** vise 408 km au-dessus du niveau marin. Relancer la montée à cette altitude permet d’atteindre 20 000 km. Répéter une commande de montée ou de descente en cours interrompt la manœuvre et freine.
 
+## SPEE 12 · Pilotage manuel et raccord à l’orbite
+
+Le vol libre terrestre propose deux modes. En **Manuel**, pointer le nez vers le haut et pousser fait monter la navette. Tourner sans pousser laisse la navette dériver sur sa trajectoire. En **Stabilisé**, le pilote contrôle séparément sa direction et sa hauteur. Le bouton affiche le mode sélectionné.
+
+| En vol manuel | Effet |
+| --- | --- |
+| Flèches ou glissement | Orienter le nez en cap et en tangage |
+| Z ou W, S | Pousser dans l’axe du nez ou inverser la poussée |
+| Q ou A, D | Se décaler à gauche ou à droite |
+| Espace, C | Monter ou descendre selon la verticale locale |
+| Maj | Renforcer la poussée |
+| Touches physiques `Comma` et `Period` | Incliner la navette à gauche ou à droite |
+| X | Interrompre le guidage et freiner sur les trois axes |
+
+Le roulis accompagne les virages et les translations latérales. Dans l’air dense, l’inclinaison infléchit la trajectoire. Près du sol, les propulseurs amortissent les derniers mètres de dérive pour faciliter le stationnaire. La gravité est compensée et la traînée dépend d’un profil exponentiel simplifié. Ce modèle de jeu ne simule ni une rentrée balistique ni les limites thermiques d’un véhicule réel.
+
+Depuis le vol spatial, franchir **120 km** au-dessus de la Terre en descendant donne directement les commandes atmosphériques. Pour repartir, cabrer et pousser ou maintenir Espace. Le [raccord](../../app/game/spee/pilotTransition.ts) transporte la position WGS84, le cap, le tangage, le roulis, les trois composantes de vitesse et la vue choisie. En montée manuelle, le calcul s’arrête au franchissement de la limite et laisse au vol spatial le temps restant de l’image. Une descente guidée volontaire reste possible. L’approche rend la main en mode manuel après le freinage.
+
+Les anciens signets v2 dépourvus de mode reprennent en vol stabilisé. Une nouvelle sauvegarde retient aussi le choix du pilote et le roulis. En vol relié au vaisseau-mère, la sortie est enregistrée avec la mission.
+
+### Sur les 29 autres mondes solides
+
+Descendre en navette jusqu’à la zone de vol local puis utiliser **E** au-dessus d’une aire sûre pour se poser. Le plafond de la zone vaut 650 m sur la plupart des mondes, 418 m sur Phobos et 342 m sur Déimos. L’approche de Déimos peut durer plus de cent secondes du fait de sa faible gravité. La translation locale est limitée pour les manœuvres à proximité du sol. Le relief de ces [sites](mondes.md) est procédural et borné autour du point d’entrée.
+
+Une fois posé, **E** ouvre la rampe et **R** guide le pilote vers chaque dépôt. **E** prélève l’échantillon visé à portée. Rejoindre ensuite la rampe ou demander un rappel avec **H** sur un terrain dégagé. **X** interrompt une pose en cours, freine en vol local ou rend les commandes après la pose. Maintenir **Espace** pour décoller et franchir le plafond. La navette rejoint le vol orbital autour du même astre à sa position de sortie. Le vaisseau-mère conserve sa propre position. Après une pose, le journal reçoit à la sortie le bilan des prélèvements, y compris si le pilote est reparti avant d’avoir terminé.
+
 ## SPEE 11 · Balancement du treuil et retour d’urgence
 
 Pour observer le treuil, terminer la marche jusqu’au poste, se tourner vers la navette avec **B** et demander le rappel avec **H**. Lorsque le câble se tend, le masque affiche la longueur déroulée, l’angle par rapport à la verticale, le déport latéral et la tension en newtons. La longueur inclut l’inclinaison du câble. Le déport mesure la distance horizontale entre le crochet et la verticale du chariot. Sur les écrans étroits en paysage, le masque privilégie la longueur, l’angle et la tension.
@@ -124,10 +150,13 @@ Exécuter le [banc de tests](../../tests/spee-planet-flight.test.mjs) hors ligne
 
 ```sh
 node --experimental-strip-types --test --test-isolation=none tests/spee-planet-{flight,survey,operation,recall,city,dem-stream}.test.mjs
+node --experimental-strip-types --test --test-isolation=none tests/spee-{pilot-transition,remote-flight}.test.mjs
 ```
 
 Il couvre notamment le midi polaire, les antipodes, le passage de 180°, les appuis dans l’Himalaya, le littoral méditerranéen, la Seine à Paris, les lacs Léman et Titicaca, le demi-tour à pied devant une pente au Chili et la migration d’anciens signets.
 
+
+Les [essais de pilotage](../../tests/spee-pilot-transition.test.mjs) vérifient les composantes de vitesse, le roulis, la précision au sol et le raccord orbital. Les [essais de vol local](../../tests/spee-remote-flight.test.mjs) parcourent les 29 mondes solides hors Terre et contrôlent aussi les positions polaires, le retour au treuil, les sauvegardes et les rapports d’échantillonnage.
 
 Les [contrôles d’opération](../../tests/spee-planet-operation.test.mjs) reprennent chaque étape après sauvegarde. Ils vérifient également le franchissement de l’antiméridien à pied, la marche au pôle Sud et au bord du Léman, le contrôle du masque, le freinage devant une façade, l’apparition d’un bâtiment pendant l’approche et la perte d’une dalle HGT qui aplanissait une pente impraticable.
 

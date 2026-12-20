@@ -20,7 +20,7 @@ varying vec2 depthRange;
 uniform sampler2D dayMap,nightMap,noiseMap,reliefMap,landMap;
 uniform vec3 eye,sun,moon,galacticPole,galacticCore,haze;
 uniform vec2 landCenter;
-uniform float height,eyeNorm,flatten,cloudOffset,solarRadius,mist,pixelAngle;
+uniform float height,eyeNorm,flatten,cloudOffset,solarRadius,mist,pixelAngle,globeOpacity;
 uniform bool thermal,mapped,deferred;
 const float PI=3.14159265359;
 const float R=6378137.;
@@ -211,6 +211,16 @@ vec3 surface(vec3 origin,vec3 ray,vec3 stepDir,vec3 axis,float t,float b,float i
     reflected+=mix(vec3(1.,.92,.76),vec3(1.,.51,.18),dusk)*glint*openWater*(.34+.87*rim)*sparkle;
     lit=mix(lit,reflected,water);
   }
+  // Project the same rotating cloud field toward the Sun. The local
+  // height estimate lets summits rise above the 4.5 km deck. Avoid a
+  // second lookup for the night side or for an unobstructed high peak.
+  float belowCloud=max(0.,4500.-max(relief.r*9000.,shore.z));
+  if(height>6500.&&solar>.015&&belowCloud>0.){
+    vec3 reach=normal+sun*(belowCloud/R/max(.12,solar));
+    float shade=clouds(coords(normalize(reach)));
+    float weight=smoothstep(.015,.16,solar)*smoothstep(6500.,19000.,height);
+    lit*=1.-vec3(.29,.26,.18)*shade*weight*smoothstep(0.,850.,belowCloud);
+  }
   // Confine the subpixel light structure to the VIIRS footprints and avoid
   // painting city lights on a lake whose width is below one NASA texel.
   float cities=0.;
@@ -258,7 +268,7 @@ void main(){
     gl_FragDepth=1.;
   #else
     vec3 color=ground?surface(origin,ray,rd,axis,t,b,incidence):sky(ray,b,impact,solar);
-    if(deferred){gl_FragColor=vec4(color,1.);return;}
+    if(deferred){gl_FragColor=vec4(color,globeOpacity);return;}
   #endif
 
   // One moving bank at 4.5 km, seen from below, through its base or above.
@@ -299,6 +309,6 @@ void main(){
   #ifdef CLOUD_PASS
     gl_FragColor=vec4(color,alpha);
   #else
-    gl_FragColor=vec4(color,1.);
+    gl_FragColor=vec4(color,globeOpacity);
   #endif
 }`;

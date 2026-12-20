@@ -41,6 +41,7 @@ async function selectLake(){
 }
 async function guide(fast=false){
   await chart('go').click();
+  await key('r');
   await page.locator('[data-planet-auto=true]').waitFor();
   if(fast){await key('f');await key('f');}
   assert.match(await action('fast').innerText(),/Grand trajet/);

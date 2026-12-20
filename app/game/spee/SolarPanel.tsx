@@ -75,8 +75,10 @@ export default function SolarPanel({game,f}:{game:Expedition;f:Frame}) {
       <select aria-label="Astre à explorer" value={id??'home'} onChange={e=>{game.planet(e.target.value);e.target.blur();}}>
         <option value="home">Vue d’ensemble</option>{options()}
       </select>
+      {body&&f.canSwitch&&f.s.phase!=='orbit'&&<button className={css.primary} data-spee-plot={body.id} onClick={()=>game.plot(body.id)}>
+        Piloter vers {body.name}<span>›</span></button>}
       {body&&(id==='earth'||SOLID_IDS.includes(body.id)?f.canSwitch?
-        <button className={css.primary} data-spee-world={body.id} onClick={()=>game.prepare(body.id)}>Préparer une mission<span>›</span></button>:
+        <button className={css.secondary} data-spee-world={body.id} onClick={()=>game.prepare(body.id)}>Préparer une mission<span>›</span></button>:
         <small>Choix de la destination disponible au retour sur Terre.</small>:
         <small>Observation en orbite · Aucune surface accessible</small>)}
       {body?<Properties body={body} solar={solar} game={game}/>:<>

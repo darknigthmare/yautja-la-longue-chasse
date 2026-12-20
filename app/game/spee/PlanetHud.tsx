@@ -110,13 +110,14 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   if(chart)return <PlanetChart here={s} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
   const status=s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
   return <section className={css.hud} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
-    data-street-tiles={streets.loaded} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
+    data-street-tiles={streets.loaded} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-manual={s.manual} data-flight-altitude={s.altitude} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
     {op.heat>.01&&<div className={css.reentry} style={{opacity:op.heat}}/>}
     <header className={css.head}>
       <div><b>SPEE</b><span>TERRE ENTIÈRE</span></div>
       <button disabled={planet.linked&&(locked||recall.active||planet.returning)} onClick={()=>game.closePlanet()} data-planet-action="exit">
         {planet.linked?planet.returning?'Ascension…':s.onFoot?'À pied':'Vers l’espace':info.canReturn?'Orbite':'Atlas'}</button>
       {!s.onFoot&&act('chart','Plan de vol','P')}
+      <button data-planet-action="equipment" onClick={()=>game.equipment()} title="Atelier · U">Atelier</button>
       <button aria-label="Carnet du chasseur" title="Carnet · K" onClick={()=>game.showJournal()} data-planet-action="journal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19q0-2 2-2h12M9 7h6m-6 4h4"/></svg>
       </button>
@@ -194,6 +195,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         {!recall.active&&act('cloak','Camouflage','G',s.cloak,!s.mask||!s.charge)}
         {act('mask','Masque','M',s.mask)}
         {!recall.active&&act('day','Midi local','J')}
+        {!s.onFoot&&!s.landing&&act('pilot',s.manual?'Manuel':'Stabilisé','',!!s.manual)}
         {!s.onFoot&&!!s.target&&act('guide','Guidage','R',s.auto)}
         {(!s.onFoot||op.active||recall.active)&&act('back',s.onFoot?'Interrompre':'Freiner','X')}
       </div>

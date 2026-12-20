@@ -1,4 +1,4 @@
-# SPEE 11 · Le vaisseau et son pilote sur Terre
+# SPEE 12 · Le vaisseau et son pilote sur Terre
 
 Le vol libre reprend la même coque de reconnaissance et le même éclaireur masqué que le hangar. La séquence suit le pilote qui quitte son poste, traverse le sas et descend la rampe pour explorer le terrain. Le chasseur conserve sa tenue, ses instruments et ses articulations. Cette sortie n’ajoute ni rite de clan, ni personnage, ni récompense de campagne.
 
@@ -81,7 +81,15 @@ La vision thermique représente le pilote en jaune et la coque en orange. L’é
 
 ## Rentrée et remontée
 
+Au voisinage de la Terre, la navette spatiale passe à la caméra terrestre dès 230 km d’altitude. [`ShuttleView`](../../app/game/spee/ShuttleView.ts) convertit les vitesses vers l’est, le nord et le haut en une route et deux vitesses, horizontale et verticale. La caméra suit le cap du nez, même lorsque la navette dérive. Un roulis positif abaisse l’aile droite. En altitude, la poursuite accompagne toute l’inclinaison du pilote. Dans les basses couches, elle en conserve une partie pour garder l’horizon lisible. Le champ de vision s’élargit avec la vitesse et l’impulsion.
+
+Entre 226 et 160 km, le ciel orbital, le globe et l’éclairage de la coque cèdent progressivement la place au rendu terrestre. Les deux caméras visent dans la même direction géographique. Les nuages procéduraux de la couche située à 4,5 km projettent une ombre sur la partie éclairée de la surface. Le rendu utilise les cartes déjà présentes dans le jeu. La nébulosité est synthétique.
+
+En cabine, un balayage remplace les données orbitales par l’horizon artificiel et les indicateurs atmosphériques entre 219 et 161 km. Le même poste de pilotage reste visible. À 120 km au-dessus du niveau moyen de la mer, le modèle de vol change. La caméra, la coque et les animations gardent leur repère et leur horloge. La remontée emprunte le même parcours en sens inverse.
+
 [`entryHeat`](../../app/game/spee/planetOperation.ts) fournit une intensité de jeu fonction de la vitesse totale et de l’altitude. Sous 250 m/s ou au-dessus de 120 km, la traînée disparaît. À forte vitesse, [`EntryWake`](../../app/game/spee/PlanetOptics.ts) oriente une enveloppe lumineuse à l’opposé du déplacement de la coque. Une descente verticale laisse ainsi le sillage au-dessus de l’appareil. Les bords de l’indicateur d’assiette rougissent et le métal de la coque réagit à cette même intensité. La lueur est un repère de pilotage. Elle ne modélise ni la température réelle de la coque, ni une ablation thermique.
+
+Les 104 filaments du sillage suivent la vitesse réelle sur les trois axes. Ils indiquent le sens de la dérive au pilote qui traverse l’atmosphère de biais. L’horizon artificiel, lui, indique le tangage et le roulis de la coque.
 
 [`PlanetView`](../../app/game/spee/PlanetView.ts) appelle [`PlanetActors.update`](../../app/game/spee/PlanetRig.ts) après avoir placé la caméra. Les positions sont en mètres, les angles en radians et le pas en secondes. Le corps et la vue subjective partagent leurs ressources. À la sortie, le moteur rétablit les matériaux d’origine, détache les copies de transformation des avant-bras puis libère une fois la géométrie, l’afficheur, les matériaux et la traînée. Aucun état de pose supplémentaire n’est sérialisé.
 
@@ -89,6 +97,7 @@ La vision thermique représente le pilote en jaune et la coque en orange. L’é
 
 ```sh
 node --test --test-isolation=none tests/spee-planet-rig.test.mjs tests/spee-cockpit.test.mjs
+SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium node --test --test-isolation=none tests/spee-planet-view.test.mjs tests/spee-shuttle-view.test.mjs
 ```
 
 Les sept contrôles de départ vérifient les deux pôles et l’antiméridien, le poste de pilotage à 20 000 km, le train, la sortie, le retour après éloignement, la caméra, le camouflage et les contacts au sol. À 46,575° N et 8,05193° E, le scénario mesure une pente de 7,46° pour un cap de 1,04 rad. Le test exige moins de 1 mm d’écart entre le relief simulé et chaque centre d’appui ou le bout de la rampe. Pendant 65 pas de simulation à 60 Hz, au moins une semelle reste à moins de 3 mm du relief et chaque pied se lève à son tour.
@@ -104,3 +113,5 @@ Le contrôle visuel du rappel sous Chromium et SwiftShader couvre 21 vues isolé
 SPEE 11 porte ces deux fichiers à 25 contrôles. Les mesures suivent le crochet libre sous une rafale puis l’anneau dorsal après la prise, avec moins de 0,01 mm d’écart dans le cas simulé. Des rayons vérifient l’ouverture du plancher et le dégagement de la caméra dans les deux sens. La prise des deux manches tolère 3 mm d’écart en fin de transfert. Le test du hangar part de trois points distincts du couloir. Ces tolérances portent sur les positions numériques des articulations dans la scène.
 
 Le contrôle visuel de SPEE 11 couvre 32 vues isolées dans Chromium avec SwiftShader. Il suit l’installation dans le hangar, la montée, le passage par la soute, la prise des commandes et une interruption sous rafale. Les formats vérifiés sont 960 × 540 et 390 × 600, sans le HUD.
+
+SPEE 12 ajoute deux contrôles dans [`spee-shuttle-view.test.mjs`](../../tests/spee-shuttle-view.test.mjs). Le premier compare les images de l’orbite et de l’atmosphère à trajectoire et instant identiques. Les six passages à 120 km, dans les deux sens, en poursuite et en cabine, ont donné un écart moyen de zéro sur les pixels lus dans Chromium avec SwiftShader, hors HUD. Le test couvre les formats 640 × 360 et 390 × 600. À 230 km, l’écart mesuré entre les caméras reste inférieur à 0,001 mm en position, à 10⁻⁶ radian en orientation et à 10⁻⁶ degré en champ de vision. Le second contrôle vérifie le sens du roulis, le champ de vision et la direction du sillage en dérive. Ces comparaisons à temps figé ne mesurent pas les à-coups éventuels en vol continu.

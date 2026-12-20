@@ -1,5 +1,6 @@
 import {beginDocking, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
-import {newSpace, validSpace, separate, spaceCommand, stepSpace, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
+import {newSpace, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
+import {drive,navigate,selectStar} from './navigation';
 import { VERDANT, type Site } from './geo';
 import { atSurveyPoint, crossingPath, joinCrossing } from './viaductMission';
 import { winchRoute, WINCH_SOCKET, winchBlock, winchCeiling, validWinch } from './winchClearance';
@@ -14,7 +15,7 @@ import { readableClue, trail } from './tracking';
 import { walkingRoute, walkPilot, walkGuide } from './rivieraWalk';
 import { hasOSM } from './osm';
 import { BODY } from './solar';
-import { bodyId, profile, worldAir, sitePosition } from './worlds';
+import { bodyId, profile, worldAir, sitePosition, worldSite } from './worlds';
 import { allowedInsertion, releaseHeight, spaceArc, spaceRate, spaceStep } from './spaceflight';
 import { along, course } from './cruise';
 export {atmosphere} from './physics';
@@ -27,7 +28,7 @@ export const phaseNames={
 };
 export type Phase=keyof typeof phaseNames;
 export type Action='interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloak'|'guide'|'fast'|'turn'|'recall'|'tracker'|'field';
-export interface Controls { forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
+export interface Controls { roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
 export const neutral=():Controls=>({forward:0,right:0,lift:0,sprint:false,yaw:0,pitch:0});
 type Point={x:number;y:number;z:number};
 const manifest={carrier:'clan-ship-01',hull:'skiff-01',hunter:'scout-01',cargo:'survey-kit-01'} as const;
@@ -139,9 +140,17 @@ export function isSpeeState(value:unknown):value is SpeeState {
     !Array.isArray(s.reports)||s.reports.length>512||new Set(s.reports).size!==s.reports.length||
     !s.reports.every(validReport)) return false;
   const id=destination(s);
-  if(s.space!==undefined&&(!validSpace(s.space)||s.space.skiff&&!['space','docking'].includes(s.phase)
-    ||s.space.free&&(s.visited||id!=='earth'||s.location!=='earth'||s.insertion!=='ship'||
-       !['space','launch','hangar','cockpit','docking'].includes(s.phase))))return false;
+  if(s.space!==undefined){
+    const log=s.space;
+    if(!validSpace(log)||s.phase!=='space'&&(log.voyage||log.survey))return false;
+    if(remoteFlight(s)){
+      const h=log.skiff!;
+      if(id!==log.body||s.siteId!==worldSite(id,h.lat,h.lon)?.id||s.insertion!=='ship'||s.sortie!==undefined||
+        log.order!=='manual'||log.target||log.boost||log.pulse||Math.abs(h.altitude-groundGate(id))>.001)return false;
+    }else if(log.skiff&&!['space','docking'].includes(s.phase)
+      ||log.free&&(s.visited||id!=='earth'||s.location!=='earth'||s.insertion!=='ship'||
+         !['space','launch','hangar','cockpit','docking'].includes(s.phase)))return false;
+  }
   if(s.phase==='space'&&!s.space?.free||s.phase==='docking'&&(!isDockingState(s)||s.space?.free&&!s.space.skiff))return false;
   if(!Number.isInteger(s.waypoint)||!finite(s.waypoint,0,2)||!Number.isInteger(s.verified)||!finite(s.verified,0,7)) return false;
   if(!Number.isInteger(s.walkFrom)||!finite(s.walkFrom,-1,2)||!Number.isInteger(s.pathIndex)||s.pathIndex<0) return false;
@@ -191,6 +200,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     if(verification?.site!==s.siteId) verification={site:s.siteId,terrain:createTerrain(siteFor(s))};
     const m=verification.terrain;
     if(s.wildlife?!isWildlife(s.wildlife,m):(s.traces||s.tracker)&&trail(m).length!==3) return false;
+    if(remoteFlight(s)&&s.ship.y>groundGate(id)+.001)return false;
     if (Math.max(Math.abs(s.ship.x),Math.abs(s.ship.z))>m.limit || s.ship.y<m.height(s.ship.x,s.ship.z)-.001) return false;
     if(s.insertion==='ship'&&['foot','landed','landing','disembark','board'].includes(s.phase)) {
       if(m.landing(s.ship.x,s.ship.z)) return false;
@@ -275,7 +285,7 @@ export function message(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
     case 'hangar': return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
-    case 'space':return s.space?.skiff?'Descendre vers la Terre':'Rejoindre le hangar';
+    case 'space':return !s.space?.skiff?'Rejoindre le hangar':s.space.body?'Descendre vers '+BODY[s.space.body].name:'Descendre vers la Terre';
     case 'cockpit':return s.space?.free?'Décoller sans destination':'Décoller vers '+siteFor(s).name;
     case 'launch':return bayInstruction(s.progress,s.abort);
     case 'transfer':return s.abort?'Déroutement vers '+BODY[s.location].name:'Transfert vers '+BODY[transferCourse(s).destination].name;
@@ -379,6 +389,60 @@ function leaveCarrier(s:SpeeState,m?:TerrainModel) {
   }else descend(s,m);
 }
 
+function remoteFlight(s:SpeeState){
+  const log=s.space;
+  return !!(log?.free&&log.body&&log.skiff&&s.location===log.body&&
+    ['flight','landing','landed','disembark','foot','board','recall','winch'].includes(s.phase));
+}
+function report(s:SpeeState,outcome:string){
+  const receipt=s.siteId+'/'+outcome;
+  if(s.reports.includes(receipt))return;
+  if(s.reports.length>=512)s.reports.shift();
+  s.reports.push(receipt);
+}
+// Change the active local map without moving the carrier, resetting the clock
+// or losing the heliocentric navigation log and the collected reports.
+function localMap(s:SpeeState,site:Site){
+  Object.assign(s,explorationDefaults());
+  s.siteId=site.id;s.location=bodyId(site);s.orbitHeight=profile(s.location).orbit;
+  s.ship=point();s.player=point();s.zone=point();s.origin=point();
+  s.insertion='ship';s.mask=true;s.visited=s.observed=s.abort=false;
+  s.scan=s.surveyedAt=s.heat=s.ceiling=0;
+  delete s.sortie;
+}
+// Parallel transport of heading across the two tangent planes. At the poles
+// the canonical site uses zero longitude while the incoming craft may not.
+function meridianTurn(site:Site,fix:{lat:number;lon:number}){
+  const half=Math.PI/360,d=(fix.lon-site.lon)*half;
+  return 2*Math.atan2(Math.sin(d)*Math.sin((fix.lat+site.lat)*half),
+    Math.cos(d)*Math.cos((fix.lat-site.lat)*half));
+}
+function enterRemote(s:SpeeState){
+  const log=s.space!,h=log.skiff!,id=log.body!,site=worldSite(id,h.lat,h.lon)!;
+  localMap(s,site);
+  log.order='manual';log.target=null;log.boost=false;log.pulse=false;log.warning='';
+  h.altitude=groundGate(id);
+  // Keep the sub-metre offset omitted from the rounded map key.
+  s.ship=berthOffset(h,{...h,lat:site.lat,lon:site.lon,altitude:site.altitude,heading:0},id);
+  const turn=meridianTurn(site,h),k=Math.cos(turn),u=Math.sin(turn);
+  s.yaw=wrap(h.heading-turn);s.pitch=clamp(h.pitch,-1.4,1.4);
+  enter(s,'flight');
+  s.vertical=clamp(h.up,-60,0);
+  // The local terrain model only supports low-speed translation.
+  const scale=Math.max(1,Math.hypot(h.east,h.north)/38);
+  s.vx=(k*h.east-u*h.north)/scale;s.vz=-(k*h.north+u*h.east)/scale;
+}
+function leaveRemote(s:SpeeState){
+  const log=s.space!,site=siteFor(s),fix=sitePosition(site,s.ship);
+  const turn=meridianTurn(site,fix),k=Math.cos(turn),u=Math.sin(turn);
+  Object.assign(log.skiff!,fix,{altitude:Math.max(fix.altitude,groundGate(log.body!)),
+    heading:wrap(s.yaw+turn),pitch:s.pitch,roll:0,
+    east:k*s.vx-u*s.vz,north:-k*s.vz-u*s.vx,up:s.vertical});
+  if(s.visited)report(s,s.observed?'survey':s.samples?'partial'+s.samples:'withdraw');
+  localMap(s,VERDANT);
+  enter(s,'space');
+}
+
 function transfer(s:SpeeState) {
   s.departedAt=s.physical;s.diversion=-1;s.abort=false;
   enter(s,'transfer');
@@ -403,12 +467,25 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
   if(action==='view') {if(!['launch','transfer','descent','docking'].includes(p))s.third=!s.third;return;}
   if(p==='space'&&s.space){
     const log=s.space;
-    if(action==='interact'&&!log.skiff){
+    if(action==='back'||action==='turn')drive(log,action==='back'?'brake':'boost',missionJD(s));
+    else if(action==='recall'&&log.skiff&&(log.voyage||!sameOrbit(log))){
+      if(selectStar(log,log.carrierBody??'earth')){
+        const msg='Vaisseau-mère repéré · J pour rejoindre son orbite';
+        if(log.voyage)log.voyage.warning=msg;else log.warning=msg;
+      }
+    }else if(log.voyage){
+      if(action==='interact')drive(log,'local',missionJD(s));
+    }else if(action==='interact'&&!log.skiff){
+      log.pulse=false;delete log.survey;
       Object.assign(log.carrier,{east:0,north:0,up:0,pitch:0});
       log.target=null;log.boost=false;log.order='manual';log.warning='';
       s.ship=point();s.player=point(17);s.yaw=0;s.pitch=-.08;
       enter(s,'hangar');
-    }else if(action==='fast'||action==='guide'||action==='back'||action==='recall'||action==='interact')spaceCommand(log,action);
+    }else if(action==='interact'&&log.body){
+      log.order='manual';log.warning='C pour descendre · E près du sol pour se poser';
+    }else if(action==='fast'||action==='guide'||action==='recall'||action==='interact'){
+      delete log.survey;spaceCommand(log,action);
+    }
     return;
   }
   if(action==='turn'&&['foot','hangar'].includes(p)){s.yaw=wrap(s.yaw+Math.PI);s.pitch=-.08;return;}
@@ -460,6 +537,9 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
     }
   }
   if(action==='back') {
+    if(remoteFlight(s)&&(p==='flight'||p==='landing'||p==='landed')){
+      enter(s,'flight');return;
+    }
     if(p==='launch'){s.abort=true;return;}
     if(p==='cockpit') {s.yaw=Math.PI;enter(s,'hangar');}
     if(p==='transfer'&&!s.abort) {
@@ -485,11 +565,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
         if(w) s.herd=rememberHerd(w);
         const outcome=w&&w.observed!==null?(w.evidence.some(t=>t.animal===w.observed)?'wild':'sighting')+w.observed:
           s.observed?s.traces===3?'trail':'survey':s.siteId==='viaduc'&&s.verified?'upper':s.verified?'route'+s.verified:s.samples?'partial'+s.samples:'withdraw';
-        const receipt=s.siteId+'/'+outcome;
-        if(!s.reports.includes(receipt)) {
-          if(s.reports.length>=512) s.reports.shift();
-          s.reports.push(receipt);
-        }
+        report(s,outcome);
         Object.assign(s,expeditionDefaults());
         s.observed=s.visited=false;s.scan=0;s.traces=0;s.samples=0;s.supply=EVA_CAPACITY;s.yaw=0;s.charge=100;s.surveyedAt=0;
       } else enter(s,'cockpit');
@@ -515,7 +591,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
     case 'release':s.player={...s.zone,y:s.ship.y-(s.insertion==='pod'?3.45:1.75)};s.yaw=Math.PI;s.pitch=-.45;enter(s,'fall');break;
     case 'landed':
       if(!m) return;
-      if(s.observed) enter(s,'ascent');
+      if(s.observed) enter(s,remoteFlight(s)?'flight':'ascent');
       else if(s.siteId==='riviera'&&checked(s.verified,s.waypoint)){
         s.waypoint=nextStop(s);
         enter(s,'flight');s.auto=true;s.pitch=-.22;
@@ -660,6 +736,11 @@ function travel(s:SpeeState,m:TerrainModel|undefined,dt:number) {
   if(!up&&!m&&next.y<approachHeight(id)) return;
   p.y=next.arrived?goal:next.y-msl;
   s.vertical=next.v;s.thrust=next.thrust;
+  // E can request a landing during a climb. Braking at the local ceiling
+  // must not hand control back to orbit or leave an invalid checkpoint.
+  if(landing&&remoteFlight(s)&&p.y>=groundGate(id)){
+    p.y=groundGate(id);s.vertical=Math.min(0,s.vertical);
+  }
   const air=earth?atmosphere(p.y+msl):worldAir(id,p.y);
   // Relative heating index, not a measured skin temperature.
   const heat=100*Math.sqrt(air.density/1.225)*(Math.abs(s.vertical)/1000)**3;
@@ -721,11 +802,15 @@ function fly(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
   const climb=floor>a.y+.001;
   if(climb) {s.vx=0;s.vz=0;if(pad&&x===pad.x&&z===pad.z) s.auto=true;}
   else if(!outside) {a.x=x;a.z=z;}
-  s.thrust=gravity+2*Math.max(gravity,4)*(climb?1:c.lift);
+  const remote=remoteFlight(s);
+  // Short, precise jets near touchdown, longer burns in open flight.
+  const power=remote?lerp(9,c.sprint?70:32,clamp((a.y-floor)/40,0,1)):2*Math.max(gravity,4);
+  s.thrust=gravity+power*(climb?1:c.lift);
   s.vertical+=dt*(s.thrust-gravity-(.9+.42*Math.min(6,density))*s.vertical);
   const lower=climb?m.height(a.x,a.z):floor;
-  const limitY=Math.min(1800,approachHeight(id)*.85);
+  const limitY=remote?groundGate(id):Math.min(1800,approachHeight(id)*.85);
   a.y=clamp(a.y+s.vertical*dt,lower,limitY);
+  if(remote&&c.lift>0&&a.y===limitY&&s.vertical>0){leaveRemote(s);return;}
   if(a.y===lower||a.y===limitY) s.vertical=0;
 }
 
@@ -752,7 +837,7 @@ function retrieve(s:SpeeState,dt:number) {
     const t=s.progress=Math.min(1,s.elapsed/6);
     const top=a.y-(s.insertion==='pod'?3.45:1.75);
     s.player.y=lerp(b.y,top,smooth(Math.max(0,2*t-1)));
-    if(t===1) enter(s,'ascent');
+    if(t===1) enter(s,remoteFlight(s)?'flight':'ascent');
     return;
   }
   // Reverse the same checked route if the call is cancelled before latching.
@@ -783,7 +868,7 @@ function suit(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
   return {...c,forward:!close&&Math.abs(turn)<.15?1:0};
 }
 
-export function step(s:SpeeState,c:Controls,m?:TerrainModel) {
+export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:number)=>void) {
   const dt=1/60;
   // Do not advance on an obsolete model, even for one tick after changing maps.
   if(m&&m.site.id!==s.siteId)return;
@@ -791,8 +876,11 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel) {
   s.time+=dt;s.elapsed+=dt;
   if(s.phase==='space'&&s.space){
     const log=s.space;
-    s.physical+=dt*count;
-    const event=stepSpace(log,c,dt);
+    let remaining=0;
+    const event=navigate(log,c,dt,missionJD(s),time=>{remaining=time;});
+    if(remaining&&crossed)crossed(remaining);
+    s.physical+=(dt-(crossed?remaining:0))*count;
+    if(event==='surface'&&log.body){enterRemote(s);return;}
     s.thrust=Math.min(18,speed(helm(log))*.035);
     if(event==='dock'){log.order='manual';enter(s,'docking');}
     return;
@@ -848,6 +936,9 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel) {
       }else if(phase==='orbit')enter(s,s.space?.skiff?'space':'orbit');
       break;
     }
+    case 'landed':
+      if(m&&c.lift>0&&remoteFlight(s)){enter(s,'flight');fly(s,c,m,dt);}
+      break;
     case 'flight':
       if(m) {
         fly(s,c,m,dt);

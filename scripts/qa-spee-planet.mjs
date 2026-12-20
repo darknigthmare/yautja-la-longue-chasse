@@ -59,6 +59,7 @@ try {
   assert.match(await page.getByTestId('planet-chart-summary').innerText(),/Terre/);
   await shot('Sahara');
   await page.getByTestId('planet-chart-go').click();
+  await page.keyboard.press('r');
   await page.locator('[data-planet-auto=true]').waitFor();
   await key('f');await key('f');
   await shot('Guidage');

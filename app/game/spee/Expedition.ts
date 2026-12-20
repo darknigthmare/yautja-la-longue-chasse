@@ -1,3 +1,8 @@
+import {voyagelook} from './voyage';
+import {drive,selectStar,type Drive} from './navigation';
+import {surveyCommand,type SurveyAction} from './spaceSurvey';
+import {useCell as consumeCell} from './fieldKit';
+import {enterAtmosphere,leaveAtmosphere} from './pilotTransition';
 import {SpaceView} from './SpaceView';
 import {helm,setCourse,spaceCommand} from './space';
 import {surfacePoint} from './planetSurface';
@@ -69,6 +74,49 @@ export class Expedition {
   // A fresh atlas shows Monaco as a reference. Only an explicit selection
   // authorizes the automatic mission descent.
   private planned=false;
+  private guided=false;
+  private outfitting=false;
+  private get manualPlan(){
+    const s=this.state,site=siteFor(s);
+    return s.insertion==='ship'&&destination(s)==='earth'&&!site.fictional&&!skiffOnly(site.id)&&s.phase!=='orbit';
+  }
+  guidedMode(){
+    if(!this.canPlan||!this.manualPlan)return;
+    this.guided=!this.guided;this.refresh();
+  }
+  equipment(){
+    if(!this.outfitting&&(this.busy||this.framing||this.paused||this.chart||
+      !this.globeFlight&&(!this.active||this.state.phase!=='hangar')))return;
+    this.outfitting=!this.outfitting;this.last=0;this.refresh();
+  }
+  fieldTarget(p:{lat:number;lon:number}){
+    if(!this.outfitting||!this.globeFlight)return;
+    setFlightTarget(this.globeFlight,p);
+    if(this.globeFlight.manual)this.globeFlight.auto=false;
+    this.equipment();this.rememberFlight();
+  }
+  private get bridge(){
+    if(this.state.phase==='space'&&this.active&&!this.globeFlight&&!this.paused&&!this.busy)return this.state.space;
+  }
+  drive(action:Drive|'cell'){
+    const log=this.bridge;
+    if(!log)return;
+    if(action==='cell'){
+      const v=log.voyage,charge=v?.charge??log.reserve??100;
+      if(v?.jump||charge>=100||!consumeCell())return;
+      if(v)v.charge=Math.min(100,charge+45);else log.reserve=Math.min(100,charge+45);
+    }else drive(log,action,missionJD(this.state));
+    this.refresh();void this.save();
+  }
+  jumpTarget(id:string){
+    const log=this.bridge;
+    if(log&&selectStar(log,id)){this.refresh();void this.save();}
+  }
+  survey(action:SurveyAction){
+    const log=this.bridge;
+    if(!log||log.voyage||log.body)return;
+    surveyCommand(log,action);this.refresh();void this.save();
+  }
   private get unplanned(){
     return !this.started&&!this.planned&&this.state.phase==='hangar'&&destination(this.state)==='earth';
   }
@@ -163,6 +211,15 @@ export class Expedition {
     this.refresh();
   }
   private get globeView() {return destination(this.state)==='earth'?this.world.orbit:this.world.other;}
+  plot(id:string){
+    const s=this.state;
+    if(!this.solarOpen||!this.canPlan||s.location!=='earth'||!Object.hasOwn(BODY,id)||s.phase==='orbit')return;
+    this.system(false);
+    if(destination(s)!=='earth')this.select(MONACO);
+    if(!pilotSpace(s,'carrier',this.pin))return;
+    selectStar(s.space!,id);
+    this.active=this.started=true;this.last=0;this.refresh();void this.save();
+  }
   prepare(id:string) {
     if(!this.solarOpen||!this.canPlan||this.state.location!=='earth') return;
     if(id!=='earth'&&!WORLD_SITES.some(site=>site.bodyId===id)) return;
@@ -231,6 +288,7 @@ export class Expedition {
     private publish:(f:Frame)=>void,private fail:(cause:unknown)=>void,initialError:string,private mapWarning='') {
     this.pin=siteFor(state);
     this.started=store.revision>0;
+    this.active=!!(state.space?.free&&(state.space.body||state.space.voyage));
     this.world=new World(canvas,state,point=>{
       const id=destination(this.state);
       if(id!=='earth') {
@@ -251,6 +309,13 @@ export class Expedition {
     window.addEventListener('pagehide',()=>this.pause(),options);
     window.addEventListener('keydown',e=>{
       if(this.paused||this.busy||e.ctrlKey||e.metaKey||e.altKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement) return;
+      if(e.code==='KeyU'&&!e.repeat){this.equipment();return;}
+      if(this.outfitting)return;
+      if(this.bridge&&!e.repeat){
+        if(e.code==='KeyJ')this.drive('jump');
+        if(e.code==='KeyK')this.drive('system');
+        if(e.code==='KeyL')this.survey('scan');
+      }
       if(e.code==='KeyI'&&!e.repeat) {this.photo();return;}
       if(this.globeFlight) {
         if(!this.framing&&!this.chart&&!e.repeat){
@@ -316,38 +381,37 @@ export class Expedition {
     this.flightWarning=!saveFlight(flight)||!faunaSaved;
     this.flightBackup=structuredClone(flight);
   }
-  private enterSurface(){
+  private enterSurface(controls?:ReturnType<Inputs['read']>){
     const log=this.state.space,h=log?.skiff;
     if(!h||log?.order!=='surface')return;
     const saved=this.state.sortie;
-    const flight=saved?structuredClone(saved):newFlight(h,missionJD(this.state),h.altitude);
+    const flight=saved?structuredClone(saved):enterAtmosphere(h,missionJD(this.state),log.boost,this.state.third);
     if(saved)rebasePlanetFlight(flight);
     else{
-      flight.heading=(h.heading+Math.PI*2)%(Math.PI*2);
-      flight.pitch=h.pitch;flight.third=this.state.third;
-      if(h.up<0){
-        flight.vertical=Math.max(-2600,h.up);
-        flight.speed=Math.min(7200,Math.hypot(h.east,h.north));
-        flight.course=(Math.atan2(h.east,h.north)+Math.PI*2)%(Math.PI*2);
-      }else flightAction(flight,'descend');
-      if(this.state.realtime)flight.fast=0;
+      if(log.target)flight.target={...log.target};
+      if(h.up>=0)flightAction(flight,'descend');
+      if(this.state.realtime&&!log.boost)flight.fast=0;
+      if(controls&&this.accumulator>0)stepFlight(flight,controls,this.accumulator);
+      this.accumulator=0;
     }
     this.startFlight(flight);
   }
   openPlanet(restore=false,closeUp=false){
-    if(!this.onGlobe||this.solarOpen||this.paused||this.busy||destination(this.state)!=='earth')return;
+    if(!this.onGlobe||this.solarOpen||this.paused||this.busy||destination(this.state)!=='earth'||this.state.space?.body)return;
     if(this.state.phase==='space')return;
     const point=this.snapshot().position;
     const orbit=closeUp?surfacePoint(point.lat,point.lon).height+clamp(this.world.orbit.altitude,150,2500):
       this.active&&this.state.phase==='orbit'?this.state.orbitHeight:undefined;
-    this.startFlight(restore&&this.flightBackup?structuredClone(this.flightBackup):newFlight(point,missionJD(this.state),orbit));
+    const flight=restore&&this.flightBackup?structuredClone(this.flightBackup):newFlight(point,missionJD(this.state),orbit);
+    if(!restore)flight.manual=true;
+    this.startFlight(flight);
   }
   private startFlight(flight:PlanetFlight){
     this.ecology=new PlanetEcology();
     this.sight=null;this.scanTime=0;this.journalOpen=false;
     this.globeFlight=flight;
     this.returningToSpace=false;
-    this.spaceView?.dispose();this.spaceView=undefined;
+    if(this.state.space?.order!=='surface'){this.spaceView?.dispose();this.spaceView=undefined;}
     this.chart=false;
     this.sound.mute();
     this.rememberFlight();
@@ -385,9 +449,10 @@ export class Expedition {
   planetTarget(point:{lat:number;lon:number}){
     if(!this.chart||!this.globeFlight||this.paused)return;
     setFlightTarget(this.globeFlight,point);
+    if(this.globeFlight.manual)this.globeFlight.auto=false;
     this.planetAction('chart');
   }
-  closePlanet(transfer=false){
+  closePlanet(transfer=false,crossing=false){
     const flight=this.globeFlight;
     if(!flight)return;
     const log=this.state.space,skiff=log?.skiff;
@@ -400,12 +465,12 @@ export class Expedition {
         this.returningToSpace=true;
         this.rememberFlight();this.last=0;this.refresh();return;
       }
-      Object.assign(skiff,{lat:flight.lat,lon:flight.lon,altitude:Math.min(20000000,flight.altitude),
-        heading:wrap(flight.heading),pitch:flight.pitch,east:0,north:0,up:0});
+      Object.assign(skiff,leaveAtmosphere(flight));
+      if(!crossing)skiff.up=Math.max(0,skiff.up);
       this.state.third=flight.third;
       this.state.physical+=Math.max(0,(flight.jd-missionJD(this.state))*86400);
       delete this.state.sortie;
-      log.order='manual';log.target=null;log.boost=false;
+      log.order='manual';log.target=flight.target?{lat:flight.target.lat,lon:flight.target.lon}:null;log.boost=flight.fast===3;
       this.returningToSpace=false;
     }
     const point={lat:flight.lat,lon:flight.lon,altitude:0};
@@ -414,10 +479,10 @@ export class Expedition {
     if(transfer&&(!next||this.state.visited||!['hangar','cockpit','orbit'].includes(this.state.phase)))return;
     if(!linked)this.rememberFlight();
     this.ecology=undefined;this.sight=null;this.toPrint=false;
-    closePlanetDEM();planetStreets.close();
+    if(!linked){closePlanetDEM();planetStreets.close();}
     if(this.flightBackup)rebasePlanetFlight(this.flightBackup);
     this.globeFlight=undefined;this.chart=false;
-    this.globalView?.dispose();this.globalView=undefined;
+    if(!linked){this.globalView?.dispose();this.globalView=undefined;}
     this.paused=false;this.last=0;
     this.sound.mute();
     if(linked){this.refresh();void this.save();return;}
@@ -473,7 +538,7 @@ export class Expedition {
       canTransfer:!info.recall.active&&!info.operation.active&&!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
     const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
     const groundPoint=this.onGlobe&&earth&&!this.solarOpen?surfacePoint(pos.lat,pos.lon):null;
-    return {s:structuredClone(s),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+    return {outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(s),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       quality:this.quality,metrics:this.counter,stats:this.world.stats,fps:this.fps,
       photo:!!this.framing,photoStatus:this.photoStatus,
@@ -500,10 +565,10 @@ export class Expedition {
       // until the site changes so moving the GPS cursor doesn't rebuild it.
       this.world.prepare(this.state,true);
     }
-    this.inputs.setMode(this.paused||this.chart?'paused':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
-      phase==='foot'||phase==='hangar'?'walk':phase==='flight'||phase==='space'?'flight':'transit');
+    this.inputs.setMode(this.paused||this.outfitting||this.chart?'paused':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
+      phase==='foot'||phase==='hangar'?'walk':phase==='flight'||phase==='space'||phase==='landed'&&this.state.space?.free?'flight':'transit');
     const live=!this.paused&&this.onGlobe&&!this.solarOpen;
-    if(this.paused||this.chart||(!this.active&&!this.globeFlight)||this.solarOpen) this.sound.mute();
+    if(this.paused||this.outfitting||this.chart||(!this.active&&!this.globeFlight)||this.solarOpen) this.sound.mute();
     this.world.orbit.setActive(live&&this.globeView===this.world.orbit);
     this.world.other.setActive(live&&this.globeView===this.world.other);
     this.solar?.setActive(!this.paused&&this.solarOpen);
@@ -532,6 +597,7 @@ export class Expedition {
   pilot(mode:'carrier'|'free'){
     const s=this.state;
     if(this.paused||this.busy||this.globeFlight||!pilotSpace(s,mode,this.snapshot().position))return;
+    if(mode==='free'&&s.space)delete s.space.mark;
     this.active=this.started=true;this.last=0;this.refusal='';
     if(mode==='free'&&s.phase==='cockpit')this.command('interact');
     else{this.refresh();void this.save();}
@@ -539,7 +605,8 @@ export class Expedition {
   course(descend=false){
     const log=this.state.space;
     if(this.active||this.state.phase!=='space'||!log||this.paused||this.busy||log.order==='surface')return;
-    setCourse(log,this.pin);
+    if(log.voyage||log.body)return;
+    setCourse(log,this.pin);log.order='manual';
     if(descend&&log.skiff)spaceCommand(log,'interact');
     this.command('interact');
   }
@@ -576,7 +643,7 @@ export class Expedition {
   pause() {
     if(this.paused||this.disposed||this.busy) return;
     this.framing=undefined;this.shutter=false;
-    this.paused=true;
+    this.outfitting=false;this.paused=true;
     if(this.globeFlight)this.rememberFlight();
     this.refresh();
     if(this.started&&!this.globeFlight) void this.save();
@@ -584,7 +651,7 @@ export class Expedition {
   load(s:SpeeState) {
     this.state=s;this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
-    this.active=false;this.started=true;this.paused=true;this.problem='';
+    this.active=!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
     this.home();this.refresh();
   }
   async save() {
@@ -613,6 +680,7 @@ export class Expedition {
 
   command=(action:Action|'pause')=>{
     if(this.disposed||this.busy||this.exiting) return;
+    if(this.outfitting){if(action==='pause'||action==='back')this.equipment();return;}
     if(this.framing&&!this.paused) {
       if(action==='pause'||action==='back') this.photo();
       if(action==='view') this.framing.third=!this.framing.third;
@@ -644,6 +712,9 @@ export class Expedition {
     if(!this.active) {
       if(action==='interact') {
         if(this.unplanned)pilotSpace(this.state,'free',this.pin);
+        else if(this.canPlan&&this.manualPlan&&!this.guided&&(!this.started||this.planned)&&pilotSpace(this.state,'free',this.pin)){
+          this.state.space!.mark={lat:this.pin.lat,lon:this.pin.lon};
+        }
         this.active=this.started=true;
         if(this.state.phase==='space'&&this.state.space?.order==='surface'){this.enterSurface();return;}
         this.home();this.refresh();void this.save();
@@ -651,7 +722,13 @@ export class Expedition {
       return;
     }
     const s=this.state;
-    if(s.phase==='space'&&(action==='tracker'||action==='field')){this.atlas();return;}
+    if(s.phase==='space'&&s.space){
+      if(action==='cloak'){this.survey('beam');return;}
+      if(action==='tracker'||action==='field'){
+        if(!s.space.voyage&&!s.space.body)this.atlas();
+        return;
+      }
+    }
     if(action==='interact'&&(s.phase==='orbit'||s.phase==='cockpit'&&!s.space?.free)) {
       this.home();
       if(!s.visited&&(s.phase==='cockpit'||destination(s)===s.location)) {
@@ -687,6 +764,7 @@ export class Expedition {
       const piloted=!this.globeFlight&&this.active&&!this.onGlobe&&['launch','descent','ascent','transfer'].includes(this.state.phase);
       const dt=this.last?Math.min(piloted&&this.state.realtime&&!this.state.fast?1:.25,(now-this.last)/1000):0;
       this.last=now;
+      if(this.outfitting){this.raf=requestAnimationFrame(this.tick);return;}
       const controls=this.inputs.read(),s=this.state;
       if(this.globeFlight){
         if(!this.paused&&!this.chart&&!document.hidden) {
@@ -705,8 +783,14 @@ export class Expedition {
             }
             this.scanTime=Math.max(0,this.scanTime-dt);
             flight.heading+=look.yaw;
-            flight.pitch=clamp(flight.pitch+look.pitch,-1.55,1.55);
-            stepFlight(flight,controls,dt);
+            const maxPitch=flight.manual?1.57:1.55;
+            flight.pitch=clamp(flight.pitch+look.pitch,-maxPitch,maxPitch);
+            const remaining=stepFlight(flight,controls,dt,s.space?.order==='surface');
+            if(remaining!==undefined){
+              this.closePlanet(false,true);this.accumulator+=remaining;
+              this.raf=requestAnimationFrame(this.tick);return;
+            }
+            if(flight.altitude<90000&&this.spaceView){this.spaceView.dispose();this.spaceView=undefined;}
             if(this.returningToSpace){
               if(flight.altitude>=120000){this.closePlanet();this.raf=requestAnimationFrame(this.tick);return;}
               if(flight.assist!=='ascend')this.returningToSpace=false;
@@ -770,26 +854,34 @@ export class Expedition {
           this.world.prepare(s);
           const look=this.inputs.consumeLook();
           if(s.phase==='space'&&s.space){
-            const h=helm(s.space);
-            h.heading=wrap(h.heading+look.yaw);h.pitch=clamp(h.pitch+look.pitch,-1.46,1.42);
+            const log=s.space,h=helm(log);
+            if(log.voyage)voyagelook(log.voyage,look.yaw,look.pitch);
+            else if(look.yaw||look.pitch){
+              if(log.order!=='surface')log.order='manual';
+              h.heading=wrap(h.heading+look.yaw);h.pitch=clamp(h.pitch+look.pitch,-1.57,1.57);
+            }
           }else{s.yaw=wrap(s.yaw+look.yaw);s.pitch=clamp(s.pitch+look.pitch,-1.4,1.4);}
           this.accumulator+=dt;
           while(this.accumulator>=1/60) {
-            step(s,controls,this.world.ground);
+            step(s,controls,this.world.ground,time=>{this.accumulator+=time;});
             this.accumulator-=1/60;
-            if(before!==s.phase) {this.accumulator=0;break;}
+            if(before!==s.phase) {this.world.prepare(s);this.accumulator=0;break;}
+            if(s.space?.order==='surface')break;
           }
         }
         if(this.active&&s.phase==='space'&&s.space?.order==='surface'){
-          this.enterSurface();this.raf=requestAnimationFrame(this.tick);return;
+          this.enterSurface(controls);this.raf=requestAnimationFrame(this.tick);return;
         }
+        const low=s.phase==='space'&&!!s.space?.skiff&&!s.space.body&&!s.space.voyage&&s.space.skiff.altitude<=230000;
+        if(!low&&this.globalView){this.globalView.dispose();this.globalView=undefined;closePlanetDEM();planetStreets.close();}
         if(this.spaceView&&s.phase!=='space'){this.spaceView.dispose();this.spaceView=undefined;}
         const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');
         if(this.audible&&this.active&&!this.solarOpen&&!frame) this.sound.render(s,moving,dt,this.world.ground);
         if(this.solarOpen) this.solar!.render(dt,this.date);
         else if(this.active&&s.phase==='space'){
           this.spaceView??=new SpaceView(this.world);
-          this.spaceView.render(s,dt);
+          if(low)this.globalView??=new PlanetView(this.world.renderer,this.world.orbit.bayMaps);
+          this.spaceView.render(s,dt,low?this.globalView:undefined);
         }else if(this.active&&s.phase==='transfer') {
           this.transit??=new TransitView(this.world.renderer);
           this.transit.render(s);

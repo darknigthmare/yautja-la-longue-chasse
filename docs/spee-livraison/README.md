@@ -1,8 +1,25 @@
 # SPEE · De la Terre aux 29 autres mondes solides
 
-Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V11 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
+Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V12 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
 
-## Livraison 11 · Deux vaisseaux, une Terre
+## Livraison 12 · Du hangar à l’hypersaut
+
+Le [chapitre 12 de la bible](bible-spee-12.md) décrit le pilotage libre des deux appareils. La sélection d’un point terrestre ordinaire sert de repère. Pour une descente entièrement guidée, active le guidage dans le panneau d’insertion ou demande une approche depuis la carte en cours de vol.
+
+- Pour l’[hypersaut](voyage-heliocentrique.md), ouvre Vaisseau-mère et presse **J** vers la Lune. **B** active l’impulsion dirigée, **X** interrompt ou freine et **K** change de repère. **V** alterne [les deux vues](vol-heliocentrique.md).
+- En navette, maintiens **C** pour descendre et **Espace** pour remonter. À 120 km, [le vol terrestre](vol-planete.md) et le vol orbital transmettent la position et le vecteur vitesse.
+- Pour la [prospection orbitale](prospection-spatiale.md), ralentis près de la Terre puis utilise **L** et **G**. **U** ouvre l’[atelier](equipement-terrain.md) sur Terre ou au hangar.
+
+Ces scénarios de contrôle se jouent dans Chromium avec les commandes visibles du jeu autonome.
+
+```sh
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node scripts/qa-spee-navigation.mjs out/spee/SPEE.html
+node scripts/qa-spee-manual.mjs out/spee/SPEE.html
+node scripts/qa-spee-space-survey-ui.mjs out/spee/SPEE.html
+```
+
+## Historique de la livraison 11 · Deux vaisseaux, une Terre
 
 Le [chapitre 11 de la bible](bible-spee-11.md) décrit le vol continu depuis la [passerelle](vaisseau-mere.md), le choix d’un point terrestre et la récupération dans le sas.
 

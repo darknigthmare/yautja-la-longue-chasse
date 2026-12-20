@@ -16,7 +16,7 @@ const shortcuts: Partial<Record<string, Command>> = {
   KeyN: 'field', KeyP: 'tracker', KeyH: 'recall', KeyT: 'thermal', KeyG: 'cloak',
 };
 const axes = new Set([
-  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyQ', 'KeyC', 'ShiftLeft', 'ShiftRight',
+  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyQ', 'Comma','Period', 'KeyC', 'ShiftLeft', 'ShiftRight',
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
 ]);
 const editing = (target: EventTarget | null) => target instanceof Element &&
@@ -117,6 +117,7 @@ export class Inputs {
     return {
       forward: clamp(Number(held('KeyW') || held('KeyZ')) - Number(held('KeyS')) - axis(1)),
       right: clamp(Number(held('KeyD')) - Number(held('KeyA') || held('KeyQ')) + axis(0)),
+      ...(this.mode==='flight'&&(held('Comma')||held('Period'))?{roll:Number(held('Period'))-Number(held('Comma'))}:{}),
       lift: this.mode === 'walk' ? 0 : Number(held('Space') || button(pad.RT)) - Number(held('KeyC') || button(pad.LT)),
       sprint: held('ShiftLeft') || held('ShiftRight') || button(pad.LS),
       yaw: 2.4 * clamp(Number(held('ArrowRight')) - Number(held('ArrowLeft')) + axis(2)),

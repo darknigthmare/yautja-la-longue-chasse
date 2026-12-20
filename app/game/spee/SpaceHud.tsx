@@ -1,5 +1,10 @@
 import type {ReactNode} from 'react';
 import {streetCredits} from './planetStreets';
+import {SpaceSurveyHud} from './SpaceSurveyHud';
+import {BODIES,BODY,AU} from './solar';
+import {missionJD} from './simulation';
+import {cellCount} from './fieldKit';
+import {voyageInfo} from './voyage';
 import {spaceInfo} from './space';
 import type {Expedition,Frame} from './Expedition';
 import type {Action} from './simulation';
@@ -8,7 +13,7 @@ import css from './SpaceHud.module.css';
 
 type View={f:Frame;game:Expedition};
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
-const distance=(n:number)=>n<10000?Math.round(n)+' m':Math.round(n/1000).toLocaleString('fr-FR')+' km';
+const distance=(n:number)=>n>=AU*.1?(n/AU).toLocaleString('fr-FR',{maximumFractionDigits:4})+' ua':n<10000?Math.round(n)+' m':Math.round(n/1000).toLocaleString('fr-FR')+' km';
 const orders={manual:'Vol libre',brake:'Freinage',route:'Guidage',approach:'Approche terrestre',return:'Retour au sas',align:'Alignement',surface:'Descente'};
 
 export function Satellite({f,game}:View){
@@ -47,8 +52,8 @@ export function GroundTools({f,game}:View){
     <small data-spee-surface={ground.wet?'water':'land'}>{ground.name||(ground.wet?'Eau · survol':'Sol')} · {Math.round(ground.height).toLocaleString('fr-FR')} m
       {f.detail.online?' · '+(f.detail.errors?'Imagerie partielle':f.detail.source):' · '+f.detail.source}</small>
     {chart?<>{!locked&&<div>
-      <button data-spee-action="course" onClick={()=>game.course()}>Mettre le cap</button>
-      {f.s.space?.skiff&&<button data-spee-action="approach" onClick={()=>game.course(true)}>Descendre ici</button>}
+      <button data-spee-action="course" onClick={()=>game.course()}>Marquer le point</button>
+      {f.s.space?.skiff&&<button data-spee-action="approach" onClick={()=>game.course(true)}>Approche assistée</button>}
     </div>}
       <button className={base.primary} data-spee-action="interact" onClick={()=>game.command('interact')}><kbd>E</kbd>{locked?'Reprendre sur Terre':'Reprendre le vol'}</button>
     </>:f.canPlan&&<>
@@ -63,39 +68,60 @@ export function GroundTools({f,game}:View){
 
 export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
   const log=f.s.space!,info=spaceInfo(log),{h,home,range,bearing,carrier}=info;
-  const skiff=!!log.skiff;
+  const skiff=!!log.skiff,v=log.voyage,deep=v?voyageInfo(v,missionJD(f.s)):null;
+  const star=v?.target??log.star??(log.body?'earth':'moon'),charge=v?.charge??log.reserve??100;
+  const cells=cellCount(),pulse=v?v.mode==='boost':log.pulse;
+  const body=deep?.nearest??log.body??'earth';
+  const warning=v?.warning||log.warning;
+  const relative=(a:number)=>Math.round(a*180/Math.PI)+'°';
   function button(action:Action,key:string,name:string,on?:boolean){
     return <button data-spee-action={action} aria-pressed={on}
       onClick={e=>{game.command(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
   }
   return <>
-    <div className={base.mission}>
-      <div className={base.eyebrow}>{skiff?'Navette':'Vaisseau-mère'}</div>
-      <h2>{orders[log.order]}</h2>
-      {range!==null&&bearing!==null?<div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>
-        {home?'Sas':'Cible'} · {distance(home&&carrier!==null?carrier:range)}</div>:<small>Sans destination</small>}
-      {carrier!==null&&!home&&<small>Vaisseau-mère · {distance(carrier)}</small>}
+    <div className={base.mission+' '+css.helm}>
+      <div className={base.eyebrow}>{skiff?'Navette':'Vaisseau-mère'} · {BODY[body].name}</div>
+      <h2>{v?.jump?'Hypersaut':pulse?'Impulsion':v?v.mode==='brake'?'Freinage':'Interplanétaire':orders[log.order]}</h2>
+      {deep?<div className={base.bearing}><span style={{transform:'rotate('+deep.bearing+'rad)'}}>↑</span>
+        {distance(deep.range)} · {relative(deep.pitch)}</div>:
+        range!==null&&bearing!==null?<div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>
+        {home?'Sas':'Cible'} · {distance(home&&carrier!==null?carrier:range)}</div>:null}
+      {!v&&carrier!==null&&!home&&<small>Vaisseau-mère · {distance(carrier)}</small>}
+      <select aria-label="Destination du saut" data-spee-action="star" value={star} disabled={!!v?.jump}
+        onChange={e=>{game.jumpTarget(e.currentTarget.value);e.currentTarget.blur();}}>
+        {BODIES.map(b=><option key={b.id} value={b.id}>↗ {b.name}</option>)}
+      </select>
+      {deep&&<small>{deep.eta.toFixed(1)} s · {v?.jump?Math.round(deep.progress*100)+' %':'Coût '+deep.cost+' %'}</small>}
+      {v?.jump&&<progress value={deep?.progress} max="1" aria-label="Progression du saut"/>}
     </div>
-    <div className={base.telemetry}>
-      <strong>{distance(h.altitude)}</strong>
-      <small>{Math.round(info.velocity)} m/s · ×{info.rate}</small>
-      <small>Cap {heading(h.heading)} · {h.up.toFixed(0)} m/s ↑</small>
-      <small>{h.lat.toFixed(4)}° · {h.lon.toFixed(4)}°</small>
+    <div className={base.telemetry+' '+css.readout}>
+      <strong>{distance(deep?.altitude??h.altitude)}</strong>
+      <small>{deep?distance(deep.speed)+'/s':Math.round(info.velocity)+' m/s · ×'+info.rate}</small>
+      {!deep&&<><small>Cap {heading(h.heading)} · {h.up.toFixed(0)} m/s ↑</small>
+        <small>{h.lat.toFixed(4)}° · {h.lon.toFixed(4)}°</small></>}
+      <small>Énergie · {Math.floor(charge)} %</small>
+      {charge<100&&!v?.jump&&<button disabled={!cells} onClick={()=>game.drive('cell')} data-spee-action="cell" title="Recharge de 45 %">Cellule ×{cells}</button>}
     </div>
-    <div className={base.prompt}>
-      {log.warning&&<strong role="status">{log.warning}</strong>}
-      {!home&&<button data-spee-action="interact" className={base.primary} onClick={()=>game.command('interact')}>
-        <kbd>E</kbd>{skiff?log.target?'Descendre vers la cible':'Descendre ici':'Rejoindre le hangar'}</button>}
+    {log.survey&&<SpaceSurveyHud log={log} onAction={action=>game.survey(action)}/>}
+    <div className={base.prompt+' '+css.centre}>
+      {warning&&!log.survey&&<strong role="status">{warning}</strong>}
+      {!home&&!log.survey&&!v&&!(skiff&&log.body)&&<button data-spee-action="interact" className={base.primary} onClick={e=>{game.command('interact');e.currentTarget.blur();}}>
+        <kbd>E</kbd>{skiff?'Approche assistée':'Rejoindre le hangar'}</button>}
+      {!v&&skiff&&log.body&&<small>C · Descendre vers {BODY[log.body].name}　 Espace · Monter</small>}
     </div>
-    <div className={base.actions}>
-      {button('tracker','P','Carte')}
+    <div className={base.actions+' '+css.strip}>
+      {!v&&!log.body&&button('tracker','P','Carte')}
       {button('view','V','Vue')}
-      {log.target&&!home&&button('guide','R','Cap',log.order==='route')}
-      {button('fast','F',log.boost?'×1':'Accélérer',log.boost)}
-      {button('back','X','Frein',log.order==='brake')}
-      {skiff&&button('recall','H','Amarrer',home)}
+      {!v&&log.target&&!home&&button('guide','R','Cap',log.order==='route')}
+      {!v&&button('fast','F',log.boost?'×1':'Accélérer',log.boost)}
+      {!v?.jump&&button('turn','B','Impulsion',!!pulse)}
+      <button data-spee-action="jump" aria-pressed={!!v?.jump} onClick={e=>{game.drive('jump');e.currentTarget.blur();}}><kbd>J</kbd>{v?.jump?'Interrompre':'Hypersaut'}</button>
+      {!v?.jump&&<button data-spee-action="system" onClick={e=>{game.drive('system');e.currentTarget.blur();}}><kbd>K</kbd>{v?'Orbite locale':'Système'}</button>}
+      {!v&&!log.body&&!log.survey&&<button data-spee-action="scan" onClick={()=>game.survey('scan')}><kbd>L</kbd>Scanner</button>}
+      {button('back','X','Frein',v?v.mode==='brake':log.order==='brake')}
+      {skiff&&!v?.jump&&button('recall','H',v||log.body!==log.carrierBody?'Vaisseau-mère':'Amarrer',home)}
     </div>
-    <div className={base.instructions}>ZQSD / WASD · Poussée　 Maj · Pleine puissance　 Espace / C · Altitude　 Flèches ou glisser · Cap</div>
+    <div className={base.instructions}>ZQSD / WASD · Poussée　 Maj · Pleine puissance　 Espace / C · Altitude　 Flèches ou glisser · Cap　 , / . · Roulis</div>
     {pad}
   </>;
 }

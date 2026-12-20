@@ -78,6 +78,7 @@ try{
   await get('chart-lat').fill('52.5435');
   await get('chart-lon').fill('13.392');
   await get('chart-go').click();
+  await key('r');
   await page.locator('[data-planet-auto=false] [data-planet-distance="0"]').waitFor();
   await key('n');
   await page.locator('[data-planet-assist="off"] [data-planet-altitude="12"]').waitFor();

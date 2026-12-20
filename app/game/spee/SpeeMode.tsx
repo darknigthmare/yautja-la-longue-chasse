@@ -19,6 +19,7 @@ import {SourcesOSM} from './SourcesOSM';
 import {StreetMap} from './StreetMap';
 import {EVA_CAPACITY,createSpeeState, phaseNames as phases, type Action, type Phase} from './simulation';
 import {SpaceHud,GroundTools,GroundScale,ImageryCredit} from './SpaceHud';
+import {FieldKitPanel} from './FieldKitPanel';
 import {helm} from './space';
 import Archives from './Archives';
 import css from './SpeeMode.module.css';
@@ -89,7 +90,7 @@ function Atlas({f,game}:View) {
       <div className={css.coordinates}><Icon id="marker"/>{coords(f.position)}</div>
       {earth&&<GroundTools game={game} f={f}/>}
       {!chart&&<>
-      {!probe&&unplanned?<small>Sélectionne un site pour une mission guidée ou décolle en vol libre.</small>:f.probe?<div className={css.probe}>
+      {!probe&&unplanned?<small>Choisis un repère de vol ou décolle sans destination.</small>:f.probe?<div className={css.probe}>
         {f.canPlan&&<small>{!earth?'Relief simulé · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
         {f.coarse!==null&&!hasOSM(f.position)&&<small>ETOPO1 · maille 1° ≈ {Math.round(f.coarse)} m</small>}
         <button className={css.nearest} onClick={()=>game.select(f.canPlan?f.probe!:site)}>
@@ -113,6 +114,8 @@ function Atlas({f,game}:View) {
         <div className={css.chips}>{(['ship','pod','drop'] as const).map(mode=>
           <button key={mode} aria-pressed={s.insertion===mode} data-insertion={mode} disabled={!!allowedInsertion(id,mode)||skiffOnly(site.id)&&mode!=='ship'} title={allowedInsertion(id,mode)??undefined} onClick={()=>game.plan(mode)}>{modes[mode]}</button>)}</div>
         <small>{site.id==='viaduc'?'Deux niveaux · R à pied · Extraction au treuil':site.id==='riviera'?'3 balises · Marche ou vol entre les escales':site.id===VERDANT.id?'N au sol · Activer les pistes croisées':earth?desc[s.insertion]:s.insertion==='ship'?'Pilotage libre · Trois prélèvements au sol':'Largage à '+measure(releaseHeight(id,s.insertion))+' · Treuil'}</small>
+        {f.manualPlan&&<button data-spee-action="guided" aria-pressed={f.guided} onClick={()=>game.guidedMode()}>
+          {f.guided?'Approche assistée · passer en manuel':'Pilotage manuel · activer le guidage'}</button>}
         {allowedInsertion(id,'drop')&&<small>Harnais interdit · Pression ou chaleur excessive</small>}
       </div>}
       <button className={css.primary} data-spee-action="interact" onClick={()=>game.command('interact')}>
@@ -186,7 +189,7 @@ function Hud({f,game}:View) {
         <div className={css.charge}><meter low={180} optimum={EVA_CAPACITY} min="0" max={EVA_CAPACITY} value={s.supply} aria-label="Réserve EVA"/> EVA {Math.ceil(s.supply/EVA_CAPACITY*100)} %</div>
         <small data-spee-samples={s.samples}>Prélèvements · {s.samples} / 3</small>
       </>}
-      {(p==='cockpit'||p==='launch')&&<small>{s.space?.free?'Vol libre · Sans destination':f.site.name+' · '+modes[s.insertion]}</small>}
+      {(p==='cockpit'||p==='launch')&&<small>{s.space?.free?s.space.mark?'Repère · '+f.site.name:'Vol libre · Sans destination':f.site.name+' · '+modes[s.insertion]}</small>}
       {p==='docking'&&<small>Retour · {Math.round(s.progress*100)} % · ×{f.elapsedRate}</small>}
       {p==='launch'&&<small>Sortie · {Math.abs(s.ship.z).toFixed(1)} m · ×1</small>}
       {s.reports.length>0&&p==='hangar'&&<small>Rapports déposés · {s.reports.length}</small>}
@@ -231,6 +234,7 @@ function Hud({f,game}:View) {
       {['launch','winch','board','opening','recall','disembark'].includes(p)&&<progress max={1} value={s.progress}/>}
     </div>
     <div className={css.actions}>
+      {p==='hangar'&&<button data-spee-action="equipment" onClick={()=>game.equipment()}><kbd>U</kbd>Atelier</button>}
       {p==='hangar'&&!s.visited&&f.id==='earth'&&<button data-spee-action="carrier" onClick={()=>game.pilot('carrier')}>Vaisseau-mère</button>}
       {p==='cockpit'&&!s.space?.free&&f.id==='earth'&&<button data-spee-action="free" onClick={()=>game.pilot('free')}>Sans destination</button>}
       {(walk||flying)&&button('view','V','Vue')}
@@ -297,6 +301,8 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
         <p>Monte par la rampe et assieds-toi aux commandes. E au siège lance la navette. Sans destination, tu prends la main dans l’espace. Une mission sélectionnée depuis l’atlas déclenche la descente guidée. X permet de rentrer tant que la coque dégage la baie. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
         <p>ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder. E pour agir, X pour annuler une manœuvre. En vol, Espace monte et C descend. Sur la carte, utilise les flèches et + ou −.</p>
         <p>R guide vers l’aire de pose. F accélère les transits. E déclenche le largage, le débarquement ou le retour par la rampe. H appelle l’extraction sur terrain dégagé ou depuis la capsule. X interrompt l’approche avant accrochage.</p>
+        <p>En vol libre, B lance l’impulsion dans l’axe du nez. K passe en navigation interplanétaire. Choisis un astre puis presse J pour le saut. Les flèches corrigent la trajectoire, X freine. En navette, C descend vers la surface, Espace remonte. H rappelle le cap du vaisseau-mère et demande l’amarrage en orbite locale.</p>
+        <p>L lance la prospection en orbite terrestre, G tire le faisceau. U ouvre l’atelier dans le hangar ou sur Terre. Les cellules fabriquées rechargent le moteur de saut.</p>
         <p>Dans Système solaire, sélectionne un monde puis Préparer une mission. Le transfert depuis la Terre et la descente s’enchaînent automatiquement. Hors Terre, le masque reste scellé. R guide vers chaque dépôt et E prélève. Surveille la réserve EVA et ramène les trois échantillons au hangar.</p>
         <p>P active le pisteur sur les sites naturels terrestres. Regarde chaque trace à moins de 7 m et appuie sur E. Termine par une observation et le dépôt au hangar. La thermique et le pisteur partagent le même canal. M retire le masque et coupe les capteurs.</p>
         <p>Larvotto · Une balise sur le tablier, une autre juste dessous. Suis le tracé avec R et utilise E à moins de 2,5 m. F accélère la marche guidée. H sonde les obstacles si le rappel est impossible. R guide vers la zone de récupération une fois les deux relevés terminés.</p>
@@ -354,7 +360,8 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
   const {f,game}=view??{};
   const log=f?.s.phase==='space'?f.s.space:undefined;
   return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId}
-    data-craft={log?log.skiff?'skiff':'carrier':undefined} data-space-order={log?.order}
+    data-body={log&&(log.body??'earth')} data-voyage={log?.voyage?.mode} data-star={log?.voyage?.target??log?.star}
+    data-phase={f?.s.phase} data-pulse={log?.pulse} data-craft={log?log.skiff?'skiff':'carrier':undefined} data-space-order={log?.order}
     data-space-lat={log&&helm(log).lat} data-space-lon={log&&helm(log).lon}
     data-flight-z={f?.s.ship.z} data-altitude={f?.altitude} data-map={f?.mapId}
     data-camera={f?.firstPerson?'internal':f&&['descent','launch','flight','ascent','transfer','docking','space'].includes(f.s.phase)?'chase':undefined}
@@ -365,14 +372,14 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
       <button onClick={onExit}>Retour au menu</button>
-    </div></div>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
+    </div></div>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
         <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
-          {!f.globe&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
+          {!f.globe&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
           {!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
           {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}
           <button aria-label="Pause" title="Pause et journal" onClick={()=>game.pause()}><Icon id="pause"/><span>Pause</span></button>

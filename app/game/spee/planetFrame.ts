@@ -7,6 +7,7 @@ export type PlanetFrame={
   thermal:boolean;onFoot:boolean;third:boolean;
   ship:{lat:number;lon:number;heading:number}|null;
   cloak:boolean;time:number;
+  manual?:boolean;roll?:number;course?:number;
   recall?:RecallVisual;
   mask?:boolean;charge?:number;vertical?:number;scan?:boolean;entryHeat?:number;
 };
@@ -25,4 +26,17 @@ export const WELL_Z=2.19;
 export function winchTravel(lift:number){
   const u=Math.max(0,Math.min(1,(lift-10.38)/(13.55-10.38)));
   return WELL_Z*u*u*(3-2*u);
+}
+
+export const ATMOSPHERE=120000;
+export const MAX_BANK=1.28;
+export const MAX_PITCH=1.57;
+export const SKIFF_LIMIT=11500;
+/** Positive bank lowers the right wing. Both renderers see the same attitude.
+ * Banking is steered in real seconds, even with a compressed navigation clock. */
+export function bankAngle(roll:number,c:{roll?:number;yaw:number;right:number},seconds:number){
+  const stick=c.roll??0;
+  const target=Math.max(-MAX_BANK,Math.min(MAX_BANK,stick*MAX_BANK+c.yaw*.21+c.right*.22));
+  const result=target+(roll-target)*Math.exp(-4.4*seconds);
+  return Math.abs(result)<1e-6?0:result;
 }

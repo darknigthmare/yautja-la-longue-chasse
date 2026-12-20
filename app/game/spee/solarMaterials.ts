@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { WGS84 } from './geo';
 import { earthAsset } from './Orbit';
 import type { SolarBody } from './solar';
 import manifest from '../../../public/game/spee/solar/manifest.json' with { type: 'json' };
@@ -20,9 +21,15 @@ const rings: Record<string,[number,number,number]> = {
 
 const vertexShader = `
 varying vec3 localPos, normalWorld, eye;
+#ifdef PILOT_VIEW
+uniform float envelope;
+#endif
 void main(){
   localPos = position;
   vec4 world = modelMatrix * vec4(position,1.);
+#ifdef PILOT_VIEW
+  world = modelMatrix * vec4(position*envelope,1.);
+#endif
   normalWorld = normalize(mat3(modelMatrix)*normal);
   eye = cameraPosition-world.xyz;
   gl_Position = projectionMatrix * viewMatrix * world;
@@ -50,6 +57,12 @@ uniform vec3 tone, sunlight, pole;
 uniform int kind;
 uniform bool mapped, atlas;
 uniform float time, seed, atmosphere, detail, coverage, textureScale;
+#ifdef PILOT_VIEW
+uniform vec3 center, airTint, inverseAxes;
+uniform float scaleHeight;
+uniform mat4 clip;
+uniform mat3 toBody;
+#endif
 const float PI = 3.14159265359;
 ${ringModel}
 
@@ -106,6 +119,50 @@ float approachRelief(vec3 n){
 }
 void main() {
   vec3 n = normalize(localPos), N = normalize(normalWorld), V = normalize(eye);
+#ifdef PILOT_VIEW
+  // The mesh bounds the visible pixels only. Resolve the physical sphere
+  // analytically even when the eye is inside its atmospheric envelope.
+  vec3 ray=V, target=center;
+  if(kind==2){
+    // WGS84 is oblate. Transform both the eye vector and the ray into
+    // scaled Earth-fixed space and transform the normal separately.
+    ray=normalize((toBody*V)*inverseAxes);
+    target=(toBody*center)*inverseAxes;
+  }
+  float along=-dot(target,ray);
+  vec3 closest=-target-along*ray;
+  float radial=length(closest);
+  if(along<=0.)discard;
+  if(radial>1.){
+    gl_FragDepth=1.;
+    if(kind==1){
+      float height=radial-1.;
+      vec3 corona=mix(vec3(1.,.51,.19),vec3(1.,.97,.80),exp(-height*5.));
+      gl_FragColor=vec4(corona,.74*exp(-height*6.)+.18*exp(-height*1.6));
+    }else{
+      if(scaleHeight<=0.)discard;
+      float altitude=(radial-1.)/scaleHeight;
+      vec3 limb=kind==2?(closest*inverseAxes)*toBody:closest;
+      float light=dot(normalize(limb),sunlight);
+      float day=smoothstep(-.18,.19,light);
+      vec3 haze=mix(airTint,vec3(1.,.41,.13),.71*exp(-abs(light)*15.));
+      float density=.64*exp(-altitude*.49)+.31*exp(-altitude*2.);
+      gl_FragColor=vec4(haze,(.085+.915*day)*density);
+    }
+    return;
+  }
+  vec3 offset=normalize(closest+ray*sqrt(max(0.,1.-radial*radial)));
+  if(kind==2){
+    n=normalize(offset*inverseAxes);
+    N=n*toBody;
+    offset=(offset/inverseAxes)*toBody;
+  }else{
+    N=offset;
+    n=toBody*N;
+  }
+  vec4 hit=clip*vec4(center+offset,1.);
+  gl_FragDepth=clamp(.5+.5*hit.z/hit.w,0.,1.);
+#endif
   if(atlas) {
     // The local atlas has a unit body at the origin. Use the same analytic
     // intersection for UVs as for picking, including at grazing angles.
@@ -146,6 +203,18 @@ void main() {
       p.z *= 1.65;
       float cloud = smoothstep(.50,.8,clouds(p+grain(p*1.72)));
       if(detail>.0) cloud = mix(cloud,smoothstep(.35,.8,.67*grain(n*96.)+.33*grain(n*209.)),.36*detail);
+#ifdef PILOT_VIEW
+      float close=1.-smoothstep(.085,.65,length(center+offset));
+      if(close>0.){
+        vec3 delta=n*1750.+grain(n*305.);
+        float slope=clouds(delta);
+        albedo*=1.+close*(1.-water)*(.38*(slope-.5)+.12*(grain(n*32768.)-.5));
+        vec3 vapor=n*316.+.62*clouds(n*138.);
+        float bank=clouds(vapor);
+        cloud=smoothstep(.15,.83,cloud+.83*(bank-.5)*close);
+        albedo*=1.-close*.13*cloud;
+      }
+#endif
       albedo = mix(albedo,vec3(1.),cloud*.92);
       albedo += .48*water*pow(max(0.,dot(reflect(-V,N),sunlight)),90.);
     }
@@ -155,6 +224,10 @@ void main() {
     albedo = tone*(.8+bands) + vec3(.08)*abs(n.z);
   } else albedo = geology(n);
   if(atlas&&detail>.0) albedo *= 1.+detail*approachRelief(n);
+#ifdef PILOT_VIEW
+  if(detail>.0&&kind!=4&&kind!=2)albedo*=1.+detail*approachRelief(n);
+  if(detail>.0&&kind==4)albedo*=.92+.19*clouds(n*110.+seed);
+#endif
   float brightness = .10 + lit*(.20 + .86*sqrt(max(0.,mu)));
   if(atlas) brightness = .45 + lit*(.17+.55*sqrt(max(0.,mu)));
   if (belt.z>.0 && abs(dot(pole,sunlight))>.001){
@@ -173,6 +246,10 @@ void main() {
   if(kind==2) color += vec3(.12,.28,.59)*pow(rim,2.)*(.25+.75*lit);
   color += (.11+.89*lit)*pow(rim,2.7)*atmosphere;
   color += tone*pow(rim,5.)*(atlas?atmosphere*.38:.17);
+#ifdef PILOT_VIEW
+  if(kind==2)color=mix(color,vec3(.39,.66,1.)*lit,.29*pow(rim,2.));
+  color=clamp(color,0.,1.);
+#endif
   gl_FragColor = vec4(color,coverage);
 }`;
 
@@ -243,7 +320,9 @@ export class SolarMaterials {
     this.frame++;
   }
 
-  create(body: SolarBody, atlasAtmosphere?: number){
+  create(body: SolarBody, atlasAtmosphere?: number, pilot?:{
+    clip:T.Matrix4;scaleHeight:number;airTint:number;day:T.Texture;night:T.Texture;
+  }){
     const id = body.id;
     const file = files.get(id);
     const ring = rings[id];
@@ -251,6 +330,8 @@ export class SolarMaterials {
     const kind = id==='sun'?1:id==='earth'?2:id==='moon'?3:ring||id==='titan'?4:0;
     const sphere = new T.Mesh(this.sphere,new T.ShaderMaterial({
       vertexShader,fragmentShader:surfaceShader,
+      defines:pilot?{PILOT_VIEW:1}:{},
+      side:pilot?T.BackSide:T.FrontSide,transparent:!!pilot,
       uniforms:{
         surface:{value:null},night:{value:null},field:{value:this.field},mapped:{value:false},
         atlas:{value:atlasAtmosphere!==undefined},coverage:{value:1},
@@ -261,15 +342,31 @@ export class SolarMaterials {
         atmosphere:{value:atlasAtmosphere??(id==='earth'?.53:kind===4||id==='venus'?.32:.035)},
       },
     }));
+    if(pilot){
+      Object.assign(sphere.material.uniforms,{
+        envelope:{value:id==='sun'?5:1.002+pilot.scaleHeight*11},
+        scaleHeight:{value:pilot.scaleHeight},airTint:{value:new T.Color(pilot.airTint).convertLinearToSRGB()},
+        inverseAxes:{value:new T.Vector3(body.radius/WGS84.a,body.radius/WGS84.a,body.radius/WGS84.b)},
+        center:{value:sphere.position},clip:{value:pilot.clip},toBody:{value:new T.Matrix3()},
+      });
+      sphere.frustumCulled=false;
+    }
     const disc = ring ? new T.Mesh(new T.RingGeometry(belt.x,belt.y,256),new T.ShaderMaterial({
       vertexShader,fragmentShader:ringShader,transparent:true,side:T.DoubleSide,depthWrite:false,
       uniforms:{belt:{value:belt},light:{value:new T.Vector3()}},
     })) : null;
-    if (disc) sphere.add(disc);
+    if (disc){
+      if(pilot)disc.renderOrder=1;
+      sphere.add(disc);
+    }
     const inverse = new T.Quaternion();
-    const update = (sun: T.Vector3, angle: number, time: number, pixels: number, poleTilt?:number) => {
+    const update = (sun: T.Vector3, angle: number, time: number, pixels: number, poleTilt?:number, basis?:T.Quaternion) => {
       const uniforms = sphere.material.uniforms;
-      if (file && pixels>10) {
+      if (id==='earth'&&pilot){
+        uniforms.surface.value=pilot.day;
+        uniforms.night.value=pilot.night;
+        uniforms.mapped.value=!!(pilot.day.image&&pilot.night.image);
+      } else if (file && pixels>10) {
         const texture = this.texture(file);
         uniforms.surface.value = texture;
         uniforms.mapped.value = !!texture.image;
@@ -279,11 +376,16 @@ export class SolarMaterials {
         uniforms.mapped.value = false;
       }
       const tilt=poleTilt??((body.tilt>90?body.tilt-180:body.tilt)*Math.PI/180);
-      if(atlasAtmosphere===undefined) sphere.rotation.set(tilt,0,angle,'XYZ');
+      if(basis) sphere.quaternion.copy(basis);
+      else if(atlasAtmosphere===undefined) sphere.rotation.set(tilt,0,angle,'XYZ');
       uniforms.time.value = time;
       uniforms.detail.value = T.MathUtils.smoothstep(pixels,700,1400);
       uniforms.pole.value.set(0,0,1).applyQuaternion(sphere.quaternion);
       uniforms.sunlight.value.copy(sun);
+      if(pilot){
+        sphere.updateMatrix();
+        uniforms.toBody.value.setFromMatrix4(sphere.matrix).transpose();
+      }
       if(disc) disc.material.uniforms.light.value.copy(sun).applyQuaternion(inverse.copy(sphere.quaternion).invert());
     };
     return {sphere,update,dispose(){

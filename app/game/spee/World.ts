@@ -12,7 +12,7 @@ import { vehicle, orbitArc } from './physics';
 import { releaseHeight } from './spaceflight';
 import {arcHeading,bayPose,chaseArm} from './launch';
 import {dockingCamera,dockingPose} from './docking';
-import { bodyId, profile, surfaceSun, worldAir, sitePosition } from './worlds';
+import { worldSite, bodyId, profile, surfaceSun, worldAir, sitePosition } from './worlds';
 import type { GeoPoint } from './geo';
 
 export class World {
@@ -464,7 +464,10 @@ export class World {
         const sky=this.backgroundCamera;
         sky.fov=cam.fov;
         sky.quaternion.setFromAxisAngle(T.Object3D.DEFAULT_UP,-heading).multiply(cam.quaternion);
-        this.orbit.render(dt,carrier?.altitude??ORBIT_HEIGHT,berth,jd,sky);
+        const host=s.space?.free&&s.space.carrierBody;
+        const remote=host&&worldSite(host,berth.lat,berth.lon);
+        if(remote)this.other.render(dt,berth.altitude,{...remote,...berth},jd,sky);
+        else this.orbit.render(dt,carrier?.altitude??ORBIT_HEIGHT,berth,jd,sky);
       }else{
         const arc=trajectory(s);
         const point=arc?.point??target;
