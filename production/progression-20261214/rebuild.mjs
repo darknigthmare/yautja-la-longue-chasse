@@ -66,6 +66,7 @@ const paths = {
   "orbitField": "tests/orbital-signals-v175.test.mjs",
   "orbitBrowser": "scripts/qa-orbital-signals-v175-browser.mjs",
   "guided": "app/dev/guided-routes.tsx",
+  "artIndex": "app/dev/bible-art-candidates.json",
   "selector": "app/game/hunterAppearanceControlsV178.ts",
   "field": "app/game/systems/clanWarRtsFieldPlansV244.ts",
   "plates": "app/game/systems/lastLooksPlates.ts",
@@ -445,7 +446,7 @@ sheet("Audit","15   /   Priorités historiques du 9 décembre · vérifier les �
 sheet("Historique","16   /   Évolution des 68 missions · les fiches transverses varient en nombre",[
   ["key","Inventaire",19],["size","Fiches",13],["yes","Raccordées",16],["some","Partielles",16],["adjacent","Voisines",14],["none","Sans raccord",17],["rate","Raccordement",18],["cross","Transverses",19],["sha","Révision citée",48]
 ],origins);
-sheet("Branches","17   /   PR examinées en début de passe · aucune somme des fichiers ni des fonctionnalités",[
+sheet("Branches","17   /   PR examinées jusqu’au 20 décembre · aucune somme des fichiers ni des fonctionnalités",[
   ["id","PR",12],["name","Objet",74],["base","Base",19],["branch","Branche",55],["sha","Tête GitHub",48],["state","État observé",20]
 ],meta.prs.map(p=>({...p,state:p.result??(p.draft?"Brouillon":"Ouverte"),url:link+"/pull/"+p.id})));
 sheet("Sources","18   /   Documents et données · les liens sont figés sur les sources examinées",[
@@ -529,20 +530,26 @@ const isleDetails = (() => {
     ["delta","Gain",10],["rate","Couverture",16],["gain","Exigence comblée",24],["required","Identifiants requis par la fiche",74]
   ],furniture);
 
-  const captures = unique(isleClimb.captures.map(c => c.perch),"id",4);
+  const historical = unique(isleClimb.captures.map(c => c.perch),"id",4);
+  const recent = unique(meta.climbs.captures.map(c=>c.perch),"id",3);
+  requireThat(meta.climbs.sourceCommit===meta.checks.perchesQA.source && meta.climbs.ok && !meta.climbs.errors.length &&
+    recent.every(c=>c.start.y===c.base && c.start.stance && c.ascent.climbing && c.ascent.y>c.base && c.ascent.y<c.top &&
+      c.actor.grounded && c.actor.y===c.top && meta.climbs.checks[c.id]),"Départ, ascension ou réception incomplets");
+  const captures = unique([...historical,...recent],"id",7);
   const perches = Object.entries(islePerches.structures).map(([key, rule]) => {
     const climb = captures.find(c => c.id === key);
-    requireThat(climb && climb.top-climb.base === rule.hauteur, "Hauteur de perchoir incohérente pour "+key);
+    const places = rule.stamps.map(id => islePlaces.places[id].label).join(", ");
+    requireThat(climb && Math.abs(climb.top-climb.base-rule.hauteur)<1e-6, "Hauteur de perchoir incohérente pour "+key);
     const passed = climb.climbed.key === "KeyS" && climb.climbed.y === climb.top &&
       climb.actor.grounded === true && climb.actor.y === climb.top && climb.hud.includes("perché") &&
       climb.hud.includes("hauteur "+climb.top.toFixed(1)+" m");
     return {key, name:rule.label, base:climb.base, top:climb.top, height:rule.hauteur, position:climb.tx+" × "+climb.tz,
-      places:rule.stamps.map(id => islePlaces.places[id].label).join(", "), passed,
-      result:passed ? "Sommet atteint, appui confirmé" : "À vérifier", url:src("isleClimb")};
+      places, passed,
+      result:passed ? "Sommet atteint, appui confirmé" : "À vérifier", url:recent.includes(climb)?proofLink("perchesQA"):src("isleClimb")};
   });
-  requireThat(perches.length === 4 && isleClimb.errors.length === 0, "Relevé des perchoirs incomplet");
+  requireThat(perches.length === 7 && captures.every(c=>islePerches.structures[c.id]) && isleClimb.errors.length === 0, "Relevé des perchoirs incomplet");
   metric("The Isles","Types de perchoirs gravis",subset(perches,row => row.passed),perches.length,
-    "Une ascension par type dans Chromium avec WebGL logiciel. Le sommet, l’appui du personnage et l’indication de hauteur sont vérifiés à l’emplacement témoin.","isleClimb");
+    "Quatre ascensions historiques et trois essais sur les structures du lot B. Le pilote commence au pied et vérifie l’appui, la montée et la hauteur lue dans le HUD.","isleClimb");
   sheet("Perchoirs","28   /   The Isles · ascensions au clavier et altitude du point d’appui",[
     ["name","Structure",36],["key","Identifiant",19],["position","Tuile X × Z",19],["base","Sol (m)",12],
     ["height","Hauteur (m)",16],["top","Sommet (m)",16],["result","Observation",34],["places","Lieux compatibles",58]
@@ -617,16 +624,19 @@ metric("Capteurs","Largeurs avec reprise et profil préservé",formats.length,3,
 const proofs = sources.templeRoute.match(/export const SOLO_V70_PROOFS = \[([^\]]+)\]/)?.[1].split(",").map(t=>t.trim().replaceAll("'",""));
 const temple = meta.temple;
 requireThat(proofs?.length===15 && new Set(proofs).size===15 && temple.passed && !temple.pageErrors.length &&
-  temple.source===meta.checks.templeMobile.source && temple.receipts.length===temple.checks.length && temple.receipts.length===12 &&
+  temple.source===meta.checks.templeMobile.source && temple.receipts.length===15 && temple.checks.length===16 &&
+  temple.checks.at(-1).phase==="complete" && temple.checks.at(-1).tick>temple.checks.at(-2).tick &&
+  temple.returnPhase==="observe" && temple.viewport.width===393 && temple.viewport.height===852 &&
   temple.receipts.every((p,i)=>p===proofs[i] && temple.checks[i].tick>(temple.checks[i-1]?.tick??0)) &&
   [temple.proof.sealedEnergy,temple.proof.threshold].every(p=>p.positions.length===3 && p.positions.every(Number.isFinite)),
   "Séquence tactile ou positions de la triade à vérifier");
-metric("Temple","Étapes attestées au tactile",temple.receipts.length,proofs.length,"Le dernier essai entièrement réussi atteint le seuil. Dans la tentative suivante, le rapport est obtenu mais la reprise est refusée.","templeMobile");
+metric("Temple","Étapes attestées au tactile",temple.receipts.length,proofs.length,"Les quinze reçus, la fin du rite et le retour au poste d’observation sont vérifiés dans Chromium. Un essai sur téléphone reste nécessaire.","templeMobile");
 const attempts = [
   ...meta.chapters.map(c=>({...c,id:c.targetKey,kind:"Amengi",note:c.objectives.length+" objectifs, extraction puis reprise. Prérequis préparés · "+c.prepared.join(", ")})),
   ...meta.pilots.map(p=>({...p,kind:"Monde natal",note:p.acts+" actes, "+p.quarry+" proies, "+Math.round(p.health)+" PV au retour, "+p.ticks+" pas. Retour au hall sauvegardé, second crédit refusé. Prérequis préparés · "+(p.preparedPrerequisites.join(", ")||"aucun")+(p.introductions?.length?" · Autres récits entendus sans crédit de quête · "+p.introductions.join(", "):"")})),
   ...meta.unresolved.map(p=>({...p,credit:false})),
   ...meta.additionalTravel,
+  ...meta.newTrials,
   ...formats.map(v=>({...v,id:v.width+" px",kind:"Capteurs",note:v.gestures+" interactions, "+v.refusals+" refus à distance, "+v.routes+" routes, "+v.reloads+" reprises et "+v.hits+" couloirs sélectionnables. Profil conservé."}))
 ].map(r=>({...r,state:r.credit===false?"À revoir":"Documenté",url:receiptLink(r)}));
 sheet("Essais","30   /   Essais complémentaires · ouvrir le journal depuis la première colonne",[
@@ -644,7 +654,7 @@ const stagesTemple = proofs.map((key,i)=>{
   const check=temple.checks[i];
   return {key,state:check?"Documenté":"À vérifier",phase:check?.phase??"",tick:check?.tick??"",room:check?.room??"",url:check?proofLink("templeMobile"):src("templeRoute")};
 });
-sheet("Temple","32   /   Les Trois Ombres · parcours tactile à 393 × 852, jusqu’au seuil de la triade",[
+sheet("Temple","32   /   Les Trois Ombres · parcours tactile à 393 × 852, retour de la triade au poste d’observation",[
   ["key","Étape V70",43],["state","Tactile",27],["phase","Phase",30],["room","Salle",15],["tick","Pas moteur",17]
 ],stagesTemple);
 
@@ -718,7 +728,19 @@ sheet("Tests matériels","46   /   Chromium · tailles de fenêtre testées et v
 sheet("Progression globale","47   /   Avancement par domaine · un même élément peut figurer dans plusieurs périmètres",[
   ["key","Domaine",28],["title","Mesure comparable",52],["previous","Précédent",16],["current","Relevé",13],["delta","Évolution",15],["total","Périmètre",17],["rate","Taux",14],["next","À vérifier",58]
 ],evolution.map(e=>({...e,next:meta.next[e.key]??e.detail})));
-requireThat(sheets.length===47 && new Set(sheets.map(s=>s.name)).size===sheets.length && sheets.every(s=>s.rows.length),"Feuille manquante ou vide");
+const proposals = sources.artIndex;
+requireThat(proposals.length===281 && new Set(proposals.map(r=>r.id)).size===271 &&
+  new Set(proposals.map(r=>r.hash)).size===281 && new Set(proposals.filter(r=>r.ref).map(r=>r.ref)).size===169 &&
+  proposals.every(r=>r.file.startsWith("art-source/openai-bible-") && /^[0-9a-f]{64}$/.test(r.hash)),
+  "Vérifier la correspondance des visuels et des lots");
+metric("Atelier visuel","Propositions avec une contrepartie",subset(proposals,r=>r.ref),proposals.length,
+  "Un chemin dans le jeu permet une comparaison. Une variante ou une correspondance ne vaut pas validation artistique.","artIndex");
+sheet("Visuels","48   /   Versions et références graphiques · propositions à examiner",[
+  ["id","Fiche",16],["pr","Lot",12],["title","Sujet",50],["state","Relecture",34],["ref","Contrepartie du jeu",65],
+  ["file","Source proposée",75],["hash","SHA-256",70]
+],proposals.map(r=>({...r,ref:r.ref||"Aucune",state:r.watch?"Point de vigilance":r.pr===394&&(r.id.startsWith("ILL-")||r.id==="HUD-06")?"Variante antérieure":"À examiner",
+  url:link+"/blob/"+meta.observed+"/"+r.file})));
+requireThat(sheets.length===48 && new Set(sheets.map(s=>s.name)).size===sheets.length && sheets.every(s=>s.rows.length),"Feuille manquante ou vide");
 
 const breakdown = [
   ...isleDetails,
@@ -741,10 +763,10 @@ const ui = {
   systems:services.map(({key,name})=>({key,name})),
   tasks:r7.map(r=>[r.task_id,r.system_id,r.priority,opened(r)?"Partiel":"À démarrer",r.work,r.acceptance])
 };
-const report = {title:"La Longue Chasse · Suivi de production",asOf:meta.asOf,scope:"Campagne, registres techniques et production visuelle",release:"20261215",sheets};
+const report = {title:"La Longue Chasse · Suivi de production",asOf:meta.asOf,scope:"Campagne, registres techniques et production visuelle",release:"20261220",sheets};
 const excel = renderWorkbook(report,{
  applicationName:"Yautja · Suivi de production",
- subtitle:"15 décembre 2026   /   main "+ui.main+"   /   Référence "+ui.basis+"   /   essais "+ui.observed+"   /   Ne pas additionner les pourcentages.",
+ subtitle:"20 décembre 2026   /   main "+ui.main+"   /   Référence "+ui.basis+"   /   essais "+ui.observed+"   /   Ne pas additionner les pourcentages.",
  displayRow:(_sheet,row)=>row,
  styleValue:(v,alternate,k)=>k==="rate"?8:["Raccordé","Documenté","Fichier"].includes(v)?5:v==="Partiel"?6:v==="À démarrer"||v==="À vérifier"?7:alternate?4:0,
  rowLinks:(row,sheet)=>row.url?[{key:sheet.columns[0].key,url:row.url,tooltip:"Ouvrir la source"}]:[],
@@ -752,13 +774,16 @@ const excel = renderWorkbook(report,{
 });
 
 const lines = [
-  "# La Longue Chasse · progression au 15 décembre 2026","",
+  "# La Longue Chasse · progression au 20 décembre 2026","",
   "[Télécharger le classeur de "+sheets.length+" feuilles](./PROGRESSION.xlsx) · [Règles de lecture et vérifications](./README.md)","",
   "**"+n+" lignes raccordées sur "+register.length+" ("+pct(n,register.length)+")** dans l’inventaire du 3 décembre. Parmi elles, "+scope(register).notes+" portent encore une note de suivi. Les éléments ont des durées et des coûts différents. Il serait trompeur d’en déduire un pourcentage de finition du jeu.","",
   "Le relevé compare [main "+ui.main+"]("+link+"/tree/"+meta.main+") et les [essais "+ui.observed+"]("+link+"/tree/"+meta.observed+"). Le bilan de la [PR #343]("+link+"/pull/343) sert de point de départ. Le classeur contient les sources et les journaux.","",
   "## Le retour du chasseur","",
   "- **Monde natal** · "+pilots.size+" quêtes sur "+home.length+" ont un retour sauvegardé. Le lot comporte "+meta.pilots.reduce((a,p)=>a+p.acts,0)+" actes et "+meta.pilots.reduce((a,p)=>a+p.quarry,0)+" proies. Le pilote sélectionne le choix 2, avec "+subset(meta.pilots,p=>p.preparedPrerequisites.length>0)+" départs à prérequis préparés. Le relevé antérieur documentait 23 retours.",
-  "- **Temple** · [Le dernier contrôle tactile abouti]("+proofLink("templeMobile")+") couvre "+temple.receipts.length+" étapes. [La reprise suivante]("+proofLink("templeAttempt")+") atteint les quinze reçus puis bloque au retour. Ce contrôle reste ouvert. [Le premier voyage]("+proofLink("firstTrip")+") a réussi dans un test séparé du moteur.",
+  "- **Temple** · [Le parcours tactile]("+proofLink("templeMobile")+") à 393 × 852 utilise une triade préparée et l’ordre de rite antérieur. Il valide les quinze reçus, la fin du rite puis le retour au poste d’observation après le rapport du vétéran. [Le premier voyage]("+proofLink("firstTrip")+") fait l’objet d’un essai distinct.",
+  "- **Îles** · [Les essais AP et AQ]("+proofLink("apQA")+") confirment l’ouverture et le cadrage du plan des îlots. Le tiroir d’état indique la frappe aux lames quand la lance est au sol. [Les trois ascensions]("+proofLink("perchesQA")+") complètent les quatre témoins historiques. Le pilote place le chasseur au pied de la structure. Il monte au clavier et contrôle la réception.",
+  "- **Jeu en réseau** · [Réception]("+proofLink("networkReceive")+") 13/13 et [partie à plusieurs]("+proofLink("networkPlay")+") 21/21 dans Chromium. Un premier essai de la PR #412 avait dépassé le délai lors du rugissement. Le nouvel essai garde les mêmes critères.",
+  "- **Atelier visuel** · [Les cinq lots]("+proofLink("visuelsQA")+") fournissent 281 propositions pour 271 identifiants. [Le comparateur]("+proofLink("artIndex")+") contrôle les fichiers et les références. Dans le menu de développement, choisir un WebP local pour comparer sa version avec celle du jeu. L’intégration artistique reste à décider.",
   "- **Clans** · "+rtsUnique+" contrats spécialisés sur "+rtsTotal+". [Les huit derniers]("+proofLink("fieldQA")+") ont chacun deux choix joués dans le moteur. Les 44 tests sont réussis. Sur une révision ultérieure, [la compilation de production et le parcours de guerre de clan]("+proofLink("buildQA")+") réussissent également.",
   "- **Derniers Regards** · Les "+illustrated.length+" triptyques sont conservés. Les "+plateDetails.length+" autres dossiers ont des repères de lieu et 102 détails contextuels. [Le contrôle Chromium]("+proofLink("platesQA")+") valide la lecture des 120 fragments à 390 et 1 280 pixels.",
   "- **Chenil** · [159 tests réussis]("+proofLink("kennelQA")+") après la correction des points d’approche des deux comptoirs.",

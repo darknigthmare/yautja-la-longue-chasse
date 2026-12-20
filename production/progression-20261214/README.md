@@ -1,12 +1,16 @@
 # Suivre la progression de La Longue Chasse
 
-[Lire le bilan du 15 décembre 2026](BILAN.md) · [Classeur Excel](PROGRESSION.xlsx) · [Versions et preuves](references.json)
+[Lire le bilan du 20 décembre 2026](BILAN.md) · [Classeur Excel](PROGRESSION.xlsx) · [Versions et preuves](references.json)
 
-Le dossier garde sa date de création pour conserver les liens. [Relevé précédent](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/cde86b6f5930ccc532108f51677fa5cac17885f6/production/progression-20261214/) · [Sources examinées](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/3c5c99957b2c7716b9e172dff92203e14150d566). Chaque mesure a son propre dénominateur. Une moyenne ne décrit pas l’avancement du jeu.
+Le dossier garde sa date de création pour conserver les liens. [Relevé du 15 décembre](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/7cf808603b674328b0146d313f4cbb0ee981ba26/production/progression-20261214/). [Base de comparaison du 14 décembre](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/cde86b6f5930ccc532108f51677fa5cac17885f6/production/progression-20261214/) · [Sources examinées](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/ed0b73a12c8fdf4a1994f93acd1917c531a8ca0e). Chaque mesure a son propre dénominateur. Une moyenne ne décrit pas l’avancement du jeu.
 
 ## Nouveautés du relevé
 
-Les 47 feuilles comprennent le détail des trajets, les échecs et les reprises, les choix de personnalisation, les animations, les emplacements audio et les preuves de sauvegarde. Dans **Progression globale**, comparer les neuf domaines. La feuille **Branches** distingue les fusions et les travaux gardés à part.
+- **Atelier visuel** dans `/dev` · cherche une fiche, puis choisis localement un WebP de l’un des cinq lots. Le comparateur reconnaît les fichiers par leur empreinte et montre la contrepartie du jeu lorsqu’elle existe. Les 281 images couvrent 271 identifiants. Les dix variantes de scènes conservent leur lot d’origine. La feuille **Visuels** signale 17 points de vigilance.
+- **Revue en local** · avec le dépôt complet, lance `node art-source/review-openai-bible-v1.mjs` et ouvre `outputs/revue-bible-v1.html`. Exporte les notes avant de fermer. Le script compare le catalogue de l’atelier aux images et aux cinq manifestes. Le contrôle `node scripts/qa-dev-bible-art-20261220.mjs` utilise Chromium.
+- **Retour du Temple** · le scénario tactile part d’une triade préparée sans reçu et utilise l’ancien ordre du rite. Les quinze reçus sont vérifiés avant le retour à l’observation. La campagne continue et le téléphone réel restent à contrôler.
+
+Les 48 feuilles comprennent le détail des trajets, les échecs et les reprises, les choix de personnalisation, les animations, les emplacements audio et les preuves de sauvegarde. Dans **Progression globale**, comparer les neuf domaines. La feuille **Branches** distingue les fusions et les travaux gardés à part.
 
 La feuille **Essais** donne les révisions et les journaux. Les feuilles **Quêtes V245** et **Régressions** distinguent une sortie jouée de l’audit des décisions. Les départs Amengi sont préparés. Le relevé du Temple utilise Chromium en mode tactile. La feuille **Tests matériels** indique les contrôles restant à faire sur un appareil physique.
 
@@ -41,7 +45,7 @@ Quatre essais ciblés initialisent le joueur près des points à vérifier. Deux
 - Le registre R7 recense 246 exigences supplémentaires dans 19 systèmes et trois opérations transversales. Les 29 lignes partielles restent à qualifier. Les essais ponctuels ne changent pas le classement du registre.
 - Le registre de voyage compte 71 cas automatisés et 22 cas en navigateur isolé. Les preuves complémentaires sont rattachées à leur scénario et à leur révision. La feuille **Voyages** conserve l’état d’origine et met à part les contrôles partiels.
 - **Contenus et fidélité**. Une entrée de catalogue, un fichier disponible et une validation artistique mesurent des choses différentes. Les noms et marques du clan restent ceux du jeu. Les références V5 en relecture, les études graphiques et les montures animées demandent un examen de leur contexte et de leur rendu en mouvement avant toute approbation.
-- Les 14 propositions de départ comportent des recouvrements. Le classeur se fonde sur les sources du jeu, avec des liens vers les essais sur chaque révision.
+- Les 79 propositions examinées dans les deux passes comportent des recouvrements. Les lots des îles de la branche de retour sont distingués des fusions sur main. La PR 414 reste une proposition de documentation séparée. Le classeur se fonde sur les sources du jeu, avec des liens vers les essais sur chaque révision.
 
 ## Ce qui a été rejoué
 
@@ -83,3 +87,5 @@ node scripts/qa-blooded-temple-v174.mjs
 Les commandes avec accolades utilisent Bash. Les parcours Chromium demandent les dépendances du projet, le navigateur Playwright et les ressources de scène. La [recette de production de la page de développement](../../.github/workflows/dev-travel.yml) prépare également les contenus additionnels et la compilation Next.
 
 [Crédits et reproduction des 26 sons de terrain](../../docs/audio/SONS-DE-TERRAIN-20261215.md)
+
+Le test `node scripts/qa-isles-perches-lot-b-20261220.mjs` place le chasseur au pied de chaque structure, par temps clair. Les déplacements d’approche et les variantes météo restent à vérifier.
