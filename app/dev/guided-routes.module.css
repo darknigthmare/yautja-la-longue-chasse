@@ -33,3 +33,15 @@
   .actions { flex-shrink: 1; }
   .actions button { flex: 1 1 85px; }
 }
+
+.review label { display: grid; gap: .4rem; min-width: 0; color: #b6cba9; }
+.review input {
+  font: inherit; max-width: 100%; min-width: 0; padding: .6rem; color: #e9eddc;
+  background: #101914; border: 1px solid #536c5c; border-radius: 3px; min-height: 44px;
+}
+.review input:focus-visible { outline: 2px solid #ffd281; outline-offset: 3px; }
+.review code { color: #ebcc86; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .85rem; margin-bottom: 1rem; }
+.pair figure { margin: 0; min-width: 0; border: 1px solid #435346; padding: .75rem; background: #0c1511; }
+.pair figcaption { margin-bottom: .65rem; color: #ebcc86; }
+.pair img { display: block; width: 100%; height: clamp(150px,22vw,300px); object-fit: contain; }

@@ -1,0 +1,2531 @@
+[
+  {
+    "id": "HUD-01",
+    "pr": 394,
+    "title": "Cadre de lentille du biomasque",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-01.webp",
+    "hash": "305d4a8bf3ec0c78adae2b3ad56adbba1c756fd1b344f338f2f6a45722208f7b",
+    "ref": "/game/hud/field/mask-on.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-02",
+    "pr": 394,
+    "title": "Réticule en recherche",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-02.webp",
+    "hash": "2188672695e52f2508d722a1fcfd783c99451fcf377da5b46909ff6cef20f715",
+    "ref": "/game/hud/field/target-searching.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-03",
+    "pr": 394,
+    "title": "Réticule verrouillé",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-03.webp",
+    "hash": "0ad0291c0261fe5e23d7efc99179b896e6f4256a5ed6bb7eae3b5c403a92a98b",
+    "ref": "/game/hud/field/target-locked.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-04",
+    "pr": 394,
+    "title": "Surimpression de vision thermique",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-04.webp",
+    "hash": "6ef0db33031272abd355a02f125de6b8b93a9011b2208263b33dbd91e1b98f7e",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "HUD-05",
+    "pr": 394,
+    "title": "Planche de glyphes de compte à rebours",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-05.webp",
+    "hash": "d8110d7ccf01d40e4b08cfe6ec8d49682e609f5e75d3a3933d88d3057ffbabc7",
+    "ref": "/game/assets/badlands/recovery-20261204/black-red-glyph-display.png",
+    "watch": true
+  },
+  {
+    "id": "HUD-06",
+    "pr": 394,
+    "title": "Jauge d'énergie",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-06.webp",
+    "hash": "562f16da0267ebae4bf5a785c6ce9e8f85da878141175f771598f17d444d5a94",
+    "ref": "/game/hud/field/energy.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-07",
+    "pr": 394,
+    "title": "Jauge d'intégrité",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-07.webp",
+    "hash": "f1dc984beb8932395bdaf2d2c288513beacab1254d97debb1ec19cdcd3b17574",
+    "ref": "/game/hud/field/integrity.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-08",
+    "pr": 394,
+    "title": "Icônes de camouflage actif / coupé",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-08.webp",
+    "hash": "f9c933ec7f49fbccc3d379dc2b3385c4bb50f6fdb735c60d4fd2a922af23e972",
+    "ref": "/game/hud/field/cloak-on.webp",
+    "watch": true
+  },
+  {
+    "id": "HUD-09",
+    "pr": 394,
+    "title": "Icône du medicomp",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-09.webp",
+    "hash": "81f7c3f78f670b136bc52df54576c145af6b8dbd6c8017e778e1752424a7356e",
+    "ref": "/game/hud/field/medicomp.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-10",
+    "pr": 394,
+    "title": "Marqueurs d'objectifs",
+    "file": "art-source/openai-bible-pilote-v1/hud/HUD-10.webp",
+    "hash": "be72b9e72f6f26934e269b673766c9012f2040e028ab6c7a7421663938571ab8",
+    "ref": "/game/hud/v202/objective-traquer.webp",
+    "watch": false
+  },
+  {
+    "id": "ILL-01",
+    "pr": 394,
+    "title": "Le camp du pack",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-01.webp",
+    "hash": "19a01f1d561dfc9786c3e3ce001d4cf5538f70430c0858efdfc6175bf95cc187",
+    "ref": "/game/cinematics/batch-01-20261105/arrival-ship-ground-wash-ruins.webp",
+    "watch": false
+  },
+  {
+    "id": "ILL-02",
+    "pr": 394,
+    "title": "Le trio sur la piste du Quatza-Rij",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-02.webp",
+    "hash": "adf1768bef57b82c7102afb648405b48095cb5ff52144574c3f09ec0a013cf12",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-03",
+    "pr": 394,
+    "title": "La cérémonie du masque",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-03.webp",
+    "hash": "0a7e1e20c3b576b46e403546e1f4610ba1b040888ff21ed7c70460d362487d53",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-04",
+    "pr": 394,
+    "title": "La pyramide sous la glace",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-04.webp",
+    "hash": "90fe1d04672e937bf5e2512ddba2fa23fb78b94a527f79183a7ecff617e83eae",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-05",
+    "pr": 394,
+    "title": "Le Quatza-Rij seul",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-05.webp",
+    "hash": "e1323e81d843807c2043d9276f8d1394f8a015bea96765e77f3d636d2185ebf1",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-06",
+    "pr": 394,
+    "title": "Un Ancien reçoit le vainqueur du duel",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-06.webp",
+    "hash": "fb6a7993cbdf457f4f7faecea282496f68d97a8cd4f39428c815a6e0de1fa283",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-07",
+    "pr": 394,
+    "title": "La piste s'interrompt au bord de l'eau",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-07.webp",
+    "hash": "04227520f17cb1ccbc9cc47fdf4dc1ee6a25ef6898130e5c2fe057c44ace1993",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-08",
+    "pr": 394,
+    "title": "La chasseuse à la forge",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-08.webp",
+    "hash": "63732dfe7d376c330ff6f99fffab99a6276f7fb3c732cf3cd731d054f46fd6ba",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-09",
+    "pr": 394,
+    "title": "Le navire de clan",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-09.webp",
+    "hash": "13026f6ee411b00d3be70b56ed46c9c5bd4656f8c93a685606dc5f4da74a6f78",
+    "ref": "/game/ships/v12/bullet-ship.webp",
+    "watch": false
+  },
+  {
+    "id": "ILL-10",
+    "pr": 394,
+    "title": "Le rite du Puits de Résine",
+    "file": "art-source/openai-bible-pilote-v1/illu/ILL-10.webp",
+    "hash": "a062ddf52e4a45170c40fae5668c85b0bddf7c5cbcc9be012cdaf3c870d60a6b",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-01",
+    "pr": 394,
+    "title": "Monde natal des chasseurs",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-01.webp",
+    "hash": "cae34f6e7b2eedc04325c3878d5f2b07a2bc7b65f2d189a0a710788b55dcc6ef",
+    "ref": "/game/assets/v37/tribes/v2/homeworld-darkjungle-v2--fbc392bc9618642d.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-02",
+    "pr": 394,
+    "title": "Mycora-Nox",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-02.webp",
+    "hash": "b4cca25b2d35690c5fa5b0169b7bf13602b401aec7993b3e71af6948cbc28642",
+    "ref": "/game/planets/v10/planet-mycora-nox.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-03",
+    "pr": 394,
+    "title": "Serekh-9",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-03.webp",
+    "hash": "0938e59e7d2eab313ccc290bf178c6c67fb5d3058bfa1fdb3c4660001a8478e8",
+    "ref": "/game/planets/v10/planet-serekh-9.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-04",
+    "pr": 394,
+    "title": "Nivalis-K",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-04.webp",
+    "hash": "c97140b8531d9416719d97774d34995867cc1899f274299ae03e22fa2c1ae9b5",
+    "ref": "/game/planets/v10/planet-nivalis-k.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-05",
+    "pr": 394,
+    "title": "Kaail-Prime",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-05.webp",
+    "hash": "3e00496f2bf5b7e8191e715be8d6b8decf95a9465a557ad545c38667780297bb",
+    "ref": "/game/planets/v10/planet-kaail-prime.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-06",
+    "pr": 394,
+    "title": "Oseris-IV",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-06.webp",
+    "hash": "564776bdc29dde8f81590d3a688469ed48dbe30feb4ba1b1688bfca70699d7b5",
+    "ref": "/game/planets/v10/planet-oseris-iv.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-07",
+    "pr": 394,
+    "title": "Umbra-Terminus",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-07.webp",
+    "hash": "fa754f2cbac6d6c0a76bc6dbc44369d612d08c8bd25b95b353a8382aee8e05e0",
+    "ref": "/game/planets/v10/planet-umbra-terminus.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-08",
+    "pr": 394,
+    "title": "Cinder-12",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-08.webp",
+    "hash": "0db77e8dfacea830b2d9c9c9ddef4bfa64e8c16619329599be7d4407a7862ca2",
+    "ref": "/game/planets/v10/planet-cinder-12.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-09",
+    "pr": 394,
+    "title": "Pelagos-M",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-09.webp",
+    "hash": "3fe3f81001a12123527954465d94c21c98e68973156930e53a54bf8951f0cd86",
+    "ref": "/game/planets/v10/planet-pelagos-m.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-10",
+    "pr": 394,
+    "title": "Xeno Prime",
+    "file": "art-source/openai-bible-pilote-v1/planet/PLA-10.webp",
+    "hash": "cefad5a4f5ca74fad3314ff5ca2faec375ca1fac340f6402526cdf55d602963d",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "TRO-01",
+    "pr": 394,
+    "title": "Crâne à quatre narines",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-01.webp",
+    "hash": "cc5a2e73995033734e979e8a072c089a0c294ed870d24134020a2c215abc8224",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crane-a-quatre-narines.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-02",
+    "pr": 394,
+    "title": "Crâne canin à crête",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-02.webp",
+    "hash": "a619384fbe510f3bd3b0ef541f77f0f9f9b0aa2061f631c5ae1158b00bf4af15",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crane-canin-a-crete.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-03",
+    "pr": 394,
+    "title": "Crâne écholocateur",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-03.webp",
+    "hash": "ea0656492702c5adb0b5f13477a17e1f3d28b14d457963a143152a046202bb7b",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crane-echolocateur.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-04",
+    "pr": 394,
+    "title": "Mâchoire en scie",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-04.webp",
+    "hash": "30c046cf7a8d48be398b21367ec57aa6627ea0e926aadd8e235d6dd182aa204d",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-machoire-en-scie.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-05",
+    "pr": 394,
+    "title": "Crâne du Quatza-Rij",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-05.webp",
+    "hash": "c6f701673c2c84821e537a38ee9d6a40ba82e9d923f65518c7d997134d0fa703",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-double-machoire-fossilisee.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-06",
+    "pr": 394,
+    "title": "Crâne d'un guerrier armé",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-06.webp",
+    "hash": "9e1f1eff21770eb422de6796e36c70c06e7c763b490bc7ceea9e061fbefd92e8",
+    "ref": "/game/assets/v14/hunter-kit/trophies/trophy-human-skull-spine-badlands.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-07",
+    "pr": 394,
+    "title": "Plaques d'unité",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-07.webp",
+    "hash": "f714eacf00ef4f2b4f70d9f1f026fb57fb3812367a70617c6e643533bee08d17",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-plaque-d-unite.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-08",
+    "pr": 394,
+    "title": "Crâne de bête de ruche",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-08.webp",
+    "hash": "ec623fc75b90a8f24098d765a387b84031076092ee613c93ba35413397444490",
+    "ref": "/game/assets/v16/franchise-trophies/franchise-comic-big-mama-xeno-warrior-skull-pair.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-09",
+    "pr": 394,
+    "title": "Crête de reine de ruche",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-09.webp",
+    "hash": "e7b30de64492673bff74afa5b02878852b9a0839578b195138fd463e01742e15",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "TRO-10",
+    "pr": 394,
+    "title": "Masque brisé d'un Bad Blood",
+    "file": "art-source/openai-bible-pilote-v1/trophy/TRO-10.webp",
+    "hash": "1063c94abfb0b6dcbd33596befd8460d39a0f8b3222889f1695fed180b64fc71",
+    "ref": "/game/assets/v16/franchise-trophies/franchise-kok-warlord-yautja-skull-mask.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-01",
+    "pr": 394,
+    "title": "Panneau de menu principal",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-01.webp",
+    "hash": "69997f772bb182fddf86e1e7ee787ea0c5166adb7192177db81b0ae54b7ab012",
+    "ref": "/game/assets/v135/gauntlets/city-hunter/03-panel.svg",
+    "watch": false
+  },
+  {
+    "id": "UI-02",
+    "pr": 394,
+    "title": "Boutons trois états",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-02.webp",
+    "hash": "2c5478ef22df125bac85a156eb3742f4a5a55a4d4d93746f1cf87a54fdccb456",
+    "ref": "/game/assets/v135/gauntlets/dek/03-panel.svg",
+    "watch": false
+  },
+  {
+    "id": "UI-03",
+    "pr": 394,
+    "title": "Icône d'armure",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-03.webp",
+    "hash": "ec8b13587975652cc808d4be9a9aad529acc34bf1c33ba962cd55524c71490cf",
+    "ref": "/game/assets/v2/ui/customization/armor-hunter.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-04",
+    "pr": 394,
+    "title": "Icône de voyage",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-04.webp",
+    "hash": "08545ab48b1777ce1b4c470b7e320d73259c1f14af6980d7c630c2cd4b4fa123",
+    "ref": "/game/hud/isles/den-travel.png",
+    "watch": false
+  },
+  {
+    "id": "UI-05",
+    "pr": 394,
+    "title": "Icône des trophées",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-05.webp",
+    "hash": "8b37dd8e3523c9b4c73aeaed5247c3834c720e72f4fccc256864beff879adc22",
+    "ref": "/game/hud/isles/den-trophies.png",
+    "watch": false
+  },
+  {
+    "id": "UI-06",
+    "pr": 394,
+    "title": "Icône de sauvegarde",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-06.webp",
+    "hash": "09571c86aedd5f13a8a284fc105219849a876b36027d376559db20720c5299e4",
+    "ref": "/game/hud/isles/den-save.png",
+    "watch": false
+  },
+  {
+    "id": "UI-07",
+    "pr": 394,
+    "title": "Fond d'écran du conseil du clan",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-07.webp",
+    "hash": "acb2026872fde4bfabcaf43a01160bfa519c7aa6ce2b60e893945a0e5cd97251",
+    "ref": "/game/clan-ship/interiors/conseil-v1.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-08",
+    "pr": 394,
+    "title": "Fond d'écran du navire de clan",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-08.webp",
+    "hash": "c866089e7df473fe1f5797ffca622b60a2e789fb1522d18d6b4982968a79c1b3",
+    "ref": "/game/clan-ship/interiors/hangar-v1.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-09",
+    "pr": 394,
+    "title": "Médaillon des trois cercles",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-09.webp",
+    "hash": "1aead135928bceebcb81e7c017c5e6e76f2b1e526b22a985c0156ea38263f170",
+    "ref": "/game/interface/distinctions/pit-title-trophy-keeper.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-10",
+    "pr": 394,
+    "title": "Insignes de rang",
+    "file": "art-source/openai-bible-pilote-v1/ui/UI-10.webp",
+    "hash": "0be756d6e75c8ec1841f34b4fbeb1eef67f736d6db3f0f9b3f785ad1e2c442e8",
+    "ref": "/game/interface/distinctions/pit-title-trophy-keeper.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-11",
+    "pr": 395,
+    "title": "Crâne de Cryostalker (boss)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-11.webp",
+    "hash": "a1c0955655a1ee914c8706c7b7e5299d3e0ba03571e87a6517a3f3d41fa1d09f",
+    "ref": "/game/assets/v15/trophies/trophy-cryostalker.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-12",
+    "pr": 395,
+    "title": "Masque du Paria (boss Bad Blood)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-12.webp",
+    "hash": "243ce55f57d39e1195096d23afc467375420fc9cd515bcbbf32dd9e09c552407",
+    "ref": "/game/assets/v15/trophies/trophy-bad-blood.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-13",
+    "pr": 395,
+    "title": "Crâne trifide de l'Hydre (boss)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-13.webp",
+    "hash": "1aa37455e5e8b4d4c746aed67fa220eae0914fb9e515272d102f9d4fdc2176eb",
+    "ref": "/game/assets/v15/trophies/trophy-swamp-hydra.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-14",
+    "pr": 395,
+    "title": "Mandibules de Sandmaw (boss)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-14.webp",
+    "hash": "3461331087af95aa56c7fc3d88748ddd66eb7e7dc6fb39a94a1d0d31fd403669",
+    "ref": "/game/assets/v15/trophies/trophy-desert-sandmaw.webp",
+    "watch": true
+  },
+  {
+    "id": "TRO-15",
+    "pr": 395,
+    "title": "Crête du Léviathan (boss)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-15.webp",
+    "hash": "370fd736d07e90e675b271156da7dd10bb32c8f0b68859f1e7797e9bd0390480",
+    "ref": "/game/assets/v15/trophies/trophy-ocean-leviathan.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-16",
+    "pr": 395,
+    "title": "Noyau du Cœur-Mère (boss)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-16.webp",
+    "hash": "5c70aac9c1c7b13635c5d1941c4ae93684273f1b7f94c6f6c4f6fef66411a03c",
+    "ref": "/game/assets/v15/trophies/trophy-fungal-hivemind.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-17",
+    "pr": 395,
+    "title": "Masque du Gardien (boss)",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-17.webp",
+    "hash": "fd2dde545e484edc5634e0ebb89143cc8dee8cc20b127f0d59ecd850c9fdb2e5",
+    "ref": "/game/assets/v15/trophies/trophy-ruins-ancient-guardian.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-18",
+    "pr": 395,
+    "title": "Insigne de Vey",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-18.webp",
+    "hash": "84034ed483593e86f74dd74ff2f0db0483d4e85b4743976e9e5af7578f6285e7",
+    "ref": "/game/assets/v15/trophies/trophy-vey.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-19",
+    "pr": 395,
+    "title": "Dôme crânien",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-19.webp",
+    "hash": "a3b51bcaa1347bbfd65a0a650e7933e3b30711b90c0406ea66116f366fd2c68f",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-cranien.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-20",
+    "pr": 395,
+    "title": "Dôme crânien carbonisé",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-20.webp",
+    "hash": "1eb5a2e2076973c0c606406b0837bcebe2d20e4d6ea0f23e25309306b1114275",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-cranien-carbonise.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-21",
+    "pr": 395,
+    "title": "Dôme crânien givré",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-21.webp",
+    "hash": "deac8cedaeed883daf9d732012c2e32e72a5a0e076df26770474dda3e385f4c7",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-cranien-givre.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-22",
+    "pr": 395,
+    "title": "Dôme crânien moucheté",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-22.webp",
+    "hash": "2ef7e3bc0e3936a9350d6a0fe483450c830ba82a2c074bc09340300de1ff06aa",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-cranien-mouchete.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-23",
+    "pr": 395,
+    "title": "Dôme hydrodynamique",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-23.webp",
+    "hash": "a4498b6352c85d3cfabb0c3560710e79b4538905eac766ec70b4ebebf1672c79",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-hydrodynamique.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-24",
+    "pr": 395,
+    "title": "Dôme incrusté",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-24.webp",
+    "hash": "409e5a5b363ed6184e73571b109374ef9b96769a707557a107dfc97abc6a7e78",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-incruste.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-25",
+    "pr": 395,
+    "title": "Dôme à fructifications",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-25.webp",
+    "hash": "80a570a6d527fbfe939873a0751a4cd9ceee60019bd8174aeace53ae0a0cc24f",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dome-a-fructifications.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-26",
+    "pr": 395,
+    "title": "Couronne chitineuse",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-26.webp",
+    "hash": "0a712367fc458da9fe174b1ed1cb36942e8896d993d45a6294365d3f287838dc",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-couronne-chitineuse.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-27",
+    "pr": 395,
+    "title": "Biomask fendu",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-27.webp",
+    "hash": "70524dc85c0a4ba3ad62b2813197b1e37be0350b176083e513c74bd64e41c2df",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-biomask-fendu.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-28",
+    "pr": 395,
+    "title": "Canon dorsal profané",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-28.webp",
+    "hash": "3976edae55c4a2cc71314d3c7e0ea3efc82a1d7dfb9e69b824116b83743b4b8e",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-canon-dorsal-profane.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-29",
+    "pr": 395,
+    "title": "Projecteur de filet dentelé",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-29.webp",
+    "hash": "799b247df68be4e16cc3f4a0ce17d365d1589d328f9edaeaa18da371d699cb70",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-projecteur-de-filet-dentele.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-30",
+    "pr": 395,
+    "title": "Générateur de cape instable",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-30.webp",
+    "hash": "d702072f8f3c3c95af663ff5bd0c40c920a01a230937f6cd52f6f81800f4a8d6",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-generateur-de-cape-instable.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-31",
+    "pr": 395,
+    "title": "Collier de prises volées",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-31.webp",
+    "hash": "73527504fde61ffc5caff78c85ceae8c20e4ba23af6768939c81bded2d51a349",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-collier-de-prises-volees.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-32",
+    "pr": 395,
+    "title": "Marque de sang reniée",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-32.webp",
+    "hash": "dc3703a11c866afd7cba813673defeeba05cf030bb21cd411b22cf4ef9300707",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-marque-de-sang-reniee.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-33",
+    "pr": 395,
+    "title": "Marque de clan effacée",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-33.webp",
+    "hash": "19d5499f361072316026e5fff36d64dac5904ca32f94d64f1e80510f1a8559a7",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-marque-de-clan-effacee.webp",
+    "watch": true
+  },
+  {
+    "id": "TRO-34",
+    "pr": 395,
+    "title": "Mandibule membraneuse",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-34.webp",
+    "hash": "32a50b6de2876cc4d4e48dc7a59e559ba93131af053b91a7df81e22dcc1b0e0b",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-mandibule-membraneuse.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-35",
+    "pr": 395,
+    "title": "Plaque de gorge cryogène",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-35.webp",
+    "hash": "3c379b21d0570ff6fa400f54054653ce7cf06a00a2b4ed40be26810ae6a9006f",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-plaque-de-gorge-cryogene.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-36",
+    "pr": 395,
+    "title": "Plaque frontale régénérative",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-36.webp",
+    "hash": "2e883d28039a2501c2560c0d732c178097d35c1d61ddf063e3bd5ad9ad504210",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-plaque-frontale-regenerative.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-37",
+    "pr": 395,
+    "title": "Crête d'impact",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-37.webp",
+    "hash": "473cf9b60b9cbb80cda7fa8d857228925a0d6e51975480a12651cf638e762a72",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crete-d-impact.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-38",
+    "pr": 395,
+    "title": "Anneau mandibulaire",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-38.webp",
+    "hash": "c14ff3d4dd9c207b2d1450e11a1fb32969cd88e1a6947de9649a4f2574f6aefa",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-anneau-mandibulaire.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-39",
+    "pr": 395,
+    "title": "Tricrâne cartilagineux",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-39.webp",
+    "hash": "952b997623a2a0beead4638ae1a85f72bf69095f98ee7f5d109bd678cea2a641",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-tricrane-cartilagineux.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-40",
+    "pr": 395,
+    "title": "Optique balistique",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-40.webp",
+    "hash": "b9906acc4fa432c1ad25e23a3570ab22d0f01cf24cef6d1f8b4db3ea701bd1b1",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-optique-balistique.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-41",
+    "pr": 395,
+    "title": "Viseur anti-camouflage",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-41.webp",
+    "hash": "19f8e88692f8e0c2f4cea5518b1e2307f143f4665827edfa4c13b98cae254dfe",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-viseur-anti-camouflage.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-42",
+    "pr": 395,
+    "title": "Masque de raid",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-42.webp",
+    "hash": "cb32628e88ffce98eb12a5b7e37a0d8b6a335fdcd99a6ff101351d2793cf6230",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-masque-de-raid.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-43",
+    "pr": 395,
+    "title": "Visière de raid",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-43.webp",
+    "hash": "869f30438a7ee62ecd9959d26987e9184117f59f8bab89b3479a156843c32605",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-visiere-de-raid.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-44",
+    "pr": 395,
+    "title": "Bouclier de contrat",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-44.webp",
+    "hash": "fc9e9815816123251cc6250780279e030af12939d4c5e0d7e8c4807671f5163f",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-bouclier-de-contrat.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-45",
+    "pr": 395,
+    "title": "Masque de braconnier",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-45.webp",
+    "hash": "cf8b00aab3b9f7a4b510ccb8f74deb12fb01cb9689eb168c7f4b276472dd1c01",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-masque-de-braconnier.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-46",
+    "pr": 395,
+    "title": "Noyau mnésique",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-46.webp",
+    "hash": "97f55a3fb8bfd46fa94e345ca619da725f26cee48faf48095f4058b6fc098b90",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-noyau-mnesique.webp",
+    "watch": true
+  },
+  {
+    "id": "TRO-47",
+    "pr": 395,
+    "title": "Noyau de servomoteur",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-47.webp",
+    "hash": "0c5d55901343db7f01daa52e208d56e71a3a805c0ee613f3b13d75e7cd964037",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-noyau-de-servomoteur.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-48",
+    "pr": 395,
+    "title": "Crâne à filtres nasaux",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-48.webp",
+    "hash": "114b161340a3e6a8c099149733ea9e3e735e696401ec31dc7d85810440d39ee6",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crane-a-filtres-nasaux.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-49",
+    "pr": 395,
+    "title": "Crête chromatophore",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-49.webp",
+    "hash": "e0b6b8543c8c49a57b87e951b8ca7c232862a2674362d875e8ec0fb4bddbc3a9",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crete-chromatophore.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-50",
+    "pr": 395,
+    "title": "Crête de résonance",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-50.webp",
+    "hash": "700df0782a31871272d029e4413f3179178ba1e78f518c8b63a3ed64b1bd8929",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crete-de-resonance.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-51",
+    "pr": 395,
+    "title": "Crocs à canal thermique",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-51.webp",
+    "hash": "3014e84785f227c16cbc545d009778de017fb0e703fd9494c114dca0d7456515",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crocs-a-canal-thermique.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-52",
+    "pr": 395,
+    "title": "Crocs rainurés",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-52.webp",
+    "hash": "3bc68869dd72aab26929b2adb07aab43396ff8b25de679e531203bc24de1dc5d",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crocs-rainures.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-53",
+    "pr": 395,
+    "title": "Crocs vitrifiés",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-53.webp",
+    "hash": "e20d9bc98e4c82ce9b364336d8aa9a30e0d61b2451914ddff8636c059f689991",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-crocs-vitrifies.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-54",
+    "pr": 395,
+    "title": "Double mandibule ambrée",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-54.webp",
+    "hash": "1114da5843f7eb8e43100a99350e4aa420ba21e0ed0c095f3dc2b6a42dfee031",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-double-mandibule-ambree.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-55",
+    "pr": 395,
+    "title": "Corne de basalte",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-55.webp",
+    "hash": "ddd10e231ec8947c7977e7186e88f13e599e121d86f06831162eb52b8ee9b901",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-corne-de-basalte.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-56",
+    "pr": 395,
+    "title": "Corne stratifiée",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-56.webp",
+    "hash": "912defff6672b57e69a037cd0ba16c3e4d1d1dbaf2bed8f0280945a1689e2cbc",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-corne-stratifiee.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-57",
+    "pr": 395,
+    "title": "Cornes de sel noir",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-57.webp",
+    "hash": "c82eb9aebf060e6078a56d802b5904ccc1fc0fbb76731e509217bc854fc78a0d",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-cornes-de-sel-noir.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-58",
+    "pr": 395,
+    "title": "Canines du dominant",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-58.webp",
+    "hash": "6f65ca1fcdb2fb1efe8fd3b330b2911cff811392095765bdc4f3b24d77cc2d4c",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-canines-du-dominant.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-59",
+    "pr": 395,
+    "title": "Bec en crochet",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-59.webp",
+    "hash": "693f157ea8fa0d0a482dd795e18e7312818ea1ded2a78f5d23de33f0b0aa4542",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-bec-en-crochet.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-60",
+    "pr": 395,
+    "title": "Lobe mandibulaire",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-60.webp",
+    "hash": "46ecec199e599263e69af13f435ec1638eddc2ba191e956a1194df97cbfc1990",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-lobe-mandibulaire.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-61",
+    "pr": 395,
+    "title": "Mâchoire thermophobe",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-61.webp",
+    "hash": "16ae8524cc318cf84e28dd6f3c761146bf6987104f551e0041a517ea2ba2a3d0",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-machoire-thermophobe.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-62",
+    "pr": 395,
+    "title": "Plaque nucale ferrique",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-62.webp",
+    "hash": "b939c2791b482ebbf8840d4f83726bfff19f730f492e756e976f91d0ee20c06e",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-plaque-nucale-ferrique.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-63",
+    "pr": 395,
+    "title": "Vertèbre abyssale",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-63.webp",
+    "hash": "e05d6077906e73177c3be7031c22cd13baf7a6f192fda569698949ac1721c71a",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-vertebre-abyssale.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-64",
+    "pr": 395,
+    "title": "Vertèbre caudale",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-64.webp",
+    "hash": "4a852a90bc3c6a4afc105559f5cbeeb9d63db47949dd5eed3ffc4e101a439549",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-vertebre-caudale.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-65",
+    "pr": 395,
+    "title": "Vertèbre gravée",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-65.webp",
+    "hash": "3bb1722a0feba2c9532e1181f78b57b27eb9519301608b9d868d4673f503c491",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-vertebre-gravee.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-66",
+    "pr": 395,
+    "title": "Arche dorsale",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-66.webp",
+    "hash": "b251eda05b320e129931b2784426911b0cd5c8c460ae04b1a85bdab4d72884a6",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-arche-dorsale.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-67",
+    "pr": 395,
+    "title": "Omoplate dentelée",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-67.webp",
+    "hash": "76544a8284a584e691be476eb27c59ef25a6228632cb72f1250614956f972a15",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-omoplate-dentelee.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-68",
+    "pr": 395,
+    "title": "Rostre diamanté",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-68.webp",
+    "hash": "f01bddd99bf65210405d412c5005eca8a4d2b60237cd7af85721b35e5f73616c",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-rostre-diamante.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-69",
+    "pr": 395,
+    "title": "Dard de silice",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-69.webp",
+    "hash": "6b61a3bff84e50b138f7abe7fbe8e3e821bec3f0e80531315108cb8a2553ae1b",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-dard-de-silice.webp",
+    "watch": false
+  },
+  {
+    "id": "TRO-70",
+    "pr": 395,
+    "title": "Cœur de glyphes",
+    "file": "art-source/openai-bible-trophees-v1/trophees/TRO-70.webp",
+    "hash": "d744e59036f068ed7ded1542d0c90620a8f3d39bfbf1981850d31180f096360b",
+    "ref": "/game/assets/v17/enemy-trophies/enemy-trophy-c-ur-de-glyphes.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-11",
+    "pr": 396,
+    "title": "Cadre de lentille éteint",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-11.webp",
+    "hash": "9d13bf4d5304b0983a7c98fbdea51c84023f4bc6ffa2a137016a899c0df00bf3",
+    "ref": "/game/hud/field/mask-off.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-12",
+    "pr": 396,
+    "title": "Jauge d'énergie (sans cyan)",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-12.webp",
+    "hash": "fe7de701ae377b6b929f542e06ad80014700ab4366ae35e4af047b378342608f",
+    "ref": "/game/hud/field/energy.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-13",
+    "pr": 396,
+    "title": "Jauge d'endurance",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-13.webp",
+    "hash": "b2b59fc4099ee6a700aad240879c424d2580b332bc874fd40c3e2936e75f8931",
+    "ref": "/game/hud/field/endurance.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-14",
+    "pr": 396,
+    "title": "Chronomètre",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-14.webp",
+    "hash": "79496112f93e016fbc67aa4b1090305fe30e1f2f575a62ac91a7fe909cb1f290",
+    "ref": "/game/hud/field/chronometer.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-15",
+    "pr": 396,
+    "title": "Surimpression thermique riche",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-15.webp",
+    "hash": "e5bd14dc8a55ac46bf6ec3098c2104cb139e887ffaedb3444622220f2f151482",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "HUD-16",
+    "pr": 396,
+    "title": "Réticule en acquisition",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-16.webp",
+    "hash": "6b7d0904aa37172338a849e770e9c1da13c5dee1d69f357ec455472338ace594",
+    "ref": "/game/hud/field/target-acquiring.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-17",
+    "pr": 396,
+    "title": "Réticule brouillé",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-17.webp",
+    "hash": "8a17860a6bacd6c6b12a7cdccd133b39be9ca92a55c23942839bdf5af773b5d4",
+    "ref": "/game/hud/field/target-jammed.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-18",
+    "pr": 396,
+    "title": "Réticule manuel",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-18.webp",
+    "hash": "9d1d33d6cfb6014ff5fd9218c59c8079ac0add4bb69a0f160874ed8fad631323",
+    "ref": "/game/hud/field/target-manual.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-19",
+    "pr": 396,
+    "title": "Marqueur du chasseur (carte)",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-19.webp",
+    "hash": "23313e0df792db291b5d2c177c1baae90da3f6916501d5eac010b7d034fffe1a",
+    "ref": "/game/hud/field/map-hunter.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-20",
+    "pr": 396,
+    "title": "Épingle de carte",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-20.webp",
+    "hash": "2133fc933199025c2c9330284f41a9725795d3549570ce34da2fe6a34220aca3",
+    "ref": "/game/hud/field/map-pin.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-21",
+    "pr": 396,
+    "title": "Invite d'interaction rituelle",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-21.webp",
+    "hash": "8e4b2b5dc11843182b89faf063f8c1d280577040f22fc9b839b0b3752986754c",
+    "ref": "/game/hud/field/rite-interact.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-22",
+    "pr": 396,
+    "title": "Invite de frappe rituelle",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-22.webp",
+    "hash": "27632a66d3f439f2c5b89cce650dd02c9ec7149524cf4a9701a2d5c106085eef",
+    "ref": "/game/hud/field/rite-melee.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-23",
+    "pr": 396,
+    "title": "Flèche rituelle gauche",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-23.webp",
+    "hash": "2a72df866cc20fb788253c4fc74ef28ee45e3411ae770240451a0e51d6d0f899",
+    "ref": "/game/hud/field/rite-left.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-24",
+    "pr": 396,
+    "title": "Sentinelle : contact",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-24.webp",
+    "hash": "11b64472f30be3c2da881668598ab8ad094c385f86141fae65381cd9397a9127",
+    "ref": "/game/hud/field/sentinel-contact.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-25",
+    "pr": 396,
+    "title": "Sentinelle : vibration",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-25.webp",
+    "hash": "9708445e96688fc5c5ea8087ceef8438394e3b52067ff1acd1b66dbcb421f955",
+    "ref": "/game/hud/field/sentinel-vibration.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-26",
+    "pr": 396,
+    "title": "Sentinelle : énergie",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-26.webp",
+    "hash": "ca5d3819f21d69407b5878742fc1073c80c9ebfbf74b61dac146b11e85d9b62f",
+    "ref": "/game/hud/field/sentinel-energy.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-27",
+    "pr": 396,
+    "title": "Sentinelle : rien à signaler",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-27.webp",
+    "hash": "a871d0401ce94c868407e82126d2697a15d8f42368c30b326874a5f9ec540d80",
+    "ref": "/game/hud/field/sentinel-clear.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-28",
+    "pr": 396,
+    "title": "Chevron de bord d'écran",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-28.webp",
+    "hash": "7d911efae77213bcdf6229acc998dd1d6951dc0c7b8e4d0c12f207638bf28489",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "HUD-29",
+    "pr": 396,
+    "title": "Roue des capacités",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-29.webp",
+    "hash": "19b2f144d91ef5580fbec02056a08a682f3de4c494d074ebf4109d84b397c4fd",
+    "ref": "/game/interface/v200/wheel.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-30",
+    "pr": 396,
+    "title": "Tiroir latéral",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-30.webp",
+    "hash": "eaefab4a1fa287d084f1e5762df7cbee8146b4f7d89dcdc19449812206cfb61d",
+    "ref": "/game/interface/v200/drawer.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-31",
+    "pr": 396,
+    "title": "Objectif : éliminer",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-31.webp",
+    "hash": "483f1aaf8021b446b5278c133e628591d5e72b9bbb9714936ce0c2f71520bb55",
+    "ref": "/game/hud/v202/objective-eliminer.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-32",
+    "pr": 396,
+    "title": "Objectif : extraire",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-32.webp",
+    "hash": "1c36323986348ac5becb9053ce931b10ab9f7f77e7023ed0a364ab8ef62cb36b",
+    "ref": "/game/hud/v202/objective-extraire.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-33",
+    "pr": 396,
+    "title": "Objectif : récupérer",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-33.webp",
+    "hash": "93b4e1a6dbd96623c56699119cd6211ce62aa0ad0617d9b35732367bb9e16ec5",
+    "ref": "/game/hud/v202/objective-recuperer.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-34",
+    "pr": 396,
+    "title": "Objectif : rite",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-34.webp",
+    "hash": "4d997fc4c3b3f6c114d2c521a61d6e205cb70560cfe46109ab63c8fe1e0bf1e5",
+    "ref": "/game/hud/v202/objective-rite.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-35",
+    "pr": 396,
+    "title": "Objectif : scanner",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-35.webp",
+    "hash": "2a3b70b101828d4ebfca267064f886c820937625ab3215cc9cc03b5823f49176",
+    "ref": "/game/hud/v202/objective-scanner.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-36",
+    "pr": 396,
+    "title": "Objectif : duel",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-36.webp",
+    "hash": "01a0508f72d2d3ca9dc477897e8900ed0e32d5a200f0259a2345e7785c19a3c6",
+    "ref": "/game/hud/v202/objective-duel.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-37",
+    "pr": 396,
+    "title": "Assaut : repéré",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-37.webp",
+    "hash": "0854216b3972dec641e061caca07530e61771ed4fcd994f1ed2b673ac098f1ec",
+    "ref": "/game/interface/v208/assault/visible.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-38",
+    "pr": 396,
+    "title": "Assaut : non repéré",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-38.webp",
+    "hash": "e0518ebe130842646805b0436ec376ef61ea41e51113032561aef1786bb06ccb",
+    "ref": "/game/interface/v208/assault/undetected.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-39",
+    "pr": 396,
+    "title": "Marque de cible principale",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-39.webp",
+    "hash": "66622fe19c46cb0989e6cbd06c4bda39d96e58e6d4b8bc2e5e9aa0b38942fb0b",
+    "ref": "/game/interface/v212/earth-target-marks/principal.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-40",
+    "pr": 396,
+    "title": "Marque de cible armée",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-40.webp",
+    "hash": "a358b8a273676773583833260bea0ff56d9379fa50eb6df31d6cc05110bd1527",
+    "ref": "/game/interface/v212/earth-target-marks/armed.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-41",
+    "pr": 396,
+    "title": "Marque de cible incertaine",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-41.webp",
+    "hash": "feacca521a38522efbff3c4aad14f06646efc0b65f3154434e8bf2037c25f0ba",
+    "ref": "/game/interface/v212/earth-target-marks/uncertain.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-42",
+    "pr": 396,
+    "title": "Givre en périphérie",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-42.webp",
+    "hash": "450bba483ff748bcdfe5b03c2bfca9c1b61c66ab0899b832b85c621683afdaa0",
+    "ref": "/game/interface/v209/climat/givre-peripherique.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-43",
+    "pr": 396,
+    "title": "Point d'extraction ouvert",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-43.webp",
+    "hash": "101a959dab952c169f118cca23013dd2c69d098e330303fa3c01ed164420b5d8",
+    "ref": "/game/interface/v212/earth-extraction/ouverte.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-44",
+    "pr": 396,
+    "title": "Dernier signe de la piste",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-44.webp",
+    "hash": "c8d71e8da20a4f3f991808de974aeb1bd60d61ead35d6ede343f1d4275592f19",
+    "ref": "/game/hud/v208/field-signs/trail-last-sign.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-45",
+    "pr": 396,
+    "title": "Arme : canon à plasma",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-45.webp",
+    "hash": "47eee429335ce382170154b0e532fd0b96e25e64bb5ea15803a6bda51dd764f3",
+    "ref": "/game/interface/v209/climat/arme-plasma-caster.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-46",
+    "pr": 396,
+    "title": "Arme : disque tranchant",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-46.webp",
+    "hash": "db9f5a4744756187be39d5e4fc9b8dc83354750caecd019130f8414738d1fde1",
+    "ref": "/game/interface/v209/climat/arme-smart-disc.webp",
+    "watch": true
+  },
+  {
+    "id": "HUD-47",
+    "pr": 396,
+    "title": "Arme : combistick",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-47.webp",
+    "hash": "4fb8f1aac82b62af665300efbe1d2598715db875aed6419c782564f8156d0d8d",
+    "ref": "/game/interface/v209/climat/arme-combistick.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-48",
+    "pr": 396,
+    "title": "Arme : lames de poignet",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-48.webp",
+    "hash": "779e65c176e0cb0da366cdb86b21124ebfb72b11660cf896fa1bf8f71cf2db74",
+    "ref": "/game/interface/v209/climat/arme-wristblades.webp",
+    "watch": false
+  },
+  {
+    "id": "HUD-49",
+    "pr": 396,
+    "title": "Arme : arc du clan",
+    "file": "art-source/openai-bible-hud-ui-v1/hud/HUD-49.webp",
+    "hash": "5a0ee4410e38830cd1e78a9b9a3db271c576553cdea7d7cdd3a55d3db10996c0",
+    "ref": "/game/interface/v209/climat/arme-yautja-bow.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-11",
+    "pr": 396,
+    "title": "Fond du menu principal",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-11.webp",
+    "hash": "da40e169c259278d69fd25ff19c4c848c3a561146d2b9b8100222265bec079d0",
+    "ref": "/game/main-menu/v1/mmb-001/l0-sky.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-12",
+    "pr": 396,
+    "title": "Fond de l'écran d'options",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-12.webp",
+    "hash": "e883da0e4c1fb3a1cd139dd5bac57f0b6215a90360770d02c3a35180db18cc2e",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "UI-13",
+    "pr": 396,
+    "title": "Fond de chargement : coursive du navire",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-13.webp",
+    "hash": "f0a9437197e3671a98e8c9e4278f3c86798b7480e52c51980a62fcba31f6bf06",
+    "ref": "/game/backgrounds/ship-hub-v4.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-14",
+    "pr": 396,
+    "title": "Fond de l'armurerie",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-14.webp",
+    "hash": "09fefc143c520299dc98c122dea963230474d4d843e8ddea111f345e1b606ca3",
+    "ref": "/game/backgrounds/armory-war-room-v6.png",
+    "watch": false
+  },
+  {
+    "id": "UI-15",
+    "pr": 396,
+    "title": "Fond du codex du clan",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-15.webp",
+    "hash": "04d015659ba44ccf5bc54c83c20e0c53f972f40ed005f1b35c9baa06bbdf90ba",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "UI-16",
+    "pr": 396,
+    "title": "Station : armurerie",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-16.webp",
+    "hash": "93c125e83e9583c516e9932e980f37fe7284034ce012d3fc76fc074c5ab29c7d",
+    "ref": "/game/interface/stations/armory.png",
+    "watch": false
+  },
+  {
+    "id": "UI-17",
+    "pr": 396,
+    "title": "Station : salle des trophées",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-17.webp",
+    "hash": "1dc695b869333d45c537a9fbe0ce99c4403d78950d0af97dd0e541ec66d6fdda",
+    "ref": "/game/interface/stations/trophy-hall.png",
+    "watch": false
+  },
+  {
+    "id": "UI-18",
+    "pr": 396,
+    "title": "Station : infirmerie",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-18.webp",
+    "hash": "f998ba62f6b9bdb012dd04bf27be2d09581497edc4adfdf3d6e10246fc3c354a",
+    "ref": "/game/interface/stations/medbay.png",
+    "watch": true
+  },
+  {
+    "id": "UI-19",
+    "pr": 396,
+    "title": "Station : entraînement",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-19.webp",
+    "hash": "d6c77bb483985e1dbb1f37df1b2d5277ef922fca64698c1f235cb9786e2aa1f8",
+    "ref": "/game/interface/stations/training.png",
+    "watch": false
+  },
+  {
+    "id": "UI-20",
+    "pr": 396,
+    "title": "Station : carte de la passerelle",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-20.webp",
+    "hash": "adf4f81a3d37751c8925655bba9178acbfc5e10dcc02b050d1293ad7ece30e6b",
+    "ref": "/game/interface/stations/bridge-map.png",
+    "watch": false
+  },
+  {
+    "id": "UI-21",
+    "pr": 396,
+    "title": "Station : archives",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-21.webp",
+    "hash": "f4d9c5fa33febe17ce3660326fecb3d10d2eb736038e6442b9e6d8fed63f9582",
+    "ref": "/game/interface/stations/archives.png",
+    "watch": false
+  },
+  {
+    "id": "UI-22",
+    "pr": 396,
+    "title": "Station : hangar",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-22.webp",
+    "hash": "7b7a0f451cfb7fd8a3cb3773b2e1ed4657aa81a644d11b6d1dc755b93e2cbd17",
+    "ref": "/game/interface/stations/hangar.png",
+    "watch": false
+  },
+  {
+    "id": "UI-23",
+    "pr": 396,
+    "title": "Action : parler",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-23.webp",
+    "hash": "e858b83f17b6eed73a099a855cacd53d7e29339753986ef176595a21cdbc4a2a",
+    "ref": "/game/interface/v200/actions/parler.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-24",
+    "pr": 396,
+    "title": "Action : saluer",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-24.webp",
+    "hash": "ce73ea524899d6413e55111b263a197bd72de71dda6ff0d9e0c8b8d89a7821c4",
+    "ref": "/game/interface/v200/actions/saluer.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-25",
+    "pr": 396,
+    "title": "Action : offrir",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-25.webp",
+    "hash": "7a4e560194e0cbcce72e7d0f5e02521b8d25e0a1f100e28a02ce789edb2045e1",
+    "ref": "/game/interface/v200/actions/offrir.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-26",
+    "pr": 396,
+    "title": "Action : échanger",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-26.webp",
+    "hash": "8574d860ae3157cdebdf985c9a084afab3b046ad200b2383b0ff96a7c234ad74",
+    "ref": "/game/interface/v200/actions/echanger.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-27",
+    "pr": 396,
+    "title": "Action : examiner",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-27.webp",
+    "hash": "3b3e53cce60a5735bbebc312da0ee585dc2d23ca1a6eaca176d8af9889126221",
+    "ref": "/game/interface/v200/actions/examiner.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-28",
+    "pr": 396,
+    "title": "Action : menacer",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-28.webp",
+    "hash": "f7adc2f2d6102f5d12f13ae7616678b34a9b66da96655acdf6da76d0e6ed53f8",
+    "ref": "/game/interface/v200/actions/menacer.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-29",
+    "pr": 396,
+    "title": "Action : suivre",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-29.webp",
+    "hash": "04c8bcd11666984229d9bde34fe4228917ae829f439a77e8f6683cdfb8efe788",
+    "ref": "/game/interface/v200/actions/suivre.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-30",
+    "pr": 396,
+    "title": "Action : partir",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-30.webp",
+    "hash": "9c0da0e09744ae1057b57b1c4e94187cf9fbb6109f550d3c2b6b339147fb58c4",
+    "ref": "/game/interface/v200/actions/partir.webp",
+    "watch": false
+  },
+  {
+    "id": "UI-31",
+    "pr": 396,
+    "title": "Cadre de dialogue",
+    "file": "art-source/openai-bible-hud-ui-v1/ui/UI-31.webp",
+    "hash": "466f22e6991f52a26592901442fac2c23156fb1ec29b7304a19649e89a07616c",
+    "ref": "/game/interface/v200/frame.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-11",
+    "pr": 397,
+    "title": "Ferrum-6",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-11.webp",
+    "hash": "aba6e7c0f9d7b1235a8ba25ec859f5d1fea0abc29297f931da64056fac6ceecf",
+    "ref": "/game/planets/v10/planet-ferrum-6.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-12",
+    "pr": 397,
+    "title": "Nivalis-C",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-12.webp",
+    "hash": "2e02ca0db4888aaf067394ccb815ec4e3c25a5bd4d525c2934e6b27bee6d3081",
+    "ref": "/game/planets/v10/planet-nivalis-c.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-13",
+    "pr": 397,
+    "title": "Eryndor-V",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-13.webp",
+    "hash": "e4679d9b98dcad063120cbdf4e516797950a72274c0c71a080a4c67bd498f536",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-14",
+    "pr": 397,
+    "title": "Sequoia-IX",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-14.webp",
+    "hash": "ec1f20488964805f0a6276a88d643cf10033e41d06b94307683c761ba8ca0f40",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-15",
+    "pr": 397,
+    "title": "Khar-Sul",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-15.webp",
+    "hash": "0d9489d8a785e8c985681698a03bbae179fc436976541253b97e46d8d495188b",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "PLA-16",
+    "pr": 397,
+    "title": "Vardos-III",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-16.webp",
+    "hash": "5d23b7b67c2835d39e68b28508ba17495c68324582ca7b1084902e1806d99bb3",
+    "ref": "/game/planets/v10/planet-vardos-iii.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-17",
+    "pr": 397,
+    "title": "Naraka-Delta",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-17.webp",
+    "hash": "42fe59af9c1228c503f72299b88f7c69f420cba0aa94821f43f3088e83174f91",
+    "ref": "/game/planets/v10/planet-naraka-delta.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-18",
+    "pr": 397,
+    "title": "Mycora-V",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-18.webp",
+    "hash": "d666baec50c60e12a29a6965a13f726287e443ed190b890de8e828914e19d199",
+    "ref": "/game/planets/v10/planet-mycora-v.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-19",
+    "pr": 397,
+    "title": "Acheron-Sigma",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-19.webp",
+    "hash": "a850e1fee9462bb7a88524690d174274ebb7c5c6cb83df62c4ad283a3074994b",
+    "ref": "/game/planets/v10/planet-acheron-sigma.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-20",
+    "pr": 397,
+    "title": "Oseris-II",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-20.webp",
+    "hash": "0c2b8cb51fabe0a32c3ff340366b84c1715744cd4f96413905206e358ab00e50",
+    "ref": "/game/planets/v10/planet-oseris-ii.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-21",
+    "pr": 397,
+    "title": "Naraka-Theta",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-21.webp",
+    "hash": "04f6c72bca9db1decf98b2cd7de01e6cd1da4529ebf63862e7a749238b0922dd",
+    "ref": "/game/planets/v10/planet-naraka-theta.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-22",
+    "pr": 397,
+    "title": "Serekh-Prime",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-22.webp",
+    "hash": "3a0c900a88a5754272d0bc762ade0a4e5ab372b33de624c833d39e41beddcfe7",
+    "ref": "/game/planets/v10/planet-serekh-prime.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-23",
+    "pr": 397,
+    "title": "Thalassa-8",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-23.webp",
+    "hash": "95fbfde5f37704e5b282493963e9fac8a48195e281dd5c20854491cf53740b57",
+    "ref": "/game/planets/v10/planet-thalassa-8.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-24",
+    "pr": 397,
+    "title": "Acheron-Tau",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-24.webp",
+    "hash": "fbbc506c9d2ec6c69fa3d5c6228216c51f17a9bd8329fb15eaa531148f5abcc5",
+    "ref": "/game/planets/v10/planet-acheron-tau.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-25",
+    "pr": 397,
+    "title": "Kaail-Rook",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-25.webp",
+    "hash": "8b5d1209f7c459fdf15074780f734c24456353ed849a5d926a0ac5ebb19f1a6f",
+    "ref": "/game/planets/v10/planet-kaail-rook.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-26",
+    "pr": 397,
+    "title": "Carcer-7",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-26.webp",
+    "hash": "9062bb262fbe2bfc0bb41d45b00099e3a1208fe6a2e99619e51d52f629b9d283",
+    "ref": "/game/planets/v10/planet-carcer-7.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-27",
+    "pr": 397,
+    "title": "Noctis-4",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-27.webp",
+    "hash": "0c1f75e83a445c96f449d7b3269d5f197e282c620105f509bafcd8d7e91bc9e3",
+    "ref": "/game/planets/v10/planet-noctis-4.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-28",
+    "pr": 397,
+    "title": "Aeris",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-28.webp",
+    "hash": "48413880575ce9685486d53609135384f60014560e1bc91eeb97dbae4e74b525",
+    "ref": "/game/planets/v10/planet-aeris.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-29",
+    "pr": 397,
+    "title": "Fulmen",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-29.webp",
+    "hash": "a97cfdfab786fba50203ee23dd05f0a46b18fd353a977e1bdcc192046b72c377",
+    "ref": "/game/planets/v10/planet-fulmen.webp",
+    "watch": false
+  },
+  {
+    "id": "PLA-30",
+    "pr": 397,
+    "title": "Géante Boréal",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-30.webp",
+    "hash": "a0b232cc73ea27da69d7ed40661dee13e3e4cac9d5a5ffd030ba9018a7b0eaa5",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-31",
+    "pr": 397,
+    "title": "Géante Tempest",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-31.webp",
+    "hash": "f2013e662db000d1e6906e3c05bb47663d1828d3947fb4859497d7797dc9e2d1",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-32",
+    "pr": 397,
+    "title": "Cœur de Géante",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-32.webp",
+    "hash": "b14b74336e6b699e400e9f7690f0d0ebce5047f32defce2b0cab577132e3b457",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-33",
+    "pr": 397,
+    "title": "Lune Khepri",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-33.webp",
+    "hash": "14aaa323cf4b89e337bf34ac3932d114af75f21c0dd5dc7509d7e9121a7c2d3c",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "PLA-34",
+    "pr": 397,
+    "title": "Lune Kite",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-34.webp",
+    "hash": "840e06ea63cf55e994e92bad2f589344e6584d7c31f2b27921731714345bfee9",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-35",
+    "pr": 397,
+    "title": "Lune Pyre",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-35.webp",
+    "hash": "628bf46488d658e6b96d127811493dbc7a286898b4e220ffc87b5a16de1c4329",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-36",
+    "pr": 397,
+    "title": "Lune Blackwater",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-36.webp",
+    "hash": "17e23659b9ab904cc9489b5687f4ee1e1de9027cb07fa03f0ec9653b98565c9e",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-37",
+    "pr": 397,
+    "title": "Lune Ossuaire",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-37.webp",
+    "hash": "5013db512ba79d6c8cdeffecc298f8d9cb5bbe703c2916ca29a4c8df9da270b8",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-38",
+    "pr": 397,
+    "title": "Lune Quarantaine",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-38.webp",
+    "hash": "f4bb043f604683bf52e09a611c03eab5c46802b447f3a88b4b7d2c49065b5454",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-39",
+    "pr": 397,
+    "title": "Lune Obsidienne",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-39.webp",
+    "hash": "291badd5da4c03b93f8dcd84cbcaf9efd77cc495d2ac39dc0260de8135d12674",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-40",
+    "pr": 397,
+    "title": "Ceinture Saal",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-40.webp",
+    "hash": "3036fdd32a435251befe65e8572b247157c2a12639539bf048a786c0309505bb",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-41",
+    "pr": 397,
+    "title": "Anneau Forge",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-41.webp",
+    "hash": "9a7a20c7179264148577364de1b169be895ea054b9e59789d5ec826ade5acdd1",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-42",
+    "pr": 397,
+    "title": "Récif d'épaves Ghar",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-42.webp",
+    "hash": "074a91928ae1774a8f9db8345cf5511b46b5a00b344e07027899cbd9c2fe0c56",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-43",
+    "pr": 397,
+    "title": "Relais du Pèlerin",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-43.webp",
+    "hash": "d18e6024226f8f0ee38115f2847b3ec8ee27df0caa75e860b90a561f387ca142",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-44",
+    "pr": 397,
+    "title": "Plateforme Watcher",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-44.webp",
+    "hash": "3aa752c1be165a3144925dae78d1b08ce0ba22202f9fecf97bc30799f6a2079a",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-45",
+    "pr": 397,
+    "title": "Cité orbitale Acheron",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-45.webp",
+    "hash": "1182f5cf21dda88afc1d5d7b7f177fc07bc733ae02552f0a0e6950648b76ed9d",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-46",
+    "pr": 397,
+    "title": "Sanctuaire de Harde",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-46.webp",
+    "hash": "332b6fc030aad26c859773130caeb3a30b69e93a8421057b98b83c3282b6f22d",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "PLA-47",
+    "pr": 397,
+    "title": "Chantier Vardos",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-47.webp",
+    "hash": "67209709bf5bdd013235ab62eafda204091c51c6ad2de47f65fea8e69ef88ce4",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-48",
+    "pr": 397,
+    "title": "Balise du Pulsar",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-48.webp",
+    "hash": "a2fd5d04fc71d90c3745b6bb7a3a66a0543f748a6f573cb0643d1d27f65a2b99",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-49",
+    "pr": 397,
+    "title": "Kharuun (PLAN02)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-49.webp",
+    "hash": "aa83b6ea3884eb8a467c1d90251c3ef759fd00154cf196854feaf8eea00aea1c",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-50",
+    "pr": 397,
+    "title": "Vara-Kesh (PLAN03)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-50.webp",
+    "hash": "e3c86ae08b341adbf5d26831a359100a5b7c4c1711d7fb50165e3440bfa832f5",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-51",
+    "pr": 397,
+    "title": "Nereth (PLAN04)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-51.webp",
+    "hash": "6f4909cbcaf50bd3ccef0990dfad8e954ec4c6742e3b833e387b81c02e9daf9b",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-52",
+    "pr": 397,
+    "title": "Oshara (PLAN05)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-52.webp",
+    "hash": "cc4859db45973c92a70287894922ab19ea002957715b6eda2aec8fdb161cc870",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-53",
+    "pr": 397,
+    "title": "Rukh Tal (PLAN06)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-53.webp",
+    "hash": "ac82d24f314e9c4947f135aa98fd28654cbee6477c6a2ea9b7e2a1ffed977682",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-54",
+    "pr": 397,
+    "title": "Sileth (PLAN07)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-54.webp",
+    "hash": "374c4805ad779e2114bd87680ae8e000e01633b28063d1d1e6b07467d87a8f58",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-55",
+    "pr": 397,
+    "title": "Dharos (PLAN09)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-55.webp",
+    "hash": "5efe4b299f1a3bf3e0f220908573b2915cf7252bb1d5e4ab3b04716624023808",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-56",
+    "pr": 397,
+    "title": "Morrak (PLAN10)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-56.webp",
+    "hash": "04629c238ac9b8fbc797c3acde7d1c2c5ccf5399b74125b1a0aeeb77b8ec4cec",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-57",
+    "pr": 397,
+    "title": "Eshra (PLAN11)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-57.webp",
+    "hash": "535d5e9e115ba2b6265510b108473263a61f2b7e73f70e4e4efeeaf70ae0a878",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-58",
+    "pr": 397,
+    "title": "Terek-Va (PLAN12)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-58.webp",
+    "hash": "ef2233645d46ad3f70075768e0c9a162c19ee441262b243866df2ce9400edd61",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "PLA-59",
+    "pr": 397,
+    "title": "Namarra (PLAN13)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-59.webp",
+    "hash": "e847bdfd26d0e21497a8f87b72eae9bd847334aca3f8de396819c54f70c17568",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-60",
+    "pr": 397,
+    "title": "Qorr (PLAN14)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-60.webp",
+    "hash": "26abce041feefd05e29c066cce926ed3b45012d53ba04b4c3ca410e67eb0d1ac",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-61",
+    "pr": 397,
+    "title": "Asha-Ruun (PLAN15)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-61.webp",
+    "hash": "f1a0a0ad15a626f55b1edf7e71d9a7208aa881d311edb93802a249c8b282e468",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-62",
+    "pr": 397,
+    "title": "Vor-Kel (PLAN16)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-62.webp",
+    "hash": "c70a4905f24ced51b84dd5ff30691a2a0087215aff117eb8c89888e714b24ca1",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-63",
+    "pr": 397,
+    "title": "Tala-Mor (PLAN17)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-63.webp",
+    "hash": "f7e225e37b69b75efb9482e9c8091cbd27a5729de4b04827d0056d6b90e8a100",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-64",
+    "pr": 397,
+    "title": "Enshar (PLAN18)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-64.webp",
+    "hash": "32ceedee297c3cb1c49db5b1c8b77b4ec035f4753879682a93ce00ea53963ece",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-65",
+    "pr": 397,
+    "title": "Korthas (PLAN19)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-65.webp",
+    "hash": "e533806e5385ba87134e24abafded301ec9aac9abdcf4512b564da04a1852b26",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "PLA-66",
+    "pr": 397,
+    "title": "Vesh-Kar (PLAN20)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-66.webp",
+    "hash": "442557f90130ecdb1de8c7a668f50e6819dec22256b06182440076ec6b5f8023",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-67",
+    "pr": 397,
+    "title": "Oruun (PLAN21)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-67.webp",
+    "hash": "75a90cd8701d36881e0a219612c6cf52f93b528e2fa4d83cdcb46f90cf45e39b",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-68",
+    "pr": 397,
+    "title": "Sahr-Keth (PLAN22)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-68.webp",
+    "hash": "49745f42a35f8181eda621d77ce19c90a56c8968328346e037b6cbacc1c07aa6",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-69",
+    "pr": 397,
+    "title": "Ilyss (PLAN23)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-69.webp",
+    "hash": "e6054eab9e113f6c00f7472dbd64a07e9776399400561a577053bb3b3193ad9d",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "PLA-70",
+    "pr": 397,
+    "title": "Ura-Denn (PLAN24)",
+    "file": "art-source/openai-bible-planetes-v1/planetes/PLA-70.webp",
+    "hash": "5c2582a01aa80ea21813c637c53fc65231121604b6cf50633d3f41f37f81a66d",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "ILL-01",
+    "pr": 398,
+    "title": "Le camp du pack",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-01.webp",
+    "hash": "6386bff629a36a2fc710afb454aa3de0a163f4713821294179f50c2f4a09df19",
+    "ref": "/game/cinematics/batch-01-20261105/arrival-ship-ground-wash-ruins.webp",
+    "watch": false
+  },
+  {
+    "id": "ILL-02",
+    "pr": 398,
+    "title": "Le trio sur la piste du Quatza-Rij",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-02.webp",
+    "hash": "18d4fdc5e2be0e2e465e32c8ff773ed7e7df75db5927dc21e65fba28b6c3afe8",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-03",
+    "pr": 398,
+    "title": "La cérémonie du masque",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-03.webp",
+    "hash": "be78c27f3fdf1ab1fd61bc305280d1cdb4666fe4a8d58fb55cb30cd1f14d57a8",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-04",
+    "pr": 398,
+    "title": "La pyramide sous la glace",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-04.webp",
+    "hash": "d44844f8d820f38334f9b454472ffe50b7427cc55d943477971eca48cffd2d9a",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-05",
+    "pr": 398,
+    "title": "Le Quatza-Rij seul",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-05.webp",
+    "hash": "b61a66712af9b71b5f5684186278883ba4cd9ce8b8de613f10f0a21f64c7dae8",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-06",
+    "pr": 398,
+    "title": "Un Ancien reçoit le vainqueur du duel",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-06.webp",
+    "hash": "947a866f2abcb74055d59a6b45e3201c7bfa8de87119fcb692165c25a615dd0a",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-07",
+    "pr": 398,
+    "title": "La piste s'interrompt au bord de l'eau",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-07.webp",
+    "hash": "c727b02fa4741a3c2e14b095f308846ab5047ea54fd02e24dc9bdb1e3946bef3",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-08",
+    "pr": 398,
+    "title": "La chasseuse à la forge",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-08.webp",
+    "hash": "361cbfa0545b8d4b278125b09fde13ac3cc124e395f45390d6fdb5885a22f396",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "ILL-09",
+    "pr": 398,
+    "title": "Le navire de clan",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-09.webp",
+    "hash": "62642d4b0b7a72af367f153bf34a9731d27292b4750ba457477a1b01eea1c083",
+    "ref": "/game/ships/v12/bullet-ship.webp",
+    "watch": false
+  },
+  {
+    "id": "ILL-10",
+    "pr": 398,
+    "title": "Le rite du Puits de Résine",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-10.webp",
+    "hash": "35e4c49d5f0da4659d04a7e21767f51a2b48856d73d64b2073dce39ebb3c165b",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-11",
+    "pr": 398,
+    "title": "La marque à l'acide",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-11.webp",
+    "hash": "300299ed8ddb0396e54a210d5fc8e1b1dfe5fb8ead6e3d9bfdd1d15a85ec69f8",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-12",
+    "pr": 398,
+    "title": "Les rites d'ascension",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-12.webp",
+    "hash": "73f2227e1b0c364d0fee39b1c00ff9ffe8b339c37f7ad6a4478f6597dc43c25a",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-13",
+    "pr": 398,
+    "title": "La première reine",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-13.webp",
+    "hash": "319a4a0c298f8a921648a772568d1920010b31f5f317a6e326a6f702abda0685",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-14",
+    "pr": 398,
+    "title": "La voie du Défi",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-14.webp",
+    "hash": "2d385905febbff71b9c5a82373083e5f40cd1da5d6dcad2cf5c4cadc55ee0330",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-15",
+    "pr": 398,
+    "title": "La voie de la Succession",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-15.webp",
+    "hash": "5d1e2e7978c8a4f4a51079ac084af634cd0e2f226ee3742f26312bb11bc8f1c0",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-16",
+    "pr": 398,
+    "title": "La voie de la Fondation",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-16.webp",
+    "hash": "6a255bdc01a3d0e12e8e0be240fa0dc258a5cb1086e22ac44fb564966687e1b3",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-17",
+    "pr": 398,
+    "title": "La diplomatie des Temple Guards",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-17.webp",
+    "hash": "a8298370ae267d601ab5187cf5d5b4763f8a051f102730325c8caabd0d5c8482",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-18",
+    "pr": 398,
+    "title": "Le débarquement sur le monde-ruche",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-18.webp",
+    "hash": "a658c83e02848ed1fd831708a7f5433aab4bc5c34bf46bf68f4ca76419452312",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-19",
+    "pr": 398,
+    "title": "Le duel de la Reine Mère",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-19.webp",
+    "hash": "e3ef801598455b94ef884129cc53a64a0c9a5820d627f07d2d97554d8d768e06",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-20",
+    "pr": 398,
+    "title": "Le Black God",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-20.webp",
+    "hash": "6065d54bd82f8e962d85ad53b31fdda605772512df6e43c567d386574170da6f",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "ILL-21",
+    "pr": 398,
+    "title": "Le Temple des Trois Ombres",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-21.webp",
+    "hash": "981ba0a44b479ca9266414400c44b9776e81153bf6bb5765061c4f9834a60668",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-22",
+    "pr": 398,
+    "title": "Une coque vraiment acquise",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-22.webp",
+    "hash": "1751afd14b332bc26dbae4f35d1e57f222b6f36d22c7b46263815aa9d46ae50d",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-23",
+    "pr": 398,
+    "title": "Oseris-IV · Sang dans la canopée",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-23.webp",
+    "hash": "8f1505dd7c85427b3641584173ec74fee1d880ebf7d38d2ee0b9b621b426e34d",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-24",
+    "pr": 398,
+    "title": "Nivalis-K · Chaleur sous la glace",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-24.webp",
+    "hash": "1f330c8ce40984140facf17dbbb7154f1bc870e2ad7e44a19989146002a32e76",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-25",
+    "pr": 398,
+    "title": "Cinder-12 · Le dernier rite",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-25.webp",
+    "hash": "fcb71f0dd150276dff55463b7daffb4237ca81b47cc366d1349a43986a07d857",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-26",
+    "pr": 398,
+    "title": "Naraka-Delta · Les gueules du delta",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-26.webp",
+    "hash": "e25d0906e7bb0887a8ff0cddcbbbb473120223c5c47895f96a07f52f886cc91d",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-27",
+    "pr": 398,
+    "title": "Serekh-9 · Le chant sous les dunes",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-27.webp",
+    "hash": "64bb8e87f66b68f2341ad20ab6da905ca4824daff53b5a325b291b6affa9673e",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-28",
+    "pr": 398,
+    "title": "Pelagos-M · Sous l'œil de la tempête",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-28.webp",
+    "hash": "551797227692736cbe4d1bb9f462b7e282ffef26d7c5b90a5a4669cd561b07ca",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-29",
+    "pr": 398,
+    "title": "Mycora-V · La forêt qui se souvient",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-29.webp",
+    "hash": "8bc9222b0f1a1da6a0c7d67a56d43b417e15d350bf1e24a1e40bd12a74181ddf",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-30",
+    "pr": 398,
+    "title": "Acheron-Sigma · Les chasseurs de pierre",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-30.webp",
+    "hash": "1cfba23d7d02b151e348880a2a3a441700e534ba5a1fe27548dd488f051c5da2",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-31",
+    "pr": 398,
+    "title": "Okavango · La veillée sous le baobab",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-31.webp",
+    "hash": "3e966645d8f493fa9b295e5f9210340169c236e387066f1b860becadd76a1106",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "ILL-32",
+    "pr": 398,
+    "title": "Okavango · La dernière ouverture",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-32.webp",
+    "hash": "6534814cef5f2eb67dc08308b1ad4c53c5901212f277c78b212032519de2e32c",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-34",
+    "pr": 398,
+    "title": "La galerie du vaisseau",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-34.webp",
+    "hash": "f310562b9b8894d69f0c436a33f0e3b55c5d81883fd2b57d81f7928f381bb8df",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-35",
+    "pr": 398,
+    "title": "Une récupération aux Citernes",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-35.webp",
+    "hash": "cccb19a7499417548f47e2d6b387073b918b6a41973fbf1d3281fb75dc2df532",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-36",
+    "pr": 398,
+    "title": "La prise encore vivante",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-36.webp",
+    "hash": "7680cd0f7fe8282b7ffa94513226d2817f4b774e4fc441d3a88ec00357dd98e2",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-37",
+    "pr": 398,
+    "title": "La pièce promise",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-37.webp",
+    "hash": "26374b89c667223e4c2c952e3d359edff766078563af576576e35f7df7ea11e3",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-38",
+    "pr": 398,
+    "title": "Le chasseur derrière la vitre",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-38.webp",
+    "hash": "8aac8bab0d01bc8183d51933c58635d788ea5922c4f7559bf01344cb7d92e742",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-39",
+    "pr": 398,
+    "title": "Former sans remplacer",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-39.webp",
+    "hash": "fef2d0c79db2529a58c0eb820a2df129fa24eed5a8cc8696273864e769c6ec70",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-40",
+    "pr": 398,
+    "title": "La marque retournée",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-40.webp",
+    "hash": "20a3085ed3d6708d317cf0f80a66c7e44f0f7a9da246933575a7d3d3d2c681af",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-41",
+    "pr": 398,
+    "title": "Sa'ren remet le masque",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-41.webp",
+    "hash": "62925348058a2047088ebb2ba351ee49f10f227a67540f08208ab7ffd11ae716",
+    "ref": null,
+    "watch": true
+  },
+  {
+    "id": "ILL-42",
+    "pr": 398,
+    "title": "La forge de Vharak",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-42.webp",
+    "hash": "0aa91d8a65455b92eb335bf54b714afa360d32d24c06b272b7f935e8a4c26e1f",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-43",
+    "pr": 398,
+    "title": "Le verdict sur le quai",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-43.webp",
+    "hash": "506187d4d0c58504ece10bdbb36da36e6a008a6d1d3e4fb5fe68783b68980c06",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-44",
+    "pr": 398,
+    "title": "Verdant · L'autel de chasse",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-44.webp",
+    "hash": "31f1dd00c5621e9642ef3b0e5790c10c58373c1111c44d37bcbdf17a7b7c8132",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-45",
+    "pr": 398,
+    "title": "Halcyon Cay · Arrivée par la mer",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-45.webp",
+    "hash": "8d2059dcf9a3d92a33a295e9c1472d7579e28f9d2be3bea210d0f82bf02eb110",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-46",
+    "pr": 398,
+    "title": "Rhea Kost dans la salle des trophées",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-46.webp",
+    "hash": "8965500c22e5b5c432253e51763879d2904c5291210944df571b0d99d17dd874",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-47",
+    "pr": 398,
+    "title": "La chasse de Hale",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-47.webp",
+    "hash": "1143ea18f431b539589ec2ae5aa2b2a30a45b980161b96c05da3cf7752f12cd0",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-48",
+    "pr": 398,
+    "title": "Le siège d'Ironhook · La digue",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-48.webp",
+    "hash": "f29124a6b111c8d7b2cb7d6db3b6e59a463529231f243a3e276008150caf2670",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-49",
+    "pr": 398,
+    "title": "Le labo ARGOS · Major Petrov",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-49.webp",
+    "hash": "9ab6b12e112cb94e0547f943d030d62994b6c40a97b54900d2d004761bf1e760",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-50",
+    "pr": 398,
+    "title": "Le Caporal",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-50.webp",
+    "hash": "e240adf5d35142bbfec7938b1d33495f5b67a39e3874a6aaddf95caa8c3102b6",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-51",
+    "pr": 398,
+    "title": "La Nuit du Semis",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-51.webp",
+    "hash": "4b4b7b5adba3133815a6b6bf01d37adb16d25679c2de838724727cc19e37d27c",
+    "ref": null,
+    "watch": false
+  },
+  {
+    "id": "ILL-52",
+    "pr": 398,
+    "title": "Grayhaven · Le mur de quarantaine",
+    "file": "art-source/openai-bible-illustrations-v1/illustrations/ILL-52.webp",
+    "hash": "9b92ba1750e5851b011b5719dafbe8dc2fa05fa8a5aa998602beeeea51d36783",
+    "ref": null,
+    "watch": false
+  }
+]

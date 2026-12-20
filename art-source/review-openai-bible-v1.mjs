@@ -248,6 +248,11 @@ const args = process.argv.slice(2);
 assert.ok(!args.length || (args.length === 1 && args[0] === "--check"),
   "Utilisation : node art-source/review-openai-bible-v1.mjs [--check]");
 const rows = await catalogue();
+const index = rows.map(({id,pr,title,file,hash,ref,watch}) => ({
+  id, pr, title, file, hash, ref: ref?.slice(6) ?? null, watch,
+})).sort((a,b) => a.pr - b.pr || a.id.localeCompare(b.id));
+assert.equal((await readLocal("app/dev/bible-art-candidates.json")).toString("utf8"),
+  JSON.stringify(index,null,2) + "\n", "Catalogue de l’atelier différent des fichiers livrés");
 console.log(rows.length + " empreintes WebP confirmées · 169 contreparties locales identifiées");
 if (!args.length) {
   const out = join(root, "outputs");

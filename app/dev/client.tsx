@@ -5,6 +5,7 @@ import Link from "next/link";
 import GameVersionBadge from "../game/GameVersionBadge";
 import { DEV_DESTINATIONS, resolveDevDestination, type DevDestination } from "./destinations";
 import styles from "./dev-travel.module.css";
+import reviewStyles from "./guided-routes.module.css";
 import progressStyles from "./progress.module.css";
 import GuidedRoutes, { newRouteNotes } from "./guided-routes";
 import NativePaths from "./native-paths";
@@ -12,6 +13,7 @@ import RecentAdditionsPanel from "./recent-additions-panel";
 import type { DevRecentFilters } from "./recent-additions";
 import { devSearchMatches } from "./search";
 
+const BibleArtReview = lazy(() => import("./bible-art-review"));
 const ProgressPanel = lazy(() => import("./progress-panel"));
 const DevTravelSession = lazy(() => import("./session"));
 const IslesDevSession = lazy(() => import("./isles-session"));
@@ -63,6 +65,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
   // Keep the catalogue filters above the scene switch. Returning with F8 or
   // Lieux restores the filtered cards without touching any campaign storage.
   const [notes, setNotes] = useState(() => ({ ...newRouteNotes("rites"), open: false }));
+  const [showArt, setShowArt] = useState(false);
   const [showProgress, setShowProgress] = useState(false);
   const [recentFilters, setRecentFilters] = useState<DevRecentFilters>({ query: "", access: "all" });
   const [notice, setNotice] = useState(() => initialDestinationId && !resolveDevDestination(initialDestinationId)
@@ -203,6 +206,11 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         onToggle={e=>setShowProgress(e.currentTarget.open)}>
         <summary>Suivi de production · campagne, systèmes et tests</summary>
         {showProgress && <Suspense fallback={<p role="status">Lecture des registres…</p>}><ProgressPanel /></Suspense>}
+      </details>
+      <details className={reviewStyles.routes} data-dev-art inert={!interactive} open={showArt}
+        onToggle={event => setShowArt(event.currentTarget.open)}>
+        <summary>Atelier visuel · comparer les propositions de la bible</summary>
+        {showArt && <Suspense fallback={<p role="status">Lecture du catalogue…</p>}><BibleArtReview /></Suspense>}
       </details>
       <RecentAdditionsPanel onSelect={launch} disabled={!interactive} filters={recentFilters} onFiltersChange={setRecentFilters} />
       <NativePaths onSelect={launch} disabled={!interactive} />
