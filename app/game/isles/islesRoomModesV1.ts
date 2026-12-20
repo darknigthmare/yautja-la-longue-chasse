@@ -224,8 +224,9 @@ export function islesAsymWorldTargetV1(person: {child: boolean; minor: boolean; 
 // ---------------------------------------------------------------- asymmetric: lobby
 
 /** A seat of the lobby. `marks` (lot V, humans only, absent when none): the return marks the player declared, already capped by
- * the eldest at `returnMarkMax`. */
-export interface IslesAsymSeatV1 { id: string; side: IslesAsymSideV1; role: IslesAsymRoleIdV1; ready: boolean; marks?: number }
+ * the eldest at `returnMarkMax`. `verified` (lot Z, absent when not): the eldest read these marks from the server
+ * (islesReturnMarksV1), not from the player's claim. */
+export interface IslesAsymSeatV1 { id: string; side: IslesAsymSideV1; role: IslesAsymRoleIdV1; ready: boolean; marks?: number; verified?: true }
 /** The lobby of the asymmetric mode as the eldest states it. `match` counts the matches of the room. */
 export interface IslesAsymLobbyV1 { protocol: number; phase: "lobby" | "running" | "over"; match: number; seats: IslesAsymSeatV1[] }
 
@@ -244,7 +245,7 @@ export function islesAsymMarksOfV1(raw: unknown, rules: IslesRoomModesRulesV1): 
 /** Eldest: answers a seat request. `role: "none"` leaves the seat. Refused (same lobby) outside the lobby phase, for a role not
  * of the data, beyond the yautja or human places, or beyond the players of the mode. A seat taken again keeps its place. `marks` (lot V): the return marks the player declares;
  * kept for a human seat only, capped by `islesAsymMarksOfV1`. */
-export function islesAsymSeatV1(lobby: IslesAsymLobbyV1, rules: IslesRoomModesRulesV1, request: {from: string; role: unknown; ready: boolean; marks?: unknown}): IslesAsymLobbyV1 {
+export function islesAsymSeatV1(lobby: IslesAsymLobbyV1, rules: IslesRoomModesRulesV1, request: {from: string; role: unknown; ready: boolean; marks?: unknown; verified?: boolean}): IslesAsymLobbyV1 {
   if (lobby.phase !== "lobby" || !request.from) return lobby;
   const others = lobby.seats.filter(seat => seat.id !== request.from);
   if (request.role === "none") return others.length === lobby.seats.length ? lobby : {...lobby, seats: others};
@@ -253,7 +254,7 @@ export function islesAsymSeatV1(lobby: IslesAsymLobbyV1, rules: IslesRoomModesRu
   if (others.filter(seat => seat.side === side).length >= (side === "yautja" ? A.yautja[1] : A.humans[1])) return lobby;
   if (others.length >= rules.modes.asymetrique.players[1]) return lobby;
   const marks = side === "human" ? islesAsymMarksOfV1(request.marks, rules) : 0;
-  const seat: IslesAsymSeatV1 = {id: request.from, side, role, ready: request.ready, ...(marks ? {marks} : {})};
+  const seat: IslesAsymSeatV1 = {id: request.from, side, role, ready: request.ready, ...(marks ? {marks} : {}), ...(side === "human" && request.verified ? {verified: true as const} : {})};
   const index = lobby.seats.findIndex(item => item.id === request.from);
   return {...lobby, seats: index < 0 ? [...lobby.seats, seat] : lobby.seats.map(item => item.id === request.from ? seat : item)};
 }
@@ -565,6 +566,9 @@ export type IslesRoomModesMessageV1 =
   | {type: "asymSeat"; from: string; role: IslesAsymRoleIdV1 | "none"; ready: boolean; marks?: number}
   /** Asymmetric, eldest: the lobby. */
   | {type: "asymLobby"; from: string; lobby: IslesAsymLobbyV1}
+  /** Asymmetric, eldest (lot Z): the verified match of the return marks (a UUID) and the seat of its host on the server
+   * (islesReturnMarksV1). A client without lot Z ignores it. */
+  | {type: "asymVerify"; from: string; verify: string; host: string}
   /** Asymmetric, eldest: the match `match` starts, with its way out and its first snapshot. */
   | {type: "asymStart"; from: string; match: number; exit: IslesAsymPointV1; state: IslesAsymSnapV1}
   /** Asymmetric, eldest: the state of the match, `snapHz` times a second, `seq` increasing. */
@@ -630,7 +634,7 @@ function lobbyOf(value: unknown, rules: IslesRoomModesRulesV1): IslesAsymLobbyV1
     if (!object(seat) || !id(seat.id) || seats.some(item => item.id === seat.id) || !has(rules.asymmetric.roles, seat.role) || typeof seat.ready !== "boolean") return null;
     if (seat.side !== rules.asymmetric.roles[seat.role].side) return null;
     const side = rules.asymmetric.roles[seat.role].side, marks = side === "human" ? islesAsymMarksOfV1(seat.marks, rules) : 0;
-    seats.push({id: seat.id, side, role: seat.role, ready: seat.ready, ...(marks ? {marks} : {})});
+    seats.push({id: seat.id, side, role: seat.role, ready: seat.ready, ...(marks ? {marks} : {}), ...(side === "human" && seat.verified === true ? {verified: true as const} : {})});
   }
   return {protocol: value.protocol as number, phase: value.phase as IslesAsymLobbyV1["phase"], match: value.match as number, seats};
 }
@@ -651,6 +655,11 @@ export function islesRoomModesParseV1(event: unknown, payload: unknown, rules: I
     if (typeof payload.ready !== "boolean" || (payload.role !== "none" && !has(rules.asymmetric.roles, payload.role))) return null;
     const marks = islesAsymMarksOfV1(payload.marks, rules);
     return {type: "asymSeat", from, role: payload.role as IslesAsymRoleIdV1 | "none", ready: payload.ready, ...(marks ? {marks} : {})};
+  }
+  if (event === "asymVerify") {
+    if (Object.keys(payload).some(key => key !== "from" && key !== "verify" && key !== "host")) return null;
+    return typeof payload.verify === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.verify) && id(payload.host)
+      ? {type: "asymVerify", from, verify: payload.verify, host: payload.host} : null;
   }
   if (event === "asymLobby") { const lobby = lobbyOf(payload.lobby, rules); return lobby ? {type: "asymLobby", from, lobby} : null; }
   if (!ASYM_MATCH_EVENTS.includes(event as typeof ASYM_MATCH_EVENTS[number]) || !matchNumber(payload.match)) return null;

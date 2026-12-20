@@ -89,6 +89,9 @@ export interface IslesBossDefV1 {
   health: number;
   /** The boss never goes further than this from the origin of its arena. */
   leash: number;
+  /** Radius in metres of the body sphere that ranged shots and splashes test (centre 1 m above its feet); absent, the
+   * generic 0.55 m of the arsenal. Hale is broader: armour plates and the shoulder gun (ISLES-RETOUR-DU-CHASSEUR). */
+  hitRadius?: number;
   parts: IslesBossPartV1[];
   phases: IslesBossPhaseV1[];
   /** Killed: honour, trophy. */
@@ -152,6 +155,9 @@ export interface IslesBossInputV1 {
   canStand?: (x: number, z: number) => boolean;
   /** The hunter fired during this step (a boss with tactics may dodge). */
   threatened?: boolean;
+  /** ISLES-LOT-AO: the hunter was carried away from a boss that waits for its choice (he fell and rose elsewhere) and has not
+   * come back yet: his distance does not « leave the boss to the cold ». Absent or false: the rule as before. */
+  carriedAway?: boolean;
 }
 
 export type IslesBossEventV1 =
@@ -274,6 +280,20 @@ export function islesBossChoiceV1(rules: IslesBossesRulesV1, state: IslesBossSta
   return {state: {...state, status: "resolved", choice}, effects};
 }
 
+/** The part a blow goes for (ISLES-RETOUR-DU-CHASSEUR, `parts[].damageTaken` of the boss data): the first part still holding.
+ * A blade blow goes for it only when the data lets the blade damage it (Hale's shoulder gun, Petrov's jammer, Mara's
+ * bracelet); otherwise it lands on the body. A ranged shot always meets the part first, even one immune to it (Mara's
+ * bracelet shrugs plasma off). A status pulse never retargets a part. Unknown definition: the ranged shot keeps meeting the
+ * first live part, the blade the body. */
+export function islesBossHitTargetV1(defParts: readonly IslesBossPartV1[] | undefined, parts: Readonly<Record<string, number>>,
+  weapon: IslesBossWeaponV1, status = false): string | undefined {
+  if (status) return undefined;
+  if (!defParts) return weapon === "plasma" ? Object.entries(parts).find(([, left]) => left > 0)?.[0] : undefined;
+  const part = defParts.find(item => (parts[item.id] ?? 0) > 0);
+  if (!part) return undefined;
+  return weapon === "plasma" || (part.damageTaken[weapon] ?? 0) > 0 ? part.id : undefined;
+}
+
 /** One step of a fight. Order: the clock, the blows given to the boss, the phases, what the boss sees, where it goes, its
  * attacks, the gas; then, while it waits for the choice, a blow finishes it and walking away leaves it to the cold. */
 export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossStateV1, input: IslesBossInputV1, dt: number): IslesBossStepV1 {
@@ -330,7 +350,8 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
 
   const away = Math.hypot(input.hunter.x - s.x, input.hunter.z - s.z);
   if (s.status === "awaitingChoice") {
-    if (def.choice && away >= def.choice.leaveMeters) return {...resolve(rules, s, "cold", events), appliedHitsV284};
+    // ISLES-LOT-AO: carried away (a fall, a rising elsewhere), the hunter did not walk away: the boss keeps waiting.
+    if (def.choice && away >= def.choice.leaveMeters && !input.carriedAway) return {...resolve(rules, s, "cold", events), appliedHitsV284};
     if (s.sees) { s.sees = false; events.push({type: "lost", boss: def.id}); }
     return {state: s, events, hunterDamage: 0, appliedHitsV284};
   }

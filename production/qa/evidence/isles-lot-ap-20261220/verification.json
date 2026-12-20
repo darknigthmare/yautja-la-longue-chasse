@@ -1,0 +1,688 @@
+{
+ "story": "ISLES-LOT-AP",
+ "mode": "après (sources de la branche)",
+ "startedAt": "2026-12-20T03:40:36.477Z",
+ "viewport": "960x540@1",
+ "lotAN": "dans l’arbre",
+ "scenes": [
+  "ilot",
+  "hale"
+ ],
+ "shots": [
+  "1-plan-ilot-navigateur.jpg",
+  "1-plan-ilot-navigateur-plan.png",
+  "2-combat-lance-lancee.jpg",
+  "2-combat-lame.jpg",
+  "3-combat-invite.jpg"
+ ],
+ "checks": {
+  "ilotPerchoirDansLaGrille": true,
+  "planDessineSurLIlot": true,
+  "perchoirsDeLIlotSurLePlan": true,
+  "marquesDeLIlotSeulement": true,
+  "perchoirNomme": true,
+  "declenche": true,
+  "lanceUneSeuleFois": true,
+  "refusFauteDeMunition": true,
+  "lameLanceAuSolEstLamesDePoignet": true,
+  "lanceRamassee": true,
+  "lameLanceEnMainEstLaLance": true,
+  "lame22Puis30": true,
+  "degatsAttribues": true,
+  "inviteAbsentePendantLeCombat": true
+ },
+ "errors": [],
+ "hooks": [
+  "profilePatch (missions faites sauf I-MP-08, honneur)",
+  "setHour",
+  "forceWeather",
+  "travel/place (déplacements, distance tenue à Hale, pose sur la lance tombée)",
+  "actor().facing (visée)",
+  "calm (soin sous 60 % de vie ; comptés)",
+  "living().mission.step (pas forcé si le registre n’est pas lu)",
+  "lectures : boss, damageBy, equipment, grille, living, missionState, missionPoint, profile, firstPerson, archipelago, mapTileAt"
+ ],
+ "keys": [
+  "M (carte)",
+  "G (registre)",
+  "F (lancer, tir)",
+  "U (autre arme)",
+  "K maintenu (visée)",
+  "E (lame)"
+ ],
+ "note": "SwiftShader (rendu logiciel) : aucune mesure de performance. Placement et survie assistés : ce n’est pas un combat joué à la main.",
+ "hooksPresent": {
+  "equipment": "function",
+  "damageBy": "function",
+  "grille": "function"
+ },
+ "ilot": {
+  "zone": "NV.1",
+  "terre": "navigator",
+  "pointsDeLaGrille": [
+   {
+    "id": "NV.1-statue",
+    "rubrique": "perchoirs",
+    "label": "Statue du Navigateur",
+    "joue": true,
+    "precis": true,
+    "procedural": false,
+    "x": 42001,
+    "z": 27401
+   },
+   {
+    "id": "NV.1-debarcadere",
+    "rubrique": "extraction",
+    "label": "Débarcadère",
+    "joue": true,
+    "precis": true,
+    "procedural": false,
+    "x": 41411,
+    "z": 27401
+   }
+  ],
+  "attendus": [
+   "NV.1-statue",
+   "NV.1-debarcadere"
+  ],
+  "perchoirsAttendus": [
+   "NV.1-statue"
+  ],
+  "chasseur": {
+   "x": 42004,
+   "z": 27404,
+   "swimming": false,
+   "grounded": true
+  },
+  "ligne": "Perchoir · Statue du Navigateur · 18 m · vue sur Îlot du Navigateur · embuscade prête",
+  "plan": {
+   "island": "navigator",
+   "visible": true,
+   "inViewport": true,
+   "marks": [
+    {
+     "id": "NV.1-statue",
+     "rubrique": "perchoirs",
+     "title": "Statue du Navigateur",
+     "numero": "1",
+     "inside": true,
+     "w": 18
+    },
+    {
+     "id": "NV.1-debarcadere",
+     "rubrique": "extraction",
+     "title": "Débarcadère",
+     "numero": "2",
+     "inside": true,
+     "w": 18
+    }
+   ],
+   "hunter": true,
+   "legend": [
+    "Perchoirs1",
+    "Extractions1"
+   ],
+   "near": [
+    "1Perchoir · Statue du Navigateur · 4 m NO",
+    "2Extraction · Débarcadère · 593 m O"
+   ]
+  }
+ },
+ "registreLuAuPremierG": true,
+ "fight": {
+  "maxHealth": 160,
+  "soins": 11,
+  "depart": {
+   "arme": "combistick",
+   "lances": 1,
+   "multiplicateurLame": 1,
+   "degatsLance": 30,
+   "degatsLames": 22
+  },
+  "lancer": {
+   "arme": "combistick",
+   "essais": [
+    {
+     "essai": 1,
+     "d": 12,
+     "denivele": 0,
+     "lancesAvant": 1,
+     "lancesApres": 0,
+     "projectiles": [
+      "combistick au sol"
+     ],
+     "message": ""
+    },
+    {
+     "essai": 2,
+     "d": 12,
+     "denivele": 0,
+     "lancesAvant": 0,
+     "lancesApres": 0,
+     "projectiles": [
+      "combistick au sol"
+     ],
+     "message": "Énergie, endurance ou munitions insuffisantes."
+    },
+    {
+     "essai": 3,
+     "d": 12,
+     "denivele": 0,
+     "lancesAvant": 0,
+     "lancesApres": 0,
+     "projectiles": [
+      "combistick au sol"
+     ],
+     "message": "Énergie, endurance ou munitions insuffisantes."
+    },
+    {
+     "essai": 4,
+     "d": 12,
+     "denivele": 0,
+     "lancesAvant": 0,
+     "lancesApres": 0,
+     "projectiles": [
+      "combistick au sol"
+     ],
+     "message": "Énergie, endurance ou munitions insuffisantes."
+    },
+    {
+     "essai": 5,
+     "d": 12,
+     "denivele": 0,
+     "lancesAvant": 0,
+     "lancesApres": 0,
+     "projectiles": [
+      "combistick au sol"
+     ],
+     "message": "Énergie, endurance ou munitions insuffisantes."
+    }
+   ],
+   "touches": [
+    30
+   ]
+  },
+  "lanceAuSol": {
+   "x": 16692.4,
+   "z": 2025,
+   "distanceDuChasseur": 11.4
+  },
+  "lameLanceAuSol": {
+   "coups": [
+    {
+     "lances": 0,
+     "lanceA": 4.5
+    },
+    {
+     "lances": 0,
+     "lanceA": 4.5
+    },
+    {
+     "lances": 0,
+     "lanceA": 5.5
+    },
+    {
+     "lances": 0,
+     "lanceA": 5.5
+    },
+    {
+     "lances": 0,
+     "lanceA": 5.5
+    },
+    {
+     "lances": 0,
+     "lanceA": 4.8
+    }
+   ],
+   "touches": [
+    {
+     "key": "E:lance-au-sol",
+     "phase": 0,
+     "corps": 0,
+     "piece": 22,
+     "lame": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "key": "E:lance-au-sol",
+     "phase": 0,
+     "corps": 0,
+     "piece": 22,
+     "lame": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "key": "E:lance-au-sol",
+     "phase": 0,
+     "corps": 0,
+     "piece": 22,
+     "lame": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "key": "E:lance-au-sol",
+     "phase": 0,
+     "corps": 0,
+     "piece": 22,
+     "lame": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "key": "E:lance-au-sol",
+     "phase": 0,
+     "corps": 0,
+     "piece": 22,
+     "lame": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "key": "E:lance-au-sol",
+     "phase": 1,
+     "corps": 0,
+     "piece": 10,
+     "lame": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    }
+   ]
+  },
+  "apresRamassage": {
+   "lances": 1,
+   "projectiles": 0,
+   "arme": "combistick"
+  },
+  "lameLanceEnMain": {
+   "coups": [
+    {
+     "lances": 1,
+     "lanceA": null
+    },
+    {
+     "lances": 1,
+     "lanceA": null
+    },
+    {
+     "lances": 1,
+     "lanceA": null
+    },
+    {
+     "lances": 1,
+     "lanceA": null
+    },
+    {
+     "lances": 1,
+     "lanceA": null
+    },
+    {
+     "lances": 1,
+     "lanceA": null
+    }
+   ],
+   "touches": [
+    {
+     "key": "E:lance-en-main",
+     "phase": 1,
+     "corps": 30,
+     "piece": 0,
+     "lame": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "key": "E:lance-en-main",
+     "phase": 1,
+     "corps": 30,
+     "piece": 0,
+     "lame": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "key": "E:lance-en-main",
+     "phase": 1,
+     "corps": 30,
+     "piece": 0,
+     "lame": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "key": "E:lance-en-main",
+     "phase": 1,
+     "corps": 30,
+     "piece": 0,
+     "lame": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "key": "E:lance-en-main",
+     "phase": 1,
+     "corps": 30,
+     "piece": 0,
+     "lame": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    }
+   ]
+  },
+  "tir": {
+   "arme": "plasma-caster",
+   "reglages": {
+    "cap": {
+     "tirs": [
+      {
+       "d": 11.8,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 2.6,
+       "message": "",
+       "energie": 79
+      },
+      {
+       "d": 11.8,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 1.9,
+       "message": "",
+       "energie": 65
+      },
+      {
+       "d": 11.8,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 0.6,
+       "message": "",
+       "energie": 47
+      },
+      {
+       "d": 11.8,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 3,
+       "message": "",
+       "energie": 31
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 0.7,
+       "message": "",
+       "energie": 17
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": false,
+       "touche": false,
+       "haleBouge": 1.7,
+       "message": "Énergie, endurance ou munitions insuffisantes.",
+       "energie": 28
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 0.7,
+       "message": "",
+       "energie": 12
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": false,
+       "touche": false,
+       "haleBouge": 1.6,
+       "message": "Énergie, endurance ou munitions insuffisantes.",
+       "energie": 24
+      }
+     ],
+     "touches": [],
+     "partis": 6
+    },
+    "visee-K": {
+     "tirs": [
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 4.7,
+       "message": "",
+       "energie": 12
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": false,
+       "touche": false,
+       "haleBouge": 2.1,
+       "message": "Énergie, endurance ou munitions insuffisantes.",
+       "energie": 34
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": true,
+       "haleBouge": 2.1,
+       "message": "",
+       "energie": 24
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 4.2,
+       "message": "",
+       "energie": 14
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": false,
+       "touche": false,
+       "haleBouge": 2.2,
+       "message": "Énergie, endurance ou munitions insuffisantes.",
+       "energie": 34
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": true,
+       "haleBouge": 2.3,
+       "message": "",
+       "energie": 27
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 3.6,
+       "message": "",
+       "energie": 17
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": false,
+       "touche": false,
+       "haleBouge": 1.8,
+       "message": "Énergie, endurance ou munitions insuffisantes.",
+       "energie": 35
+      }
+     ],
+     "touches": [
+      61.7,
+      62.7
+     ],
+     "partis": 5
+    }
+   }
+  },
+  "secondes": 55.8,
+  "invite": {
+   "lecturesPendantLeCombat": 0,
+   "sur": 462
+  },
+  "degatsRecus": {
+   "perdusVusParLaRecette": 1034,
+   "inscritsAuRegistre": 1046,
+   "parSource": {
+    "boss": 388,
+    "froid": 0,
+    "bete": 658,
+    "humain": 0,
+    "chasseur": 0,
+    "chute": 0,
+    "eau": 0,
+    "infestation": 0,
+    "evenement": 0,
+    "suite": 0,
+    "autre": 0
+   },
+   "detail": {
+    "boss:hale": {
+     "amount": 388,
+     "hits": 26
+    },
+    "bete:ours-polaire": {
+     "amount": 658,
+     "hits": 14
+    }
+   },
+   "nonAttribue": 0,
+   "partNonAttribuee": 0
+  },
+  "lame": {
+   "lanceAuSol": [
+    {
+     "degats": 22,
+     "arme": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "degats": 22,
+     "arme": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "degats": 22,
+     "arme": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "degats": 22,
+     "arme": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "degats": 22,
+     "arme": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    },
+    {
+     "degats": 10,
+     "arme": "wristblades",
+     "coup": "light",
+     "combo": 0,
+     "lances": 0
+    }
+   ],
+   "lanceEnMain": [
+    {
+     "degats": 30,
+     "arme": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "degats": 30,
+     "arme": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "degats": 30,
+     "arme": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "degats": 30,
+     "arme": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    },
+    {
+     "degats": 30,
+     "arme": "combistick",
+     "coup": "light",
+     "combo": 0,
+     "lances": 1
+    }
+   ]
+  }
+ },
+ "log": [
+  "Le motoneige et traîneau s’arrête.",
+  "La station · Détruire le terminal, ou attendre sans bouger.",
+  "La station · Le chercheur choisit lui-même d'effacer les images.",
+  "Signalé : alerte 2",
+  "Le conducteur du motoneige et traîneau prend peur et accélère.",
+  "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier.",
+  "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule.",
+  "Scène I-SC-09 · La chasse de Hale",
+  "Une présence rôde : Roi-des-Glaces.",
+  "Roi-des-Glaces, une ruse : piste avec patience dans la neige",
+  "Augustin Hale · Le chasseur : Hale porte un masque yautja volé : il voit votre camouflage. Détruisez l'arme de son épaule.",
+  "Hale : « Toute ma vie, j'ai attendu ce moment. Ne me déçois pas. »",
+  "Roi-des-Glaces touché",
+  "Roi-des-Glaces, une ruse : recule quand il saigne pour revenir plus tard",
+  "Un ours polaire a flairé le sang et remonte votre piste."
+ ],
+ "finishedAt": "2026-12-20T03:42:10.459Z",
+ "passed": 14,
+ "failed": 0,
+ "ok": true
+}

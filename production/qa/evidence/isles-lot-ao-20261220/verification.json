@@ -1,0 +1,707 @@
+{
+ "story": "ISLES-LOT-AO",
+ "mode": "après (sources de la branche)",
+ "startedAt": "2026-12-20T02:16:26.463Z",
+ "viewport": "960x540@1",
+ "shots": [
+  "1-radio-avant-g.jpg",
+  "1-radio-apres-g.jpg",
+  "2-combat-tir.jpg",
+  "2-combat-phase-0.jpg",
+  "2-combat-phase-1.jpg",
+  "3-hale-a-terre.jpg",
+  "4-chute.jpg",
+  "5-releve.jpg",
+  "6-avant-g.jpg",
+  "7-choix-argos.jpg"
+ ],
+ "checks": {
+  "registreLuAuPremierG": true,
+  "declenche": true,
+  "haleATerre": true,
+  "aucunChoixSansTouche": true,
+  "missionOuverteAvantLeChoix": true,
+  "gSansEffetATerre": true,
+  "releveLoinSansChoix": true,
+  "missionOuverteApresLaChute": true,
+  "choixLu": true,
+  "missionOuverteJusteAvantG": true,
+  "missionCloseApresLeChoix": true
+ },
+ "errors": [],
+ "hooks": [
+  "profilePatch (missions faites sauf I-MP-08, honneur)",
+  "setHour",
+  "forceWeather",
+  "travel/place (déplacements, distance tenue à Hale, retour près de Hale)",
+  "actor().facing (visée)",
+  "calm (soin sous 60 % de vie, relève pendant le combat ; comptés)",
+  "hurtHunter (laisse 1 point de vie avant la chute ; la chute vient du jeu)",
+  "lectures : boss, bossChoice, damageBy, heat, living, missionState, missionPoint, profile, firstPerson"
+ ],
+ "keys": [
+  "G (registre)",
+  "F (tir)",
+  "K maintenu (visée, variante B)",
+  "E (lame)",
+  "clic « se relever » de la vue de chute",
+  "G (ARGOS)"
+ ],
+ "note": "SwiftShader (rendu logiciel) : aucune mesure de performance. Placement et survie assistés : ce n’est pas un combat joué à la main.",
+ "hooksPresent": {
+  "bossChoice": "function",
+  "damageBy": "function",
+  "hurtHunter": "function"
+ },
+ "radio": {
+  "essais": [
+   {
+    "essai": 1,
+    "decalage": [
+     0,
+     0
+    ],
+    "pasAvant": 1,
+    "pas": 2,
+    "agrippe": false,
+    "journal": [
+     "Le conducteur du motoneige et traîneau prend peur et accélère.",
+     "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier.",
+     "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule."
+    ]
+   }
+  ],
+  "vehicules": [
+   {
+    "kind": "motoneige",
+    "d": 0.9,
+    "portee": 7.5
+   }
+  ],
+  "premierGLitLeRegistre": true,
+  "vehiculeAPortee": true
+ },
+ "fight": {
+  "maxHealth": 160,
+  "tirs": {
+   "A-12m-cap": {
+    "tirs": 8,
+    "touches": 1,
+    "d": [
+     150,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "haleBouge": [
+     1.7,
+     1.2,
+     0.9,
+     1.3,
+     1.1,
+     1.1,
+     1.2,
+     0.9
+    ],
+    "degats": [
+     30
+    ]
+   },
+   "B-12m-visee-K": {
+    "tirs": 8,
+    "touches": 0,
+    "d": [
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "haleBouge": [
+     1.5,
+     1.3,
+     0.3,
+     1.1,
+     1.7,
+     1.3,
+     1.2,
+     0.4
+    ],
+    "degats": []
+   },
+   "C-5m-cap": {
+    "tirs": 8,
+    "touches": 0,
+    "d": [
+     12,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "haleBouge": [
+     1.4,
+     1.4,
+     1.1,
+     1.3,
+     0.6,
+     1.2,
+     1.1,
+     0.4
+    ],
+    "degats": []
+   },
+   "D-12m-cap-suivi": {
+    "tirs": 8,
+    "touches": 0,
+    "d": [
+     5,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "haleBouge": [
+     1.2,
+     1.4,
+     0.8,
+     1.3,
+     1.3,
+     1.2,
+     1.4,
+     0
+    ],
+    "degats": []
+   }
+  },
+  "coups": 23,
+  "soins": 21,
+  "chutes": 0,
+  "reprises": 0,
+  "secondes": 53.2,
+  "indiceEpreuveVu": {
+   "lectures": 192,
+   "sur": 438
+  },
+  "coupsRecus": [
+   {
+    "t": 10.461,
+    "key": "F:A-12m-cap",
+    "phase": 0,
+    "corps": 0,
+    "piece": 30
+   },
+   {
+    "t": 48.066,
+    "key": "E",
+    "phase": 0,
+    "corps": 0,
+    "piece": 22
+   },
+   {
+    "t": 48.84,
+    "key": "E",
+    "phase": 0,
+    "corps": 0,
+    "piece": 22
+   },
+   {
+    "t": 49.68,
+    "key": "E",
+    "phase": 0,
+    "corps": 0,
+    "piece": 22
+   },
+   {
+    "t": 50.155,
+    "key": "E",
+    "phase": 0,
+    "corps": 0,
+    "piece": 22
+   },
+   {
+    "t": 50.666,
+    "key": "E",
+    "phase": 0,
+    "corps": 0,
+    "piece": 22
+   },
+   {
+    "t": 51.312,
+    "key": "E",
+    "phase": 1,
+    "corps": 0,
+    "piece": 10
+   },
+   {
+    "t": 52.59,
+    "key": "E",
+    "phase": 1,
+    "corps": 22,
+    "piece": 0
+   },
+   {
+    "t": 53.195,
+    "key": "E",
+    "phase": 1,
+    "corps": 22,
+    "piece": 0
+   },
+   {
+    "t": 53.679,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 54.291,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 54.812,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 55.319,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 56.145,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 56.83,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 57.347,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 58.043,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 58.563,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 59.767,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 60.433,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 61.108,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 61.621,
+    "key": "E",
+    "phase": 1,
+    "corps": 30,
+    "piece": 0
+   },
+   {
+    "t": 62.145,
+    "key": "E",
+    "phase": 2,
+    "corps": 16,
+    "piece": 0
+   }
+  ],
+  "lame": {
+   "coups": 23,
+   "touches": 22,
+   "parDegat": {
+    "phase 0 · arme d’épaule 22": 5,
+    "phase 1 · arme d’épaule 10": 1,
+    "phase 1 · corps 22": 2,
+    "phase 1 · corps 30": 13,
+    "phase 2 · corps 16": 1
+   }
+  },
+  "degatsRecus": {
+   "total": 1932,
+   "registre": {
+    "ledger": {
+     "total": 428,
+     "by": {
+      "boss": 428,
+      "froid": 0,
+      "autre": 0
+     }
+    },
+    "shares": {
+     "boss": {
+      "amount": 428,
+      "share": 0.22153209109730848
+     },
+     "froid": {
+      "amount": 0,
+      "share": 0
+     },
+     "autre": {
+      "amount": 1504,
+      "share": 0.7784679089026915
+     }
+    }
+   },
+   "registreAvantCombat": {
+    "total": 0,
+    "by": {
+     "boss": 0,
+     "froid": 0,
+     "autre": 0
+    }
+   },
+   "chaleur": 31.96000000000216
+  }
+ },
+ "vue": {
+  "mode": "isometric",
+  "yaw": 0,
+  "pitch": 0
+ },
+ "aTerre": {
+  "boss": {
+   "status": "awaitingChoice",
+   "phase": 2,
+   "health": 150,
+   "parts": {
+    "shoulderGun": 0
+   },
+   "x": 16691.954620874247,
+   "y": 12,
+   "z": 2023.5764963517695
+  },
+  "choice": null,
+  "carriedAway": false,
+  "deadFor": 0,
+  "mission": {
+   "id": "I-MP-08",
+   "step": 3,
+   "seconds": 0,
+   "anchor": {
+    "x": 23965,
+    "y": 261,
+    "z": 1673
+   },
+   "lost": [],
+   "spared": false
+  },
+  "profile": null,
+  "hp": 160,
+  "riding": false,
+  "x": 16690.549626917953,
+  "z": 2023.707424674868,
+  "heat": 29.300000000002218,
+  "honor": 999999
+ },
+ "chute": {
+  "tombe": true,
+  "tombeParLeJeu": true,
+  "pendantLaChute": {
+   "boss": {
+    "status": "awaitingChoice",
+    "phase": 2,
+    "health": 150,
+    "parts": {
+     "shoulderGun": 0
+    },
+    "x": 16691.954620874247,
+    "y": 12,
+    "z": 2023.5764963517695
+   },
+   "choice": null,
+   "carriedAway": false,
+   "deadFor": 1.8000000000000043,
+   "mission": {
+    "id": "I-MP-08",
+    "step": 3,
+    "seconds": 0,
+    "anchor": {
+     "x": 23965,
+     "y": 261,
+     "z": 1673
+    },
+    "lost": [],
+    "spared": false
+   },
+   "profile": null,
+   "hp": -46,
+   "riding": false,
+   "x": 16690.549626917953,
+   "z": 2023.707424674868,
+   "heat": 26.640000000002274,
+   "honor": 999999
+  },
+  "gATerre": null,
+  "boutonRelever": 1,
+  "releve": {
+   "boss": {
+    "status": "awaitingChoice",
+    "phase": 2,
+    "health": 150,
+    "parts": {
+     "shoulderGun": 0
+    },
+    "x": 16691.954620874247,
+    "y": 12,
+    "z": 2023.5764963517695
+   },
+   "choice": null,
+   "carriedAway": true,
+   "deadFor": 0,
+   "mission": {
+    "id": "I-MP-08",
+    "step": 3,
+    "seconds": 0,
+    "anchor": {
+     "x": 23965,
+     "y": 261,
+     "z": 1673
+    },
+    "lost": [],
+    "spared": false
+   },
+   "profile": null,
+   "hp": 160,
+   "riding": false,
+   "x": 32051,
+   "z": 43219,
+   "heat": 25.100000000002307,
+   "honor": 999999
+  },
+  "distanceDeHale": 43965.5,
+  "leaveMeters": 80,
+  "choixFaitSansLeJoueur": false,
+  "missionCloseSansChoixDuJoueur": false
+ },
+ "avantG": {
+  "boss": {
+   "status": "awaitingChoice",
+   "phase": 2,
+   "health": 150,
+   "parts": {
+    "shoulderGun": 0
+   },
+   "x": 16691.954620874247,
+   "y": 12,
+   "z": 2023.5764963517695
+  },
+  "choice": null,
+  "carriedAway": false,
+  "deadFor": 0,
+  "mission": {
+   "id": "I-MP-08",
+   "step": 3,
+   "seconds": 0,
+   "anchor": {
+    "x": 23965,
+    "y": 261,
+    "z": 1673
+   },
+   "lost": [],
+   "spared": false
+  },
+  "profile": null,
+  "hp": 113,
+  "riding": false,
+  "x": 16690.454620874247,
+  "z": 2023.5764963517695,
+  "heat": 23.000000000002352,
+  "honor": 999999
+ },
+ "vehiculesPresDeHale": [],
+ "apresG": {
+  "boss": null,
+  "choice": "argos",
+  "carriedAway": false,
+  "deadFor": 0,
+  "mission": {
+   "id": null,
+   "step": 0,
+   "seconds": 0,
+   "anchor": null,
+   "lost": [],
+   "spared": false
+  },
+  "profile": "done",
+  "hp": 66,
+  "riding": false,
+  "x": 16690.454620874247,
+  "z": 2023.5764963517695,
+  "heat": 20.040000000002415,
+  "honor": 1005999
+ },
+ "choix": {
+  "touche": "G",
+  "choix": "argos",
+  "agrippe": false,
+  "honneurAvant": 999999,
+  "honneurApres": 1005999,
+  "journal": [
+   "Le cordon d'ARGOS recule : Grayhaven, Blackrock, Ironhook s'ouvrent.",
+   "Mission accomplie : La chasse de Hale · honneur + 6000 (1 objectif tenu)",
+   "Chasse close : La chasse de Hale · 1 min, plus courte que prévu.",
+   "Scène I-SC-10 · Les trois fins — ARGOS"
+  ]
+ },
+ "transitions": [
+  {
+   "t": 0.149,
+   "hp": 160,
+   "boss": null,
+   "part": null,
+   "status": "absent",
+   "choice": null,
+   "mission": null,
+   "step": 1,
+   "fallen": false
+  },
+  {
+   "t": 2.582,
+   "hp": 160,
+   "boss": null,
+   "part": null,
+   "status": "absent",
+   "choice": null,
+   "mission": null,
+   "step": 2,
+   "fallen": false
+  },
+  {
+   "t": 5.556,
+   "hp": 160,
+   "boss": 600,
+   "part": 150,
+   "status": "fighting",
+   "choice": null,
+   "mission": null,
+   "step": 2,
+   "fallen": false
+  },
+  {
+   "t": 62.145,
+   "hp": 160,
+   "boss": 150,
+   "part": 0,
+   "status": "awaitingChoice",
+   "choice": null,
+   "mission": null,
+   "step": 3,
+   "fallen": false
+  },
+  {
+   "t": 65.732,
+   "hp": -46,
+   "boss": 150,
+   "part": 0,
+   "status": "awaitingChoice",
+   "choice": null,
+   "mission": null,
+   "step": 3,
+   "fallen": true
+  },
+  {
+   "t": 68.382,
+   "hp": 160,
+   "boss": 150,
+   "part": 0,
+   "status": "awaitingChoice",
+   "choice": null,
+   "mission": null,
+   "step": 3,
+   "fallen": false
+  },
+  {
+   "t": 73.665,
+   "hp": 113,
+   "boss": null,
+   "part": null,
+   "status": "absent",
+   "choice": "argos",
+   "mission": "done",
+   "step": 0,
+   "fallen": false
+  }
+ ],
+ "log": [
+  "La station · Détruire le terminal, ou attendre sans bouger.",
+  "La station · Le chercheur choisit lui-même d'effacer les images.",
+  "Radio des Îles : un corps a été retrouvé sans arme à la main. Les anciens du clan parlent d’un banni, Thar-Kesh.",
+  "Signalé : alerte 2",
+  "Le conducteur du motoneige et traîneau prend peur et accélère.",
+  "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier.",
+  "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule.",
+  "Une présence rôde : Roi-des-Glaces.",
+  "Roi-des-Glaces, une ruse : piste avec patience dans la neige",
+  "Augustin Hale · Le chasseur : Hale porte un masque yautja volé : il voit votre camouflage. Détruisez l'arme de son épaule.",
+  "Hale : « Toute ma vie, j'ai attendu ce moment. Ne me déçois pas. »",
+  "Augustin Hale · Le vieil homme : L'armure tombe. Un vieil homme, seul dans la neige, sans arme.",
+  "Hale : « Fais-le. Prends-moi. Mets-moi dans ta collection… »",
+  "Hale à terre : E l’achever · G appeler ARGOS · s’éloigner le laisse au froid.",
+  "Hale est à terre, sans arme. L'achever, le laisser au froid, ou le laisser à ARGOS.",
+  "Relève au dernier repaire. Ta chute n’a jamais eu lieu. Le trophée porté est perdu.",
+  "Le chasseur tombe. Il se relève au repaire : point d'arrivée.",
+  "Roi-des-Glaces s’est échappé : il s’en souviendra.",
+  "Un harpie féroce a flairé le sang et remonte votre piste.",
+  "Le cordon d'ARGOS recule : Grayhaven, Blackrock, Ironhook s'ouvrent.",
+  "Mission accomplie : La chasse de Hale · honneur + 6000 (1 objectif tenu)",
+  "Chasse close : La chasse de Hale · 1 min, plus courte que prévu.",
+  "Scène I-SC-10 · Les trois fins — ARGOS"
+ ],
+ "finishedAt": "2026-12-20T02:18:01.431Z",
+ "ok": true,
+ "retouche": "clé `epreuveNonProposeePendantLeCombat` retirée du rapport après le passage : elle valait toujours vrai (aucune assertion) ; la mesure est `fight.indiceEpreuveVu`."
+}

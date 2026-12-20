@@ -1,0 +1,77 @@
+{
+  "story": "ISLES-LOT-AI",
+  "startedAt": "2026-12-19T20:49:41.101Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "alarme": {
+      "shots": [
+        "1-alarme-sonnee.jpg"
+      ],
+      "checks": {
+        "sonne": true,
+        "delaiTenu": true,
+        "alertePlusUnCran": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "grille (lecture)",
+        "people (lecture)",
+        "alert (lecture)"
+      ],
+      "tries": [
+        {
+          "point": "hc-chenil",
+          "label": "Chiens du chenil",
+          "dedans": true,
+          "distance": 17.2,
+          "near": 0,
+          "nearArmed": 0
+        },
+        {
+          "point": "hc-cameras",
+          "label": "Caméras du portail, reliées à la salle de contrôle du manoir",
+          "dedans": true,
+          "distance": 17.2,
+          "near": 7,
+          "nearArmed": 3,
+          "before": 0,
+          "lines": [
+            "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1"
+          ],
+          "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+          "levelAtRing": 1,
+          "seeingAtRing": 1
+        }
+      ],
+      "candidates": [
+        "hc-chenil",
+        "hc-cameras"
+      ],
+      "point": "hc-cameras",
+      "before": 0,
+      "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+      "rungLevel": 1,
+      "levelAfter": 1,
+      "hud": "Bio-mask · alarme · Caméras du portail, reliées à la salle de contrôle du manoir · être vu ici monte l’alerte de 1",
+      "rings": [
+        {
+          "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+          "at": 312.6499999999885
+        },
+        {
+          "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 3",
+          "at": 324.86666666664405
+        }
+      ],
+      "secondsBetweenRings": 12.2,
+      "levelEnd": 3,
+      "ok": true
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-19T20:50:21.193Z"
+}

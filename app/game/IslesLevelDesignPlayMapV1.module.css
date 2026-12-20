@@ -1,0 +1,42 @@
+/* Lot AM: the plan of the island beside the map of the archipelago (IslesLevelDesignPlayMapV1.tsx). Tokens of the Bio-mask
+   HUD (--ih-*, defined on .play in IslesModeV1.module.css), with fallbacks. Tones: one per kind of mark of the grid. */
+.plan{--gc-perchoir:var(--ih-ink,#eef4ef);--gc-alarme:var(--ih-accent,#ff6a3d);--gc-traversee:var(--ih-cyan,#7fe3ff);--gc-extraction:#b48cff;
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);box-sizing:border-box;
+  width:clamp(168px,calc((100vw - min(80vh,100vw - 32px)) / 2 - 20px),248px);max-height:calc(100% - 24px);overflow:hidden;
+  display:grid;gap:6px;padding:8px;border-left:2px solid var(--ih-accent,#ff6a3d);background:var(--ih-surface-strong,rgba(5,9,8,.9));
+  color:var(--ih-ink,#eef4ef);font:600 var(--ih-text-xs,.6875rem)/1.3 var(--ih-font-ui,system-ui,sans-serif);letter-spacing:.03em;pointer-events:none}
+.title{margin:0;font:700 var(--ih-text-xs,.6875rem)/1 var(--ih-font-mono,ui-monospace,monospace);letter-spacing:.18em;text-transform:uppercase;color:var(--ih-ink-dim,#b7c6bd)}
+.frame{position:relative;aspect-ratio:1;overflow:hidden;background:#07100d;box-shadow:inset 0 0 0 1px var(--ih-line-strong,rgba(238,244,239,.32))}
+.ground{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.5;filter:saturate(.55) brightness(.75)}
+.lines{position:absolute;inset:0;width:100%;height:100%}
+.lines polyline{fill:none;stroke:var(--gc-traversee);stroke-width:1.2;stroke-dasharray:3 2.5;opacity:.8;vector-effect:non-scaling-stroke}
+.anchor{position:absolute;width:3px;height:3px;transform:translate(-50%,-50%) rotate(45deg);background:var(--ih-ink-faint,#7f8f87);opacity:.7}
+.mark{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);display:grid;place-items:center;background:rgba(3,6,5,.78);box-shadow:0 0 0 1px currentColor}
+.mark[data-off]{opacity:.45}
+/* Lot AQ: a mark outside the frame, hung on its edge: dashed outline, its distance written toward the inside of the frame. */
+.mark[data-hors]{box-shadow:none;outline:1px dashed currentColor;outline-offset:0}
+.mark[data-hors] em{position:absolute;top:50%;transform:translateY(-50%);padding:1px 3px;white-space:nowrap;background:rgba(3,6,5,.78);font:700 9px/1 var(--ih-font-mono,ui-monospace,monospace);font-style:normal}
+.mark[data-hors][data-cote=ouest] em{left:calc(100% + 9px)}
+.mark[data-hors][data-cote=est] em{right:calc(100% + 3px)}
+.mark b{position:absolute;right:-7px;top:-7px;min-width:11px;height:11px;display:grid;place-items:center;background:currentColor;font:700 9px/1 var(--ih-font-mono,ui-monospace,monospace)}
+.mark b,.near li b{-webkit-text-fill-color:#07100d}
+.glyph{width:14px;height:14px;display:block}
+.glyph path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.plan [data-tone=perchoir]{color:var(--gc-perchoir)}
+.plan [data-tone=alarme]{color:var(--gc-alarme)}
+.plan [data-tone=traversee]{color:var(--gc-traversee)}
+.plan [data-tone=extraction]{color:var(--gc-extraction)}
+.hunter{position:absolute;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);box-sizing:border-box;border:2px solid var(--cloak,#8fe6c2);background:rgba(3,6,5,.6);box-shadow:0 0 6px var(--cloak,#8fe6c2)}
+.hunter[data-out]{border-style:dashed;opacity:.7}
+.legend,.near{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.legend{grid-template-columns:1fr 1fr;gap:3px 8px}
+.legend li{display:flex;align-items:center;gap:5px}
+.legend li span{color:var(--ih-ink,#eef4ef)}
+.legend em{margin-left:auto;font:400 var(--ih-text-xs,.6875rem)/1 var(--ih-font-mono,ui-monospace,monospace);color:var(--ih-ink-dim,#b7c6bd)}
+.near{padding-top:5px;border-top:1px solid var(--ih-line,rgba(238,244,239,.14))}
+.near li{display:grid;grid-template-columns:13px 1fr;gap:5px;align-items:start}
+.near li b{height:13px;display:grid;place-items:center;background:currentColor;font:700 9px/1 var(--ih-font-mono,ui-monospace,monospace)}
+.near li span{color:var(--ih-ink,#eef4ef);font-weight:500}
+.empty{margin:0;color:var(--ih-ink-dim,#b7c6bd)}
+@media(max-aspect-ratio:5/4){.plan{position:relative;left:auto;top:auto;transform:none;width:min(80vh,calc(100vw - 32px));grid-template-columns:120px 1fr;justify-self:center}
+  .title{grid-column:1/-1}.frame{grid-row:span 2}}

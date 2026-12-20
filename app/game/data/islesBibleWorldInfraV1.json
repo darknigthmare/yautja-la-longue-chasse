@@ -82,6 +82,7 @@
    {"zone": "B.1", "bible": "prison de Blackrock", "status": "done", "place": "blackrock-prison"},
    {"zone": "14.2", "bible": "lodge Halcyon ; repaire dans la cave", "status": "done", "place": "halcyon-lodge", "gap": "le lodge existe, sa cave (repaire) n’a pas de palier à −4 m : à ajouter au plan du lodge"},
    {"zone": "8.1", "bible": "manoir de Halcyon Cay", "status": "done", "place": "halcyon-manor"},
+   {"zone": "8.3", "bible": "aven de la jungle privée, repaire de Halcyon Cay", "status": "todo", "generator": "cave", "spec": "lot AC : puits sous un figuier étrangleur, salle de calcaire, niche du repaire, vasque d’eau douce à −4 m ; entrée 8.3-aven ; pas d’aire pour le vaisseau"},
    {"zone": "7.3", "bible": "crypte de la vieille église, repaire de Highland Isle", "status": "new", "place": "highland-crypt"},
    {"zone": "11.4", "bible": "citerne antique, repaire de Solana", "status": "new", "place": "solana-cistern"},
    {"zone": "1N.5", "bible": "cave de la station-service, repaire de Grayhaven", "status": "new", "place": "grayhaven-cellar"},

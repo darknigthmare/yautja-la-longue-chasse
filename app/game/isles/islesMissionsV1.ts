@@ -363,3 +363,15 @@ export function islesMissionLegendaryV1(rules: IslesMissionsRulesV1, state: Isle
   const step = rules.list.find(item => item.id === state.id)?.steps[state.step];
   return step?.kind === "legendary" ? step.legendary : null;
 }
+
+/** ISLES-LOT-AB: whether a beast killed on `island` is the one the step under way asks for — the legendary of a `legendary`
+ * step, or a beast of the species of a `prey` step on the island of the mission. The side missions of the Bible use it to
+ * leave such a kill out of an objective like « Aucun animal tué par vous » (I-AN-01, `objective.ignore`). */
+export function islesMissionWantsBeastV1(rules: IslesMissionsRulesV1, state: IslesMissionStateV1,
+  beast: {species?: string | null; legendary?: string | null; island?: string | null}): boolean {
+  const mission = rules.list.find(item => item.id === state.id), step = mission?.steps[state.step];
+  if (!mission || !step) return false;
+  if (step.kind === "legendary") return !!beast.legendary && beast.legendary === step.legendary;
+  if (step.kind === "prey") return !!beast.species && beast.species === step.species && beast.island === mission.island;
+  return false;
+}

@@ -1,0 +1,683 @@
+{
+  "story": "ISLES-LOT-AM",
+  "startedAt": "2026-12-20T01:07:36.322Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "carte": {
+      "shots": [
+        "1-carte-halcyon.jpg",
+        "1-carte-halcyon-plan.png",
+        "1-carte-halcyon-alarme.jpg",
+        "1-carte-halcyon-alarme-plan.png",
+        "1-carte-verdant.jpg",
+        "1-carte-verdant-plan.png"
+      ],
+      "checks": {
+        "planOuvert": true,
+        "marquesEcrites": true,
+        "riendAutreSansLecture": true,
+        "glypheParRubrique": true,
+        "glyphesLisibles": true,
+        "dansLeCadre": true,
+        "aucunRecouvrement": true,
+        "legende": true,
+        "prochesNommees": true,
+        "horsDeLaCarteDeLArchipel": true,
+        "chasseurAuPlan": true,
+        "alarmeInconnueAvantLecture": true,
+        "alarmeAuPlanSelonLeMasque": true,
+        "aucunRecouvrementAvecAlarme": true,
+        "alarmeGardeeEnMemoire": true,
+        "planDeLIleSeulement": true,
+        "verdantSansRecouvrement": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "grille (lecture)"
+      ],
+      "ligne": "Extraction · Bateau privé vers Verdant · Y : appeler le vaisseau",
+      "halcyon": {
+        "island": "halcyon-cay",
+        "visible": true,
+        "plan": {
+          "x": 12,
+          "y": 47,
+          "w": 244,
+          "h": 446
+        },
+        "frame": {
+          "x": 22,
+          "y": 72,
+          "w": 226,
+          "h": 226
+        },
+        "archipelago": {
+          "x": 264,
+          "y": 46,
+          "w": 432,
+          "h": 432
+        },
+        "overlaps": false,
+        "inViewport": true,
+        "marks": [
+          {
+            "id": "8.1-belvedere",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Belvédère de la butte",
+            "numero": null,
+            "cx": 134.25,
+            "cy": 182.8203125,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "8.3-passerelle",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Passerelle de la fosse",
+            "numero": null,
+            "cx": 169.9375,
+            "cy": 190.3203125,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "8.4-fanal",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Fanal de l’embarcadère",
+            "numero": "2",
+            "cx": 42.671875,
+            "cy": 179.1171875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "hc-toits",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Toits du manoir",
+            "numero": null,
+            "cx": 108.328125,
+            "cy": 192.0859375,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "hc-corniche-haut",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Corniche nord",
+            "numero": null,
+            "cx": 115.265625,
+            "cy": 162.4453125,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "hc-pavillons",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Toits des pavillons d’invités",
+            "numero": "4",
+            "cx": 80.546875,
+            "cy": 204.1171875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "hc-corniche",
+            "rubrique": "traversees",
+            "tone": "traversee",
+            "title": "Sentier de la corniche nord, de l’embarcadère au-dessus du parc",
+            "numero": "3",
+            "cx": 59.375,
+            "cy": 200.1171875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(127, 227, 255)",
+            "path": "M1.8 12.5 L6 5 L9.6 10 L14.2 3 M11.4 3 H14.2 V5.8",
+            "inside": true
+          },
+          {
+            "id": "halcyon-aven",
+            "rubrique": "extraction",
+            "tone": "extraction",
+            "title": "L’aven sous le figuier de la jungle privée",
+            "numero": null,
+            "cx": 157.828125,
+            "cy": 206.5859375,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(180, 140, 255)",
+            "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+            "inside": true
+          },
+          {
+            "id": "hc-bateau",
+            "rubrique": "extraction",
+            "tone": "extraction",
+            "title": "Bateau privé vers Verdant",
+            "numero": "1",
+            "cx": 37.578125,
+            "cy": 200.1796875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(180, 140, 255)",
+            "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+            "inside": true
+          },
+          {
+            "id": "hc-nage",
+            "rubrique": "extraction",
+            "tone": "extraction",
+            "title": "Plage privée, vers Verdant",
+            "numero": null,
+            "cx": 232.40625,
+            "cy": 207.2734375,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(180, 140, 255)",
+            "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+            "inside": true
+          }
+        ],
+        "hunter": {
+          "cx": 37.859375,
+          "cy": 181.2421875
+        },
+        "legend": [
+          {
+            "tone": "perchoir",
+            "text": "Perchoirs6",
+            "px": 11
+          },
+          {
+            "tone": "traversee",
+            "text": "Traversées1",
+            "px": 11
+          },
+          {
+            "tone": "extraction",
+            "text": "Extractions3",
+            "px": 11
+          }
+        ],
+        "near": [
+          {
+            "tone": "extraction",
+            "text": "1Extraction · Bateau privé vers Verdant · 8 m NO",
+            "clipped": false
+          },
+          {
+            "tone": "perchoir",
+            "text": "2Perchoir · Fanal de l’embarcadère · 114 m NE",
+            "clipped": false
+          },
+          {
+            "tone": "traversee",
+            "text": "3Traversée · Sentier de la corniche nord, de l’embarcadère au-dessus du parc · 767 m E",
+            "clipped": false
+          },
+          {
+            "tone": "perchoir",
+            "text": "4Perchoir · Toits des pavillons d’invités · 1 km SE",
+            "clipped": false
+          }
+        ],
+        "clippedBottom": false
+      },
+      "attendu": [
+        "8.1-belvedere",
+        "8.3-passerelle",
+        "8.4-fanal",
+        "hc-toits",
+        "hc-corniche-haut",
+        "hc-pavillons",
+        "halcyon-aven",
+        "hc-bateau",
+        "hc-nage"
+      ],
+      "ecartMinPx": 20.3,
+      "alarme": {
+        "id": "hc-chenil",
+        "avant": false,
+        "ici": {
+          "id": "hc-chenil",
+          "label": "Chiens du chenil",
+          "distance": 70,
+          "dedans": false,
+          "cran": 1
+        },
+        "ligne": "Bio-mask · alarme à 70 m · Chiens du chenil",
+        "masquePorte": true,
+        "plan": {
+          "island": "halcyon-cay",
+          "visible": true,
+          "plan": {
+            "x": 12,
+            "y": 61,
+            "w": 244,
+            "h": 418
+          },
+          "frame": {
+            "x": 22,
+            "y": 86,
+            "w": 226,
+            "h": 226
+          },
+          "archipelago": {
+            "x": 264,
+            "y": 46,
+            "w": 432,
+            "h": 432
+          },
+          "overlaps": false,
+          "inViewport": true,
+          "marks": [
+            {
+              "id": "8.1-belvedere",
+              "rubrique": "perchoirs",
+              "tone": "perchoir",
+              "title": "Belvédère de la butte",
+              "numero": null,
+              "cx": 134.25,
+              "cy": 197.1171875,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(238, 244, 239)",
+              "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+              "inside": true
+            },
+            {
+              "id": "8.3-passerelle",
+              "rubrique": "perchoirs",
+              "tone": "perchoir",
+              "title": "Passerelle de la fosse",
+              "numero": null,
+              "cx": 169.9375,
+              "cy": 204.6171875,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(238, 244, 239)",
+              "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+              "inside": true
+            },
+            {
+              "id": "8.4-fanal",
+              "rubrique": "perchoirs",
+              "tone": "perchoir",
+              "title": "Fanal de l’embarcadère",
+              "numero": null,
+              "cx": 42.671875,
+              "cy": 193.4140625,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(238, 244, 239)",
+              "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+              "inside": true
+            },
+            {
+              "id": "hc-toits",
+              "rubrique": "perchoirs",
+              "tone": "perchoir",
+              "title": "Toits du manoir",
+              "numero": "4",
+              "cx": 108.328125,
+              "cy": 206.3828125,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(238, 244, 239)",
+              "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+              "inside": true
+            },
+            {
+              "id": "hc-corniche-haut",
+              "rubrique": "perchoirs",
+              "tone": "perchoir",
+              "title": "Corniche nord",
+              "numero": null,
+              "cx": 115.265625,
+              "cy": 176.7421875,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(238, 244, 239)",
+              "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+              "inside": true
+            },
+            {
+              "id": "hc-pavillons",
+              "rubrique": "perchoirs",
+              "tone": "perchoir",
+              "title": "Toits des pavillons d’invités",
+              "numero": "2",
+              "cx": 80.546875,
+              "cy": 218.4140625,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(238, 244, 239)",
+              "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+              "inside": true
+            },
+            {
+              "id": "hc-chenil",
+              "rubrique": "alarmes",
+              "tone": "alarme",
+              "title": "Chiens du chenil",
+              "numero": "1",
+              "cx": 63.1875,
+              "cy": 210.0859375,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(255, 106, 61)",
+              "path": "M4 2.5 V11 M8 2.5 V13.5 M12 2.5 V11 M1.8 6.2 L14.2 9.6",
+              "inside": true
+            },
+            {
+              "id": "hc-cameras",
+              "rubrique": "alarmes",
+              "tone": "alarme",
+              "title": "Caméras du portail, reliées à la salle de contrôle du manoir",
+              "numero": null,
+              "cx": 121.90625,
+              "cy": 219.9609375,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(255, 106, 61)",
+              "path": "M4 2.5 V11 M8 2.5 V13.5 M12 2.5 V11 M1.8 6.2 L14.2 9.6",
+              "inside": true
+            },
+            {
+              "id": "hc-corniche",
+              "rubrique": "traversees",
+              "tone": "traversee",
+              "title": "Sentier de la corniche nord, de l’embarcadère au-dessus du parc",
+              "numero": "3",
+              "cx": 72.953125,
+              "cy": 181.6171875,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(127, 227, 255)",
+              "path": "M1.8 12.5 L6 5 L9.6 10 L14.2 3 M11.4 3 H14.2 V5.8",
+              "inside": true
+            },
+            {
+              "id": "halcyon-aven",
+              "rubrique": "extraction",
+              "tone": "extraction",
+              "title": "L’aven sous le figuier de la jungle privée",
+              "numero": null,
+              "cx": 157.828125,
+              "cy": 220.8828125,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(180, 140, 255)",
+              "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+              "inside": true
+            },
+            {
+              "id": "hc-bateau",
+              "rubrique": "extraction",
+              "tone": "extraction",
+              "title": "Bateau privé vers Verdant",
+              "numero": null,
+              "cx": 37.578125,
+              "cy": 214.4765625,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(180, 140, 255)",
+              "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+              "inside": true
+            },
+            {
+              "id": "hc-nage",
+              "rubrique": "extraction",
+              "tone": "extraction",
+              "title": "Plage privée, vers Verdant",
+              "numero": null,
+              "cx": 232.40625,
+              "cy": 221.5703125,
+              "w": 18,
+              "glyph": 14,
+              "color": "rgb(180, 140, 255)",
+              "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+              "inside": true
+            }
+          ],
+          "hunter": {
+            "cx": 85.640625,
+            "cy": 210.08594512939453
+          },
+          "legend": [
+            {
+              "tone": "perchoir",
+              "text": "Perchoirs6",
+              "px": 11
+            },
+            {
+              "tone": "alarme",
+              "text": "Alarmes2",
+              "px": 11
+            },
+            {
+              "tone": "traversee",
+              "text": "Traversées1",
+              "px": 11
+            },
+            {
+              "tone": "extraction",
+              "text": "Extractions3",
+              "px": 11
+            }
+          ],
+          "near": [
+            {
+              "tone": "alarme",
+              "text": "1Alarme · Chiens du chenil · 70 m O",
+              "clipped": false
+            },
+            {
+              "tone": "perchoir",
+              "text": "2Perchoir · Toits des pavillons d’invités · 211 m SO",
+              "clipped": false
+            },
+            {
+              "tone": "traversee",
+              "text": "3Traversée · Sentier de la corniche nord, de l’embarcadère au-dessus du parc · 339 m NO",
+              "clipped": false
+            },
+            {
+              "tone": "perchoir",
+              "text": "4Perchoir · Toits du manoir · 496 m E",
+              "clipped": false
+            }
+          ],
+          "clippedBottom": false
+        },
+        "apres": true,
+        "gardee": true
+      },
+      "verdant": {
+        "island": "verdant",
+        "visible": true,
+        "plan": {
+          "x": 12,
+          "y": 54,
+          "w": 244,
+          "h": 432
+        },
+        "frame": {
+          "x": 22,
+          "y": 79,
+          "w": 226,
+          "h": 226
+        },
+        "archipelago": {
+          "x": 264,
+          "y": 46,
+          "w": 432,
+          "h": 432
+        },
+        "overlaps": false,
+        "inViewport": true,
+        "marks": [
+          {
+            "id": "9.8-plateforme",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Plate-forme du chercheur",
+            "numero": null,
+            "cx": 157.140625,
+            "cy": 186.96875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "vd-falaise",
+            "rubrique": "perchoirs",
+            "tone": "perchoir",
+            "title": "Falaise des chutes",
+            "numero": "2",
+            "cx": 37.578125,
+            "cy": 185.21875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(238, 244, 239)",
+            "path": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2",
+            "inside": true
+          },
+          {
+            "id": "vd-garde",
+            "rubrique": "alarmes",
+            "tone": "alarme",
+            "title": "Garde de la centrale des chutes",
+            "numero": "3",
+            "cx": 59.859375,
+            "cy": 188.28125,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(255, 106, 61)",
+            "path": "M4 2.5 V11 M8 2.5 V13.5 M12 2.5 V11 M1.8 6.2 L14.2 9.6",
+            "inside": true
+          },
+          {
+            "id": "verdant-chutes",
+            "rubrique": "extraction",
+            "tone": "extraction",
+            "title": "La grotte derrière les chutes",
+            "numero": "1",
+            "cx": 37.578125,
+            "cy": 206.1875,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(180, 140, 255)",
+            "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+            "inside": true
+          },
+          {
+            "id": "9.3-hydravion",
+            "rubrique": "extraction",
+            "tone": "extraction",
+            "title": "Ponton de l’hydravion",
+            "numero": "4",
+            "cx": 120.71875,
+            "cy": 177.078125,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(180, 140, 255)",
+            "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+            "inside": true
+          },
+          {
+            "id": "9.7-quai",
+            "rubrique": "extraction",
+            "tone": "extraction",
+            "title": "Quai de Port-Tahren",
+            "numero": null,
+            "cx": 188.125,
+            "cy": 146.453125,
+            "w": 18,
+            "glyph": 14,
+            "color": "rgb(180, 140, 255)",
+            "path": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9",
+            "inside": true
+          }
+        ],
+        "hunter": {
+          "cx": 37.84375,
+          "cy": 187.234375
+        },
+        "legend": [
+          {
+            "tone": "perchoir",
+            "text": "Perchoirs2",
+            "px": 11
+          },
+          {
+            "tone": "alarme",
+            "text": "Alarmes1",
+            "px": 11
+          },
+          {
+            "tone": "extraction",
+            "text": "Extractions3",
+            "px": 11
+          }
+        ],
+        "near": [
+          {
+            "tone": "extraction",
+            "text": "1Extraction · La grotte derrière les chutes · 8 m NO",
+            "clipped": false
+          },
+          {
+            "tone": "perchoir",
+            "text": "2Perchoir · Falaise des chutes · 46 m N",
+            "clipped": false
+          },
+          {
+            "tone": "alarme",
+            "text": "3Alarme · Garde de la centrale des chutes · 68 m E",
+            "clipped": false
+          },
+          {
+            "tone": "extraction",
+            "text": "4Extraction · Ponton de l’hydravion · 1,9 km E",
+            "clipped": false
+          }
+        ],
+        "clippedBottom": false
+      },
+      "ok": true,
+      "ranAt": "2026-12-20T01:08:42.878Z"
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T01:08:42.878Z"
+}

@@ -43,6 +43,22 @@ export const ISLES_HUD_BIOMASK_V2 = Object.freeze({
   toastSeconds: 5,
   /** Notifications shown at once (the oldest leave first). */
   toastMax: 3,
+  /** The radio toast stays this long once its line is over, fading out (ISLES-FINITIONS-IA-HUD); 0 under reduced motion. */
+  radioFadeSeconds: 0.9,
+});
+
+/** Gamepad map of the drawers (ISLES-FINITIONS-IA-HUD), standard layout. The drawers sit on the LB layer of the pad, next to its
+ * own chords (LB + ↑ zoom, LB + → rotate the view): LB + ↓ opens the next drawer (État, Contrats, Saison et clan, Aide, then
+ * closed), LB + ← closes it; Start closes an open drawer before it pauses, as Échap does. While LB is held, ↓ and ← are kept
+ * from their own actions (vision, mask); after a drawer chord LB stays held for `guardSeconds` at least, so its release is not
+ * read as a tap (Scan). */
+export const ISLES_HUD_PAD_V2 = Object.freeze({
+  modifier: 4,
+  next: 13,
+  close: 14,
+  guardSeconds: 0.3,
+  /** Labels of the help line. */
+  labels: Object.freeze({modifier: "LB", next: "↓", close: "←", pause: "Start"}),
 });
 
 /** Storage-free keyboard map of the Bio-mask HUD: physical codes (KeyboardEvent.code). */
@@ -79,6 +95,8 @@ export const ISLES_HUD_MARKERS_V1 = Object.freeze({
   collapseEdgePixels: 72,
   /** Size (square) of an edge chevron box: the chip (its mark and a count « ×N ») and its chevron fit inside. */
   edgeSize: 46,
+  /** ISLES-LOT-Y: pixels kept between an edge chevron and the labels or the other chevrons; it slides along its side to keep them. */
+  edgeSpacing: 6,
   /** Width estimate of a character before the label is measured: names, then the upper-case spaced biomask states. */
   charWidth: 6.4,
   stateCharWidth: 8.4,

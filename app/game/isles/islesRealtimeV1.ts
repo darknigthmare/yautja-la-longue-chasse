@@ -173,7 +173,7 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
     const pvp = islesHunterPvpParseV1(event, payload, pvpJson as unknown as IslesHunterPvpRulesV1);
     return pvp && (pvp.type === "hunterHit" || pvp.type === "roomCombat" || pvp.type === "duel") ? pvp : null;
   }
-  if (event === "roomMode" || event === "honorChallenge" || event === "asymSeat" || event === "asymLobby" || ISLES_ASYM_MATCH_EVENTS_V1.includes(event as string)) {
+  if (event === "roomMode" || event === "honorChallenge" || event === "asymSeat" || event === "asymLobby" || event === "asymVerify" || ISLES_ASYM_MATCH_EVENTS_V1.includes(event as string)) {
     return islesRoomModesParseV1(event, payload, roomModesJson as unknown as IslesRoomModesRulesV1);
   }
   return null;

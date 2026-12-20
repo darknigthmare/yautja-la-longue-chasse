@@ -20,7 +20,7 @@
   --ih-tint-thermal:rgba(255,80,20,.07);--ih-tint-em:rgba(90,170,255,.07);--ih-tint-uv:rgba(170,110,255,.07);
   --ih-text-shadow:0 1px 2px rgba(0,0,0,.85);--ih-dim:.38;--ih-focus:#ffd36a;
   --ih-menu-bg:#0a100e;--ih-menu-raised:rgba(255,255,255,.035);--ih-menu-field:#121a17;--ih-menu-accent:#d1e9ab;--ih-menu-selected:rgba(209,233,171,.09);
-  --ih-toast-life:5s;--ih-feed-offset:52px;--ih-subtitle-bottom:104px;--ih-subtitle-bottom-compact:96px;--ih-subtitle-bottom-raised:200px;--ih-top-band:54px;--ih-bottom-band:12px;--ih-weapon-width:200px;--ih-fps-bottom:120px;--ih-fps-look-band:58px;
+  --ih-toast-life:5s;--ih-feed-offset:52px;--ih-subtitle-bottom:104px;--ih-subtitle-bottom-compact:78px;--ih-nav-top-compact:44px;--ih-feed-radio-compact:56px;--ih-objective-right-compact:56px;--ih-ability-lift-compact:10px;--ih-ability-left-compact:262px;--ih-footer-inset-compact:12px;--ih-rail-space-compact:72px;--ih-ability-room-compact:120px;--ih-ability-cell-compact:92px;--ih-subtitle-bottom-raised:200px;--ih-top-band:54px;--ih-bottom-band:12px;--ih-weapon-width:200px;--ih-fps-bottom:120px;--ih-fps-look-band:58px;
 }
 @media(prefers-reduced-motion:reduce){.hub,.play{--ih-dur-fast:1ms;--ih-dur-base:1ms;--ih-dur-slow:1ms;--ih-dur-fade:1ms;--ih-dur-hit:1ms}}
 @media(prefers-contrast:more){.hub,.play{--ih-surface:rgba(3,6,5,.92);--ih-surface-soft:rgba(3,6,5,.8);--ih-ink-dim:#d6e0da;--ih-line:rgba(238,244,239,.4);--ih-dim:.75}}
@@ -392,6 +392,10 @@
 .play[data-isles-hud-layout=biomask] [data-isles-suite-stack]{inset:0;top:0;left:0;transform:none;width:auto;min-width:0;display:block}
 .play[data-isles-hud-layout=biomask] [data-isles-suite-radio]{position:absolute;left:12px;top:var(--isles-hud-top,60px);max-width:min(360px,30%);padding:4px 10px;border:0;border-left:2px solid var(--ih-amber);border-radius:0;
   background:var(--ih-surface);font-size:calc(11px * var(--suite-text,1));line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:islesHudCardIn var(--ih-dur-slow) var(--ih-ease) both}
+/* ISLES-FINITIONS-IA-HUD: a radio line that ended fades out (--ih-radio-fade, from ISLES_HUD_BIOMASK_V2.radioFadeSeconds). */
+.play[data-isles-hud-layout=biomask] [data-isles-suite-radio][data-isles-suite-radio-leaving]{animation:islesHudRadioOut var(--ih-radio-fade,900ms) var(--ih-ease) forwards}
+@keyframes islesHudRadioOut{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.play[data-isles-hud-layout=biomask] [data-isles-suite-radio][data-isles-suite-radio-leaving]{animation:none;opacity:0}}
 .play[data-isles-hud-layout=biomask] [data-isles-suite-objective]{position:absolute;left:50%;top:calc(var(--ih-nav-bottom,138px) + 6px);transform:translateX(-50%);width:auto;max-width:min(40%,520px);padding:2px 10px;border:0;border-radius:0;
   background:var(--ih-surface-soft);font-size:calc(11px * var(--suite-text,1));line-height:1.35;text-align:center;text-shadow:var(--ih-text-shadow)}
 .play[data-isles-hud-layout=biomask] [data-isles-suite-objective] p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -409,8 +413,13 @@
 .railIcon{display:none}
 /* Short landscape screens (phones, 844×390): one left column of context, compact story line, folded ability bar, icon rail. */
 @media(max-height:480px){
-  .play[data-isles-hud-layout=biomask] [data-isles-suite-radio]{max-width:calc(50% - 170px);display:block;white-space:nowrap;text-overflow:ellipsis}
-  .play[data-isles-hud-layout=biomask] [data-isles-suite-objective]{max-width:300px}
+  /* ISLES-FINITIONS-IA-HUD: the radio line wraps in full in the left column (the feed moves under it), the objective goes to
+     the right of the compass, so the centre around the hunter stays free at 844×390. */
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-radio]{max-width:calc(50% - 170px);display:block;white-space:normal;overflow:visible;-webkit-line-clamp:none}
+  .play[data-isles-hud-layout=biomask]:has([data-isles-suite-radio]) [data-isles-hud-v1] [data-isles-hud-notices]{top:calc(var(--ih-top-band) + var(--ih-feed-radio-compact))}
+  .play[data-isles-hud-layout=biomask] [data-isles-hud-v1] [data-isles-hud-notices]{width:calc(30% - 24px)}
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-objective]{left:auto;right:var(--ih-objective-right-compact);top:var(--isles-hud-top,60px);transform:none;max-width:calc(50% - 210px);text-align:right}
+  .play[data-isles-hud-layout=biomask] [data-isles-suite-objective] p{white-space:normal}
   .play[data-isles-hud-layout=biomask] [data-isles-suite-objective] :is(p+p){display:none}
   .play[data-isles-hud-layout=biomask] :is([data-isles-suite-subtitle],[data-isles-scene]){max-width:280px;bottom:var(--ih-subtitle-bottom-compact);padding:3px 10px;font-size:12px}
   .play[data-isles-hud-layout=biomask] [data-isles-suite-subtitle]{display:block;white-space:nowrap;text-overflow:ellipsis}
@@ -420,7 +429,12 @@
   .play[data-isles-hud-layout=biomask] .contextCard{padding:3px 8px;font-size:var(--ih-text-xs)}
   .play[data-isles-hud-layout=biomask][data-isles-hud-abilities=shown] .abilityToggle{display:inline-flex;align-items:center;min-height:40px}
   .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=false] .abilityBar{display:none}
-  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true][data-isles-hud-abilities=shown] .abilityBar{position:absolute;left:calc(100% + 8px);bottom:0;width:calc(100vw - 480px);max-width:none;flex-wrap:nowrap;overflow-x:auto}
+  /* ISLES-FINITIONS-IA-HUD: the unfolded bar is a grid between the context column (prompts are never covered) and the rail,
+     every button on screen, no side scroll. The footer column starts --ih-footer-inset-compact from the left edge. */
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true][data-isles-hud-abilities=shown] .abilityBar{position:absolute;left:calc(var(--ih-ability-left-compact) - var(--ih-footer-inset-compact));bottom:var(--ih-ability-lift-compact);
+    width:calc(100vw - var(--ih-ability-left-compact) - var(--ih-rail-space-compact));max-width:none;max-height:calc(100vh - var(--isles-hud-top,60px) - var(--ih-ability-room-compact));
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--ih-ability-cell-compact),1fr));gap:4px;overflow:hidden auto;box-sizing:border-box}
+  .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true][data-isles-hud-abilities=shown] .abilityBar :is(button,summary){min-width:0;padding:2px 4px;font-size:11px;line-height:1.2;white-space:normal;flex-wrap:wrap;justify-content:center;column-gap:4px;overflow-wrap:anywhere}
   .play[data-isles-hud-layout=biomask][data-isles-hud-abilities-open=true] :is([data-isles-suite-subtitle],[data-isles-scene]),
   .play[data-isles-hud-layout=biomask][data-isles-hud-drawer=etat] :is([data-isles-suite-radio],.contextStack){display:none}
   .play[data-isles-hud-layout=biomask] .fieldControls{position:relative;max-height:none;overflow:visible}

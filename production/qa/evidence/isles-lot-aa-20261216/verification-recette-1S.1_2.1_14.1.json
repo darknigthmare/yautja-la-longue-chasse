@@ -1,0 +1,230 @@
+{
+  "story": "ISLES-LOT-AA",
+  "startedAt": "2026-12-16T10:11:34.266Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "zone": "1S.1",
+      "iso": {
+        "frames": 29,
+        "meanMs": 90.8,
+        "p95Ms": 183.3,
+        "drawCalls": 144,
+        "tris": 86544
+      },
+      "isoShot": "iso-1S-1.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.6283333333333336,
+        "yaw": 0
+      },
+      "antiTiling": {
+        "level": "high",
+        "detailLoaded": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "off": {
+        "frames": 14,
+        "meanMs": 194,
+        "p95Ms": 216.6,
+        "drawCalls": 135,
+        "tris": 105496
+      },
+      "offFallen": false,
+      "offShot": "avant-1S-1-sol.jpg",
+      "low": {
+        "frames": 11,
+        "meanMs": 253,
+        "p95Ms": 283.3,
+        "drawCalls": 135,
+        "tris": 105496
+      },
+      "lowFallen": false,
+      "lowShot": "apres-low-1S-1-sol.jpg",
+      "high": {
+        "frames": 9,
+        "meanMs": 314.8,
+        "p95Ms": 383.4,
+        "drawCalls": 136,
+        "tris": 105512
+      },
+      "highFallen": false,
+      "highShot": "apres-1S-1-sol.jpg",
+      "offHorizon": {
+        "frames": 22,
+        "meanMs": 118.9,
+        "p95Ms": 183.4,
+        "drawCalls": 142,
+        "tris": 98288
+      },
+      "offHorizonFallen": false,
+      "offHorizonShot": "avant-1S-1-horizon.jpg",
+      "highHorizon": {
+        "frames": 11,
+        "meanMs": 247,
+        "p95Ms": 316.6,
+        "drawCalls": 141,
+        "tris": 98272
+      },
+      "highHorizonFallen": false,
+      "highHorizonShot": "apres-1S-1-horizon.jpg"
+    },
+    {
+      "zone": "2.1",
+      "iso": {
+        "frames": 26,
+        "meanMs": 100.6,
+        "p95Ms": 166.8,
+        "drawCalls": 110,
+        "tris": 96864
+      },
+      "isoShot": "iso-2-1.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.5850000000000002,
+        "yaw": 0
+      },
+      "antiTiling": {
+        "level": "high",
+        "detailLoaded": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "off": {
+        "frames": 13,
+        "meanMs": 193.6,
+        "p95Ms": 300,
+        "drawCalls": 190,
+        "tris": 203371
+      },
+      "offFallen": false,
+      "offShot": "avant-2-1-sol.jpg",
+      "low": {
+        "frames": 10,
+        "meanMs": 258.3,
+        "p95Ms": 300.1,
+        "drawCalls": 196,
+        "tris": 211694
+      },
+      "lowFallen": false,
+      "lowShot": "apres-low-2-1-sol.jpg",
+      "high": {
+        "frames": 11,
+        "meanMs": 242.4,
+        "p95Ms": 350.1,
+        "drawCalls": 191,
+        "tris": 211634
+      },
+      "highFallen": false,
+      "highShot": "apres-2-1-sol.jpg",
+      "offHorizon": {
+        "frames": 17,
+        "meanMs": 158.8,
+        "p95Ms": 299.9,
+        "drawCalls": 196,
+        "tris": 207507
+      },
+      "offHorizonFallen": false,
+      "offHorizonShot": "avant-2-1-horizon.jpg",
+      "highHorizon": {
+        "frames": 11,
+        "meanMs": 242.4,
+        "p95Ms": 316.7,
+        "drawCalls": 201,
+        "tris": 207531
+      },
+      "highHorizonFallen": false,
+      "highHorizonShot": "apres-2-1-horizon.jpg"
+    },
+    {
+      "zone": "14.1",
+      "iso": {
+        "frames": 28,
+        "meanMs": 89.9,
+        "p95Ms": 183.3,
+        "drawCalls": 101,
+        "tris": 161768
+      },
+      "isoShot": "iso-14-1.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.6500000000000004,
+        "yaw": 0
+      },
+      "antiTiling": {
+        "level": "high",
+        "detailLoaded": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "off": {
+        "frames": 13,
+        "meanMs": 207.7,
+        "p95Ms": 233.4,
+        "drawCalls": 136,
+        "tris": 169752
+      },
+      "offFallen": false,
+      "offShot": "avant-14-1-sol.jpg",
+      "low": {
+        "frames": 11,
+        "meanMs": 254.5,
+        "p95Ms": 316.7,
+        "drawCalls": 136,
+        "tris": 178003
+      },
+      "lowFallen": false,
+      "lowShot": "apres-low-14-1-sol.jpg",
+      "high": {
+        "frames": 11,
+        "meanMs": 254.5,
+        "p95Ms": 316.6,
+        "drawCalls": 133,
+        "tris": 177967
+      },
+      "highFallen": false,
+      "highShot": "apres-14-1-sol.jpg",
+      "offHorizon": {
+        "frames": 12,
+        "meanMs": 213.9,
+        "p95Ms": 250,
+        "drawCalls": 154,
+        "tris": 196289
+      },
+      "offHorizonFallen": false,
+      "offHorizonShot": "avant-14-1-horizon.jpg",
+      "highHorizon": {
+        "frames": 11,
+        "meanMs": 245.4,
+        "p95Ms": 300,
+        "drawCalls": 146,
+        "tris": 196193
+      },
+      "highHorizonFallen": false,
+      "highHorizonShot": "apres-14-1-horizon.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre off et high, pas une performance joueur.",
+  "views": [
+    "isometric",
+    "fps-mobile",
+    "isometric",
+    "fps-mobile",
+    "isometric",
+    "fps-mobile"
+  ]
+}

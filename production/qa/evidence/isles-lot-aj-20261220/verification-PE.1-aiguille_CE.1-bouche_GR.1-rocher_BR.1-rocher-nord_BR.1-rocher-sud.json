@@ -1,0 +1,74 @@
+{
+  "story": "ISLES-LOT-AJ",
+  "startedAt": "2026-12-20T00:20:38.740Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "place": "PE.1-aiguille",
+      "name": "Aiguille de basalte",
+      "zone": "PE.1",
+      "shape": "mound",
+      "h": 9,
+      "at": {
+        "x": 24317.3,
+        "z": 29837.3
+      },
+      "fallen": false,
+      "shot": "PE.1-aiguille.jpg"
+    },
+    {
+      "place": "CE.1-bouche",
+      "name": "Bouche éteinte",
+      "zone": "CE.1",
+      "shape": "mound",
+      "h": 7,
+      "at": {
+        "x": 30391.5,
+        "z": 38091.5
+      },
+      "fallen": false,
+      "shot": "CE.1-bouche.jpg"
+    },
+    {
+      "place": "GR.1-rocher",
+      "name": "Rocher des nids",
+      "zone": "GR.1",
+      "shape": "mound",
+      "h": 8,
+      "at": {
+        "x": 40812.9,
+        "z": 37202.9
+      },
+      "fallen": false,
+      "shot": "GR.1-rocher.jpg"
+    },
+    {
+      "place": "BR.1-rocher-nord",
+      "name": "Rocher du nord",
+      "zone": "BR.1",
+      "shape": "mound",
+      "h": 6,
+      "at": {
+        "x": 32632.9,
+        "z": 38272.9
+      },
+      "fallen": false,
+      "shot": "BR.1-rocher-nord.jpg"
+    },
+    {
+      "place": "BR.1-rocher-sud",
+      "name": "Rocher du sud",
+      "zone": "BR.1",
+      "shape": "mound",
+      "h": 4,
+      "at": {
+        "x": 32679.4,
+        "z": 38389.4
+      },
+      "fallen": false,
+      "shot": "BR.1-rocher-sud.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance."
+}

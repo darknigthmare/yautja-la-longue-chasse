@@ -1,0 +1,686 @@
+{
+  "story": "ISLES-LOT-AI",
+  "startedAt": "2026-12-19T20:43:06.794Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "alarme": {
+      "shots": [
+        "1-alarme-sonnee.jpg"
+      ],
+      "checks": {
+        "sonne": true,
+        "delaiTenu": false,
+        "alertePlusUnCran": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "grille (lecture)",
+        "people (lecture)",
+        "alert (lecture)"
+      ],
+      "tries": [
+        {
+          "point": "hc-chenil",
+          "label": "Chiens du chenil",
+          "dedans": true,
+          "distance": 17.2,
+          "near": 0,
+          "nearArmed": 0
+        },
+        {
+          "point": "hc-cameras",
+          "label": "Caméras du portail, reliées à la salle de contrôle du manoir",
+          "dedans": true,
+          "distance": 17.2,
+          "near": 7,
+          "nearArmed": 3,
+          "before": 0,
+          "lines": [
+            "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1"
+          ],
+          "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+          "levelAtRing": 1,
+          "seeingAtRing": 1
+        }
+      ],
+      "candidates": [
+        "hc-chenil",
+        "hc-cameras"
+      ],
+      "point": "hc-cameras",
+      "before": 0,
+      "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+      "rungLevel": 1,
+      "levelAfter": 1,
+      "hud": "Bio-mask · alarme · Caméras du portail, reliées à la salle de contrôle du manoir · être vu ici monte l’alerte de 1",
+      "rings": [
+        {
+          "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+          "at": 312.099999999989
+        },
+        {
+          "line": "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 3",
+          "at": 322.5833333333128
+        }
+      ],
+      "secondsBetweenRings": 10.5,
+      "levelEnd": 3,
+      "ok": false
+    },
+    "embuscade": {
+      "shots": [
+        "2-embuscade-perchoir.jpg",
+        "2-embuscade-frappe.jpg"
+      ],
+      "checks": {
+        "perchoirTenu": true,
+        "ligneEmbuscade": true,
+        "proieTouchee": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "actor().facing",
+        "grille (lecture)",
+        "people (lecture)"
+      ],
+      "tries": [
+        {
+          "attempt": 0,
+          "perch": "8.4-fanal",
+          "ecrit": 12,
+          "perchoir": {
+            "id": "8.4-fanal",
+            "hauteur": 9
+          },
+          "embuscadeArmee": "8.4-fanal",
+          "ligne": "Perchoir · Fanal de l’embarcadère · 9 m · vue sur le quai, le yacht et la route du manoir · embuscade prête",
+          "armedLoaded": 6,
+          "target": {
+            "id": "366:610:d:0:0",
+            "type": "garde-prive",
+            "label": "garde de sécurité privée",
+            "d": 66.3,
+            "seeing": false,
+            "state": "walk"
+          },
+          "before": {
+            "health01": 1,
+            "dead": false,
+            "seeing": false,
+            "state": "idle"
+          },
+          "blows": [
+            {
+              "since": 0.7,
+              "embuscade": "8.4-fanal",
+              "seeing": false,
+              "health01": 1,
+              "activations": 0,
+              "lastTargets": null,
+              "lastWeapon": null,
+              "contacts": 0,
+              "d": 1.1,
+              "dy": -7,
+              "aim": 1,
+              "cloaked": false,
+              "subject": true
+            },
+            {
+              "since": 3.2,
+              "embuscade": "8.4-fanal",
+              "seeing": true,
+              "health01": 0.5909090909090909,
+              "activations": 0,
+              "lastTargets": null,
+              "lastWeapon": null,
+              "contacts": 1,
+              "d": 1.9,
+              "dy": 0,
+              "aim": 0.46,
+              "cloaked": false,
+              "subject": true
+            }
+          ],
+          "after": {
+            "health01": 0.5909090909090909,
+            "dead": false,
+            "seeing": true,
+            "state": "combat"
+          },
+          "lines": [
+            "Embuscade d’en haut · Fanal de l’embarcadère",
+            "garde de sécurité privée touché",
+            "Signalé : alerte 1",
+            "Renforts : 3 (armee)"
+          ]
+        }
+      ],
+      "perches": [
+        "8.4-fanal",
+        "hc-corniche-haut",
+        "8.1-belvedere",
+        "8.3-passerelle",
+        "hc-toits",
+        "hc-pavillons"
+      ],
+      "perchLine": "Perchoir · Fanal de l’embarcadère · 9 m · vue sur le quai, le yacht et la route du manoir · embuscade prête",
+      "line": "Embuscade d’en haut · Fanal de l’embarcadère",
+      "target": {
+        "id": "366:610:d:0:0",
+        "type": "garde-prive",
+        "label": "garde de sécurité privée",
+        "d": 66.3,
+        "seeing": false,
+        "state": "walk"
+      },
+      "before": {
+        "health01": 1,
+        "dead": false,
+        "seeing": false,
+        "state": "idle"
+      },
+      "after": {
+        "health01": 0.5909090909090909,
+        "dead": false,
+        "seeing": true,
+        "state": "combat"
+      },
+      "firstBlow": 0.409,
+      "secondBlow": 0,
+      "secondBlowKilled": false,
+      "ratio": null,
+      "honorLog": [
+        "Embuscade d’en haut · Fanal de l’embarcadère",
+        "garde de sécurité privée touché",
+        "Signalé : alerte 1",
+        "Renforts : 3 (armee)"
+      ],
+      "factorExpected": 1.5,
+      "ok": true
+    },
+    "vaisseau": {
+      "shots": [
+        "3-vaisseau-appele.jpg",
+        "3-vaisseau-pose.jpg",
+        "3-vaisseau-arrivee.jpg"
+      ],
+      "checks": {
+        "appelAccepte": true,
+        "pose": true,
+        "embarque": true,
+        "arrive": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "profilePatch (un repaire découvert)",
+        "bibleCommand board (embarquement)",
+        "advance (seulement si noté `advanced`)",
+        "bible (lecture)",
+        "grille (lecture)"
+      ],
+      "here": {
+        "id": "hc-bateau",
+        "label": "Bateau privé vers Verdant",
+        "cible": {
+          "genre": "vaisseau",
+          "commande": "callShip"
+        }
+      },
+      "hudBefore": "Extraction · Bateau privé vers Verdant · Y : appeler le vaisseau",
+      "lairsBefore": [],
+      "firstCall": {
+        "lines": [
+          "Aucun repaire découvert où le vaisseau puisse te porter."
+        ],
+        "ship": {
+          "phase": "idle",
+          "pad": null,
+          "to": null,
+          "until": 0
+        }
+      },
+      "lairGiven": "verdant-chutes",
+      "call": {
+        "lines": [
+          "Aucun repaire découvert où le vaisseau puisse te porter.",
+          "Vaisseau appelé : il se pose dans 45 s."
+        ],
+        "ship": {
+          "phase": "called",
+          "pad": {
+            "x": 23249,
+            "z": 39113
+          },
+          "to": null,
+          "until": 352.1166666666603
+        }
+      },
+      "hudCalled": "Extraction · Bateau privé vers Verdant · Y : appeler le vaisseau",
+      "landed": {
+        "phase": "landed",
+        "pad": {
+          "x": 23249,
+          "z": 39113
+        },
+        "to": null,
+        "until": 442.1166666666603
+      },
+      "panel": "Vaisseau · posé",
+      "board": {
+        "lines": [
+          "Vaisseau appelé : il se pose dans 45 s.",
+          "Scène I-SC-02 · Le cordon",
+          "Le vaisseau est posé : Y pour monter à bord.",
+          "Cap sur La grotte derrière les chutes."
+        ],
+        "ship": {
+          "phase": "flying",
+          "pad": {
+            "x": 23249,
+            "z": 39113
+          },
+          "to": "verdant-chutes",
+          "until": 412.8569317572003
+        }
+      },
+      "arrival": {
+        "ship": {
+          "phase": "idle",
+          "pad": null,
+          "to": null,
+          "until": 0
+        },
+        "from": {
+          "x": 23249,
+          "z": 39113
+        },
+        "to": {
+          "x": 28749,
+          "z": 42377
+        },
+        "moved": 6395.6,
+        "log": [
+          "La berline a disparu.",
+          "Un coup de fusil, puis un grognement dans les pins : un chasseur a manqué son ours.",
+          "poursuite en voiture : vous êtes parti avant la fin.",
+          "Arrivée : La grotte derrière les chutes."
+        ]
+      },
+      "ok": true
+    },
+    "carte": {
+      "shots": [
+        "4-carte-marques.jpg",
+        "4-carte-verdant.jpg"
+      ],
+      "checks": {
+        "carteOuverte": true,
+        "toutesLesMarques": true,
+        "tons": true,
+        "dansLaCarte": true,
+        "marquesDeLIleSeulement": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm"
+      ],
+      "expected": [
+        "Perchoir · Belvédère de la butte",
+        "Perchoir · Passerelle de la fosse",
+        "Perchoir · Fanal de l’embarcadère",
+        "Perchoir · Toits du manoir",
+        "Perchoir · Corniche nord",
+        "Perchoir · Toits des pavillons d’invités",
+        "Extraction · L’aven sous le figuier de la jungle privée",
+        "Extraction · Bateau privé vers Verdant",
+        "Extraction · Plage privée, vers Verdant"
+      ],
+      "box": {
+        "x": 264,
+        "y": 46.140625,
+        "w": 432,
+        "h": 432
+      },
+      "total": 47,
+      "grille": [
+        {
+          "tone": "site",
+          "label": "Perchoir · Belvédère de la butte (14 m)",
+          "x": 371,
+          "y": 382,
+          "inside": true
+        },
+        {
+          "tone": "site",
+          "label": "Perchoir · Passerelle de la fosse (5 m)",
+          "x": 375,
+          "y": 383,
+          "inside": true
+        },
+        {
+          "tone": "site",
+          "label": "Perchoir · Fanal de l’embarcadère (12 m)",
+          "x": 347,
+          "y": 381,
+          "inside": true
+        },
+        {
+          "tone": "site",
+          "label": "Perchoir · Toits du manoir (12 m)",
+          "x": 382,
+          "y": 383,
+          "inside": true
+        },
+        {
+          "tone": "site",
+          "label": "Perchoir · Corniche nord (18 m)",
+          "x": 387,
+          "y": 378,
+          "inside": true
+        },
+        {
+          "tone": "site",
+          "label": "Perchoir · Toits des pavillons d’invités (4,5 m)",
+          "x": 339,
+          "y": 386,
+          "inside": true
+        },
+        {
+          "tone": "lair",
+          "label": "Extraction · L’aven sous le figuier de la jungle privée",
+          "x": 334,
+          "y": 383,
+          "inside": true
+        },
+        {
+          "tone": "lair",
+          "label": "Extraction · Bateau privé vers Verdant",
+          "x": 353,
+          "y": 381,
+          "inside": true
+        },
+        {
+          "tone": "lair",
+          "label": "Extraction · Plage privée, vers Verdant",
+          "x": 389,
+          "y": 386,
+          "inside": true
+        }
+      ],
+      "others": [
+        "closed",
+        "site",
+        "sabotage",
+        "bounty",
+        "player"
+      ],
+      "missing": [],
+      "verdant": {
+        "grille": [
+          "Perchoir · Plate-forme du chercheur (28 m)",
+          "Perchoir · Falaise des chutes (24 m)",
+          "Extraction · La grotte derrière les chutes",
+          "Extraction · Ponton de l’hydravion",
+          "Extraction · Quai de Port-Tahren"
+        ]
+      },
+      "ok": true
+    },
+    "entrainement": {
+      "shots": [
+        "5-entrainement-menu.jpg",
+        "5-entrainement-jeune-sang-depart.jpg",
+        "5-entrainement-jeune-sang-approche.jpg",
+        "5-entrainement-jeune-sang-trophee.jpg",
+        "5-entrainement-jeune-sang-combat.jpg",
+        "5-entrainement-jeune-sang-issue.jpg",
+        "5-entrainement-chasseur-depart.jpg",
+        "5-entrainement-chasseur-approche.jpg",
+        "5-entrainement-chasseur-combat.jpg",
+        "5-entrainement-chasseur-issue.jpg",
+        "5-chasse-ordinaire.jpg"
+      ],
+      "checks": {
+        "menu": true,
+        "jeune-sang:puce": true,
+        "jeune-sang:ilJoue": true,
+        "jeune-sang:issue": true,
+        "jeune-sang:sansFaute": true,
+        "jeune-sang:vueDuDessus": true,
+        "jeune-sang:camouflageJamais": true,
+        "jeune-sang:aucunTir": true,
+        "chasseur:puce": true,
+        "chasseur:ilJoue": true,
+        "chasseur:issue": true,
+        "chasseur:sansFaute": true,
+        "chasseur:vueDuDessus": true,
+        "chasseOrdinaireInchangee": true
+      },
+      "hooks": [
+        "training (lecture)",
+        "actor (lecture)",
+        "firstPerson (lecture)"
+      ],
+      "levels": {
+        "jeune-sang": {
+          "intents": {
+            "patrouille": 6.5,
+            "approche": 24.2,
+            "trophée": 28.9,
+            "lame": 36.4,
+            "attente": 37.3
+          },
+          "keys": {
+            "cloakedWhilePressing": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "view": "isometric"
+          },
+          "first": {
+            "levelId": "jeune-sang",
+            "level": "Jeune-sang",
+            "intent": "patrouille",
+            "sensed": 0,
+            "coups": 0,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Jeune-sang · fait le tour des repères",
+            "time": 2.1333333333333306,
+            "outcome": null,
+            "health": 160,
+            "cloaked": false,
+            "faults": 0,
+            "up": 5,
+            "down": 0,
+            "taken": 0,
+            "x": 131.83166666666787,
+            "z": 51,
+            "view": "isometric"
+          },
+          "chip": "Entraînement · Jeune-sang · fait le tour des repères",
+          "last": {
+            "levelId": "jeune-sang",
+            "level": "Jeune-sang",
+            "intent": "attente",
+            "sensed": 2,
+            "coups": 3,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Jeune-sang · attend · 2 à portée de masque (22 m)",
+            "time": 42.49999999999887,
+            "outcome": {
+              "winner": "humans",
+              "kind": "abattu",
+              "humanScore": 0,
+              "honor": 25,
+              "escaped": 0,
+              "alive": 4
+            },
+            "health": 0,
+            "cloaked": false,
+            "faults": 0,
+            "up": 4,
+            "down": 0,
+            "taken": 1,
+            "x": 74.99425639100546,
+            "z": 102.95451679612061,
+            "view": "isometric"
+          },
+          "wallSeconds": 36,
+          "outcomeDialog": "abattu",
+          "chipEnd": "jeune-sang",
+          "checks": {
+            "puce": true,
+            "ilJoue": true,
+            "issue": true,
+            "sansFaute": true,
+            "vueDuDessus": true,
+            "camouflageJamais": true,
+            "aucunTir": true
+          }
+        },
+        "chasseur": {
+          "intents": {
+            "patrouille": 7,
+            "approche": 21.9,
+            "plasma": 26.6,
+            "lame": 29.3,
+            "duel": 32
+          },
+          "keys": {
+            "cloakedWhilePressing": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "view": "isometric"
+          },
+          "first": {
+            "levelId": "chasseur",
+            "level": "Chasseur",
+            "intent": "patrouille",
+            "sensed": 0,
+            "coups": 0,
+            "tirs": 0,
+            "retenus": 0,
+            "line": "Entraînement · Chasseur · fait le tour des repères",
+            "time": 1.7499999999999987,
+            "outcome": null,
+            "health": 160,
+            "cloaked": true,
+            "faults": 0,
+            "up": 5,
+            "down": 0,
+            "taken": 0,
+            "x": 133.5183333333343,
+            "z": 51,
+            "view": "isometric"
+          },
+          "chip": "Entraînement · Chasseur · fait le tour des repères",
+          "last": {
+            "levelId": "chasseur",
+            "level": "Chasseur",
+            "intent": "patrouille",
+            "sensed": 0,
+            "coups": 7,
+            "tirs": 5,
+            "retenus": 0,
+            "line": "Entraînement · Chasseur · fait le tour des repères",
+            "time": 65.54999999999757,
+            "outcome": {
+              "winner": "yautja",
+              "kind": "chasse",
+              "humanScore": 0,
+              "honor": 0,
+              "escaped": 0,
+              "alive": 0
+            },
+            "health": 95,
+            "cloaked": false,
+            "faults": 0,
+            "up": 0,
+            "down": 0,
+            "taken": 5,
+            "x": 103.18081910895027,
+            "z": 53.40660038749768,
+            "view": "isometric"
+          },
+          "wallSeconds": 63,
+          "outcomeDialog": "chasse",
+          "chipEnd": "chasseur",
+          "checks": {
+            "puce": true,
+            "ilJoue": true,
+            "issue": true,
+            "sansFaute": true,
+            "vueDuDessus": true
+          }
+        }
+      },
+      "menu": {
+        "lead": "Entraînement · Partie d’observation : le moteur tient le chasseur et l’escouade. Vous suivez le chasseur ; vos touches ne le commandent pas (R tourne la vue, V change le zoom).",
+        "buttons": [
+          {
+            "id": "jeune-sang",
+            "label": "Observer · Jeune-sang",
+            "title": "Jeune-sang : perçoit un humain à 22 m, frappe 1,2 s après l’avoir choisi."
+          },
+          {
+            "id": "chasseur",
+            "label": "Observer · Chasseur",
+            "title": "Chasseur : perçoit un humain à 40 m, frappe 0,6 s après l’avoir choisi · camouflage · canon plasma · rompt le contact sous 30 % de vie."
+          },
+          {
+            "id": "ancien",
+            "label": "Observer · Ancien",
+            "title": "Ancien : perçoit un humain à 70 m, frappe 0,25 s après l’avoir choisi · camouflage · canon plasma · rompt le contact sous 45 % de vie · autodestruction quand il tombe."
+          }
+        ]
+      },
+      "ordinary": {
+        "training": null,
+        "moved": 4.4,
+        "chip": 0
+      },
+      "ok": true
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-19T20:49:27.934Z"
+}

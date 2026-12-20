@@ -96,3 +96,29 @@ boutons d’action, ligne de raccourcis, journal).
 `scripts/qa-isles-hud-biomask-v2.mjs` — captures dans
 `production/qa/evidence/isles-hud-biomask-20261215/` à 1280×720, 1920×1080 et
 844×390.
+
+## Finitions IA et HUD (ISLES-FINITIONS-IA-HUD, 15 décembre 2026)
+
+- **Manette** : les tiroirs prennent les deux directions libres de la couche
+  LB de la manette (LB + ↑ zoom et LB + → rotation existaient déjà).
+  **LB + ↓** ouvre le tiroir suivant (État, Contrats, Saison et clan, Aide,
+  puis fermé), **LB + ←** le ferme, **Start** ferme un tiroir ouvert avant
+  d'ouvrir la pause, comme Échap. Pendant que LB est tenu, ↓ et ← ne
+  basculent ni la vision ni le masque ; après un accord, LB reste tenu
+  `guardSeconds` pour que son relâchement ne déclenche pas le Scan. Règle
+  pure : `app/game/isles/hud/islesHudPadV2.ts` ; réglages :
+  `ISLES_HUD_PAD_V2` (`islesHudTokensV1.ts`). L'aide (F1) le rappelle.
+- **Toast radio** : une ligne terminée reste `radioFadeSeconds` (0,9 s) et
+  s'efface en fondu (`stepIslesHudRadioToastV2`) ; `prefers-reduced-motion`
+  la retire sans animation.
+- **844×390** : la ligne radio s'affiche en entier sur plusieurs lignes, le
+  fil des notifications passe dessous, l'objectif se range à droite de la
+  boussole et la boussole remonte : aucun élément ne traverse le centre
+  (40 % × 40 %). La barre d'aptitudes ouverte devient une grille entre la
+  colonne des invites et le rail : chaque bouton est visible, sans
+  défilement ni libellé coupé. Elle couvre le centre tant qu'elle est
+  ouverte (geste volontaire, refermée par son bouton).
+
+Recette : `scripts/qa-isles-finitions-ia-hud.mjs`, captures dans
+`production/qa/evidence/isles-finitions-ia-hud-20261215/`. Tests :
+`tests/isles-hud-finitions-v1.test.mjs`.

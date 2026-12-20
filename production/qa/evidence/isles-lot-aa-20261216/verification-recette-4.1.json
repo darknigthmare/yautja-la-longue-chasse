@@ -1,0 +1,84 @@
+{
+  "story": "ISLES-LOT-AA",
+  "startedAt": "2026-12-16T10:10:13.453Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "zone": "4.1",
+      "iso": {
+        "frames": 14,
+        "meanMs": 198.8,
+        "p95Ms": 416.6,
+        "drawCalls": 344,
+        "tris": 314200
+      },
+      "isoShot": "iso-4-1.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.6500000000000004,
+        "yaw": 0
+      },
+      "antiTiling": {
+        "level": "high",
+        "detailLoaded": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "off": {
+        "frames": 14,
+        "meanMs": 204.7,
+        "p95Ms": 433.3,
+        "drawCalls": 334,
+        "tris": 509087
+      },
+      "offFallen": false,
+      "offShot": "avant-4-1-sol.jpg",
+      "low": {
+        "frames": 10,
+        "meanMs": 253.3,
+        "p95Ms": 466.7,
+        "drawCalls": 331,
+        "tris": 485037
+      },
+      "lowFallen": false,
+      "lowShot": "apres-low-4-1-sol.jpg",
+      "high": {
+        "frames": 11,
+        "meanMs": 228.8,
+        "p95Ms": 483.3,
+        "drawCalls": 334,
+        "tris": 485085
+      },
+      "highFallen": false,
+      "highShot": "apres-4-1-sol.jpg",
+      "offHorizon": {
+        "frames": 14,
+        "meanMs": 180.9,
+        "p95Ms": 400,
+        "drawCalls": 344,
+        "tris": 501923
+      },
+      "offHorizonFallen": true,
+      "offHorizonShot": "avant-4-1-horizon.jpg",
+      "highHorizon": {
+        "frames": 13,
+        "meanMs": 198.7,
+        "p95Ms": 400,
+        "drawCalls": 345,
+        "tris": 501939
+      },
+      "highHorizonFallen": true,
+      "highHorizonShot": "apres-4-1-horizon.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : intervalles d’image relatifs entre off et high, pas une performance joueur.",
+  "views": [
+    "isometric",
+    "fps-mobile"
+  ]
+}

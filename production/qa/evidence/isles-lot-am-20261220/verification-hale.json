@@ -1,0 +1,760 @@
+{
+  "story": "ISLES-LOT-AM",
+  "startedAt": "2026-12-20T01:23:15.100Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "hale": {
+      "shots": [
+        "2-hale-apparition.jpg",
+        "2-hale-phase--1.jpg",
+        "2-hale-phase-0.jpg",
+        "2-hale-combat.jpg",
+        "2-hale-phase-1.jpg",
+        "2-hale-a-terre.jpg",
+        "2-hale-choix.jpg"
+      ],
+      "checks": {
+        "pasDeMissionJoues": true,
+        "declenche": true,
+        "troisPhases": true,
+        "tirsTouchent": true,
+        "sansReprise": false,
+        "armeDEpauleDetruite": true,
+        "haleATerre": true,
+        "choixFait": false
+      },
+      "hooks": [
+        "profilePatch (missions faites sauf I-MP-08, honneur)",
+        "setHour",
+        "place (déplacements, distance tenue à Hale)",
+        "actor().facing (visée)",
+        "calm (soin sous 35 % de vie et relève après une chute, comptés)",
+        "gameOver (lecture)",
+        "heat (lecture)",
+        "boss (lecture)",
+        "living (lecture)",
+        "missionState (lecture)"
+      ],
+      "spec": {
+        "health": 600,
+        "parts": [
+          {
+            "id": "shoulderGun",
+            "health": 150
+          }
+        ],
+        "phases": [
+          {
+            "id": "hunter",
+            "until": {
+              "part": "shoulderGun"
+            },
+            "damageTaken": {
+              "blade": 0.25,
+              "plasma": 0.25
+            },
+            "holdHealth": 0.7
+          },
+          {
+            "id": "broken",
+            "until": {
+              "health": 0.25
+            },
+            "damageTaken": {
+              "blade": 1,
+              "plasma": 1
+            },
+            "holdHealth": 0.25
+          },
+          {
+            "id": "old-man",
+            "until": {},
+            "damageTaken": {
+              "blade": 0,
+              "plasma": 0
+            },
+            "holdHealth": 0.25
+          }
+        ]
+      },
+      "setup": {
+        "missionsDone": 6
+      },
+      "steps": [
+        {
+          "at": "station",
+          "mission": {
+            "id": "I-MP-08",
+            "step": 1,
+            "seconds": 0,
+            "anchor": {
+              "x": 23965,
+              "y": 261,
+              "z": 1673
+            },
+            "lost": [],
+            "spared": false
+          }
+        },
+        {
+          "at": "salle radio (G)",
+          "mission": {
+            "id": "I-MP-08",
+            "step": 2,
+            "seconds": 0,
+            "anchor": {
+              "x": 23965,
+              "y": 261,
+              "z": 1673
+            },
+            "lost": [],
+            "spared": false
+          }
+        }
+      ],
+      "essaisG": [
+        {
+          "essai": 1,
+          "decalage": [
+            0,
+            0
+          ],
+          "pas": 1,
+          "agrippe": true,
+          "journal": [
+            "Le conducteur du motoneige et traîneau prend peur et accélère.",
+            "Agrippé : le flanc."
+          ]
+        },
+        {
+          "essai": 2,
+          "decalage": [
+            3,
+            0
+          ],
+          "pas": 1,
+          "agrippe": true,
+          "journal": [
+            "Sirène de la station polaire · alerte 1"
+          ]
+        },
+        {
+          "essai": 3,
+          "decalage": [
+            -3,
+            0
+          ],
+          "pas": 1,
+          "agrippe": true,
+          "journal": [
+            "Agrippé : le flanc. Le conducteur a senti le poids."
+          ]
+        },
+        {
+          "essai": 4,
+          "decalage": [
+            0,
+            3
+          ],
+          "pas": 1,
+          "agrippe": true,
+          "journal": []
+        },
+        {
+          "essai": 5,
+          "decalage": [
+            0,
+            -3
+          ],
+          "pas": 1,
+          "agrippe": true,
+          "journal": [
+            "La prise faiblit."
+          ]
+        },
+        {
+          "essai": 6,
+          "decalage": [
+            0,
+            0
+          ],
+          "pas": 2,
+          "agrippe": false,
+          "journal": [
+            "Signalé : alerte 1",
+            "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier.",
+            "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule.",
+            "Scène I-SC-09 · La chasse de Hale"
+          ]
+        }
+      ],
+      "avantGlacier": null,
+      "trigger": {
+        "a150m": {
+          "status": "fighting",
+          "phase": 0,
+          "health": 600,
+          "d": 150
+        }
+      },
+      "fight": {
+        "maxHealth": 160,
+        "blows": 54,
+        "fired": 24,
+        "heals": 19,
+        "deaths": 1,
+        "reprises": [
+          {
+            "t": 7.5,
+            "hp": 600,
+            "piece": 150,
+            "avant": {
+              "hp": 600,
+              "piece": 120
+            }
+          },
+          {
+            "t": 39.3,
+            "hp": 600,
+            "piece": 150,
+            "avant": {
+              "hp": 540,
+              "piece": 0
+            }
+          },
+          {
+            "t": 57.1,
+            "hp": 600,
+            "piece": 150,
+            "avant": {
+              "hp": 270,
+              "piece": 0
+            }
+          }
+        ],
+        "froid": {
+          "lectures": 78,
+          "gele": 0,
+          "derniere": {
+            "heat": 1.860000000002755,
+            "low": true,
+            "empty": false
+          }
+        },
+        "damageTaken": 2543,
+        "hits": [
+          {
+            "t": 1.4,
+            "arme": "F",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 120
+          },
+          {
+            "t": 32.2,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 120
+          },
+          {
+            "t": 33,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 90
+          },
+          {
+            "t": 33.7,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 60
+          },
+          {
+            "t": 34.5,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 30
+          },
+          {
+            "t": 35.7,
+            "arme": "E",
+            "phase": 1,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 0
+          },
+          {
+            "t": 37.3,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 570,
+            "pieceReste": 0
+          },
+          {
+            "t": 38.3,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 540,
+            "pieceReste": 0
+          },
+          {
+            "t": 40.9,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 120
+          },
+          {
+            "t": 41.7,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 90
+          },
+          {
+            "t": 43.1,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 60
+          },
+          {
+            "t": 43.9,
+            "arme": "E",
+            "phase": 0,
+            "corps": 0,
+            "piece": 30,
+            "hp": 600,
+            "pieceReste": 30
+          },
+          {
+            "t": 65.6,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 510,
+            "pieceReste": 0
+          },
+          {
+            "t": 66.5,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 480,
+            "pieceReste": 0
+          },
+          {
+            "t": 68.2,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 450,
+            "pieceReste": 0
+          },
+          {
+            "t": 69,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 420,
+            "pieceReste": 0
+          },
+          {
+            "t": 71.8,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 390,
+            "pieceReste": 0
+          },
+          {
+            "t": 72.7,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 360,
+            "pieceReste": 0
+          },
+          {
+            "t": 73.6,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 330,
+            "pieceReste": 0
+          },
+          {
+            "t": 74.3,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 300,
+            "pieceReste": 0
+          },
+          {
+            "t": 75,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 270,
+            "pieceReste": 0
+          },
+          {
+            "t": 76,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 240,
+            "pieceReste": 0
+          },
+          {
+            "t": 76.9,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 210,
+            "pieceReste": 0
+          },
+          {
+            "t": 77.9,
+            "arme": "E",
+            "phase": 1,
+            "corps": 30,
+            "piece": 0,
+            "hp": 180,
+            "pieceReste": 0
+          }
+        ],
+        "phases": [
+          {
+            "t": 0,
+            "phase": 0,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            }
+          },
+          {
+            "t": 8.1,
+            "phase": -1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 0,
+            "tirs": 6
+          },
+          {
+            "t": 10.1,
+            "phase": 0,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 0,
+            "tirs": 7
+          },
+          {
+            "t": 22.3,
+            "phase": -1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 0,
+            "tirs": 16
+          },
+          {
+            "t": 24.5,
+            "phase": 0,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 0,
+            "tirs": 18
+          },
+          {
+            "t": 31.3,
+            "phase": -1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 0,
+            "tirs": 24
+          },
+          {
+            "t": 32.2,
+            "phase": 0,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 120
+            },
+            "coups": 1,
+            "tirs": 24
+          },
+          {
+            "t": 35.7,
+            "phase": 1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 0
+            },
+            "coups": 5,
+            "tirs": 24
+          },
+          {
+            "t": 39.3,
+            "phase": -1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 8,
+            "tirs": 24
+          },
+          {
+            "t": 40.9,
+            "phase": 0,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 120
+            },
+            "coups": 10,
+            "tirs": 24
+          },
+          {
+            "t": 44.9,
+            "phase": 1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 0
+            },
+            "coups": 15,
+            "tirs": 24
+          },
+          {
+            "t": 57.1,
+            "phase": 0,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 150
+            },
+            "coups": 29,
+            "tirs": 24
+          },
+          {
+            "t": 62.7,
+            "phase": 1,
+            "hp": 600,
+            "parts": {
+              "shoulderGun": 0
+            },
+            "coups": 36,
+            "tirs": 24
+          }
+        ],
+        "trace": [
+          {
+            "t": 7.5,
+            "chute": true,
+            "hp": 600,
+            "tirs": 6,
+            "coups": 0
+          },
+          {
+            "t": 14.2,
+            "hp": 600,
+            "phase": 0,
+            "piece": 150,
+            "moi": 113,
+            "d": 12,
+            "coups": 0,
+            "tirs": 10
+          },
+          {
+            "t": 26.2,
+            "hp": 600,
+            "phase": 0,
+            "piece": 150,
+            "moi": 66,
+            "d": 12,
+            "coups": 0,
+            "tirs": 20
+          },
+          {
+            "t": 37.1,
+            "hp": 600,
+            "phase": 1,
+            "piece": 0,
+            "moi": 113,
+            "d": 1.6,
+            "coups": 6,
+            "tirs": 24
+          },
+          {
+            "t": 45.7,
+            "hp": 600,
+            "phase": 1,
+            "piece": 0,
+            "moi": 113,
+            "d": 1.4,
+            "coups": 16,
+            "tirs": 24
+          },
+          {
+            "t": 54,
+            "hp": 330,
+            "phase": 1,
+            "piece": 0,
+            "moi": 160,
+            "d": 1.1,
+            "coups": 26,
+            "tirs": 24
+          },
+          {
+            "t": 62.5,
+            "hp": 600,
+            "phase": 0,
+            "piece": 30,
+            "moi": 113,
+            "d": 1.7,
+            "coups": 36,
+            "tirs": 24
+          },
+          {
+            "t": 71.8,
+            "hp": 420,
+            "phase": 1,
+            "piece": 0,
+            "moi": 160,
+            "d": 1.3,
+            "coups": 46,
+            "tirs": 24
+          }
+        ],
+        "partTrace": [],
+        "aTerre": true,
+        "lastKey": "E",
+        "seconds": 78.6,
+        "hitCount": 43,
+        "parArme": {
+          "F": {
+            "touches": 1,
+            "tirs": 24
+          },
+          "E": {
+            "touches": 42,
+            "coups": 54
+          }
+        },
+        "reprisesNombre": 3
+      },
+      "end": {
+        "status": "awaitingChoice",
+        "phase": 2,
+        "health": 150,
+        "parts": {
+          "shoulderGun": 0
+        },
+        "defeated": [
+          "hale"
+        ]
+      },
+      "choice": {
+        "key": "G",
+        "choice": null,
+        "status": null,
+        "journal": [
+          "Hale à terre : E l’achever · G appeler ARGOS · s’éloigner le laisse au froid.",
+          "Hale est à terre, sans arme. L'achever, le laisser au froid, ou le laisser à ARGOS."
+        ]
+      },
+      "mission": {
+        "state": {
+          "id": null,
+          "step": 0,
+          "seconds": 0,
+          "anchor": null,
+          "lost": [],
+          "spared": false
+        },
+        "profile": "done"
+      },
+      "log": [
+        "Le motoneige et traîneau s’arrête.",
+        "La station · Détruire le terminal, ou attendre sans bouger.",
+        "La station · Le chercheur choisit lui-même d'effacer les images.",
+        "Signalé : alerte 2",
+        "Le conducteur du motoneige et traîneau prend peur et accélère.",
+        "Agrippé : le flanc.",
+        "Sirène de la station polaire · alerte 1",
+        "Agrippé : le flanc. Le conducteur a senti le poids.",
+        "La prise faiblit.",
+        "Signalé : alerte 1",
+        "Le registre est signé Halcyon : évacuation de tout le personnel. Des traces de bottes lourdes montent vers le glacier.",
+        "Sur le glacier, Hale vous chasse. Détruisez l'arme de son épaule.",
+        "Scène I-SC-09 · La chasse de Hale",
+        "Augustin Hale · Le chasseur : Hale porte un masque yautja volé : il voit votre camouflage. Détruisez l'arme de son épaule.",
+        "Hale : « Toute ma vie, j'ai attendu ce moment. Ne me déçois pas. »",
+        "Un harfang des neiges a flairé le sang et remonte votre piste.",
+        "Roi-des-Glaces t’a vu. Il ne l’oubliera pas.",
+        "Le chasseur tombe.",
+        "Détruite : l'arme yautja d'épaule.",
+        "Augustin Hale · L'armure brisée : L'arme d'épaule éclate. Hale prend ses armes d'Ooman.",
+        "Roi-des-Glaces touché",
+        "Le froid gagne : rejoignez une source de chaleur.",
+        "Roi-des-Glaces, une ruse : recule quand il saigne pour revenir plus tard",
+        "Augustin Hale · Le vieil homme : L'armure tombe. Un vieil homme, seul dans la neige, sans arme.",
+        "Hale : « Fais-le. Prends-moi. Mets-moi dans ta collection… »",
+        "Hale à terre : E l’achever · G appeler ARGOS · s’éloigner le laisse au froid.",
+        "Hale est à terre, sans arme. L'achever, le laisser au froid, ou le laisser à ARGOS.",
+        "Gelé : le froid blesse.",
+        "Un ours polaire a flairé le sang et remonte votre piste.",
+        "La forêt retrouve son calme.",
+        "chasseur en danger : vous êtes parti avant la fin."
+      ],
+      "ok": false,
+      "ranAt": "2026-12-20T01:25:33.388Z"
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T01:25:33.388Z"
+}

@@ -467,7 +467,7 @@
       "steelwater": [{"id": "torchere", "label": "la torchère de la raffinerie", "at": "5.8", "top": 120, "lit": true, "kind": "torchère"}],
       "eastbank": [{"id": "grande-roue", "label": "la grande roue", "at": "6.3", "top": 60, "lit": true, "kind": "manège"}],
       "highland": [{"id": "aiguille-du-ben", "label": "l’aiguille en mer", "at": "7.2", "top": 110, "kind": "aiguille rocheuse"}, {"id": "le-ben", "label": "le Ben", "at": "7.1", "top": 0, "summit": true, "kind": "sommet"}],
-      "halcyon-cay": [{"id": "manoir", "label": "le manoir sur sa butte", "at": "8.1", "top": 18, "summit": true, "lit": true, "kind": "manoir"}],
+      "halcyon-cay": [{"id": "manoir", "label": "le manoir sur sa butte", "at": "8.1", "top": 18, "summit": true, "lit": true, "kind": "manoir"}, {"id": "fanal-embarcadere", "label": "le fanal de l’embarcadère", "at": "8.4", "top": 12, "lit": true, "kind": "fanal"}],
       "verdant": [{"id": "soeur-de-pierre", "label": "la Sœur de pierre", "at": "9.8", "top": 0, "summit": true, "kind": "piton"}, {"id": "brume-des-chutes", "label": "la brume des chutes", "at": "9.2", "top": 70, "kind": "panache d’embruns"}],
       "solana": [{"id": "monte-solana", "label": "la crête blanche du monte Solana", "at": "11.3", "top": 0, "summit": true, "kind": "crête"}],
       "saltmarsh": [{"id": "cypres-doyen", "label": "le cyprès doyen", "at": "12.1", "top": 38, "kind": "arbre géant"}],
@@ -487,7 +487,10 @@
       "prison": {"label": "mirador de la prison", "top": 25, "lit": true},
       "polar-station": {"label": "dôme radar", "top": 22, "lit": true},
       "quarantine-wall": {"label": "mur de quarantaine", "top": 14, "lit": true},
-      "military-base": {"label": "antenne de la base", "top": 60, "lit": true}
+      "military-base": {"label": "antenne de la base", "top": 60, "lit": true},
+      "amphitheatre": {"label": "gradins du théâtre antique", "top": 9, "lit": false},
+      "lodge": {"label": "tour de guet du lodge", "top": 12, "lit": false},
+      "stilt-village": {"label": "toits sur pilotis", "top": 4, "lit": true}
     },
     "rigs": {"label": "plateforme", "top": 70, "lit": true}
   }

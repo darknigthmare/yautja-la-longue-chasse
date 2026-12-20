@@ -10,7 +10,8 @@ import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from
 import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
   type IslesShotContactV3, type IslesShotTargetV3 } from "./islesShotContactV3";
 import {islesPersonPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
-import {islesCoverDamageFactorV2, islesTeamSearchAngleV2, islesTeamSearchSlotV2, type IslesPeopleReactionsV2} from "./islesActorSensesV2";
+import {islesCoverDamageFactorV2, islesPeopleScentPoseV2, islesPeopleScentRoleV2, islesPeopleSmellReachV2, islesScentHeadingV2, islesTeamSearchAngleV2,
+  islesTeamSearchSlotV2, ISLES_FAUNA_SENSES_V2, type IslesPeopleReactionsV2, type IslesPeopleScentV2, type IslesScentAirV2} from "./islesActorSensesV2";
 import {islesFindCoverV1, islesSearchLeadV1, islesShoutHeardV1, type IslesPeopleReactionsV1, type IslesPeopleShoutV1} from "./islesPeopleTacticsV1";
 import {islesCivilModeV1, islesCivilStimulusV1, type IslesCivilModeV1, type IslesCivilsRuntimeV1} from "./islesCivilsMemoireV1";
 
@@ -185,6 +186,9 @@ export interface IslesPeopleRulesV1 {
   /** Second pass (Story ISLES-IA-ANIM-2): cover takes part of a ranged blow, armed searchers share the ground by sectors;
    * off when absent (islesPeopleWithReactionsV2 of islesActorSensesV2). */
   reactionsV2?: IslesPeopleReactionsV2;
+  /** Smell of the hunter carried by the wind (Story ISLES-FINITIONS-IA-HUD): an armed adult investigates, a civilian worries and
+   * walks away, a child never reacts; off when absent (islesPeopleWithScentV2 of islesActorSensesV2). */
+  scentV2?: IslesPeopleScentV2;
   /** Lot F (IA2, IA3): the four reactions of the adult civilians and the tension of the zone; off when absent
    * (islesCivilsPeopleRulesV1 of islesCivilsMemoireV1 switches them on). */
   civilsV1?: IslesCivilsRuntimeV1;
@@ -204,8 +208,10 @@ export interface IslesPeopleClockV1 { hour: number; day?: number }
 /** `humanSight` scales how far eyes carry; `noiseCover` (0..1) is the share of a noise the weather drowns. */
 /** `cloakSight` multiplies the distance a cloaked hunter is seen from (rain makes the cloak shimmer); `thermalContrast`
  * multiplies the reach of thermal sights (cold sharpens a body, heat or ash blurs it). Both default to 1. */
+/** `wind`: the air the smell of the hunter rides (islesActorSensesV2); still air when absent. Only read with `rules.scentV2`. */
 /** `scentFactor` multiplies the flair of the dogs (rain washes the trail, smoke masks it; islesSquadsV1, Story ISLES-LOT-E); 1 when absent. */
-export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number; scentFactor?: number }
+export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number; scentFactor?: number;
+  wind?: IslesScentAirV2 | null }
 /** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
  * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
 export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean;
@@ -238,8 +244,23 @@ export interface IslesPeopleGroupV1 {
 /** What a person is doing. `alert`: has noticed something and watches it; `search`: looks for the hunter around a point. */
 export type IslesPeopleMoodV1 = "idle" | "walk" | "flee" | "alert" | "combat" | "search" | "dead";
 
+/** Lot AF (Story ISLES-LOT-AF): the conduct of a named armed person, set from outside at every step (islesBoucherV1) and
+ * run by the state machine of the armed people. `rest`: nothing of its own. `shadow`: while it knows where the hunter is
+ * it keeps between two shares of its own sight range (`keepSight`: night, weather and cloak shorten it) of him, facing him,
+ * without striking. `strike`: it engages at once, with `weapon` in place
+ * of the weapon of its type. `vanish`: it runs from the hunter and does not fight. `speedFactor`, `damageFactor`: on the
+ * numbers of its type. `silent`: it never gives the alarm. */
+export interface IslesPersonConductV1 {
+  mode: "rest" | "shadow" | "strike" | "vanish";
+  keepSight?: [number, number];
+  weapon?: Pick<IslesPeopleTypeV1, "melee" | "range" | "fireSeconds" | "accuracy">;
+  speedFactor?: number; damageFactor?: number; silent?: boolean;
+}
+
 /** A living (or freshly killed) person near the hunter. Position is the feet, in metres; y is up. */
 export interface IslesPersonV1 {
+  /** Lot AF: the conduct given to a legendary person (islesBoucherV1); absent for everybody else. */
+  conduct?: IslesPersonConductV1;
   riteInvestigateV268?:{x:number;z:number;remaining:number};
   restrainedForV268?:number;
   /** `cellX:cellZ:d|n:groupIndex:memberIndex` for the people of a cell, `r<n>` for reinforcements. */
@@ -258,6 +279,8 @@ export interface IslesPersonV1 {
   health: number; maxHealth: number;
   state: IslesPeopleMoodV1;
   dead: boolean;
+  /** Lot AD: the body was dissolved (Wolf's liquid, islesWolfToolsV1): nobody notices it and the world no longer shows it. */
+  dissolved?: boolean;
   /** Order of the death among the bodies of this state (0 while alive). */
   serial: number;
   /** Highest `serial` of the bodies this person already reacted to. */
@@ -293,6 +316,9 @@ export interface IslesPersonV1 {
   look?: number;
   /** Clock of the state (`seconds`) at the last shot fired and at the death. */
   shotAt?: number; diedAt?: number;
+  /** Smell of the hunter (only with `rules.scentV2`): the reaction under way (investigate, worry, away), its seconds left, the
+   * heading the smell came from, and the seconds left of the memory during which the smell no longer moves the person. */
+  scentAct?: "investigate" | "worry" | "away"; scentLeft?: number; scentYaw?: number; scentCalm?: number;
   /** Lot F (`rules.civilsV1`): the mode of an adult civilian, seconds left in it, seconds before it calls the authorities
    * (absent: no call), and how many times it reacted; for a child, the adult who takes it along. All optional. */
   civilMode?: IslesCivilModeV1; civilLeft?: number; civilCall?: number; civilCount?: number; escortBy?: string;
@@ -351,7 +377,9 @@ export type IslesPeopleEventV1 =
   /** A person who kept a weapon without using it takes it up: from now on it is an armed adversary. */
   | {type: "armed"; by: string; provoked: "threat" | "struck"}
   /** The alert fell back to 0. */
-  | {type: "lost"};
+  | {type: "lost"}
+  /** An adult caught the smell of the hunter on the wind (`rules.scentV2`): it comes to look, or worries and walks away. */
+  | {type: "scented"; by: string; role: "investigate" | "worry"};
 
 /** One person as the renderer needs it. */
 export interface IslesPeopleViewV1 {
@@ -364,6 +392,8 @@ export interface IslesPeopleViewV1 {
   pose?: IslesBodyPoseV1;
   /** A minor: never drawn as a target. */
   minor?: boolean;
+  /** Reaction to the smell of the hunter under way (`rules.scentV2`): investigate, worry or away. */
+  scent?: "investigate" | "worry" | "away";
 }
 
 const RING: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -847,15 +877,46 @@ function escorted(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1): bo
   return true;
 }
 
+/** Lot AF: the numbers of a type under a conduct (speed and damage factors; the weapon of the `strike` mode). */
+function conductKind(kind: IslesPeopleTypeV1, led: IslesPersonConductV1): IslesPeopleTypeV1 {
+  return {...kind, ...(led.mode === "strike" ? led.weapon : undefined), speed: kind.speed * (led.speedFactor ?? 1),
+    ...(kind.damage !== undefined ? {damage: Math.round(kind.damage * (led.damageFactor ?? 1))} : {})};
+}
+
+/** Lot AF: what a conduct does in place of the armed role. True when the step is taken. `vanish` runs from where the hunter
+ * was last known; `shadow` keeps its distance from that point while the trail is fresh (a blow, or a lost trail, hands the
+ * step back to the role); `strike` skips the watching and engages as soon as the hunter is known. */
+function conducted(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, led: IslesPersonConductV1, sight: number, sees: boolean, struck: boolean): boolean {
+  const t = c.t, known = sees || struck || p.unseen < t.loseSeconds;
+  if (led.mode === "vanish") {
+    const ax = p.x - p.lastX, az = p.z - p.lastZ;
+    p.state = "flee";
+    if (Math.hypot(ax, az) > 0.01) walk(c, p, ax, az, kind.speed * t.runFactor); else walk(c, p, Math.sin(p.yaw), Math.cos(p.yaw), kind.speed * t.runFactor);
+    return true;
+  }
+  if (led.mode === "shadow" && known && !struck) {
+    const [near, far] = (led.keepSight ?? [0, 1]).map(share => share * sight), lx = p.lastX - p.x, lz = p.lastZ - p.z, ld = Math.hypot(lx, lz);
+    p.state = "alert"; p.timer = t.heedSeconds;
+    // Too far, it hurries so as not to lose its prey; too near, it backs away at a walk.
+    if (ld > far) walk(c, p, lx, lz, kind.speed * t.chaseFactor);
+    else if (ld < near) walk(c, p, -lx, -lz, kind.speed * t.walkFactor);
+    if (ld > 0.01) p.yaw = Math.atan2(lx, lz);
+    return true;
+  }
+  if (led.mode === "strike" && known && p.state !== "combat") { p.state = "combat"; p.fireTimer = Math.max(p.fireTimer, (kind.fireSeconds ?? t.defaultFireSeconds) * t.drawFactor); }
+  return false;
+}
+
 /** An armed person: patrols; watches a hunter just seen, then reports and engages (fires within range, closes in otherwise);
  * loses the trail after 8 s without seeing it and searches around the last known point; goes to look at a noise or a body. */
-function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null): void {
+function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null, sight = 0): void {
   const {t, player} = c, per = c.rules.perception;
+  if (p.conduct && conducted(c, p, kind, p.conduct, sight, sees, struck)) return;
   if (p.state !== "combat" && (struck || sees)) {
     if (struck || p.seen >= per.reportSeconds - EPSILON) { p.state = "combat"; p.fireTimer = Math.max(p.fireTimer, (kind.fireSeconds ?? t.defaultFireSeconds) * t.drawFactor); }
     else { p.state = "alert"; if (d > 0.01) p.yaw = Math.atan2(dx, dz); return; }
   }
-  if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0) report(c, p);
+  if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0 && !p.conduct?.silent) report(c, p);
   if (p.state === "combat") {
     // A rival that broke off keeps running out of sight until its retreat is over.
     if (c.rx && (p.retreat ?? 0) > 0) {
@@ -1040,7 +1101,62 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
     if (body && !watchedLong && !struck) { p.lastX = body.x; p.lastZ = body.z; }
     c.events.push({type: "armed", by: p.id, provoked: p.provoked});
   }
-  if (p.armed || kind.dog) gunman(c, p, kind, dx, dz, d, sees, struck, body); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
+  if (c.rules.scentV2 && smells(c, p, kind, d, sees, struck, body, c.rules.scentV2)) return;
+  if (p.armed || kind.dog) gunman(c, p, p.conduct ? conductKind(kind, p.conduct) : kind, dx, dz, d, sees, struck, body, range); else civilian(c, p, kind, dx, dz, d, sees, struck, body);
+}
+
+/** Ends the reaction to the smell under way. */
+function forgetScent(p: IslesPersonV1): void {
+  if (p.scentAct === undefined) return;
+  if (p.react === p.scentAct) delete p.react;
+  delete p.scentAct; delete p.scentLeft;
+}
+
+/** The smell of the hunter on the wind (Story ISLES-FINITIONS-IA-HUD). A calm adult who smells him reacts by its role: an armed
+ * one goes up the wind to look and searches there (no alarm while it sees nothing), a civilian stops, worried, facing the wind,
+ * then walks away from it. A child or a minor never reacts. Sight, a blow, a body or fear end the reaction: the role takes over.
+ * True when the step is taken (the role is not run). */
+function smells(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null,
+  scent: IslesPeopleScentV2): boolean {
+  if (p.scentCalm !== undefined) { p.scentCalm = Math.max(0, p.scentCalm - c.dt); if (p.scentCalm <= 0) delete p.scentCalm; }
+  const role = islesPeopleScentRoleV2(scent, p.type, kind, p.armed);
+  if (role === "none" || sees || struck || body || p.aboard || p.state === "combat" || p.state === "flee") { forgetScent(p); return false; }
+  if (p.scentAct === undefined) {
+    if ((p.state !== "idle" && p.state !== "walk") || (p.scentCalm ?? 0) > 0) return false;
+    const reach = islesPeopleSmellReachV2(scent, c.player, p, c.weather.wind);
+    if (!(reach > 0 && d <= reach)) return false;
+    // Where the smell comes from: into the wind (the nose does not see him), straight at him in still air.
+    const yaw = islesScentHeadingV2(ISLES_FAUNA_SENSES_V2, c.player, p, c.weather.wind);
+    p.scentYaw = yaw; p.scentCalm = scent.memorySeconds;
+    c.events.push({type: "scented", by: p.id, role});
+    if (role === "investigate") {
+      const far = Math.min(d, scent.investigateMeters);
+      seek(c, p, p.x + Math.sin(yaw) * far, p.z + Math.cos(yaw) * far);
+      p.mind = scent.investigateSeconds; p.scentAct = "investigate"; p.scentLeft = scent.investigateSeconds; p.react = "investigate";
+      return false;
+    }
+    p.scentAct = "worry"; p.scentLeft = scent.worrySeconds;
+  }
+  const yaw = p.scentYaw ?? p.yaw;
+  p.scentLeft = Math.max(0, (p.scentLeft ?? 0) - c.dt);
+  if (p.scentAct === "investigate") {
+    // It searches where the smell came from; the search of its role runs the legs.
+    if (p.state !== "search" || p.scentLeft <= 0) { forgetScent(p); return false; }
+    p.react = "investigate";
+    return false;
+  }
+  if (p.scentAct === "worry") {
+    p.state = "alert"; p.yaw = yaw; p.react = "worry";
+    if (p.scentLeft > 0) return true;
+    // Then it walks away from the smell, at a walk: worried, not in panic (no cry, no alarm).
+    p.scentAct = "away"; p.scentLeft = scent.awaySeconds; p.state = "walk"; p.timer = scent.awaySeconds;
+    p.goalX = p.x - Math.sin(yaw) * scent.awayMeters; p.goalZ = p.z - Math.cos(yaw) * scent.awayMeters;
+  }
+  if (p.state !== "walk" || p.scentLeft <= 0) { forgetScent(p); return false; }
+  p.react = "away";
+  stroll(c, p, c.t.wanderMeters, kind.speed * c.t.walkFactor);
+  if (p.state !== "walk") { forgetScent(p); p.homeX = p.x; p.homeZ = p.z; }
+  return true;
 }
 
 /** Loads the people of the cells within reach (the nearest first, a few per call), drops who is far or belongs to the other half
@@ -1223,7 +1339,7 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   next.seconds = stepNow;
   const shouts = rx ? (state.shoutsV1 ?? []).map(shout => ({...shout, ttl: shout.ttl - seconds})).filter(shout => shout.ttl > 0) : [];
   const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
-    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead),
+    bodies: next.people.filter(person => person.dead && !person.dissolved).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead),
     rx, now: stepNow, shouts, civils: rules.civilsV1 ?? null, seed: state.seed};
   alert.hold = Math.max(0, alert.hold - seconds);
   let watched = false;
@@ -1349,13 +1465,21 @@ export function islesPeopleRepopulateZonesV1(state: IslesPeopleStateV1, zones: I
 
 /** People for the renderer, the map and the thermal view. */
 /** `options.poses` adds the body pose of each person (islesActorPoseV1); `options.rules` marks the minors. */
+/** Lot AD: the state with the body `id` dissolved (Wolf's liquid): it leaves the view of the world and the bodies people
+ * notice. Only a dead person can be dissolved; anyone else, or an unknown id, returns the state unchanged. Pure. */
+export function islesPeopleDissolveBodyV1<S extends Pick<IslesPeopleStateV1, "people">>(state: S, id: string): S {
+  const body = state.people.find(person => person.id === id);
+  if (!body || !body.dead || body.dissolved) return state;
+  return {...state, people: state.people.map(person => person === body ? {...person, dissolved: true} : person)};
+}
+
 export function islesPeopleViewV1(state: IslesPeopleStateV1, options: {poses?: boolean; rules?: Pick<IslesPeopleRulesV1, "types">} = {}): IslesPeopleViewV1[] {
   const now = state.seconds ?? 0;
-  return state.people.map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
+  return state.people.filter(p => !p.dissolved).map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
     state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing, aboard: p.aboard,
-    ...(options.poses ? {pose: islesPersonPoseV1({state: p.state, armed: p.armed, dead: p.dead, react: p.react, flinch: p.flinch, look: p.look,
-      shotAgo: p.shotAt === undefined ? undefined : now - p.shotAt, diedAgo: p.diedAt === undefined ? undefined : now - p.diedAt})} : {}),
-    ...(options.rules?.types[p.type]?.minor ? {minor: true} : {})}));
+    ...(options.poses ? {pose: islesPeopleScentPoseV2(islesPersonPoseV1({state: p.state, armed: p.armed, dead: p.dead, react: p.react, flinch: p.flinch, look: p.look,
+      shotAgo: p.shotAt === undefined ? undefined : now - p.shotAt, diedAgo: p.diedAt === undefined ? undefined : now - p.diedAt}), p.scentAct ? p.react : undefined)} : {}),
+    ...(options.rules?.types[p.type]?.minor ? {minor: true} : {}), ...(p.scentAct ? {scent: p.scentAct} : {})}));
 }
 
 /** The alert for the HUD and the map: its level, the last known point of the hunter and the radius searched around it. */
