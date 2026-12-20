@@ -1,0 +1,609 @@
+{
+  "story": "ISLES-LOT-AN",
+  "startedAt": "2026-12-20T02:50:38.687Z",
+  "viewport": "960x540@1",
+  "views": [
+    {
+      "shot": "3.2-forage-passerelle.jpg",
+      "place": "3.2-forage",
+      "name": "Derrick du forage n° 3",
+      "shape": "mast",
+      "h": 24,
+      "sol": 30,
+      "trouve": [
+        {
+          "x": 0,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 6
+        },
+        {
+          "x": 2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 12
+        },
+        {
+          "x": 2,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 18
+        }
+      ],
+      "at": {
+        "x": 28830,
+        "z": 35568,
+        "y": 30
+      },
+      "hunter": {
+        "x": 28830,
+        "y": 30,
+        "z": 35568,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "rock",
+        "height": 30
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      }
+    },
+    {
+      "shot": "1S.1-antenne-passerelle.jpg",
+      "place": "1S.1-antenne",
+      "name": "Antenne de la mesa du Chef",
+      "shape": "mast",
+      "h": 50,
+      "sol": 126,
+      "trouve": [
+        {
+          "x": -4,
+          "z": -4,
+          "kind": "wall",
+          "auDessusDuSol": 2
+        },
+        {
+          "x": -4,
+          "z": -2,
+          "kind": "wall",
+          "auDessusDuSol": 8
+        },
+        {
+          "x": -4,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 14
+        },
+        {
+          "x": -4,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 20
+        },
+        {
+          "x": -2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 26
+        },
+        {
+          "x": 0,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 32
+        },
+        {
+          "x": 2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 38
+        },
+        {
+          "x": 2,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 44
+        }
+      ],
+      "at": {
+        "x": 5775,
+        "z": 32049,
+        "y": 152
+      },
+      "hunter": {
+        "x": 5775,
+        "y": 152,
+        "z": 32049,
+        "auDessusDuSol": 26
+      },
+      "under": {
+        "kind": "wall",
+        "height": 152
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": "1S.1-antenne",
+        "extraction": null
+      }
+    },
+    {
+      "shot": "BR.1-balise-passerelle.jpg",
+      "place": "BR.1-balise",
+      "name": "Balise des Brisants",
+      "shape": "mast",
+      "h": 14,
+      "sol": 0,
+      "trouve": [
+        {
+          "x": 2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 2
+        },
+        {
+          "x": 2,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 8
+        }
+      ],
+      "at": {
+        "x": 32648,
+        "z": 38328,
+        "y": 0
+      },
+      "hunter": {
+        "x": 32648,
+        "y": 0,
+        "z": 38328,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "mud",
+        "height": 0
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      }
+    },
+    {
+      "shot": "7.4-phare-degres.jpg",
+      "place": "7.4-phare-degres",
+      "name": "Degrés du phare",
+      "shape": "marker",
+      "h": 33,
+      "sol": 0,
+      "trouve": [
+        {
+          "x": 5,
+          "z": -5,
+          "kind": "ruin",
+          "auDessusDuSol": 3
+        },
+        {
+          "x": 5,
+          "z": -7,
+          "kind": "ruin",
+          "auDessusDuSol": 9
+        },
+        {
+          "x": 3,
+          "z": -7,
+          "kind": "ruin",
+          "auDessusDuSol": 15
+        },
+        {
+          "x": 1,
+          "z": -7,
+          "kind": "ruin",
+          "auDessusDuSol": 21
+        },
+        {
+          "x": -1,
+          "z": -7,
+          "kind": "ruin",
+          "auDessusDuSol": 27
+        }
+      ],
+      "at": {
+        "x": 40348,
+        "z": 6846,
+        "y": 0
+      },
+      "hunter": {
+        "x": 40348,
+        "y": 0,
+        "z": 6846,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "rock",
+        "height": 0
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      }
+    },
+    {
+      "shot": "3.2-tours-passerelle.jpg",
+      "place": "3.2-tours-passerelle",
+      "name": "Passerelle de la tour de refroidissement ouest",
+      "shape": "marker",
+      "h": 24,
+      "sol": 30,
+      "trouve": [
+        {
+          "x": 19,
+          "z": 3,
+          "kind": "wall",
+          "auDessusDuSol": 6
+        },
+        {
+          "x": 19,
+          "z": 1,
+          "kind": "wall",
+          "auDessusDuSol": 12
+        },
+        {
+          "x": 19,
+          "z": -1,
+          "kind": "wall",
+          "auDessusDuSol": 18
+        }
+      ],
+      "at": {
+        "x": 29390,
+        "z": 35550,
+        "y": 30
+      },
+      "hunter": {
+        "x": 29390,
+        "y": 30,
+        "z": 35550,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "road",
+        "height": 30
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      }
+    },
+    {
+      "shot": "NV.1-statue-perchoir.jpg",
+      "place": "NV.1-statue",
+      "name": "Statue du Navigateur",
+      "shape": "mast",
+      "h": 30,
+      "sol": 0,
+      "trouve": [
+        {
+          "x": -2,
+          "z": 2,
+          "kind": "ruin",
+          "auDessusDuSol": 6
+        },
+        {
+          "x": 0,
+          "z": 2,
+          "kind": "ruin",
+          "auDessusDuSol": 12
+        },
+        {
+          "x": 2,
+          "z": 2,
+          "kind": "ruin",
+          "auDessusDuSol": 18
+        },
+        {
+          "x": 2,
+          "z": 0,
+          "kind": "ruin",
+          "auDessusDuSol": 24
+        }
+      ],
+      "at": {
+        "x": 42003,
+        "z": 27401,
+        "y": 24
+      },
+      "hunter": {
+        "x": 42003,
+        "y": 24,
+        "z": 27401,
+        "auDessusDuSol": 24
+      },
+      "under": {
+        "kind": "ruin",
+        "height": 24
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": "NV.1-statue",
+        "extraction": null
+      }
+    },
+    {
+      "shot": "3.3-caboteur-proue.jpg",
+      "place": "3.3-caboteur",
+      "name": "Caboteur à quai",
+      "shape": "hull",
+      "h": 16,
+      "sol": -1.2,
+      "trouve": [
+        {
+          "x": -5,
+          "z": 8,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": 3,
+          "z": 8,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": -5,
+          "z": 10,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": 3,
+          "z": 10,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": -5,
+          "z": 12,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": 3,
+          "z": 12,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": -3,
+          "z": 14,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": 1,
+          "z": 14,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": -3,
+          "z": 16,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": 1,
+          "z": 16,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": -3,
+          "z": 18,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": 1,
+          "z": 18,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        },
+        {
+          "x": -1,
+          "z": 20,
+          "kind": "wall",
+          "auDessusDuSol": 3.7
+        }
+      ],
+      "at": {
+        "x": 28821,
+        "z": 32029,
+        "y": -1.2
+      },
+      "hunter": {
+        "x": 28821,
+        "y": 2.5,
+        "z": 32029,
+        "auDessusDuSol": 3.7
+      },
+      "under": {
+        "kind": "wall",
+        "height": 2.5
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      }
+    }
+  ],
+  "climb": {
+    "place": "3.2-forage",
+    "legs": [
+      {
+        "palier": 6,
+        "tuile": {
+          "kind": "wall",
+          "height": 36
+        },
+        "hunter": {
+          "x": 28825.31,
+          "y": 36,
+          "z": 35563
+        },
+        "auDessusDuSol": 6,
+        "plusHaut": 6,
+        "ecart": 0.31,
+        "secondes": 2.81,
+        "atteint": true
+      },
+      {
+        "palier": 12,
+        "tuile": {
+          "kind": "wall",
+          "height": 42
+        },
+        "hunter": {
+          "x": 28826.46,
+          "y": 42,
+          "z": 35563
+        },
+        "auDessusDuSol": 12,
+        "plusHaut": 12,
+        "ecart": 0.54,
+        "secondes": 2.42,
+        "atteint": true
+      },
+      {
+        "palier": 18,
+        "tuile": {
+          "kind": "wall",
+          "height": 48
+        },
+        "hunter": {
+          "x": 28826.94,
+          "y": 48,
+          "z": 35560.95
+        },
+        "auDessusDuSol": 18,
+        "plusHaut": 18,
+        "ecart": 0.08,
+        "secondes": 2.8,
+        "atteint": true
+      },
+      {
+        "palier": 24,
+        "tuile": {
+          "kind": "pillar",
+          "height": 54
+        },
+        "hunter": {
+          "x": 28824.16,
+          "y": 54,
+          "z": 35561.07
+        },
+        "auDessusDuSol": 24,
+        "plusHaut": 24,
+        "ecart": 0.84,
+        "secondes": 2.84,
+        "atteint": true
+      }
+    ],
+    "keys": {
+      "KeyW": {
+        "x": -1.14,
+        "z": -0.59
+      },
+      "KeyD": {
+        "x": 0.57,
+        "z": -0.57
+      }
+    },
+    "chemin": [
+      {
+        "x": -2,
+        "z": 2,
+        "top": 0,
+        "kind": "mud"
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "top": 6,
+        "kind": "wall"
+      },
+      {
+        "x": 2,
+        "z": 2,
+        "top": 12,
+        "kind": "wall"
+      },
+      {
+        "x": 2,
+        "z": 0,
+        "top": 18,
+        "kind": "wall"
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "top": 24,
+        "kind": "pillar"
+      }
+    ],
+    "start": {
+      "x": 28823,
+      "y": 30,
+      "z": 35563
+    },
+    "sol": 30,
+    "grilleAuPied": null,
+    "fin": {
+      "hunter": {
+        "x": 28824.16,
+        "y": 54,
+        "z": 35561.07
+      },
+      "perchoir": {
+        "id": "3.2-forage",
+        "label": "Derrick du forage n° 3",
+        "hauteur": 24,
+        "domine": "la centrale, les vasques et la conduite"
+      },
+      "fallen": false
+    }
+  },
+  "errors": [],
+  "assertions": [
+    {
+      "name": "montée : chaque palier est atteint avec les touches seules",
+      "ok": true
+    },
+    {
+      "name": "montée : la hauteur du chasseur croît d’un palier à l’autre",
+      "ok": true
+    },
+    {
+      "name": "montée : le chasseur finit au sommet du mât, à sa hauteur écrite",
+      "ok": true
+    },
+    {
+      "name": "montée : la grille tient le perchoir 3.2-forage à l’arrivée, pas au pied",
+      "ok": true
+    },
+    {
+      "name": "aucune erreur de page",
+      "ok": true
+    },
+    {
+      "name": "chaque vue est prise, le chasseur en vie",
+      "ok": true
+    }
+  ],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance. Zoom le plus large du jeu (demi-hauteur 24 m)."
+}

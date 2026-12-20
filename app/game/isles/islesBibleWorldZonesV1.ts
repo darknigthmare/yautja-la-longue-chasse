@@ -26,6 +26,10 @@ export interface IslesBibleHullRulesV1 {
   freeboard: number; deck: number;
   /** Tile kind of the gunwale: it gives the hull its sheer faces and its tint. */
   side: IslesTileKindV1;
+  /** Curve of the bow (ISLES-LOT-AN): the half beam at the share `s` of the bow (0 where it starts, 1 at the stem) is
+   * 1 − s^`bowCurve`. 1 or absent: the straight taper the hull always had (a triangle, in steps of equal length); above 1 the
+   * hull keeps its beam longer and closes in a rounded stem. */
+  bowCurve?: number;
   /** Share of the length over which the hull narrows to its stem. */
   bowShare: number;
   /** The wheelhouse: from and to (shares of the length from the stern), and its height in metres. */
@@ -52,7 +56,19 @@ export interface IslesBibleMoundRulesV1 { rampHalfDegrees: number; craterFloorSh
 /** How the option `stair` of a place draws a flight of landings one climbs (ISLES-LOT-AL), `rules.stair` of islesBibleWorldV1.json:
  * `riseMeters` is the height between two landings (it must stay within what the hunter climbs in one go, `climbMaxHeight` of
  * islesTuningV1.json), `kind` the tile kind of a landing (a kind the hunter climbs). */
-export interface IslesBibleStairRulesV1 { riseMeters: number; kind: IslesTileKindV1 }
+export interface IslesBibleStairRulesV1 {
+  riseMeters: number; kind: IslesTileKindV1;
+  /** What a flight is made of (ISLES-LOT-AN), by name: see `IslesBibleStairLookV1`. Absent: every landing is a plain `kind`. */
+  looks?: Record<string, IslesBibleStairLookV1>;
+  /** Name of the look of `looks` a flight takes by the shape of its place, when the place names none (`stairLook`). */
+  byShape?: Partial<Record<IslesBibleShapeV1, string>>;
+}
+
+/** The look of a flight of landings (ISLES-LOT-AN), one entry of `rules.stair.looks`: so that a flight says what it is (a metal
+ * catwalk on a derrick, stone steps on a monument) with what the engine already draws. `kind`: tile kind of a landing (a kind
+ * the hunter climbs); `prop`: a prop of the scene drawn on each landing, turned along the side of the ring it is on (`fence`:
+ * a guard rail; a prop never blocks a tile); `label`: what it is, for the documents (French). */
+export interface IslesBibleStairLookV1 { kind: IslesTileKindV1; prop?: string; label?: string }
 
 /** One place of a zone. */
 export interface IslesBiblePlaceV1 {
@@ -95,7 +111,12 @@ export interface IslesBiblePlaceV1 {
    * `wheel` (its top nacelle) or of a `stack`; for any other shape the flight is cut in the outer ring of the footprint.
    * `rise`: metres between two landings of this place, `rules.stair.riseMeters` when absent. */
   stair?: number; rise?: number;
-  /** Already drawn by the named place of the zone: a point of interest only, no tile. */
+  /** Name of the look of the flight (ISLES-LOT-AN), an entry of `rules.stair.looks`; `rules.stair.byShape` when absent, and the
+   * plain `rules.stair.kind` when neither names one. */
+  stairLook?: string;
+  /** Already drawn by the named place of the zone: a point of interest only, no tile. With `stair` and `h` (ISLES-LOT-AN) it
+   * lays the landings of a flight, and nothing else, in the outer ring of its footprint: the way up a structure the generator
+   * built (the footprint is then that structure plus one tile all around). */
   existing?: boolean;
   /** Light it shows at night (islesBibleWorldInfraV1, `lights.kinds`). */
   light?: string;
@@ -167,12 +188,14 @@ const SHAPES: readonly IslesBibleShapeV1[] = ["block", "mast", "wheel", "ruin", 
 export const ISLES_BIBLE_WRECK_DEFAULT_V1: IslesBibleWreckRulesV1 = {breakFrom: 0.56, breakTo: 0.67, shiftMeters: 2, bowFreeboard: 0.5, sternFreeboard: 1.5, deckHeight: 1, side: "ruin"};
 /** Values of the shape `hull` when the data gives none (those of islesBibleWorldV1.json `rules.hull`). The gunwale is a `wall`
  * since ISLES-LOT-AJ: sheer faces without the row of windows of a `building`. */
-export const ISLES_BIBLE_HULL_DEFAULT_V1: IslesBibleHullRulesV1 = {freeboard: 2.5, deck: 1.5, side: "wall", bowShare: 0.3, cabinFrom: 0.08, cabinTo: 0.32,
+export const ISLES_BIBLE_HULL_DEFAULT_V1: IslesBibleHullRulesV1 = {freeboard: 2.5, deck: 1.5, side: "wall", bowShare: 0.3, bowCurve: 2, cabinFrom: 0.08, cabinTo: 0.32,
   cabinHeight: 6, gangwayMeters: 2, wreck: ISLES_BIBLE_WRECK_DEFAULT_V1};
 /** Values of a drawn butte when the data gives none (those of islesBibleWorldV1.json `rules.mound`). */
 export const ISLES_BIBLE_MOUND_DEFAULT_V1: IslesBibleMoundRulesV1 = {rampHalfDegrees: 25, craterFloorShare: 0.4};
 /** Values of a flight of landings when the data gives none (those of islesBibleWorldV1.json `rules.stair`). */
 export const ISLES_BIBLE_STAIR_DEFAULT_V1: IslesBibleStairRulesV1 = {riseMeters: 6, kind: "wall"};
+/** Curve of the bow of a hull whose rules (`rules.hull`) carry no `bowCurve`: the straight taper of ISLES-LOT-AH. */
+export const ISLES_BIBLE_HULL_BOW_CURVE_DEFAULT_V1 = 1;
 const TREES: readonly string[] = ["tree", "pine", "palm", "cactus", "deadtree"];
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 
@@ -281,17 +304,46 @@ export function islesBibleStairTopV1(place: IslesBiblePlaceV1, u: number, v: num
   return top > foot ? top : null;
 }
 
+/** The look of the flight of a place (ISLES-LOT-AN): the one it names (`stairLook`), else the one of its shape
+ * (`rules.stair.byShape`), else a plain landing of `rules.stair.kind`. An unknown name gives the plain landing too. */
+export function islesBibleStairLookV1(place: Pick<IslesBiblePlaceV1, "shape" | "stairLook">, rules: IslesBibleWorldV1["rules"]): IslesBibleStairLookV1 {
+  const S = rules.stair ?? ISLES_BIBLE_STAIR_DEFAULT_V1, name = place.stairLook ?? S.byShape?.[place.shape];
+  return (name !== undefined ? S.looks?.[name] : undefined) ?? {kind: S.kind};
+}
+
+/** The tile of a landing at `top` metres (ISLES-LOT-AN): the kind of the look, and its prop turned along the side of the ring
+ * the landing is on (the side is read from the centre of the footprint; the angle of the place is added). */
+function stairTile(place: IslesBiblePlaceV1, u: number, v: number, top: number, rules: IslesBibleWorldV1["rules"]): IslesWorldTileV1 {
+  const look = islesBibleStairLookV1(place, rules), tile = flat(look.kind, top);
+  if (!look.prop) return tile;
+  const facing = (Math.abs(u) * place.size[1] >= Math.abs(v) * place.size[0] ? 0 : Math.PI / 2) + (place.angle ?? 0) * Math.PI / 180;
+  return {...tile, prop: look.prop, facing} as IslesWorldTileV1;
+}
+
+/** Half beam of a hull at the share `t` of its length, as a share of its full half beam (ISLES-LOT-AN): 1 aft of the bow, then
+ * the taper of `rules.hull.bowCurve` down to 0 at the stem. Without a curve it is the straight taper of ISLES-LOT-AH. */
+function hullBeam(H: IslesBibleHullRulesV1, t: number): number {
+  if (t <= 1 - H.bowShare) return 1;
+  const curve = H.bowCurve ?? ISLES_BIBLE_HULL_BOW_CURVE_DEFAULT_V1;
+  return curve === 1 ? (1 - t) / H.bowShare : 1 - Math.min(1, Math.max(0, (t - (1 - H.bowShare)) / H.bowShare)) ** curve;
+}
+
 /** Tile of one place at local metres (u along its angle, v across, from its centre), or null outside its footprint. */
 export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: number, seed: number, rules: IslesBibleWorldV1["rules"], tileMeters = 2): IslesWorldTileV1 | null {
   const hx = place.size[0] / 2, hz = place.size[1] / 2;
-  if (place.existing || place.shape === "marker" || Math.abs(u) > hx || Math.abs(v) > hz) return null;
+  if (Math.abs(u) > hx || Math.abs(v) > hz) return null;
+  if (place.existing || place.shape === "marker") {
+    // ISLES-LOT-AN: a place the generator already drew lays only the landings of its flight, when it has one.
+    const step = place.existing && place.stair !== undefined ? islesBibleStairTopV1(place, u, v, rules, tileMeters) : null;
+    return step === null ? null : stairTile(place, u, v, step, rules);
+  }
   const T = tileMeters, h = place.h ?? 0, ground = place.ground ?? "grass";
   // Tile indices from the north-west corner of the footprint, and the edge test in tiles.
   const iu = Math.floor((u + hx) / T), iv = Math.floor((v + hz) / T), nu = Math.max(1, Math.round(place.size[0] / T)), nv = Math.max(1, Math.round(place.size[1] / T));
   const edge = iu <= 0 || iv <= 0 || iu >= nu - 1 || iv >= nv - 1, r = hash(iu, iv, seed);
   // A flight of landings (ISLES-LOT-AL) wins over the shape: it is how one climbs it.
   const landing = place.stair === undefined ? null : islesBibleStairTopV1(place, u, v, rules, T);
-  if (landing !== null) return flat((rules.stair ?? ISLES_BIBLE_STAIR_DEFAULT_V1).kind, landing);
+  if (landing !== null) return stairTile(place, u, v, landing, rules);
   switch (place.shape) {
     case "block": return flat("building", h);
     case "wheel": {
@@ -332,13 +384,13 @@ export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: nu
         // A wreck (ISLES-LOT-AJ): two halves of a hull apart, the bow one awash, no deck, no mast, a stub of wheelhouse aft.
         const W = H.wreck ?? ISLES_BIBLE_WRECK_DEFAULT_V1, bow = t >= W.breakTo, beam = Math.max(T / 2, hz - W.shiftMeters / 2);
         if (t >= W.breakFrom && !bow) return null;
-        const across = Math.abs(v + (bow ? -1 : 1) * W.shiftMeters / 2), wide = t > 1 - H.bowShare ? beam * (1 - t) / H.bowShare : beam;
+        const across = Math.abs(v + (bow ? -1 : 1) * W.shiftMeters / 2), wide = beam * hullBeam(H, t);
         if (across > wide) return null;
         if (!bow && t >= H.cabinFrom && t < H.cabinTo && across <= wide - T) return flat(W.side, h || H.freeboard);
         if (across > wide - T || u + hx < T) return flat(W.side, bow ? W.bowFreeboard : W.sternFreeboard);
         return bow ? null : flat(place.ground ?? "road", W.deckHeight);
       }
-      const half = t > 1 - H.bowShare ? hz * (1 - t) / H.bowShare : hz, side = Math.abs(v);
+      const half = hz * hullBeam(H, t), side = Math.abs(v);
       if (side > half) return null;
       if (h > 0 && Math.hypot(u, v) < T) return flat("pillar", h);
       if (t >= H.cabinFrom && t < H.cabinTo && side <= half - T) return flat("building", H.cabinHeight);
@@ -392,7 +444,10 @@ const COMPILED = new WeakMap<IslesBibleZoneV1, Compiled[]>();
 function compiled(zone: IslesBibleZoneV1): Compiled[] {
   let list = COMPILED.get(zone);
   if (!list) {
-    list = zone.places.filter(place => !place.existing && place.shape !== "marker").map(place => {
+    // ISLES-LOT-AN: a place the generator drew is kept when it lays a flight of landings; those come last, so that the
+    // other places keep their rank in the list (their rank seeds their scatter) and a flight wins where it touches one.
+    const drawn = zone.places.filter(place => !place.existing && place.shape !== "marker"), over = zone.places.filter(place => place.existing && place.stair !== undefined);
+    list = [...drawn, ...over].map(place => {
       const a = (place.angle ?? 0) * Math.PI / 180;
       return {place, cx: place.at[0], cz: place.at[1], cos: Math.cos(a), sin: Math.sin(a), reach: Math.hypot(place.size[0], place.size[1]) / 2};
     });
@@ -411,6 +466,25 @@ export function islesBibleWorldZoneTileV1(world: Pick<IslesBibleWorldV1, "zones"
   for (let i = list.length - 1; i >= 0; i--) {
     const item = list[i], dx = x - item.cx, dz = z - item.cz;
     if (Math.abs(dx) > item.reach || Math.abs(dz) > item.reach || (!onLand && !item.place.sea)) continue;
+    const tile = islesBiblePlaceTileV1(item.place, dx * item.cos + dz * item.sin, -dx * item.sin + dz * item.cos, seed + i * 977, world.rules, tileMeters);
+    if (tile) return tile;
+  }
+  return null;
+}
+
+/** Whether a place lays its flight over a structure the generator built (ISLES-LOT-AN): `existing`, with `stair`. */
+export function islesBiblePlaceIsOverV1(place: IslesBiblePlaceV1): boolean { return !!place.existing && place.stair !== undefined; }
+
+/** Tile the zone lays over a named place of the generator at (u, v) tiles east and south of its anchor (ISLES-LOT-AN), or
+ * null: only the landings of the places of `islesBiblePlaceIsOverV1`. The generator asks it inside a named place, where it
+ * asks nothing else of the Bible world. */
+export function islesBibleWorldZoneOverTileV1(world: Pick<IslesBibleWorldV1, "zones" | "rules">, zoneId: string, u: number, v: number, seed: number, tileMeters = 2): IslesWorldTileV1 | null {
+  const zone = world.zones[zoneId];
+  if (!zone) return null;
+  const x = (u + 0.5) * tileMeters, z = (v + 0.5) * tileMeters, list = compiled(zone);
+  for (let i = list.length - 1; i >= 0; i--) {
+    const item = list[i], dx = x - item.cx, dz = z - item.cz;
+    if (!islesBiblePlaceIsOverV1(item.place) || Math.abs(dx) > item.reach || Math.abs(dz) > item.reach) continue;
     const tile = islesBiblePlaceTileV1(item.place, dx * item.cos + dz * item.sin, -dx * item.sin + dz * item.cos, seed + i * 977, world.rules, tileMeters);
     if (tile) return tile;
   }
@@ -441,7 +515,10 @@ export function islesBibleGeneratorV1(world: Pick<IslesBibleWorldV1, "zones" | "
   // ISLES-LOT-AH: the ground of an islet is levelled under its places (the generator only does it for a zone without a named place).
   const blend = world.rules.isletBlendMeters ?? 0;
   const level = blend > 0 ? {zones: Object.entries(world.zones).filter(([, zone]) => zone.role === "islet").map(([id]) => id), blendTiles: Math.ceil(blend / tileMeters)} : undefined;
-  return {reach, seaReach, seaLevel, ...(level ? {level} : {}), tile: (zoneId, u, v, onLand) => islesBibleWorldZoneTileV1(world, zoneId, u, v, seed, onLand, tileMeters)};
+  // ISLES-LOT-AN: flights laid over a structure of a named place; the hook is only given when the data has one.
+  const over = Object.values(world.zones).some(zone => zone.places.some(islesBiblePlaceIsOverV1));
+  return {reach, seaReach, seaLevel, ...(level ? {level} : {}), tile: (zoneId, u, v, onLand) => islesBibleWorldZoneTileV1(world, zoneId, u, v, seed, onLand, tileMeters),
+    ...(over ? {over: (zoneId: string, u: number, v: number) => islesBibleWorldZoneOverTileV1(world, zoneId, u, v, seed, tileMeters)} : {})};
 }
 
 /** The place of the Bible world under a world position in metres (for the HUD: its name and sub-zone), or null. */

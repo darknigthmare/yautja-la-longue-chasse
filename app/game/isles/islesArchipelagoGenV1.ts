@@ -154,6 +154,9 @@ function polygonDistance(x: number, z: number, polygon: Point[]): number {
  * import it): `reach` is the radius in tiles held as land around each zone anchor, `tile` the tile of a place at (u, v)
  * tiles from the anchor, relative to the terrace of the zone, or null. */
 export interface IslesArchipelagoBibleV1 {
+  /** ISLES-LOT-AN: tile the Bible world lays over a named place of the generator (the landings of a flight up a structure the
+   * place built), at (u, v) tiles east and south of the anchor of the zone, or null. Absent: a named place is left as it is. */
+  over?: (zoneId: string, u: number, v: number) => IslesWorldTileV1 | null;
   reach: Record<string, number>;
   tile(zoneId: string, u: number, v: number, onLand: boolean): IslesWorldTileV1 | null;
   /** Zones that stand at sea level because one of their places is built over the water (a quay, a pier). */
@@ -507,6 +510,18 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return null;
   }
 
+  /** ISLES-LOT-AN: what the Bible world lays over a named place at a tile (`over`), heights lifted to the terrace of its zone. */
+  function bibleOver(shape: Shape, x: number, z: number): IslesWorldTileV1 | null {
+    if (!bible?.over) return null;
+    for (const anchor of shape.anchors) {
+      const reach = bible.reach[anchor.zone.id];
+      if (reach === undefined || Math.abs(x - anchor.x) > reach + 4 || Math.abs(z - anchor.z) > reach + 4) continue;
+      const laid = bible.over(anchor.zone.id, Math.floor(x - anchor.x), Math.floor(z - anchor.z));
+      if (laid) return lift(laid, altitudeOf(anchor));
+    }
+    return null;
+  }
+
   /** Grayhaven's quarantine wall beyond its stamp: the same section (wire to the west, 6 m of concrete, towers, patrol
    * road to the east) runs on along its line from shore to shore, on the natural ground at `base`. Roads cross it at a
    * checkpoint: the caller keeps them. */
@@ -804,6 +819,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     last.edge = verge ? lane : edge; last.along = near.along; last.side = near.side;
     // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
     const named = feature(shape, tx, tz, true);
+    // ISLES-LOT-AN: inside a named place the Bible world lays only what it marks as laid over it (the landings of a flight).
+    if (named && !road) { const laid = bibleOver(shape, tx, tz); if (laid) return laid; }
     if (named && !(road && BUILT_KINDS.has(named.kind) && !ROAD_ENDS_AT.has(featureKind))) return named;
     if (!named && !road) { const placed = biblePlace(shape, tx, tz, true); if (placed) return placed; }
     // Roads and rails keep their way through the city: avenues cut the blocks, buses stay at street level.
