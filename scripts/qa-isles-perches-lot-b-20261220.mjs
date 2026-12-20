@@ -91,7 +91,9 @@ try {
         }
       },{spec,cells,T});
       if(!p?.prop)throw Error(id+" absent "+JSON.stringify(p));
-      await q((q,p)=>{q.calm();q.place(p.x-.5,p.foot,p.base);},p);
+      // KeyS follows a diagonal with the camera at rotation zero. Approach
+      // the one-tile turbine from the north-west to land inside its footprint.
+      await q((q,p)=>{q.calm();q.place(p.x-(p.r===0?1.5:.5),p.foot,p.base);},p);
       await wait(1200);
       const start=await q((q,p)=>({x:q.actor().x,y:q.actor().y,z:q.actor().z,stance:q.actor().grounded,top:q.mapTileAt(p.x,p.z).height,rotation:q.rotation()}),p);
       if(start.y!==p.base||!start.stance||start.top!==p.top||start.rotation!==0)throw Error(id+" pied "+JSON.stringify({p,start}));
