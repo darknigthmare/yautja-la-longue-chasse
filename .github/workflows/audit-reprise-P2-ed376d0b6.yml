@@ -1,0 +1,64 @@
+name: Progression du jeu ed376d0b6
+on:
+  push:
+    branches: ['codex/audit-reprise-P2-ed376d0b6']
+    paths: ['.github/workflows/audit-reprise-P2-ed376d0b6.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'ed376d0b6a2d61e3e82ddc6bb6dfc91fa49e5012'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  ascensions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ed376d0b6a2d61e3e82ddc6bb6dfc91fa49e5012
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /types/
+            /scripts/
+            /tests/
+            /docs/**/*.md
+            /docs/**/*.json
+            /content/**/*.json
+            /public/**/*.json
+            /desktop/
+            /production/qa/evidence/isles-lot-aq-20261220/
+            /production/qa/evidence/isles-lot-ap-20261220/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install chromium
+      - run: node --experimental-strip-types --test tests/isles-lot-b-verticalite-traversee.test.mjs
+      - name: Installer le chemin du navigateur et les fichiers des îles
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const {assets} = JSON.parse(readFileSync('tests/fixtures/isles-native-assets-v277.json','utf8'));
+          if (!assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\'))) throw Error('path');
+          execFileSync('git',['sparse-checkout','add','--stdin'],{input:assets.map(p=>'/public'+p).join('\n')+'\n'});
+          NODE
+      - run: node scripts/qa-isles-perches-lot-b-20261220.mjs
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: perchoirs
+          path: outputs/perches/
+          retention-days: 14
