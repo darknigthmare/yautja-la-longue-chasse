@@ -1,0 +1,231 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {fileURLToPath} from 'node:url';
+import {runInThisContext} from 'node:vm';
+
+const {outputFiles}=await build({
+  stdin:{resolveDir:fileURLToPath(new URL('../',import.meta.url)),contents:`
+    export {PlanetActors,parkedPose} from './app/game/spee/PlanetRig';
+    export {surfaceHeight} from './app/game/spee/planetSurface';
+    export {landingPad} from './app/game/spee/planetFlight';
+    export {tangent} from './app/game/spee/planetGrid';
+    export {advanceGeo} from './app/game/spee/planetGeodesy';
+    export {PerspectiveCamera,Vector3,Scene} from 'three';
+  `},bundle:true,format:'iife',globalName:'rigTest',platform:'node',write:false,
+});
+const {PlanetActors,parkedPose,surfaceHeight,landingPad,tangent,advanceGeo,PerspectiveCamera,Vector3,Scene}=
+  runInThisContext(outputFiles[0].text+'\nrigTest',{filename:'spee-planet-rig.js'});
+
+test('the parked hull stays at the same geodetic fix across a pole and the date line',()=>{
+  for(const anchor of [
+    {lat:0,lon:179.99999,heading:-Math.PI/2},
+    {lat:89.99999,lon:24,heading:Math.PI},
+    {lat:-89.99999,lon:121,heading:0},
+    {lat:44.56,lon:2.33,heading:1.04},
+  ]){
+    const observer=advanceGeo(anchor,anchor.heading,-9);
+    const {position,quaternion}=parkedPose(observer,anchor,0);
+    assert.ok(Math.abs(position.length()-9)<1e-6);
+    assert.ok(position.y<0&&Math.abs(position.y)<1e-5);
+    const rear=new Vector3(0,0,1).applyQuaternion(quaternion);
+    assert.ok(rear.dot(position.normalize())<-.9999999);
+  }
+});
+
+const sun=new Vector3(.42,.55,.72).normalize();
+const place={lat:48.608,lon:2.331,heading:0};
+const altitude=surfaceHeight(place.lat,place.lon);
+function exercise(t) {
+  const rig=new PlanetActors(),camera=new PerspectiveCamera(64,16/9,.04,30000);
+  const scene=new Scene();
+  scene.add(rig.root);
+  const data={...place,pitch:-.08,altitude:altitude+3,agl:3,speed:0,thermal:false,cloak:false,
+    onFoot:false,third:true,jd:2451528,dt:.05,time:1,ship:null};
+  const frame=(patch={})=>{
+    Object.assign(data,patch);
+    data.time+=data.dt;
+    camera.rotation.set(data.pitch,-data.heading,0,'YXZ');
+    camera.position.set(0,data.altitude+(data.onFoot?1.86:2.67),0);
+    if(data.third) camera.position.add(new Vector3(0,data.onFoot?.74:4.33,data.onFoot?4.2:18)
+      .applyAxisAngle(new Vector3(0,1,0),-data.heading));
+    const copy=structuredClone(data);
+    rig.update(data,sun,camera);
+    assert.deepEqual(data,copy);
+    rig.root.updateMatrixWorld(true);
+  };
+  t.after(()=>{rig.dispose();assert.equal(scene.children.length,0);});
+  return {rig,camera,frame,part:name=>rig.root.getObjectByName(name)};
+}
+function ashore() {
+  const point=advanceGeo(place,0,-9);
+  return {...point,heading:Math.PI,ship:{...place},onFoot:true,agl:0,
+    altitude:surfaceHeight(point.lat,point.lon)};
+}
+
+test('the cockpit pivots about the pilot eye at altitude and the skids retract on climb',t=>{
+  const {rig,camera,frame,part}=exercise(t);
+  frame();
+  assert.ok(part('landing-gear').visible);
+  assert.ok(part('exhaust').visible);
+  frame({third:false,pitch:.6,heading:2.1,speed:13000,agl:2e7,altitude:altitude+2e7});
+  const eye=rig.ship.localToWorld(new Vector3(0,2.67,0));
+  assert.ok(eye.distanceTo(camera.position)<1e-7);
+  assert.ok(part('planet-console').visible);
+  assert.ok(!part('landing-gear').visible);
+  assert.ok(!part('deployment').visible);
+  frame({third:true});
+  assert.ok(!part('planet-console').visible);
+  assert.ok(part('deployment').visible);
+  assert.equal(part('exhaust').count,14);
+  const hull=rig.ship.children[0],normal=hull.material;
+  frame({cloak:true});
+  assert.ok(hull.material.uniforms.cloak.value>0);
+  frame({third:false});
+  assert.equal(hull.material,normal);
+  assert.ok(part('planet-console').visible);
+});
+
+test('touchdown lowers the same vessel, opens its ramp and lets the scout walk away',t=>{
+  const {frame,rig,part}=exercise(t);
+  frame();
+  frame(ashore());
+  const first=rig.ship.position.y;
+  for(let i=0;i<16;i++) frame();
+  assert.ok(Math.abs(first-rig.ship.position.y-3)<1e-5);
+  assert.ok(part('boarding-ramp').visible&&!part('aft-hatch').visible);
+  assert.ok(part('planet-scout').visible);
+  const ramp=part('boarding-ramp');
+  const local=ramp.worldToLocal(part('planet-scout').position.clone());
+  assert.ok(local.z>=0&&local.z<=3);
+  assert.ok(Math.abs(local.y+local.z/3)<1e-5);
+  const boots=[-1,1].map(s=>{
+    const foot=ramp.worldToLocal(part('ankle'+s).localToWorld(new Vector3(0,-.075,0)));
+    return foot.y+foot.z/3;
+  });
+  assert.ok(Math.abs(Math.min(...boots))<.002);
+  for(let i=0;i<16;i++) frame();
+  assert.ok(Math.abs(part('planet-scout').position.y-ashore().altitude)<1e-5);
+  assert.ok(!part('exhaust').visible);
+  const far=advanceGeo(place,0,-4100);
+  frame({...far,speed:2,altitude:surfaceHeight(far.lat,far.lon)});
+  assert.equal(rig.ship.visible,false);
+  frame({...ashore(),speed:0});
+  assert.ok(rig.ship.visible);
+  assert.ok(Math.abs(rig.ship.position.z+9)<.02);
+});
+
+const hillside={lat:46.575,lon:8.05193,heading:1.04};
+function onSlope(ship,distance=9) {
+  const p=advanceGeo(ship,ship.heading+Math.PI,distance);
+  return {...p,ship,onFoot:true,agl:0,altitude:surfaceHeight(p.lat,p.lon)};
+}
+
+test('all four pistons and the rigid ramp meet the same inclined terrain after restoring the hull',t=>{
+  const {rig,frame,part}=exercise(t);
+  const site=landingPad(hillside);
+  assert.equal(site.block,null);
+  assert.ok(site.slope>6&&site.slope<8);
+  const f=onSlope(hillside);
+  frame(f);
+  const project=tangent(f.lat,f.lon).project;
+  const gap=p=>p.y-project(p.x,p.z).y;
+  const up=new Vector3(0,1,0).applyQuaternion(rig.ship.quaternion);
+  assert.ok(Math.abs(Math.acos(up.y)*180/Math.PI-site.slope)<.001);
+  const legs=part('landing-gear');
+  const attr=legs.children[0].geometry.attributes.position;
+  for(const x of [-2.17,2.17]) for(const z of [-2.32,2.82]){
+    let bottom=Infinity;
+    for(let i=0;i<attr.count;i++){
+      if(x*attr.getX(i)>0&&z*attr.getZ(i)>0) bottom=Math.min(bottom,attr.getY(i));
+    }
+    assert.ok(Math.abs(bottom)<=.2);
+    const pad=legs.localToWorld(new Vector3(x,bottom,z));
+    assert.ok(Math.abs(gap(pad))<.001,'pad '+x+' '+z);
+  }
+  const ramp=part('boarding-ramp');
+  const hinge=ramp.localToWorld(new Vector3());
+  const tip=ramp.localToWorld(new Vector3(0,-1,3));
+  assert.ok(hinge.distanceTo(rig.ship.localToWorld(new Vector3(0,1,4)))<1e-6);
+  assert.ok(Math.abs(tip.distanceTo(hinge)-Math.sqrt(10))<1e-6);
+  assert.ok(Math.abs(gap(tip))<.001);
+  const parked=rig.ship.quaternion.clone();
+  frame({...hillside,onFoot:false,ship:null,agl:3,altitude:surfaceHeight(hillside.lat,hillside.lon)+3});
+  assert.ok(rig.ship.quaternion.angleTo(parked)<.00001);
+  for(let i=0;i<12;i++) frame();
+  assert.ok(new Vector3(0,1,0).applyQuaternion(rig.ship.quaternion).y>.99999);
+  let low=Infinity;
+  for(let i=0;i<attr.count;i++) low=Math.min(low,attr.getY(i));
+  assert.ok(Math.abs(low)<1e-6);
+});
+
+test('the downhill boot remains planted, the swing leg clears the slope and the shadow follows it',t=>{
+  const {frame,part}=exercise(t);
+  const swung=new Set();
+  for(let i=0;i<=65;i++){
+    const f=onSlope(hillside,9+i*4.2/60);
+    frame({...f,speed:i?4.2:0,dt:1/60});
+    const {project}=tangent(f.lat,f.lon);
+    const gap=p=>p.y-project(p.x,p.z).y;
+    const offsets=[-1,1].map(s=>{
+      const ankle=part('ankle'+s);
+      const sole=ankle.localToWorld(new Vector3(0,-.075,0));
+      const d=gap(sole);
+      if(d>.04) swung.add(s);
+      assert.ok(d>-.003);
+      assert.ok(Math.abs(gap(ankle.localToWorld(new Vector3(.087,-.075,-.17)))-d)<.004);
+      return d;
+    });
+    assert.ok(Math.min(...offsets)<.003);
+    if(!i) assert.ok(Math.max(...offsets)<.003);
+    const shadow=part('planet-foot-shadow');
+    assert.ok(Math.abs(gap(shadow.localToWorld(new Vector3(.45,0,0)))-.027)<.005);
+  }
+  assert.equal(swung.size,2);
+});
+
+test('the approach ring responds to a change of heading and to water above sea level',t=>{
+  const {frame,part}=exercise(t);
+  const marker=part('landing-projection').material.uniforms.fade;
+  const high=surfaceHeight(hillside.lat,hillside.lon);
+  frame({...hillside,altitude:high+3});
+  assert.equal(marker.value,1);
+  const across={...hillside,heading:hillside.heading+Math.PI/4};
+  assert.ok(landingPad(across).block);
+  frame(across);
+  assert.equal(marker.value,0);
+  const lake={lat:46.44,lon:6.53,heading:.8};
+  const level=surfaceHeight(lake.lat,lake.lon);
+  assert.ok(level>300);
+  assert.equal(landingPad(lake),null);
+  frame({...lake,altitude:level+3});
+  frame();
+  assert.equal(marker.value,0);
+  const spray=part('surface-dust');
+  assert.ok(spray.visible);
+  const colour=spray.material.uniforms.tint.value;
+  assert.ok(colour.b>colour.r);
+});
+
+test('camera stops before a parked wing and the cloak preserves the original articulated materials',t=>{
+  const {rig,camera,frame,part}=exercise(t);
+  const scout=part('planet-scout');
+  const body=scout.children[0].children[0];
+  const standard=body.material;
+  frame(ashore());
+  assert.ok(!part('planet-console').visible);
+  frame({heading:0,cloak:true});
+  assert.ok(body.material.isShaderMaterial);
+  assert.ok(body.material.uniforms.cloak.value>0);
+  frame({thermal:true});
+  assert.equal(body.material.uniforms.thermal.value,true);
+  frame({third:false});
+  assert.equal(scout.visible,false);
+  frame({third:true,thermal:false,cloak:false});
+  for(let i=0;i<14;i++) frame();
+  assert.equal(body.material,standard);
+  const close=advanceGeo(place,0,-7.2);
+  frame({...close,heading:Math.PI,altitude:surfaceHeight(close.lat,close.lon)});
+  assert.ok(camera.position.z>rig.ship.position.z+4.15);
+  assert.ok(camera.position.z>-4.2);
+});

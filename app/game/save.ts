@@ -100,7 +100,7 @@ import { normalizeSoloV70Campaign, soloV70MatchesSave } from "./systems/campaign
 import { bloodedTempleSessionAvailableV174, inspectBloodedTempleV174, templeHasFoundationV174, templeJournalSuccessorV174 } from "./systems/bloodedTempleV174";
 import { eliteRecognitionMatchesSave, inspectEliteRecognition, isEliteRecognitionSuccessor } from "./systems/eliteRecognitionV174";
 import { normalizeSoloV90Campaign, soloV90MatchesSave } from "./systems/campaignSoloV90";
-import { normalizeHomeworldRegionV68, canEnterHomeworldRegionV68 } from "./systems/homeworldRegionsV68";
+import { normalizeHomeworldRegionV68, normalizeParkedSpeeder, canEnterHomeworldRegionV68 } from "./systems/homeworldRegionsV68";
 import { normalizeHomeworldPassageV67, canEnterHomeworldPassageV67 } from "./systems/homeworldPassageV67";
 import { isHomeworldSideStoryV66State } from "./systems/homeworldSideStoryV66";
 import { isNpcMissionsV66 } from "./systems/homeworldNpcMissionsV66";
@@ -491,6 +491,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
     soloV69: null,
     soloV70: null,
     homeworldRegionV68: null,
+    parkedSpeeder: null,
     homeworldPassageV67: null,
     gameReserveV66: null,
     gauntletV134: emptyGauntletCampaignV134(now),
@@ -1789,6 +1790,7 @@ export function normalizeSave(value: unknown): SaveGame {
     soloV70: normalizeSoloV70Campaign(source.soloV70),
     ...(source.soloV90 === undefined ? {} : { soloV90: normalizeSoloV90Campaign(source.soloV90) }),
     homeworldRegionV68: normalizeHomeworldRegionV68(source.homeworldRegionV68),
+    parkedSpeeder: normalizeParkedSpeeder(source.parkedSpeeder),
     homeworldPassageV67: normalizeHomeworldPassageV67(source.homeworldPassageV67),
     gameReserveV66: normalizeGameReserveV66(source.gameReserveV66),
     ...(isLastLooksLedger(source.lastLooks) ? { lastLooks: source.lastLooks } : {}),
@@ -2479,6 +2481,8 @@ function inspectSavePayloadContent(value: unknown, planetaryFailure: SaveImportP
   if (isRecord(value.soloV90) && (Number(value.soloV90.version) > 1 ||
       isRecord(value.soloV90.checkpoint) && Number(value.soloV90.checkpoint.version) > 1)) return { save: null, failure: "future-version" };
   if (!soloV67MatchesSave(value) || !soloV68MatchesSave(value) || !soloV69MatchesSave(value) || !soloV70MatchesSave(value) || !soloV90MatchesSave(value)) return { save: null, failure: "invalid-save" };
+  if (value.parkedSpeeder != null && (!normalizeParkedSpeeder(value.parkedSpeeder) ||
+      isRecord(value.homeworldRegionV68) && value.homeworldRegionV68.regionId === "luminous-marshes")) return { save: null, failure: "invalid-save" };
   if (value.homeworldRegionV68 !== undefined && value.homeworldRegionV68 !== null) {
     const region = normalizeHomeworldRegionV68(value.homeworldRegionV68);
     if (!region || !canEnterHomeworldRegionV68({ prologue: normalizeNurseryCampaign(value.prologue), homeworld: normalizeHomeworldProgress(value.homeworld),

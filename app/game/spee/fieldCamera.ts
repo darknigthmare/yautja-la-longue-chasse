@@ -1,0 +1,50 @@
+import { hasOSM } from './osm';
+import type { Site } from './geo';
+
+export const modes=['auto','eco','high'] as const;
+export type Quality=typeof modes[number];
+const key='yautja.spee.visual-v1';
+export function readQuality():Quality {
+  try {
+    const mode=localStorage.getItem(key);
+    if(mode==='eco'||mode==='high') return mode;
+  } catch { /* Private sessions can still use the in-memory setting. */ }
+  return 'auto';
+}
+export function keepQuality(mode:Quality) {
+  try {localStorage.setItem(key,mode);} catch { /* Session only. */ }
+}
+
+// Called immediately after the WebGL draw, before the back buffer is lost.
+// No save metadata, profile, telemetry or DOM overlays are included.
+export async function exportPhoto(canvas:HTMLCanvasElement,site:Site|{lat:number;lon:number},jd:number) {
+  const film=document.createElement('canvas');
+  film.width=canvas.width;film.height=canvas.height;
+  const g=film.getContext('2d');
+  if(!g||!film.width||!film.height) throw new Error('Image indisponible');
+  g.drawImage(canvas,0,0);
+  const notices=[];
+  const planetary=!('id' in site);
+  if(planetary)notices.push('Terre · NASA Blue Marble · NOAA ETOPO5 · Natural Earth');
+  if(planetary||hasOSM(site)) notices.push('© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright');
+  if(!planetary&&!site.bodyId&&!site.fictional&&site.lat>=47.04&&site.lat<=47.24&&site.lon>=9.42&&site.lon<=9.62){
+    notices.push('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018',
+      'provided under COPERNICUS by the European Union and ESA; all rights reserved.');
+  }
+  if(notices.length){
+    const size=Math.max(11,Math.floor(film.width/105));
+    g.fillStyle='rgba(2,8,15,.8)';
+    g.fillRect(0,film.height-(size+6)*notices.length,film.width,(size+6)*notices.length);
+    g.font=size+'px system-ui';g.fillStyle='white';
+    notices.forEach((v,i)=>g.fillText(v,8,film.height-5-(notices.length-1-i)*(size+6),film.width-16));
+  }
+  const blob=await new Promise<Blob|null>(resolve=>film.toBlob(resolve,'image/png'));
+  if(!blob) throw new Error('Capture indisponible');
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(blob);
+  link.href=url;
+  const id=planetary?'Terre-'+site.lat.toFixed(5)+'_'+site.lon.toFixed(5):site.id;
+  link.download='SPEE-'+id+'-'+Math.round((jd-2440587.5)*86400)+'.png';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}

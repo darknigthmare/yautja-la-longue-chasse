@@ -93,6 +93,7 @@ function fixture() {
   const ui = {
     ...api, structuredClone, current: { current: arrival }, exiting: { current: false },
     held: { current: new Set(['ArrowLeft']) }, touch: { current: new Set(['left']) }, interact: { current: true },
+    cargo: { current: true }, padCargoHeld: { current: true },
     gamepad: { current: api.createHomeworldGamepadState() }, pauseRef: { current: false },
     // Terminal-arrival fixtures have no cultural dialog open. The shipped
     // pause callback reads this React ref before considering a checkpoint.
@@ -117,6 +118,8 @@ function fixture() {
 test('actual scene arrival clears the journey in one confirmed transaction before navigating to its city gate', () => {
   const f = fixture(), before = structuredClone(f.current);
   f.ui.leave(f.arrival);
+  assert.equal(f.ui.cargo.current, false);
+  assert.equal(f.ui.padCargoHeld.current, false);
   assert.equal(f.writes.length, 1); assert.equal(f.writes[0].persisted, true);
   assert.equal(f.current.homeworldRegionV68, null); assert.equal(f.checkpointCalls, 0);
   assert.deepEqual(f.screens, ['homeworld']); assert.deepEqual(f.hubs, ['homeworld']);
@@ -221,4 +224,30 @@ test('callbacks retained from the returned journey cannot mutate a later journey
   assert.equal(f.root.reachCityHomeworldRegionV68(f.arrival), false);
   assert.equal(f.values.get(f.key), bytes); assert.equal(f.writes.length, count); assert.deepEqual(f.screens, screens);
   assert.equal(f.current.homeworldRegionV68.runId, 'another-region-run'); assert.equal(f.arrivals.length, 1);
+});
+
+test('city return atomically parks a loaded Speeder and the next visit restores the same hull', () => {
+  const f = fixture();
+  f.ui.leave(f.arrival);
+  assert(f.root.openHomeworldRegionV68('luminous-marshes'));
+  let state = f.current.homeworldRegionV68;
+  function step(input) { state = api.stepHomeworldRegionV68(state, input); }
+  for (let i = 0; i < 40; i++) step({ x: 1 });
+  step({ interact: true });
+  assert(f.root.checkpointHomeworldRegionV68(state));
+  step({ cargo: true });
+  assert(f.root.checkpointHomeworldRegionV68(state));
+  const machine = state.speeder;
+  assert.equal(machine.cargo, 'sensor');
+  for (let i = 0; i < 40; i++) step({ x: -1 });
+  step({ interact: true });
+  f.failConfirmationOnce();
+  assert.equal(f.root.reachCityHomeworldRegionV68(state), false);
+  assert(f.current.homeworldRegionV68);
+  assert(f.root.reachCityHomeworldRegionV68(state));
+  assert.equal(f.current.homeworldRegionV68, null);
+  assert.deepEqual(api.loadSave(f.storage, f.key).parkedSpeeder, machine);
+  assert(f.root.openHomeworldRegionV68('luminous-marshes'));
+  assert.equal(f.current.parkedSpeeder, null);
+  assert.deepEqual(f.current.homeworldRegionV68.speeder, machine);
 });

@@ -1,0 +1,436 @@
+import * as T from 'three';
+import { Orbit } from './Orbit';
+import { BodyOrbit } from './BodyOrbit';
+import { Cockpit } from './Cockpit';
+import { Hangar, hangarBlocked } from './Hangar';
+import { animateHunter, createShip, createHunter, FlightPose, landingConfiguration, setShipFlying, showSamples } from './models';
+import { Deployment, type DeploymentFrame } from './Deployment';
+import { Terrain } from './Terrain';
+import { createTerrain, releaseVerdant, type TerrainModel } from './terrainModel';
+import { ORBIT_HEIGHT, approachHeight, trajectory, isOutside, localTerrain, missionJD, siteFor, SOCKET, type SpeeState } from './simulation';
+import { vehicle, orbitArc } from './physics';
+import { releaseHeight } from './spaceflight';
+import { bodyId, profile, surfaceSun, worldAir } from './worlds';
+import type { GeoPoint } from './geo';
+
+export class World {
+  readonly renderer:T.WebGLRenderer;
+  private slowFrames=0;
+  private fastFrames=0;
+  private nativeRatio=Math.min(window.devicePixelRatio || 1,1.5);
+  private mode:'auto'|'eco'|'high'='auto';
+  private instruments?:Cockpit;
+  private size=new T.Vector2();
+  readonly orbit:Orbit;
+  readonly other:BodyOrbit;
+  private camera=new T.PerspectiveCamera(64,1,.04,1400);
+  private scene=new T.Scene();
+  private hunter?:T.Group;
+  private suited?:T.Group;
+  private lamp=new T.SpotLight(0xe4fdff,145,30,.64,.78);
+  private eva=false;
+  private ship?:T.Group;
+  private readonly pose=new FlightPose();
+  private room?:Hangar;
+  private surface?:Terrain;
+  private deployment?:Deployment;
+  private modelSite='';
+  ground?:TerrainModel;
+  firstPerson=false;
+
+  quality(mode:'auto'|'eco'|'high') {
+    if(this.mode===mode) return;
+    this.mode=mode;
+    this.slowFrames=this.fastFrames=0;
+    this.nativeRatio=Math.min(window.devicePixelRatio||1,mode==='high'?2:mode==='eco'?.8:1.5);
+    this.renderer.setPixelRatio(this.nativeRatio);
+  }
+
+  get stats() {
+    const {calls,triangles}=this.renderer.info.render;
+    const blocks=this.surface?.buildingStats;
+    return {calls,triangles,ratio:this.renderer.getPixelRatio(),blocks:blocks?{...blocks}:undefined};
+  }
+
+  constructor(private canvas:HTMLCanvasElement,s:SpeeState,select:(point:GeoPoint)=>void) {
+    this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
+    this.renderer.setPixelRatio(this.nativeRatio);
+    this.orbit=new Orbit(this.renderer,siteFor(s),select);
+    this.other=new BodyOrbit(this.renderer,select);
+    this.lamp.visible=false;
+    this.scene.add(this.lamp,this.lamp.target);
+    this.scene.background=new T.Color(0x02070d);
+  }
+
+  prepare(s:SpeeState,checkPad=false) {
+    if (this.modelSite!==s.siteId) {
+      this.surface?.dispose();
+      this.surface=undefined;
+      this.ground=undefined;
+      this.modelSite=s.siteId;
+    }
+    if (!this.ground && (checkPad||s.phase==='descent'||s.phase==='ascent'||localTerrain(s))) this.ground=createTerrain(siteFor(s));
+  }
+
+  private scout(s:SpeeState,moving:boolean) {
+    const actor=this.eva?(this.suited??=createHunter(true)):(this.hunter??=createHunter());
+    if (!actor.parent) this.scene.add(actor);
+    if(this.eva) showSamples(actor,s.samples);
+    actor.visible=true;
+    actor.position.copy(s.player);
+    actor.rotation.y=-s.yaw;
+    animateHunter(actor,s.time,moving,s.cloak);
+    return actor;
+  }
+
+  private walk(s:SpeeState,moving:boolean,hangar:boolean) {
+    const actor=this.scout(s,moving);
+    const p=s.player, cam=this.camera;
+    cam.rotation.set(s.pitch,-s.yaw,0,'YXZ');
+    cam.position.set(p.x,p.y+1.86,p.z);
+    const forward=cam.getWorldDirection(new T.Vector3());
+    // At sampling range the helmet would hide the deposit. Offset the EVA
+    // view over the right shoulder and aim it at the centre of the work area.
+    const shoulder=this.eva?.29*Math.min(1,cam.aspect):0;
+    const dx=Math.cos(s.yaw)*shoulder-forward.x, dz=Math.sin(s.yaw)*shoulder-forward.z;
+    // Probe the camera arm, including the space behind the character at the ramp.
+    let length=0;
+    for (let d=.15;s.third && d<4.2;d+=.15) {
+      const x=p.x+dx*d,z=p.z+dz*d,y=p.y+1.86+(.21-forward.y)*d;
+      if (hangar ? (z>20.04||hangarBlocked(x,Math.min(z,19))||z<6.8 && Math.abs(x)<5.4||y<.25) :
+        (Math.abs(x-s.ship.x)<5.1 && Math.abs(z-s.ship.z)<7 && y>s.ship.y-.2 && y<s.ship.y+4.8 ||
+          s.insertion==='pod' && Math.hypot(x-s.zone.x,z-s.zone.z)<1.76 && y<s.zone.y+3.9 ||
+          this.ground!.blocked(x,z,y-1.6)||y<this.ground!.floor(x,z,p.y)+.2)) break;
+      length=d;
+    }
+    actor.visible=length>=1.55 && (!hangar||p.z>6.8||Math.abs(p.x)>5.4);
+    this.firstPerson=!actor.visible;
+    if (actor.visible) {
+      cam.position.set(p.x+dx*length,p.y+1.86+(.21-forward.y)*length,p.z+dz*length);
+      cam.rotateX(-.11);
+      if(shoulder) cam.rotateY(Math.atan2(shoulder*length,length+5));
+    }
+    return actor;
+  }
+
+  private fly(s:SpeeState,yaw:number) {
+    const {x,y,z}=s.ship;
+    const flying=s.phase==='flight', landing=s.phase==='landing';
+    const cam=this.camera;
+    if (!s.third&&(flying||landing||s.phase==='landed'||s.phase==='descent'||s.phase==='ascent')) {
+      this.firstPerson=true;
+      const craft=this.ship!;
+      cam.position.set(0,2.67,0).applyQuaternion(craft.quaternion).add(craft.position);
+      cam.quaternion.copy(craft.quaternion);
+      cam.rotateX(flying?T.MathUtils.clamp(s.pitch*.48,-.146,.01):-.095);
+    } else {
+      this.firstPerson=false;
+      const landingView=landing||s.phase==='landed';
+      const clearance=y-this.ground!.height(x,z);
+      const close=landingView?1-T.MathUtils.smoothstep(clearance,0,27):0;
+      const elevation=flying?T.MathUtils.clamp(-s.pitch+.24,.19,1.44):
+        landingView?.54-.28*close:.54+.86*T.MathUtils.smoothstep(y,42,1200);
+      const distance=(cam.aspect<.8?27:18)-2.4*close;
+      const angle=yaw-.69*close;
+      cam.position.set(x-Math.sin(angle)*distance*Math.cos(elevation),
+        y+2+distance*Math.sin(elevation),z+Math.cos(angle)*distance*Math.cos(elevation));
+      cam.lookAt(x,y+2+.91*this.pose.speed-.85*close,z);
+    }
+  }
+
+  // Keep the frame on the load, then widen to show the full paid-out cable.
+  // Distances are measured from the payload, independent of the pilot's yaw.
+  private deploymentCamera(s:SpeeState,actor?:T.Group) {
+    const cam=this.camera, a=s.ship, p=s.player;
+    const pod=s.insertion==='pod';
+    const portrait=T.MathUtils.clamp(1/cam.aspect,1,1.7);
+    this.firstPerson=false;
+    const frame=(x:number,y:number,z:number,dx:number,dy:number,dz:number)=>{
+      cam.position.set(x+dx*portrait,y+dy*portrait,z+dz*portrait);
+      const m=this.ground!;
+      cam.position.y=Math.max(cam.position.y,m.height(cam.position.x,cam.position.z)+.6);
+      // The load can be clear while the camera arm cuts across the viaduct.
+      // Clip the arm against the actual deck, rails and piers in either level.
+      if(m.bridge && m.bridge.occludes({x,y,z},cam.position)) {
+        const pivot=new T.Vector3(x,y,z),probe=new T.Vector3();
+        let lo=0,hi=1;
+        for(let i=0;i<8;i++) {
+          const t=(lo+hi)*.5;
+          probe.lerpVectors(pivot,cam.position,t);
+          if(m.bridge.occludes(pivot,probe)) hi=t; else lo=t;
+        }
+        const pad=.22/Math.max(.22,pivot.distanceTo(cam.position));
+        cam.position.lerp(pivot,1-Math.max(.015,lo-pad));
+      }
+      cam.lookAt(x,y,z);
+    };
+    if(s.phase==='release') {
+      frame(a.x,a.y+.3,a.z+2.7,6,2,13);
+    } else if(s.phase==='fall') {
+      const high=T.MathUtils.smoothstep(p.y-s.zone.y,6,80);
+      if(!s.third&&actor) {
+        this.firstPerson=true;
+        actor.visible=false;
+        cam.position.set(p.x,p.y+1.67,p.z);
+        cam.rotation.set(-.35-.85*high,-s.yaw,0,'YXZ');
+      } else {
+        const radius=pod?7.2:4.7;
+        const tilt=.17+high*.88;
+        frame(p.x,p.y+(pod?1.69:.92),p.z,.26*radius,radius*Math.sin(tilt),radius*Math.cos(tilt));
+      }
+    } else if(s.phase==='opening') {
+      frame(s.zone.x,s.zone.y+1.67,s.zone.z,1.6,1.32,6.1);
+    } else if(s.phase==='board'||s.phase==='disembark') {
+      if(!s.third&&actor) {
+        this.firstPerson=true;
+        actor.visible=false;
+        cam.position.set(p.x,p.y+1.86,p.z);
+        cam.rotation.set(-.16,-s.yaw,0,'YXZ');
+      } else {
+        const base=pod?s.zone:a;
+        const outside=s.phase==='board'?1-s.progress:s.progress;
+        frame(p.x,p.y+1.14,p.z,(pod?1.5:.6)+1.4*outside,1.18,
+          Math.max(4.2,base.z+(pod?6.7:11)-p.z));
+      }
+    } else {
+      const separation=Math.hypot(p.x-a.x,p.z-a.z-SOCKET,a.y-p.y);
+      const far=T.MathUtils.smoothstep(separation,20,45);
+      const focus=.5+.5*far;
+      const span=Math.min(23,separation)*(1-far);
+      const grip=s.phase==='winch'?T.MathUtils.smoothstep(s.progress,.22,.46)*
+        (1-T.MathUtils.smoothstep(s.progress,.54,.73)):0;
+      const focusY=T.MathUtils.lerp(p.y,a.y+3,focus);
+      const rigHeight=pod?3.56:1.55;
+      frame(T.MathUtils.lerp(p.x,a.x,focus),T.MathUtils.lerp(focusY,p.y+rigHeight,grip),
+        T.MathUtils.lerp(p.z,a.z,focus*(1-grip)),
+        T.MathUtils.lerp(5+3*far,pod?2.45:1.9,grip),1+4*far,
+        T.MathUtils.lerp(12+.58*span,pod?3.63:2.5,grip));
+    }
+  }
+
+  private local(s:SpeeState,moving:boolean,id:string) {
+    const craft=this.ship??=createShip();
+    const deployment=this.deployment??=new Deployment(this.scene);
+    if(!craft.parent) this.scene.add(craft);
+    const {phase,player:p,ship:a,zone}=s;
+    const pod=s.insertion==='pod', fall=phase==='fall', winch=phase==='winch', recall=phase==='recall';
+    const transit=phase==='disembark'||phase==='board';
+    const inAir=phase!=='landing'&&phase!=='landed'&&!(s.insertion==='ship'&&(transit||phase==='foot'));
+    const yaw=phase==='flight'||phase==='landing'?s.yaw:0;
+    // A winched pilot moves over the aft sill after the physics handoff. The
+    // short walk is relative to the moving airframe, also on a mid-ascent load.
+    const stowing=phase==='ascent'&&!pod&&s.visited&&s.elapsed<1.65&&
+      Math.abs(p.z-a.z-SOCKET)<.01&&Math.abs(p.x-a.x)<.01;
+    craft.visible=true;
+    craft.position.copy(a);
+    const level=this.ground!.height(a.x,a.z);
+    const clearance=a.y-level;
+    this.pose.sample(s.time,yaw,s.vx,s.vz,phase==='flight'?clearance:0);
+    craft.rotation.set(this.pose.pitch,-yaw,this.pose.roll,'YXZ');
+    const world=this.eva?profile(id):undefined;
+    const air=world?worldAir(id,fall?p.y:a.y):undefined;
+    const retrieval=s.visited&&Math.abs(p.z-a.z-SOCKET)<.01&&Math.abs(p.x-a.x)<.01;
+    const low=phase==='landing'||phase==='flight'||phase==='ascent'&&!retrieval&&s.insertion==='ship';
+    const config=landingConfiguration(low?clearance:inAir?26:0);
+    setShipFlying(craft,inAir,stowing,true,config,this.pose.rotor);
+    const powered=['flight','landing','descent','ascent'].includes(phase);
+    const brake=vehicle[fall?s.insertion:'ship'].brake;
+    const thrust=air&&s.thrust<0?Math.max(-1,s.thrust/brake):
+      T.MathUtils.clamp(s.thrust/((air?.gravity??9.81)+brake),0,1);
+    const velocity={x:s.vx,y:s.vertical,z:s.vz};
+    const surface=fall?zone:{x:a.x,y:level,z:a.z};
+    const f:DeploymentFrame={
+      time:s.time, dust:surface,
+      latched:winch?T.MathUtils.smoothstep(s.progress,.456,.5):1,
+      environment:world&&air?{vacuum:world.vacuum,ground:world.ground,gravity:air.gravity,density:air.density}:undefined,
+      ship:{model:craft,thrust:powered?thrust:inAir?.37:0,velocity:powered?velocity:undefined,
+        cruise:phase==='flight'?this.pose.drive:0,brake:phase==='flight'?this.pose.brake:0},
+    };
+    const attached={x:a.x,y:a.y-(pod?3.45:1.75),z:a.z+SOCKET};
+    const carried=phase==='release'||phase==='descent'||phase==='ascent';
+    const height=this.ground!.height;
+    if(fall||winch||pod&&!carried) {
+      const base=fall||winch?p:zone;
+      // A deck pickup projects onto the deck instead of the road below.
+      const bridge=this.ground!.bridge;
+      const surfaceHeight=bridge?.onDeck(zone.x,zone.z,zone.y)?bridge.deckY:height;
+      f.landing={ground:zone,height:surfaceHeight,size:pod?3:1.62,clearance:base.y-zone.y,active:fall||winch};
+    } else if(s.insertion==='ship'&&(!inAir||phase==='ascent'&&!retrieval)) {
+      f.landing={ground:surface,height,size:7.95,clearance,active:phase==='landing'||phase==='ascent'};
+    }
+    if(pod) {
+      const position=carried?attached:fall||winch?p:zone;
+      const open=phase==='opening'?s.progress:recall?1-T.MathUtils.smoothstep(s.progress,0,.22):
+        transit||phase==='foot'?1:0;
+      f.pod={position,open,thrust:fall?thrust:0,velocity:fall||carried&&powered?velocity:undefined};
+      if(carried) f.hook={...position,y:position.y+3.76};
+    }
+    let actor:T.Group|undefined;
+    if(phase==='foot') {
+      actor=this.walk(s,moving,false);
+      if(s.insertion==='drop') f.hunter={model:actor,pose:'walk',thrust:0};
+    } else if(transit) {
+      actor=this.scout(s,true);
+    } else if(!pod&&(fall||winch||recall||phase==='release'||stowing)) {
+      actor=this.scout(s,stowing&&s.elapsed>.8);
+      const latch=phase==='release'||stowing;
+      const lifted=phase==='release'||winch&&s.progress>=.5||stowing&&s.elapsed<.8;
+      if(winch) actor.rotation.y*=1-T.MathUtils.smoothstep(s.progress,.72,1);
+      if(latch) {
+        actor.position.copy(attached);
+        actor.rotation.y=0;
+        if(stowing) {
+          actor.position.y+=2.75*T.MathUtils.smoothstep(s.elapsed,0,.8);
+          actor.position.z-=2.55*T.MathUtils.smoothstep(s.elapsed,.8,1.65);
+        }
+      }
+      f.hunter={model:actor,pose:fall?(thrust>.92?'brake':'fall'):lifted?'lift':'walk',
+        thrust:fall?thrust:0,velocity:fall?velocity:undefined};
+      if(phase==='release'||stowing&&s.elapsed<.3) {
+        f.hook={x:a.x,y:actor.position.y+1.59,z:attached.z+.36};
+      }
+    }
+    if(!pod&&(recall||winch||s.insertion==='drop'&&phase==='foot')) f.beacon=zone;
+    if(winch) {
+      const t=T.MathUtils.smoothstep(s.progress,0,.5);
+      const strap=pod?0:.36;
+      const rotation=actor?.rotation.y??0;
+      f.hook={
+        x:T.MathUtils.lerp(a.x,p.x+strap*Math.sin(rotation),t),
+        y:T.MathUtils.lerp(a.y+1,p.y+(pod?3.76:1.59),t),
+        z:T.MathUtils.lerp(a.z+SOCKET,p.z+strap*Math.cos(rotation),t),
+      };
+    }
+    if(phase==='release'||isOutside(s)&&phase!=='foot') this.deploymentCamera(s,actor);
+    else if(phase!=='foot') this.fly(s,yaw);
+    deployment.update(f);
+    if(this.eva&&actor&&!s.cloak&&(phase==='foot'||transit||recall)) {
+      // Separate light and mesh so the pilot still sees the beam in first person.
+      this.lamp.visible=true;
+      actor.children[0].localToWorld(this.lamp.position.set(0,1.197,-.32));
+      const pitch=T.MathUtils.clamp(s.pitch-.23,-1.34,.9);
+      this.lamp.target.position.set(Math.sin(s.yaw)*Math.cos(pitch),Math.sin(pitch),
+        -Math.cos(s.yaw)*Math.cos(pitch)).add(this.lamp.position);
+    }
+  }
+
+  render(s:SpeeState,atlas:boolean,dt:number,moving:boolean) {
+    const info=this.renderer.info;
+    info.autoReset=false;
+    info.reset();
+    try { this.draw(s,atlas,dt,moving); }
+    finally { info.autoReset=true; }
+  }
+
+  fit(dt:number) {
+    const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
+    if (!w||!h) return false;
+    // Only the drawing buffer scales on slow devices. Picking, HUD, and
+    // geodetic positions stay in CSS pixels and physical metres respectively.
+    this.slowFrames=dt>.05?this.slowFrames+1:0;
+    this.fastFrames=dt>0&&dt<.022?this.fastFrames+1:0;
+    const ratio=this.renderer.getPixelRatio();
+    if(this.mode==='auto'&&this.slowFrames>=9 && ratio>.6) {
+      this.renderer.setPixelRatio(Math.max(.6,ratio*.8));
+      this.slowFrames=0;
+    }
+    if(this.mode==='auto'&&this.fastFrames>=180 && ratio<this.nativeRatio) {
+      this.renderer.setPixelRatio(Math.min(this.nativeRatio,ratio*1.12));
+      this.fastFrames=0;
+    }
+    const size=this.renderer.getSize(this.size);
+    if (size.x!==w||size.y!==h) this.renderer.setSize(w,h,false);
+    return true;
+  }
+
+  private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean) {
+    if(!this.fit(dt))return;
+    const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
+    const hangar=['hangar','cockpit','docking'].includes(s.phase);
+    const jd=missionJD(s), site=siteFor(s), id=bodyId(site);
+    this.eva=!hangar&&id!=='earth';
+    this.lamp.visible=false;
+    this.firstPerson=false;
+    if (atlas||(!hangar&&!localTerrain(s))) {
+      this.deployment?.hide();
+      const arc=trajectory(s);
+      const height=s.ship.y+(this.ground?.elevation?.originMSL??0);
+      const altitude=atlas||s.phase==='orbit'?undefined:height;
+      if(id==='earth') this.orbit.render(dt,altitude,arc?.point??site,jd);
+      else this.other.render(dt,altitude,arc?{...site,...arc.point}:site,jd);
+      return;
+    }
+    const cam=this.camera;
+    const height=isOutside(s)?s.player.y:s.ship.y;
+    cam.aspect=w/h;
+    // At altitude, keep sub-metre shorelines distinct in a 24-bit depth buffer.
+    const cockpit=!s.third&&['flight','landing','landed','descent','ascent'].includes(s.phase);
+    cam.near=hangar||height<50?.04:cockpit?.12:T.MathUtils.clamp(height/200,.12,2);
+    cam.far=hangar?250:height>1000?120000:6000;
+    cam.updateProjectionMatrix();
+    if(this.hunter) this.hunter.visible=false;
+    if(this.suited) this.suited.visible=false;
+    const craft=this.ship??=createShip();
+    if(!craft.parent) this.scene.add(craft);
+    if (hangar) {
+      this.deployment?.hide();
+      craft.position.set(0,0,0);
+      craft.rotation.set(0,0,0);
+      setShipFlying(craft,false);
+      this.surface?.dispose();this.surface=undefined;
+      this.room??=new Hangar(this.scene,this.orbit.bayMaps);
+      const berth=id==='earth'?orbitArc(site,ORBIT_HEIGHT,1,s.visited).point:{lat:0,lon:0};
+      this.room.update(s.time,jd,berth);
+      if (s.phase==='cockpit') {
+        this.firstPerson=true;
+        const entering=1-T.MathUtils.smoothstep(s.elapsed,0,.54);
+        cam.position.set(0,2.67+.55*entering,.62*entering);
+        cam.rotation.set(-.09-.12*entering,0,0);
+      } else if (s.phase==='docking') {
+        cam.position.set(8-2*s.elapsed,5,14);cam.lookAt(0,1.5,0);
+      } else this.walk(s,moving,true);
+    } else {
+      this.room?.dispose();this.room=undefined;
+      this.prepare(s);
+      this.surface??=new Terrain(this.scene,site,this.ground!);
+      this.local(s,moving,id);
+      this.surface.update(s.time,cam,s.thermal,surfaceSun(site,jd),s.samples,jd,s);
+    }
+    const seated=s.phase==='cockpit'||cockpit;
+    if(seated||hangar&&s.player.z<5) this.instruments??=new Cockpit(craft);
+    this.instruments?.update(s,cam.aspect,seated,hangar?undefined:this.ground,this.pose);
+    const fov=64+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
+    if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
+    this.renderer.render(this.scene,cam);
+    if(['descent','ascent','fall','release'].includes(s.phase)) {
+      if(this.eva) {
+        const boundary=approachHeight(id);
+        const separation=Math.min(boundary*.92,s.zone.y+releaseHeight(id,s.insertion));
+        const coverage=s.insertion==='ship'?1:T.MathUtils.smoothstep(height,separation,boundary*.99);
+        this.other.renderTransition(height,site,jd,coverage);
+        return;
+      }
+      // The cloud deck conceals the orbital handoff at 20 km, then parts in
+      // time to see the capsule underneath the skiff at the 15.6 km release.
+      const coverage=s.insertion==='pod'?
+        .05+.95*T.MathUtils.smoothstep(height-s.zone.y,vehicle.pod.release,19500):1;
+      this.orbit.renderClouds(height,jd,site,coverage);
+    }
+  }
+
+  dispose() {
+    this.orbit.dispose();this.other.dispose();this.lamp.dispose();
+    this.instruments?.dispose();
+    this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();
+    this.scene.traverse(obj=>{
+      if(obj instanceof T.Mesh) {
+        obj.geometry.dispose();
+        for(const m of [obj.material].flat()) m.dispose();
+      }
+    });
+    this.scene.clear();
+    releaseVerdant();
+    this.renderer.dispose();
+    this.renderer.forceContextLoss();
+  }
+}

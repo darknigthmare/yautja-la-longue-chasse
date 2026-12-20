@@ -1,0 +1,456 @@
+import { wrapLongitude } from './geo.ts';
+import { advanceGeo, inverseGeo, type LatLon } from './planetGeodesy.ts';
+import type { PlanetFrame } from './planetFrame';
+import { surfaceHeight, surfaceHeightV7, surfacePoint, surfaceWet } from './planetSurface.ts';
+import { localSun, sunPosition } from './physics.ts';
+
+export type FlightControls={
+  forward:number;right:number;lift:number;yaw:number;pitch:number;sprint:boolean;
+};
+export type FlightAction='interact'|'view'|'thermal'|'cloak'|'mask'|'fast'|'guide'|'brake'|'turn'|'back'|'ascend'|'descend';
+export type PlanetFlight=Omit<PlanetFrame,'dt'> & {
+  mask:boolean;charge:number;fast:number;rate:number;vertical:number;course:number;
+  orbitEntry:boolean;auto:boolean;target:LatLon|null;landing:boolean;braking:boolean;
+  assist:'ascend'|'descend'|null;guideAltitude:number;route:LatLon[];
+  recovery?:'water'|'slope';obstacle?:'water'|'slope'|'hull';
+};
+export const FLIGHT_KEY='spee.earth.free-flight.v2';
+const LEGACY_KEY='spee.earth.free-flight.v1';
+const R=6371000, FLOOR=3, TOP=20000000, ORBIT=408000, TAU=2*Math.PI;
+const modes=['Temps réel','Croisière','Transit','Grand trajet'];
+const caps=[1,32,64,512];
+const MAX_TURNS=192;
+const MAX_GRADE=Math.tan(35*Math.PI/180);
+const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
+const wrap=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
+const compass=(v:number)=>(v%TAU+TAU)%TAU;
+const height=(p:LatLon)=>surfaceHeight(p.lat,p.lon);
+const wet=(p:LatLon)=>surfaceWet(p.lat,p.lon);
+const finite=(n:number,lo:number,hi:number)=>Number.isFinite(n)&&n>=lo&&n<=hi;
+const dateOK=(jd:number)=>finite(jd,2300000,2600000);
+const approach=(current:number,goal:number,amount:number)=>current+clamp(goal-current,-amount,amount);
+
+function coordinate(p:LatLon) {
+  if(!finite(p.lat,-90,90)) throw new RangeError('Latitude terrestre invalide');
+  return {lat:p.lat,lon:wrapLongitude(p.lon)};
+}
+
+export function newFlight(p:LatLon,jd:number,orbitHeight?:number):PlanetFlight {
+  const point=coordinate(p),ground=height(point);
+  if(!dateOK(jd)||orbitHeight!==undefined&&!Number.isFinite(orbitHeight)) throw new RangeError('Départ terrestre invalide');
+  const altitude=clamp(orbitHeight??140000,ground+FLOOR,ground+TOP);
+  return {...point,heading:0,pitch:-.64,altitude,agl:altitude-ground,jd,speed:0,
+    thermal:false,onFoot:false,third:true,ship:null,cloak:false,time:0,mask:true,charge:100,
+    fast:1,rate:1,vertical:0,course:0,orbitEntry:orbitHeight!==undefined,auto:false,
+    target:null,landing:false,braking:false,assist:null,guideAltitude:altitude,route:[]};
+}
+
+/** Advance to illuminated local noon, including the end of polar night.
+ * The requested date is otherwise kept exactly, even in darkness. */
+export function dayFlight(s:PlanetFlight) {
+  const longitude=s.lon*Math.PI/180;
+  function hourAngle(jd:number) {
+    const sun=sunPosition(jd);
+    return wrap(Math.atan2(sun.y,sun.x)-longitude);
+  }
+  let jd=s.jd+compass(hourAngle(s.jd))/TAU;
+  for(let i=0;i<230;i++,jd++) {
+    for(let n=0;n<3;n++) jd+=hourAngle(jd)/TAU;
+    if(jd>s.jd&&localSun(jd,s.lat,s.lon).y>.08&&dateOK(jd)) {s.jd=jd;return;}
+  }
+}
+
+// Powered survey craft. Horizontal limits are local tangential m/s,
+// distinct from the rate at which its ground projection moves.
+const envelope=[
+  // clearance (m), horizontal (m/s), vertical (m/s), max time factor
+  [3,18,8,1],[20,35,16,1],[100,85,42,3],[500,220,95,6],
+  [2000,450,180,12],[10000,1200,490,24],[50000,4200,1600,64],
+  [140000,7800,3200,128],[408000,8500,5500,196],[2000000,12000,10000,384],
+  [TOP,16000,16000,512],
+];
+function limits(agl:number) {
+  let i=1;
+  while(i<envelope.length-1&&envelope[i][0]<agl) i++;
+  const a=envelope[i-1],b=envelope[i];
+  const fraction=clamp((agl-a[0])/(b[0]-a[0]),0,1);
+  const mix=(column:number)=>a[column]+fraction*(b[column]-a[column]);
+  return {horizontal:mix(1),vertical:mix(2),rate:Math.floor(mix(3))};
+}
+function release(s:PlanetFlight) {
+  s.assist=null;s.landing=false;s.auto=false;
+}
+function stop(s:PlanetFlight) {
+  release(s);
+  s.speed=0;s.vertical=0;s.braking=false;s.rate=1;
+}
+
+export function setFlightTarget(s:PlanetFlight,p:LatLon) {
+  if(s.onFoot) return;
+  const point=coordinate(p);
+  const path=inverseGeo(s,point);
+  release(s);
+  delete s.recovery;
+  s.target=point;
+  s.braking=false;
+  s.auto=true;
+  // Long routes climb into the fast corridor. The pilot chooses whether
+  // to descend or continue at cruise height after arriving.
+  s.guideAltitude=Math.max(s.altitude,height(point)+12,Math.min(140000,path.metres*.14));
+}
+
+function insideShip(ship:NonNullable<PlanetFrame['ship']>,p:LatLon) {
+  const path=inverseGeo(ship,p);
+  const angle=path.heading-ship.heading;
+  return Math.abs(path.metres*Math.sin(angle))<4.4&&Math.abs(path.metres*Math.cos(angle))<6.8;
+}
+
+export type LandingPad={
+  dx:number;dz:number;height:number;slope:number;spread:number;residual:number;
+  block:string|null;
+};
+const SHORE='Rive trop proche';
+
+/** Ship-local +x to starboard, +z aft. Fit y = height + dx*x + dz*z
+ * to the four gear centres in models.ts. A tilted plane can be stable,
+ * whereas opposite corners of a saddle can leave a leg unsupported. */
+export function landingPad(s:NonNullable<PlanetFrame['ship']>):LandingPad|null {
+  const centre=surfacePoint(s.lat,s.lon);
+  if(centre.wet) return null;
+  let water=false;
+  function probe(x:number,z:number) {
+    const p=advanceGeo(s,s.heading+Math.atan2(x,-z),Math.hypot(x,z));
+    const sample=surfacePoint(p.lat,p.lon);
+    if(sample.wet) water=true;
+    return sample.height;
+  }
+  const fl=probe(-2.17,-2.32),fr=probe(2.17,-2.32);
+  const bl=probe(-2.17,2.82),br=probe(2.17,2.82);
+  const dx=(fr-fl+br-bl)/(2*4.34),dz=(bl-fl+br-fr)/(2*5.14);
+  const height=(fl+fr+bl+br)/4-dz*.25;
+  const slope=Math.atan(Math.hypot(dx,dz))*180/Math.PI;
+  const spread=Math.max(fl,fr,bl,br)-Math.min(fl,fr,bl,br);
+  const residual=Math.abs(fl+br-fr-bl)/4;
+  const clearance=(x:number,z:number)=>probe(x,z)-(height+dx*x+dz*z);
+  const hump=Math.max(centre.height-height,clearance(0,-6.8),clearance(-4.4,0),clearance(4.4,0));
+  const ramp=probe(0,7);
+  const gap=Math.max(Math.abs(ramp-height-7*dz),Math.abs(clearance(-1.13,7)),Math.abs(clearance(1.13,7)));
+  const approach=probe(0,8),exit=probe(0,9);
+  const block=water?SHORE:slope>8?'Pente trop forte':
+    spread>.8||residual>.15?'Appuis instables':hump>.45?'Relief sous la coque':
+    gap>.3||Math.max(Math.abs(exit-approach),Math.abs(approach-ramp))>MAX_GRADE?'Rampe impraticable':null;
+  return {dx,dz,height,slope,spread,residual,block};
+}
+
+function safePad(p:NonNullable<PlanetFrame['ship']>) {
+  return landingPad(p)?.block===null;
+}
+
+function disembark(s:PlanetFlight) {
+  stop(s);
+  if(!safePad(s)) return;
+  s.ship={lat:s.lat,lon:s.lon,heading:s.heading};
+  const exit=advanceGeo(s,s.heading+Math.PI,9);
+  s.lat=exit.lat;s.lon=exit.lon;s.heading=exit.heading;s.course=s.heading;
+  s.onFoot=true;s.altitude=height(s);s.agl=0;s.pitch=-.1;
+  s.route=[{lat:s.lat,lon:s.lon}];
+}
+function board(s:PlanetFlight) {
+  if(!s.ship||inverseGeo(s,s.ship).metres>=13) return;
+  stop(s);
+  delete s.obstacle;
+  const {lat,lon,heading}=s.ship;
+  s.lat=lat;s.lon=lon;s.heading=heading;s.course=heading;
+  s.ship=null;s.onFoot=false;s.altitude=height(s)+FLOOR;s.agl=FLOOR;s.pitch=-.15;
+  s.route=[];
+}
+
+export function flightAction(s:PlanetFlight,action:FlightAction) {
+  switch(action) {
+    case 'view':s.third=!s.third;break;
+    case 'thermal':if(s.mask&&s.charge>0) s.thermal=!s.thermal;break;
+    case 'cloak':if(s.mask&&s.charge>0) s.cloak=!s.cloak;break;
+    case 'mask':s.mask=!s.mask;s.thermal=s.cloak=false;break;
+    case 'fast':s.fast=(s.fast+1)%modes.length;break;
+    case 'turn':s.heading=compass(s.heading+Math.PI);break;
+    case 'back':
+    case 'brake':
+      release(s);s.braking=true;
+      if(action==='back') s.target=null;
+      break;
+    case 'guide':
+      if(s.auto) {release(s);s.braking=true;}
+      else if(s.onFoot) {s.auto=true;s.braking=false;}
+      else if(s.target) setFlightTarget(s,s.target);
+      break;
+    case 'ascend':
+    case 'descend': {
+      if(s.onFoot) break;
+      const cancel=s.assist===action;
+      release(s);
+      s.braking=cancel;
+      if(!cancel) {
+        delete s.recovery;
+        s.assist=action;
+        // Level out the default orbital view on approach. A pilot who has
+        // already looked around keeps full control of the camera.
+        if(action==='descend'&&s.pitch===-.64)s.pitch=-.2;
+        s.guideAltitude=action==='ascend'?(s.altitude<ORBIT-1?ORBIT:TOP):Math.min(s.altitude,height(s)+12);
+      }
+      break;
+    }
+    case 'interact':
+      if(s.onFoot) board(s);
+      else if(!s.landing&&safePad(s)) {
+        delete s.recovery;
+        release(s);s.landing=true;s.braking=false;
+      }
+      break;
+  }
+}
+
+export function flightInfo(s:PlanetFlight) {
+  const dest=s.ship??s.target;
+  const path=dest?inverseGeo(s,dest):null;
+  const pad=s.onFoot?null:landingPad(s);
+  const block=pad?pad.block:'Surface en eau';
+  const feedback=s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
+    s.obstacle==='hull'?'Coque du vaisseau':'Rejoins le vaisseau';
+  const ready=s.onFoot?!!path&&path.metres<13:!s.landing&&!block;
+  const prompt=s.onFoot?(ready?'Remonter à bord':feedback):
+    s.landing?'Atterrissage en cours':block??'Se poser et débarquer';
+  return {distance:path?.metres??null,bearing:path?wrap(path.heading-s.heading):null,
+    prompt,enabled:ready,mode:modes[s.fast],limit:s.onFoot?7.2:limits(s.agl).horizontal,
+    pad,water:!s.onFoot&&!pad,canReturn:s.orbitEntry&&!s.onFoot&&s.altitude>=100000};
+}
+
+function walk(s:PlanetFlight,c:FlightControls,dt:number) {
+  const ship=s.ship!;
+  if(s.auto) {
+    const home=inverseGeo(s,ship);
+    if(home.metres<11.5) {s.heading=home.heading;stop(s);return dt;}
+    while(s.route.length&&inverseGeo(s,s.route[s.route.length-1]).metres<.01) s.route.pop();
+  }
+  const returning=s.auto?inverseGeo(s,s.route[s.route.length-1]??ship):null;
+  const strength=Math.min(1,Math.hypot(c.forward,c.right));
+  const yaw=returning?.heading??s.heading+Math.atan2(c.right,c.forward);
+  const speed=returning?7.2:strength*(c.sprint?7.2:4.2);
+  // Retrace turns rather than cut across an inlet on the way back.
+  // Keep the ramp and thin the oldest turns if the walk is very long.
+  if(!returning&&speed&&Math.abs(wrap(yaw-s.course))>.001) {
+    const last=s.route[s.route.length-1];
+    if(!last||inverseGeo(s,last).metres>=1) {
+      if(s.route.length>=MAX_TURNS) s.route.splice(1,1);
+      s.route.push({lat:s.lat,lon:s.lon});
+    }
+  }
+  s.rate=speed?[1,1,4,16][s.fast]:1;
+  const elapsed=dt*s.rate;
+  if(returning) s.heading=returning.heading;
+  s.speed=speed;
+  s.vertical=0;
+  s.braking=false;
+  // Even the fastest walk checks each 40 cm against water, cliffs and the hull.
+  let left=Math.min(speed*elapsed,returning?.metres??Infinity);
+  let course=yaw;
+  while(left>0) {
+    const d=Math.min(left,.4);
+    const p=advanceGeo(s,course,d),ground=surfacePoint(p.lat,p.lon);
+    const obstacle=ground.wet?'water':insideShip(ship,p)?'hull':
+      Math.abs(ground.height-s.altitude)>d*MAX_GRADE+1e-6?'slope':null;
+    if(obstacle) {s.obstacle=obstacle;stop(s);break;}
+    delete s.obstacle;
+    s.heading=compass(s.heading+p.heading-course);
+    s.course=course=p.heading;s.lat=p.lat;s.lon=p.lon;s.altitude=ground.height;
+    left-=d;
+    if(returning&&inverseGeo(s,ship).metres<11.5) {stop(s);break;}
+  }
+  return elapsed;
+}
+
+function verticalStep(s:PlanetFlight,lift:number,cap:number,dt:number) {
+  const ground=s.altitude-s.agl;
+  if(s.assist==='descend') s.guideAltitude=ground+Math.min(s.agl,12);
+  const guided=s.landing||s.assist!==null||s.auto;
+  const goal=s.landing?ground+FLOOR:guided?Math.max(ground+FLOOR,s.guideAltitude):
+    lift>0?ground+TOP:ground+FLOOR;
+  const gap=goal-s.altitude;
+  const command=guided?Math.sign(gap):lift;
+  // Limit powered descent by remaining braking distance in physical time.
+  const limit=Math.min(cap,Math.sqrt(2*27*Math.abs(gap)),Math.max(.5,Math.abs(gap)*1.5));
+  const desired=command*limit;
+  const v=approach(s.vertical,desired,(s.braking?120:36)*dt);
+  let altitude=s.altitude+(s.vertical+v)*.5*dt;
+  s.vertical=v;
+  if((guided||lift)&&gap*(goal-altitude)<=0) {altitude=goal;s.vertical=0;}
+  return altitude;
+}
+
+function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,path:ReturnType<typeof inverseGeo>|null) {
+  const old=s.speed;
+  if(path) {
+    const gap=path.metres*(1+s.altitude/R);
+    s.course=path.heading;
+    s.speed=approach(old,Math.min(limit,Math.sqrt(2*50*gap)),75*dt);
+  } else {
+    const strength=Math.hypot(c.forward,c.right);
+    const goal=limit*Math.min(1,strength)*(c.sprint?1:.8);
+    const heading=s.heading+Math.atan2(c.right,c.forward);
+    const x=old*Math.sin(s.course), z=old*Math.cos(s.course);
+    const dx=goal*Math.sin(heading)-x,dz=goal*Math.cos(heading)-z;
+    const acceleration=s.braking||s.assist||s.landing?200:clamp(limit*.26,16,75);
+    const u=Math.min(1,acceleration*dt/Math.max(1e-10,Math.hypot(dx,dz)));
+    const east=x+dx*u,north=z+dz*u;
+    s.speed=Math.min(limit,Math.hypot(east,north));
+    if(s.speed<1e-6) s.speed=0;
+    else s.course=compass(Math.atan2(east,north));
+  }
+  return (old+s.speed)*.5*dt/(1+s.altitude/R);
+}
+
+function fly(s:PlanetFlight,c:FlightControls,elapsed:number) {
+  const env=limits(s.agl);
+  const path=s.auto&&s.target?inverseGeo(s,s.target):null;
+  if(path) s.heading=compass(s.heading+clamp(wrap(path.heading-s.heading),-2*elapsed,2*elapsed));
+  const active=s.auto||s.assist||s.landing||s.speed||s.vertical||c.forward||c.right||c.lift;
+  s.rate=active?Math.min(caps[s.fast],env.rate):1;
+  if(path) s.rate=Math.min(s.rate,1+Math.floor(Math.sqrt(path.metres/5)));
+  const dt=elapsed*s.rate;
+  const altitude=verticalStep(s,c.lift,env.vertical,dt);
+  const distance=horizontalStep(s,c,env.horizontal,dt,path);
+  const arrived=path&&path.metres<=Math.max(.1,distance);
+  const origin=s.altitude;
+  // Below the highest possible terrain, sweep short sections of the
+  // projected geodesic instead of checking only the end of a time warp.
+  const span=Math.min(origin,altitude)>12000?Infinity:clamp(s.agl*.07,.45,40);
+  const length=arrived?path.metres:distance;
+  const pieces=Math.max(1,Math.ceil(length/span));
+  for(let piece=1;piece<=pieces;piece++) {
+    const p=advanceGeo(s,s.course,length/pieces);
+    s.heading=compass(s.heading+p.heading-s.course);
+    s.course=p.heading;s.lat=p.lat;s.lon=p.lon;
+    if(arrived&&piece===pieces) {s.lat=s.target!.lat;s.lon=s.target!.lon;}
+    const ground=height(s);
+    const y=origin+(altitude-origin)*piece/pieces;
+    s.agl=clamp(y-ground,FLOOR,TOP);
+    s.altitude=ground+s.agl;
+    if(y!==s.altitude&&((s.agl===FLOOR&&s.vertical<0)||(s.agl===TOP&&s.vertical>0))) s.vertical=0;
+  }
+  if(arrived) stop(s);
+  if(s.braking&&!s.speed&&!s.vertical) s.braking=false;
+  if(s.landing&&!s.speed&&s.agl<=FLOOR+.01) disembark(s);
+  if(s.assist&&!s.speed&&Math.abs(s.altitude-s.guideAltitude)<.02) {
+    s.agl=clamp(s.agl+s.guideAltitude-s.altitude,FLOOR,TOP);
+    s.altitude=height(s)+s.agl;
+    stop(s);
+  }
+  return dt;
+}
+
+export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number) {
+  if(!Number.isFinite(dt)||dt<0) return;
+  // The host can apply a drag before the first frame after closing the map.
+  if(dt===0) {s.heading=compass(s.heading);return;}
+  const seconds=Math.min(dt,1),count=Math.ceil(seconds*60),slice=seconds/count;
+  if(c.forward||c.right||c.lift) {release(s);s.braking=false;delete s.recovery;}
+  for(let i=0;i<count;i++) {
+    s.heading=compass(s.heading+c.yaw*slice);
+    s.pitch=clamp(s.pitch+c.pitch*slice,-1.55,1.55);
+    // Arriving resets the next rate to one. Keep this interval's duration.
+    const simulated=s.onFoot?walk(s,c,slice):fly(s,c,slice);
+    s.time+=slice;
+    s.jd+=simulated/86400;
+    const drain=(s.thermal?.65:0)+(s.cloak?3:0);
+    s.charge=clamp(s.charge+slice*(drain?-drain:1.6),0,100);
+    if(!s.charge) s.thermal=s.cloak=false;
+  }
+}
+
+export function flightFrame(s:PlanetFlight,dt:number):PlanetFrame {
+  const {lat,lon,heading,pitch,altitude,agl,jd,speed,thermal,onFoot,third,cloak,time,ship}=s;
+  return {lat,lon,heading,pitch,altitude,agl,jd,speed,dt,thermal,onFoot,third,cloak,time,ship:ship?{...ship}:null};
+}
+
+const legacyFields=new Set([
+  'lat','lon','heading','pitch','altitude','agl','jd','speed','thermal','onFoot','third','ship','cloak','time',
+  'mask','charge','fast','rate','vertical','course','orbitEntry','auto','target','landing','braking','assist','guideAltitude','route',
+]);
+const fields=new Set([...legacyFields,'recovery','obstacle']);
+const validPoint=(p:LatLon)=>!!p&&typeof p==='object'&&finite(p.lat,-90,90)&&finite(p.lon,-180,180)&&p.lon<180;
+const validAngle=(v:number)=>finite(v,0,TAU)&&v<TAU;
+const oldHeight=(p:LatLon)=>surfaceHeightV7(p.lat,p.lon);
+function validFlight(value:unknown,legacy:boolean):value is PlanetFlight {
+  const s=value as PlanetFlight;
+  const keys=legacy?legacyFields:fields;
+  const dry=(p:LatLon)=>legacy?oldHeight(p)>0:!wet(p);
+  if(!validPoint(s)||Object.keys(s).some(key=>!keys.has(key))||
+    !validAngle(s.heading)||!validAngle(s.course)||!finite(s.pitch,-1.55,1.55)||
+    !dateOK(s.jd)||!finite(s.time,0,1e10)||!finite(s.altitude,0,TOP+12000)||
+    !finite(s.agl,0,TOP)||!finite(s.guideAltitude,FLOOR,TOP+12000)||
+    !finite(s.speed,0,s.onFoot?7.2:16000)||!finite(s.vertical,-16000,16000)||
+    !Number.isInteger(s.fast)||!finite(s.fast,0,3)||!Number.isInteger(s.rate)||!finite(s.rate,1,512)||
+    !finite(s.charge,0,100)||!['ascend','descend',null].includes(s.assist)||
+    ![s.onFoot,s.thermal,s.third,s.cloak,s.mask,s.auto,s.braking,s.landing,s.orbitEntry].every(x=>typeof x==='boolean')||
+    (s.thermal||s.cloak)&&(!s.mask||!s.charge)||[s.auto,s.landing,s.assist,s.braking].filter(Boolean).length>1||
+    s.recovery!==undefined&&(s.onFoot||!['water','slope'].includes(s.recovery))||
+    s.obstacle!==undefined&&(!s.onFoot||!['water','slope','hull'].includes(s.obstacle))||
+    !Array.isArray(s.route)||s.route.length>MAX_TURNS||!s.onFoot&&s.route.length>0||
+    !s.route.every(p=>validPoint(p)&&Object.keys(p).length===2&&dry(p))||
+    s.target!==null&&(!validPoint(s.target)||Object.keys(s.target).length!==2)||
+    s.auto&&!s.onFoot&&!s.target) return false;
+  const ground=legacy?oldHeight(s):height(s);
+  if(Math.abs(s.altitude-ground-s.agl)>.001) return false;
+  if(!s.onFoot) return s.ship===null&&s.agl>=FLOOR;
+  return s.agl===0&&dry(s)&&s.vertical===0&&!s.assist&&!s.landing&&s.ship!==null&&validPoint(s.ship)
+    &&validAngle(s.ship.heading)&&Object.keys(s.ship).length===3&&!insideShip(s.ship,s)
+    &&(legacy?dry(s.ship):safePad(s.ship));
+}
+
+export function isPlanetFlight(value:unknown):value is PlanetFlight {
+  return validFlight(value,false);
+}
+
+/** Rebase only a validated copy. Keep clearance near the ground and MSL
+ * altitude at high levels. A submerged walker or unsafe berth resumes in
+ * a stationary hover at the pilot's coordinates, with the old file intact. */
+function migrateFlight(value:unknown) {
+  if(!validFlight(value,true)) return;
+  const s=value,ground=surfacePoint(s.lat,s.lon);
+  if(s.agl>500) s.agl=clamp(s.altitude-ground.height,12,TOP);
+  if(s.onFoot||s.landing) {
+    const pad=landingPad(s.ship??s);
+    const flooded=ground.wet||!pad||pad.block===SHORE||s.route.some(wet);
+    if(flooded||pad.block!==null) {
+      stop(s);
+      s.recovery=flooded?'water':'slope';
+      s.agl=Math.max(12,s.agl);
+      s.onFoot=false;s.ship=null;s.route=[];
+      s.guideAltitude=ground.height+s.agl;
+    }
+  }
+  s.altitude=ground.height+s.agl;
+  if(s.assist==='descend') s.guideAltitude=ground.height+Math.min(12,s.agl);
+  if(s.auto&&!s.onFoot&&s.target) s.guideAltitude=Math.max(s.guideAltitude,height(s.target)+12);
+  if(isPlanetFlight(s)) return s;
+}
+
+/** Separate from expedition slots, mission receipts and campaign progress. */
+export function saveFlight(s:PlanetFlight):boolean {
+  try {
+    if(!isPlanetFlight(s)) return false;
+    localStorage.setItem(FLIGHT_KEY,JSON.stringify({version:2,state:s}));
+    return true;
+  } catch {return false;}
+}
+export function restoreFlight():PlanetFlight|undefined {
+  try {
+    const current=localStorage.getItem(FLIGHT_KEY);
+    const text=current??localStorage.getItem(LEGACY_KEY);
+    if(!text||text.length>16384) return;
+    const record=JSON.parse(text);
+    if(current===null&&record?.version===1) return migrateFlight(record.state);
+    if(current!==null&&record?.version===2&&isPlanetFlight(record.state)) return record.state;
+  } catch {
+    // Missing storage permission and stale files must not prevent a new flight.
+  }
+}

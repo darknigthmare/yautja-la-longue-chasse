@@ -1,0 +1,12 @@
+sha256 SPEE_Matrice_V11.xlsx a3cfba3c31ad2fe9d374c7fd156cfe63c1fa5fa4a8ccaa86374650839a3666ed
+Matrice tracabilite.csv 150 lignes 2100 cellules 0 écarts []
+Tickets tickets.csv 25 lignes 275 cellules 0 écarts []
+Essais scenarios.csv 65 lignes 455 cellules 0 écarts []
+Modèles modeles.csv 56 lignes 392 cellules 0 écarts []
+Registre registre_r7.csv 246 lignes 1722 cellules 0 écarts []
+SHA256SUMS conforme pour les 143 fichiers du dossier hors manifeste.
+11 CSV cohérents. 150 critères issus de 10 annexes, 239 liens avec 65 scénarios.
+71 lignes R7 rapprochées sur 246, 25 tickets ordonnés et 56 travaux 3D.
+322 ressources, 97 fichiers 3D, 236 entrées Base, 73 repères natifs et 9 PR.
+Contrôle documentaire local. Aucun test de jeu ni contrôle des dépôts distants.
+Neuf classeurs conformes et 246 lignes R7 identiques sur les cinq champs de référence.

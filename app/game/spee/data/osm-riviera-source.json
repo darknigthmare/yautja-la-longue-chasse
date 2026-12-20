@@ -1,0 +1,33 @@
+{
+  "id": "riviera",
+  "name": "Riviera · Cap-d’Ail à Roquebrune",
+  "file": "osm-riviera.json",
+  "origin": [
+    7.422074,
+    43.735143
+  ],
+  "bounds": [
+    7.394,
+    43.716,
+    7.473,
+    43.764
+  ],
+  "source": "OpenStreetMap",
+  "attribution": "© OpenStreetMap contributors",
+  "licence": "ODbL-1.0",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "date": "2016-03-05T00:26:02Z",
+  "url": "https://raw.githubusercontent.com/Project-OSRM/osrm-backend/c694f3e9cf8c389b7fe20fdc3740ca91aca91618/test/data/monaco.osm.pbf",
+  "sourceSha256": "36c0f0029ed838897322382611b67e8e5e7bcb07d5b17a25f3574dec54f1c23c",
+  "crs": "OGC:CRS84",
+  "counts": {
+    "buildings": 12335,
+    "roads": 2102,
+    "parks": 87,
+    "water": 94,
+    "coast": 21,
+    "trees": 211
+  },
+  "sha256": "35a8724c4ddad196afdc36772d22ecf4d143f338ff7963ca72c60caa5237bae1"
+}

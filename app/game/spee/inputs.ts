@@ -1,0 +1,137 @@
+import {
+  GAMEPAD_TUNING_V1, PAD_BUTTON_V1 as pad, freshPadEdgeStateV1, padAxisV1,
+  pickPadV1, readPadsV1, stepPadActionsV1,
+} from '../systems/gamepadActionsV1';
+import type { Action, Controls } from './simulation';
+
+type Mode = 'photo' | 'walk' | 'flight' | 'orbit' | 'paused' | 'transit';
+type Command = Action | 'pause';
+const buttons: Record<Exclude<Command,'field'>, number> = {
+  pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
+  tracker:pad.BACK, cloak: pad.LB, thermal: pad.RB, turn: pad.RS, mask: pad.UP, guide: pad.RIGHT, fast: pad.DOWN, recall: pad.LEFT,
+};
+const shortcuts: Partial<Record<string, Command>> = {
+  Escape: 'pause', KeyE: 'interact', KeyX: 'back', KeyR: 'guide', KeyF: 'fast',
+  Space: 'jump', KeyV: 'view', KeyB: 'turn', KeyM: 'mask', Semicolon: 'mask',
+  KeyN: 'field', KeyP: 'tracker', KeyH: 'recall', KeyT: 'thermal', KeyG: 'cloak',
+};
+const axes = new Set([
+  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyZ', 'KeyQ', 'KeyC', 'ShiftLeft', 'ShiftRight',
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+]);
+const editing = (target: EventTarget | null) => target instanceof Element &&
+  !!target.closest('select, input, textarea, [contenteditable]:not([contenteditable="false"])');
+const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+
+/** Edges are dispatched once. Held axes are rates in units/s or radians/s.
+ * Pointer deltas are in radians and must only be consumed once per frame. */
+export class Inputs {
+  private mode: Mode = 'walk';
+  private keys = new Set<string>();
+  private touch = new Set<string>();
+  private listeners = new AbortController();
+  private padState = freshPadEdgeStateV1();
+  private drag: { id: number; x: number; y: number } | null = null;
+  private look = { yaw: 0, pitch: 0 };
+
+  constructor(private canvas: HTMLCanvasElement, private onAction: (action: Command) => void) {
+    const options = { signal: this.listeners.signal };
+    window.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+          editing(event.target) || (this.mode === 'paused' && event.code !== 'Escape')) return;
+      if (event.code === 'Space' && event.target instanceof Element && event.target.closest('button')) return;
+      if (!axes.has(event.code) && !shortcuts[event.code]) return;
+      event.preventDefault();
+      if (!event.repeat) this.press(this.keys, event.code);
+    }, options);
+    window.addEventListener('keyup', e => this.keys.delete(e.code), options);
+    window.addEventListener('blur', () => this.reset(), options);
+    window.addEventListener('focusin', e => { if (editing(e.target)) this.reset(); }, options);
+    canvas.addEventListener('pointerdown', e => {
+      if (this.drag || e.button !== 0 || (this.mode !== 'walk' && this.mode !== 'flight' && this.mode !== 'photo')) return;
+      this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
+    }, options);
+    canvas.addEventListener('pointermove', e => {
+      if (!this.drag || e.pointerId !== this.drag.id) return;
+      const sensitivity = Math.PI / Math.max(360, canvas.clientHeight);
+      this.look.yaw += (e.clientX - this.drag.x) * sensitivity;
+      this.look.pitch += (this.drag.y - e.clientY) * sensitivity;
+      this.drag.x = e.clientX;
+      this.drag.y = e.clientY;
+    }, options);
+    const end = (e: PointerEvent) => { if (this.drag?.id === e.pointerId) this.drag = null; };
+    canvas.addEventListener('pointerup', end, options);
+    canvas.addEventListener('pointercancel', end, options);
+    canvas.addEventListener('lostpointercapture', end, options);
+  }
+
+  private reset() {
+    this.keys.clear();
+    this.touch.clear();
+    this.padState = freshPadEdgeStateV1();
+    if (this.drag && this.canvas.hasPointerCapture(this.drag.id)) this.canvas.releasePointerCapture(this.drag.id);
+    this.drag = null;
+    this.look = { yaw: 0, pitch: 0 };
+  }
+
+  setMode(mode: Mode) {
+    if (this.mode === mode) return;
+    this.mode = mode;
+    this.reset();
+  }
+
+  private dispatch(action: Command) {
+    if (action !== 'pause' && this.mode === 'paused') return;
+    if (action === 'jump' && this.mode !== 'walk') return;
+    this.onAction(action);
+  }
+
+  private press(source: Set<string>, code: string) {
+    if (source.has(code) || (this.mode === 'paused' && code !== 'Escape')) return;
+    source.add(code);
+    const action = shortcuts[code];
+    if (action) this.dispatch(action);
+  }
+
+  hold(code: string, down: boolean) {
+    if (down) this.press(this.touch, code);
+    else this.touch.delete(code);
+  }
+
+  read(): Controls {
+    const idle = { forward: 0, right: 0, lift: 0, yaw: 0, pitch: 0, sprint: false };
+    if (editing(document.activeElement) || document.hidden) return idle;
+    const device = pickPadV1(readPadsV1(navigator));
+    const frame = stepPadActionsV1(this.padState, device, buttons);
+    this.padState = frame.state;
+    // Pause and back win over confirm if two buttons arrive in the same frame.
+    const first = frame.pressed.values().next().value;
+    if (first) this.dispatch(first==='fast'&&this.mode==='walk'?'field':
+      first==='tracker'&&this.mode==='flight'?'field':first);
+    if (this.mode === 'paused' || this.mode === 'transit') return idle;
+    const held = (code: string) => this.keys.has(code) || this.touch.has(code);
+    const axis = (i: number) => this.padState.needsNeutral ? 0 : padAxisV1(device, i, GAMEPAD_TUNING_V1.helmDeadzone);
+    const button = (i: number) => !this.padState.needsNeutral && !!device?.buttons[i]?.pressed;
+    // event.code already maps AZERTY ZQSD onto the physical WASD positions.
+    return {
+      forward: clamp(Number(held('KeyW') || held('KeyZ')) - Number(held('KeyS')) - axis(1)),
+      right: clamp(Number(held('KeyD')) - Number(held('KeyA') || held('KeyQ')) + axis(0)),
+      lift: this.mode === 'walk' ? 0 : Number(held('Space') || button(pad.RT)) - Number(held('KeyC') || button(pad.LT)),
+      sprint: held('ShiftLeft') || held('ShiftRight') || button(pad.LS),
+      yaw: 2.4 * clamp(Number(held('ArrowRight')) - Number(held('ArrowLeft')) + axis(2)),
+      pitch: 1.8 * clamp(Number(held('ArrowUp')) - Number(held('ArrowDown')) - axis(3)),
+    };
+  }
+
+  consumeLook() {
+    const delta = this.look;
+    this.look = { yaw: 0, pitch: 0 };
+    return delta;
+  }
+
+  dispose() {
+    this.listeners.abort();
+    this.reset();
+  }
+}

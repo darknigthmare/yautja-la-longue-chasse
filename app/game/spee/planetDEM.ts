@@ -1,0 +1,240 @@
+import pack from './data/planetDEM.json' with { type: 'json' };
+import coast from './data/elevationRiviera.json' with { type: 'json' };
+import alps from './data/elevationVaduz.json' with { type: 'json' };
+import { wrapLongitude } from './geo.ts';
+
+export type DemDetail = { height:number; weight:number; resolutionM:number; source:string };
+type Tile = { south:number; west:number; samplesPerDegree:number; blocks:string[] };
+type Manifest = {
+  format:string; cells:number; halo:number; source:string; datum:string; credit:string; tiles:Tile[];
+};
+type Raster = Pick<typeof alps,'width'|'height'|'int16BE'>;
+type Grid = {
+  id:number; columns:number; rows:number; samplesPerDegree:number;
+  raw?:Raster; blocks?:string[];
+};
+type Block = { heights:Int16Array; distances:Uint8Array };
+
+// A halo contains every post that can affect the confidence of an interior
+// sample, including the last row and column shared with the next block.
+const cells = 120, halo = 8, side = cells + 1 + 2 * halo;
+const bytesPerBlock = side * side * (Int16Array.BYTES_PER_ELEMENT + Uint8Array.BYTES_PER_ELEMENT);
+const missing = -32768;
+const fade = 1 / 60, seam = 1 / 300; // degrees, same for 1" and 3" tiles
+const smooth = (t:number) => t >= 1 ? 1 : t <= 0 ? 0 : t * t * (3 - 2 * t);
+const key = (south:number,west:number) => (south + 90) * 360 + wrapLongitude(west) + 180;
+const builtins = [alps,coast].map((raw,id) => ({
+  raw, id, columns:raw.width - 1, rows:raw.height - 1, samplesPerDegree:raw.samplesPerDegree,
+  label:id === 0 ? 'Copernicus GLO-30' : 'SRTM3',
+}));
+export const demCredits = [
+  ...builtins.map(({ raw, label }) => ({ source:label, datum:raw.datum, credit:raw.credit })),
+  ...(pack.tiles.length ? [{ source:pack.source, datum:pack.datum, credit:pack.credit }] : []),
+];
+
+// Read small, base64-aligned row fragments from the existing grids. No
+// second copy of their raw rasters and no eager decoding at import time.
+function readRows(data:Raster, x:number, y:number, out:Int16Array) {
+  const x0 = Math.max(0, x), x1 = Math.min(data.width, x + side);
+  for (let j = 0; j < side; j++) {
+    const row = Math.max(0,Math.min(data.height - 1,j + y)) * data.width;
+    const start = (row + x0) * 2, end = (row + x1) * 2;
+    const binary = atob(data.int16BE.slice(Math.floor(start / 3) * 4, Math.ceil(end / 3) * 4));
+    let offset = start % 3;
+    if (offset + end - start > binary.length) throw new RangeError('Grille de relief SPEE tronquée');
+    const first = j * side + x0 - x, last = first + x1 - x0;
+    for (let i = first; i < last; i++) {
+      out[i] = binary.charCodeAt(offset++) << 8 | binary.charCodeAt(offset++);
+    }
+    out.fill(out[first], j * side, first);
+    out.fill(out[last - 1], last, (j + 1) * side);
+  }
+}
+
+function unpack(text:string, out:Int16Array) {
+  const invalid = () => { throw new RangeError('Sous-tuile HGT SPEE invalide'); };
+  if (!text || text.length > out.length * 4) invalid();
+  const bytes = atob(text);
+  let cursor = 0, index = 0, last = 0;
+  function integer() {
+    let n = 0;
+    for (let shift = 0; shift <= 14; shift += 7) {
+      if (cursor >= bytes.length) invalid();
+      const b = bytes.charCodeAt(cursor++);
+      n |= (b & 127) << shift;
+      if (b < 128) return n;
+    }
+    return invalid();
+  }
+  while (index < out.length) {
+    const code = integer();
+    if (code === 0) {
+      const count = integer();
+      if (!count || index + count > out.length) invalid();
+      out.fill(last, index, index + count);
+      index += count;
+    } else {
+      const delta = code - 1;
+      last += (delta >>> 1) ^ -(delta & 1);
+      if (last < -32768 || last > 32767) invalid();
+      out[index++] = last;
+    }
+  }
+  if (cursor !== bytes.length) invalid();
+}
+
+function decode(grid:Grid, column:number, row:number):Block {
+  const heights = new Int16Array(side * side), distances = new Uint8Array(heights.length);
+  if (grid.raw) readRows(grid.raw, column * cells - halo, row * cells - halo, heights);
+  else unpack(grid.blocks![row * (grid.columns / cells) + column], heights);
+
+  // Truncated Manhattan distance to a void. Fading the confidence across
+  // eight posts avoids single-cell cliffs at the edge of a survey hole.
+  distances.fill(halo);
+  if (heights.includes(missing)) {
+    for (let i = 0; i < heights.length; i++) {
+      distances[i] = heights[i] === missing ? 0 : Math.min(halo,
+        i % side ? distances[i-1] + 1 : halo, i >= side ? distances[i-side] + 1 : halo);
+    }
+    for (let i = heights.length - 1; i >= 0; i--) {
+      distances[i] = Math.min(distances[i],
+        (i+1) % side ? distances[i+1] + 1 : halo, i + side < heights.length ? distances[i+side] + 1 : halo);
+    }
+  }
+  return { heights, distances };
+}
+
+function post(value:number, limit:number) {
+  const n = Math.round(value);
+  return Math.max(0, Math.min(limit, Math.abs(value - n) < 1e-9 ? n : value));
+}
+
+/** The immutable bundled strings stay in the module. Only decoded arrays
+ * enter the LRU, with exact byte counts and eviction before allocation. */
+export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024) {
+  if (manifest.format !== 'spee-dem-v1' || manifest.cells !== cells || manifest.halo !== halo ||
+    !Array.isArray(manifest.tiles) || (manifest.tiles.length && (!manifest.source || !manifest.credit))) {
+    throw new RangeError('Manifeste HGT SPEE invalide');
+  }
+  if (!Number.isSafeInteger(budgetBytes) || budgetBytes < bytesPerBlock) throw new RangeError('Budget DEM insuffisant');
+  const tiles = new Map<number, Grid>();
+  for (const {south,west,samplesPerDegree:n,blocks} of manifest.tiles) {
+    const id = key(south,west);
+    if (!Number.isInteger(south) || south < -90 || south > 89 || !Number.isInteger(west) || west < -180 || west > 179 ||
+      (n !== 1200 && n !== 3600) || !Array.isArray(blocks) || blocks.length !== (n / cells) ** 2 || tiles.has(id)) {
+      throw new RangeError('Index HGT SPEE invalide');
+    }
+    tiles.set(id, {id:id + builtins.length, columns:n, rows:n, samplesPerDegree:n, blocks});
+  }
+  const cache = new Map<number, Block>();
+  let decodes = 0, evictions = 0, newest = -1;
+  function get(grid:Grid, column:number, row:number) {
+    // At most 30 x 30 blocks per degree.
+    const id = grid.id * 900 + row * 30 + column;
+    let block = cache.get(id);
+    if (block) {
+      if (id === newest) return block;
+      cache.delete(id);
+    } else {
+      if ((cache.size + 1) * bytesPerBlock > budgetBytes) {
+        cache.delete(cache.keys().next().value!);
+        evictions++;
+      }
+      block = decode(grid,column,row);
+      decodes++;
+    }
+    cache.set(id,block);
+    newest = id;
+    return block;
+  }
+
+  function interpolate(grid:Grid, x:number, y:number, source:string):DemDetail|null {
+    const u = post(x,grid.columns), v = post(y,grid.rows);
+    const column = Math.min(Math.floor(u / cells), grid.columns / cells - 1);
+    const row = Math.min(Math.floor(v / cells), grid.rows / cells - 1);
+    const { heights, distances } = get(grid,column,row);
+    const left = Math.floor(u), top = Math.floor(v), dx = u - left, dy = v - top;
+    const i = (top - row * cells + halo) * side + left - column * cells + halo;
+    const a = (1-dx)*(1-dy), b = dx*(1-dy), c = (1-dx)*dy, d = dx*dy;
+    const confidence = (a*distances[i] + b*distances[i+1] + c*distances[i+side] + d*distances[i+side+1]) / halo;
+    // Renormalise valid corner weights. A missing post contributes neither
+    // a fictitious altitude nor a step when a neighbouring cell is entered.
+    const aa = distances[i] ? a : 0, bb = distances[i+1] ? b : 0;
+    const cc = distances[i+side] ? c : 0, dd = distances[i+side+1] ? d : 0;
+    const sum = aa + bb + cc + dd;
+    if (!sum) return null;
+    const height = (aa*heights[i] + bb*heights[i+1] + cc*heights[i+side] + dd*heights[i+side+1]) / sum;
+    return {height,weight:smooth(confidence),resolutionM:grid.samplesPerDegree === 1200 ? 93 : 31,source};
+  }
+
+  function regional(lat:number, lon:number) {
+    for (const grid of builtins) {
+      const x = (lon - grid.raw.west) * grid.samplesPerDegree;
+      const y = (grid.raw.north - lat) * grid.samplesPerDegree;
+      const edge = Math.min(x,y,grid.columns-x,grid.rows-y);
+      if (edge <= 0) continue;
+      const result = interpolate(grid,x,y,grid.label);
+      if (result) result.weight *= smooth(edge / (fade * grid.samplesPerDegree));
+      return result;
+    }
+    return null;
+  }
+
+  function local(lat:number,lon:number):DemDetail|null {
+    const south = Math.floor(lat), west = Math.floor(lon);
+    const center = tiles.get(key(south,west));
+    if (!center) return null;
+    const x = lon-west, y = lat-south;
+    if (Math.min(x,y,1-x,1-y) >= fade) {
+      return interpolate(center,x * center.columns,(1-y) * center.rows,manifest.source);
+    }
+    // Distance to the nearest uncovered rectangle also handles the corner
+    // shared by three covered degrees and one missing diagonal. At a shared
+    // edge use symmetric weights, including across ±180° or mixed spacings.
+    let edge = fade, sum = 0, valid = 0, total = 0, resolutionM = 93;
+    for (let j = y < fade ? -1 : 0; j <= (1-y < fade ? 1 : 0); j++) {
+      for (let i = x < fade ? -1 : 0; i <= (1-x < fade ? 1 : 0); i++) {
+        const grid = tiles.get(key(south+j,west+i));
+        const dx = i ? Math.abs(x - (i > 0 ? 1 : 0)) : 0;
+        const dy = j ? Math.abs(y - (j > 0 ? 1 : 0)) : 0;
+        if (!grid) { edge = Math.min(edge,Math.hypot(dx,dy)); continue; }
+        const blend = smooth(1 - dx/seam) * smooth(1 - dy/seam);
+        if (!blend) continue;
+        sum += blend;
+        const hit = interpolate(grid,(x-i)*grid.columns,(1-y+j)*grid.rows,manifest.source);
+        if (!hit) continue;
+        const w = hit.weight * blend;
+        valid += w;
+        total += hit.height * w;
+        resolutionM = Math.min(resolutionM,hit.resolutionM);
+      }
+    }
+    if (!valid || !edge) return null;
+    return { height:total / valid, weight:smooth(edge/fade) * valid/sum, resolutionM, source:manifest.source };
+  }
+
+  function sample(lat:number,lon:number):DemDetail|null {
+    if (!Number.isFinite(lat) || Math.abs(lat) >= 90 || !Number.isFinite(lon)) return null;
+    lon = wrapLongitude(lon);
+    const hit = tiles.size ? local(lat,lon) : null;
+    if (hit && hit.weight >= 1) return hit;
+    const backup = regional(lat,lon);
+    if (!hit || !backup) return hit ?? backup;
+    const rest = backup.weight * (1-hit.weight), weight = rest + hit.weight;
+    return { ...hit, height:(hit.height*hit.weight + backup.height*rest)/weight, weight };
+  }
+
+  const stats = () => ({
+    blocks:cache.size, decodedBytes:cache.size * bytesPerBlock, budgetBytes, decodes, evictions, tiles:tiles.size,
+  });
+  return { sample, stats };
+}
+
+const atlas = createDemAtlas(pack);
+export const demCacheStats = atlas.stats;
+
+/** WGS84 degrees in, heights in metres relative to the source geoid.
+ * Apply weight to the difference between this height and the global survey. */
+export function demDetail(lat:number,lon:number):DemDetail|null {
+  return atlas.sample(lat,lon);
+}

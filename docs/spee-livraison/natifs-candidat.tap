@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: a cell is a pure function of the cell, the seed, the world and the half of the day
+ok 1 - a cell is a pure function of the cell, the seed, the world and the half of the day
+  ---
+  duration_ms: 757.159381
+  type: 'test'
+  ...
+# Subtest: Midtown is crowded with civilians by day and much emptier at night
+ok 2 - Midtown is crowded with civilians by day and much emptier at night
+  ---
+  duration_ms: 1.283461
+  type: 'test'
+  ...
+# Subtest: nobody lives in the deep savanna of Tallgrass, and only rare hikers pass in the wilds of Hollowpine by day
+ok 3 - nobody lives in the deep savanna of Tallgrass, and only rare hikers pass in the wilds of Hollowpine by day
+  ---
+  duration_ms: 1385.586236
+  type: 'test'
+  ...
+# Subtest: the poachers’ camp of Verdant holds armed poachers and nobody else
+ok 4 - the poachers’ camp of Verdant holds armed poachers and nobody else
+  ---
+  duration_ms: 170.950241
+  type: 'test'
+  ...
+# Subtest: every zone holds only the types of its stamp and of its island, standing on walkable ground, never in water nor on a building
+ok 5 - every zone holds only the types of its stamp and of its island, standing on walkable ground, never in water nor on a building
+  ---
+  duration_ms: 4803.279675
+  type: 'test'
+  ...
+# Subtest: 120 s around Midtown: at most 36 people, all of them on ground they can walk on; the same walk gives the same people
+ok 6 - 120 s around Midtown: at most 36 people, all of them on ground they can walk on; the same walk gives the same people
+  ---
+  duration_ms: 1592.266078
+  type: 'test'
+  ...
+# Subtest: sight: light, weather, the cloak and thermal sights
+ok 7 - sight: light, weather, the cloak and thermal sights
+  ---
+  duration_ms: 0.554701
+  type: 'test'
+  ...
+# Subtest: a civilian who sees the hunter 8 m away panics, runs, gives the alarm, and the police arrives; cloaked and still, the hunter goes unreported
+ok 8 - a civilian who sees the hunter 8 m away panics, runs, gives the alarm, and the police arrives; cloaked and still, the hunter goes unreported
+  ---
+  duration_ms: 146.942477
+  type: 'test'
+  ...
+# Subtest: a police officer who sees the hunter reports, then fires; a building or the cloak at a distance makes them lose the trail and search
+ok 9 - a police officer who sees the hunter reports, then fires; a building or the cloak at a distance makes them lose the trail and search
+  ---
+  duration_ms: 1060.176249
+  type: 'test'
+  ...
+# Subtest: the code: killing a civilian is a fault (honour − 100, alert + 2), killing an armed person by the blade and unseen pays × 1.25 × 1.2
+ok 10 - the code: killing a civilian is a fault (honour − 100, alert + 2), killing an armed person by the blade and unseen pays × 1.25 × 1.2
+  ---
+  duration_ms: 25.047869
+  type: 'test'
+  ...
+# Subtest: on Tallgrass nobody answers an alert, and it falls back to 0 once the hunter stays hidden long enough
+ok 11 - on Tallgrass nobody answers an alert, and it falls back to 0 once the hunter stays hidden long enough
+  ---
+  duration_ms: 261.982045
+  type: 'test'
+  ...
+# Subtest: a killed poacher does not come back before 20 game minutes
+ok 12 - a killed poacher does not come back before 20 game minutes
+  ---
+  duration_ms: 117.000793
+  type: 'test'
+  ...
+# Subtest: five levels as in the mode: the army at 4, ARGOS at 5; level 5 never falls by itself, a lair clears it, a death brings it back to 3
+ok 13 - five levels as in the mode: the army at 4, ARGOS at 5; level 5 never falls by itself, a lair clears it, a death brings it back to 3
+  ---
+  duration_ms: 374.359064
+  type: 'test'
+  ...
+# Subtest: every island but the islets has a lair, and each lair is a zone of its island
+ok 14 - every island but the islets has a lair, and each lair is a zone of its island
+  ---
+  duration_ms: 0.415916
+  type: 'test'
+  ...
+# Subtest: restricted zones raise the alert at once, without a witness; Ironhook holds a garrison and ARGOS
+ok 15 - restricted zones raise the alert at once, without a witness; Ironhook holds a garrison and ARGOS
+  ---
+  duration_ms: 0.68817
+  type: 'test'
+  ...
+# Subtest: weather: a shimmering cloak is seen from further away (never further than in the open), and the thermal contrast scales thermal sights
+ok 16 - weather: a shimmering cloak is seen from further away (never further than in the open), and the thermal contrast scales thermal sights
+  ---
+  duration_ms: 0.356677
+  type: 'test'
+  ...
+# Subtest: a death from another hunter of the room: the person is dead here too, without fault nor alarm, and remembered
+ok 17 - a death from another hunter of the room: the person is dead here too, without fault nor alarm, and remembered
+  ---
+  duration_ms: 3.502239
+  type: 'test'
+  ...
+# Subtest: people on foot keep off the traffic: nobody starts on a carriageway, and a calm minute in Midtown leaves the strollers on the pavements
+ok 18 - people on foot keep off the traffic: nobody starts on a carriageway, and a calm minute in Midtown leaves the strollers on the pavements
+  ---
+  duration_ms: 40.526564
+  type: 'test'
+  ...
+# Subtest: a crossing can be walked from pavement to pavement: its bare tiles between the stripes are not traffic ground
+ok 19 - a crossing can be walked from pavement to pavement: its bare tiles between the stripes are not traffic ground
+  ---
+  duration_ms: 221.77613
+  type: 'test'
+  ...
+# Subtest: an unavailable focused range is not changed or announced
+ok 20 - an unavailable focused range is not changed or announced
+  ---
+  duration_ms: 0.488583
+  type: 'test'
+  ...
+# Subtest: native disabled semantics are respected independently from focus
+ok 21 - native disabled semantics are respected independently from focus
+  ---
+  duration_ms: 0.114813
+  type: 'test'
+  ...
+# Subtest: a normal range emits one input and one change for its changed value
+ok 22 - a normal range emits one input and one change for its changed value
+  ---
+  duration_ms: 0.27122
+  type: 'test'
+  ...
+# Subtest: range upper bound consumes navigation without redundant change events
+ok 23 - range upper bound consumes navigation without redundant change events
+  ---
+  duration_ms: 0.138246
+  type: 'test'
+  ...
+# Subtest: range lower bound consumes navigation without redundant change events
+ok 24 - range lower bound consumes navigation without redundant change events
+  ---
+  duration_ms: 0.16711
+  type: 'test'
+  ...
+# Subtest: hidden options are skipped as well as disabled options
+ok 25 - hidden options are skipped as well as disabled options
+  ---
+  duration_ms: 0.271345
+  type: 'test'
+  ...
+# Subtest: disabled optgroup semantics do not depend on the option own disabled field
+ok 26 - disabled optgroup semantics do not depend on the option own disabled field
+  ---
+  duration_ms: 0.081745
+  type: 'test'
+  ...
+# Subtest: last select option does not emit another save event
+ok 27 - last select option does not emit another save event
+  ---
+  duration_ms: 0.063429
+  type: 'test'
+  ...
+# Subtest: non-adjustment directions and empty selection remain inert
+ok 28 - non-adjustment directions and empty selection remain inert
+  ---
+  duration_ms: 0.184368
+  type: 'test'
+  ...
+# Subtest: blocked root [aria-disabled="true"] refuses Back and requires neutral after reactivation
+ok 29 - blocked root [aria-disabled="true"] refuses Back and requires neutral after reactivation
+  ---
+  duration_ms: 1.932959
+  type: 'test'
+  ...
+# Subtest: blocked root [hidden] refuses Back and requires neutral after reactivation
+ok 30 - blocked root [hidden] refuses Back and requires neutral after reactivation
+  ---
+  duration_ms: 1.156326
+  type: 'test'
+  ...
+# Subtest: blocked root [inert] refuses Back and requires neutral after reactivation
+ok 31 - blocked root [inert] refuses Back and requires neutral after reactivation
+  ---
+  duration_ms: 1.106082
+  type: 'test'
+  ...
+# Subtest: blocked root [aria-hidden="true"] refuses Back and requires neutral after reactivation
+ok 32 - blocked root [aria-hidden="true"] refuses Back and requires neutral after reactivation
+  ---
+  duration_ms: 1.089066
+  type: 'test'
+  ...
+# Subtest: disabled top modal refuses Confirm without delegating behind it
+ok 33 - disabled top modal refuses Confirm without delegating behind it
+  ---
+  duration_ms: 1.757177
+  type: 'test'
+  ...
+# Subtest: disabled top modal refuses Back without delegating behind it
+ok 34 - disabled top modal refuses Back without delegating behind it
+  ---
+  duration_ms: 1.859734
+  type: 'test'
+  ...
+# Subtest: menu entry requires neutral input and confirm fires once per press
+ok 35 - menu entry requires neutral input and confirm fires once per press
+  ---
+  duration_ms: 0.140326
+  type: 'test'
+  ...
+# Subtest: direction repeats have an initial delay and independent confirm edges
+ok 36 - direction repeats have an initial delay and independent confirm edges
+  ---
+  duration_ms: 0.098206
+  type: 'test'
+  ...
+# Subtest: spatial menu navigation handles grids, empty screens and wraparound
+ok 37 - spatial menu navigation handles grids, empty screens and wraparound
+  ---
+  duration_ms: 0.211761
+  type: 'test'
+  ...
+# Subtest: a held back input cannot cascade across opened menus
+ok 38 - a held back input cannot cascade across opened menus
+  ---
+  duration_ms: 0.099816
+  type: 'test'
+  ...
+# Subtest: the real menu control adapter clamps sliders and skips locked select options
+ok 39 - the real menu control adapter clamps sliders and skips locked select options
+  ---
+  duration_ms: 25.48688
+  type: 'test'
+  ...
+# Subtest: simultaneous navigation and confirm activates the newly focused control
+ok 40 - simultaneous navigation and confirm activates the newly focused control
+  ---
+  duration_ms: 23.622397
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11922.239929

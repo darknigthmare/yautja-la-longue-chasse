@@ -1,0 +1,363 @@
+"use client";
+import {useEffect, useRef, useState} from 'react';
+import {LevelSurvey,Itinerary,Compass,Forecast,Icon,Logbook,PhotoControls,Preferences,Sensor} from './InstrumentPanel';
+import {EarthEntry,PlanetHud} from './PlanetHud';
+import {Expedition, type Frame} from './Expedition';
+import {MONACO, VERDANT, SITES, type GeoPoint} from './geo';
+import {BODY} from './solar';
+import {WORLD_SITES,surfaceSun} from './worlds';
+import {allowedInsertion,releaseHeight} from './spaceflight';
+import {Transit,SurveyMap,duration} from './SurveyPanel';
+import {course} from './cruise';
+import {resolveSite, RIVIERA, VIADUCT, skiffOnly, stops, stopCount} from './places';
+import {createSpeeStore} from './storage';
+import {hasOSM,localMaps,localRegions,osmRegion} from './osm';
+import {loadMaps} from './mapDepot';
+import {MapImport} from './MapImport';
+import SolarPanel, {utc} from './SolarPanel';
+import {SourcesOSM} from './SourcesOSM';
+import {StreetMap} from './StreetMap';
+import {EVA_CAPACITY,createSpeeState, phaseNames as phases, type Action, type Phase} from './simulation';
+import Archives from './Archives';
+import css from './SpeeMode.module.css';
+
+const modes={ship:'Vaisseau',pod:'Capsule',drop:'Harnais'};
+const desc={ship:'Vol libre à 42 m minimum · pose manuelle',pod:'Largage à 15 600 m · récupération au treuil',drop:'Saut à 3 600 m · rétropropulsion et treuil'};
+const biomes={forest:'Forêt',desert:'Désert',ice:'Terres polaires',grass:'Prairie',mountain:'Montagne',wetland:'Zone humide'};
+const back:Partial<Record<Phase,string>>={cockpit:'Se lever',orbit:'Regagner le hangar',flight:'Remonter',descent:'Interrompre',landing:'Reprendre le vol',landed:'Décoller',docking:'Annuler',release:'Remonter',recall:'Annuler le rappel',fall:'Extraction directe'};
+const coords=({lat,lon}:GeoPoint)=>Math.abs(lat).toFixed(5)+'° '+(lat<0?'S':'N')+'   '+Math.abs(lon).toFixed(5)+'° '+(lon<0?'O':'E');
+const measure=(m:number)=>m>=10000?Math.round(m/1000).toLocaleString('fr-FR')+' km':Math.round(m).toLocaleString('fr-FR')+' m';
+const errorText=(e:unknown)=>e instanceof Error?e.message:'Impossible de démarrer la scène 3D.';
+type View={f:Frame;game:Expedition};
+
+function Insignia() {
+  return <svg viewBox="0 0 46 46" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <circle cx="23" cy="23" r="13"/><ellipse cx="23" cy="23" rx="23" ry="6.8" transform="rotate(-35 23 23)"/>
+    <path d="M23 1v9m0 26v9M4 23h6m26 0h6M16 24l7-10 7 10-7-3z" />
+  </svg>;
+}
+function Atlas({f,game}:View) {
+  const {s,site,id,spec}=f;
+  const earth=id==='earth';
+  const date=f.osm?osmRegion(site)?.date:undefined;
+  const travel=!earth&&(s.location==='earth'&&!s.visited||s.location!=='earth'&&s.visited)&&['orbit','hangar','cockpit'].includes(s.phase)?
+    course(s.location,s.location==='earth'?id:'earth',f.jd):null;
+  const arrival=travel&&s.location==='earth'?f.jd+travel.duration/86400:null;
+  const [adding,setAdding]=useState(false);
+  const local=localRegions.get(site.id);
+  const close=()=>{setAdding(false);game.setBusy(false);};
+  const [map,setMap]=useState(true);
+  const [detail,setDetail]=useState(1);
+  const [locating,setLocating]=useState(false);
+  const free=site.id.includes('@');
+  const probe=f.canPlan&&f.probe;
+  const start=f.atlas?(f.started?'Reprendre · '+phases[s.phase]:'Rejoindre le hangar'):f.prompt;
+  return <>
+    {adding&&<MapImport close={close} select={next=>{close();game.select(next);}}/>}
+    <section className={css.planner} inert={adding}>
+      <div className={css.eyebrow}>Système solaire <i/> {earth?'03':s.location===id?'En orbite':'Mission'}</div>
+      <h1>{BODY[id].name}</h1>
+      <div className={css.scale}>{earth?'WGS84':'Surface'} <b>·</b> Échelle 1:1</div>
+      <div className={css.rule}/>
+      <div className={css.siteHeading}>
+      <label htmlFor="spee-site">{f.canPlan?'Site de reconnaissance':'Destination en cours'}</label>
+      {earth&&f.canPlan&&<button aria-label="Importer un quartier OSM" onClick={()=>{game.setBusy(true);setAdding(true);}}>+ OSM</button>}
+      {f.canPlan&&<button aria-label="Saisir des coordonnées" aria-expanded={locating} onClick={()=>setLocating(!locating)}>{locating?'Fermer':'GPS'}</button>}</div>
+      {locating&&<form className={css.locator} onSubmit={e=>{
+        e.preventDefault();
+        const data=new FormData(e.currentTarget);
+        game.probe({lat:Number(data.get('lat')),lon:Number(data.get('lon')),altitude:0});
+        setLocating(false);
+      }}>
+        <input aria-label="Latitude" placeholder="Lat. ±90°" type="number" step="any" name="lat" min="-90" max="90" required/>
+        <input aria-label="Longitude" placeholder="Lon. ±180°" type="number" step="any" name="lon" min="-180" max="180" required/>
+        <button type="submit">Viser</button>
+      </form>}
+      <select id="spee-site" value={site.id} disabled={!f.canPlan} onChange={e=>{
+        game.select(resolveSite(e.target.value)!);e.target.blur();
+      }}>
+        {free&&<option value={site.id}>{site.name}</option>}
+        {earth&&<optgroup label="Missions régionales"><option value="viaduc">{VIADUCT.name}{s.reports.includes('viaduc/survey')?'  ✓':''}</option><option value="riviera">{RIVIERA.name}{s.reports.includes('riviera/survey')?'  ✓':''}</option></optgroup>}
+        {earth&&!!localMaps.size&&<optgroup label="Quartiers importés">{[...localMaps.values()].map(p=>
+          <option value={p.id} key={p.id}>{p.name}{(s.reports.includes(p.id+'/survey')||s.reports.includes(p.id+'/trail'))?'  ✓':''}</option>)}</optgroup>}
+        {(earth?SITES:WORLD_SITES.filter(p=>p.bodyId===id)).map(p=><option value={p.id} key={p.id}>{p.name}{(s.reports.includes(p.id+'/survey')||s.reports.includes(p.id+'/trail'))?'  ✓':''}</option>)}
+      </select>
+      <div className={css.coordinates}><Icon id="marker"/>{coords(f.position)}</div>
+      {f.probe?<div className={css.probe}>
+        {f.canPlan&&<small>{!earth?'Relief simulé · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
+        {f.coarse!==null&&!hasOSM(f.position)&&<small>ETOPO1 · maille 1° ≈ {Math.round(f.coarse)} m</small>}
+        <button className={css.nearest} onClick={()=>game.select(f.canPlan?f.probe!:site)}>
+          {f.canPlan?earth?'Site proche · '+f.probe.name:'Centrer sur '+f.probe.name:'Recentrer sur '+site.name} ↗</button>
+      </div>:<div className={css.local}>
+        {!earth?<span>{spec.temperature} K · {BODY[id].gravity.toLocaleString('fr-FR',{maximumFractionDigits:4})} m/s²</span>:
+          f.osm?<><span>OpenStreetMap · {date&&date!=='inconnue'?date.slice(0,4):'local'}</span><button aria-pressed={map} onClick={()=>setMap(!map)}>Plan</button></>:
+          <span>{biomes[site.biome]} · {site.fictional?'Île fictive':free?'Point libre':'Repère régional'}</span>}
+        <small>{!earth?spec.composition+' · '+spec.hazard:f.elevation!==undefined?f.elevationSource+' · maille '+f.resolution+' m · ≈ '+Math.round(f.elevation)+' m mer':f.osm?'Altitude inconnue · sol plat':'Secteur simulé de 700 × 700 m'}</small>
+        <small>{utc(f.jd).slice(11)} UTC · {f.daylight?'Jour':'Nuit'} · Orbite {measure(s.orbitHeight)}</small>
+        {f.osm&&f.canPlan&&<small className={css.padNote} data-spee-pad={f.pad?'safe':'blocked'}>{!f.pad?'Aucune aire dégagée · Vise un autre point':
+          f.conflict?f.conflict+' · Pose décalée de '+measure(Math.hypot(f.pad.x,f.pad.z)):'Aire de pose dégagée · Rayon 9 m'}</small>}
+        {!earth&&<small>Relief simulé{travel?' · Vol '+duration(travel.duration):''}</small>}
+        {arrival&&<small>Arrivée {utc(arrival).replace('T',' ')} UTC · {surfaceSun(site,arrival).y>0?'Jour':'Nuit'}</small>}
+      </div>}
+      {!probe&&f.canPlan&&!f.spec.vacuum&&<Forecast f={f} game={game} key={site.id}/>}
+      {f.refusal&&<small role="alert">{f.refusal}</small>}
+      {!probe&&f.canPlan&&<div className={css.insertion}>
+        <div className={css.siteHeading}><label>Insertion</label>
+        <button aria-pressed={s.realtime} onClick={()=>game.realtime()}>{s.realtime?'Temps réel ×1':'Temps accéléré'}</button></div>
+        <div className={css.chips}>{(['ship','pod','drop'] as const).map(mode=>
+          <button key={mode} aria-pressed={s.insertion===mode} data-insertion={mode} disabled={!!allowedInsertion(id,mode)||skiffOnly(site.id)&&mode!=='ship'} title={allowedInsertion(id,mode)??undefined} onClick={()=>game.plan(mode)}>{modes[mode]}</button>)}</div>
+        <small>{site.id==='viaduc'?'Deux niveaux · R à pied · Extraction au treuil':site.id==='riviera'?'3 balises · Marche ou vol entre les escales':site.id===VERDANT.id?'N au sol · Activer les pistes croisées':earth?desc[s.insertion]:s.insertion==='ship'?'Pilotage libre · Trois prélèvements au sol':'Largage à '+measure(releaseHeight(id,s.insertion))+' · Treuil'}</small>
+        {allowedInsertion(id,'drop')&&<small>Harnais interdit · Pression ou chaleur excessive</small>}
+      </div>}
+      <button className={css.primary} data-spee-action="interact" onClick={()=>game.command('interact')}>
+        <kbd>E</kbd>{probe?(f.custom?'Choisir ce point':'Garder la destination'):start}<span>›</span>
+      </button>
+      {!f.atlas&&!s.visited&&<button className={css.secondary} onClick={()=>game.command('back')}><kbd>X</kbd>{s.location==='earth'?'Regagner le hangar':'Retour vers la Terre'}</button>}
+    </section>
+    {f.osm&&map&&<div className={css.overview} data-riviera={skiffOnly(site.id)}>
+      <StreetMap site={site} detail={detail} overview bridge={f.bridge} level={f.level} objective={f.objective} districts={f.districts} target={s.waypoint} verified={s.verified}
+        ship={!f.canPlan?s.ship:undefined} player={!f.canPlan&&s.phase==='foot'?s.player:undefined} goal={f.canPlan?f.pad??undefined:undefined} onProbe={f.canPlan&&!local&&!skiffOnly(site.id)?point=>game.probe(point):undefined}/>
+      <button className={css.mapZoom} aria-label="Zoom du plan OSM" onClick={()=>setDetail(detail===1?3:detail===3?8:1)}>×{detail}</button>
+    </div>}
+    <div className={css.zoom}>
+      <button aria-label="Rapprocher" onClick={()=>game.zoom(.66)}>+</button>
+      <button aria-label="Éloigner" onClick={()=>game.zoom(1.5)}>−</button>
+      <button aria-label="Recentrer sur la destination" onClick={()=>game.select(site)}>◎</button>
+    </div>
+    <footer className={css.orbitFooter}>
+      <div><small>Altitude de vue</small><strong>{measure(f.altitude)}</strong></div>
+      <span>{f.mapWarning||f.warning||(!f.ready?'Chargement des cartes NASA…':'Glisser pour tourner · Cliquer pour sonder · Molette pour zoomer')}</span>
+      <small>{f.osm?'© OpenStreetMap contributors · ODbL':earth?'NASA / Web WorldWind':'NASA / JPL · Simulation'}</small>
+    </footer>
+  </>;
+}
+
+function Pad({game,flight}:{game:Expedition;flight:boolean}) {
+  const hold=(key:string,name:string,label:string)=><button aria-label={name}
+    onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);game.inputs.hold(key,true);}}
+    onPointerUp={()=>game.inputs.hold(key,false)} onLostPointerCapture={()=>game.inputs.hold(key,false)}
+    onPointerCancel={()=>game.inputs.hold(key,false)}>{label}</button>;
+  return <div className={css.pad}>
+    {hold('KeyW','Avancer','▲')}{hold('KeyA','Gauche','◂')}{hold('KeyS','Reculer','▼')}{hold('KeyD','Droite','▸')}
+    {flight?<>{hold('Space','Monter','＋')}{hold('KeyC','Descendre','−')}</>:hold('ShiftLeft','Courir','⇈')}
+  </div>;
+}
+
+function Hud({f,game}:View) {
+  const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
+  if(f.crossing) return <Transit game={game} f={f}/>;
+  const crossing=!!f.bridge&&foot;
+  const regional=s.siteId==='riviera', field=regional&&(foot||flying||p==='landed');
+  const eva=f.id!=='earth'&&foot;
+  const sensors=!foot||s.mask;
+  const cockpit=p==='cockpit'||flying&&f.firstPerson;
+  const transit=['ascent','descent','docking','fall'].includes(p);
+  const aboard=['hangar','cockpit','docking'].includes(p);
+  function button(action:Action,key:string,name:string,active?:boolean,disabled=false) {
+    return <button data-spee-action={action} aria-pressed={active} disabled={disabled}
+      onClick={e=>{game.command(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
+  }
+  const jump=foot&&!s.tracker&&!eva&&!f.osm&&Math.abs(s.player.x)<3.5&&Math.abs(s.player.z-21)<4&&s.player.y<.5
+    && (21-s.player.z)*Math.cos(s.yaw)<0;
+  const heading=String(Math.round(s.yaw*180/Math.PI+360)%360).padStart(3,'0');
+  const probing=!!f.rescue&&s.insertion!=='pod'&&!s.auto&&!s.vertical;
+  return <>
+    {sensors&&(foot||flying)&&<Compass f={f}/>}
+    {foot&&<Sensor f={f}/>}
+    <div className={css.mission} data-region={field||crossing}>
+      <div className={css.eyebrow}>{aboard?'Clan Ship':crossing?'Larvotto · '+stopCount(s.verified)+' / 2':field?'Riviera · '+stopCount(s.verified)+' / 3':f.id==='earth'?f.site.name:BODY[f.id].name+' · '+f.site.name}</div>
+      <h2>{p==='descent'&&f.spec.vacuum?'Descente orbitale':phases[p]}</h2>
+      {sensors&&f.distance!==null&&<div className={css.bearing} data-spee-bearing={f.bearing}>
+        <span style={{transform:'rotate('+f.bearing+'rad)'}}>↑</span>
+        {f.remaining!==undefined?measure(f.remaining):f.distance.toFixed(1)+' m'} · {crossing?(s.observed?'Treuil':s.verified?'Sous le pont':'Tablier'):foot?(s.observed||f.stopDone||!s.supply?(s.insertion==='ship'?'Rampe':s.insertion==='pod'?'Capsule':'Extraction'):eva?'Dépôt '+(s.samples+1):s.tracker?'Indice '+(s.traces+1):regional?stops[s.waypoint]:f.osm?'Balise':'Faune'):flying&&regional?stops[s.waypoint]:flying||p==='fall'?'Aire de pose':s.visited?'Borne de rapport':'Siège pilote'}
+      </div>}
+      {foot&&!s.mask&&<small>Masque retiré</small>}
+      {foot&&s.mask&&<div className={css.charge}><meter min="0" max="100" value={s.charge} aria-label="Charge"/> {Math.round(s.charge)} %</div>}
+      {eva&&<>
+        <div className={css.charge}><meter low={180} optimum={EVA_CAPACITY} min="0" max={EVA_CAPACITY} value={s.supply} aria-label="Réserve EVA"/> EVA {Math.ceil(s.supply/EVA_CAPACITY*100)} %</div>
+        <small data-spee-samples={s.samples}>Prélèvements · {s.samples} / 3</small>
+      </>}
+      {s.reports.length>0&&p==='hangar'&&<small>Rapports déposés · {s.reports.length}</small>}
+    </div>
+    {crossing&&sensors&&<LevelSurvey f={f}/>}
+    {field&&sensors&&<Itinerary f={f} game={game}/>}
+    {eva&&<SurveyMap f={f}/>}
+    {sensors&&f.osm&&(foot||flying)&&<div className={css.minimap} data-region={regional||crossing}>
+      <StreetMap site={f.site} player={foot?s.player:s.ship} yaw={s.yaw} goal={f.goal} ship={s.ship} shipYaw={foot?0:s.yaw}
+        pickup={f.pickup??undefined}
+        bridge={f.bridge} level={f.level} objective={f.objective} districts={f.districts} target={s.waypoint} verified={s.verified} route={f.route} onTarget={flying&&regional?i=>game.stop(i):undefined}/>
+    </div>}
+    {!aboard&&sensors&&<div className={css.telemetry}>
+      <small>{f.clearance!==null?'Hauteur sol':'Altitude'}</small><strong>{measure(f.clearance??f.altitude)}</strong>
+      <small>{coords(f.position)}</small>
+      {field&&f.district&&<small>Proche · {f.district.name}</small>}
+      {(walk||flying)&&<small>Cap {heading}° · {f.firstPerson?'Vue subjective':'Vue externe'}</small>}
+      {f.clearance!==null&&<small>{f.elevation===undefined?f.osm?'Sol plat':'Relief simulé':f.elevationSource+' · '+measure(f.altitude)+' mer'}</small>}
+      {!f.spec.vacuum&&(flying||foot)&&<small className={css.meteo} data-spee-weather={f.conditions.kind}>{f.conditions.name} · {Math.round(f.conditions.temperature-273.15)} °C</small>}
+      {flying&&!f.spec.vacuum&&<small>Rafales {Math.round(f.conditions.gust*3.6)} km/h</small>}
+      {eva&&<small>{f.spec.vacuum&&f.conditions.temperature.toFixed(0)+' K · '}{f.air.gravity.toFixed(3)} m/s²</small>}
+      {f.osm&&!foot&&!flying&&<small>© OpenStreetMap contributors</small>}
+      {(transit||flying||p==='landing')&&<>
+        {f.arc&&<small>Sol {Math.round(f.arc.speed)} m/s · {measure(f.arc.range)}</small>}
+        <small>Vᵧ {s.vertical.toFixed(1)} m/s · ×{f.elapsedRate}</small>
+        <small>{(f.air.pascal/100).toFixed(1)} hPa · {f.air.sound?(Math.abs(s.vertical)/f.air.sound).toFixed(2)+' Mach':'Vide'}</small>
+        <small>Échauffement {Math.round(s.heat)} %</small>
+      </>}
+    </div>}
+    {f.osm&&foot&&!s.mask&&<small className={css.attribution}>© OpenStreetMap contributors</small>}
+    {sensors&&(foot||flying)&&<div className={css.cross} aria-hidden="true"/>}
+    <div className={css.prompt} data-cockpit={cockpit} aria-live="polite">
+      {f.enabled?<button className={css.primary} data-spee-action="interact" onClick={e=>{game.command('interact');e.currentTarget.blur();}}>
+        <kbd>E</kbd>{f.prompt}<span>›</span></button>:<strong>{jump?'Saute ou contourne le tronc':f.prompt}</strong>}
+      {crossing&&!f.enabled&&<small>{s.auto?'Marche guidée · ×'+f.elapsedRate+' · F pour changer l’allure':s.observed?f.rescue?'R vers la sortie · H pour sonder':'R vers l’aire balisée':s.verified?'R vers le niveau inférieur':'R vers le tablier'}</small>}
+      {walk&&!crossing&&<small>{eva?(!s.supply?'Réserve épuisée · Retour de secours':s.observed?'Échantillons scellés · R pour revenir':s.auto?'Guidage actif · Déplace-toi pour reprendre la main':'R pour rejoindre le dépôt · E pour prélever'):s.walkFrom>=0?s.auto?'Marche guidée · ×'+f.elapsedRate+' · Déplace-toi pour reprendre la main':'Suis le tracé · R pour reprendre le guidage':f.cue&&!s.observed?s.tracker?'P pour passer à l’observation · Échap pour les lectures':'P pour suivre les empreintes':s.tracker?'Approche à moins de 7 m et regarde le sol':regional&&f.stopDone&&!s.observed?'Balise relevée · Rejoins le vaisseau ou continue à pied':foot?(s.observed?'Observation enregistrée · retour à bord':f.osm?'Vise la balise à moins de 23 m':'Observe la faune à moins de 23 m'):'Suis la flèche vers ton objectif'}</small>}
+      {flying&&<small>{s.auto?regional?'Guidage · ×'+f.elapsedRate+' · F pour changer l’allure':'Retour automatique vers l’aire centrale':regional?'N pour la prochaine aire · R pour le guidage':'Espace pour monter · C pour descendre'}</small>}
+      {transit&&<small>{p==='fall'&&s.abort?'Extraction demandée à la pose':p==='docking'?'Alignement':modes[p==='fall'?s.insertion:'ship']+' · '+Math.floor(s.physical)+' s simulées'}</small>}
+      {p==='release'&&<small>{f.id==='earth'?desc[s.insertion]:'Largage · '+measure(releaseHeight(f.id,s.insertion))}</small>}
+      {foot&&(s.observed||f.pickup!==undefined)&&f.rescue&&!s.auto&&<small>{f.rescue}</small>}
+      {foot&&f.rescue&&f.pickup!==undefined&&!s.auto&&<small data-spee-pickup>{f.pickup?'Treuil possible · '+Math.ceil(f.pickupRange)+' m · Cap '+String(f.pickupBearing%360).padStart(3,'0')+'°':'Aucune verticale dégagée à proximité'}</small>}
+      {['winch','board','opening','recall','disembark'].includes(p)&&<progress max={1} value={s.progress}/>}
+    </div>
+    <div className={css.actions}>
+      {(walk||flying)&&button('view','V','Vue')}
+      {walk&&button('turn','B','Demi-tour')}
+      {foot&&regional&&f.stopDone&&!s.observed&&button('field','N','Continuer à pied')}
+      {foot&&s.walkFrom>=0&&<>
+        {button('guide','R','Guidage',s.auto)}
+        {s.auto&&button('fast','F',s.fast?'Temps réel':'Accélérer',s.fast)}
+        {button('back','X','Quitter le trajet')}
+      </>}
+      {flying&&regional&&button('field','N','Escale')}
+      {flying&&regional&&s.auto&&button('fast','F',s.fast?'Temps réel':'Accélérer',s.fast)}
+      {foot&&s.siteId===VERDANT.id&&!s.wildlife&&!s.traces&&!s.observed&&button('field','N','Pistes croisées',false,!s.mask||!s.charge)}
+      {crossing&&s.auto&&button('fast','F',s.fast?'Temps réel':'Accélérer',s.fast)}
+      {foot&&s.walkFrom===-1&&<>
+        {probing?<button data-spee-action="probe" onClick={e=>{game.command('recall');e.currentTarget.blur();}}><kbd>H</kbd>Sonder</button>
+          :button('recall','H',s.insertion==='pod'?'Récupération':'Rappel',undefined,!!f.rescue)}
+        {button('jump','Espace','Sauter')}{button('thermal','T','Thermique',s.thermal,!s.mask||!s.charge||!s.supply)}
+        {!!f.clues.length&&!s.observed&&s.traces<3&&button('tracker','P','Pisteur',s.tracker,!s.mask||!s.charge)}
+        {button('cloak','G','Camouflage',s.cloak,!s.charge||!s.supply)}{!eva&&button('mask','M','Masque',s.mask)}
+      </>}
+      {(flying||eva||crossing)&&button('guide','R','Guidage',s.auto)}
+      {transit&&button('fast','F',s.fast?'Ralentir':'Accélérer',s.fast)}
+      {back[p]&&!(p==='landed'&&s.observed)&&button('back','X',p==='fall'&&s.abort?'Maintenir la mission':back[p]!,p==='fall'||p==='recall'?s.abort:undefined)}
+    </div>
+    {(walk||flying)&&<>
+      <div className={css.instructions}>ZQSD / WASD · Déplacement &nbsp; Maj · Sprint &nbsp; Flèches ou glisser · Regard</div>
+      <Pad game={game} flight={flying}/>
+    </>}
+  </>;
+}
+
+function reportName(receipt:string) {
+  const [id,result]=receipt.split('/');
+  const site=resolveSite(id);
+  const name=(site?.bodyId?BODY[site.bodyId].name+' · ':'')+(site?.name??id);
+  if(result.startsWith('wild')||result.startsWith('sighting')) return name+' · '+(result.endsWith('0')?'Flanc clair':'Dos rayé')+(result.startsWith('wild')?' · Piste confirmée':' · Observation à vue');
+  if(id==='viaduc'&&result!=='withdraw') return name+' · '+(result==='survey'?2:1)+' / 2 niveaux';
+  if(id==='riviera'&&result!=='withdraw') return name+' · '+(result==='survey'?3:stopCount(Number(result.at(-1))))+' / 3 balises';
+  if(result==='trail') return name+' · Piste complète et faune observée';
+  if(result==='withdraw') return name+' · Retrait sans observation';
+  if(!site?.bodyId) return name+' · Relevé effectué';
+  return name+' · Prélèvements '+(result==='survey'?'3':result.slice(-1))+' / 3';
+}
+
+function Pause({game,f,onExit}:View & {onExit:()=>void}) {
+  const [busy,setBusy]=useState(false);
+  return <section className={css.overlay} role="dialog" aria-modal="true" aria-label="SPEE en pause">
+    <div className={css.dialog}>
+      <div className={css.eyebrow}>SPEE · {f.site.name}</div>
+      <h2>Exploration en pause</h2>
+      {f.mapWarning&&<p role="alert">{f.mapWarning} Les autres secteurs restent disponibles.</p>}
+      {f.problem&&<p role="alert">{f.problem}</p>}
+      <div className={css.row}>
+        {f.problem?<button disabled={busy} onClick={()=>void game.save()}>Réessayer la sauvegarde</button>:
+          <button className={css.primary} disabled={busy} onClick={()=>game.resume()}>Reprendre</button>}
+        <button disabled={busy} onClick={async()=>{if(f.problem||await game.exit()) onExit();}}>{f.problem?'Quitter sans enregistrer':'Retour au menu'}</button>
+      </div>
+      <Logbook f={f} game={game}/>
+      <Preferences f={f} game={game}/>
+      <details>
+        <summary>Commandes et objectif</summary>
+        <p>Monte par la rampe et assieds-toi aux commandes. Sélectionne une destination en orbite. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
+        <p>ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder. E pour agir, X pour annuler une manœuvre. En vol, Espace monte et C descend. Sur la carte, utilise les flèches et + ou −.</p>
+        <p>R guide vers l’aire de pose. F accélère les transits. E déclenche le largage, le débarquement ou le retour par la rampe. H appelle l’extraction sur terrain dégagé ou depuis la capsule. X interrompt l’approche avant accrochage.</p>
+        <p>Dans Système solaire, sélectionne un monde puis Préparer une mission. E lance le transfert depuis la Terre puis la descente à destination. Hors Terre, le masque reste scellé. R guide vers chaque dépôt et E prélève. Surveille la réserve EVA et ramène les trois échantillons au hangar.</p>
+        <p>P active le pisteur sur les sites naturels terrestres. Regarde chaque trace à moins de 7 m et appuie sur E. Termine par une observation et le dépôt au hangar. La thermique et le pisteur partagent le même canal. M retire le masque et coupe les capteurs.</p>
+        <p>Larvotto · Une balise sur le tablier, une autre juste dessous. Suis le tracé avec R et utilise E à moins de 2,5 m. F accélère la marche guidée. H sonde les obstacles si le rappel est impossible. R guide vers la zone de récupération une fois les deux relevés terminés.</p>
+        <p>Riviera · Rejoins le port Hercule en vaisseau. R guide vers une aire, N change de destination, F accélère le trajet guidé. Après chaque relevé, retourne à la rampe et utilise E pour redécoller localement. Pour suivre le chemin à pied depuis la balise, presse N, puis F pour accélérer. La coque reste au départ. H permet une extraction sur une aire dégagée. X permet de rentrer avant la fin.</p>
+        <p>Sur Verdant, N active les pistes croisées avant la première analyse. Suis les empreintes avec P, lis les marques avec E et désactive le pisteur pour confirmer un individu en vue. Le secteur ambre estime la direction d’un passage. Il s’élargit avec le temps.</p>
+        <p>I ouvre le mode photo à pied, en vol libre ou dans le hangar. Cadre avec les flèches ou par glissement, V change la vue, E exporte un PNG. I ou Échap reprend la mission.</p>
+        <p>Manette standard · Sticks pour marcher et regarder, A pour agir, B pour revenir, X pour sauter, Y pour changer de vue. Gâchettes pour l’altitude, LB et RB pour le camouflage et la vision thermique. Croix gauche pour le rappel, Back pour le pisteur, Start pour la pause.</p>
+      </details>
+      <details>
+        <summary>Journal de reconnaissance · {f.s.reports.length}</summary>
+        {!f.s.reports.length&&<p>Aucun rapport déposé.</p>}
+        {f.s.reports.map(id=><p key={id}>{reportName(id)}</p>)}
+      </details>
+      <SourcesOSM/>
+      <details>
+        <summary>Géographie, astronomie et échelle</summary>
+        <p>NASA WorldWind et NASA 3D Resources · Orbites JPL approchées · Relief SRTM NASA/NGA, USGS · ETOPO1 NOAA/NCEI · Côtes Natural Earth.</p>
+        <p>Vaduz · produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+        <p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
+        <p>La redistribution du relief de Vaduz est soumise à la <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf" target="_blank" rel="noopener noreferrer">licence Copernicus WorldDEM-30</a>, notamment à son article 6.</p>
+        <p>Le masque Natural Earth à 1:50 millions simplifie les côtes. Les anciennes positions restent lisibles avec le masque à 1:110 millions. Dans les quartiers, les plans d’eau OSM ont priorité.</p>
+        <p>Les distances sont en mètres. Les extraits OSM sont historiques et certains gabarits sont estimés. Hors des cartes installées, les décors sont générés. Les reliefs des 29 mondes hors Terre sont simulés. Le transit utilise une propulsion fictive et une vue agrandie de la cible.</p>
+        <p>Sur Terre, un arc guidé relie l’orbite à 120 km d’altitude. L’atmosphère standard et les caractéristiques fictives des appareils produisent une trajectoire de jeu. Le mode temps réel désactive l’accélération automatique.</p>
+      </details>
+      <Archives store={game.store} state={f.s} onLoad={s=>game.load(s)} onBusy={v=>{game.setBusy(v);setBusy(v);}}/>
+      <small>Les relevés restent dans SPEE. La campagne et The Isles conservent leurs propres sauvegardes.</small>
+    </div>
+  </section>;
+}
+
+export default function SpeeMode({onExit}:{onExit:()=>void}) {
+  const canvas=useRef<HTMLCanvasElement>(null);
+  const [view,setView]=useState<View>();
+  const [error,setError]=useState('');
+  useEffect(()=>{
+    let live=true,engine:Expedition|undefined;
+    const store=createSpeeStore();
+    const fail=(e:unknown)=>{if(live)setError(errorText(e));};
+    async function boot() {
+      let state=createSpeeState(),problem='';
+      state.siteId=MONACO.id;
+      let mapWarning='';
+      try {await loadMaps();} catch(e) {mapWarning=errorText(e);}
+      try {state=await store.load()??state;} catch(e) {problem=errorText(e);}
+      if (!live||!canvas.current) return;
+      engine=new Expedition(canvas.current,state,store,f=>{
+        if(live&&engine) setView({f,game:engine});
+      },fail,problem,mapWarning);
+      setView({f:engine.snapshot(),game:engine});
+      canvas.current.focus();
+    }
+    void boot().catch(fail);
+    return ()=>{live=false;engine?.dispose();};
+  },[]);
+  const {f,game}=view??{};
+  return <main className={css.root} data-gamepad-scene-v1="spee" data-spee={f?.planet?'planet':f?.solar?'solar':f?.atlas?'atlas':f?.s.phase??'loading'}>
+    <canvas className={css.canvas} tabIndex={-1} ref={canvas} aria-label="SPEE · Exploration spatiale et planétaire en 3D"/>
+    {error||!f||!game?<div className={css.overlay}><div className={css.dialog}>
+      <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
+      {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
+      <button onClick={onExit}>Retour au menu</button>
+    </div></div>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
+      {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
+      <header className={css.header}>
+        <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':phases[f.s.phase]}</small></div>
+        <div className={css.row}>
+          {f.globe&&!f.solar&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
+          {f.globe&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
+          {!f.globe&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
+          {!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
+          {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}
+          <button aria-label="Pause" title="Pause et journal" onClick={()=>game.pause()}><Icon id="pause"/><span>Pause</span></button>
+          {f.atlas&&<button aria-label="Menu" onClick={async()=>{if(await game.exit()) onExit();}}><Icon id="menu"/><span>Menu</span></button>}
+        </div>
+      </header>
+      {f.solar?<SolarPanel f={f} game={game}/>:f.globe?<Atlas f={f} game={game}/>:<Hud f={f} game={game}/>}
+    </>}
+  </main>;
+}

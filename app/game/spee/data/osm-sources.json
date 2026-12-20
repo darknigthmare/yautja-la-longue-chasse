@@ -1,0 +1,236 @@
+[
+  {
+    "id": "monaco",
+    "name": "Monaco · Port Hercule",
+    "file": "osm.json",
+    "origin": [
+      7.422074,
+      43.735143
+    ],
+    "bounds": [
+      7.412,
+      43.727,
+      7.432,
+      43.743
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2016-03-05T00:26:02Z",
+    "url": "https://raw.githubusercontent.com/Project-OSRM/osrm-backend/c694f3e9cf8c389b7fe20fdc3740ca91aca91618/test/data/monaco.osm.pbf",
+    "sourceSha256": "36c0f0029ed838897322382611b67e8e5e7bcb07d5b17a25f3574dec54f1c23c",
+    "crs": "OGC:CRS84",
+    "counts": {
+      "buildings": 2092,
+      "roads": 1073,
+      "parks": 22,
+      "water": 16,
+      "coast": 15,
+      "trees": 199
+    },
+    "sha256": "269181860f53c24c7a813e30c34ef3654ac09aaf43cacebb2db2229590086c22"
+  },
+  {
+    "id": "cap-d-ail",
+    "name": "Cap-d’Ail",
+    "file": "osm-cap-d-ail.json",
+    "origin": [
+      7.40568,
+      43.719089
+    ],
+    "bounds": [
+      7.394,
+      43.716,
+      7.408,
+      43.728
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2016-03-05T00:26:02Z",
+    "url": "https://raw.githubusercontent.com/Project-OSRM/osrm-backend/c694f3e9cf8c389b7fe20fdc3740ca91aca91618/test/data/monaco.osm.pbf",
+    "sourceSha256": "36c0f0029ed838897322382611b67e8e5e7bcb07d5b17a25f3574dec54f1c23c",
+    "crs": "OGC:CRS84",
+    "counts": {
+      "buildings": 1253,
+      "roads": 122,
+      "parks": 1,
+      "water": 35,
+      "coast": 1,
+      "trees": 0
+    },
+    "sha256": "03706c5d2ec8ac052477f7f6059341f9a4b65eb230dececa4a7a8eec747d514b"
+  },
+  {
+    "id": "roquebrune",
+    "name": "Roquebrune-Cap-Martin",
+    "file": "osm-roquebrune.json",
+    "origin": [
+      7.467312,
+      43.761756
+    ],
+    "bounds": [
+      7.458,
+      43.753,
+      7.473,
+      43.764
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2016-03-05T00:26:02Z",
+    "url": "https://raw.githubusercontent.com/Project-OSRM/osrm-backend/c694f3e9cf8c389b7fe20fdc3740ca91aca91618/test/data/monaco.osm.pbf",
+    "sourceSha256": "36c0f0029ed838897322382611b67e8e5e7bcb07d5b17a25f3574dec54f1c23c",
+    "crs": "OGC:CRS84",
+    "counts": {
+      "buildings": 1016,
+      "roads": 69,
+      "parks": 3,
+      "water": 1,
+      "coast": 2,
+      "trees": 0
+    },
+    "sha256": "4561900ae488465012ea863644a2710d9caea4f32e9f59676879be62b55119ae"
+  },
+  {
+    "id": "new-york",
+    "name": "New York · West Village",
+    "file": "osm-new-york.json",
+    "origin": [
+      -74.005463,
+      40.737308
+    ],
+    "bounds": [
+      -74.0135,
+      40.7331,
+      -73.9997,
+      40.7396
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2015-02-06T20:29:18Z",
+    "url": "https://raw.githubusercontent.com/valhalla/valhalla/266e7d5da262cba675e2170904cc20e8c14b9a5e/test/data/nyc.osm.pbf",
+    "sourceSha256": "fa53d4df3c721f1eee7cc541e0c169ea9acbc85a7e4c9cd02fe5e7f142bb4ca1",
+    "crs": "OGC:CRS84",
+    "dateBasis": "latest-edit",
+    "counts": {
+      "buildings": 1485,
+      "roads": 90,
+      "parks": 11,
+      "water": 1,
+      "coast": 1,
+      "trees": 0
+    },
+    "sha256": "7879c1a86b9fa45d380aee4f0cbf54378ef80670a526e6dd1edfa21b13978ee7"
+  },
+  {
+    "id": "singapore",
+    "name": "Singapour · Marina Bay",
+    "file": "osm-singapore.json",
+    "origin": [
+      103.859796,
+      1.281625
+    ],
+    "bounds": [
+      103.8568,
+      1.2806,
+      103.8612,
+      1.2909
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2019-12-05T05:21:13Z",
+    "url": "https://raw.githubusercontent.com/valhalla/valhalla/266e7d5da262cba675e2170904cc20e8c14b9a5e/test/data/bayfront_singapore.osm.pbf",
+    "sourceSha256": "30f5aa5d983145aa05f0e135807aa55366612ba7fa1382e745ab6a1cbb23f2f0",
+    "crs": "OGC:CRS84",
+    "dateBasis": "latest-edit",
+    "counts": {
+      "buildings": 30,
+      "roads": 222,
+      "parks": 13,
+      "water": 10,
+      "coast": 0,
+      "trees": 29
+    },
+    "sha256": "4ec1bd7a25b00907467206f2d9337b30d24fcfa6ccb0e4aef88f1500842816c7"
+  },
+  {
+    "id": "vaduz",
+    "name": "Vaduz · Centre",
+    "file": "osm-vaduz.json",
+    "origin": [
+      9.520317,
+      47.140129
+    ],
+    "bounds": [
+      9.512,
+      47.13,
+      9.5298,
+      47.1432
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2015-07-27T21:14:01Z",
+    "url": "https://raw.githubusercontent.com/valhalla/valhalla/266e7d5da262cba675e2170904cc20e8c14b9a5e/test/data/liechtenstein-latest.osm.pbf",
+    "sourceSha256": "b8b6c7f2122bd46a65b1d1c669b47c20df4f784a501ace3221d5ea6053121ecc",
+    "crs": "OGC:CRS84",
+    "counts": {
+      "buildings": 372,
+      "roads": 238,
+      "parks": 32,
+      "water": 8,
+      "coast": 0,
+      "trees": 12
+    },
+    "sha256": "e9cf161d05b523f9696c5b13c79865d808267f115cca0dbab3eb61cc75e5a527"
+  },
+  {
+    "id": "baltimore",
+    "name": "Baltimore · Fell’s Point",
+    "file": "osm-baltimore.json",
+    "origin": [
+      -76.5886,
+      39.28384
+    ],
+    "bounds": [
+      -76.6055,
+      39.2735,
+      -76.5745,
+      39.2915
+    ],
+    "source": "OpenStreetMap",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "date": "2015-02-27T18:36:32Z",
+    "url": "https://raw.githubusercontent.com/valhalla/valhalla/266e7d5da262cba675e2170904cc20e8c14b9a5e/test/data/baltimore.osm.pbf",
+    "sourceSha256": "cd68a7279cf160c10267b96eea42c4f7a6a9ba90593a70e780dd66e905e5e710",
+    "crs": "OGC:CRS84",
+    "dateBasis": "latest-edit",
+    "counts": {
+      "buildings": 476,
+      "roads": 1003,
+      "parks": 87,
+      "water": 7,
+      "coast": 10,
+      "trees": 4
+    },
+    "sha256": "a1fcd233e1feacde2c343037ba20917c03755c04ecccec73afade86736a57c6b"
+  }
+]

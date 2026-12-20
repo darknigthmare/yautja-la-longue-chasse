@@ -1,0 +1,23 @@
+
+> @darknigthmare/yautja-base@0.1.0 check
+> npm run validate && npm test && node scripts/build.mjs --check
+
+
+> @darknigthmare/yautja-base@0.1.0 validate
+> node scripts/validate.mjs
+
+OK: 1275 entités, 183 œuvres, 224 sources, 130 correspondances. Contrôle structurel, pas certification du lore.
+
+> @darknigthmare/yautja-base@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ tests/registry.test.mjs (606.265892ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 614.683329
+Checked 27 files; dataset 5b7f2d65cea9503b6704b4a1a970629bdf2114500ad09d6e7d8008b42a531123

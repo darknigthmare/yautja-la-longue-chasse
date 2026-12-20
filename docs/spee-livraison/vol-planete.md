@@ -1,0 +1,68 @@
+# SPEE · Vol libre autour de la Terre
+
+Le [modèle de vol](../../app/game/spee/planetFlight.ts) partage les coordonnées de la [carte WGS84](geodesie-planete.md) et la [surface du globe](relief-planete.md). Il conserve le même point de référence pendant la montée, le voyage, le vol rasant et la marche. La carte et le [rendu des personnages](coque-planete.md) reçoivent des instantanés de cet état.
+
+## Essayer un voyage
+
+1. Partir de Paris, à 48,86° N et 2,35° E. Le vol commence à 140 km d’altitude avec une vue oblique. Un départ depuis une orbite active reprend son altitude. Les deux conservent la date choisie, même de nuit.
+2. Dans le plan de vol, choisir une destination sur un autre continent et lancer le guidage. Choisir **Grand trajet** pour traverser rapidement la planète. La navette freine à l’approche et attend en altitude. Une commande de translation ou d’altitude interrompt le guidage.
+3. **Descendre** stabilise la navette à 12 m du sol, ou plus bas si elle y était déjà. **Se poser et débarquer** effectue l’approche finale. On peut aussi lancer cette manœuvre directement depuis l’espace, au-dessus d’une terre dégagée.
+4. À pied, s’éloigner puis choisir **Vers la coque**. La flèche indique la direction de la navette. À moins de 13 m de son centre, **Remonter à bord** replace le pilote aux commandes à 3 m du sol.
+5. **Monter** vise 408 km au-dessus du niveau marin. Relancer la montée à cette altitude permet d’atteindre 20 000 km. Répéter une commande de montée ou de descente en cours interrompt la manœuvre et freine.
+
+## Mesures et temps
+
+Les latitudes et longitudes sont en degrés. Le cap s’exprime en radians dans le sens horaire depuis le nord, le tangage est positif vers le ciel. La longitude reste dans l’intervalle [−180°, 180°[. Le cap de sortie de chaque pas géodésique devient le cap du pas suivant. Cette règle assure la continuité de la trajectoire à l’antiméridien et au franchissement des pôles.
+
+L’altitude est mesurée par rapport au niveau moyen de la mer. La hauteur sol est la différence avec la surface sous la navette. En vol, cette hauteur reste entre 3 m et 20 000 km. À pied, elle vaut zéro. Les distances vers une cible ou la coque suivent la surface de l’ellipsoïde.
+
+La vitesse affichée en m/s mesure le déplacement horizontal dans le plan tangent à l’altitude du pilote. Le modèle approxime la distance projetée au sol en divisant la distance parcourue par `1 + altitude / 6 371 000`, en mètres. L’accélération, le freinage et les limites de vitesse décrivent un appareil fictif capable de vol stationnaire. La poussée, la traînée, les contraintes thermiques et la mise en orbite balistique ne sont pas simulées ici.
+
+| Allure | Facteur maximal en vol | Facteur en marche |
+|---|---:|---:|
+| Temps réel | ×1 | ×1 |
+| Croisière, au départ | ×32 | ×1 |
+| Transit | ×64 | ×4 |
+| Grand trajet | ×512 | ×16 |
+
+Le facteur actif diminue près du sol et à l’approche d’une destination. Au repos, il revient à ×1. Le jour julien avance avec le temps simulé. **Midi local** cherche le prochain passage du Soleil au méridien à plus de 4,6° environ au-dessus de l’horizon. Pendant la nuit polaire, cette commande peut avancer de plusieurs mois. La durée de jeu, les commandes de regard et la batterie suivent le temps de jeu actif.
+
+La réserve du masque va de 0 à 100. La vision thermique consomme 0,65 point par seconde et le camouflage 3 points. Les coûts se cumulent. Couper les deux fonctions recharge 1,6 point par seconde. Retirer le masque ou vider la réserve désactive les deux fonctions.
+
+## Contact au sol et limites
+
+La simulation découpe chaque image en intervalles d’au plus 1/60 s avant accélération. Près du relief, elle sonde aussi la trajectoire entre les positions successives. La hauteur minimale est imposée à chaque sonde. Le [modèle de surface](../../app/game/spee/planetSurface.ts) indique séparément la hauteur et la présence d’eau. Les lacs et cours d’eau peuvent se trouver à plusieurs kilomètres au-dessus de la mer. La hauteur de vol se mesure depuis leur surface. La pose et la marche y sont interdites.
+
+La navette vérifie l’aire de pose au départ de la manœuvre et au contact. Si le pilote change de cap pendant la descente, les appuis sont recalculés. En cas de refus, la navette reste en vol et affiche le motif. Une légère rotation peut suffire à stabiliser les patins, par exemple à 27,51° N et 86,62° E en tournant du nord au nord-est.
+
+Le calcul ajuste un plan aux quatre patins. Dans le repère du vaisseau, les patins se situent à 2,17 m de l’axe, 2,32 m en avant ou 2,82 m en arrière du centre. La **pente** est l’inclinaison du plan en degrés. L’**écart** entre appuis est le dénivelé total entre les patins extrêmes. Le calcul vérifie aussi la distance verticale de chaque patin au plan.
+
+| Motif de refus | Critère de jeu |
+|---|---|
+| Surface en eau ou rive trop proche | Eau sous le centre ou sur l’un des points sondés |
+| Pente trop forte | Inclinaison du plan supérieure à 8° |
+| Appuis instables | Écart supérieur à 80 cm ou défaut de planéité supérieur à 15 cm sous un patin |
+| Relief sous la coque | Bosse de plus de 45 cm au centre, sous le nez ou aux extrémités des ailes |
+| Rampe impraticable | Écart au plan de plus de 30 cm au bout de la rampe ou pente supérieure à 35° sur la sortie |
+
+Ces sondes ponctuelles dépendent des côtes et du relief embarqués. Elles ne garantissent pas la précision d’une carte de navigation locale.
+
+Le pilote sort 9 m derrière la navette. La coque immobile bloque un rectangle orienté de 8,8 × 13,6 m. Les pas de marche contrôlent la rive, la coque et la pente dans le sens du déplacement tous les 40 cm au plus, y compris en accéléré. Une pente de plus de 35° bloque le pas en montée comme en descente. La marche à 4,2 m/s et la course à 7,2 m/s ne comportent aucune limite de distance à la navette.
+
+Le retour guidé remonte les changements de direction enregistrés, avec au plus 192 points, rampe comprise. Les anciens virages peuvent être oubliés au cours d’une longue marche sinueuse. Si un raccourci rencontre de l’eau ou la coque, le pilote s’arrête. Contourner l’obstacle à pied avant de relancer le retour. Les collisions avec les bâtiments relèvent des missions locales.
+
+## Reprise et contrôle
+
+Le signet `spee.earth.free-flight.v2` est indépendant des sauvegardes de mission. Il contient le guidage, les vitesses, la date, l’équipement, le trajet à pied et la position de la navette. Le lecteur vérifie la version, les bornes, la cohérence avec le terrain et les combinaisons de modes. Une donnée invalide ou un navigateur qui refuse le stockage laisse le nouveau départ accessible.
+
+En l’absence de signet v2, le lecteur vérifie le signet `spee.earth.free-flight.v1` avec le relief de SPEE 7. Il recalcule les altitudes sur une copie et la contrôle avec le nouveau relief. Le fichier d’origine reste intact. En vol jusqu’à 500 m du sol, la hauteur sol est conservée. Plus haut, l’altitude au-dessus de la mer est conservée dans la limite d’un dégagement d’au moins 12 m. À pied, le pilote reste sur place si la coque, sa position et ses points de retour restent praticables.
+
+Si une ancienne position à pied, la navette ou un point de retour se trouve désormais dans l’eau, le pilote reprend le vol stationnaire à 12 m au-dessus de ses coordonnées. Une aire de pose devenue instable entraîne la même procédure. Une approche en cours vers un emplacement devenu dangereux est interrompue en conservant au moins 12 m de dégagement. La date, le cap, la destination et la charge du masque sont conservés. Le motif de reprise reste disponible jusqu’à la prochaine commande de déplacement.
+
+Exécuter le [banc de tests](../../tests/spee-planet-flight.test.mjs) hors ligne depuis la racine du dépôt sous Node.js 24.
+
+```sh
+node tests/spee-planet-flight.test.mjs
+```
+
+Il couvre notamment le midi polaire, les antipodes, le passage de 180°, les appuis dans l’Himalaya, le littoral méditerranéen, la Seine à Paris, les lacs Léman et Titicaca, le demi-tour à pied devant une pente au Chili et la migration d’anciens signets.

@@ -55,6 +55,8 @@ import { legacyDepartureViewR2 } from './systems/legacyFinaleR2';
 import type { DepartureOrderO6 } from './systems/originDepartureO6';
 import { soloReturnEvidenceO6, soloReturnViewO6, type SoloReturnOrderO6 } from './systems/originSoloReturnO6';
 import yardStyles from './OriginTrainingYardO6.module.css';
+import { cargoAction, nearSpeeder } from './systems/hunterSpeeder';
+import { SpeederCrossing, SpeederInstruments } from './SpeederCrossing';
 import styles from './HomeworldRegionV68.module.css';
 
 export interface HomeworldRegionV68Props {
@@ -112,6 +114,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   }, []);
   const artZone = state?.zone, artBuildingId = state?.buildingId;
   const current = useRef(state), latest = useRef(props), held = useRef(new Set<string>()), touch = useRef(new Set<Move>()), interact = useRef(false), gamepad = useRef(createHomeworldGamepadState());
+  const cargo = useRef(false), padCargoHeld = useRef(false);
   const [paused, setPaused] = useState(true), pauseRef = useRef(true), [ready, setReady] = useState(false), readyRef = useRef(false);
   const [notice, setNotice] = useState(''), noticeRef = useRef(''), [error, setError] = useState(''), [artError, setArtError] = useState(''), [artAttempt, setArtAttempt] = useState(0);
   const [yardMessage, setYardMessage] = useState('');
@@ -129,7 +132,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const soloEvidence = useMemo(() => soloReturnEvidenceO6(save), [save]);
   const soloEvidenceRef = useRef(soloEvidence);
   useEffect(() => { latest.current = props; soloEvidenceRef.current = soloEvidence; }, [props, soloEvidence]);
-  const clear = useCallback(() => { held.current.clear(); touch.current.clear(); interact.current = false; gamepad.current = createHomeworldGamepadState(); }, []);
+  const clear = useCallback(() => { held.current.clear(); touch.current.clear(); interact.current = cargo.current = padCargoHeld.current = false; gamepad.current = createHomeworldGamepadState(); }, []);
   const freeze = useCallback(() => { clear(); pauseRef.current = true; setPaused(true); }, [clear]);
   const persist = useCallback((next: HomeworldRegionStateV68) => {
     if (next.status === 'at-city') return false;
@@ -233,7 +236,9 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     // Its owner verifies dimensions and restores the ordinary actor on failure.
     const sceneImages = Array.from(scene.current?.querySelectorAll('img') ?? [])
       .filter(img => !img.matches('[data-homeworld-regional-watch-v86][data-source-role-v86="guetteur"]'));
-    const urls = [...new Set([definition.panorama, ...(youthWelcome ? cityAtlasSrc ? [cityAtlasSrc] : Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources).map(source => source.src) : []), HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...sceneImages.map(img => img.src)].filter((s): s is string => !!s))];
+    const urls = [...new Set([definition.panorama,
+      ...(regionId === 'luminous-marshes' ? ['antigrav-activation-r1', 'drive-tilt-r1'].map(id => '/game/vehicles/v34/hunter-speeder/' + id + '.png') : []),
+      ...(youthWelcome ? cityAtlasSrc ? [cityAtlasSrc] : Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources).map(source => source.src) : []), HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...sceneImages.map(img => img.src)].filter((s): s is string => !!s))];
     const preload = preloadSceneImagesV94({ urls, reload: artAttempt > 0,
       validateDimensions: (src, width, height) => {
         const pathname = new URL(src, 'https://local.invalid').pathname;
@@ -273,6 +278,9 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       if (matchesControlAction('hunt.pause', e, b)) { e.preventDefault(); if (!e.repeat) { if (pauseRef.current) resume(); else pause(); } return; }
       if (pauseRef.current || e.target instanceof HTMLElement && e.target.closest('button')) return;
       if (actions.some(a => matchesControlAction(a, e, b))) { e.preventDefault(); if (!e.repeat || held.current.has(e.code)) held.current.add(e.code); }
+      if (current.current?.speeder && current.current.zone === 'passage' && matchesControlAction('hunt.jump', e, b)) {
+        e.preventDefault(); if (!e.repeat) cargo.current = true;
+      }
       if (matchesControlAction('hunt.interact', e, b)) { e.preventDefault(); if (!e.repeat) interact.current = true; }
     };
     const up = (e: KeyboardEvent) => held.current.delete(e.code);
@@ -292,16 +300,19 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       catch { /* A controller error must not stop the region simulation. */ }
       const sample = stepHomeworldGamepad(gamepad.current, controller, blocked ? 'inactive' : pauseRef.current ? 'paused' : 'world'); gamepad.current = sample.state;
       if (sample.actions.pause && !document.querySelector('dialog:modal')) { if (pauseRef.current) resume(); else pause(); }
-      if (blocked || pauseRef.current || !current.current) { accumulator = 0; interact.current = false; }
+      if (blocked || pauseRef.current || !current.current) { accumulator = 0; interact.current = cargo.current = false; }
       else {
         // A gamepad edge belongs to one simulation step, not one render frame.
         // Queue it across sub-tick frames; catch-up steps consume it only once.
         if (sample.actions.confirm) interact.current = true;
+        if (sample.movement.jump && !padCargoHeld.current && current.current.zone === 'passage' && current.current.speeder) cargo.current = true;
+        padCargoHeld.current = sample.movement.jump;
         accumulator += delta;
         const active = (action: typeof actions[number]) => [...held.current].some(code => matchesControlAction(action, code, latest.current.save.settings.controlBindings));
         while (accumulator >= 1 / 60 && !pauseRef.current && current.current) {
           accumulator -= 1 / 60;
           const confirm = interact.current; interact.current = false;
+          const transfer = cargo.current; cargo.current = false;
           const before = current.current, interaction = confirm ? homeworldRegionInteractionV68(before, visitsAt(before)) : null;
           if ((confirm) && bibleCulturalNearbyV86(before) && latest.current.onBibleSceneAction) { openBible(); break; }
           if (confirm && latest.current.onTrainingYardO6) {
@@ -332,14 +343,15 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           const specialist = !interaction && before.zone === 'village' && confirm ? nearestHomeworldVillageSpecialistV115(regionId, before.actor) : null;
           const activity = !interaction && !specialist && before.zone === 'village' && confirm ? nearestVillageActivityV70(regionId, before.actor) : null;
           const villageResident = !interaction && !specialist && !activity && before.zone === 'village' && confirm ? nearestHomeworldVillageResidentV69(regionId, before.tick, before.actor) : null;
-          const next = stepHomeworldRegionV68(before, { x: Number(active('hunt.moveRight') || touch.current.has('right') || sample.movement.right) - Number(active('hunt.moveLeft') || touch.current.has('left') || sample.movement.left), y: Number(active('hunt.moveDown') || touch.current.has('down') || sample.movement.down) - Number(active('hunt.moveUp') || touch.current.has('up') || sample.movement.up), interact: !activity && !specialist && !villageResident && confirm }, false, visitsAt);
+          const next = stepHomeworldRegionV68(before, { cargo: transfer, x: Number(active('hunt.moveRight') || touch.current.has('right') || sample.movement.right) - Number(active('hunt.moveLeft') || touch.current.has('left') || sample.movement.left), y: Number(active('hunt.moveDown') || touch.current.has('down') || sample.movement.down) - Number(active('hunt.moveUp') || touch.current.has('up') || sample.movement.up), interact: !activity && !specialist && !villageResident && confirm }, false, visitsAt);
           if (next.zone === before.zone) {
             const dx = next.actor.x - before.actor.x, dy = next.actor.y - before.actor.y;
             youthTravel.current.distance += Math.hypot(dx,dy);
             youthTravel.current.direction = homeworldYouthDirectionV74({x: next.actor.vx, y: next.actor.vy}, youthTravel.current.direction);
           }
           current.current = next;
-          if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent) publishState(next);
+          const vehicleChange = !!next.speeder && (interaction?.kind === 'speeder' || before.speeder?.cargo !== next.speeder.cargo || before.speeder?.trained !== next.speeder.trained);
+          if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent || vehicleChange) publishState(next);
           if (next.pendingFieldEvent) { if (!field(next)) break; }
           if (next.status === 'at-city') { publishState(next); leave(next); break; }
           if (next.zone !== before.zone) { publishState(next); if (!persist(next)) break; }
@@ -348,7 +360,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           }
           const text = interaction ? regionInteractionDialogueV68(current.current ?? next, interaction) : villageResident?.greeting ?? '';
           if (text && interaction?.kind !== 'fauna') { noticeRef.current = text; setNotice(text); setNoticeFromGuide(interaction?.kind === 'resident' && interaction.id === 'guide'); freeze(); if (!current.current?.pendingFieldEvent && current.current) persist(current.current); break; }
-          if (next.tick % 180 === 0 && !persist(current.current ?? next)) break;
+          if ((vehicleChange || next.tick % 180 === 0) && !persist(current.current ?? next)) break;
         }
       }
       frame = requestAnimationFrame(loop);
@@ -357,9 +369,15 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   }, [regionId, freeze, field, leave, persist, pause, resume, openBible, clear, commitDeparture, publishState]);
 
   if (!state || state.regionId !== regionId) return <section className={styles.root}><div className={styles.dialog}><h2>Ce point de reprise ne correspond pas à cette route</h2><p>La sauvegarde est conservée. Reviens à la cité pour choisir ton trajet.</p><button onClick={() => props.onReachCity()}>Retour à la cité</button></div></section>;
-  const d = HOMEWORLD_GEOMETRY_V64.depthScale, position = project(state.actor), zoom = Math.min(.98, Math.max(.6, size.height / 720));
+  const speeder = state.zone === 'passage' ? state.speeder : undefined;
+  const transferLabel = speeder && nearSpeeder(speeder, state.actor) && cargoAction(speeder);
+  const d = HOMEWORLD_GEOMETRY_V64.depthScale, position = project(state.actor), zoom = Math.min(.98, Math.max(.6, size.height / 720), speeder ? Math.max(.6, size.width / 480) : 1);
+  // Keep the approach and the saddle together on narrow screens. Once aboard,
+  // look ahead in the direction of travel, including during braking.
+  const lookAhead = !speeder ? 0 : speeder.mounted ? speeder.speed * Math.min(.19, size.width / 5000)
+    : Math.max(-size.width * .30, Math.min(size.width * .30, (speeder.x - state.actor.x) * zoom * .56));
   const world = state.zone === 'passage' ? { width: 18700, depth: 3300 } : state.zone === 'interior' ? HOMEWORLD_REGION_INTERIOR_V68 : HOMEWORLD_VILLAGE_WORLD_V68;
-  const camera = { x: world.width * zoom < size.width ? -(size.width - world.width * zoom) / 2 : Math.max(0, Math.min(world.width * zoom - size.width, position.x * zoom - size.width / 2)), y: state.zone === 'interior' && world.depth * d * zoom < size.height - 240 ? -(size.height - world.depth * d * zoom) / 2 : Math.max(-180, Math.min(world.depth * d * zoom - size.height + 190, position.y * zoom - size.height * .66)) };
+  const camera = { x: world.width * zoom < size.width ? -(size.width - world.width * zoom) / 2 : Math.max(0, Math.min(world.width * zoom - size.width, position.x * zoom - size.width / 2 + lookAhead)), y: state.zone === 'interior' && world.depth * d * zoom < size.height - 240 ? -(size.height - world.depth * d * zoom) / 2 : Math.max(-180, Math.min(world.depth * d * zoom - size.height + 190, position.y * zoom - size.height * (speeder ? .53 : .66))) };
   const maskMarker = lastLooksAvailable && lastLooksHomeworldMarker(regionId, state.zone, definition);
   const maskPosition = maskMarker ? project(maskMarker) : null;
   const nearMask = !!maskMarker && Math.hypot(state.actor.x - maskMarker.x, state.actor.y - maskMarker.y) <= 175;
@@ -431,7 +449,9 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   };
   return <section className={styles.root} data-homeworld-region-v68={regionId} data-zone={state.zone} data-interior-building={state.buildingId ?? undefined} data-state-tick={state.tick} style={{ '--region-accent': definition.accent, '--region-ground': definition.groundColor } as CSSProperties} inert={suspended}>
     <div className={styles.panorama} aria-hidden="true" style={{ backgroundImage: `url("${definition.panorama}")`, transform: `translateX(${-Math.min(90, state.actor.x / 210)}px)` }} />
-    <header className={styles.header} inert={modal}><div><span>{clanLabel}</span><h1>{state.zone === 'passage' ? regionLabel : villageLabel}</h1>{state.zone === 'passage' && <small>{definition.routeTitle}</small>}</div><div>{state.zone === 'village' && <button data-village-open-atlas-v70 onClick={openAtlas}>Plan du village</button>}<button onClick={pause}>Pause</button>{props.onOpenSettings && <button onClick={props.onOpenSettings}>Réglages</button>}</div></header>
+    <header className={styles.header} inert={modal}><div><span>{clanLabel}</span><h1>{state.zone === 'passage' ? regionLabel : villageLabel}</h1>{state.zone === 'passage' && <small>{definition.routeTitle}</small>}</div><div>{state.zone === 'village' && <button data-village-open-atlas-v70 onClick={openAtlas}>Plan du village</button>}<button onPointerDown={event => {
+      if (event.pointerType === 'touch' && !pauseRef.current) { event.preventDefault(); pause(); }
+    }} onClick={() => { if (!pauseRef.current) pause(); }}>Pause</button>{props.onOpenSettings && <button onClick={props.onOpenSettings}>Réglages</button>}</div></header>
     <div className={styles.viewport} ref={viewport} tabIndex={0} aria-label={`Explorer ${regionLabel}`} inert={modal}>
       <div className={styles.world} ref={scene} style={{ width: world.width, height: world.depth * d + 700, transform: `translate(${-camera.x}px, ${-camera.y}px) scale(${zoom})` }}>
         <svg className={styles.floor} width={world.width} height={world.depth * d + 500} aria-hidden="true"><defs><pattern id={`stone-${regionId}`} width="220" height="220" patternUnits="userSpaceOnUse"><image href={HOMEWORLD_GROUND_ART_V64.src} width="220" height="220" /></pattern></defs><g transform={`scale(1 ${d})`}>
@@ -447,6 +467,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         </g></svg>
         {state.zone === 'village' && navigation && <svg className={styles.localRoute} width={world.width} height={world.depth * d} aria-hidden="true" data-village-route-v70={navigation.id}><g transform={`scale(1 ${d})`}><polyline points={navigation.points.map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#efd698" strokeWidth="9" strokeDasharray="24 24" />{destination && <ellipse cx={destination.x} cy={destination.y} rx="65" ry="65" fill="none" stroke="#efd698" strokeWidth="8" />}</g></svg>}
         {state.zone === 'passage' && <>
+          {speeder && <SpeederCrossing s={speeder} save={save} tick={state.tick} route={definition.route} />}
           <HomeworldFaunaDisplayV77 regionId={regionId} tick={state.tick} groundColor={definition.groundColor} />
           {regionBridgesV68(regionId).flatMap((b, n) => Array.from({ length: b.modules }, (_, i) => { const p = project({ x: b.x + i * bridge.width, y: b.y }); return <img key={`${n}-${i}`} className={styles.bridge} data-region-bridge={`${n}-${i}`} src={bridge.src} alt="" draggable={false} style={{ left: p.x - bridge.deck.left * bridgeScale, top: p.y - (bridge.deck.back + bridge.deck.front) / 2 * bridgeScale, width: bridge.sourceWidth * bridgeScale, height: bridge.sourceHeight * bridgeScale }} />; }))}
           {definition.route.map((p, n) => { const v = project(p); return <span key={n} className={styles.waypoint} style={{ left: v.x, top: v.y + 18 }}><b>{n === definition.route.length - 1 ? villageLabel : p.name}</b><small>{Math.round(n / (definition.route.length - 1) * homeworldRegionRouteMetresV68(regionId))} m</small></span>; })}
@@ -530,11 +551,12 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
           <b>Signal de biomasque</b><small>Approcher pour examiner</small>
         </span>}
-        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{youthWelcome ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : hero.exactPreset && !prostheticsVisualV1 && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter prostheticsVisualV1={prostheticsVisualV1} reducedMotion={reducedMotion} animated worldMorphology reducedGore={save.settings.reducedGore} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
+        {!speeder?.mounted && <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{youthWelcome ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : hero.exactPreset && !prostheticsVisualV1 && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter prostheticsVisualV1={prostheticsVisualV1} reducedMotion={reducedMotion} animated worldMorphology reducedGore={save.settings.reducedGore} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>}
       </div>
     </div>
     <aside className={styles.objective} inert={modal}>
-      <b>{narratives[0]?.instruction ?? regionObjectiveV68(state)}</b>
+      {speeder && <SpeederInstruments s={speeder} actor={state.actor} />}
+      {!speeder?.mounted && <b>{narratives[0]?.instruction ?? regionObjectiveV68(state)}</b>}
       {state.skiffArrivalW3S09 && <span data-w3-s09-arrival={state.skiffArrivalW3S09.runId}
         data-w3-s09-vessel={state.skiffArrivalW3S09.vessel} data-w3-s09-pilot={state.skiffArrivalW3S09.pilot}>
         Passeur du canyon volcanique · arrivée aux Grottes consignée.
@@ -566,12 +588,16 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
           departure.passing ? 'Le novice franchit le seuil.' : departure.line}
       </span>}
       {props.pathMissionV158 && <div style={{ pointerEvents: 'auto' }}>{props.pathMissionV158(!localAllowed)}</div>}
-      <span>{state.zone === 'village' ? `${state.visitedBuildings.length}/12 lieux visités · ${state.greeted.length}/12 témoins rencontrés · ${definition.residents.length + HOMEWORLD_VILLAGE_LIFE_V69[regionId].residents.length + HOMEWORLD_VILLAGE_SERVICE_NPCS_V115.filter(npc => npc.regionId === regionId).length + HOMEWORLD_VILLAGE_SPECIALISTS_V115.filter(npc => npc.regionId === regionId).length} habitants` : state.zone === 'passage' ? `${Math.round(state.walked * .023)} m parcourus · ${state.routeVisited.length}/${definition.route.length} bornes` : serviceBuilding?.label}</span>
+      <span>{state.zone === 'village' ? `${state.visitedBuildings.length}/12 lieux visités · ${state.greeted.length}/12 témoins rencontrés · ${definition.residents.length + HOMEWORLD_VILLAGE_LIFE_V69[regionId].residents.length + HOMEWORLD_VILLAGE_SERVICE_NPCS_V115.filter(npc => npc.regionId === regionId).length + HOMEWORLD_VILLAGE_SPECIALISTS_V115.filter(npc => npc.regionId === regionId).length} habitants` : state.zone === 'passage' ? `${Math.round((state.walked + (speeder ? speeder.distance - (state.speederStartDistance ?? 0) : 0)) * .023)} m parcourus · ${state.routeVisited.length}/${definition.route.length} bornes` : serviceBuilding?.label}</span>
     </aside>
-    <footer className={styles.controls} inert={modal}><div>{axes.map(([id, label]) => <button key={id} aria-label={`Marcher ${id}`} onPointerDown={e => pointer(id, true, e)} onPointerUp={e => pointer(id, false, e)} onPointerCancel={e => pointer(id, false, e)} onLostPointerCapture={() => touch.current.delete(id)}>{label}</button>)}</div><button disabled={(departure?.passing && interaction?.kind === 'exit-interior') ||
-        (!departureMain?.near && !yardAction?.near && !bibleNearby && !interaction && !specialist && !activity && !villageResident)} data-region-interact onPointerDown={e => { e.preventDefault(); interact.current = true; }}>
+    <footer className={styles.controls} data-speeder-controls={!!speeder || undefined} inert={modal}><div>{axes.map(([id, label]) => <button key={id} aria-label={`${speeder?.mounted ? 'Piloter' : 'Marcher'} ${id}`} onPointerDown={e => pointer(id, true, e)} onPointerUp={e => pointer(id, false, e)} onPointerCancel={e => pointer(id, false, e)} onLostPointerCapture={() => touch.current.delete(id)}>{label}</button>)}</div>
+      {transferLabel && <button type="button" className={styles.cargo} data-speeder-transfer onClick={() => {
+        if (!modal && !suspended) { cargo.current = true; viewport.current?.focus({ preventScroll: true }); }
+      }}>{transferLabel} <small>{controlActionShortcut('hunt.jump', save.settings.controlBindings)}</small></button>}
+      <button disabled={(departure?.passing && interaction?.kind === 'exit-interior') ||
+        (!departureMain?.near && !yardAction?.near && !bibleNearby && !interaction && !specialist && !activity && !villageResident)} data-region-interact onClick={event => { if (event.detail === 0) interact.current = true; }} onPointerDown={e => { e.preventDefault(); interact.current = true; }}>
         {departureMain?.near ? departureMain.label : yardAction?.near && yardAction.post ? yardAction.post.label :
-          bibleNearby ? 'Parler à l’hôte de la halte' : interaction?.label ?? (specialist ? `Parler : ${specialist.displayName}` : activity ? `Participer : ${activity.name}` : villageResident ? `Parler : ${villageResident.name}` : 'Approche un lieu ou un habitant')} <small>{controlActionShortcut('hunt.interact', save.settings.controlBindings)}</small></button>
+          bibleNearby ? 'Parler à l’hôte de la halte' : interaction?.label ?? (specialist ? `Parler : ${specialist.displayName}` : activity ? `Participer : ${activity.name}` : villageResident ? `Parler : ${villageResident.name}` : speeder?.mounted ? speeder.braking ? 'Freinage' : 'Rejoins la rive' : speeder ? 'Approche du quai ou du seuil' : 'Approche un lieu ou un habitant')} <small>{controlActionShortcut('hunt.interact', save.settings.controlBindings)}</small></button>
       {departureAlternative?.near && <button type="button" data-o6-departure-alternative={departureAlternative.order}
         disabled={!localAllowed} onClick={() => commitDeparture(departureAlternative.order)}>{departureAlternative.label}</button>}
       {nearMask && <button type="button" disabled={!localAllowed} onClick={() => {
@@ -582,7 +608,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         disabled={!localAllowed} onClick={openResidenceThreshold}>Au seuil de la demeure</button>}
       <small>{controlActionShortcut('hunt.pause', save.settings.controlBindings)} · Pause</small></footer>
     {modal && <div className={styles.backdrop}><div className={`${styles.dialog} ${localPanel === 'atlas' ? styles.atlasDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="region-v68-title" tabIndex={-1} ref={panel}>
-      <span>{regionLabel}</span><h2 id="region-v68-title">{error ? 'Reprise conservée' : localPanel === 'atlas' ? 'Chemins du village' : selectedActivity ? selectedActivity.name : localPanel === 'residence-threshold' ? 'Au seuil de la résidence' : localPanel === 'interior' ? serviceBuilding?.label : notice ? 'Paroles du clan' : !gate.allowed ? 'Départ accompagné requis' : state.status === 'at-city' ? 'La cité est devant toi' : state.zone === 'passage' ? definition.routeTitle : villageLabel}</h2>
+      <span>{regionLabel}</span><h2 id="region-v68-title">{error ? 'Reprise conservée' : localPanel === 'atlas' ? 'Chemins du village' : selectedActivity ? selectedActivity.name : localPanel === 'residence-threshold' ? 'Au seuil de la résidence' : localPanel === 'interior' ? serviceBuilding?.label : notice ? speeder ? 'Hunter Speeder' : 'Paroles du clan' : !gate.allowed ? 'Départ accompagné requis' : state.status === 'at-city' ? 'La cité est devant toi' : state.zone === 'passage' ? definition.routeTitle : villageLabel}</h2>
       {error ? <p>{error}</p> : localPanel === 'last-looks' && nearMask ?
         <LastLooksPanel sector="homeworld" site={regionId + ":" + state.zone} /> : localPanel === 'bible-v86' ?
         <BibleSceneCulturalV86 ledger={save.homeworld.bibleScenesV86} context={bibleContext} onAction={bibleAction}
@@ -611,9 +637,13 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         {serviceBuilding?.role === 'residence' && state.buildingId && props.residenceV149?.(state.buildingId, !localAllowed)}
         <p>Ressors par le seuil au sud, puis consulte le plan du village pour préparer ton chemin.</p>
       </div> : notice ? <><YautjaTranslationV67 text={notice} />{noticeFromGuide && narratives.map(n => <p key={n.id}>{n.instruction}{n.confirmedReport && <><br />{n.confirmedReport}</>}</p>)}</> : <p>{artError || (!gate.allowed ? gate.reason : !ready ? 'Les abords du territoire se dévoilent…' : state.zone === 'passage' ? `Suis les bornes jusqu’au village. La corniche mesure environ ${Math.round(homeworldRegionRouteMetresV68(regionId))} mètres ; tu peux revenir sur tes pas.` : definition.introduction)}</p>}
+      {speeder && ready && !notice && !error && gate.allowed && state.status === 'walking' && <p className={styles.serviceInstruction}>
+        {speeder.mounted ? 'Pilote avec les directions. Interagis en marche pour freiner, puis à l’arrêt pour descendre sur la rive.'
+          : 'Le Hunter Speeder est à ' + Math.round(Math.hypot(speeder.x - state.actor.x, speeder.y - state.actor.y) * .023) + ' m. Rejoins la selle pour piloter ou continue à pied.'}
+      </p>}
       {navigationError && <p role="alert">{navigationError}</p>}
       {!ready && artError && <button onClick={() => setArtAttempt(n => n + 1)}>Recharger le décor</button>}
-      {gate.allowed && ready && state.status === 'walking' && (localPanel!=='bible-v86'||!!error) && <button data-region-resume onClick={resume}>{error ? 'Réessayer la sauvegarde' : notice || localPanel ? 'Poursuivre' : 'Reprendre la marche'}</button>}
+      {gate.allowed && ready && state.status === 'walking' && (localPanel!=='bible-v86'||!!error) && <button data-region-resume onClick={resume}>{error ? 'Réessayer la sauvegarde' : notice || localPanel ? 'Poursuivre' : speeder?.mounted ? 'Reprendre les commandes' : 'Reprendre la marche'}</button>}
       {state.status === 'at-city' && <button onClick={() => leave(state)}>Entrer dans la cité</button>}{props.onOpenSettings && <button onClick={props.onOpenSettings}>Réglages</button>}{!gate.allowed && <button onClick={() => props.onReachCity()}>Retour à la cité</button>}
     </div></div>}
   </section>;

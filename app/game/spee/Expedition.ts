@@ -1,0 +1,597 @@
+import { MONACO, geoToECEF, SITES, type GeoPoint, type Site } from './geo';
+import { walkingRoute,walkGuide } from './rivieraWalk';
+import { crossingPath, crossingDistance, bridgeObjective } from './viaductMission';
+import { nearbyWinch,winchBlock } from './winchClearance';
+import { wildlifeCue } from './wildlife';
+import { atlasSite,planetarySite,checked,skiffOnly,VIADUCT } from './places';
+import { allowedInsertion } from './spaceflight';
+import { bodyId, profile, WORLD_SITES, worldSite, worldAir, surfaceSun, sitePosition } from './worlds';
+import { course } from './cruise';
+import { TransitView } from './TransitView';
+import { AudioScene } from './AudioScene';
+import { weather } from './weather';
+import { trail,visibleClue } from './tracking';
+import { readQuality, keepQuality, exportPhoto, type Quality } from './fieldCamera';
+import { World } from './World';
+import { PlanetView } from './PlanetView';
+import { dayFlight, flightAction, flightFrame, flightInfo, newFlight, restoreFlight, saveFlight, setFlightTarget, stepFlight, type PlanetFlight, type FlightAction } from './planetFlight';
+import { SolarView } from './SolarView';
+import { BODY, julianDay } from './solar';
+import { hasOSM } from './osm';
+import { createElevation, elevationMSL } from './elevation';
+import { type Insertion } from './physics';
+import { Inputs } from './inputs';
+import { chooseSite, selectStop, cruising, destination, act, canInteract, clamp, localTerrain, message, missionJD, trajectory, rate, rescueBlock, isOutside, siteFor, step, target, wrap,
+  type Action, type SpeeState } from './simulation';
+import type { SpeeStore } from './storage';
+
+function nearest(point:GeoPoint) {
+  const pos=geoToECEF(point);
+  let nearest=SITES[0], separation=Infinity;
+  for (const site of SITES) {
+    const {x,y,z}=geoToECEF(site);
+    const d=Math.hypot(pos.x-x,pos.y-y,pos.z-z);
+    if (d<separation) {nearest=site;separation=d;}
+  }
+  return nearest;
+}
+
+export type Frame = ReturnType<Expedition['snapshot']>;
+export class Expedition {
+  private world:World;
+  readonly inputs:Inputs;
+  private events=new AbortController();
+  private raf=0;
+  private last=0;
+  private accumulator=0;
+  private lastHUD=0;
+  private savedAt=0;
+  private active=false;
+  private paused=false;
+  private disposed=false;
+  private pin:GeoPoint;
+  private problem='';
+  private refusal='';
+  private pickup?:SpeeState['player']|null;
+  private busy=false;
+  setBusy(value:boolean) {this.busy=value;}
+  private exiting=false;
+  private started=false;
+  private solar?:SolarView;
+  private transit?:TransitView;
+  private sound=new AudioScene();
+  private audible=false;
+  private quality=readQuality();
+  private counter=false;
+  private measureStart=0;
+  private frames=0;
+  private globeFlight?:PlanetFlight;
+  private globalView?:PlanetView;
+  private flightSavedAt=0;
+  private flightWarning=false;
+  private flightBackup=restoreFlight();
+  private chart=false;
+  private fps=0;
+  private framing?:SpeeState;
+  private shutter=false;
+  private photoStatus='';
+
+  setQuality(mode:Quality) {
+    this.quality=mode;
+    this.world.quality(mode);
+    keepQuality(mode);
+    this.refresh();
+  }
+  metrics() {this.counter=!this.counter;this.refresh();}
+  photo() {
+    if(this.paused||this.busy||this.chart||this.onGlobe||(!this.globeFlight&&!['foot','hangar','flight'].includes(this.state.phase))) return;
+    if(this.framing) this.framing=undefined;
+    else {
+      this.framing=structuredClone(this.state);
+      const f=this.globeFlight;
+      if(f)Object.assign(this.framing,{yaw:f.heading,pitch:f.pitch,third:f.third});
+    }
+    this.photoStatus='';this.shutter=false;
+    this.sound.mute();
+    this.last=0;this.refresh();
+  }
+  shoot() {
+    if(!this.framing||this.shutter||this.photoStatus==='Développement…') return;
+    this.shutter=true;
+    this.photoStatus='Développement…';
+  }
+  private expose(frame:SpeeState){
+    if(!this.shutter)return;
+    this.shutter=false;
+    const flight=this.globeFlight;
+    void exportPhoto(this.world.renderer.domElement,flight?{lat:flight.lat,lon:flight.lon}:siteFor(this.state),
+      flight?.jd??missionJD(this.state)).then(()=>{
+      if(this.framing===frame)this.photoStatus='Photo exportée';
+    },()=>{
+      if(this.framing===frame)this.photoStatus='Export impossible';
+    });
+  }
+  // Choose a departure slot from the simulated forecast. Previewing a
+  // forecast never advances the physical clock or consumes the EVA reserve.
+  departAt(jd:number) {
+    if(!this.canPlan||!Number.isFinite(jd)||jd<2451544.5||jd>=2469807.5) return;
+    this.state.epoch=jd-this.state.physical/86400;
+    this.refresh();
+    if(this.started) void this.save();
+  }
+  recommend(site:Site) {
+    if(!this.paused||this.busy||this.problem||!this.canPlan||this.state.location!=='earth') return;
+    this.solarOpen=false;
+    this.select(site);
+    this.resume();
+    if(this.started) void this.save();
+  }
+
+  audio() {
+    this.audible=!this.audible;
+    if(this.audible) this.sound.unlock();else this.sound.mute();
+    this.refresh();
+  }
+  private get globeView() {return destination(this.state)==='earth'?this.world.orbit:this.world.other;}
+  prepare(id:string) {
+    if(!this.solarOpen||!this.canPlan||this.state.location!=='earth') return;
+    if(id!=='earth'&&!WORLD_SITES.some(site=>site.bodyId===id)) return;
+    const departure=missionJD(this.state);
+    const arrival=id==='earth'?departure:departure+course('earth',id,departure).duration/86400;
+    const site=destination(this.state)===id?siteFor(this.state):id==='earth'?MONACO:
+      WORLD_SITES.find(s=>s.bodyId===id&&surfaceSun(s,arrival).y>.1)??WORLD_SITES.find(s=>s.bodyId===id);
+    if(!site) return;
+    this.system(false);
+    this.select(site);
+  }
+  private solarOpen=false;
+  private date=0;
+  private speed=0;
+  private from='earth';
+
+  system(enabled:boolean) {
+    if(this.paused||!this.onGlobe) return;
+    if(enabled) {
+      this.solar??=new SolarView(this.world.renderer,()=>this.refresh());
+      this.date=missionJD(this.state);
+    }
+    this.solarOpen=enabled;
+    this.speed=0;
+    this.refresh();
+  }
+  planet(id:string) {
+    if(id==='home') this.solar?.home();
+    else this.solar?.focus(id);
+    this.refresh();
+  }
+  reference(id:string) { if(Object.hasOwn(BODY,id)) this.from=id; this.refresh(); }
+  setSpeed(days:number) { if(Number.isFinite(days)) this.speed=clamp(days,-365,365); this.refresh(); }
+  preview(date?:Date) {
+    if(date&&!Number.isFinite(date.getTime())) return;
+    this.date=date?clamp(julianDay(date),2451544.5,2469807.49999):missionJD(this.state);
+    this.setSpeed(0);
+  }
+  schedule() {
+    if(!this.solarOpen||!this.canPlan) return;
+    const epoch=this.date-this.state.physical/86400;
+    if(epoch<2378497||epoch>2469808) return;
+    this.state.epoch=epoch;
+    this.system(false);
+    if(this.started) void this.save();
+  }
+  stop(index:number) {
+    if(!this.active||this.paused||this.busy||this.framing||!selectStop(this.state,index)) return;
+    this.refresh();void this.save();
+  }
+  plan(mode:Insertion) {
+    if(skiffOnly(this.state.siteId)&&mode!=='ship') return;
+    if(this.canPlan&&(destination(this.state)==='earth'||!allowedInsertion(destination(this.state),mode))) this.state.insertion=mode;
+    this.refresh();
+  }
+  realtime() {
+    this.state.realtime=!this.state.realtime;this.state.fast=false;
+    this.refresh();
+  }
+
+  constructor(canvas:HTMLCanvasElement,private state:SpeeState,readonly store:SpeeStore,
+    private publish:(f:Frame)=>void,private fail:(cause:unknown)=>void,initialError:string,private mapWarning='') {
+    this.pin=siteFor(state);
+    this.started=store.revision>0;
+    this.world=new World(canvas,state,point=>{
+      const id=destination(this.state);
+      if(id!=='earth') {
+        const marker=WORLD_SITES.find(s=>s.bodyId===id&&point.lat===s.lat&&point.lon===s.lon);
+        if(marker&&this.canPlan) this.select(marker);else this.probe(point);
+        return;
+      }
+      if(this.canPlan&&'id' in point&&point.id===VIADUCT.id) {this.select(VIADUCT);return;}
+      const site=nearest(point);
+      const a=geoToECEF(point),b=geoToECEF(site);
+      // Snap only within the visible marker. A distant tap remains a probe.
+      if (this.canPlan && Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<this.world.orbit.altitude*.015) this.select(site);
+      else this.probe(point);
+    });
+    this.world.quality(this.quality);
+    if(destination(state)!=='earth') this.home();
+    this.inputs=new Inputs(canvas,this.command);
+    const options={signal:this.events.signal};
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.pause();},options);
+    window.addEventListener('blur',()=>this.pause(),options);
+    window.addEventListener('pagehide',()=>this.pause(),options);
+    window.addEventListener('keydown',e=>{
+      if(this.paused||this.busy||e.ctrlKey||e.metaKey||e.altKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement) return;
+      if(e.code==='KeyI'&&!e.repeat) {this.photo();return;}
+      if(this.globeFlight) {
+        if(!this.framing&&!e.repeat&&e.code==='KeyJ')this.planetAction('day');
+        return;
+      }
+      if(!this.onGlobe) return;
+      if(['+','=','-'].includes(e.key)) { e.preventDefault();this.zoom(e.key==='-'?1.23:.81); }
+    },options);
+    canvas.addEventListener('webglcontextlost',e=>{
+      e.preventDefault();
+      this.pause();
+      this.fail(new Error('Le contexte 3D a été perdu. Rouvre SPEE pour reprendre au dernier point enregistré.'));
+    },options);
+    this.problem=initialError;
+    this.paused=!!initialError;
+    this.refresh();
+    this.raf=requestAnimationFrame(this.tick);
+  }
+
+  private get onGlobe() {return !this.globeFlight&&(!this.active||this.state.phase==='orbit');}
+
+  // Survey flight owns a separate bookmark. Looking around the planet
+  // cannot advance an active campaign sortie or relocate its parked ship.
+  private rememberFlight(){
+    const flight=this.globeFlight;
+    if(!flight)return;
+    this.flightSavedAt=flight.time;
+    this.flightWarning=!saveFlight(flight);
+    this.flightBackup=structuredClone(flight);
+  }
+  openPlanet(restore=false){
+    if(!this.onGlobe||this.solarOpen||this.paused||this.busy||destination(this.state)!=='earth')return;
+    const point=this.snapshot().position;
+    const orbit=this.active&&this.state.phase==='orbit'?this.state.orbitHeight:undefined;
+    this.globeFlight=restore&&this.flightBackup?structuredClone(this.flightBackup):newFlight(point,missionJD(this.state),orbit);
+    this.chart=false;
+    this.sound.mute();
+    this.rememberFlight();
+    this.last=0;this.refresh();
+  }
+  planetAction(action:FlightAction|'day'|'chart'){
+    const state=this.globeFlight;
+    if(!state||this.paused)return;
+    if(action==='chart'){
+      if(!state.onFoot)this.chart=!this.chart;
+      this.last=0;
+    }else if(!this.chart){
+      if(action==='day')dayFlight(state);
+      else flightAction(state,action);
+    }
+    this.rememberFlight();this.refresh();
+  }
+  planetTarget(point:{lat:number;lon:number}){
+    if(!this.chart||!this.globeFlight||this.paused)return;
+    setFlightTarget(this.globeFlight,point);
+    this.planetAction('chart');
+  }
+  closePlanet(transfer=false){
+    const flight=this.globeFlight;
+    if(!flight)return;
+    const point={lat:flight.lat,lon:flight.lon,altitude:0};
+    const next=transfer&&!flightInfo(flight).water?planetarySite(point):undefined;
+    const wasOrbit=this.active&&this.state.phase==='orbit';
+    if(transfer&&(!next||this.state.visited||!['hangar','cockpit','orbit'].includes(this.state.phase)))return;
+    this.rememberFlight();
+    this.globeFlight=undefined;this.chart=false;
+    this.globalView?.dispose();this.globalView=undefined;
+    this.paused=false;this.last=0;
+    this.sound.mute();
+    if(next){
+      const epoch=flight.jd-this.state.physical/86400;
+      if(epoch>=2378497&&epoch<=2469808)this.state.epoch=epoch;
+      this.select(next);
+      if(this.started)void this.save();
+    }else if(!wasOrbit&&this.canPlan)this.probe(point);
+    else this.refresh();
+  }
+  private get probing() {
+    const site=siteFor(this.state);
+    return this.pin.lat!==site.lat||this.pin.lon!==site.lon;
+  }
+  private get canPlan() {return this.onGlobe&&!this.state.visited&&['hangar','cockpit','orbit'].includes(this.state.phase);}
+  snapshot() {
+    const s=this.state, site=siteFor(s), m=this.world.ground;
+    const id=bodyId(site), earth=id==='earth';
+    const dest=target(s,m), p=isOutside(s)?s.player:s.ship;
+    const origin=s.phase==='flight'?s.ship:s.player;
+    const dx=dest?dest.x-origin.x:0,dz=dest?dest.z-origin.z:0;
+    const arc=trajectory(s);
+    const bridge=m?.bridge??null;
+    const pos=this.onGlobe?bridge&&!this.probing?sitePosition(site,bridge.pad):this.pin:arc?.point??sitePosition(site,p);
+    const jd=missionJD(s);
+    const relief=!earth?undefined:this.onGlobe?createElevation(site):m?.elevation;
+    const altitude=p.y+(relief?.originMSL??0);
+    const solar=this.solarOpen&&this.solar?{id:this.solar.target,orbiter:this.solar.orbiter,from:this.from,jd:this.date,
+      speed:this.speed,scale:this.solar.scale,distance:this.solar.distance,close:this.solar.inspecting}:null;
+    const osm=earth&&hasOSM(site);
+    const probe=this.onGlobe&&this.probing?(earth?nearest(this.pin):worldSite(id,this.pin.lat,this.pin.lon)):null;
+    const clues=s.phase==='foot'&&earth&&!osm&&m?trail(m):[];
+    const cue=s.wildlife&&s.phase==='foot'&&m?wildlifeCue(s,m):null;
+    const path=bridge&&s.phase==='foot'?crossingPath(s,bridge):undefined;
+    const route=path??(s.walkFrom>=0?walkingRoute(s.walkFrom,s.waypoint):undefined);
+    const remaining=path?crossingDistance(path,s.pathIndex,s.player):route?walkGuide(route,s.player)?.remaining:undefined;
+    const level:'upper'|'lower'|undefined=path&&bridge?(bridge.onDeck(p.x,p.z,p.y)?'upper':'lower'):undefined;
+    const objective=bridge?bridgeObjective(s):undefined;
+    const rescue=rescueBlock(s,m);
+    // Expensive clearance probes run only on a deliberate pilot request.
+    const pickup=rescue&&s.phase==='foot'?this.pickup:undefined;
+    const pickupRange=pickup?Math.hypot(pickup.x-p.x,pickup.z-p.z):0;
+    const pickupBearing=pickup?Math.round((Math.atan2(pickup.x-p.x,p.z-pickup.z)*180/Math.PI+360)%360):0;
+    const districts=m?.districts??[];
+    const district=districts.length?m?.districtAt(p.x,p.z):undefined;
+    const flight=this.globeFlight;
+    const info=flight?flightInfo(flight):null;
+    const planet=flight&&info?{state:structuredClone(flight),info,warning:this.flightWarning,chart:this.chart,
+      canTransfer:!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
+    const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
+    return {s:structuredClone(s),planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+      stopDone:checked(s.verified,s.waypoint),
+      quality:this.quality,metrics:this.counter,stats:this.world.stats,fps:this.fps,
+      photo:!!this.framing,photoStatus:this.photoStatus,
+      conditions:weather(site,jd),clues,seen:s.tracker&&!s.wildlife&&m?visibleClue(s,m):undefined,id,spec:profile(id),crossing:cruising(s),audible:this.audible,
+      canSwitch:this.canPlan&&s.location==='earth',samples:m?.samples??[],jd,arc,elapsedRate:rate(s,m),osm,goal:dest,
+      elevation:relief&&this.onGlobe&&bridge?relief.originMSL+bridge.pad.y:relief?.originMSL,elevationSource:relief?.source,resolution:relief?.resolutionM,coarse:earth&&this.onGlobe&&!site.fictional?elevationMSL(pos.lat,pos.lon):null,
+      daylight:surfaceSun(site,jd).y>0,air:worldAir(id,altitude),
+      rescue,pad:m?.pad,conflict:this.onGlobe&&osm&&this.canPlan&&!probe&&!bridge?m?.landing(0,0):null,site,atlas:!this.active,globe:this.onGlobe,canPlan:this.canPlan,
+      paused:this.paused,mapWarning:this.mapWarning,refusal:this.refusal,problem:this.problem,started:this.started,revision:this.store.revision,
+      ready:!earth||this.world.orbit.ready,warning:earth?this.world.orbit.error:'',firstPerson:this.world.firstPerson,
+      distance:dest?Math.hypot(dx,dz):null,bearing:wrap(Math.atan2(dx,-dz)-s.yaw),
+      position:pos,probe,
+      custom:probe&&this.canPlan?(earth?atlasSite(this.pin):probe):undefined,
+      altitude:this.onGlobe?this.globeView.altitude:altitude,
+      clearance:m&&localTerrain(s)?p.y-m.height(p.x,p.z):null,
+      prompt:message(s,m),enabled:canInteract(s,m)};
+  }
+
+  private refresh() {
+    if(this.disposed) return;
+    const phase=this.state.phase;
+    if(this.canPlan&&!this.solarOpen&&!this.probing&&hasOSM(siteFor(this.state))) {
+      // Use the very same terrain/collision grid as the insertion. Keep it
+      // until the site changes so moving the GPS cursor doesn't rebuild it.
+      this.world.prepare(this.state,true);
+    }
+    this.inputs.setMode(this.paused||this.chart?'paused':this.framing?'photo':this.globeFlight?this.globeFlight.onFoot?'walk':'flight':this.onGlobe?'orbit':
+      phase==='foot'||phase==='hangar'?'walk':phase==='flight'?'flight':'transit');
+    const live=!this.paused&&this.onGlobe&&!this.solarOpen;
+    if(this.paused||this.chart||(!this.active&&!this.globeFlight)||this.solarOpen) this.sound.mute();
+    this.world.orbit.setActive(live&&this.globeView===this.world.orbit);
+    this.world.other.setActive(live&&this.globeView===this.world.other);
+    this.solar?.setActive(!this.paused&&this.solarOpen);
+    this.publish(this.snapshot());
+  }
+
+  probe(point:GeoPoint) {
+    this.pin=point;this.globeView.focus({...siteFor(this.state),...point});this.refresh();
+  }
+  zoom(factor:number) {if(this.solarOpen) this.solar?.zoom(factor);else this.globeView.zoom(factor);}
+  select(site:Site) {
+    this.refusal='';this.pickup=undefined;
+    if(this.canPlan&&!chooseSite(this.state,site)) return;
+    this.pin=site;
+    this.globeView.focus(site);
+    this.refresh();
+  }
+  private home() {this.pin=siteFor(this.state);this.globeView.focus(siteFor(this.state));}
+  atlas() {
+    if (this.paused||this.busy) return;
+    this.active=false;
+    this.home();
+    this.refresh();
+    if(this.started) void this.save();
+  }
+  resume() {
+    if(this.busy||this.exiting||this.problem) return;
+    this.paused=false;
+    this.last=0;this.refresh();
+  }
+  pause() {
+    if(this.paused||this.disposed||this.busy) return;
+    this.framing=undefined;this.shutter=false;
+    this.paused=true;
+    if(this.globeFlight)this.rememberFlight();
+    this.refresh();
+    if(this.started&&!this.globeFlight) void this.save();
+  }
+  load(s:SpeeState) {
+    this.state=s;this.framing=undefined;this.solarOpen=false;
+    this.savedAt=s.time;this.accumulator=0;
+    this.active=false;this.started=true;this.paused=true;this.problem='';
+    this.home();this.refresh();
+  }
+  async save() {
+    const state=this.state;
+    this.savedAt=state.time;
+    try {
+      await this.store.save(state);
+      if (state===this.state&&this.problem) {this.problem='';this.refresh();}
+      return true;
+    } catch (e) {
+      if (state===this.state) {
+        this.paused=true;this.problem=e instanceof Error?e.message:'Échec de la sauvegarde SPEE.';
+        this.refresh();
+      }
+      return false;
+    }
+  }
+  async exit() {
+    if(this.busy||this.exiting) return false;
+    this.exiting=true;
+    this.paused=true;this.refresh();
+    if(!this.started||await this.save()) return true;
+    this.exiting=false;
+    return false;
+  }
+
+  command=(action:Action|'pause')=>{
+    if(this.disposed||this.busy||this.exiting) return;
+    if(this.framing&&!this.paused) {
+      if(action==='pause'||action==='back') this.photo();
+      if(action==='view') this.framing.third=!this.framing.third;
+      if(action==='interact') this.shoot();
+      return;
+    }
+    if(this.globeFlight&&this.chart&&!this.paused){
+      if(action==='pause'||action==='back')this.planetAction('chart');
+      return;
+    }
+    if(action==='pause') {if(this.paused)this.resume();else this.pause();return;}
+    if(this.paused) return;
+    if(this.globeFlight){
+      if(action==='tracker'||action==='field'&&this.globeFlight.onFoot)this.planetAction(this.globeFlight.onFoot?'fast':'chart');
+      else if(action==='recall')this.planetAction('ascend');
+      else if(action==='field')this.planetAction('descend');
+      else if(action!=='jump')this.planetAction(action);
+      return;
+    }
+    if(this.solarOpen) {
+      if(action==='interact'||action==='back') this.system(false);
+      return;
+    }
+    if(this.canPlan&&action==='interact'&&this.probing) {
+      const id=destination(this.state);
+      this.select((id==='earth'?atlasSite(this.pin):worldSite(id,this.pin.lat,this.pin.lon))??siteFor(this.state));return;
+    }
+    if(!this.active) {
+      if(action==='interact') {
+        this.active=this.started=true;
+        this.home();this.refresh();void this.save();
+      } else if(action==='back') this.pause();
+      return;
+    }
+    const s=this.state;
+    if(action==='interact'&&s.phase==='orbit') {
+      this.home();
+      if(!s.visited&&destination(s)===s.location) {
+        this.world.prepare(s,true);
+        const m=this.world.ground;
+        if(m?.pad&&s.insertion!=='ship'){
+          const {x,z}=m.pad;
+          const reason=winchBlock(m,{x,z,y:m.height(x,z)},s.insertion,'release');
+          if(reason){this.refusal=reason+'. Choisis une autre aire ou le vaisseau.';this.refresh();return;}
+        }
+        if(!m?.pad||m.landing(m.pad.x,m.pad.z)) {
+          this.refusal='Aucune aire de pose dégagée. Sélectionne un autre point.';
+          this.refresh();
+          return;
+        }
+      }
+    }
+    const terrain=this.world.ground;
+    if(action==='recall'&&terrain&&s.phase==='foot'&&s.insertion!=='pod'&&rescueBlock(s,terrain)){
+      this.pickup=nearbyWinch(terrain,s.player,s.insertion,s.ship);
+      this.refresh();
+      return;
+    }
+    if(action==='recall'||action==='guide'||action==='interact') this.pickup=undefined;
+    act(s,action,terrain);
+    this.refresh();
+    if(action!=='jump'&&action!=='turn') void this.save();
+  };
+
+  private tick=(now:number)=>{
+    try {
+      if(!this.last||this.paused) {this.measureStart=now;this.frames=0;}
+      const dt=this.last?Math.min(.25,(now-this.last)/1000):0;
+      this.last=now;
+      const controls=this.inputs.read(),s=this.state;
+      if(this.globeFlight){
+        if(!this.paused&&!this.chart&&!document.hidden) {
+          const flight=this.globeFlight,before=flight.onFoot;
+          const look=this.inputs.consumeLook();
+          const frame=this.framing;
+          if(frame){
+            frame.yaw=wrap(frame.yaw+controls.yaw*dt+look.yaw);
+            frame.pitch=clamp(frame.pitch+controls.pitch*dt+look.pitch,-1.55,1.55);
+          }else{
+            flight.heading+=look.yaw;
+            flight.pitch=clamp(flight.pitch+look.pitch,-1.55,1.55);
+            stepFlight(flight,controls,dt);
+          }
+          this.globalView??=new PlanetView(this.world.renderer,this.world.orbit.bayMaps);
+          if(this.world.fit(dt)){
+            const view=flightFrame(flight,frame?0:dt);
+            if(frame) Object.assign(view,{heading:frame.yaw,pitch:frame.pitch,third:frame.third});
+            this.globalView.render(view);
+            if(frame)this.expose(frame);
+          }
+          if(!frame&&this.audible)this.sound.planet(flight,dt);
+          if(before!==flight.onFoot||flight.time-this.flightSavedAt>=5)this.rememberFlight();
+          if(before!==flight.onFoot)this.refresh();
+          if(now-this.lastHUD>100){this.publish(this.snapshot());this.lastHUD=now;}
+        }
+        this.raf=requestAnimationFrame(this.tick);return;
+      }
+      if(this.pickup!==undefined&&(s.phase!=='foot'||!rescueBlock(s,this.world.ground))) this.pickup=undefined;
+      if(!this.paused&&!document.hidden) {
+        this.frames++;
+        if(now-this.measureStart>=1000) {
+          this.fps=Math.round(1000*this.frames/(now-this.measureStart));
+          this.measureStart=now;this.frames=0;
+        }
+        const before=s.phase, frame=this.framing;
+        if(frame){
+          const look=this.inputs.consumeLook();
+          frame.yaw=wrap(frame.yaw+controls.yaw*dt+look.yaw);
+          frame.pitch=clamp(frame.pitch+controls.pitch*dt+look.pitch,-1.4,1.4);
+        } else if(this.onGlobe) {
+          const view=this.solarOpen&&this.solar?this.solar:this.globeView;
+          if(this.solarOpen&&this.speed) {
+            const next=this.date+dt*this.speed;
+            this.date=clamp(next,2451544.5,2469807.49999);
+            if(next!==this.date) this.speed=0;
+          }
+          view.rotate((controls.yaw+controls.right)*dt,(controls.pitch+controls.forward)*dt);
+          if(controls.lift) this.zoom(Math.exp(-controls.lift*dt));
+        } else {
+          this.world.prepare(s);
+          const look=this.inputs.consumeLook();
+          s.yaw=wrap(s.yaw+look.yaw);s.pitch=clamp(s.pitch+look.pitch,-1.4,1.4);
+          this.accumulator+=dt;
+          while(this.accumulator>=1/60) {
+            step(s,controls,this.world.ground);
+            this.accumulator-=1/60;
+            if(before!==s.phase) {this.accumulator=0;break;}
+          }
+        }
+        const moving=!!(controls.forward||controls.right||s.auto&&s.phase==='foot');
+        if(this.audible&&this.active&&!this.solarOpen&&!frame) this.sound.render(s,moving,dt,this.world.ground);
+        if(this.solarOpen) this.solar!.render(dt,this.date);
+        else if(this.active&&s.phase==='transfer') {
+          this.transit??=new TransitView(this.world.renderer);
+          this.transit.render(s);
+        } else this.world.render(frame??s,!this.active,frame?0:dt,!frame&&moving);
+        if(frame)this.expose(frame);
+        if(before!==s.phase) this.refresh();
+        if(before!==s.phase||s.time-this.savedAt>=5) void this.save();
+        if(now-this.lastHUD>100) {this.publish(this.snapshot());this.lastHUD=now;}
+      }
+      this.raf=requestAnimationFrame(this.tick);
+    } catch(e) {this.fail(e);}
+  };
+
+  dispose() {
+    this.disposed=true;
+    cancelAnimationFrame(this.raf);
+    this.events.abort();
+    this.inputs.dispose();
+    this.rememberFlight();this.globalView?.dispose();
+    this.solar?.dispose();
+    this.sound.dispose();
+    this.transit?.dispose();
+    this.world.dispose();
+  }
+}

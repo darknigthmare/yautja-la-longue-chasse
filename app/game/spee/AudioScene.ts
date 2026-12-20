@@ -1,0 +1,302 @@
+import type {PlanetFlight} from './planetFlight';
+import {inverseGeo} from './planetGeodesy';
+import { GameSceneAudio, type SceneAudioSound } from '../systems/sceneAudio';
+import { isOutside, missionJD, siteFor, target, type Phase, type SpeeState } from './simulation';
+import type { TerrainModel } from './terrainModel';
+import { weather } from './weather';
+import { bodyId, surfaceSun, worldAir } from './worlds';
+
+// Original synthesis only. Let the existing game voice handle audio-rate
+// envelopes, stereo fallback, noise generation and cleanup on source end.
+const tone = (frequency: number, endFrequency: number, duration: number, gain = .045, delay = 0) =>
+  ({ frequency, endFrequency, duration, gain, delay });
+const noise = (filterFrequency: number, endFilterFrequency: number, duration: number, gain = .14) =>
+  ({ filterFrequency, endFilterFrequency, duration, gain });
+const drive = { tones: [tone(59, 59, 1, .098), tone(118.7, 118.7, 1, .026)] };
+const air = { noises: [noise(1100, 1100, 1, .29)] };
+const grains = { noises: [noise(4100, 4100, 1, .22)] };
+const breath = { noises: [noise(720, 720, 1, .12)] };
+const field = { tones: [tone(176, 176, 1, .019), tone(178.5, 178.5, 1, .012)] };
+const latch = { tones: [tone(142, 49, .24, .12)], noises: [noise(1600, 200, .19)] };
+const hatch = { noises: [noise(560, 2900, .55), noise(132, 65, .34)] };
+const status = (on: boolean) => ({ tones: [on ? tone(380, 710, .23) : tone(580, 194, .24)] });
+const cues: Partial<Record<Phase, SceneAudioSound>> = {
+  cockpit: hatch, docking: latch, landed: latch, release: latch, opening: hatch,
+  landing: { tones: [tone(280, 139, .42, .057)], noises: [noise(450, 180, .39)] },
+  disembark: hatch, board: hatch, winch: { tones: [tone(126, 330, .72)] },
+  ascent: { tones: [tone(38, 156, .85, .09)], noises: [noise(140, 620, .92)] },
+  descent: { tones: [tone(133, 60, .85, .08)], noises: [noise(600, 170, .92)] },
+  transfer: { tones: [tone(58, 244, 1, .075), tone(174, 490, .98, .032, .15)] },
+  orbit: { tones: [tone(330, 330, .29), tone(495, 495, .39, .037, .16)] },
+};
+const warning = { tones: [tone(550, 418, .17), tone(550, 418, .17, .045, .18)] };
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+
+// Retain values rather than a mutable game-state reference. No sound event
+// is serialized or replayed when starting from a save or returning from pause.
+function snapshot(s: SpeeState, lightning: number) {
+  return { phase: s.phase, time: s.time, site: s.siteId, x: s.player.x, z: s.player.z,
+    vertical: s.vertical, mask: s.mask, cloak: s.cloak, thermal: s.thermal, scan: s.scan,
+    auto: s.auto, tracker: s.tracker, traces: s.traces, visited: s.visited, lightning,
+    observed: s.observed, charge: s.charge, supply: s.supply, abort: s.abort, heat: s.heat };
+}
+
+/** SPEE can also run as an offline standalone app without GameAudio. Only
+ * unlock(), called by a user gesture, may create or resume an AudioContext. */
+export class AudioScene {
+  private context?: AudioContext;
+  private master?: GainNode;
+  private limiter?: DynamicsCompressorNode;
+  private disposed = false;
+  private previous?: ReturnType<typeof snapshot>;
+  private stride = 0;
+  private foot = 1;
+  private nextNature = 0;
+  private nextThunder = 0;
+  private nextBeacon = 0;
+  private readonly owner = {
+    unlock: async () => {},
+    graph: () => this.context?.state === 'running' && this.master
+      ? { context: this.context, effects: this.master } : null,
+  };
+  private readonly engine = new GameSceneAudio(this.owner);
+  private readonly wind = new GameSceneAudio(this.owner);
+  private readonly helmet = new GameSceneAudio(this.owner);
+  private readonly equipment = new GameSceneAudio(this.owner);
+  private readonly precipitation = new GameSceneAudio(this.owner);
+  private readonly beacon = new GameSceneAudio(this.owner);
+  // Four two-layer effect slots, a beacon and seven sustained layers. Alert
+  // and movement slots keep footfalls from interrupting important signals.
+  private readonly alert = new GameSceneAudio(this.owner);
+  private readonly movement = new GameSceneAudio(this.owner);
+  private readonly feedback = new GameSceneAudio(this.owner);
+  private readonly surroundings = new GameSceneAudio(this.owner);
+  private readonly voices = [this.engine, this.wind, this.helmet, this.equipment,
+    this.alert, this.movement, this.feedback, this.surroundings, this.precipitation, this.beacon];
+
+  unlock(): void {
+    if (this.disposed || typeof AudioContext === 'undefined') return;
+    try {
+      if (!this.context) {
+        const c = this.context = new AudioContext();
+        const limiter = this.limiter = c.createDynamicsCompressor();
+        limiter.threshold.value = -18;
+        limiter.knee.value = 8;
+        limiter.ratio.value = 10;
+        limiter.attack.value = .004;
+        limiter.release.value = .22;
+        const master = this.master = c.createGain();
+        master.gain.value = 0;
+        master.connect(limiter);
+        limiter.connect(c.destination);
+        c.onstatechange = () => { if (c.state !== 'running') this.mute(); };
+      }
+      if (this.context.state !== 'running') void this.context.resume().catch(() => this.mute());
+    } catch {
+      // Autoplay restrictions or unavailable hardware must not block flight.
+      this.mute();
+    }
+  }
+
+  private cue(slot: GameSceneAudio, sound: SceneAudioSound, pan = 0, cutoff = 10000) {
+    slot.stop();
+    slot.setSpatial(1, pan, cutoff);
+    slot.play(sound);
+  }
+
+  private layer(slot: GameSceneAudio, id: string, sound: SceneAudioSound, gain: number, pan: number, cutoff: number) {
+    const active = slot.isPlaying();
+    if (gain < .001 && !active) return;
+    slot.setSpatial(clamp(gain), pan, cutoff);
+    if (!active) slot.loop(id, sound);
+  }
+
+  private globalLast?:{onFoot:boolean;thermal:boolean;cloak:boolean;mask:boolean;auto:boolean};
+  planet(s:PlanetFlight,dt:number) {
+    if(this.disposed||this.context?.state!=='running'||!this.master)return;
+    const previous=this.globalLast;
+    if(!previous)this.master.gain.setTargetAtTime(.75,this.context.currentTime,.036);
+    const density=clamp(Math.sqrt(worldAir('earth',s.altitude).density/1.225));
+    const speed=Math.hypot(s.speed,s.vertical);
+    const path=s.ship?inverseGeo(s,s.ship):null;
+    const power=clamp(speed/140);
+    this.layer(this.engine,'drive',drive,path ? .32*density/(1+(path.metres/13)**2):.22+.56*power,
+      path?Math.sin(path.heading-s.heading):0,240+740*power);
+    this.layer(this.wind,'wind',air,density*(s.onFoot?.09+.014*s.speed:.055+.62*power),0,650+power*1600);
+    this.layer(this.helmet,'breath',breath,s.onFoot&&s.mask?.13+.07*Math.sin(s.time*1.6):0,0,800);
+    this.layer(this.equipment,'field',field,s.cloak?.83:s.thermal?.36:0,0,880);
+    if(previous){
+      if(s.onFoot!==previous.onFoot){this.stride=0;this.cue(this.feedback,s.onFoot?hatch:latch);}
+      else if(s.mask!==previous.mask)this.cue(this.feedback,status(s.mask));
+      else if(s.cloak!==previous.cloak)this.cue(this.feedback,status(s.cloak));
+      else if(s.thermal!==previous.thermal)this.cue(this.feedback,status(s.thermal));
+      else if(s.auto!==previous.auto)this.cue(this.beacon,status(s.auto));
+      if(s.onFoot&&s.speed>0&&(this.stride+=s.speed*dt)>=1.7){
+        this.stride=0;this.foot*=-1;
+        this.cue(this.movement,{tones:[tone(105,45,.16,.064)],noises:[noise(820,245,.14,.08)]},this.foot*.16);
+      }
+    }
+    this.globalLast={onFoot:s.onFoot,mask:s.mask,thermal:s.thermal,cloak:s.cloak,auto:s.auto};
+  }
+
+  render(s: SpeeState, moving: boolean, dt: number, ground?: TerrainModel): void {
+    if (this.disposed || this.context?.state !== 'running' || !this.master) return;
+    const site = siteFor(s);
+    if (!site || !Number.isFinite(s.time) || !Number.isFinite(dt)) { this.mute(); return; }
+    const last = this.previous;
+    const reset = !last || last.site !== s.siteId || s.time < last.time;
+    if (reset) {
+      this.mute();
+      this.master.gain.setTargetAtTime(.75, this.context.currentTime, .036);
+      this.nextNature = s.time + 4;
+      this.nextBeacon = s.time + .6;
+      this.nextThunder = s.time;
+    }
+    const phase = s.phase, outside = isOutside(s), foot = phase === 'foot';
+    const hangar = phase === 'hangar' || phase === 'docking';
+    const id = bodyId(site);
+    const altitude = outside ? s.player.y : s.ship.y;
+    const density = hangar ? 1.225 : ['transfer', 'orbit', 'cockpit'].includes(phase) ? 0
+      : worldAir(id, altitude).density;
+    const transmission = clamp(Math.sqrt(density / 1.225));
+    const dx = s.ship.x - s.player.x, dz = s.ship.z - s.player.z;
+    const distance = Math.hypot(dx, dz, s.ship.y - s.player.y);
+    const pan = (dx * Math.cos(s.yaw) + dz * Math.sin(s.yaw)) / Math.max(1, distance);
+    const speed = Math.hypot(s.vx, s.vz, s.vertical);
+    const throttle = clamp(Math.abs(s.thrust) / 22 + speed / 130);
+    const engine = hangar ? .27 : phase === 'transfer' ? .61 : .23 + throttle * .66;
+    // In air a nearby engine reaches the observer by distance and bearing.
+    // Inside a vehicle, vibration is conducted by the hull even in vacuum.
+    const remote = outside || hangar;
+    const carried = remote ? transmission / (1 + (distance / 12) ** 2) : 1;
+    this.layer(this.engine, 'drive', drive, engine * carried, remote ? pan : 0,
+      remote ? 1250 / (1 + distance / 16) : 190 + throttle * 690);
+    const listener = outside ? s.player : s.ship;
+    const height = altitude - (ground?.height(listener.x, listener.z) ?? 0);
+    // Surface weather fades above the cloud base. Wind noise comes from
+    // upwind, accounting for the pilot's horizontal motion through the air.
+    const local = !hangar && transmission > 0 ? clamp(1 - Math.max(0, height - 800) / 3200) : 0;
+    const w = local ? weather(site, missionJD(s)) : undefined;
+    const wx = (w?.windX ?? 0)*local - (phase === 'flight' ? s.vx : 0);
+    const wz = (w?.windZ ?? 0)*local - (phase === 'flight' ? s.vz : 0);
+    const relative = Math.hypot(wx, wz);
+    const bearing = -(wx*Math.cos(s.yaw) + wz*Math.sin(s.yaw)) / Math.max(1, relative);
+    const gust = clamp((relative + (w?.gust ?? 0)*local*.32) / 18);
+    this.layer(this.wind, 'wind', air, hangar ? .13 : transmission *
+      ((outside ? .54 : .15) * (.09 + gust) + .82 * clamp(speed / 140)),
+      .68 * bearing, hangar ? 600 : 640 + 1900 * gust + 1300 * clamp(speed / 120));
+    const wet = w?.precipitation ?? 0, dust = w?.dust ?? 0;
+    const grainsGain = (w?.kind === 'snow' ? .21 : .65) * wet + .52 * dust;
+    this.layer(this.precipitation, 'grains', grains, grainsGain * transmission * local * (outside ? 1 : .53),
+      .34 * bearing, (outside ? 1 : .43) * (dust > wet ? 2250 : w?.kind === 'snow' ? 1400 : 6600));
+    const lightning = (w?.lightning ?? 0) * local;
+    const inhale = .5 + .5 * Math.sin(s.time * 1.55);
+    this.layer(this.helmet, 'breath', breath, outside && s.mask ? (.095 + .32 * inhale ** 2) * (moving ? 1.45 : 1) : 0,
+      0, 520 + 620 * inhale);
+    this.layer(this.equipment, 'field', field, foot ? (s.cloak ? .9 : s.thermal ? .4 : s.tracker ? .2 : 0) : 0, 0, 880);
+
+    if (last && !reset) {
+      if (phase !== last.phase) {
+        const sample = phase === 'flight' && last.phase === 'landing' ? warning
+          : cues[phase] ?? (last.phase === 'fall' || last.phase === 'docking' ? latch : undefined);
+        if (sample) this.cue(this.feedback, sample);
+        this.stride = 0;
+      } else if (hangar && last.visited && !s.visited) {
+        this.cue(this.feedback, { tones: [tone(290, 434, .19), tone(582, 582, .32, .04, .12)] });
+      } else if (foot) {
+        // Confirm a detected trace centrally. Never reveal an undiscovered
+        // trace by its bearing, distance or a change in pitch before detection.
+        if (s.traces > last.traces) this.cue(this.feedback, {
+          tones: [tone(395, 485, .12), tone(485, 640 + 140*s.traces, .3, .04, .10)] });
+        else if (s.mask !== last.mask) this.cue(this.feedback, {
+          ...status(s.mask), noises: [noise(s.mask ? 2100 : 510, s.mask ? 450 : 2300, .31)] });
+        else if (s.tracker !== last.tracker) this.cue(this.feedback, {
+          tones: [s.tracker ? tone(185, 525, .3) : tone(525, 185, .3)], noises: [noise(800, 1700, .16, .07)] });
+        else if (s.cloak !== last.cloak) this.cue(this.feedback, {
+          tones: [s.cloak ? tone(90, 930, .56) : tone(840, 77, .46)], noises: [noise(2000, 180, .58)] });
+        else if (s.thermal !== last.thermal) this.cue(this.feedback, status(s.thermal));
+        else if (s.scan > last.scan || s.observed && !last.observed) this.cue(this.feedback, {
+          tones: [tone(495, 660, .19), tone(660, s.observed ? 990 : 740, .35, .038, .13)] });
+      }
+      if (s.auto !== last.auto && phase === last.phase && (phase === 'flight' || foot)) {
+        this.cue(this.beacon, status(s.auto));
+        this.nextBeacon = s.time + .55;
+      }
+      if (s.time >= this.nextThunder && last.lightning < .12 && lightning >= .12) {
+        // The visual strike is heard a little later. GameSceneAudio owns
+        // delayed voices, so closing the atlas or muting cannot replay them.
+        this.cue(this.surroundings, { noises: [
+          { ...noise(235, 65, 1.7, .39), delay: .65 },
+          { ...noise(145, 52, 2.6, .28), delay: 1.04 },
+        ] }, .53 * bearing, outside ? 1450 : 620);
+        this.nextThunder = s.time + 5;
+        this.nextNature = s.time + 6;
+      }
+      if (s.charge <= 10 && last.charge > 10 || s.supply <= 60 && last.supply > 60 ||
+          s.heat >= 80 && last.heat < 80 || s.abort && !last.abort) this.cue(this.alert, warning);
+      if ((foot || phase === 'hangar') && phase === last.phase && !s.vertical) {
+        // Use actual displacement. Walking against a wall or jumping never
+        // advances the stride. In vacuum, contacts travel through the suit.
+        const landed = last.vertical < 0;
+        const advance = Math.hypot(s.player.x-last.x, s.player.z-last.z);
+        if (moving && advance < 3) this.stride += advance;
+        if (landed || this.stride >= 1.7) {
+          this.stride = 0;
+          this.foot *= -1;
+          const grit = hangar ? 2400 : site.biome === 'ice' ? 3500 : site.biome === 'desert' ? 1300 : 850;
+          this.cue(this.movement, { tones: [tone(landed ? 152 : 105, 45, .16, landed ? .105 : .064)],
+            noises: [noise(grit, 340, .21, .085 + .07 * transmission)] }, this.foot * .16, 510 + 4300 * transmission);
+        }
+      }
+    }
+    if (ground && !s.tracker && s.time >= this.nextBeacon) {
+      const goal = phase === 'flight' && s.auto ? target(s, ground)
+        : foot && s.auto && (s.observed || !s.supply || s.walkFrom>=0) ? target(s, ground) : undefined;
+      if (goal) {
+        const x = goal.x - listener.x, z = goal.z - listener.z;
+        const r = Math.hypot(x, z), approach = 1 / (1 + r / 30);
+        const side = (x*Math.cos(s.yaw) + z*Math.sin(s.yaw)) / Math.max(1, r);
+        this.cue(this.beacon, { tones: [tone(360 + 260*approach, 480 + 260*approach, .14, .027)] }, .72 * side);
+        this.nextBeacon = s.time + 1.55 - 1.1 * approach;
+      } else if (phase === 'landing' && height < 16) {
+        this.cue(this.beacon, { tones: [tone(362, 362, .1, .023)] });
+        this.nextBeacon = s.time + .24 + .7 * clamp(height / 16);
+      }
+    }
+    if (foot && id === 'earth' && s.time >= this.nextNature && wet < .2 && dust < .2 &&
+        ['forest', 'wetland', 'grass'].includes(site.biome)) {
+      const day = surfaceSun(site, missionJD(s)).y > 0;
+      const bearing = 1.7 * Math.floor(s.time);
+      const f = day ? 1600 + 300 * Math.sin(bearing) : 540;
+      this.cue(this.surroundings, { tones: [tone(f, f*1.35, .21, .015), tone(f*1.2, f*.86, .32, .012, .19)] },
+        Math.sin(bearing - s.yaw), s.mask ? 2200 : 4400);
+      this.nextNature = s.time + 8 + 4 * Math.sin(bearing);
+    }
+    this.previous = snapshot(s, lightning);
+  }
+
+  mute(): void {
+    if (this.master && this.context) {
+      this.master.gain.cancelScheduledValues(this.context.currentTime);
+      this.master.gain.value = 0;
+    }
+    for (const voice of this.voices) voice.stop();
+    this.globalLast=undefined;
+    this.previous = undefined;
+    this.stride = 0;
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.mute();
+    for (const voice of this.voices) voice.dispose();
+    this.master?.disconnect();
+    this.limiter?.disconnect();
+    if (this.context) {
+      this.context.onstatechange = null;
+      void this.context.close().catch(() => {});
+    }
+    this.context = this.master = this.limiter = undefined;
+  }
+}
