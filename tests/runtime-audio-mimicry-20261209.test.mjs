@@ -80,7 +80,7 @@ test("the 81-slot publication is tied to its exact PR parent, producer and three
   }
 });
 
-test("the actual GameClient preflight binds HEAD to 81 slots, 41 historical recordings and 26 field renders", async () => {
+test("the actual GameClient preflight binds HEAD to 81 slots, 41 historical, 26 field and 14 signal recordings", async () => {
   const workflow = await fs.readFile(path.join(root, ".github/workflows/hunt-closure-v112.yml"), "utf8");
   const step = workflow.slice(workflow.indexOf("- name: Materialize and verify the original assets actually used by this recipe"));
   const body = step.match(/node --input-type=module <<'NODE'\n([\s\S]*?)\n          NODE/)?.[1].replace(/^          /gm, "");
@@ -91,8 +91,8 @@ test("the actual GameClient preflight binds HEAD to 81 slots, 41 historical reco
     cwd: root, encoding: "utf8", timeout: 60000,
     input: halves[0] + "\nconsole.log(JSON.stringify({recordings:recordingPins.length,audioAssets:recordingPins.map(pin=>{const {path,bytes,sha256}=assets.find(row=>row.path===pin.path);return {path,bytes,sha256};}),manifest:assets.find(row=>row.path===trackedCatalog),source:audio.sourceCommit,oldAssets:index.assets.length,preparedAssets:seen.size,producer:atomicAudio.script.gitBlob,producerSource:atomicAudio.sourceCommit}));\n",
   }));
-  assert.equal(observed.recordings, 67);
-  assert.equal(fieldPins.length, 67);
+  assert.equal(observed.recordings, 81);
+  assert.equal(fieldPins.length, 81);
   for (const pin of pins) assert.deepEqual(fieldPins.find(row => row.path === pin.path), pin);
   assert.deepEqual(observed.audioAssets, fieldPins.map(({path, bytes, sha256}) => ({path, bytes, sha256})));
   assert.deepEqual(observed.manifest, fieldManifest);
