@@ -28,6 +28,9 @@ export interface IslesLevelDesignPlayTypeV1 extends IslesTraverseeCouloirSpecV1 
 /** The data file. */
 export interface IslesLevelDesignPlayRulesV1 {
   version: number; tileMeters: number;
+  /** Lot AN: the lands beyond the fifteen islands whose grid is placed in play. `roles`: roles of the zones of
+   * islesBibleWorldV1.json (`islet`) whose land is added, in the order of the data. Absent: the fifteen islands only. */
+  ilots?: {roles: string[]; why?: string};
   perchoir: {
     /** Radius of a perch that is a point; of a perch known only by the anchor of its zone. */
     rayonMetres: number; rayonZoneMetres: number;
@@ -269,10 +272,20 @@ export function islesLevelDesignPlayIslandPointsV1(rules: IslesLevelDesignPlayRu
   return out;
 }
 
-/** Every point of the fifteen islands, in the order of the data. */
+/** The lands whose grid is placed in play (lot AN): the fifteen islands, then the islets the Bible world holds (lands of its
+ * zones whose role is one of `rules.ilots.roles`), each once, in the order of the data. Without `rules.ilots`: the fifteen islands. */
+export function islesLevelDesignPlayLandsV1(rules: IslesLevelDesignPlayRulesV1, inputs: IslesLevelDesignInputsV1): string[] {
+  const lands = islesLevelDesignIslandsV1(inputs.source).map(island => island.id), roles = rules.ilots?.roles ?? [];
+  for (const zone of Object.values(inputs.bible.zones) as {island: string; role?: string}[])
+    if (zone.role !== undefined && roles.includes(zone.role) && !lands.includes(zone.island)) lands.push(zone.island);
+  return lands;
+}
+
+/** Every point of the fifteen islands, in the order of the data, then of the islets of `rules.ilots` (lot AN): the perches of
+ * an islet are points like the others, so the context line and the ambush read them. */
 export function islesLevelDesignPlayPointsV1(rules: IslesLevelDesignPlayRulesV1, grid: IslesLevelDesignRulesV1, inputs: IslesLevelDesignInputsV1,
   world: IslesLevelDesignPlayWorldV1): IslesLevelDesignPlayPointV1[] {
-  return islesLevelDesignIslandsV1(inputs.source).flatMap(island => islesLevelDesignPlayIslandPointsV1(rules, grid, inputs, world, islesLevelDesignIslandV1(grid, inputs, island.id)));
+  return islesLevelDesignPlayLandsV1(rules, inputs).flatMap(land => islesLevelDesignPlayIslandPointsV1(rules, grid, inputs, world, islesLevelDesignIslandV1(grid, inputs, land)));
 }
 
 /** Distance from a point to the shape (0 inside). */

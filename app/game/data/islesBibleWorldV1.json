@@ -6,8 +6,8 @@
   "seaReachMeters": 500, "shoreMarginMeters": 0, "gapMeters": 2, "maxOffsetMeters": 900, "gateMeters": 6,
   "ruinGapShare": 0.3, "mastPadMeters": 8, "stackBaseMeters": 22, "stackShaftMeters": 8, "deckHeight": 1,
   "isletBlendMeters": 120,
-  "hull": {"freeboard": 2.5, "deck": 1.5, "side": "wall", "bowShare": 0.3, "cabinFrom": 0.08, "cabinTo": 0.32, "cabinHeight": 6, "gangwayMeters": 2, "wreck": {"breakFrom": 0.56, "breakTo": 0.67, "shiftMeters": 2, "bowFreeboard": 0.5, "sternFreeboard": 1.5, "deckHeight": 1, "side": "ruin"}}, "mound": {"rampHalfDegrees": 25, "craterFloorShare": 0.4},
-  "stair": {"riseMeters": 6, "kind": "wall"}
+  "hull": {"freeboard": 2.5, "deck": 1.5, "side": "wall", "bowShare": 0.3, "bowCurve": 2, "cabinFrom": 0.08, "cabinTo": 0.32, "cabinHeight": 6, "gangwayMeters": 2, "wreck": {"breakFrom": 0.56, "breakTo": 0.67, "shiftMeters": 2, "bowFreeboard": 0.5, "sternFreeboard": 1.5, "deckHeight": 1, "side": "ruin"}}, "mound": {"rampHalfDegrees": 25, "craterFloorShare": 0.4},
+  "stair": {"riseMeters": 6, "kind": "wall", "looks": {"passerelle": {"kind": "wall", "prop": "fence", "label": "passerelle métallique à garde-corps (structures industrielles : derrick, antenne, grue, cheminée, colonnes, grande roue)"}, "pierre": {"kind": "ruin", "label": "degrés de pierre (patrimoine : statue, campanile, phare)"}, "beton": {"kind": "wall", "label": "redans de béton (immeubles)"}}, "byShape": {"mast": "passerelle", "wheel": "passerelle", "stack": "passerelle", "rows": "passerelle", "deck": "passerelle", "block": "beton"}}
  },
  "shapes": {
   "block": {"label": "bâtiment plein de `h` mètres"},
@@ -84,7 +84,7 @@
    {"id": "1S.2-bikers-bar", "name": "Bar et atelier de motos", "sub": "Repaire de bikers", "shape": "block", "at": [330, -4], "size": [40, 20], "h": 5, "light": "neon"},
    {"id": "1S.2-caravanes", "name": "Parc de caravanes", "sub": "Parc de caravanes", "shape": "rows", "at": [-340, 60], "size": [82, 44], "h": 3, "cell": [10, 4], "lane": 8, "ground": "sand", "who": "civils, deux dealers, chiens attachés", "play": "Les chiens aboient : alerte de voisinage."},
    {"id": "1S.2-relais", "name": "Relais routier", "sub": "Relais routier et drive-in", "shape": "pad", "at": [40, 340], "size": [120, 60], "ground": "road", "light": "lamps", "point": "transport", "who": "routiers (civils)", "play": "Les camions en marche servent de transport."},
-   {"id": "1S.2-ecran", "name": "Écran géant du drive-in", "sub": "Relais routier et drive-in", "shape": "block", "at": [40, 390], "size": [30, 4], "h": 14, "stair": 0, "light": "screen", "point": "viewpoint"}
+   {"id": "1S.2-ecran", "name": "Écran géant du drive-in", "sub": "Relais routier et drive-in", "shape": "block", "at": [40, 390], "size": [30, 4], "h": 14, "stair": 0, "stairLook": "passerelle", "light": "screen", "point": "viewpoint"}
   ]},
   "1S.3": {"island": "redmesa", "role": "generic", "summary": "Dustwater, ville de l’Ouest : rue principale à toits plats, bureau du shérif, gare de minerai, cité ouvrière et ville fantôme.", "props": ["abreuvoirs", "tonneaux", "chariots", "wagons de minerai"], "places": [
    {"id": "1S.3-rue", "name": "Rue principale", "sub": "Rue principale", "shape": "rows", "at": [0, 0], "size": [184, 40], "h": 7, "cell": [16, 14], "lane": 12, "ground": "sand", "light": "lamps", "who": "civils, adjoints", "play": "Toits plats reliés, balcons : terrain urbain bas et horizontal."},
@@ -153,7 +153,8 @@
    {"id": "3.2-conduite", "name": "Conduite de vapeur", "sub": "Champ de forage", "shape": "deck", "at": [-470, 60], "size": [4, 180], "h": 4, "stair": 90, "rise": 2, "play": "On marche dessus, à 4 m, au-dessus des gardes ; la vapeur couvre la chaleur du corps."},
    {"id": "3.2-fumerolles", "name": "Champ de fumerolles", "sub": "Champ de forage", "shape": "scatter", "at": [-560, -40], "size": [60, 40], "h": 2, "density": 0.12, "ground": "mud"},
    {"id": "3.2-baraques", "name": "Baraquements des foreurs", "sub": "Champ de forage", "shape": "rows", "at": [-540, 260], "size": [40, 26], "h": 3, "cell": [8, 6], "lane": 4, "ground": "mud", "light": "windows", "who": "foreurs (civils), gardes privés"},
-   {"id": "3.2-vasques", "name": "Vasques de soufre", "sub": "Champ de forage", "shape": "pool", "at": [-300, 390], "size": [60, 40], "play": "Eau chaude et soufre : l’odeur du chasseur s’y perd."}
+   {"id": "3.2-vasques", "name": "Vasques de soufre", "sub": "Champ de forage", "shape": "pool", "at": [-300, 390], "size": [60, 40], "play": "Eau chaude et soufre : l’odeur du chasseur s’y perd."},
+   {"id": "3.2-tours-passerelle", "name": "Passerelle de la tour de refroidissement ouest", "sub": "Centrale géothermique", "shape": "marker", "at": [81, -139], "size": [42, 42], "h": 24, "stair": 0, "stairLook": "passerelle", "existing": true, "play": "Lot AN : la volée qui monte au bord de la tour ouest (24 m), bâtie par le lieu ; seuls ses paliers sont posés."}
   ]},
   "3.3": {"island": "ember", "role": "plan", "summary": "Le bassin du Vieux Port, tout en mer : le caboteur à quai et son mât de charge, le ponton flottant des caseyeurs et leur barge, la vedette du port et le feu d’entrée.", "props": ["casiers", "bouées", "aussières"],
    "note": "Lot AG : aucun lieu de terre (la terre gardée autour de l’ancre ne s’élargit pas, le bassin reste ouvert). Tout est en mer, hors des appontements, des bateaux à quai et des rochers que le lieu nommé dessine. Une zone qui porte un lieu en mer est posée au niveau de la mer par le générateur : le Vieux Port descend de la terrasse de son ancre jusqu’à ses pontons.", "places": [
@@ -199,7 +200,7 @@
   "4.5": {"island": "calder", "role": "generic", "summary": "Uptown : le musée d’histoire, l’université et son campanile, des immeubles d’appartements à escaliers de secours.", "props": ["statues", "arceaux à vélos", "bancs"], "places": [
    {"id": "4.5-musee", "name": "Musée d’histoire", "sub": "Immeubles et musées", "shape": "block", "at": [-80, -70], "size": [90, 50], "h": 20, "who": "sécurité, civils", "play": "Fermé la nuit."},
    {"id": "4.5-universite", "name": "Université de Calder", "sub": "Immeubles et musées", "shape": "rows", "at": [90, -60], "size": [120, 80], "h": 16, "cell": [50, 30], "lane": 20},
-   {"id": "4.5-campanile", "name": "Campanile de l’université", "sub": "Immeubles et musées", "shape": "mast", "at": [90, 10], "size": [14, 14], "h": 48, "stair": 0, "ground": "road", "light": "floodlit", "point": "viewpoint"},
+   {"id": "4.5-campanile", "name": "Campanile de l’université", "sub": "Immeubles et musées", "shape": "mast", "at": [90, 10], "size": [14, 14], "h": 48, "stair": 0, "stairLook": "pierre", "ground": "road", "light": "floodlit", "point": "viewpoint"},
    {"id": "4.5-appartements", "name": "Immeubles d’appartements", "sub": "Appartements visitables", "shape": "rows", "at": [-60, 80], "size": [130, 54], "h": 30, "cell": [30, 22], "lane": 10, "ground": "road", "light": "windows", "point": "prime", "who": "habitants (civils) ; une cible", "play": "Approche par l’escalier de secours."}
   ]},
   "4.6": {"island": "calder", "role": "generic", "summary": "The Heights : immeubles de brique aux toits continus, terrains de basket, la tour du gang, le ring en sous-sol et le toit-refuge.", "props": ["paniers de basket", "bouches d’incendie", "fresques"], "places": [
@@ -321,7 +322,8 @@
    {"id": "7.4-maison", "name": "Maison du gardien", "sub": "Phare", "shape": "block", "at": [-140, 30], "size": [12, 9], "h": 5, "light": "windows"},
    {"id": "7.4-remise", "name": "Remise à bateaux", "sub": "Phare", "shape": "block", "at": [-140, -30], "size": [10, 6], "h": 3.5},
    {"id": "7.4-potager", "name": "Potager", "sub": "Phare", "shape": "field", "at": [-170, 30], "size": [14, 10]},
-   {"id": "7.4-ponton", "name": "Ponton du phare", "sub": "Phare", "shape": "deck", "at": [20, -150], "size": [4, 40], "sea": true, "point": "transport"}
+   {"id": "7.4-ponton", "name": "Ponton du phare", "sub": "Phare", "shape": "deck", "at": [20, -150], "size": [4, 40], "sea": true, "point": "transport"},
+   {"id": "7.4-phare-degres", "name": "Degrés du phare", "sub": "Phare", "shape": "marker", "at": [1, 1], "size": [14, 14], "h": 33, "stair": 270, "stairLook": "pierre", "existing": true, "play": "Lot AN : les degrés de pierre qui montent à la galerie du phare (33 m), bâti par le lieu ; seuls ses paliers sont posés."}
   ]},
   "8.1": {"island": "halcyon-cay", "role": "empty", "summary": "Autour du parc muré du manoir : le poste du portail et son chenil, les pavillons d’invités, le belvédère de la butte, la corniche nord et son sentier, les terrasses du verger.", "props": ["statues", "fontaines", "caméras"],
    "note": "Lot AC : tout se tient hors du lieu nommé (à plus de 520 m de l’ancre) ; le portail du parc s’ouvre à l’ouest, vers l’embarcadère.", "places": [
@@ -553,7 +555,7 @@
   ]},
   "NV.1": {"island": "navigator", "name": "Îlot du Navigateur", "at": [10.5, 6.85], "role": "islet", "summary": "La statue du Navigateur sur son esplanade, le petit musée, le kiosque et le débarcadère des navettes.", "props": ["bancs", "longues-vues", "drapeaux"],
    "people": {"day": {"touriste": 4, "photographe": 1, "commercant": 1}, "night": {}, "perCell": 0.5}, "places": [
-   {"id": "NV.1-statue", "name": "Statue du Navigateur", "sub": "Îlot du Navigateur", "shape": "mast", "at": [0, 0], "size": [24, 24], "h": 30, "stair": 0, "ground": "road", "light": "floodlit", "point": "viewpoint", "who": "touristes (civils)", "play": "Point de vue sur la baie de Calder."},
+   {"id": "NV.1-statue", "name": "Statue du Navigateur", "sub": "Îlot du Navigateur", "shape": "mast", "at": [0, 0], "size": [24, 24], "h": 30, "stair": 0, "stairLook": "pierre", "ground": "road", "light": "floodlit", "point": "viewpoint", "who": "touristes (civils)", "play": "Point de vue sur la baie de Calder."},
    {"id": "NV.1-esplanade", "name": "Esplanade", "sub": "Îlot du Navigateur", "shape": "pad", "at": [0, 50], "size": [60, 60], "ground": "road", "light": "lamps"},
    {"id": "NV.1-musee", "name": "Petit musée", "sub": "Îlot du Navigateur", "shape": "block", "at": [-60, 40], "size": [24, 16], "h": 6, "light": "windows", "point": "cache"},
    {"id": "NV.1-kiosque", "name": "Kiosque", "sub": "Îlot du Navigateur", "shape": "block", "at": [50, 10], "size": [6, 6], "h": 3},

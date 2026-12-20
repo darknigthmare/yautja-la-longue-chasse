@@ -23,13 +23,15 @@ const worldOf = bible => F.createArchipelagoWorldV1(SOURCE, 400, LIVING, undefin
 /** Les lieux qui reçoivent une volée de paliers, et le perchoir de la grille que chacun porte. */
 const STAIRS = {'1N.4-roue': '1N.4-roue', '1N.6-grue-ouest': '1N.6-grue-ouest', '1S.1-antenne': '1S.1-antenne', '1S.2-ecran': '1S.2-ecran', '3.2-forage': '3.2-forage',
   '3.2-conduite': 'em-conduite', '4.1-hale': '4.1-hale', '4.5-campanile': '4.5-campanile', '4.6-refuge': 'ca-refuge', '5.3-cheminee-grande': '5.3-cheminee-grande',
-  '5.4-cheminee-vieille': '5.4-cheminee-vieille', '12.3-colonnes': '12.3-colonnes', 'NV.1-statue': 'NV.1-statue', 'BR.1-balise': 'BR.1-balise'};
+  '5.4-cheminee-vieille': '5.4-cheminee-vieille', '12.3-colonnes': '12.3-colonnes', 'NV.1-statue': 'NV.1-statue', 'BR.1-balise': 'BR.1-balise',
+  // Lot AN : deux volées posées par-dessus un lieu nommé du générateur (lieu `existing` muni de `stair`).
+  '3.2-tours-passerelle': 'em-tours', '7.4-phare-degres': 'hl-phare'};
 /** Les perchoirs que le lot laisse sans accès : bâtis par un lieu nommé du générateur, pas par un lieu de la bible (limite écrite au document). */
-const STILL_CLOSED = ['hp-tour', 'em-tours', 'eb-parking', 'hl-phare', 'sh-phare'];
+const STILL_CLOSED = ['hp-tour', 'eb-parking', 'sh-phare']; // lot AN : `em-tours` et `hl-phare` ont reçu leur volée
 /** Les sorties déplacées du toit d’un bâtiment au sol : nouveau repère → bâtiment d’avant. */
 const EXITS = {'4.3-parvis': '4.3-arena', '5.3-cour': '5.3-camions'};
 /** Résumé de l’audit attendu après le lot (mesuré le 20 décembre 2026). */
-const EXPECTED = {perchoirs: {total: 112, proceduraux: 51, mesures: 61, tenables: 61}, acces: {'à pied': 11, saut: 6, escalade: 39, aucun: 5},
+const EXPECTED = {perchoirs: {total: 112, proceduraux: 51, mesures: 61, tenables: 61}, acces: {'à pied': 11, saut: 6, escalade: 41, aucun: 3}, // lot AN : 39 → 41, 5 → 3
   traversees: {total: 49, surUneZone: 22, relie: {'à pied': 12, escalade: 11, saut: 1, nage: 3}}, extraction: {total: 38, acces: {'à pied': 37, saut: 1}, sansSol: []}};
 
 /** La bible telle que le lot AJ l’a laissée, reconstruite depuis les données d’aujourd’hui. */
@@ -63,7 +65,7 @@ const landingsOf = place => [...tilesOf(place)].filter(([key]) => F.islesBibleSt
 const beside = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === TILE;
 
 test('option `stair` : sans elle le lieu est inchangé ; avec elle, une volée de paliers gravissables descend du sommet au pied', () => {
-  assert.deepEqual(F.ISLES_BIBLE_STAIR_DEFAULT_V1, STAIR, 'les valeurs par défaut du code sont celles des données');
+  assert.deepEqual(F.ISLES_BIBLE_STAIR_DEFAULT_V1, {riseMeters: STAIR.riseMeters, kind: STAIR.kind}, 'les valeurs par défaut du code sont celles des données');
   assert.ok(STAIR.riseMeters <= MOVE.climbMaxHeight && MOVE.climbable.includes(STAIR.kind), 'un palier se gravit d’un seul tenant, sur un genre gravissable');
   const shapes = [{shape: 'mast', size: [24, 24], h: 50, ground: 'sand'}, {shape: 'wheel', size: [44, 44], h: 40, ground: 'road'}, {shape: 'stack', size: [30, 30], h: 120},
     {shape: 'block', size: [44, 44], h: 310}, {shape: 'block', size: [26, 20], h: 30}, {shape: 'block', size: [30, 4], h: 14}, {shape: 'rows', size: [54, 6], h: 30, cell: [6, 6], lane: 6, ground: 'road'}];
@@ -76,7 +78,8 @@ test('option `stair` : sans elle le lieu est inchangé ; avec elle, une volée d
     // Hors de la volée, rien ne change.
     const keys = new Set(landings.map(([u, v]) => u + ',' + v));
     for (const [key, tile] of tiles) if (!keys.has(key)) assert.deepEqual(tile, before.get(key), tag + ' ' + key);
-    for (const [u, v] of landings) assert.equal(tiles.get(u + ',' + v).kind, STAIR.kind, tag);
+    // Lot AN : le genre d’un palier est celui de l’habillage de la volée (`rules.stair.looks`).
+    for (const [u, v] of landings) assert.equal(tiles.get(u + ',' + v).kind, F.islesBibleStairLookV1(place, BIBLE.rules).kind, tag);
     // Le plus haut palier touche une tuile du sommet, à un palier sous lui.
     const heights = [...new Set(landings.map(item => item[2]))];
     assert.equal(heights[0], base.h - STAIR.riseMeters, tag + ' : premier palier');
