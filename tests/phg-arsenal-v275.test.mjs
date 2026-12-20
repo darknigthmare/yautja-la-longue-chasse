@@ -182,3 +182,40 @@ test("Wrist Launcher consumes a bounded reserve and both burning weapons cannot 
   assert.deepEqual(m.tickWeaponBurnV275(saved, 1, true), { state: null, damage: 0, pulses: 0 });
   assert.equal(m.isWeaponBurnSnapshotV275({ ...saved, pulseRemainingSeconds: 0 }), false);
 });
+
+test("burn pulses survive fractional frame boundaries and checkpoint reloads", () => {
+  for (const [weapon, model, contact, expected, damage] of [
+    ["wrist-cannon", "city-wrist-launcher-phg", "projectile", 8, 2],
+    ["sword", "father-yautja-sword-phg", "blade", 5, 2.5],
+  ]) {
+    let effect = m.applyWeaponBurnV275(null, weapon, model, contact);
+    for (let frame = 0; frame < 24; frame++) effect = m.tickWeaponBurnV275(effect, 0.02).state;
+    const early = m.tickWeaponBurnV275(effect, 0.019999);
+    assert.equal(early.pulses, 0);
+    assert.equal(early.state.pulseRemainingSeconds, 0.000001);
+    const first = m.tickWeaponBurnV275(effect, 0.0199998);
+    assert.equal(first.pulses, 1);
+    assert.equal(first.damage, damage);
+    const saved = JSON.parse(JSON.stringify(first.state));
+    assert.ok(m.isWeaponBurnSnapshotV275(saved));
+    assert.equal(saved.pulseRemainingSeconds, 0.5);
+    const rest = m.tickWeaponBurnV275(saved, 5);
+    assert.equal(rest.pulses + first.pulses, expected);
+    assert.equal(rest.damage + first.damage, expected * damage);
+    assert.equal(rest.state, null);
+  }
+});
+
+test("burn cadence stays on the struck hydra head at 60 Hz", () => {
+  const strike = (prior, head) => m.applyWeaponBurnV275(prior, "wrist-cannon", "city-wrist-launcher-phg", "projectile", head);
+  let wound = strike(null, "morsure");
+  for (let frame = 0; frame < 29; frame++) wound = m.tickWeaponBurnV275(wound, 1 / 60).state;
+  const same = strike(wound, "morsure");
+  const other = strike(wound, "bile");
+  assert.equal(m.tickWeaponBurnV275(same, 1 / 60).damage, 2);
+  assert.equal(other.targetPart, "bile");
+  assert.equal(other.pulseRemainingSeconds, 0.5);
+  assert.equal(m.tickWeaponBurnV275(other, 1 / 60).damage, 0);
+  assert.equal(m.tickWeaponBurnV275(other, 0.5).damage, 2);
+  assert.equal(m.isWeaponBurnSnapshotV275({ ...other, targetPart: ["bile"] }), false);
+});

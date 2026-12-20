@@ -10,7 +10,7 @@
  *   lies beyond it (another kind of zone, forest, open land or beach).
  * Pure and deterministic.
  */
-import type {IslesPropKindV1, IslesPropRulesV1, IslesPropSetV1} from "./islesPropsV1";
+import {ISLES_CAR_PARK_ROWS_V1, type IslesPropKindV1, type IslesPropRulesV1, type IslesPropSetV1} from "./islesPropsV1";
 
 /** A real measure: its bounds and where they come from. */
 export interface IslesLieuxMondeMesureV1 { min: number; max: number; why: string }
@@ -85,6 +85,25 @@ export interface IslesLieuxMondeLisieresV1 {
 }
 /** Dunes between the beach and a land of trees. */
 export interface IslesLieuxMondeRivageV1 { plageTuiles: number; dunesTuiles: number; sol: string; buissons: number; reliefMax: number; why?: string }
+/**
+ * Layout of a marked car park (mark 5), repeated every `rangees` tiles from north to south (ISLES-FINITIONS-MONDE). A bay is
+ * one tile wide; it is painted from the middle of the row before `voitureRang` to the middle of the row after it, where the
+ * vehicle stands. Lamps stand on `lampeRang`; `planteRang` is a planted strip with one of `plantes` every `plantePas` tiles.
+ */
+export interface IslesLieuxMondeParkingPlanV1 {
+  rangees: number; voitureRang: number; lampeRang: number;
+  planteRang?: number; plantePas?: number; plantes?: IslesPropKindV1[];
+  /** Share of the bays with a vehicle in them. */
+  occupation: number;
+  why?: string;
+}
+/** What a row of a car park is: the end of a bay (painted half), the row of the vehicles, the aisle, its lamps or the planted strip. */
+export type IslesLieuxMondeParkingRoleV1 = "bout" | "voiture" | "allee" | "lampe" | "plante";
+/** The layout of the car parks before ISLES-FINITIONS-MONDE (ISLES-VIE-B): rows of four tiles, 16 m² a bay. Kept for a world
+ * built without the data of the places and the world. */
+export const ISLES_LIEUX_MONDE_PARKING_LEGACY_V1: IslesLieuxMondeParkingPlanV1 = {rangees: ISLES_CAR_PARK_ROWS_V1, voitureRang: 1, lampeRang: ISLES_CAR_PARK_ROWS_V1 - 1, occupation: 0.55};
+/** Road vehicles: which road type each transport follows and how close its side may come to the edge of the carriageway. */
+export interface IslesLieuxMondeVehiculesV1 { margeBord: number; chaussee: Record<string, string>; defaut: string; why?: string }
 /** The rules the archipelago generator reads (`monde` of the living world). */
 export interface IslesLieuxMondeRulesV1 {
   tileMeters: number;
@@ -92,12 +111,15 @@ export interface IslesLieuxMondeRulesV1 {
   places: IslesLieuxMondePlacesV1;
   lisieres: IslesLieuxMondeLisieresV1;
   rivages: Record<string, IslesLieuxMondeRivageV1>;
+  /** Layout of the marked car parks (the legacy one when left out). */
+  parkingPlan?: IslesLieuxMondeParkingPlanV1;
 }
 /** The data file. */
 export interface IslesLieuxMondeV1 extends IslesLieuxMondeRulesV1 {
   mesures: Record<string, IslesLieuxMondeMesureV1>;
   iles: Record<string, IslesPropSetV1 & {why?: string}>;
-  parkings: {stamps: string[]; why?: string};
+  parkings: {stamps: string[]; plan?: IslesLieuxMondeParkingPlanV1; why?: string};
+  vehicules?: IslesLieuxMondeVehiculesV1;
 }
 
 /**
@@ -107,7 +129,8 @@ export interface IslesLieuxMondeV1 extends IslesLieuxMondeRulesV1 {
  */
 export function islesLieuxMondeLivingV1<T>(living: T, data: IslesLieuxMondeV1): T {
   const source = living as unknown as {props?: IslesPropRulesV1};
-  const monde: IslesLieuxMondeRulesV1 = {tileMeters: data.tileMeters, chaussees: data.chaussees, places: data.places, lisieres: data.lisieres, rivages: data.rivages};
+  const monde: IslesLieuxMondeRulesV1 = {tileMeters: data.tileMeters, chaussees: data.chaussees, places: data.places, lisieres: data.lisieres, rivages: data.rivages,
+    ...(data.parkings.plan ? {parkingPlan: data.parkings.plan} : {})};
   if (!source.props) return {...living, monde} as T;
   const islands = {...source.props.islands};
   for (const [id, set] of Object.entries(data.iles)) {
@@ -189,4 +212,44 @@ export function islesLieuxMondeLisiereV1(rules: IslesLieuxMondeLisieresV1, stamp
   if (rule.arbresA && ring === rule.arbresA && hash(tx, tz, seed + 11) < (rule.arbresDensite ?? 1)) return {arbre: true};
   if (rule.sol && ring <= (rule.solTuiles ?? 0)) return {sol: rule.sol};
   return null;
+}
+
+/** Row `tz` of a car park laid out by `plan`: its index in the module and what it is (ISLES-FINITIONS-MONDE). Shared by the
+ * generator (where vehicles, lamps and plants stand) and the scene (the painted bays). */
+export function islesLieuxMondeParkingRowV1(plan: IslesLieuxMondeParkingPlanV1, tz: number): {rang: number; role: IslesLieuxMondeParkingRoleV1} {
+  const n = Math.max(3, Math.floor(plan.rangees)), rang = ((tz % n) + n) % n, car = plan.voitureRang;
+  const role: IslesLieuxMondeParkingRoleV1 = rang === car ? "voiture" : rang === car - 1 || rang === car + 1 ? "bout"
+    : rang === plan.planteRang ? "plante" : rang === plan.lampeRang ? "lampe" : "allee";
+  return {rang, role};
+}
+
+/** Square metres of yard per bay of a plan, aisles and planted strip included (one bay per tile of the row of the vehicles). */
+export function islesLieuxMondeParkingAreaV1(plan: IslesLieuxMondeParkingPlanV1, tileMeters: number): number {
+  return plan.rangees * tileMeters * tileMeters;
+}
+
+/** The plant of the planted strip of a car park on column `tx`, or null between two plants. */
+export function islesLieuxMondeParkingPlantV1(plan: IslesLieuxMondeParkingPlanV1, tx: number, tz: number): IslesPropKindV1 | null {
+  const step = plan.plantePas ?? 0, list = plan.plantes ?? [];
+  if (!(step > 0) || !list.length || ((tx % step) + step) % step !== 0) return null;
+  return list[(((Math.floor(tx / step) + Math.floor(tz / plan.rangees)) % list.length) + list.length) % list.length];
+}
+
+/**
+ * How far right of the middle of its road each road transport rides (metres, by kind): the middle of its half of the
+ * carriageway, but never so far that its side passes the edge of the carriageway less `margeBord`. `transports` gives the
+ * width of each kind; a kind with no carriageway in the data is left out (the default of islesTransportV1 applies).
+ */
+export function islesLieuxMondeKeepRightV1(data: Pick<IslesLieuxMondeV1, "tileMeters" | "chaussees" | "vehicules">,
+  transports: Record<string, {class: string; width?: number}>): Record<string, number> {
+  const out: Record<string, number> = {}, v = data.vehicules;
+  if (!v) return out;
+  for (const [kind, spec] of Object.entries(transports)) {
+    if (spec.class !== "route") continue;
+    const road = data.chaussees[v.chaussee[kind] ?? v.defaut];
+    if (!road) continue;
+    const half = road.demiLargeur * data.tileMeters, width = spec.width ?? 2;
+    out[kind] = Math.round(Math.max(0, Math.min(half / 2, half - width / 2 - v.margeBord)) * 1000) / 1000;
+  }
+  return out;
 }

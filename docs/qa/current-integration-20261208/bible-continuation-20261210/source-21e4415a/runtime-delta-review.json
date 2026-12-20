@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "21e4415a5ec015c9eeafd2580fecdc6c2c71434a",
+  "sourceTree": "e3085bef54a498b2554042aac7a93ca483d64082",
+  "checkedRuntimeFiles": 7,
+  "unchanged": 9333,
+  "changed": {
+    "app/dev/client.tsx": {
+      "gitBlob": "9672232bd51f106dc6f8135bc8a8ae82203a9829",
+      "bytes": 14640,
+      "sha256": "d01e16b5020c2a79c054afb626577a042dfb68884d1e4b79f2a921894a4c2704"
+    },
+    "app/game/fps/fpsBiomaskHudV1.ts": {
+      "gitBlob": "8ee4e0e487f066bbac11160eeca5d4d1011c0af0",
+      "bytes": 25756,
+      "sha256": "8ff182c9d8a3ee6394f13a22512299c38950142b5b7953cf62d815f28e07aba0"
+    },
+    "app/game/hunterRig.ts": {
+      "gitBlob": "a4b4ea2ec17bda38c3de60711ae7e0d629a447c9",
+      "bytes": 22708,
+      "sha256": "18e5f93043f2311183f6e270b6db18de0c51c0631ae3945920f3c7d8391a017f"
+    },
+    "app/rig-lab/RigLabClient.tsx": {
+      "gitBlob": "1ab6f6a9e9eebaaa2e58248f3965d38a3a27240c",
+      "bytes": 11596,
+      "sha256": "7904a34515159999a90cff715b6010a890defdce411cb559124c015dec6a73cf"
+    }
+  },
+  "added": {
+    "app/game/fps/fpsBiomaskProfilesV1.ts": {
+      "gitBlob": "d0e31d6bb5adc99565b846fda33765242ff53742",
+      "bytes": 8399,
+      "sha256": "2c0866c93a4f4dbf8169bd6e11d383d487150f62ecde5843c5746fb1869c28cf"
+    },
+    "app/game/fps/fpsBiomaskShapeDataV1.json": {
+      "gitBlob": "4eebdb8a0249af36737014968e6e1f4fb482864f",
+      "bytes": 49755,
+      "sha256": "a113fc10582230070ee6a8ebc09e1319e05acff1c9b52ef691122d36ccf16a29"
+    },
+    "app/game/hunterCasterKinematicsV1.ts": {
+      "gitBlob": "3f87a65692dd1df94912cc26f97913bd628196fb",
+      "bytes": 3860,
+      "sha256": "6bfebd0f7e5c384fa6bfb20c8b8f5cb0ab2481d1c4f10ac47ca3591202ef2e3b"
+    }
+  },
+  "removed": 0
+}

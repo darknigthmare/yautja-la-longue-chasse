@@ -16,6 +16,7 @@
   {"id": "solana-citerne", "island": "solana", "zone": "11.4", "name": "La citerne antique sous les ruines", "ship": true},
   {"id": "frost-baleiniere", "island": "frost-isle", "zone": "13.1", "name": "La baleinière échouée", "ship": true},
   {"id": "grayhaven-station", "island": "grayhaven", "zone": "1N.5", "name": "La cave de la station-service", "ship": true},
+  {"id": "halcyon-aven", "island": "halcyon-cay", "zone": "8.3", "name": "L’aven sous le figuier de la jungle privée", "ship": false},
   {"id": "petite-ember-cratere", "island": "little-ember", "zone": "PE.1", "name": "L’abri sous roche du cratère de Petite Ember", "ship": true},
   {"id": "nihon-poudriere", "island": "nihon", "zone": "15.5", "name": "La poudrière de Kurojō", "ship": true}
  ],

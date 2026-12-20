@@ -3,7 +3,7 @@ import {test} from "node:test";
 import {build} from "esbuild";
 import * as THREE from "three";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
-import {createIslesModelCacheV270, createIslesRenderResourcesV270} from "../app/game/isles/islesRenderResourcesV270.ts";
+import {createIslesModelCacheV270, loadIslesModelV270, createIslesRenderResourcesV270, isIslesAbortErrorV270} from "../app/game/isles/islesRenderResourcesV270.ts";
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 function deferred() { let resolve; const promise = new Promise(done => { resolve = done; }); return {promise, resolve}; }
@@ -120,6 +120,40 @@ test("a rejected model keeps its fallback and is not fetched repeatedly in the s
   const cache = createIslesModelCacheV270(async () => { loads++; throw Error("unavailable asset"); }, resources);
   assert.equal(await cache.bind("missing", undefined, entity, () => assert.fail("failed asset attached")), false);
   assert.equal(await cache.load("missing"), null); assert.equal(loads, 1); cache.dispose(); resources.dispose();
+});
+
+const abortError = () => Object.assign(Error("The user aborted a request."), {name: "AbortError"});
+
+test("a disposed model cache releases a late-resolving template and refuses later binds", async () => {
+  const resources = createIslesRenderResourcesV270(), job = deferred(), asset = skinnedAsset("late"), entity = resources.scope();
+  const counts = [asset.geometry, asset.material, asset.texture].map(disposals);
+  const cache = createIslesModelCacheV270(() => job.promise, resources);
+  const pending = cache.bind("late", undefined, entity, () => assert.fail("disposed cache attached")); await flush();
+  cache.dispose(); job.resolve(asset);
+  assert.equal(await pending, false); assert.deepEqual(counts.map(count => count()), [1, 1, 1]);
+  assert.equal(resources.stats().resources, 0, "no live template entries remain");
+  assert.equal(await cache.bind("late", undefined, entity, () => assert.fail("bind after dispose")), false);
+  resources.dispose();
+});
+
+test("an aborted shared download is retried once for a live cache, then keeps the fallback", async () => {
+  assert.equal(isIslesAbortErrorV270(abortError()), true); assert.equal(isIslesAbortErrorV270(Error("404")), false); assert.equal(isIslesAbortErrorV270(null), false);
+  const resources = createIslesRenderResourcesV270(), entity = resources.scope(), asset = skinnedAsset("cerf"); let loads = 0, attached = 0;
+  const cache = createIslesModelCacheV270(async () => { if (loads++ === 0) throw abortError(); return asset; }, resources);
+  assert.equal(await cache.bind("cerf", undefined, entity, got => { assert.equal(got, asset); attached++; }), true);
+  assert.equal(loads, 2); assert.equal(attached, 1);
+  let stubborn = 0; const always = createIslesModelCacheV270(async () => { stubborn++; throw abortError(); }, resources);
+  assert.equal(await always.bind("cerf", undefined, entity, () => assert.fail("aborted asset attached")), false); assert.equal(stubborn, 2);
+  let missing = 0; const notFound = createIslesModelCacheV270(async () => { missing++; throw Error("404"); }, resources);
+  assert.equal(await notFound.load("gone"), null); assert.equal(missing, 1, "ordinary failures are not retried");
+  cache.dispose(); always.dispose(); notFound.dispose(); resources.dispose();
+});
+
+test("an abort observed after the cache closes does not relaunch the download", async () => {
+  const resources = createIslesRenderResourcesV270(), job = deferred(); let loads = 0;
+  const cache = createIslesModelCacheV270(() => { loads++; return job.promise.then(() => { throw abortError(); }); }, resources);
+  const pending = cache.load("cerf"); await flush(); cache.dispose(); job.resolve();
+  assert.equal(await pending, null); assert.equal(loads, 1); resources.dispose();
 });
 
 // Execute the production scene with real Three scene graphs, materials, geometry,
@@ -297,7 +331,7 @@ test("production async model replacement releases material arrays, skeletons and
   scene.dispose(); assert.equal(sharedGeometryCount(), 1); assert.equal(textureCount(), 1); assert.equal(scene.stats().resources.resources, 0);
 });
 
-test("production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes", async () => {
+test("production scene disposal closes shadow targets once, leaves shared downloads running, and rejects late decodes", async () => {
   const body = deferred(), run = deferred(), asset = skinnedAsset("body"), running = skinnedAsset("run");
   const {scene, renderer, manager} = fixture({models: {actor: {url: "body", runUrl: "run"}}}, url => url === "body" ? body.promise : run.promise);
   scene.render(state([entity("npc", "npc", {model: "actor"})])); await flush();
@@ -305,7 +339,7 @@ test("production scene disposal closes shadow targets once, aborts its private l
   sun.shadow.map = shadowMap; sun.shadow.mapPass = shadowPass;
   const shadowCount = disposals(shadowMap), passCount = disposals(shadowPass), geometryCount = disposals(asset.geometry), textureCount = disposals(asset.texture), boneCount = disposals(running.mesh.skeleton.boneTexture);
   const privateSignal = manager.abortController.signal, globalSignal = THREE.DefaultLoadingManager.abortController.signal, renderCalls = renderer.info.render.calls;
-  scene.dispose(); scene.dispose(); assert.equal(privateSignal.aborted, true); assert.equal(globalSignal.aborted, false);
+  scene.dispose(); scene.dispose(); assert.equal(privateSignal.aborted, false); assert.equal(globalSignal.aborted, false);
   assert.equal(shadowCount(), 1); assert.equal(passCount(), 1); assert.equal(renderer.disposals, 1); assert.equal(scene.stats().resources.closed, true); assert.equal(scene.stats().resources.resources, 0);
   body.resolve(asset); run.resolve(running); await flush();
   assert.equal(geometryCount(), 1); assert.equal(textureCount(), 1); assert.equal(boneCount(), 1); assert.equal(scene.stats().modelsReady, 0); assert.equal(scene.stats().resources.resources, 0);
@@ -389,4 +423,29 @@ test("native optics upload only when sampled and refresh on every return to refr
   scene.render({...state(actors(true,9)),seconds:9,vision:'normal'});
   assert.deepEqual(optical.map(texture=>texture.version),initialOptical.map(value=>value+3));
   scene.dispose();assert.equal(scene.stats().resources.resources,0);
+});
+
+test("Isles wildlife consumes the complete binary body and rejects broken local models before parsing", async () => {
+  const path = "/game/isles/models/cerf.glb";
+  const bytes = new Uint8Array([0x67,0x6c,0x54,0x46, 2,0,0,0, 24,0,0,0, 4,0,0,0, 0x4a,0x53,0x4f,0x4e, 123,125,32,32]);
+  let parses = 0;
+  const loader = {
+    async parseAsync(buffer, directory) {
+      parses++;
+      assert.equal(directory, "/game/isles/models/");
+      assert.deepEqual(new Uint8Array(buffer), bytes);
+      return "parsed";
+    },
+    async loadAsync(url) { assert.equal(url,"alternate"); return "alternate"; },
+  };
+  assert.equal(await loadIslesModelV270("alternate",loader,assert.fail),"alternate");
+  assert.equal(await loadIslesModelV270(path,loader,async url => {
+    assert.equal(url,path);
+    return new Response(bytes);
+  }), "parsed");
+  for (const data of [bytes.slice(0,8), bytes.slice(0,22), new Uint8Array(bytes.length)]) {
+    await assert.rejects(loadIslesModelV270(path, loader, async () => new Response(data)), /Invalid GLB/);
+  }
+  await assert.rejects(loadIslesModelV270(path, loader, async () => new Response(null,{status:404})), /404/);
+  assert.equal(parses,1);
 });

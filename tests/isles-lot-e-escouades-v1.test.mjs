@@ -56,7 +56,9 @@ test('IA1 · armed people close together form one squad: the highest rank leads,
   assert.equal(byId(out.people, 'dog').squad, undefined);
   assert.equal(byId(out.people, 'm1').squadRole, 'couverture');
   // A child in the data marked armed by mistake would still be kept out.
-  assert.equal(F.islesSquadEligibleV1(R, {types: {...rules.types, enfant: {...rules.types.enfant, armed: true}}}, person('kid2', 'enfant', 0, 0, {armed: true})), false);
+  assert.equal(F.islesSquadEligibleV1(R, {types: {...rules.types, enfant: {...rules.types.enfant, armed: true}}}, person('kid2', 'enfant', 0, 0, {armed: true})), false);  // Lot AF: a person under a conduct (Le Boucher) hunts alone; without it the same soldier is eligible.
+  assert.equal(F.islesSquadEligibleV1(R, rules, person('m9', 'militaire', 0, 0, {armed: true})), true);
+  assert.equal(F.islesSquadEligibleV1(R, rules, person('m9', 'militaire', 0, 0, {armed: true, conduct: {mode: 'shadow', silent: true}})), false);
 });
 
 test('IA1 · radio: what one member sees reaches the others through the leader after the delay', () => {

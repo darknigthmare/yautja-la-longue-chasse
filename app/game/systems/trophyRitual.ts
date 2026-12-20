@@ -137,6 +137,9 @@ function addMistake(
   };
 }
 
+// Ignore only floating point drift when frames end exactly on a timing boundary.
+const RITUAL_TIME_EPSILON = 1e-9;
+
 export function stepTrophyRitual(
   previous: TrophyRitualState,
   deltaSeconds: number,
@@ -164,7 +167,7 @@ export function stepTrophyRitual(
     previous.readyElapsedSeconds + readyDelta,
   );
   const phase: TrophyRitualPhase =
-    readyElapsedSeconds >= timing.readyDurationSeconds
+    readyElapsedSeconds >= timing.readyDurationSeconds - RITUAL_TIME_EPSILON
       ? "cue"
       : "ready";
   let state: TrophyRitualState = {
@@ -179,7 +182,7 @@ export function stepTrophyRitual(
     return { state, accepted: false, mistakeAdded: false };
   }
 
-  if (state.cueElapsedSeconds > timing.cueTimeoutSeconds) {
+  if (state.cueElapsedSeconds > timing.cueTimeoutSeconds + RITUAL_TIME_EPSILON) {
     state = addMistake(state, "missed");
     return { state, accepted: false, mistakeAdded: true };
   }
@@ -190,11 +193,11 @@ export function stepTrophyRitual(
     state = addMistake(state, "wrong");
     return { state, accepted: false, mistakeAdded: true };
   }
-  if (state.cueElapsedSeconds < timing.earliestHitSeconds) {
+  if (state.cueElapsedSeconds < timing.earliestHitSeconds - RITUAL_TIME_EPSILON) {
     state = addMistake(state, "early");
     return { state, accepted: false, mistakeAdded: true };
   }
-  if (state.cueElapsedSeconds > timing.latestHitSeconds) {
+  if (state.cueElapsedSeconds > timing.latestHitSeconds + RITUAL_TIME_EPSILON) {
     state = addMistake(state, "missed");
     return { state, accepted: false, mistakeAdded: true };
   }

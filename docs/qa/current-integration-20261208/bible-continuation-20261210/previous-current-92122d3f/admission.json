@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "sourceCommit": "92122d3fc2b6e63258f6ed88d050173a5a816938",
+  "sourceTree": "4602c66fa841d61fa1a2e514eb8eff62aab97db2",
+  "incrementalBase": {
+    "admittedSource": "21e4415a5ec015c9eeafd2580fecdc6c2c71434a",
+    "inventoryGitBlob": "4674a78c819cf8489afb55ac202d62affbfabbf3",
+    "changedRows": 12,
+    "unchanged": 9328,
+    "added": 0,
+    "removed": 0
+  },
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "baseCommit": "3c9430ee048d8d31615bb17f1f0901bc01040fc5",
+  "admittedAtUtc": "2026-12-20T13:51:31Z",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9340,
+    "entryBytes": 3621446240,
+    "bytes": 1799481,
+    "gitBlob": "8dc9bdf04294ce321f0e6b7489c74ed4a01515e1",
+    "sha256": "0f549c71f60ce38aa01021a50f95283c77d9404d8dd7febf06f55c221e98250c"
+  },
+  "officialProduction": {
+    "workflowRunId": 50632922315,
+    "jobId": 156235637454,
+    "artifactId": 17369336275,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-92122d3f/generator-receipt.json"
+  },
+  "independentReview": "root-review.json",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-21e4415a/",
+  "sourceChanges": "Voice fallback cues, original music and capsule sounds, selectable challenge sectors, matched amber cave duels and measured developer dashboard.",
+  "publicationChanges": "Review, inventory and branch ancestry report only. No change to reviewed runtime inputs.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}

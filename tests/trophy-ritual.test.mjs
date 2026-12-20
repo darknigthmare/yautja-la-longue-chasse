@@ -245,3 +245,25 @@ test("HuntCanvas carries and extracts the acquired trophy identity", async () =>
   assert.match(source, /\/game\/sprites\/v6\/masks-trophies-atlas\.png/);
   assert.match(source, /\/game\/sprites\/v6\/ranks-lasers-atlas\.png/);
 });
+
+test("rite timing boundaries do not depend on frame rate", async () => {
+  const r = await ritualPromise;
+  for (const [mode, edge] of [["normal", .18], ["normal", .84], ["generous", .36], ["generous", 1.68], ["unlimited", 0]]) {
+    const total = r.TROPHY_RITUAL_TIMING.readyDurationSeconds + edge;
+    for (const hz of [0, 50, 100, 150, 200]) {
+      let state = r.createTrophyRitual("edge", 3);
+      const steps = hz ? Math.round(total * hz) : 1;
+      const dt = hz ? 1 / hz : total;
+      for (let i = 1; i < steps; i++) state = r.stepTrophyRitual(state, dt, null, mode).state;
+      const hit = r.stepTrophyRitual(state, dt, state.sequence[0], mode);
+      assert.ok(hit.accepted && !hit.mistakeAdded, [mode, edge, hz].join(" "));
+    }
+  }
+  const start = r.createTrophyRitual("edge");
+  const cue = r.stepTrophyRitual(start, 1.8, null).state;
+  for (const [time, result] of [[.179999, "early"], [.840001, "missed"]]) {
+    assert.equal(r.stepTrophyRitual(cue, time, cue.sequence[0]).state.feedback, result);
+  }
+  assert.equal(r.stepTrophyRitual(start, 1.8 + 1.08, null).mistakeAdded, false);
+  assert.equal(r.stepTrophyRitual(cue, 1.080001, null).mistakeAdded, true);
+});

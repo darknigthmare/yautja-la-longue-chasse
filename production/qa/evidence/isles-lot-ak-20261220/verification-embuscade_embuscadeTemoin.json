@@ -1,0 +1,370 @@
+{
+  "story": "ISLES-LOT-AK",
+  "startedAt": "2026-12-20T00:30:13.823Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "embuscade": {
+      "shots": [
+        "2-embuscade-perchoir.jpg",
+        "2-embuscade-frappe.jpg"
+      ],
+      "checks": {
+        "perchoirTenu": true,
+        "bondJoue": true,
+        "proieTouchee": true,
+        "ligneEmbuscade": true,
+        "dansLeDelai": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place (dépose près du perchoir, puis sur le perchoir si la montée aux touches échoue)",
+        "calm (avant l’attente)",
+        "grille (lecture)",
+        "people (lecture)",
+        "actor (lecture)"
+      ],
+      "tries": [
+        {
+          "perch": "hc-toits",
+          "ecrit": 12,
+          "axes": {
+            "w": {
+              "x": -0.7071067811865475,
+              "z": -0.7071067811865475
+            },
+            "d": {
+              "x": 0.7071067811865475,
+              "z": -0.7071067811865475
+            }
+          },
+          "apresMontee": {
+            "x": 24780.582744955034,
+            "y": 84,
+            "z": 39348.115588130815,
+            "facing": -2.356194490192345,
+            "grounded": true,
+            "climbing": false,
+            "cloaked": false
+          },
+          "monteAuxTouches": true,
+          "perchoir": {
+            "id": "hc-toits",
+            "hauteur": 15
+          },
+          "ligne": "Bio-mask · alarme · Caméras du portail, reliées à la salle de contrôle du manoir · être vu ici monte l’alerte de 1",
+          "cloaked": true,
+          "attente": [
+            {
+              "t": 0,
+              "armes": 15,
+              "plusProche": 16.7,
+              "voient": 0
+            }
+          ],
+          "attenduSecondes": 0,
+          "target": {
+            "id": "386:614:d:0:0",
+            "type": "garde-prive",
+            "label": "garde de sécurité privée",
+            "d": 36.2,
+            "seeing": false,
+            "state": "idle",
+            "health01": 1,
+            "y": 72,
+            "dx": -27,
+            "dz": -24
+          },
+          "gardes": [
+            {
+              "d": 36.2,
+              "y": 72,
+              "dx": -27,
+              "dz": -24,
+              "voit": false
+            },
+            {
+              "d": 38.6,
+              "y": 70,
+              "dx": 41,
+              "dz": 6,
+              "voit": false
+            },
+            {
+              "d": 66.2,
+              "y": 69,
+              "dx": 58,
+              "dz": -42,
+              "voit": false
+            },
+            {
+              "d": 69.4,
+              "y": 69,
+              "dx": 47,
+              "dz": -59,
+              "voit": false
+            },
+            {
+              "d": 104.3,
+              "y": 66,
+              "dx": 106,
+              "dz": -24,
+              "voit": false
+            },
+            {
+              "d": 107.9,
+              "y": 67,
+              "dx": -101,
+              "dz": -31,
+              "voit": false
+            },
+            {
+              "d": 115.5,
+              "y": 66,
+              "dx": 115,
+              "dz": -35,
+              "voit": false
+            },
+            {
+              "d": 116.9,
+              "y": 66.5,
+              "dx": -110,
+              "dz": -31,
+              "voit": false
+            }
+          ],
+          "bond": {
+            "charge01": 1,
+            "parti": true,
+            "porteeCalculee": 33.2,
+            "reception": {
+              "metresDuPerchoir": 34.2,
+              "y": 69
+            }
+          },
+          "trace": [
+            {
+              "d": 31.9,
+              "y": 86.7,
+              "g": false
+            },
+            {
+              "d": 27.7,
+              "y": 87.9,
+              "g": false
+            },
+            {
+              "d": 23.5,
+              "y": 87.6,
+              "g": false
+            },
+            {
+              "d": 19,
+              "y": 85.8,
+              "g": false
+            },
+            {
+              "d": 16.2,
+              "y": 84,
+              "g": true
+            },
+            {
+              "d": 14,
+              "y": 84,
+              "g": true
+            },
+            {
+              "d": 11.6,
+              "y": 84,
+              "g": true
+            },
+            {
+              "d": 9.3,
+              "y": 83.9,
+              "g": false
+            },
+            {
+              "d": 7.2,
+              "y": 82.7,
+              "g": false
+            },
+            {
+              "d": 5.2,
+              "y": 80,
+              "g": false
+            },
+            {
+              "d": 3.3,
+              "y": 75.8,
+              "g": false
+            },
+            {
+              "d": 2,
+              "y": 70.1,
+              "g": false
+            },
+            {
+              "d": 0.9,
+              "y": 69,
+              "g": true
+            },
+            {
+              "d": 0.5,
+              "y": 69.6,
+              "g": true
+            }
+          ],
+          "frappe": {
+            "d": 0.5,
+            "aim": 0.8,
+            "dy": 1.5,
+            "sincePerch": 2,
+            "embuscadeArmee": "hc-toits",
+            "seeingBefore": true,
+            "before": 1,
+            "after": 0.5909090909090909,
+            "killed": false,
+            "lines": [
+              "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+              "Renforts : 3 (armee)",
+              "Embuscade d’en haut · Toits du manoir",
+              "garde de sécurité privée touché",
+              "Signalé : alerte 2",
+              "Renforts : 5 (armee)"
+            ]
+          },
+          "message": [
+            "Embuscade d’en haut · Toits du manoir",
+            "garde de sécurité privée touché",
+            "Signalé : alerte 2",
+            "Renforts : 5 (armee)"
+          ]
+        }
+      ],
+      "perches": [
+        "hc-toits",
+        "8.1-belvedere",
+        "8.3-passerelle",
+        "8.4-fanal",
+        "hc-corniche-haut",
+        "hc-pavillons"
+      ],
+      "delaiSecondes": 5,
+      "perchLine": "Bio-mask · alarme · Caméras du portail, reliées à la salle de contrôle du manoir · être vu ici monte l’alerte de 1",
+      "target": {
+        "id": "386:614:d:0:0",
+        "type": "garde-prive",
+        "label": "garde de sécurité privée",
+        "d": 36.2,
+        "seeing": false,
+        "state": "idle",
+        "health01": 1,
+        "y": 72,
+        "dx": -27,
+        "dz": -24
+      },
+      "frappe": {
+        "d": 0.5,
+        "aim": 0.8,
+        "dy": 1.5,
+        "sincePerch": 2,
+        "embuscadeArmee": "hc-toits",
+        "seeingBefore": true,
+        "before": 1,
+        "after": 0.5909090909090909,
+        "killed": false,
+        "lines": [
+          "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+          "Renforts : 3 (armee)",
+          "Embuscade d’en haut · Toits du manoir",
+          "garde de sécurité privée touché",
+          "Signalé : alerte 2",
+          "Renforts : 5 (armee)"
+        ]
+      },
+      "line": "Embuscade d’en haut · Toits du manoir",
+      "firstBlow01": 0.4091,
+      "factorExpected": 1.5,
+      "ok": true
+    },
+    "embuscadeTemoin": {
+      "shots": [
+        "2-embuscade-temoin.jpg"
+      ],
+      "checks": {
+        "coupOrdinaire": true,
+        "memeType": true,
+        "facteur": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place (dépose à une quinzaine de mètres de la proie)",
+        "calm",
+        "people (lecture)",
+        "actor (lecture)"
+      ],
+      "embuscadeArmee": null,
+      "target": {
+        "id": "387:615:d:0:0",
+        "type": "garde-prive",
+        "label": "garde de sécurité privée",
+        "d": 32.5,
+        "seeing": false,
+        "health01": 1
+      },
+      "frappe": {
+        "d": 1.8,
+        "aim": 1,
+        "dy": -0.8,
+        "sincePerch": null,
+        "embuscadeArmee": null,
+        "seeingBefore": true,
+        "before": 1,
+        "after": 0.7272727272727273,
+        "killed": false,
+        "lines": [
+          "Caméras du portail, reliées à la salle de contrôle du manoir · alerte 1",
+          "Renforts : 3 (armee)",
+          "Radio : « Contact ! » L'escouade de soldat converge.",
+          "garde de sécurité privée touché",
+          "Signalé : alerte 2",
+          "Renforts : 5 (armee)"
+        ]
+      },
+      "trace": [
+        {
+          "d": 10.6,
+          "y": 69.5,
+          "g": true
+        },
+        {
+          "d": 7.2,
+          "y": 69.4,
+          "g": false
+        },
+        {
+          "d": 4.9,
+          "y": 69,
+          "g": true
+        },
+        {
+          "contourne": 3.5,
+          "y": 69.5
+        },
+        {
+          "d": 1.8,
+          "y": 70,
+          "g": true
+        }
+      ],
+      "blow01": 0.2727,
+      "embuscade01": 0.4091,
+      "ratio": 1.5,
+      "ok": true
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T00:31:20.415Z"
+}

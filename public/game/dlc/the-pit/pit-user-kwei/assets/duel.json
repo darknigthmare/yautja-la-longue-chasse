@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "fighterId": "user-kwei",
   "arenaId": "arena-dlc-user-kwei-duel",
-  "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+  "runtimeArenaId": "arena-badlands-amber-cave",
   "association": "existing-work-setting",
-  "sourceStatus": "resolved",
+  "sourceStatus": "primary-limited",
   "portrait": {
     "path": "assets/roster-icon.webp",
     "original": "/game/sprites/v45/roster-icons/15bf6cfd2f4ad4b5bd40853f8a4a1e6d5c6f91daa938b93466e51729050a59a6.webp",
@@ -36,9 +36,7 @@
   },
   "techniqueId": "user-balanced-contact-counter",
   "sourceUrls": [
-    "https://www.20thcenturystudios.com/movies/predator-badlands",
-    "https://www.youtube.com/watch?v=LkBqjfg8TGM",
-    "https://www.youtube.com/watch?v=i8dKccr9OiU",
+    "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
     "https://store.necaonline.com/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
     "https://cdn.shopify.com/s/files/1/1227/0654/files/51760_UNP_4.jpg?v=1784139187"
   ]

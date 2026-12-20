@@ -22,12 +22,13 @@ import {islesBlendPoseV1, ISLES_POSE_TUNING_V1, type IslesBodyPoseV1} from "./is
 import {applyIslesBodyPoseV1} from "./islesPoseRigV1";
 import {ISLES_BOSS_TELEGRAPH_V2} from "./islesActorSensesV2";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
-import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
+import type {IslesAntiTilingLevelV1} from "./islesAntiTilingV1";
+import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
 import type {IslesWeaponEffectV284} from "./islesWeaponFeedbackV284";
-import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
+import {createIslesModelCacheV270, loadIslesModelV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import {createIslesInfestationMeshKitV1, type IslesInfestationMeshInfoV1, type IslesInfestationMeshKitV1} from "./islesInfestationDnaMeshV1";
 import {islesInfestationDnaFormV1, ISLES_INFESTATION_DNA_CONTEXT_V1} from "./islesInfestationDnaV1";
 import type {IslesInfestationPartV1, IslesInfestationStandardKindV1} from "./islesInfestationDnaShapeV1";
@@ -44,6 +45,8 @@ import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
 import archipelagoData from "../data/islesArchipelagoV1.json";
 import verticaliteData from "../data/islesVerticaliteV1.json";
+import lieuxMondeData from "../data/islesLieuxMondeV1.json";
+import {islesLieuxMondeParkingRowV1, type IslesLieuxMondeParkingPlanV1} from "./islesLieuxMondeV1";
 import {islesVerticalitePropShapesV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
@@ -59,6 +62,8 @@ const POND_OVER_SEA = 0.5, POND_SHEET = 0.27;
 const DOORS = terrainLook.doors as IslesDoorRulesV1;
 
 export const ISLES_ZONE_TILES_V1 = 32;
+/** Layout of the marked car parks, the one the archipelago generator reads (islesLieuxMondeV1.json `parkings.plan`). */
+const CAR_PARK_PLAN = (lieuxMondeData as unknown as {parkings: {plan: IslesLieuxMondeParkingPlanV1}}).parkings.plan;
 
 /** Something drawn on the map this frame. */
 export interface IslesViewEntityV1 {
@@ -80,6 +85,9 @@ export interface IslesViewEntityV1 {
   running?: boolean;
   /** Extra scale (the legendary jaguar is larger). */
   scale?: number;
+  /** Pale scars across the back of an animal (a season legendary, ISLES-FINITIONS-MONDE): colour, count, width as a share of
+   * the body width, thickness in metres. Laid on the model once it is loaded, on the simple volume before. */
+  scars?: {color: string; count: number; width: number; depth: number};
   x: number; y: number; z: number;
   facing: number;
   cloaked?: boolean;
@@ -1085,6 +1093,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
   const skyColor = new Color();
   const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor, islesGroundDetailUniformV1(LOOK.overview));
+  // Story ISLES-LOT-AA, QA only (QA build under webdriver): switch the ground anti-tiling (off = the look before lot AA).
+  if (process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && typeof navigator !== "undefined" && navigator.webdriver && typeof window !== "undefined")
+    (window as unknown as {__islesAntiTilingV1?: unknown}).__islesAntiTilingV1 = {set: (level: IslesAntiTilingLevelV1) => surfaces.setAntiTiling(level), state: () => surfaces.antiTiling()};
   // The water tiles are drawn flat at -1.5 m: a low tide never lowers the sea down to them.
   const SEA_DROP_MAX = 1.2;
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
@@ -1356,12 +1367,13 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           continue;
         }
         if (mark === 5) {
-          // A car park (CAR_PARK_ROWS of the generator): bays two tiles deep centred on row 1, where the cars stand, from the
+          // A car park (the rows of the generator): bays two tiles deep centred on the row where the cars stand, from the
           // middle of row 0 to the middle of row 2, then the aisle; a white line between two bays, one per tile, and their ends.
-          const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS, x0 = tx * t + 0.07;
-          if (row === 1) paint.push([x0, y, cz, 0.12, 0.02, t, 0, "#f2f0e8"]);
-          else if (row === 0 || row === 2) {
-            const mid = tz * t + t / 2, from = row === 0 ? mid : tz * t, to = row === 0 ? (tz + 1) * t : mid;
+          // The rows follow the plan of the data of the places (ISLES-FINITIONS-MONDE), as the generator lays them out.
+          const {role, rang} = islesLieuxMondeParkingRowV1(CAR_PARK_PLAN, tz), x0 = tx * t + 0.07;
+          if (role === "voiture") paint.push([x0, y, cz, 0.12, 0.02, t, 0, "#f2f0e8"]);
+          else if (role === "bout") {
+            const head = rang < CAR_PARK_PLAN.voitureRang, mid = tz * t + t / 2, from = head ? mid : tz * t, to = head ? (tz + 1) * t : mid;
             paint.push([x0, y, (from + to) / 2, 0.12, 0.02, to - from, 0, "#f2f0e8"], [cx, y, mid, t, 0.02, 0.12, 0, "#f2f0e8"]);
           }
           continue;
@@ -1451,7 +1463,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
 
   // Runtime models (Meshy, public/game/isles/models), loaded once and cloned per entity.
   const modelLoading = new LoadingManager(), loader = new GLTFLoader(modelLoading);
-  const modelCache = createIslesModelCacheV270<GLTF>(url => loader.loadAsync(url), renderResources);
+  const modelCache = createIslesModelCacheV270<GLTF>(url => loadIslesModelV270(url, loader), renderResources);
 
   /** Tint the already-private spectral clone, keeping its live palette and the
    * entity's ownership instead of retaining a second material in a global cache. */
@@ -1512,7 +1524,25 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
       });
       fallback.visible = false;
+      // The size of the model in the frame of the body (the holder is not attached yet, so its world is its own).
+      let scarSize: Box3 | null = null;
+      if (entity.scars) { holder.updateMatrixWorld(true); scarSize = new Box3().setFromObject(holder); }
       slot.object.add(holder);
+      if (entity.scars && scarSize) {
+        // Scars of a season legendary: slashes across the back (at 62 % of the height of the model, its highest points are the
+        // head and the tail), over its middle third, in the model's own size.
+        const size = scarSize, scars = new Group(), look = entity.scars;
+        const material = slot.resources.material(lambert(look.color, uniforms));
+        const long = size.max.z - size.min.z >= size.max.x - size.min.x, length = long ? size.max.z - size.min.z : size.max.x - size.min.x, across = long ? size.max.x - size.min.x : size.max.z - size.min.z;
+        for (let i = 0; i < look.count; i++) {
+          const along = (i - (look.count - 1) / 2) * length * 0.32 / Math.max(1, look.count - 1);
+          const scar = new Mesh(new BoxGeometry(across * look.width, look.depth, Math.max(0.06, length * 0.025)), material);
+          scar.position.set(long ? (size.min.x + size.max.x) / 2 : along, size.min.y + (size.max.y - size.min.y) * 0.62, long ? along : (size.min.z + size.max.z) / 2);
+          scar.rotation.y = (long ? 0 : Math.PI / 2) + (i % 2 ? 0.45 : -0.45);
+          scars.add(scar);
+        }
+        slot.object.add(slot.resources.tree(scars));
+      }
       if (spec.kit) slot.object.add(slot.resources.tree(buildKit(spec.kit, spec.length ?? 13)));
       const clips: AnimationClip[] = gltf.animations ?? [];
       if (clips.length) {
@@ -1732,7 +1762,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if (entity.kind === "decor") {
       // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
       const [length, width, height] = entity.size ?? [1.2, 2, 1];
-      const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), lambert(entity.color ?? "#9a9078", uniforms)); block.position.y = height / 2;
+      const material = lambert(entity.color ?? "#9a9078", uniforms);
+      // A see-through volume (the flood water of the season, ISLES-FINITIONS-MONDE): what stands in it stays visible.
+      if ((entity.opacity ?? 1) < 1) { material.transparent = true; material.opacity = entity.opacity!; material.depthWrite = false; }
+      const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), material); block.position.y = height / 2;
+      if (material.transparent) block.renderOrder = 2;
       block.castShadow = !!entity.size; if (entity.pitch) block.rotation.x = -entity.pitch; stand.add(block);
       return withModel(entity, stand);
     }
@@ -2339,7 +2373,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for(const slot of pool.values())removeSlot(slot);pool.clear();nativePool.dispose();
       infestationKit?.dispose();infestationKit=null;infestationRim?.dispose();infestationRim=null;infestationHiveMaterial?.dispose();infestationHiveMaterial=null;
       for(const zone of loaded.values())dropZone(zone);loaded.clear();
-      modelCache.dispose();modelLoading.abort();modelDimensions.clear();
+      // No modelLoading.abort(): three's FileLoader shares one fetch per URL across every
+      // LoadingManager, so aborting here would fail the same model for a live scene.
+      // The closed cache releases any template that resolves late.
+      modelCache.dispose();modelDimensions.clear();
       renderResources.dispose();propMaterials.clear();scene.clear();
       modularPainter=null;hunterTexture=null;hunterOpticsTexture=null;
       renderer.dispose();

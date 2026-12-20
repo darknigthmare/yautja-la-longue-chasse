@@ -35,7 +35,14 @@ test("V54 delivered audio decodes as bounded PCM with exact source and manifest 
   const recorded = inventory.entries.flatMap(({ category, id, sources }) =>
     sources.map(source => ({ category, id, file: source.url.split("?")[0] })));
   assert.equal(recorded.filter(source => v54Files.has(source.file)).length, 22);
-  assert.deepEqual(recorded.filter(source => !v54Files.has(source.file)), [
+  const signal = source => source.file.endsWith("/signal.wav");
+  const signals = (category, ids) => ids.map(id => ({ category, id, file: "/audio/" + category + "/" + id + "/signal.wav" }));
+  assert.deepEqual(recorded.filter(signal), [
+    ...signals("sfx", ["pod-arm","pod-cancel","pod-detonate","yautja-click","yautja-growl","yautja-roar","yautja-pain","yautja-breath"]),
+    ...signals("ambience", ["homeworld-city"]),
+    ...signals("music", ["galaxy","exploration","combat","boss","homeworld"]),
+  ]);
+  assert.deepEqual(recorded.filter(source => !v54Files.has(source.file) && !signal(source)), [
     { category: "sfx", id: "mask-flash", file: "/audio/sfx/mask-flash/field.wav" },
     { category: "sfx", id: "armor-repair", file: "/audio/sfx/armor-repair/berceau.wav" },
     { category: "sfx", id: "ceremony-rack", file: "/audio/sfx/ceremony-rack/threshold-metal.wav" },

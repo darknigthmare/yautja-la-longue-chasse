@@ -1,0 +1,11 @@
+{
+  "note": "Lot AO (ISLES-LOT-AO) : priorité de la touche G entre l'action de la mission en cours et les actions d'ambiance. Lu par app/game/isles/islesInteractPriorityV1.ts. Doc : docs/campagne/ISLES_LOT_AO_HALE_TOUCHES_20261220.md.",
+  "missionBeforeAmbient": true,
+  "ambientYields": {
+    "vehicle": true,
+    "trial": true
+  },
+  "trialDuringBossFight": false,
+  "damageSources": ["boss", "froid", "bete", "humain", "chasseur", "chute", "eau", "infestation", "evenement", "suite", "autre"],
+  "damageSourcesWhy": "Lot AP (docs/campagne/ISLES_LOT_AP_LAME_PLAN_ILOTS_20261220.md) : chaque perte de vie du chasseur est inscrite sous sa source (lecture seule pour les recettes, aucune règle changée). bete : faune, bêtes de la quarantaine, acteurs annexes ; humain : tirs des gens ; chasseur : coups d’un autre chasseur de la salle ; chute : véhicule lâché, chute ; eau : nage et noyade ; infestation ; evenement : lave, contamination ; suite : suite de la Bible (Thar-Kesh, siège) ; autre : ce que le registre n’a pas vu."
+}

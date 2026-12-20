@@ -1,11 +1,9 @@
-# Inventaire du jeu · b21a173a
+# Inventaire du jeu · 9d549aca
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49758607679) a produit puis reproduit **9311 fichiers** pour la source `b21a173addc59f01ab02246bf9c427ac5dde6082`. Les entrées représentent 3620820053 octets. L’inventaire pèse 1794430 octets. Son empreinte SHA-256 est `a5245ca819fe523a7f554a323211df3fc173139a980de52171721fdff4073411`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50640071532/job/156258037164) a produit et reproduit les 9340 fichiers de la révision `9d549aca8a4e1d4b92c8b745f5510837fb5eed5d`. Ils représentent 3621471190 octets. L’inventaire pèse 1799481 octets et son empreinte SHA-256 est `fcc6e5b20fab21374648bb4a3019a5947b7719f4c2bd96c036fbe538c43d9849`.
 
-La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`705b2e9f`) ligne par ligne. Sur les 9311 entrées, 9120 sont identiques, 103 ont changé, 88 sont nouvelles et 0 ont disparu. Les 191 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9120 lignes identiques n’ont pas été hachées de nouveau.
+La [revue indépendante](root-review.json) compare la source à la [version précédente](bible-continuation-20261210/previous-current-951c923c/). Elle vérifie les 4 fichiers modifiés et les 0 nouveaux fichiers depuis leurs objets Git. Les 9336 lignes inchangées sont conservées sans recalculer les empreintes des fichiers correspondants. Aucune suppression.
 
-The Isles: fusion de main (#352, #356) et lots R à X (combats réels, proies et légendaires, retour du chasseur, HUD, flash V277, synchronisation PHG).
+[Reçu du générateur](bible-continuation-20261210/source-9d549aca/generator-receipt.json) · [Détail des fichiers](bible-continuation-20261210/source-9d549aca/runtime-delta-review.json) · [Admission](admission.json)
 
-Le [reçu du producteur](bible-continuation-20261210/source-b21a173a/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-b21a173a/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
-
-Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-705b2e9f/) sont conservés sans changement.
+La revue porte sur les entrées du jeu. Les résultats des parcours, les validations artistiques et la vérification globale de la PR ont chacun leur périmètre.

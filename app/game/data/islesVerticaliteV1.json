@@ -142,7 +142,7 @@
       "rayonTuiles": 1,
       "hauteur": 30,
       "reel": {"min": 20, "max": 80, "why": "Pylônes autostables de relais de téléphonie : treillis de 2 à 4 m de côté à la base, 25 à 50 m en campagne et jusqu’à 80 m ; une plateforme de travail sous les panneaux d’antennes, une échelle à crinoline le long du fût."},
-      "stamps": ["village", "town", "suburb", "industrial", "farm", "croft", "airfield", "polar-station", "geothermal", "mine"],
+      "stamps": ["village", "town", "suburb", "industrial", "farm", "croft", "airfield", "polar-station", "geothermal", "mine", "manor"],
       "celluleTuiles": 90,
       "part": 0.5,
       "sols": ["grass", "sand", "mud", "savanna", "snow", "road"],

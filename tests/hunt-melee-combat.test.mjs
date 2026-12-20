@@ -843,3 +843,31 @@ test("HuntCanvas wires every advanced technique to contextual controls and hit r
     assert.ok(source.includes(marker), `missing advanced hunt integration: ${marker}`);
   }
 });
+
+test("a queued weapon switch starts its own chain, including after a checkpoint", async () => {
+  const m = await meleePromise;
+  function queue(state, next) {
+    const spec = m.currentHuntMeleeAttack(state);
+    const elapsed = state.phaseRemainingSeconds + spec.activeSeconds + spec.recoverySeconds - .02;
+    state = m.stepHuntMeleeCombat(state, elapsed).state;
+    const input = m.requestHuntMeleeAttack(state, next, -1);
+    assert.ok(input.accepted && !input.started);
+    const restored = m.normalizeHuntMeleeState(JSON.parse(JSON.stringify(input.state)));
+    return m.stepHuntMeleeCombat(restored, restored.phaseRemainingSeconds);
+  }
+  const second = queue(startAttack(m), profile).state;
+  assert.equal(second.comboIndex, 1);
+  for (const [next, index, multiplier] of [
+    [{ ...profile, weaponId: 'heavy-melee', modelId: 'viking-battle-axe-phg' }, 0, .84],
+    [{ ...profile, weaponId: 'sword', modelId: 'exalted-dual-swords-phg' }, 0, 1],
+    [profile, 2, 1.38],
+  ]) {
+    const { state, startedComboIndexes } = queue(second, next);
+    assert.deepEqual(startedComboIndexes, [index]);
+    assert.equal(state.comboIndex, index);
+    assert.equal(state.profile.weaponId, next.weaponId);
+    assert.equal(state.facing, -1);
+    assert.equal(state.actionSequence, 3);
+    assert.equal(m.currentHuntMeleeAttack(state).damage, profile.damage * multiplier);
+  }
+});

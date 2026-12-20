@@ -1,0 +1,380 @@
+{
+  "story": "ISLES-LOT-AF",
+  "startedAt": "2026-12-19T19:22:58.571Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "syringe": {
+      "shots": [
+        "a-seringue-prelevement.jpg",
+        "a-seringue-piste.jpg"
+      ],
+      "found": {
+        "zone": "9.2",
+        "track": {
+          "id": 28,
+          "species": "chauve-souris",
+          "x": 28730.6889999236,
+          "z": 42555.03975808164,
+          "wear": 0.020833333333349913,
+          "lifeHours": 24,
+          "d": 173.74896571060432
+        },
+        "near": 3
+      },
+      "mask": {
+        "maskWorn": true,
+        "vision": "normal",
+        "masked": false
+      },
+      "before": {
+        "sample": null
+      },
+      "after": {
+        "sample": {
+          "species": "chauve-souris",
+          "until": 288.35000000000275
+        }
+      },
+      "log": [
+        "Repaire découvert : La grotte derrière les chutes · le vaisseau peut t’y porter.",
+        "Envol : chauves-souris",
+        "Des chauves-souris s’envolent : votre position est trahie.",
+        "Signature calibrée : chauves-souris. Le masque relève sa piste pendant 45 s."
+      ],
+      "sampledLine": "Signature calibrée : chauves-souris. Le masque relève sa piste pendant 45 s.",
+      "trackText": "Signature de Wolf · chauves-souris · piste à 4 m · cap ouest · 42 s",
+      "hudTrail": "Piste : Signature de Wolf · chauves-souris · piste à 4 m · cap ouest · 40 s"
+    },
+    "solvent": {
+      "shots": [
+        "b-dissolvant-cible-debout.jpg"
+      ],
+      "blows": 90,
+      "zone": "9.4",
+      "target": {
+        "id": "an:I-AN-01:garde:3",
+        "type": "braconnier",
+        "label": "braconnier",
+        "x": 30781,
+        "z": 43539,
+        "y": 170.5,
+        "d": 1.4142135623730951
+      },
+      "healthSeen": [
+        0
+      ],
+      "killed": false,
+      "body": {
+        "x": 30796.07447035077,
+        "z": 43538.41258617595,
+        "dead": false
+      },
+      "blocked": "la cible n'est pas tombée",
+      "log": [
+        "Signalé : alerte 1",
+        "Signalé : alerte 1",
+        "Signalé : alerte 1",
+        "Signalé : alerte 1"
+      ]
+    },
+    "griffe": {
+      "shots": [
+        "c-vieille-griffe-tiroir.jpg",
+        "c-vieille-griffe-lac.jpg"
+      ],
+      "mission": "I-IL-HP-01",
+      "baseSteps": 3,
+      "hookText": "Les griffures les plus hautes ne sont pas de cet ours : abattre Vieille-Griffe, qui fouille les berges du lac en fin de journée.",
+      "state": {
+        "id": "I-IL-HP-01",
+        "step": 3,
+        "seconds": 0,
+        "anchor": null,
+        "lost": [],
+        "spared": false
+      },
+      "toggle": 1,
+      "drawer": "contrats",
+      "stepShown": "I-IL-HP-01 L'ours de la scierie · Les griffures les plus hautes ne sont pas de cet ours : abattre Vieille-Griffe, qui fouille les berges du lac en fin de journée. · 42 m",
+      "shown": true,
+      "legendCalledByStep": true,
+      "legend": {
+        "x": 21602.461610253376,
+        "z": 8411.400718916027,
+        "state": "idle"
+      },
+      "log": [
+        "Mission annexe · Le barrage — Des trafiquants veulent faire sauter la vanne du barrage.",
+        "Le barrage · Déjouer l'attaque des trafiquants.",
+        "Une présence rôde : Vieille-Griffe.",
+        "Vieille-Griffe t’a vu. Il ne l’oubliera pas."
+      ]
+    },
+    "hale": {
+      "shots": [
+        "d-hale-absent.jpg"
+      ],
+      "blows": 0,
+      "fired": 0,
+      "steps": [
+        {
+          "at": "station",
+          "mission": {
+            "id": "I-IL-HP-01",
+            "step": 3,
+            "seconds": 0,
+            "anchor": null,
+            "lost": [],
+            "spared": false
+          }
+        },
+        {
+          "at": "salle radio",
+          "mission": {
+            "id": "I-IL-HP-01",
+            "step": 3,
+            "seconds": 0,
+            "anchor": null,
+            "lost": [],
+            "spared": false
+          },
+          "log": [
+            "Mission annexe · La station — À la station polaire, un chercheur a des images de vous.",
+            "La station · Entrer dans la salle des écrans.",
+            "La station · Détruire le terminal, ou attendre sans bouger.",
+            "La station · Le chercheur choisit lui-même d'effacer les images."
+          ]
+        }
+      ],
+      "setup": {
+        "missionsDone": 63
+      },
+      "bossSeen": null,
+      "blocked": "Hale ne se montre pas au glacier",
+      "log": [
+        "Une présence rôde : Roi-des-Glaces.",
+        "Roi-des-Glaces t’a vu. Il ne l’oubliera pas.",
+        "Un renard arctique a flairé le sang et remonte votre piste.",
+        "Un renard arctique a flairé le sang et remonte votre piste."
+      ]
+    },
+    "boucher": {
+      "shots": [
+        "e-boucher-1-radio-troisieme-crime.jpg",
+        "e-boucher-2-filature.jpg",
+        "e-boucher-3-hachoir.jpg"
+      ],
+      "trace": [
+        {
+          "t": 0.5,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 25
+        },
+        {
+          "t": 4.5,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 160
+        },
+        {
+          "t": 8.4,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 120
+        },
+        {
+          "t": 12.3,
+          "phase": "suit",
+          "mode": "shadow",
+          "state": "alert",
+          "d": 9,
+          "seeing": true,
+          "hp": 270,
+          "me": 100
+        },
+        {
+          "t": 12.7,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 8.7,
+          "seeing": true,
+          "hp": 270,
+          "me": 100
+        },
+        {
+          "t": 16.5,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.9,
+          "seeing": true,
+          "hp": 270,
+          "me": 54
+        },
+        {
+          "t": 23.3,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 160
+        },
+        {
+          "t": 29.7,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 134
+        },
+        {
+          "t": 37.4,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 64
+        },
+        {
+          "t": 44.1,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 160
+        },
+        {
+          "t": 51.3,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 114
+        },
+        {
+          "t": 57.7,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 78
+        },
+        {
+          "t": 65,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 88
+        },
+        {
+          "t": 73,
+          "phase": "hachoir",
+          "mode": "strike",
+          "state": "combat",
+          "d": 1.1,
+          "seeing": true,
+          "hp": 270,
+          "me": 114
+        }
+      ],
+      "dayBefore": {
+        "crimes": null,
+        "conduct": {},
+        "person": null
+      },
+      "presentBeforeThird": false,
+      "thirdCrime": {
+        "count": 3,
+        "night": 1
+      },
+      "radioLog": [
+        "Le gang de la tour des Hauteurs a barricadé les étages et allumé son autel.",
+        "Deux voitures se garent dos à dos dans une ruelle de Riverside : une vente d'armes.",
+        "Mission annexe · Le Boucher — La radio a signalé trois crimes. La police ne trouve pas le tueur.",
+        "Le Boucher · Traquer le Boucher jusqu'à son repaire, sous Calder."
+      ],
+      "radioBanner": "Radio des Îles — Des collets retrouvés dans la savane de Tallgrass. Les gardes appellent à la vigilance.",
+      "metLine": false,
+      "spawnedByGame": true,
+      "person": {
+        "label": "Le Boucher de Calder",
+        "type": "gangster-docks",
+        "health": 270,
+        "maxHealth": 270,
+        "x": 34265,
+        "z": 28773
+      },
+      "shadow": {
+        "t": 3.5,
+        "d": 9,
+        "log": [
+          "Le Boucher de Calder t’a vu. Il ne l’oubliera pas.",
+          "Le Boucher · Prendre le Boucher.",
+          "Le Boucher · Dans son repaire, une victime vivante.",
+          "Radio : « Contact ! » L'escouade de Le Boucher de Calder converge."
+        ]
+      },
+      "strike": {
+        "t": 14.1,
+        "d": 2.4480000000839937,
+        "log": [
+          "Renforts : 2 (police)",
+          "Un chats errants a flairé le sang et remonte votre piste.",
+          "Un chats errants a flairé le sang et remonte votre piste.",
+          "Le Boucher de Calder sort son hachoir et vient au contact."
+        ]
+      },
+      "phases": [
+        "suit",
+        "hachoir"
+      ],
+      "hunterStruckBack": true,
+      "alert": {
+        "level": 0,
+        "x": 34263.9,
+        "z": 28780.13999999991,
+        "searchRadius": 0
+      },
+      "log": [
+        "Renforts : 2 (police)",
+        "Signalé : alerte 1",
+        "Renforts : 2 (police)",
+        "Signalé : alerte 1"
+      ]
+    }
+  },
+  "errors": [],
+  "heals": 27,
+  "hooks": "Crochets de mise en place (comptés dans chaque scène) : place, actor().facing, setHour, forceWeather, profilePatch, calm (soin), wolf() et boucher() (lecture), missionStart (scène griffe : la mission est ouverte à sa dernière étape ; scène hale : seulement si `bossStepByHook`), boucherCrimes (scène boucher : deux crimes déjà signalés), forceLegendary (seulement si noté `forced`). Les gestes sont au clavier : 9, 0, E, F, T, G.",
+  "note": "SwiftShader (rendu logiciel) : aucune mesure de performance.",
+  "gear": []
+}

@@ -1,8 +1,611 @@
 {
-  "asOf": "2026-12-15",
-  "main": "ecbf40895a9af367c417d75e0cf01fb0aba0cbb6",
-  "basis": "cde86b6f5930ccc532108f51677fa5cac17885f6",
+  "asOf": "2026-12-20",
+  "main": "3c9430ee048d8d31615bb17f1f0901bc01040fc5",
+  "basis": "3c9430ee048d8d31615bb17f1f0901bc01040fc5",
   "prs": [
+    {
+      "id": 416,
+      "sha": "992dd17a0449f2f7402eec5ac69ff930ff72687a",
+      "base": "main",
+      "name": "Optiques du biomask en vue subjective et articulation du plasmacaster",
+      "draft": false,
+      "branch": "codex/optique-support-plasma-20261220",
+      "result": "Fusionnée"
+    },
+    {
+      "id": 415,
+      "sha": "b11d6352296dac95772d070a97f9c4aa583e03c1",
+      "base": "main",
+      "name": "Retour de la triade, îles et atelier visuel de la bible",
+      "draft": false,
+      "branch": "codex/triade-iles-atelier-20261220",
+      "result": "Fusionnée"
+    },
+    {
+      "id": 414,
+      "sha": "36e3acf316953d7139cb72e5d56b663f72598d60",
+      "base": "main",
+      "name": "SPEE V11.0 — Préparation du trajet Clan Ship–Verdant et matrice des 150 critères",
+      "draft": false,
+      "branch": "codex/spee-v11-preparation-20261220",
+      "result": "Fusionnée"
+    },
+    {
+      "id": 413,
+      "sha": "71a2116f91ece07606a0223e216c181071edd0a2",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot AQ — routes arrêtées au fût des phares, cadre du plan de chasse sur un îlot",
+      "draft": false,
+      "branch": "claude/isles-lot-aq-phare-cadre-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 412,
+      "sha": "8df0e656e04c3f849ae190ea81d68fafd6c8988e",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot AP — plan de chasse sur les îlots, invite d'épreuve, dégâts attribués",
+      "draft": false,
+      "branch": "claude/isles-lot-ap-lame-plan-ilots-1220",
+      "result": "Reprise dans ce lot"
+    },
+    {
+      "id": 411,
+      "sha": "b9b72b0a9b923d2c56ae147781345f12c3a15d5a",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AN — perchoirs des îlots dans la grille, habillage des volées",
+      "draft": false,
+      "branch": "claude/isles-lot-an-ilots-volees-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 410,
+      "sha": "567c52990cfc201d4ed8f29d161af058664fa09b",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot AO — choix final de Hale et priorité de la touche G",
+      "draft": false,
+      "branch": "claude/isles-lot-ao-hale-touches-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 409,
+      "sha": "0bd23981b0ad92ad2ab37e440b102c29f4a794b3",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AL — accès aux perchoirs, guet 10.4 bâti, rm-canyon reliée",
+      "draft": false,
+      "branch": "claude/isles-lot-al-acces-perchoirs-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 408,
+      "sha": "e0e06459d8c54308b7d4cead8bf61fd3ea90a24d",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AM — plan de chasse sur la carte, combat de Hale joué",
+      "draft": false,
+      "branch": "claude/isles-lot-am-carte-hale-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 407,
+      "sha": "6d7ac0e2ff0ee85e0521ccecd77b5eab2bdccefa",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AK — ligne du vaisseau, embuscade jouée, niveaux d'entraînement",
+      "draft": false,
+      "branch": "claude/isles-lot-ak-gameplay-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 406,
+      "sha": "b9a00e1c75a8dd5fcd8139a88b82d6e2fa1454e8",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AJ — audit des perchoirs, buttes lisibles, épave des Brisants",
+      "draft": false,
+      "branch": "claude/isles-lot-aj-lisibilite-perchoirs-1220",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 405,
+      "sha": "d9491508c805e18eae5f2450a7199b3f53ca2c77",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AI — chasseur d'entraînement à observer, embuscade jouée au navigateur",
+      "draft": false,
+      "branch": "claude/isles-lot-ai-entrainement-recettes-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 404,
+      "sha": "26363b2b2f8d84d1c17722aeb38c71c9d3227425",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AH — lieux des cinq îlots dessinés, coques des bateaux à quai",
+      "draft": false,
+      "branch": "claude/isles-lot-ah-ilots-bateaux-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 403,
+      "sha": "065f34f87dbd5b93da89349f7769c73bca79693b",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AG — plan en mer des ports 3.3 et 13.1, contenu des cinq îlots",
+      "draft": false,
+      "branch": "claude/isles-lot-ag-ports-ilots-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 402,
+      "sha": "6492f3fe4a8695469b48d754ef66dbf98328ed33",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AF — conduite du Boucher, condition radio, Yautja d'entraînement",
+      "draft": false,
+      "branch": "claude/isles-lot-af-boucher-ia-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 401,
+      "sha": "68a86c22b2e82a24e8b3410ccddc4acc6b9a3821",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AE — la grille de level design agit en jeu",
+      "draft": false,
+      "branch": "claude/isles-lot-ae-grille-en-jeu-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 400,
+      "sha": "b73fae264af8b04c0b8c5c0024e6001c179741c8",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AD — combats joués en simulation, outils de Wolf, Vieille-Griffe",
+      "draft": false,
+      "branch": "claude/isles-lot-ad-manquants-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 399,
+      "sha": "042660f33900fa9827d00f8b75cfa316e58fa40c",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AC — grille de level design et îles minces étoffées",
+      "draft": false,
+      "branch": "claude/isles-lot-ac-level-design-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 398,
+      "sha": "82ad2278c387c74478bd80ab321bd76366035f09",
+      "base": "main",
+      "name": "feat(art): vague OpenAI des illustrations — 51 scènes fidèles à la Bible",
+      "draft": false,
+      "branch": "claude/openai-bible-illustrations-1219",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 397,
+      "sha": "cc80faa8c066b0306bd56274645b171047cd2a3e",
+      "base": "main",
+      "name": "feat(art): vague OpenAI des planètes — 60 corps célestes fidèles à la Bible",
+      "draft": false,
+      "branch": "claude/openai-bible-planetes-1219",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 396,
+      "sha": "ccaf5ff6f116a8ef7f53f15b8e52e5c302dfb560",
+      "base": "main",
+      "name": "feat(art): vague OpenAI du HUD et de l'UI — 60 éléments fidèles à la Bible",
+      "draft": false,
+      "branch": "claude/openai-bible-hud-ui-1219",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 395,
+      "sha": "3449d546b6d928f7b15a27711492e756ebf4a8e4",
+      "base": "main",
+      "name": "feat(art): vague OpenAI des trophées — 60 trophées fidèles à la Bible",
+      "draft": false,
+      "branch": "claude/openai-bible-trophees-1219",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 394,
+      "sha": "7a180bf1bd432a60244a98e181997ed2a5cfc2e9",
+      "base": "main",
+      "name": "feat(art): pilote OpenAI fidèle à la Bible — HUD, UI, planètes, trophées, illustrations",
+      "draft": false,
+      "branch": "claude/openai-bible-pilote-1219",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 393,
+      "sha": "111ae92559e6f9c16093fcb1b69a0ba541e29a05",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): le flash distant reste éligible quand l'observateur rend lentement",
+      "draft": false,
+      "branch": "claude/isles-flash-perime-1219",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 392,
+      "sha": "da6cb319508f3498d58adecd0539e0ec0472c2d2",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): le flash du masque distant est toujours dessiné au moins une image",
+      "draft": false,
+      "branch": "claude/isles-flash-rendu-garanti-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 391,
+      "sha": "23ecb2d15163e5867c03e287b852df06b9ba466b",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): ne plus annuler les téléchargements de modèles à la destruction d'une scène",
+      "draft": false,
+      "branch": "claude/isles-phg-cerf-abort-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 390,
+      "sha": "5ab0ba45ea874ec723c6da92b42a119c7bf0b015",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot AA, sol sans répétition visible",
+      "draft": false,
+      "branch": "claude/isles-lot-aa-textures-sans-repetition-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 389,
+      "sha": "7a91e4c3d2052f720871fd6041bac4f7e5ad39be",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot AB, les cages et le siège d'Ironhook, combats restants",
+      "draft": false,
+      "branch": "claude/isles-lot-ab-combats-restants-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 388,
+      "sha": "39b336d65e29c3e51b514834f064d6c71912930e",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot Y, chevrons du HUD sans chevauchement",
+      "draft": false,
+      "branch": "claude/isles-lot-y-hud-chevrons-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 387,
+      "sha": "4a3fc541c13bd06a0c293de1ab12949b8d4d1c23",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot Z, marques de retour vérifiables",
+      "draft": false,
+      "branch": "claude/isles-lot-z-marques-verifiables-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 386,
+      "sha": "1fc2d93f5b1fa3c843c51a3ec5f3de5c89bdb39e",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot X — missions jouées par le vrai combat, 3 bogues corrigés",
+      "draft": false,
+      "branch": "claude/isles-lot-x-combats-reels-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 385,
+      "sha": "27848d31d62b1b1b54d2b54a27f0c7a83170e041",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "test(qa): recette PHG, attendre la fin des chargements avant de quitter la scène",
+      "draft": false,
+      "branch": "claude/phg-burn-chargements-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 384,
+      "sha": "d07ed99006c3fbf8195476f3bcc9fab01930c465",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "test(isles): recette V277, lecture atomique de la voix distante",
+      "draft": false,
+      "branch": "claude/isles-v277-flash-voix-stable-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 383,
+      "sha": "d52c98822b0890c5db99cbca169628922c2a3f80",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): lot U — repères du HUD lisibles et hors des panneaux",
+      "draft": false,
+      "branch": "claude/isles-lot-u-hud-lisibilite-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 382,
+      "sha": "e30985a08d1cf107d4c7e5cbbcefcbb00c0cf016",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot W — proies signature et légendaires dans les missions",
+      "draft": false,
+      "branch": "claude/isles-lot-w-proies-legendaires-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 381,
+      "sha": "762abd588b464fbf54d9357f4156a9b8127222cf",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot V — foyer d'Infestation et mode humains contre yautja",
+      "draft": false,
+      "branch": "claude/isles-lot-v-infestation-duel-1216",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 380,
+      "sha": "c69013afbe93fb6b7c83cfb86e6e3f03d51b27a7",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot R — missions scénarisées par île",
+      "draft": false,
+      "branch": "claude/isles-lot-r-missions-iles-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 379,
+      "sha": "e36e78451880e16c02bbbce97626e3edde0d7139",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot T — légendaires manquants et passe décors",
+      "draft": false,
+      "branch": "claude/isles-lot-t-legendaires-decors-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 378,
+      "sha": "324c561b6cad160448763697a3fe540556f84cc8",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): campagne en 15 chapitres, contrats du clan et primes sur les 14 îles (lot S)",
+      "draft": false,
+      "branch": "claude/isles-lot-s-campagne-contrats-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 377,
+      "sha": "10a239ab63a853a8c09bcdb5e556a421b6f56584",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): report de la stabilisation V277 (#356) dans la branche codex",
+      "draft": false,
+      "branch": "claude/isles-v277-port-stabilite-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 376,
+      "sha": "5f722e52786d1b3d80bf40966d40380f67a9a5af",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "test(isles): recette navigateur de l'Infestation et écran de fin au-dessus du HUD",
+      "draft": false,
+      "branch": "claude/isles-infestation-recette-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 375,
+      "sha": "0c284fcb71f98c76398943e96b364618a3a2e85e",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): Infestation — foyer conforme, équipement au repaire, enfants protégés, Nuit du Semis (I3–I6)",
+      "draft": false,
+      "branch": "claude/isles-infestation-i3-i6-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 374,
+      "sha": "247052b0ffa5042e2da5b113b1263c6d389c8a94",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles): raccords — intérieurs générés, sortie sur terre, affûts, défauts du lot P (lot Q)",
+      "draft": false,
+      "branch": "claude/isles-lot-q-raccords-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 373,
+      "sha": "99166d4c16d9951413d8e01425bae04952b61a50",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): Infestation — récompenses, bestiaire et parures branchés (I1+I2)",
+      "draft": false,
+      "branch": "claude/isles-infestation-i1-recompenses-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 372,
+      "sha": "b9a02dfd45edc5e8046d86c1ed24f672dd08a04c",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "fix(isles) : finitions après recette (lot P)",
+      "draft": false,
+      "branch": "claude/isles-lot-p-finitions-1215",
+      "result": "Fermée sans fusion"
+    },
+    {
+      "id": 371,
+      "sha": "319e86bc3f80f82d3b8eeafcabaae5489eb70682",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "test(isles) : recette navigateur des lots A, F, H, K, L, M, N et rumeurs",
+      "draft": false,
+      "branch": "claude/isles-recette-lots-1215",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 370,
+      "sha": "5692de32bd758bb985bfedb29e2d18e91ae9749e",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot O — modes de salle coopération, rivalité, asymétrique (GD6)",
+      "draft": false,
+      "branch": "claude/isles-lot-o-multijoueur-1797353845",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 369,
+      "sha": "1aa7ac31401e9406a50518e71ced12c48424f08b",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot B — verticalité et couloirs de traversée (LD2, LD5)",
+      "draft": false,
+      "branch": "claude/isles-lot-b-verticalite-traversee-1797353791",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 368,
+      "sha": "363cf752d9bfbe9df0e2e91472603d6db0a34152",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): rumeurs nées des vidéos, visiteurs attirés (IA2 filmer et partager)",
+      "draft": false,
+      "branch": "claude/isles-rumeurs-films-1797353040",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 367,
+      "sha": "13a5ac51fa6bc95a6f34edf1a994389daac3d3b5",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot A — répartition, entailles d'affût, intérieurs générés, repères contextuels (LD1, LD3, LD4, LD10)",
+      "draft": false,
+      "branch": "claude/isles-lot-a-lieux-reperes-1797353082",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 366,
+      "sha": "aa52211d246302767a04e3ad2d048bb34e5830f4",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot N — fil de chasse : boucles, durée par cible, campagne et arcs (GD1, GD7, GD9)",
+      "draft": false,
+      "branch": "claude/isles-lot-n-boucles-campagne-1797352360",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 365,
+      "sha": "d75c3f7ba6152ff68fbbf0a773d2d4a43904ca4b",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot L — équipement en trois voies et économie de clans (GD3, GD5)",
+      "draft": false,
+      "branch": "claude/isles-lot-l-equipement-economie-1797352260",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 364,
+      "sha": "14562ed0e55d1c8f26936ce6484d209cfe77bb38",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot H — écosystème par zones (IA4)",
+      "draft": false,
+      "branch": "claude/isles-lot-h-ecosysteme-1797351010",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 363,
+      "sha": "dee92677ff25f894d1df89ccef86704e8c6e8794",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot G — Bad Blood rival, rencontres et duel (IA6)",
+      "draft": false,
+      "branch": "claude/isles-lot-g-bad-blood-1797351010",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 362,
+      "sha": "484f5a011787a8c01380ae6b2963e92722c7d8a7",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot M — réseaux souterrains V2 par biome",
+      "draft": false,
+      "branch": "claude/isles-lot-m-souterrains-1797348859",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 361,
+      "sha": "aa2ca788f0b6821818e72e28054a84fbae1ac85a",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot K — chien de chasse et membre du clan convocables",
+      "draft": false,
+      "branch": "claude/isles-lot-k-compagnons-1797348859",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 360,
+      "sha": "280a4e9c411827c7dff887986092b5da4272449c",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot F — réactions des civils et mémoire des zones",
+      "draft": false,
+      "branch": "claude/isles-lot-f-civils-memoire-1797347908",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 359,
+      "sha": "82771263e9c399c17d1f0829f05a724bd6878184",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles): lot D — météo jouable et cycle des saisons",
+      "draft": false,
+      "branch": "claude/isles-lot-d-meteo-saisons-1797347908",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 358,
+      "sha": "d32d9d46d8f1822999d7c75d7c37ce2101f2e0c8",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles) : escouades coordonnées, quatre moyens de détection, bouclage d'ARGOS et zones interdites gardées (lot E)",
+      "draft": false,
+      "branch": "claude/isles-lot-e-escouades-1797346064",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 357,
+      "sha": "68dcca8a651ab3cf8d48e02ca43137a5defb5210",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles) : proie signature et légendaire par île, conduite propre et mémoire du joueur (lot C)",
+      "draft": false,
+      "branch": "claude/isles-lot-c-legendaires-1797346064",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 356,
+      "sha": "aa66b0dc058b0d3d40533b00e566077b79824f10",
+      "base": "main",
+      "name": "fix(isles) : file réseau vidée avant la trame suivante et join sans attente Playwright (V277)",
+      "draft": false,
+      "branch": "claude/isles-v277-stabilite-1797344146",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 355,
+      "sha": "36e9ce154f9fc623ab346473579e27329cd14135",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles) : odeur retenue par la faune, PNJ qui flairent le vent, HUD Bio-mask à la manette",
+      "draft": false,
+      "branch": "claude/isles-finitions-ia-hud-1797339532",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 354,
+      "sha": "f0a96ccec8cdcc56e7309861e3851f45434519b5",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles) : honneur gradué jusqu'au Bad Blood, game over et difficulté de l'IA (lots I et J)",
+      "draft": false,
+      "branch": "claude/isles-honneur-echec-1797342283",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 353,
+      "sha": "4f67e0cc00f96b9eb317cf03fadae57b2d41c3c2",
+      "base": "codex/retour-du-chasseur-20261215",
+      "name": "feat(isles) : finitions du monde et de la Bible (parkings, pick-up, légendaires, crue, repaire)",
+      "draft": false,
+      "branch": "claude/isles-finitions-monde-1797339532",
+      "result": "Reprise de la branche"
+    },
+    {
+      "id": 352,
+      "sha": "4ac2919edad431b39f072ab2f14180bad477c08b",
+      "base": "main",
+      "name": "docs(isles) : 30 décisions de design et découpage en lots",
+      "draft": false,
+      "branch": "claude/isles-decisions-design-1797342219",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 351,
+      "sha": "ba6b02355753801afe61858233e594fea9bdc485",
+      "base": "main",
+      "name": "ci(pod-systems) : limite du job portée de 25 à 35 minutes",
+      "draft": false,
+      "branch": "claude/ci-pod-systems-timeout-1797342168",
+      "result": "Fusionnée dans main"
+    },
+    {
+      "id": 350,
+      "sha": "27716472ef88bfa2d857152ce67be2628817e560",
+      "base": "main",
+      "name": "Du monde natal aux mandats du clan · pistes, chenil, The Isles et suivi jouable",
+      "draft": false,
+      "branch": "codex/retour-du-chasseur-20261215",
+      "result": "Fusionnée dans main"
+    },
     {
       "id": 349,
       "sha": "b0fa051091d9a68591aa6803e8667054592f6b31",
@@ -10,7 +613,7 @@
       "name": "feat(isles) : lieux et monde — place des bourgs, routes rurales réelles, lisières, lieux meublés",
       "draft": false,
       "branch": "claude/isles-lieux-monde-1797286449",
-      "result": "Intégrée à la passe"
+      "result": "Travaux repris par la PR 350"
     },
     {
       "id": 348,
@@ -19,7 +622,7 @@
       "name": "feat(isles) : Bible suite 2 — ouragan, légendaires de saison, relève au repaire",
       "draft": false,
       "branch": "claude/isles-bible-suite2-1797280294",
-      "result": "Intégrée à la passe"
+      "result": "Travaux repris par la PR 350"
     },
     {
       "id": 347,
@@ -28,7 +631,7 @@
       "name": "feat(isles) : HUD Bio-mask épuré, contextuel et à tiroirs",
       "draft": false,
       "branch": "claude/isles-hud-biomask-1797277341",
-      "result": "Intégrée à la passe"
+      "result": "Travaux repris par la PR 350"
     },
     {
       "id": 346,
@@ -37,7 +640,7 @@
       "name": "feat(isles) : la faune réagit à l'odeur portée par le vent (IA lot 3)",
       "draft": false,
       "branch": "claude/isles-ia3-1797274588",
-      "result": "Intégrée à la passe"
+      "result": "Travaux repris par la PR 350"
     },
     {
       "id": 343,
@@ -343,6 +946,55 @@
       "note": "Pour un pilote seul, le bouton Passer déclenche un seul transfert. La destination, la configuration de chasse, les occupants, l’inventaire, les marques et la coque à 45 % correspondent à ceux de l’arrivée naturelle. Le test se déroule sans médias.",
       "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49464453148/job/152269331309"
+    },
+    {
+      "id": "SYS02-R1-QA-002",
+      "kind": "Campagne et sauvegarde",
+      "note": "Même itinéraire refusé à quai et accepté après désamarrage. Vérification des écritures et du trajet après reprise.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
+    },
+    {
+      "id": "SYS02-R1-QA-020",
+      "kind": "Archives Chromium et retour de combat",
+      "note": "Blocus SPACE-E34 sur Vardos–Umbra. Un seul rapport après la défense à pied, puis détour d’une étape. Sur Oseris–Cinder, débit de 30 marques. Les rapports du 5 décembre sont relus avec les tests de refus de retour invalide.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
+    },
+    {
+      "id": "SYS02-R1-QA-023",
+      "kind": "Archives Chromium V13 et V17",
+      "note": "Deux essais distincts. Après armement et désarmement, le sas refuse la fermeture en vol et permet une extraction manuelle au sol. Le personnage est placé au sas. Le second essai vérifie les dégâts de dépressurisation après reprise puis leur arrêt une fois la vanne fermée. Le trajet complet reste à parcourir.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
+    },
+    {
+      "id": "SYS02-R1-QA-043",
+      "kind": "Présence et rendu du conseil",
+      "note": "La navigatrice disparaît du conseil pendant sa sortie en cotre et retrouve son poste après le repli. Une seule présence à chaque étape.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
+    },
+    {
+      "id": "SYS02-R1-QA-063",
+      "kind": "Refus d’écriture",
+      "note": "Si la sauvegarde échoue, ni le cotre ni ses 180 marques ne sont engagés. Contrôle du nouvel essai et de la reprise.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
+    },
+    {
+      "id": "SYS02-R1-QA-094",
+      "kind": "Reprise et avaries",
+      "note": "Un diagnostic est refusé pendant l’intervention. Après le repli et la sauvegarde, la coque est diagnostiquée sur le même trajet.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
+    },
+    {
+      "id": "SYS02-R1-QA-108",
+      "kind": "Menu et transfert",
+      "note": "L’ouverture différée de la Fosse ou de la Réserve relit la sauvegarde avant de lancer une scène. Refus pendant le transfert et après l’accueil sans coque. Témoin autorisé à quai.",
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/50632219266/job/156233382640"
     }
   ],
   "families": {
@@ -574,9 +1226,9 @@
       "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47"
     },
     "templeMobile": {
-      "run": 49472423973,
-      "job": 152295818543,
-      "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47"
+      "source": "1e8fa0a47ab72a088682572bfc530c2d71fe1ba1",
+      "run": 50630073724,
+      "job": 156226629370
     },
     "atlasTest": {
       "run": 49472897995,
@@ -619,9 +1271,9 @@
       "job": 152389818724
     },
     "audioQA": {
-      "source": "affa0daaa92266b9ff12e0325bddd8e29e446e37",
-      "run": 49501425514,
-      "job": 152392576975
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
     },
     "fieldQA": {
       "source": "e572370c7fecf2c2399de46ac9851fd8116ce0f3",
@@ -652,9 +1304,49 @@
       "run": 49513120168,
       "job": 152432739638,
       "source": "f758d5e90f3466307a5bfd0135cf2001a1af4916"
+    },
+    "artIndex": {
+      "source": "dbe048b6c2cda10dc7e7bac30091b53dc12cc04b",
+      "run": 50614352018,
+      "job": 156177632001
+    },
+    "apQA": {
+      "source": "6b2ece2f577e1e6edf9799645489ec882e936028",
+      "run": 50613246758,
+      "job": 156174172162
+    },
+    "visuelsQA": {
+      "source": "6b2ece2f577e1e6edf9799645489ec882e936028",
+      "run": 50613246758,
+      "job": 156174172216
+    },
+    "networkReceive": {
+      "run": 50614904347,
+      "job": 156179378369,
+      "source": "ed376d0b6a2d61e3e82ddc6bb6dfc91fa49e5012"
+    },
+    "networkPlay": {
+      "run": 50614904347,
+      "job": 156179378008,
+      "source": "ed376d0b6a2d61e3e82ddc6bb6dfc91fa49e5012"
+    },
+    "perchesQA": {
+      "source": "ed0b73a12c8fdf4a1994f93acd1917c531a8ca0e",
+      "run": 50615366944,
+      "job": 156180827266
+    },
+    "guardQA": {
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    "pitQA": {
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
     }
   },
-  "observed": "3c5c99957b2c7716b9e172dff92203e14150d566",
+  "observed": "5665b98f6448a2f0e4af01d158ae884f72d2884f",
   "survey": [
     {
       "bodyId": "planet-oseris-ii",
@@ -1206,8 +1898,8 @@
     }
   },
   "temple": {
-    "source": "e715e3714fe512595d873d40ffbbb69ea02d6a47",
-    "admission": "Earlier chapters are prepared by their production reducers. V90 pauses at observe before the triad-first Temple. V70 starts with no receipt.",
+    "source": "1e8fa0a47ab72a088682572bfc530c2d71fe1ba1",
+    "admission": "Legacy rite order with a prepared triad. V90 pauses at observe before V70. The same save starts with no Temple receipts.",
     "input": "Chromium mobile emulation with real touch contacts from DevTools Protocol.",
     "viewport": {
       "width": 393,
@@ -1217,67 +1909,430 @@
       {
         "phase": "briefing",
         "room": 0,
-        "tick": 11
+        "tick": 31
       },
       {
         "phase": "ascent",
         "room": 0,
-        "tick": 28
+        "tick": 52
       },
       {
         "phase": "oath",
         "room": 0,
-        "tick": 254
+        "tick": 280
       },
       {
         "phase": "signs",
         "room": 1,
-        "tick": 625
+        "tick": 655
       },
       {
         "phase": "arsenal",
         "room": 2,
-        "tick": 1153
+        "tick": 1175
       },
       {
         "phase": "belvedere",
         "room": 3,
-        "tick": 1516
+        "tick": 1539
       },
       {
         "phase": "counterweight",
         "room": 4,
-        "tick": 1849
+        "tick": 1877
       },
       {
         "phase": "humans",
         "room": 5,
-        "tick": 2303
+        "tick": 2292
       },
       {
         "phase": "configuration",
         "room": 6,
-        "tick": 2593
+        "tick": 2584
       },
       {
         "phase": "separation",
         "room": 7,
-        "tick": 2873
+        "tick": 2865
       },
       {
         "phase": "drone",
         "room": 7,
-        "tick": 3211
+        "tick": 3206
       },
       {
         "phase": "quarantine",
         "room": 8,
-        "tick": 8170
+        "tick": 4385
+      },
+      {
+        "phase": "return",
+        "room": 8,
+        "tick": 4867
+      },
+      {
+        "phase": "debrief",
+        "room": 0,
+        "tick": 12400
+      },
+      {
+        "phase": "recognition",
+        "room": 0,
+        "tick": 12428
+      },
+      {
+        "phase": "complete",
+        "room": 0,
+        "tick": 12531
       }
     ],
     "pageErrors": [],
     "passed": true,
-    "valveSamples": 1413,
+    "valveSamples": 258,
+    "rooms": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "actors": [
+      {
+        "room": 7,
+        "tick": 3206,
+        "modes": "nef-1:patrol:3"
+      },
+      {
+        "room": 7,
+        "tick": 3222,
+        "modes": "nef-1:alert:3"
+      },
+      {
+        "room": 7,
+        "tick": 3251,
+        "modes": "nef-1:stalk:3"
+      },
+      {
+        "room": 8,
+        "tick": 3429,
+        "modes": "vanne-1:patrol:3 vanne-2:patrol:3"
+      },
+      {
+        "room": 8,
+        "tick": 3483,
+        "modes": "vanne-1:alert:3 vanne-2:patrol:3"
+      },
+      {
+        "room": 8,
+        "tick": 3508,
+        "modes": "vanne-1:stalk:3 vanne-2:patrol:3"
+      },
+      {
+        "room": 8,
+        "tick": 3583,
+        "modes": "vanne-1:windup:3 vanne-2:patrol:3"
+      },
+      {
+        "room": 8,
+        "tick": 3613,
+        "modes": "vanne-1:windup:3 vanne-2:alert:3"
+      },
+      {
+        "room": 8,
+        "tick": 3623,
+        "modes": "vanne-1:strike:3 vanne-2:alert:3"
+      },
+      {
+        "room": 8,
+        "tick": 3640,
+        "modes": "vanne-1:recover:3 vanne-2:stalk:3"
+      },
+      {
+        "room": 8,
+        "tick": 3686,
+        "modes": "vanne-1:stalk:3 vanne-2:stalk:3"
+      },
+      {
+        "room": 8,
+        "tick": 3715,
+        "modes": "vanne-1:windup:3 vanne-2:windup:3"
+      },
+      {
+        "room": 8,
+        "tick": 3758,
+        "modes": "vanne-1:strike:3 vanne-2:strike:3"
+      },
+      {
+        "room": 8,
+        "tick": 3773,
+        "modes": "vanne-1:recover:3 vanne-2:recover:3"
+      },
+      {
+        "room": 8,
+        "tick": 3825,
+        "modes": "vanne-1:windup:3 vanne-2:stalk:3"
+      },
+      {
+        "room": 8,
+        "tick": 3860,
+        "modes": "vanne-1:strike:3 vanne-2:stalk:3"
+      },
+      {
+        "room": 8,
+        "tick": 3878,
+        "modes": "vanne-1:recover:3 vanne-2:windup:3"
+      },
+      {
+        "room": 8,
+        "tick": 3918,
+        "modes": "vanne-1:recover:3 vanne-2:strike:3"
+      },
+      {
+        "room": 8,
+        "tick": 3924,
+        "modes": "vanne-1:stalk:3 vanne-2:strike:3"
+      },
+      {
+        "room": 8,
+        "tick": 3937,
+        "modes": "vanne-1:stalk:3 vanne-2:recover:3"
+      },
+      {
+        "room": 8,
+        "tick": 3975,
+        "modes": "vanne-1:windup:3 vanne-2:recover:3"
+      },
+      {
+        "room": 8,
+        "tick": 4079,
+        "modes": "vanne-1:stalk:3 vanne-2:windup:3"
+      },
+      {
+        "room": 8,
+        "tick": 4096,
+        "modes": "vanne-1:windup:3 vanne-2:strike:3"
+      },
+      {
+        "room": 8,
+        "tick": 4137,
+        "modes": "vanne-1:strike:3 vanne-2:recover:3"
+      },
+      {
+        "room": 8,
+        "tick": 4385,
+        "modes": "vanne-1:recover:2 vanne-2:windup:2"
+      },
+      {
+        "room": 8,
+        "tick": 4419,
+        "modes": "vanne-1:windup:2 vanne-2:windup:2"
+      },
+      {
+        "room": 8,
+        "tick": 4426,
+        "modes": "vanne-1:windup:2 vanne-2:strike:2"
+      },
+      {
+        "room": 8,
+        "tick": 4442,
+        "modes": "vanne-1:windup:2 vanne-2:recover:2"
+      },
+      {
+        "room": 8,
+        "tick": 4458,
+        "modes": "vanne-1:strike:2 vanne-2:recover:2"
+      },
+      {
+        "room": 8,
+        "tick": 4476,
+        "modes": "vanne-1:recover:2 vanne-2:recover:2"
+      },
+      {
+        "room": 8,
+        "tick": 4486,
+        "modes": "vanne-1:recover:2 vanne-2:stalk:2"
+      },
+      {
+        "room": 8,
+        "tick": 4526,
+        "modes": "vanne-1:stalk:2 vanne-2:stalk:2"
+      },
+      {
+        "room": 8,
+        "tick": 4712,
+        "modes": "vanne-1:strike:2 vanne-2:strike:2"
+      }
+    ],
+    "proof": {
+      "version": 1,
+      "sealedEnergy": {
+        "tick": 1381,
+        "configuration": 1,
+        "positions": [
+          461.5,
+          395.5999999999993,
+          328.8999999999998
+        ]
+      },
+      "threshold": {
+        "tick": 4860,
+        "configuration": 2,
+        "positions": [
+          981,
+          914.6999999999953,
+          850.8999999999958
+        ]
+      }
+    },
+    "carryX": 422.6999999999995,
+    "depths": {
+      "relay": {
+        "tick": 5239,
+        "configuration": 3,
+        "positions": [
+          661,
+          502.89999999999844,
+          824.799999999996
+        ]
+      },
+      "huntThreshold": {
+        "tick": 8084,
+        "configuration": 3,
+        "positions": [
+          971.1999999999999,
+          903.599999999997,
+          839.2999999999959
+        ]
+      },
+      "extension": {
+        "observations": {
+          "eggs-observed": {
+            "tick": 5691,
+            "configuration": 3,
+            "positions": [
+              951.5,
+              885.6999999999955,
+              818.999999999996
+            ]
+          },
+          "resin-anchor": {
+            "tick": 6206,
+            "configuration": 3,
+            "positions": [
+              640,
+              479.6999999999986,
+              824.799999999996
+            ]
+          },
+          "containment-screen": {
+            "tick": 6651,
+            "configuration": 3,
+            "positions": [
+              640,
+              485.4999999999986,
+              807.3999999999961
+            ]
+          },
+          "royal-lock": {
+            "tick": 7198,
+            "configuration": 3,
+            "positions": [
+              671.5,
+              528.9999999999983,
+              813.1999999999961
+            ]
+          },
+          "vent-purge": {
+            "tick": 7943,
+            "configuration": 3,
+            "positions": [
+              701.6999999999999,
+              633.8999999999991,
+              569.599999999998
+            ]
+          }
+        },
+        "purgeStartedAt": 7744,
+        "gallery": {
+          "openedAt": 5715,
+          "screened": {
+            "tick": 5801,
+            "configuration": 3,
+            "positions": [
+              738,
+              673.9999999999972,
+              610.1999999999977
+            ]
+          }
+        },
+        "royal": {
+          "startedAt": 6887,
+          "evade": {
+            "tick": 6959,
+            "x": 409,
+            "y": 305.1999999999999
+          }
+        },
+        "rescue": {
+          "pickedUp": {
+            "tick": 7426,
+            "configuration": 3,
+            "positions": [
+              321.5,
+              290.5,
+              189.70000000000024
+            ]
+          },
+          "delivered": {
+            "tick": 7604,
+            "configuration": 3,
+            "positions": [
+              554.6999999999999,
+              523.6999999999999,
+              424.59999999999906
+            ]
+          }
+        }
+      }
+    },
+    "findings": [
+      "Drone neutralisé et vanne locale isolée.",
+      "Trois émetteurs scellés.",
+      "Volet de la Descente ouvert sur les deux appuis.",
+      "Traces relevées près des œufs.",
+      "Éclosion confinée dans la Galerie des Coques.",
+      "Ancre de rappel en place au Puits de Résine.",
+      "Grille de secours verrouillée.",
+      "Loge de la reine captive isolée.",
+      "Saar porté jusqu’au refuge avec Vek.",
+      "Conduite du sas purgée.",
+      "Triade réunie au seuil de chasse."
+    ],
     "receipts": [
       "briefed",
       "upper-entry",
@@ -1290,29 +2345,12 @@
       "second-configuration",
       "triad-rejoined",
       "drone-confined",
-      "quarantine-valves"
+      "quarantine-valves",
+      "returned",
+      "mentor-report",
+      "opening-attested"
     ],
-    "proof": {
-      "version": 1,
-      "sealedEnergy": {
-        "tick": 1361,
-        "configuration": 1,
-        "positions": [
-          465,
-          398.49999999999926,
-          334.69999999999976
-        ]
-      },
-      "threshold": {
-        "tick": 8648,
-        "configuration": 2,
-        "positions": [
-          981,
-          914.6999999999953,
-          850.8999999999958
-        ]
-      }
-    }
+    "returnPhase": "observe"
   },
   "chapters": [
     {
@@ -7447,6 +8485,69 @@
       "run": 49464453148,
       "job": 152269331309,
       "source": "0e1e9a28e582f7376eff962f7d099d578d3c0ebe"
+    },
+    {
+      "id": "SYS02-R1-QA-002",
+      "kind": "Campagne et sauvegarde",
+      "note": "Même itinéraire refusé à quai et accepté après désamarrage. Vérification des écritures et du trajet après reprise.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    {
+      "id": "SYS02-R1-QA-020",
+      "kind": "Archives Chromium et retour de combat",
+      "note": "Blocus SPACE-E34 sur Vardos–Umbra. Un seul rapport après la défense à pied, puis détour d’une étape. Sur Oseris–Cinder, débit de 30 marques. Les rapports du 5 décembre sont relus avec les tests de refus de retour invalide.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    {
+      "id": "SYS02-R1-QA-023",
+      "kind": "Archives Chromium V13 et V17",
+      "note": "Deux essais distincts. Après armement et désarmement, le sas refuse la fermeture en vol et permet une extraction manuelle au sol. Le personnage est placé au sas. Le second essai vérifie les dégâts de dépressurisation après reprise puis leur arrêt une fois la vanne fermée. Le trajet complet reste à parcourir.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    {
+      "id": "SYS02-R1-QA-043",
+      "kind": "Présence et rendu du conseil",
+      "note": "La navigatrice disparaît du conseil pendant sa sortie en cotre et retrouve son poste après le repli. Une seule présence à chaque étape.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    {
+      "id": "SYS02-R1-QA-063",
+      "kind": "Refus d’écriture",
+      "note": "Si la sauvegarde échoue, ni le cotre ni ses 180 marques ne sont engagés. Contrôle du nouvel essai et de la reprise.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    {
+      "id": "SYS02-R1-QA-094",
+      "kind": "Reprise et avaries",
+      "note": "Un diagnostic est refusé pendant l’intervention. Après le repli et la sauvegarde, la coque est diagnostiquée sur le même trajet.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
+    },
+    {
+      "id": "SYS02-R1-QA-108",
+      "kind": "Menu et transfert",
+      "note": "L’ouverture différée de la Fosse ou de la Réserve relit la sauvegarde avant de lancer une scène. Refus pendant le transfert et après l’accueil sans coque. Témoin autorisé à quai.",
+      "credit": true,
+      "run": 50632219266,
+      "job": 156233382640,
+      "source": "5665b98f6448a2f0e4af01d158ae884f72d2884f"
     }
   ],
   "orbitViews": [
@@ -11294,11 +12395,11 @@
     }
   ],
   "next": {
-    "Voyages": "Parcourir les lignes restantes avec leurs conséquences après une reprise.",
+    "Voyages": "Traverser une coque dépressurisée de bout en bout, reprendre en vol puis vérifier inventaire, retour au sas et débit unique.",
     "Amengi": "Enchaîner les missions depuis une partie neuve sans préparer de prérequis.",
     "Clan": "Contrôler le rendu et la reprise sur les deux choix de chaque mission.",
-    "Audio": "Écouter les mixages dans le casque et sur haut-parleurs.",
-    "Temple": "Rejouer au tactile sur matériel et comparer les transitions.",
+    "Audio": "Comparer les voix sous le masque et à découvert, jauger le volume du combat face aux alertes et écouter deux tours de chaque boucle.",
+    "Temple": "Refaire le rite sur téléphone physique avec une triade recrutée en jeu.",
     "R7": "Contrôler les critères complets de chaque ligne avant clôture.",
     "Exploration": "Comparer les mondes à l’écran et les conditions de retour.",
     "Terre": "Rejouer les variantes sur un même profil.",
@@ -11317,5 +12418,207 @@
       "details": 102,
       "decodedFiles": 44
     }
-  ]
+  ],
+  "newTrials": [
+    {
+      "id": "V277 · Réception",
+      "kind": "Îles en réseau",
+      "note": "13 vérifications sur 13 dans Chromium. Le récepteur lit les données d’un autre joueur.",
+      "run": 50614904347,
+      "job": 156179378369,
+      "source": "ed376d0b6a2d61e3e82ddc6bb6dfc91fa49e5012"
+    },
+    {
+      "id": "V277 · Plusieurs joueurs",
+      "kind": "Îles en réseau",
+      "note": "21 vérifications sur 21, dont le rugissement entendu à distance. Le premier essai de la PR 412 avait expiré. La stabilité sur plusieurs parties reste à évaluer.",
+      "run": 50614904347,
+      "job": 156179378008,
+      "source": "ed376d0b6a2d61e3e82ddc6bb6dfc91fa49e5012"
+    },
+    {
+      "id": "AP et AQ",
+      "kind": "Îlots et mêlée",
+      "note": "42 tests. Les scénarios assistés en navigateur vérifient le plan des îlots, la frappe au poignet et la reprise de la lance.",
+      "source": "6b2ece2f577e1e6edf9799645489ec882e936028",
+      "run": 50613246758,
+      "job": 156174172162
+    },
+    {
+      "id": "M017 · Retour",
+      "kind": "Temple",
+      "note": "15 reçus et retour au poste d’observation. Triade préparée dans Chromium, ancien ordre de rite, écran de 393 × 852.",
+      "source": "74b18392919dc3a42b3b3fa6528198345c13babc",
+      "run": 50613878630,
+      "job": 156176137308
+    },
+    {
+      "id": "Atelier visuel",
+      "kind": "Développement",
+      "note": "281 empreintes. Sélection, refus d’un fichier inconnu, comparaison et oubli à 390 et 1 280 pixels.",
+      "source": "dbe048b6c2cda10dc7e7bac30091b53dc12cc04b",
+      "run": 50614352018,
+      "job": 156177632001
+    }
+  ],
+  "climbs": {
+    "schema": 1,
+    "date": "2026-12-20",
+    "startedAt": "2026-12-20T10:49:44.927Z",
+    "renderer": "Chromium headless, WebGL via SwiftShader",
+    "viewport": "960x540@1",
+    "seed": 20261128,
+    "sourceCommit": "ed0b73a12c8fdf4a1994f93acd1917c531a8ca0e",
+    "keys": [
+      "KeyS"
+    ],
+    "hooks": [
+      "ground",
+      "mapTileAt",
+      "place at foot",
+      "calm",
+      "quietCordon",
+      "forceWeather"
+    ],
+    "steps": [
+      {
+        "step": "antenne gravi par KeyS jusqu’à 30.0 m · Marche · hauteur 30.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      },
+      {
+        "step": "eolienne gravi par KeyS jusqu’à 48.0 m · Marche · hauteur 48.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      },
+      {
+        "step": "pylone gravi par KeyS jusqu’à 21.0 m · Marche · hauteur 21.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+      }
+    ],
+    "checks": {
+      "antenne": true,
+      "eolienne": true,
+      "pylone": true
+    },
+    "captures": [
+      {
+        "file": "perche-antenne.png",
+        "sha256": "6952207cb635e05e9cd813abc3035f2a63c200e2efce975d90037ab2ac6abd13",
+        "perch": {
+          "tx": 1554,
+          "tz": 14087,
+          "r": 1,
+          "x": 3109,
+          "z": 28175,
+          "foot": 28171,
+          "base": 0,
+          "top": 30,
+          "prop": "relay-mast",
+          "id": "antenne",
+          "start": {
+            "x": 3108.5,
+            "y": 0,
+            "z": 28171,
+            "stance": true,
+            "top": 30,
+            "rotation": 0
+          },
+          "ascent": {
+            "y": 0.9000000000000004,
+            "climbing": true
+          },
+          "climbed": {
+            "key": "KeyS",
+            "y": 30
+          },
+          "actor": {
+            "x": 3110.006137443926,
+            "y": 30,
+            "z": 28173.00428294665,
+            "grounded": true
+          },
+          "hud": "Marche · hauteur 30.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+        }
+      },
+      {
+        "file": "perche-eolienne.png",
+        "sha256": "fc852f04d2467e04572bad9098541135e8d8e40ad6107476d33c8dfc2f1b07e2",
+        "perch": {
+          "tx": 4710,
+          "tz": 8647,
+          "r": 0,
+          "x": 9421,
+          "z": 17295,
+          "foot": 17293,
+          "base": 18,
+          "top": 48,
+          "prop": "wind-turbine",
+          "id": "eolienne",
+          "start": {
+            "x": 9419.5,
+            "y": 18,
+            "z": 17293,
+            "stance": true,
+            "top": 48,
+            "rotation": 0
+          },
+          "ascent": {
+            "y": 18.89999999999998,
+            "climbing": true
+          },
+          "climbed": {
+            "key": "KeyS",
+            "y": 48
+          },
+          "actor": {
+            "x": 9421.265409930376,
+            "y": 48,
+            "z": 17295.26355543309,
+            "grounded": true
+          },
+          "hud": "Marche · hauteur 48.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+        }
+      },
+      {
+        "file": "perche-pylone.png",
+        "sha256": "726a47cc7939f2b8e64911c3dffc507d234e9cd6ea0a8ce5e95844defa73e8b3",
+        "perch": {
+          "tx": 9390,
+          "tz": 62,
+          "r": 1,
+          "x": 18781,
+          "z": 125,
+          "foot": 121,
+          "base": 3,
+          "top": 21,
+          "prop": "power-pylon-end",
+          "id": "pylone",
+          "start": {
+            "x": 18780.5,
+            "y": 3,
+            "z": 121,
+            "stance": true,
+            "top": 21,
+            "rotation": 0
+          },
+          "ascent": {
+            "y": 3.900000000000001,
+            "climbing": true
+          },
+          "climbed": {
+            "key": "KeyS",
+            "y": 21
+          },
+          "actor": {
+            "x": 18781.901249938062,
+            "y": 21,
+            "z": 122.89939544076428,
+            "grounded": true
+          },
+          "hud": "Marche · hauteur 21.0 m · perché : hors d’atteinte, les passants lèvent rarement les yeux"
+        }
+      }
+    ],
+    "errors": [],
+    "browser": "153.0.8010.12",
+    "finishedAt": "2026-12-20T10:51:33.323Z",
+    "passed": 3,
+    "ok": true
+  }
 }

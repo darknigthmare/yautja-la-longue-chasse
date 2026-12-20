@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "story": "ISLES-LOT-AI",
+ "note": "Lot AI des Îles (islesReverseTrainingHostV1.ts ; docs/campagne/ISLES_LOT_AI_ENTRAINEMENT_RECETTES_20261219.md) : branchement du chasseur d'entraînement du lot AF (I-IA-15, islesReverseHuntTrainingV1) dans la Chasse inversée locale. Le moteur local ne reçoit aucune entrée pour un humain : la partie d'entraînement se regarde. Le chasseur du niveau choisi joue par les entrées d'un joueur contre l'escouade du moteur ; les touches du joueur ne lui parviennent pas. `observerKeys` : les seules touches laissées au joueur pendant la partie (tourner la vue, changer le zoom ; Échap ouvre toujours la pause). `cityGuard` : sur une carte de ville, le chasseur d'entraînement ne frappe ni ne tire quand une personne sans arme de la ville (un enfant compris) est dans la portée et le cône de son arme ; `margin` élargit la portée testée. Les textes sont ceux du menu et du HUD ; `{level}`, `{sense}`, `{reaction}`, `{intent}`, `{count}` sont remplacés par les valeurs de islesReverseHuntTrainingV1.json et de la partie. Valeurs et textes de départ, à valider.",
+ "observerKeys": ["KeyR", "KeyV"],
+ "cityGuard": {"enabled": true, "margin": 1.15},
+ "menu": {
+  "title": "Entraînement",
+  "lead": "Partie d’observation : le moteur tient le chasseur et l’escouade. Vous suivez le chasseur ; vos touches ne le commandent pas (R tourne la vue, V change le zoom).",
+  "start": "Observer · {level}",
+  "summary": "{level} : perçoit un humain à {sense} m, frappe {reaction} s après l’avoir choisi",
+  "cloak": "camouflage",
+  "plasma": "canon plasma",
+  "retreat": "rompt le contact sous {retreat} % de vie",
+  "selfDestruct": "autodestruction quand il tombe"
+ },
+ "hud": {
+  "line": "Entraînement · {level} · {intent}",
+  "sensed": " · {count} à portée de masque ({sense} m)",
+  "view": "Partie d’observation : la vue reste au-dessus du chasseur."
+ },
+ "intents": {
+  "patrouille": "fait le tour des repères",
+  "approche": "approche un humain armé",
+  "lame": "aux lames",
+  "plasma": "au canon",
+  "trophée": "prélève un trophée",
+  "repli": "rompt le contact",
+  "duel": "en duel",
+  "autodestruction": "arme sa charge",
+  "attente": "attend"
+ }
+}

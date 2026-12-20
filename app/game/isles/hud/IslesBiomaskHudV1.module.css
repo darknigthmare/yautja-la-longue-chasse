@@ -187,5 +187,7 @@
 @media(max-height:480px){
   .root[data-isles-hud-layout=biomask] .toasts{display:grid}
   .root[data-isles-hud-layout=biomask] .toasts{width:calc(50% - 170px);top:calc(var(--ih-top-band) + 30px)}
+  /* ISLES-FINITIONS-IA-HUD: the compass block ends above the centre of a 390 px high screen. */
+  .root[data-isles-hud-layout=biomask] .nav{top:var(--ih-nav-top-compact,44px);gap:2px}
   .root[data-isles-hud-layout=biomask] .caption{max-width:280px;display:block;white-space:nowrap;text-overflow:ellipsis;bottom:var(--ih-subtitle-bottom-compact)}
 }

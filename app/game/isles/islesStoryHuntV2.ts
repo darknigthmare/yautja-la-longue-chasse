@@ -25,6 +25,8 @@ export interface IslesStoryLegendaryConditionV2 {
   /** The hunter is in this zone; at dusk; in the morning; the weather is one of these; rain stopped a short while ago. */
   zone?: string; dusk?: boolean; morning?: boolean; weather?: string[]; afterRain?: boolean;
   radio?: {topic: string; count: number}; flag?: string;
+  /** At least one of these flags is set (the Caporal: the siege won, `siege-ironhook-done`, or the old `siegeDone`). */
+  flagsAny?: string[];
 }
 
 export interface IslesStoryLegendaryV2 { id: string; pnj: string; name: string; island: string; kind: string; existing?: string; text: string; condition: IslesStoryLegendaryConditionV2 }
@@ -113,7 +115,8 @@ export function islesStoryLegendaryAppearsV2(rules: IslesStoryHuntRulesV2, legen
     (c.zone === undefined || moment.zone === c.zone) && (!c.dusk || within(moment.hour, set.duskHours)) && (!c.morning || within(moment.hour, set.morningHours)) &&
     (c.weather === undefined || (moment.weather !== null && c.weather.includes(moment.weather))) &&
     (!c.afterRain || (moment.hoursSinceRain !== null && moment.hoursSinceRain !== undefined && moment.hoursSinceRain <= set.afterRainHours)) &&
-    (c.radio === undefined || (moment.radio?.[c.radio.topic] ?? 0) >= c.radio.count) && (c.flag === undefined || (moment.flags ?? []).includes(c.flag));
+    (c.radio === undefined || (moment.radio?.[c.radio.topic] ?? 0) >= c.radio.count) && (c.flag === undefined || (moment.flags ?? []).includes(c.flag)) &&
+    (c.flagsAny === undefined || c.flagsAny.some(flag => (moment.flags ?? []).includes(flag)));
 }
 
 /** The legendaries of an island (all of them when absent) that appear now. */
@@ -130,6 +133,24 @@ export function islesStoryMissionRulesV2(missions: IslesMissionsRulesV1, rules: 
     const found = mission.steps.findIndex(step => step.kind === prey.beforeKind), at = found < 0 ? mission.steps.length : found;
     return {...mission, steps: [...mission.steps.slice(0, at), prey.step, ...mission.steps.slice(at)]};
   })};
+}
+
+/** Lot AD: a legendary hooked to a mission of the islands from islesStoryV2.json (`legendaryHooks`). */
+export interface IslesStoryLegendaryHookV2 { mission: string; step: Extract<IslesMissionStepV1, {kind: "legendary"}> }
+
+/** Lot AD: the missions with the hooked legendaries — each `step` is added at the end of its mission, unless a step of the
+ * mission already names that legendary (the mission file hooked it itself) or the mission is unknown. Without hooks, the
+ * rules are returned as they are. The reward is not changed (rule of lot W). */
+export function islesStoryLegendaryHooksV2(missions: IslesMissionsRulesV1, hooks: {list: IslesStoryLegendaryHookV2[]} | null | undefined): IslesMissionsRulesV1 {
+  if (!hooks?.list.length) return missions;
+  let changed = false;
+  const list = missions.list.map(mission => {
+    const added = hooks.list.filter(hook => hook.mission === mission.id && !mission.steps.some(step => step.kind === "legendary" && step.legendary === hook.step.legendary));
+    if (!added.length) return mission;
+    changed = true;
+    return {...mission, steps: [...mission.steps, ...added.map(hook => hook.step)]};
+  });
+  return changed ? {...missions, list} : missions;
 }
 
 /** The bosses with the decisive prey among them (islesBossV1 then runs its fight). */

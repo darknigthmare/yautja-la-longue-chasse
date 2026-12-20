@@ -70,9 +70,15 @@ export function footprintV1(map: IslesMapV1, x: number, z: number, radius: numbe
   return {top, kind, allDeep, centerKind: kindAtV1(map, cx, cz)};
 }
 
-/** Column that stops a body standing at height y, or null when the way is free. */
-function blockerV1(map: IslesMapV1, x: number, z: number, y: number, m: IslesMovementTuningV1): Footprint | null {
+const SHORE = new Set<IslesTileKindV1>(["ford", "sand", "grass", "snow", "mud", "jungle", "savanna", "reed", "bush"]);
+
+/** A water tile marks the surface. The dive floor limits actual depth. */
+function blockerV1(map: IslesMapV1, x: number, z: number, actor: IslesActorV1, m: IslesMovementTuningV1, input: IslesMoveInputV1): Footprint | null {
   const print = footprintV1(map, x, z, m.radius);
+  if (actor.swimming && print.allDeep) return null;
+  // Measure a low bank from the waterline only once the swimmer has surfaced.
+  const ashore = actor.swimming && !input.dive && (actor.diveDepth ?? 0) === 0 && SHORE.has(print.kind);
+  const y = ashore ? m.waterLevel : actor.y;
   return print.top > y + m.stepHeight ? print : null;
 }
 
@@ -131,11 +137,11 @@ export function stepIslesActorV1(previous: IslesActorV1, input: IslesMoveInputV1
       return false;
     };
     const nextX = Math.min(limitX, Math.max(m.radius, a.x + a.vx * dt));
-    const blockX = blockerV1(map, nextX, a.z, a.y, m);
+    const blockX = blockerV1(map, nextX, a.z, a, m, input);
     if (blockX) { if (!tryClimb(blockX, Math.sign(a.vx), 0)) a.vx = 0; } else a.x = nextX;
     if (!a.climbing) {
       const nextZ = Math.min(limitZ, Math.max(m.radius, a.z + a.vz * dt));
-      const blockZ = blockerV1(map, a.x, nextZ, a.y, m);
+      const blockZ = blockerV1(map, a.x, nextZ, a, m, input);
       if (blockZ) { if (!tryClimb(blockZ, 0, Math.sign(a.vz))) a.vz = 0; } else a.z = nextZ;
     }
   }

@@ -5,6 +5,7 @@ import type { SaveGame } from '../types';
 import { nearestPhysicalShipStation } from './physicalShipMotion';
 import { FIRST_INTERSTELLAR_V173 } from './firstInterstellarV173';
 import { shipReceiptV161 } from './shipReceiptV161';
+import { chronicleRankLabelV211 } from './clanChronicle';
 import { SHIP_PROGRESSION_STORAGE_KEY, validateCanonicalShipProgression, type ShipProgressionState } from './progression';
 import { SHIP_LEVEL_STATIONS, type PhysicalShipStationId } from './shipLevelLayout';
 import { isShipInterior25dRoomId, isNearShipInterior25dStation, type ShipInterior25dRoomId } from './shipInterior25d';
@@ -128,6 +129,7 @@ export function normalizeShipPreparationV88(raw: unknown, owner?: string): ShipP
  * trophy, training score, capacity, crew member or route approval is granted. */
 export function shipPreparationFactsV88(context: ShipPreparationContextV88): ShipPreparationFactV88[] {
   const { save, selectedMissionId } = context;
+  const rankLabel = save.prologue ? chronicleRankLabelV211(save.prologue.chronicle) : null;
   const fleet = context.fleet ? validateCanonicalShipProgression(context.fleet, save) : null;
   const mission = selectedMissionId && Object.hasOwn(MISSION_BY_ID, selectedMissionId) ? MISSION_BY_ID[selectedMissionId as keyof typeof MISSION_BY_ID] : null;
   const firstJourney = selectedMissionId === FIRST_INTERSTELLAR_V173.missionId;
@@ -162,7 +164,8 @@ export function shipPreparationFactsV88(context: ShipPreparationContextV88): Shi
         values = [kit, kitReady]; break;
       case 'clan-archives':
         gesture = 'Inspecter le dossier du chasseur';
-        details = [`${save.profile.hunterName} · ${save.profile.rankId}`, `${save.statistics.missionsCompleted} chasse(s) terminée(s).`];
+        details = [`${save.profile.hunterName} · ${rankLabel ?? save.profile.rankId}`, `${save.statistics.missionsCompleted} chasse(s) terminée(s).`];
+        // The V88 receipt still fingerprints the career profile, independent of the displayed rite.
         values = [save.profile.hunterName, save.profile.rankId, save.statistics.missionsCompleted]; break;
       case 'appearance-forge':
         gesture = 'Inspecter masque et parures au repère';

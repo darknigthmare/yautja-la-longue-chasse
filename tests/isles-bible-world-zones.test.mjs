@@ -102,9 +102,10 @@ test('people of the zones are known types; lights and shapes are declared', () =
 test('tiles: each shape draws what it says, deterministically, heights relative to the terrace', () => {
   const at = (zone, [x, z], onLand = true) => F.islesBibleWorldZoneTileV1(mergedWorld, zone, Math.floor(x / TILE), Math.floor(z / TILE), SEED, onLand);
   assert.deepEqual(at('4.1', [60, 0]), {kind: 'building', height: 310, base: 310, ground: 'building'});
-  assert.equal(at('5.3', [40, 150]).kind, 'pillar');
-  assert.equal(at('5.3', [40, 150]).height, 120);
-  assert.equal(at('5.3', [48, 150]).kind, 'building');
+  // La Grande est à [160, 150] depuis le lot AJ : à [40, 150] la voie ferrée du quartier passait sur son fût, qui n’était pas bâti.
+  assert.equal(at('5.3', [160, 150]).kind, 'pillar');
+  assert.equal(at('5.3', [160, 150]).height, 120);
+  assert.equal(at('5.3', [168, 150]).kind, 'building');
   assert.equal(at('2.6', [-70, 20]).kind, 'water');
   assert.equal(at('14.4', [0, 0]).kind, 'ford');
   assert.equal(at('7.1', [320, -120]).kind, 'bush');

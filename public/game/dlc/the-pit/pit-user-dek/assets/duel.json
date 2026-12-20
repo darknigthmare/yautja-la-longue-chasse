@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "fighterId": "user-dek",
   "arenaId": "arena-dlc-user-dek-duel",
-  "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+  "runtimeArenaId": "arena-badlands-amber-cave",
   "association": "existing-work-setting",
-  "sourceStatus": "resolved",
+  "sourceStatus": "primary-limited",
   "portrait": {
     "path": "assets/roster-icon.webp",
     "original": "/game/sprites/v45/roster-icons/fb324d3ef04571df533fdd6093101842ce80f7ed8c41220f68f9d427e392a43e.webp",
@@ -48,9 +48,7 @@
   },
   "techniqueId": "user-balanced-contact-counter",
   "sourceUrls": [
-    "https://www.20thcenturystudios.com/movies/predator-badlands",
-    "https://www.youtube.com/watch?v=LkBqjfg8TGM",
-    "https://www.youtube.com/watch?v=i8dKccr9OiU",
+    "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
     "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
     "https://cdn.shopify.com/s/files/1/1227/0654/files/Legal_and_logo_51752_UNP_13_jpg.png?v=1764783932",
     "https://www.avpgalaxy.net/2026/06/25/neca-announces-predator-badlands-bone-bison-armor-ultimate-dek-figure/",

@@ -42,6 +42,7 @@ export function collectIslesSubjectsV268(input:{map:IslesMapV1;match?:ReverseHun
     const b=input.boss;
     if(b&&b.status!=="resolved"){const def=input.bossRules?.bosses[b.boss];
       out.push({...b,id:"boss",speciesId:"human",label:def?.label??b.boss,kind:"human",maxHealth:def?.health??b.health,
+        ...(def?.hitRadius!==undefined&&def.hitRadius>0?{radius:def.hitRadius}:{}),
         defeated:b.status==="defeated",dead:b.status==="defeated",active:true,worthy:true,protectedPrey:b.status==="awaitingChoice",
         boss:true,threatening:b.status==="fighting"&&b.sees,telegraphing:false,damage:0});}
   }

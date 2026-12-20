@@ -114,3 +114,31 @@ test('farmland: a dry-stone wall of the terraces (11.2) stays knee-high from the
   }
   assert.ok(walls > 30, 'murets : ' + walls);
 });
+
+for (const [kind, height, axis, exits] of [['ford', -0.35, 'x', true], ['sand', 0, 'z', true], ['sand', 1, 'x', false], ['wall', 0.3, 'z', false]]) {
+  test('swim: deep travel, then approach ' + kind + ' at ' + height + ' m along ' + axis, () => {
+    const map = {width: 20, depth: 20, tileMeters: 2,
+      sample: (x, z) => (axis === 'x' ? x : z) >= 6 ? {kind, height} : {kind: 'water', height: -1.2}};
+    let a = V.createIslesActorV1(map, 5, 5, tuning.cloak);
+    const step = (frames, input = {}) => {
+      for (let i = 0; i < frames; i++) {
+        a = V.stepIslesActorV1(a, {moveX: 0, moveZ: 0, run: false, jump: false, cloak: false, ...input},
+          map, tuning.movement, tuning.cloak, 1 / 30).actor;
+      }
+    };
+    const dive = {dive: true, diveFloor: -4}, move = {moveX: +(axis === 'x'), moveZ: +(axis === 'z')};
+    step(30);
+    step(90, dive);
+    step(30, {...dive, ...move});
+    assert.ok(a[axis] > 7 && a.y === -4 && a.swimming);
+    step(90, {...dive, ...move});
+    assert.ok(a[axis] > 11 && a[axis] + tuning.movement.radius <= 12 && a.y === -4);
+    step(90);
+    step(24, move);
+    assert.equal(a.swimming, !exits);
+    assert.equal(a.wading, kind === 'ford');
+    assert.equal(a.y, exits ? height : tuning.movement.waterLevel - tuning.movement.swimDepth);
+    assert.ok(exits ? a[axis] > 12 : a[axis] + tuning.movement.radius <= 12);
+    assert.ok(a.grounded && !a.climbing && !a.cloaked && a.revealSeconds > 0);
+  });
+}

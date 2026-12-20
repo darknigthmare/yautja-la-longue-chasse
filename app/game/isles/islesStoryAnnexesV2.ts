@@ -13,7 +13,7 @@
  * The module never touches the world: it returns `effects` (honour, alert, flags, trophies, people honoured) that the mode
  * applies. Pure and deterministic.
  */
-import {islesStoryCountV2, islesStoryFindV2, type IslesStoryAnchorV2, type IslesStoryEventV2, type IslesStoryPatternV2} from "./islesStoryEventsV2";
+import {islesStoryCountV2, islesStoryFindV2, islesStoryMatchesV2, type IslesStoryAnchorV2, type IslesStoryEventV2, type IslesStoryPatternV2} from "./islesStoryEventsV2";
 
 /** What a step, a choice or the end of a side mission gives or costs. Every field is optional; the mode applies them. */
 export interface IslesStoryEffectsV2 {
@@ -66,8 +66,11 @@ export interface IslesStoryAnnexV2 {
   trigger: {until: IslesStoryPatternV2; count?: number};
   cast: IslesStoryCastV2[];
   steps: IslesStoryStepV2[];
-  /** The objective of the Bible. `fails`: breaking it fails the mission; otherwise it only loses the bonus of honour. */
-  objective: {text: string; lostOn: IslesStoryPatternV2[]; fails: boolean};
+  /** The objective of the Bible. `fails`: breaking it fails the mission; otherwise it only loses the bonus of honour.
+   * `ignore` (ISLES-LOT-AB): events the objective never counts, even when one of `lostOn` matches them — the legendary or
+   * the prey a main mission under way asks for (`missionTarget`), so that « Aucun animal tué par vous » of I-AN-01 does not
+   * break when the hunter takes the Molosse of I-IL-SW-01. */
+  objective: {text: string; lostOn: IslesStoryPatternV2[]; fails: boolean; ignore?: IslesStoryPatternV2[]};
   /** Given at the end; `bonusHonor` is added when the objective was kept. */
   reward: IslesStoryEffectsV2 & {bonusHonor: number};
   /** Events that cut the course short at some steps (a sheriff shot before her choice): effects, then a jump. */
@@ -257,7 +260,9 @@ export function stepIslesStoryAnnexesV2(rules: IslesStoryAnnexesRulesV2, state: 
       continue;
     }
     // The objective: lost once, for good; it fails the mission when the Bible makes it the point of it.
-    if (!run.lost && annex.objective.lostOn.some(pattern => islesStoryFindV2(pattern, events))) {
+    const ignored = annex.objective.ignore ?? [];
+    const counted = ignored.length ? events.filter(event => !ignored.some(pattern => islesStoryMatchesV2(pattern, event))) : events;
+    if (!run.lost && annex.objective.lostOn.some(pattern => islesStoryFindV2(pattern, counted))) {
       if (annex.objective.fails) { out.push({type: "failed", annex: annex.id, text: "Échec : " + annex.objective.text}); delete s.active[annex.id]; continue; }
       run = {...run, lost: true};
       out.push({type: "objectiveLost", annex: annex.id, text: "Objectif manqué : " + annex.objective.text});

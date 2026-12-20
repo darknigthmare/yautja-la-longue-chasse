@@ -1,0 +1,112 @@
+{
+  "phase": "avant",
+  "places": [
+    {
+      "zone": "1S.1",
+      "iso": {
+        "frames": 23,
+        "meanMs": 110.9,
+        "p95Ms": 250,
+        "drawCalls": 143,
+        "tris": 86532
+      },
+      "isoShot": "avant-1S-1-iso.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.6066666666666669,
+        "yaw": 0
+      },
+      "fps": {
+        "frames": 13,
+        "meanMs": 201.3,
+        "p95Ms": 266.7,
+        "drawCalls": 136,
+        "tris": 106928
+      },
+      "fpsShot": "avant-1S-1-sol.jpg"
+    },
+    {
+      "zone": "2.1",
+      "iso": {
+        "frames": 24,
+        "meanMs": 107.6,
+        "p95Ms": 233.3,
+        "drawCalls": 111,
+        "tris": 105127
+      },
+      "isoShot": "avant-2-1-iso.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.7800000000000007,
+        "yaw": 0
+      },
+      "fps": {
+        "frames": 16,
+        "meanMs": 163.5,
+        "p95Ms": 266.7,
+        "drawCalls": 156,
+        "tris": 159165
+      },
+      "fpsShot": "avant-2-1-sol.jpg"
+    },
+    {
+      "zone": "4.1",
+      "iso": {
+        "frames": 16,
+        "meanMs": 169.8,
+        "p95Ms": 366.6,
+        "drawCalls": 331,
+        "tris": 257439
+      },
+      "isoShot": "avant-4-1-iso.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.6500000000000004,
+        "yaw": 0
+      },
+      "fps": {
+        "frames": 14,
+        "meanMs": 195.2,
+        "p95Ms": 400,
+        "drawCalls": 332,
+        "tris": 492389
+      },
+      "fpsShot": "avant-4-1-sol.jpg"
+    },
+    {
+      "zone": "14.1",
+      "iso": {
+        "frames": 21,
+        "meanMs": 127,
+        "p95Ms": 250,
+        "drawCalls": 102,
+        "tris": 170031
+      },
+      "isoShot": "avant-14-1-iso.jpg",
+      "fpsPose": {
+        "mode": "fps-mobile",
+        "pitch": -0.5416666666666667,
+        "yaw": 0
+      },
+      "fps": {
+        "frames": 12,
+        "meanMs": 230.6,
+        "p95Ms": 300,
+        "drawCalls": 138,
+        "tris": 213137
+      },
+      "fpsShot": "avant-14-1-sol.jpg"
+    }
+  ],
+  "errors": [],
+  "views": [
+    "isometric",
+    "fps-mobile",
+    "isometric",
+    "fps-mobile",
+    "isometric",
+    "fps-mobile",
+    "isometric",
+    "fps-mobile"
+  ]
+}

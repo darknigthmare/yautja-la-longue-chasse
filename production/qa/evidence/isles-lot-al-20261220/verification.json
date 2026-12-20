@@ -1,0 +1,574 @@
+{
+  "story": "ISLES-LOT-AL",
+  "startedAt": "2026-12-20T01:44:51.868Z",
+  "viewport": "960x540@1",
+  "views": [
+    {
+      "shot": "10.4-guet.jpg",
+      "place": "10.4-guet",
+      "name": "Guet",
+      "shape": "mast",
+      "h": 9,
+      "sol": 0,
+      "trouve": [
+        {
+          "x": -2,
+          "z": -2,
+          "kind": "pillar",
+          "auDessusDuSol": 9
+        },
+        {
+          "x": 0,
+          "z": -2,
+          "kind": "pillar",
+          "auDessusDuSol": 9
+        },
+        {
+          "x": -2,
+          "z": 0,
+          "kind": "pillar",
+          "auDessusDuSol": 9
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "kind": "pillar",
+          "auDessusDuSol": 9
+        }
+      ],
+      "at": {
+        "x": 27248,
+        "z": 45788,
+        "y": 0
+      },
+      "hunter": {
+        "x": 27248,
+        "y": 0,
+        "z": 45788,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "mud",
+        "height": 0
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      },
+      "montre": "Le mât du guet (prisme gris, 9 m) entier dans le cadre, le chasseur à son pied ; plancher de caisses brun, tentes et bateaux du camp autour."
+    },
+    {
+      "shot": "4.3-parvis.jpg",
+      "place": "4.3-parvis",
+      "name": "Parvis sud de la gare centrale",
+      "shape": "marker",
+      "h": null,
+      "sol": 0,
+      "trouve": [],
+      "autour": {
+        "road 0": 141,
+        "building 201": 18,
+        "building 198": 8,
+        "building 204": 2
+      },
+      "at": {
+        "x": 35223,
+        "z": 25540,
+        "y": 0
+      },
+      "hunter": {
+        "x": 35223,
+        "y": 0,
+        "z": 25540,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "road",
+        "height": 0
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": "4.3-parvis"
+      },
+      "montre": "Le chasseur au fond de la rue, sur une chaussée (tuile `road`, hauteur 0, y = 0), entre des tours ; la ligne « Extraction · Parvis sud de la gare centrale » est affichée. Le sol ne se voit que dans la découpe ronde autour de lui."
+    },
+    {
+      "shot": "1S.1-antenne-volee.jpg",
+      "place": "1S.1-antenne",
+      "name": "Antenne de la mesa du Chef",
+      "shape": "mast",
+      "h": 50,
+      "sol": 126,
+      "trouve": [
+        {
+          "x": -4,
+          "z": -4,
+          "kind": "wall",
+          "auDessusDuSol": 2
+        },
+        {
+          "x": -4,
+          "z": -2,
+          "kind": "wall",
+          "auDessusDuSol": 8
+        },
+        {
+          "x": -4,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 14
+        },
+        {
+          "x": -4,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 20
+        },
+        {
+          "x": -2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 26
+        },
+        {
+          "x": 0,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 32
+        },
+        {
+          "x": 2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 38
+        },
+        {
+          "x": 2,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 44
+        }
+      ],
+      "at": {
+        "x": 5775,
+        "z": 32049,
+        "y": 152
+      },
+      "hunter": {
+        "x": 5775,
+        "y": 152,
+        "z": 32049,
+        "auDessusDuSol": 26
+      },
+      "under": {
+        "kind": "wall",
+        "height": 152
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": "1S.1-antenne",
+        "extraction": null
+      },
+      "montre": "La volée de l’antenne : colonne grise en gradins qui tourne autour du fût, quatre à cinq paliers visibles, le chasseur sur un palier ; ligne « Perchoir · Antenne de la mesa du Chef · 32 m · embuscade prête »."
+    },
+    {
+      "shot": "5.3-cheminee-grande-volee.jpg",
+      "place": "5.3-cheminee-grande",
+      "name": "La Grande, cheminée de la centrale",
+      "shape": "stack",
+      "h": 120,
+      "sol": 0,
+      "trouve": [
+        {
+          "x": 2,
+          "z": -6,
+          "kind": "wall",
+          "auDessusDuSol": 18
+        },
+        {
+          "x": 0,
+          "z": -6,
+          "kind": "wall",
+          "auDessusDuSol": 24
+        },
+        {
+          "x": -2,
+          "z": -6,
+          "kind": "wall",
+          "auDessusDuSol": 30
+        },
+        {
+          "x": -4,
+          "z": -6,
+          "kind": "wall",
+          "auDessusDuSol": 36
+        },
+        {
+          "x": -6,
+          "z": -6,
+          "kind": "wall",
+          "auDessusDuSol": 42
+        },
+        {
+          "x": -6,
+          "z": -4,
+          "kind": "wall",
+          "auDessusDuSol": 48
+        },
+        {
+          "x": -6,
+          "z": -2,
+          "kind": "wall",
+          "auDessusDuSol": 54
+        },
+        {
+          "x": -6,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 60
+        },
+        {
+          "x": -6,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 66
+        },
+        {
+          "x": -6,
+          "z": 4,
+          "kind": "wall",
+          "auDessusDuSol": 72
+        },
+        {
+          "x": -4,
+          "z": 4,
+          "kind": "wall",
+          "auDessusDuSol": 78
+        },
+        {
+          "x": -2,
+          "z": 4,
+          "kind": "wall",
+          "auDessusDuSol": 84
+        },
+        {
+          "x": 0,
+          "z": 4,
+          "kind": "wall",
+          "auDessusDuSol": 90
+        },
+        {
+          "x": 2,
+          "z": 4,
+          "kind": "wall",
+          "auDessusDuSol": 96
+        },
+        {
+          "x": 4,
+          "z": 4,
+          "kind": "wall",
+          "auDessusDuSol": 102
+        },
+        {
+          "x": 4,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 108
+        },
+        {
+          "x": 4,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 114
+        }
+      ],
+      "at": {
+        "x": 41241,
+        "z": 41439,
+        "y": 102
+      },
+      "hunter": {
+        "x": 41241,
+        "y": 102,
+        "z": 41439,
+        "auDessusDuSol": 102
+      },
+      "under": {
+        "kind": "wall",
+        "height": 102
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": "5.3-cheminee-grande",
+        "extraction": null
+      },
+      "montre": "Le haut de la volée de la Grande : colonne beige en gradins contre le fût, cinq paliers visibles sous le chasseur, posé à 102 m ; ligne « Perchoir · La Grande »."
+    },
+    {
+      "shot": "3.2-conduite.jpg",
+      "place": "3.2-conduite",
+      "name": "Conduite de vapeur",
+      "shape": "deck",
+      "h": 4,
+      "sol": 30,
+      "trouve": [
+        {
+          "x": 0,
+          "z": 88,
+          "kind": "wall",
+          "auDessusDuSol": 2
+        }
+      ],
+      "at": {
+        "x": 28819,
+        "z": 35833,
+        "y": 30
+      },
+      "hunter": {
+        "x": 28819,
+        "y": 30,
+        "z": 35833,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "rock",
+        "height": 30
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      },
+      "montre": "La marche de la conduite de vapeur : un bloc beige de 2 m au bout sud du tablier. Le tablier lui-même se lit comme une piste claire au sol, pas comme une conduite à 4 m."
+    },
+    {
+      "shot": "3.2-forage-pied.jpg",
+      "place": "3.2-forage",
+      "name": "Derrick du forage n° 3",
+      "shape": "mast",
+      "h": 24,
+      "sol": 30,
+      "trouve": [
+        {
+          "x": 0,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 6
+        },
+        {
+          "x": 2,
+          "z": 2,
+          "kind": "wall",
+          "auDessusDuSol": 12
+        },
+        {
+          "x": 2,
+          "z": 0,
+          "kind": "wall",
+          "auDessusDuSol": 18
+        }
+      ],
+      "at": {
+        "x": 28830,
+        "z": 35568,
+        "y": 30
+      },
+      "hunter": {
+        "x": 28830,
+        "y": 30,
+        "z": 35568,
+        "auDessusDuSol": 0
+      },
+      "under": {
+        "kind": "rock",
+        "height": 30
+      },
+      "fallen": false,
+      "grille": {
+        "perchoir": null,
+        "extraction": null
+      },
+      "montre": "Le derrick entier (24 m) et ses trois paliers en gradins, le chasseur au pied."
+    }
+  ],
+  "climb": {
+    "place": "3.2-forage",
+    "legs": [
+      {
+        "palier": 6,
+        "tuile": {
+          "kind": "wall",
+          "height": 36
+        },
+        "hunter": {
+          "x": 28825.41,
+          "y": 36,
+          "z": 35563.46
+        },
+        "auDessusDuSol": 6,
+        "plusHaut": 6,
+        "ecart": 0.62,
+        "secondes": 2.88,
+        "atteint": true
+      },
+      {
+        "palier": 12,
+        "tuile": {
+          "kind": "wall",
+          "height": 42
+        },
+        "hunter": {
+          "x": 28826.71,
+          "y": 42,
+          "z": 35563.46
+        },
+        "auDessusDuSol": 12,
+        "plusHaut": 12,
+        "ecart": 0.55,
+        "secondes": 2.68,
+        "atteint": true
+      },
+      {
+        "palier": 18,
+        "tuile": {
+          "kind": "wall",
+          "height": 48
+        },
+        "hunter": {
+          "x": 28826.71,
+          "y": 48,
+          "z": 35561
+        },
+        "auDessusDuSol": 18,
+        "plusHaut": 18,
+        "ecart": 0.29,
+        "secondes": 2.74,
+        "atteint": true
+      },
+      {
+        "palier": 24,
+        "tuile": {
+          "kind": "pillar",
+          "height": 54
+        },
+        "hunter": {
+          "x": 28825.48,
+          "y": 54,
+          "z": 35561
+        },
+        "auDessusDuSol": 24,
+        "plusHaut": 24,
+        "ecart": 0.48,
+        "secondes": 2.64,
+        "atteint": true
+      }
+    ],
+    "keys": {
+      "KeyW": {
+        "x": -1.19,
+        "z": -0.59
+      },
+      "KeyD": {
+        "x": 0.57,
+        "z": -0.57
+      }
+    },
+    "chemin": [
+      {
+        "x": -2,
+        "z": 2,
+        "top": 0,
+        "kind": "mud"
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "top": 6,
+        "kind": "wall"
+      },
+      {
+        "x": 2,
+        "z": 2,
+        "top": 12,
+        "kind": "wall"
+      },
+      {
+        "x": 2,
+        "z": 0,
+        "top": 18,
+        "kind": "wall"
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "top": 24,
+        "kind": "pillar"
+      }
+    ],
+    "start": {
+      "x": 28823,
+      "y": 30,
+      "z": 35563
+    },
+    "sol": 30,
+    "grilleAuPied": null,
+    "fin": {
+      "hunter": {
+        "x": 28825.48,
+        "y": 54,
+        "z": 35561
+      },
+      "perchoir": {
+        "id": "3.2-forage",
+        "label": "Derrick du forage n° 3",
+        "hauteur": 24,
+        "domine": "la centrale, les vasques et la conduite"
+      },
+      "fallen": false
+    },
+    "captures": {
+      "montee-0-pied.jpg": "départ au pied",
+      "montee-1-6m.jpg": "premier palier",
+      "montee-2-12m.jpg": "deuxième palier : le derrick entier, les trois paliers, la ligne « Perchoir · Derrick du forage n° 3 · 12 m »",
+      "montee-3-18m.jpg": "troisième palier",
+      "montee-4-24m.jpg": "sommet : « Perchoir · Derrick du forage n° 3 · 24 m · embuscade prête »"
+    }
+  },
+  "errors": [],
+  "assertions": [
+    {
+      "name": "montée : chaque palier est atteint avec les touches seules",
+      "ok": true
+    },
+    {
+      "name": "montée : la hauteur du chasseur croît d’un palier à l’autre",
+      "ok": true
+    },
+    {
+      "name": "montée : le chasseur finit au sommet du mât, à sa hauteur écrite",
+      "ok": true
+    },
+    {
+      "name": "montée : la grille tient le perchoir 3.2-forage à l’arrivée, pas au pied",
+      "ok": true
+    },
+    {
+      "name": "aucune erreur de page",
+      "ok": true
+    },
+    {
+      "name": "chaque vue est prise, le chasseur en vie",
+      "ok": true
+    }
+  ],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance. Zoom le plus large du jeu (demi-hauteur 24 m). Les vues gardées ont été regardées une à une ; `montre` dit ce que chacune montre. La tour Hale n’a pas de capture lisible.",
+  "ecartees": [
+    "1S.1-antenne-pied : prise, regardée, ne montre pas la volée ; supprimée",
+    "5.3-cheminee-grande-pied : prise, regardée, ne montre pas la volée ; supprimée",
+    "5.3-cheminee-grande-volee-basse : prise, regardée, ne montre pas la volée ; supprimée",
+    "4.1-hale-pied : prise, regardée, ne montre pas la volée ; supprimée",
+    "4.1-hale-volee : prise, regardée, ne montre pas la volée ; supprimée"
+  ]
+}

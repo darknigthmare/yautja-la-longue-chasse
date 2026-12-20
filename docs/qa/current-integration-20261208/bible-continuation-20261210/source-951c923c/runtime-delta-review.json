@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "951c923cda8dfc5e95988d2265d4a9ca8b1b7b7a",
+  "sourceTree": "c300cf4b9dd5747a1036bfafdcbac1e55c46118f",
+  "checkedRuntimeFiles": 4,
+  "unchanged": 9336,
+  "changed": {
+    ".github/workflows/modular-weapons-gameplay.yml": {
+      "gitBlob": "6dcbe5c21dcd6b825e06e91d0d747a6e1823fae9",
+      "bytes": 30489,
+      "sha256": "b2ba33c235c43270469ac3ba79f21cc54470db9ff962d9f2b1954e81a24cc169"
+    },
+    "app/dev/progress-20261214.json": {
+      "gitBlob": "b7af8425e3a44b697d99e47d774d05c0496ed049",
+      "bytes": 157308,
+      "sha256": "275c55c308053e74b540f167c84a47d9f4c191dfe4f67115a9abea2c4620baa8"
+    },
+    "app/dev/progress-panel.tsx": {
+      "gitBlob": "5d9c46911e0b44885bdf7a9c30096b5185d41e40",
+      "bytes": 11181,
+      "sha256": "ca5be67bf5b9632473e32c4995ffe85e357b351e0ac1b6e46b9f6bd8aada70e4"
+    },
+    "scripts/qa-isles-multiclient-v272.mjs": {
+      "gitBlob": "438874d64b361588f3c1e2b35b369ddc4e8ad5e0",
+      "bytes": 44457,
+      "sha256": "5afdb23b3e679b60a0068a3e9bd4b8faf07502e70249da2f5e00363d7d1e21d3"
+    }
+  },
+  "added": {},
+  "removed": 0
+}

@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "9d549aca8a4e1d4b92c8b745f5510837fb5eed5d",
+  "sourceTree": "e3054215fd97179e00d5f95cd1012a4cbed1d37e",
+  "checkedRuntimeFiles": 4,
+  "unchanged": 9336,
+  "changed": {
+    "app/game/isles/islesRenderResourcesV270.ts": {
+      "gitBlob": "4cae4de856d931ff2790a61404bdb4cba6fd0cb7",
+      "bytes": 8729,
+      "sha256": "819938d4c4000310fce3ec8be05340696c3b2409cb0c0e0cd3908efe06748d39"
+    },
+    "app/game/isles/islesSceneV1.ts": {
+      "gitBlob": "c62046cc31145e201d815b2cf17abc6d6a61758d",
+      "bytes": 199776,
+      "sha256": "1bdd97b6099e407b686716c714ade887a2850d0ce21942855c06d0069b503627"
+    },
+    "scripts/qa-isles-phg-v284.mjs": {
+      "gitBlob": "d0db7b2d09ca5581ac9d7c1c5be15b9ef045c1b4",
+      "bytes": 43519,
+      "sha256": "21097016717543d9162cc1e1195b45fd081b1239030cc07921c972f730a8b7fa"
+    },
+    "tests/isles-render-resources-v270.test.mjs": {
+      "gitBlob": "9997f90c598ca4aec6e9765010c0202081630474",
+      "bytes": 39598,
+      "sha256": "47df2119b3717288d35f892b91931def39e62cd420e6a7fe60b9085b8b5bdaf8"
+    }
+  },
+  "added": {},
+  "removed": 0
+}

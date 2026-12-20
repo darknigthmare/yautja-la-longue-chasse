@@ -1780,7 +1780,6 @@ export function normalizeSave(value: unknown): SaveGame {
     storyCompleted,
     homeworld: normalizeHomeworldProgress(source.homeworld),
     justice: normalizeJusticeProgress(source.justice),
-    ...(source.honorSourcesV169 == null ? {} : { honorSourcesV169: source.honorSourcesV169 }),
     prologue: normalizeNurseryCampaign(source.prologue),
     youthTraining: normalizeYouthCampaign(source.youthTraining),
     soloV66: normalizeSoloV66Campaign(source.soloV66),
@@ -1815,6 +1814,9 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.tantalusV164 === undefined ? {} : {
       tantalusV164: normalizeTantalusLedgerV164(source.tantalusV164, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
+    // The first honour award appends this key. Keep that order on readback
+    // so the no-op checkpoint can compare the live and durable JSON exactly.
+    ...(source.honorSourcesV169 == null ? {} : { honorSourcesV169: source.honorSourcesV169 }),
   };
   if (!validatePlanetaryCampCargoSaveV1(normalized)) throw new Error("Invalid planetary camp cargo");
   return normalized;

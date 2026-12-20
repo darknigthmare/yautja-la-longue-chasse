@@ -1,0 +1,70 @@
+{
+  "sourceCommit": "92122d3fc2b6e63258f6ed88d050173a5a816938",
+  "sourceTree": "4602c66fa841d61fa1a2e514eb8eff62aab97db2",
+  "checkedRuntimeFiles": 12,
+  "unchanged": 9328,
+  "changed": {
+    "app/dev/progress-20261214.json": {
+      "gitBlob": "e27ced4d7099c5d3c2911b6ee15b4f6341ceed1f",
+      "bytes": 137185,
+      "sha256": "f641eb170589a7957f1d5c1ca47ba564073b2612d45d5218369713051521f7c9"
+    },
+    "app/dev/progress-panel.tsx": {
+      "gitBlob": "7b2be56cd5b7a6b889ad30e3e8ebebfe9328ed64",
+      "bytes": 11286,
+      "sha256": "ce21c773d5a4dfc9f93a0c520167374cca7faffa1abf14f924919d77973836fa"
+    },
+    "app/game/PitCanvas.tsx": {
+      "gitBlob": "a09fffd72baa99ef452d1e72ee296f2fb774ed94",
+      "bytes": 345697,
+      "sha256": "0fd4d2d3bf80b6517790af9ec2b5bbb2e0321284668f11c06459eeab32077f7c"
+    },
+    "app/game/PitSelectionFlow.tsx": {
+      "gitBlob": "6473bc0164ef177b664c9f6a594fb0aaaf3d0188",
+      "bytes": 41878,
+      "sha256": "5698cf93c96189beef80cd08c1796af6112e29f69524c5f31f7035821882386d"
+    },
+    "app/game/systems/pitDlcCatalogue.generated.json": {
+      "gitBlob": "b47e3d80d3734d78ec67e2215f5f90905144c19e",
+      "bytes": 694696,
+      "sha256": "fdeb7581a0d2640f2f1ac6914741f0075d5da057854078e62a442c70a541fade"
+    },
+    "app/game/systems/yautjaVocalAudio.ts": {
+      "gitBlob": "5deb02a7cc35b2d33d126194dd1590487d04debc",
+      "bytes": 8408,
+      "sha256": "1dd97ba2d643510c607a17526acbf83c5665a0494706834ce5050b797f6fd718"
+    },
+    "public/audio/manifest.json": {
+      "gitBlob": "26c665bb9642ebf5a2ba2e5b7b54adc0b9016be4",
+      "bytes": 32361,
+      "sha256": "b104f29ad083190b1f3d6e5d041ca34a38e0d66d80cc07e5fe5cd6f7a45bfe48"
+    },
+    "scripts/lib/runtime-audio-field-20261215.mjs": {
+      "gitBlob": "f5bd3bb7bef84f37e5727151d5a75536b68ead69",
+      "bytes": 7572,
+      "sha256": "779e9e7ec3d525e7e42087bb64ea93f8c484c811e6a4e2c7b900a0367bafa622"
+    },
+    "scripts/qa-temple-mobile-m017.mjs": {
+      "gitBlob": "5873bb6e9ee889be81821709e6b313705e5c610f",
+      "bytes": 16643,
+      "sha256": "ef95a5e6a25b7c622ae895b4ef8ec997bac9a2f5d5405c997b6e445eb3ba4d5c"
+    },
+    "tests/audio-pack-v54.test.mjs": {
+      "gitBlob": "6beeea9a43e9456ab6cf7eb0fe6af42fd3d203f3",
+      "bytes": 9269,
+      "sha256": "f33888b6c3d2146f8b538bb52869eafde36f446bb83bd6cec8acdaa2a00cbe8a"
+    },
+    "tests/runtime-audio-mimicry-20261209.test.mjs": {
+      "gitBlob": "cab59cfeeafaa9801607c21ebb64dab1c65480d6",
+      "bytes": 27544,
+      "sha256": "2c681f0f4790d8219381cf5a706790726d51313a9baaadb0e2a0b68c87622b2f"
+    },
+    "tests/yautja-vocal-restoration.test.mjs": {
+      "gitBlob": "bc6414edbfe7869dc6fc2ffa742b5b76aa27d63d",
+      "bytes": 6364,
+      "sha256": "c038d6c66849ec210217021b412da34a9274d386519a0eb78597066944eb394b"
+    }
+  },
+  "added": {},
+  "removed": 0
+}
