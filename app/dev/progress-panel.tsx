@@ -79,7 +79,7 @@ export default function ProgressPanel() {
   }
   return <div className={styles.panel} data-progress-report>
     <div className={styles.top}>
-      <p>Relevé du 15 décembre 2026 · main {report.main} · référence {report.basis} · essais {report.observed}</p>
+      <p>Relevé du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(report.asOf))} · main {report.main} · référence {report.basis} · essais {report.observed}</p>
       <label>Indicateurs
         <select value={group} onChange={e => setGroup(e.target.value)} data-progress-domain>
           {domains.map(name => <option key={name}>{name}</option>)}
@@ -88,7 +88,7 @@ export default function ProgressPanel() {
     </div>
     <details className={styles.detail} data-progress-history>
       <summary>Évolution depuis le bilan précédent · {report.changes.length} domaines</summary>
-      <p>Choisis un domaine pour voir ses indicateurs. La flèche relie le relevé du 14 à celui du 15 décembre.</p>
+      <p>Choisis un domaine pour voir ses indicateurs. La flèche compare le bilan du 14 décembre au relevé affiché.</p>
       <div className={styles.shortcuts}>
         {report.changes.map(item =>
           <button type="button" key={item.key} data-progress-change={item.key}
