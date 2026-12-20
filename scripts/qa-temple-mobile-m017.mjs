@@ -91,6 +91,7 @@ try {
   assert.equal(initial.soloV70.checkpoint.visited.length, 15);
   report.valveSamples = 0;
   report.rooms = [];
+  report.actors = [];
   let previous = null;
   let lastPhase = "";
 
@@ -105,6 +106,13 @@ try {
         report.checks.push({ phase: state.phase, room: state.room, tick: state.tick });
       }
       const frame = physicalFrame(state);
+      if ((frame.room === 7 || frame.room === 8) && ["drone", "quarantine"].includes(frame.phase)) {
+        const modes = await scene.getAttribute("data-temple-actors-m017");
+        if (modes && await scene.locator("[data-temple-actors-status]").isVisible() &&
+            !report.actors.some(a => a.room === frame.room && a.modes === modes)) {
+          report.actors.push({ room: frame.room, tick: frame.tick, modes });
+        }
+      }
       if (previous && frame.room === 8 && previous.room === 8 && frame.phase === "drone" &&
           frame.attempts === previous.attempts && frame.tick > previous.tick) {
         const budget = (frame.tick - previous.tick) * 3.5 + 0.1;
@@ -272,6 +280,9 @@ try {
   assert.equal(report.returnPhase, "observe");
   await shot("06-reprise-de-la-triade");
   assert.deepEqual(report.pageErrors, []);
+  for (const room of [7, 8]) assert(report.actors.some(a => a.room === room), "Rampants absents en salle " + room);
+  assert(report.actors.some(a => /:(alert|stalk|windup|strike|recover|flee|dead):/.test(a.modes)), "Aucune réaction du groupe");
+  assert.deepEqual(resumed.soloV70.checkpoint.depthsM017, completed.soloV70.checkpoint.depthsM017);
   report.passed = true;
 } catch (err) {
   report.failure = String(err.stack ?? err);
