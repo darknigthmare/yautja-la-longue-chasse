@@ -1,0 +1,55 @@
+name: Progression du jeu c9edc243e
+on:
+  push:
+    branches: ['codex/audit-reprise-Guard20-c9edc243e']
+    paths: ['.github/workflows/audit-reprise-Guard20-c9edc243e.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'c9edc243ece9c6df307fd0df49d55be698b3bad8'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  espace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c9edc243ece9c6df307fd0df49d55be698b3bad8
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.openai/hosting.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+            /app/
+            /desktop/
+            /scripts/
+            /worker/
+            /build/
+            /types/
+            /tests/
+            /docs/**/*.json
+            /public/**/*.json
+            /content/
+            /docs/campagne/
+            /docs/**/*.md
+            /public/game/dlc/the-pit/**/status.json
+            /production/qa/evidence/space-route-incident-battle-v1-20261205/
+            /production/qa/evidence/space-travel-boarding-v1-20261205/
+            /art-source/review-openai-bible-v1.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - run: node --experimental-strip-types --test --test-concurrency=1 tests/space-route-guards-sys02.test.mjs tests/space-route-incident-battle-v1.test.mjs tests/pit-dlc-roster-coverage.test.mjs
