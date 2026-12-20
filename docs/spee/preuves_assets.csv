@@ -1,0 +1,323 @@
+chemin,sha256,controle,canal_alpha,maillages,skins,clips,triangles,images_integrees_ou_referencees
+.gitattributes,f13ff36eb51d70a905b3c8ec7e38f035e07574e68f53bd6138ea73e3138cf127,Git,,,,,,
+app/game/data/companionCatalogueV56.json,0f95527d50db5dc665895269f3157abbaba63924253b3b32a01c57dd9501b5ad,Git,,,,,,
+app/game/data/islesLivingWorldV1.json,c143bb92520fe711b25d1eeb892dab8ef59d30ce03318ade32591672148e1842,Git,,,,,,
+app/game/data/islesModelsV1.json,49b2a37608a2ec0d4e54c3a80695756905640b7d6cfe88c681833ef3cffce2d2,Git,,,,,,
+app/game/isles/islesFaunaV1.ts,a885ec12145802b8157c100b634e5989f337ce40c88aee4e130306006c1d4617,Git,,,,,,
+app/game/isles/islesLivingLookV1.ts,3bdd5b16f5b418bea65e67bd2e7f5547f82c3137d6bd5966636bab38e05410f1,Git,,,,,,
+app/game/isles/islesRenderResourcesV270.ts,a43c36eb1ef1ac28dc008db382618d13413e64303a7eee4c64c6d41e6c9adee8,Git,,,,,,
+app/game/isles/islesSceneV1.ts,a94cdd6958412d69a4eaf0d3b36c90154d0be184451146f9ad5c0b6b396e1876,Git,,,,,,
+app/game/isles/islesVieFaunaV1.ts,069bacc0f01e97bf6d4043040eed0688cf390631443f27774ca0651c0752c073,Git,,,,,,
+app/game/isles/islesVisionV268.ts,7df4c4601402623279cca218131db238b24141a69b9b762169a9139431625d61,Git,,,,,,
+app/game/isles/islesWorldGenV1.ts,0ca8650448f09b98b64809919cef42b82603c7b5dcf0038e00f07068846d2b89,Git,,,,,,
+app/game/shipInterior25dArt.ts,ec64768feeae028cb53b71d1010354ce233fd3e58e3602975cfc78908af4c920,Git,,,,,,
+app/game/shipInteriorKit.ts,b208843fe445af3ceb21504586685645631c4dc58a599b10a5f69bcbfc63d68c,Git,,,,,,
+app/game/shipInteriorV22.ts,57c6374f77f60408a7274ab03cfbb80d6b6f685a05284e5437fb90772d83d00b,Git,,,,,,
+art-source/clan-ship-props-v1/archive-terminal-v1.png,65f12e69aed25a5b09bda536cff80c714a144c32be72e642c120cab66b6c25b4,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/armory-forge-v1.png,d5f080f7a7295488ff240b3cc6cd9b8c1ae30a29f290bb18cec32b1d1cc9151a,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/armory-rack-v1.png,d21a5c7c121852d2f1ebbdfc68d13855edb2d3284d232507ec8b18a0cb8fa57c,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/berth-console-v1.png,1be5243d83a25f3d0a6f17877d26bde6a164144ae1663209234aec634696f34b,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/council-table-v1.png,2987d182ac6c8e0eec1a88b5f5fa42f97180caefc91a5610ea69abd6605c90aa,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/generation.json,c36732b6cf2924c128c14632d3a4a58446ade1b5a657ceb64aa2925472dfaea6,Git,,,,,,
+art-source/clan-ship-props-v1/medical-bed-v1.png,0dc45e893dd032c81061e6cf4da2b84f370dd1f174c3a666dcd486ab469cf0a4,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/training-station-v1.png,4a51ed89d8e422f96217c0d529f6925216e23d6b11be15fbf4aea5228b2ae1f4,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-props-v1/trophy-workbench-v1.png,08f331370a3ad9266a6bd48cb41a36ee604179527856686333571f484670b9fa,Git + SHA-256 natif,oui,,,,,
+art-source/clan-ship-v1/archives-v1.png,d809d90446ba3282f9210200ecc19b464999e51085702742fc7713769cd21495,Git + SHA-256 natif,non,,,,,
+art-source/clan-ship-v1/armurerie-v1.png,f39e818c0ae9f2fc99567c52d89a87c6b141cd52d322c33e582c404bdb27f98a,Git + SHA-256 natif,non,,,,,
+art-source/clan-ship-v1/conseil-v1.png,adc4ec6232ae3f0bf64c399afe8a4a159e157bc9e4e58cb5c9a4ff2272ebe5e6,Git + SHA-256 natif,non,,,,,
+art-source/clan-ship-v1/entrainement-v1.png,9ff379f8c1e6aaf136cecdd3bf09304f96229d7f57e88a214904704d8eb8be7c,Git + SHA-256 natif,non,,,,,
+art-source/clan-ship-v1/generation.json,b93440ae3ed061bbc47010dce13c8f9caa0dfdc79c332707365e81ad7989718d,Git,,,,,,
+art-source/clan-ship-v1/hangar-v1.png,39dc36dce7b0a7122903e3506247ecfe245d2decbfa938af4bd89b02746a3738,Git + SHA-256 natif,non,,,,,
+art-source/clan-ship-v1/soins-v1.png,457e49f7358bcd0161fa3abae96264847f4c11aa701982944f53ad01edbca8b9,Git + SHA-256 natif,non,,,,,
+art-source/clan-ship-v1/trophees-v1.png,e794ae7158efe2896ebbd245bb8b7eb6936ca73de76a7b717c8bf5b031454b65,Git + SHA-256 natif,non,,,,,
+art-source/isles-meshy-20261128/20261128_121354_archeologue_01a22213/model.glb,c051f7c6dc6b78983f3065fa3dd60e4d50b7b5e4c7fc2b298621a3d31ce9b106,Git,,1,0,0,8258,1
+art-source/isles-meshy-20261128/20261128_121354_archeologue_01a22213/running_armature_glb.glb,f2255d4bc0fb6a799c37b8ea655209779ab71e6588c4e12232124faf063d35d3,Git,,1,1,1,288,0
+art-source/isles-meshy-20261128/20261128_121354_archeologue_01a22213/walking_glb.glb,390e400d0c005f3a4217a6b8d3d9601927a946ff2f36a3cc19a519d2fe53ae84,Git + SHA-256 natif,,1,1,1,8258,1
+art-source/isles-meshy-20261128/20261128_121354_autel_01a22213/model.glb,ef6c0fe2d1ba8955bc524fbe8a3e187f3f101f2a9c4ce382c5895fbd32ece754,Git + SHA-256 natif,,1,0,0,7975,1
+art-source/isles-meshy-20261128/20261128_121354_chien_01a22213/model.glb,da1b82bff448d35767b2076dbc7f9bbc3f14ecd5818ed2346c63fa6ce0b73807,Git + SHA-256 natif,,1,0,0,8296,1
+art-source/isles-meshy-20261128/20261128_121355_braconnier_01a22213/model.glb,b17138cf655d0627cc5379450e20c406e95fb41b133c7c14c4973eca8f21aed9,Git,,1,0,0,8263,1
+art-source/isles-meshy-20261128/20261128_121355_braconnier_01a22213/running_armature_glb.glb,66a822fce74e5ba845966d7e1aacbdd2e9e9807a27bc99242c10ced701113b8c,Git + SHA-256 natif,,1,1,1,288,0
+art-source/isles-meshy-20261128/20261128_121355_braconnier_01a22213/walking_glb.glb,f5a7281fb0795e0f4cac4714c475c13279bda2d3dbf2faabf6cbf3134ac8cc60,Git + SHA-256 natif,,1,1,1,8263,1
+art-source/isles-meshy-20261128/20261128_121355_crocodile_01a22213/model.glb,f6fada1c883e5efbf7c6af04f27669f906dc523c4d42f8a27cd6fff798f7ddcb,Git + SHA-256 natif,,1,0,0,8309,1
+art-source/isles-meshy-20261128/20261128_121355_jaguar_01a22213/model.glb,cc39376630d86d1eb70e2451a1230b0cf407868b2f1f51f1f47d958586309faf,Git + SHA-256 natif,,1,0,0,8205,1
+art-source/isles-meshy-20261128/20261128_121355_sanglier_01a22213/model.glb,7c2f8954df6a107d7b679dbc1ed3561b454760991aacdb2b4dda962e8740cf29,Git + SHA-256 natif,,1,0,0,7955,1
+art-source/isles-meshy-20261128/20261128_121355_unite-tactique_01a22213/model.glb,7390a97e4ca9e44fef8a131c22b51e7a2c2bd70e15fe293398761191b8d0ca61,Git,,1,0,0,8312,1
+art-source/isles-meshy-20261128/20261128_121355_unite-tactique_01a22213/running_armature_glb.glb,959b76c4d65e14c7b62bf24b45ab45f69c825968f4215b19b4f2d6c881645965,Git + SHA-256 natif,,1,1,1,288,0
+art-source/isles-meshy-20261128/20261128_121355_unite-tactique_01a22213/walking_glb.glb,9aefe0a33fd9f43cb0ea6422539f38b798bc9f3649a3c109f32c6e666d703927,Git + SHA-256 natif,,1,1,1,8312,1
+art-source/isles-meshy-20261128b/20261128_144624_metro_01a2229f/model.glb,62af5151f07134d38a0c64dda69d7dc986af375524f46712ecf0b13c715928b8,Git + SHA-256 natif,,1,0,0,7496,1
+art-source/isles-meshy-20261128b/20261128_144727_train-fret_01a222a0/model.glb,6ca1ac70da53c55165b1651adec73fc78f3ebce1665d907d6bb253a6b96bd70e,Git + SHA-256 natif,,1,0,0,7719,1
+art-source/isles-meshy-20261128b/20261128_144728_avion_01a222a0/model.glb,ca1ff0cd829d544c73e536d0556d11595bf02748cca3a1930ec34a3ce9c46489,Git + SHA-256 natif,,1,0,0,7756,1
+art-source/isles-meshy-20261128b/20261128_144729_requin_01a222a0/model.glb,8d3678ad02ce6ba42f691accadbfc214c20df51f9a8e033ea14aefe230214b1d,Git + SHA-256 natif,,1,0,0,8258,1
+art-source/isles-meshy-20261128b/20261128_144729_telepherique_01a222a0/model.glb,88d664d83e5a184b8b5e659efddaa23674f59be34c12f678722aac4cb1d1b395,Git + SHA-256 natif,,1,0,0,6903,1
+art-source/isles-meshy-20261128b/20261128_144730_bateau_01a222a0/model.glb,4cb24a0fd51de71dc5a9486aa210de8694842fbe66c1c059d473dff1fa8dc90d,Git + SHA-256 natif,,1,0,0,7479,1
+art-source/isles-meshy-20261128b/20261128_144730_buffle_01a222a0/model.glb,e2488d0f49d355cd730f18b288e2d54fd0dd30459aa635f4c6b7472cb7063108,Git + SHA-256 natif,,1,0,0,8363,1
+art-source/isles-meshy-20261128b/20261128_144730_camion_01a222a0/model.glb,92a00aa962b81363edde183e106dbb200d50fb3f09dedf106f0c702a1cc70d6f,Git + SHA-256 natif,,1,0,0,7923,1
+art-source/isles-meshy-20261128b/20261128_144730_helicoptere_01a222a0/model.glb,9202c8ada27a972c98c3c1612971977ce46b3129c35da317fff6502948a9c9bf,Git + SHA-256 natif,,1,0,0,7794,1
+art-source/isles-meshy-20261128b/20261128_144730_ours-brun_01a222a0/model.glb,6612ea999b2b7c1dc64b5538f7efd2e11b82632d70f4bc9240a83ddb4dd5aff1,Git + SHA-256 natif,,1,0,0,8306,1
+art-source/isles-meshy-20261128b/20261128_144948_bus_01a222a2/model.glb,33532715f0aeed20b89549ad2196f9eaa49f015c92e2162505d852c25f586ddd,Git + SHA-256 natif,,1,0,0,7297,1
+art-source/isles-meshy-20261128b/20261128_144948_loup_01a222a2/model.glb,2481eb7a449937ca5548033f04c914c6cda6f71a57d70cd6aa8e5736fb4e88c5,Git + SHA-256 natif,,1,0,0,8241,1
+art-source/isles-meshy-20261128b/20261128_144949_avion-brousse_01a222a2/model.glb,6b26c97eb562742e728fcf636134c3c2948ef807b0af5334301187fb33898af8,Git + SHA-256 natif,,1,0,0,7678,1
+art-source/isles-meshy-20261128b/20261128_144949_cerf_01a222a2/model.glb,28aa01467040906684d0493617fc95a53d4cbed3eb7cf193c8e59f02a21232d8,Git + SHA-256 natif,,1,0,0,8355,1
+art-source/isles-meshy-20261128b/20261128_144949_pickup_01a222a2/model.glb,20822114a06ce17d8d63a89ff5af4059b7c67a0e71a00366d33b3ff155eaef67,Git + SHA-256 natif,,1,0,0,7869,1
+art-source/isles-meshy-20261128b/20261128_144949_train_01a222a2/model.glb,c37be0ebf412ffd94fc31ec6530534a8f9fdd4bef6e6b2326a0c793126cba1e4,Git + SHA-256 natif,,1,0,0,7646,1
+art-source/isles-meshy-20261128b/20261128_144950_lion_01a222a2/model.glb,b1d2f9187a432aee894bf48908e80be444610e917f344f984f92db58e9230c6c,Git + SHA-256 natif,,1,0,0,8288,1
+art-source/isles-meshy-20261128b/20261128_145352_ferry_01a222a5/model.glb,ef7683cc8547b564ab5e5eba314b8abadadaffecc700ce6df394b316fd2bb670,Git + SHA-256 natif,,1,0,0,7374,1
+art-source/isles-meshy-20261128c/20261128_225800_biker_01a22461/model.glb,dcaa802ec8037152083adb43fb7697f6669104aa29b20122837aa370fa86a3e4,Git,,1,0,0,8338,1
+art-source/isles-meshy-20261128c/20261128_225800_biker_01a22461/running_armature_glb.glb,6964c72bf256ca5b82ac787f19cf2e1829a560d19ffa4cc9e31507fad2fc6084,Git + SHA-256 natif,,1,1,1,288,0
+art-source/isles-meshy-20261128c/20261128_225800_biker_01a22461/walking_glb.glb,14bca5e07a3a57c1308ecf1d520237d2920067ba646599a0eb41e1c808a1c896,Git + SHA-256 natif,,1,1,1,8338,1
+art-source/isles-meshy-20261128c/20261128_225800_bucheron_01a22461/model.glb,6d8107d60696dd4402a3e0a1d62d7c895c3c34c523ce13c07247944c57e66a36,Git,,1,0,0,8320,1
+art-source/isles-meshy-20261128c/20261128_225800_bucheron_01a22461/running_armature_glb.glb,178b34527fdb7c637998fac29a214246f443c23d052cac0b297f3e2641ee83a9,Git + SHA-256 natif,,1,1,1,288,0
+art-source/isles-meshy-20261128c/20261128_225800_bucheron_01a22461/walking_glb.glb,5c4e4f7a4f5664a4c98006111c767271ae6da34edc8f6f36700be92c1fcc0cfd,Git + SHA-256 natif,,1,1,1,8320,1
+art-source/isles-meshy-20261128c/20261128_225800_detenu_01a22461/model.glb,707282040a94d55b2d32e0b2d67e7135966d92fcf5468d86b622377979132cf5,Git,,1,0,0,8303,1
+art-source/isles-meshy-20261128c/20261128_225800_detenu_01a22461/running_armature_glb.glb,209aa95f7f6abaec1991ea4af1f2c0d5e9898983f7dbc2bf164874d675e338ff,Git + SHA-256 natif,,1,1,1,288,0
+art-source/isles-meshy-20261128c/20261128_225800_detenu_01a22461/walking_glb.glb,41d9528f7129f835c0ad62253aee7dfa58a1ef2ecbb1c27c09f292714a91a77d,Git + SHA-256 natif,,1,1,1,8303,1
+art-source/isles-meshy-20261128c/20261128_225800_fermier_01a22461/model.glb,9564fa8d275c1adc98a326122f0937dfbce20aca73a9e2cf7905a8c83e6b4fd9,Git,,1,0,0,8320,1
+art-source/isles-meshy-20261128c/20261128_225800_fermier_01a22461/running_armature_glb.glb,82cb9833559fcf965b06cbb10b531ef4e67a9c4145118ab3debaa37e48bf2e39,Git + SHA-256 natif,,1,1,1,288,0
+art-source/isles-meshy-20261128c/20261128_225800_fermier_01a22461/walking_glb.glb,84aca000ef395838024bbd38acb59e105d94f840449eb076a7b579ca1c8b5efc,Git + SHA-256 natif,,1,1,1,8320,1
+public/assets/modular-weapons/falconer-drone/body.png,0c183d2dc5b8358b74e1de595f0354676bfccc3cc195cbd17be91536e94ae30a,Git,oui,,,,,
+public/assets/modular-weapons/falconer-drone/left-wing.png,d64c8abefb1f4d1b811566da182edc47241ac555742ebdcb9091b84bce5eca8d,Git,oui,,,,,
+public/assets/modular-weapons/falconer-drone/right-wing.png,71af0b32a1d8f03bc9fe4a06cbea2161f36338b702661fbba1f708be835069a7,Git,oui,,,,,
+public/assets/modular-weapons/jungle-articulated-arm/base.png,5aef10d07c92f1dbfa420accf4aa7e4f7693dea9092a4e20e6721dab6a566cd8,Git,oui,,,,,
+public/assets/modular-weapons/jungle-articulated-arm/support-link.png,8a132c9241f3788961f9e616ce8287b73c2817ec03aa0fe717e56b766cf89fa2,Git,oui,,,,,
+public/assets/modular-weapons/jungle-articulated-arm/upper-yoke.png,cf4ee9580a05273b62c2598582125754feb2e4ada31b218a50fa94c91b16c78b,Git,oui,,,,,
+public/assets/modular-weapons/jungle-plasmacaster-barrel/barrel.png,569b00f0d498caac3647af60c49f2970f0c08cb00ac51aeddb57a7ed551abc7c,Git,oui,,,,,
+public/assets/modular-weapons/jungle-plasmacaster-barrel/housing.png,3eab587c7ec151bbb12efc0aa53b1834f72fa86b4bcc8afa760a00b5714e6927,Git,oui,,,,,
+public/assets/modular-weapons/jungle-wrist-blades/housing.png,544d00578fd0851a5b604289596f3706cfbc7b6ec80896afcfa4570816700203,Git,oui,,,,,
+public/assets/modular-weapons/jungle-wrist-blades/lower-blade.png,c9085f9f7b8fdbe43ff83df864dfbdac6747f55a93da077cb67a63760174b4cc,Git,oui,,,,,
+public/assets/modular-weapons/jungle-wrist-blades/upper-blade.png,a01d67eb2ad511d2dff0b2bd2d4881d51f68e6226ddba1e6998441a59ddac604,Git,oui,,,,,
+public/assets/modular-weapons/jungle-wrist-gauntlet/cuff.png,8d617db2def171d6c8d8816ccb031e32e1297b0e467d80630a3906a746ad68ff,Git,oui,,,,,
+public/assets/modular-weapons/jungle-wrist-gauntlet/face-plate.png,407843bfca4f1279ac08841e7bda8511abc52ac2cd01790ed99853ae71c700e6,Git,oui,,,,,
+public/audio/CREDITS.md,3ab1cb99e3f1c705288398443887e08ce97941867f074d92a2032387f824723a,Git,,,,,,
+public/audio/ambience/ceremony-brazier/embers.wav,5c33ee612d22d190853174a450838a57f840eb3f0eebdc80f10b58c32a8f8b4b,Git + SHA-256 natif,,,,,,
+public/audio/ambience/desert/surface-v173.ogg,12a201acd4107b3f3b781303b8cee9e9a2090840a8225994a2ec96efded1abf1,Git + SHA-256 natif,,,,,,
+public/audio/ambience/fungal/surface-v173.ogg,bcc43dac95899a09254d6d9ea5420eddd916e97748f2b9078e7d2a605c834616,Git + SHA-256 natif,,,,,,
+public/audio/ambience/ice/surface-v173.ogg,809465ecc03f37db989135e95c04811dd8fdfd749d9a212a7139fcc09fcb756c,Git + SHA-256 natif,,,,,,
+public/audio/ambience/jungle/surface-v173.ogg,4e15beac4a1ccc4b082d4a151a743d94a4a6b5f499339ce224ec09a12e920760,Git + SHA-256 natif,,,,,,
+public/audio/ambience/ocean/surface-v173.ogg,400009765739ee3fc01aff7e896ecbba93be689dac79d77f0602c8428b492ad7,Git + SHA-256 natif,,,,,,
+public/audio/ambience/ruins/surface-v173.ogg,bc83ec4d2861e234fbc709cec52ecef4227e6534a36581bda540266b35dd94e9,Git + SHA-256 natif,,,,,,
+public/audio/ambience/ship/v54.wav,b2ed760f17352aca514eb2a7aa6f6295127188bf2e7b02390a25ec12295d3371,Git + SHA-256 natif,,,,,,
+public/audio/ambience/swamp/surface-v173.ogg,011f54359798f06f64e6de6ce92c338dda5cd635adf78fe2916fbc552d867059,Git + SHA-256 natif,,,,,,
+public/audio/ambience/volcano/surface-v173.ogg,b066b0410616e50746208fa772565ff3ceef2159d45d37a90ce5386efbbc2993,Git + SHA-256 natif,,,,,,
+public/audio/licenses/kenney-interface.txt,26ff07d4d3131581e54cee2c199b220e8366fc9bc6edeb884a21d7e1076146e1,Git,,,,,,
+public/audio/licenses/kenney-rpg.txt,316d77df09cf5f3db68aa0cc74cb6a3db97c33b6ee854084b764fa5fa2beba5a,Git,,,,,,
+public/audio/licenses/kenney-sci-fi.txt,e3ec096f89b9fbb3cf18cb1e629ec27213550376983d11c7f8cfb59b8b7968b7,Git,,,,,,
+public/audio/manifest.json,da5f507ff0311bf250eda75300fd992f5566f99601f26e7989cfbe24daec1901,Git,,,,,,
+public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg,6c04950f3712a1f34c89a242466ef4ac66e6bb1b7f0395cb09985f8f6c9e3035,Git + SHA-256 natif,,,,,,
+public/audio/music/cradle-return/MUS-15-retour.mp3,4ed54892d66a86a6bbeafaeed58ec759a1447a1ad3f87b26c59704a45f8f8291,Git + SHA-256 natif,,,,,,
+public/audio/music/menu/mus-01.ogg,767b69508a2f00967627027113d9c2f18072665dace201977fb00438dfc48da0,Git + SHA-256 natif,,,,,,
+public/audio/music/ship/MUS-02-veille.mp3,22782bef14c6127cb2b4b8569ba9a6cb48120d8c64a3b64ed2be719f150f9980,Git + SHA-256 natif,,,,,,
+public/audio/provenance-v54.json,bcba9bc2d56318434fe0d3e7dfe836a30fa616c3a57b6f208ee33cfbc16caf71,Git,,,,,,
+public/audio/sfx/armor-repair/berceau.wav,3cc5a366f816f310e2ce0317a119f38defcbb790489615f7e40baa79ce141f23,Git + SHA-256 natif,,,,,,
+public/audio/sfx/canopy-grab/field.wav,ff2c5a69d7c9d679f33def4d8b9a7ac9bb4f365cb0059066d2ed52deb5f63588,Git + SHA-256 natif,,,,,,
+public/audio/sfx/canopy-release/field.wav,8d95dda810d1baf843bd541997387e1327469a2274c04b5715cda2d1e9a84988,Git + SHA-256 natif,,,,,,
+public/audio/sfx/ceremony-cohort-response/cohort-response.wav,58736e8a659cf8fed348d95d8e7830aff92c02cb550ae3366d15259b1a1de97c,Git + SHA-256 natif,,,,,,
+public/audio/sfx/ceremony-rack/threshold-metal.wav,6f01cdf4a4b69e330904dac05efd18a96a7f83e4fe8a581120673f2f4c330767,Git + SHA-256 natif,,,,,,
+public/audio/sfx/cloak-off/v54.wav,d1b347e76fe796e4776bf235eb49b2c5becb3e868dfd9bd7045eefdcfe773815,Git + SHA-256 natif,,,,,,
+public/audio/sfx/cloak-on/v54.wav,c20114f57d3fb83b7a5fde25ea6787644519f0d80fbd34bf5c079bfdb31681f0,Git + SHA-256 natif,,,,,,
+public/audio/sfx/defeat/v54.wav,e302f3ee18a421d1940a80a4f35bb61826c546dcade2359ad8822e38f989a35c,Git + SHA-256 natif,,,,,,
+public/audio/sfx/enemy-alert/v54.wav,8ed0cbb86388638679a2b6e9d7ff5970bd6a4084a875a331de1cd4061019a97d,Git + SHA-256 natif,,,,,,
+public/audio/sfx/field-secure/field.wav,bad01930094c766fb5bcf799d02a5ba4120fe08f213bc87997b401cd030e832a,Git + SHA-256 natif,,,,,,
+public/audio/sfx/field-work/field.wav,e6e3a332a09b623fe7c6f03781e1a00d482097a1a2f5b8dd56e0add3faa7d20b,Git + SHA-256 natif,,,,,,
+public/audio/sfx/footstep/v54.wav,d7c8ed478556cf7c747bcee2f85136438dea0b4c8926ee0450b100c03758fbac,Git + SHA-256 natif,,,,,,
+public/audio/sfx/hit/v54.wav,c9fab9d00656beaaaed4d150a574742b04fea3ccb988fd35cf51365e56fcb0c7,Git + SHA-256 natif,,,,,,
+public/audio/sfx/jump/v54.wav,b07f7f28dbe2b6ebef4508f0fb3b45f1b2c8d909ca4d7659773b1e32529aeb16,Git + SHA-256 natif,,,,,,
+public/audio/sfx/mask-flash/field.wav,7fb39908f158aae0026a745dbe2967889cf82aed874b44d52818749a8dcfaed3,Git + SHA-256 natif,,,,,,
+public/audio/sfx/mask-off/v54.wav,6e7cef893466b939a2bcf7bb1705b85447cbc6f1fce44dc350f8575dba8ec516,Git + SHA-256 natif,,,,,,
+public/audio/sfx/mask-on/v54.wav,b29adbb030624b3c904fc38e9f0f40ec10dec8f82547a490a34eafe7f8eb625f,Git + SHA-256 natif,,,,,,
+public/audio/sfx/medicomp/v54.wav,94f68331a930ddf1658f7fa7601cfd6bc8f12a7ec9da6ce88f268ee6f238d8f5,Git + SHA-256 natif,,,,,,
+public/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3,878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9,Git + SHA-256 natif,,,,,,
+public/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3,1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845,Git + SHA-256 natif,,,,,,
+public/audio/sfx/mimicry-congo-releve/releve-voix.mp3,1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1,Git + SHA-256 natif,,,,,,
+public/audio/sfx/netgun/v54.wav,2cd320068b282e8e2cba7a2758d5d76f913a905426bb06e2ab5b696d651aca00,Git + SHA-256 natif,,,,,,
+public/audio/sfx/objective/v54.wav,371d585b2783406698c4a9e94cb1acc2a8c00e006a40ecae51d1e7b3a359e07e,Git + SHA-256 natif,,,,,,
+public/audio/sfx/plasma/v54.wav,d336712da21eea798974387a7bcf2520878317044f5182806947252184e86a4c,Git + SHA-256 natif,,,,,,
+public/audio/sfx/scan/v54.wav,86e2562187736d346c8fac42eeeeb87ff3e77fd75fb8ede2ee562f2a8632907d,Git + SHA-256 natif,,,,,,
+public/audio/sfx/select/v54.wav,68771760d2a5810f9f020ee00be44f97dcbc989ef251e6b03a2049b4e02ab8c3,Git + SHA-256 natif,,,,,,
+public/audio/sfx/slash/v54.wav,dd4efed6463c40b749a4c832f501f7af6fbc5423164ccf0e09992e1f3ece0dd4,Git + SHA-256 natif,,,,,,
+public/audio/sfx/snare/v54.wav,3e1304aff0657366b8fafdfb3e5295b0840265253b08c176d28ef4aadc172b6e,Git + SHA-256 natif,,,,,,
+public/audio/sfx/trophy/v54.wav,f58c1995dd144316b8474448a621440c6c8a58f4a077ace922b6d8360c1c97a4,Git + SHA-256 natif,,,,,,
+public/audio/sfx/ui/v54.wav,05830b46be4e59761024d276b6bec18a4025964a819d188ed68304fe92b40bed,Git + SHA-256 natif,,,,,,
+public/audio/sfx/vacuum-energy/field.wav,b9513ad10213a5643d2e99e27d0a735109433d47b01d4d84b6b2a17416608372,Git + SHA-256 natif,,,,,,
+public/audio/sfx/vacuum-field-active/field.wav,44b2b30b31ed3f9a003cc1980949452d6c03b2b20c062b994cd98e086592d6bc,Git + SHA-256 natif,,,,,,
+public/audio/sfx/vacuum-field-clear/field.wav,1c893f0c9128b5967a1eee9cf80ff36370c1f9e40f1f19b1f5c1e8566d82d692,Git + SHA-256 natif,,,,,,
+public/audio/sfx/vacuum-field-warning/field.wav,56b0046477a67a183c0ba4b16fa3b43ec95276ecabf56e1e8a9f7ddd6dffc15a,Git + SHA-256 natif,,,,,,
+public/audio/sfx/vacuum-impact/field.wav,c485c2424bfbad1b75bc1c1604664a72d5f8ba56e1ed2b91a11b43aa093f4cd3,Git + SHA-256 natif,,,,,,
+public/audio/sfx/vacuum-step/field.wav,9b03422a6c5bb0a16956ab04a69fc51206592afb7d77beb11101378be9896e3d,Git + SHA-256 natif,,,,,,
+public/audio/sfx/victory/v54.wav,c13708e8a33adaa0f988aab76671bf39b7b5c4e80177d3f496437e1eb219575a,Git + SHA-256 natif,,,,,,
+public/audio/sfx/weapon-switch/v54.wav,ae907ea016243a4853bd6f430a109a24c7e03ca81fbf45106f1f9dacee1e9814,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-breath-01/field.wav,9128320984783bfdf216dc4f9473752e777c6ef605c42ded7a83b502a904bcf3,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-breath-02/field.wav,a241e9739a5fb34165276ac3497e4381f90caf2903df4d76b8fae1d0b0faf4a8,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-breath-03/field.wav,82d2b7bc44e673edf4696b077fc06953579f8fd2a4b658b407b46aad11f25759,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-click-01/field.wav,f874d82413fb827cfcb9b84498378c6efae90198b7eba71dd15c054f761946f6,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-click-02/field.wav,abd39b5ce7b7dba424acf91192997449a84560e9dc313f3052c949d91d588d7f,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-click-03/field.wav,bc42dcd5a722f1484929a1772adf1bdf1d56371169010915752b03fb54fac6b9,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-growl-01/field.wav,97358a1c8e423274bb465b060ce8e8dfa9298f494fd7058aa076324bb82a5bbd,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-growl-02/field.wav,41ae532de2a57d542a077d140572492bb159471cc79289c6d465bec19102be3c,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-growl-03/field.wav,f4ca8240aa8b5ccc1aa42ec0d613a65d0561805d90989003777476f177ee065e,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-pain-01/field.wav,74256aaa3deaf281de50336ab91545297f6f64b5b4b490003bf70a7e30fcaac3,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-pain-02/field.wav,3ee4248e645c4e1434d1cc79f2d09f5c8247b47334a1d991f49495ef807e6d01,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-pain-03/field.wav,0314976a0ea3ebd1c5c60dbebc98069d1bfc4ab9b04e2eb5b7d55acc386d9b8c,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-roar-01/field.wav,a431302f81d3afbe1e8cbd00fc7cd962368134c7031faf02f33ba76ed700cf55,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-roar-02/field.wav,acd430672f563da8a0a57cd0812fb7a1e7f440b637f43a5d50ecdf73f04dc11e,Git + SHA-256 natif,,,,,,
+public/audio/sfx/yautja-roar-03/field.wav,6e7e93fbdef601a7411d2cc7c5622859646b0e713bb6782c93f8c302ef250f11,Git + SHA-256 natif,,,,,,
+public/game/assets/fps/reference-v1/classic-medicomp.png,88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2,Git,oui,,,,,
+public/game/assets/v23/pit/fighters/jungle-hunter-key-art.webp,b16541a2244902606b690b71faad0dc2f992f645345e5cea69376804a011d200,Git,non,,,,,
+public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png,6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab,Git,oui,,,,,
+public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png,8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918,Git,oui,,,,,
+public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png,702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1,Git,oui,,,,,
+public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png,a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39,Git,oui,,,,,
+public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png,04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0,Git,oui,,,,,
+public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png,701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94,Git,oui,,,,,
+public/game/biomasks-dual-20261113/originals/mk-01-jungle.png,8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709,Git,oui,,,,,
+public/game/biomasks-dual-20261113/phg/mk-01-jungle.png,6440f135b78b050c6a065b40c7829703e047eb6b65f08951fb57fc74c72158ea,Git,oui,,,,,
+public/game/biomasks-neutral-20261113/neutral/mk-01-jungle.png,29ce4c8a071103c369d19e0c5c17d74683e43da6870ec5f0d0b8bc55b41b155f,Git,oui,,,,,
+public/game/clan-ship/interiors/archives-v1.webp,49ebe43415f47dd338034964f8533c12585eef0e69c6441c28c9d14019d042fb,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/interiors/armurerie-v1.webp,a11bb2ea4c9427b661c177691cd0b53df1c5ad15bde5afbfadceadcd4d58abe3,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/interiors/conseil-v1.webp,87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/interiors/entrainement-v1.webp,aad83f111beef4da543368d926b83410813ab76388c40da5b6474c316e4c233d,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/interiors/hangar-v1.webp,1bf116bf19693f5828d5a63695ecea335c0c5208e2fc1e360df9a7282a861907,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/interiors/soins-v1.webp,7143eee60290235d76a1fa054e85d5b8f3db2950401861aea55953a0e8866c4d,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/interiors/trophees-v1.webp,85ee3c53ec09468bf56732d92faf2f7c456c562a18256529ea8ed33aaaba407e,Git + SHA-256 natif,non,,,,,
+public/game/clan-ship/manifest.json,67099604abbc9539e6e25a4dc37c953cb89e9184832a9fdc6228feba80ed0e5d,Git,,,,,,
+public/game/clan-ship/props/archive-terminal-v1.webp,a8f2e997c3b1c5023f703dfa8f8b5c678387a14f66a7943e9ab7cef406bb767b,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/armory-forge-v1.webp,d4d2f985ecede36d12d5138047a215e2b524133dbbf5aaa14c505cba9198588e,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/armory-rack-v1.webp,e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/berth-console-v1.webp,b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/council-table-v1.webp,ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/manifest.json,a00424abd463b6285b07e34e2547030c4c50279caa180eb92990473ca9a64790,Git,,,,,,
+public/game/clan-ship/props/medical-bed-v1.webp,b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/training-station-v1.webp,32e7ed6b4d3b612f1317cbd3265d71fa030c5bb1efb81f5b63ceb6f72a13f037,Git + SHA-256 natif,oui,,,,,
+public/game/clan-ship/props/trophy-workbench-v1.webp,b3d0241516aa530ebd60a9c74e7aca05115ac1bc97535cbb6274f6b3e9e63aed,Git + SHA-256 natif,oui,,,,,
+public/game/dlc/the-pit/pit-jungle-hunter/assets/data/animations.json,25366303a17e43e7a7d3dcc08b3c20dbd33d38eebd34b1df8be2212e626b7b1e,Git,,,,,,
+public/game/dlc/the-pit/pit-jungle-hunter/assets/data/fighter.json,fbb5b1623dc3e77d992c95b33c0b8111e0ed8b51ba8572c18aa4d6df6dbc2ff8,Git,,,,,,
+public/game/hud/field/chronometer.webp,4bb4cdc8a00d51bbee8bf455a0224157da16e81c559933f34d309b230ddfcce4,Git,oui,,,,,
+public/game/hud/field/cloak-off.webp,8031eb8a3a55ef99353f90faef7dc5429308838b4bc3e99e93ab55b870138ce8,Git,oui,,,,,
+public/game/hud/field/cloak-on.webp,4eceda9560e5766a1e7f9b326312a2baf720a3e3044c1001233c24c591b3f8a0,Git,oui,,,,,
+public/game/hud/field/endurance.webp,56cb57e739db5c15b9184a83604f282f54c8b76990ed1a2828974ca6038fa108,Git,oui,,,,,
+public/game/hud/field/energy.webp,50219b57f09006d133cf0415d64aec4be96e9f62ce2db86a477073c77c99eaf6,Git,oui,,,,,
+public/game/hud/field/integrity.webp,48830146d96fdb851686382981f14584a5c88a91ebf1ab2954e3746526006a14,Git,oui,,,,,
+public/game/hud/field/map-hunter.webp,fc805f85dde6000b22c90dff9cb0d3ca240b74ce88c1a3202bf4d892291efadf,Git,oui,,,,,
+public/game/hud/field/map-pin.webp,b75bb4a31a82eba93eb7ef78318add9aa732b2f558c71b5b89d1b626deeecb0e,Git,oui,,,,,
+public/game/hud/field/mask-off.webp,1d80b773ff50139321e7fca944ddaa336a1593558be78e23d5c870075169d146,Git,oui,,,,,
+public/game/hud/field/mask-on.webp,56c8605674557392190599e504fa761b19a3b986b07e3334e41cb68873136813,Git,oui,,,,,
+public/game/hud/field/medicomp.webp,f2015183d556f8914ca8e350b899c85ee28006e623bfbf8158e5a02fb4f2b160,Git,oui,,,,,
+public/game/hud/field/rite-interact.webp,ce3cef437e6cac5bb3a77a6566160062a67312a31a1ab115336593b82c3f46e7,Git,oui,,,,,
+public/game/hud/field/rite-left.webp,da3924e2baa636ca9180678415fae54bf16c6c46cb67f8b9106187d107706a46,Git,oui,,,,,
+public/game/hud/field/rite-melee.webp,757ea3bbd3e2a75fc674dd60bc63cef3bae44d55a607b1aa99e58532a6d0b365,Git,oui,,,,,
+public/game/hud/field/rite-right.webp,537545ce8a29cac6f8016434bd340174da939a7a9913e99cd83c0c234537b2c9,Git,oui,,,,,
+public/game/hud/field/sentinel-clear.webp,dd82b43566dc8e76b6bf7ed15e14977f583738ada6cb0ff3a7264fa10f935e67,Git,oui,,,,,
+public/game/hud/field/sentinel-contact.webp,6bfeee541c58135d645f0c0d2d129fdf1df2381e8f815a8a61fb2bc18ad5f154,Git,oui,,,,,
+public/game/hud/field/sentinel-energy.webp,39e2e6e4b7bf79b2f33b90b118c1c246a8d601a59914cfc8afd778ad30f57862,Git,oui,,,,,
+public/game/hud/field/sentinel-vibration.webp,5ee32b1b8dcf3d12f39de98813e66c8eae22fab401db4ef8c92203a417d6e036,Git,oui,,,,,
+public/game/hud/field/target-acquiring.webp,954f1cdebd2119fbfc75b7a0cd4398419b0b37589b68e3a2db61a2655be115de,Git,oui,,,,,
+public/game/hud/field/target-jammed.webp,43457b7cc1ab2d0b2451d03ba347f7fbbd5fffd787d40a1acc168ac51bbba0ac,Git,oui,,,,,
+public/game/hud/field/target-locked.webp,865774312323a160281bd931ce360a3e10835f73075f25646ee38d3fde49bff6,Git,oui,,,,,
+public/game/hud/field/target-manual.webp,64c4c0b5d5e61bf2b7e1d4ee1cda6c06c6e0c1ae5fa06f58d780a127360d36b5,Git,oui,,,,,
+public/game/hud/field/target-searching.webp,c9ebac8fc51bdd322938778ee914ec5406a0d1a1cc2ceef613329fc58817ed91,Git,oui,,,,,
+public/game/interface/v211/verdant/ratelier.webp,64aa69b8d9a1a5670874507137528fe39ce3463d0b51e32ea8444c1184af9676,Git,non,,,,,
+public/game/isles/models/archeologue.glb,4f0fbfd1ebea42d8c1346d8038909f2e694449761f96fa31cbf8a3f0a27217c4,Git + SHA-256 natif,,1,1,1,8258,1
+public/game/isles/models/autel.glb,b26197cef84deb9b5e13584c610b210c9d5e46845c9542ce4e04f8aa8fc2f12a,Git + SHA-256 natif,,1,0,0,7975,1
+public/game/isles/models/avion-brousse.glb,d5f79d1963946aaa37c10900c6cd83bbfa4197137544c7a31c321ce9d38a7ae0,Git + SHA-256 natif,,1,0,0,7678,1
+public/game/isles/models/avion.glb,464f8dca7c0a044fd65d11e0b73e52d77813c8ce3aa5900d508b25300d94eeac,Git + SHA-256 natif,,1,0,0,7756,1
+public/game/isles/models/bateau.glb,cc0329542d16ba47576320370231576b71b0db4200790e13957567f8a847f39c,Git + SHA-256 natif,,1,0,0,7479,1
+public/game/isles/models/biker-course.glb,14e72b45d25869e03cae9aacc6133d817bffa94987417e9bfd913a139fecf9cf,Git + SHA-256 natif,,1,1,1,288,0
+public/game/isles/models/biker.glb,034e7f4eb2cc8a5a49ca370c69900d39d6018938505c84438d68943a6a4c299e,Git + SHA-256 natif,,1,1,1,8338,1
+public/game/isles/models/braconnier-course.glb,5295440df278394bc0aada01023b909c28aa52776af9f304c61621b03d380c1c,Git + SHA-256 natif,,1,1,1,288,0
+public/game/isles/models/braconnier.glb,7c9d2ee6587745cc897ec2083978ea057b57383a49c2a3f22b253a63c14e3fbd,Git + SHA-256 natif,,1,1,1,8263,1
+public/game/isles/models/bucheron-course.glb,51129bca925a45220105938e6fd26922fd906f14ce88ba39b199b8ff8070a6ff,Git + SHA-256 natif,,1,1,1,288,0
+public/game/isles/models/bucheron.glb,a5ea9ed8018b8b214964a13d0840c9435f92b6f205ea1f665b8b1ebacfc52894,Git + SHA-256 natif,,1,1,1,8320,1
+public/game/isles/models/buffle.glb,384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901,Git + SHA-256 natif,,1,0,0,8363,1
+public/game/isles/models/bus.glb,2457fa630b7aba4327b7d4dc2c21cc86b40ac954a2d24eed1f542546849fe944,Git + SHA-256 natif,,1,0,0,7297,1
+public/game/isles/models/camion.glb,14eb4ea891b0446bd027280aa630cc29083b21624a9809e33148b19437f4917e,Git + SHA-256 natif,,1,0,0,7923,1
+public/game/isles/models/cerf.glb,baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16,Git + SHA-256 natif,,1,0,0,8355,1
+public/game/isles/models/chien.glb,b86c0ea9156b49b9dd8288145cf4e737e94e270913b9e62d48a92ad0e9710f23,Git + SHA-256 natif,,1,0,0,8296,1
+public/game/isles/models/crocodile.glb,0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64,Git + SHA-256 natif,,1,0,0,8309,1
+public/game/isles/models/detenu-course.glb,208ec7c1170c2de8b1631b280f3cacdfd87424e80db37c0fd29453352556611b,Git + SHA-256 natif,,1,1,1,288,0
+public/game/isles/models/detenu.glb,169fb8ae48094989ceefab97dc64f951b4299ef019592f41646ded7108bc940e,Git + SHA-256 natif,,1,1,1,8303,1
+public/game/isles/models/fermier-course.glb,cab38141c0aa8730acff6f20d54c8bd9b93fe5a5c6ead745ddb17ba9f1f77ee6,Git + SHA-256 natif,,1,1,1,288,0
+public/game/isles/models/fermier.glb,46c2eb4b0664dd9632a5737e6e22eab418245a7181134d7533e6597721f2ef9e,Git + SHA-256 natif,,1,1,1,8320,1
+public/game/isles/models/ferry.glb,d674c7c3eac45cced525c67bdea2f8470bb2764694f79ce4700ef887547859d0,Git + SHA-256 natif,,1,0,0,7374,1
+public/game/isles/models/helicoptere.glb,fd2d3174cee0087f103b94fc62a2b46e49c95aa6430f056124b60b8ca7806c09,Git + SHA-256 natif,,1,0,0,7794,1
+public/game/isles/models/jaguar.glb,42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47,Git + SHA-256 natif,,1,0,0,8205,1
+public/game/isles/models/lion.glb,5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29,Git + SHA-256 natif,,1,0,0,8288,1
+public/game/isles/models/loup.glb,19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572,Git + SHA-256 natif,,1,0,0,8241,1
+public/game/isles/models/manifest.json,66ec5c5f1be89efe913c8ee4cf1772973e7e47d2c845eb2d1581d44f79fa6d2f,Git,,,,,,
+public/game/isles/models/metro.glb,96cae95f5341165d10dcf46f05c2a7d2cdba94d5aa55eb36d028e1af5dcadbb7,Git + SHA-256 natif,,1,0,0,7496,1
+public/game/isles/models/ours-brun.glb,ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943,Git + SHA-256 natif,,1,0,0,8306,1
+public/game/isles/models/pickup.glb,fdeddfc65ac0dc34bbdaff4d63870de1b50cbd92665865fc078d14ab65310070,Git + SHA-256 natif,,1,0,0,7869,1
+public/game/isles/models/requin.glb,efbf4a90e694d3df0116180eeb817032ffe4dacca711c4527116865b2749101d,Git + SHA-256 natif,,1,0,0,8258,1
+public/game/isles/models/sanglier.glb,f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d,Git + SHA-256 natif,,1,0,0,7955,1
+public/game/isles/models/telepherique.glb,f92368763fa6b15da842bc61fe3a1f888d8efdbb07c0f6064d6513c177d9a450,Git + SHA-256 natif,,1,0,0,6903,1
+public/game/isles/models/train-fret.glb,9fe14a6f496bb9d082082aed1dfd596cb8c0c16aeccda81102a04e9e126ecd12,Git + SHA-256 natif,,1,0,0,7719,1
+public/game/isles/models/train.glb,c5c22facc687f1898393466c82699239cae71137f073c68f87b9f941003bfbb2,Git + SHA-256 natif,,1,0,0,7646,1
+public/game/isles/models/unite-tactique-course.glb,afee6b83ffa1a00b633420a3a8794785d045e79fc8b54c31ddd6cbf3e7f98b8d,Git + SHA-256 natif,,1,1,1,288,0
+public/game/isles/models/unite-tactique.glb,692b377280e6bf730fe81139e475db2eb5b793043e3d853f4ddf8ba26ca01a4c,Git + SHA-256 natif,,1,1,1,8312,1
+public/game/ship-interior/v20/corridor-wall.webp,3ee33442f266c8e84d8b2110d4c28758b84cff2ab04433bb6a81a8b2eaa1039a,Git,non,,,,,
+public/game/ship-interior/v21/console-navigation.webp,64091fd62bc94577fe85fe152bd64dba7cea9933eafc5a148042d1e763adbb2a,Git,oui,,,,,
+public/game/ship-interior/v21/door-frame.webp,7ad88ed29fb78b84cab555bc110793ed600e0024249410937903361a183934ab,Git,oui,,,,,
+public/game/ship-interior/v21/door-leaf.webp,a8aadccce21c3109be1b306a02fa19a6fb2216313e51aa9521c662e22c80e0b1,Git,oui,,,,,
+public/game/ship-interior/v21/foreground-rib.webp,c53d7c48ed6bd099d61a3353e195a9c0e5d9f6dfc1f9df023cfbc90dd27fb7d0,Git,oui,,,,,
+public/game/ship-interior/v21/wall-machinery.webp,3cd834ad4097567f202f8610253531e8162669447691e30c459b61a8a9d4727f,Git,non,,,,,
+public/game/ship-interior/v21/wall-observatory.webp,77f00d9a01f4a829eb64efb2721bc8b215ba05f09ad178d8e5ad9986ccd6ff87,Git,non,,,,,
+public/game/ship-interior/v21/wall-sanctum.webp,46e0b0fbcb4f04b4c0db7592d96c232ddbc2f93f4beb81c3d15b3a828bf73e25,Git,non,,,,,
+public/game/ship-interior/v22/archive-terminal.webp,b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6,Git,oui,,,,,
+public/game/ship-interior/v22/armory-rack.webp,b4a7f41b836e3d8db98311e87bce348b54b4831024d84141aab41dbc0e295d2f,Git,oui,,,,,
+public/game/ship-interior/v22/floor-edge.webp,cfa859e51539f631ef6abbf15f3b0b7adadc42d526841e50151750553e9f1550,Git,oui,,,,,
+public/game/ship-interior/v22/forge-station.webp,c1bfcf7ad3536288a3bd60b7f359116f9dbe87070eea0664ba71756a2c7d4398,Git,oui,,,,,
+public/game/ship-interior/v22/gantry.webp,b19d93216fb7fc586676dfda45b6a3c1f81fa2a1caecd6e03316d19b78b71fbd,Git,oui,,,,,
+public/game/ship-interior/v22/medbay-bed.webp,4086076cf406566c13ee125be880e721cba6ef7d6384c2e7a695df71c132a188,Git,oui,,,,,
+public/game/ship-interior/v22/service-ladder.webp,a546957d714c7d9b4813b3f639cd41e1662310f2434a8525478d73d324b8c4d6,Git,oui,,,,,
+public/game/ship-interior/v23/armory-rack.webp,85f09935c6b1264dc3697029e50c7a05f35987aa5b37e54bb6ac0558d8971b1c,Git,oui,,,,,
+public/game/ship-interior/v23/floor-panel.png,414e75e8c33ffda7b31a382163bceeef1cf680324ef27d5a8d75f68ac9e088b4,Git,non,,,,,
+public/game/ship-interior/v23/forge-station.webp,c8e7046b1203c2d971bf941560bb34f84e8a6b8c20a90c61d194a4411a9a2c48,Git,oui,,,,,
+public/game/ship-interior/v23/medbay-bed.webp,36d2acae1f8d0d4eefa91bf334430d6a84ef928a65b74f7e03b22b1cda42ad95,Git,oui,,,,,
+public/game/ship-interior/v23/navigation-console.webp,863ffedfa629e0e9e90538469a858d46fe20249a01a5bce51da7b6ea910ad1af,Git,oui,,,,,
+public/game/ship-interior/v23/training-emitter.webp,6fad177f693d9e38c1788b201610b2a0feca51f438a32fda4225febafbb80648,Git,oui,,,,,
+public/game/ship-interior/v23/trophy-plinth.webp,a92dc32d62fcea1c0494e3d870cceb35888d676d2966c3790f4790fc77f9f7f4,Git,oui,,,,,
+public/game/ships/v12/classic-predator-spaceship.webp,bb374f95f28dad53ce8ed745dde6f6a18c4f9038e0181b1714eec2f6c5991f7a,Git,oui,,,,,
+public/game/ships/v13/classic-predator-spaceship-top.webp,c739e27e5066ad41cf9c6fa7f9e38204d2b054469e2723914fae39c58b5a8595,Git,oui,,,,,
+public/game/sprites/hunter-support-actions/v1/atlases/cloak_off.png,fadfd4a17e3d5d9482e8cb92261d83c2da960deab08636e0fc62dca6b6cd99f8,Git,oui,,,,,
+public/game/sprites/hunter-support-actions/v1/atlases/cloak_on.png,8c5645194a12137c1c46815e3ccc076aab8acdaf3b5d90de28a4e7817949ae6f,Git,oui,,,,,
+public/game/sprites/v32/pit/jungle-hunter-idle.png,89d2bd9132cbe381e90ec08fd873d20e78d43e0fc88b0b79e84e2228893238ae,Git,non,,,,,
+public/game/sprites/v32/pit/jungle-hunter-light.png,1f8b188b0efbcbadd12afd70003717eaab74ae64fac176eb2578a4a876c44867,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-crouch-v34.png,a00ee2490ceba65fe31172e920936a9f280e043afb57acb954fdace10ab680ba,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-guard-v34.png,edfb956e7a3d0103be4c5d26ff8cc1a90e93798222ed7ee4f357b239bbeb8c77,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-heavy-v34.png,1cc7db79536519d1999682a71d51b3a4297c1048fc6da87245ac3cff5f7909ff,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-hurt-v34.png,92d1487daffcb26ffbc570472202e6d3e9f9d6ecb0d8b8f6bc5b0b949286d712,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-medium-v34.png,cf02044ca318346e136abbed176c88fd0b6eeb7194267213e633d0d721321c84,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-crouch-planted-v34.png,4a37c009da8e45e5cd48d9c47ca1aeefd47e0c508f43bb4238bcc9e61cedc898,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-walk-forward-alternation-v34.png,7f5e012aaf83713344e0bd46fbde6a7f21c17f00b9978cf8b1296cfeeb5457ac,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-walk-backward-v34.png,17674b2b878a06240a3e23b5c4f4e00109afeccd5bc480952a09b2d30127d16f,Git,non,,,,,
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-walk-forward-v34.png,a941a23776c5511a3f4c6a1c235c3599f660a4f9d3dc32a710e4eb98f18463ff,Git,non,,,,,
+public/game/sprites/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png,12d339692c1d34e72035f1b733979a570b6475e799c7d610bdf566b00abbfdc3,Git,oui,,,,,
+public/game/sprites/v93/pit/jungle-hunter/005-jungle-hunter-masked-dizzy-r2-v93.png,543db5bcf74420efc7b5dab9481da477e36b3dcc18c035aa4807d4372d8d3091,Git,oui,,,,,
+public/game/sprites/v93/pit/jungle-hunter/006-jungle-hunter-masked-taunt-r2-v93.png,744298d7b4cd18a20a35e062ee439eca23bc9850a9570d8ea69caf9b83937f03,Git,oui,,,,,
+public/game/user-pack/v56/cutouts/amengi-female.png,a57d9b67981a3bdfcea1ce633ca9ca1d460925e6e9bacdd4a05b582aeb10530d,Git,oui,,,,,
+public/game/user-pack/v56/cutouts/arid-ermit-yautja.png,d93eff57a547eda68d1da3d353c72f44694f8d588b47ff0ec9136e6b1bcdb6e1,Git,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-01.png,1e22287b4b90b40429232120809a43e2002d265a499c80691db3bfd3658bc45c,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-02.png,8a9b8176a80d8e1fcb6fb3c81ec0b84f95145276f645ef3ff9736387dd60971e,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-03.png,13206d149a02b5f52117a9c00b23a7f12f0903f3580f0461c96e5073684a09bc,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-04.png,5a70f4f8aa9ecd81a8d5d69d03ae9820b4e45442952d3789f5f5dc39db508634,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-05.png,c515b6fd1a9bf1c37338c04684f9fbae2b20fc262e8614e24810b2eeb74ac849,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-06.png,2390dfc9ceae6edc19bcb869a5d27219db781ce3c9047115eca55145f2456cd1,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-07.png,6d318c74c9237cf93d46decbef930a69f807333271874306682c9706d9ff5ed8,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-08.png,5bd2b0f4e2c01561db24eda830d0a445ef71277f9e00952890dc2b8b704b2730,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-09.png,85401774e7098ae52488455118be9d0a0eb9dfde48a02d4c80325e022f162eb1,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/companion-10.png,a3295fd37b3ac753a97748e32cc38a9edd7032edc0e464a0516cad8a87d2a7bf,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/cutouts/mutated-yautja.png,537e6dc1bf718841c7ac1b8880cbe12bad3586da42fba2526755001dd1b5a0c0,Git,oui,,,,,
+public/game/user-pack/v56/cutouts/preddog.png,0b794f20ba61e85ae705729b3298065847b000798677a7e66cd2b308f0b7513f,Git + SHA-256 natif,oui,,,,,
+public/game/user-pack/v56/source/Amengi female.png,2fc0d62cd4c21f2abf07b7a529942cfe7eb1dc0e41ff9e721e96c47b7f07473f,Git,non,,,,,
+public/game/user-pack/v56/source/Arid Ermit Yautja.png,cbca405e76e9fb66013f6ec134e79a620142e41f9a5f5d8425c2cbc3fd7a1dab,Git,non,,,,,
+public/game/user-pack/v56/source/Yautja Mutated.png,181cf4552456cf354160142f28cd4e904a72617d4dd0eeada33042080c76c05e,Git,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-10.jpg,4b0cb6e71e4c80e9f5c4b628156a334b5f88ef6162606264fe8288b6db182575,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-2.jpg,06a2b2f3c24d05b5f2b5b74aa95ae10f34c626d1314a3457fea6eb88601ce083,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-3.jpg,526a797bb8e2f5ce3cdbbf360204bec67c1c8d0250738115ed318bfe00a8768a,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-4.jpg,41545a47e35e17b29771a6577babb80b3610c337fe67ed5b3d69a5461e008fe3,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-5.jpg,b28f30a528d78c137c80dda7f29767d881c801e1186e6ddd5bc837e4f9780688,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-6.jpg,150280be95c430068806be0c40943c8d1fcc5ea0af931c46768fc5c5da2d5c3e,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-7.jpg,dba8c98586bc3d9c5de879c531619aa0079f561b8b184940c81ab080eb1dddf3,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-8.jpg,347c7ac0223d1cb3cc9ba2d2d2c5a7f519cf50e479130bd27d70223639214daa,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion-9.jpg,8c8478fd6153592af8e391daf99ccb74523289cc20f9089cab96fdad42a2a705,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-Compagnion.jpg,e50796131d01d51b8450fcaf926e8a3fb4054cd07df1198803a9ef4a91cbae2d,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/Yautja-PredDog.jpg,056ccb25e2735fb1376a10e00e2cd7fca2cbd12643bda4c2b7a4b70234b5736b,Git + SHA-256 natif,non,,,,,
+public/game/user-pack/v56/source/f9813tjlmsz21.jpg,8502eb8e7c4cc62e10198bd6562dc0645b0941cca3f7b55741d4d42ac2b0ca00,Git,non,,,,,
