@@ -767,6 +767,7 @@ const breakdown = [
   ...earthRows.map(r=>["Terre",r.id+" · "+r.name,r.observed+" · "+r.proof,r.next])
 ];
 const ui = {
+  audio:sound.filter(authored).map(({folder,id,category,sources})=>({folder,id,category,source:sources[0]})),
   changes:evolution.map(({key,title,previous,current,total,delta})=>({key,title,previous,current,total,delta})),
   priorities:priorities.map(({key,total,todo,partial,closed})=>({key,total,todo,partial,closed})),
   breakdown, observed:meta.observed.slice(0,8),
