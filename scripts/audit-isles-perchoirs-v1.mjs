@@ -13,6 +13,10 @@
  * Traversées écrites sur deux zones ou plus : leurs ancres sont-elles reliées dans un couloir autour de la ligne, et par
  * quel moyen (à pied, saut, escalade, nage). Sorties : une tuile où se tenir dans le rayon, et le moyen d’y arriver.
  *
+ * Lot AL (docs/campagne/ISLES_LOT_AL_ACCES_PERCHOIRS_20261220.md) : chaque perchoir tenable qui ne s’atteint pas à pied porte son
+ * « obstacle », le ressaut le plus bas qu’il faut franchir sur le meilleur chemin (hauteur, genre de tuile, gravissable ou non) et la
+ * « cause » qui en découle ; chaque traversée non reliée porte son « blocage » : jusqu’où l’on va le long de sa ligne, et ce qui ferme.
+ *
  * Le script ne fait que lire ; il rend des observations, jamais un verdict de fusion.
  * Usage : node scripts/audit-isles-perchoirs-v1.mjs [--json sortie.json] [--ref HEAD] [--iles ember,PE.1] [--tout]
  *   --ref  lit islesBibleWorldV1.json, islesLevelDesignV1.json et islesArchipelagoV1.json dans cette révision git (état d’avant).
@@ -118,6 +122,37 @@ export async function islesPerchAuditV1(data, {only = null, parts = ['perchoirs'
     frontier = null;
     return (tx, tz) => { const v = best[(tz - z0) * w + tx - x0]; return v === 9 ? 4 : v; };
   };
+  /** Portée de l’escalade sur une tuile de ce genre : la prise ordinaire, ou la prise naturelle de la verticalité. */
+  const climbReach = kind => M.climbable.includes(kind) ? Math.max(M.climbMaxHeight, ...Object.values(data.verticalite.prises ?? {}).filter(prise => prise.kinds.includes(kind)).map(prise => prise.maxMetres)) : 0;
+  /**
+   * Le ressaut qui ferme (lot AL) : parmi tous les chemins des départs à une tuile `isTarget`, celui dont le plus haut ressaut
+   * infranchissable est le plus bas ; rend ce ressaut `{ressaut, genre, grimpable, portee}`, ou null si un chemin passe sans lui.
+   */
+  const bottleneck = (win, isTarget) => {
+    const {x0, z0, x1, z1} = win, w = x1 - x0 + 1, d = z1 - z0 + 1, cost = new Float32Array(w * d).fill(Infinity), via = new Array(w * d).fill(null);
+    const heap = [];
+    const push = (c, i) => { heap.push([c, i]); let k = heap.length - 1; while (k > 0) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+    const pop = () => { const head = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k;
+      if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return head; };
+    for (const [tx, tz] of win.starts) { const i = (tz - z0) * w + tx - x0; if (cost[i] !== 0) { cost[i] = 0; push(0, i); } }
+    let best = Infinity, found = null, any = false;
+    while (heap.length) {
+      const [c, i] = pop();
+      if (c > cost[i]) continue;
+      const tx = x0 + i % w, tz = z0 + Math.floor(i / w), a = tileAt(tx, tz);
+      if (isTarget(tx, tz)) { any = true; if (c < best) { best = c; found = via[i]; } if (c === 0) break; }
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = tx + dx, nz = tz + dz;
+        if (nx < x0 || nz < z0 || nx > x1 || nz > z1) continue;
+        const j = (nz - z0) * w + nx - x0, b = tileAt(nx, nz), rise = step(a, b, 0) <= 2 ? 0 : Math.max(0.1, stand(b) - stand(a)), next = Math.max(c, rise);
+        if (next < cost[j]) { cost[j] = next; via[j] = rise > c ? {ressaut: round(rise), genre: b.kind, grimpable: M.climbable.includes(b.kind), portee: climbReach(b.kind)} : via[i]; push(next, j); }
+      }
+    }
+    return any ? found : null;
+  };
+  /** La cause en clair d’un ressaut qui ferme. */
+  const causeOf = wall => !wall ? null : wall.grimpable ? `face de ${wall.ressaut} m (${wall.genre}) sans palier : plus que la prise de ${wall.portee} m`
+    : `genre « ${wall.genre} » non gravissable : ressaut de ${wall.ressaut} m, plus qu’un saut (${round(jump)} m)`;
   const OPEN = new Set(['sand', 'grass', 'jungle', 'mud', 'road', 'rock', 'snow', 'savanna', 'rail', 'ford', 'water', 'bush', 'reed', 'crop']);
   /** Fenêtre de tuiles autour d’une forme, et ses tuiles de bord où l’on arrive du dehors (sol ouvert ou eau, jamais un toit). */
   const windowOf = (shape, marge) => {
@@ -148,7 +183,11 @@ export async function islesPerchAuditV1(data, {only = null, parts = ['perchoirs'
       if (means < 4 && high > bestReach) bestReach = high;
       if (high >= base.besoin) { holds++; if (means < access) access = means; }
     }
-    out.perchoirs.push({...base, procedural: false, tenable: holds > 0, tuiles: holds, mesure: round(top), par: topKind, atteint: round(bestReach), acces: holds > 0 ? ISLES_PERCH_AUDIT_MEANS_V1[access] : null});
+    // Lot AL : ce qui ferme le chemin d’un perchoir tenable que l’on n’atteint pas.
+    const wall = holds > 0 && access === 4 ? bottleneck(win, (tx, tz) => { const x = (tx + 0.5) * T, z = (tz + 0.5) * T, tile = tileAt(tx, tz);
+      return !wet(tile) && F.islesLevelDesignPlayDistanceV1(point, x, z) <= 0 && F.islesLevelDesignPlayHeightV1(play, {x, y: tile.height, z, heightAt}) >= base.besoin; }) : null;
+    out.perchoirs.push({...base, procedural: false, tenable: holds > 0, tuiles: holds, mesure: round(top), par: topKind, atteint: round(bestReach), acces: holds > 0 ? ISLES_PERCH_AUDIT_MEANS_V1[access] : null,
+      obstacle: wall, cause: causeOf(wall)});
   }
 
   if (parts.includes('traversees')) for (const point of points.filter(item => item.rubrique === 'traversees' && item.origine !== 'archipel')) {
@@ -167,7 +206,19 @@ export async function islesPerchAuditV1(data, {only = null, parts = ['perchoirs'
     let worst = 0;
     for (const p of line.slice(1)) worst = Math.max(worst, Math.min(...around(p).filter(([tx, tz]) => tx >= x0 && tz >= z0 && tx <= x1 && tz <= z1).map(([tx, tz]) => reach(tx, tz))));
     let length = 0; for (let i = 0; i + 1 < line.length; i++) length += Math.hypot(line[i + 1].x - line[i].x, line[i + 1].z - line[i].z);
-    out.traversees.push({...base, zones: line.length, relie: ISLES_PERCH_AUDIT_MEANS_V1[worst], longueur: Math.round(length)});
+    // Lot AL : une traversée non reliée dit jusqu’où l’on va le long de sa ligne depuis la première ancre, et ce qui ferme autour.
+    let blocage = null;
+    if (worst === 4) {
+      let far = -1, at = null;
+      const alongLine = (x, z) => { let best = Infinity, s = 0, run = 0; for (let i = 0; i + 1 < line.length; i++) { const a = line[i], b = line[i + 1], dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
+        const t = len > 0 ? Math.min(1, Math.max(0, ((x - a.x) * dx + (z - a.z) * dz) / (len * len))) : 0, gap = Math.hypot(x - a.x - t * dx, z - a.z - t * dz); if (gap < best) { best = gap; s = run + t * len; } run += len; } return s; };
+      for (let tz = z0; tz <= z1; tz++) for (let tx = x0; tx <= x1; tx++) if (reach(tx, tz) < 4) { const s = alongLine((tx + 0.5) * T, (tz + 0.5) * T); if (s > far) { far = s; at = [tx, tz]; } }
+      const autour = {};
+      if (at) for (let dz = -8; dz <= 8; dz++) for (let dx = -8; dx <= 8; dx++) { const tx = at[0] + dx, tz = at[1] + dz; if (tx < x0 || tz < z0 || tx > x1 || tz > z1) continue;
+        const tile = tileAt(tx, tz), key = (!inside(tx, tz) ? 'hors couloir' : reach(tx, tz) < 4 ? 'atteint' : 'fermé') + ' · ' + tile.kind; autour[key] = (autour[key] ?? 0) + 1; }
+      blocage = at ? {x: (at[0] + 0.5) * T, z: (at[1] + 0.5) * T, aMetres: Math.round(far), hauteur: round(heightAt(at[0], at[1])), autour} : {aMetres: 0, autour};
+    }
+    out.traversees.push({...base, zones: line.length, relie: ISLES_PERCH_AUDIT_MEANS_V1[worst], longueur: Math.round(length), blocage});
   }
 
   if (parts.includes('extraction')) for (const point of points.filter(item => item.rubrique === 'extraction')) {
@@ -204,9 +255,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   console.log(JSON.stringify(result.resume, null, 1));
   console.log('\nPerchoirs (écrit / besoin / mesuré / par / accès) :');
   for (const item of result.perchoirs) if (all || (!item.procedural && (!item.tenable || item.acces === 'aucun')))
-    console.log(`  ${item.tenable === null ? '·' : item.tenable ? 'tenable ' : 'INTENABLE'} ${item.ile} ${item.id} « ${item.label} » ${item.ecrit ?? '?'} m / ${item.besoin} m / ${item.mesure ?? 'procédural'} m / ${item.par ?? '-'} / ${item.acces ?? '-'}${item.precis ? '' : ' (à l’ancre)'}${item.enJeu ? '' : ' (îlot, hors des points en jeu)'}`);
+    console.log(`  ${item.tenable === null ? '·' : item.tenable ? 'tenable ' : 'INTENABLE'} ${item.ile} ${item.id} « ${item.label} » ${item.ecrit ?? '?'} m / ${item.besoin} m / ${item.mesure ?? 'procédural'} m / ${item.par ?? '-'} / ${item.acces ?? '-'}${item.precis ? '' : ' (à l’ancre)'}${item.enJeu ? '' : ' (îlot, hors des points en jeu)'}${item.cause ? ' — ' + item.cause : ''}`);
   console.log('\nTraversées non reliées à pied :');
-  for (const item of result.traversees) if (all || (item.relie !== null && item.relie !== 'à pied')) console.log(`  ${item.ile} ${item.id} [${item.type}] « ${item.label} » ${item.relie ?? 'une seule zone'}${item.longueur ? ' · ' + item.longueur + ' m' : ''}`);
+  for (const item of result.traversees) if (all || (item.relie !== null && item.relie !== 'à pied')) console.log(`  ${item.ile} ${item.id} [${item.type}] « ${item.label} » ${item.relie ?? 'une seule zone'}${item.longueur ? ' · ' + item.longueur + ' m' : ''}${item.blocage ? ' — fermé à ' + item.blocage.aMetres + ' m de la première ancre : ' + JSON.stringify(item.blocage.autour) : ''}`);
   console.log('\nSorties sans accès à pied :');
   for (const item of result.extraction) if (all || item.acces !== 'à pied') console.log(`  ${item.ile} ${item.id} « ${item.label} » centre ${item.centre}, ${item.tuiles} tuiles de sol, ${item.acces}`);
   console.log(`\n${Math.round((Date.now() - started) / 1000)} s`);

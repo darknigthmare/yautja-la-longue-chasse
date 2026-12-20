@@ -50,12 +50,12 @@ const audit = () => AUDIT ??= islesPerchAuditV1(islesPerchAuditDataV1());
 const mound = (place, u, v, rules = BIBLE.rules) => F.islesBiblePlaceTileV1(place, u, v, SOURCE.seed, rules, TILE);
 const BUTTE = {id: 'butte', name: 'butte', shape: 'mound', at: [0, 0], size: [40, 40], h: 8, ground: 'rock'};
 
-test('audit figé : 61 perchoirs mesurés sur le monde généré, 60 tenables selon la règle en jeu du lot AE, un seul ne l’est pas', async () => {
+test('audit figé : 61 perchoirs mesurés sur le monde généré, 61 tenables selon la règle en jeu du lot AE (60 avant le lot AL)', async () => {
   const {resume, perchoirs} = await audit();
   assert.deepEqual({total: resume.perchoirs.total, proceduraux: resume.perchoirs.proceduraux, mesures: resume.perchoirs.mesures, tenables: resume.perchoirs.tenables},
-    {total: 112, proceduraux: 51, mesures: 61, tenables: 60});
-  // Le guet du ponton des trafiquants : aucun lieu de la zone 10.4 n’est bâti dans le monde généré (limite écrite au document).
-  assert.deepEqual(resume.perchoirs.nonTenables, ['10.4-guet']);
+    {total: 112, proceduraux: 51, mesures: 61, tenables: 61});
+  // Le guet du ponton des trafiquants n’était pas bâti (limite du lot AJ) ; le lot AL l’a corrigé (tests/isles-lot-al-acces-perchoirs.test.mjs).
+  assert.deepEqual(resume.perchoirs.nonTenables, []);
   for (const id of FIXED) {
     const item = perchoirs.find(perch => perch.id === id);
     assert.ok(item?.tenable && item.mesure >= item.besoin, `${id} : ${item?.mesure} m mesurés pour ${item?.besoin} m`);
@@ -189,8 +189,8 @@ test('effet borné : seules les emprises des lieux touchés changent, les ancres
 
 /** Résultat figé de l’audit et de l’effet mesuré (20 décembre 2026). */
 const EXPECTED = {
-  acces: {'aucun': 19, 'escalade': 25, 'saut': 5, 'à pied': 11},
-  traversees: {'total': 49, 'surUneZone': 22, 'relie': {'à pied': 11, 'escalade': 11, 'aucun': 1, 'saut': 1, 'nage': 3}},
-  extraction: {'total': 38, 'acces': {'à pied': 35, 'saut': 1, 'aucun': 2}, 'sansSol': ['4.3-arena', '5.3-camions']},
+  acces: {'aucun': 5, 'escalade': 39, 'saut': 6, 'à pied': 11},
+  traversees: {'total': 49, 'surUneZone': 22, 'relie': {'à pied': 12, 'escalade': 11, 'saut': 1, 'nage': 3}},
+  extraction: {'total': 38, 'acces': {'à pied': 37, 'saut': 1}, 'sansSol': []},
   tuiles: {'PE.1': 64, 'CE.1': 196, 'GR.1': 347, 'BR.1': 704, '5.3': 133, '11.1': 40, '3.3': 43, '13.1': 27},
 };

@@ -1,0 +1,433 @@
+{
+  "story": "ISLES-LOT-AL",
+  "startedAt": "2026-12-20T01:20:28.475Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "place": "10.4-guet",
+      "name": "Guet",
+      "zone": "10.4",
+      "shape": "mast",
+      "h": 9,
+      "at": {
+        "x": 27253.4,
+        "z": 45793.4
+      },
+      "fallen": false,
+      "shot": "10.4-guet.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "10.4-ponton",
+      "name": "Ponton",
+      "zone": "10.4",
+      "shape": "deck",
+      "h": null,
+      "at": {
+        "x": 27212.2,
+        "z": 45812.2
+      },
+      "fallen": false,
+      "shot": "10.4-ponton.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "1S.1-antenne",
+      "name": "Antenne de la mesa du Chef",
+      "zone": "1S.1",
+      "shape": "mast",
+      "h": 50,
+      "at": {
+        "x": 5786.8,
+        "z": 32056.8
+      },
+      "fallen": false,
+      "shot": "1S.1-antenne.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "5.3-cheminee-grande",
+      "name": "La Grande, cheminée de la centrale",
+      "zone": "5.3",
+      "shape": "stack",
+      "h": 120,
+      "at": {
+        "x": 41251,
+        "z": 41449
+      },
+      "fallen": false,
+      "shot": "5.3-cheminee-grande.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "5.4-cheminee-vieille",
+      "name": "La Vieille, cheminée de l’ancienne fonderie",
+      "zone": "5.4",
+      "shape": "stack",
+      "h": 120,
+      "at": {
+        "x": 40269,
+        "z": 43131
+      },
+      "fallen": false,
+      "shot": "5.4-cheminee-vieille.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "4.6-refuge",
+      "name": "Immeuble du toit-refuge",
+      "zone": "4.6",
+      "shape": "block",
+      "h": 30,
+      "at": {
+        "x": 36539,
+        "z": 25217
+      },
+      "fallen": false,
+      "shot": "4.6-refuge.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "3.2-conduite",
+      "name": "Conduite de vapeur",
+      "zone": "3.2",
+      "shape": "deck",
+      "h": 4,
+      "at": {
+        "x": 28823,
+        "z": 35839
+      },
+      "fallen": false,
+      "shot": "3.2-conduite.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "1S.2-ecran",
+      "name": "Écran géant du drive-in",
+      "zone": "1S.2",
+      "shape": "block",
+      "h": 14,
+      "at": {
+        "x": 9203,
+        "z": 41195
+      },
+      "fallen": false,
+      "shot": "1S.2-ecran.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "12.3-colonnes",
+      "name": "Colonnes de distillation",
+      "zone": "12.3",
+      "shape": "rows",
+      "h": 30,
+      "at": {
+        "x": 19315,
+        "z": 32319
+      },
+      "fallen": false,
+      "shot": "12.3-colonnes.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "1N.4-roue",
+      "name": "Grande roue figée",
+      "zone": "1N.4",
+      "shape": "wheel",
+      "h": 40,
+      "at": {
+        "x": 3239.4,
+        "z": 27971.4
+      },
+      "fallen": false,
+      "shot": "1N.4-roue.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "1N.6-grue-ouest",
+      "name": "Grue tordue de l’ouest",
+      "zone": "1N.6",
+      "shape": "mast",
+      "h": 38,
+      "at": {
+        "x": 12115.4,
+        "z": 21693.4
+      },
+      "fallen": false,
+      "shot": "1N.6-grue-ouest.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "3.2-forage",
+      "name": "Derrick du forage n° 3",
+      "zone": "3.2",
+      "shape": "mast",
+      "h": 24,
+      "at": {
+        "x": 28833.4,
+        "z": 35569.4
+      },
+      "fallen": false,
+      "shot": "3.2-forage.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "4.5-campanile",
+      "name": "Campanile de l’université",
+      "zone": "4.5",
+      "shape": "mast",
+      "h": 48,
+      "at": {
+        "x": 33927.4,
+        "z": 25731.4
+      },
+      "fallen": false,
+      "shot": "4.5-campanile.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "4.1-hale",
+      "name": "Tour Hale",
+      "zone": "4.1",
+      "shape": "block",
+      "h": 310,
+      "at": {
+        "x": 35299,
+        "z": 21977
+      },
+      "fallen": false,
+      "shot": "4.1-hale.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "BR.1-balise",
+      "name": "Balise des Brisants",
+      "zone": "BR.1",
+      "shape": "mast",
+      "h": 14,
+      "at": {
+        "x": 32646.6,
+        "z": 38326.6
+      },
+      "fallen": false,
+      "shot": "BR.1-balise.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "NV.1-statue",
+      "name": "Statue du Navigateur",
+      "zone": "NV.1",
+      "shape": "mast",
+      "h": 30,
+      "at": {
+        "x": 42009.4,
+        "z": 27409.4
+      },
+      "fallen": false,
+      "shot": "NV.1-statue.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "4.3-parvis",
+      "name": "Parvis sud de la gare centrale",
+      "zone": "4.3",
+      "shape": "marker",
+      "h": null,
+      "at": {
+        "x": 35229,
+        "z": 25546
+      },
+      "fallen": false,
+      "shot": "4.3-parvis.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "place": "5.3-cour",
+      "name": "Cour de chargement de l’usine de camions",
+      "zone": "5.3",
+      "shape": "marker",
+      "h": null,
+      "at": {
+        "x": 40873,
+        "z": 41371
+      },
+      "fallen": false,
+      "shot": "5.3-cour.jpg",
+      "assertions": [
+        {
+          "name": "le chasseur est porté au lieu",
+          "ok": true
+        },
+        {
+          "name": "le chasseur est en vie",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance.",
+  "assertions": [
+    {
+      "name": "aucune erreur de page",
+      "ok": true
+    },
+    {
+      "name": "chaque lieu demandé est capturé",
+      "ok": true
+    }
+  ]
+}

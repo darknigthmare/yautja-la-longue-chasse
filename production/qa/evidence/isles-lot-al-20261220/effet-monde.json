@@ -1,0 +1,134 @@
+{
+ "tuilesComparees": 8656124,
+ "zonesComparees": 68,
+ "tuilesChangees": 410,
+ "parZone": {
+  "1N.4": {
+   "tuiles": 6,
+   "boiteMetres": [
+    -194,
+    -130,
+    -186,
+    -126
+   ]
+  },
+  "1N.6": {
+   "tuiles": 6,
+   "boiteMetres": [
+    -74,
+    16,
+    -66,
+    20
+   ]
+  },
+  "1S.1": {
+   "tuiles": 8,
+   "boiteMetres": [
+    -4,
+    -152,
+    4,
+    -144
+   ]
+  },
+  "1S.2": {
+   "tuiles": 3,
+   "boiteMetres": [
+    50,
+    390,
+    56,
+    392
+   ]
+  },
+  "3.2": {
+   "tuiles": 4,
+   "boiteMetres": [
+    -470,
+    -120,
+    -456,
+    150
+   ]
+  },
+  "4.1": {
+   "tuiles": 50,
+   "boiteMetres": [
+    38,
+    -16,
+    82,
+    22
+   ]
+  },
+  "4.5": {
+   "tuiles": 7,
+   "boiteMetres": [
+    86,
+    8,
+    94,
+    14
+   ]
+  },
+  "4.6": {
+   "tuiles": 8,
+   "boiteMetres": [
+    -50,
+    70,
+    -46,
+    78
+   ]
+  },
+  "5.3": {
+   "tuiles": 17,
+   "boiteMetres": [
+    154,
+    144,
+    166,
+    156
+   ]
+  },
+  "5.4": {
+   "tuiles": 17,
+   "boiteMetres": [
+    -56,
+    -6,
+    -44,
+    6
+   ]
+  },
+  "10.4": {
+   "tuiles": 268,
+   "boiteMetres": [
+    -30,
+    -20,
+    46,
+    22
+   ]
+  },
+  "12.3": {
+   "tuiles": 10,
+   "boiteMetres": [
+    -40,
+    -60,
+    -32,
+    -54
+   ]
+  },
+  "NV.1": {
+   "tuiles": 4,
+   "boiteMetres": [
+    -2,
+    0,
+    4,
+    4
+   ]
+  },
+  "BR.1": {
+   "tuiles": 2,
+   "boiteMetres": [
+    2,
+    0,
+    4,
+    4
+   ]
+  }
+ },
+ "ancresDeplacees": {}
+}
