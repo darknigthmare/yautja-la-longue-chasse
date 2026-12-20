@@ -157,7 +157,15 @@ test("eye-level surfaces preserve colliders, shadows, thermal bands and the over
     assert.deepEqual(top(4, 5), [1, 0, 1, 0], "contact below the tree");
     assert.ok(tags.array.some((value, i) => i % 4 === 3 && value === 50), "five-metre wall");
     assert.ok(tags.array.some((value, i) => i % 4 === 3 && value === 200 && tags.array[i - 2] === 2), "forty-metre facade");
-    assert.match(fragmentShader, /if \(uIslesSurface > 0.5\) diffuseColor.rgb = islesTerrainFinish/);
+    // The terrain pass now adjusts repeated textures after applying the local finish.
+    assert.ok(fragmentShader.includes("islesATPrepare(vIslesSurfaceUV);"));
+    assert.ok(fragmentShader.includes(
+      "if (uIslesSurface > 0.5) diffuseColor.rgb = islesAntiTiling(islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV), " +
+      "vIslesSurfaceUV, floor(vIslesFinish.x + 0.5), vIslesUpright);"
+    ));
+    assert.ok(fragmentShader.includes(
+      "else if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);"
+    ));
     const instances = renderer.scene.children.filter(node => node.isInstancedMesh);
     const cacheKeys = instances.map(node => node.material.customProgramCacheKey());
     for (const style of ["bark", "foliage", "crate", "metal"]) assert.ok(cacheKeys.some(key => key.endsWith("-surface-" + style)));
