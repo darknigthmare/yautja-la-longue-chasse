@@ -33,8 +33,9 @@ export type IslesInteractClaimV1 = "bossChoice" | "missionStep" | null;
 export interface IslesInteractClaimInputV1 {
   /** The hunter has fallen (game-over view): nothing of the mission can be done. */
   fallen: boolean;
-  /** The boss of the moment: its status, and whether its final choice is made with G (Hale: yes; Mara has her own view). */
-  boss: {status: string; choiceByInteract: boolean} | null;
+  /** The boss of the moment: its status, and whether its final choice is made with G (Hale: yes; Mara has her own view).
+   * `away`: the hunter rose far from the boss after a fall and has not come back; the choice is then not at hand. */
+  boss: {status: string; choiceByInteract: boolean; away?: boolean} | null;
   /** The mission under way and its state (undefined: none). */
   mission: IslesMissionV1 | undefined;
   state: IslesMissionStateV1;
@@ -53,7 +54,7 @@ export interface IslesInteractClaimInputV1 {
  * them the final choice over a boss brought down. Null when the hunter has fallen or nothing of the mission is at hand. */
 export function islesInteractMissionClaimV1(rules: Pick<IslesMissionsRulesV1, "interactRadius" | "spareRadius">, input: IslesInteractClaimInputV1): IslesInteractClaimV1 {
   if (input.fallen) return null;
-  if (input.boss?.status === "awaitingChoice" && input.boss.choiceByInteract) return "bossChoice";
+  if (input.boss?.status === "awaitingChoice" && input.boss.choiceByInteract && !input.boss.away) return "bossChoice";
   const step = input.mission?.steps[input.state.step];
   if (!input.mission || !step || input.state.id !== input.mission.id) return null;
   const point = islesMissionPointV1(step, input.state, input.zoneAt, input.placeAt);

@@ -3675,7 +3675,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const gMission = missionRules.list.find(item => item.id === living.mission.id), gStep = gMission?.steps[living.mission.step];
             const gTarget = gMission && gStep?.kind === "target" ? living.people.people.find(person => person.id === islesMissionTargetIdV1(gMission, living.mission.step)) : undefined;
             const gClaim = islesInteractMissionClaimV1(missionRules, {fallen: living.deadFor > 0 || living.health <= 0, mission: gMission, state: living.mission,
-              boss: living.boss ? {status: living.boss.status, choiceByInteract: living.boss.boss !== grayCampaign.mara.boss.id} : null,
+              boss: living.boss ? {status: living.boss.status, choiceByInteract: living.boss.boss !== grayCampaign.mara.boss.id, away: bossChoiceCarriedAway} : null,
               hunter: missionHunter(gStep as {place?: string} | undefined), inside: inside?.placeId ?? null, zoneAt, placeAt: missionPlaceAt,
               target: gTarget ? {x: gTarget.x, z: gTarget.z, calm: gTarget.state === "idle" || gTarget.state === "walk", dead: gTarget.dead} : null});
             const near = trialStart || cueAtHand || !islesInteractAmbientV1(interactPriorityRules, gClaim, gBossFight).vehicle ? undefined : living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
@@ -4306,7 +4306,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           if (living.boss && living.boss.boss !== grayCampaign.mara.boss.id && living.deadFor <= 0 && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice")) {
             const b = living.boss, moving = Math.hypot(actor.vx, actor.vz) > 0.5;
             // ARGOS is called by G once Hale is down; walking far leaves him to the cold, a blow finishes him (islesBossV1).
-            if (b.status === "awaitingChoice" && gFree) {
+            // ISLES-LOT-AO: risen far from Hale, G does not make the choice from afar; he waits until the hunter is back.
+            if (b.status === "awaitingChoice" && gFree && !bossChoiceCarriedAway) {
               const chosen = islesBossChoiceV1(bossRules, b, "argos");
               living.boss = chosen.state; gFree = false;
               if (chosen.effects) applyBossChoice("argos", chosen.effects);

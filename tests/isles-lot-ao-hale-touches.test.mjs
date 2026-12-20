@@ -87,6 +87,8 @@ test('Hale à terre : G est réclamé par le choix final ; pas pour Mara (sa vue
   assert.equal(claim(CHOICE, at, {boss: {status: boss.status, choiceByInteract: false}}), null);
   assert.equal(claim(CHOICE, at, {boss: {status: boss.status, choiceByInteract: true}, fallen: true}), null);
   assert.equal(claim(CHOICE, at, {boss: {status: 'fighting', choiceByInteract: true}}), null);
+  // Relevé loin de Hale après une chute : G ne fait pas le choix à distance et reste libre pour un véhicule (revue de la PR #410).
+  assert.equal(claim(CHOICE, at, {boss: {status: boss.status, choiceByInteract: true, away: true}}), null);
 });
 
 test('défaut 1 : relevé loin de Hale après une chute, le chasseur ne « le laisse pas au froid » ; la mission reste ouverte', () => {
@@ -154,6 +156,8 @@ test('branchement dans le mode : le véhicule cède à la mission, l’épreuve 
   assert.match(MODE, /interact: gFree && gTrial, holding: held\("KeyG"\)/);
   assert.match(MODE, /if \(living\.boss\?\.status === "awaitingChoice"\) bossChoiceCarriedAway = true;/);
   assert.match(MODE, /carriedAway: \(bossChoiceCarriedAway = islesBossChoiceCarriedAwayV1\(/);
+  assert.match(MODE, /b\.status === "awaitingChoice" && gFree && !bossChoiceCarriedAway/);
+  assert.match(MODE, /choiceByInteract: living\.boss\.boss !== grayCampaign\.mara\.boss\.id, away: bossChoiceCarriedAway\}/);
   assert.match(MODE, /recordIslesDamageV1\(damageLedger, ?"boss"/); assert.match(MODE, /recordIslesDamageV1\(damageLedger, "froid"/);
   // The written rule is kept: a fight lost while Hale still fights starts again from its first phase.
   assert.match(MODE, /if \(living\.boss && living\.boss\.status === "fighting"\) living\.boss = null;/);

@@ -77,7 +77,7 @@ const finish = async code => {
   report.ok = Object.values(report.checks).length > 0 && Object.values(report.checks).every(Boolean);
   await writeFile(resolve(out, AVANT ? "verification-avant.json" : "verification.json"), JSON.stringify(report, null, 1));
   console.log(JSON.stringify({mode: report.mode, ok: report.ok, checks: report.checks, blocked: report.blocked ?? null, errors: report.errors.length}));
-  await browser?.close(); server.close(); process.exit(code);
+  await browser?.close(); server.close(); process.exit(code || (report.ok ? 0 : 1));
 };
 /** Installed in the page: every 16 ms, what changed (blows received by Hale, health lost by the hunter, status, choice). */
 const sampler = () => {
