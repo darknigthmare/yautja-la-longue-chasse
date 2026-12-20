@@ -2,6 +2,14 @@
 
 La simulation fournit les positions, les vitesses, la poussée et la progression des manœuvres. `World.ts` place le vaisseau et le chasseur, règle la caméra et transmet ces valeurs à `Deployment.ts`. Les maillages sont construits localement avec Three.js. Le repère utilise le mètre, avec +Y vers le haut et la proue dirigée vers −Z.
 
+## Traversée de la baie et raccord avec l’orbite
+
+La fonction [bayPose](../../app/game/spee/launch.ts) utilise le temps de simulation à 60 Hz. La rampe rentre en 0,92 s et le volet finit de se fermer à 1,16 s. La navette avance à partir de 2,52 s et survole le seuil à 2,28 m de hauteur. L’ouverture se situe à −12,55 m dans le repère du pont. La caméra suit le même axe à 18 m de la coque. En portrait, le champ s’élargit dans la baie, puis le bras de caméra s’allonge une fois le seuil dégagé.
+
+Le jeu compose le fond orbital et le modèle local dans le même contexte WebGL. Pendant le départ, l’horizon vu par le sas correspond à l’entrée de la trajectoire vers l’aire. Au changement de repère à 7,5 s, le centre local de la coque se trouve à environ 90,5 m de son berceau. L’arc du globe prend alors le relais. Il n’existe aucune carte d’attente entre les deux. La géométrie locale de mission apparaît sous le couvert nuageux à l’approche du secteur, à moins de 20 km sur Terre. La transition conserve le même modèle de navette.
+
+Les [tests de sortie](../../tests/spee-launch.test.mjs) couvrent le seuil, les contrôles du siège, la reprise, la marche arrière et le refus d’une carte périmée. Le [parcours Chromium](../../scripts/qa-spee-launch.mjs) part du menu de l’édition autonome. Il vérifie la caméra et l’identité de la carte jusqu’à la marche.
+
 ## Profils terrestres
 
 | Parcours | Approche | Retour |

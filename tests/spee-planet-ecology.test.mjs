@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PlanetEcology, ECOLOGY_KEY, ecologySight, speciesNames, FINNMARK, finnmarkCentre } from '../app/game/spee/planetEcology.ts';
+import { PlanetEcology, ECOLOGY_KEY, ecologySight, speciesNames, FINNMARK, finnmarkCentre, YUKON_FLATS, yukonCentre } from '../app/game/spee/planetEcology.ts';
 import { cityDistrict, streamedRegions } from '../app/game/spee/planetObstacles.ts';
 import { MONACO } from '../app/game/spee/geo.ts';
 import { surfacePoint } from '../app/game/spee/planetSurface.ts';
@@ -55,9 +55,9 @@ test('A real landing from 12 m ends with the grazing herd, the fresh marks and t
   }
 });
 
-test('Five habitat profiles use dry geodetic positions, bounded groups and no buildings or polar ice',()=>{
+test('Six species across habitat profiles use dry geodetic positions, bounded groups and no buildings or polar ice',()=>{
   const eco=new PlanetEcology(),seen=new Set();
-  for(const [lat,lon] of [[46.41039,6.53217],[24.3,9.5],[48.86,2.35],[64.38,20.33],[0,36.98],
+  for(const [lat,lon] of [[46.41039,6.53217],[24.3,9.5],[48.86,2.35],[64.38,20.33],[66.73,-145.9],[0,36.98],
     [-22.85,-57.2],[MONACO.lat,MONACO.lon],[71,180],[71,-180],[46.45,6.53],[0,0],[90,0],[-90,0]]){
     for(const days of [0,90,183,270]){
       const f=observer(lat,lon);f.jd+=days;
@@ -220,21 +220,15 @@ function atCamp(jd){
   return {...observer(p.lat,p.lon),jd};
 }
 
-test('Eight reindeer cross 28.19 km of Finnmark in April, summer on the plateau and return to the same winter camp in September',t=>{
-  const eco=new PlanetEcology();
-  const winter=northHerd(eco.update(atCamp(utc(1,1))));
-  const ids=winter.map(a=>a.id).sort();
-  assert.equal(ids.length,8);
-  const old=eco.update({...atCamp(utc(1,1)),jd:utc(7,1)});
-  assert.equal(northHerd(old).length,0);
+function inspectRoute(day,centre,camps,minute){
   let length=0,probes=0,maxGrade=0;
   for(let leg=0;leg<4;leg++){
-    const start=utc(4,18+leg);
+    const start=day+leg;
     const previous=new Map();
     for(let second=0;second<=7200;second+=4){
-      const jd=start+second/86400,p=finnmarkCentre(jd);
-      if(second===0)assert.ok(inverseGeo(p,FINNMARK[leg]).metres<.01);
-      if(second===7200)assert.ok(inverseGeo(p,FINNMARK[leg+1]).metres<.01);
+      const jd=start+second/86400,p=centre(jd);
+      if(second===0)assert.ok(inverseGeo(p,camps[leg]).metres<.01);
+      if(second===7200)assert.ok(inverseGeo(p,camps[leg+1]).metres<.01);
       for(const offset of [-112,-56,0,56,112]){
         const point=advanceGeo(p,Math.PI/2,offset);
         const h=surfacePoint(point.lat,point.lon);
@@ -250,21 +244,35 @@ test('Eight reindeer cross 28.19 km of Finnmark in April, summer on the plateau 
         previous.set(offset,{point,height:h.height});
         probes++;
       }
-      if(second%60===0){
-        const {height}=surfacePoint(p.lat,p.lon);
-        const view={...observer(p.lat,p.lon),jd,onFoot:false,agl:70,altitude:height+70};
-        const herd=northHerd(eco.update(view));
-        assert.deepEqual(herd.map(a=>a.id).sort(),ids);
-        assert.ok(herd.every(a=>a.species==='reindeer'&&a.distance<30&&a.speed<=2.4));
-      }
+      if(second%60===0)minute(jd,p);
     }
+  }
+  assert.equal(probes,36020);
+  return {length,probes,maxGrade};
+}
+
+test('Eight reindeer cross 28.19 km of Finnmark in April, summer on the plateau and return to the same winter camp in September',t=>{
+  const eco=new PlanetEcology();
+  const winter=northHerd(eco.update(atCamp(utc(1,1))));
+  const ids=winter.map(a=>a.id).sort();
+  assert.equal(ids.length,8);
+  const old=eco.update({...atCamp(utc(1,1)),jd:utc(7,1)});
+  assert.equal(northHerd(old).length,0);
+  const {length,maxGrade,probes}=inspectRoute(utc(4,18),finnmarkCentre,FINNMARK,(jd,p)=>{
+    const {height}=surfacePoint(p.lat,p.lon);
+    const view={...observer(p.lat,p.lon),jd,onFoot:false,agl:70,altitude:height+70};
+    const herd=northHerd(eco.update(view));
+    assert.deepEqual(herd.map(a=>a.id).sort(),ids);
+    assert.ok(herd.every(a=>a.species==='reindeer'&&a.distance<30&&a.speed<=2.4));
+  });
+  for(let leg=0;leg<4;leg++){
+    const start=utc(4,18+leg);
     const spring=atCamp(start+1/24),autumn=atCamp(utc(9,24-leg,5));
     assert.ok(inverseGeo(spring,autumn).metres<.01);
     const going=northHerd(eco.update(spring)),back=northHerd(eco.update(autumn));
     assert.ok(going.every(a=>Math.cos(a.heading)>.96));
     assert.ok(back.every(a=>Math.cos(a.heading)<-.96));
   }
-  assert.equal(probes,36020);
   assert.ok(maxGrade<.1&&Math.abs(length-28188.58)<.05);
   for(const [jd,i] of [[utc(2,1),0],[utc(7,1),4],[utc(9,23,9),1],[utc(12,21),0]]){
     const f=atCamp(jd);
@@ -293,4 +301,156 @@ test('Migrants leave anchored marks and recover their escape relative to the mov
   const dayLater=atCamp(utc(4,21,5));
   assert.equal(northHerd(eco.update(dayLater)).length,8);
   assert.equal(northHerd(eco.update({...f,jd:dayLater.jd})).length,0);
+});
+
+const yukon='4-49735-42198-';
+const wolfId=yukon+'8',calfId=yukon+'9-2025';
+const member=(frame,id)=>frame.animals.find(a=>a.id===id);
+function overYukon(jd){
+  const {lat,lon}=yukonCentre(jd);
+  const f=observer(lat,lon);
+  return {...f,jd,onFoot:false,agl:80,altitude:f.altitude+80};
+}
+
+test('Two actual landings reveal a failed daylight hunt and the winter chase, with tracks after contact',()=>{
+  for(const [jd,kill] of [[utc(3,19,22),false],[START_JD,true]]){
+    const eco=new PlanetEcology(),s=newFlight({lat:66.73076221,lon:-145.9},jd);
+    s.agl=12;s.altitude=surfacePoint(s.lat,s.lon).height+12;s.heading=0;
+    flightAction(s,'interact');
+    for(let i=0;i<60&&!s.onFoot;i++){
+      stepFlight(s,idle,.1);
+      eco.update(flightFrame(s,.1));
+    }
+    assert.ok(s.onFoot&&isPlanetFlight(s));
+    const camera=flightFrame(s,.1);
+    let last=Infinity,contact;
+    for(const seconds of [5,15,29,30,31,34,35.9,36,37]){
+      const f=after({...camera,jd},seconds);
+      const frame=eco.update(f);
+      const wolf=member(frame,wolfId),calf=member(frame,calfId);
+      assert.equal(wolf.species,'wolf');
+      const heading=inverseGeo(f,wolf).heading,pitch=Math.atan2(wolf.altitude+.61-f.altitude-1.86,wolf.distance);
+      assert.equal(ecologySight({...f,heading,pitch},frame)?.target.id,wolfId);
+      if(seconds<36){
+        assert.ok(calf.juvenile&&calf.motherId===yukon+'0');
+        assert.equal(wolf.preyId,calfId);
+        assert.equal(wolf.state,seconds<30?'stalk':'chase');
+        const gap=inverseGeo(wolf,calf).metres;
+        assert.ok(gap<last);
+        last=gap;
+        if(seconds>=30){
+          assert.ok(Math.abs(wolf.speed-10)<.01);
+          assert.equal(calf.state,'flee');
+        }
+      }else{
+        assert.equal(wolf.state,kill?'feed':'alert');
+        assert.equal(!!calf,!kill);
+        contact=wolf;
+      }
+    }
+    assert.ok(kill?last<.5:last>10);
+    if(kill){
+      const witness=after(observer(contact.lat,contact.lon),43);
+      const trace=new PlanetEcology().update(witness);
+      for(const id of [wolfId,calfId]){
+        const marks=trace.tracks.filter(p=>p.id===id);
+        assert.ok(marks.some(p=>p.age>=7&&p.age<8&&p.scale>0));
+        assert.ok(marks.every(p=>p.age>=7));
+      }
+      assert.equal(member(new PlanetEcology().update(overYukon(jd+1)),calfId),undefined);
+    }
+  }
+});
+
+test('A close approach breaks the hunt, persists the escape and rejects forged or oversized rescue histories',t=>{
+  const {values}=storage(t);
+  const eco=new PlanetEcology();
+  const before=eco.update(overYukon(START_JD));
+  const wolf=member(before,wolfId);
+  const near=advanceGeo(wolf,0,9),f={...observer(near.lat,near.lon),dt:.05};
+  eco.update({...f,cloak:true});
+  assert.ok(eco.save()&&values.size===0);
+  assert.equal(member(eco.update(f),wolfId).state,'flee');
+  assert.ok(eco.save());
+  const raw=JSON.parse(values.get(ECOLOGY_KEY));
+  assert.deepEqual(raw.rescues.map(r=>r.id),[calfId]);
+  for(const seconds of [1,32,45,300,86400]){
+    const view=overYukon(START_JD+seconds/86400);
+    const frame=eco.update(view);
+    assert.ok(member(frame,calfId));
+    assert.notEqual(member(frame,wolfId).state,'feed');
+    assert.deepEqual(new PlanetEcology().update(view),frame);
+  }
+  for(const rescues of [[{id:'xx',at:3}],Array(49).fill(raw.rescues[0]),[{id:calfId,at:'oops'}],
+    [{id:calfId,at:0}]]){
+    values.set(ECOLOGY_KEY,JSON.stringify({...raw,rescues}));
+    assert.equal(member(new PlanetEcology().update(overYukon(START_JD+1)),calfId),undefined);
+  }
+  // The calf, not the wolf, is startled in mid-sprint. Its alarm must
+  // immediately cancel the predator's chase in the archived frame too.
+  values.clear();
+  const running=new PlanetEcology();
+  const calf=member(running.update(overYukon(START_JD+34/86400)),calfId);
+  const close=advanceGeo(calf,0,1.3);
+  const view=after({...observer(close.lat,close.lon),dt:.1,cloak:true},34);
+  const interrupted=running.update(view);
+  assert.equal(member(interrupted,wolfId).state,'alert');
+  assert.equal(member(interrupted,calfId).state,'flee');
+  assert.ok(running.save());
+  assert.deepEqual(new PlanetEcology().update(view),interrupted);
+  assert.ok(member(new PlanetEcology().update(overYukon(START_JD+1)),calfId));
+});
+
+test('Annual calves, growth, individual IDs, resource cycles and rut survive jumps without simulating the gap',()=>{
+  const eco=new PlanetEcology();
+  const read=jd=>eco.update(overYukon(jd));
+  const birth=utc(5,25,0),id=yukon+'9-2026';
+  assert.equal(member(read(birth-1/86400),id),undefined);
+  const newborn=member(read(birth),id);
+  assert.equal(newborn.scale,.51);
+  assert.equal(newborn.motherId,yukon+'0');
+  assert.ok(inverseGeo(newborn,member(read(birth),newborn.motherId)).metres<3);
+  assert.ok(member(read(birth+50),id).scale>newborn.scale);
+  assert.equal(member(read(utc(10,10,2)),yukon+'1').state,'display');
+  const cover=jd=>member(read(jd),yukon+'0').forage;
+  assert.ok(cover(utc(6,21,9))-cover(utc(12,21,9))>.5);
+  assert.ok(cover(utc(6,21,9))-cover(utc(6,21,21))>.25);
+  assert.deepEqual(member(read(birth),id),newborn);
+  assert.deepEqual(read(birth+90),new PlanetEcology().update(overYukon(birth+90)));
+});
+
+test('Yukon Flats herd and wolf cover a second dry corridor and retrace all four stages in autumn',t=>{
+  const eco=new PlanetEcology();
+  const {length,maxGrade,probes}=inspectRoute(utc(4,26,16),yukonCentre,YUKON_FLATS,jd=>{
+    const herd=eco.update(overYukon(jd)).animals.filter(a=>a.id.startsWith(yukon));
+    assert.equal(herd.length,6);
+    assert.ok(herd.some(a=>a.id===wolfId));
+    assert.ok(herd.every(a=>a.distance<80&&a.speed<=2.4));
+  });
+  for(let leg=0;leg<4;leg++){
+    const start=utc(4,26+leg,16);
+    const spring=start+1/24,autumn=utc(9,17-leg,17);
+    assert.ok(inverseGeo(yukonCentre(spring),yukonCentre(autumn)).metres<.01);
+    assert.ok(Math.cos(member(eco.update(overYukon(spring)),wolfId).heading)>.95);
+    assert.ok(Math.cos(member(eco.update(overYukon(autumn)),wolfId).heading)<-.95);
+  }
+  assert.ok(maxGrade<.1&&Math.abs(length-25458.3)<.1);
+  t.diagnostic('Yukon Flats · '+length.toFixed(2)+' m · '+probes+' dry samples · '+(100*maxGrade).toFixed(2)+'% maximum grade');
+});
+
+test('Seeded wolves hunt away from migration routes and southern herds have their own breeding calendar',()=>{
+  const eco=new PlanetEcology();
+  for(const [lat,lon,second,id] of [[48,20,-29632,'4-85718-120987-8'],[55.2,-84.985,140,'4-20161-69517-8']]){
+    const f=observer(lat,lon);
+    const view={...f,onFoot:false,agl:70,altitude:f.altitude+70};
+    const scene=eco.update(after(view,second));
+    const wolf=member(scene,id);
+    assert.equal(wolf?.state,'chase');
+    assert.equal(member(scene,wolf.preyId).state,'flee');
+    assert.ok(member(eco.update(after(view,second+12)),wolf.preyId));
+  }
+  const f=observer(-22.85,-57.2);
+  const a=eco.update(f).animals.find(a=>a.juvenile);
+  assert.ok(a?.id.endsWith('-9-2025')&&a.species==='deer');
+  assert.equal(member(eco.update({...f,jd:utc(9,1)}),a.id),undefined);
 });

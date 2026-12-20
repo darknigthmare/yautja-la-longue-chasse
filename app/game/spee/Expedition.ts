@@ -316,7 +316,7 @@ export class Expedition {
       const before=state.operation?.phase;
       if(action==='day'){dayFlight(state);this.sight=null;}
       else if(action==='scan'){
-        if(!state.mask||state.charge<SCAN_COST||this.scanTime>0)return;
+        if(state.recall||!state.mask||state.charge<SCAN_COST||this.scanTime>0)return;
         if(!observeFlight(state)){
           state.charge-=SCAN_COST;
           if(state.charge<=0)state.thermal=state.cloak=false;
@@ -343,7 +343,7 @@ export class Expedition {
     const flight=this.globeFlight;
     if(!flight)return;
     const point={lat:flight.lat,lon:flight.lon,altitude:0};
-    const next=transfer&&!flightInfo(flight).water?planetarySite(point):undefined;
+    const next=transfer&&!flight.recall&&!flightInfo(flight).water?planetarySite(point):undefined;
     const wasOrbit=this.active&&this.state.phase==='orbit';
     if(transfer&&(!next||this.state.visited||!['hangar','cockpit','orbit'].includes(this.state.phase)))return;
     this.rememberFlight();
@@ -402,7 +402,7 @@ export class Expedition {
     const planet=flight&&info?{state:structuredClone(flight),info,warning:this.flightWarning,chart:this.chart,
       sight:flight.mask?this.sight:null,scanTime:this.scanTime,scanResult:this.scanResult,
       journal:this.paused?this.journal:[],journalOpen:this.journalOpen,recordCount:this.journal.length,recordWarning:this.recordWarning,
-      canTransfer:!info.operation.active&&!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
+      canTransfer:!info.recall.active&&!info.operation.active&&!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
     const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
     return {s:structuredClone(s),planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
@@ -420,13 +420,13 @@ export class Expedition {
       custom:probe&&this.canPlan?(earth?atlasSite(this.pin):probe):undefined,
       altitude:this.onGlobe?this.globeView.altitude:altitude,
       clearance:m&&localTerrain(s)?p.y-m.height(p.x,p.z):null,
-      prompt:message(s,m),enabled:canInteract(s,m)};
+      mapId:localTerrain(s)?m?.site.id:undefined,prompt:message(s,m),enabled:canInteract(s,m)};
   }
 
   private refresh() {
     if(this.disposed) return;
     const phase=this.state.phase;
-    if(this.canPlan&&!this.solarOpen&&!this.probing&&hasOSM(siteFor(this.state))) {
+    if((phase==='cockpit'&&this.active)||(this.canPlan&&!this.solarOpen&&!this.probing&&hasOSM(siteFor(this.state)))) {
       // Use the very same terrain/collision grid as the insertion. Keep it
       // until the site changes so moving the GPS cursor doesn't rebuild it.
       this.world.prepare(this.state,true);
@@ -447,7 +447,7 @@ export class Expedition {
   zoom(factor:number) {if(this.solarOpen) this.solar?.zoom(factor);else this.globeView.zoom(factor);}
   select(site:Site) {
     this.refusal='';this.pickup=undefined;
-    if(this.canPlan&&!chooseSite(this.state,site)) return;
+    if(!this.canPlan||!chooseSite(this.state,site)) return;
     this.pin=site;
     this.globeView.focus(site);
     this.refresh();
@@ -519,7 +519,7 @@ export class Expedition {
     if(this.paused) return;
     if(this.globeFlight){
       if(action==='tracker'||action==='field'&&this.globeFlight.onFoot)this.planetAction(this.globeFlight.onFoot?'fast':'chart');
-      else if(action==='recall')this.planetAction('ascend');
+      else if(action==='recall')this.planetAction(this.globeFlight.onFoot?'recall':'ascend');
       else if(action==='field')this.planetAction('descend');
       else if(action!=='jump')this.planetAction(action);
       return;
@@ -540,19 +540,19 @@ export class Expedition {
       return;
     }
     const s=this.state;
-    if(action==='interact'&&s.phase==='orbit') {
+    if(action==='interact'&&(s.phase==='orbit'||s.phase==='cockpit')) {
       this.home();
-      if(!s.visited&&destination(s)===s.location) {
+      if(!s.visited&&(s.phase==='cockpit'||destination(s)===s.location)) {
         this.world.prepare(s,true);
         const m=this.world.ground;
         if(m?.pad&&s.insertion!=='ship'){
           const {x,z}=m.pad;
           const reason=winchBlock(m,{x,z,y:m.height(x,z)},s.insertion,'release');
-          if(reason){this.refusal=reason+'. Choisis une autre aire ou le vaisseau.';this.refresh();return;}
+          if(reason){this.refusal=reason+'. Choisis une autre aire ou le vaisseau.';this.atlas();return;}
         }
         if(!m?.pad||m.landing(m.pad.x,m.pad.z)) {
           this.refusal='Aucune aire de pose dégagée. Sélectionne un autre point.';
-          this.refresh();
+          this.atlas();
           return;
         }
       }
@@ -572,7 +572,8 @@ export class Expedition {
   private tick=(now:number)=>{
     try {
       if(!this.last||this.paused) {this.measureStart=now;this.frames=0;}
-      const dt=this.last?Math.min(.25,(now-this.last)/1000):0;
+      const piloted=!this.globeFlight&&this.active&&!this.onGlobe&&['launch','descent','ascent','transfer'].includes(this.state.phase);
+      const dt=this.last?Math.min(piloted&&this.state.realtime&&!this.state.fast?1:.25,(now-this.last)/1000):0;
       this.last=now;
       const controls=this.inputs.read(),s=this.state;
       if(this.globeFlight){

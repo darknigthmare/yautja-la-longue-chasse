@@ -3,6 +3,7 @@ import { atSurveyPoint, crossingPath, joinCrossing } from './viaductMission';
 import { winchRoute, WINCH_SOCKET, winchBlock, winchCeiling, validWinch } from './winchClearance';
 import { createWildlife, isHerdMemory, rememberHerd, type HerdMemory, inspectWildlife, isWildlife, stepWildlife, wildlifeCue, type Wildlife } from './wildlife';
 import { checked, skiffOnly, stops, stopCount, resolveSite, validReport } from './places';
+import { LAUNCH_SECONDS, bayPose, bayInstruction } from './launch';
 import { hangarBlocked, hangarFloor } from './Hangar';
 import { createTerrain, type TerrainModel } from './terrainModel';
 import { atmosphere, orbitArc, BURN_TIME, INTERFACE, START_JD, timeRate, vehicle, verticalStep, type Insertion } from './physics';
@@ -17,7 +18,7 @@ import { along, course } from './cruise';
 export {atmosphere} from './physics';
 
 export const phaseNames={
-  transfer:'Transit interplanétaire',hangar:'Hangar',cockpit:'Cockpit',orbit:'Orbite',descent:'Entrée atmosphérique',flight:'Vol libre',
+  transfer:'Transit interplanétaire',hangar:'Hangar',cockpit:'Cockpit',launch:'Sortie du hangar',orbit:'Orbite',descent:'Entrée atmosphérique',flight:'Vol libre',
   landing:'Atterrissage',landed:'Appareil au sol',disembark:'Débarquement',board:'Embarquement',
   release:'Séparation',fall:'Descente autonome',opening:'Ouverture de la capsule',
   foot:'Reconnaissance',recall:'Approche du vaisseau',winch:'Hélitreuillage',ascent:'Ascension',docking:'Amarrage',
@@ -89,7 +90,7 @@ export function cruising(s:SpeeState) {
   return s.phase==='transfer'?along(transferCourse(s),s.progress):null;
 }
 export function localTerrain(s:SpeeState) {
-  return !['hangar','cockpit','orbit','docking','transfer'].includes(s.phase)
+  return !['hangar','cockpit','launch','orbit','docking','transfer'].includes(s.phase)
     && (!['descent','ascent'].includes(s.phase)||s.ship.y<approachHeight(destination(s)));
 }
 export function isOutside(s:SpeeState) {
@@ -151,8 +152,8 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(typeof s.tracker!=='boolean'||!Number.isInteger(s.traces)||!finite(s.traces,0,3)||
     (s.tracker||s.traces>0)&&(!s.visited||id!=='earth'||hasOSM(siteFor(s)))||
     s.tracker&&(s.phase!=='foot'||s.observed||s.traces>=3||!s.mask||!s.charge||s.thermal)) return false;
-  if(s.location!=='earth'&&s.location!==id||s.location!==id&&!['transfer','hangar','cockpit','orbit','docking'].includes(s.phase)||
-    s.location!=='earth'&&['hangar','cockpit','docking'].includes(s.phase)||
+  if(s.location!=='earth'&&s.location!==id||s.location!==id&&!['transfer','hangar','cockpit','launch','orbit','docking'].includes(s.phase)||
+    s.location!=='earth'&&['hangar','cockpit','launch','docking'].includes(s.phase)||
     !finite(s.supply,0,EVA_CAPACITY)||!Number.isInteger(s.samples)||!finite(s.samples,0,3)||
     !finite(s.departedAt,0,s.physical)||!finite(s.diversion,-1,s.physical-s.departedAt+.001)||
     s.diversion<0&&s.diversion!==-1||s.phase==='transfer'&&id==='earth'||
@@ -166,6 +167,11 @@ export function isSpeeState(value:unknown):value is SpeeState {
   }
   if(![s.player,s.ship,s.zone,s.origin].every(p=>p&&finite(p.x,-10000,10000)&&finite(p.z,-10000,10000)
     &&finite(p.y,-1000,20000000))) return false;
+  if(s.phase==='launch'){
+    const pose=bayPose(s.progress);
+    if(s.visited||s.ship.x!==0||Math.abs(s.ship.z-pose.z)>.0001||Math.abs(s.ship.y-pose.y)>.0001||
+      s.elapsed+.0001<s.progress*LAUNCH_SECONDS||s.player.z<.64||Math.hypot(s.player.x,s.player.z-.7)>1.1)return false;
+  }
   if(s.phase==='hangar'&&(hangarBlocked(s.player.x,s.player.z)||Math.abs(hangarFloor(s.player.x,s.player.z)-s.player.y)>.01)) return false;
   if (['release','fall'].includes(s.phase)&&s.insertion==='ship'||s.phase==='opening'&&s.insertion!=='pod'||
     ['flight','landing','landed'].includes(s.phase)&&s.insertion!=='ship'||
@@ -258,7 +264,8 @@ export function message(s:SpeeState,m?:TerrainModel) {
   switch(s.phase) {
     case 'hangar': return s.visited ? (distance(s.player,point(17))<2.1?'Déposer le rapport':'Rejoins la borne au fond du hangar')
       : distance(s.player,point(.7))<1.1?'Prendre les commandes':s.player.z<6&&Math.abs(s.player.x)<.84?'Avance jusqu’au siège':'Rejoins le vaisseau par la rampe';
-    case 'cockpit':return 'Quitter le hangar';
+    case 'cockpit':return 'Décoller vers '+siteFor(s).name;
+    case 'launch':return bayInstruction(s.progress,s.abort);
     case 'transfer':return s.abort?'Déroutement vers '+BODY[s.location].name:'Transfert vers '+BODY[transferCourse(s).destination].name;
     case 'orbit':
       if(s.visited) return s.location==='earth'?'Retourner au Clan Ship':'Retour vers la Terre';
@@ -324,25 +331,46 @@ function board(s:SpeeState) {
   s.yaw=0;s.pitch=-.1;
   enter(s,'board');
 }
+function descend(s:SpeeState,m?:TerrainModel) {
+  if(s.location!=='earth')s.mask=true;
+  const pad=m?.pad;
+  s.zone=pad?{...pad,y:m.height(pad.x,pad.z)}:point();
+  s.origin=point();s.heat=0;s.abort=false;
+  s.ship={x:s.zone.x,y:s.orbitHeight,z:s.zone.z-(s.insertion==='ship'?0:SOCKET)};
+  s.third=true;s.yaw=0;s.pitch=-.3;
+  enter(s,'descent');
+}
+
+function leaveCarrier(s:SpeeState,m?:TerrainModel) {
+  if(s.location!==destination(s)){
+    s.ship={x:0,y:profile(s.location).orbit,z:0};
+    transfer(s);
+    s.auto=true;
+  }else descend(s,m);
+}
+
 function transfer(s:SpeeState) {
   s.departedAt=s.physical;s.diversion=-1;s.abort=false;
   enter(s,'transfer');
 }
-function progressTransfer(s:SpeeState,dt:number) {
+function progressTransfer(s:SpeeState,dt:number,m?:TerrainModel) {
   const path=transferCourse(s);
   const start=s.departedAt+Math.max(0,s.diversion);
   s.physical=Math.min(start+path.duration,s.physical+dt);
   s.progress=clamp((s.physical-start)/path.duration,0,1);
   if(s.physical<start+path.duration) return;
+  const direct=s.auto&&!s.abort&&path.destination===destination(s)&&!s.visited;
   const dock=!s.abort&&path.destination==='earth';
   s.location=path.destination;
   s.ship={...point(),y:profile(s.location).orbit};
   s.departedAt=0;s.diversion=-1;s.abort=false;
-  enter(s,dock?'docking':'orbit');
+  if(direct)descend(s,m);
+  else enter(s,dock?'docking':'orbit');
 }
 export function act(s:SpeeState,action:Action,m?:TerrainModel) {
   const p=s.phase;
-  if(action==='view') {s.third=!s.third;return;}
+  if(m&&m.site.id!==s.siteId)return;
+  if(action==='view') {if(!['launch','transfer','descent'].includes(p))s.third=!s.third;return;}
   if(action==='turn'&&['foot','hangar'].includes(p)){s.yaw=wrap(s.yaw+Math.PI);s.pitch=-.08;return;}
   if(action==='fast'&&['descent','ascent','docking','fall','transfer'].includes(p)) s.fast=!s.fast;
   if(action==='guide'&&p==='flight') {s.auto=!s.auto;s.fast=false;}
@@ -392,6 +420,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
     }
   }
   if(action==='back') {
+    if(p==='launch'){s.abort=true;return;}
     if(p==='cockpit') {s.yaw=Math.PI;enter(s,'hangar');}
     if(p==='transfer'&&!s.abort) {
       s.diversion=s.physical-s.departedAt;s.progress=0;s.abort=true;
@@ -425,7 +454,11 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
         s.observed=s.visited=false;s.scan=0;s.traces=0;s.samples=0;s.supply=EVA_CAPACITY;s.yaw=0;s.charge=100;s.surveyedAt=0;
       } else enter(s,'cockpit');
       break;
-    case 'cockpit':s.ship={x:0,y:profile(s.location).orbit,z:0};enter(s,'orbit');break;
+    case 'cockpit':
+      if(m&&(!m.pad||m.landing(m.pad.x,m.pad.z)))return;
+      s.zone=m?.pad?{...m.pad,y:m.height(m.pad.x,m.pad.z)}:point();
+      s.ship=point();s.third=true;s.abort=false;s.yaw=0;s.pitch=-.3;
+      enter(s,'launch');break;
     case 'orbit':
       if(s.visited) {
         if(s.location!=='earth') transfer(s);else enter(s,'docking');
@@ -435,9 +468,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
           if(allowedInsertion(s.location,s.insertion)) return;
           s.mask=true;
         }
-        s.zone=point();s.origin=point();s.heat=0;s.abort=false;
-        s.ship={x:0,y:s.orbitHeight,z:0};
-        enter(s,'descent');
+        descend(s,m);
       }
       break;
     case 'flight':{const v=s.vertical;enter(s,'landing');s.vertical=v;break;}
@@ -538,10 +569,10 @@ function hike(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
 
 function arcAt(s:SpeeState,u:number,outbound:boolean) {
   const site=siteFor(s);
-  if(destination(s)!=='earth') return spaceArc(site,u,outbound);
+  if(destination(s)!=='earth') return spaceArc({...site,...sitePosition(site,{...s.ship,y:0})},u,outbound);
   // A local expedition may return to orbit several kilometres away from
   // its starting pad. Use the actual horizontal location at handoff.
-  const at=skiffOnly(site.id)?sitePosition(site,{...s.ship,y:0}):site;
+  const at=sitePosition(site,{...s.ship,y:0});
   return orbitArc(at,s.orbitHeight,u,outbound);
 }
 export function trajectory(s:SpeeState) {
@@ -714,11 +745,26 @@ function suit(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
 
 export function step(s:SpeeState,c:Controls,m?:TerrainModel) {
   const dt=1/60;
+  // Do not advance on an obsolete model, even for one tick after changing maps.
+  if(m&&m.site.id!==s.siteId)return;
   const count=rate(s,m);
   s.time+=dt;s.elapsed+=dt;
   s.yaw=wrap(s.yaw+c.yaw*dt);s.pitch=clamp(s.pitch+c.pitch*dt,-1.4,1.4);
   const segment=s.phase;
-  if(segment==='transfer') {progressTransfer(s,dt*count);return;}
+  if(segment==='launch'){
+    s.physical+=dt;
+    s.progress=clamp(s.progress+(s.abort?-dt:dt)/LAUNCH_SECONDS,0,1);
+    const pose=bayPose(s.progress);
+    s.ship={x:0,y:pose.y,z:pose.z};s.thrust=pose.power*14;
+    if(s.abort&&s.progress<1e-8){
+      s.abort=false;s.ship=point();enter(s,'cockpit');
+    }else if(!s.abort&&s.progress>1-1e-8){
+      if(m&&!m.pad)s.abort=true;
+      else leaveCarrier(s,m);
+    }
+    return;
+  }
+  if(segment==='transfer') {progressTransfer(s,dt*count,m);return;}
   if(segment==='ascent'||segment==='descent'||segment==='fall') {
     // Every accelerated tick is an exact sequence of physical 60 Hz
     // ticks. Stop at contact instead of spending spare time after it.

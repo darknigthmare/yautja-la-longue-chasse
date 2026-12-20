@@ -1,4 +1,4 @@
-# SPEE 9 · À la suite du troupeau
+# SPEE 10 · À la suite du troupeau
 
 L’éclaireur yautja est sorti seul pour reconnaître une berge. Il cherche à établir si l’animal observé du ciel est passé près de la rampe. Il peut suivre une empreinte, reconnaître son auteur et consigner son observation, puis regagner la coque. Ce rôle appartient à l’exercice de reconnaissance du jeu. Le retour ne dépend ni d’une mise à mort ni d’une récompense de clan.
 
@@ -18,7 +18,7 @@ Ces trois poses ont été reproduites en simulation à partir de **12 m** au-des
 
 ## Comment les groupes se déplacent
 
-La [simulation de terrain](../../app/game/spee/planetEcology.ts) détermine les points d’attache par les tuiles géodésiques du niveau 17. Les tuiles voisines se rejoignent sur les arêtes du cube et autour du méridien de 180°. La position d’un groupe dépend de son adresse, de la date julienne et du relief. Une même tuile garde son identité au rechargement. Le dernier nombre de l’identifiant distingue les deux à quatre animaux du groupe local, ou les huit rennes du Finnmark.
+La [simulation de terrain](../../app/game/spee/planetEcology.ts) détermine les points d’attache par les tuiles géodésiques du niveau 17. Les tuiles voisines se rejoignent sur les arêtes du cube et autour du méridien de 180°. La position d’un groupe dépend de son adresse, de la date julienne et du relief. Une même tuile garde son identité au rechargement. Les deux à quatre adultes locaux ont chacun un numéro à la suite de l’adresse du groupe. Les huit rennes du Finnmark gardent les numéros 0 à 7. Le loup porte le numéro 8, le jeune le numéro 9 suivi de son année de naissance.
 
 | Habitat simulé | Animal | Amplitude saisonnière maximale autour du centre |
 |---|---|---:|
@@ -27,10 +27,11 @@ La [simulation de terrain](../../app/game/spee/planetEcology.ts) détermine les 
 | Désert | Gazelle | 32 m |
 | Montagne | Bouquetin | 25 m |
 | Terres boréales hors glaciers | Renne | 43 m |
+| Certains territoires de cerfs et de rennes au nord de 44° N | Loup | Suit le déplacement de sa proie |
 
 La latitude, l’altitude, la couleur du sol et le voisinage de l’eau orientent la génération. Les océans, les lacs, les centres urbains détaillés, les glaces et les tuiles au-dessus de 4 300 m ne reçoivent aucun groupe. La carte mondiale est très générale. Les espèces et leur densité servent à la simulation. Elles ne constituent pas un inventaire zoologique de chaque région.
 
-Le troupeau passe entre plusieurs zones où il se nourrit. Ses membres gardent des places distinctes. Le soleil local déplace la zone de pâture et règle la durée des pauses. Le sanglier privilégie la nuit. L’enveloppe saisonnière se déplace vers le nord en juin et vers le sud en décembre. Le recul disponible jusqu’à la rive réduit l’amplitude des déplacements sur une langue de terre étroite. Les déplacements locaux des troupeaux ordinaires se distinguent du voyage des rennes du Finnmark.
+Le troupeau passe entre plusieurs zones où il se nourrit. Ses membres gardent des places distinctes. Le soleil local déplace la zone de pâture et règle la durée des pauses. Le sanglier privilégie la nuit. L’enveloppe saisonnière se déplace vers le nord en juin et vers le sud en décembre. Le recul disponible jusqu’à la rive réduit l’amplitude des déplacements sur une langue de terre étroite. Les déplacements locaux des troupeaux ordinaires se distinguent des deux migrations du Finnmark et de l’Alaska.
 
 ## Traverser le Finnmark avec huit rennes
 
@@ -48,7 +49,30 @@ Survole le secteur à environ **70 m** de garde au sol pour observer les passage
 
 Pour comparer les deux sens de marche, vise **69,03600° N, 23,58749° E**. Le 18 avril à 05 h UTC, les animaux se dirigent vers le nord au cap 005°. Le 24 septembre à la même heure, ils reviennent vers le sud au cap 185°. Au milieu de cette étape, leur vitesse est d’environ 1,45 m/s. La position des empreintes reste liée au sol du passage. Une fuite peut temporairement disperser le groupe.
 
-L’itinéraire est défini par cinq camps dans le repère du camp d’hiver. Son centre est calculé directement à la date du jeu. Aucune simulation image par image des semaines d’absence n’est nécessaire. Les traces restent consultables après le départ des animaux tant que leur âge et la météo le permettent. Cette migration étendue est propre au troupeau du Finnmark.
+L’itinéraire est défini par cinq camps dans le repère du camp d’hiver. Son centre est calculé directement à la date du jeu. Aucune simulation image par image des semaines d’absence n’est nécessaire. Les traces restent consultables après le départ des animaux tant que leur âge et la météo le permettent.
+
+## Observer le loup en Alaska
+
+Depuis **66,73076221° N, 145,9000° O**, garde la coque au nord à 12 m au-dessus du sol. Pose-toi, sors, puis reste immobile et regarde vers le sud. Les deux passages ci-dessous ont été vérifiés avec le modèle de vol et la visée du masque sur le fond terrestre fourni. Les secondes sont comptées depuis l’heure UTC indiquée, y compris le temps de pose.
+
+| Date en 2026 | À 5 s, en approche | À 31 s, en poursuite | À 37 s, après la course |
+|---|---|---|---|
+| 19 mars à 22 h, de jour | 205° à 100 m | 178° à 77 m | 146° à 93 m, le jeune s’échappe |
+| 20 mars à 13 h, de nuit | 209° à 84 m | 190° à 77 m | 154° à 84 m, le loup se nourrit |
+
+Utilise la vision thermique de nuit. Les empreintes se lisent ensuite en optique. Le loup **4-49735-42198-8** cherche à isoler le jeune **4-49735-42198-9-2025**. Quand la poursuite commence, 24 m les séparent. Le loup parcourt 60 m en six secondes. Un jeune en bonne condition en parcourt 48 et garde 12 m d’avance. Dans la seconde scène, sa vitesse tombe à 6 m/s et le loup le rejoint. Si tu fais fuir le loup ou le jeune juste avant le contact, le jeune peut survivre. Il faut d’abord retrouver les mêmes individus et réussir à les approcher. La pause permet de les examiner sans provoquer leur fuite.
+
+La simulation prévoit deux occasions de chasse par jour dans les groupes suivis par un loup. Pour un groupe local, l’heure dépend de la longitude et de son rythme propre. En Alaska, les approches commencent à 13 h et 22 h UTC. Un jeune court un risque mortel une fois par année de naissance si les ressources disponibles à cette date tombent sous 58 %. En cas de capture, il disparaît du groupe, ses dernières empreintes vieillissent sur place et le loup reste au point de contact pendant 68 s. Les autres animaux peuvent se disperser puis reprendre leur trajet. La simulation ne gère ni carcasse persistante, ni chasse en meute, ni pathologies. La poursuite est calculée sur une trajectoire courte et déterministe. Une nouvelle couche géographique peut masquer les animaux ou leurs traces dans l’eau et le bâti.
+
+## Deux saisons dans les Yukon Flats
+
+Le groupe **4-49735-42198** compte cinq adultes. Son itinéraire fictif s’étend sur **25,46 km** en Alaska, entre la pâture d’hiver à **66,730° N, 145,900° O** et la pâture d’été à **66,956° N, 145,903° O**. Les trois haltes intermédiaires se trouvent à 66,786° N et 145,885° O, 66,839° N et 145,906° O, puis 66,899° N et 145,882° O. Le loup suit le troupeau pendant quatre étapes de 16 h à 18 h UTC, du 26 au 29 avril. Ils repartent en sens inverse du 14 au 17 septembre.
+
+Observe le camp d’été le **25 mai 2026 à 00 h UTC** pour la naissance du jeune **4-49735-42198-9-2026**. Il suit sa mère, le numéro 0, à un peu plus de deux mètres au repos. Son gabarit passe de 51 à 89 % de la taille de référence en 245 jours. Le 10 octobre 2026 à 02 h UTC, au camp d’hiver, le numéro 1 adopte une posture de parade.
+
+Le [cycle des ressources](../../app/game/spee/planetLife.ts) estime la quantité de nourriture disponible à partir de la latitude, de la saison, de l’heure solaire, du couvert, de la productivité locale et de la taille du groupe. La pâture s’appauvrit pendant l’alimentation et se reconstitue au cours de la journée. Les sangliers suivent le rythme inverse. Quand il reste moins de 18 %, un adulte peut remplacer la pâture par le repos.
+
+La fenêtre de parade dure 24 jours autour de la date de reproduction. La gestation simulée est de 116 jours pour le sanglier, 165 pour la gazelle, 168 pour le bouquetin, 225 pour le renne et 230 pour le cerf. Le calendrier se décale de six mois dans l’hémisphère Sud. Il faut au moins trois adultes et des ressources suffisantes à la reproduction et à la naissance. Chaque groupe accueille au plus un jeune par année. Le jeune quitte le groupe à 242 jours, à 326 jours en Alaska. Les huit rennes du Finnmark restent un groupe fixe. Ce modèle simplifie la reproduction et la dispersion. Il ne maintient pas une généalogie après le départ des jeunes.
 
 ## Alerte, fuite et retour
 
@@ -64,7 +88,7 @@ La boucle de [l’expédition](../../app/game/spee/Expedition.ts) transmet la da
 
 La date du vol commande l’écoulement du temps. La fermeture du navigateur conserve cette date. Elle ne fait pas avancer le monde selon l’heure de la machine. La reprise d’un vol puis l’avance de l’heure de jeu permettent de retrouver les individus à leur nouvelle position. Un animal en fuite retrouve son mouvement au point exact du signet si sa dernière alerte est toujours dans l’archive.
 
-Seuls les écarts dus aux alertes nécessitent un enregistrement supplémentaire. La clé locale `spee.earth.ecology.v1` conserve au plus 128 événements, indépendamment du signet de vol et de la campagne. Une nouvelle fuite retire les entrées de plus de 260 secondes simulées et celles qui appartiennent à une autre date future. La lecture contrôle le format, la version, les nombres, les distances et la limite de 32 768 caractères. Si le navigateur refuse l’écriture, la simulation reste active dans la session. Une nouvelle ouverture peut alors perdre l’état de fuite en cours.
+Seuls les écarts dus aux alertes nécessitent un enregistrement supplémentaire. La clé locale `spee.earth.ecology.v1` conserve au plus 128 alertes et 48 interventions qui ont épargné un jeune, indépendamment du signet de vol et de la campagne. Chaque intervention porte l’identité du jeune et la date du changement. Les anciennes archives avec alertes seules restent lisibles. Une nouvelle fuite retire les entrées de plus de 260 secondes simulées et celles qui appartiennent à une autre date future. La lecture contrôle le format, la version, les nombres, les distances et la limite de 32 768 caractères. Si le navigateur refuse l’écriture, la simulation reste active dans la session. Une nouvelle ouverture peut alors perdre une fuite ou une intervention récente. Si l’espace manque, les enregistrements les plus anciens sortent de l’archive.
 
 ## Contrôles
 
@@ -72,8 +96,8 @@ Seuls les écarts dus aux alertes nécessitent un enregistrement supplémentaire
 node --experimental-strip-types --test --test-isolation=none tests/spee-planet-ecology.test.mjs
 ```
 
-Les [neuf scénarios](../../tests/spee-planet-ecology.test.mjs) couvrent les trois poses, les cinq habitats, les quatre saisons, la ligne de date, l’occultation, le camouflage, les traces sous la pluie, le chargement d’un quartier, la reprise en pleine fuite et le refus d’écriture. Sur la Seine, une marque du même individu se conserve jusqu’à 180 s par temps calme et environ 76 s sous le front pluvieux contrôlé trente-six heures plus tard.
+Les [quatorze scénarios](../../tests/spee-planet-ecology.test.mjs) couvrent cinq poses, six espèces, deux migrations, la prédation, la naissance et la croissance des jeunes, les quatre saisons, la ligne de date, l’occultation, le camouflage, les traces sous la pluie, le chargement d’un quartier, la reprise en pleine fuite et le refus d’écriture. Sur la Seine, une marque du même individu se conserve jusqu’à 180 s par temps calme et environ 76 s sous le front pluvieux contrôlé trente-six heures plus tard.
 
-Le contrôle du Finnmark échantillonne chaque étape toutes les quatre secondes sur l’axe et à 56 et 112 m de part et d’autre. Sur le fond mondial fourni, les **36 020 points** contrôlés sont secs, sans quartier urbain. Les altitudes observées vont de 394 à 500 m. La plus forte pente longitudinale mesurée sur ces lignes est de 8,78 %. Le programme retrouve les huit individus à 484 instants du trajet aller ainsi qu’aux camps après rechargement. Ces échantillons ne garantissent pas la praticabilité d’un itinéraire réel sur le plateau. L’ajout d’un relief local ou de quartiers peut changer le résultat.
+Le contrôle du Finnmark échantillonne chaque étape toutes les quatre secondes sur l’axe et à 56 et 112 m de part et d’autre. Sur le fond mondial fourni, les **36 020 points** contrôlés sont secs, sans quartier urbain. Les altitudes observées vont de 394 à 500 m. La plus forte pente longitudinale mesurée sur ces lignes est de 8,78 %. Le programme retrouve les huit individus à 484 instants du trajet aller ainsi qu’aux camps après rechargement. En Alaska, le même contrôle porte sur **36 020 points** secs et 484 instants du trajet aller. La pente longitudinale maximale mesurée atteint 7,98 %. Ces échantillons ne garantissent pas la praticabilité d’un itinéraire réel. L’ajout d’un relief local ou de quartiers peut changer le résultat.
 
-Mesure indicative sous Node.js 24 dans l’environnement de développement, pour la simulation et la visée seules. Sur six points géographiques, 600 mises à jour mesurées après 40 passages de préchauffage, pas de 1/30 s, à pied immobile et camouflé, le 95e centile varie de 0,15 à 1,22 ms. Le pic observé atteint 18,94 ms sur la Seine. Ces chiffres excluent le chargement initial, le rendu des modèles et l’affichage du navigateur.
+Mesure indicative sous Node.js 24 dans l’environnement de développement, pour la simulation et la visée seules. Sur sept points géographiques, 600 mises à jour mesurées après 40 passages de préchauffage, pas de 1/30 s, à pied immobile et camouflé, le 95e centile varie de 0,14 à 2,03 ms. Au point de pose en Alaska, il atteint 1,24 ms, avec une médiane de 0,82 ms. Le pic observé sur les sept sites atteint 37,14 ms à 55,2° N, 85° O. Ces chiffres excluent le chargement initial, le rendu des modèles et l’affichage du navigateur.

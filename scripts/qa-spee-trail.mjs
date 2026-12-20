@@ -74,7 +74,7 @@ try {
   await key('e');await wait('hangar');await capture('Hangar');
   await page.getByRole('button',{name:'Son',exact:true}).click();
   await walk('Prendre les commandes');await key('e');await wait('cockpit');await capture('Cockpit');
-  await key('e');await wait('orbit');await key('e');await wait('descent');await key('f');await wait('flight');
+  await key('e');await wait('launch');await wait('descent');await key('f');await wait('flight');
   await key('v');await page.getByText('Vue subjective').waitFor();await capture('Pilotage');
   await key('v');await key('e');await wait('landed');await key('e');await wait('foot');
   await key('p');await page.locator('[data-spee-traces="0"]').waitFor();

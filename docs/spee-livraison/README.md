@@ -2,6 +2,23 @@
 
 Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V11 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
 
+## Livraison 10 · Du hangar à la surface
+
+Le [chapitre 10 de la bible](bible-spee-10.md) suit une sortie au départ du vaisseau de clan.
+
+1. Choisis la destination et l’insertion sur l’atlas. Rejoins le hangar. Avance au centre de la rampe et presse **E** pour t’asseoir.
+2. Lis le nom du site dans le [cockpit](cockpit.md). **E** lance la sortie. La caméra suit les moteurs pendant les 7,5 s de dégagement du sas. **X** rappelle la navette au berceau.
+3. La descente s’enchaîne sur le site sélectionné. Une nouvelle partie commence à ×1. **F** accélère la traversée. En vaisseau, **V** rend la vue du pilote dès le vol libre. **E** amorce la pose et **E** ouvre ensuite la rampe.
+4. Dans **Terre entière**, importe des [fichiers HGT ou Terrarium](dem-planete.md), observe les [loups et les jeunes](ecologie-planete.md), puis appelle la navette avec **H** à pied. Le [pilote](coque-planete.md) s’attache au [treuil](vol-planete.md) si les conditions le permettent.
+
+Pour reproduire les deux parcours dans Chromium, construis le fichier autonome comme indiqué en fin de page.
+
+```sh
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node scripts/qa-spee-launch.mjs out/spee/SPEE.html
+node scripts/qa-spee-recall.mjs out/spee/SPEE.html
+```
+
 ## Livraison 9 · Terre vivante
 
 Le [chapitre 9 de la bible](bible-spee-9.md) relie quatre parcours à l’échelle de la Terre.
@@ -104,7 +121,7 @@ Le nouveau départ est réglé sur **Monaco · Port Hercule** au 20 mars 2026 à
 
 1. Ouvre **Système solaire**. Glisse et zoome ou choisis un astre. Une fiche permet d’inspecter les paramètres, les lunes et le trajet théorique depuis un autre astre. Dans **Terre**, inspecte la station, le vaisseau de clan et le relais. Ce sont des modèles orbitaux de simulation.
 2. Choisis l’heure UTC, mets le temps à l’arrêt ou fais avancer les éphémérides. **Appliquer à la mission terrestre** change la date préparée et l’éclairage. **Retour à la Terre** garde l’heure de mission précédente.
-3. Sur Terre, choisis **Capsule** puis rejoins le hangar. Avance au centre de la rampe et presse **E** au siège, puis **E** dans le cockpit. En orbite, vérifie le lieu et l’insertion. **E** lance le freinage.
+3. Sur Terre, choisis **Capsule** puis rejoins le hangar. Avance au centre de la rampe et presse **E** au siège, puis **E** dans le cockpit. Après le dégagement du sas, le freinage démarre automatiquement.
 4. À 15 600 m au-dessus de l’aire, presse **E** pour larguer la capsule. Après le freinage et l’ouverture, avance vers le losange ambre de la carte. Regarde la balise à moins de 23 m et presse **E** pour le relevé.
 5. Fais demi-tour avec **B**. Retourne au sas et presse **H** pour embarquer. Le vaisseau revient au-dessus du point de récupération. Le treuil remonte la capsule. Une sauvegarde en cours de treuillage conserve la position et la progression.
 6. En orbite, presse **E** pour l’amarrage. Avance vers la borne du hangar et dépose le rapport avec **E**. Une extraction sans relevé donne une entrée de retrait distincte.
@@ -114,7 +131,7 @@ En **harnais**, le saut a lieu à 3 600 m. Le freinage terminal est automatique.
 ## Parcours en vaisseau sur Verdant
 
 1. Choisis Verdant sur le globe et rejoins le hangar. Avance au centre de la rampe jusqu’au siège. Utilise **E** pour t’asseoir, puis **E** pour quitter le Clan Ship.
-2. En orbite, vérifie la destination. **E** engage la descente. **F** accélère le trajet. À 42 m, le pilotage passe en vol libre. L’aire centrale est praticable. **E** amorce la pose et **X** permet de l’annuler.
+2. Suis la navette par la caméra arrière. Après le sas, la descente s’engage automatiquement. **F** accélère le trajet. À 42 m, le pilotage passe en vol libre. L’aire centrale est praticable. **E** amorce la pose et **X** permet de l’annuler.
 3. Sors avec **E** et éloigne-toi de la rampe en suivant la flèche. Saute par-dessus le tronc ou contourne-le. À moins de 23 m, regarde l’animal et utilise **E** lorsque « Observer la faune » apparaît. Le terrain et les obstacles peuvent couper la ligne de vue.
 4. Fais demi-tour avec **B**. Retourne à la rampe, remonte, décolle et confirme l’amarrage en orbite. Descends la rampe du hangar et dépose le rapport entre les deux consoles. Tu peux aussi rentrer sans observation. Le journal distingue ces deux issues.
 5. Pour choisir un autre lieu, utilise l’un des 29 repères terrestres, clique sur le globe ou entre une latitude et une longitude décimales dans **GPS**. Confirme le point terrestre avant le départ. Une position océanique libre ne déclenche pas d’atterrissage.

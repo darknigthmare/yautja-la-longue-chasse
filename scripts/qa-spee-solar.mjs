@@ -64,8 +64,7 @@ try {
     await page.locator('[data-insertion=pod]').click();
   }
   await key('e');await wait('hangar');await walk('Prendre les commandes');
-  await key('e');await wait('cockpit');await key('e');await wait('orbit');
-  await key('e');await wait('descent');await key('f');await wait('release');
+  await key('e');await wait('cockpit');await key('e');await wait('launch');await wait('descent');await key('f');await wait('release');
   await capture('Largage');await key('e');await wait('fall');
   await page.waitForTimeout(1500);await capture('Chute');
   if(harness) {

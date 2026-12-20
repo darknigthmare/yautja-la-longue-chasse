@@ -7,5 +7,14 @@ export type PlanetFrame={
   thermal:boolean;onFoot:boolean;third:boolean;
   ship:{lat:number;lon:number;heading:number}|null;
   cloak:boolean;time:number;
+  recall?:RecallVisual;
   mask?:boolean;charge?:number;vertical?:number;scan?:boolean;entryHeat?:number;
+};
+
+export const WINCH_GRIP=1.51,WINCH_ANCHOR=.64,WINCH_CLEARANCE=2.35,WINCH_HOVER=16;
+export const WINCH_LINE=WINCH_HOVER+WINCH_ANCHOR-WINCH_GRIP;
+export type RecallPhase='relocate'|'launch'|'inbound'|'hover'|'lower'|'hoist'|'stow'|'abort'|'returning'|'park';
+export type RecallVisual={
+  phase:RecallPhase;altitude:number;speed:number;vertical:number;
+  cable:number;lift:number;progress:number;approach:number;
 };

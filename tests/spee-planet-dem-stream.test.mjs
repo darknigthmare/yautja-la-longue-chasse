@@ -4,6 +4,7 @@ import {
   demDetail, updatePlanetDEM, closePlanetDEM, planetDemRevision,
   planetDemStatus, selectPlanetDEM, hasPlanetDEM, withoutPlanetDEM,
 } from '../app/game/spee/planetDEM.ts';
+import {hgtAt} from '../app/game/spee/planetDemWindow.ts';
 import {surfacePoint} from '../app/game/spee/planetSurface.ts';
 
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<tolerance,a+' ≠ '+b);
@@ -173,4 +174,30 @@ test('Imported elevations yield to inland water and blend back into the permanen
   closePlanetDEM();
   assert.deepEqual(demDetail(vaduz.lat,vaduz.lon),original);
   assert.equal(planetDemStatus().total,0);
+});
+
+
+test('The local HGT reader allocates a distance byte only when needed, including a hole between old blocks',async t=>{
+  t.after(closePlanetDEM);
+  assert.equal(hgtAt(52.543,13.392),'N52E013.hgt');
+  assert.equal(hgtAt(-3.1,-.01),'S04W001.hgt');
+  assert.equal(hgtAt(.1,180),'N00W180.hgt');
+  assert.equal(hgtAt(90,1),null);
+  const bytes=1097*1097;
+  const dense=tile('N24E009.hgt',(x,y)=>x+y,3600);
+  selectPlanetDEM([dense]);
+  await load(sahara);
+  assert.equal(planetDemStatus().bytes,2*bytes);
+  const region=tile('N24E009.hgt',(x,y)=>x===1800&&y===2520?-32768:x+y,3600);
+  selectPlanetDEM([region]);
+  await load(sahara);
+  assert.equal(planetDemStatus().bytes,3*bytes);
+  assert.equal(demDetail(sahara.lat,sahara.lon),null);
+  for(const sign of [-1,1]){
+    const hit=demDetail(sahara.lat,sahara.lon+sign*4/3600);
+    near(hit.weight,.5);
+    near(hit.height,4320+sign*4);
+    near(demDetail(sahara.lat,sahara.lon+sign*8/3600).weight,1);
+  }
+  t.diagnostic('1″ HGT · '+2*bytes+' bytes dense · '+3*bytes+' bytes with voids');
 });

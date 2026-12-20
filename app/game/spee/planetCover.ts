@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { cityPaving } from './planetObstacles.ts';
+import { cityPaving, citySurveys } from './planetObstacles.ts';
 import type { Chart } from './planetGrid.ts';
 
 function blades() {
@@ -24,6 +24,37 @@ function blades() {
   return geo;
 }
 
+// Curved, folded leaves share their central rib. The subdued base and
+// light tips survive backlighting without a cutout texture or alpha sort.
+function rosette() {
+  const pos:number[]=[],colors:number[]=[],index:number[]=[];
+  for(let i=0;i<8;i++){
+    const a=2.4*i,c=Math.cos(a),s=Math.sin(a);
+    const reach=.26+.084*i,height=.95-.075*i;
+    const k=pos.length/3;
+    const leaf=(l:number,w:number,y:number,t:number)=>{
+      pos.push(c*l-s*w,y,s*l+c*w);
+      colors.push(t*.94,t,t*(i%2?.68:.88));
+    };
+    leaf(0,0,0,.24);
+    for(const f of [.39,.73]){
+      const y=height*(1.9*f-f*f);
+      const w=f===.39?.125:.09;
+      leaf(reach*f,-w,y,.48+.4*f);
+      leaf(reach*f,0,y+.045,.73+.56*f);
+      leaf(reach*f,w,y,.51+.42*f);
+    }
+    leaf(reach,0,height-.018*i,1.35);
+    for(const n of [0,1,2,0,2,3,1,4,2,4,5,2,2,5,3,5,6,3,4,7,5,5,7,6])index.push(k+n);
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geo.setIndex(index);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function coverMaterial(grass:boolean) {
   const material=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:grass});
   const time={value:0};
@@ -35,8 +66,14 @@ function coverMaterial(grass:boolean) {
       vec3 foot=(modelMatrix*instanceMatrix[3]).xyz;
       float factor=1.-smoothstep(11.,19.,distance(foot,cameraPosition));
       ${grass?`
-      float gust=sin(dot(instanceMatrix[3].xz,vec2(.51,.28))+windTime*2.3);
-      transformed.x+=(.13+.14*gust)*position.y*position.y;
+      vec2 patchPosition=instanceMatrix[3].xz;
+      float gust=sin(dot(patchPosition,vec2(.51,.28))+windTime*2.3);
+      float sway=sin(dot(patchPosition,vec2(.16,-.19))+windTime*1.35);
+      // The breeze crosses the patch in chart space. Convert it back to
+      // the local axes so differently rotated plants lean together.
+      vec2 drift=vec2(.12+.1*gust+.06*sway,.05*sway);
+      vec2 axis=normalize(instanceMatrix[0].xz);
+      transformed.xz+=vec2(dot(axis,drift),dot(vec2(-axis.y,axis.x),drift))*position.y*position.y;
       `:''}
       transformed*=factor;`);
   };
@@ -44,11 +81,12 @@ function coverMaterial(grass:boolean) {
 }
 
 const colors={grass:0xb6b46a,forest:0x7eaa4b,wetland:0x9ca554,mountain:0x948f63,ice:0,desert:0xb19558,ocean:0};
+const leaves={grass:.105,forest:.41,wetland:.34,mountain:.12,ice:0,desert:0,ocean:0};
 const chance={grass:.82,forest:.77,wetland:.81,mountain:.17,ice:0,desert:.034,ocean:0};
 const stones={grass:0x80776c,forest:0x696759,wetland:0x6a695d,mountain:0x747c89,ice:0xb3d6ec,desert:0xad7951,ocean:0};
 
 // Low decoration stays below knee height and shrinks before each spatial
-// refresh. Both instance buffers live for the entire descent.
+// refresh. The instance buffers live for the entire descent.
 export class GroundCover {
   readonly root=new T.Group();
   readonly center=new T.Vector2();
@@ -57,6 +95,7 @@ export class GroundCover {
   private foliage=coverMaterial(true);
   private rock=coverMaterial(false);
   private grass=new T.InstancedMesh(blades(),this.foliage.material,2704);
+  private herbs=new T.InstancedMesh(rosette(),this.foliage.material,640);
   private pebbles=new T.InstancedMesh(new T.DodecahedronGeometry(1),this.rock.material,600);
   private chart?:Chart;
   private x=NaN;
@@ -64,9 +103,12 @@ export class GroundCover {
 
   constructor() {
     this.contacts.minFilter=this.contacts.magFilter=T.LinearFilter;
-    this.root.add(this.grass,this.pebbles);
+    this.grass.name='Graminées';
+    this.herbs.name='Feuilles en rosette';
+    this.pebbles.name='Galets';
+    this.root.add(this.grass,this.herbs,this.pebbles);
     this.root.name='Sous-bois · galets';
-    this.grass.frustumCulled=this.pebbles.frustumCulled=false;
+    this.grass.frustumCulled=this.pebbles.frustumCulled=this.herbs.frustumCulled=false;
   }
 
   update(chart:Chart,east:number,south:number,agl:number,time:number,thermal:boolean) {
@@ -82,7 +124,10 @@ export class GroundCover {
     this.pixels.fill(0);
     const color=new T.Color(),matrix=new T.Matrix4(),scale=new T.Vector3();
     const seed0=Math.floor(chart.matrix.elements[12])^Math.floor(chart.matrix.elements[14]);
-    this.grass.count=this.pebbles.count=0;
+    this.grass.count=this.pebbles.count=this.herbs.count=0;
+    // The full 24 m patch fits inside this window, including shoulders.
+    const center=chart.foot(cx,cz);
+    const surveys=citySurveys(center.lat,center.lon,48);
     for(let j=cz-24;j<cz+24;j++) for(let i=cx-24;i<cx+24;i++) {
       if((j-cz)**2+(i-cx)**2>24*24) continue;
       let seed=Math.imul(i,0x6c078965)^Math.imul(j,0x5f356495)^Math.imul(seed0,0x27d4eb2d);
@@ -93,18 +138,20 @@ export class GroundCover {
       const x=i+random(),z=j+random();
       const p=chart.project(x,z);
       // Entire tufts and pebbles must clear the bank, even on high lakes.
-      if(p.wet || p.shore<.65 || cityPaving(p.lat,p.lon)) continue;
+      if(p.wet || p.shore<.65 || cityPaving(p.lat,p.lon,surveys)) continue;
       const style=p.biome,ice=style==='ice';
       const rocky=style==='mountain'||style==='desert'||ice;
       const rock=random()<(rocky?.19:.06);
       const clump=.7+.23*Math.sin(x*1.1+Math.sin(z*1.19))+.17*Math.sin(z*.7);
       if(!rock&&random()>chance[style]*clump) continue;
-      const mesh=rock?this.pebbles:this.grass;
+      const broad=!rock&&random()<leaves[style];
+      const mesh=rock?this.pebbles:broad?this.herbs:this.grass;
       if(mesh.count>=mesh.instanceMatrix.count) continue;
       const height=rock?.035+random()**3*(rocky?.18:.105):.13+.28*random();
-      const r=height*(rock?1.32:1.04);
+      const r=height*(rock?1.32:broad?1.11:1.04);
       const tint=rock?stones[style]:colors[style];
       color.setHex(tint).multiplyScalar(.62+random()*.66);
+      if(broad){color.r*=.67;color.b*=.8;}
       matrix.makeRotationY(random()*Math.PI*2);
       matrix.scale(scale.set(r,height,r*(.5+random()*.57)));
       matrix.setPosition(p.x,p.y-.014,p.z);
@@ -120,7 +167,7 @@ export class GroundCover {
       }
     }
     this.contacts.needsUpdate=true;
-    for(const mesh of [this.pebbles,this.grass]) {
+    for(const mesh of [this.pebbles,this.grass,this.herbs]) {
       mesh.instanceMatrix.needsUpdate=true;
       if(mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
     }
@@ -128,10 +175,11 @@ export class GroundCover {
 
   dispose() {
     this.contacts.dispose();
-    for(const mesh of [this.pebbles,this.grass]) {
+    for(const mesh of [this.pebbles,this.grass,this.herbs]) {
       mesh.dispose();
       mesh.geometry.dispose();
-      mesh.material.dispose();
     }
+    this.foliage.material.dispose();
+    this.rock.material.dispose();
   }
 }

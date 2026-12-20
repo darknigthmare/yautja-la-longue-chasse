@@ -4,7 +4,7 @@
 
 Le chemin vers le poste central conserve la rampe et les collisions du hangar. La commande d’interaction installe la caméra au siège en 0,54 seconde. Le pilotage utilise le même modèle de vaisseau lors du passage de la baie au terrain. Les deux vues partagent l’état et les commandes de la simulation. Les maillages des mains et le tableau de bord restent purement visuels.
 
-La vue subjective est disponible en vol local, y compris pendant la descente sous le seuil de proximité, la prise de terrain, le stationnement et la remontée. La séparation d’une capsule, le saut et la récupération disposent de leur propre cadrage. Les vues orbitales, la carte et les transferts conservent leurs référentiels spécifiques.
+Le siège affiche la destination choisie. **E** déclenche une [sortie continue](bible-spee-10.md) en caméra arrière. La caméra accompagne la coque jusqu’à la reprise des commandes. **V** redevient disponible en vol local. La vue subjective reste utilisable pendant la pose, le stationnement et la remontée. La séparation d’une capsule, le saut et la récupération disposent de leur propre cadrage. Les vues orbitales, la carte et les transferts conservent leurs référentiels spécifiques.
 
 ## Lire les instruments
 

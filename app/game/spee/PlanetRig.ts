@@ -3,14 +3,14 @@ import { geoToENU } from './geo';
 import { surfaceHeight, surfaceWet } from './planetSurface';
 import { landingPad } from './planetFlight';
 import { tangent } from './planetGrid';
-import type { PlanetFrame } from './planetFrame';
-import { animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
+import { WINCH_ANCHOR, WINCH_LINE, type PlanetFrame } from './planetFrame';
+import { Panels, animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
 import { Deployment } from './Deployment';
-import { PlanetScout } from './PlanetScout';
+import { PlanetScout, gripOffset } from './PlanetScout';
 import { EntryWake, PlanetConsole, PlanetOptics } from './PlanetOptics';
 
 type Mooring=NonNullable<PlanetFrame['ship']>;
-const {clamp,smoothstep}=T.MathUtils;
+const {clamp,smoothstep,lerp}=T.MathUtils;
 const UP=new T.Vector3(0,1,0);
 const {sin,cos}=Math;
 const rampGrade=Math.atan(1/3);
@@ -108,6 +108,21 @@ function boardingSurface(ship:T.Group,angle:number,ground:ContactPlane) {
   };
 }
 
+// A rigid boot cannot follow two different planes at once. Across a seam,
+// fit its length to the rear and front treads, then clear the hinge itself.
+function soleSupport(x:number,z:number,axis:T.Vector3,board:ReturnType<typeof boardingSurface>) {
+  const centre=board(x,z);
+  const a=-.219,b=.14;
+  const toe=board(x+axis.x*a,z+axis.z*a),heel=board(x+axis.x*b,z+axis.z*b);
+  if(toe===heel)return centre;
+  const front=toe.height(x+axis.x*a,z+axis.z*a),rear=heel.height(x+axis.x*b,z+axis.z*b);
+  const pitch=(rear-front)/(b-a);
+  const normal=centre.normal.clone().divideScalar(centre.normal.y);
+  normal.addScaledVector(axis,-pitch-normal.dot(axis)).normalize();
+  const floor=Math.max(centre.height(x,z),front-a*pitch);
+  return contactPlane(new T.Vector3(x,floor,z),normal);
+}
+
 // Preserve the original swing and stride. Plant the sole on its current
 // support, lower the pelvis just enough to reach both targets, then solve
 // the two fixed-length links of each leg without stretching the model.
@@ -117,21 +132,35 @@ function walkingRig(scout:T.Group) {
   // Otherwise the yaw introduces a second lift on the supporting leg.
   body.rotation.order='YXZ';
   const legs=[-1,1].map(s=>({
-    hip:body.getObjectByName('hip'+s)!,knee:body.getObjectByName('knee'+s)!,
+    side:s,hip:body.getObjectByName('hip'+s)!,knee:body.getObjectByName('knee'+s)!,
     boot:body.getObjectByName('ankle'+s)!,origin:new T.Vector3(),target:new T.Vector3(),
     normal:new T.Vector3(),
   }));
   const inverse=new T.Quaternion(),footRotation=new T.Quaternion(),direction=new T.Quaternion();
   const upper=.45,lower=.44,sole=.075;
-  return (ground:ContactPlane,heading:number,board?:ReturnType<typeof boardingSurface>)=>{
+  const axis=new T.Vector3(),along=new T.Vector3(),lateral=new T.Vector3();
+  return (ground:ContactPlane,heading:number,phase:number,distance:number,course:number,board?:ReturnType<typeof boardingSurface>)=>{
     direction.setFromAxisAngle(UP,heading);
+    axis.set(0,0,1).applyQuaternion(direction).applyQuaternion(scout.quaternion);
+    lateral.set(axis.z,0,-axis.x);
+    along.set(sin(course),0,-cos(course));
     let pelvis=Infinity;
-    for(const {hip,boot,origin,target,normal} of legs){
+    for(const {side,hip,boot,origin,target,normal} of legs){
       hip.getWorldPosition(origin);
       boot.getWorldPosition(target);
+      if(distance>0){
+        // Ground speed is linear during stance. Ease the unlocked foot on
+        // its way back to the next heel strike, even when backpedalling.
+        const u=.5+Math.asin(side*sin(phase))/Math.PI;
+        const stride=side*cos(phase)>0?smoothstep(u,0,1):u;
+        // Toe-off opens a gap before the leg starts to sweep forward.
+        const y=target.y+.02*Math.max(0,side*cos(phase));
+        target.copy(scout.position).addScaledVector(lateral,side*.16).addScaledVector(along,distance*(2*stride-1));
+        target.y=y;
+      }
       const {x,z}=target;
       const lift=Math.max(0,target.y-scout.position.y-sole);
-      const support=board?board(x,z):ground;
+      const support=board?soleSupport(x,z,axis,board):ground;
       normal.copy(support.normal);
       target.y=support.height(x,z)+sole/normal.y+lift;
       const reach=Math.sqrt(Math.max(0,(upper+lower)**2-(x-origin.x)**2-(z-origin.z)**2));
@@ -165,6 +194,113 @@ function footShadow() {
   return shadow;
 }
 
+// An independent belly winch follows the flight model. Its pivot slides
+// within the circular fairlead so the vertical line clears the helmet.
+class RescueWinch {
+  readonly root=new T.Group();
+  private readonly cable:T.Group;
+  private readonly hook:T.Group;
+  private readonly jaws:T.Group[]=[];
+  private readonly pulley:T.Group;
+  private readonly offset=new T.Vector3();
+  private readonly inverse=new T.Quaternion();
+
+  constructor(){
+    const base=new Panels(),line=new Panels(),clasp=new Panels();
+    base.add(new T.CylinderGeometry(.76,.68,.175,16),0x212f3d,0,-.076,0);
+    for(let i=0;i<12;i++){
+      const angle=Math.PI*i/6;
+      base.box(i%3?0xcb894d:0x9ffaff,.59*sin(angle),-.167,.59*cos(angle),.083,.022,.083,true);
+    }
+    line.add(new T.CylinderGeometry(.029,.029,1,8),0x2a3339,0,-.5,0);
+    for(const s of [-1,1]){
+      line.box(0xffbf55,s*.021,-.5,0,.019,1,.031,true);
+      const jaw=new Panels();
+      jaw.box(0x9c6633,0,-.071,0,.052,.149,.105);
+      jaw.box(0x526776,-s*.039,-.135,0,.098,.039,.106);
+      const arm=jaw.build('planet-winch-jaw'+s);
+      arm.position.set(s*.109,.046,0);
+      this.jaws.push(arm);
+      clasp.box(0x75eddf,s*.092,.045,0,.071,.032,.114,true);
+    }
+    const roller=new Panels();
+    roller.add(new T.CylinderGeometry(.113,.113,.22,12).rotateZ(Math.PI/2),0x526776,0,0,0);
+    for(let i=0;i<6;i++){
+      const angle=Math.PI*i/3;
+      roller.box(0xb5804c,0,.107*sin(angle),.107*cos(angle),.212,.027,.027);
+    }
+    this.pulley=roller.build('planet-winch-roller');
+    clasp.add(new T.CylinderGeometry(.057,.12,.166,8),0x536879,0,.054,0);
+    clasp.add(new T.CylinderGeometry(.089,.087,.042,8),0xffbf55,0,.096,0,true);
+    this.cable=line.build('planet-winch-cable');
+    this.hook=clasp.build('planet-winch-hook');
+    this.hook.add(...this.jaws);
+    this.root.name='planet-winch';
+    this.root.add(base.build('planet-winch-socket'),this.pulley,this.cable,this.hook);
+    this.root.visible=false;
+  }
+
+  update(f:PlanetFrame,ship:T.Group,scout:T.Group) {
+    const recall=f.onFoot?f.recall:undefined;
+    this.root.visible=!!recall&&ship.visible&&(recall.cable>0||recall.lift>0||recall.phase==='hover');
+    if(!this.root.visible||!recall)return;
+    this.root.position.set(0,WINCH_ANCHOR,0).applyQuaternion(ship.quaternion).add(ship.position);
+    this.root.quaternion.copy(ship.quaternion);
+    const offset=this.offset.set(0,0,gripOffset).applyQuaternion(scout.quaternion)
+      .applyQuaternion(this.inverse.copy(ship.quaternion).invert());
+    this.pulley.position.copy(offset);
+    this.pulley.position.y-=.159;
+    this.pulley.rotation.x=recall.cable/.113;
+    const spread=recall.lift>0?0:.66*(1-smoothstep(recall.cable,WINCH_LINE-.28,WINCH_LINE));
+    this.jaws[0].rotation.z=-spread;
+    this.jaws[1].rotation.z=spread;
+    this.cable.position.copy(offset);
+    this.cable.scale.y=recall.cable;
+    this.cable.visible=this.hook.visible=recall.cable>.01;
+    this.hook.position.copy(offset);
+    this.hook.position.y-=recall.cable;
+    this.hook.quaternion.copy(this.inverse).multiply(scout.quaternion);
+  }
+}
+
+// Frame the whole descent, close in as the clasp reaches the harness, then
+// pull back for the lift. The camera moves independently of the ground datum.
+function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group) {
+  const {lift,cable,approach}=f.recall!;
+  camera.position.y+=lift;
+  if(!f.third)return;
+  const weight=smoothstep(approach,0,1);
+  if(weight===0)return;
+  const height=Math.max(0,ship.position.y-f.altitude-lift);
+  const close=smoothstep(cable,WINCH_LINE-9.75,WINCH_LINE-.65);
+  const half=Math.tan(camera.fov*Math.PI/360);
+  const distance=Math.max((height+6)*.665/half,7.3/(half*camera.aspect));
+  const end=camera.position.clone();
+  const y=f.altitude+lift;
+  const pivot=new T.Vector3(0,y+1.48,0);
+  const aim=camera.getWorldDirection(new T.Vector3()).multiplyScalar(end.distanceTo(pivot)).add(end);
+  // Swing up to the normal pursuit camera before the harness is stowed.
+  // Interpolating azimuth avoids crossing the fuselage on a reciprocal course.
+  const dock=smoothstep(lift,8.2,14.05);
+  const chase=clamp(21/Math.min(1,camera.aspect),21,31);
+  const back=chase*cos(.275);
+  const azimuth=f.heading+1.02;
+  const turn=f.ship!.heading-azimuth;
+  const heading=azimuth+dock*Math.atan2(sin(turn),cos(turn));
+  const reach=lerp(lerp(distance,3.6,close),back,dock);
+  const seat=ship.position.y+2.35+chase*sin(.275);
+  const eye=lerp(y+lerp(height*.32+1.2,1.48,close),seat,dock);
+  camera.position.set(-reach*sin(heading),eye,reach*cos(heading));
+  camera.position.lerp(end,1-weight);
+  const {x,z}=camera.position;
+  const floor=tangent(f.lat,f.lon).project(x,z).y;
+  camera.position.y=Math.max(camera.position.y,floor+.54);
+  // Blend points of interest, keeping the scout inside portrait framing as
+  // the camera arm grows from walking distance to full ship clearance.
+  pivot.y=lerp(y+lerp(height*.5+1.65,1.25,close),seat-back*Math.tan(.15),dock);
+  camera.lookAt(aim.lerp(pivot,weight));
+}
+
 export class PlanetActors {
   readonly root=new T.Group();
   readonly ship=createShip();
@@ -174,7 +310,8 @@ export class PlanetActors {
   private readonly plantFeet=walkingRig(this.scout);
   private readonly struts=strutDrive(this.ship);
   private readonly ramp=this.ship.getObjectByName('boarding-ramp')!;
-  private readonly shipVision=new PlanetOptics(this.ship,false);
+  private readonly winch=new RescueWinch();
+  private readonly shipVision=new PlanetOptics(this.ship,false,this.winch.root);
   private readonly hunterVision=new PlanetOptics(this.scout,true,this.observer.view);
   private readonly instruments=new PlanetConsole();
   private readonly contact=footShadow();
@@ -207,7 +344,7 @@ export class PlanetActors {
     const mount=new T.Scene();
     this.effects=new Deployment(mount);
     this.footprint=mount.getObjectByName('landing-projection')!;
-    this.root.add(this.ship,this.scout,this.contact,this.observer.view,this.wake.shell,...mount.children);
+    this.root.add(this.ship,this.scout,this.contact,this.winch.root,this.observer.view,this.wake.shell,...mount.children);
   }
 
   private cameraArm(camera:T.PerspectiveCamera,f:PlanetFrame) {
@@ -250,10 +387,25 @@ export class PlanetActors {
   private walk(f:PlanetFrame,camera:T.PerspectiveCamera,sun:T.Vector3,dt:number,turn:number,reset:boolean,course:number) {
     const {ship,scout}=this;
     const anchor=f.ship;
-    const exiting=!!anchor&&f.third&&this.transition<1.45&&f.speed<.15;
+    const recall=f.recall;
+    const lift=recall?.lift??0;
+    const exiting=!!anchor&&!recall&&f.third&&this.transition<1.45&&f.speed<.15;
     if(!exiting) this.transition=Infinity;
-    const hover=exiting?3*(1-smoothstep(this.transition,0,.49)):0;
-    if(anchor){
+    let hover=exiting?3*(1-smoothstep(this.transition,0,.49)):0;
+    if(anchor&&recall){
+      const pose=parkedPose(f,anchor,recall.altitude);
+      ship.position.copy(pose.position);
+      ship.quaternion.copy(pose.quaternion);
+      this.ground.copy(parkedPose(f,anchor).position);
+      hover=Math.max(0,ship.position.y-this.ground.y);
+      ship.visible=ship.position.distanceToSquared(this.head.set(0,f.altitude,0))<4000**2;
+      if(hover<3){
+        if(this.berth?.lat!==anchor.lat||this.berth.lon!==anchor.lon)this.berth=suspension(anchor);
+        const weight=1-smoothstep(hover,.1,3);
+        ship.position.y+=(this.berth.height-surfaceHeight(anchor.lat,anchor.lon))*weight;
+        ship.quaternion.multiply(new T.Quaternion().slerp(this.berth.tilt,weight));
+      }else ship.rotateX((recall.phase==='returning'?.11:-.11)*smoothstep(recall.speed,0,32));
+    }else if(anchor){
       if(this.berth?.lat!==anchor.lat||this.berth.lon!==anchor.lon||this.berth.heading!==anchor.heading) {
         this.berth=suspension(anchor);
       }
@@ -264,11 +416,12 @@ export class PlanetActors {
       this.ground.copy(ship.position);
       ship.visible=ship.position.distanceToSquared(this.head.set(0,f.altitude,0))<4000**2;
     }else ship.visible=false;
-    ship.position.y+=hover;
-    scout.position.set(0,f.altitude,0);
+    if(!recall)ship.position.y+=hover;
+    scout.position.set(0,f.altitude+lift,0);
     scout.rotation.set(0,-f.heading,0);
     scout.visible=f.third;
-    if(f.third&&ship.visible) this.cameraArm(camera,f);
+    if(f.third&&ship.visible&&lift===0) this.cameraArm(camera,f);
+    if(recall)recoveryCamera(f,camera,ship);
     if(exiting&&this.berth) {
       const t=smoothstep(this.transition,.46,1.45);
       const z=4.08+4.92*t;
@@ -294,7 +447,7 @@ export class PlanetActors {
     if(reset)this.strideAngle=0;
     const facing=clamp(Math.atan2(sin(bearing)*(back?-1:1),Math.abs(cos(bearing))),-.91,.91);
     this.strideAngle=T.MathUtils.damp(this.strideAngle,-facing,12,dt);
-    const cadence=moving?clamp(speed*.36,.35,1.57)+.38*sprint:1;
+    const cadence=moving?Math.max(clamp(speed*.36,.35,1.57)+.38*sprint,speed*Math.PI/(20*.53)):1;
     this.stride+=dt*cadence*(back?-1:1);
     animateHunter(scout,this.stride,moving,false);
     const body=scout.children[0];
@@ -306,10 +459,11 @@ export class PlanetActors {
     this.observer.update(f,camera,dt,reset,this.stride*10,turn);
     if(exiting)this.observer.view.visible=false;
     this.hunterVision.update(f.thermal,this.cloak,f.time);
-    this.contact.visible=scout.visible&&!f.thermal&&!exiting;
-    if(!scout.visible) return hover;
+    this.contact.visible=scout.visible&&!f.thermal&&!exiting&&lift===0;
+    if(!scout.visible||lift>0) return hover;
     const support=this.support(f,exiting);
-    this.plantFeet(support,this.strideAngle,exiting&&this.berth?boardingSurface(ship,this.berth.angle,support):undefined);
+    const distance=exiting||!moving?0:Math.min(.53,speed*Math.PI/(20*cadence));
+    this.plantFeet(support,this.strideAngle,this.stride*10,distance,back?course+Math.PI:course,exiting&&this.berth?boardingSurface(ship,this.berth.angle,support):undefined);
     if(this.contact.visible){
       const offset=clamp(.65/(.4+Math.max(0,sun.y)),.2,1.3);
       const x=-sun.x*offset*.48,z=-sun.z*offset*.48;
@@ -338,10 +492,14 @@ export class PlanetActors {
     const travel=delta?Math.hypot(delta.east,delta.north):0;
     const vx=travel>1e-6?-delta!.east/travel:sin(f.heading);
     const vz=travel>1e-6?delta!.north/travel:-cos(f.heading);
-    const velocity=flying?f.speed:0;
-    const climb=dt&&consecutive&&!switching?(f.altitude-prev.altitude)/dt:0;
+    const recall=flying?undefined:f.recall;
+    const velocity=flying?f.speed:recall?.speed??0;
+    const climb=recall?.vertical??(dt&&consecutive&&!switching?(f.altitude-prev.altitude)/dt:0);
     const speed=Math.min(velocity,38);
-    attitude.sample(f.time,f.heading,vx*speed,vz*speed,f.agl);
+    const yaw=recall&&f.ship?f.ship.heading:f.heading;
+    const sign=recall?.phase==='returning'?-1:1;
+    const dx=recall?sign*sin(yaw):vx,dz=recall?-sign*cos(yaw):vz;
+    attitude.sample(f.time,yaw,dx*speed,dz*speed,f.agl);
     const turn=dt&&consecutive&&!switching?Math.sin(f.heading-prev.heading)/dt:0;
     this.bank=T.MathUtils.damp(this.bank,clamp(-turn*.32,-.37,.37),5,dt);
     let agl=f.agl;
@@ -365,6 +523,7 @@ export class PlanetActors {
         ship.position.set(0,-2.67,0).applyQuaternion(ship.quaternion).add(camera.position);
       }
     }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
+    this.winch.update(f,ship,this.scout);
     const config=landingConfiguration(agl);
     const active=agl>0;
     setShipFlying(ship,active,false,true,config,attitude.rotor);
@@ -384,7 +543,8 @@ export class PlanetActors {
       // Match the projected ring to the local terrain gradient without
       // querying the global elevation layer for every vertex in every frame.
       const fix=flying?f:f.ship!;
-      if(agl<80&&(!this.fix||this.fix.lat!==fix.lat||this.fix.lon!==fix.lon||this.fix.heading!==fix.heading)){
+      const projectPad=agl<80&&(!recall||recall.phase==='relocate');
+      if(projectPad&&(!this.fix||this.fix.lat!==fix.lat||this.fix.lon!==fix.lon||this.fix.heading!==fix.heading)){
         const {project}=tangent(fix.lat,fix.lon);
         const dx=(project(7,0).y-project(-7,0).y)/14;
         const dz=(project(0,7).y-project(0,-7).y)/14;
@@ -397,9 +557,9 @@ export class PlanetActors {
         time:f.time,dust:this.ground,
         environment:{density:1.225*Math.exp(-Math.max(0,f.altitude)/8100),gravity:9.81,
           vacuum:f.altitude>100000,ground:this.fix?.wet?'#99cad0':'#b59972'},
-        ship:{model:ship,thrust:lift,cruise:flying?drive:0,brake:flying?attitude.brake:0,
-          velocity:{x:vx*velocity,y:climb,z:vz*velocity}},
-        landing:agl<80?{ground:this.ground,height:this.grade!,clearance:agl,size:7.95,
+        ship:{model:ship,thrust:lift,cruise:flying||recall?drive:0,brake:flying||recall?attitude.brake:0,
+          velocity:{x:dx*velocity,y:climb,z:dz*velocity}},
+        landing:projectPad?{ground:this.ground,height:this.grade!,clearance:agl,size:7.95,
           active:active&&!!this.fix?.clear}:undefined,
       });
       // The ground's coordinates change in the floating frame even with a

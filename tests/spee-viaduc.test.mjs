@@ -55,7 +55,7 @@ function voyage(){
     assert(chooseSite(s,VIADUCT));
     assert.equal(s.insertion,'ship');
     wait(()=>canInteract(s,m),{forward:1});
-    press();press();press();press('fast');
+    press();press();wait(()=>s.phase==='descent');press('fast');
     wait(()=>s.phase==='flight');
     assert.equal(s.ship.x,b.pad.x);
     assert.equal(s.ship.z,b.pad.z);

@@ -21,7 +21,7 @@ const latch = { tones: [tone(142, 49, .24, .12)], noises: [noise(1600, 200, .19)
 const hatch = { noises: [noise(560, 2900, .55), noise(132, 65, .34)] };
 const status = (on: boolean) => ({ tones: [on ? tone(380, 710, .23) : tone(580, 194, .24)] });
 const cues: Partial<Record<Phase, SceneAudioSound>> = {
-  cockpit: hatch, docking: latch, landed: latch, release: latch, opening: hatch,
+  cockpit: hatch, launch: hatch, docking: latch, landed: latch, release: latch, opening: hatch,
   landing: { tones: [tone(280, 139, .42, .057)], noises: [noise(450, 180, .39)] },
   disembark: hatch, board: hatch, winch: { tones: [tone(126, 330, .72)] },
   ascent: { tones: [tone(38, 156, .85, .09)], noises: [noise(140, 620, .92)] },
@@ -162,7 +162,7 @@ export class AudioScene {
     const hangar = phase === 'hangar' || phase === 'docking';
     const id = bodyId(site);
     const altitude = outside ? s.player.y : s.ship.y;
-    const density = hangar ? 1.225 : ['transfer', 'orbit', 'cockpit'].includes(phase) ? 0
+    const density = hangar ? 1.225 : ['transfer', 'orbit', 'cockpit', 'launch'].includes(phase) ? 0
       : worldAir(id, altitude).density;
     const transmission = clamp(Math.sqrt(density / 1.225));
     const dx = s.ship.x - s.player.x, dz = s.ship.z - s.player.z;

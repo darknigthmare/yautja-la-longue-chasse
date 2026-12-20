@@ -160,6 +160,12 @@ export class Hangar {
   private root = new T.Group();
   private lamp = new T.PointLight(0xff9a5d, 25, 9);
   private solar=new T.Vector3();
+  private shadow=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({
+    color:0x060a0c,transparent:true,opacity:.63,depthWrite:false,
+  }));
+  private lights=new T.Group();
+  private structure=berth();
+  private sky=new T.Group();
   private axes=new T.Matrix3();
   private drift={value:0};
   constructor(scene: T.Scene,maps:{day:T.Texture;night:T.Texture;noise:T.Texture}) {
@@ -223,14 +229,23 @@ export class Hangar {
     this.lamp.position.set(0, 2.9, 3.69);
     const pad = new T.PointLight(0x6ef6ff, 33, 11);
     pad.position.set(0, 4, 10);
-    const shadow = new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshBasicMaterial({
-      color: 0x060a0c, transparent: true, opacity: .63, depthWrite: false,
-    }));
-    shadow.rotation.x = -Math.PI/2;
-    shadow.position.y = .017;
-    shadow.scale.set(4.78, 4.89, 1);
-    this.root.add(berth(), stars(), planet, shadow, skylight, rim, fill, this.lamp, pad);
+    this.shadow.rotation.x=-Math.PI/2;
+    this.shadow.position.y=.017;
+    this.shadow.scale.set(4.78,4.89,1);
+    this.sky.add(stars(),planet);
+    this.lights.add(skylight,rim,fill,this.lamp,pad);
+    this.root.add(this.structure,this.sky,this.shadow,this.lights);
     scene.add(this.root);
+  }
+
+  /** Streaming the full orbital background through the open bay is optional
+   * for isolated room previews. The shadow must stay on the flight deck. */
+  departure(z:number,opacity:number,outside:boolean) {
+    this.sky.visible=false;
+    this.structure.visible=!outside;
+    this.shadow.visible=!outside&&opacity>0;
+    this.shadow.position.z=z;
+    this.shadow.material.opacity=.63*opacity;
   }
 
   update(time:number,jd:number,point:{lat:number;lon:number}) {

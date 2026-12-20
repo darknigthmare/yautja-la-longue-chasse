@@ -57,8 +57,7 @@ try {
   await page.waitForTimeout(1400);await capture('Viaduc');
   await key('e');await phase('hangar');await walk('Prendre les commandes');
   await key('e');await phase('cockpit');
-  await key('e');await phase('orbit');
-  await key('e');await phase('descent');
+  await key('e');await phase('launch');await phase('descent');
   await key('f');await phase('flight');await capture('Approche');
   await key('e');await phase('landed');
   await key('e');await phase('foot');await progress(0);

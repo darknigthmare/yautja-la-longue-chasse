@@ -6,10 +6,17 @@ import { wrapLongitude } from './geo.ts';
 export const demKey = (south:number,west:number) => (south+90)*360+wrapLongitude(west)+180;
 type SurveyFile = { file:File; intervals:number };
 export type DemCrop = {
-  x:number; y:number; width:number; height:number; posts:Int16Array;
+  x:number; y:number; width:number; height:number; posts:Int16Array; distances?:Uint8Array;
 };
 export type DemWindow = { x:number; y:number; grids:Map<number,{intervals:number;crop:DemCrop}>; bytes:number };
 type Request = { x:number;y:number; files:Map<number,SurveyFile> };
+
+export function hgtAt(lat:number,lon:number){
+  if(!Number.isFinite(lat)||Math.abs(lat)>=90||!Number.isFinite(lon))return null;
+  const south=Math.floor(lat),west=Math.floor(wrapLongitude(lon));
+  return (south<0?'S':'N')+String(Math.abs(south)).padStart(2,'0')+
+    (west<0?'W':'E')+String(Math.abs(west)).padStart(3,'0')+'.hgt';
+}
 
 export function indexHGT(files:ArrayLike<File>) {
   const index = new Map<number,SurveyFile>();
@@ -44,6 +51,22 @@ function neighbours({x,y,files}:Request) {
   return found;
 }
 
+// Truncated Manhattan distance to the nearest missing post, shared by
+// the small permanent blocks and the live file reader. A void-free region
+// needs no mask. The source rows stay in place during interpolation.
+export function demDistances(posts:Int16Array,width:number,halo:number){
+  if(!posts.includes(-32768))return;
+  const mask=new Uint8Array(posts.length);
+  for(let i=0;i<posts.length;i++){
+    mask[i]=posts[i]===-32768?0:Math.min(halo,
+      i%width?mask[i-1]+1:halo,i>=width?mask[i-width]+1:halo);
+  }
+  for(let i=posts.length-1;i>=0;i--){
+    mask[i]=Math.min(mask[i],(i+1)%width?mask[i+1]+1:halo,i+width<posts.length?mask[i+width]+1:halo);
+  }
+  return mask;
+}
+
 async function cropHGT(request:Request,south:number,west:number,tile:SurveyFile,halo:number,stale:()=>boolean) {
   const {file,intervals:n}=tile;
   const step = n/10;
@@ -69,7 +92,7 @@ async function cropHGT(request:Request,south:number,west:number,tile:SurveyFile,
       }
     }
   }
-  return {x,y,width,height,posts};
+  return {x,y,width,height,posts,distances:demDistances(posts,width,halo)};
 }
 
 export type DemPosition={lat:number;lon:number;agl:number;onFoot:boolean;landing:boolean};
@@ -90,7 +113,7 @@ export function createDemStream(halo:number) {
           const crop=await cropHGT(current,south,west,tile,halo,stale);
           if(crop) {
             result.grids.set(demKey(south,west),{intervals:tile.intervals,crop});
-            result.bytes+=crop.posts.byteLength;
+            result.bytes+=crop.posts.byteLength+(crop.distances?.byteLength??0);
           }
         } catch {
           if(!stale())errors++;

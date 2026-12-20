@@ -47,7 +47,7 @@ test('Local Seine mission rejects the water, stops at the bank and allows the wi
   assert.equal(m.landing(0,120),'Surface immergée');
   assert.equal(m.waterAt(0,248),false,'the opposite bank is dry');
   move(240,{forward:1});
-  press('interact');press('interact');press('interact');
+  press('interact');press('interact');wait('descent');
   wait('flight');
   move(180,{forward:1,sprint:true});
   assert.ok(m.waterAt(s.ship.x,s.ship.z));

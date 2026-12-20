@@ -63,9 +63,9 @@ function mission(site, mode, terrain) {
     check('hangar');
     run(240, forward);
     press('interact', 'cockpit');
-    press('interact', 'orbit');
+    press('interact', 'launch');
     assert.equal(s.location, 'earth');
-    press('interact', 'transfer');
+    next('transfer');
     assert.equal(cruising(s).destination, site.bodyId);
     run(180);
     check('transfer');
@@ -77,10 +77,9 @@ function mission(site, mode, terrain) {
 function survey(site, mode, terrain) {
   const { s, check, press, run, next, guide, launch } = mission(site, mode, terrain);
   launch();
-  next('orbit');
+  next('descent');
   assert.equal(s.location, site.bodyId);
   assert.equal(s.ship.y, profile(site.bodyId).orbit);
-  press('interact', 'descent');
   run(90);
   check('descent');
   assert(trajectory(s)?.vertical < 0);
@@ -181,8 +180,7 @@ test('A partial sample record survives a diverted homeward leg and is credited o
   const site = siteOf('moon'), terrain = createTerrain(site);
   const { s, press, run, next, guide, launch } = mission(site, 'ship', terrain);
   launch();
-  next('orbit');
-  press('interact', 'descent');
+  next('descent');
   next('flight');
   press('interact', 'landing');
   next('landed');
@@ -220,8 +218,7 @@ test('An exhausted EVA reserve keeps return guidance active and prevents further
   const site = siteOf('moon'), terrain = createTerrain(site);
   const { s, press, run, next, guide, launch } = mission(site, 'ship', terrain);
   launch();
-  next('orbit');
-  press('interact', 'descent');
+  next('descent');
   next('flight');
   press('interact', 'landing');
   next('landed');

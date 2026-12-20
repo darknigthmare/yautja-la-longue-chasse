@@ -98,8 +98,8 @@ test('ATM-08 · lateral drift follows the wind, with station keeping and pad gui
   });
   const { createSpeeState, step, neutral, missionJD } = await import(
     'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
-  const ground = { districts: [], height: () => 0, clearance: () => 0, limit: 350, pad: { x: 70, z: 0 } };
   for (const site of [MONACO, VERDANT, byId('mars-jezero'), byId('moon-tranquility')]) {
+    const ground = { site, districts: [], height: () => 0, clearance: () => 0, limit: 350, pad: { x: 70, z: 0 } };
     const state = { ...createSpeeState(), siteId: site.id, phase: 'flight', epoch: at(16, 55),
       ship: { x: 0, y: 120, z: 0 }, location: site.bodyId ?? 'earth' };
     const resumed = JSON.parse(JSON.stringify(state));

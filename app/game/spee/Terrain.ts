@@ -312,6 +312,27 @@ export class Terrain {
   private districts:ReturnType<typeof surveyBeacon>[]=[];
   private region?:ReturnType<typeof rivieraBlocks>;
   get buildingStats() {return this.region?.stats;}
+  // The cloud deck belongs between the landscape and the chase camera's
+  // foreground. Keep the vehicle lit by this same terrain on both passes.
+  throughClouds(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,clouds:()=>void){
+    const others=this.scene.children.filter(c=>c!==this.root&&c.visible);
+    const background=this.scene.background,clear=renderer.autoClear;
+    const visible=this.root.children.filter(c=>c!==this.fill&&c!==this.sun&&c.visible);
+    try{
+      for(const c of others)c.visible=false;
+      renderer.render(this.scene,camera);
+      clouds();
+      for(const c of others)c.visible=true;
+      for(const c of visible)c.visible=false;
+      this.scene.background=null;renderer.autoClear=false;
+      renderer.clearDepth();
+      renderer.render(this.scene,camera);
+    }finally{
+      for(const c of visible)c.visible=true;
+      for(const c of others)c.visible=true;
+      this.scene.background=background;renderer.autoClear=clear;
+    }
+  }
   private crossing?:ReturnType<typeof bridgeView>;
   private localHeight?:TerrainModel['height'];
   private ground: T.MeshLambertMaterial;

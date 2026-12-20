@@ -4,7 +4,15 @@ import type { City, GroundPoint } from './osm';
 // Eight columns of 96px bays. Pairs of rows share a style, the last two
 // rows hold shopfronts and residential entrances. The glass mask occupies A.
 const cell = 96;
-function atlas() {
+// Ground missions build synchronously. Flight advances the same routines
+// in short steps without changing the resulting pixels or indices.
+function finish<T>(task:Generator<void,T>) {
+  let step=task.next();
+  while(!step.done)step=task.next();
+  return step.value;
+}
+
+function* atlas() {
   const size=cell*8;
   const paint=new Uint8Array(size*size*4), light=new Uint8Array(paint.length);
   for(let row=0;row<8;row++) for(let col=0;col<8;col++) {
@@ -17,6 +25,7 @@ function atlas() {
     const blind=!door&&!shop&&seed%5===1;
     const lit=seed%9<3||shop&&seed%3!==0||door;
     for(let y=0;y<cell;y++) for(let x=0;x<cell;x++) {
+      if(x===0&&y%24===0)yield;
       const index=((row*cell+y)*size+col*cell+x)*4;
       const grain=((x*271+y*139+x*y*113+seed*179)%43)/43;
       const dx=Math.min(x,95-x);
@@ -88,9 +97,14 @@ function atlas() {
   return {map:texture(paint),emissiveMap:texture(light)};
 }
 
-function envelope() {
+export function* facadeSteps() {
+  const textures=yield* atlas();
+  return envelope(textures);
+}
+
+function envelope(textures=finish(atlas())) {
   const mat=new T.MeshLambertMaterial({
-    vertexColors:true,side:T.DoubleSide,...atlas(),emissive:0xffffff,emissiveIntensity:0,
+    vertexColors:true,side:T.DoubleSide,...textures,emissive:0xffffff,emissiveIntensity:0,
   });
   mat.onBeforeCompile=shader=>{
     shader.vertexShader='attribute float district; varying float vDistrict;\n'+shader.vertexShader
@@ -153,7 +167,12 @@ function envelope() {
 
 // Extra ledges extend at most 22 cm and stay above the walkable ground
 // floor. Riviera separates this decorative pass from the permanent shells.
-function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:'all'|'shell'|'trim'|'coarse',cx=0,cz=0) {
+type Detail='all'|'shell'|'trim'|'coarse';
+function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:Detail,cx=0,cz=0) {
+  return finish(geometrySteps(city,buildings,mode,cx,cz));
+}
+
+export function* geometrySteps(city:Pick<City,'id'>,buildings:Iterable<City['buildings'][number]>,mode:Detail,cx=0,cz=0) {
   const positions:number[]=[], colors:number[]=[], indices:number[]=[], uv:number[]=[], family:number[]=[];
   const stucco=[0xf1dfbb,0xffdda7,0xf0bc9b,0xf8e8d2,0xe5ddd7,0xd4c0a3];
   const brick=[0xbf765f,0xae6755,0xa55744,0xdbbc8f,0xd69874,0xcf886b];
@@ -178,7 +197,10 @@ function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:'all'|'s
   const alpine=city.id==='vaduz';
   let detail=0;
   const limit=typeof window!=='undefined'&&window.matchMedia?.('(pointer:coarse)').matches?3200:7200;
+  let batch=0;
   for (const {id,ring,holes,roof,base,height} of buildings) {
+    if(batch>=128){yield;batch=0;}
+    batch+=ring.length;
     let style=0;
     for (const digit of String(id)) style=(Math.imul(style,31)+digit.charCodeAt(0))>>>0;
     const tower=height>(american?40:29)||city.id==='singapore'&&height>10;
@@ -274,6 +296,7 @@ function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:'all'|'s
       }
     }
   }
+  if(family.length>1024)yield;
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
@@ -285,8 +308,13 @@ function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:'all'|'s
     // Positions and metric UVs retain float precision. Normalized bytes are
     // sufficient for the unit normals, palette and discrete style selector.
     const n=geo.attributes.normal.array;
-    geo.setAttribute('normal',new T.BufferAttribute(Int8Array.from(n,v=>Math.round(v*127)),3,true));
-    geo.setAttribute('color',new T.BufferAttribute(Uint8Array.from(colors,v=>Math.round(v*255)),3,true));
+    const normals=new Int8Array(n.length),tints=new Uint8Array(colors.length);
+    for(let i=0;i<n.length;i++){
+      normals[i]=Math.round(n[i]*127);
+      tints[i]=Math.round(colors[i]*255);
+    }
+    geo.setAttribute('normal',new T.BufferAttribute(normals,3,true));
+    geo.setAttribute('color',new T.BufferAttribute(tints,3,true));
     geo.setAttribute('district',new T.Uint8BufferAttribute(family,1));
   }
   return geo;

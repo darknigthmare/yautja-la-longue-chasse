@@ -78,9 +78,9 @@ function mission(site, mode, m) {
   function launch() {
     run(240, { ...still, forward: 1 });
     press('interact', 'cockpit');
-    press('interact', 'orbit');
+    press('interact', 'launch');
+    next('descent');
     assert.equal(s.ship.y, s.orbitHeight);
-    press('interact', 'descent');
   }
   function finish(observed) {
     next('orbit');

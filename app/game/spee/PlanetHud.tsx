@@ -44,15 +44,16 @@ export function EarthEntry({f,game}:View){
 export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const planet=f.planet!;
   const {state:s,info,chart,warning,canTransfer,sight,scanTime,scanResult}=planet;
-  const {operation:op}=info;
+  const {operation:op,recall}=info;
   const streets=planetStreets.status();
   const dem=planetDemStatus();
   const district=cityDistrict(s.lat,s.lon);
   const scanning=scanTime>0&&s.mask;
   const locked=s.onFoot||s.landing;
   const post=!!op.post;
-  const distance=post?op.distance:info.distance;
-  const angle=post?op.bearing:info.bearing;
+  const winching=['lower','hoist','stow','abort'].includes(recall.phase);
+  const distance=recall.active?recall.distance:post?op.distance:info.distance;
+  const angle=recall.active?recall.bearing:post?op.bearing:info.bearing;
   const contact=sight?.kind==='animal'?speciesNames[sight.target.species]:
     sight?'Empreinte · '+speciesNames[sight.target.species]:null;
   const altitude=s.altitude-s.agl;
@@ -80,7 +81,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <button className={base.primary} onClick={()=>game.resume()}>Reprendre</button>
       <button onClick={()=>game.closePlanet()}>Retour à la carte</button>
       <PlanetRecords planet={planet} game={game}/>
-      <PlanetDemPanel locked={locked}/>
+      <PlanetDemPanel locked={locked} position={s}/>
       <PlanetStreetPanel locked={locked}/>
       <details>
         <summary>Insertion et extraction continues</summary>
@@ -90,7 +91,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <p>{coordinates(s)} · {utc(s.jd).replace('T',' ')} UTC</p>
       <p>{warning?'Enregistrement indisponible. Le vol reste en mémoire pour cette session.':'Position, appareil et commandes enregistrés dans ce navigateur.'} Le vol libre possède une sauvegarde indépendante de tes missions.</p>
       <p>Pour une mission classique avec passage au hangar, survole une terre et sélectionne « Préparer une mission ici ». La carte reprend ces coordonnées. Le hangar et les procédures du vaisseau, de la capsule et du harnais restent accessibles depuis la mission.</p>
-      <p>ZQSD ou WASD pour te déplacer. Glisse ou utilise les flèches pour regarder. Espace et C changent l’altitude. Maj accélère. I fige la scène pour la photographier. P ouvre le plan de vol. F règle le temps. N descend, H remonte et X freine. À pied, R ramène à la coque.</p>
+      <p>ZQSD ou WASD pour te déplacer. Glisse ou utilise les flèches pour regarder. Espace et C changent l’altitude. Maj accélère. I fige la scène pour la photographier. P ouvre le plan de vol. F règle le temps. N descend, H remonte et X freine. À pied, R ramène à la coque. H appelle la navette pour une extraction au treuil. H ou X annule avec dépose de sécurité.</p>
       <details>
         <summary>Données de la Terre</summary>
         <p>WGS84 · {RELIEF_SOURCE} · littoral Natural Earth · classes de couleur dérivées de Blue Marble, NASA Earth Observatory, mai 2004. Relief local de détail simulé. Les fonds marins restent sous la surface. Les valeurs sous le niveau marin à terre sont relevées pour le jeu.</p>
@@ -105,7 +106,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   </div>;
   if(chart)return <PlanetChart here={s} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
   const status=s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
-  return <section className={css.hud} data-planet-water={water} data-operation={op.phase}
+  return <section className={css.hud} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
     data-street-tiles={streets.loaded} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
     {op.heat>.01&&<div className={css.reentry} style={{opacity:op.heat}}/>}
     <header className={css.head}>
@@ -129,7 +130,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       </section>
       <section className={css.telemetry}>
         <small>{s.onFoot?'Altitude':'Hauteur sol'}</small>
-        <strong data-planet-altitude={Math.round(s.agl)}>{format(s.onFoot?s.altitude:s.agl)}</strong>
+        <strong data-planet-altitude={Math.round(s.agl)}>{format(s.onFoot?s.altitude+recall.lift:s.agl)}</strong>
         <small>{Math.round(s.speed).toLocaleString('fr-FR')} m/s · ×{s.rate}</small>
         <small>Masque · {Math.round(s.charge)} %</small>
         <meter min={0} max={100} value={s.charge} aria-label="Charge"/>
@@ -137,6 +138,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       {scanning&&<div className={css.scanPulse}/>}
       {(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
         {scanning?scanResult+' · Archivé':contact+' · '+format(sight!.target.distance)}
+        {!scanning&&sight?.kind==='animal'&&<small>{sight.target.juvenile?'Jeune · ':''}
+          {{rest:'Au repos',graze:'Pâture',walk:'En marche',alert:'Aux aguets',flee:'En fuite',
+            stalk:'À l’approche',chase:'Poursuite',feed:'Repas',display:'Parade'}[sight.target.state]}</small>}
         {!scanning&&sight?.kind==='track'&&<small>Âge estimé · {Math.ceil(sight.target.age)} s</small>}
       </div>}
       <svg className={css.reticle} aria-hidden="true" viewBox="-20 -20 40 40">
@@ -147,8 +151,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         data-planet-distance={info.distance!==null?Math.round(info.distance):undefined}>
         {distance!==null&&<span style={{transform:'rotate('+(angle??0)+'rad)'}}>↑</span>}
         <div>
-          {op.phase!=='idle'&&<b data-testid="operation-hint">{op.hint}</b>}
-          {distance!==null&&<div>{post?'Poste':s.onFoot?'Coque':'Cible'} · {format(distance)}</div>}
+          {recall.active&&<><b>{recall.hint}</b><meter min={0} max={1} value={recall.progress} aria-label="Rappel de la navette"/></>}
+          {!recall.active&&op.phase!=='idle'&&<b data-testid="operation-hint">{op.hint}</b>}
+          {winching?<div>Câble · {format(recall.cable)}</div>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?'Coque':'Cible'} · {format(distance)}</div>}
           {op.heat>.01&&<meter min={0} max={1} value={op.heat} aria-label="Échauffement"/>}
         </div>
       </div>}
@@ -159,24 +164,26 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       {(streets.unavailable||dem.errors>0||dem.networkErrors>0)&&<small role="status">Données partielles · cartes intégrées actives</small>}
       {warning&&<small role="alert">Vol en mémoire · enregistrement local indisponible</small>}
       {canTransfer&&!s.auto&&!s.assist&&!s.landing&&<button className={css.transfer} data-planet-action="mission" onClick={()=>game.closePlanet(true)}>Préparer une mission ici ↗</button>}
+      {s.onFoot&&(recall.block||s.recallIssue)&&!recall.active&&<small role="status">{recall.hint} · {recall.weather} · Rafales {Math.round(recall.gust*3.6)} km/h</small>}
       <div className={css.actions}>
-        {act('operation',op.label,'O',op.active,!op.enabled)}
-        {act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}
+        {s.onFoot&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
+        {!recall.active&&act('operation',op.label,'O',op.active,!op.enabled)}
+        {!recall.active&&act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}
       </div>
-      <div className={css.main}>
+      {!recall.active&&<div className={css.main}>
         {info.enabled?act('interact',info.prompt,'E'):<strong>{info.prompt}</strong>}
         {s.onFoot?act('guide','Vers la coque','R',s.auto):act('descend',s.assist==='descend'?'Stabiliser':'Descendre','N',s.assist==='descend')}
         {!s.onFoot&&act('ascend',s.assist==='ascend'?'Stabiliser':'Monter','H',s.assist==='ascend')}
-      </div>
+      </div>}
       <div className={css.bar}>
         {act('view',s.third?'Vue interne':'Vue externe','V')}
         {act('fast',info.mode,'F',s.fast!==0)}
         {act('thermal','Thermique','T',s.thermal,!s.mask||!s.charge)}
-        {act('cloak','Camouflage','G',s.cloak,!s.mask||!s.charge)}
+        {!recall.active&&act('cloak','Camouflage','G',s.cloak,!s.mask||!s.charge)}
         {act('mask','Masque','M',s.mask)}
-        {act('day','Midi local','J')}
+        {!recall.active&&act('day','Midi local','J')}
         {!s.onFoot&&!!s.target&&act('guide','Guidage','R',s.auto)}
-        {(!s.onFoot||op.active)&&act('back',s.onFoot?'Interrompre':'Freiner','X')}
+        {(!s.onFoot||op.active||recall.active)&&act('back',s.onFoot?'Interrompre':'Freiner','X')}
       </div>
       <small className={css.hint}>ZQSD / WASD · Déplacement　 Flèches ou glisser · Regard　 {s.onFoot?'Maj · Courir':'Espace / C · Altitude'}　 Échap · Aide</small>
     </section>

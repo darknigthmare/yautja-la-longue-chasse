@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {districtFacade,districtGeometry} from './cityArchitecture.ts';
-import {citySurveys,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
+import {cityIndexes,type CityCell,type CitySurvey} from './planetObstacles.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {planetDemRevision} from './planetDEM.ts';
@@ -11,6 +11,8 @@ type District={chart:Chart;group:T.Group;cells:Map<CityCell,Resident>};
 type Request={data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
 const budget=20*1024*1024;
 const maximum=90;
+const maxSteps=64;
+const frameBudget=4;
 
 function asphalt() {
   const mat=new T.MeshLambertMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
@@ -48,7 +50,8 @@ function asphalt() {
 
 // Use a strip draped over the flight DEM. Each road keeps its own width
 // and longitudinal paint phase across cell boundaries.
-function streetGeometry(cell:CityCell,chart:Chart,lod:number) {
+function* streetGeometry(cell:CityCell,chart:Chart,lod:number) {
+  let batch=0;
   const positions:number[]=[],colors:number[]=[],spans:number[]=[],uv:number[]=[],indices:number[]=[];
   const color=new T.Color(),step=lod===2?3:9;
   for(const piece of cell.roads){
@@ -59,6 +62,7 @@ function streetGeometry(cell:CityCell,chart:Chart,lod:number) {
     // A dense user file can fold back across a cell thousands of times.
     if(spans.length+(along+1)*(cross+1)>38000)continue;
     for(let i=0;i<=along;i++){
+      if((batch+=cross+1)>=160){yield;batch=0;}
       const t=i/along,s=length*t;
       const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
       const nx=left.x+(right.x-left.x)*t,nz=left.z+(right.z-left.z)*t;
@@ -88,11 +92,12 @@ function streetGeometry(cell:CityCell,chart:Chart,lod:number) {
 
 // Geometry is authored on the tangent plane at MSL. Offset its vertices
 // by the ellipsoid sag and the altitude-induced radial stretch before upload.
-function bend(geo:T.BufferGeometry,chart:Chart) {
+function* bend(geo:T.BufferGeometry,chart:Chart) {
   const positions=geo.getAttribute('position');
   let previousX=NaN,previousZ=NaN;
   let p!:ReturnType<Chart['foot']>;
   for(let i=0;i<positions.count;i++){
+    if(i>0&&i%1024===0)yield;
     const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i);
     if(x!==previousX||z!==previousZ){
       p=chart.foot(x,z);
@@ -111,19 +116,22 @@ function release(cell:Resident) {
 
 export class PlanetCity {
   readonly root=new T.Group();
-  readonly stats={resident:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum};
+  readonly stats={resident:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
+    steps:0,maxSteps,indexing:0,painting:false,frameBudget};
   private readonly districts=new Map<CitySurvey,District>();
   private readonly costs=new WeakMap<CityCell,number[]>();
   private readonly distant=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   private readonly roads=asphalt();
-  private facade?:ReturnType<typeof districtFacade>;
+  private facade?:T.MeshLambertMaterial;
+  private painting?:ReturnType<typeof facadeSteps>;
+  private pending?:{cell:CityCell;lod:number;job:Generator<void,Resident>};
   private revision=-1;
 
   constructor(){
     this.root.name='Terre · quartiers OSM';
   }
 
-  private build(request:Request):Resident {
+  private *build(request:Request):Generator<void,Resident> {
     const {data,area,cell,lod,x,z}=request;
     const group=new T.Group();
     let bytes=0;
@@ -132,13 +140,20 @@ export class PlanetCity {
       mesh.name=name;group.add(mesh);
       bytes+=(geometry.index?.array.byteLength??0)+Object.values(geometry.attributes).reduce((n,a)=>n+a.array.byteLength,0);
     }
+    function* buildings(){
+      for(const item of cell.buildings)yield data.building(item);
+    }
+    // A partial cell lives only in this coroutine. Cancellation drops CPU
+    // arrays, without allocating any GPU buffer or hiding the previous LOD.
+    let blocks:T.BufferGeometry|undefined;
     if(cell.buildings.length){
       const mode=lod===2?'all':lod===1?'shell':'coarse';
-      const geo=districtGeometry(data,cell.buildings.map(data.building),mode,x,z);
-      bend(geo,area.chart);
-      add('OSM · bâti',geo,lod?(this.facade??=districtFacade()):this.distant);
+      blocks=yield* geometrySteps(data,buildings(),mode,x,z);
+      yield* bend(blocks,area.chart);
     }
-    if(lod&&cell.roads.length)add('OSM · voirie',streetGeometry(cell,area.chart,lod),this.roads);
+    const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod):null;
+    if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
+    if(streets)add('OSM · voirie',streets,this.roads);
     return {group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
   }
 
@@ -160,19 +175,49 @@ export class PlanetCity {
     data.release();
   }
 
+  private paint(deadline:number) {
+    // All textured shells can draw immediately with their vertex colours.
+    // Replace the single shared material once both full maps are ready.
+    this.painting??=facadeSteps();
+    while(this.stats.steps<maxSteps&&(!this.stats.steps||performance.now()<deadline)){
+      this.stats.steps++;
+      const step=this.painting.next();
+      if(!step.done)continue;
+      this.facade=step.value;
+      this.painting=undefined;
+      for(const area of this.districts.values()){
+        for(const cell of area.cells.values()){
+          if(!cell.lod)continue;
+          for(const mesh of cell.group.children){
+            if(mesh instanceof T.Mesh&&mesh.material===this.distant)mesh.material=this.facade;
+          }
+        }
+      }
+      break;
+    }
+  }
+
   update(frame:PlanetFrame) {
+    const start=performance.now(),deadline=start+frameBudget;
+    this.stats.steps=this.stats.indexing=0;
+    this.stats.painting=false;
     const {lat,lon,agl,thermal}=frame;
     const range=Math.min(3800,1370+.72*agl);
-    const visible=agl<8500?citySurveys(lat,lon,range+100):[];
+    const visible=agl<8500?cityIndexes(lat,lon,range+100):[];
     const revision=planetDemRevision();
     for(const [data,area] of this.districts){
       if(!visible.includes(data))this.remove(data,area);
       else if(this.revision!==revision)for(const cell of area.cells.keys())this.drop(area,cell);
     }
+    if(this.revision!==revision)this.pending=undefined;
     this.revision=revision;
     this.root.visible=!!visible.length;
     this.stats.queued=0;
-    if(!visible.length)return;
+    if(!visible.length){
+      this.pending=undefined;
+      this.painting=undefined;
+      return;
+    }
     const here=tangent(lat,lon);
     const queue:Request[]=[];
     for(const data of visible){
@@ -187,6 +232,14 @@ export class PlanetCity {
       const {x,z}=data.locate(lat,lon);
       area.group.matrix.multiplyMatrices(here.inverse,area.chart.matrix);
       area.group.matrixWorldNeedsUpdate=true;
+      // Index the same objects as physics. A landing query can finish the
+      // wall stage on demand even while the renderer is still approaching.
+      while(!data.ready&&this.stats.steps<maxSteps&&
+          (!this.stats.steps||performance.now()<start+2.6)){
+        this.stats.steps++;
+        data.advance();
+      }
+      if(!data.ready){this.stats.indexing++;continue;}
       for(const cell of data.cells.values()){
         const dx=Math.max(0,cell.x0-x,x-cell.x1),dz=Math.max(0,cell.z0-z,z-cell.z1);
         const distance=Math.hypot(dx,dz);
@@ -215,16 +268,32 @@ export class PlanetCity {
     for(const area of this.districts.values()){
       for(const cell of area.cells.keys())if(!keep.has(cell))this.drop(area,cell);
     }
-    // A cold cell is built independently of rendering. No partial mesh is
-    // exposed, and no collision depends on the upload order.
-    const start=performance.now();
+    if(!this.facade&&agl<1800){
+      this.paint(Math.min(deadline,performance.now()+1));
+      this.stats.painting=!this.facade;
+    }
+    // Keep at most one unfinished mesh, and only while its cell and LOD
+    // still appear in the fresh priority list. A jump never waits on it.
+    const pending=this.pending;
+    if(pending&&!queue.some(q=>q.cell===pending.cell&&q.lod===pending.lod))this.pending=undefined;
     let count=0;
-    for(const request of queue){
+    const todo=queue.filter(q=>q.area.cells.get(q.cell)?.lod!==q.lod);
+    this.stats.queued=todo.length+this.stats.indexing+Number(this.stats.painting);
+    while(todo.length&&count<3&&this.stats.steps<maxSteps){
+      if(this.stats.steps&&performance.now()>=deadline)break;
+      const task=this.pending;
+      const request=todo.splice(task?todo.findIndex(q=>q.cell===task.cell):0,1)[0];
       const {cell,area,lod}=request;
       const old=area.cells.get(cell);
-      if(old?.lod===lod)continue;
-      if(count>=3||(count&&performance.now()-start>4)){this.stats.queued++;continue;}
-      const next=this.build(request);
+      const job=task?.job??this.build(request);
+      let result:IteratorResult<void,Resident>;
+      do {
+        result=job.next();
+        this.stats.steps++;
+      }while(!result.done&&this.stats.steps<maxSteps&&performance.now()<deadline);
+      if(!result.done){this.pending={cell,lod,job};break;}
+      this.pending=undefined;
+      const next=result.value;
       const sizes=this.costs.get(cell)??[];
       sizes[lod]=next.bytes;
       this.costs.set(cell,sizes);
@@ -241,6 +310,7 @@ export class PlanetCity {
       this.stats.buildings+=next.buildings;
       this.stats.pieces+=next.pieces;
       this.stats.built++;
+      this.stats.queued--;
     }
     for(const mat of [this.distant,this.roads,this.facade]){
       if(!mat)continue;
@@ -251,6 +321,9 @@ export class PlanetCity {
   }
 
   dispose() {
+    this.pending=this.painting=undefined;
+    this.stats.indexing=this.stats.queued=this.stats.steps=0;
+    this.stats.painting=false;
     for(const [data,area] of this.districts)this.remove(data,area);
     this.facade?.map?.dispose();this.facade?.emissiveMap?.dispose();
     this.facade?.dispose();this.distant.dispose();this.roads.dispose();

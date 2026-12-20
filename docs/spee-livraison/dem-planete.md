@@ -1,4 +1,4 @@
-# SPEE 9 · Relief terrestre progressif
+# SPEE 10 · Relief terrestre progressif
 
 Le vol planétaire combine le [relief mondial](relief-planete.md) et les relevés locaux disponibles à la position du joueur. Le rendu, la garde au sol et la marche passent par la même surface. La résolution locale dépend des données disponibles. La Terre entière reste accessible avec le relief mondial seul.
 
@@ -12,25 +12,44 @@ Les deux grilles existantes, `elevationVaduz.json` et `elevationRiviera.json`, s
 
 ## Charger un dossier depuis la pause
 
-Dans **Terre entière**, mets le vol en pause avec **Échap**. Ouvre **Relief local**. **Dossier** parcourt aussi les sous-dossiers lorsque le navigateur prend en charge cette sélection. **Fichiers** permet de choisir plusieurs dalles à la fois. Les fichiers doivent être décompressés et respecter les noms et dimensions HGT décrits plus bas. Sur un même degré, choisis une seule résolution. Si l’un des fichiers HGT est mal nommé, incomplet ou en double, le jeu conserve la sélection précédente. Les autres extensions sont ignorées.
+Dans **Terre entière**, mets le vol en pause avec **Échap**. Ouvre **Relief local**. Le panneau affiche le nom HGT du degré sous la coque. À Berlin, à 52,543° N et 13,392° E, cherche `N52E013.hgt`. **Dossier** parcourt aussi les sous-dossiers lorsque le navigateur prend en charge cette sélection. **Fichiers** permet de choisir plusieurs dalles à la fois. Les fichiers doivent être décompressés et respecter les noms et dimensions HGT décrits plus bas. Sur un même degré, choisis une seule résolution. Si l’un des fichiers HGT est mal nommé, incomplet ou en double, le jeu conserve la sélection précédente. Les autres extensions sont ignorées.
 
 Reprends le vol et descends sous 110 km de hauteur sol. Le vaisseau lit les portions de dalles voisines de sa position. Le masque affiche **HGT local** lorsque la source du relief est visible. À très basse altitude, les indications de pose ont priorité. Pour comparer le sol au relevé initial, choisis **Retirer** depuis la pause et reprends le vol. La lecture se fait sur ton appareil. Aucun fichier HGT ni chemin de dossier n’est envoyé à un service distant ou enregistré dans le signet.
 
 Les changements de relief sont suspendus pendant la pose et la marche. La sélection est libérée au retour à l’atlas ou à la fermeture de SPEE. Une recharge complète de la page nécessite de choisir à nouveau les fichiers. Le signet garde une position recalée sur le terrain permanent. Une aire dont les appuis seraient dangereux après la reprise entraîne un retour en vol. Les missions classiques et les exports restent indépendants de ce dossier temporaire.
 
+## Charger des images de relief hors connexion
+
+Dans la même pause, ouvre **Relief hors connexion · PNG Terrarium**. À Berlin, le panneau indique les fichiers `9/275/167.png`, `12/2200/1342.png` et `14/8801/5371.png`. Ces références désignent les cellules qui contiennent le point. Ajoute les images voisines pour que le relief traverse leurs bords, en particulier à l’équateur et au méridien de 180°.
+
+- **Dossier PNG** accepte l’arborescence XYZ `z/x/y.png`. Sélectionne le dossier parent qui contient les niveaux. **Fichiers PNG** accepte les noms plats comme `14-8801-5371.png`. Le lot peut contenir jusqu’à 65 536 tuiles uniques aux niveaux 1 à 15. Les index commencent à zéro au nord-ouest. L’axe Y augmente vers le sud.
+- Fournis des PNG Terrarium de 256 × 256 pixels, au plus 512 Kio chacun. La hauteur en mètres vaut `256 × rouge + vert + bleu / 256 − 32768`. La transparence indique une lacune. Les PNG photographiques et le codage Terrain-RGB de Mapbox donneraient des hauteurs erronées. Le jeu ne sait pas reconnaître le codage géographique par les couleurs seules.
+- L’import valide les adresses, les tailles et les doublons avant de remplacer le lot. Il ouvre les images selon les déplacements. Si une image locale est illisible, les autres niveaux et le fond mondial prennent le relais. Une adresse absente du lot ne déclenche aucune requête.
+- Un lot PNG local désactive Mapzen. Le HGT local continue à fonctionner avec les PNG. **Retirer les PNG** libère le lot à la reprise du vol. Pour réutiliser le service en ligne, active-le explicitement. Les mêmes règles de verrouillage au sol, de fermeture et de confidentialité que pour le HGT s’appliquent aux PNG.
+
 ## Activer le relief Mapzen
 
 La pause du vol libre propose aussi **Activer Mapzen**. L’option démarre désactivée. Si tu l’actives, le navigateur communique à Amazon S3 ton adresse IP et les numéros des tuiles proches du vaisseau. Ces numéros décrivent une zone de la Terre choisie dans le jeu. Les requêtes n’envoient ni coordonnées GPS de ton appareil ni état de partie. **Désactiver Mapzen** interrompt les lectures et vide le cache du jeu. Quitter le vol ferme aussi cette session.
 
-Le service [Terrain Tiles sur AWS Open Data](https://registry.opendata.aws/terrain-tiles/) propose les images Terrarium de Mapzen dans la projection Web Mercator. À partir de 30 km de hauteur sol en descente, le jeu demande au plus quatre images de 256 × 256 pixels par fenêtre, au niveau 12. Chaque pixel couvre approximativement 38 m à l’équateur. La précision des [relevés d’origine](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) varie avec le lieu. Le jeu interpole les hauteurs à travers les bords des images, y compris au méridien de 180°. La grille permanente et les dalles locales restent accessibles au-delà des latitudes couvertes, environ 85,05° au nord et au sud.
+Le service [Terrain Tiles sur AWS Open Data](https://registry.opendata.aws/terrain-tiles/) propose les images Terrarium de Mapzen dans la projection Web Mercator. Le moteur charge les niveaux successivement et conserve les plus larges pendant la descente. Le tableau donne les dimensions approximatives à l’équateur. Elles diminuent avec le cosinus de la latitude. Le pas numérique ne garantit ni la résolution des [relevés d’origine](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) ni leur précision verticale.
 
-La fenêtre attend 350 ms de stabilité et limite la lecture à deux requêtes simultanées. Un déplacement du vaisseau qui change de fenêtre annule les résultats périmés. Une lecture est limitée à 512 Kio par image et la fenêtre à huit secondes. Un échec entraîne un délai de reprise de trente secondes. Les pixels transparents ou hors de la plage de −12 000 à 9 500 m sont traités comme des lacunes. Le moteur atténue le raccord sur 24 pixels près des bords et des trous. Le relief de secours reste disponible en cas de panne, de blocage réseau ou de refus par le navigateur.
+| Hauteur au-dessus du sol | Niveau Mapzen supplémentaire | Pas par pixel | Largeur des deux images côte à côte |
+|---|---:|---:|---:|
+| 110 km ou moins | 9 | 306 m | 156,5 km |
+| 30 km ou moins | 12 | 38 m | 19,6 km |
+| 1 200 m ou moins | 14 | 9,55 m | 4,89 km |
+
+En mode local, le moteur conserve les trois niveaux les plus fins qui ont des tuiles voisines dans le lot, avec les mêmes plafonds de niveau que dans le tableau et jusqu’au niveau 15 sous 1 200 m. Un seul fichier de niveau 14 suffit pour obtenir un relevé local à basse altitude au centre de cette tuile. En dehors de la couverture Web Mercator, au-delà d’environ 85,05° au nord ou au sud, le fond mondial et les dalles HGT restent disponibles.
+
+Chaque niveau assemble au plus quatre images de 256 × 256 pixels. Les altitudes sont interpolées à travers les bords, y compris au méridien de 180°. La grille la plus fine s’atténue sur 24 pixels près des bords et des trous. Le niveau précédent complète le relief dans cette bande. Les pixels transparents ou hors de la plage de −12 000 à 9 500 m sont traités comme des lacunes.
+
+En ligne, chaque fenêtre attend 350 ms de stabilité. Deux lectures au maximum se partagent la file, tous niveaux confondus. Un déplacement du vaisseau qui change de fenêtre annule les résultats périmés et préserve le géoréférencement de l’ancienne grille en attendant la suivante. Une lecture est limitée à 512 Kio par image et la fenêtre à huit secondes. Un échec entraîne un délai de reprise de trente secondes pour cette fenêtre. Un échec complet suspend les autres demandes réseau pendant ce délai.
 
 Les [mentions demandées par les producteurs](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) figurent sous **Sources du relief Mapzen** dans la pause. La contribution des producteurs varie selon la zone. La livraison ne redistribue aucune tuile réseau Mapzen.
 
 ## Cycle de lecture et mémoire
 
-La priorité, à couverture complète, est le dossier HGT de la session, puis le lot HGT compilé et les relevés régionaux, puis Mapzen, puis le fond mondial NOAA. Les bandes de raccord mélangent les sources. Les masques de lacs, de chenaux et de mer continuent à déterminer les surfaces en eau.
+La priorité, à couverture complète, est le dossier HGT de la session, puis le lot HGT compilé et les relevés régionaux, puis les PNG Terrarium locaux ou Mapzen, puis le fond mondial NOAA. Les bandes de raccord mélangent les sources. Les masques de lacs, de chenaux et de mer continuent à déterminer les surfaces en eau.
 
 Le contrôleur de vol [Expedition](../../app/game/spee/Expedition.ts) appelle `updatePlanetDEM` avant la simulation. Les lectures asynchrones préparent une fenêtre. Seule la mise à jour suivante peut l’activer. À chaque changement, `rebasePlanetFlight` conserve la garde au sol à faible altitude, puis le rendu invalide les maillages concernés. La position et le relief restent figés pendant le cadrage d’une photo. Le marqueur `planetDemRevision` identifie les changements de grille pour les bâtiments. La sauvegarde exécute son calcul sur une copie avec `withoutPlanetDEM` afin de conserver les contrôles du pilote en direct.
 
@@ -38,8 +57,8 @@ Le contrôleur de vol [Expedition](../../app/game/spee/Expedition.ts) appelle `u
 |---|---|
 | Index du dossier HGT | Une référence de fichier par degré couvert, chargement des métadonnées à la sélection. |
 | [Lecture locale](../../app/game/spee/planetDemWindow.ts) | Fenêtre de 0,3° × 0,3° déplacée par pas de 0,1°. Au plus quatre degrés de fichiers concernés. Une seule lecture à la fois, au plus 128 lignes et moins de 1 Mio par lecture. |
-| Haute résolution HGT | Moins de 2,5 Mio par fenêtre de valeurs brutes avec son halo. La fenêtre active et celle en préparation peuvent coexister. Cache d’interpolation supplémentaire de 4 Mio. |
-| [Relief en ligne](../../app/game/spee/planetTerrarium.ts) | Douze images d’altitudes décodées en mémoire au maximum, soit 3 Mio. Une mosaïque de 512 × 512 pixels utilise 1,25 Mio pour les hauteurs et les distances aux lacunes. |
+| Haute résolution HGT | Fenêtre lue directement, sans copie en blocs. Deux octets par point et un seul octet supplémentaire pour la distance aux lacunes si la zone lue en contient. La fenêtre active et celle en préparation peuvent coexister. |
+| [Terrarium local ou en ligne](../../app/game/spee/planetTerrarium.ts) | Douze images d’altitudes décodées en mémoire au maximum, soit 3 Mio. Trois mosaïques de 512 × 512 pixels à 1,25 Mio chacune. Cache et mosaïques occupent 6,75 Mio au complet, jusqu’à 8 Mio avec une mosaïque en préparation. |
 | Autres allocations | Les conversions PNG, le cache HTTP du navigateur, les objets JavaScript et les tampons provisoires s’ajoutent aux tableaux ci-dessus. |
 
 ## Ajouter des dalles à la compilation
@@ -89,6 +108,6 @@ Les tests comparent les deux grilles à leurs valeurs binaires, traversent une l
 
 Les données sont destinées au jeu. Les mesures peuvent inclure la végétation et des constructions, et le fond mondial lisse les vallées étroites. Ces résultats ne conviennent pas à la navigation réelle.
 
-Les essais de lecture progressive couvrent les zones polaires, le méridien de 180°, les trous, les dalles HGT à une ou trois secondes d’arc, les fichiers tronqués, l’annulation des lectures, les seuils d’altitude et l’arrêt en pose. La fenêtre d’essai HGT à une seconde d’arc contient 2 406 818 octets. La plus grande des neuf lectures mesure 916 848 octets.
+Les essais de lecture progressive couvrent les zones polaires, le méridien de 180°, les trous, les dalles HGT à une ou trois secondes d’arc, les fichiers tronqués, l’annulation des lectures, les seuils d’altitude et l’arrêt en pose. La fenêtre d’essai HGT à une seconde d’arc contient 2 406 818 octets sans lacune et 3 610 227 octets avec une lacune. La plus grande des neuf lectures mesure 916 848 octets.
 
-Le [contrôle Chromium](../../scripts/qa-spee-planet-dem.mjs) sélectionne un dossier puis un fichier HGT synthétique à 987 m. Des images PNG Terrarium synthétiques à 987,5 m vérifient le décodage et la priorité du relevé local. Le même essai contrôle les erreurs HTTP 403 et les images tronquées, sans sortie réseau. Une demande directe d’une tuile du Sahara a reçu un refus HTTP 403 du proxy de vérification. La disponibilité du serveur public et les autorisations de lecture de chaque navigateur restent à vérifier en conditions réelles.
+Le [contrôle Chromium](../../scripts/qa-spee-planet-dem.mjs) sélectionne un dossier puis un fichier HGT synthétique à 987 m. Des images PNG Terrarium synthétiques à 987,5 m vérifient les imports par dossier et fichier, le décodage, les trois niveaux de réseau simulés et la priorité du relevé HGT. Les essais de déplacement vérifient le raccord entre niveaux et le maintien des anciennes coordonnées pendant le chargement. Le même essai contrôle les erreurs HTTP 403 et les images tronquées, sans sortie réseau. Une demande directe d’une tuile du Sahara a reçu un refus HTTP 403 du proxy de vérification. La disponibilité du serveur public et les autorisations de lecture de chaque navigateur restent à vérifier en conditions réelles.

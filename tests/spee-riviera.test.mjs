@@ -120,7 +120,7 @@ test('Continuous guided flight and both directions of the coastal walk use the l
     assert.ok(isSpeeState(JSON.parse(JSON.stringify(s))),phase);
   };
   for(let i=0;i<240;i++) step(s,{...controls,forward:1},m);
-  press('interact'); press('interact'); press('interact');
+  press('interact');press('interact');wait('descent');
   wait('flight');
   const start = s.physical;
   for (const stop of [1,2]) {

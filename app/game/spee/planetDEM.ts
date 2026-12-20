@@ -3,7 +3,7 @@ import coast from './data/elevationRiviera.json' with { type: 'json' };
 import alps from './data/elevationVaduz.json' with { type: 'json' };
 import { wrapLongitude } from './geo.ts';
 import { createTerrarium } from './planetTerrarium.ts';
-import { createDemStream, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
+import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
 export type DemDetail = { height:number; weight:number; resolutionM:number; source:string };
 type Tile = { south:number; west:number; samplesPerDegree:number; blocks:string[] };
@@ -21,7 +21,6 @@ type Block = { heights:Int16Array; distances:Uint8Array };
 // sample, including the last row and column shared with the next block.
 const cells = 120, halo = 8, side = cells + 1 + 2 * halo;
 const bytesPerBlock = side * side * (Int16Array.BYTES_PER_ELEMENT + Uint8Array.BYTES_PER_ELEMENT);
-const missing = -32768;
 const fade = 1 / 60, seam = 1 / 300; // degrees, same for 1" and 3" tiles
 const smooth = (t:number) => t >= 1 ? 1 : t <= 0 ? 0 : t * t * (3 - 2 * t);
 const builtins = [alps,coast].map((raw,id) => ({
@@ -85,30 +84,10 @@ function unpack(text:string, out:Int16Array) {
 }
 
 function decode(grid:Grid, column:number, row:number):Block {
-  const heights = new Int16Array(side * side), distances = new Uint8Array(heights.length);
+  const heights = new Int16Array(side * side);
   if (grid.raw) readRows(grid.raw, column * cells - halo, row * cells - halo, heights);
-  else if(grid.crop) {
-    const {x,y,width,height,posts}=grid.crop;
-    const first=column*cells-halo-x,top=row*cells-halo-y;
-    for(let j=0;j<side;j++){
-      const offset=Math.min(height-1,Math.max(0,top+j))*width;
-      for(let i=0;i<side;i++) heights[j*side+i]=posts[offset+Math.min(width-1,Math.max(0,first+i))];
-    }
-  } else unpack(grid.blocks![row * (grid.columns / cells) + column], heights);
-
-  // Truncated Manhattan distance to a void. Fading the confidence across
-  // eight posts avoids single-cell cliffs at the edge of a survey hole.
-  distances.fill(halo);
-  if (heights.includes(missing)) {
-    for (let i = 0; i < heights.length; i++) {
-      distances[i] = heights[i] === missing ? 0 : Math.min(halo,
-        i % side ? distances[i-1] + 1 : halo, i >= side ? distances[i-side] + 1 : halo);
-    }
-    for (let i = heights.length - 1; i >= 0; i--) {
-      distances[i] = Math.min(distances[i],
-        (i+1) % side ? distances[i+1] + 1 : halo, i + side < heights.length ? distances[i+side] + 1 : halo);
-    }
-  }
+  else unpack(grid.blocks![row * (grid.columns / cells) + column], heights);
+  const distances=demDistances(heights,side,halo)??new Uint8Array(heights.length).fill(halo);
   return { heights, distances };
 }
 
@@ -162,20 +141,35 @@ function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,i
 
   function interpolate(grid:Grid, x:number, y:number, source:string):DemDetail|null {
     const u = post(x,grid.columns), v = post(y,grid.rows);
-    const column = Math.min(Math.floor(u / cells), grid.columns / cells - 1);
-    const row = Math.min(Math.floor(v / cells), grid.rows / cells - 1);
-    const { heights, distances } = get(grid,column,row);
-    const left = Math.floor(u), top = Math.floor(v), dx = u - left, dy = v - top;
-    const i = (top - row * cells + halo) * side + left - column * cells + halo;
+    let heights:Int16Array,distances:Uint8Array|undefined,stride:number,i:number,dx:number,dy:number;
+    if(grid.crop){
+      // A file window already contains every required post and its halo.
+      // Read it directly, keeping the block cache for compressed data only.
+      const crop=grid.crop;
+      heights=crop.posts;distances=crop.distances;stride=crop.width;
+      const col=Math.max(0,Math.min(stride-1,u-crop.x));
+      const row=Math.max(0,Math.min(crop.height-1,v-crop.y));
+      const left=Math.min(stride-2,Math.floor(col)),top=Math.min(crop.height-2,Math.floor(row));
+      i=top*stride+left;
+      dx=col-left;dy=row-top;
+    }else{
+      const column = Math.min(Math.floor(u / cells), grid.columns / cells - 1);
+      const row = Math.min(Math.floor(v / cells), grid.rows / cells - 1);
+      const block=get(grid,column,row);
+      heights=block.heights;distances=block.distances;stride=side;
+      const left = Math.floor(u), top = Math.floor(v);
+      dx=u-left;dy=v-top;
+      i = (top - row * cells + halo) * side + left - column * cells + halo;
+    }
     const a = (1-dx)*(1-dy), b = dx*(1-dy), c = (1-dx)*dy, d = dx*dy;
-    const confidence = (a*distances[i] + b*distances[i+1] + c*distances[i+side] + d*distances[i+side+1]) / halo;
+    const confidence = distances?(a*distances[i] + b*distances[i+1] + c*distances[i+stride] + d*distances[i+stride+1])/halo:1;
     // Renormalise valid corner weights. A missing post contributes neither
     // a fictitious altitude nor a step when a neighbouring cell is entered.
-    const aa = distances[i] ? a : 0, bb = distances[i+1] ? b : 0;
-    const cc = distances[i+side] ? c : 0, dd = distances[i+side+1] ? d : 0;
+    const aa = !distances||distances[i] ? a : 0, bb = !distances||distances[i+1] ? b : 0;
+    const cc = !distances||distances[i+stride] ? c : 0, dd = !distances||distances[i+stride+1] ? d : 0;
     const sum = aa + bb + cc + dd;
     if (!sum) return null;
-    const height = (aa*heights[i] + bb*heights[i+1] + cc*heights[i+side] + dd*heights[i+side+1]) / sum;
+    const height = (aa*heights[i] + bb*heights[i+1] + cc*heights[i+stride] + dd*heights[i+stride+1]) / sum;
     return {height,weight:smooth(confidence),resolutionM:grid.samplesPerDegree === 1200 ? 93 : 31,source};
   }
 
@@ -253,9 +247,11 @@ export const planetDemRevision=()=>stream.revision()+online.revision();
 export function planetDemStatus(){
   const local=stream.status(),cloud=online.status();
   return {...local,online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+    pngFiles:cloud.files,levels:cloud.levels,terrariumBytes:cloud.bytes,
     pending:local.pending||cloud.pending,loading:local.loading||cloud.loading};
 }
 export const setPlanetDEMOnline=online.toggle;
+export const selectPlanetTerrarium=(files:ArrayLike<File>|null)=>online.select(files);
 export const selectPlanetDEM=stream.select;
 export const hasPlanetDEM=()=>!suppressed&&(!!current||online.hasData());
 
@@ -277,7 +273,7 @@ export function updatePlanetDEM(p:DemPosition):boolean {
       tiles.set(id,{id,columns:n,rows:n,samplesPerDegree:n,crop});
     }
     current={lat:(result.y+.5)/10,lon:(result.x+.5)/10,
-      sample:rasterSampler(tiles,'HGT local',4*1024*1024,false).sample};
+      sample:rasterSampler(tiles,'HGT local',0,false).sample};
   }
   return true;
 }

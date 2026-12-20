@@ -67,7 +67,8 @@ const stationary=neutral();
 function launch(realtime) {
   const s={...createSpeeState(),siteId:MONACO.id,realtime};
   for(let i=0;i<240;i++)step(s,{...stationary,forward:1});
-  for(let i=0;i<3;i++)act(s,'interact',m);
+  for(let i=0;i<2;i++)act(s,'interact',m);
+  for(let i=0;i<500&&s.phase==='launch';i++)step(s,neutral(),m);
   assert.equal(s.phase,'descent');
   return s;
 }

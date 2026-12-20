@@ -7,10 +7,11 @@ import { animateHunter, createShip, createHunter, FlightPose, landingConfigurati
 import { Deployment, type DeploymentFrame } from './Deployment';
 import { Terrain } from './Terrain';
 import { createTerrain, releaseVerdant, type TerrainModel } from './terrainModel';
-import { ORBIT_HEIGHT, approachHeight, trajectory, isOutside, localTerrain, missionJD, siteFor, SOCKET, type SpeeState } from './simulation';
+import { ORBIT_HEIGHT, destination, approachHeight, trajectory, isOutside, localTerrain, missionJD, siteFor, SOCKET, type SpeeState } from './simulation';
 import { vehicle, orbitArc } from './physics';
 import { releaseHeight } from './spaceflight';
-import { bodyId, profile, surfaceSun, worldAir } from './worlds';
+import {arcHeading,bayPose,chaseArm} from './launch';
+import { bodyId, profile, surfaceSun, worldAir, sitePosition } from './worlds';
 import type { GeoPoint } from './geo';
 
 export class World {
@@ -23,6 +24,7 @@ export class World {
   private size=new T.Vector2();
   readonly orbit:Orbit;
   readonly other:BodyOrbit;
+  private backgroundCamera=new T.PerspectiveCamera();
   private camera=new T.PerspectiveCamera(64,1,.04,1400);
   private scene=new T.Scene();
   private hunter?:T.Group;
@@ -69,7 +71,7 @@ export class World {
       this.ground=undefined;
       this.modelSite=s.siteId;
     }
-    if (!this.ground && (checkPad||s.phase==='descent'||s.phase==='ascent'||localTerrain(s))) this.ground=createTerrain(siteFor(s));
+    if (!this.ground && (checkPad||s.phase==='launch'||s.phase==='descent'||s.phase==='ascent'||localTerrain(s))) this.ground=createTerrain(siteFor(s));
   }
 
   private scout(s:SpeeState,moving:boolean) {
@@ -113,6 +115,17 @@ export class World {
     return actor;
   }
 
+  private trail(s:SpeeState,yaw:number,clear=1) {
+    const cam=this.camera, {x,y,z}=s.ship;
+    const orbit=s.phase==='launch'?ORBIT_HEIGHT:s.orbitHeight;
+    const h=s.phase==='launch'?orbit:y-s.zone.y;
+    const arm=chaseArm(cam.aspect,clear,h,orbit,releaseHeight(destination(s),s.insertion));
+    const distance=arm.length*Math.cos(arm.elevation);
+    cam.position.set(x-Math.sin(yaw)*distance,y+2+arm.length*Math.sin(arm.elevation),z+Math.cos(yaw)*distance);
+    cam.lookAt(x,y+2+arm.aim,z);
+    this.firstPerson=false;
+  }
+
   private fly(s:SpeeState,yaw:number) {
     const {x,y,z}=s.ship;
     const flying=s.phase==='flight', landing=s.phase==='landing';
@@ -123,6 +136,8 @@ export class World {
       cam.position.set(0,2.67,0).applyQuaternion(craft.quaternion).add(craft.position);
       cam.quaternion.copy(craft.quaternion);
       cam.rotateX(flying?T.MathUtils.clamp(s.pitch*.48,-.146,.01):-.095);
+    } else if(s.phase==='descent'||s.phase==='ascent') {
+      this.trail(s,yaw);
     } else {
       this.firstPerson=false;
       const landingView=landing||s.phase==='landed';
@@ -130,8 +145,8 @@ export class World {
       const close=landingView?1-T.MathUtils.smoothstep(clearance,0,27):0;
       const elevation=flying?T.MathUtils.clamp(-s.pitch+.24,.19,1.44):
         landingView?.54-.28*close:.54+.86*T.MathUtils.smoothstep(y,42,1200);
-      const distance=(cam.aspect<.8?27:18)-2.4*close;
-      const angle=yaw-.69*close;
+      const distance=chaseArm(cam.aspect,1,0,1,0).length-2.4*close;
+      const angle=yaw;
       cam.position.set(x-Math.sin(angle)*distance*Math.cos(elevation),
         y+2+distance*Math.sin(elevation),z+Math.cos(angle)*distance*Math.cos(elevation));
       cam.lookAt(x,y+2+.91*this.pose.speed-.85*close,z);
@@ -216,7 +231,14 @@ export class World {
     const pod=s.insertion==='pod', fall=phase==='fall', winch=phase==='winch', recall=phase==='recall';
     const transit=phase==='disembark'||phase==='board';
     const inAir=phase!=='landing'&&phase!=='landed'&&!(s.insertion==='ship'&&(transit||phase==='foot'));
-    const yaw=phase==='flight'||phase==='landing'?s.yaw:0;
+    const arc=trajectory(s);
+    const guided=phase==='descent'||phase==='ascent';
+    const target=sitePosition(siteFor(s),{...a,y:0});
+    const course=arc?arcHeading(arc.point,target,phase==='ascent'&&!s.abort):Math.PI/2;
+    const final=s.insertion==='ship'&&phase==='descent'?Math.PI:0;
+    const align=T.MathUtils.smoothstep(a.y-zone.y,releaseHeight(id,s.insertion),
+      Math.max(releaseHeight(id,s.insertion)+1,profile(id).interfaceHeight*.92));
+    const yaw=phase==='flight'||phase==='landing'?s.yaw:guided?T.MathUtils.lerp(final,course,align):0;
     // A winched pilot moves over the aft sill after the physics handoff. The
     // short walk is relative to the moving airframe, also on a mid-ascent load.
     const stowing=phase==='ascent'&&!pod&&s.visited&&s.elapsed<1.65&&
@@ -226,7 +248,8 @@ export class World {
     const level=this.ground!.height(a.x,a.z);
     const clearance=a.y-level;
     this.pose.sample(s.time,yaw,s.vx,s.vz,phase==='flight'?clearance:0);
-    craft.rotation.set(this.pose.pitch,-yaw,this.pose.roll,'YXZ');
+    const nose=guided?Math.max(-.26,Math.min(.18,s.vertical/2600)):0;
+    craft.rotation.set(this.pose.pitch+nose,-yaw,this.pose.roll,'YXZ');
     const world=this.eva?profile(id):undefined;
     const air=world?worldAir(id,fall?p.y:a.y):undefined;
     const retrieval=s.visited&&Math.abs(p.z-a.z-SOCKET)<.01&&Math.abs(p.x-a.x)<.01;
@@ -244,7 +267,7 @@ export class World {
       latched:winch?T.MathUtils.smoothstep(s.progress,.456,.5):1,
       environment:world&&air?{vacuum:world.vacuum,ground:world.ground,gravity:air.gravity,density:air.density}:undefined,
       ship:{model:craft,thrust:powered?thrust:inAir?.37:0,velocity:powered?velocity:undefined,
-        cruise:phase==='flight'?this.pose.drive:0,brake:phase==='flight'?this.pose.brake:0},
+        cruise:phase==='flight'?this.pose.drive:guided?.38+.48*Math.min(1,Math.abs(s.vertical)/850):0,brake:phase==='flight'?this.pose.brake:0},
     };
     const attached={x:a.x,y:a.y-(pod?3.45:1.75),z:a.z+SOCKET};
     const carried=phase==='release'||phase==='descent'||phase==='ascent';
@@ -346,12 +369,14 @@ export class World {
   private draw(s:SpeeState,atlas:boolean,dt:number,moving:boolean) {
     if(!this.fit(dt))return;
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
-    const hangar=['hangar','cockpit','docking'].includes(s.phase);
+    const launching=s.phase==='launch';
+    const hangar=launching||['hangar','cockpit','docking'].includes(s.phase);
+    const high=!localTerrain(s)&&(s.phase==='descent'||s.phase==='ascent');
     const jd=missionJD(s), site=siteFor(s), id=bodyId(site);
     this.eva=!hangar&&id!=='earth';
     this.lamp.visible=false;
     this.firstPerson=false;
-    if (atlas||(!hangar&&!localTerrain(s))) {
+    if (atlas||(!hangar&&!high&&!localTerrain(s))) {
       this.deployment?.hide();
       const arc=trajectory(s);
       const height=s.ship.y+(this.ground?.elevation?.originMSL??0);
@@ -366,22 +391,32 @@ export class World {
     // At altitude, keep sub-metre shorelines distinct in a 24-bit depth buffer.
     const cockpit=!s.third&&['flight','landing','landed','descent','ascent'].includes(s.phase);
     cam.near=hangar||height<50?.04:cockpit?.12:T.MathUtils.clamp(height/200,.12,2);
-    cam.far=hangar?250:height>1000?120000:6000;
+    cam.far=hangar||high?300:height>1000?120000:6000;
     cam.updateProjectionMatrix();
     if(this.hunter) this.hunter.visible=false;
     if(this.suited) this.suited.visible=false;
     const craft=this.ship??=createShip();
     if(!craft.parent) this.scene.add(craft);
-    if (hangar) {
-      this.deployment?.hide();
-      craft.position.set(0,0,0);
-      craft.rotation.set(0,0,0);
-      setShipFlying(craft,false);
+    if(hangar||high){
       this.surface?.dispose();this.surface=undefined;
       this.room??=new Hangar(this.scene,this.orbit.bayMaps);
-      const berth=id==='earth'?orbitArc(site,ORBIT_HEIGHT,1,s.visited).point:{lat:0,lon:0};
-      this.room.update(s.time,jd,berth);
-      if (s.phase==='cockpit') {
+      const pose=bayPose(launching?s.progress:0);
+      this.room.departure(pose.z,pose.shadow,high);
+      this.room.update(s.time,jd,site);
+    }
+    if (hangar) {
+      this.deployment?.hide();
+      const pose=bayPose(launching?s.progress:0);
+      craft.visible=true;
+      craft.position.set(0,pose.y,pose.z);
+      craft.rotation.set(pose.pitch,0,0);
+      setShipFlying(craft,launching&&pose.power>0,false,true,pose,s.time*(1.9+pose.power*5));
+      if(launching) {
+        this.trail(s,0,pose.clear);
+        this.deployment??=new Deployment(this.scene);
+        this.deployment.update({time:s.time,ship:{model:craft,thrust:pose.power*.56,cruise:pose.power*.68,brake:0,
+          velocity:{x:0,y:0,z:-pose.velocity}},dust:{x:0,y:0,z:pose.z}});
+      }else if (s.phase==='cockpit') {
         this.firstPerson=true;
         const entering=1-T.MathUtils.smoothstep(s.elapsed,0,.54);
         cam.position.set(0,2.67+.55*entering,.62*entering);
@@ -390,32 +425,67 @@ export class World {
         cam.position.set(8-2*s.elapsed,5,14);cam.lookAt(0,1.5,0);
       } else this.walk(s,moving,true);
     } else {
-      this.room?.dispose();this.room=undefined;
       this.prepare(s);
-      this.surface??=new Terrain(this.scene,site,this.ground!);
+      if(!high){
+        this.room?.dispose();this.room=undefined;
+        this.surface??=new Terrain(this.scene,site,this.ground!);
+      }
       this.local(s,moving,id);
-      this.surface.update(s.time,cam,s.thermal,surfaceSun(site,jd),s.samples,jd,s);
+      this.surface?.update(s.time,cam,s.thermal,surfaceSun(site,jd),s.samples,jd,s);
     }
     const seated=s.phase==='cockpit'||cockpit;
     if(seated||hangar&&s.player.z<5) this.instruments??=new Cockpit(craft);
     this.instruments?.update(s,cam.aspect,seated,hangar?undefined:this.ground,this.pose);
-    const fov=64+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
+    // Inside the bay a longer boom would put the eye behind the aft wall.
+    // Widen the lens for the wingtips until the camera itself clears the hatch.
+    const extra=launching?Math.max(0,2*Math.atan(.415/cam.aspect)*180/Math.PI-64):0;
+    const widen=launching?Math.min(38,extra)*(1-bayPose(s.progress).clear):0;
+    const fov=64+widen+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
     if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
-    this.renderer.render(this.scene,cam);
-    if(['descent','ascent','fall','release'].includes(s.phase)) {
+    if(hangar||high){
+      const target=sitePosition(site,{...s.ship,y:0});
+      if(hangar){
+        // The bay faces along the actual insertion track. Convert the deck
+        // camera's local bearing into the same east/up/south basis as flight.
+        const pad=launching?s.zone:this.ground?.pad;
+        const to=id==='earth'?sitePosition(site,{x:pad?.x??0,z:(pad?.z??0)-(s.insertion==='ship'?0:SOCKET),y:0}):{lat:0,lon:0};
+        const berth=orbitArc(to,ORBIT_HEIGHT,1,s.visited).point;
+        const sky=this.backgroundCamera;
+        sky.fov=cam.fov;
+        sky.quaternion.setFromAxisAngle(T.Object3D.DEFAULT_UP,-arcHeading(berth,to,s.visited)).multiply(cam.quaternion);
+        this.orbit.render(dt,ORBIT_HEIGHT,berth,jd,sky);
+      }else{
+        const arc=trajectory(s);
+        const point=arc?.point??target;
+        const level=arc?.height??height+(this.ground?.elevation?.originMSL??0);
+        if(id==='earth')this.orbit.render(dt,level,point,jd,cam);
+        else this.other.render(dt,level,{...site,...point},jd,cam);
+      }
+      const clear=this.renderer.autoClear,bg=this.scene.background;
+      try{
+        this.renderer.autoClear=false;
+        this.renderer.clearDepth();this.scene.background=null;
+        this.renderer.render(this.scene,cam);
+      }finally{this.renderer.autoClear=clear;this.scene.background=bg;}
+      return;
+    }
+    const transition=['descent','ascent','fall','release'].includes(s.phase);
+    const boundary=approachHeight(id);
+    if(!transition||height<=(this.eva?boundary*.48:4000)){
+      this.renderer.render(this.scene,cam);
+      return;
+    }
+    this.surface!.throughClouds(this.renderer,cam,()=>{
       if(this.eva) {
-        const boundary=approachHeight(id);
         const separation=Math.min(boundary*.92,s.zone.y+releaseHeight(id,s.insertion));
         const coverage=s.insertion==='ship'?1:T.MathUtils.smoothstep(height,separation,boundary*.99);
-        this.other.renderTransition(height,site,jd,coverage);
-        return;
+        this.other.renderTransition(height,site,jd,coverage,cam);
+      }else{
+        const coverage=s.insertion==='pod'?
+          .05+.95*T.MathUtils.smoothstep(height-s.zone.y,vehicle.pod.release,19500):1;
+        this.orbit.renderClouds(height,jd,site,coverage);
       }
-      // The cloud deck conceals the orbital handoff at 20 km, then parts in
-      // time to see the capsule underneath the skiff at the 15.6 km release.
-      const coverage=s.insertion==='pod'?
-        .05+.95*T.MathUtils.smoothstep(height-s.zone.y,vehicle.pod.release,19500):1;
-      this.orbit.renderClouds(height,jd,site,coverage);
-    }
+    });
   }
 
   dispose() {

@@ -4,9 +4,9 @@
 
 Depuis la carte ou l’orbite terrestre, ouvrir **Système solaire**, choisir **Lune** puis **Préparer une mission**. Le jeu privilégie un repère éclairé à l’arrivée prévue. Le lieu, la date et l’insertion restent modifiables avant de partir. Les coordonnées libres des [29 mondes](mondes.md) sont planétocentriques, avec la longitude positive vers l’est. La Terre conserve le repère WGS84.
 
-1. Choisir **Tsiolkovski** et **Vaisseau**. Rejoindre le hangar, avancer sur la rampe et prendre les commandes avec **E**. **E** quitte le hangar. La carte montre la destination envisagée. Le vaisseau se trouve encore en orbite terrestre.
-2. **E** lance le transfert. **F** accélère la traversée. **X** permet un demi-tour en vol. L’horloge, l’avancement et le point de déroutement sont enregistrés pour la reprise.
-3. En orbite lunaire, ajuster la zone de pose. **E** amorce la descente. En vol libre, **R** rejoint le site, **E** pose l’appareil quand le sol le permet et **E** ouvre la rampe.
+1. Choisir **Tsiolkovski** et **Vaisseau**. Rejoindre le hangar, avancer sur la rampe et prendre les commandes avec **E**. Vérifier le lieu dans le cockpit. **E** lance la sortie du hangar en vue arrière.
+2. Le transfert débute après le dégagement du sas. **F** accélère la traversée. **X** permet un demi-tour en vol. L’horloge, l’avancement et le point de déroutement sont enregistrés pour la reprise.
+3. En orbite lunaire, la descente vers la zone choisie débute automatiquement. En vol libre, **R** rejoint le site, **E** pose l’appareil quand le sol le permet et **E** ouvre la rampe.
 4. Suivre la flèche et le plan. Le blanc indique l’extraction et l’ambre le prochain prélèvement. **R** guide jusqu’au dépôt. Un mouvement manuel rend la main. Regarder le dépôt à moins de 7 m puis utiliser **E**. Répéter aux deux autres stations. Le sac affiche les témoins de collecte.
 5. Le masque reste verrouillé pendant une sortie extravéhiculaire. La réserve de la combinaison correspond à 1 200 secondes au repos à 288 K. La température et le sprint modifient la consommation. Une réserve épuisée coupe le sprint, la vision thermique, le camouflage et les prélèvements. La marche et le retour de secours restent disponibles. La charge du masque est distincte.
 6. **R** guide vers la rampe après la troisième collecte ou en réserve épuisée. **E** remonte à bord, puis **E** décolle. Une récupération anticipée reste possible avec **H** sur sol dégagé ou par la rampe. Un départ anticipé à bord se commande avec **X**. Pour une capsule, rejoindre son sas avant de demander le treuil.

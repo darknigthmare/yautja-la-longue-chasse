@@ -154,7 +154,7 @@ test('Verdant · trois analyses, reprise, observation distincte et rapport uniqu
     assert.ok(distance(s.player,point)<=stop,'Obstacle avant '+JSON.stringify(point));
   }
   run(240,{forward:1});
-  press();press();press();wait('flight');
+  press();press();wait('descent');wait('flight');
   press();wait('landed');
   press();wait('foot');
   press('tracker');

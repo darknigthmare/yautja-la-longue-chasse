@@ -17,6 +17,7 @@ try {
   await page.route(url,r=>r.fulfill({path:target}));
   await page.goto(url);
   await page.locator('body[data-ready="true"]').waitFor({timeout:90000});
+  assert.match(await page.title(),/SPEE 10/);
   assert.equal(await page.locator('#jump optgroup option').count(),2409);
   for(const [width,height] of [[1280,920],[390,844]]){
     await page.setViewportSize({width,height});
@@ -26,7 +27,8 @@ try {
     assert.match(await page.locator('#floor').innerText(),/372 m/);
     await page.locator('#height').tap();
     await page.locator('#herd summary').tap();
-    const stage=page.locator('#stage'),season=page.locator('#season');
+    const stage=page.locator('#stage'),season=page.locator('#season'),route=page.locator('#route');
+    await route.selectOption('finnmark');
     await season.selectOption('0');
     await stage.fill('12');
     const pos=page.locator('#pos');
@@ -41,10 +43,42 @@ try {
     await stage.fill('87');
     assert.match(await page.locator('#moment').innerText(),/24\/09 à 05:00 UTC/);
     assert.equal(await pos.innerText(),'69.03600° / 23.58749°');
+    await route.selectOption('alaska');
+    assert.equal(await pos.innerText(),'66.75800° / -145.89251°');
+    assert.match(await page.locator('#moment').innerText(),/26\/04 à 17:00 UTC/);
+    if(output)await page.screenshot({path:join(output,'Alaska-'+width+'.png'),fullPage:true});
+    await stage.press('End');
+    assert.equal(await pos.innerText(),'66.95600° / -145.90300°');
+    await season.selectOption('1');
+    assert.equal(await pos.innerText(),'66.73000° / -145.90000°');
+    await stage.fill('87');
+    assert.match(await page.locator('#moment').innerText(),/17\/09 à 17:00 UTC/);
+    assert.equal(await pos.innerText(),'66.75800° / -145.89251°');
+    await route.selectOption('hunt');
+    assert.equal(await pos.innerText(),'66.73076° / -145.90000°');
+    assert.equal(await page.locator('#zoom').innerText(),'×65536');
+    assert.ok(await page.locator('#in').isDisabled());
+    assert.match(await page.locator('#moment').innerText(),/13:00:31 UTC · Poursuite/);
+    assert.match(await page.locator('#story').innerText(),/190° à 77 m/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+    if(output)await page.screenshot({path:join(output,'Poursuite-'+width+'.png'),fullPage:true});
+    await page.locator('#play').tap();
+    await page.waitForFunction(()=>+document.querySelector('#stage').value>=33);
+    await page.locator('#play').tap();
+    assert.equal(await page.locator('#play').innerText(),'Lire');
+    await stage.fill('37');
+    assert.match(await page.locator('#story').innerText(),/Jeune capturé/);
+    await season.selectOption('0');
+    assert.match(await page.locator('#moment').innerText(),/22:00:37 UTC · Fuite réussie/);
+    assert.match(await page.locator('#story').innerText(),/12 m/);
+    await stage.press('Home');
+    assert.match(await page.locator('#moment').innerText(),/22:00:00 UTC · Approche/);
+    await route.selectOption('finnmark');
+    assert.equal(await pos.innerText(),'69.03600° / 23.58749°');
     await page.locator('#herd summary').tap();
     await page.locator('#home').tap();
     assert.equal(await page.locator('#zoom').innerText(),'×1');
-    console.log(width,'×',height,'· Léman, aller et retour au Finnmark et retour à la vue mondiale.');
+    console.log(width,'×',height,'· Léman, Finnmark, Yukon Flats, deux poursuites et retour à la vue mondiale.');
   }
   assert.deepEqual(errors,[]);
 }finally{await browser.close();}

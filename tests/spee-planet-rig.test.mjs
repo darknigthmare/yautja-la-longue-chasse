@@ -371,3 +371,150 @@ test('borrowed gauntlets release the shared glass, finish and geometry exactly o
   assert.deepEqual(counts,owned.map(()=>1));
   assert.equal(rig.root.children.length,0);
 });
+
+test('stance cancels forward and reverse ground travel while both rigid leg lengths are preserved',t=>{
+  const {frame,part}=exercise(t);
+  const dt=1/60;
+  const previous=new Map();
+  let locked=0;
+  for(const speed of [4.2,7.2]) for(const sign of [-1,1]){
+    previous.clear();
+    for(let i=0;i<60;i++){
+      const point=advanceGeo(place,0,sign*i*speed*dt);
+      const h=surfaceHeight(point.lat,point.lon);
+      frame({...point,heading:0,ship:null,onFoot:true,agl:0,altitude:h,speed,dt});
+      for(const s of [-1,1]){
+        const ankle=part('ankle'+s),knee=part('knee'+s),hip=part('hip'+s);
+        const sole=ankle.localToWorld(new Vector3(0,-.075,0));
+        const gap=sole.y-tangent(point.lat,point.lon).project(sole.x,sole.z).y;
+        const pos=node=>node.getWorldPosition(new Vector3());
+        assert.ok(Math.abs(pos(ankle).distanceTo(pos(knee))-.44)<1e-8);
+        assert.ok(Math.abs(pos(hip).distanceTo(pos(knee))-.45)<1e-8);
+        if(Math.abs(gap)>.0001){previous.delete(s);continue;}
+        const track=sole.z-sign*i*speed*dt;
+        if(previous.has(s)&&i>2){
+          assert.ok(Math.abs(previous.get(s)-track)<.002,JSON.stringify({sign,s,i,track,last:previous.get(s),gap}));
+          locked++;
+        }
+        previous.set(s,track);
+      }
+    }
+  }
+  assert.ok(locked>176);
+});
+
+test('both ends of a boot clear the ramp transition onto the ground',t=>{
+  const {frame,part}=exercise(t);
+  frame();
+  frame({...ashore(),dt:1/120});
+  let across=0;
+  for(let i=0;i<174;i++){
+    frame();
+    if(!part('planet-scout').visible)continue;
+    const ramp=part('boarding-ramp');
+    for(const s of [-1,1]){
+      const sole=z=>ramp.worldToLocal(part('ankle'+s).localToWorld(new Vector3(0,-.075,z)));
+      const a=sole(-.219),b=sole(.14);
+      if(Math.min(a.z,b.z)<3&&Math.max(a.z,b.z)>3){
+        across++;
+        for(const p of [a,b])assert.ok(p.y+Math.min(3,p.z)/3>-.009,JSON.stringify(p));
+      }
+    }
+  }
+  assert.ok(across>=4);
+});
+
+function recovery(phase,lift=0,cable=15.13-lift) {
+  return {...place,onFoot:true,ship:{...place,heading:2.08},altitude,agl:0,heading:.26,
+    recall:{phase,altitude:altitude+16,speed:0,vertical:0,cable,lift,progress:.7,approach:1}};
+}
+
+test('the fairlead tracks the dorsal ring during lifting and an interrupted descent',t=>{
+  const {rig,camera,part,frame}=exercise(t);
+  const world=node=>node.getWorldPosition(new Vector3());
+  for(const [phase,lift] of [['hoist',.48],['hoist',7.4],['hoist',13.65],['stow',14.9],['abort',7.4],['abort',.48]]){
+    frame(recovery(phase,lift));
+    const craft=rig.ship,scout=part('planet-scout');
+    assert.ok(Math.abs(craft.position.y-altitude-16)<1e-5);
+    assert.ok(Math.abs(scout.position.y-altitude-lift)<1e-6);
+    assert.equal(part('planet-foot-shadow').visible,false);
+    const line=part('planet-winch-cable'),hook=world(part('planet-winch-hook'));
+    const eye=part('scout').localToWorld(new Vector3(0,.545,.401));
+    assert.ok(eye.distanceTo(hook)<1e-5);
+    assert.ok(line.localToWorld(new Vector3(0,-1,0)).distanceTo(hook)<1e-5);
+    assert.ok(Math.abs(line.scale.y-(15.13-lift))<1e-6);
+    assert.ok(part('knee1').rotation.x<-.5);
+    assert.ok(Math.abs(part('planet-winch-roller').rotation.x*.113-line.scale.y)<1e-8);
+    assert.equal(part('planet-winch-jaw1').rotation.z,0);
+    for(const s of [-1,1]){
+      const grip=part('scout').localToWorld(new Vector3(s*.179,.51,-.326));
+      const finger=part('elbow'+s).localToWorld(new Vector3(0,-.512,0));
+      assert.ok(grip.distanceTo(finger)<.001);
+    }
+    camera.updateMatrixWorld(true);
+    const target=lift<12?eye:craft.position;
+    assert.ok(Math.abs(target.clone().project(camera).y)<.92);
+  }
+  frame(recovery('abort',0,4));
+  assert.ok(part('planet-winch-jaw1').rotation.z>.6);
+  assert.ok(part('planet-winch-jaw-1').rotation.z<-.6);
+  assert.ok(part('planet-foot-shadow').visible);
+  frame({...ashore(),recall:undefined});
+  assert.equal(part('planet-winch').visible,false);
+  assert.ok(part('boarding-ramp').visible);
+});
+
+test('the first person winch display follows line payout and preserves aim when suspended',t=>{
+  const {frame,part,camera}=exercise(t);
+  const panel=part('planet-reader').getObjectByName('planet-wrist-display');
+  const u=panel.material.uniforms;
+  for(const [phase,lift,cable] of [['lower',0,5],['hoist',6,9.13],['abort',0,7]]){
+    frame({...recovery(phase,lift,cable),third:false,thermal:true,pitch:.42,cloak:true});
+    assert.ok(Math.abs(camera.position.y-altitude-1.86-lift)<1e-6);
+    assert.ok(Math.abs(camera.rotation.x-.42)<1e-6);
+    assert.ok(Math.abs(camera.rotation.y+.26)<1e-6);
+    assert.equal(part('planet-hands').visible,true);
+    assert.equal(part('planet-scout').visible,false);
+    assert.equal(u.latched.value,lift>0);
+    assert.ok(Math.abs(u.lineTravel.value-cable/15.13)<1e-6);
+    assert.ok(u.heat.value);
+  }
+  frame({...ashore(),third:false,recall:undefined});
+  assert.equal(u.lineTravel.value,-1);
+});
+
+test('an approaching ship never snaps back to its parked altitude at the date line',t=>{
+  const {rig,part,frame}=exercise(t);
+  const ship={lat:2.61,lon:179.99995,heading:.84};
+  const here=advanceGeo(ship,Math.PI/2,125);
+  for(const phase of ['inbound','returning']){
+    const recall={phase,altitude:270,speed:31,vertical:-7,cable:0,lift:0,progress:.34,approach:0};
+    frame({...here,heading:.8,ship,recall,onFoot:true,agl:0,altitude:surfaceHeight(here.lat,here.lon)});
+    assert.ok(rig.ship.position.distanceTo(parkedPose(here,ship,270).position)<1e-5);
+    assert.equal(part('planet-winch').visible,false);
+    assert.equal(part('landing-projection').visible,false);
+    assert.ok(part('in-flight').visible&&!part('boarding-ramp').visible);
+  }
+});
+
+test('portrait framing keeps the scout and tether in view throughout the approach and withdrawal',t=>{
+  const {frame,part,camera}=exercise(t);
+  camera.aspect=.58;
+  camera.fov=72;
+  camera.updateProjectionMatrix();
+  for(let i=0;i<=80;i++){
+    const patch=recovery(i<40?'inbound':'returning',0,0);
+    patch.recall.approach=1-Math.abs(40-i)/40;
+    patch.recall.altitude=altitude+25;
+    frame(patch);
+    camera.updateMatrixWorld(true);
+    const eye=part('scout').localToWorld(new Vector3(0,.545,.401)).project(camera);
+    assert.ok(Math.max(Math.abs(eye.x),Math.abs(eye.y))<.8);
+  }
+  frame(recovery('lower',0,6));
+  camera.updateMatrixWorld(true);
+  for(const name of ['planet-winch-hook','planet-winch-socket','scout']){
+    const screen=part(name).getWorldPosition(new Vector3()).project(camera);
+    assert.ok(Math.max(Math.abs(screen.x),Math.abs(screen.y))<.91);
+  }
+});

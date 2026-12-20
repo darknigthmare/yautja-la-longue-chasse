@@ -49,7 +49,7 @@ try {
   await page.setViewportSize({width:1056,height:640});
   await key('e');await wait('hangar');await walk('Prendre les commandes');
   await key('e');await wait('cockpit');await capture('Cockpit');
-  await key('e');await wait('orbit');await key('e');await wait('descent');
+  await key('e');await wait('launch');await wait('descent');
   await key('f');await wait('flight');
   for(let i=0;i<3;i++) {
     if(i){

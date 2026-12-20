@@ -101,7 +101,7 @@ async function play(width,height,mobile) {
     } else {
       await action();await phase('hangar');await capture('hangar');
       await walkUntil('Prendre les commandes');await key('e');await phase('cockpit');
-      await action();await phase('orbit');await action();await phase('descent');await key('f');
+      await action();await phase('launch');await phase('descent');await key('f');
       await phase('flight');await capture('flight');
       await key('e');await phase('landed');await action();await phase('foot');
       await walkUntil('Observer la faune',true);

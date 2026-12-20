@@ -57,9 +57,9 @@ test('one WebGL context spans lunar approach, EVA sampling, retrieval and a norm
       };
       const press = (action = 'interact') => act(s, action, w.ground);
       run(() => s.player.z < 1.6, { ...neutral(), forward: 1 });
-      press(); press(); press();
-      run(() => s.phase === 'orbit');
-      press();
+      press(); press();
+      run(() => s.phase === 'transfer');
+      run(() => s.phase === 'descent');
       const threshold = approachHeight('moon');
       run(() => s.ship.y < threshold*1.14);
       draw();

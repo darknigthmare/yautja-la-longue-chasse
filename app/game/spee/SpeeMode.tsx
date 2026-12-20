@@ -24,7 +24,7 @@ import css from './SpeeMode.module.css';
 const modes={ship:'Vaisseau',pod:'Capsule',drop:'Harnais'};
 const desc={ship:'Vol libre à 42 m minimum · pose manuelle',pod:'Largage à 15 600 m · récupération au treuil',drop:'Saut à 3 600 m · rétropropulsion et treuil'};
 const biomes={forest:'Forêt',desert:'Désert',ice:'Terres polaires',grass:'Prairie',mountain:'Montagne',wetland:'Zone humide'};
-const back:Partial<Record<Phase,string>>={cockpit:'Se lever',orbit:'Regagner le hangar',flight:'Remonter',descent:'Interrompre',landing:'Reprendre le vol',landed:'Décoller',docking:'Annuler',release:'Remonter',recall:'Annuler le rappel',fall:'Extraction directe'};
+const back:Partial<Record<Phase,string>>={cockpit:'Se lever',launch:'Annuler le départ',orbit:'Regagner le hangar',flight:'Remonter',descent:'Interrompre',landing:'Reprendre le vol',landed:'Décoller',docking:'Annuler',release:'Remonter',recall:'Annuler le rappel',fall:'Extraction directe'};
 const coords=({lat,lon}:GeoPoint)=>Math.abs(lat).toFixed(5)+'° '+(lat<0?'S':'N')+'   '+Math.abs(lon).toFixed(5)+'° '+(lon<0?'O':'E');
 const measure=(m:number)=>m>=10000?Math.round(m/1000).toLocaleString('fr-FR')+' km':Math.round(m).toLocaleString('fr-FR')+' m';
 const errorText=(e:unknown)=>e instanceof Error?e.message:'Impossible de démarrer la scène 3D.';
@@ -152,7 +152,7 @@ function Hud({f,game}:View) {
   const sensors=!foot||s.mask;
   const cockpit=p==='cockpit'||flying&&f.firstPerson;
   const transit=['ascent','descent','docking','fall'].includes(p);
-  const aboard=['hangar','cockpit','docking'].includes(p);
+  const aboard=['hangar','cockpit','launch','docking'].includes(p);
   function button(action:Action,key:string,name:string,active?:boolean,disabled=false) {
     return <button data-spee-action={action} aria-pressed={active} disabled={disabled}
       onClick={e=>{game.command(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{name}</button>;
@@ -177,6 +177,8 @@ function Hud({f,game}:View) {
         <div className={css.charge}><meter low={180} optimum={EVA_CAPACITY} min="0" max={EVA_CAPACITY} value={s.supply} aria-label="Réserve EVA"/> EVA {Math.ceil(s.supply/EVA_CAPACITY*100)} %</div>
         <small data-spee-samples={s.samples}>Prélèvements · {s.samples} / 3</small>
       </>}
+      {(p==='cockpit'||p==='launch')&&<small>{f.site.name} · {modes[s.insertion]}</small>}
+      {p==='launch'&&<small>Sortie · {Math.abs(s.ship.z).toFixed(1)} m · ×1</small>}
       {s.reports.length>0&&p==='hangar'&&<small>Rapports déposés · {s.reports.length}</small>}
     </div>
     {crossing&&sensors&&<LevelSurvey f={f}/>}
@@ -216,7 +218,7 @@ function Hud({f,game}:View) {
       {p==='release'&&<small>{f.id==='earth'?desc[s.insertion]:'Largage · '+measure(releaseHeight(f.id,s.insertion))}</small>}
       {foot&&(s.observed||f.pickup!==undefined)&&f.rescue&&!s.auto&&<small>{f.rescue}</small>}
       {foot&&f.rescue&&f.pickup!==undefined&&!s.auto&&<small data-spee-pickup>{f.pickup?'Treuil possible · '+Math.ceil(f.pickupRange)+' m · Cap '+String(f.pickupBearing%360).padStart(3,'0')+'°':'Aucune verticale dégagée à proximité'}</small>}
-      {['winch','board','opening','recall','disembark'].includes(p)&&<progress max={1} value={s.progress}/>}
+      {['launch','winch','board','opening','recall','disembark'].includes(p)&&<progress max={1} value={s.progress}/>}
     </div>
     <div className={css.actions}>
       {(walk||flying)&&button('view','V','Vue')}
@@ -279,10 +281,10 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
       <Preferences f={f} game={game}/>
       <details>
         <summary>Commandes et objectif</summary>
-        <p>Monte par la rampe et assieds-toi aux commandes. Sélectionne une destination en orbite. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
+        <p>Monte par la rampe et assieds-toi aux commandes. Choisis la destination depuis la carte avant le décollage. E au siège ferme la rampe et lance le vol vers la surface. X permet de rentrer tant que la coque dégage la baie. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
         <p>ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder. E pour agir, X pour annuler une manœuvre. En vol, Espace monte et C descend. Sur la carte, utilise les flèches et + ou −.</p>
         <p>R guide vers l’aire de pose. F accélère les transits. E déclenche le largage, le débarquement ou le retour par la rampe. H appelle l’extraction sur terrain dégagé ou depuis la capsule. X interrompt l’approche avant accrochage.</p>
-        <p>Dans Système solaire, sélectionne un monde puis Préparer une mission. E lance le transfert depuis la Terre puis la descente à destination. Hors Terre, le masque reste scellé. R guide vers chaque dépôt et E prélève. Surveille la réserve EVA et ramène les trois échantillons au hangar.</p>
+        <p>Dans Système solaire, sélectionne un monde puis Préparer une mission. Le transfert depuis la Terre et la descente s’enchaînent automatiquement. Hors Terre, le masque reste scellé. R guide vers chaque dépôt et E prélève. Surveille la réserve EVA et ramène les trois échantillons au hangar.</p>
         <p>P active le pisteur sur les sites naturels terrestres. Regarde chaque trace à moins de 7 m et appuie sur E. Termine par une observation et le dépôt au hangar. La thermique et le pisteur partagent le même canal. M retire le masque et coupe les capteurs.</p>
         <p>Larvotto · Une balise sur le tablier, une autre juste dessous. Suis le tracé avec R et utilise E à moins de 2,5 m. F accélère la marche guidée. H sonde les obstacles si le rappel est impossible. R guide vers la zone de récupération une fois les deux relevés terminés.</p>
         <p>Riviera · Rejoins le port Hercule en vaisseau. R guide vers une aire, N change de destination, F accélère le trajet guidé. Après chaque relevé, retourne à la rampe et utilise E pour redécoller localement. Pour suivre le chemin à pied depuis la balise, presse N, puis F pour accélérer. La coque reste au départ. H permet une extraction sur une aire dégagée. X permet de rentrer avant la fin.</p>
@@ -322,7 +324,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
     const fail=(e:unknown)=>{if(live)setError(errorText(e));};
     async function boot() {
       let state=createSpeeState(),problem='';
-      state.siteId=MONACO.id;
+      state.siteId=MONACO.id;state.realtime=true;
       let mapWarning='';
       try {await loadMaps();} catch(e) {mapWarning=errorText(e);}
       try {state=await store.load()??state;} catch(e) {problem=errorText(e);}
@@ -337,7 +339,10 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
     return ()=>{live=false;engine?.dispose();};
   },[]);
   const {f,game}=view??{};
-  return <main className={css.root} data-gamepad-scene-v1="spee" data-spee={f?.planet?'planet':f?.solar?'solar':f?.atlas?'atlas':f?.s.phase??'loading'}>
+  return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId}
+    data-flight-z={f?.s.ship.z} data-altitude={f?.altitude} data-map={f?.mapId}
+    data-camera={f?.firstPerson?'internal':f&&['descent','launch','flight','ascent','transfer'].includes(f.s.phase)?'chase':undefined}
+    data-time-rate={f?.elapsedRate} data-spee={f?.planet?'planet':f?.solar?'solar':f?.atlas?'atlas':f?.s.phase??'loading'}>
     <canvas className={css.canvas} tabIndex={-1} ref={canvas} aria-label="SPEE · Exploration spatiale et planétaire en 3D"/>
     {error||!f||!game?<div className={css.overlay}><div className={css.dialog}>
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>

@@ -1,10 +1,10 @@
-# SPEE 9 · Le vaisseau et son pilote sur Terre
+# SPEE 10 · Le vaisseau et son pilote sur Terre
 
 Le vol libre reprend la même coque de reconnaissance et le même éclaireur masqué que le hangar. La séquence suit le pilote qui quitte son poste, traverse le sas et descend la rampe pour explorer le terrain. Le chasseur conserve sa tenue, ses instruments et ses articulations. Cette sortie n’ajoute ni rite de clan, ni personnage, ni récompense de campagne.
 
 ## La position du vaisseau
 
-Le modèle regarde vers son axe local −Z. Le cap augmente dans le sens horaire depuis le nord. En vol, le pilote sert d’origine au repère tangent. À pied, la coque conserve sa latitude, sa longitude et son cap de stationnement. Sa hauteur vient de `surfaceHeight`, le même modèle de surface que la marche.
+Le modèle regarde vers son axe local −Z. Le cap augmente dans le sens horaire depuis le nord. En vol, le pilote sert d’origine au repère tangent. Quand le pilote se déplace à pied, la coque conserve sa latitude, sa longitude et son cap de stationnement jusqu’au rappel. Sa hauteur vient de `surfaceHeight`, le même modèle de surface que la marche.
 
 `parkedPose` applique à la coque la transformation entre les deux repères tangents WGS84. La translation et la rotation sont calculées en double précision avant le rendu. Le nez reste donc orienté correctement lorsqu’un déplacement traverse un pôle. Le passage entre les longitudes +180° et −180° ne déplace pas le vaisseau. Au-delà de 4 km du pilote, la coque et ses effets sont masqués. Ils retrouvent leur position quand le pilote revient dans ce rayon.
 
@@ -24,7 +24,9 @@ La simulation et le rendu utilisent le même plan de pose, calculé par `landing
 
 À l’atterrissage, la coque rejoint progressivement l’inclinaison du plan. Chaque amortisseur ajuste ensuite son appui au relief local, dans une course de 20 cm de part et d’autre de sa position nominale. La rampe pivote sur le seuil du sas jusqu’à ce que le centre de son extrémité touche le terrain. Sa longueur reste fixe. Au décollage, la suspension se détend et la coque reprend son assiette de vol.
 
-Le pilote garde le torse droit. Pour chaque pas, le jeu distingue le plancher du sas, la rampe et le sol. Il ajuste la hauteur du bassin, la flexion du genou et l’orientation de la semelle en conservant la longueur des jambes et le mouvement du pied qui se lève. L’ombre suit la pente sous le marcheur.
+Pour chaque pas, le jeu distingue le plancher du sas, la rampe et le sol. Il ajuste la hauteur du bassin, la flexion du genou et l’orientation de la semelle en conservant la longueur des jambes et le mouvement du pied qui se lève. L’ombre suit la pente sous le marcheur.
+
+Au bas de la rampe, un pied peut avoir le talon sur le métal et la pointe sur le terrain. Le jeu mesure alors les deux extrémités de la semelle et son milieu. Il incline la botte pour franchir la jonction puis retrouve le plan du sol. En marche et en course, la jambe d’appui compense le déplacement du bassin pendant que l’autre pied quitte le sol. La longueur du pas dépend de la vitesse et de la cadence. Un changement brusque de cap, de vitesse ou de pente peut encore faire glisser le pied.
 
 Le plan des pieds est estimé sur 70 cm. Le contrôle porte sur le centre des appuis et de l’extrémité de la rampe. Un bord de patin ou de rampe peut donc traverser légèrement une bosse entre les points mesurés. Les mesures décrivent le relief du jeu, dont la résolution varie avec les données disponibles sur Terre.
 
@@ -43,6 +45,21 @@ Le pilote est l’éclaireur de reconnaissance déjà présent dans le hangar. �
 La demande de mesure vient de `Expedition.planetAction`. La fenêtre de lecture dure 1,5 s dans la simulation. Les bras du [pilote](../../app/game/spee/PlanetScout.ts) utilisent deux segments fixes et un coude orienté vers l’extérieur. La main droite quitte le hublot du brassard après le contact. Ce mouvement ne modifie ni le cap, ni le temps de trajet, ni la réserve. Le cadran reste lisible par son porteur pendant le camouflage et disparaît de la vue extérieure. La vue à hauteur des yeux utilise un placement adapté au champ de vision. Sur un très petit écran, les commandes tactiles peuvent recouvrir une partie du poignet.
 
 La composition initiale de [`createHunter`](../../app/game/spee/models.ts) reste disponible aux missions locales et au hangar. L’équipement supplémentaire du vol libre isole deux pivots pour la nuque et la plaque. Les renforts de tibia, la semelle, les doigts, le harnais et le boîtier du lecteur sont regroupés par articulation. Les détails de métal brossé suivent les pièces rigides. Leur contraste décroît lorsqu’ils deviennent plus petits qu’un pixel.
+
+## Rappel au treuil
+
+À pied, **H** appelle le vaisseau si la zone permet l’extraction. En cas de repli, le pilote rejoint d’abord le point retenu. La coque quitte ensuite ses appuis et gagne la verticale du pilote. Pendant la manœuvre, **V** alterne entre les deux vues. **H** ou **X** interrompt le rappel. Si le pilote est déjà suspendu, le câble le raccompagne au sol avant que la coque reparte.
+
+| Étape | Repère visible |
+|---|---|
+| Approche | Le pilote consulte son brassard. Avec le masque actif, la ligne et le crochet remplacent le balayage sur l’écran. |
+| Descente du crochet | La caméra extérieure recule pour cadrer la navette et le pilote, puis se rapproche du harnais. Les deux mâchoires se ferment sur l’anneau dorsal et le témoin du brassard confirme la prise. |
+| Remontée | Le pilote serre les deux sangles de poitrine, replie les jambes et garde la tête relevée. En vue subjective, les yeux montent avec le harnais et le joueur conserve la visée. |
+| Transfert | La caméra extérieure rejoint la vue de poursuite dans l’axe du vaisseau. Le poste de pilotage reprend la main pour l’ascension. |
+
+La [simulation du rappel](../../app/game/spee/planetRecall.ts) fournit la position du vaisseau, la longueur de câble et la hauteur du pilote. Le [rendu](../../app/game/spee/PlanetRig.ts) mesure ces distances en mètres dans le repère tangent. En stationnaire, les patins sont à 16 m du sol, le guide du câble à 0,64 m au-dessus des patins et l’anneau à 1,51 m au-dessus des pieds. Le câble se déploie donc sur 15,13 m. Le guide se décale de 40,1 cm vers le dos du pilote pour laisser passer son casque. Le galet de 11,3 cm de rayon tourne selon la longueur dévidée. La prise, les jambes et la caméra dépendent de la position courante, y compris pendant le retour inverse.
+
+Le câble reste tendu et vertical. La dernière prise de vue couvre le passage sous la coque. La tension, le balancement dans le vent et le transfert intérieur du pilote vers le siège ne sont pas simulés. Le cadrage extérieur tient compte du relief. Une façade proche peut encore masquer le treuil.
 
 ## Vision et camouflage
 
@@ -65,3 +82,7 @@ Les sept contrôles de départ vérifient les deux pôles et l’antiméridien, 
 Six contrôles supplémentaires portent sur le mouvement interrompu du masque, le contact de l’index avec le brassard, la lecture en portrait et en paysage, le sprint de côté, le sens de la traînée et la libération des ressources. Le test exige moins de 6 mm entre l’index et le centre du lecteur à l’instant du contact. Pendant 30 images de sprint latéral à 60 Hz, au moins une semelle reste à moins de 5 mm de la surface calculée.
 
 Le contrôle visuel de SPEE 9 sous Chromium et SwiftShader couvre 17 états du rendu isolé en 960 × 540 et 390 × 600, dont les deux vues du brassard, la visière, le camouflage, la course et les deux directions de rentrée. Les prises de vue utilisent le terrain et le modèle du jeu avec un éclairage de contrôle, sans le HUD. Ces vérifications ne mesurent pas la cadence sur un GPU de jeu.
+
+SPEE 10 ajoute six contrôles au fichier, soit 19 au total. À 60 Hz en ligne droite, à 4,2 puis 7,2 m/s, le test avant et arrière limite le déplacement longitudinal d’une semelle en appui à 2 mm entre deux images. Un autre scénario suit les deux extrémités des bottes au débouché de la rampe à 120 Hz. Les autres contrôles suivent le galet, les mâchoires et la prise dorsale en montée et en descente, l’afficheur et le regard en vue subjective, l’approche d’une coque de l’autre côté de l’antiméridien et le cadrage vertical.
+
+Le contrôle visuel du rappel sous Chromium et SwiftShader couvre 21 vues isolées en 960 × 540 et 390 × 600. Il utilise des positions calculées par la simulation de vol à Paris et un éclairage de contrôle. Les gros plans du harnais et le retour inverse servent à contrôler les articulations. Ces images ne vérifient ni l’affichage du HUD ni la présence du bâti réel autour du pilote.

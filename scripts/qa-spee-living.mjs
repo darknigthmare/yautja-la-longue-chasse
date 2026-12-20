@@ -53,8 +53,7 @@ try {
   try {await page.getByText('Prendre les commandes').waitFor();}
   finally {await page.keyboard.up('w');}
   await key('e');await phase('cockpit');
-  await key('e');await phase('orbit');
-  await key('e');await phase('descent');
+  await key('e');await phase('launch');await phase('descent');
   await key('f');await phase('flight');
   await key('e');await phase('landed');
   await key('e');await phase('foot');

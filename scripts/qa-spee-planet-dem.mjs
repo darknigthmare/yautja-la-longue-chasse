@@ -16,7 +16,7 @@ const {outputFiles}=await build({
     const root=createRoot(document.getElementById('qa'));
     let id=0;
     window.panel=(locked=false)=>root.render(<main className={css.root}><div className={css.overlay}>
-      <section className={css.dialog}><PlanetDemPanel key={++id} locked={locked}/></section>
+      <section className={css.dialog}><PlanetDemPanel key={++id} locked={locked} position={p}/></section>
     </div></main>);
     const p={lat:24.3,lon:9.5,agl:12,onFoot:false,landing:false};
     window.tick=()=>{
@@ -50,7 +50,7 @@ try {
     return canvas.toDataURL();
   });
   const image=Buffer.from(dataURL.split(',')[1],'base64');
-  const prefix='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/';
+  const prefix='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
   let unavailable=false;
   await page.route('**/*',route=>{
     if(!route.request().url().startsWith(prefix))return route.abort();
@@ -66,6 +66,7 @@ try {
   await page.addScriptTag({content:file('.js')});
   const get=id=>page.getByTestId('planet-dem-'+id);
   await get('toggle').tap();
+  assert.match(await get('hgt-name').innerText(),/N24E009.hgt/);
   const base=await page.evaluate(()=>window.tick());
   assert.equal(base.detail,null);
   const hgt=Buffer.alloc(1201*1201*2);
@@ -82,28 +83,49 @@ try {
   await page.getByRole('alert').waitFor({state:'detached'});
   assert.equal(requests.length,0);
   await get('online').tap();
-  await page.waitForFunction(()=>window.tick().status.tiles===4);
-  assert.equal(requests.length,4);
+  await page.waitForFunction(()=>window.tick().status.tiles===12);
+  assert.equal(requests.length,12);
+  assert.deepEqual((await page.evaluate(()=>window.tick())).status.levels,[9,12,14]);
   assert.ok(requests.every(url=>url.startsWith(prefix)));
   assert.equal((await page.evaluate(()=>window.tick())).height,987);
   await get('clear').tap();
   const online=await page.evaluate(()=>window.tick());
   assert.equal(online.height,987.5);
   assert.equal(online.detail.source,'Mapzen');
-  await get('online').tap();
+  await get('png-toggle').tap();
+  assert.match(await get('xyz-names').innerText(),/14\/8624\/7051.png/);
+  await mkdir(join(dir,'14','8624'),{recursive:true});
+  await writeFile(join(dir,'14','8624','7051.png'),image);
+  await get('png-files').setInputFiles(dir);
+  await page.waitForFunction(()=>window.tick().detail?.source==='Terrarium local');
+  assert.equal((await page.evaluate(()=>window.tick())).height,987.5);
+  assert.equal(await get('online').getAttribute('aria-pressed'),'false');
+  assert.ok(await get('online').isDisabled());
+  await get('png-single').setInputFiles({name:'invalid.png',mimeType:'image/png',buffer:image});
+  await page.getByRole('alert').waitFor();
+  assert.equal((await page.evaluate(()=>window.tick())).height,987.5);
+  await get('png-single').setInputFiles({name:'14-8624-7051.png',mimeType:'image/png',buffer:image});
+  await page.getByRole('alert').waitFor({state:'detached'});
+  await page.waitForFunction(()=>window.tick().detail?.source==='Terrarium local');
+  await get('png-clear').tap();
   assert.equal((await page.evaluate(()=>window.tick())).height,base.height);
+  assert.equal(requests.length,12);
   unavailable=true;
   await get('online').tap();
   await page.waitForFunction(()=>window.tick().status.networkErrors===4);
   assert.equal((await page.evaluate(()=>window.tick())).height,base.height);
-  assert.equal(requests.length,8);
+  assert.equal(requests.length,16);
   await get('online').tap();
   await page.evaluate(()=>window.panel(true));
   await get('toggle').tap();
   assert.ok(await get('single').isDisabled());
+  await get('png-toggle').tap();
+  assert.ok(await get('png-files').isDisabled());
+  assert.ok(await get('png-single').isDisabled());
   assert.ok(await get('online').isDisabled());
   await page.evaluate(()=>window.panel());
   await get('toggle').tap();
+  await get('png-toggle').tap();
   const output=process.env.SPEE_QA_CAPTURE;
   if(output)await mkdir(output,{recursive:true});
   for(const [width,height] of [[390,844],[1280,720]]){
@@ -113,7 +135,7 @@ try {
   }
   await page.evaluate(()=>window.closeDEM());
   assert.deepEqual(errors,[]);
-  console.log('HGT 987 m, quatre tuiles PNG simulées à 987,5 m, repli HTTP 403 et PNG tronqués. Aucun réseau externe.');
+  console.log('HGT 987 m, PNG locaux 987,5 m, z9/12/14 simulés, repli HTTP 403 et PNG tronqués. Aucun réseau externe.');
 }finally{
   await browser.close();
   await rm(dir,{recursive:true,force:true});

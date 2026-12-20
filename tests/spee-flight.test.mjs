@@ -59,14 +59,14 @@ function journey() {
   return { s, check, press, run, waitFor };
 }
 
-function launch({ s, check, press, run }) {
+function launch({ s, check, press, run, waitFor }) {
   press('interact', 'hangar');
   run(240, forward);
   check('hangar');
   assert.ok(s.player.y > 0, 'Reached the raised cockpit via the ramp');
   press('interact', 'cockpit');
-  press('interact', 'orbit');
-  press('interact', 'descent');
+  press('interact', 'launch');
+  waitFor('descent');
   assert.ok(s.ship.y >= 100_000);
 }
 
@@ -302,7 +302,8 @@ test('Free coordinates use the land mask, round trip by ID and preserve the land
   s.siteId=site.id;
   const terrain=createTerrain(site);
   for(let i=0;i<240;i++)step(s,{...neutral(),forward:1});
-  for(let i=0;i<3;i++)act(s,'interact',terrain);
+  for(let i=0;i<2;i++)act(s,'interact',terrain);
+  for(let i=0;i<500&&s.phase==='launch';i++)step(s,neutral(),terrain);
   for(let i=0;i<1000&&s.phase==='descent';i++)step(s,neutral(),terrain);
   act(s,'interact',terrain);
   for(let i=0;i<600&&s.phase==='landing';i++)step(s,neutral(),terrain);
@@ -341,7 +342,8 @@ test('Sahara insertion keeps planetary ground and habitat, with separate identif
   }
   const s=createSpeeState();s.siteId=site.id;
   for(let i=0;i<240;i++)step(s,{...neutral(),forward:1});
-  for(let i=0;i<3;i++)act(s,'interact',terrain);
+  for(let i=0;i<2;i++)act(s,'interact',terrain);
+  for(let i=0;i<500&&s.phase==='launch';i++)step(s,neutral(),terrain);
   for(let i=0;i<1000&&s.phase==='descent';i++)step(s,neutral(),terrain);
   act(s,'interact',terrain);
   for(let i=0;i<600&&s.phase==='landing';i++)step(s,neutral(),terrain);

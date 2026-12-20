@@ -80,7 +80,7 @@ function circuit(){
     assert.equal(s.waypoint,0);
   }
   wait(()=>canInteract(s,ground),{forward:1});
-  press();press();press();press('fast');
+  press();press();wait(()=>s.phase==='descent');press('fast');
   wait(()=>s.phase==='flight');
   return {s,tick,wait,press,restore,observe,board,finish};
 }

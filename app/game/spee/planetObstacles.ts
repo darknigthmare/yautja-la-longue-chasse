@@ -52,12 +52,20 @@ function at(data:Survey,streamed=false){
   return next;
 }
 
-export function citySurveys(lat:number,lon:number,margin:number) {
+// Rendering can prepare a survey over many frames. Physics may ask for
+// walls immediately, without forcing any road or graphics work.
+export function cityIndexes(lat:number,lon:number,margin:number) {
   lon=wrapLongitude(lon);
   const hits:CitySurvey[]=[];
   for(const d of localRegions.values())if(near(d,lat,lon,margin))hits.push(at(d));
   for(const d of surveys)if(near(d,lat,lon,margin))hits.push(at(d));
   for(const d of streamedRegions.values())if(near(d,lat,lon,margin))hits.push(at(d,true));
+  return hits;
+}
+
+export function citySurveys(lat:number,lon:number,margin:number) {
+  const hits=cityIndexes(lat,lon,margin);
+  for(const survey of hits)while(!survey.ready)survey.advance();
   return hits;
 }
 
@@ -106,8 +114,8 @@ function prepare(data:Survey,streamed:boolean) {
       }
     }
   }
-  for(const record of data.buildings){
-    if(record.ring.length<3||record.height<=0)continue;
+  function outline(record:Outline) {
+    if(record.ring.length<3||record.height<=0)return;
     const feature:Feature={x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity,record};
     for(const point of record.ring){
       const {x,z}=project(point);
@@ -117,16 +125,60 @@ function prepare(data:Survey,streamed:boolean) {
     if(streamed){
       let lat=0,lon=0;
       for(const point of record.ring){lat+=point[1];lon+=point[0];}
-      if(permanentDistrict(lat/record.ring.length,lon/record.ring.length))continue;
+      if(permanentDistrict(lat/record.ring.length,lon/record.ring.length))return;
     }
-    assign(feature,feature);
+    return feature;
   }
-  function street({width,kind,line}:Road) {
+  // An immediate arrival may precede the rendering queue. Narrow the raw
+  // survey to a generous window, then use the exact same projected walls
+  // and courtyard tests as the completed index. The 256 m overlap covers
+  // a 96 m centre shift, a 32 m probe and projection drift on small charts.
+  let probe:{x:number;z:number;walls:Feature[]}|undefined;
+  function nearbyWalls(x:number,z:number,latitude:number,longitude:number){
+    if(probe&&Math.hypot(probe.x-x,probe.z-z)<=96)return probe.walls;
+    const dy=256/110000,dx=dy/Math.cos((Math.max(Math.abs(s),Math.abs(n))+dy)*rad);
+    const lng=lon+wrapLongitude(longitude-lon);
+    const walls:Feature[]=[];
+    for(const record of data.buildings){
+      let west=true,east=true,south=true,north=true;
+      for(let i=0;i<record.ring.length;i++){
+        const point=record.ring[i];
+        if(point[0]>=lng-dx)west=false;
+        if(point[0]<=lng+dx)east=false;
+        if(point[1]>=latitude-dy)south=false;
+        if(point[1]<=latitude+dy)north=false;
+        if(!(west||east||south||north))break;
+      }
+      if(west||east||south||north)continue;
+      const feature=outline(record);
+      if(feature)walls.push(feature);
+    }
+    probe={x,z,walls};
+    return walls;
+  }
+  let wallsReady=false,ready=false;
+  function* index() {
+    let count=0;
+    for(const record of data.buildings){
+      if(++count===96){yield;count=0;}
+      const feature=outline(record);
+      if(!feature)continue;
+      assign(feature,feature);
+    }
+    wallsReady=true;probe=undefined;
+    for(const record of data.roads)yield* street(record);
+    ready=true;
+  }
+  const task=index();
+  function advance(){task.next();}
+  let segments=0;
+  function* street({width,kind,line}:Road) {
     if(line.length<2||width<=0)return;
     let a=project(line[0]),offset=0;
     let previous:RoadPiece|undefined;
     const radius=width*.5+(paths.has(kind)?0:Math.min(.95,width*.15));
     for(let i=1;i<line.length;i++){
+      if(++segments===128){yield;segments=0;}
       const b=project(line[i]),length=Math.hypot(b.x-a.x,b.z-a.z);
       if(length<.01)continue;
       if(streamed&&permanentDistrict((line[i-1][1]+line[i][1])/2,(line[i-1][0]+line[i][0])/2)){
@@ -147,7 +199,6 @@ function prepare(data:Survey,streamed:boolean) {
       offset+=length;a=b;previous=piece;
     }
   }
-  for(const record of data.roads)street(record);
   function building(f:Feature) {
     const revision=hasPlanetDEM()?planetDemRevision():-1;
     if(f.projected&&f.revision===revision)return f.projected;
@@ -160,29 +211,34 @@ function prepare(data:Survey,streamed:boolean) {
     f.revision=revision;
     return f.projected={id,height,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
   }
-  function roof(x:number,z:number,radius:number) {
+  function roof(x:number,z:number,radius:number,latitude?:number,longitude?:number):number|null {
     let high:number|null=null;
-    if(radius>side*2){
-      for(const cell of cells.values())for(const f of cell.buildings){
+    function inspect(walls:Feature[]){
+      for(const f of walls){
+        if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
         const b=building(f);
         if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
       }
+    }
+    if(!wallsReady&&radius<=32&&e-w<.25&&n-s<.25&&latitude!==undefined&&longitude!==undefined&&Math.abs(latitude)<84){
+      inspect(nearbyWalls(x,z,latitude,longitude));
+      return high;
+    }
+    while(!wallsReady)advance();
+    if(radius>side*2){
+      for(const cell of cells.values())inspect(cell.buildings);
       return high;
     }
     for(let i=Math.floor((x-radius)/side);i<=Math.floor((x+radius)/side);i++) {
       for(let j=Math.floor((z-radius)/side);j<=Math.floor((z+radius)/side);j++) {
         const bin=bins.get(i+j*65536);
-        if(!bin)continue;
-        for(const f of bin.walls) {
-          if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
-          const b=building(f);
-          if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
-        }
+        if(bin)inspect(bin.walls);
       }
     }
     return high;
   }
   function paved(x:number,z:number) {
+    while(!ready)advance();
     const bin=bins.get(key(x,z));
     if(!bin)return false;
     for(const {a,b,length,radius} of bin.roads) {
@@ -193,6 +249,7 @@ function prepare(data:Survey,streamed:boolean) {
     return roof(x,z,.65)!==null;
   }
   const result={id:data.id,lat,lon,locate,building,cells,roof,paved,installed:localRegions.size,
+    advance,get ready(){return ready;},
     release:()=>{if(surveysByData.get(data)===result)surveysByData.delete(data);}};
   return result;
 }
@@ -204,16 +261,16 @@ export type CitySurvey=ReturnType<typeof prepare>;
 export function cityRoof(lat:number,lon:number,radius=0):number|null {
   if(!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(radius)||radius<0)throw new RangeError('Sonde urbaine invalide');
   let high:number|null=null;
-  for(const d of citySurveys(lat,lon,radius+1)){
+  for(const d of cityIndexes(lat,lon,radius+1)){
     const {x,z}=d.locate(lat,lon);
-    const roof=d.roof(x,z,radius);
+    const roof=d.roof(x,z,radius,lat,lon);
     if(roof!==null&&(high===null||high<roof))high=roof;
   }
   return high;
 }
 
-export function cityPaving(lat:number,lon:number) {
-  for(const d of citySurveys(lat,lon,24)){
+export function cityPaving(lat:number,lon:number,nearby=citySurveys(lat,lon,24)) {
+  for(const d of nearby){
     const {x,z}=d.locate(lat,lon);
     if(d.paved(x,z))return true;
   }

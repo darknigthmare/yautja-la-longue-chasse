@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {createHunter, Panels} from './models';
-import type {PlanetFrame} from './planetFrame';
+import {WINCH_GRIP, WINCH_LINE, type PlanetFrame} from './planetFrame';
 
 const {smoothstep,clamp,damp}=T.MathUtils;
 const {sin,cos}=Math;
@@ -8,6 +8,7 @@ const iron=0x30414d,slate=0x18272e,black=0x07121b,copper=0xaf7447,brass=0xc4915a
 const down=new T.Vector3(0,-1,0);
 const screenX=-.164,screenY=-.15;
 const fingertip=.512;
+export const gripOffset=.401;
 
 // Detail is batched into the existing per-joint geometry at construction.
 function fieldKit(side:number,hand:Panels,shin:Panels,boot:Panels) {
@@ -55,7 +56,7 @@ function fieldKit(side:number,hand:Panels,shin:Panels,boot:Panels) {
 
 function wristDisplay(){
   const glass=new T.ShaderMaterial({
-    uniforms:{clock:{value:0},energy:{value:1},reading:{value:0},heat:{value:false},enabled:{value:true}},
+    uniforms:{clock:{value:0},energy:{value:1},reading:{value:0},lineTravel:{value:-1},latched:{value:false},heat:{value:false},enabled:{value:true}},
     vertexShader:`
       varying vec2 p;
       void main(){
@@ -65,7 +66,8 @@ function wristDisplay(){
     fragmentShader:`
       varying vec2 p;
       uniform float clock,energy,reading;
-      uniform bool heat,enabled;
+      uniform bool heat,enabled,latched;
+      uniform float lineTravel;
       float line(float d,float w){return 1.-smoothstep(w,w+max(.012,fwidth(d)),abs(d));}
       void main(){
         vec3 aqua=heat?vec3(1.,.51,.069):vec3(.21,.98,.78);
@@ -78,9 +80,22 @@ function wristDisplay(){
           float tick=step(.49,fract(theta*4.45634));
           float sweep=fract(theta*.159155-clock*(.16+reading*.45));
           ink+=aqua*(.5*line(r-.81,.018)+(.15+.65*tick)*line(r-.708,.027));
-          ink+=aqua*line(r-.44,.009)*.31;
-          ink+=(.17+reading)*aqua*pow(1.-sweep,3.)*step(r,.677);
-          ink+=amber*(line(r-.127,.023)+line(r-.258,.055)*step(.813,cos(theta*3.)));
+          if(lineTravel>=0.){
+            vec3 state=latched?aqua:amber;
+            float hook=.371-.73*lineTravel;
+            ink+=aqua*line(q.y-.45,.027)*step(abs(q.x),.34);
+            ink+=state*(line(q.x,.018)*step(q.y,.43)*step(hook,q.y)
+              +line(length(q-vec2(0.,hook))-.091,.031));
+            ink+=state*line(q.y+.5,.039)*step(abs(q.x),latched?.285:.137);
+            for(int i=0;i<2;i++){
+              float chevron=abs(q.x)-.316;
+              ink+=state*line(q.y+abs(chevron)*.74-.017+.17*float(i),.023)*step(abs(chevron),.098);
+            }
+          }else{
+            ink+=aqua*line(r-.44,.009)*.31;
+            ink+=(.17+reading)*aqua*pow(1.-sweep,3.)*step(r,.677);
+            ink+=amber*(line(r-.127,.023)+line(r-.258,.055)*step(.813,cos(theta*3.)));
+          }
           if(p.x>.522&&p.x<1.375){
             float bar=clamp((p.y+.78)/1.56,0.,1.);
             ink+=mix(aqua,amber,1.-step(.25,energy))*step(abs(p.y),.78)*
@@ -100,6 +115,14 @@ function wristDisplay(){
 }
 
 function harness(body:Panels){
+  // The lifting eye sits behind the helmet and remains part of the suit.
+  body.add(new T.TorusGeometry(.074,.022,6,12),brass,0,WINCH_GRIP-.965,gripOffset);
+  for(const s of [-1,1]){
+    body.beam(iron,[s*.18,.28,.293],[s*.036,.5,.386],.05);
+    body.beam(brass,[s*.19,.68,.181],[s*.036,.5,.373],.028);
+    body.beam(black,[s*.145,.465,-.275],[s*.205,.539,-.275],.047);
+    body.beam(brass,[s*.145,.465,-.306],[s*.205,.539,-.306],.018);
+  }
   body.box(iron,0,.209,-.215,.264,.196,.037);
   body.box(black,0,.206,-.242,.185,.092,.032);
   for(let i=0;i<3;i++)body.box(silver,0,.179+.028*i,-.26,.152,.014,.006);
@@ -236,11 +259,17 @@ export class PlanetScout {
     hinge.position.y=.169+.074*this.lift;
     hinge.position.z=-.048*sin(Math.PI*this.lift);
     const hand=smoothstep(this.release,0,.16)*(1-smoothstep(this.release,.47,.74));
-    const scanning=!!f.scan&&mask;
+    const recovery=f.recall;
+    const lifted=recovery?.lift??0;
+    const line=recovery?clamp(recovery.cable/WINCH_LINE,0,1):-1;
+    const locked=lifted>0||line>=.999;
+    const brace=lifted>0?1:smoothstep(line,.79,1);
+    const command=recovery&&recovery.phase!=='relocate'&&recovery.phase!=='park';
+    const scanning=(!!f.scan||!!command)&&mask;
     this.scanTime=scanning&&!this.active?0:this.scanTime+dt;
     this.active=scanning;
     this.read=damp(this.read,scanning?1:0,scanning?16:10,dt);
-    const read=this.read*(1-hand);
+    const read=this.read*(1-hand)*(1-brace);
     const reach=read*smoothstep(this.scanTime,.055,.31)*(1-smoothstep(this.scanTime,.54,.88));
     const tapDown=smoothstep(this.scanTime,.23,.39)*(1-smoothstep(this.scanTime,.46,.74));
     const motion=smoothstep(f.speed,0,4.2),run=smoothstep(f.speed,4.2,7.2);
@@ -259,10 +288,27 @@ export class PlanetScout {
       touch(this.right,this.glove,displayCentre.clone().addScaledVector(tap,.126*(1-tapDown)),tapPole,reach);
     }
     if(hand>0)touch(this.right,this.glove,new T.Vector3(.261,1,-.038),visorPole,hand);
+    if(brace>0){
+      const body=this.scout.children[0];
+      const rise=smoothstep(lifted,0,.68);
+      body.rotation.x*=1-brace;
+      neck.rotation.x+=.295*brace;
+      for(const [shoulder,elbow,s] of [[this.left,this.wrist,-1],[this.right,this.glove,1]] as const) {
+        touch(shoulder,elbow,new T.Vector3(s*.179,.51,-.326),new T.Vector3(s*.52,-1,-.23),brace);
+        if(!rise)continue;
+        // The leg chains hang freely from the load-bearing harness.
+        const sway=.062*sin(3.2*f.time+.83*s);
+        body.getObjectByName('hip'+s)!.rotation.set(rise*(.286+.094*s+sway),0,s*.088*rise);
+        body.getObjectByName('knee'+s)!.rotation.x=-rise*(.615+.1*s+sway);
+        body.getObjectByName('ankle'+s)!.rotation.set(rise*(.13+.036*s),0,0);
+      }
+    }
 
     const u=display.material.uniforms;
     u.energy.value=clamp((f.charge??100)/100,0,1);
     u.enabled.value=mask;
+    u.lineTravel.value=command?line:-1;
+    u.latched.value=locked;
     u.heat.value=f.thermal;
     u.reading.value=read;
     u.clock.value=f.time%1000;
@@ -279,13 +325,15 @@ export class PlanetScout {
     const width=Math.min(1,camera.aspect);
     const centre=new T.Vector3(-width*(.32-.15*read)-.016*step,
       -.39+.246*read+swing,-(.468+.099*read)/scale);
+    centre.lerp(new T.Vector3(-.263*width,-.238,-.565/scale),brace);
     this.arm.quaternion.copy(subjectiveRotation);
     this.arm.rotateY(.024*breath+.094*step*(1-read));
     this.arm.position.set(screenX,screenY,0).applyQuaternion(this.arm.quaternion).negate().add(centre);
     const tip=this.index.position;
     tip.set(.35*width,-.424-swing,-.502/scale)
       .lerp(centre.addScaledVector(new T.Vector3(-1,0,0).applyQuaternion(this.arm.quaternion),.053*(1-tapDown)),reach)
-      .lerp(new T.Vector3(.153*width,.077,-.224),hand);
+      .lerp(new T.Vector3(.153*width,.077,-.224),hand)
+      .lerp(new T.Vector3(.142*width,-.226,-.47/scale),brace);
     this.index.quaternion.copy(subjectiveTouch);
     this.index.position.addScaledVector(subjectiveTip,-fingertip);
   }

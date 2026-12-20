@@ -114,8 +114,7 @@ try {
   await key('e');await phase('hangar');
   await walkUntil(()=>page.getByText('Prendre les commandes').waitFor());
   await key('e');await phase('cockpit');
-  await key('e');await phase('orbit');
-  await key('e');await phase('descent');await key('f');await phase('flight');
+  await key('e');await phase('launch');await phase('descent');await key('f');await phase('flight');
   await capture('08-Vol-local');
   await key('e');await phase('landed');
   await key('e');await phase('foot');

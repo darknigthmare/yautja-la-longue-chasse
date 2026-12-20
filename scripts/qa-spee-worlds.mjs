@@ -60,8 +60,7 @@ try {
   await key('e');await wait('hangar');
   await page.getByRole('button',{name:'Son',exact:true}).click();
   await walk('Prendre les commandes');
-  await key('e');await wait('cockpit');await key('e');await wait('orbit');
-  await key('e');await wait('transfer');
+  await key('e');await wait('cockpit');await key('e');await wait('launch');await wait('transfer');
   await page.waitForTimeout(2500);await capture('Transit');
   if(!mars){
     await key('Escape');await page.getByRole('dialog').waitFor();
@@ -69,9 +68,8 @@ try {
     await page.getByText('Reprendre · Transit interplanétaire').waitFor();
     await key('e');await wait('transfer');
   }
-  await key('f');await wait('orbit');
-  await capture('Orbite');
-  await key('e');await wait('descent');await key('f');
+  await key('f');await wait('descent');
+  await capture('Orbite');await key('f');
   if(!mars){
     await wait('flight');await capture('Vol');
     await key('e');await wait('landed');await key('e');await wait('disembark');

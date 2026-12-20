@@ -3,34 +3,43 @@ import { surfacePoint, surfaceBiome } from './planetSurface.ts';
 import { planetDemRevision } from './planetDEM.ts';
 import { cityDistrict, cityRoof } from './planetObstacles.ts';
 import type { Site } from './geo.ts';
+import { lifeCycle, wolfSlot, youngSlot, type LifeCycle, type Rescue } from './planetLife.ts';
 import { weather } from './weather.ts';
 import type { PlanetFrame } from './planetFrame.ts';
 
-export const speciesNames={deer:'Cerf',ibex:'Bouquetin',gazelle:'Gazelle',reindeer:'Renne',boar:'Sanglier'};
+export const speciesNames={deer:'Cerf',ibex:'Bouquetin',gazelle:'Gazelle',reindeer:'Renne',boar:'Sanglier',wolf:'Loup'};
 export type EarthSpecies=keyof typeof speciesNames;
 type Fix=LatLon & {
   id:string;species:EarthSpecies;altitude:number;heading:number;distance:number;
 };
 export type EarthAnimal=Fix & {
-  state:'rest'|'graze'|'walk'|'alert'|'flee';scale:number;speed:number;
+  state:'rest'|'graze'|'walk'|'alert'|'flee'|'stalk'|'chase'|'feed'|'display';
+  scale:number;speed:number;juvenile?:boolean;preyId?:string;motherId?:string;forage?:number;
 };
-export type EarthTrack=Fix & {age:number;strength:number;left:boolean};
+export type EarthTrack=Fix & {age:number;strength:number;left:boolean;scale?:number};
 export type EcologyFrame={animals:EarthAnimal[];tracks:EarthTrack[]};
 export type EcologySight={kind:'animal';target:EarthAnimal}|{kind:'track';target:EarthTrack};
 
 const TAU=Math.PI*2,DAY=86400,LEVEL=17;
 const seasonLength=365.2422;
-const seconds=(jd:number)=>(jd-2451545)*DAY;
+function seconds(jd:number) {
+  // Julian binary64 rounding can be a few tens of microseconds either
+  // side of midnight or of an integer-second footprint boundary.
+  const value=(jd-2451545)*DAY,whole=Math.round(value);
+  return Math.abs(value-whole)<.00005?whole:value;
+}
 const clamp=(t:number)=>Math.min(1,Math.max(0,t));
 const ease=(t:number)=>t*t*(3-2*t);
 const head=(east:number,north:number)=>(Math.atan2(east,north)+TAU)%TAU;
 const speciesRange={ibex:25,reindeer:43,gazelle:32,deer:21,boar:14};
-const torso={deer:.87,reindeer:.9,gazelle:.68,boar:.52,ibex:.67};
-const speciesPace={ibex:8,reindeer:10,gazelle:12,deer:10,boar:7};
+const torso={deer:.87,reindeer:.9,gazelle:.68,boar:.52,ibex:.67,wolf:.61};
+const speciesPace={ibex:8,reindeer:10,gazelle:12,deer:10,boar:7,wolf:11};
 type Band=Site & {
-  species:EarthSpecies;size:number;clock:number;angle:number;
+  species:Exclude<EarthSpecies,'wolf'>;size:number;clock:number;angle:number;
+  route?:{calving:boolean;camps:Offset[];out:number;back:number;hour:number};wolf?:boolean;
   radius:number;range:number;life:number;
 };
+type Group=Band & {cycle:LifeCycle};
 type Offset={x:number;y:number};
 type Print=Offset & {at:number;heading:number;left:boolean;life:number};
 type Alarm=Offset & {id:string;at:number;dx:number;dy:number};
@@ -42,23 +51,42 @@ export const FINNMARK=[
   {lat:69.005,lon:23.580},{lat:69.067,lon:23.595},{lat:69.135,lon:23.574},
   {lat:69.200,lon:23.598},{lat:69.256,lon:23.577},
 ] as const;
-const winter=cubeTile(FINNMARK[0],LEVEL);
-const migrants:Band={...FINNMARK[0],id:[winter.face,winter.x,winter.y].join('-'),
-  name:'Finnmark',altitude:400,biome:'grass',fictional:false,
-  species:'reindeer',size:8,range:1,clock:.18,angle:.6,life:180,radius:105};
-const camps=FINNMARK.map(stop=>{
-  const line=inverseGeo(migrants,stop);
-  return {x:Math.sin(line.heading)*line.metres,y:Math.cos(line.heading)*line.metres};
-});
+// An independent, fictional northern Alaska route. The two migrations use
+// different dates, hours and family structures but share geodesic projection.
+export const YUKON_FLATS=[
+  {lat:66.73,lon:-145.9},{lat:66.786,lon:-145.885},{lat:66.839,lon:-145.906},
+  {lat:66.899,lon:-145.882},{lat:66.956,lon:-145.903},
+] as const;
+
+type Migration=Omit<NonNullable<Band['route']>,'camps'>;
+function migration(stops:readonly LatLon[],group:Pick<Band,'name'|'size'|'altitude'|'wolf'>,calendar:Migration):Band{
+  const home=stops[0],winter=cubeTile(home,LEVEL);
+  const camps=stops.map(stop=>{
+    const line=inverseGeo(home,stop);
+    return {x:Math.sin(line.heading)*line.metres,y:Math.cos(line.heading)*line.metres};
+  });
+  return {...home,id:[winter.face,winter.x,winter.y].join('-'),
+    ...group,biome:'grass',fictional:false,
+    species:'reindeer',range:1,clock:.18,angle:.6,life:180,radius:105,
+    route:{...calendar,camps}};
+}
+const migrants=migration(FINNMARK,{name:'Finnmark',altitude:400,size:8},
+  {out:18,back:21,hour:4,calving:false});
+const alaska=migration(YUKON_FLATS,{name:'Yukon Flats',altitude:118,size:5,wolf:true},
+  {out:26,back:14,hour:16,calving:true});
+const routes=[migrants,alaska];
+const stationary={x:0,y:0,stride:0};
 
 // The camps and start times are UTC. Daily stops avoid a slow unbroken
 // drift from April through September. Spring and autumn retrace the same path.
-function transit(t:number){
+function transit(band:Band,t:number){
+  if(!band.route)return stationary;
+  const {camps,out,back:homeward,hour}=band.route;
   const ms=946728000000+1000*t;
   const year=new Date(ms).getUTCFullYear();
-  const back=Date.UTC(year,8,21,4);
+  const back=Date.UTC(year,8,homeward,hour);
   const northbound=ms<back;
-  const day=(ms-(northbound?Date.UTC(year,3,18,4):back))/86400000;
+  const day=(ms-(northbound?Date.UTC(year,3,out,hour):back))/86400000;
   const stage=Math.floor(day);
   if(stage<0)return {...camps[0],stride:0};
   if(stage>=4)return {...camps[northbound?4:0],stride:0};
@@ -68,11 +96,16 @@ function transit(t:number){
 }
 
 export function finnmarkCentre(jd:number):LatLon {
-  return project(migrants,transit(seconds(jd)));
+  return project(migrants,transit(migrants,seconds(jd)));
+}
+
+export function yukonCentre(jd:number):LatLon {
+  return project(alaska,transit(alaska,seconds(jd)));
 }
 
 function inRange(a:Alarm){
-  const o=a.id.startsWith(migrants.id+'-')?transit(a.at):camps[0];
+  const route=routes.find(b=>a.id.startsWith(b.id+'-'));
+  const o=route?transit(route,a.at):stationary;
   return Math.hypot(a.x-o.x,a.y-o.y)<=106&&Math.hypot(a.x+a.dx-o.x,a.y+a.dy-o.y)<=106;
 }
 
@@ -86,7 +119,8 @@ function random(seed:number) {
 
 function habitat(tile:CubeTile):Band|null {
   const {face,x,y}=tile;
-  if(face===winter.face&&x===winter.x&&y===winter.y)return null;
+  const id=[face,x,y].join('-');
+  if(routes.some(b=>id===b.id))return null;
   const seed=Math.imul(face+1,0x443f39ab)^Math.imul(x,0x595c217d)^Math.imul(y,0x74d07a35);
   const density=random(seed);
   if(density>.39)return null;
@@ -100,7 +134,9 @@ function habitat(tile:CubeTile):Band|null {
   if(biome==='ice'||biome==='ocean'||density>(biome==='desert'?.21:biome==='mountain'?.27:.39))return null;
   const radius=Math.min(105,h.shore-2);
   return {...p,species,radius,altitude:h.height,biome,fictional:false,name:speciesNames[species],
-    id:[face,x,y].join('-'),size:2+Math.floor(random(seed+4)*3),
+    wolf:p.lat>44&&(p.lon< -54||p.lon>5)&&radius>100&&
+      (species==='deer'||species==='reindeer')&&random(seed+7)<.037,
+    id,size:2+Math.floor(random(seed+4)*3),
     range:Math.min(1,radius/(speciesRange[species]+37)),angle:TAU*random(seed+5),
     clock:random(seed+6),life:h.shore<60?48:biome==='wetland'?60:biome==='desert'?95:180};
 }
@@ -144,23 +180,80 @@ function routine(b:Band,i:number,t:number):Move {
   const c=Math.cos(b.angle),s=Math.sin(b.angle);
   const x=(along*c-side*s+9*noon)*b.range,y=(along*s+side*c)*b.range;
   const state=u<duration?'walk':active<-.3?'rest':'graze';
-  if(b===migrants){
-    const path=transit(t),graze=1-path.stride;
+  if(b.route){
+    const path=transit(b,t),graze=1-path.stride;
     return {x:path.x+x*graze+lane*path.stride,
       y:path.y+y*graze+(i%2?1:-1)*path.stride*3,state:path.stride>.1?'walk':state};
   }
   return {x,y:y+speciesRange[b.species]*towardsNorth*b.range,state};
 }
 
+// Recruitment and predation share one clock. The wolf follows the same
+// member before the sprint, at contact and while leaving a trail. Positions
+// depend on the date of the print, never on a render-frame integration step.
+function behaviour(b:Group,i:number,t:number):Move {
+  const life=b.cycle,wolf=i===wolfSlot,young=i===youngSlot;
+  const age=t-life.chase;
+  const targetIsYoung=life.target===life.id;
+  const source=(n:number,time:number):Move=>{
+    if(n===youngSlot){
+      const dam=routine(b,0,time);
+      return {...dam,y:dam.y-2.25*b.range};
+    }
+    const p=routine(b,n,time);
+    if(p.state==='graze'&&life.forage<.18)p.state='rest';
+    if(n===1&&life.display&&(p.state==='graze'||p.state==='rest'))p.state='display';
+    return p;
+  };
+  if(!wolf&&(age<0||age>=130||life.aborted<=life.chase))return source(i,t);
+  const target=targetIsYoung?youngSlot:0;
+  const angle=b.route?0:b.angle;
+  const dx=Math.cos(angle),dy=Math.sin(angle);
+  const shift=(p:Move,d:number,state:EarthAnimal['state']):Move=>({x:p.x+d*dx,y:p.y+d*dy,state});
+  const blend=(a:Move,c:Move,f:number):Move=>({x:a.x+(c.x-a.x)*f,y:a.y+(c.y-a.y)*f,state:'walk'});
+  const patrol=()=>{
+    const leader=source(0,t);
+    return shift(leader,-43,leader.state==='walk'?'walk':'alert');
+  };
+  if(wolf&&age< -30)return patrol();
+  if(wolf&&life.aborted<=t){
+    const until=t-life.aborted;
+    if(until>=36)return patrol();
+    // Resume exactly where contact was broken, even after reloading.
+    const stop=behaviour({...b,cycle:{...life,aborted:Infinity}},i,life.aborted);
+    if(until<4)return {...stop,state:'alert'};
+    return blend(stop,patrol(),ease((until-4)/32));
+  }
+  if(wolf&&age<0){
+    const approach=shift(source(target,t),-24,'stalk');
+    return {...blend(patrol(),approach,ease((age+30)/30)),state:'stalk'};
+  }
+  // Freeze the formation at take-off. After six seconds an adult retains
+  // a lead over the wolf while the vulnerable calf has lost its head start.
+  if(wolf&&age>=130)return patrol();
+  const start=source(wolf?target:i,life.chase);
+  if(wolf){
+    if(age<6)return shift(start,-24+10*age,'chase');
+    const stop=shift(start,36,life.kill?'feed':'alert');
+    const until=life.kill?74:12;
+    if(age<until)return stop;
+    return blend(stop,patrol(),ease((age-until)/(130-until)));
+  }
+  const pace=young&&life.kill?6:8;
+  if(age<6)return shift(start,pace*age,'flee');
+  const stop=shift(start,6*pace,'alert');
+  return age<16?stop:blend(stop,source(i,t),ease((age-16)/114));
+}
+
 // Disturbances are sparse and expressed in metres at the herd's anchor.
 // An individual can leave and return while outside the rendered window.
-function position(b:Band,i:number,t:number,alarms:Alarm[]):Move {
-  const normal=routine(b,i,t);
+function position(b:Group,i:number,t:number,alarms:Alarm[]):Move {
+  const normal=behaviour(b,i,t);
   for(let j=alarms.length-1;j>=0;j--){
     const a=alarms[j],age=t-a.at;
     if(age<0)continue;
     if(age>=68)break;
-    const run=Math.hypot(a.dx,a.dy)/speciesPace[b.species];
+    const run=Math.hypot(a.dx,a.dy)/speciesPace[i===wolfSlot?'wolf':b.species];
     const distance=age<run?age/run:1-ease(clamp((age-10)/22));
     const back=ease(clamp((age-32)/36));
     return {x:a.x+distance*a.dx+back*(normal.x-a.x),y:a.y+distance*a.dy+back*(normal.y-a.y),
@@ -169,11 +262,13 @@ function position(b:Band,i:number,t:number,alarms:Alarm[]):Move {
   return normal;
 }
 
-function course(b:Band,i:number,t:number,alarms:Alarm[],at:Move){
+function course(b:Group,i:number,t:number,alarms:Alarm[],at:Move){
   const next=position(b,i,t+.1,alarms);
   const dx=next.x-at.x,dy=next.y-at.y;
   const speed=10*Math.hypot(dx,dy);
-  return {heading:speed>.04?head(dx,dy):head(-Math.sin(b.angle),Math.cos(b.angle)),speed};
+  const ahead=b.route?0:b.angle;
+  return {heading:speed>.04?head(dx,dy):i===wolfSlot?head(Math.cos(ahead),Math.sin(ahead)):
+    head(-Math.sin(b.angle),Math.cos(b.angle)),speed};
 }
 
 function project(b:Band,p:Offset) {
@@ -189,7 +284,7 @@ function safe(p:LatLon) {
 
 function escape(b:Band,id:string,t:number,at:Move,height:number,bearing:number):Alarm|undefined {
   const slope=b.species==='ibex'?.9:.56;
-  const origin=b===migrants?transit(t):camps[0];
+  const origin=transit(b,t);
   if(Math.hypot(at.x-origin.x,at.y-origin.y)>b.radius)return;
   let best=0,alarm:Alarm|undefined;
   for(const angle of [0,.62,-.62,1.22,-1.22,1.7,-1.7]){
@@ -252,25 +347,30 @@ export function ecologySight(f:PlanetFrame,eco:EcologyFrame):EcologySight|null {
 
 export const ECOLOGY_KEY='spee.earth.ecology.v1';
 const alarmLimit=128;
-function archive():Alarm[] {
+const rescueLimit=48;
+const youngId=/^[0-5]-\d{1,6}-\d{1,6}-9-\d{4}$/;
+function archive():{alarms:Alarm[];rescues:Rescue[]} {
   try{
     const raw=localStorage.getItem(ECOLOGY_KEY);
     if(raw&&raw.length<=32768){
       const data=JSON.parse(raw);
       if(data?.version===1&&Array.isArray(data.alarms)&&data.alarms.length<=alarmLimit&&
+        (data.rescues===undefined||Array.isArray(data.rescues)&&data.rescues.length<=rescueLimit&&
+          data.rescues.every((a:Rescue)=>a&&Object.keys(a).length===2&&typeof a.id==='string'&&
+            youngId.test(a.id)&&Number.isFinite(a.at)&&Math.abs(a.at)<=2e10))&&
         data.alarms.every((a:Alarm)=>a&&Object.keys(a).length===6&&typeof a.id==='string'&&
-          /^[0-5]-\d{1,6}-\d{1,6}-[0-7]$/.test(a.id)&&[a.at,a.x,a.y,a.dx,a.dy].every(Number.isFinite)&&
+          (/^[0-5]-\d{1,6}-\d{1,6}-[0-8]$/.test(a.id)||youngId.test(a.id))&&[a.at,a.x,a.y,a.dx,a.dy].every(Number.isFinite)&&
           Math.abs(a.at)<=2e10&&inRange(a)&&Math.hypot(a.dx,a.dy)<=32.01&&
-          Math.hypot(a.dx,a.dy)>=5.99))return data.alarms;
+          Math.hypot(a.dx,a.dy)>=5.99))return {alarms:data.alarms,rescues:data.rescues??[]};
     }
   }catch{ /* The clock still reconstructs ordinary movements without local storage. */ }
-  return [];
+  return {alarms:[],rescues:[]};
 }
 
 export class PlanetEcology {
   private centre='';
   private bands=new Map<string,Band|null>();
-  private alarms=archive();
+  private history=archive();
   private changed=false;
   private revision=-1;
   private tracks=new Map<string,{second:number;prints:Print[]}>();
@@ -278,13 +378,19 @@ export class PlanetEcology {
   save() {
     if(!this.changed)return true;
     try{
-      localStorage.setItem(ECOLOGY_KEY,JSON.stringify({version:1,alarms:this.alarms}));
+      const alarms=this.history.alarms.slice();
+      let raw=JSON.stringify({version:1,alarms,rescues:this.history.rescues});
+      while(raw.length>32768&&alarms.length){
+        alarms.shift();
+        raw=JSON.stringify({version:1,alarms,rescues:this.history.rescues});
+      }
+      localStorage.setItem(ECOLOGY_KEY,raw);
       this.changed=false;
       return true;
     }catch{return false;}
   }
 
-  private trail(b:Band,i:number,id:string,t:number,alarms:Alarm[]) {
+  private trail(b:Group,i:number,id:string,t:number,alarms:Alarm[]) {
     const second=Math.floor(t);
     const prev=this.tracks.get(id);
     if(prev&&prev.second===second)return prev.prints;
@@ -299,13 +405,13 @@ export class PlanetEcology {
       const p=position(b,i,time,alarms);
       const dx=p.x-last.x,dy=p.y-last.y;
       const d=Math.hypot(dx,dy);
-      if(d>.34){
+      if(d>.34&&(i!==youngSlot||time>b.cycle.birth&&time<=b.cycle.end)){
         // Erosion is fixed by the local front at deposition. Using birth
         // conditions prevents an eroded mark from returning under clear skies.
         const epoch=Math.floor(time/30);
         if(period!==epoch){
           period=epoch;
-          const site=b===migrants?{...b,...project(b,p)}:b;
+          const site=b.route?{...b,...project(b,p)}:b;
           const {precipitation,dust}=weather(site,2451545+30*period/DAY);
           life=b.life/(1+1.6*precipitation+1.2*dust);
         }
@@ -338,27 +444,33 @@ export class PlanetEcology {
       this.centre=key;
     }
     const t=seconds(f.jd);
-    const active=this.alarms.filter(a=>t-a.at<=260&&t>=a.at);
+    const active=this.history.alarms.filter(a=>t-a.at<=260&&t>=a.at);
     const foot=f.onFoot;
-    const candidates:{b:Band;id:string;print:Print;d:number}[]=[];
+    const candidates:{b:Band;id:string;species:EarthSpecies;scale:number;print:Print;d:number}[]=[];
     const alert=foot?(f.cloak?10:38)+Math.min(12,f.speed*2):52;
     const scare=foot?(f.cloak?4:17)+Math.min(8,f.speed):28;
     const nearby=this.bands.values();
     const inFinnmark=f.lat>68.99&&f.lat<69.27&&f.lon>23.54&&f.lon<23.63;
-    for(const b of inFinnmark?[migrants,...nearby]:nearby){
-      if(!b||b!==migrants&&urban(b))continue;
-      const centre=inverseGeo(b,f);
+    const inAlaska=f.lat>66.71&&f.lat<66.97&&f.lon> -145.94&&f.lon< -145.85;
+    for(const habitat of inFinnmark?[migrants,...nearby]:inAlaska?[alaska,...nearby]:nearby){
+      if(!habitat||!habitat.route&&urban(habitat))continue;
+      const centre=inverseGeo(habitat,f);
 
       const east=centre.metres*Math.sin(centre.heading),north=centre.metres*Math.cos(centre.heading);
       const herd=[];
-      const origin=b===migrants?transit(t):camps[0];
+      const origin=transit(habitat,t);
       // A runner can leave a track behind a migrating group. Rebuild marks
       // along the previous 180 s of the route even after it leaves view.
-      const horizon=b===migrants&&foot?460:175;
-      if(Math.hypot(east-origin.x,north-origin.y)>horizon+b.radius)continue;
-      let alarmDirection:number|undefined;
-      for(let i=0;i<b.size;i++){
-        const id=b.id+'-'+i,alarms=active.filter(a=>a.id===id);
+      const horizon=habitat.route&&foot?460:175;
+      if(Math.hypot(east-origin.x,north-origin.y)>horizon+habitat.radius)continue;
+      const cycle=lifeCycle(habitat,t,this.history.rescues);
+      const b:Group={...habitat,cycle};
+      let alarmDirection:number|undefined,wolfDirection:number|undefined;
+      const members=Array.from({length:b.size},(_,i)=>i);
+      if(b.wolf)members.push(wolfSlot);
+      if(cycle.juvenile)members.push(youngSlot);
+      for(const i of members){
+        const id=i===youngSlot?cycle.id:b.id+'-'+i,alarms=active.filter(a=>a.id===id);
         const p=position(b,i,t,alarms),geo=project(b,p);
         const path=inverseGeo(f,geo),distance=path.metres;
         if(distance>horizon)continue;
@@ -367,42 +479,68 @@ export class PlanetEcology {
         const delta=Math.hypot(distance,altitude-f.altitude);
         const sensed=delta<alert&&(delta<7||visible(f,distance,path.heading,altitude+.9));
         herd.push({id,i,alarms,p,geo,distance,altitude,sensed,bearing:path.heading});
-        if(sensed&&delta<scare)alarmDirection=path.heading;
+        if(sensed&&delta<scare){
+          if(i===wolfSlot)wolfDirection=path.heading;
+          else if(i!==youngSlot||t<cycle.end)alarmDirection=path.heading;
+        }
       }
       // Decide once per herd. A sheltered member follows its neighbour's
       // flight rather than learning the position of a hidden observer.
-      for(const {id,i,alarms,p,geo,distance,altitude,sensed,bearing} of herd){
-        const a=alarms.at(-1);
-        if(alarmDirection!==undefined&&f.dt>0&&(!a||t-a.at>7)){
-          const event=escape(b,id,t,p,altitude,sensed?bearing:alarmDirection);
+      if(f.dt>0&&(wolfDirection!==undefined||alarmDirection!==undefined)){
+        for(const {id,i,alarms,p,altitude,sensed,bearing} of herd){
+          const a=alarms.at(-1),wolf=i===wolfSlot,juvenile=i===youngSlot;
+          const threat=wolf?wolfDirection:alarmDirection;
+          const alive=!juvenile||t<cycle.end;
+          if(!alive||threat===undefined||a&&t-a.at<=7)continue;
+          const event=escape(b,id,t,p,altitude,sensed?bearing:threat);
           if(event){
-            this.alarms=this.alarms.filter(r=>r.at>=t-260&&r.at<=t).slice(1-alarmLimit);
-            this.alarms.push(event);alarms.push(event);
+            this.history.alarms=this.history.alarms.filter(r=>r.at>=t-260&&r.at<=t).slice(1-alarmLimit);
+            this.history.alarms.push(event);alarms.push(event);
+            if((wolf||juvenile)&&cycle.kill&&cycle.aborted===Infinity&&t>=cycle.chase-68&&t<cycle.end){
+              this.history.rescues=this.history.rescues.filter(r=>r.at<=t).slice(1-rescueLimit);
+              this.history.rescues.push({id:cycle.id,at:t});
+              Object.assign(cycle,lifeCycle(b,t,this.history.rescues));
+              this.tracks.delete(cycle.id);
+              this.tracks.delete(b.id+'-'+wolfSlot);
+            }
             this.tracks.delete(id);
             this.changed=true;
           }
         }
+      }
+      // An interruption affects both participants immediately. Resolve the
+      // whole group before emitting poses or the reload frame could differ.
+      for(const {id,i,alarms,p:prior,geo,distance,altitude,sensed} of herd){
+        const p=cycle.aborted===t?position(b,i,t,alarms):prior;
+        const wolf=i===wolfSlot,juvenile=i===youngSlot;
+        const alive=!juvenile||t<cycle.end;
+        const species=wolf?'wolf':b.species;
+        const scale=wolf?1:juvenile?cycle.scale:i===b.size-1?.79:.98+.03*i;
         const {heading,speed}=course(b,i,t,alarms,p);
-        const state=alarms.at(-1)?.at===t?'flee':sensed&&p.state!=='flee'?'alert':p.state;
-        if(foot&&(b===migrants||centre.metres<32+b.radius)){
+        const pursuing=p.state==='chase'||p.state==='stalk'||p.state==='feed';
+        const fleeing=alarms.at(-1)?.at===t||p.state==='flee';
+        const state=fleeing?'flee':sensed&&!pursuing?'alert':p.state;
+        if(foot&&(b.route||centre.metres<32+b.radius)){
           for(const print of this.trail(b,i,id,t,alarms)){
             if(t-print.at>=print.life)continue;
             const d=(print.x-east)**2+(print.y-north)**2;
-            if(d<=32*32)candidates.push({b,id,print,d});
+            if(d<=32*32)candidates.push({b,id,species,scale,print,d});
           }
         }
-        if(distance>175||foot&&f.ship&&inverseGeo(f.ship,geo).metres<7.5)continue;
-        animals.push({...geo,altitude,id,species:b.species,state,speed,heading,distance,scale:i===b.size-1?.79:.98+.03*i});
+        if(!alive||distance>175||foot&&f.ship&&inverseGeo(f.ship,geo).metres<7.5)continue;
+        animals.push({...geo,altitude,id,species,state,speed,heading,distance,scale,
+          ...(!wolf?{forage:cycle.forage}:pursuing&&state!=='flee'?{preyId:cycle.target}:{}),
+          ...(juvenile?{juvenile:true,motherId:b.id+'-0'}:{})});
       }
     }
     // Project only the nearest marks onto the current surface. A submerged
     // or built-over print immediately disappears, even in a paused frame.
     candidates.sort((a,b)=>a.d-b.d||b.print.at-a.print.at);
-    for(const {b,id,print,d} of candidates){
+    for(const {b,id,species,scale,print,d} of candidates){
       const geo=project(b,print),altitude=safe(geo);
       if(altitude===null||f.ship&&inverseGeo(f.ship,geo).metres<7.5)continue;
       const age=t-print.at;
-      tracks.push({...geo,altitude,id,species:b.species,heading:print.heading,left:print.left,
+      tracks.push({...geo,altitude,id,species,scale,heading:print.heading,left:print.left,
         distance:Math.sqrt(d),age,strength:1-age/print.life});
       if(tracks.length>=100)break;
     }

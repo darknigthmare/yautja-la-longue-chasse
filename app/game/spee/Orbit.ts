@@ -752,7 +752,7 @@ export class Orbit {
     geometry.setDrawRange(0,i);
   }
 
-  render(dt: number, altitude?: number, point?: GeoPoint, jd = START_JD) {
+  render(dt: number, altitude?: number, point?: GeoPoint, jd = START_JD, pursuit?:THREE.PerspectiveCamera) {
     if (this.disposed) return;
     if (altitude===undefined && this.locked && isBridgeSite(this.destination)) {
       this.focus(this.destination);
@@ -772,12 +772,12 @@ export class Orbit {
     const goal = size.x >= 970 && !this.locked ? 140 : 0;
     const view = this.camera.view;
     const previous = view && view.fullWidth === size.x ? -view.offsetX : goal;
-    const inset = Math.abs(goal-previous) < .1 ? goal : THREE.MathUtils.lerp(previous,goal,ease);
+    const inset = pursuit ? 0 : Math.abs(goal-previous) < .1 ? goal : THREE.MathUtils.lerp(previous,goal,ease);
     const shift = 2*inset / size.x;
     // At low orbit the upper part of the image sees the limb. Pitch smoothly
     // down on approach and match the 64° local camera before the cloud deck.
     const approach = altitude === undefined ? 0 : 1 - THREE.MathUtils.smoothstep(altitude, 40_000, 450_000);
-    const halfView = this.locked ? THREE.MathUtils.lerp(HALF_VIEW, Math.tan(32 * RAD), approach)
+    const halfView = pursuit ? Math.tan(pursuit.fov * RAD / 2) : this.locked ? THREE.MathUtils.lerp(HALF_VIEW, Math.tan(32 * RAD), approach)
       : HALF_VIEW * Math.max(1,size.y/(size.x-2*inset));
     if (this.camera.aspect !== aspect || shift !== this.shift || halfView !== this.halfView) {
       this.shift = shift;
@@ -798,7 +798,12 @@ export class Orbit {
     const up = direction(this.lat,this.lon);
     const north = this.view.crossVectors(up,right);
     this.camera.quaternion.setFromRotationMatrix(this.axes.makeBasis(right,north,up));
-    if (altitude !== undefined) {
+    if(pursuit) {
+      // Convert local east/up/south into ECEF. The orbital camera looks
+      // along the same ray as the metre-scale hull camera in the next pass.
+      this.camera.rotateX(Math.PI/2);
+      this.camera.quaternion.multiply(pursuit.quaternion);
+    }else if (altitude !== undefined) {
       const limb = THREE.MathUtils.smoothstep(altitude, 24_000, 390_000)
         * (1 - THREE.MathUtils.smoothstep(altitude, 420_000, 1_200_000));
       this.camera.rotateX(56 * RAD * limb);

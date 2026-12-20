@@ -198,11 +198,11 @@ export class BodyOrbit {
     this.zoom(Math.exp(T.MathUtils.clamp(e.deltaY*(e.deltaMode?.035:.0012),-.55,.55)));
   };
 
-  private orient(){
+  private orient(pursuit?:T.PerspectiveCamera){
     const {x:w,y:h}=this.size;
     const altitude=this.height/this.radius;
     const aspect=w/h;
-    this.halfView=FOV*Math.max(1,h/(w-2*this.inset));
+    this.halfView=pursuit?Math.tan(pursuit.fov*RAD/2):FOV*Math.max(1,h/(w-2*this.inset));
     this.camera.fov=2*Math.atan(this.halfView)/RAD;
     this.camera.near=Math.max(.00001,.12*altitude);
     this.camera.setViewOffset(w,h,-this.inset,0,w,h);
@@ -210,6 +210,10 @@ export class BodyOrbit {
     const east=this.east.set(-Math.sin(this.lon*RAD),Math.cos(this.lon*RAD),0);
     this.north.crossVectors(up,east);
     this.camera.quaternion.setFromRotationMatrix(this.axes.makeBasis(east,this.north,up));
+    if(pursuit){
+      this.camera.rotateX(Math.PI/2);
+      this.camera.quaternion.multiply(pursuit.quaternion);
+    }
     this.camera.position.copy(up).multiplyScalar(1+altitude);
     this.camera.updateMatrixWorld();
     return new T.Vector2(this.halfView*aspect,this.halfView);
@@ -245,7 +249,7 @@ export class BodyOrbit {
     return true;
   }
 
-  render(dt:number,altitude:number|undefined,site:Site,jd:number){
+  render(dt:number,altitude:number|undefined,site:Site,jd:number,pursuit?:T.PerspectiveCamera){
     if(this.disposed||!this.resize()) return;
     if(bodyId(site)!==this.world) this.focus(site);
     if(!this.globe||bodyId(site)!==this.world) return;
@@ -266,7 +270,7 @@ export class BodyOrbit {
     }
     this.dirty=false;
     this.locked=!free;
-    const view=this.orient();
+    const view=this.orient(pursuit);
     this.sun.copy(worldSun(this.world,jd));
     this.globe.update(this.sun,0,0,this.size.y/(2*this.halfView*this.height/this.radius));
     const cameraRange=this.camera.position.length();
@@ -291,7 +295,7 @@ export class BodyOrbit {
 
   // Draw the same georeferenced surface over the first terrain frames, then
   // fade it out. No cloud layer is invented on a vacuum world.
-  renderTransition(altitude:number,site:Site,jd=this.date,maxCoverage=1){
+  renderTransition(altitude:number,site:Site,jd=this.date,maxCoverage=1,pursuit?:T.PerspectiveCamera){
     if(this.disposed) return;
     const id=bodyId(site);
     const boundary=approachHeight(id);
@@ -299,7 +303,7 @@ export class BodyOrbit {
     if(id!==this.world) this.focus(site);
     if(!this.globe||id!==this.world) return;
     this.place(site,altitude,jd);
-    this.orient();
+    this.orient(pursuit);
     const pixels=this.size.y*this.radius/(2*this.halfView*this.height);
     this.globe.update(this.sun.copy(worldSun(id,jd)),0,0,pixels);
     const {sphere}=this.globe, material=sphere.material;

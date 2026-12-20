@@ -4,7 +4,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
-import {finnmarkCentre} from '../app/game/spee/planetEcology.ts';
+import {advanceGeo,inverseGeo} from '../app/game/spee/planetGeodesy.ts';
+import {finnmarkCentre,yukonCentre,PlanetEcology} from '../app/game/spee/planetEcology.ts';
 import {planetHeight} from '../app/game/spee/planetRelief.ts';
 import {surfaceBiome,surfacePoint} from '../app/game/spee/planetSurface.ts';
 import {waterPolygons} from '../app/game/spee/planetWater.ts';
@@ -132,12 +133,39 @@ for(const {points,name} of ordered(paths)){
 }
 // Sample the game's itinerary directly. Each day retains the two rest
 // positions, so moving across an overnight pause never jumps a stage.
-const migration=[false,true].map(back=>Array.from({length:100},(_,i)=>{
-  const stamp=Date.UTC(2026,back?8:3,(back?21:18)+Math.floor(i/25),4,(i%25)*5);
-  const {lat,lon}=finnmarkCentre(2440587.5+stamp/86400000);
-  assert.ok(!surfacePoint(lat,lon).wet);
-  return [lat,lon,new Date(stamp).toISOString().slice(5,16).replace('T',' ')];
-}));
+function stages(centre,spring,autumn,hour){
+  return [false,true].map(back=>Array.from({length:100},(_,i)=>{
+    const stamp=Date.UTC(2026,back?8:3,(back?autumn:spring)+Math.floor(i/25),hour,(i%25)*5);
+    const {lat,lon}=centre(2440587.5+stamp/86400000);
+    assert.ok(!surfacePoint(lat,lon).wet);
+    return [lat,lon,new Date(stamp).toISOString().slice(5,16).replace('T',' ')];
+  }));
+}
+// Record both outcomes with the same game clock as the field simulation.
+// The atlas can replay the samples offline without running another game.
+const landing={lat:66.73076221,lon:-145.9};
+const exit=advanceGeo(landing,Math.PI,9);
+const observer={lat:exit.lat,lon:exit.lon};
+const hunt=[Date.UTC(2026,2,19,22),Date.UTC(2026,2,20,13)].map((start,night)=>{
+  const eco=new PlanetEcology();
+  const camera={...observer,altitude:surfacePoint(observer.lat,observer.lon).height,
+    heading:Math.PI,pitch:0,speed:0,time:0,thermal:!!night,dt:0,third:true,onFoot:true,agl:0,
+    cloak:true,ship:{...landing,heading:0}};
+  return Array.from({length:45},(_,i)=>{
+    const stamp=start+i*1000;
+    const {animals}=eco.update({...camera,jd:2440587.5+stamp/86400000});
+    const wolf=animals.find(a=>a.id==='4-49735-42198-8');
+    const calf=animals.find(a=>a.id==='4-49735-42198-9-2025');
+    assert.ok(wolf);
+    assert.equal(!!calf,!night||i<36);
+    const bearing=inverseGeo(observer,wolf);
+    return {wolf:[wolf.lat,wolf.lon],calf:calf&&[calf.lat,calf.lon],
+      state:wolf.state,heading:Math.round(bearing.heading*180/Math.PI)%360,
+      distance:Math.round(bearing.metres),gap:calf?Math.round(inverseGeo(wolf,calf).metres):null,
+      time:new Date(stamp).toISOString().slice(11,19)};
+  });
+});
+const migration={finnmark:stages(finnmarkCentre,18,21,4),alaska:stages(yukonCentre,26,14,16),hunt,landing,observer};
 const featured=['Léman','Titicaca','Baïkal','mer Caspienne','Nasser','Amazone','Nil','Seine'];
 for(const name of featured)assert.ok(targets.some(t=>t[1]===name),name);
 console.log('Repères contrôlés',targets.length);
@@ -303,22 +331,60 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
       ctx.save();
       const xy=([y,x])=>[w/2+wrap(x-cx)*scale,(top-y)*scale];
       ctx.lineJoin='round';ctx.lineCap='round';
-      ctx.beginPath();
-      for(const p of migration[0])ctx.lineTo(...xy(p));
-      ctx.strokeStyle='#021824';ctx.lineWidth=9;ctx.stroke();
-      ctx.strokeStyle='#ffcb84';ctx.lineWidth=4;ctx.stroke();
-      for(const i of [0,24,49,74,99]){
-        ctx.beginPath();ctx.arc(...xy(migration[0][i]),9,0,Math.PI*2);
-        ctx.fillStyle='#ffcb84';ctx.fill();ctx.strokeStyle='#021824';ctx.stroke();
+      function line(path,color){
+        ctx.beginPath();
+        for(const p of path)ctx.lineTo(...xy(p));
+        ctx.strokeStyle='#021824';ctx.lineWidth=9;ctx.stroke();
+        ctx.strokeStyle=color;ctx.lineWidth=4;ctx.stroke();
       }
-      const current=migration[+$('#season').value][+$('#stage').value];
-      ctx.beginPath();ctx.arc(...xy(current),22,0,Math.PI*2);
-      ctx.strokeStyle='#021824';ctx.lineWidth=8;ctx.stroke();
-      ctx.strokeStyle='#a0fff9';ctx.lineWidth=4;ctx.stroke();
+      function dot(p,color,r){
+        ctx.beginPath();ctx.arc(...xy(p),r,0,Math.PI*2);
+        ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#021824';ctx.lineWidth=4;ctx.stroke();
+      }
+      const unit=w/canvas.clientWidth;
+      function label(p,name,side,color){
+        const [u,v]=xy(p);
+        ctx.font='600 '+Math.max(20,unit*12)+'px system-ui, sans-serif';
+        ctx.textAlign=side<0?'right':'left';ctx.textBaseline='middle';
+        const x=u+side*Math.max(30,unit*15);
+        ctx.strokeStyle='#041922';ctx.lineWidth=Math.max(6,unit*3.6);ctx.strokeText(name,x,v);
+        ctx.fillStyle=color;ctx.fillText(name,x,v);
+      }
+      const route=$('#route').value,index=+$('#stage').value;
+      const path=migration[route][+$('#season').value];
+      if(route==='hunt'){
+        const point=path[index],past=path.slice(0,index+1);
+        for(const [animal,color] of [['calf','#a0fff9'],['wolf','#ff977b']]){
+          line(past.map(p=>p[animal]).filter(Boolean),color);
+          if(point[animal])dot(point[animal],color,14);
+        }
+        const pin=[migration.landing.lat,migration.landing.lon];
+        if(zoom>=32768){
+          ctx.beginPath();ctx.setLineDash([11,10]);ctx.lineWidth=3;
+          ctx.strokeStyle='#e8fafaab';
+          ctx.moveTo(...xy([migration.observer.lat,migration.observer.lon]));
+          ctx.lineTo(...xy(point.wolf));ctx.stroke();ctx.setLineDash([]);
+          label(pin,'Pose · 0°',1,'#ffe590');
+          label(point.wolf,'Loup · '+point.distance+' m',-1,'#ffb394');
+          if(point.calf)label(point.calf,'Jeune renne',1,'#a0fff9');
+        }
+        dot(pin,'#ffe590',10);
+      }else{
+        line(path,'#ffcb84');
+        const camps=[0,24,49,74,99];
+        const names=['Camp d’hiver','Halte 1','Halte 2','Halte 3','Camp d’été'];
+        camps.forEach((i,j)=>{
+          dot(path[i],'#ffcb84',Math.max(9,unit*3));
+          if(zoom>=512)label(path[i],names[+$('#season').value?4-j:j],j%2?1:-1,'#ffdfaa');
+        });
+        ctx.beginPath();ctx.arc(...xy(path[index]),22,0,Math.PI*2);
+        ctx.strokeStyle='#021824';ctx.lineWidth=8;ctx.stroke();
+        ctx.strokeStyle='#a0fff9';ctx.lineWidth=4;ctx.stroke();
+      }
       ctx.restore();
     }
     $('#zoom').textContent='×'+zoom;
-    $('#out').disabled=zoom===1;$('#in').disabled=zoom===4096;
+    $('#out').disabled=zoom===1;$('#in').disabled=zoom>=maxZoom();
     for(const button of document.querySelectorAll('[data-layer]'))button.setAttribute('aria-pressed',mode===button.id);
     const legend=mode==='hydro'?[['Mer','#0b263e'],['Terres','#547575'],palette.lake,palette.reservoir,palette.river]:
       mode==='cover'?Object.values(palette):relief.map(([v,c])=>[metres(v),c]);
@@ -344,8 +410,9 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
     $('#hint').textContent=snapped?'Repère ajusté sur le tracé.':'';
     $('#readings').dataset.kind=type;
   }
+  const maxZoom=()=>$('#herd').open&&$('#route').value==='hunt'?65536:4096;
   function focus(z){
-    zoom=clamp(1,4096,z);cx=lon;cy=lat;
+    zoom=clamp(1,maxZoom(),z);cx=lon;cy=lat;
     paint(true);
   }
   function go(target){
@@ -368,20 +435,69 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
     $('#shortcuts').append(button);
   }
   function track(reset){
-    const i=+$('#stage').value;
-    const [y,x,t]=migration[+$('#season').value][i];
-    const [month,day]=t.slice(0,5).split('-');
-    const moment=day+'/'+month+' à '+t.slice(6)+' UTC · étape '+(1+Math.floor(i/25))+'/4';
+    const i=+$('#stage').value,season=+$('#season').value,route=$('#route').value;
+    const entry=migration[route][season][i];
+    let moment;
+    const [y0,x0,z]=route==='hunt'?[66.73035,-145.9,65536]:
+      route==='alaska'?[66.843,-145.9,512]:[69.13,23.59,512];
+    if(route==='hunt'){
+      const phase={stalk:'Approche',chase:'Poursuite',feed:'Capture',alert:'Fuite réussie',walk:'Retour'};
+      moment=entry.time+' UTC · '+phase[entry.state];
+      const gap=entry.gap===null?'Jeune capturé':'Écart avec le jeune · '+entry.gap+' m';
+      $('#story').textContent='Depuis la sortie, loup au '+entry.heading+'° à '+entry.distance+' m. '+gap+'.';
+      lat=migration.landing.lat;lon=migration.landing.lon;
+    }else{
+      const [y,x,t]=entry,[month,day]=t.slice(0,5).split('-');
+      moment=day+'/'+month+' à '+t.slice(6)+' UTC · étape '+(1+Math.floor(i/25))+'/4';
+      $('#story').textContent=route==='alaska'?'Yukon Flats · 5 rennes adultes et un loup. Le jeune rejoint le groupe en mai.':
+        'Finnmark · Les huit rennes traversent le plateau à l’est de Kautokeino.';
+      lat=y;lon=x;
+    }
     $('#moment').textContent=moment;
     $('#stage').setAttribute('aria-valuetext',moment);
-    lat=y;lon=x;jump.value='';
-    if(reset||zoom!==512||Math.abs(cy-69.13)>.03||Math.abs(cx-23.59)>.03){
-      zoom=512;cy=69.13;cx=23.59;paint(true);
+    jump.value='';
+    if(reset||zoom!==z||cy!==y0||cx!==x0){
+      zoom=z;cy=y0;cx=x0;paint(true);
     }else paint();
   }
-  $('#herd').ontoggle=()=>$('#herd').open?track(true):paint();
-  $('#season').onchange=()=>track(false);
-  $('#stage').oninput=()=>track(false);
+  let playback;
+  function pause(){
+    clearInterval(playback);playback=undefined;
+    $('#play').textContent='Lire';
+  }
+  $('#play').onclick=()=>{
+    if(playback!==undefined){pause();return;}
+    const stage=$('#stage');
+    if(+stage.value===+stage.max){stage.value=0;track(false);}
+    $('#play').textContent='Pause';
+    playback=setInterval(()=>{
+      stage.stepUp();track(false);
+      if(+stage.value===+stage.max)pause();
+    },$('#route').value==='hunt'?500:200);
+  };
+  document.addEventListener('pointerdown',e=>{if(e.target!==$('#play'))pause();});
+  document.addEventListener('keydown',e=>{if(e.target!==$('#play'))pause();});
+  function changeRoute(){
+    pause();
+    const hunt=$('#route').value==='hunt';
+    const choices=hunt?['Jour · 19 mars','Nuit · 20 mars']:['Avril · Vers le nord','Septembre · Retour'];
+    $('#season').replaceChildren(...choices.map((text,i)=>new Option(text,i)));
+    $('#season').setAttribute('aria-label',hunt?'Passage du loup':'Sens de migration');
+    $('#season').value=hunt?'1':'0';
+    $('#stage').max=hunt?44:99;
+    $('#stage').value=hunt?31:12;
+    $('#stage').setAttribute('aria-label',hunt?'Seconde de la poursuite':'Instant du trajet');
+    $('#trailKey').hidden=hunt;$('#huntKey').hidden=!hunt;
+    track(true);
+  }
+  $('#route').onchange=changeRoute;
+  $('#herd').ontoggle=()=>{
+    pause();
+    if($('#herd').open)track(true);
+    else if(zoom>4096)focus(4096);
+    else paint();
+  };
+  $('#season').onchange=$('#stage').oninput=()=>{pause();track(false);};
   $('#home').onclick=()=>focus(1);
   $('#in').onclick=()=>focus(zoom*2);
   $('#out').onclick=()=>focus(zoom/2);
@@ -452,7 +568,7 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const html=`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPEE 9 · Atlas de la Terre</title>
+<title>SPEE 10 · Atlas de la Terre</title>
 <style>
 *{box-sizing:border-box}html{background:#041017;color:#f2fbff;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
 body{max-width:1512px;margin:auto;padding:clamp(16px,3vw,42px)}
@@ -490,7 +606,10 @@ select{max-width:100%;width:100%;font-size:14px;margin:6px 0 20px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #284651;margin-top:16px;padding-top:14px}
 input{display:block;width:100%;min-width:0;padding:7px;margin-top:5px;font:14px/1.45 ui-monospace,monospace}
 #herd{margin-top:12px;padding:12px 14px;border:1px solid #33515b;background:#0a1e26;border-radius:6px}
-#herd summary{font-weight:550;color:#a0fff9}#herd select{width:auto;margin:8px 12px 4px 0}
+#herd summary{font-weight:550;color:#a0fff9}#herd select{width:auto;margin:8px 10px 0 0}
+#moment{display:block;margin:10px 0 0}#herd p{margin:4px 0 0}
+#story{color:#def6ff;font-size:15px}#huntKey span{font-weight:650}
+.timeline{display:flex;align-items:center;gap:14px}#play{min-width:76px;color:#90f2dd;font-size:14px;padding:5px 11px;min-height:36px}
 #stage{padding:0;accent-color:#86f6e5;cursor:ew-resize}#moment{font:13px ui-monospace,monospace;color:#ffcb84}
 form button{grid-column:span 2;color:#86e6d4;font-size:14px}
 p,footer{font-size:14px;color:#a8c7d2;margin:13px 0 0}
@@ -511,7 +630,7 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
 <circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="30" ry="9" transform="rotate(-32 30 30)"/>
 <ellipse cx="30" cy="30" rx="9" ry="20" transform="rotate(-32 30 30)"/><circle cx="49" cy="13" r="3" fill="currentColor"/></svg>
-<div><div class="wordmark">S P E E　 /　 Exploration　 09</div><h1>Atlas de la Terre</h1></div></div>
+<div><div class="wordmark">S P E E　 /　 Exploration　 10</div><h1>Atlas de la Terre</h1></div></div>
 <nav aria-label="Couches"><button data-layer id="hydro" aria-pressed="true">Hydrographie</button><button data-layer id="cover" aria-pressed="false">Milieux</button><button data-layer id="height" aria-pressed="false">Relief et fonds marins</button></nav>
 </header>
 <main>
@@ -519,10 +638,17 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <div class="map"><canvas width="1440" height="720" tabindex="0" aria-label="Atlas de la Terre. Touche ou clique pour sonder, utilise les flèches pour déplacer le repère."></canvas><div id="aim"></div><div id="loading">Préparation de la carte locale…</div></div>
 <div class="row"><div class="zoom"><button id="home">Monde</button><button id="out" aria-label="Réduire">−</button><output id="zoom">×1</output><button id="in" aria-label="Agrandir">+</button></div><div class="legend" id="legend"></div></div>
 <div id="shortcuts" aria-label="Sauts vers les eaux intérieures"></div>
-<details id="herd"><summary>Finnmark · Suivre les huit rennes sur 28,19 km</summary>
+<details id="herd"><summary>Faune · Deux migrations et une poursuite</summary>
+<select id="route" aria-label="Parcours animalier">
+<option value="finnmark">Finnmark · 28,19 km</option>
+<option value="alaska">Alaska · 25,46 km</option>
+<option value="hunt">Alaska · Poursuite du loup</option>
+</select>
 <select id="season" aria-label="Sens de migration"><option value="0">Avril · Vers le nord</option><option value="1">Septembre · Retour</option></select>
-<output for="stage" id="moment"></output><input type="range" min="0" max="99" step="1" value="12" id="stage" aria-label="Instant du trajet">
-<p>Déplace le curseur pour suivre le centre du troupeau simulé en 2026. Chacune des quatre étapes dure deux heures. Le curseur saute les périodes de repos. Les haltes sont indiquées en orange, le groupe en turquoise.</p>
+<output for="stage" id="moment"></output><div class="timeline"><button id="play" aria-controls="stage">Lire</button><input type="range" min="0" max="99" step="1" value="12" id="stage" aria-label="Instant du trajet"></div>
+<p id="story" aria-live="polite"></p>
+<p id="trailKey">Déplace le curseur pour suivre le troupeau simulé en 2026. Quatre étapes de deux heures, sans les pauses. Les haltes sont en orange, le groupe en turquoise.</p>
+<p id="huntKey" hidden>Déplace le curseur seconde par seconde. <span style="color:#ff977b">Loup</span> · <span style="color:#a0fff9">Jeune renne</span> · <span style="color:#ffe590">Point de pose</span>. En jeu, pose-toi à ce repère, cap nord, puis regarde au sud. Les deux passages de mars 2026 sont simulés sans intervention.</p>
 </details>
 <p class="help">Clique ou touche pour sonder. Agrandis autour du repère, puis fais glisser la carte pour explorer. Les flèches déplacent le repère. Maj multiplie le pas par dix. Les touches + et − règlent le zoom.</p>
 </section>
