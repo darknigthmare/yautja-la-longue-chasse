@@ -32,7 +32,22 @@ export interface IslesBibleHullRulesV1 {
   cabinFrom: number; cabinTo: number; cabinHeight: number;
   /** Width in metres of the gap left in the gunwale amidships, on the +v side: where one comes aboard. */
   gangwayMeters: number;
+  /** A place `hull` marked `wreck` (ISLES-LOT-AJ); `ISLES_BIBLE_WRECK_DEFAULT_V1` when absent. */
+  wreck?: IslesBibleWreckRulesV1;
 }
+
+/** How the shape `hull` draws a wreck (ISLES-LOT-AJ), `rules.hull.wreck` of islesBibleWorldV1.json: the hull is broken in two
+ * between `breakFrom` and `breakTo` (shares of the length from the stern), its two halves `shiftMeters` apart across, the bow
+ * half sunk to `bowFreeboard` metres with its deck gone (the sea shows inside). The stern half stands `sternFreeboard` metres
+ * out of the water around what is left of its deck (`deckHeight`), with a stub of wheelhouse at the height `h` of the place.
+ * `side`: tile kind of what is left of the hull. */
+export interface IslesBibleWreckRulesV1 {
+  breakFrom: number; breakTo: number; shiftMeters: number; bowFreeboard: number; sternFreeboard: number; deckHeight: number; side: IslesTileKindV1;
+}
+
+/** How the shape `mound` draws a butte that reads on the rock around it (ISLES-LOT-AJ), `rules.mound` of islesBibleWorldV1.json:
+ * half-angle in degrees of the ramp left in its flank (`ramp` of the place), and the floor of a crater as a share of `h`. */
+export interface IslesBibleMoundRulesV1 { rampHalfDegrees: number; craterFloorShare: number }
 
 /** One place of a zone. */
 export interface IslesBiblePlaceV1 {
@@ -60,6 +75,15 @@ export interface IslesBiblePlaceV1 {
   band?: number; step?: number;
   /** Built over the sea (a pontoon, a wreck, a reef): it must only stay near the shore. */
   sea?: boolean;
+  /** Shape `hull` (ISLES-LOT-AJ): a wreck, drawn by `rules.hull.wreck`; `h` is then the height of its wheelhouse stub, not a mast. */
+  wreck?: boolean;
+  /** Shape `mound` (ISLES-LOT-AJ), all optional; without any of them the butte is the plain dome it always was.
+   * `stone`: tile kind of the butte (rock, or snow on snow, when absent); `crown`: tile kind of its summit.
+   * `plateau`: share of the radius (0 to 1) that is the flat summit at `h` metres; the flank falls from there to the foot.
+   * `tiers`: the flank falls in that many sheer steps instead of a slope (1: a mesa with one cliff of `h` metres).
+   * `crater`: share of the radius, inside the plateau, sunk to `rules.mound.craterFloorShare` of `h` (a vent).
+   * `ramp`: direction in degrees (0 = along the footprint, toward +u) of a ramp left in the flank: an even slope one climbs. */
+  stone?: IslesTileKindV1; crown?: IslesTileKindV1; plateau?: number; tiers?: number; crater?: number; ramp?: number;
   /** Already drawn by the named place of the zone: a point of interest only, no tile. */
   existing?: boolean;
   /** Light it shows at night (islesBibleWorldInfraV1, `lights.kinds`). */
@@ -106,7 +130,9 @@ export interface IslesBibleWorldV1 {
     /** Shape `hull` (ISLES-LOT-AH); `ISLES_BIBLE_HULL_DEFAULT_V1` when absent. */
     hull?: IslesBibleHullRulesV1;
     /** Metres over which the levelled ground of an islet joins its natural relief (ISLES-LOT-AH); 0 or absent: no levelling. */
-    isletBlendMeters?: number};
+    isletBlendMeters?: number;
+    /** Shape `mound` with a plateau, tiers, a crater or a ramp (ISLES-LOT-AJ); `ISLES_BIBLE_MOUND_DEFAULT_V1` when absent. */
+    mound?: IslesBibleMoundRulesV1};
   shapes: Record<string, {label: string}>;
   zones: Record<string, IslesBibleZoneV1>;
   plans: Record<string, IslesBiblePlanV1>;
@@ -124,9 +150,14 @@ export interface IslesBibleNihonV1 {
 
 const SHAPES: readonly IslesBibleShapeV1[] = ["block", "mast", "wheel", "ruin", "court", "pad", "pool", "deep", "grove", "field", "deck",
   "rows", "mound", "stack", "scatter", "terrace", "marker", "hull"];
-/** Values of the shape `hull` when the data gives none (those of islesBibleWorldV1.json `rules.hull`). */
-export const ISLES_BIBLE_HULL_DEFAULT_V1: IslesBibleHullRulesV1 = {freeboard: 2.5, deck: 1.5, side: "building", bowShare: 0.3, cabinFrom: 0.08, cabinTo: 0.32,
-  cabinHeight: 6, gangwayMeters: 2};
+/** Values of a wreck when the data gives none (those of islesBibleWorldV1.json `rules.hull.wreck`). */
+export const ISLES_BIBLE_WRECK_DEFAULT_V1: IslesBibleWreckRulesV1 = {breakFrom: 0.56, breakTo: 0.67, shiftMeters: 2, bowFreeboard: 0.5, sternFreeboard: 1.5, deckHeight: 1, side: "ruin"};
+/** Values of the shape `hull` when the data gives none (those of islesBibleWorldV1.json `rules.hull`). The gunwale is a `wall`
+ * since ISLES-LOT-AJ: sheer faces without the row of windows of a `building`. */
+export const ISLES_BIBLE_HULL_DEFAULT_V1: IslesBibleHullRulesV1 = {freeboard: 2.5, deck: 1.5, side: "wall", bowShare: 0.3, cabinFrom: 0.08, cabinTo: 0.32,
+  cabinHeight: 6, gangwayMeters: 2, wreck: ISLES_BIBLE_WRECK_DEFAULT_V1};
+/** Values of a drawn butte when the data gives none (those of islesBibleWorldV1.json `rules.mound`). */
+export const ISLES_BIBLE_MOUND_DEFAULT_V1: IslesBibleMoundRulesV1 = {rampHalfDegrees: 25, craterFloorShare: 0.4};
 const TREES: readonly string[] = ["tree", "pine", "palm", "cactus", "deadtree"];
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 
@@ -255,6 +286,16 @@ export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: nu
       // A moored boat (ISLES-LOT-AH): a hull that narrows to its stem at the +u end, a sheer gunwale around a deck, a wheelhouse
       // aft and, when the place has a height, a mast of `h` metres amidships. One gap in the gunwale lets one come aboard.
       const H = rules.hull ?? ISLES_BIBLE_HULL_DEFAULT_V1, t = (u + hx) / place.size[0];
+      if (place.wreck) {
+        // A wreck (ISLES-LOT-AJ): two halves of a hull apart, the bow one awash, no deck, no mast, a stub of wheelhouse aft.
+        const W = H.wreck ?? ISLES_BIBLE_WRECK_DEFAULT_V1, bow = t >= W.breakTo, beam = Math.max(T / 2, hz - W.shiftMeters / 2);
+        if (t >= W.breakFrom && !bow) return null;
+        const across = Math.abs(v + (bow ? -1 : 1) * W.shiftMeters / 2), wide = t > 1 - H.bowShare ? beam * (1 - t) / H.bowShare : beam;
+        if (across > wide) return null;
+        if (!bow && t >= H.cabinFrom && t < H.cabinTo && across <= wide - T) return flat(W.side, h || H.freeboard);
+        if (across > wide - T || u + hx < T) return flat(W.side, bow ? W.bowFreeboard : W.sternFreeboard);
+        return bow ? null : flat(place.ground ?? "road", W.deckHeight);
+      }
       const half = t > 1 - H.bowShare ? hz * (1 - t) / H.bowShare : hz, side = Math.abs(v);
       if (side > half) return null;
       if (h > 0 && Math.hypot(u, v) < T) return flat("pillar", h);
@@ -270,7 +311,23 @@ export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: nu
     }
     case "mound": {
       const d = Math.hypot(u / hx, v / hz);
-      return d >= 1 ? flat(ground) : flat(ground === "snow" ? "snow" : "rock", Math.round(h * (1 - d * d) * 2) / 2);
+      if (d >= 1) return flat(ground);
+      const stone = place.stone ?? (ground === "snow" ? "snow" : "rock"), half = (value: number) => Math.round(value * 2) / 2;
+      const drawn = place.plateau !== undefined || place.tiers !== undefined || place.crater !== undefined || place.ramp !== undefined;
+      // The plain dome (every butte before ISLES-LOT-AJ): rock in a gentle slope.
+      if (!drawn) { const top = half(h * (1 - d * d)); return flat(top >= h && place.crown ? place.crown : stone, top); }
+      // A drawn butte: a flat summit, a flank that falls steeply (in sheer tiers when asked), a vent, and one ramp to climb it.
+      const M = rules.mound ?? ISLES_BIBLE_MOUND_DEFAULT_V1, plateau = Math.min(0.95, Math.max(0, place.plateau ?? 0)), crater = Math.min(plateau, place.crater ?? 0);
+      const s = d <= plateau ? 0 : (d - plateau) / (1 - plateau);
+      let top: number;
+      if (d < crater) top = h * M.craterFloorShare;
+      else if (s <= 0) top = h;
+      else {
+        const turn = place.ramp === undefined ? 180 : Math.abs(mod(Math.atan2(v / hz, u / hx) * 180 / Math.PI - place.ramp + 180, 360) - 180);
+        top = turn <= M.rampHalfDegrees ? h * (1 - s) : place.tiers ? h * Math.floor((1 - s) * place.tiers) / place.tiers : h * (1 - s * s);
+      }
+      top = half(top);
+      return top <= 0 ? flat(ground) : flat(top >= h && d >= crater && place.crown ? place.crown : stone, top);
     }
     case "stack": {
       const d = Math.hypot(u, v);

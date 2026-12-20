@@ -203,6 +203,7 @@ test('le caboteur et le chalutier sont des coques, les pontons flottants ont leu
   assert.deepEqual(F.islesBiblePlaceTileV1(plain, 0, 0, 1, BIBLE.rules, TILE), {kind: 'road', height: BIBLE.rules.deckHeight, base: BIBLE.rules.deckHeight, ground: 'road'});
   const decks = [BIBLE, json('islesBibleWorldNihonV1')].flatMap(world => Object.values(world.zones).flatMap(zone => zone.places.filter(place => place.shape === 'deck')));
   assert.deepEqual(decks.filter(place => place.ground).map(place => place.id).sort(), ['13.1-ponton', '3.3-ponton', 'GR.1-cale', 'NV.1-debarcadere']);
-  const hulls = Object.values(BIBLE.zones).flatMap(zone => zone.places.filter(place => place.shape === 'hull').map(place => place.id));
+  // Lot AJ : l’épave des Brisants est aussi une forme `hull`, marquée `wreck` ; les bateaux à quai restent ces deux-là.
+  const hulls = Object.values(BIBLE.zones).flatMap(zone => zone.places.filter(place => place.shape === 'hull' && !place.wreck).map(place => place.id));
   assert.deepEqual(hulls.sort(), ['13.1-chalutier', '3.3-caboteur']);
 });

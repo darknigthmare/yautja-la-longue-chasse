@@ -88,7 +88,7 @@
     {"id": "em-pilotis", "type": "nage", "zones": ["3.3"], "label": "Sous les pilotis du Vieux Port, à la nage d’un appontement à l’autre"}
    ],
    "perchoirs": [
-    {"id": "em-tours", "zone": "3.2", "label": "Tours de refroidissement de la centrale", "hauteurMetres": 24, "domine": "la centrale, les bassins et le village thermal", "place": "3.2-centrale"},
+    {"id": "em-tours", "zone": "3.2", "label": "Tours de refroidissement de la centrale", "hauteurMetres": 24, "domine": "la centrale, les bassins et le village thermal", "place": "3.2-tours"},
     {"id": "em-coupole", "zone": "3.4", "label": "Toit de la coupole de l’observatoire", "hauteurMetres": 9, "domine": "les lacets du sentier et le refuge des volcanologues", "place": "3.4-coupole"},
     {"id": "em-conduite", "zone": "3.2", "label": "Conduite de vapeur", "hauteurMetres": 4, "domine": "le champ de forage et la ronde des gardes", "place": "3.2-conduite"},
     {"id": "em-grues", "zone": "3.3", "label": "Grues du Vieux Port", "hauteurMetres": 18, "domine": "les quais, les appontements et la rue du port"},
@@ -199,7 +199,7 @@
     {"id": "sm-passerelles", "type": "pont", "zones": ["12.2"], "label": "Passerelles sur pilotis de Bayou Cross"},
     {"id": "sm-ligne", "type": "ligne", "zones": ["12.3"], "label": "Ligne électrique de la raffinerie abandonnée"}
    ],
-   "perchoirs": [{"id": "sm-cypres", "zone": "12.1", "label": "Cyprès doyen", "hauteurMetres": 38, "domine": "le bayou, la cabane sur pilotis et le sillon du vieux"}],
+   "perchoirs": [{"id": "sm-cypres", "zone": "12.1", "label": "Cyprès doyen", "hauteurMetres": 20, "domine": "le bayou, la cabane sur pilotis et le sillon du vieux"}],
    "alarmes": [
     {"id": "sm-controle", "zone": "12.3", "declencheur": "Salle de contrôle des contrebandiers de la raffinerie : un guetteur y garde la radio", "place": "12.3-controle"},
     {"id": "sm-oiseaux", "zone": "12.4", "declencheur": "Envol des oiseaux de la roselière : il trahit toute approche trop vive"}
@@ -214,7 +214,7 @@
     {"id": "fi-pilotis", "type": "nage", "zones": ["13.1"], "label": "Sous les pilotis de Northwick, à la nage d’un appontement à l’autre"}
    ],
    "perchoirs": [
-    {"id": "fi-dome", "zone": "13.2", "label": "Dôme radar de la station", "hauteurMetres": 12, "domine": "les modules, le garage et la piste de motoneige", "place": "13.2-station"},
+    {"id": "fi-dome", "zone": "13.2", "label": "Dôme radar de la station", "hauteurMetres": 12, "domine": "les modules, le garage et la piste de motoneige", "place": "13.2-dome"},
     {"id": "fi-crete", "zone": "13.2", "label": "Crête de congères", "hauteurMetres": 10, "domine": "la station, sous le vent", "place": "13.2-crete"},
     {"id": "fi-grues", "zone": "13.1", "label": "Grues du port de Northwick", "hauteurMetres": 18, "domine": "les quais et la rue du port"},
     {"id": "fi-entrepots", "zone": "13.1", "label": "Toits des entrepôts de Northwick", "hauteurMetres": 9, "domine": "la rue du port et la grève"}
@@ -235,7 +235,7 @@
     {"id": "tg-ligne", "type": "ligne", "zones": ["14.3"], "label": "Ligne électrique du ranch"}
    ],
    "perchoirs": [
-    {"id": "tg-baobab", "zone": "14.4", "label": "Baobab du point d’eau", "hauteurMetres": 22, "domine": "la mare et ses berges de boue"},
+    {"id": "tg-baobab", "zone": "14.4", "label": "Baobab du point d’eau", "hauteurMetres": 18, "domine": "la mare et ses berges de boue"},
     {"id": "tg-tour", "zone": "14.2", "label": "Tour de guet du lodge", "hauteurMetres": 12, "domine": "les bungalows, la piscine vide et la piste"}
    ],
    "alarmes": [
@@ -251,7 +251,7 @@
     {"id": "sh-ponts", "type": "pont", "zones": ["10.1", "10.2"], "label": "Route de pont en pont, de Coral Key aux mangroves"}
    ],
    "perchoirs": [
-    {"id": "sh-mats", "zone": "10.3", "label": "Mâts du Meridian", "hauteurMetres": 24, "domine": "le platier, le campement des trafiquants et leurs caisses"},
+    {"id": "sh-mats", "zone": "10.3", "label": "Mâts du Meridian", "hauteurMetres": 24, "domine": "le platier, le campement des trafiquants et leurs caisses", "place": "10.3-mats"},
     {"id": "sh-phare", "zone": "10.5", "label": "Galerie du phare des Shallows", "hauteurMetres": 33, "domine": "les passes et le relais des bouées sonar"}
    ],
    "alarmes": [
