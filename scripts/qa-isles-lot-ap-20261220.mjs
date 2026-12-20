@@ -204,6 +204,11 @@ try {
     if (!s.boss) { report.blocked = "Hale ne se montre pas"; report.log = logAll; await finish(1); }
     const maxHealth = await q(q => q.firstPerson().maxHealth);
     const startAp = await ap(), ledger0 = await q(q => q.damageBy().ledger);
+    const readMelee = () => page.locator('[data-isles-action="KeyE"]').evaluate(button => {
+      const row = document.querySelector('[data-isles-weapon] [data-isles-melee]');
+      return {label: button.title, alternate: row?.getAttribute('data-isles-melee') ?? null, text: row?.textContent ?? ''};
+    });
+    const inHand = await readMelee();
     const fight = report.fight = {maxHealth, soins: 0, depart: {arme: s.arme, lances: s.lances, multiplicateurLame: s.multiplicateurLame, degatsLance: s.degatsLance, degatsLames: s.degatsLames}};
     const started = Date.now();
     /** Holds the hunter `want` metres from Hale, on the side away from `avoid` (the spear on the ground) when given, facing him. */
@@ -231,6 +236,7 @@ try {
     await shot("2-combat-lance-lancee");
     s = await state();
     const spear = s.projectiles.find(p => p.arme === "combistick" && p.auSol) ?? null;
+    const thrown = await readMelee();
     fight.lanceAuSol = spear ? {x: round(spear.x), z: round(spear.z), distanceDuChasseur: round(Math.hypot(spear.x - s.x, spear.z - s.z))} : null;
 
     // (1b) The blade (E) with the spear on the ground, the hunter kept away from it; then the spear picked up; then the blade again.
@@ -241,6 +247,11 @@ try {
     fight.lameLanceAuSol = await blade("E:lance-au-sol", 6, spear);
     if (spear) { await q((q, p) => q.place(p.x, p.z, p.y), {x: spear.x, z: spear.z, y: await groundAt(spear.x, spear.z)}); await wait(900); }
     s = await state(); fight.apresRamassage = {lances: s.lances, projectiles: s.projectiles.length, arme: s.arme};
+    const recovered = await readMelee();
+    fight.frappe = {inHand, thrown, recovered};
+    if (!AVANT) report.checks.frappeAnnoncee = !!inHand.label && inHand.alternate === null && !!thrown.label
+      && thrown.label !== inHand.label && thrown.alternate === 'wristblades' && thrown.text.includes(thrown.label)
+      && recovered.label === inHand.label && recovered.alternate === null;
     fight.lameLanceEnMain = await blade("E:lance-en-main", 6, null);
     await shot("2-combat-lame");
 

@@ -604,7 +604,7 @@ interface HudV1 {
   biomaskElsewhere: boolean;
   biomaskUnavailable: string | null;
   stamina: number; maxStamina: number;
-  weapon: string; weaponId: string; ammo: number | null; medicomps: number; healing: number;
+  weapon: string; weaponId: string; meleeWeapon: {id: string; label: string}; ammo: number | null; medicomps: number; healing: number;
   magazine: number | null; magazineCapacity: number; reloading: number;
   drone:ReturnType<typeof islesReconStateV284>;
   shieldSeconds:number;stabilizerSeconds:number;
@@ -1020,7 +1020,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
         <label>Plasma{f.overheated ? " (surchauffe)" : ""}<meter min={0} max={1} value={f.heat} high={0.8} /></label></> : null}
       {!r&&!f&&hud.heat>0&&<label>Plasma{hud.overheated?" (surchauffe)":""}<meter min={0} max={1} value={hud.heat} high={.8}/></label>}
       <label>Endurance<meter min={0} max={hud.maxStamina} value={hud.stamina}/></label>
-      <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}</p>
+      <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}
+        {hud.meleeWeapon.id!==hud.weaponId&&<span data-isles-melee={hud.meleeWeapon.id}> · Frappe avec {hud.meleeWeapon.label}</span>}</p>
       {hud.magazine!==null&&<p className={styles.motion} data-isles-magazine>{hud.magazine}/{hud.magazineCapacity} tirs prêts{hud.reloading>0?" · réarmement "+hud.reloading.toFixed(1)+" s":hud.magazine===0&&hud.ammo!==0?" · Tir pour réarmer":""}</p>}
       {hud.drone&&<div data-isles-recon aria-label="Éclaireur déployé">
         <p className={styles.motion}>{({docked:"Au perchoir",deploying:"Déploiement",following:"Suit le chasseur",holding:"Observation",scouting:"Reconnaissance",patrolling:"Patrouille",returning:"Rappel",landed:"Au sol",damaged:"Endommagé",spent:"Épuisé"} as const)[hud.drone.phase]} · {Math.round(hud.drone.resource*100)} % · {hud.drone.charges} réserve(s)</p>
@@ -1155,7 +1156,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
           onClick={()=>setAbilitiesOpen(open=>!open)}>Aptitudes</button>
         <div className={styles.abilityBar} data-isles-hud-ability-bar aria-label="Aptitudes">
         {[["Saut","Space"],["Bond","KeyB"],["Frappe","KeyE"],["Arme","KeyF"],["Viser","KeyK"],["Changer","KeyU"],["Camouflage","KeyC"],["Vision","KeyX"],["Masque","KeyO"],["Scan","KeyN"],["Soin","KeyH"],["Parade","KeyP"],["Esquive","AltLeft"],["Interagir","KeyG"],["Trophée","KeyT"],["Terrain","KeyI"],["Escouade","KeyQ"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"&&["Space","KeyB"].includes(code)}
-          data-isles-action={code} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
+          data-isles-action={code} title={code==="KeyE"?hud?.meleeWeapon.label:undefined} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
           onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
           onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}
           onKeyDown={event=>{if((event.key==="Enter"||event.key===" ")&&!event.repeat){event.preventDefault();commandRef.current(code,true);}}}
@@ -5704,6 +5705,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       souterrainFadeStep();
       const activeWeapon=hunter.loadout.weaponIds[equipment.selected],activeModel=islesWeaponModelIdV283(equipment,activeWeapon);
       const activeHeat=islesWeaponHeatV283(equipment,activeWeapon);
+      const meleeWeapon=islesMeleeWeaponForV283(equipment,activeWeapon);
       if (localMapRef.current) {
         const [tileX, tileZ] = tileAtV1(map, actor.x, actor.z);
         if (tileX !== localTileX || tileZ !== localTileZ) {
@@ -5757,6 +5759,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         biomaskUnavailable:biomask.unavailable?biomask.message:null,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
         weapon:selectedProducedArsenal(hunter.appearance,activeWeapon)?.label??WEAPON_BY_ID[activeWeapon].name,
         weaponId:activeWeapon,ammo:equipment.ammo[activeWeapon]??null,
+        meleeWeapon:{id:meleeWeapon,label:selectedProducedArsenal(hunter.appearance,meleeWeapon)?.label??WEAPON_BY_ID[meleeWeapon].name},
         magazine:magazineCapacity>0?(activeMechanism?.magazineRemaining??0):null,magazineCapacity,reloading:activeMechanism?.reloadRemainingSeconds??0,
         drone:islesReconStateV284(equipment),shieldSeconds:equipment.weaponMechanics?.shieldRemainingSeconds??0,
         stabilizerSeconds:islesWeaponAssistanceV284(equipment).remainingSeconds,

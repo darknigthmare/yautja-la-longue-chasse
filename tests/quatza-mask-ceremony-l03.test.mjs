@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 import { cohortCampaignRoute } from './helpers/solo-v68-played-route.mjs';
 import { thresholdsCampaignRoute } from './helpers/solo-v69-played-route.mjs';
+import { templeCampaignRoute } from './helpers/solo-v70-played-route.mjs';
 import { formationCampaignRoute } from './helpers/solo-v90-played-route.mjs';
 import { playQuatzaHunt } from './helpers/quatza-triage-route.mjs';
 
@@ -87,6 +88,40 @@ test('Bible order: the Unblooded trio kills the Quatza-Rij before the temple, th
   assert.equal(temple.canStartSoloV70(named), true, 'the pyramid follows the Quatza-Rij');
   assert.deepEqual(named.profile, save.profile);
   assert.deepEqual(named.inventory, save.inventory);
+});
+
+test('Bible order: the fifteen-room Temple reports to the city and only opens the Blooded trial', () => {
+  const witnessed = presentedTrio();
+  const outcome = ceremony.completeQuatzaMaskCeremonyL03(witnessed, ceremonyGestures());
+  assert(outcome.ok, outcome.message);
+  const named = roundTrip({
+    ...witnessed, prologue: { ...outcome.prologue, templeTriadFirstM017: true },
+  }, 'mask and prepared triad');
+  const rite = qa.load('app/game/systems/bloodedTempleV174.ts');
+  assert.equal(rite.templeAvailableV174(named), false);
+
+  const run = templeCampaignRoute({ origin: named, restoreEvery: 53 });
+  const pending = run.commits.find(commit => commit.state.phase === 'recognition').after;
+  assert(pending.soloV70.checkpoint.depthsM017.huntThreshold);
+  assert.equal(rite.templeAvailableV174(roundTrip(pending, 'pending attestation')), false);
+
+  const reported = roundTrip(run.save, 'opening attested');
+  assert.equal(reported.soloV70.receipts.length, 15);
+  assert.equal(reported.soloV70.checkpoint.visited.filter(Boolean).length, 15);
+  assert.deepEqual(reported.soloV90, named.soloV90);
+  assert.deepEqual(reported.quatzaRij, named.quatzaRij);
+  assert.deepEqual(reported.prologue.chronicle, named.prologue.chronicle);
+  assert.equal(chronicles.getChronicleRank(reported.prologue.chronicle), 'young-blood');
+  assert.equal(engine.canEnterQuatza(reported, 'triad'), false);
+  assert.equal(rite.templeAvailableV174(reported), true);
+  assert.equal(reported.bloodedTempleV174 ?? null, null);
+
+  const scene = qa.render('app/game/FirstHuntSoloV70.tsx', {
+    checkpoint: reported.soloV70.checkpoint, bindings: reported.settings.controlBindings, continueTriad: false,
+  });
+  assert.match(scene, /Revenir dans la cité/);
+  assert.match(scene, /dossier de campagne/);
+  assert.doesNotMatch(scene, /Quatza-Rij|Reprendre l’exercice de triade/);
 });
 
 test('the mask ceremony refuses skipped, reordered or out-of-reach gestures and grants nothing on failure', () => {

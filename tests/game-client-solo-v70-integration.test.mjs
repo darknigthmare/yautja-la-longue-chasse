@@ -107,6 +107,37 @@ test('M017 orders new campaigns by the played V90 posts and resumes the same V90
  assert.equal(opening.save.soloV70.receipts.length, 15);
  assert.deepEqual(opening.save.soloV90, waiting.soloV90);
  assert.deepEqual(opening.save.prologue.chronicle, ordered.prologue.chronicle);
+ // A fresh completion appends the first honor ledger to the durable snapshot.
+ // Exercise the real post-write transition before a reload can reorder its fields.
+ const last = opening.commits.at(-1);
+ assert.equal(last.receipts[0].id, 'opening-attested');
+ const live = fixture(last.before);
+ live.env.soloV90NeedsScene = formationModel.soloV90NeedsScene;
+ assert.equal(await live.env.progressSoloV70(last.receipts, last.state), true);
+ const bytes = live.values.get(live.key);
+ const earned = JSON.parse(bytes);
+ assert.equal(earned.profile.honor, last.before.profile.honor + 50);
+ assert.equal(earned.honorSourcesV169.entries.filter(entry => entry.id === 'solo:soloV70').length, 1);
+ const readback = p.parseSaveImport(bytes);
+ assert.equal(readback.failure, null);
+ assert.deepEqual(Object.keys(readback.save), Object.keys(earned), 'the first honour award keeps its key order on reload');
+ assert.equal(JSON.stringify(readback.save), bytes, 'the first award must survive an exact readback');
+ assert.equal(await live.env.returnFromSoloV70(), true);
+ assert.deepEqual(live.screens, ['solo-v90']);
+ assert.equal(live.values.get(live.key), bytes, 'returning must not award the chapter twice');
+
+ // Same owner in a second tab, but a different payload must still block navigation.
+ const other = fixture(last.before);
+ other.env.soloV90NeedsScene = formationModel.soloV90NeedsScene;
+ assert.equal(await other.env.progressSoloV70(last.receipts, last.state), true);
+ const changed = JSON.parse(other.values.get(other.key));
+ changed.profile.playTimeSeconds += 12;
+ const newer = JSON.stringify(changed);
+ other.values.set(other.key, newer);
+ assert.equal(await other.env.returnFromSoloV70(), false);
+ assert.deepEqual(other.screens, []);
+ assert.equal(other.values.get(other.key), newer);
+
  const returned = fixture(opening.save);
  returned.env.soloV90NeedsScene = formationModel.soloV90NeedsScene;
  assert.equal(await returned.env.returnFromSoloV70(), true);

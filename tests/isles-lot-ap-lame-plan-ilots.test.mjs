@@ -61,6 +61,19 @@ test('tir F, lance en main : un seul lancer ; les F suivants sont refusés faute
   assert.equal(hits[0].amount, F.WEAPONS.find(weapon => weapon.id === 'combistick').damage);
   assert.equal(equipment.ammo.combistick, 0);
   assert.match(equipment.message, /munitions insuffisantes/);
+  const melee = () => F.islesMeleeWeaponForV283(equipment, loadout.weaponIds[equipment.selected]);
+  const spear = equipment.projectiles.find(p => p.dropped && p.weapon === 'combistick');
+  assert.ok(spear);
+  assert.equal(melee(), 'wristblades');
+  step({melee: true});
+  assert.equal(equipment.melee.profile?.weaponId, 'wristblades');
+  for (let i = 0; i < 90; i++) step();
+  actor.x = spear.x; actor.z = spear.z;
+  step();
+  assert.equal(equipment.ammo.combistick, 1);
+  assert.equal(melee(), 'combistick');
+  step({melee: true});
+  assert.equal(equipment.melee.profile?.weaponId, 'combistick');
 });
 
 test('dégâts reçus par source : bêtes, humains, chutes, eau et le reste ont chacun leur ligne ; « autre » reste la dernière', () => {
