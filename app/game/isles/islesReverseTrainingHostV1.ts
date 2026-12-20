@@ -77,6 +77,9 @@ export function islesReverseTrainingCityGuardV1(state: ReverseHuntStateV1, input
  * blows and shots he gave since the start; `retenus`: blows and shots held by the guard of the city. */
 export interface IslesReverseTrainingViewV1 {
   levelId: string; level: string; intent: ReverseTrainingIntentV1; sensed: number; coups: number; tirs: number; retenus: number; line: string;
+  /** Lot AM (QA): when the rule last saw a hit on the hunter (match seconds; null: never), as its own memory holds it. The
+   * rule decides before the engine plays the step: a hit of that very step is seen one step later. */
+  hurtAt: number | null;
 }
 
 /** The host of one training match: see each member. */
@@ -121,7 +124,7 @@ export function createIslesReverseTrainingHostV1(levelId: string | null | undefi
       const sensed = state.humans.filter(h => (h.status === "active" || h.status === "downed") && Math.hypot(h.x - a.x, h.z - a.z) <= level.senseMeters).length;
       const line = fill(host.hud.line, {level: level.name, intent: host.intents[memory.intent] ?? memory.intent}) +
         (sensed > 0 ? fill(host.hud.sensed, {count: sensed, sense: french(level.senseMeters)}) : "");
-      return {levelId: id, level: level.name, intent: memory.intent, sensed, coups, tirs, retenus, line};
+      return {levelId: id, level: level.name, intent: memory.intent, sensed, coups, tirs, retenus, line, hurtAt: Number.isFinite(memory.hurtAt) ? memory.hurtAt : null};
     },
   };
 }

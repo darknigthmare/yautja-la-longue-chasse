@@ -8,6 +8,7 @@
  */
 import gridJson from "../data/islesLevelDesignV1.json";
 import playJson from "../data/islesLevelDesignPlayV1.json";
+import playMapJson from "../data/islesLevelDesignPlayMapV1.json";
 import archipelagoJson from "../data/islesArchipelagoV1.json";
 import bibleWorldJson from "../data/islesBibleWorldV1.json";
 import travelJson from "../data/islesHunterTravelV1.json";
@@ -24,12 +25,15 @@ import {islesLevelDesignIslandsV1, islesLevelDesignZonesV1, type IslesLevelDesig
 import {createIslesLevelDesignPlayV1, islesLevelDesignPlayAlarmV1, islesLevelDesignPlayCouloirV1, islesLevelDesignPlayHereV1, islesLevelDesignPlayLineV1, islesLevelDesignPlayMarksV1,
   islesLevelDesignPlayPointsV1, islesLevelDesignPlayReadingV1, islesLevelDesignPlayShipKeyV1, islesLevelDesignPlayStrikeReadyV1, islesLevelDesignPlayStrikeV1, stepIslesLevelDesignPlayV1,
   type IslesLevelDesignPlayHereV1, type IslesLevelDesignPlayPointV1, type IslesLevelDesignPlayRulesV1, type IslesLevelDesignPlayShipV1, type IslesLevelDesignPlaySiteV1, type IslesLevelDesignPlayWorldV1} from "./islesLevelDesignPlayV1";
+import {islesLevelDesignPlayMapKnownV1, islesLevelDesignPlayMapReadV1, islesLevelDesignPlayMapV1, type IslesLevelDesignPlayMapPlanV1, type IslesLevelDesignPlayMapRulesV1} from "./islesLevelDesignPlayMapV1";
 import {islesPeopleAlertV1, islesPeopleTrespassV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./islesPeopleV1";
 import {islesVerticaliteNearV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import type {IslesTraverseeHereV1} from "./islesTraverseeV1";
 
 /** The tunables of the play (islesLevelDesignPlayV1.json). */
 export const ISLES_LEVEL_DESIGN_PLAY_RULES_V1 = playJson as unknown as IslesLevelDesignPlayRulesV1;
+/** Lot AM: the tunables of the plan of the island in the map (islesLevelDesignPlayMapV1.json). */
+export const ISLES_LEVEL_DESIGN_PLAY_MAP_RULES_V1 = playMapJson as unknown as IslesLevelDesignPlayMapRulesV1;
 const GRID = gridJson as unknown as IslesLevelDesignRulesV1, VERTICALITE = verticaliteJson as unknown as IslesVerticaliteV1;
 const TRAVEL = travelJson as unknown as IslesLevelDesignPlayWorldV1["travel"];
 
@@ -75,6 +79,11 @@ export interface IslesLevelDesignPlayHostV1 {
   toucheVaisseau(vaisseau?: Omit<IslesLevelDesignPlayShipV1, "aPorteeMetres">): ReturnType<typeof islesLevelDesignPlayShipKeyV1>;
   /** Marks of the map for the island under the point. */
   marques(x: number, z: number): {x: number; z: number; label: string; tone: "site" | "lair"}[];
+  /** Lot AM: the plan of the island under the hunter for the map (islesLevelDesignPlayMapV1): the marks he knows, laid out.
+   * `maskWorn`: the worn Bio-mask reads the alarm it announces and the traversal he is on; they then stay on the plan
+   * (`connaissance.memoire`). Null inside a place or underground, and away from every island. The same object is returned
+   * while nothing changed (island, readings, sabotages, night, hunter within `cadre.pasChasseurMetres`). */
+  carte(maskWorn: boolean): IslesLevelDesignPlayMapPlanV1 | null;
   /** What the grid reads here and the memory (QA and tests). */
   etat(): {here: IslesLevelDesignPlayHereV1; embuscade: string | null; alert: number};
 }
@@ -91,11 +100,20 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
   /** Lot AI: the people who saw the hunter at the last step he spent on a perch (ids). */
   let seeingOnPerch = new Set<string>();
   let marksIsland: string | null | undefined, marks: ReturnType<typeof islesLevelDesignPlayMarksV1> = [];
+  /** Lot AM: what the worn Bio-mask has read (ids of alarms and traversals), what silences an alarm now, and the last plan. */
+  const mapRules = ISLES_LEVEL_DESIGN_PLAY_MAP_RULES_V1;
+  let lues: ReadonlySet<string> = new Set<string>(), inside = false, nuit = false, sabotages: readonly string[] = [];
+  let planKey = "", plan: IslesLevelDesignPlayMapPlanV1 | null = null;
+  const islandAt = (x: number, z: number): string | null => {
+    let best = Infinity, zone: string | null = null;
+    for (const site of sites) { const d = Math.hypot(site.x - x, site.z - z); if (d < best) { best = d; zone = site.id; } }
+    return zone === null ? null : islandOfZone.get(zone) ?? null;
+  };
   return {
     points,
     step(input) {
       const {actor, heightAt, propAt} = input;
-      at = {x: actor.x, z: actor.z};
+      at = {x: actor.x, z: actor.z}; inside = input.inside; nuit = input.nuit; sabotages = input.sabotages ?? [];
       here = islesLevelDesignPlayHereV1(rules, GRID, points, {x: actor.x, y: actor.y, z: actor.z, grounded: actor.grounded, swimming: actor.swimming, sousTerre: input.inside, nuit: input.nuit,
         perche: !input.inside && islesVerticalitePercheV1(VERTICALITE, heightAt, actor).perche, heightAt, sabotages: input.sabotages ?? [],
         structureAt: propAt ? (x, z) => { const near = islesVerticaliteNearV1(VERTICALITE, propAt, heightAt, x, z);
@@ -131,6 +149,18 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
       const island = zone === null ? null : islandOfZone.get(zone) ?? null;
       if (island !== marksIsland) { marksIsland = island; marks = islesLevelDesignPlayMarksV1(points, island); }
       return marks;
+    },
+    carte(maskWorn) {
+      lues = islesLevelDesignPlayMapReadV1(mapRules, here, maskWorn, lues);
+      if (inside) return null;
+      const island = islandAt(at.x, at.z), pas = Math.max(0.5, mapRules.cadre.pasChasseurMetres);
+      const key = [island, [...lues].join(","), sabotages.join(","), nuit, Math.round(at.x / pas), Math.round(at.z / pas)].join("|");
+      if (key !== planKey) {
+        planKey = key;
+        plan = islesLevelDesignPlayMapV1(mapRules, islesLevelDesignPlayMapKnownV1(mapRules, points, island, lues),
+          {island, ancres: sites.filter(site => islandOfZone.get(site.id) === island), chasseur: at, sabotages, nuit});
+      }
+      return plan;
     },
     etat: () => ({here, embuscade: state.embuscade?.perchoir ?? null, alert}),
   };
