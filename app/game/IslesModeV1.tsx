@@ -150,6 +150,8 @@ import {createIslesFaunaV1, damageIslesFaunaV1, islesFaunaRemoteDeathV1, islesFa
 import missionsJson from "./data/islesMissionsV1.json";
 import missionsIlesJson from "./data/islesMissionsIlesV1.json";
 import bossesJson from "./data/islesBossesV1.json";
+import interactPriorityJson from "./data/islesInteractPriorityV1.json";
+import {createIslesDamageLedgerV1, islesBossChoiceCarriedAwayV1, islesDamageSharesV1, islesInteractAmbientV1, islesInteractMissionClaimV1, recordIslesDamageV1, type IslesInteractPriorityRulesV1} from "./isles/islesInteractPriorityV1";
 import {createIslesBossV1, createIslesHeatV1, islesBossChoiceV1, islesBossHitTargetV1, islesHeatBlizzardV1, islesHeatExposedV1, islesHeatNearSourceV1, islesHeatSourcesV1, stepIslesBossV1,
   stepIslesHeatV1, type IslesBossEffectsV1, type IslesBossesRulesV1, type IslesBossStateV1, type IslesBossWeaponV1} from "./isles/islesBossV1";
 import {createIslesMissionStateV1, islesMissionBossV1, islesMissionCuesV1, islesMissionPointV1, islesMissionPopulationV1, islesMissionsGrandesV1, islesMissionsMergeV1,
@@ -2589,6 +2591,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let longueChasseRaised = false;
     // Blows given to the boss of the moment by the QA hook bossHit (the Enforcer, Hale, Kost).
     const qaBossHits: {damage: number; weapon: "blade" | "plasma"; target: string}[] = [];
+    // ISLES-LOT-AO (islesInteractPriorityV1): the priority of G, the damage received by source (a measure), and whether the
+    // hunter was carried away from a boss waiting for its choice (a fall, then a rising elsewhere).
+    const interactPriorityRules = interactPriorityJson as unknown as IslesInteractPriorityRulesV1, damageLedger = createIslesDamageLedgerV1(interactPriorityRules);
+    let bossChoiceCarriedAway = false;
     // The animals, vehicles and things of the side missions (islesBibleAnnexActorsV1), and the blows given to them.
     const annexActorRules = annexActorsJson as unknown as IslesAnnexActorRulesV1;
     let annexActors: IslesAnnexActorV1[] = [];
@@ -3523,6 +3529,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // Events of the archipelago (escape, eruption, drives): their people, their weather, their lava bombs.
         // Per step: G free of the vehicles, kills and wounds of the hunter, reports (read by the mission under way).
         let gFree = false, missionCivilianHurt = false, missionReported = false;
+        // ISLES-LOT-AO: no trial of the suite is started while a boss of a mission fights or waits for its choice (islesInteractPriorityV1).
+        const gBossFight = !!living.boss && living.boss.boss !== ISLES_HUNTER_ENFORCER_BOSS_V1 && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice");
+        const gTrial = islesInteractAmbientV1(interactPriorityRules, null, gBossFight).trial;
         const bossHits: {damage: number; weapon: IslesBossWeaponV1; target?: string}[] = [];
         const bossHitSources:IslesWeaponHitV268[]=[];
         const bossHitOwnerIdentity=liveBossIdentityV284();
@@ -3661,7 +3670,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             // ISLES-LOT-X: G at the cue of a mission to find (Bio-mask in a vision, no mission under way) reads the cue; a vehicle
             // passing by (a night truck at the abattoir of Steelwater) took that G before, and the mission never started.
             const cueAtHand = !living.mission.id && maskWorn && vision !== "normal" && missionCuesNear().some(cue => islesMissionCueInReachV1(missionRules, cue, actor));
-            const near = trialStart || cueAtHand ? undefined : living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
+            // ISLES-LOT-AO: the action of the mission under way (the final choice over Hale, a clue to read with G) comes before a
+            // vehicle to cling to: the snowmobile parked by the radio room of I-MP-08 took the G of the register (islesInteractPriorityV1).
+            const gMission = missionRules.list.find(item => item.id === living.mission.id), gStep = gMission?.steps[living.mission.step];
+            const gTarget = gMission && gStep?.kind === "target" ? living.people.people.find(person => person.id === islesMissionTargetIdV1(gMission, living.mission.step)) : undefined;
+            const gClaim = islesInteractMissionClaimV1(missionRules, {fallen: living.deadFor > 0 || living.health <= 0, mission: gMission, state: living.mission,
+              boss: living.boss ? {status: living.boss.status, choiceByInteract: living.boss.boss !== grayCampaign.mara.boss.id} : null,
+              hunter: missionHunter(gStep as {place?: string} | undefined), inside: inside?.placeId ?? null, zoneAt, placeAt: missionPlaceAt,
+              target: gTarget ? {x: gTarget.x, z: gTarget.z, calm: gTarget.state === "idle" || gTarget.state === "walk", dead: gTarget.dead} : null});
+            const near = trialStart || cueAtHand || !islesInteractAmbientV1(interactPriorityRules, gClaim, gBossFight).vehicle ? undefined : living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
             if (near) {
               // A Yautja does not sit in a vehicle: he clings to its roof, its flank or its underside, from the nearest point of its body.
               const sin = Math.sin(near.yaw), cos = Math.cos(near.yaw), dx = actor.x - near.x, dz = actor.z - near.z;
@@ -4303,7 +4320,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...(sameBoss?bossHits:[]), ...remote.hits, ...qaBossHits.splice(0)],
                 lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
                 canStand: roams ? (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)) && Math.abs(groundAt(x, z) - groundAt(b.x, b.z)) <= (enforcerSpec.leapMeters ?? 6)
-                  : (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5, threatened: fired}, dt);
+                  : (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5, threatened: fired,
+                // ISLES-LOT-AO: risen far from Hale after a fall, the hunter did not walk away: the choice is not made for him.
+                carriedAway: (bossChoiceCarriedAway = islesBossChoiceCarriedAwayV1(bossChoiceCarriedAway, Math.hypot(b.x - actor.x, b.z - actor.z), bossRules.bosses[b.boss]?.choice?.leaveMeters ?? 0))}, dt);
               if (roams) {
                 // Unseen, the Enforcer follows the trail (islesHunterEnforcerTrailV1) until he sees the hunter, close if need be.
                 const phase = bossRules.bosses[b.boss]?.phases[out.state.phase], trail = out.state.status === "fighting" && !out.state.sees && phase
@@ -4319,7 +4338,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                 }}
               if (out.hunterDamage > 0) {
                 const directed=out.events.reduce((sum,event)=>sum+(event.type==="attack"&&event.hit?event.damage:0),0);
-                living.health-=hudHitV1(receiveHunterHitV3(directed,"boss"),"boss")+hudHitV1(receiveHunterHitV3(Math.max(0,out.hunterDamage-directed),undefined),undefined);
+                living.health-=recordIslesDamageV1(damageLedger,"boss",hudHitV1(receiveHunterHitV3(directed,"boss"),"boss")+hudHitV1(receiveHunterHitV3(Math.max(0,out.hunterDamage-directed),undefined),undefined));
                 living.hurtAt = seconds;
               }
               for (const event of out.events) {
@@ -4397,7 +4416,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const warmed = stepIslesHeatV1(heatRules, living.heat, {exposed, blizzard: islesHeatBlizzardV1(heatRules, living.weather?.type ?? null),
               nearSource: islesHeatNearSourceV1(heatSources, actor.x, actor.z), dt});
             living.heat = warmed.state;
-            if (warmed.damage > 0 && living.deadFor <= 0) { living.health -= warmed.damage; living.hurtAt = seconds; }
+            if (warmed.damage > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "froid", warmed.damage); living.hurtAt = seconds; }
             for (const event of warmed.events) note(event.type === "heatLow" ? "Le froid gagne : rejoignez une source de chaleur." : event.type === "heatEmpty" ? "Gelé : le froid blesse." : "La chaleur revient.");
           }
         }
@@ -4830,7 +4849,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             honor: worldProfile.honor, badBlood: !!bible && islesBibleViewV1(bible, {nowMs: 0, worldSeconds}).standing.badBlood, reputation: level, visited: suiteVisited,
             discoveredLairs: worldProfile.lairs, openIslands: suiteOpenIslands(),
             missionsDone: worldProfile.missions, storyFlags, graySentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null, grayTraces: gray.traces,
-            kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree, holding: held("KeyG"),
+            kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree && gTrial, holding: held("KeyG"),
             attacked: suiteAttacked, spotted: suiteSpotted, civilHurt: suiteCivil, vehiclesDestroyed: suiteVehicles.splice(0),
             hurt: suiteHurt, seenByRestes, restesHurt: suiteRestesHurt, rescued: suiteRescued,
             prey: suitePrey, markedPreyId, canStand: (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)), quality: suiteQuality, world: suiteWorld, freeHunt: !living.mission.id,
@@ -5165,6 +5184,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             // At the last lair visited, else at the arrival point (islesBibleSuite2V1, Bible 11.4); the trophies stay where he fell.
             const rose = islesSuite2RespawnV1(ISLES_SUITE2_RULES_V1, suite2Respawn, spawn);
             suite2Respawn = rose.state; inside = null; living.riding = null; cling = null;
+            // ISLES-LOT-AO: a boss that waits for its final choice keeps waiting: rising far away is not « leaving him to the cold ».
+            if (living.boss?.status === "awaitingChoice") bossChoiceCarriedAway = true;
             const to = landing(rose.at.x, rose.at.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.health = h.health; note(rose.text);
             // GD4: « ta chute n'a jamais eu lieu » — the alert and its search, the notoriety, the honour and the standing are
             // those of the snapshot of the fall (only the carried trophy stays lost), after a rising as after the self-destruct.
@@ -6169,6 +6190,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         // The boss of the Hale arc and the warmth of Frost Isle (recipe).
         boss: () => living?.boss ? {...living.boss, defeated: living.bossDefeated.slice(), choice: living.bossChoice} : null,
         heat: () => living ? {...living.heat} : null,
+        // ISLES-LOT-AO (recipe): the final choice read even once the boss is gone, and the damage received by source.
+        bossChoice: () => living ? {choice: living.bossChoice, defeated: living.bossDefeated.slice(), carriedAway: bossChoiceCarriedAway, deadFor: living.deadFor} : null,
+        damageBy: (lost?: number) => ({ledger: structuredClone(damageLedger), shares: islesDamageSharesV1(damageLedger, lost ?? damageLedger.total)}),
         // The tile under a point of the archipelago (recipe: finding a shore, a wood).
         ground: (x: number, z: number) => { const t = archipelago?.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)); return t ? {kind: t.kind, height: t.height, prop: t.prop ?? null, mark: (t as {mark?: number}).mark ?? 0} : null; },
         // The tide of the island under the hunter (recipe).

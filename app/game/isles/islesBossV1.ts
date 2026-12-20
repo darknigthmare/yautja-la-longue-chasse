@@ -155,6 +155,9 @@ export interface IslesBossInputV1 {
   canStand?: (x: number, z: number) => boolean;
   /** The hunter fired during this step (a boss with tactics may dodge). */
   threatened?: boolean;
+  /** ISLES-LOT-AO: the hunter was carried away from a boss that waits for its choice (he fell and rose elsewhere) and has not
+   * come back yet: his distance does not « leave the boss to the cold ». Absent or false: the rule as before. */
+  carriedAway?: boolean;
 }
 
 export type IslesBossEventV1 =
@@ -347,7 +350,8 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
 
   const away = Math.hypot(input.hunter.x - s.x, input.hunter.z - s.z);
   if (s.status === "awaitingChoice") {
-    if (def.choice && away >= def.choice.leaveMeters) return {...resolve(rules, s, "cold", events), appliedHitsV284};
+    // ISLES-LOT-AO: carried away (a fall, a rising elsewhere), the hunter did not walk away: the boss keeps waiting.
+    if (def.choice && away >= def.choice.leaveMeters && !input.carriedAway) return {...resolve(rules, s, "cold", events), appliedHitsV284};
     if (s.sees) { s.sees = false; events.push({type: "lost", boss: def.id}); }
     return {state: s, events, hunterDamage: 0, appliedHitsV284};
   }
