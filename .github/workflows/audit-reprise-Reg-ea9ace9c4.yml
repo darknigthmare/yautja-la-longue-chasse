@@ -1,0 +1,99 @@
+name: Progression du jeu ea9ace9c4
+on:
+  push:
+    branches: ['codex/audit-reprise-Reg-ea9ace9c4']
+    paths: ['.github/workflows/audit-reprise-Reg-ea9ace9c4.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'ea9ace9c463efa100a4513391a0b939c828de3b4'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  integration-iles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ea9ace9c463efa100a4513391a0b939c828de3b4
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /types/
+            /scripts/
+            /tests/
+            /docs/**/*.md
+            /docs/**/*.json
+            /content/**/*.json
+            /public/**/*.json
+            /desktop/
+            /supabase/migrations/
+            /art-source/isles-terrain-detail-v1/
+            /production/qa/evidence/isles*/
+            /public/game/assets/isles/
+            /public/game/isles/
+            /.github/workflows/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Contrôler les cinq textures et leur provenance
+        run: node --experimental-strip-types --test tests/isles-terrain-detail-v1.test.mjs
+      - name: Exécuter les 44 suites des îles modifiées depuis main
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=2
+          tests/isles-anti-tiling-v1.test.mjs
+          tests/isles-bible-suite-world-v1.test.mjs
+          tests/isles-bible-world-zones.test.mjs
+          tests/isles-finitions-bible-v1.test.mjs
+          tests/isles-finitions-monde-v1.test.mjs
+          tests/isles-hud-finitions-v1.test.mjs
+          tests/isles-level-design-play-v1.test.mjs
+          tests/isles-level-design-v1.test.mjs
+          tests/isles-lot-ab-boss-parts-blade.test.mjs
+          tests/isles-lot-ab-cages-molosse.test.mjs
+          tests/isles-lot-ab-caporal-siege.test.mjs
+          tests/isles-lot-ab-hale-hit-geometry.test.mjs
+          tests/isles-lot-ab-siege-fil.test.mjs
+          tests/isles-lot-ad-boss-jouables.test.mjs
+          tests/isles-lot-ad-combats-joues.test.mjs
+          tests/isles-lot-ad-objectifs-combat.test.mjs
+          tests/isles-lot-ad-outils-wolf.test.mjs
+          tests/isles-lot-ad-vieille-griffe.test.mjs
+          tests/isles-lot-af-boucher.test.mjs
+          tests/isles-lot-af-ia-entrainement.test.mjs
+          tests/isles-lot-ag-ports-ilots.test.mjs
+          tests/isles-lot-ah-ilots-bateaux.test.mjs
+          tests/isles-lot-ai-embuscade-depart.test.mjs
+          tests/isles-lot-ai-entrainement-hote.test.mjs
+          tests/isles-lot-aj-perchoirs-lisibilite.test.mjs
+          tests/isles-lot-ak-embuscade-emprise.test.mjs
+          tests/isles-lot-ak-entrainement.test.mjs
+          tests/isles-lot-ak-vaisseau-ligne.test.mjs
+          tests/isles-lot-al-acces-perchoirs.test.mjs
+          tests/isles-lot-am-carte-marques.test.mjs
+          tests/isles-lot-am-entrainement-lecture.test.mjs
+          tests/isles-lot-an-ilots-volees.test.mjs
+          tests/isles-lot-ao-hale-touches.test.mjs
+          tests/isles-lot-ap-lame-plan-ilots.test.mjs
+          tests/isles-lot-aq-phare-cadre.test.mjs
+          tests/isles-lot-e-escouades-v1.test.mjs
+          tests/isles-lot-s-campagne-contrats.test.mjs
+          tests/isles-lot-y-hud-chevrons.test.mjs
+          tests/isles-lot-z-marques-verifiables.test.mjs
+          tests/isles-people-scent-v4.test.mjs
+          tests/isles-remote-hunter-v269.test.mjs
+          tests/isles-render-resources-v270.test.mjs
+          tests/isles-scent-memory-v4.test.mjs
+          tests/isles-terrain-detail-v1.test.mjs
