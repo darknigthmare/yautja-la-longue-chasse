@@ -86,7 +86,7 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
 .contact small {display:block;margin-top:3px}
 .compass b {display:block;color:var(--mint);max-width:28ch;font-size:12px}
 .compass meter {height:7px;display:block;width:100%;margin-top:4px;accent-color:#ff8c43}
-.actions {display:flex;align-items:center;gap:6px}
+.actions {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
 .hud .actions button {color:#ffd59c;border-color:#ffc78082;background:#130f0be0}
 .hud .actions button[aria-pressed=true] {background:#322110e8;color:#ffe4af}
 .hud .actions button:last-child {color:#8cebd9;background:#071e20df;border-color:#74e7d999}
@@ -121,11 +121,12 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
   .hud .contact {top:calc(50% - 65px);width:max-content}
 }
 @media (max-height:520px) and (orientation:landscape){
-  .actions {position:absolute;bottom:0;right:0;flex-direction:column;align-items:stretch}
+  /* The action column occupies the gutter outside the flight controls. */
+  .actions {position:absolute;bottom:0;right:-136px;width:130px;flex-direction:column;align-items:stretch}
   .hud .actions button {min-height:29px;font-size:11px}
-  .hud .bottom {right:127px}
+  .hud .bottom {right:145px}
   .hud .transfer {position:fixed;left:7px;top:calc(50% - 15px);max-width:153px;font-size:10px}
-  .hud .main {flex-wrap:nowrap}
+  .hud .main {max-width:100%}
   .hud .main button,.hud .main strong {font-size:11px;padding:4px 6px}
   .hud .contact {font-size:10px;padding:4px 8px;top:calc(50% - 46px)}
   .compass {max-width:32vw}

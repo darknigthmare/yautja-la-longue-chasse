@@ -30,6 +30,15 @@ const flight=page.locator('[data-planet-phase="flight"]');
 const foot=page.locator('[data-planet-phase="foot"]');
 const position=page.locator('[data-planet-position]');
 const capture=async name=>{
+  const collisions=await page.locator('[data-planet-action]:visible').evaluateAll(buttons=>{
+    const rects=buttons.map(button=>button.getBoundingClientRect());
+    return buttons.flatMap((button,i)=>buttons.slice(i+1).flatMap((other,j)=>{
+      const a=rects[i],b=rects[i+1+j];
+      return Math.min(a.right,b.right)>Math.max(a.left,b.left)+1&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1
+        ?[button.dataset.planetAction+' / '+other.dataset.planetAction]:[];
+    }));
+  });
+  assert.deepEqual(collisions,[],name+' · superposition des commandes '+collisions.join(', '));
   await page.screenshot({path:join(output,name+'.png')});
   console.log(name);
 };
