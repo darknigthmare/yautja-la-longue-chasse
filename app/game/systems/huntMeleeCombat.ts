@@ -1084,8 +1084,8 @@ export function stepHuntMeleeCombat(
       state.queuedProfile
     ) {
       // Keep the buffered attack on a switch, but start the new weapon at its first strike.
-      const sameWeapon = state.profile.weaponId === state.queuedProfile.weaponId &&
-        state.profile.modelId === state.queuedProfile.modelId;
+      const sameWeapon = state.profile?.weaponId === state.queuedProfile.weaponId &&
+        state.profile?.modelId === state.queuedProfile.modelId;
       const nextComboIndex = (sameWeapon ? state.comboIndex + 1 : 0) as HuntMeleeComboIndex;
       state = beginAction(
         state.actionSequence,
