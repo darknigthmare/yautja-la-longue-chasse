@@ -22,11 +22,24 @@ import {lineOfSightV1, stepReverseHuntV1, type ReverseHumanV1, type ReverseHuntI
 export interface ReverseTrainingLevelV1 {
   name: string; senseMeters: number; reactionSeconds: number; cloak: boolean; plasma: boolean; plasmaMinMeters: number;
   retreatBelow: number; retreatSeconds: number; retreatAgainSeconds: number; trophy: boolean; trophyClearMeters: number; duel: boolean; selfDestruct: boolean;
+  /** Lot AK. Distance of its target where it drops the cloak to strike (absent: twice the reach of the blades, as before). */
+  uncloakMeters?: number;
+  /** Lot AK. Whether its round of the landmarks starts at the mast, where the team stands at the start (absent: yes, as before). */
+  mastFirst?: boolean;
+  /** Lot AK. Other armed humans it accepts within `packMeters` of its target to engage; above, it holds off cloaked for
+   * `patienceSeconds` at most, then engages anyway (absent: it never waits, as before). */
+  packMax?: number; packMeters?: number; patienceSeconds?: number;
+  /** Lot AK. Share of its life above which it accepts a duel (absent: always, as before). */
+  duelAbove?: number;
 }
 
 /** Rules of islesReverseHuntTrainingV1.json. `strikeShare`, `plasmaShare`: share of the reach of a weapon inside which it is used. */
 export interface ReverseTrainingRulesV1 {
   default: string; repathSeconds: number; cloakRetrySeconds: number; arriveMeters: number; strikeShare: number; plasmaShare: number;
+  /** Lot AK. No trophy, at any level, while the hunter was hit less than this many seconds ago (absent: no such rule). */
+  trophyCalmSeconds?: number;
+  /** Lot AK. Distance it keeps from a target it will not engage yet (absent: 16 m). */
+  standoffMeters?: number;
   levels: Record<string, ReverseTrainingLevelV1>;
 }
 
@@ -45,11 +58,15 @@ export interface ReverseTrainingMemoryV1 {
   /** Index of the landmark it walks to when it senses nobody. */
   patrol: number;
   intent: ReverseTrainingIntentV1;
+  /** Lot AK: its life at the last step and when it was last hit (the trophy waits for calm). */
+  health: number; hurtAt: number;
+  /** Lot AK: since when it holds off a target that stands in a group (null: it is not waiting). */
+  waitSince: number | null;
 }
 
 /** A fresh memory, at the start of a match. */
 export function createReverseTrainingV1(): ReverseTrainingMemoryV1 {
-  return {path: [], pathKey: "", pathAt: -Infinity, targetId: null, targetAt: 0, retreatUntil: 0, retreatReadyAt: 0, cloakAt: -Infinity, patrol: 0, intent: "attente"};
+  return {path: [], pathKey: "", pathAt: -Infinity, targetId: null, targetAt: 0, retreatUntil: 0, retreatReadyAt: 0, cloakAt: -Infinity, patrol: 0, intent: "attente", health: Infinity, hurtAt: -Infinity, waitSince: null};
 }
 
 /** The level of an id, or the default one. */
@@ -85,12 +102,17 @@ export function reverseTrainingDecideV1(state: ReverseHuntStateV1, map: IslesMap
   const y = state.yautja, a = y.actor, Y = rules.yautja, now = state.time;
   const input: ReverseHuntInputV1 = {...NO_MOVE_INPUT_V1, strike: false, plasma: false, trophyHeld: false, selfDestruct: false, acceptDuel: false, thermal: true};
   const next: ReverseTrainingMemoryV1 = {...memory, intent: "attente"};
+  // Lot AK: a hit is remembered (no trophy under fire).
+  if (y.health < (memory.health ?? Infinity)) next.hurtAt = now;
+  next.health = y.health;
+  const calm = now - (next.hurtAt ?? -Infinity) >= (training.trophyCalmSeconds ?? 0);
   if (state.outcome) return {input, memory: next};
   if (y.health <= 0) {
     if (y.selfDestruct.phase === "offered" && level.selfDestruct) { input.selfDestruct = true; next.intent = "autodestruction"; }
     return {input, memory: next};
   }
-  if (y.duel.phase === "offered" && level.duel) input.acceptDuel = true;
+  // Lot AK: a duel is accepted only with enough life left for it (`duelAbove`; absent: always, as before).
+  if (y.duel.phase === "offered" && level.duel && y.health / Y.health >= (level.duelAbove ?? 0)) input.acceptDuel = true;
   const dueling = y.duel.phase === "active";
   const sensed = state.humans.filter(h => (h.status === "active" || h.status === "downed") && far(h, a) <= level.senseMeters);
   const fighters = sensed.filter(fighter).sort((p, q) => far(p, a) - far(q, a));
@@ -128,15 +150,17 @@ export function reverseTrainingDecideV1(state: ReverseHuntStateV1, map: IslesMap
   }
   // Trophy: a human down within reach, nobody armed standing near.
   const clear = (h: ReverseHumanV1) => !fighters.some(f => far(f, h) <= level.trophyClearMeters);
-  const downed = level.trophy && !dueling ? sensed.filter(h => h.status === "downed" && clear(h)).sort((p, q) => far(p, a) - far(q, a))[0] : undefined;
+  const downed = level.trophy && !dueling && calm ? sensed.filter(h => h.status === "downed" && clear(h)).sort((p, q) => far(p, a) - far(q, a))[0] : undefined;
   if (y.trophy || (downed && far(downed, a) < rules.trophy.range * 0.8)) {
-    if (y.trophy ? clear(state.humans.find(h => h.id === y.trophy!.humanId) ?? a as unknown as ReverseHumanV1) : true) { input.trophyHeld = true; next.intent = "trophée"; return {input, memory: next}; }
+    if (calm && (y.trophy ? clear(state.humans.find(h => h.id === y.trophy!.humanId) ?? a as unknown as ReverseHumanV1) : true)) { input.trophyHeld = true; next.intent = "trophée"; return {input, memory: next}; }
   }
   const duelist = dueling ? state.humans.find(h => h.id === y.duel.humanId && h.status === "active") : undefined;
   const target = duelist ?? fighters[0];
   if (!target) {
     if (downed) { go(downed, "trophy:" + downed.id, true); wantCloak(true); next.intent = "trophée"; return {input, memory: next}; }
-    const marks = [state.mast, ...state.pieces.filter(piece => !piece.found).flatMap(piece => piece.candidates)];
+    const caches = state.pieces.filter(piece => !piece.found).flatMap(piece => piece.candidates);
+    const marks = level.mastFirst === false && caches.length ? [...caches, state.mast] : [state.mast, ...caches];
+    next.waitSince = null;
     const mark = marks[next.patrol % marks.length];
     if (far(mark, a) <= training.arriveMeters * 2) next.patrol = (next.patrol + 1) % marks.length;
     go(mark, "patrol:" + next.patrol, false); wantCloak(true); next.intent = "patrouille"; next.targetId = null;
@@ -155,6 +179,18 @@ export function reverseTrainingDecideV1(state: ReverseHuntStateV1, map: IslesMap
     wantCloak(false); next.intent = dueling ? "duel" : "lame";
     return {input, memory: next};
   }
+  // Lot AK: a target that stands in a group is neither fired at nor charged at once by a level that knows better; it holds off, cloaked.
+  const pack = fighters.filter(f => f.id !== target.id && far(f, target) <= (level.packMeters ?? 0)).length, standoff = training.standoffMeters ?? 16;
+  // Under fire it does not stand and wait: it fights, or breaks contact by the rule of its level above.
+  if (!dueling && calm && pack > (level.packMax ?? Infinity) && (level.patienceSeconds ?? 0) > 0) {
+    next.waitSince ??= now;
+    if (now - next.waitSince < level.patienceSeconds!) {
+      if (d < standoff) { const dx = a.x - target.x, dz = a.z - target.z, length = Math.hypot(dx, dz) || 1; go({x: a.x + dx / length * 8, z: a.z + dz / length * 8}, "standoff", false); }
+      else if (d > standoff * 1.5) go(target, "shadow:" + target.id, false);
+      wantCloak(true); next.intent = "attente";
+      return {input, memory: next};
+    }
+  } else if (pack <= (level.packMax ?? Infinity)) next.waitSince = null;
   if (!dueling && level.plasma && sight && d >= level.plasmaMinMeters && d <= Y.plasmaRange * training.plasmaShare && !y.overheated && y.heat + Y.plasmaHeat < Y.plasmaOverheat) {
     // The plasma: it turns toward its target, and fires only when the human the engine would hit is an armed one on his feet.
     const hit = engineTarget(state, Y.plasmaRange, Y.plasmaConeDot, h => (h.status === "active" || h.status === "downed") && h.disarmedFor <= 0);
@@ -163,7 +199,7 @@ export function reverseTrainingDecideV1(state: ReverseHuntStateV1, map: IslesMap
     wantCloak(false); next.intent = "plasma";
     return {input, memory: next};
   }
-  go(target, "hunt:" + target.id, true); wantCloak(d > Y.strikeRange * 2); next.intent = dueling ? "duel" : "approche";
+  go(target, "hunt:" + target.id, true); wantCloak(d > (level.uncloakMeters ?? Y.strikeRange * 2)); next.intent = dueling ? "duel" : "approche";
   return {input, memory: next};
 }
 

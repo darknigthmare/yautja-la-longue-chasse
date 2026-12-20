@@ -33,6 +33,9 @@ export interface IslesLevelDesignPlayRulesV1 {
     rayonMetres: number; rayonZoneMetres: number;
     /** Margin around the footprint of a place of the world. */
     margeMetres: number;
+    /** Lot AK: perch id → footprint in metres (`taille`: width on x, depth on z) of what is really built there, when the
+     * plan draws the place smaller (a marker). Replaces the shape of the place; the margin is added. Absent: no footprint. */
+    emprises?: Record<string, {taille: number[]; why: string}>;
     /** Rings around the hunter where the lowest ground is read (metres). */
     piedMetres: number[];
     /** Share of the written height the hunter must stand at. */
@@ -66,7 +69,20 @@ export interface IslesLevelDesignPlayRulesV1 {
     existants: string[];
     types: Record<string, IslesLevelDesignPlayTypeV1>;
   };
-  extraction: {rayonMetres: number; rayonZoneMetres: number; /** Key label and command of the ship call. */ touche: string; commande: string};
+  extraction: {rayonMetres: number; rayonZoneMetres: number; /** Key label and command of the ship call. */ touche: string; commande: string;
+    /** Lot AK: what the extraction line says of a ship that is called, landed or flying (`{secondes}`, `{metres}`, `{touche}`,
+     * `{repaire}` are filled in), and the line of the log when the key cannot choose among several lairs. */
+    vaisseau: {appele: string; poseUn: string; posePlusieurs: string; poseLoin: string; vol: string; journalPlusieurs: string}};
+}
+
+/**
+ * Lot AK: the hunter's ship as the extraction line and the ship key read it (islesHunterTravelV1 through the mode).
+ * `secondes`: game seconds left in the phase; `metres`: distance from the hunter to the landed ship (null when it is not
+ * landed); `aPorteeMetres`: the boarding reach (`call.boardMeters`); `destinations`: lairs the ship can fly to now.
+ */
+export interface IslesLevelDesignPlayShipV1 {
+  phase: "idle" | "called" | "landed" | "flying"; secondes: number; metres: number | null; aPorteeMetres: number;
+  destinations: readonly {id: string; name: string}[];
 }
 
 /** A zone anchor of the generated world. */
@@ -79,7 +95,7 @@ export interface IslesLevelDesignPlayWorldV1 {
   /** `zones` of islesBibleWorldV1.json. */
   places: Record<string, {places: IslesLevelDesignPlayPlaceV1[]}>;
   /** Lairs and rules of the ship (islesHunterTravelV1.json). */
-  travel: {forbiddenIslands: string[]; lairs: {id: string; island: string; zone: string; name: string; ship: boolean}[]; call: {maxAlert: number}};
+  travel: {forbiddenIslands: string[]; lairs: {id: string; island: string; zone: string; name: string; ship: boolean}[]; call: {maxAlert: number; boardMeters: number}};
 }
 
 /** Where an entry stands. `forme`: a disc (`rayon`), a rectangle (`demi`: half sizes) or a line of points (`ligne`, `rayon`
@@ -191,7 +207,10 @@ export function islesLevelDesignPlayIslandPointsV1(rules: IslesLevelDesignPlayRu
         hauteurMetres: entry.hauteurMetres, domine: entry.detail, procedural: entry.id.replace(/^structure-/, "")});
       continue;
     }
-    const shape = shapeOf(entry, source?.place, P.rayonMetres, P.rayonZoneMetres, P.margeMetres);
+    const held = shapeOf(entry, source?.place, P.rayonMetres, P.rayonZoneMetres, P.margeMetres), emprise = P.emprises?.[entry.id]?.taille;
+    // Lot AK: a written footprint (`perchoir.emprises`) replaces the shape of a place the plan draws smaller than what is built.
+    const shape: IslesLevelDesignPlayShapeV1 | null = held && emprise && emprise.length >= 2
+      ? {x: held.x, z: held.z, forme: "rectangle", rayon: Math.hypot(emprise[0], emprise[1]) / 2 + P.margeMetres, demi: [emprise[0] / 2 + P.margeMetres, emprise[1] / 2 + P.margeMetres], precis: true} : held;
     if (shape) out.push({...shape, rubrique: "perchoirs", id: entry.id, island: island.id, label: entry.label, origine: entry.origine, zone: entry.zone, joue: true,
       hauteurMetres: entry.hauteurMetres, domine: overlook(entry, source?.domine, zoneNames.get(entry.zone ?? ""))});
   }
@@ -391,8 +410,36 @@ export function islesLevelDesignPlayReadingV1(rules: IslesLevelDesignPlayRulesV1
 
 const metres = (value: number) => (Math.round(value * 10) / 10).toString().replace(".", ",") + " m";
 
+/** Fills `{key}` marks of a text of the data. */
+const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (mark, key: string) => key in values ? String(values[key]) : mark);
+
+/** Lot AK: what the extraction line says of a ship that is not idle. */
+function shipText(rules: IslesLevelDesignPlayRulesV1, ship: IslesLevelDesignPlayShipV1): string {
+  const T = rules.extraction.vaisseau;
+  if (ship.phase === "called") return fill(T.appele, {secondes: Math.max(0, Math.ceil(ship.secondes))});
+  if (ship.phase === "flying") return T.vol;
+  if (ship.metres !== null && ship.metres > ship.aPorteeMetres) return fill(T.poseLoin, {metres: Math.round(ship.metres)});
+  return ship.destinations.length === 1 ? fill(T.poseUn, {touche: rules.extraction.touche, repaire: ship.destinations[0].name}) : T.posePlusieurs;
+}
+
+/**
+ * Lot AK: what the ship key (`extraction.touche`) does. Ship landed and one lair open to it: boarding for that lair (the
+ * boarding rule of islesHunterTravelV1 still refuses beyond its reach, with its own line). Landed with several lairs: no
+ * command, a line of the log sends the hunter to the panel of the ship. Otherwise the call (`extraction.commande`), under
+ * its unchanged rules. `texte` is the line to log, or null.
+ */
+export function islesLevelDesignPlayShipKeyV1(rules: IslesLevelDesignPlayRulesV1, ship: IslesLevelDesignPlayShipV1 | undefined):
+  {commande: {type: "callShip"} | {type: "board"; lair: string} | null; texte: string | null} {
+  if (ship?.phase === "landed" && ship.destinations.length === 1) return {commande: {type: "board", lair: ship.destinations[0].id}, texte: null};
+  if (ship?.phase === "landed" && ship.destinations.length > 1) return {commande: null, texte: rules.extraction.vaisseau.journalPlusieurs};
+  return {commande: {type: rules.extraction.commande as "callShip"}, texte: null};
+}
+
 /** What the extraction line says of the travel, under the rules of the ship as they are now. */
-function exitText(rules: IslesLevelDesignPlayRulesV1, cible: IslesLevelDesignPlayTargetV1, context: {alert: number; maxAlert: number; lairName: (id: string) => string}): string {
+function exitText(rules: IslesLevelDesignPlayRulesV1, cible: IslesLevelDesignPlayTargetV1, context: {alert: number; maxAlert: number; lairName: (id: string) => string; vaisseau?: IslesLevelDesignPlayShipV1}): string {
+  // Lot AK: a ship on its way, landed or flying is what the line tells; the offer to call it would be false.
+  const ship = context.vaisseau;
+  if (ship && ship.phase !== "idle") return shipText(rules, ship);
   const call = context.alert > context.maxAlert ? "perdez l’alerte pour appeler le vaisseau" : rules.extraction.touche + " : appeler le vaisseau";
   if (cible.genre === "repaire") return cible.ship ? "repaire · " + call : "repaire · le vaisseau ne s’y pose pas";
   if (cible.genre === "voie") return cible.vaisseau ? "voie notée · " + call : "voie notée · le vaisseau ne vient pas sur cette île";
@@ -406,7 +453,9 @@ function exitText(rules: IslesLevelDesignPlayRulesV1, cible: IslesLevelDesignPla
  * on: shown with or without the mask. The traversal and the alarm are readings of the Bio-mask: shown only when worn.
  */
 export function islesLevelDesignPlayLineV1(rules: IslesLevelDesignPlayRulesV1, here: IslesLevelDesignPlayHereV1,
-  context: {maskWorn: boolean; alert: number; maxAlert: number; strikeReady: boolean; lairName: (id: string) => string}): string | null {
+  context: {maskWorn: boolean; alert: number; maxAlert: number; strikeReady: boolean; lairName: (id: string) => string;
+    /** Lot AK: the ship when it is called, landed or flying (absent or idle: the line offers the call as before). */
+    vaisseau?: IslesLevelDesignPlayShipV1}): string | null {
   if (here.alarme?.dedans && context.maskWorn) return "Bio-mask · alarme · " + here.alarme.label + " · être vu ici monte l’alerte de " + here.alarme.cran;
   if (here.extraction) return "Extraction · " + here.extraction.label + " · " + exitText(rules, here.extraction.cible, context);
   if (here.perchoir) return "Perchoir · " + here.perchoir.label + " · " + metres(here.perchoir.hauteur) + (here.perchoir.domine ? " · vue sur " + here.perchoir.domine : "")

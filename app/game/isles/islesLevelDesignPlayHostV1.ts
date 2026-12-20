@@ -22,8 +22,8 @@ import cavesJson from "../data/islesUndergroundCavesV1.json";
 import metroJson from "../data/islesUndergroundMetroV1.json";
 import {islesLevelDesignIslandsV1, islesLevelDesignZonesV1, type IslesLevelDesignInputsV1, type IslesLevelDesignRulesV1} from "./islesLevelDesignV1";
 import {createIslesLevelDesignPlayV1, islesLevelDesignPlayAlarmV1, islesLevelDesignPlayCouloirV1, islesLevelDesignPlayHereV1, islesLevelDesignPlayLineV1, islesLevelDesignPlayMarksV1,
-  islesLevelDesignPlayPointsV1, islesLevelDesignPlayReadingV1, islesLevelDesignPlayStrikeReadyV1, islesLevelDesignPlayStrikeV1, stepIslesLevelDesignPlayV1,
-  type IslesLevelDesignPlayHereV1, type IslesLevelDesignPlayPointV1, type IslesLevelDesignPlayRulesV1, type IslesLevelDesignPlaySiteV1, type IslesLevelDesignPlayWorldV1} from "./islesLevelDesignPlayV1";
+  islesLevelDesignPlayPointsV1, islesLevelDesignPlayReadingV1, islesLevelDesignPlayShipKeyV1, islesLevelDesignPlayStrikeReadyV1, islesLevelDesignPlayStrikeV1, stepIslesLevelDesignPlayV1,
+  type IslesLevelDesignPlayHereV1, type IslesLevelDesignPlayPointV1, type IslesLevelDesignPlayRulesV1, type IslesLevelDesignPlayShipV1, type IslesLevelDesignPlaySiteV1, type IslesLevelDesignPlayWorldV1} from "./islesLevelDesignPlayV1";
 import {islesPeopleAlertV1, islesPeopleTrespassV1, type IslesPeopleRulesV1, type IslesPeopleStateV1} from "./islesPeopleV1";
 import {islesVerticaliteNearV1, islesVerticalitePercheV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
 import type {IslesTraverseeHereV1} from "./islesTraverseeV1";
@@ -68,8 +68,11 @@ export interface IslesLevelDesignPlayHostV1 {
   frappe(seconds: number, victimSeeing: boolean, byHunter: boolean, victimId?: string): {degats: number; unseen: true | undefined; text: string | null};
   /** Range of the Bio-mask reading of states (undefined: the ordinary one). */
   lecture(): number | undefined;
-  /** The contextual line of the HUD, or null. */
-  ligne(maskWorn: boolean, seconds: number): string | null;
+  /** The contextual line of the HUD, or null. Lot AK, `vaisseau`: the ship when the mode knows it, so that the extraction
+   * line follows its phase (called, landed, flying) instead of offering the call again. */
+  ligne(maskWorn: boolean, seconds: number, vaisseau?: Omit<IslesLevelDesignPlayShipV1, "aPorteeMetres">): string | null;
+  /** Lot AK: what the ship key does now (islesLevelDesignPlayShipKeyV1): the command to push, or a line to log. */
+  toucheVaisseau(vaisseau?: Omit<IslesLevelDesignPlayShipV1, "aPorteeMetres">): ReturnType<typeof islesLevelDesignPlayShipKeyV1>;
   /** Marks of the map for the island under the point. */
   marques(x: number, z: number): {x: number; z: number; label: string; tone: "site" | "lair"}[];
   /** What the grid reads here and the memory (QA and tests). */
@@ -119,8 +122,9 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
       return {degats: blow.degats, unseen: blow.unseen, text: blow.perchoir ? "Embuscade d’en haut" + (perch ? " · " + perch : "") : null};
     },
     lecture: () => islesLevelDesignPlayReadingV1(rules, here),
-    ligne: (maskWorn, seconds) => islesLevelDesignPlayLineV1(rules, here, {maskWorn, alert, maxAlert: TRAVEL.call.maxAlert, strikeReady: islesLevelDesignPlayStrikeReadyV1(state, seconds),
-      lairName: id => lairNames.get(id) ?? id}),
+    ligne: (maskWorn, seconds, vaisseau) => islesLevelDesignPlayLineV1(rules, here, {maskWorn, alert, maxAlert: TRAVEL.call.maxAlert, strikeReady: islesLevelDesignPlayStrikeReadyV1(state, seconds),
+      lairName: id => lairNames.get(id) ?? id, vaisseau: vaisseau && {...vaisseau, aPorteeMetres: TRAVEL.call.boardMeters}}),
+    toucheVaisseau: vaisseau => islesLevelDesignPlayShipKeyV1(rules, vaisseau && {...vaisseau, aPorteeMetres: TRAVEL.call.boardMeters}),
     marques(x, z) {
       let best = Infinity, zone: string | null = null;
       for (const site of sites) { const d = Math.hypot(site.x - x, site.z - z); if (d < best) { best = d; zone = site.id; } }
