@@ -25,7 +25,7 @@ export function isWeaponBurnSnapshotV275(raw: unknown): raw is WeaponBurnStateV2
   return raw.weaponId === profile.weaponId && finite(raw.remainingSeconds) && raw.remainingSeconds > 0 &&
     raw.remainingSeconds <= profile.duration && finite(raw.pulseRemainingSeconds) &&
     raw.pulseRemainingSeconds > 0 && raw.pulseRemainingSeconds <= profile.interval &&
-    (raw.targetPart === undefined || ["morsure", "feinte", "bile"].includes(String(raw.targetPart)));
+    (raw.targetPart === undefined || (typeof raw.targetPart === "string" && ["morsure", "feinte", "bile"].includes(raw.targetPart)));
 }
 
 /** Call only on a confirmed damaging contact. Throwing a body cannot transfer the sword's plasma edge. */
@@ -36,7 +36,7 @@ export function applyWeaponBurnV275(raw: unknown, weaponId: WeaponId, modelId: s
   const key = modelId as BurnModelV275, profile = BURN_PROFILES_V275[key];
   if (weaponId !== profile.weaponId || contact !== profile.contact) return existing;
   return { version: 1, weaponId, modelId: key, remainingSeconds: profile.duration,
-    pulseRemainingSeconds: existing ? Math.min(existing.pulseRemainingSeconds, profile.interval) : profile.interval,
+    pulseRemainingSeconds: existing && existing.targetPart === targetPart ? Math.min(existing.pulseRemainingSeconds, profile.interval) : profile.interval,
     ...(targetPart ? { targetPart } : {}) };
 }
 
@@ -47,10 +47,12 @@ export function tickWeaponBurnV275(raw: unknown, deltaSeconds: number, extinguis
   if (extinguished || !isWeaponBurnSnapshotV275(raw)) return { state: null, damage: 0, pulses: 0 };
   const profile = BURN_PROFILES_V275[raw.modelId];
   const delta = Math.min(raw.remainingSeconds, finite(deltaSeconds) ? Math.max(0, deltaSeconds) : 0);
-  const pulses = delta + 1e-9 < raw.pulseRemainingSeconds ? 0
-    : 1 + Math.floor((delta - raw.pulseRemainingSeconds + 1e-9) / profile.interval);
+  if (delta <= 0) return { state: { ...raw }, damage: 0, pulses: 0 };
+  // Resolve pulses on the same microsecond boundary as the persisted timers.
+  const overdue = stable(delta - raw.pulseRemainingSeconds);
+  const pulses = overdue < 0 ? 0 : 1 + Math.floor(overdue / profile.interval);
   const remainingSeconds = stable(raw.remainingSeconds - delta);
-  const pulseRemainingSeconds = stable(raw.pulseRemainingSeconds - delta + pulses * profile.interval);
+  const pulseRemainingSeconds = stable(pulses * profile.interval - overdue);
   return { state: remainingSeconds > 0 ? { ...raw, remainingSeconds, pulseRemainingSeconds } : null,
     damage: stable(pulses * profile.damage), pulses };
 }

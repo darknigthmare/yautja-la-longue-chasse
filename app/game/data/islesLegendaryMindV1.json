@@ -107,7 +107,7 @@
   "boucher-de-calder": {"trait": "suit sa proie à distance dans la foule, frappe au hachoir, se fond dans la ville quand il est blessé (règles de personne, voir les limites du lot C)", "start": "suit", "trapGo": "hachoir",
    "phases": {
     "gite": {"temper": "ambush", "speed": 0.8, "damage": 1, "to": [{"near": 10, "go": "suit"}, {"struck": true, "go": "hachoir"}]},
-    "suit": {"temper": "hunter", "speed": 0.9, "damage": 1, "to": [{"near": 15, "go": "hachoir"}]},
+    "suit": {"temper": "hunter", "speed": 0.9, "damage": 1, "to": [{"near": 5, "go": "hachoir"}, {"struck": true, "go": "hachoir"}]},
     "hachoir": {"temper": "hunter", "speed": 1.2, "damage": 1.3, "to": [{"below": 0.5, "go": "fond"}]},
     "fond": {"temper": "flee", "speed": 1, "damage": 1, "to": [{"after": 20, "go": "suit"}]}
    },

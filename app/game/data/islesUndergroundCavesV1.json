@@ -38,7 +38,8 @@
 {"id": "verdant-caves", "kind": "cave", "label": "Grottes de Verdant", "island": "verdant", "zone": "9.8", "size": [280, 240], "spawn": [40, 120],
  "entrances": [
   {"zone": "9.8", "offset": [-8, -23], "label": "Grottes de Verdant — porche sous la canopée"},
-  {"zone": "9.5", "offset": [-29, 8], "label": "Grottes de Verdant — puits des fouilles"}],
+  {"zone": "9.5", "offset": [-29, 8], "label": "Grottes de Verdant — puits des fouilles"},
+  {"zone": "9.2", "offset": [-44, 36], "label": "Grottes de Verdant — résurgence au pied des chutes"}],
  "layout": {"floor": "rock", "patch": "mud",
   "rooms": [
    {"id": "porche", "label": "Porche de la jungle", "at": [40, 120], "r": [14, 12], "h": 8, "floor": "mud", "relief": 0.5},

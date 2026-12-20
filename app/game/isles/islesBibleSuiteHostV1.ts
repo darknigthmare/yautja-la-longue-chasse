@@ -385,6 +385,10 @@ export interface IslesBibleSuiteInputV1 {
   effects?: IslesBibleSuiteEffectsInV1 | null;
   /** G pressed this frame (free of other systems), G held. */
   interact?: boolean;
+  /** ISLES-LOT-AP: whether a trial may be offered and started now. False (a boss of a mission fights or waits for its
+   * choice, islesInteractPriorityV1): the prompt « G : commencer l’épreuve » is not written and G starts nothing; the
+   * start ring stays drawn and a trial already running goes on. Absent: offered (the rule before the lot). */
+  trialOffered?: boolean;
   holding?: boolean;
   /** The hunter attacked someone / was spotted / hurt a non-combatant / hurt a Resté this frame. */
   attacked?: boolean;
@@ -578,6 +582,8 @@ export function stepIslesBibleSuiteV1(state: IslesBibleSuiteStateV1, input: Isle
       if (input.surfaceAt) s.trialRings[trial.id] = rings;
       out.render.trialRings.push({trialId: trial.id, rings: rings.slice(0, 1), next: 0, start: true});
       if (Math.hypot(rings[0].x - input.hunter.x, rings[0].z - input.hunter.z) > ISLES_BIBLE_SUITE_HOST_V1.trialStartMeters) continue;
+      // ISLES-LOT-AP: the prompt never promises an action the mode refuses (no trial starts during a boss fight, lot AO).
+      if (input.trialOffered === false) continue;
       out.hud.hint = "G : commencer l’épreuve « " + trial.label + " » — " + trial.brief;
       if (input.interact) {
         const run = islesSuiteTrialStartV1(s.run, trial, s.trials, trialCtx);

@@ -118,7 +118,8 @@ export function islesSquadsCheckV1(rules: IslesSquadsRulesV1, peopleRules: Pick<
 /** Whether a person may be in a squad: alive, on foot, armed, not a dog, never a minor or a child (whatever the data says). */
 export function islesSquadEligibleV1(rules: IslesSquadsRulesV1, peopleRules: Pick<IslesPeopleRulesV1, "types">, p: IslesPersonV1): boolean {
   const kind = peopleRules.types[p.type];
-  return !!kind && !p.dead && !p.aboard && p.armed && !kind.dog && !kind.minor && !kind.child && !rules.squads.exclude.includes(p.type);
+  // Lot AF: a person under a conduct (a legendary such as Le Boucher) hunts alone: it neither leads nor joins a squad.
+  return !!kind && !p.dead && !p.aboard && p.armed && !p.conduct && !kind.dog && !kind.minor && !kind.child && !rules.squads.exclude.includes(p.type);
 }
 
 const rankOf = (rules: IslesSquadsRulesV1, p: IslesPersonV1) => rules.squads.rank[p.type] ?? 0;

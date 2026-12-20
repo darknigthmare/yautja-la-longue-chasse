@@ -4,6 +4,8 @@ import {islesSuiteChronoTextV1, islesSuiteThermalTablesV1} from "./isles/islesBi
 import type {IslesDifficultyIdV1, IslesTextSizeV1, IslesColorModeV1} from "./isles/islesBibleSuiteSettingsV1";
 import type {IslesAiPresetIdV1, IslesAiSliderV1} from "./isles/islesAiDifficultyV1";
 import styles from "./IslesBibleSuitePanel.module.css";
+import {stepIslesHudRadioToastV2, type IslesHudRadioToastV2} from "./isles/hud/islesHudLayoutV2";
+import {ISLES_HUD_BIOMASK_V2} from "./isles/hud/islesHudTokensV1";
 
 /** What the player asks of the Bible suite from the screen (IslesModeV1 applies it at its next step). */
 export type IslesBibleSuiteCommandV1 =
@@ -51,11 +53,21 @@ function Radial({radial}: {radial: NonNullable<IslesBibleSuiteHudV1["radial"]>})
 export function IslesBibleSuiteStrip({hud}: {hud: IslesBibleSuiteHudV1}) {
   const scale = {"--suite-text": String(hud.textScale)} as CSSProperties;
   const t = hud.trial;
+  // ISLES-FINITIONS-IA-HUD: the radio line that ends fades out (`radioFadeSeconds`) instead of vanishing.
+  const [toast, setToast] = useState<IslesHudRadioToastV2 | null>(null);
+  const radio = stepIslesHudRadioToastV2(toast, hud.radio);
+  if (radio !== toast) setToast(radio);
+  useEffect(() => {
+    if (!toast?.leaving) return;
+    const id = window.setTimeout(() => setToast(current => current === toast ? null : current), ISLES_HUD_BIOMASK_V2.radioFadeSeconds * 1000);
+    return () => window.clearTimeout(id);
+  }, [toast]);
   // Recette R2 (13 December 2026): radio, chrono, boss, objective and subtitle stack in one top-centre column between the
   // status panel (left) and the right-hand cards, above the scene caption and the biomask bar, so none covers another.
   return <>
     <div className={styles.stack} data-isles-suite-stack>
-    {hud.radio ? <p className={styles.radio} style={scale} aria-live="polite" data-isles-suite-radio>{hud.radio}</p> : null}
+    {radio ? <p className={styles.radio} style={{...scale, "--ih-radio-fade": ISLES_HUD_BIOMASK_V2.radioFadeSeconds + "s"} as CSSProperties} aria-live={radio.leaving ? "off" : "polite"}
+      data-isles-suite-radio data-isles-suite-radio-leaving={radio.leaving ? "" : undefined}>{radio.text}</p> : null}
     {hud.subtitles && hud.subtitle ? <p className={styles.subtitle} style={scale} aria-live="polite" data-isles-suite-subtitle={hud.subtitle.speaker}>
       <b>{hud.subtitle.speaker}</b>{hud.subtitle.gesture ? <i> ({hud.subtitle.gesture})</i> : null} : {hud.subtitle.text}</p> : null}
     {hud.objective || hud.hint || hud.combatForbidden ? <div className={styles.objective} style={scale} data-isles-suite-objective>

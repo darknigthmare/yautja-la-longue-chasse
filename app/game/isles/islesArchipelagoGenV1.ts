@@ -10,10 +10,11 @@ export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 import {islesUndergroundAtV1, islesUndergroundBiomeLabelV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
-import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+import {ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 import {islesLieuxLisierePropV1, type IslesLieuxParkPathsV1} from "./islesLieuxMobilierV1";
 import {islesVerticaliteTileV1, type IslesVerticaliteV1} from "./islesVerticaliteV1";
-import {islesLieuxMondeClasseV1, islesLieuxMondeLisiereV1, islesLieuxMondePlaceTileV1, type IslesLieuxMondeRulesV1} from "./islesLieuxMondeV1";
+import {ISLES_LIEUX_MONDE_PARKING_LEGACY_V1, islesLieuxMondeClasseV1, islesLieuxMondeLisiereV1, islesLieuxMondeParkingPlantV1, islesLieuxMondeParkingRowV1,
+  islesLieuxMondePlaceTileV1, type IslesLieuxMondeRulesV1} from "./islesLieuxMondeV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -61,6 +62,10 @@ export interface IslesLivingSourceV1 {
   verticalite?: IslesVerticaliteV1;
   /** Shoulders of the rural roads, central squares, edges between zones and dunes (islesLieuxMondeV1.json, ISLES-LIEUX-MONDE). */
   monde?: IslesLieuxMondeRulesV1;
+  /** ISLES-LOT-AQ (`roadEndsAt` of islesLivingWorldV1.json): stamps of the named places whose buildings stop the road that
+   * serves them. A road ends at the anchor of its zone, where such a place stands its shaft (a lighthouse, a lookout): without
+   * it the last tiles of the road are cut through the shaft. Absent: the observatory alone, as before the lot. */
+  roadEndsAt?: {stamps: readonly string[]};
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -113,7 +118,8 @@ const LEGACY_PEAK = 100;
 /** Lots along the long side of a city block, and share of the blocks cut by a service alley between their two rows. */
 const CITY_LOTS_ACROSS = 3, CITY_ALLEY_SHARE = 0.6;
 const BUILT_KINDS = new Set<IslesTileKindV1>(["building", "pillar", "wall", "roof", "crate"]);
-/** Named places whose buildings stop the road that serves them (it ends at their door): a dome cannot be crossed. */
+/** Named places whose buildings stop the road that serves them (it ends at their door): a dome cannot be crossed.
+ * The default when the data lists none (`roadEndsAt` of `IslesLivingSourceV1`, ISLES-LOT-AQ). */
 const ROAD_ENDS_AT = new Set<string>(["observatory"]);
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 type TreeKind = "tree" | "pine" | "palm" | "cactus" | "deadtree";
@@ -153,6 +159,9 @@ function polygonDistance(x: number, z: number, polygon: Point[]): number {
  * import it): `reach` is the radius in tiles held as land around each zone anchor, `tile` the tile of a place at (u, v)
  * tiles from the anchor, relative to the terrace of the zone, or null. */
 export interface IslesArchipelagoBibleV1 {
+  /** ISLES-LOT-AN: tile the Bible world lays over a named place of the generator (the landings of a flight up a structure the
+   * place built), at (u, v) tiles east and south of the anchor of the zone, or null. Absent: a named place is left as it is. */
+  over?: (zoneId: string, u: number, v: number) => IslesWorldTileV1 | null;
   reach: Record<string, number>;
   tile(zoneId: string, u: number, v: number, onLand: boolean): IslesWorldTileV1 | null;
   /** Zones that stand at sea level because one of their places is built over the water (a quay, a pier). */
@@ -160,6 +169,9 @@ export interface IslesArchipelagoBibleV1 {
   /** Radius in tiles around each zone anchor within which its places are looked for over the sea (its places at sea
    * included); `reach` when absent. Holds no land. */
   seaReach?: Record<string, number>;
+  /** Zones without a named place (stamp `none`) whose ground is levelled to their terrace out to their `reach`, then joins
+   * the natural relief over `blendTiles` tiles (ISLES-LOT-AH: the five islets, so that their places do not stand in a pit). */
+  level?: {zones: readonly string[]; blendTiles: number};
   /** Columns stood on the natural ground anywhere in the world, away from any zone (the pylons of a cable car line,
    * islesStoryCableCarV2): asked once, lazily, with the bare terrain (`bare`, tiles without any column) and the zone sites in
    * metres. Their tops are absolute altitudes. */
@@ -178,6 +190,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const tile = source.tileMeters, perKm = source.scale * 1000 / tile, seed = source.seed;
   /** Rules of ISLES-LIEUX-MONDE (islesLieuxMondeV1.json): shoulders, central squares, edges between zones, dunes. */
   const monde = living?.monde;
+  /** ISLES-LOT-AQ: named places whose buildings stop the road that serves them, from the data when it lists them. */
+  const roadEndsAt: ReadonlySet<string> = living?.roadEndsAt ? new Set(living.roadEndsAt.stamps) : ROAD_ENDS_AT;
   const width = Math.round(source.sizeKm[0] * perKm), surfaceDepth = Math.round(source.sizeKm[1] * perKm);
   // The places below and inside take a band south of the archipelago (outside the player's map).
   const underground: IslesUndergroundRegistryV1 | null = places && places.list.length ? {startTz: surfaceDepth, slotTiles: places.slotTiles,
@@ -503,6 +517,18 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return null;
   }
 
+  /** ISLES-LOT-AN: what the Bible world lays over a named place at a tile (`over`), heights lifted to the terrace of its zone. */
+  function bibleOver(shape: Shape, x: number, z: number): IslesWorldTileV1 | null {
+    if (!bible?.over) return null;
+    for (const anchor of shape.anchors) {
+      const reach = bible.reach[anchor.zone.id];
+      if (reach === undefined || Math.abs(x - anchor.x) > reach + 4 || Math.abs(z - anchor.z) > reach + 4) continue;
+      const laid = bible.over(anchor.zone.id, Math.floor(x - anchor.x), Math.floor(z - anchor.z));
+      if (laid) return lift(laid, altitudeOf(anchor));
+    }
+    return null;
+  }
+
   /** Grayhaven's quarantine wall beyond its stamp: the same section (wire to the west, 6 m of concrete, towers, patrol
    * road to the east) runs on along its line from shore to shore, on the natural ground at `base`. Roads cross it at a
    * checkpoint: the caller keeps them. */
@@ -733,15 +759,18 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     }
     return prop ? {...parked, prop} : parked;
   }
-  /** A tile of a car park (mark 5, ISLES-VIE-B): bays two tiles deep across rows of four tiles (`CAR_PARK_ROWS`), the car on
-   * row 1, nose or tail to the aisle; lamps stand in the aisle; nothing else is left lying on the bays. A bay takes the first
+  /** A tile of a car park (mark 5, ISLES-VIE-B): bays two tiles deep across rows of four tiles (`ISLES_CAR_PARK_ROWS_V1`), the car on
+   * row 1, nose or tail to the aisle; lamps stand in the aisle; nothing else is left lying on the bays. With the data of the
+   * places (`monde.parkingPlan`, ISLES-FINITIONS-MONDE) the rows follow its plan: a wider aisle and a planted strip. A bay takes the first
    * vehicle the island's own rules leave in its column of four, else most often one of the island's `fleet`, and is left
    * empty where the yard does not run whole around it. */
   function carParkTile(tile: IslesWorldTileV1 & {mark?: IslesTileMarkV1}, tx: number, tz: number, prop: IslesPropKindV1 | null | undefined,
     fleet: IslesPropKindV1[]): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1; facing?: number} {
-    const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS;
-    if (row === CAR_PARK_ROWS - 1) return prop === "lamp" ? {...tile, prop} : tile;
-    if (row !== 1 || carParkProbe) return tile;
+    // The layout of the data of the places (ISLES-FINITIONS-MONDE: 28 m² a bay), else the rows of four tiles of ISLES-VIE-B.
+    const plan = monde?.parkingPlan ?? ISLES_LIEUX_MONDE_PARKING_LEGACY_V1, {role} = islesLieuxMondeParkingRowV1(plan, tz);
+    if (role === "lampe") return prop === "lamp" ? {...tile, prop} : tile;
+    if (role === "plante") { const plant = islesLieuxMondeParkingPlantV1(plan, tx, tz); return plant ? {...tile, prop: plant} : tile; }
+    if (role !== "voiture" || carParkProbe) return tile;
     carParkProbe = true;
     try {
       let vehicle = prop && CAR_PARK_VEHICLES.has(prop) ? prop : null;
@@ -752,7 +781,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       }
       // Most bays of a car park are taken, by one of the vehicles the island has (none on an island without any).
       const pick = hash2(tx, tz, seed ^ 0x5a17);
-      if (!vehicle && fleet.length && pick < CAR_PARK_TAKEN) vehicle = fleet[Math.floor(pick / CAR_PARK_TAKEN * fleet.length) % fleet.length];
+      const taken = monde?.parkingPlan ? plan.occupation : CAR_PARK_TAKEN;
+      if (!vehicle && fleet.length && pick < taken) vehicle = fleet[Math.floor(pick / taken * fleet.length) % fleet.length];
       if (!vehicle) return tile;
       // The bay and the bays beside it are the same flat yard: a car never stands against a kerb, a cone or a wall.
       for (const dx of [-1, 0, 1]) for (const dz of [-1, 0, 1]) {
@@ -796,7 +826,9 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     last.edge = verge ? lane : edge; last.along = near.along; last.side = near.side;
     // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
     const named = feature(shape, tx, tz, true);
-    if (named && !(road && BUILT_KINDS.has(named.kind) && !ROAD_ENDS_AT.has(featureKind))) return named;
+    // ISLES-LOT-AN: inside a named place the Bible world lays only what it marks as laid over it (the landings of a flight).
+    if (named && !road) { const laid = bibleOver(shape, tx, tz); if (laid) return laid; }
+    if (named && !(road && BUILT_KINDS.has(named.kind) && !roadEndsAt.has(featureKind))) return named;
     if (!named && !road) { const placed = biblePlace(shape, tx, tz, true); if (placed) return placed; }
     // Roads and rails keep their way through the city: avenues cut the blocks, buses stay at street level.
     if (biome === "métropole" && !road) {
@@ -885,14 +917,22 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       default: land = "rock"; bushes = 0.02;
     }
     // Zones stand on a terrace at the altitude of their anchor; the ground joins it over about 500 m.
-    let reach = Infinity, terraceAt = 0;
+    let reach = Infinity, terraceAt = 0, levelReach = Infinity, levelAt = 0;
     for (const anchor of shape.anchors) {
       const stampKind = anchor.zone.stamp;
-      if (stampKind === "none") continue;
+      if (stampKind === "none") {
+        // ISLES-LOT-AH: a levelled zone of the Bible world (an islet) flattens its ground out to its furthest land place.
+        if (bible?.level?.zones.includes(anchor.zone.id)) {
+          const beyond = Math.hypot(tx - anchor.x, tz - anchor.z) - (bible.reach[anchor.zone.id] ?? 0);
+          if (beyond < levelReach) { levelReach = beyond; levelAt = altitudeOf(anchor); }
+        }
+        continue;
+      }
       const outside = Math.hypot(tx - anchor.x, tz - anchor.z) - (stampKind === "city" ? CITY_REACH : anchor.r);
       if (outside < reach) { reach = outside; terraceAt = altitudeOf(anchor); }
     }
     if (reach < ZONE_BLEND) relief = terraceAt + (relief - terraceAt) * smooth(reach, 0, ZONE_BLEND);
+    if (bible?.level && levelReach < bible.level.blendTiles) relief = levelAt + (relief - levelAt) * smooth(levelReach, 0, bible.level.blendTiles);
     // Roads are graded: the ground is cut or filled down to them and joins the slope again over about 120 m.
     if (edge < ROAD_SHOULDER) relief = roadHeight + (relief - roadHeight) * smooth(edge, 1, ROAD_SHOULDER);
     // A track or a trail over snow land is packed snow, not mud: the snowmobile pistes of Frost Isle stay white (glacier 13.3).

@@ -1,0 +1,131 @@
+{
+  "story": "ISLES-LOT-AK",
+  "startedAt": "2026-12-20T00:05:42.576Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "vaisseau": {
+      "shots": [
+        "3-vaisseau-appele.jpg",
+        "3-vaisseau-pose.jpg",
+        "3-vaisseau-arrivee.jpg"
+      ],
+      "checks": {
+        "appelAccepte": true,
+        "pose": true,
+        "ligneAppelSuitLeVaisseau": true,
+        "lignePoseSansAppel": true,
+        "embarque": true,
+        "arrive": true
+      },
+      "hooks": [
+        "setHour",
+        "travel",
+        "place",
+        "calm",
+        "profilePatch (un repaire découvert)",
+        "advance (seulement si noté `advanced`)",
+        "bible (lecture)",
+        "grille (lecture)"
+      ],
+      "here": {
+        "id": "hc-bateau",
+        "label": "Bateau privé vers Verdant",
+        "cible": {
+          "genre": "vaisseau",
+          "commande": "callShip"
+        }
+      },
+      "hudBefore": "Extraction · Bateau privé vers Verdant · Y : appeler le vaisseau",
+      "lairsBefore": [],
+      "firstCall": {
+        "lines": [
+          "Aucun repaire découvert où le vaisseau puisse te porter."
+        ],
+        "ship": {
+          "phase": "idle",
+          "pad": null,
+          "to": null,
+          "until": 0
+        }
+      },
+      "lairGiven": "verdant-chutes",
+      "call": {
+        "lines": [
+          "Aucun repaire découvert où le vaisseau puisse te porter.",
+          "Vaisseau appelé : il se pose dans 45 s."
+        ],
+        "ship": {
+          "phase": "called",
+          "pad": {
+            "x": 23249,
+            "z": 39113
+          },
+          "to": null,
+          "until": 352.749999999993
+        }
+      },
+      "hudCalled": "Extraction · Bateau privé vers Verdant · le vaisseau arrive · 45 s",
+      "landed": {
+        "phase": "landed",
+        "pad": {
+          "x": 23249,
+          "z": 39113
+        },
+        "to": null,
+        "until": 442.749999999993
+      },
+      "hudLanded": "Extraction · Bateau privé vers Verdant · vaisseau posé · Y : monter à bord pour La grotte derrière les chutes",
+      "logLanded": [
+        "Aucun repaire découvert où le vaisseau puisse te porter.",
+        "Vaisseau appelé : il se pose dans 45 s.",
+        "Scène I-SC-02 · Le cordon",
+        "Le vaisseau est posé : Y pour monter à bord."
+      ],
+      "panel": "Vaisseau · posé",
+      "board": {
+        "lines": [
+          "Vaisseau appelé : il se pose dans 45 s.",
+          "Scène I-SC-02 · Le cordon",
+          "Le vaisseau est posé : Y pour monter à bord.",
+          "Cap sur La grotte derrière les chutes."
+        ],
+        "ship": {
+          "phase": "flying",
+          "pad": {
+            "x": 23249,
+            "z": 39113
+          },
+          "to": "verdant-chutes",
+          "until": 414.0735984238658
+        }
+      },
+      "arrival": {
+        "ship": {
+          "phase": "idle",
+          "pad": null,
+          "to": null,
+          "until": 0
+        },
+        "from": {
+          "x": 23249,
+          "z": 39113
+        },
+        "to": {
+          "x": 28749,
+          "z": 42377
+        },
+        "moved": 6395.6,
+        "log": [
+          "La berline a disparu.",
+          "Un coup de fusil, puis un grognement dans les pins : un chasseur a manqué son ours.",
+          "poursuite en voiture : vous êtes parti avant la fin.",
+          "Arrivée : La grotte derrière les chutes."
+        ]
+      },
+      "ok": true
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T00:07:52.936Z"
+}

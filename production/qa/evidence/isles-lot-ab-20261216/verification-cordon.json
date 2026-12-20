@@ -1,0 +1,124 @@
+{
+  "story": "ISLES-LOT-AB",
+  "startedAt": "2026-12-16T09:55:10.281Z",
+  "viewport": "960x540@1",
+  "chains": {
+    "cordon": {
+      "sabotages": [
+        {
+          "id": "south-buoys",
+          "stageBefore": 4,
+          "near": "south-buoys",
+          "done": true,
+          "stageAfter": 4,
+          "log": [
+            "Gagné : Ornement : crâne et colonne.",
+            "Gagné : Cape : la peau du doyen des Îles.",
+            "Sol : sol boueux.",
+            "Sabotage : le relais des bouées sonar du sud se tait. Une brèche dans le cordon (réputation 3 pour passer)."
+          ]
+        },
+        {
+          "id": "dam-relay",
+          "stageBefore": 4,
+          "near": "dam-relay",
+          "done": true,
+          "stageAfter": 4,
+          "log": [
+            "Radio des Îles : un canot volé a accosté cette nuit. Thar-Kesh est sur ton île.",
+            "Mission annexe · Le barrage — Des trafiquants veulent faire sauter la vanne du barrage.",
+            "Le barrage · Déjouer l'attaque des trafiquants.",
+            "Sabotage : le relais du barrage grésille puis s'éteint. Une brèche dans le cordon (réputation 5 pour passer)."
+          ]
+        },
+        {
+          "id": "polar-relay",
+          "stageBefore": 4,
+          "near": "polar-relay",
+          "done": true,
+          "stageAfter": 4,
+          "log": [
+            "Mission annexe · La station — À la station polaire, un chercheur a des images de vous.",
+            "La station · Entrer dans la salle des écrans.",
+            "Épreuve ouverte : Le glacier.",
+            "Sabotage : le relais polaire d'ARGOS se tait sous le givre. Une brèche dans le cordon (réputation 9 pour passer)."
+          ]
+        },
+        {
+          "id": "wall-relay",
+          "stageBefore": 4,
+          "near": null,
+          "blocked": "aucun sabotage ouvert ici (étape 4)",
+          "log": [
+            "Renforts : 3 (armee)",
+            "Renforts : 5 (armee)",
+            "Renforts : 6 (armee)",
+            "Renforts : 6 (armee)"
+          ]
+        }
+      ],
+      "shots": [
+        "cordon-fin.jpg"
+      ],
+      "before": {
+        "stage": 4,
+        "flags": [],
+        "closed": [
+          "CH-02",
+          "CH-03",
+          "CH-04",
+          "CH-05",
+          "CH-06",
+          "CH-08"
+        ],
+        "open": "CH-09"
+      },
+      "after": {
+        "stage": 4,
+        "flags": [],
+        "closed": [
+          "CH-02",
+          "CH-03",
+          "CH-04",
+          "CH-05",
+          "CH-06",
+          "CH-08"
+        ],
+        "open": "CH-09"
+      }
+    }
+  },
+  "errors": [],
+  "heals": 3,
+  "hooks": "Crochets utilisés : place (déplacement), actor().facing (orientation), setHour/profilePatch/quietCordon (mise en place, comptés), calm (soin, compté). Jamais missionKill*, qaHuntKill, missionStart, bossHit, grayPatch ni pose de drapeau de chapitre.",
+  "note": "SwiftShader (logiciel) : aucune mesure de performance.",
+  "setup": {
+    "missionsDone": 63,
+    "kept": [
+      "I-MP-08",
+      "I-SG-01"
+    ]
+  },
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png"
+  ]
+}

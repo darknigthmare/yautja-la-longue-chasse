@@ -177,6 +177,8 @@ export function soloV70Portal(room:number,side:'left'|'right',configuration:numb
 export const soloV70CampaignPortal = (s: SoloV70State, room: number, side: 'left' | 'right') =>
   soloV70Portal(room, side, s.configuration, Boolean(s.belvedereLever));
 export function soloV70CanTravel(s: SoloV70State, to: number) {
+  // Once the veteran accepts the return, only a checkpoint in room 0 is valid.
+  if (s.phase === 'debrief' || s.phase === 'recognition' || s.phase === 'complete') return false;
   if (to < 0 || to >= s.visited.length || Math.abs(to - s.room) !== 1) return false;
   const { descent, hunt } = SOLO_V70_DEPTHS_M017;
   if (s.room === SOLO_V70_RESCUE_M017.room && soloV70RescueTargetM017(s.depthsM017?.extension)) return false;
@@ -599,12 +601,33 @@ export function stepSoloV70(state:SoloV70State,input:SoloV70Input,env:SoloV70Env
       s.depthsM017.huntThreshold = soloV70TrioObservation(s, 3);
       s.scan = 0;
     }
-  } else if(s.phase==='return'&&s.room===0&&near(160)&&s.walked>=10000&&interact&&(!s.depthsM017||s.depthsM017.huntThreshold))proof('returned','debrief');
+  } else if(s.phase==='return'&&s.room===0&&near(160)&&s.walked>=10000&&interact&&soloV70TrioPresent(s)&&(!s.depthsM017||s.depthsM017.huntThreshold))proof('returned','debrief');
  else if(s.phase==='debrief'&&s.room===0&&near(160)&&interact)proof('mentor-report','recognition');
  else if(s.phase==='recognition'&&s.room===0&&scan(near(160)&&!a.vx&&!!input.interact,90))proof('opening-attested','complete');
- if(!receipts.length&&interact&&soloV70ProofCount(s)<15)for(const side of ['left','right'] as const){const to=s.room+(side==='left'?-1:1),door=soloV70CampaignPortal(s,s.room,side);if(soloV70CanTravel(s,to)&&near(door.x,door.y,42)&&s.companions.every(c=>Math.abs(c.x-a.x)<185)){const from=s.room,entry=soloV70CampaignPortal(s,to,side==='left'?'right':'left');s.room=to;s.roomEnteredAt=s.tick;s.visited[to]=true;s.doorCrossings++;s.lastDoor={from,to,tick:s.tick};s.player={x:entry.x,y:entry.y,vx:0,vy:0,facing:side==='left'?-1:1};s.companions=[{x:clamp(entry.x+(side==='left'?45:-45),65,1055)},{x:clamp(entry.x+(side==='left'?90:-90),65,1055)}];
-    if (to === SOLO_V70_RESCUE_M017.room && soloV70RescueTargetM017(extension)) s.companions[0].x = SOLO_V70_RESCUE_M017.pickup.x;
-    s.scan=0;s.inputArmed=false;break;}}
+ // A held press at a service door can wait for both companions. Entering
+ // another room still requires releasing all controls before moving again.
+ if (!receipts.length && input.interact) {
+   for (const side of ['left', 'right'] as const) {
+     const serviceHold = side === 'left' && s.phase === 'return' && s.depthsM017?.huntThreshold && !a.vx;
+     if (!interact && !serviceHold) continue;
+     const from = s.room, to = from + (side === 'left' ? -1 : 1);
+     const door = soloV70CampaignPortal(s, from, side);
+     if (!soloV70CanTravel(s, to) || !near(door.x, door.y, 42) || !soloV70TrioPresent(s)) continue;
+     const entry = soloV70CampaignPortal(s, to, side === 'left' ? 'right' : 'left');
+     const direction = side === 'left' ? -1 : 1;
+     s.room = to;
+     s.roomEnteredAt = s.tick;
+     s.visited[to] = true;
+     s.doorCrossings++;
+     s.lastDoor = { from, to, tick: s.tick };
+     s.player = { x: entry.x, y: entry.y, vx: 0, vy: 0, facing: direction };
+     s.companions = [{ x: clamp(entry.x - direction * 45, 65, 1055) }, { x: clamp(entry.x - direction * 90, 65, 1055) }];
+     if (to === SOLO_V70_RESCUE_M017.room && soloV70RescueTargetM017(extension)) s.companions[0].x = SOLO_V70_RESCUE_M017.pickup.x;
+     s.scan = 0;
+     s.inputArmed = false;
+     break;
+   }
+ }
  return {state:s,receipts};
 }
 export function soloV70Objective(s:SoloV70State):{title:string;instruction:string;room:number;targetX:number;targetY:number}{
@@ -680,10 +703,18 @@ export function soloV70Objective(s:SoloV70State):{title:string;instruction:strin
    ? 'Ouvre la première vanne. Réunis la triade au seuil pendant l’ouverture, puis maintiens Interaction à la seconde vanne.'
    : 'Tiens Interaction à la première vanne puis rejoins la seconde avant la fin de la fenêtre. Le foyer profond reste fermé.',
    SOLO_V70_QUARANTINE_THRESHOLD.room, s.valveTimer ? SOLO_V70_QUARANTINE_THRESHOLD.x : 200, 430],
- return: depthGoal ?? ['Revenir avec la triade','Reviens à pied par les portes et sorties de service. Saar et Vek doivent arriver près de chaque porte.',0,160,430],
+ return: depthGoal ?? ['Revenir avec la triade','Rejoins le vétéran près du brasero avec Saar et Vek, puis appuie sur Interagir.',0,160,430],
  debrief:['Le temple reste une chasse','Remets le rapport d’ouverture. Un drone combattu ne signe ni la mort de la reine ni les chasses de chaque camarade.',0,160,430],
  recognition:['Acte I · L’Ouverture attestée','Maintiens Interaction. Le clan conserve les quinze faits du parcours ; tu restes Young Blood.',0,160,430],
- complete:s.depthsM017 ? ['Young Blood · Seuil de chasse atteint', 'Après la Vanne, la triade a franchi les salles profondes. Retrouve ton exercice au poste avant de partir pour le Quatza-Rij.', 0, 160, 430] : ['Young Blood · Temple ouvert','Les neuf secteurs hauts sont traversés et la vanne locale isolée. Profondeurs, reine, chasses individuelles et Blooding restent à accomplir.',0,160,430]};
+ complete:s.depthsM017 ? ['Young Blood · Seuil de chasse atteint', 'Après la Vanne, la triade a franchi les salles profondes. Le vétéran a reçu votre rapport d’ouverture.', 0, 160, 430] : ['Young Blood · Temple ouvert','Les neuf secteurs hauts sont traversés et la vanne locale isolée. Profondeurs, reine, chasses individuelles et Blooding restent à accomplir.',0,160,430]};
  const [title,instruction,room,targetX,targetY]=goals[s.phase];if(s.failedAt!==null)return {title:'Point sûr · La triade attend',instruction:'Relâche puis presse Interaction après un instant pour reprendre cette chambre. Les preuves antérieures restent acquises.',room:s.room,targetX:125,targetY:430};
+ if (s.phase === 'return' && s.depthsM017?.huntThreshold && s.room > 0) {
+   const door = soloV70CampaignPortal(s, s.room, 'left');
+   return {
+     title: `Retour · ${soloV70Room(s.room - 1).name}`,
+     instruction: 'Rejoins la porte de gauche. À l’arrêt, maintiens Interagir pour passer avec Saar et Vek.',
+     room, targetX: door.x, targetY: door.y,
+   };
+ }
  if(room!==s.room){const door=soloV70CampaignPortal(s,s.room,room<s.room?'left':'right');return {title,instruction:instruction+' Rejoins la porte puis relâche et presse Interaction.',room,targetX:door.x,targetY:door.y};}return {title,instruction,room,targetX,targetY};
 }

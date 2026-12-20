@@ -4,6 +4,9 @@
  * (docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 8): this module plays them, many times, with the real engine
  * (islesBossV1) against a hunter driven by a simple rule, and says whether each boss can be beaten and is dangerous.
  * Data: app/game/data/islesStoryV2.json, `bossSim`.
+ * Lot AD (19 December 2026): the simulation now plays every boss that runs on islesBossV1 (the siege's major and Mara
+ * la Grise too) against three hunters, within the bounds of `bossSim.bounds` (tests/isles-lot-ad-boss-jouables.test.mjs);
+ * Hale's aim was lowered so that a skilled hunter wins (docs/campagne/ISLES_LOT_AD_MANQUANTS_20261219.md, § 3).
  *
  * It measures the numbers, not the feel: a browser session is still needed after it. Pure and deterministic: the same
  * rules, boss, profile and seed give the same fight (the boss draws from its own seeded generator, the hunter from another).
@@ -37,12 +40,23 @@ export interface IslesStorySimScenarioV2 { weapon: IslesBossWeaponV1; heat: bool
   /** Metres from the arena to a source of heat (the fall-back point when the scenario has a heat gauge). */
   sourceMeters?: number }
 
+/** Lot AD: the bounds a simulated boss fight must stay in. `bosses`: every boss played; the skilled profile wins often enough
+ * (`criteria.beatable.minWinRate`), in `skilledMinSeconds` to `skilledMaxSeconds` on average, losing `skilledMinDamageShare`
+ * to `skilledMaxDamageShare` of his health; the clumsy profile loses at least `clumsyMinLosses` fights of the `seeds`. */
+export interface IslesStoryBossSimBoundsV2 {
+  bosses: string[];
+  skilledProfile: string; skilledMinSeconds: number; skilledMaxSeconds: number; skilledMinDamageShare: number; skilledMaxDamageShare: number;
+  clumsyProfile: string; clumsyMinLosses: number;
+}
+
 export interface IslesStoryBossSimRulesV2 {
   dt: number; maxSeconds: number; seeds: number; startMeters: number;
   hunter: IslesStorySimHunterV2;
   profiles: Record<string, IslesStorySimProfileV2>;
   scenarios: Record<string, IslesStorySimScenarioV2>;
   criteria: {beatable: {profile: string; minWinRate: number}; dangerous: {profile: string; minDamageShare: number; carelessProfile: string; carelessMinDamageShare: number; carelessMaxWinRate: number}};
+  /** Lot AD: absent in rules written before it. */
+  bounds?: IslesStoryBossSimBoundsV2;
 }
 
 /** One fight: how it ended, how long it took, the damage the hunter took (in all, and as a share of his health), his lowest

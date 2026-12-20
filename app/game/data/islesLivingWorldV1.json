@@ -13,6 +13,7 @@
   "bridge": {"label": "pont ou digue", "halfWidth": 3.5, "surface": "road", "speedLimit": 70, "where": "liaisons entre îles"},
   "ford": {"label": "gué", "halfWidth": 3.5, "surface": "ford", "speedLimit": 10, "where": "Redmesa–Tallgrass, Tallgrass–Saltmarsh, Verdant–The Shallows"}
  },
+ "roadEndsAt": {"stamps": ["observatory", "lighthouse", "fire-tower"], "why": "ISLES-LOT-AQ (docs/campagne/ISLES_LOT_AQ_PHARE_CADRE_20261220.md). Tampons des lieux nommés dont le bâti arrête la route qui les dessert. Une route finit à l’ancre de sa zone ; là où le lieu dresse son fût à l’ancre même (phare, tour de guet), ses dernières tuiles étaient taillées dans le fût (phare de Highland : 10 tuiles de pilier sur 25, mesuré). `observatory` : la règle d’avant le lot (le dôme). Sans cette clé, l’observatoire seul."},
  "relief": {
   "unit": "mètres au-dessus de la mer ; vraie échelle",
   "terraceMeters": 3,
@@ -1163,6 +1164,7 @@
     "5.2": "une cale sèche désaffectée du port",
     "6.4": "le local technique de la grande roue",
     "7.3": "la crypte de la vieille église",
+    "8.3": "un aven sous un figuier étrangleur de la jungle privée",
     "9.2": "la grotte derrière les chutes",
     "10.3": "la cabine du commandant, dans l’épave",
     "11.4": "une citerne antique sous les ruines",

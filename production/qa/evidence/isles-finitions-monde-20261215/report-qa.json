@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "story": "ISLES-FINITIONS-MONDE",
+ "viewport": "1280x720",
+ "renderer": "Chromium headless (playwright, launch sans options)",
+ "targets": {
+  "parking": {
+   "x": 37333,
+   "z": 34717,
+   "what": "parking de Bayview (6.1) : places de 2 × 4 m peintes, allée de 7 m, bande plantée, 28 m² par place"
+  },
+  "crue": {
+   "x": 19805.444054845746,
+   "z": 35605.25925766707,
+   "barrier": {
+    "id": "crue:78:33b",
+    "x": 19800.524478158757,
+    "z": 35604.36608062929,
+    "facing": -1.750395702676331,
+    "zone": "12.1",
+    "depth": 1.2
+   },
+   "what": "route basse crue:78:33b (chasseur 5 m avant la barrière) coupée par la crue de 1.2 m (zone 12.1)"
+  }
+ },
+ "steps": [
+  {
+   "id": "legendaire",
+   "label": "2. Mère-Bayou à côté d’un alligator ordinaire",
+   "ok": true,
+   "seconds": 13.341,
+   "days": 1,
+   "legendary": {
+    "x": 19537,
+    "z": 35593,
+    "species": "alligator"
+   },
+   "ordinaryOfTheWorld": true,
+   "ordinary": {
+    "id": "qa:alligator",
+    "x": 19543,
+    "z": 35593,
+    "species": "alligator"
+   },
+   "gap": 6,
+   "screen": {
+    "x": 990.017856687482,
+    "y": 144.49326830483187,
+    "visible": true
+   }
+  },
+  {
+   "id": "crue",
+   "label": "3. Ouragan : la crue coupe une route basse de Saltmarsh, barrière",
+   "ok": true,
+   "seconds": 22.588,
+   "zones": [
+    [
+     "12.1",
+     1.2
+    ],
+    [
+     "12.2",
+     0.8
+    ],
+    [
+     "12.4",
+     1.5
+    ]
+   ],
+   "cutRoads": 4,
+   "barriers": 6,
+   "log": [
+    "Alarme à la banque de Downtown : braquage en cours, otages dans le hall.",
+    "La police entre dans la banque.",
+    "braquage en cours : vous êtes parti avant la fin.",
+    "La crue coupe la route basse : l’eau monte de 1,2 m au-delà de la barrière."
+   ]
+  }
+ ],
+ "failures": [],
+ "captures": [
+  {
+   "file": "02-mere-bayou-et-alligator.jpg",
+   "sha256": "1b10045b4776c92d42bbc0d7cb04fe502d0e62b3433da6517e0ddc06bb42306e"
+  },
+  {
+   "file": "02b-mere-bayou-et-alligator-gros-plan.jpg",
+   "sha256": "c0b8e3c28be456b42ad78d68df6450b5f2d4ca2571bbaf6956ef3fe1e4b799b2",
+   "clip": {
+    "x": 710,
+    "y": 0,
+    "width": 560,
+    "height": 320
+   }
+  },
+  {
+   "file": "03-crue-route-coupee.jpg",
+   "sha256": "4ed6b348c4b4d07fee8f16d89f1fae2ff83ba4fc0854d55b611e0b414c8f4f91"
+  },
+  {
+   "file": "03b-crue-route-coupee-large.jpg",
+   "sha256": "faa8b37c77e42d6faa22f2ff3267e3582c74b05dd4a184e6508e40154bd67497"
+  }
+ ],
+ "errors": []
+}

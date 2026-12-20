@@ -1,49 +1,44 @@
 {
   "schemaVersion": 2,
+  "sourceCommit": "87f5a0102fb863175d32116a3039be5a3f8c9269",
+  "sourceTree": "31fa0ad1221843ddcf66a9f8edfbbdd133057c49",
+  "incrementalBase": {
+    "admittedSource": "ea9ace9c463efa100a4513391a0b939c828de3b4",
+    "inventoryGitBlob": "e8fda203e64e780a1d06583d6e50cf30a5755283",
+    "changedRows": 7,
+    "unchanged": 9330,
+    "added": 0,
+    "removed": 0
+  },
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-16T10:30:00Z",
-  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "b21a173addc59f01ab02246bf9c427ac5dde6082",
-  "sourceTree": "38176653ce1f0ab648e265c4023029cedad71a19",
+  "baseCommit": "7cf808603b674328b0146d313f4cbb0ee981ba26",
+  "admittedAtUtc": "2026-12-20T11:46:01Z",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9311,
-    "entryBytes": 3620820053,
-    "bytes": 1794430,
-    "gitBlob": "b4e9122852999c9f8ce95f54a1da2fe7ec72055f",
-    "sha256": "a5245ca819fe523a7f554a323211df3fc173139a980de52171721fdff4073411"
+    "files": 9337,
+    "entryBytes": 3621332129,
+    "bytes": 1798962,
+    "gitBlob": "33108e697692a461d0238aa9bad5b8db4b1fb3e2",
+    "sha256": "0481265172c78b3591a88ca03c4e501358579dbd603172791fdabfd872d95244"
   },
   "officialProduction": {
-    "workflowRunId": 49758607679,
-    "jobId": 153287591303,
-    "artifactId": 16980209984,
+    "workflowRunId": 50620086360,
+    "jobId": 156195524283,
+    "artifactId": 17363827252,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b21a173a/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "passed on the source commit: the inventory committed in b21a173a was regenerated with the official program and equals the candidate byte for byte"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-87f5a010/generator-receipt.json"
   },
   "independentReview": "root-review.json",
-  "incrementalBase": {
-    "admittedSource": "705b2e9f92a5da88f5f1ba90be644a7d459e1423",
-    "inventoryGitBlob": "7bc72ce928727066fa4775ba017245d792de61b6",
-    "changedRows": 103,
-    "unchangedRows": 9120,
-    "added": 88,
-    "removed": 0
-  },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-705b2e9f/",
-  "sourceChanges": "The Isles: merge of main (#352, #356) and lots R to X (real mission combat, prey and legendaries, hunter return, HUD, V277 flash, PHG burn sync). 88 inventory rows are new, 103 change, 0 are removed.",
-  "publicationChanges": "Review and inventory only. No change to the reviewed inputs.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-ea9ace9c/",
+  "sourceChanges": "Deep swimming and shore exits, melee chain transitions, burn cadence and target isolation, trophy timing and terrain shader checks.",
+  "publicationChanges": "Review and inventory only. No change to reviewed runtime inputs.",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,
     "allBiblePointsClosed": false,
     "fullCampaignQualified": false,
     "artworkCertified": false
-  },
-  "targetedGameplayEvidence": {
-    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
-    "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
   }
 }

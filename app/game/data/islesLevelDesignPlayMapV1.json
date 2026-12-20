@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "story": "ISLES-LOT-AM",
+  "note": "Le plan de l’île dans la carte (touche M) : les marques de la grille de level design en jeu (islesLevelDesignPlayV1) dessinées à l’échelle de l’île où se tient le chasseur (islesLevelDesignPlayMapV1.ts ; lot AM, 20 décembre 2026 ; docs/campagne/ISLES_LOT_AM_CARTE_HALE_20261220.md). Constat des lots AI et AK : sur la carte de tout l’archipel, les marques d’une île tiennent dans 50 px et passent sous les primes et le cordon. Valeurs de départ, à valider en jeu.",
+  "titre": "Plan de chasse",
+  "aucune": "Aucune marque connue sur cette île.",
+  "vous": "Vous",
+  "horsCadre": "hors du plan",
+  "cadre": {
+    "margeMetres": 60,
+    "margePart": 0.08,
+    "bordMin": 0.05,
+    "minMetres": 400,
+    "ecartMin": 0.085,
+    "pasChasseurMetres": 4,
+    "horsTerre": {"metres": 250, "partEtendue": 0.5, "why": "ISLES-LOT-AQ (docs/campagne/ISLES_LOT_AQ_PHARE_CADRE_20261220.md). Une marque plus loin de toute ancre de la terre que `metres`, ou que la part `partEtendue` de l’étendue de ses ancres si c’est plus, n’étire plus le cadre : son glyphe est accroché au bord, de son côté, avec sa distance, et la légende la nomme toujours. Mesuré : sur l’îlot du Navigateur (une ancre) le débarcadère est à 590 m de l’ancre et le cadre faisait 710 m, la statue et le chasseur au bord ; sur les quatre autres îlots la marque la plus loin est à 122 m (250 m les garde). Sur les quinze îles l’étendue des ancres va de 3,3 à 14,7 km et la marque la plus loin d’une ancre est à 3,0 km sur 13,0 km d’étendue (Redmesa, 23 %) : à 0,5, aucune n’est écartée et leur cadre ne change pas (test). Sans cette clé, le plan du lot AM."},
+    "why": "Le plan est un carré autour des ancres des zones de l’île et de ses marques connues, plus une marge de 60 m ou de 8 % de leur étendue si c’est plus (`margePart` : sur une île de 4 km, 60 m font 3 px et le glyphe du bord sortait du cadre, vu à la recette), jamais moins de 400 m de côté (une île d’une seule zone ne devient pas un point). `bordMin` : un glyphe, même décalé, reste à 5 % du bord au moins. `ecartMin` : part du côté du plan en dessous de laquelle deux glyphes se recouvrent (un glyphe fait 18 px sur un plan de 232 px, soit 0,078) ; le second est décalé sur un cercle de ce rayon, dans un ordre fixe. `pasChasseurMetres` : le plan n’est recalculé que lorsque le chasseur a bougé d’autant."
+  },
+  "connaissance": {
+    "ecrites": ["perchoirs", "extraction"],
+    "precisSeulement": ["perchoirs"],
+    "masque": ["alarmes", "traversees"],
+    "memoire": true,
+    "why": "Règle lue dans la grille en jeu, pas inventée ici. Perchoirs posés sur un lieu du plan et points d’extraction : écrits pour l’île, déjà marqués sur la carte par `islesLevelDesignPlayMarksV1` (lot AE), et leur ligne s’affiche avec ou sans masque. Alarmes et traversées : lectures du Bio-mask (`islesLevelDesignPlayLineV1` ne les montre que masque porté ; l’alarme est annoncée à `alarme.avertirMetres`, la traversée quand le chasseur la tient). Elles n’entrent donc au plan qu’une fois lues par le masque porté. `memoire` (nouveau, à valider) : une marque lue reste au plan jusqu’à la fin de la session ; à `false`, le plan ne montre que ce que le masque lit à l’instant. Rien n’est écrit dans la sauvegarde."
+  },
+  "rubriques": {
+    "perchoirs": {"ordre": 0, "label": "Perchoir", "pluriel": "Perchoirs", "ton": "perchoir", "glyphe": "M2.5 13 L8 3.5 L13.5 13 M5.6 8.6 H10.4 M8 3.5 V1.2", "why": "Une pointe dressée, barrée à mi-hauteur : le point haut d’où l’embuscade se tend."},
+    "alarmes": {"ordre": 1, "label": "Alarme", "pluriel": "Alarmes", "ton": "alarme", "glyphe": "M4 2.5 V11 M8 2.5 V13.5 M12 2.5 V11 M1.8 6.2 L14.2 9.6", "why": "Trois entailles barrées d’un trait : la marque de ce qui prévient les Oomans."},
+    "traversees": {"ordre": 2, "label": "Traversée", "pluriel": "Traversées", "ton": "traversee", "glyphe": "M1.8 12.5 L6 5 L9.6 10 L14.2 3 M11.4 3 H14.2 V5.8", "why": "Une piste brisée qui file : le passage à couvert."},
+    "extraction": {"ordre": 3, "label": "Extraction", "pluriel": "Extractions", "ton": "extraction", "glyphe": "M2.5 3.5 H13.5 L8 13.5 Z M8 6.2 V9", "why": "Un coin tourné vers le sol : là où le vaisseau se pose, ou la voie qui mène hors de l’île."}
+  },
+  "etats": {"muette": "muette", "nuitSeulement": "la nuit seulement"},
+  "proches": {"max": 4, "caps": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"], "why": "La légende nomme les quatre marques connues les plus proches du chasseur, numérotées sur le plan, avec leur distance et leur cap (le haut du plan est le nord de la carte : z décroissant)."}
+}

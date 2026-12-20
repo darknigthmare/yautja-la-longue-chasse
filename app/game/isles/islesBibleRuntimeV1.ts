@@ -36,7 +36,7 @@ import {arrangeIslesHunterTrophiesV1, createIslesHunterTrophyRoomV1, islesHunter
 import type {IslesTrophyV1} from "./islesSaveV1";
 import {islesSeasonDateLabelV1, islesSeasonHonorV1, islesSeasonKillV1, islesSeasonOpenedV1, islesSeasonProgressAtV1, type IslesSeasonNowV1, type IslesSeasonProgressV1,
   type IslesSeasonsRulesV1} from "./islesSeasonsV1";
-import {createIslesStoryAnnexesStateV2, islesStoryAnnexCastV2, islesStoryAnnexViewV2, islesStoryCastOfIdV2, stepIslesStoryAnnexesV2, type IslesStoryAnnexesRulesV2,
+import {createIslesStoryAnnexesStateV2, islesStoryAnnexCastV2, islesStoryAnnexOpenV2, islesStoryAnnexViewV2, islesStoryCastOfIdV2, stepIslesStoryAnnexesV2, type IslesStoryAnnexesRulesV2,
   type IslesStoryAnnexesStateV2, type IslesStoryEffectsV2} from "./islesStoryAnnexesV2";
 import {islesStoryAnchorPointV2, islesStoryAtEventsV2, type IslesStoryAnchorV2, type IslesStoryEventV2} from "./islesStoryEventsV2";
 import {createIslesStoryScenesStateV2, islesStorySceneViewV2, stepIslesStoryScenesV2, type IslesStorySceneV2, type IslesStoryScenesRulesV2, type IslesStoryScenesStateV2} from "./islesStoryScenesV2";
@@ -105,6 +105,8 @@ export interface IslesBibleKillV1 {
   id: string; kind: "person" | "animal";
   /** People type or species. */
   type: string; x: number; z: number; blade: boolean; armed: boolean; honor: number; label: string; fault: boolean; seen: boolean; legendary?: string;
+  /** ISLES-LOT-AB: the beast the main mission under way asks for (its legendary, its prey): told to the side missions. */
+  missionTarget?: boolean;
 }
 
 /** What the mode tells the runtime each frame. */
@@ -141,6 +143,9 @@ export interface IslesBibleStepInputV1 {
   choice?: {annex: string; choice: string} | null;
   /** Other events of the world (missions, the choice over Hale, flags, the siege). */
   events?: IslesStoryEventV2[];
+  /** Lot AF: radio topics the world reports itself, with how many reports were told so far (islesBoucherV1). The timer of
+   * the island radio leaves these topics alone: an open side mission of the island hears each report it still lacks, once. */
+  radioReports?: Record<string, number>;
 }
 
 /** What the mode applies after a step. */
@@ -288,7 +293,7 @@ export function islesBibleWorldEventsV1(rt: IslesBibleRuntimeV1, input: IslesBib
   }
   for (const kill of input.kills ?? []) {
     const of = islesStoryCastOfIdV2(kill.id);
-    const base = {type: "killed", kind: kill.kind, by: "hunter", weapon: kill.blade ? "blade" : "plasma", armed: kill.armed};
+    const base = {type: "killed", kind: kill.kind, by: "hunter", weapon: kill.blade ? "blade" : "plasma", armed: kill.armed, ...(kill.missionTarget ? {missionTarget: true} : {})};
     if (of) { events.push({...base, tag: of.tag, annex: of.annex}); continue; }
     let tagged = false;
     for (const annexId of Object.keys(rt.annexes.active)) for (const cast of R.annexes.annexes.find(item => item.id === annexId)?.cast ?? []) {
@@ -313,6 +318,12 @@ export function islesBibleWorldEventsV1(rt: IslesBibleRuntimeV1, input: IslesBib
   for (const annex of R.annexes.annexes) {
     const topic = annex.trigger.until.type === "radio" ? annex.trigger.until.topic : undefined;
     if (typeof topic !== "string" || annex.island !== input.island || rt.annexes.done[annex.id] || rt.annexes.active[annex.id]) continue;
+    const told = input.radioReports?.[topic];
+    if (told !== undefined) {
+      if (!islesStoryAnnexOpenV2(annex, rt.annexes, {reputation: input.reputation, missionsDone: input.missionsDone})) continue;
+      for (let owed = Math.min(told, annex.trigger.count ?? 1) - (rt.annexes.triggers[annex.id] ?? 0); owed > 0; owed--) events.push({type: "radio", topic});
+      continue;
+    }
     const before = radio[annex.id] ?? 0, after = before + Math.max(0, input.dt);
     radio[annex.id] = after;
     if (before < RADIO_SECONDS && after >= RADIO_SECONDS) events.push({type: "radio", topic});

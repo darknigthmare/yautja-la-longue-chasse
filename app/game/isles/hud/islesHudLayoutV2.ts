@@ -130,3 +130,13 @@ const VISION_TINT_V2: Readonly<Record<string, string>> = Object.freeze({thermal:
 
 /** Tint of the HUD for the active vision mode: "thermal", "em", "uv" or "normal". */
 export const islesHudTintV2 = (vision: string | undefined, thermal: boolean | undefined): string => thermal ? "thermal" : VISION_TINT_V2[vision ?? ""] ?? "normal";
+
+/** The radio toast on screen (ISLES-FINITIONS-IA-HUD): its line, and whether it is fading out because the line is over. */
+export interface IslesHudRadioToastV2 { text: string; leaving: boolean }
+
+/** The toast for the radio line of this frame: a new line shows at once; a line that ended stays, `leaving`, until the HUD drops
+ * it after `radioFadeSeconds`; nothing stays nothing. Returns `shown` itself when nothing changes. Pure. */
+export function stepIslesHudRadioToastV2(shown: IslesHudRadioToastV2 | null, text: string | null | undefined): IslesHudRadioToastV2 | null {
+  if (text) return shown && !shown.leaving && shown.text === text ? shown : {text, leaving: false};
+  return shown && !shown.leaving ? {text: shown.text, leaving: true} : shown;
+}

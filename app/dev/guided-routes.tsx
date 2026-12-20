@@ -5,7 +5,7 @@ import styles from "./guided-routes.module.css";
 const routes = [
   ["rites", "Du groupe au rite", [
     ["dev-m015", "Distingue la reconnaissance Young Blood de la marque Blooded."],
-    ["dev-temple-triad", "Suis la triade après la Vanne. Au retour, vérifie le rapport du vétéran."],
+    ["dev-temple-triad", "Après la Vanne, termine le rite et lis le rapport du vétéran. Reviens à la triade, vérifie le poste d’observation et l’honneur attribué une seule fois."],
     ["dev-trophy-hall", "Observe quelles prises l’essai expose dans la salle des trophées."],
   ]],
   ["retour", "De la carte au sas", [
@@ -31,7 +31,7 @@ const routes = [
     ["dev-mounts-expeditions", "Contrôle le bilan d’une expédition et le retour de la monture."],
   ]],
   ["territoire", "Sur les traces du vivant", [
-    ["dev-isles-world", "Observe la réaction de la faune au vent et la lisibilité des tiroirs du biomask."],
+    ["dev-isles-world", "Sur un îlot, ouvre le plan avec M et repère les perchoirs. Projette la lance avec F, vérifie la frappe aux lames avec E puis récupère la lance."],
     ["dev-mycora-canopy", "Essaie les changements d’appui en hauteur et le retour au sol."],
     ["dev-reserve-hunt", "Compare les terrains et le retour de chaque créature."],
   ]],
