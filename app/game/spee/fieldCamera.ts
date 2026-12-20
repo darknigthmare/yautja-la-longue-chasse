@@ -25,9 +25,10 @@ export async function exportPhoto(canvas:HTMLCanvasElement,site:Site|{lat:number
   g.drawImage(canvas,0,0);
   const notices=[];
   const planetary=!('id' in site);
-  if(planetary)notices.push('Terre · NASA Blue Marble · NOAA ETOPO5 · Natural Earth');
+  if(planetary)notices.push('Terre · NASA Blue Marble · NOAA ETOPO5 · Natural Earth',
+    'Cartes complémentaires · OpenFreeMap · OpenMapTiles · Mapzen Terrain Tiles');
   if(planetary||hasOSM(site)) notices.push('© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright');
-  if(!planetary&&!site.bodyId&&!site.fictional&&site.lat>=47.04&&site.lat<=47.24&&site.lon>=9.42&&site.lon<=9.62){
+  if((planetary||!site.bodyId&&!site.fictional)&&site.lat>=47.04&&site.lat<=47.24&&site.lon>=9.42&&site.lon<=9.62){
     notices.push('produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018',
       'provided under COPERNICUS by the European Union and ESA; all rights reserved.');
   }

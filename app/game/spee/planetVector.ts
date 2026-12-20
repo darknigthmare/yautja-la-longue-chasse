@@ -1,0 +1,194 @@
+import type {Survey} from './planetObstacles.ts';
+
+// MVT 2.1 / OpenMapTiles. Only read structures and transport. All coordinates
+// stay in tile space until clipping, so adjacent edges share the same posts.
+const decoder=new TextDecoder();
+type Tile={x:number;y:number};
+type Point=[number,number];
+const size=2**14;
+export const vectorLimit=4*1024*1024;
+const invalid=()=>new RangeError('Tuile vectorielle invalide ou trop dense.');
+
+export function vectorCell(lat:number,lon:number):Tile|null{
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85.05112877)return null;
+  const x=((lon+180)%360+360)%360/360;
+  const y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
+  return {x:x*size,y:y*size};
+}
+export function vectorTileName(x:number,y:number){return '14/'+x+'/'+y;}
+function geo(p:Tile,u:number,v:number):Point{
+  return [(p.x+u)/size*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(p.y+v)/size)))*180/Math.PI];
+}
+
+class Wire {
+  readonly data:Uint8Array;
+  pos=0;
+  constructor(bytes:Uint8Array){this.data=bytes;}
+  read(){
+    let n=0,factor=1;
+    for(let i=0;i<10;i++){
+      if(this.pos>=this.data.length)throw invalid();
+      const b=this.data[this.pos++];
+      n+=factor*(b&127);
+      if(b<128)return n;
+      factor*=128;
+    }
+    throw invalid();
+  }
+  bytes(n:number){
+    const from=this.pos;
+    this.pos+=n;
+    if(this.pos>this.data.length)throw invalid();
+    return this.data.subarray(from,this.pos);
+  }
+  fields(visit:(key:number,value:number|Uint8Array,type:number)=>void){
+    while(this.pos<this.data.length){
+      const tag=this.read(),type=tag%8,key=Math.floor(tag/8);
+      if(type===0)visit(key,this.read(),type);
+      else if(type===2)visit(key,this.bytes(this.read()),type);
+      else if(type===1||type===5)visit(key,this.bytes(type===1?8:4),type);
+      else throw invalid();
+    }
+  }
+}
+
+function attribute(data:Uint8Array){
+  let out:string|number='';
+  new Wire(data).fields((k,v,t)=>{
+    if(typeof v==='number')out=k===6?unzig(v):v;
+    else if(k===1&&v.length<=256)out=decoder.decode(v);
+    else if(k===2&&t===5)out=new DataView(v.buffer,v.byteOffset,v.byteLength).getFloat32(0,true);
+    else if(k===3&&t===1)out=new DataView(v.buffer,v.byteOffset,v.byteLength).getFloat64(0,true);
+  });
+  return out;
+}
+const unzig=(n:number)=>n%2?-(n+1)/2:n/2;
+function paths(raw:Uint8Array,extent:number) {
+  const input=new Wire(raw),lines:Point[][]=[];
+  let x=0,y=0;
+  while(input.pos<raw.length){
+    const cmd=input.read(),id=cmd%8,count=Math.floor(cmd/8);
+    if(!count||count>16384)throw invalid();
+    if(id===7)continue; // Legacy tiles also use repeated ClosePath.
+    if(id!==1&&id!==2)throw invalid();
+    for(let j=0;j<count;j++){
+      if(id===1)lines.push([]);
+      if(!lines.length)throw invalid();
+      x+=unzig(input.read());y+=unzig(input.read());
+      if(Math.abs(x)>extent*3||Math.abs(y)>extent*3)throw invalid();
+      lines[lines.length-1].push([x/extent,y/extent]);
+    }
+  }
+  return lines;
+}
+function area(points:Point[]){
+  let a=0,prev=points[points.length-1];
+  for(const p of points){a+=prev[0]*p[1]-p[0]*prev[1];prev=p;}
+  return a;
+}
+function clipped(ring:Point[]){
+  for(const axis of [0,1] as const)for(const edge of [0,1]){
+    if(!ring.length)return ring;
+    const out:Point[]=[];
+    const inside=(p:Point)=>edge?p[axis]<=1:p[axis]>=0;
+    let a=ring[ring.length-1];
+    for(const b of ring){
+      if(inside(a)!==inside(b)){
+        const t=(edge-a[axis])/(b[axis]-a[axis]);
+        const cross:Point=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+        cross[axis]=edge;out.push(cross);
+      }
+      if(inside(b))out.push(b);
+      a=b;
+    }
+    ring=out;
+  }
+  return ring;
+}
+function segment(a:Point,b:Point):[Point,Point]|null{
+  let lo=0,hi=1;
+  for(const i of [0,1]){
+    const d=b[i]-a[i];
+    if(!d){if(a[i]<0||a[i]>1)return null;continue;}
+    const u=-a[i]/d,v=(1-a[i])/d;
+    lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));
+  }
+  const at=(t:number):Point=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  return hi>lo?[at(lo),at(hi)]:null;
+}
+const widths=new Map(Object.entries({motorway:14,trunk:12,primary:10,secondary:8,tertiary:7,minor:5,
+  street:5,residential:5,service:4,track:3,path:2,pedestrian:4,footway:2,cycleway:2}));
+export function readVectorTile(p:Tile,bytes:Uint8Array):Survey{
+  if(!Number.isInteger(p.x)||!Number.isInteger(p.y)||Math.min(p.x,p.y)<0||Math.max(p.x,p.y)>=size||bytes.length>vectorLimit)throw invalid();
+  const id=vectorTileName(p.x,p.y);
+  const survey:Survey={id:'mvt-'+id,name:'OSM · '+id,date:'inconnue',bounds:[...geo(p,0,1),...geo(p,1,0)],
+    origin:geo(p,.5,.5),buildings:[],parks:[],water:[],roads:[],trees:[]};
+  const point=([x,y]:Point)=>geo(p,x,y);
+  let vertices=0,streets=0,features=0;
+  new Wire(bytes).fields((key,layer)=>{
+    if(key!==3||typeof layer==='number')return;
+    let name='',extent=4096;
+    const keys:string[]=[],values:(string|number)[]=[],items:Uint8Array[]=[];
+    new Wire(layer).fields((k,v)=>{
+      if(k===5&&typeof v==='number')extent=v;
+      if(typeof v==='number')return;
+      if(k===1)name=decoder.decode(v);
+      if(k===2)items.push(v);
+      if(k===3)keys.push(decoder.decode(v));
+      if(k===4)values.push(attribute(v));
+      if(items.length>50000||keys.length>4096||values.length>65536)throw invalid();
+    });
+    const blocks=name==='building';
+    if(!blocks&&name!=='transportation'&&name!=='road')return;
+    if(extent<256||extent>1048576)throw invalid();
+    for(const item of items){
+      if(blocks?(vertices>=12000||survey.buildings.length>=2000):streets>=2000)break;
+      const props=new Map<string,string|number>();
+      let geom:Uint8Array|undefined,type=0;
+      new Wire(item).fields((k,v)=>{
+        if(k===3&&typeof v==='number')type=v;
+        if(typeof v==='number')return;
+        if(k===4)geom=v;
+        if(k===2){
+          const tags=new Wire(v);
+          while(tags.pos<v.length) {
+            const a=tags.read(),b=tags.read();
+            if(a>=keys.length||b>=values.length)throw invalid();
+            props.set(keys[a],values[b]);
+          }
+        }
+      });
+      if(!geom||type!==(blocks?3:2)||geom.length>65536)continue;
+      if(blocks){
+        const h=Number(props.get('render_height')??props.get('height')??9);
+        const height=Number.isFinite(h)?Math.min(850,Math.max(2,h)):9;
+        let outer:Survey['buildings'][number]|undefined;
+        for(const raw of paths(geom,extent)){
+          const hole=area(raw)<0;
+          if(!hole)outer=undefined;
+          const ring=clipped(raw);
+          if(ring.length<3||Math.abs(area(ring))<1e-10)continue;
+          if(vertices+ring.length>12000||survey.buildings.length>=2000)break;
+          vertices+=ring.length;
+          if(hole){if(outer)(outer.holes??=[]).push(ring.map(point));}
+          else{
+            outer={id:id+'-'+features++,height,ring:ring.map(point)};
+            survey.buildings.push(outer);
+          }
+        }
+      } else {
+        const kind=String(props.get('class')??'minor'),width=widths.get(kind);
+        if(!width||props.get('brunnel')==='tunnel'||props.get('structure')==='tunnel')continue;
+        for(const line of paths(geom,extent)){
+          for(let j=1;j<line.length&&streets<2000;j++){
+            const ends=segment(line[j-1],line[j]);
+            if(!ends)continue;
+            survey.roads.push({id:id+'-'+features++,line:ends.map(point),kind,width});
+            streets++;
+          }
+        }
+      }
+    }
+  });
+  return survey;
+}

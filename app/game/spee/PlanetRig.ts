@@ -4,9 +4,10 @@ import { surfaceHeight, surfaceWet } from './planetSurface';
 import { landingPad } from './planetFlight';
 import { tangent } from './planetGrid';
 import type { PlanetFrame } from './planetFrame';
-import { animateHunter, createHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
+import { animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
 import { Deployment } from './Deployment';
-import { PlanetConsole, PlanetOptics } from './PlanetOptics';
+import { PlanetScout } from './PlanetScout';
+import { EntryWake, PlanetConsole, PlanetOptics } from './PlanetOptics';
 
 type Mooring=NonNullable<PlanetFrame['ship']>;
 const {clamp,smoothstep}=T.MathUtils;
@@ -112,14 +113,18 @@ function boardingSurface(ship:T.Group,angle:number,ground:ContactPlane) {
 // the two fixed-length links of each leg without stretching the model.
 function walkingRig(scout:T.Group) {
   const body=scout.children[0];
+  // Lean about the pelvis' local lateral axis before turning it to strafe.
+  // Otherwise the yaw introduces a second lift on the supporting leg.
+  body.rotation.order='YXZ';
   const legs=[-1,1].map(s=>({
     hip:body.getObjectByName('hip'+s)!,knee:body.getObjectByName('knee'+s)!,
     boot:body.getObjectByName('ankle'+s)!,origin:new T.Vector3(),target:new T.Vector3(),
     normal:new T.Vector3(),
   }));
-  const inverse=new T.Quaternion(),footRotation=new T.Quaternion();
+  const inverse=new T.Quaternion(),footRotation=new T.Quaternion(),direction=new T.Quaternion();
   const upper=.45,lower=.44,sole=.075;
-  return (ground:ContactPlane,board?:ReturnType<typeof boardingSurface>)=>{
+  return (ground:ContactPlane,heading:number,board?:ReturnType<typeof boardingSurface>)=>{
+    direction.setFromAxisAngle(UP,heading);
     let pelvis=Infinity;
     for(const {hip,boot,origin,target,normal} of legs){
       hip.getWorldPosition(origin);
@@ -142,7 +147,7 @@ function walkingRig(scout:T.Group) {
       const lead=Math.atan2(lower*sin(bend),upper+lower*cos(bend));
       hip.rotation.set(aim+lead,0,Math.atan2(delta.x,-delta.y),'ZXY');
       knee.rotation.x=-bend;
-      footRotation.setFromUnitVectors(UP,normal).multiply(scout.quaternion);
+      footRotation.setFromUnitVectors(UP,normal).multiply(scout.quaternion).multiply(direction);
       knee.getWorldQuaternion(boot.quaternion).invert().multiply(footRotation);
     }
   };
@@ -163,12 +168,14 @@ function footShadow() {
 export class PlanetActors {
   readonly root=new T.Group();
   readonly ship=createShip();
-  private readonly scout=createHunter();
+  private readonly observer=new PlanetScout();
+  private readonly scout=this.observer.scout;
+  private readonly wake=new EntryWake();
   private readonly plantFeet=walkingRig(this.scout);
   private readonly struts=strutDrive(this.ship);
   private readonly ramp=this.ship.getObjectByName('boarding-ramp')!;
   private readonly shipVision=new PlanetOptics(this.ship,false);
-  private readonly hunterVision=new PlanetOptics(this.scout,true);
+  private readonly hunterVision=new PlanetOptics(this.scout,true,this.observer.view);
   private readonly instruments=new PlanetConsole();
   private readonly contact=footShadow();
   private readonly attitude=new FlightPose();
@@ -187,6 +194,7 @@ export class PlanetActors {
   private footing?:{lat:number;lon:number;plane:ContactPlane};
   private transition=Infinity;
   private stride=0;
+  private strideAngle=0;
   private cloak=0;
   private bank=0;
 
@@ -199,7 +207,7 @@ export class PlanetActors {
     const mount=new T.Scene();
     this.effects=new Deployment(mount);
     this.footprint=mount.getObjectByName('landing-projection')!;
-    this.root.add(this.ship,this.scout,this.contact,...mount.children);
+    this.root.add(this.ship,this.scout,this.contact,this.observer.view,this.wake.shell,...mount.children);
   }
 
   private cameraArm(camera:T.PerspectiveCamera,f:PlanetFrame) {
@@ -239,7 +247,7 @@ export class PlanetActors {
     return plane;
   }
 
-  private walk(f:PlanetFrame,camera:T.PerspectiveCamera,sun:T.Vector3,dt:number) {
+  private walk(f:PlanetFrame,camera:T.PerspectiveCamera,sun:T.Vector3,dt:number,turn:number,reset:boolean,course:number) {
     const {ship,scout}=this;
     const anchor=f.ship;
     const exiting=!!anchor&&f.third&&this.transition<1.45&&f.speed<.15;
@@ -278,13 +286,30 @@ export class PlanetActors {
     }
     const speed=exiting?4.7:f.speed;
     const moving=speed>.12;
-    this.stride+=dt*(moving?clamp(speed*.36,.35,1.57):1);
+    const sprint=smoothstep(speed,4.2,7.2);
+    // Keep the eye on the target while the pelvis follows a side-step.
+    // Back-pedalling reverses the gait instead of turning the body around.
+    const bearing=moving&&!exiting?course-f.heading:0;
+    const back=cos(bearing)<-.24;
+    if(reset)this.strideAngle=0;
+    const facing=clamp(Math.atan2(sin(bearing)*(back?-1:1),Math.abs(cos(bearing))),-.91,.91);
+    this.strideAngle=T.MathUtils.damp(this.strideAngle,-facing,12,dt);
+    const cadence=moving?clamp(speed*.36,.35,1.57)+.38*sprint:1;
+    this.stride+=dt*cadence*(back?-1:1);
     animateHunter(scout,this.stride,moving,false);
+    const body=scout.children[0];
+    const lean=-.102*sprint;
+    body.rotation.x+=lean;
+    body.rotation.y+=this.strideAngle;
+    for(const s of [-1,1])body.getObjectByName('hip'+s)!.rotation.x-=lean;
+    body.position.x=moving?(.027+.01*sprint)*sin(this.stride*10):0;
+    this.observer.update(f,camera,dt,reset,this.stride*10,turn);
+    if(exiting)this.observer.view.visible=false;
     this.hunterVision.update(f.thermal,this.cloak,f.time);
     this.contact.visible=scout.visible&&!f.thermal&&!exiting;
     if(!scout.visible) return hover;
     const support=this.support(f,exiting);
-    this.plantFeet(support,exiting&&this.berth?boardingSurface(ship,this.berth.angle,support):undefined);
+    this.plantFeet(support,this.strideAngle,exiting&&this.berth?boardingSurface(ship,this.berth.angle,support):undefined);
     if(this.contact.visible){
       const offset=clamp(.65/(.4+Math.max(0,sun.y)),.2,1.3);
       const x=-sun.x*offset*.48,z=-sun.z*offset*.48;
@@ -303,13 +328,13 @@ export class PlanetActors {
     const consecutive=prev&&f.time>=prev.time&&f.time-prev.time<.5;
     const dt=clamp(f.dt,0,.1);
     const switching=consecutive&&prev.onFoot!==f.onFoot;
-    this.transition=switching?0:consecutive?this.transition+dt:Infinity;
+    this.transition=switching&&f.agl<=3.1?0:consecutive?this.transition+dt:Infinity;
     if(!consecutive) this.cloak=f.cloak?1:0;
     this.cloak=T.MathUtils.damp(this.cloak,f.cloak?1:0,13,dt);
     if(this.cloak<.005) this.cloak=0;
     const flying=!f.onFoot;
     const position={lat:f.lat,lon:f.lon,altitude:0};
-    const delta=flying&&f.speed>0&&consecutive&&!switching?geoToENU({...prev,altitude:0},position):null;
+    const delta=f.speed>0&&consecutive&&!switching?geoToENU({...prev,altitude:0},position):null;
     const travel=delta?Math.hypot(delta.east,delta.north):0;
     const vx=travel>1e-6?-delta!.east/travel:sin(f.heading);
     const vz=travel>1e-6?delta!.north/travel:-cos(f.heading);
@@ -321,7 +346,7 @@ export class PlanetActors {
     this.bank=T.MathUtils.damp(this.bank,clamp(-turn*.32,-.37,.37),5,dt);
     let agl=f.agl;
     if(flying){
-      this.contact.visible=this.scout.visible=false;
+      this.contact.visible=this.scout.visible=this.observer.view.visible=false;
       ship.visible=true;
       this.ground.set(0,f.altitude-f.agl,0);
       if(f.third&&this.transition<.53) agl*=smoothstep(this.transition,0,.53);
@@ -339,7 +364,7 @@ export class PlanetActors {
         ship.quaternion.copy(camera.quaternion);
         ship.position.set(0,-2.67,0).applyQuaternion(ship.quaternion).add(camera.position);
       }
-    }else agl=this.walk(f,camera,sun,dt);
+    }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
     const config=landingConfiguration(agl);
     const active=agl>0;
     setShipFlying(ship,active,false,true,config,attitude.rotor);
@@ -350,6 +375,7 @@ export class PlanetActors {
     // The pilot's own visor and the instrument panel stay readable. In
     // external view, power follows the wearer to the deployed vehicle.
     this.shipVision.update(f.thermal&&(f.third||f.onFoot),flying&&f.third?this.cloak:0,f.time);
+    this.wake.update(f,ship,vx*velocity,f.vertical??climb,vz*velocity);
     const drive=attitude.drive;
     const lift=active?clamp(.42+climb*.014,.22,1)*smoothstep(agl,0,1):0;
     this.instruments.update(f,camera.aspect,Math.max(Math.abs(drive),lift),config.gear,attitude.brake);
@@ -388,6 +414,7 @@ export class PlanetActors {
     this.effects.dispose();
     this.shipVision.dispose();
     this.hunterVision.dispose();
+    this.observer.view.clear();
     this.root.traverse(object=>{
       if(object instanceof T.Mesh){
         object.geometry.dispose();

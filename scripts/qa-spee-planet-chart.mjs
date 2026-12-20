@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 
 const name='blue-marble-200405.jpg';
 const data=await readFile('public/game/spee/earth/'+name);
-const here={lat:43.735143,lon:7.422074,heading:.76,target:null};
+const here={jd:2461148.7083333335,lat:43.735143,lon:7.422074,heading:.76,target:null};
 const {outputFiles}=await build({
   stdin:{loader:'tsx',resolveDir:process.cwd(),contents:`
     import {createRoot} from 'react-dom/client';
@@ -45,6 +45,10 @@ try {
   if(dir) await mkdir(dir,{recursive:true});
   for(const [width,height] of [[1366,768],[390,844],[844,390]]) {
     await page.setViewportSize({width,height});
+    await page.getByRole('button',{name:'Finnmark'}).tap();
+    assert.ok(Math.abs(+await lat.inputValue()-69.036)<.00001);
+    assert.ok(Math.abs(+await lon.inputValue()-23.587489)<.00001);
+    if(dir) await page.screenshot({path:join(dir,'finnmark-'+width+'.png')});
     await page.getByRole('button',{name:'Polynésie'}).tap();
     const box=await map.boundingBox();
     assert.ok(Math.abs(box.width/box.height-2)<.01,JSON.stringify(box));
@@ -93,7 +97,7 @@ try {
   assert.ok(await go.isDisabled());
   await page.getByRole('button',{name:'Himalaya'}).tap();
   assert.match(await get('summary').innerText(),/Terre/);
-  await page.evaluate(()=>window.chart({lat:30,lon:178,heading:1,target:{lat:33,lon:-175}}));
+  await page.evaluate(()=>window.chart({jd:2461120,lat:30,lon:178,heading:1,target:{lat:33,lon:-175}}));
   await page.waitForFunction(()=>document.querySelector('#planet-chart-lon').value==='-175');
   const line=await get('path').getAttribute('d');
   assert.equal(line.match(/M/g).length,2);

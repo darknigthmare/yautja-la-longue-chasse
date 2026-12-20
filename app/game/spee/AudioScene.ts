@@ -112,7 +112,12 @@ export class AudioScene {
   }
 
   private globalLast?:{onFoot:boolean;thermal:boolean;cloak:boolean;mask:boolean;auto:boolean};
-  planet(s:PlanetFlight,dt:number) {
+  scan(post:boolean) {
+    if(this.disposed||this.context?.state!=='running')return;
+    this.cue(this.feedback,{tones:[tone(165,856,.21,.036),tone(814,423,.19,.027,.24),
+      tone(post?918:611,post?1220:735,.24,.036,.47)],noises:[noise(1100,4500,.23,.06)]});
+  }
+  planet(s:PlanetFlight,dt:number,heat=0) {
     if(this.disposed||this.context?.state!=='running'||!this.master)return;
     const previous=this.globalLast;
     if(!previous)this.master.gain.setTargetAtTime(.75,this.context.currentTime,.036);
@@ -122,6 +127,7 @@ export class AudioScene {
     const power=clamp(speed/140);
     this.layer(this.engine,'drive',drive,path ? .32*density/(1+(path.metres/13)**2):.22+.56*power,
       path?Math.sin(path.heading-s.heading):0,240+740*power);
+    this.layer(this.surroundings,'entry',grains,heat*.58,0,500+heat*2100);
     this.layer(this.wind,'wind',air,density*(s.onFoot?.09+.014*s.speed:.055+.62*power),0,650+power*1600);
     this.layer(this.helmet,'breath',breath,s.onFoot&&s.mask?.13+.07*Math.sin(s.time*1.6):0,0,800);
     this.layer(this.equipment,'field',field,s.cloak?.83:s.thermal?.36:0,0,880);

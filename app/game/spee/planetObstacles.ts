@@ -1,0 +1,221 @@
+import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
+import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
+import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
+import { surfaceHeight } from './planetSurface.ts';
+
+export type Survey=NonNullable<ReturnType<typeof osmRegion>>;
+export const streamedRegions=new Map<string,Survey>();
+type Outline=Survey['buildings'][number];
+type Road=Survey['roads'][number];
+type Bounds={x0:number;x1:number;z0:number;z1:number};
+type Feature=Bounds & {record:Outline; revision?:number; projected?:City['buildings'][number]};
+export type RoadPiece={a:GroundPoint;b:GroundPoint;left:GroundPoint;right:GroundPoint;kind:string;
+  width:number;radius:number;offset:number;length:number};
+const paths=new Set(['footway','pedestrian','steps','path','track','cycleway']);
+export type CityCell=Bounds & {buildings:Feature[];roads:RoadPiece[]};
+const districts=OSM_SITES.map(site=>osmRegion(site)!);
+// The larger single survey contains the three coastal districts. Merging
+// the clipped extracts into it would duplicate walls along their borders.
+const riviera=osmRegion({...MONACO,id:'riviera'})!;
+const surveys=[riviera,...districts.filter(d=>!['cap-d-ail','monaco','roquebrune'].includes(d.id))];
+const side=224;
+const key=(x:number,z:number)=>Math.floor(x/side)+Math.floor(z/side)*65536;
+const surveysByData=new WeakMap<Survey,CitySurvey>();
+
+function near(data:Survey,lat:number,lon:number,margin:number) {
+  const [w,s,e,n]=data.bounds;
+  const dy=margin/110000;
+  if(lat<s-dy||lat>n+dy)return false;
+  if(lon>=w&&lon<=e)return true;
+  if(!margin)return false;
+  const dx=margin/(110000*Math.cos(Math.max(Math.abs(s),Math.abs(n))*Math.PI/180));
+  return Math.abs(wrapLongitude(lon-(w+e)/2))<=(e-w)/2+dx;
+}
+
+function permanentDistrict(lat:number,lon:number) {
+  for(const d of localRegions.values())if(near(d,lat,lon,0))return d.name;
+  return osmRegion({lat,lon})?.name??(near(riviera,lat,lon,0)?riviera.name:null);
+}
+export function cityDistrict(lat:number,lon:number):string|null {
+  lon=wrapLongitude(lon);
+  const known=permanentDistrict(lat,lon);
+  if(known)return known;
+  for(const d of streamedRegions.values())if(near(d,lat,lon,0))return d.name;
+  return null;
+}
+
+function at(data:Survey,streamed=false){
+  const found=surveysByData.get(data);
+  if(found&&(!streamed||found.installed===localRegions.size))return found;
+  const next=prepare(data,streamed);
+  surveysByData.set(data,next);
+  return next;
+}
+
+export function citySurveys(lat:number,lon:number,margin:number) {
+  lon=wrapLongitude(lon);
+  const hits:CitySurvey[]=[];
+  for(const d of localRegions.values())if(near(d,lat,lon,margin))hits.push(at(d));
+  for(const d of surveys)if(near(d,lat,lon,margin))hits.push(at(d));
+  for(const d of streamedRegions.values())if(near(d,lat,lon,margin))hits.push(at(d,true));
+  return hits;
+}
+
+function prepare(data:Survey,streamed:boolean) {
+  const [w,s,e,n]=data.bounds;
+  const lat=(s+n)/2,lon=(w+e)/2;
+  // WGS84 ECEF to ENU with the origin longitude rotated to zero. Avoid
+  // allocating two additional points per source vertex on a cold approach.
+  const rad=Math.PI/180,cp=Math.cos(lat*rad),sp=Math.sin(lat*rad);
+  const {a,e2}=WGS84;
+  const offset=a*e2*sp*cp/Math.sqrt(1-e2*sp*sp);
+  function locate(latitude:number,longitude:number) {
+    const delta=(longitude-lon)*rad,sin=Math.sin(latitude*rad);
+    const radius=a/Math.sqrt(1-e2*sin*sin),rho=radius*Math.cos(latitude*rad);
+    return {x:rho*Math.sin(delta),z:sp*rho*Math.cos(delta)-cp*radius*(1-e2)*sin-offset};
+  }
+  const project=([lon,lat]:number[])=>locate(lat,lon);
+  function polygon(ring:number[][]) {
+    const points=ring.map(project);
+    if(points.length>1&&points.at(-1)!.x===points[0].x&&points.at(-1)!.z===points[0].z)points.pop();
+    return points;
+  }
+  const cells=new Map<number,CityCell>();
+  // Render each outline or road segment exactly once. Neighbouring cells
+  // also reference the same feature for the CPU collision broad phase.
+  const bins=new Map<number,{walls:Feature[];roads:RoadPiece[]}>();
+  function assign(bounds:Bounds,wall?:Feature,road?:RoadPiece) {
+    const {x0,x1,z0,z1}=bounds;
+    const k=key((x0+x1)/2,(z0+z1)/2);
+    let cell=cells.get(k);
+    if(!cell){
+      cell={x0,x1,z0,z1,buildings:[],roads:[]};
+      cells.set(k,cell);
+    }
+    cell.x0=Math.min(cell.x0,x0);cell.x1=Math.max(cell.x1,x1);
+    cell.z0=Math.min(cell.z0,z0);cell.z1=Math.max(cell.z1,z1);
+    if(wall)cell.buildings.push(wall);
+    if(road)cell.roads.push(road);
+    for(let i=Math.floor(x0/side);i<=Math.floor(x1/side);i++) {
+      for(let j=Math.floor(z0/side);j<=Math.floor(z1/side);j++) {
+        const k=i+j*65536;
+        let bin=bins.get(k);
+        if(!bin){bin={walls:[],roads:[]};bins.set(k,bin);}
+        if(wall)bin.walls.push(wall);
+        if(road)bin.roads.push(road);
+      }
+    }
+  }
+  for(const record of data.buildings){
+    if(record.ring.length<3||record.height<=0)continue;
+    const feature:Feature={x0:Infinity,x1:-Infinity,z0:Infinity,z1:-Infinity,record};
+    for(const point of record.ring){
+      const {x,z}=project(point);
+      feature.x0=Math.min(feature.x0,x);feature.x1=Math.max(feature.x1,x);
+      feature.z0=Math.min(feature.z0,z);feature.z1=Math.max(feature.z1,z);
+    }
+    if(streamed){
+      let lat=0,lon=0;
+      for(const point of record.ring){lat+=point[1];lon+=point[0];}
+      if(permanentDistrict(lat/record.ring.length,lon/record.ring.length))continue;
+    }
+    assign(feature,feature);
+  }
+  function street({width,kind,line}:Road) {
+    if(line.length<2||width<=0)return;
+    let a=project(line[0]),offset=0;
+    let previous:RoadPiece|undefined;
+    const radius=width*.5+(paths.has(kind)?0:Math.min(.95,width*.15));
+    for(let i=1;i<line.length;i++){
+      const b=project(line[i]),length=Math.hypot(b.x-a.x,b.z-a.z);
+      if(length<.01)continue;
+      if(streamed&&permanentDistrict((line[i-1][1]+line[i][1])/2,(line[i-1][0]+line[i][0])/2)){
+        offset+=length;a=b;previous=undefined;continue;
+      }
+      const r=radius+.7;
+      const normal={x:(a.z-b.z)/length,z:(b.x-a.x)/length};
+      const piece:RoadPiece={a,b,width,kind,length,offset,radius,left:normal,right:normal};
+      if(previous){
+        // Share the miter at a bend. A bounded join keeps hairpins from
+        // producing long triangular spikes outside the mapped street.
+        const n=previous.right;
+        const den=1+n.x*normal.x+n.z*normal.z;
+        if(den>.5)previous.right=piece.left={x:(n.x+normal.x)/den,z:(n.z+normal.z)/den};
+      }
+      assign({x0:Math.min(a.x,b.x)-r,x1:Math.max(a.x,b.x)+r,
+        z0:Math.min(a.z,b.z)-r,z1:Math.max(a.z,b.z)+r},undefined,piece);
+      offset+=length;a=b;previous=piece;
+    }
+  }
+  for(const record of data.roads)street(record);
+  function building(f:Feature) {
+    const revision=hasPlanetDEM()?planetDemRevision():-1;
+    if(f.projected&&f.revision===revision)return f.projected;
+    const {id,height,ring,holes}=f.record;
+    let base=Infinity,top=-Infinity;
+    for(const [lon,lat] of ring) {
+      const h=surfaceHeight(lat,lon);
+      base=Math.min(h,base);top=Math.max(h,top);
+    }
+    f.revision=revision;
+    return f.projected={id,height,base,roof:top+height,ring:polygon(ring),holes:holes?.map(polygon)??[]};
+  }
+  function roof(x:number,z:number,radius:number) {
+    let high:number|null=null;
+    if(radius>side*2){
+      for(const cell of cells.values())for(const f of cell.buildings){
+        const b=building(f);
+        if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
+      }
+      return high;
+    }
+    for(let i=Math.floor((x-radius)/side);i<=Math.floor((x+radius)/side);i++) {
+      for(let j=Math.floor((z-radius)/side);j<=Math.floor((z+radius)/side);j++) {
+        const bin=bins.get(i+j*65536);
+        if(!bin)continue;
+        for(const f of bin.walls) {
+          if(x+radius<f.x0||x-radius>f.x1||z+radius<f.z0||z-radius>f.z1)continue;
+          const b=building(f);
+          if((high===null||b.roof>high)&&polygonHit(b,x,z,radius))high=b.roof;
+        }
+      }
+    }
+    return high;
+  }
+  function paved(x:number,z:number) {
+    const bin=bins.get(key(x,z));
+    if(!bin)return false;
+    for(const {a,b,length,radius} of bin.roads) {
+      const dx=b.x-a.x,dz=b.z-a.z;
+      const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(length*length)));
+      if((x-a.x-t*dx)**2+(z-a.z-t*dz)**2<=(radius+.65)**2)return true;
+    }
+    return roof(x,z,.65)!==null;
+  }
+  const result={id:data.id,lat,lon,locate,building,cells,roof,paved,installed:localRegions.size,
+    release:()=>{if(surveysByData.get(data)===result)surveysByData.delete(data);}};
+  return result;
+}
+
+export type CitySurvey=ReturnType<typeof prepare>;
+
+/** Highest occupied level in a horizontal disk, measured above sea level.
+ * This query is independent of 3D uploads and the distance culling budget. */
+export function cityRoof(lat:number,lon:number,radius=0):number|null {
+  if(!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(radius)||radius<0)throw new RangeError('Sonde urbaine invalide');
+  let high:number|null=null;
+  for(const d of citySurveys(lat,lon,radius+1)){
+    const {x,z}=d.locate(lat,lon);
+    const roof=d.roof(x,z,radius);
+    if(roof!==null&&(high===null||high<roof))high=roof;
+  }
+  return high;
+}
+
+export function cityPaving(lat:number,lon:number) {
+  for(const d of citySurveys(lat,lon,24)){
+    const {x,z}=d.locate(lat,lon);
+    if(d.paved(x,z))return true;
+  }
+  return false;
+}

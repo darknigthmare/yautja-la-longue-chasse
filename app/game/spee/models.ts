@@ -326,25 +326,25 @@ export function showSamples(actor: T.Group, count: number) {
   for (let i=0; i<3; i++) actor.getObjectByName('eva-sample-' + i)!.visible = i < count;
 }
 
-function scoutArmour(waist: Panels) {
+function scoutArmour(waist: Panels, head = waist, visor = waist) {
   const shell = 0x72838a;
   waist.add(new T.DodecahedronGeometry(1).scale(.36, .34, .23), dark, 0, .49, 0);
   waist.box(black, 0, .47, .19, .39, .48, .16);
   for (let i = 0; i < 4; i++) waist.box(i === 3 ? bronze : shell, 0, .35 + .095*i, .27, .33 + i*.027, .077, .08);
   waist.box(ice, 0, .505, .32, .03, .32, .02, true);
   waist.add(new T.CylinderGeometry(.13, .16, .23, 8), black, 0, .79, 0);
-  waist.add(new T.IcosahedronGeometry(1,1).scale(.216, .225, .213), bronze, 0, .98, -.02);
-  waist.add(new T.SphereGeometry(1,16,6,0,PI*2,0,PI*.49).scale(.223,.138,.235),steel,0,1.077,-.014);
-  waist.add(new T.TorusGeometry(.221,.022,5,20).rotateX(PI/2),dark,0,1.08,-.013);
+  head.add(new T.IcosahedronGeometry(1,1).scale(.216, .225, .213), bronze, 0, .98, -.02);
+  head.add(new T.SphereGeometry(1,16,6,0,PI*2,0,PI*.49).scale(.223,.138,.235),steel,0,1.077,-.014);
+  head.add(new T.TorusGeometry(.221,.022,5,20).rotateX(PI/2),dark,0,1.08,-.013);
   waist.add(new T.TorusGeometry(.105,.025,5,12),bronze,0,.433,.349);
   waist.add(new T.CylinderGeometry(.082,.082,.043,12).rotateX(PI/2),black,0,.433,.346);
   waist.add(new T.CylinderGeometry(.047,.047,.021,8).rotateX(PI/2),ice,0,.433,.368,true);
-  waist.shell(steel, [[-.29, 0, .87, .078, .094], [-.19, 0, .96, .18, .19], [.03, 0, .97, .21, .225]]);
+  visor.shell(steel, [[-.29, 0, .87, .078, .094], [-.19, 0, .96, .18, .19], [.03, 0, .97, .21, .225]]);
   for (const s of [-1, 1]) {
-    waist.beam(ice, [s*.016, .97, -.24], [s*.14, 1.01, -.2], .036, true);
-    waist.beam(bronze,[s*.04,1.08,-.2],[s*.07,1.209,-.031],.034);
-    waist.beam(bronze,[s*.07,1.209,-.031],[s*.098,1.092,.194],.034);
-    waist.beam(black,[s*.051,.903,-.262],[s*.184,.927,-.113],.035);
+    visor.beam(ice, [s*.016, .97, -.24], [s*.14, 1.01, -.2], .036, true);
+    head.beam(bronze,[s*.04,1.08,-.2],[s*.07,1.209,-.031],.034);
+    head.beam(bronze,[s*.07,1.209,-.031],[s*.098,1.092,.194],.034);
+    visor.beam(black,[s*.051,.903,-.262],[s*.184,.927,-.113],.035);
     waist.beam(steel,[s*.04,.201,.226],[s*.31,.31,.162],.077);
     waist.beam(bronze,[s*.27,.228,.182],[s*.285,.612,.128],.063);
     waist.box(dark,s*.243,.091,.119,.122,.163,.211);
@@ -373,12 +373,17 @@ function scoutArmour(waist: Panels) {
 
 // A masked field scout carrying survey instruments. Pivots at hips, knees,
 // shoulders and elbows keep the same skeleton when the cloak is engaged.
-export function createHunter(eva = false): T.Group {
+export function createHunter(eva = false, kit?:{
+  head:Panels;visor:Panels;harness:(body:Panels)=>void;fit:(side:number,hand:Panels,shin:Panels,boot:Panels)=>void;
+}): T.Group {
   const waist = new Panels(), suit = eva ? 0x55646a : 0x473e35;
   waist.shell(suit, [[-.21, 0, .13, .16, .15], [0, 0, .19, .28, .29], [.19, 0, .17, .15, .16]]);
   waist.box(bronze, 0, .075, 0, .5, .11, .38);
   if (eva) pressureSuit(waist);
-  else scoutArmour(waist);
+  else {
+    scoutArmour(waist,kit?.head,kit?.visor);
+    kit?.harness(waist);
+  }
   const actor = new T.Group(), body = waist.build('scout');
   actor.add(body);
   if (eva) {
@@ -430,6 +435,7 @@ export function createHunter(eva = false): T.Group {
     hand.add(new T.CylinderGeometry(.124, .085, .32, 8), steel, 0, -.14, 0);
     hand.box(black, 0, -.353, 0, .135, .18, .16);
     if (s < 0) hand.box(ice, -.107, -.114, 0, .041, .095, .123, true);
+    if(!eva) kit?.fit(s,hand,shin,boot);
     const leg = thigh.build('hip' + s), calf = shin.build('knee' + s), foot = boot.build('ankle' + s);
     const shoulder = arm.build('shoulder' + s), forearm = hand.build('elbow' + s);
     leg.position.set(s*.16, 0, 0);

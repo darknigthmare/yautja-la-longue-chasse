@@ -229,3 +229,145 @@ test('camera stops before a parked wing and the cloak preserves the original art
   assert.ok(camera.position.z>rig.ship.position.z+4.15);
   assert.ok(camera.position.z>-4.2);
 });
+
+test('the visor lifts at the temple, reverses in motion and resumes without replaying the gesture',t=>{
+  const {frame,part}=exercise(t);
+  frame({...ashore(),mask:true});
+  const hinge=part('planet-visor'),neck=part('planet-neck'),arm=part('shoulder1');
+  const idle=arm.quaternion.clone();
+  assert.equal(hinge.rotation.x,0);
+  frame({mask:false});
+  assert.equal(hinge.rotation.x,0);
+  assert.ok(arm.quaternion.angleTo(idle)>.15);
+  for(let i=0;i<5;i++)frame();
+  const halfOpen=hinge.rotation.x;
+  assert.ok(halfOpen>.9&&halfOpen<1.6);
+  frame({mask:true});
+  assert.equal(hinge.rotation.x,halfOpen);
+  for(let i=0;i<15;i++)frame();
+  assert.equal(hinge.rotation.x,0);
+  frame({mask:false,time:150,pitch:.8});
+  assert.ok(hinge.rotation.x>2.7&&neck.rotation.x>.25);
+  assert.ok(arm.quaternion.angleTo(idle)<.05);
+  assert.equal(part('planet-wrist-display').material.uniforms.enabled.value,false);
+});
+
+test('the scan touches the wrist once, keeps both arms rigid and protects the owner’s readout',t=>{
+  const {frame,part}=exercise(t);
+  frame({...ashore(),mask:true,charge:78,scan:false});
+  const screen=part('planet-wrist-display'),right=part('elbow1');
+  const gap=()=>right.localToWorld(new Vector3(0,-.512,0)).distanceTo(screen.getWorldPosition(new Vector3()));
+  assert.ok(gap()>.5);
+  for(let i=0;i<9;i++)frame({scan:true});
+  assert.ok(gap()<.006,'the fingertip should touch the display');
+  for(const s of [-1,1]){
+    const shoulder=part('shoulder'+s).getWorldPosition(new Vector3());
+    assert.ok(Math.abs(shoulder.distanceTo(part('elbow'+s).getWorldPosition(new Vector3()))-.37)<1e-8);
+  }
+  for(let i=0;i<10;i++)frame();
+  assert.ok(gap()>.35);
+  frame({cloak:true,charge:31});
+  assert.equal(screen.visible,false);
+  const hands=part('planet-hands'),reader=part('planet-reader');
+  assert.equal(hands.visible,false);
+  frame({third:false,thermal:true});
+  assert.equal(hands.visible,true);
+  assert.equal(part('planet-scout').visible,false);
+  assert.equal(reader.children[0].geometry,part('elbow-1').children[0].geometry);
+  const panel=reader.getObjectByName('planet-wrist-display');
+  assert.equal(panel.visible,true);
+  assert.equal(panel.material.uniforms.energy.value,.31);
+  assert.equal(panel.material.uniforms.heat.value,true);
+  assert.equal(reader.children[0].material.uniforms.thermal.value,true);
+  const first=reader.matrixWorld.clone();
+  frame({dt:0});
+  assert.ok(reader.matrixWorld.equals(first));
+  frame({...place,onFoot:false,ship:null,agl:80,altitude:altitude+80});
+  assert.equal(hands.visible,false);
+});
+
+test('portrait and landscape cockpit-free views keep both the wrist gauge and aiming direction',t=>{
+  const {frame,part,camera}=exercise(t);
+  frame({...ashore(),third:false,mask:true,scan:true});
+  for(let i=0;i<20;i++)frame();
+  for(const aspect of [16/9,1,390/844]){
+    camera.aspect=aspect;
+    camera.fov=aspect<1?72:64;
+    camera.updateProjectionMatrix();
+    frame({pitch:-.61});
+    camera.updateMatrixWorld();
+    const screen=part('planet-reader').getObjectByName('planet-wrist-display');
+    for(const x of [-.089,.089])for(const y of [-.0555,.0555]){
+      const corner=screen.localToWorld(new Vector3(x,y,0)).project(camera);
+      assert.ok(Math.abs(corner.x)<1&&Math.abs(corner.y)<1&&corner.z<1,aspect+' '+corner.toArray());
+    }
+    const centre=screen.getWorldPosition(new Vector3()).project(camera);
+    assert.ok(centre.x<-.09&&centre.y<-.1);
+    assert.ok(Math.abs(camera.getWorldDirection(new Vector3()).y-Math.sin(-.61))<1e-8);
+  }
+});
+
+test('the gait distinguishes lateral motion from sprinting without pulling the planted boot off the slope',t=>{
+  const {frame,part}=exercise(t);
+  const base=onSlope(hillside);
+  frame(base);
+  for(let i=1;i<=30;i++){
+    const p=advanceGeo(base,base.heading+Math.PI/2,7.2*i/60);
+    frame({lat:p.lat,lon:p.lon,altitude:surfaceHeight(p.lat,p.lon),dt:1/60,speed:7.2});
+    const {project}=tangent(p.lat,p.lon);
+    const gaps=[-1,1].map(s=>{
+      const sole=part('ankle'+s).localToWorld(new Vector3(0,-.075,0));
+      return sole.y-project(sole.x,sole.z).y;
+    });
+    assert.ok(Math.abs(Math.min(...gaps))<.005,gaps.join(', '));
+  }
+  assert.ok(part('scout').rotation.y<-.75);
+  assert.ok(part('scout').rotation.x<-.17);
+  assert.ok(part('planet-neck').rotation.y>.2);
+  frame({dt:.05,speed:0});
+  for(let i=0;i<14;i++)frame();
+  assert.ok(Math.abs(part('scout').rotation.y)<.01);
+});
+
+test('the re-entry wake follows airspeed, shares the cockpit cue and vanishes on the ground',t=>{
+  const {frame,rig,part}=exercise(t);
+  const wake=part('planet-entry-wake'),glass=part('planet-attitude').material.uniforms;
+  frame({third:false,agl:30000,altitude:altitude+30000,entryHeat:.73,vertical:-1500});
+  assert.ok(wake.visible);
+  assert.equal(glass.entry.value,.73);
+  assert.equal(wake.material.uniforms.heat.value,.73);
+  frame({scan:true,charge:22});
+  assert.ok(glass.sweep.value>0);
+  assert.equal(glass.charge.value,.22);
+  frame({mask:false,scan:false});
+  assert.equal(glass.sweep.value,0);
+  assert.ok(rig.ship.children[0].material.emissiveIntensity>.2);
+  const aim=()=>new Vector3(0,0,1).applyQuaternion(wake.quaternion);
+  assert.ok(aim().y>.9999);
+  frame({third:true,speed:3000,vertical:0});
+  assert.ok(aim().z>.9999);
+  frame({vertical:3000});
+  assert.ok(Math.abs(aim().y+Math.SQRT1_2)<.00001);
+  frame({entryHeat:0,vertical:0,agl:3,speed:0,altitude:altitude+3});
+  assert.equal(wake.visible,false);
+  assert.equal(rig.ship.children[0].material.emissiveIntensity,0);
+  frame({...ashore(),entryHeat:1});
+  assert.equal(wake.visible,false);
+});
+
+test('borrowed gauntlets release the shared glass, finish and geometry exactly once even when cloaked',()=>{
+  const rig=new PlanetActors(),camera=new PerspectiveCamera(72,.51,.075,30000);
+  const data={...ashore(),pitch:0,jd:2451528,dt:.05,time:1,speed:0,third:false,cloak:true,scan:true,thermal:true};
+  camera.position.set(0,data.altitude+1.86,0);
+  const part=name=>rig.root.getObjectByName(name);
+  const left=part('elbow-1').children[0];
+  const screen=part('planet-wrist-display');
+  const owned=[left.geometry,left.material,screen.material,screen.geometry,part('planet-entry-wake').material];
+  rig.update(data,sun,camera);
+  owned.push(left.material);
+  const counts=owned.map(()=>0);
+  owned.forEach((item,i)=>item.addEventListener('dispose',()=>counts[i]++));
+  rig.dispose();
+  assert.deepEqual(counts,owned.map(()=>1));
+  assert.equal(rig.root.children.length,0);
+});

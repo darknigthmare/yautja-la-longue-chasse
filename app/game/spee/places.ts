@@ -1,3 +1,4 @@
+import {withoutPlanetDEM} from './planetDEM';
 import {surfaceBiome,surfaceHeightV7,surfacePoint,surfaceWet} from './planetSurface';
 import {resolveWorldSite} from './worlds';
 import {landContains,legacyLandContains} from './land';
@@ -31,7 +32,7 @@ export function surfaceSite(point:GeoPoint):Site | undefined {
 // Preserve the historical generator for old GPS saves. An insertion requested
 // from continuous flight retains the current globe surface on every reload.
 export function planetarySite(point:GeoPoint):Site | undefined {
-  return coordinateSite(point,false,8);
+  return withoutPlanetDEM(()=>coordinateSite(point,false,8));
 }
 
 /** New atlas points take the same terrain as an overflight when the

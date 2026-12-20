@@ -1,0 +1,177 @@
+import {streamedRegions,type Survey} from './planetObstacles.ts';
+import {readVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
+
+const side=16384;
+type Position={lat:number;lon:number;agl:number;speed:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
+type Request={key:string;x:number;y:number};
+const endpoint='https://tiles.openfreemap.org/planet';
+const credits='© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL 1.0';
+export {credits as streetCredits};
+
+async function bytes(stream:ReadableStream<Uint8Array>|null,max=vectorLimit) {
+  if(!stream)throw Error('Tuile absente');
+  const reader=stream.getReader();
+  const parts:Uint8Array[]=[];
+  let length=0;
+  try {
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      length+=value.byteLength;
+      if(length>max)throw RangeError('Tuile trop grande');
+      parts.push(value);
+    }
+  }finally{await reader.cancel().catch(()=>{});}
+  const data=new Uint8Array(length);
+  let i=0;
+  for(const part of parts){data.set(part,i);i+=part.length;}
+  return data;
+}
+
+export function streetFiles(files:ArrayLike<File>){
+  const found=new Map<string,File>();
+  for(let i=0;i<files.length;i++){
+    const file=files[i];
+    const tile=/(?:^|\/)14[-/](\d{1,5})[-/](\d{1,5})(?:\.vector)?\.(?:pbf|mvt)(?:\.gz)?$/i.exec(file.webkitRelativePath||file.name);
+    if(!tile||+tile[1]>=side||+tile[2]>=side)continue;
+    if(file.size>vectorLimit)throw RangeError('Tuile de plus de 4 Mio');
+    const key=vectorTileName(+tile[1],+tile[2]);
+    if(found.has(key))throw RangeError('Tuile en double · '+key);
+    found.set(key,file);
+  }
+  if(!found.size)throw RangeError('Fichiers attendus au format 14-x-y.pbf ou 14/x/y.mvt');
+  return found;
+}
+
+async function remote(url:string,signal:AbortSignal,max=vectorLimit){
+  const r=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  if(!r.ok)throw Error('Service de voirie indisponible');
+  return bytes(r.body,max);
+}
+async function onlineSource(signal:AbortSignal){
+  const catalog=JSON.parse(new TextDecoder().decode(await remote(endpoint,signal,262144)));
+  const pattern=catalog?.tiles?.[0];
+  if(typeof pattern!=='string'||new URL(pattern).origin!=='https://tiles.openfreemap.org'||
+    !['{z}','{x}','{y}'].every(t=>pattern.includes(t)))throw Error('Catalogue OSM absent');
+  return pattern;
+}
+
+export function streetWindow(lat:number,lon:number){
+  const point=vectorCell(lat,lon);
+  const items:Request[]=[];
+  if(!point)return items;
+  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+    const x=(Math.floor(point.x)+side+i)%side,y=Math.floor(point.y)+j;
+    if(y>=0&&y<side)items.push({x,y,key:vectorTileName(x,y)});
+  }
+  const distance=(t:Request)=>{
+    const dx=Math.abs(t.x+.5-point.x);
+    return Math.hypot(Math.min(dx,side-dx),t.y+.5-point.y);
+  };
+  return items.sort((a,b)=>distance(a)-distance(b));
+}
+
+export class StreetStream {
+  private files=new Map<string,File>();
+  private mode:'world'|'local'|'off'='off';
+  private active=new Map<string,AbortController>();
+  private waiting=new Map<string,Survey>();
+  private failed=new Set<string>();
+  private pattern='';
+  private focus='';
+  private queue:Request[]=[];
+  private fresh=false;
+  private wake=0;
+  private failures=0;
+  private unavailable=false;
+
+  status(){
+    return {mode:this.mode,files:this.files.size,loaded:streamedRegions.size,loading:this.active.size,
+      errors:this.failed.size,unavailable:this.unavailable};
+  }
+  select(files:'world'|ArrayLike<File>|null){
+    const indexed=files&&files!=='world'?streetFiles(files):new Map<string,File>();
+    for(const a of this.active.values())a.abort();
+    this.files=indexed;
+    this.mode=files==='world'?'world':files?'local':'off';
+    this.active.clear();this.waiting.clear();this.failed.clear();
+    this.queue=[];this.pattern='';this.focus='';this.fresh=true;
+    this.failures=0;this.wake=0;this.unavailable=false;
+  }
+  close(){
+    this.select(null);streamedRegions.clear();this.fresh=false;
+  }
+
+  private async load(item:Request){
+    const {x,y,key}=item;
+    const c=new AbortController();
+    this.active.set(key,c);
+    const timer=setTimeout(()=>c.abort(),12000);
+    try{
+      const file=this.files.get(key);
+      let raw:Uint8Array;
+      if(file)raw=new Uint8Array(await file.arrayBuffer());
+      else if(this.mode==='world'){
+        const pattern=this.pattern||await onlineSource(c.signal);
+        if(c.signal.aborted)return;
+        this.pattern=pattern;
+        raw=await remote(pattern.replace('{z}','14').replace('{x}',String(x)).replace('{y}',String(y)),c.signal);
+      }else return;
+      if(raw[0]===31&&raw[1]===139){
+        raw=await bytes(new Blob([new Uint8Array(raw)]).stream().pipeThrough(new DecompressionStream('gzip')));
+      }
+      if(c.signal.aborted)return;
+      this.waiting.set(key,readVectorTile({x,y},raw));
+      this.failures=0;
+    }catch{
+      if(this.active.get(key)===c){
+        this.failed.add(key);
+        if(this.mode==='world'&&(!this.pattern||++this.failures>=3))this.unavailable=true;
+      }
+    }finally{
+      clearTimeout(timer);
+      if(this.active.get(key)===c)this.active.delete(key);
+    }
+  }
+
+  // Commit one decoded tile at a frame boundary. No callback mutates live
+  // collision data, including when a read completes during a landing.
+  update(f:Position){
+    if(f.onFoot||f.landing)return false;
+    let changed=false;
+    if(this.fresh){
+      changed=streamedRegions.size>0;
+      streamedRegions.clear();
+      this.fresh=false;
+    }
+    if(this.mode==='off'||f.agl<12||(!f.auto&&f.speed>350))return changed;
+    const p=f.auto&&f.target?f.target:f;
+    const cell=vectorCell(p.lat,p.lon);
+    const focus=cell?vectorTileName(Math.floor(cell.x),Math.floor(cell.y)):'polar';
+    if(focus!==this.focus){
+      this.focus=focus;
+      this.queue=streetWindow(p.lat,p.lon).filter(t=>this.mode==='world'||this.files.has(t.key));
+      const keep=new Set(this.queue.map(t=>t.key));
+      for(const [key,c] of this.active)if(!keep.has(key)){c.abort();this.active.delete(key);}
+      for(const key of this.waiting.keys())if(!keep.has(key))this.waiting.delete(key);
+      for(const key of this.failed)if(!keep.has(key))this.failed.delete(key);
+      for(const key of streamedRegions.keys())if(!keep.has(key)){streamedRegions.delete(key);changed=true;}
+    }
+    const ready=this.waiting.entries().next();
+    if(!ready.done){
+      const [key,tile]=ready.value;
+      streamedRegions.set(key,tile);this.waiting.delete(key);changed=true;
+    }
+    // A single catalog request. No automatic retries after network failure.
+    if(this.active.size<(this.mode==='world'&&!this.pattern?1:2)&&!this.unavailable&&performance.now()>=this.wake){
+      const next=this.queue.find(t=>!this.failed.has(t.key)&&!this.active.has(t.key)&&
+        !this.waiting.has(t.key)&&!streamedRegions.has(t.key));
+      if(next){
+        if(this.mode==='world')this.wake=performance.now()+220;
+        void this.load(next);
+      }
+    }
+    return changed;
+  }
+}
+export const planetStreets=new StreetStream();

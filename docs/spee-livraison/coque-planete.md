@@ -1,4 +1,4 @@
-# SPEE 8 · Le vaisseau et son pilote sur Terre
+# SPEE 9 · Le vaisseau et son pilote sur Terre
 
 Le vol libre reprend la même coque de reconnaissance et le même éclaireur masqué que le hangar. La séquence suit le pilote qui quitte son poste, traverse le sas et descend la rampe pour explorer le terrain. Le chasseur conserve sa tenue, ses instruments et ses articulations. Cette sortie n’ajoute ni rite de clan, ni personnage, ni récompense de campagne.
 
@@ -28,9 +28,31 @@ Le pilote garde le torse droit. Pour chaque pas, le jeu distingue le plancher du
 
 Le plan des pieds est estimé sur 70 cm. Le contrôle porte sur le centre des appuis et de l’extrémité de la rampe. Un bord de patin ou de rampe peut donc traverser légèrement une bosse entre les points mesurés. Les mesures décrivent le relief du jeu, dont la résolution varie avec les données disponibles sur Terre.
 
+## Observer depuis la rive
+
+Le pilote est l’éclaireur de reconnaissance déjà présent dans le hangar. À sa sortie, son rôle est de rapporter un relevé. La visière lui permet de lancer une mesure depuis son propre point de vue. Le geste de la main sur le brassard confirme la demande. Seul le résultat de la simulation permet d’identifier ce que le pilote a effectivement vu. Un balayage sans indice produit la même animation. Cette convention appartient au matériel de SPEE. Elle ne prescrit aucun geste rituel aux autres chasseurs de la campagne.
+
+| Action | Réponse du pilote |
+|---|---|
+| **M** à pied | La main droite rejoint le pivot de la tempe. La plaque de détection se relève au-dessus du casque. L’écran interne reste fermé et le brassard s’éteint. Une seconde pression inverse le geste depuis son angle actuel. |
+| **L** avec le masque en service | Le pilote oriente le lecteur gauche vers son regard, appuie avec l’index droit et dégage l’écran. Le cadran balaie pendant la lecture. Les dix segments indiquent la réserve du masque. |
+| **V** à pied | Les avant-bras prennent place devant la caméra. Le cadran, ses matériaux et la géométrie des mains restent ceux du corps visible de l’extérieur. Le mouvement laisse l’axe de visée fixe. |
+| **L** au poste de pilotage | Une onde lumineuse parcourt l’indicateur d’assiette et deux rangées de témoins reprennent la charge pendant le relevé. |
+| Courir, reculer ou se décaler | L’éclaireur incline le buste à la course, inverse la foulée à reculons et tourne le bassin et les semelles dans le sens du pas latéral. La tête compense une partie de cette rotation. |
+
+La demande de mesure vient de `Expedition.planetAction`. La fenêtre de lecture dure 1,5 s dans la simulation. Les bras du [pilote](../../app/game/spee/PlanetScout.ts) utilisent deux segments fixes et un coude orienté vers l’extérieur. La main droite quitte le hublot du brassard après le contact. Ce mouvement ne modifie ni le cap, ni le temps de trajet, ni la réserve. Le cadran reste lisible par son porteur pendant le camouflage et disparaît de la vue extérieure. La vue à hauteur des yeux utilise un placement adapté au champ de vision. Sur un très petit écran, les commandes tactiles peuvent recouvrir une partie du poignet.
+
+La composition initiale de [`createHunter`](../../app/game/spee/models.ts) reste disponible aux missions locales et au hangar. L’équipement supplémentaire du vol libre isole deux pivots pour la nuque et la plaque. Les renforts de tibia, la semelle, les doigts, le harnais et le boîtier du lecteur sont regroupés par articulation. Les détails de métal brossé suivent les pièces rigides. Leur contraste décroît lorsqu’ils deviennent plus petits qu’un pixel.
+
 ## Vision et camouflage
 
 La vision thermique représente le pilote en jaune et la coque en orange. L’équipement et les articulations suivent le même traitement que le corps. Le camouflage s’applique au pilote à pied ou à la coque vue de l’extérieur en vol. Le poste de pilotage reste lisible et le mode thermique laisse apparaître les signatures chaudes. Le shader anime les contours de la silhouette sans capture supplémentaire de l’écran. C’est une approximation optique, sans réfraction du paysage ni calcul physique de température.
+
+## Rentrée et remontée
+
+[`entryHeat`](../../app/game/spee/planetOperation.ts) fournit une intensité de jeu fonction de la vitesse totale et de l’altitude. Sous 250 m/s ou au-dessus de 120 km, la traînée disparaît. À forte vitesse, [`EntryWake`](../../app/game/spee/PlanetOptics.ts) oriente une enveloppe lumineuse à l’opposé du déplacement de la coque. Une descente verticale laisse ainsi le sillage au-dessus de l’appareil. Les bords de l’indicateur d’assiette rougissent et le métal de la coque réagit à cette même intensité. La lueur est un repère de pilotage. Elle ne modélise ni la température réelle de la coque, ni une ablation thermique.
+
+[`PlanetView`](../../app/game/spee/PlanetView.ts) appelle [`PlanetActors.update`](../../app/game/spee/PlanetRig.ts) après avoir placé la caméra. Les positions sont en mètres, les angles en radians et le pas en secondes. Le corps et la vue subjective partagent leurs ressources. À la sortie, le moteur rétablit les matériaux d’origine, détache les copies de transformation des avant-bras puis libère une fois la géométrie, l’afficheur, les matériaux et la traînée. Aucun état de pose supplémentaire n’est sérialisé.
 
 ## Vérifications
 
@@ -38,6 +60,8 @@ La vision thermique représente le pilote en jaune et la coque en orange. L’é
 node --test --test-isolation=none tests/spee-planet-rig.test.mjs
 ```
 
-Les sept tests vérifient les deux pôles et l’antiméridien, le poste de pilotage à 20 000 km, le train, la sortie, le retour après éloignement, la caméra, le camouflage et les contacts au sol. À 46,575° N et 8,05193° E, le scénario mesure une pente de 7,46° pour un cap de 1,04 rad. Le test exige moins de 1 mm d’écart entre le relief simulé et chaque centre d’appui ou le bout de la rampe. Pendant 65 pas de simulation à 60 Hz, au moins une semelle reste à moins de 3 mm du relief et chaque pied se lève à son tour.
+Les sept contrôles de départ vérifient les deux pôles et l’antiméridien, le poste de pilotage à 20 000 km, le train, la sortie, le retour après éloignement, la caméra, le camouflage et les contacts au sol. À 46,575° N et 8,05193° E, le scénario mesure une pente de 7,46° pour un cap de 1,04 rad. Le test exige moins de 1 mm d’écart entre le relief simulé et chaque centre d’appui ou le bout de la rampe. Pendant 65 pas de simulation à 60 Hz, au moins une semelle reste à moins de 3 mm du relief et chaque pied se lève à son tour.
 
-Le contrôle de `PlanetView` dans Chromium avec SwiftShader en 960 × 540 couvre six vues, de l’approche alpine au survol du Léman à 372 m d’altitude. Aucune erreur WebGL n’a été relevée. Les captures locales sont dans `work/spee-v8-*.png`. Elles montrent la scène 3D sans l’interface de navigation.
+Six contrôles supplémentaires portent sur le mouvement interrompu du masque, le contact de l’index avec le brassard, la lecture en portrait et en paysage, le sprint de côté, le sens de la traînée et la libération des ressources. Le test exige moins de 6 mm entre l’index et le centre du lecteur à l’instant du contact. Pendant 30 images de sprint latéral à 60 Hz, au moins une semelle reste à moins de 5 mm de la surface calculée.
+
+Le contrôle visuel de SPEE 9 sous Chromium et SwiftShader couvre 17 états du rendu isolé en 960 × 540 et 390 × 600, dont les deux vues du brassard, la visière, le camouflage, la course et les deux directions de rentrée. Les prises de vue utilisent le terrain et le modèle du jeu avec un éclairage de contrôle, sans le HUD. Ces vérifications ne mesurent pas la cadence sur un GPU de jeu.

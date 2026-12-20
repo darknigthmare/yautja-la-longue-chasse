@@ -2,15 +2,40 @@ import * as T from 'three';
 import { Panels } from './models';
 import type { PlanetFrame } from './planetFrame';
 
+// A brushed finish bonded to the rigid joints. Fade its grooves below
+// pixel scale so they cannot strobe on the distant scout.
+function brushedMetal(material:T.MeshStandardMaterial) {
+  material.customProgramCacheKey=()=>'planet-scout-alloy';
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 alloyPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      alloyPoint=position;
+    `);
+    shader.fragmentShader='varying vec3 alloyPoint;\n'+shader.fragmentShader
+      .replace('#include <color_fragment>',`
+        #include <color_fragment>
+        float cut=dot(alloyPoint,vec3(197.,689.,421.));
+        float finish=sin(cut+.34*sin(cut*1.72))*(1.-smoothstep(.42,2.9,fwidth(cut)));
+        float facet=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));
+        diffuseColor.rgb*=1.+.09*finish+.23*pow(clamp(facet,0.,1.),3.);
+      `).replace('#include <roughnessmap_fragment>',`
+        #include <roughnessmap_fragment>
+        roughnessFactor=clamp(roughnessFactor-.085*finish,.25,.78);
+      `);
+  };
+}
+
 // Alternate material for the existing articulated model. Keep the original
 // materials alive so switching vision never rebuilds or duplicates geometry.
 export class PlanetOptics {
   private readonly originals=new Map<T.Mesh,T.Material>();
   private readonly lens:T.ShaderMaterial;
   private active=false;
-  constructor(actor:T.Group,wearer:boolean) {
-    actor.traverse(mesh=>{
-      if(mesh instanceof T.Mesh && mesh.geometry.hasAttribute('color')) this.originals.set(mesh,mesh.material);
+  constructor(actor:T.Group,wearer:boolean,borrowed?:T.Group) {
+    for(const root of borrowed?[actor,borrowed]:[actor])root.traverse(mesh=>{
+      if(!(mesh instanceof T.Mesh)||!mesh.geometry.hasAttribute('color'))return;
+      this.originals.set(mesh,mesh.material);
+      if(wearer&&mesh.material instanceof T.MeshStandardMaterial)brushedMetal(mesh.material);
     });
     this.lens=new T.ShaderMaterial({
       vertexColors:true,transparent:true,
@@ -42,11 +67,15 @@ export class PlanetOptics {
           }else{
             // Lightweight cloak. A travelling edge glints on the actual
             // silhouette without sampling a second full-screen render.
-            float band=fract(view.y*.55+clock*.82+sin(view.x*14.+clock)*.025);
+            float distort=sin(view.x*14.+clock)*.025+sin(dot(view,vec3(9.,4.,11.)))*.023;
+            float band=fract(view.y*.55+clock*.82+distort);
             float glint=1.-smoothstep(.004,.045,abs(band-.46));
-            float fringe=.042+.36*edge+.28*glint;
-            vec3 c=mix(tint,vec3(.24,.75,.9)+glint*.25,cloak);
-            gl_FragColor=vec4(c,mix(1.,fringe,cloak));
+            float shimmer=sin(21.*view.x+17.*view.y+view.z*4.-clock*4.)*.5+.5;
+            float fringe=.024+.31*edge+.22*glint;
+            float wipe=smoothstep(.03,.94,cloak+(.5-shimmer)*cloak*(1.-cloak));
+            vec3 spectral=mix(vec3(.12,.48,.59),vec3(.39,.92,1.),shimmer);
+            vec3 c=mix(tint,spectral+glint*.25,wipe);
+            gl_FragColor=vec4(c,mix(1.,fringe,wipe));
           }
           #include <colorspace_fragment>
         }`,
@@ -77,7 +106,7 @@ export class PlanetOptics {
 export class PlanetConsole {
   readonly root=new T.Group();
   private readonly glass=new T.ShaderMaterial({
-    uniforms:{pitch:{value:0},heading:{value:0},power:{value:0},clearance:{value:0},gear:{value:0},brake:{value:0}},
+    uniforms:{pitch:{value:0},heading:{value:0},power:{value:0},clearance:{value:0},gear:{value:0},brake:{value:0},entry:{value:0},sweep:{value:0},charge:{value:1}},
     vertexShader:`
       varying vec2 coord;
       void main(){
@@ -86,7 +115,7 @@ export class PlanetConsole {
       }`,
     fragmentShader:`
       varying vec2 coord;
-      uniform float pitch,heading,power,clearance,gear,brake;
+      uniform float pitch,heading,power,clearance,gear,brake,entry,sweep,charge;
       const vec3 mint=vec3(.28,.99,.76);
       const vec3 amber=vec3(1.,.36,.068);
       float line(float d,float width){return 1.-smoothstep(width,width+max(.012,fwidth(d)),abs(d));}
@@ -102,6 +131,12 @@ export class PlanetConsole {
           c+=line(fract(h*3.2)-.5,.022)*.44*step(a.x,.24);
         }
         c+=line(r-.835,.014)*vec3(.3,.71,.76);
+        if(sweep>0.){
+          c+=line(r-.71*sweep,.014)*mint*(1.-sweep);
+          float x=(a.x-.95)*3.2;
+          if(x>0.&&x<1.&&a.y<.35)
+            c+=line(a.y-.26,.056)*step(.21,fract(x*6.))*step(x,charge)*mix(amber,mint,step(.25,charge));
+        }
         c+=line(a.y,.018)*step(.18,a.x)*step(a.x,1.1)*amber;
         c+=line(r-.075,.017)*amber;
         if(a.x>1.3&&a.x<3.7){
@@ -114,6 +149,7 @@ export class PlanetConsole {
           float tick=fract((p.x-heading*2.)*3.);
           if(p.y>.46&&p.y<.75) c+=.38*line(tick-.5,.03)*mint;
         }
+        c+=mix(amber,vec3(1.,.049,.005),entry)*entry*line(a.y-.914,.039)*step(.3,fract(p.x*3.4));
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }`,
@@ -145,5 +181,79 @@ export class PlanetConsole {
     u.clearance.value=1-T.MathUtils.smoothstep(f.agl,3,90);
     u.gear.value=gear;
     u.brake.value=brake;
+    u.entry.value=f.entryHeat??0;
+    u.sweep.value=f.scan&&f.mask!==false?.04+.96*((f.time*1.6)%1):0;
+    u.charge.value=T.MathUtils.clamp((f.charge??100)/100,0,1);
+  }
+}
+
+// One open shell, entrained along the velocity vector. A vertical descent
+// lights the underside and trails upwards while horizontal flight sweeps aft.
+const aft=new T.Vector3(0,0,1);
+export class EntryWake {
+  readonly shell=new T.Mesh(
+    new T.CylinderGeometry(1,1,1,48,32,true).rotateX(Math.PI/2).translate(0,0,.5),
+    new T.ShaderMaterial({
+      depthWrite:false,transparent:true,side:T.DoubleSide,blending:T.AdditiveBlending,
+      uniforms:{heat:{value:0},clock:{value:0},vertical:{value:0}},
+      vertexShader:`
+        uniform float heat,clock,vertical;
+        varying float along;
+        varying vec2 azimuth;
+        void main(){
+          float t=position.z;
+          along=t;
+          azimuth=position.xy;
+          float width=1.2+5.25*sqrt(smoothstep(0.,.31,t))+t*1.34;
+          float ripple=sin(dot(position.xy,vec2(12.,15.))+t*17.-clock*5.)*t*.13;
+          vec3 point=vec3(position.xy*width*(1.+ripple),mix(-7.3,-4.7,vertical)+t*(17.+heat*15.));
+          point.y*=mix(.53,1.,vertical);
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(point,1.);
+        }`,
+      fragmentShader:`
+        uniform float heat,clock;
+        varying float along;
+        varying vec2 azimuth;
+        void main(){
+          float t=along;
+          float roll=dot(azimuth,vec2(29.,34.));
+          float eddy=sin(roll*.4-t*36.+clock*8.);
+          float strand=.5+.5*sin(roll*1.7+t*14.-clock*3.+eddy*.84);
+          float trail=pow(strand,4.)*max(0.,1.-t);
+          float bow=1.-smoothstep(.18,.48,t);
+          float fade=smoothstep(.0,.13,t)*(1.-smoothstep(.29,1.,t));
+          float alpha=(.14+.27*bow+.36*trail+.06*eddy)*heat*fade;
+          vec3 glow=mix(vec3(1.,.049,.004),vec3(1.,.62,.16),bow*.61+trail*.29+.08*heat);
+          gl_FragColor=vec4(glow,alpha);
+          #include <colorspace_fragment>
+        }`,
+    }),
+  );
+  constructor(){
+    this.shell.name='planet-entry-wake';
+    this.shell.visible=false;
+    this.shell.frustumCulled=false;
+    this.shell.material.forceSinglePass=true;
+  }
+  update(f:PlanetFrame,ship:T.Group,vx:number,climb:number,vz:number){
+    const heat=f.onFoot?0:T.MathUtils.clamp(f.entryHeat??0,0,1);
+    const hull=ship.children[0] as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>;
+    if(hull.material.isMeshStandardMaterial){
+      hull.material.emissive.setHex(0xff4312);
+      hull.material.emissiveIntensity=heat*.34;
+    }
+    const {shell}=this;
+    shell.visible=heat>.008;
+    if(!shell.visible)return;
+    const u=shell.material.uniforms;
+    u.heat.value=heat;
+    u.clock.value=f.time%1000;
+    const direction=shell.position.set(-vx,-climb,-vz);
+    if(direction.lengthSq()<1e-8)direction.set(0,1,0);
+    direction.normalize();
+    u.vertical.value=Math.abs(direction.y);
+    shell.quaternion.setFromUnitVectors(aft,direction);
+    shell.position.copy(ship.position);
+    shell.position.y+=2;
   }
 }

@@ -4,7 +4,14 @@ import type {Frame,Expedition} from './Expedition';
 import {PlanetChart} from './PlanetChart';
 import {utc} from './SolarPanel';
 import {surfaceBiome,surfacePoint} from './planetSurface';
-import {demDetail,demCredits} from './planetDEM';
+import {PlanetRecords,PlanetStreetPanel} from './PlanetRecords';
+import {PlanetDemPanel} from './PlanetDemPanel';
+import {planetStreets} from './planetStreets';
+import {cityDistrict} from './planetObstacles';
+import {biomeLabels} from './planetJournal';
+import {speciesNames} from './planetEcology';
+import {SCAN_COST} from './planetOperation';
+import {demDetail,demCredits,planetDemStatus} from './planetDEM';
 import lakes from './data/planetLakes.json';
 import {planetHeight,RELIEF_SOURCE,RELIEF_CREDIT} from './planetRelief';
 import {localSun} from './physics';
@@ -13,7 +20,6 @@ import css from './PlanetHud.module.css';
 import base from './SpeeMode.module.css';
 
 type View={game:Expedition;f:Frame};
-const biomeLabels={ice:'Glaces',forest:'Forêt',desert:'Désert',mountain:'Montagne',grass:'Prairie',wetland:'Zone humide',ocean:'Océan'};
 const heading=(r:number)=>String(Math.round(r*180/Math.PI+360)%360).padStart(3,'0')+'°';
 const format=(m:number)=>m>=10000?Math.round(m/1000).toLocaleString('fr-FR')+' km':Math.round(m).toLocaleString('fr-FR')+' m';
 const coordinates=({lat,lon}:{lat:number;lon:number})=>Math.abs(lat).toFixed(5)+'° '+(lat<0?'S':'N')+'   '+Math.abs(lon).toFixed(5)+'° '+(lon<0?'O':'E');
@@ -36,21 +42,35 @@ export function EarthEntry({f,game}:View){
 }
 
 export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
-  const {state:s,info,chart,warning,canTransfer}=f.planet!;
+  const planet=f.planet!;
+  const {state:s,info,chart,warning,canTransfer,sight,scanTime,scanResult}=planet;
+  const {operation:op}=info;
+  const streets=planetStreets.status();
+  const dem=planetDemStatus();
+  const district=cityDistrict(s.lat,s.lon);
+  const scanning=scanTime>0&&s.mask;
+  const locked=s.onFoot||s.landing;
+  const post=!!op.post;
+  const distance=post?op.distance:info.distance;
+  const angle=post?op.bearing:info.bearing;
+  const contact=sight?.kind==='animal'?speciesNames[sight.target.species]:
+    sight?'Empreinte · '+speciesNames[sight.target.species]:null;
   const altitude=s.altitude-s.agl;
   const biome=surfaceBiome(s.lat,s.lon,info.water?0:Math.max(.01,altitude));
   const surface=surfacePoint(s.lat,s.lon);
   const terrain=demDetail(s.lat,s.lon);
   const water=surface.wet?(surface.inland??'ocean'):'land';
-  const label=surface.wet&&surface.inland?(surface.name||'Cours d’eau'):biomeLabels[biome];
+  const label=surface.wet&&surface.inland?(surface.name||'Cours d’eau'):district??biomeLabels[biome];
   const level=surface.referenceLevel??surface.height;
-  const probe=water==='lake'?(surface.reservoir?'Réservoir':'Lac')+(surface.estimated?' ≈ ':' · ')+format(level):
+  const probe=dem.loading?'Lecture du relief…':streets.loading?'Lecture des voies…':
+    info.roofClearance!==null&&s.agl<500?'Toit à '+format(info.roofClearance):
+    water==='lake'?(surface.reservoir?'Réservoir':'Lac')+(surface.estimated?' ≈ ':' · ')+format(level):
     water==='river'?'Largeur estimée · '+format(surface.width??0):
     water==='ocean'?RELIEF_SOURCE+' · Fond ≈ '+format(Math.max(0,-planetHeight(s.lat,s.lon))):
     info.pad&&s.agl<100?'Pente '+info.pad.slope.toFixed(1)+'° · Écart '+Math.round(info.pad.spread*100)+' cm':
     (terrain?.source??RELIEF_SOURCE)+' · Sol ≈ '+format(altitude);
   const sun=localSun(s.jd,s.lat,s.lon);
-  const act=(action:FlightAction|'day'|'chart',label:string,key:string,active?:boolean,disabled=false)=>
+  const act=(action:FlightAction|'day'|'chart'|'scan',label:string,key:string,active?:boolean,disabled=false)=>
     <button data-planet-action={action} aria-pressed={active} disabled={disabled}
       onClick={e=>{game.planetAction(action);e.currentTarget.blur();}}><kbd>{key}</kbd>{label}</button>;
   if(f.paused)return <div className={base.overlay}>
@@ -59,14 +79,22 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <h2>Vol planétaire en pause</h2>
       <button className={base.primary} onClick={()=>game.resume()}>Reprendre</button>
       <button onClick={()=>game.closePlanet()}>Retour à la carte</button>
+      <PlanetRecords planet={planet} game={game}/>
+      <PlanetDemPanel locked={locked}/>
+      <PlanetStreetPanel locked={locked}/>
+      <details>
+        <summary>Insertion et extraction continues</summary>
+        <p>En vol stable, O lance une insertion sous la coque ou à l’arrivée du guidage. Après la pose, O mène au poste de relevé. Au poste, L ou O déclenche le relevé et le retour vers l’orbite à 408 km. X interrompt la manœuvre.</p>
+        <p>Sur le terrain, garde le masque actif et vise une empreinte en optique ou un animal. L consomme cinq points et inscrit l’observation au carnet. En l’absence de cible, il enregistre ta position. K ouvre le carnet.</p>
+      </details>
       <p>{coordinates(s)} · {utc(s.jd).replace('T',' ')} UTC</p>
       <p>{warning?'Enregistrement indisponible. Le vol reste en mémoire pour cette session.':'Position, appareil et commandes enregistrés dans ce navigateur.'} Le vol libre possède une sauvegarde indépendante de tes missions.</p>
-      <p>Pour lancer une insertion, survole une terre et sélectionne « Préparer une mission ici ». La carte reprend ces coordonnées. Le hangar et les procédures du vaisseau, de la capsule et du harnais restent accessibles depuis la mission.</p>
+      <p>Pour une mission classique avec passage au hangar, survole une terre et sélectionne « Préparer une mission ici ». La carte reprend ces coordonnées. Le hangar et les procédures du vaisseau, de la capsule et du harnais restent accessibles depuis la mission.</p>
       <p>ZQSD ou WASD pour te déplacer. Glisse ou utilise les flèches pour regarder. Espace et C changent l’altitude. Maj accélère. I fige la scène pour la photographier. P ouvre le plan de vol. F règle le temps. N descend, H remonte et X freine. À pied, R ramène à la coque.</p>
       <details>
         <summary>Données de la Terre</summary>
         <p>WGS84 · {RELIEF_SOURCE} · littoral Natural Earth · classes de couleur dérivées de Blue Marble, NASA Earth Observatory, mai 2004. Relief local de détail simulé. Les fonds marins restent sous la surface. Les valeurs sous le niveau marin à terre sont relevées pour le jeu.</p>
-        <p>Les ports couverts utilisent les plans d’eau © OpenStreetMap contributors, ODbL 1.0. Les quartiers bâtis et leurs collisions sont disponibles dans les missions locales. Les côtes restent approximatives. Usage ludique uniquement.</p>
+        <p>Les ports couverts utilisent les plans d’eau © OpenStreetMap contributors, ODbL 1.0. Le vol libre affiche les quartiers et leurs collisions à basse altitude. Les détails supplémentaires chargés en vol restent propres à ce mode. Les côtes restent approximatives. Usage ludique uniquement.</p>
         <p>Terres, lacs et rivières · Natural Earth au 1:10 000 000, domaine public. Les largeurs sont simulées. Les niveaux de référence négatifs restent affichés, avec une surface de jeu à 0,10 m.</p>
         <pre className={css.credits}>{lakes.credit}</pre>
         {demCredits.map(({source,datum,credit})=><pre key={source+datum} className={css.credits}>{source} · {datum} · {credit}</pre>)}
@@ -77,11 +105,16 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   </div>;
   if(chart)return <PlanetChart here={s} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
   const status=s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
-  return <section className={css.hud} data-planet-water={water} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
+  return <section className={css.hud} data-planet-water={water} data-operation={op.phase}
+    data-street-tiles={streets.loaded} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
+    {op.heat>.01&&<div className={css.reentry} style={{opacity:op.heat}}/>}
     <header className={css.head}>
       <div><b>SPEE</b><span>TERRE ENTIÈRE</span></div>
       <button onClick={()=>game.closePlanet()} data-planet-action="exit">{info.canReturn?'Orbite':'Atlas'}</button>
       {!s.onFoot&&act('chart','Plan de vol','P')}
+      <button aria-label="Carnet du chasseur" title="Carnet · K" onClick={()=>game.showJournal()} data-planet-action="journal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19q0-2 2-2h12M9 7h6m-6 4h4"/></svg>
+      </button>
       <button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>
       <button aria-pressed={f.audible} aria-label="Son" onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>
       <button aria-label="Pause" onClick={()=>game.pause()}><Icon id="pause"/></button>
@@ -91,6 +124,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         <small>{status}</small><strong title={label}>{label}</strong>
         <small data-planet-position>{coordinates(s)}</small>
         <small>{utc(s.jd).slice(11)} UTC · {sun.y<0?'Nuit':'Jour'} · {heading(s.heading)}</small>
+        {terrain&&s.agl<100&&<small>{terrain.source} · {terrain.resolutionM} m</small>}
         <small>{probe}</small>
       </section>
       <section className={css.telemetry}>
@@ -100,19 +134,35 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         <small>Masque · {Math.round(s.charge)} %</small>
         <meter min={0} max={100} value={s.charge} aria-label="Charge"/>
       </section>
+      {scanning&&<div className={css.scanPulse}/>}
+      {(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
+        {scanning?scanResult+' · Archivé':contact+' · '+format(sight!.target.distance)}
+        {!scanning&&sight?.kind==='track'&&<small>Âge estimé · {Math.ceil(sight.target.age)} s</small>}
+      </div>}
       <svg className={css.reticle} aria-hidden="true" viewBox="-20 -20 40 40">
         {[0,120,240].map(a=><path key={a} transform={'rotate('+a+')'} d="M-5 -13 L0 -10 L5 -13 M0 -17 V-11" />)}
         <circle r="1" fill="currentColor"/>
       </svg>
-      {info.distance!==null&&<div className={css.compass} data-planet-distance={Math.round(info.distance)}>
-        <span style={{transform:'rotate('+(info.bearing??0)+'rad)'}}>↑</span>
-        {s.onFoot?'Coque':'Cible'} · {format(info.distance)}
+      {(distance!==null||op.active||op.phase==='complete')&&<div className={css.compass}
+        data-planet-distance={info.distance!==null?Math.round(info.distance):undefined}>
+        {distance!==null&&<span style={{transform:'rotate('+(angle??0)+'rad)'}}>↑</span>}
+        <div>
+          {op.phase!=='idle'&&<b data-testid="operation-hint">{op.hint}</b>}
+          {distance!==null&&<div>{post?'Poste':s.onFoot?'Coque':'Cible'} · {format(distance)}</div>}
+          {op.heat>.01&&<meter min={0} max={1} value={op.heat} aria-label="Échauffement"/>}
+        </div>
       </div>}
     </>}
     <section className={css.bottom}>
-      {s.recovery&&<small role="status">Reprise en vol à 12 m · {s.recovery==='water'?'rive déplacée':'appuis instables'}</small>}
+      {s.recovery&&<small role="status">Reprise en vol · {s.recovery==='water'?'rive déplacée':s.recovery==='building'?'bâtiment sous la coque':'appuis instables'}</small>}
+      {s.refusal&&<small role="status">{s.refusal}</small>}
+      {(streets.unavailable||dem.errors>0||dem.networkErrors>0)&&<small role="status">Données partielles · cartes intégrées actives</small>}
       {warning&&<small role="alert">Vol en mémoire · enregistrement local indisponible</small>}
       {canTransfer&&!s.auto&&!s.assist&&!s.landing&&<button className={css.transfer} data-planet-action="mission" onClick={()=>game.closePlanet(true)}>Préparer une mission ici ↗</button>}
+      <div className={css.actions}>
+        {act('operation',op.label,'O',op.active,!op.enabled)}
+        {act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}
+      </div>
       <div className={css.main}>
         {info.enabled?act('interact',info.prompt,'E'):<strong>{info.prompt}</strong>}
         {s.onFoot?act('guide','Vers la coque','R',s.auto):act('descend',s.assist==='descend'?'Stabiliser':'Descendre','N',s.assist==='descend')}
@@ -126,11 +176,11 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         {act('mask','Masque','M',s.mask)}
         {act('day','Midi local','J')}
         {!s.onFoot&&!!s.target&&act('guide','Guidage','R',s.auto)}
-        {!s.onFoot&&act('back','Freiner','X')}
+        {(!s.onFoot||op.active)&&act('back',s.onFoot?'Interrompre':'Freiner','X')}
       </div>
       <small className={css.hint}>ZQSD / WASD · Déplacement　 Flèches ou glisser · Regard　 {s.onFoot?'Maj · Courir':'Espace / C · Altitude'}　 Échap · Aide</small>
     </section>
     {pad}
-    <small className={css.credit}>© OpenStreetMap contributors</small>
+    <small className={css.credit}>{streets.mode==='world'?'OpenFreeMap · OpenMapTiles · ':''}© OpenStreetMap contributors</small>
   </section>;
 }

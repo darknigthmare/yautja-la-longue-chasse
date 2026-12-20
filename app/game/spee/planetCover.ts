@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { cityPaving } from './planetObstacles.ts';
 import type { Chart } from './planetGrid.ts';
 
 function blades() {
@@ -92,7 +93,7 @@ export class GroundCover {
       const x=i+random(),z=j+random();
       const p=chart.project(x,z);
       // Entire tufts and pebbles must clear the bank, even on high lakes.
-      if(p.wet || p.shore<.65) continue;
+      if(p.wet || p.shore<.65 || cityPaving(p.lat,p.lon)) continue;
       const style=p.biome,ice=style==='ice';
       const rocky=style==='mountain'||style==='desert'||ice;
       const rock=random()<(rocky?.19:.06);

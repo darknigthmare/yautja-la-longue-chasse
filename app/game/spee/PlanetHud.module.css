@@ -76,3 +76,57 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
 }
 
 .reading strong {max-width:min(310px,42vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reentry,.scanPulse {position:absolute;inset:0;pointer-events:none}
+.reentry {background:radial-gradient(ellipse at 50% 49%,transparent 42%,#ffa04415 64%,#ff6a2580 96%,#ffe4b6f2);mix-blend-mode:screen}
+.scanPulse {background:radial-gradient(circle at center,transparent 34%,#9efde60c 50%,#42d0b72c);overflow:hidden}
+.scanPulse::after {content:"";position:absolute;inset:-25% 0 100%;background:linear-gradient(transparent,#7affd227);border-bottom:1px solid #92fed2;animation:acquire 1.3s ease-in-out both}
+@keyframes acquire {to {transform:translateY(510%)}}
+@media (prefers-reduced-motion:reduce){.scanPulse::after{animation:none}}
+.hud .contact {position:absolute;left:50%;top:calc(50% + 28px);transform:translateX(-50%);background:var(--panel);color:#aff7dc;border-block:1px solid #90f3c55c;font:550 13px ui-monospace,monospace;text-align:center;padding:8px 14px;max-width:65vw}
+.contact small {display:block;margin-top:3px}
+.compass b {display:block;color:var(--mint);max-width:28ch;font-size:12px}
+.compass meter {height:7px;display:block;width:100%;margin-top:4px;accent-color:#ff8c43}
+.actions {display:flex;align-items:center;gap:6px}
+.hud .actions button {color:#ffd59c;border-color:#ffc78082;background:#130f0be0}
+.hud .actions button[aria-pressed=true] {background:#322110e8;color:#ffe4af}
+.hud .actions button:last-child {color:#8cebd9;background:#071e20df;border-color:#74e7d999}
+.hud .actions button:disabled {color:#a6b0bd;border-color:#a6b0bd50;opacity:.8}
+.hud .bottom>small[role] {background:#201705e6;color:#ffdc94;padding:5px 9px}
+.log article {display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:11px 0}
+.log article>div {min-width:0}
+.log .thumb {width:31%;flex-shrink:0;aspect-ratio:1.55;background:#020d15 center/contain no-repeat;outline:1px solid var(--line)}
+.log strong {font-size:14px;color:#eff5f8;overflow-wrap:anywhere}
+.log article small {display:block;font:12px/1.45 ui-monospace,monospace;color:#bad4db;overflow-wrap:anywhere}
+.log article button,.streets button {font-size:12px;margin-top:6px;padding:6px 9px;min-height:32px}
+.streets>div {display:flex;gap:8px;flex-wrap:wrap}
+.streets label {font-size:12px;max-width:100%;display:grid;gap:2px;flex:1;min-width:135px}
+@media(min-width:970px) and (max-width:1240px) {
+  .hud .transfer {left:42%;font-size:12px}
+  .head>div span {display:none}
+}
+@media(max-width:969px){
+  .head>div {display:none}
+  .head {justify-content:center}
+  .actions {gap:4px}
+  .hud .actions button {font-size:12px;min-height:34px}
+  .compass b {font-size:11px}
+  .hud .contact {font-size:11px}
+}
+@media (max-width:700px) and (orientation:portrait){
+  .head button {min-width:32px}
+  .compass {top:205px}
+  .compass b {max-width:60vw}
+  .hud .bottom {gap:4px}
+  .hud .bar {padding-left:134px;min-height:98px}
+  .hud .contact {top:calc(50% - 65px);width:max-content}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .actions {position:absolute;bottom:0;right:0;flex-direction:column;align-items:stretch}
+  .hud .actions button {min-height:29px;font-size:11px}
+  .hud .bottom {right:127px}
+  .hud .transfer {position:fixed;left:7px;top:calc(50% - 15px);max-width:153px;font-size:10px}
+  .hud .main {flex-wrap:nowrap}
+  .hud .main button,.hud .main strong {font-size:11px;padding:4px 6px}
+  .hud .contact {font-size:10px;padding:4px 8px;top:calc(50% - 46px)}
+  .compass {max-width:32vw}
+}

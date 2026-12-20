@@ -1,6 +1,9 @@
 import * as T from 'three';
 import type { PlanetFrame } from './planetFrame.ts';
 import { type Orbit, earthAsset } from './Orbit.ts';
+import {PlanetCity} from './PlanetCity.ts';
+import {PlanetFauna} from './PlanetFauna.ts';
+import type {EcologyFrame} from './planetEcology.ts';
 import { PlanetActors } from './PlanetRig.ts';
 import { PlanetGround } from './PlanetTerrain.ts';
 import { PlanetMaps } from './PlanetMaps.ts';
@@ -106,6 +109,8 @@ export class PlanetView {
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
   private actors=new PlanetActors();
+  private city=new PlanetCity();
+  private fauna=new PlanetFauna();
   private ground:PlanetGround;
   private backdrop=new T.Group();
   private pending=new AbortController();
@@ -132,7 +137,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.globe,this.stars,this.ground.root,this.clouds);
+    this.backdrop.add(this.globe,this.stars,this.ground.root,this.city.root,this.fauna.root,this.clouds);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -208,7 +213,9 @@ export class PlanetView {
     c.updateMatrixWorld();
   }
 
-  render(frame:PlanetFrame){
+  invalidateTerrain(){this.ground.invalidate();}
+
+  render(frame:PlanetFrame,eco?:EcologyFrame){
     if(this.pending.signal.aborted)return;
     const {lat,lon,jd,agl}=frame;
     const r=this.renderer,c=this.camera,u=this.globe.material.uniforms;
@@ -252,6 +259,8 @@ export class PlanetView {
     this.ambient.intensity=.54+daylight*.94;
     this.fill.intensity=.55+.47*(1-daylight);
     this.ground.update(frame,this.sun);
+    this.city.update(frame);
+    this.fauna.update(frame,eco);
     const split=agl>750;
     this.clouds.visible=u.deferred.value=split&&c.position.y>4500&&agl<110000;
     if(!split){r.render(this.scene,c);return;}
@@ -283,6 +292,8 @@ export class PlanetView {
     if(this.pending.signal.aborted)return;
     this.pending.abort();
     this.actors.dispose();
+    this.city.dispose();
+    this.fauna.dispose();
     this.ground.dispose();
     this.stars.geometry.dispose();
     this.stars.material.dispose();

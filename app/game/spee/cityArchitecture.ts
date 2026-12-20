@@ -153,7 +153,7 @@ function envelope() {
 
 // Extra ledges extend at most 22 cm and stay above the walkable ground
 // floor. Riviera separates this decorative pass from the permanent shells.
-function geometry(city:City,buildings:City['buildings'],mode:'all'|'shell'|'trim'|'coarse',cx=0,cz=0) {
+function geometry(city:Pick<City,'id'>,buildings:City['buildings'],mode:'all'|'shell'|'trim'|'coarse',cx=0,cz=0) {
   const positions:number[]=[], colors:number[]=[], indices:number[]=[], uv:number[]=[], family:number[]=[];
   const stucco=[0xf1dfbb,0xffdda7,0xf0bc9b,0xf8e8d2,0xe5ddd7,0xd4c0a3];
   const brick=[0xbf765f,0xae6755,0xa55744,0xdbbc8f,0xd69874,0xcf886b];
@@ -432,3 +432,6 @@ export function rivieraBlocks(city:City,budgetBytes=8*1024*1024) {
   }
   return {group,update,dispose,stats};
 }
+
+// The planetary renderer shares the mission's palette, glazing and courtyards.
+export {geometry as districtGeometry,envelope as districtFacade};

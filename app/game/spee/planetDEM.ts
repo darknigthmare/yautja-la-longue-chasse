@@ -2,6 +2,8 @@ import pack from './data/planetDEM.json' with { type: 'json' };
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import alps from './data/elevationVaduz.json' with { type: 'json' };
 import { wrapLongitude } from './geo.ts';
+import { createTerrarium } from './planetTerrarium.ts';
+import { createDemStream, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
 
 export type DemDetail = { height:number; weight:number; resolutionM:number; source:string };
 type Tile = { south:number; west:number; samplesPerDegree:number; blocks:string[] };
@@ -11,7 +13,7 @@ type Manifest = {
 type Raster = Pick<typeof alps,'width'|'height'|'int16BE'>;
 type Grid = {
   id:number; columns:number; rows:number; samplesPerDegree:number;
-  raw?:Raster; blocks?:string[];
+  raw?:Raster; blocks?:string[]; crop?:DemCrop;
 };
 type Block = { heights:Int16Array; distances:Uint8Array };
 
@@ -22,7 +24,6 @@ const bytesPerBlock = side * side * (Int16Array.BYTES_PER_ELEMENT + Uint8Array.B
 const missing = -32768;
 const fade = 1 / 60, seam = 1 / 300; // degrees, same for 1" and 3" tiles
 const smooth = (t:number) => t >= 1 ? 1 : t <= 0 ? 0 : t * t * (3 - 2 * t);
-const key = (south:number,west:number) => (south + 90) * 360 + wrapLongitude(west) + 180;
 const builtins = [alps,coast].map((raw,id) => ({
   raw, id, columns:raw.width - 1, rows:raw.height - 1, samplesPerDegree:raw.samplesPerDegree,
   label:id === 0 ? 'Copernicus GLO-30' : 'SRTM3',
@@ -86,7 +87,14 @@ function unpack(text:string, out:Int16Array) {
 function decode(grid:Grid, column:number, row:number):Block {
   const heights = new Int16Array(side * side), distances = new Uint8Array(heights.length);
   if (grid.raw) readRows(grid.raw, column * cells - halo, row * cells - halo, heights);
-  else unpack(grid.blocks![row * (grid.columns / cells) + column], heights);
+  else if(grid.crop) {
+    const {x,y,width,height,posts}=grid.crop;
+    const first=column*cells-halo-x,top=row*cells-halo-y;
+    for(let j=0;j<side;j++){
+      const offset=Math.min(height-1,Math.max(0,top+j))*width;
+      for(let i=0;i<side;i++) heights[j*side+i]=posts[offset+Math.min(width-1,Math.max(0,first+i))];
+    }
+  } else unpack(grid.blocks![row * (grid.columns / cells) + column], heights);
 
   // Truncated Manhattan distance to a void. Fading the confidence across
   // eight posts avoids single-cell cliffs at the edge of a survey hole.
@@ -126,6 +134,10 @@ export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024)
     }
     tiles.set(id, {id:id + builtins.length, columns:n, rows:n, samplesPerDegree:n, blocks});
   }
+  return rasterSampler(tiles,manifest.source,budgetBytes,true);
+}
+
+function rasterSampler(tiles:Map<number,Grid>,source:string,budgetBytes:number,includeRegional:boolean) {
   const cache = new Map<number, Block>();
   let decodes = 0, evictions = 0, newest = -1;
   function get(grid:Grid, column:number, row:number) {
@@ -186,7 +198,7 @@ export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024)
     if (!center) return null;
     const x = lon-west, y = lat-south;
     if (Math.min(x,y,1-x,1-y) >= fade) {
-      return interpolate(center,x * center.columns,(1-y) * center.rows,manifest.source);
+      return interpolate(center,x * center.columns,(1-y) * center.rows,source);
     }
     // Distance to the nearest uncovered rectangle also handles the corner
     // shared by three covered degrees and one missing diagonal. At a shared
@@ -201,7 +213,7 @@ export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024)
         const blend = smooth(1 - dx/seam) * smooth(1 - dy/seam);
         if (!blend) continue;
         sum += blend;
-        const hit = interpolate(grid,(x-i)*grid.columns,(1-y+j)*grid.rows,manifest.source);
+        const hit = interpolate(grid,(x-i)*grid.columns,(1-y+j)*grid.rows,source);
         if (!hit) continue;
         const w = hit.weight * blend;
         valid += w;
@@ -210,14 +222,14 @@ export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024)
       }
     }
     if (!valid || !edge) return null;
-    return { height:total / valid, weight:smooth(edge/fade) * valid/sum, resolutionM, source:manifest.source };
+    return { height:total / valid, weight:smooth(edge/fade) * valid/sum, resolutionM, source };
   }
 
   function sample(lat:number,lon:number):DemDetail|null {
     if (!Number.isFinite(lat) || Math.abs(lat) >= 90 || !Number.isFinite(lon)) return null;
     lon = wrapLongitude(lon);
     const hit = tiles.size ? local(lat,lon) : null;
-    if (hit && hit.weight >= 1) return hit;
+    if (!includeRegional || (hit && hit.weight >= 1)) return hit;
     const backup = regional(lat,lon);
     if (!hit || !backup) return hit ?? backup;
     const rest = backup.weight * (1-hit.weight), weight = rest + hit.weight;
@@ -233,8 +245,75 @@ export function createDemAtlas(manifest:Manifest, budgetBytes = 4 * 1024 * 1024)
 const atlas = createDemAtlas(pack);
 export const demCacheStats = atlas.stats;
 
+const stream=createDemStream(halo);
+const online=createTerrarium();
+let current:{lat:number;lon:number;sample:typeof atlas.sample}|undefined;
+let suppressed=false;
+export const planetDemRevision=()=>stream.revision()+online.revision();
+export function planetDemStatus(){
+  const local=stream.status(),cloud=online.status();
+  return {...local,online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+    pending:local.pending||cloud.pending,loading:local.loading||cloud.loading};
+}
+export const setPlanetDEMOnline=online.toggle;
+export const selectPlanetDEM=stream.select;
+export const hasPlanetDEM=()=>!suppressed&&(!!current||online.hasData());
+
+export function withoutPlanetDEM<T>(read:()=>T):T {
+  const previous=suppressed;
+  suppressed=true;
+  try {return read();}
+  finally {suppressed=previous;}
+}
+
+export function updatePlanetDEM(p:DemPosition):boolean {
+  const networkChange=online.update(p);
+  const result=stream.update(p);
+  if(result===undefined)return networkChange;
+  current=undefined;
+  if(result) {
+    const tiles=new Map<number,Grid>();
+    for(const [id,{intervals:n,crop}] of result.grids){
+      tiles.set(id,{id,columns:n,rows:n,samplesPerDegree:n,crop});
+    }
+    current={lat:(result.y+.5)/10,lon:(result.x+.5)/10,
+      sample:rasterSampler(tiles,'HGT local',4*1024*1024,false).sample};
+  }
+  return true;
+}
+
+export function closePlanetDEM() {
+  stream.select(null);
+  online.toggle(false);
+  updatePlanetDEM({lat:0,lon:0,agl:0,onFoot:false,landing:false});
+}
+
+function combine(hit:DemDetail|null,backup:DemDetail|null):DemDetail|null {
+  if(!hit||!backup)return hit??backup;
+  const rest=backup.weight*(1-hit.weight),weight=rest+hit.weight;
+  if(!weight)return null;
+  return {...hit,height:(hit.height*hit.weight+backup.height*rest)/weight,weight};
+}
+
+function permanentAndOnline(lat:number,lon:number){
+  const local=atlas.sample(lat,lon);
+  if(suppressed||!online.hasData()||local?.weight===1)return local;
+  return combine(local,online.sample(lat,lon));
+}
+
 /** WGS84 degrees in, heights in metres relative to the source geoid.
  * Apply weight to the difference between this height and the global survey. */
 export function demDetail(lat:number,lon:number):DemDetail|null {
-  return atlas.sample(lat,lon);
+  if(current&&!suppressed&&Number.isFinite(lon)) {
+    const edge=.15-Math.max(Math.abs(lat-current.lat),Math.abs(wrapLongitude(lon-current.lon)));
+    if(edge>0){
+      const hit=current.sample(lat,lon);
+      if(hit){
+        hit.weight*=smooth(edge/fade);
+        if(hit.weight>=1)return hit;
+        return combine(hit,permanentAndOnline(lat,lon));
+      }
+    }
+  }
+  return permanentAndOnline(lat,lon);
 }

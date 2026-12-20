@@ -4,6 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
+import {finnmarkCentre} from '../app/game/spee/planetEcology.ts';
 import {planetHeight} from '../app/game/spee/planetRelief.ts';
 import {surfaceBiome,surfacePoint} from '../app/game/spee/planetSurface.ts';
 import {waterPolygons} from '../app/game/spee/planetWater.ts';
@@ -129,6 +130,14 @@ for(const {points,name} of ordered(paths)){
     found.add(name);found.add(p.name);break;
   }
 }
+// Sample the game's itinerary directly. Each day retains the two rest
+// positions, so moving across an overnight pause never jumps a stage.
+const migration=[false,true].map(back=>Array.from({length:100},(_,i)=>{
+  const stamp=Date.UTC(2026,back?8:3,(back?21:18)+Math.floor(i/25),4,(i%25)*5);
+  const {lat,lon}=finnmarkCentre(2440587.5+stamp/86400000);
+  assert.ok(!surfacePoint(lat,lon).wet);
+  return [lat,lon,new Date(stamp).toISOString().slice(5,16).replace('T',' ')];
+}));
 const featured=['Léman','Titicaca','Baïkal','mer Caspienne','Nasser','Amazone','Nil','Seine'];
 for(const name of featured)assert.ok(targets.some(t=>t[1]===name),name);
 console.log('Repères contrôlés',targets.length);
@@ -171,7 +180,7 @@ function inflate(packed){
 }
 
 // This function and the shared geometry helpers run in the standalone file.
-async function atlas(earth,palette,targets,featured,packed,channels,classify,inflate){
+async function atlas(earth,palette,targets,featured,packed,channels,classify,inflate,migration){
   const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d');
   const {surfacePoint,surfaceBiome,planetHeight,waterPolygons,rivers}=earth;
   const w=canvas.width,h=canvas.height;
@@ -290,6 +299,24 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
     for(let v=0;v<=h;v+=pitch){ctx.moveTo(0,v);ctx.lineTo(w,v);}
     ctx.stroke();
     if(mode==='hydro')water();
+    if($('#herd').open&&zoom>=32){
+      ctx.save();
+      const xy=([y,x])=>[w/2+wrap(x-cx)*scale,(top-y)*scale];
+      ctx.lineJoin='round';ctx.lineCap='round';
+      ctx.beginPath();
+      for(const p of migration[0])ctx.lineTo(...xy(p));
+      ctx.strokeStyle='#021824';ctx.lineWidth=9;ctx.stroke();
+      ctx.strokeStyle='#ffcb84';ctx.lineWidth=4;ctx.stroke();
+      for(const i of [0,24,49,74,99]){
+        ctx.beginPath();ctx.arc(...xy(migration[0][i]),9,0,Math.PI*2);
+        ctx.fillStyle='#ffcb84';ctx.fill();ctx.strokeStyle='#021824';ctx.stroke();
+      }
+      const current=migration[+$('#season').value][+$('#stage').value];
+      ctx.beginPath();ctx.arc(...xy(current),22,0,Math.PI*2);
+      ctx.strokeStyle='#021824';ctx.lineWidth=8;ctx.stroke();
+      ctx.strokeStyle='#a0fff9';ctx.lineWidth=4;ctx.stroke();
+      ctx.restore();
+    }
     $('#zoom').textContent='×'+zoom;
     $('#out').disabled=zoom===1;$('#in').disabled=zoom===4096;
     for(const button of document.querySelectorAll('[data-layer]'))button.setAttribute('aria-pressed',mode===button.id);
@@ -340,6 +367,21 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
     button.onclick=()=>{jump.value=targets.indexOf(t);go(t);};
     $('#shortcuts').append(button);
   }
+  function track(reset){
+    const i=+$('#stage').value;
+    const [y,x,t]=migration[+$('#season').value][i];
+    const [month,day]=t.slice(0,5).split('-');
+    const moment=day+'/'+month+' à '+t.slice(6)+' UTC · étape '+(1+Math.floor(i/25))+'/4';
+    $('#moment').textContent=moment;
+    $('#stage').setAttribute('aria-valuetext',moment);
+    lat=y;lon=x;jump.value='';
+    if(reset||zoom!==512||Math.abs(cy-69.13)>.03||Math.abs(cx-23.59)>.03){
+      zoom=512;cy=69.13;cx=23.59;paint(true);
+    }else paint();
+  }
+  $('#herd').ontoggle=()=>$('#herd').open?track(true):paint();
+  $('#season').onchange=()=>track(false);
+  $('#stage').oninput=()=>track(false);
   $('#home').onclick=()=>focus(1);
   $('#in').onclick=()=>focus(zoom*2);
   $('#out').onclick=()=>focus(zoom/2);
@@ -410,7 +452,7 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const html=`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPEE 8 · Atlas de la Terre</title>
+<title>SPEE 9 · Atlas de la Terre</title>
 <style>
 *{box-sizing:border-box}html{background:#041017;color:#f2fbff;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
 body{max-width:1512px;margin:auto;padding:clamp(16px,3vw,42px)}
@@ -447,6 +489,9 @@ select{max-width:100%;width:100%;font-size:14px;margin:6px 0 20px}
 #shortcuts button{padding:5px 9px;min-height:34px;font-size:13px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #284651;margin-top:16px;padding-top:14px}
 input{display:block;width:100%;min-width:0;padding:7px;margin-top:5px;font:14px/1.45 ui-monospace,monospace}
+#herd{margin-top:12px;padding:12px 14px;border:1px solid #33515b;background:#0a1e26;border-radius:6px}
+#herd summary{font-weight:550;color:#a0fff9}#herd select{width:auto;margin:8px 12px 4px 0}
+#stage{padding:0;accent-color:#86f6e5;cursor:ew-resize}#moment{font:13px ui-monospace,monospace;color:#ffcb84}
 form button{grid-column:span 2;color:#86e6d4;font-size:14px}
 p,footer{font-size:14px;color:#a8c7d2;margin:13px 0 0}
 footer{padding-top:16px;border-top:1px solid #284651;margin-top:20px}summary{cursor:pointer}
@@ -466,7 +511,7 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
 <circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="30" ry="9" transform="rotate(-32 30 30)"/>
 <ellipse cx="30" cy="30" rx="9" ry="20" transform="rotate(-32 30 30)"/><circle cx="49" cy="13" r="3" fill="currentColor"/></svg>
-<div><div class="wordmark">S P E E　 /　 Exploration　 08</div><h1>Atlas de la Terre</h1></div></div>
+<div><div class="wordmark">S P E E　 /　 Exploration　 09</div><h1>Atlas de la Terre</h1></div></div>
 <nav aria-label="Couches"><button data-layer id="hydro" aria-pressed="true">Hydrographie</button><button data-layer id="cover" aria-pressed="false">Milieux</button><button data-layer id="height" aria-pressed="false">Relief et fonds marins</button></nav>
 </header>
 <main>
@@ -474,6 +519,11 @@ aside>section{width:100%}select{margin-bottom:0}form{padding-top:12px}form butto
 <div class="map"><canvas width="1440" height="720" tabindex="0" aria-label="Atlas de la Terre. Touche ou clique pour sonder, utilise les flèches pour déplacer le repère."></canvas><div id="aim"></div><div id="loading">Préparation de la carte locale…</div></div>
 <div class="row"><div class="zoom"><button id="home">Monde</button><button id="out" aria-label="Réduire">−</button><output id="zoom">×1</output><button id="in" aria-label="Agrandir">+</button></div><div class="legend" id="legend"></div></div>
 <div id="shortcuts" aria-label="Sauts vers les eaux intérieures"></div>
+<details id="herd"><summary>Finnmark · Suivre les huit rennes sur 28,19 km</summary>
+<select id="season" aria-label="Sens de migration"><option value="0">Avril · Vers le nord</option><option value="1">Septembre · Retour</option></select>
+<output for="stage" id="moment"></output><input type="range" min="0" max="99" step="1" value="12" id="stage" aria-label="Instant du trajet">
+<p>Déplace le curseur pour suivre le centre du troupeau simulé en 2026. Chacune des quatre étapes dure deux heures. Le curseur saute les périodes de repos. Les haltes sont indiquées en orange, le groupe en turquoise.</p>
+</details>
 <p class="help">Clique ou touche pour sonder. Agrandis autour du repère, puis fais glisser la carte pour explorer. Les flèches déplacent le repère. Maj multiplie le pas par dix. Les touches + et − règlent le zoom.</p>
 </section>
 <aside>
@@ -505,7 +555,7 @@ Ports · © OpenStreetMap contributors · https://www.openstreetmap.org/copyrigh
 (async()=>{
 const atlasData=await (${inflate})('${compressed}').json();
 ${bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')}
-await (${atlas})(earth,${JSON.stringify(palette)},${JSON.stringify(targets).replaceAll('<','\\u003c')},${JSON.stringify(featured)},'${packed}',${channels},${classify},${inflate});
+await (${atlas})(earth,${JSON.stringify(palette)},${JSON.stringify(targets).replaceAll('<','\\u003c')},${JSON.stringify(featured)},'${packed}',${channels},${classify},${inflate},${JSON.stringify(migration)});
 })().catch(error=>{
   document.querySelector('#loading').textContent='Décodage impossible. Utilise un navigateur récent.';
   console.error(error);

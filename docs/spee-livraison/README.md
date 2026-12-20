@@ -2,6 +2,31 @@
 
 Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V11 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
 
+## Livraison 9 · Terre vivante
+
+Le [chapitre 9 de la bible](bible-spee-9.md) relie quatre parcours à l’échelle de la Terre.
+
+1. **Approche urbaine.** Depuis **Terre entière**, utilise **P** pour rejoindre New York ou Singapour. La [ville](ville-planete.md) accueille les [tuiles OSM locales](tuiles-osm.md). À bord, ouvre **Échap** pour sélectionner les routes, les bâtiments et les [dalles HGT](dem-planete.md). Mapzen et OpenFreeMap sont facultatifs et coupés par défaut.
+2. **Pistage.** **Finnmark** vise le passage prévu de huit rennes à l’heure de jeu. Observe les [cinq espèces terrestres](faune-planete.md) et compare les traces avec leur auteur. Les [réactions et les migrations](ecologie-planete.md) suivent le temps simulé.
+3. **Masque.** En vue rapprochée, **L** lance la lecture du [brassard](coque-planete.md). **K** ouvre le [carnet](carnet-planete.md). Les scans, photos et relevés des 24 dernières entrées persistent dans le navigateur.
+4. **Opération.** Depuis Monaco, **O** engage la [descente continue](vol-planete.md). Après la sortie, **O** rejoint le poste. Une fois arrêté, **O** valide le relevé et déclenche la remontée à 408 km. **X** interrompt. Les procédures du hangar restent disponibles depuis l’atlas.
+
+Le relief de base couvre la planète. La résolution des détails dépend des sources disponibles. Les sept repères urbains embarqués sont des extraits. **SPEE-Carte.html** ajoute au relevé des eaux un trajet interactif de 28,19 km dans le Finnmark.
+
+### Essais hors connexion
+
+Construire d’abord le fichier autonome comme indiqué en fin de page. Les scénarios Chromium utilisent les commandes du joueur. Le dernier requiert la [tuile de test de Berlin](https://github.com/mapbox/vector-tile-js/blob/main/test/fixtures/14-8801-5371.vector.pbf) fournie séparément. La hauteur de 987 m de ce scénario est une donnée synthétique.
+
+```sh
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node scripts/qa-spee-operation.mjs out/spee/SPEE.html
+node scripts/qa-spee-planet-chart.mjs
+node scripts/qa-spee-planet-dem.mjs
+node --experimental-strip-types scripts/qa-spee-planet-world.mjs out/spee/SPEE-Carte.html
+node scripts/qa-spee-atlas.mjs out/spee/SPEE-Carte.html
+node scripts/qa-spee-tiles.mjs out/spee/SPEE.html /chemin/14-8801-5371.vector.pbf
+```
+
 ## Livraison 8 · Les eaux intérieures
 
 Le [chapitre 8 de la bible](bible-spee-8.md) suit une reconnaissance au Léman, depuis le survol jusqu’à la mission locale. L’échelle des distances reste 1:1 sur tout le globe. Les [côtes](cote-planete.md), les [lacs](lacs-planete.md) et les [tracés fluviaux](fleuves-planete.md) couvrent le monde avec la précision de la cartographie Natural Earth. Le niveau d’eau et la présence d’eau sont deux informations distinctes. Les largeurs fluviales sont simulées.

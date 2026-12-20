@@ -62,6 +62,8 @@ export class PlanetGround {
     }
   }
 
+  invalidate(){this.chart=undefined;}
+
   dispose() {
     this.root.removeFromParent();
     this.material.dispose();

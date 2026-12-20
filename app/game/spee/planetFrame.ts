@@ -7,4 +7,5 @@ export type PlanetFrame={
   thermal:boolean;onFoot:boolean;third:boolean;
   ship:{lat:number;lon:number;heading:number}|null;
   cloak:boolean;time:number;
+  mask?:boolean;charge?:number;vertical?:number;scan?:boolean;entryHeat?:number;
 };
