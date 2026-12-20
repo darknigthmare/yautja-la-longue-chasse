@@ -1,0 +1,57 @@
+id,priorite,ticket,objet,livrable,controle,dependances
+M3D-01,P0,A01,Registres et droits,"Inventaire par identité, vue, morphologie et composant","Révision, octets, source, autorisation et exclusions documentés",
+M3D-02,P0,I01,Modèles des Isles,Rapprochement des 36 entrées du manifeste et de ses 30 ID,Séparer six fichiers de course et tester leurs dépendances,M3D-01
+M3D-03,P0,I01,Représentation métrique,"Gabarit de contrôle, axes, origine, unité, bounds et pivots",Réimport sans miroir ni changement involontaire d’échelle,M3D-01
+M3D-04,P0,D01,Clan Ship et appareil personnel,Table de liaison entre les deux identités et leur point d’amarrage,"Refuser le départ amarré, conserver pilote et chargement uniques",M3D-01
+M3D-05,P0,D01,Coque de l’appareil pilotable,"Enveloppe, ouvertures et volumes internes autorisés","Coupe à chaque pont, aucun local hors coque",M3D-03 M3D-04
+M3D-06,P0,D01,Stations V21,Plan de correspondance des huit salles et des deux ponts,Huit ID distincts et liaison sans téléportation,M3D-05
+M3D-07,P0,D01,Circulation V21,"Six coursives, deux puits, quatre échelles, douze portes au plan",Contrôler le chemin du sas à la passerelle dans les deux sens,M3D-06
+M3D-08,P0,D01,Poste de pilotage,"Siège, repères bassin, mains, yeux et sortie de secours à examiner","Pilote exclusif, commandes atteignables, dégagement du dos",M3D-07
+M3D-09,P0,D01,Sas et rampe,"Seuils, battants, pivots, collision mobile et volume de sortie",Pas de fermeture sur occupant ni sortie sous le sol,M3D-07
+M3D-10,P0,D01,Stockage et arrimage,"Support vide, point de prise et volume de transport",Refuser le passage encombré avec retour de la charge à son origine,M3D-09
+M3D-11,P0,D02,Pose et décollage,Points de contact et enveloppe balayée du train et de la rampe,"Refuser la pente ou le sol non chargé, contrôler le départ inverse",M3D-08 M3D-09
+M3D-12,P0,E01,Identité du chasseur,"Correspondance locale, variante, vue et sources de l’apparence fournie",Lien film distinct de la variante PHG et des options d’atelier,M3D-01 M3D-03
+M3D-13,P0,E01,Corps et locomotion,"Squelette compatible, racine, bassin, appuis et volumes articulés",Échelle documentée et contacts au sol en marche et accroupi,M3D-12
+M3D-14,P0,E01,Tête et regard,"Contrat des yeux, de la tête, des mandibules et de la caméra",Rotation libre dans l’enveloppe mesurée avec et sans masque,M3D-13
+M3D-15,P0,E01,Dreads et parures,"Chaînes, points de fixation et volumes de contact","Essais en rotation, au siège et contre le dos équipé",M3D-14
+M3D-16,P0,E01,Filet et armures,"Pièces séparées, zones de peau couvertes et canaux de palette","Aucun trou au retrait, aucune duplication logique par teinte",M3D-13
+M3D-17,P0,E01,Biomask,"Attaches à la tête, à la main et au sol, état endommagé","Une instance après chute, rechargement, reprise et remise en place",M3D-14 M3D-15
+M3D-18,P0,E01,"Bras, brassards et lames","Latéralité, logement et volumes des modules fournis","Mains libres aux commandes, sans action de combat nécessaire",M3D-13 M3D-16
+M3D-19,P0,E01,Dos et canon d’épaule,"Liaison dorsale, support et pivots des éléments fournis","Contrôler épaules, dreads, siège et silhouette au repos",M3D-15 M3D-16
+M3D-20,P0,E01,Vision et camouflage,Groupe de matériaux du porteur et carte des surfaces occultantes,"Aucun accessoire oublié, pas de signal à travers la paroi témoin",M3D-17 M3D-18 M3D-19
+M3D-21,P0,F01,Caméras FPS et TPS,"Repères de vue et visibilité des mains, du corps et des accessoires",Basculer en pleine pose sans objet double ni traversée de paroi,M3D-20
+M3D-22,P0,F01,Passage équipé,"Enveloppe du porteur, du paquetage et de la charge au poste réel","Traverser un seuil ouvert, tester un refus et retrouver la sortie",M3D-08 M3D-10 M3D-21
+M3D-23,P0,B01,Plan de Verdant,"Sept sommets, huit ancres brutes et transformation locale versionnée","Résidus sur points de contrôle, facteur d’échelle appliqué une fois",M3D-01
+M3D-24,P0,C01,Relief et tuiles,"Terrain, hauteurs, raccords et collisions issus des mêmes contraintes",Aucun trou à la transition de détail ou au retard d’une tuile,M3D-03 M3D-23
+M3D-25,P0,D02,Zone de pose,"Volume admissible à confirmer, terrain et dégagement de la rampe",Ne jamais autoriser le site sur son seul nom de piste,M3D-11 M3D-24
+M3D-26,P0,F02,Couvert végétal,"Profils jungle-giant, tree, palm et bush, tronc et feuillage séparés",Hauteurs du registre et interaction de couvert vérifiées par profil,M3D-24
+M3D-27,P0,F01,Canopée et falaise,Deux arbres et trois branches témoins avec appuis persistants,Reprendre sur branche après changement de détail et refuser un appui perdu,M3D-21 M3D-24
+M3D-28,P0,F02,Observation animale,"Candidat jaguar, liaison au modèle, enveloppe et état de mouvement","Confirmer la présence et le comportement avant toute observation, sans récompense",M3D-02 M3D-24
+M3D-29,P0,F02,Camp et repaire,"Emprise témoin 9.2, chemin d’accès et point de retour",Conserver la distinction avec les camps 9.4 et 9.6,M3D-23 M3D-24
+M3D-30,P0,F02,Port-Tahren,"Case témoin 9.7, extérieur, intérieur, seuil et dégagement de porte",Contrôler aller-retour équipé et cohérence des deux côtés,M3D-22 M3D-24
+M3D-31,P0,F02,Karst de Verdant,"Accès témoin du lien verdant-caves en 9.8, entrée et niveau local","Pas de raccord à travers une autre couche, retour par entrée valide",M3D-23 M3D-24
+M3D-32,P0,I01,Variantes de détail,"Export témoin, matériaux, niveaux de détail et collisions séparées",Comparer silhouettes et stabilité des attaches après compression,M3D-02 M3D-03
+M3D-33,P0,J02,Recette du parcours,"Planche multivue, journal d’identité et mesure de charge de la scène","Rechargement aux transitions, même appareil au retour, aucun gain répété",M3D-22 M3D-25 M3D-26 M3D-27 M3D-28 M3D-29 M3D-30 M3D-31 M3D-32
+M3D-34,P1,G01,Autel et fouilles,Tester autel.glb en 9.1 et les tentes de 9.5,"Assise et accès cohérents, objets indépendants des décors",M3D-33
+M3D-35,P1,G01,"Eau, gué et voies","Raccords du fleuve 9.3 et profils track, trail, boardwalk et ford","Hauteur de rive, appui et accès conformes aux tracés natifs",M3D-33
+M3D-36,P1,G01,Camp 9.4 et piste 9.6,"Volumes distincts, accessoires amovibles et hangar à vérifier",Aucune confusion de zone ou de volume d’atterrissage,M3D-33
+M3D-37,P1,G01,Présence humaine,"Vérifier archéologue, braconnier et paire marche/course",Comparer les squelettes et conserver l’individu au changement d’allure,M3D-33
+M3D-38,P1,G01,Transports locaux,"Contrôle du pickup, du bateau et de l’avion de brousse","Roue, flottaison ou approche vérifiées par mode et même instance au retour",M3D-33
+M3D-39,P1,G01,Reptation,Évaluation séparée de l’anaconda et du python,"Écarter le crocodile pour toute certification, vérifier le contact continu",M3D-33
+M3D-40,P1,G01,Tapir et singe,Rapprocher le tapir du modèle emprunté et résoudre le cas du singe,Mesurer les appuis au sol et en hauteur selon morphologie,M3D-33
+M3D-41,P1,G01,Faune volante de Verdant,"Recherche par clé pour perroquet, harpie, toucan et chauve-souris","Distinguer aile et membrane, mesurer décollage et perche",M3D-33
+M3D-42,P1,G01,Substitutions prioritaires des Isles,"Morse, dauphin, rhinocéros, zèbre, cheval sauvage et poney des landes",Vérifier nage ou allure et préserver les statistiques par espèce,M3D-33
+M3D-43,P1,G01,Compagnon V56 et chenil,"Premier original compatible, place de repos, volume et locomotion","Suivre, attendre, revenir, embarquer et reprendre avec une seule identité",M3D-33
+M3D-44,P1,I01,Trophée et support,"Objet autorisé, portage, dépôt et support vide",Une seule localisation après interruption ou reprise,M3D-33
+M3D-45,P1,I01,Soins et reconnaissance,Accessoire de soin et dispositif fictif avec états rangé et posé,Maintenir l’instance au changement de vue et après déchargement du secteur,M3D-33
+M3D-46,P1,I01,Actions facultatives,Vérification des articulations et repères d’action du matériel fourni,"Animation et effet associés au même événement, rendu sans double impact",M3D-33
+M3D-47,P1,I01,Installations V22,Sept modules du kit à comparer aux volumes et postes du plan,"Aucun équipement peint attribué au joueur, service accessible",M3D-33
+M3D-48,P1,I01,"Calder, Shallows et Ember","Échantillons de rue et métro, rivage et récif, tunnel et relief","Contrôler étagement, ligne d’eau et transitions souterraines",M3D-33
+M3D-49,P2,I01,Morphologies et têtes,Table des six options et deux têtes du suivi natif,Bloquer les paires incompatibles et signaler les faces inconnues,M3D-33
+M3D-50,P2,I01,Variantes documentaires,"Dossiers distincts City Hunter, Wolf, Feral et autres continuités","Aucun transfert automatique de rig, proportions ou droit d’usage",M3D-49
+M3D-51,P2,I01,Prothèses V180,Compatibilité des six emplacements anatomiques par option naturelle ou équipée,"Vérifier côté, jonction, regard, appui et absence de modification des statistiques",M3D-49
+M3D-52,P2,I01,Montures et drones,"Séparer selle, contacts du cavalier et points d’accueil du drone","Tester descente, restitution du contrôle et déchargement du secteur",M3D-43
+M3D-53,P2,I01,"Faune, flore et transports restants","Registre de couverture par biome, profil de flore et transport","État distinct pour les 77 clés de faune, 16 de flore et 15 de transports",M3D-38 M3D-39 M3D-40 M3D-41 M3D-42
+M3D-54,P2,I01,Cérémonies et équipements exposés,Emplacements et dégagements par participant et objet,"Provenance du geste, témoins présents et instance exposée unique",M3D-44 M3D-49
+M3D-55,P3,I01,"Autres mondes, réserves et DLC","Répertoires par époque, monde et œuvre avec contrôles d’accès",Ne pas compter une recoloration ou un changement d’époque comme un nouvel astre,M3D-48 M3D-53
+M3D-56,P3,I01,Espèces et architectures originales,"Dossiers distincts par morphologie, circulation et habitat",Identifier explicitement toute partie originale et tout point non documenté,M3D-53 M3D-55

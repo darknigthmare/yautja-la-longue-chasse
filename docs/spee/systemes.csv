@@ -1,0 +1,74 @@
+module,chemin,ligne,symbole,constat,ecart
+V91,app/game/systems/biomaskLifecycleV1.ts,210,commandBiomaskV1,"Port, retrait, chute et récupération sont arbitrés par une opération exclusive.",Vérifier une interruption entre le détachement et la reprise.
+V91,app/game/biomaskVisionV1.ts,42,biomaskVisionModeV1,"Hors ligne, le profil jungle-1987 affiche native-red. Les autres profils reviennent à normal.",Vérifier la coupure du ciblage et la reprise du mode sélectionné.
+V91,app/game/isles/islesBiomaskV1.ts,175,exportIslesBiomasksV1,Une opération en cours est interrompue sur la copie exportée. Le terrain et son élévation sont conservés si nécessaire.,"Tester sol, pente et rechargement dans deux mondes."
+V91,app/game/IslesModeV1.tsx,2132,createIslesBiomaskV1,Le mode et la carte qualifient le monde du masque.,Conserver cette distinction en ajoutant la version du monde SPEE.
+V91,app/game/systems/biomaskCampaignV2.ts,325,settleBiomaskSortieV2,La campagne reconnaît le dernier retour identique et déclare perdu un masque laissé au sol.,Ne pas appliquer cette clôture de campagne à un objet persistant SPEE.
+V92,app/game/data/islesTuningV1.json,22,cloak,The Isles déclare une capacité de 100 et des coûts de 5 ou 9 par seconde selon le déplacement.,Les valeurs sont propres au mode.
+V92,app/game/HuntCanvas.tsx,16466,player.energy,La chasse de campagne retire 16 unités par seconde de camouflage et force l’arrêt à zéro.,Ne pas cumuler deux consommations.
+V92,app/game/isles/islesFreeHuntV1.ts,305,canSee,"La perception humaine de Verdant combine mouvement, eau, thermique, cône et occultation.","Vérifier séparément vision, bruit et traces."
+V92,app/game/hunterCloakCanvas.ts,31,compositeHunterCloak,La composition de camouflage travaille sur un contexte Canvas 2D.,La réfraction avec profondeur et les bras FPS restent à observer dans SPEE.
+V93,app/game/systems/huntMeleeCombat.ts,1162,canHuntMeleeHitTarget,"Le contact exige une phase active et respecte la cible verrouillée, les cibles déjà touchées et la limite du profil.",Conserver le budget de touches après un changement de vue.
+V93,app/game/HuntCanvas.tsx,13906,canHuntMeleeHitTarget,La chasse teste ensuite le chevauchement et une barrière structurelle.,Tester la géométrie balayée sur pente et devant une paroi.
+V93,app/game/HuntCanvas.tsx,21231,firstPersonChoiceRefV1,Le changement de vue en chasse dépend de la pause et du contexte de mission.,Une transition FPS et TPS en mouvement demande une validation distincte.
+V93,app/game/IslesModeV1.tsx,919,fps-mobile,"Le sélecteur des Îles propose vue isométrique, FPS mobile et poste d’affût.",Le sélecteur ne démontre pas une caméra TPS à l’épaule.
+V94,app/game/modularWeapons.ts,81,solveModularWeapon,La pose modulaire est résolue à partir du kit et de sa pose.,Contrôler l’origine du tir et les ancrages 3D par modèle.
+V94,app/game/isles/islesEquipmentV268.ts,34,IslesProjectileV268,"Le projectile conserve le modèle au lancement, les contacts, le retour et la chute.",Donner une identité persistante au tir au-delà de la session.
+V94,app/game/isles/islesEquipmentV268.ts,448,contacts,Le calcul trie les contacts du segment dégagé et ignore les cibles déjà touchées.,Tester une cible avant et après un obstacle dans le même pas.
+V94,app/game/isles/islesProjectileCollisionV283.ts,14,islesProjectileSegmentClearV283,La traversée des colonnes utilise la hauteur physique et refuse un reste non examiné.,Tester le relief et la limite de 256 colonnes avant tout changement d’échelle.
+V94,app/game/IslesModeV1.tsx,3317,islesProjectileSegmentClearV283,L’équipement reçoit deux contrôles distincts de passage physique et de visibilité.,Maintenir deux règles séparées pour collision et observation.
+V95,app/game/isles/islesFreeHuntV1.ts,729,honorValue,"Verdant libre sélectionne un corps admissible à portée, non déjà prélevé, avec honneur positif.",Ajouter la vérification SPEE préalable de l’âge et du contexte.
+V95,app/game/isles/islesTrophyV1.ts,41,recordIslesKillV1,"Dans l’archipel, une prise exige un honneur positif. Les reliques ont une entrée distincte.",Conserver la provenance et le type de prise.
+V95,app/game/IslesModeV1.tsx,3915,deliverIslesTrophiesV1,La session du monde appelle la remise des trophées de l’archipel.,Tester une seule remise après interruption et reprise.
+V95,app/game/systems/trophyUsagesV147.ts,374,checkTrophyUsageV147,"La campagne contrôle affectation, préparation et présence au poste personnel selon l’action.","Ne pas confondre repaire, galerie personnelle et salle du clan."
+V95,app/game/systems/trophyRitual.ts,140,stepTrophyRitual,Un rituel de prélèvement possède déjà une progression.,La cérémonie collective et ses récompenses restent à spécifier par clan.
+V96,app/game/data/companionCatalogueV56.json,3,entries,Le catalogue V56 déclare onze entrées avec une pose et aucun clip natif par entrée.,"Une fiche graphique ne certifie ni rig, ni locomotion, ni présence à bord."
+V96,app/game/systems/companionDepartureV29.ts,43,companionDepartureOfferV29,La proposition de départ prend en compte l’affectation du membre et la coque choisie.,Vérifier que le membre embarque une seule fois au bon quai.
+V96,app/game/systems/mobility/mountsV153.ts,381,actMountsV153,"La commande de monture vérifie propriétaire, registre, activité et révision.",Distinguer la monture des compagnons et refuser une commande ancienne.
+V96,app/game/systems/companionDeathV4.ts,71,restoreCompanionMortalityV4,"La restauration confronte chaque décès à la mission, au membre et au danger concerné.",Éviter une réapparition contradictoire après un transfert.
+V97,docs/customisation-yautja-v180-bible.md,100,leftArm,La bible V180 prévoit six emplacements cosmétiques et le choix naturel.,Préserver la latéralité anatomique sans déduire une blessure de l’apparence.
+V97,app/game/systems/playerProstheticsV1.ts,9,PLAYER_BODY_SLOTS_V1,Le système fonctionnel nomme sept zones dont torso.,Garder le torse sans correspondance cosmétique V180.
+V97,app/game/systems/playerProstheticsV1.ts,140,playerProsthesisFitsV1,La fonction vérifie la famille du modèle par le suffixe de la zone.,Le résultat ne garantit ni la morphologie ni le raccord graphique.
+V97,app/game/systems/playerProstheticsV1.ts,312,transactPlayerProstheticsV1,Une intervention rejouée est distinguée d’un identifiant en conflit.,Vérifier en reprise que le débit reste unique.
+V97,app/game/systems/playerProstheticsCombatV1.ts,51,observePlayerAnatomicalTraumaV1,Ce chemin ne produit un traumatisme que pour un scénario et une attaque précis sous conditions.,Ne pas généraliser cette blessure à tous les coups.
+V98,app/game/systems/mimicryTrapsV275.ts,133,createMimicryTrapV275,"Le dispositif possède un identifiant, un propriétaire, un placement et un enregistrement autorisé.",Tester une pose refusée si le support est déchargé.
+V98,app/game/systems/mimicryTrapsV275.ts,349,result.audio,La pulsation audio et le bruit perçu partagent un identifiant de dispositif et de séquence.,Ne pas rejouer le bruit au rechargement.
+V98,app/game/HuntCanvas.tsx,12256,stepMimicryTrapV275,La boucle de chasse fait progresser les dispositifs programmables.,Démontrer la reprise après déchargement du secteur.
+V98,app/game/isles/islesWeaponActivationsV284.ts,253,stepIslesWeaponActivationsV284,"Le drone de reconnaissance a des phases, une ressource et des observations temporaires.","Tester perte de liaison, rappel et batterie à la reprise."
+V99,app/game/honorRules.ts,68,evaluateMissionHonorRules,La mission calcule un bonus ou une pénalité selon les faits et ses règles.,Contrôler aussi les interdictions SPEE avant résolution.
+V99,app/game/isles/islesHonorStyleV1.ts,44,judgeIslesHonorStyleV1,"L’archipel distingue faute, massacre, proie indigne, traque et duel. La mémoire est locale à la session.",Un style de chasse ne vaut pas réputation de clan.
+V99,app/game/systems/honorTribunalV147.ts,558,recordInfractionV147,"Le tribunal vérifie compétence, témoins et traces et exige une preuve.",Dédupliquer par événement avant de créer une infraction.
+V99,app/game/systems/honorProgressionV166.ts,51,GAME_RANK_SEQUENCE_V166,"La campagne distingue quatre rangs de jeu, de young-blood à elder.","Garder séparés fonction, rang, statut juridique et seuils documentaires."
+V100,app/game/GameClient.tsx,1699,loadSaveWithStatus,Le client lit la campagne après le traitement du journal de transfert.,Ne pas déclencher une récupération de campagne depuis SPEE.
+V100,app/game/systems/biomaskCampaignV2.ts,313,recordBiomaskCheckpointV2,Une séquence de masque déjà enregistrée est reconnue.,Étendre la vérification de répétition au rapport entier dans le stockage isolé.
+V100,app/game/systems/honorTribunalV147.ts,543,keepsTribunalDossierV147,La campagne contrôle la conservation des actes et verdicts précédents.,Refuser un retour qui altère l’historique.
+V100,app/game/systems/clanShipDocking.ts,207,actClanShipDocking,"L’amarrage vérifie le propriétaire, la coque et les états de transition. L’arrivée de secours est distincte.","Au retour SPEE, vérifier aussi l’instance de coque et le quai."
+V82,app/page.tsx,4,GameClient,La route d’accueil monte le client du jeu historique.,Conserver ce parcours sans sélection automatique de SPEE.
+V82,app/game/GameClient.tsx,579,ClanWarPanelV85,Le panneau de guerre des clans utilise un chargement différé.,Conserver son chemin de lancement et vérifier la reprise.
+V82,app/game/GameClient.tsx,629,PitCanvas,The PIT est chargé séparément depuis PitExperienceV79.,"Protéger l’accès, les entrées et les reprises PIT."
+V82,app/game/HuntCanvas.tsx,22841,cancelAnimationFrame,Le démontage du canevas de chasse annule sa boucle et libère les entrées et sons voisins.,Mesurer les boucles et écouteurs résiduels après chaque bascule.
+V82,app/game/IslesModeV1.tsx,6223,persist,Le démontage des Îles appelle la persistance sauf abandon explicite.,Séparer la sauvegarde de sortie native de toute écriture SPEE.
+V82,app/game/isles/islesRenderResourcesV270.ts,20,createIslesRenderResourcesV270,Un gestionnaire compte les ressources par type et libère les objets partagés par portée.,Comparer les compteurs avant et après retour au menu.
+V85,app/game/save.ts,261,SAVE_STORAGE_KEY,La campagne utilise yautja-long-hunt.save.,Interdire à SPEE toute écriture de campagne.
+V85,app/game/isles/islesSaveV1.ts,20,ISLES_PROFILE_KEY_V1,Les Îles utilisent yautja.isles.profile.v1.,Exclure également cette clé des écritures SPEE.
+V72,app/game/systems/shipLevelLayout.ts,38,SHIP_LEVEL_ROOMS,Le niveau historique déclare huit pièces réparties sur deux ponts.,Conserver les services sans convertir les coordonnées d’écran en mètres.
+V72,app/game/GameClient.tsx,9482,ShipInterior25D,Le client affiche l’intérieur personnel avec équipement et apparence de campagne.,Isoler le point d’entrée du cockpit expérimental.
+V72,app/game/systems/shipInterior25d.ts,61,SHIP_INTERIOR_25D_ROOM_ORDER,"Huit espaces du vaisseau personnel comprennent galerie, passerelle et sas.","Mesurer sièges, dégagements et trajectoires pour chaque gabarit."
+V72,app/game/GameClient.tsx,9369,ClanShipHub,Le client monte le hub du clan dans une branche dédiée.,Protéger l’accès du clan indépendamment du pont personnel.
+V72,app/game/systems/clanShipDocking.ts,4,CLAN_SHIP_ID,Le vaisseau de clan avp-clan-mothership est indépendant de la coque personnelle.,Interdire une substitution silencieuse entre les deux.
+V72,app/game/systems/clanShipInterior.ts,46,CLAN_SHIP_INTERIOR_ROOM_ORDER,Neuf salles du clan incluent une volière et une baie de reconnaissance.,Deux aménagements originaux ne suffisent pas à certifier le plan du film.
+V72,app/game/systems/shipFlightV87.ts,97,stepShipFlightV87,"Les manœuvres de vol V87 ont des phases, des refus et des reçus.",Tester séparément les droits du pilote et le vol continu.
+Parcours,app/game/data/islesVerdantWorldV1.json,4,isles-verdant-free-v1,Verdant libre possède une grille de 1 000 tuiles de côté et la graine 20261128.,Qualifier chaque position par le monde et la version.
+Parcours,app/game/data/islesTuningV1.json,4,tileMeters,Le réglage natif des Îles fixe deux mètres par tuile.,Ne pas appliquer ce facteur au vaisseau.
+Parcours,app/game/isles/islesWorldGenV1.ts,222,sites,Le centre de chaque site est converti en mètres après ajout d’une demi-tuile.,Contrôler la hauteur au sol sans supposer un terrain dégagé.
+Parcours,app/game/IslesModeV1.tsx,1241,generateIslesWorldV1,Le mode free utilise le générateur de Verdant libre avec la taille de tuile réglée.,Conserver ce choix pour une comparaison de référence.
+Parcours,app/game/data/islesMapVerdantV1.json,2,isles-verdant-reverse-v1,La chasse inversée utilise une autre carte et la graine 7.,Interdire le partage des poses entre modes.
+Parcours,app/game/data/islesArchipelagoV1.json,206,verdant,L’île 9 de l’archipel possède son propre contour et ses points 9.1 et 9.2.,Une homonymie de lieu ne définit pas une transformation spatiale.
+Parcours,app/game/data/islesArchipelagoV1.json,441,scale,L’archipel multiplie les dimensions du plan par quatre.,Ne pas lire sizeKm seul comme taille de jeu.
+Parcours,app/game/isles/islesArchipelagoGenV1.ts,176,createArchipelagoWorldV1,La carte de surface fait 24 000 par 24 600 tuiles avec les réglages natifs. Les espaces souterrains ajoutent une bande technique.,Exclure cette bande du calcul de l’emprise terrestre.
+Parcours,app/game/isles/islesSceneV1.ts,1056,createIslesSceneV1,Le rendu WebGL possède une vue orthographique et une perspective pour la première personne.,"Vérifier cadrage, échelle et profondeur sur les captures SPEE."
+V91,app/game/biomaskFitProfilesV1.ts,42,nativeBiomaskFitKeyV1,"Clé par masque, morphologie et style de tête.",Conserver ce triplet dans le test de compatibilité.
+V91,app/game/biomaskFitProfilesV1.ts,48,modularBiomaskFitKeyV1,"Clé distincte par pièce, tête et variante.",Comparer les deux têtes sur le même corps.
+V91,app/game/biomaskFitProfilesV1.ts,120,resolveBiomaskFitV1,Le réglage personnel prévaut sur le catalogue puis sur la valeur héritée.,Contrôler la pose 3D de chaque réglage sans importer les pixels comme des mètres.
+V91,app/game/hunterBiomaskAnatomyV264.ts,51,fitModularBiomaskAnatomyV264,Le masque suit les boîtes faciales par une transformation affine.,"En profondeur, vérifier séparément le dégagement des mandibules."
+V93,app/game/hunterWorldMorphologyV1.ts,19,hunterWorldMorphologyV1,Le profil dépend du corps modulaire effectivement installé. Les rapports ne sont pas des hauteurs canoniques.,Tester la silhouette et les points d’attache par corps sans modifier les volumes de combat natifs.

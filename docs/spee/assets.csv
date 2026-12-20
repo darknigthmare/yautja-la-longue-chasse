@@ -1,0 +1,323 @@
+chemin,sha,octets,format,dimensions,usage,droits
+.gitattributes,65b67ff38dcc784295487ce1d1f2aa09af25546a,2203,TXT,,Donnée ou référence technique,À vérifier
+app/game/data/companionCatalogueV56.json,8dfb056addeb132a08280e5d23a116bde78749db,9732,JSON,,Donnée ou référence technique,À vérifier
+app/game/data/islesLivingWorldV1.json,aee38af736b24af1d3f3f607429183c70c26d85c,100688,JSON,,Donnée ou référence technique,À vérifier
+app/game/data/islesModelsV1.json,f2eb9790f9c9fb24c70430b535029b30b0bf4c10,3342,JSON,,Donnée ou référence technique,À vérifier
+app/game/isles/islesFaunaV1.ts,789c7c0c8b36fa3fc9d77a349aad38bbb41f07eb,65800,TS,,Donnée ou référence technique,À vérifier
+app/game/isles/islesLivingLookV1.ts,96e5893a392429074a1325f0bc8c99a5e07185df,6373,TS,,Donnée ou référence technique,À vérifier
+app/game/isles/islesRenderResourcesV270.ts,e32def790546b659ad319eacf4d25778cc425396,6851,TS,,Donnée ou référence technique,À vérifier
+app/game/isles/islesSceneV1.ts,9d6fcb541ffed0815cd2b93329e193f2d4042365,196360,TS,,Donnée ou référence technique,À vérifier
+app/game/isles/islesVieFaunaV1.ts,2654a7918f5834b14fd1f7f7c8cbefc3a5dcc34f,12383,TS,,Donnée ou référence technique,À vérifier
+app/game/isles/islesVisionV268.ts,55ced3b8d51d8feb554ee808194ce49afd4d90d7,3743,TS,,Donnée ou référence technique,À vérifier
+app/game/isles/islesWorldGenV1.ts,497c8f8eac26c71f8df3e49bc7c1dfc67ce88d5d,12866,TS,,Donnée ou référence technique,À vérifier
+app/game/shipInterior25dArt.ts,495c835d96301aefb06d7399719d53002489fe73,2833,TS,,Donnée ou référence technique,À vérifier
+app/game/shipInteriorKit.ts,2e2a42867296cc20a49af7c69742f89725110970,4087,TS,,Donnée ou référence technique,À vérifier
+app/game/shipInteriorV22.ts,d0e02bc29c52beee59b9b27bfb6a461eb4fda967,2998,TS,,Donnée ou référence technique,À vérifier
+art-source/clan-ship-props-v1/archive-terminal-v1.png,e6a2a26a6243b8fa8ec4c9d870520c322df82c54,1485672,PNG,905×1738,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/armory-forge-v1.png,03696e061b3b6d031b7536da5315675d98fd4256,2453809,PNG,1024×1536,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/armory-rack-v1.png,721c90894a06d97cd061ff86855731869b368eb5,2034164,PNG,1619×971,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/berth-console-v1.png,a6204b896f1dc4272b419fb1d200010010e0762c,1537426,PNG,1620×971,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/council-table-v1.png,d0a025d2fc248e2f24547383df1384af3f17e9e4,1273705,PNG,1620×971,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/generation.json,0db11eebd84662df83e1354561ff5f3809c40d92,17921,JSON,,Donnée ou référence technique,À vérifier
+art-source/clan-ship-props-v1/medical-bed-v1.png,db0e7fd812dd7315e847e8bb9dbfb8b30ec88434,1390925,PNG,1730×909,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/training-station-v1.png,f5c6d110bf4ee57a6e856c584db2abd726bee7d7,2121677,PNG,1024×1536,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-props-v1/trophy-workbench-v1.png,16d5f57467e278f334fe526b5353cbc9f17d1e66,1408529,PNG,1635×962,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/archives-v1.png,3ee717a8760b71317d666f666d0cf2ecb3393218,2594276,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/armurerie-v1.png,0f76c5b04745b487b2782c6a70b44da6edb71331,2414223,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/conseil-v1.png,3397b6e0c3e15fbaf15a82f5dec8d135f2075149,2587154,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/entrainement-v1.png,653fc75b0b4d434ea1664440a48ead38d6646152,2438860,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/generation.json,0f86b30b8df07050fca8b2155734e5bc34206b10,14491,JSON,,Donnée ou référence technique,À vérifier
+art-source/clan-ship-v1/hangar-v1.png,801bad35b620d0c7c50fdcc147b24b70a81042db,2644241,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/soins-v1.png,bf1c825794496e97254ad4f152101baf0b9ccbaf,2442165,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/clan-ship-v1/trophees-v1.png,7e1f5c1b0d091910fcd6eb6e2b016a73bba7ec24,2455445,PNG,1672×941,P0 · Clan Ship · source,À vérifier
+art-source/isles-meshy-20261128/20261128_121354_archeologue_01a22213/model.glb,7db1c6526210b3f5f928246876fbe44cc336f4a8,4100500,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128/20261128_121354_archeologue_01a22213/running_armature_glb.glb,1a4d6a86e8e78e6434997d00fb12f512defcbb46,79488,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128/20261128_121354_archeologue_01a22213/walking_glb.glb,af8b408e07e3fcbcea7df52ce6db5ed77892fff2,4596044,GLB,,Source de archeologue.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121354_autel_01a22213/model.glb,cab876a619ca2327fed4bd71ca7936808acfff95,3678412,GLB,,Source de autel.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121354_chien_01a22213/model.glb,4e5a783358798a2512d80d0d2f04fb7518c45a86,4107556,GLB,,Source de chien.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_braconnier_01a22213/model.glb,1ef959d012adaae18e30d48784d08f8a029a6fa1,3973644,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_braconnier_01a22213/running_armature_glb.glb,386f65a261a6d49e4006dd113d5ccdce52a1851f,79632,GLB,,Source de braconnier-course.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_braconnier_01a22213/walking_glb.glb,beece9eae919416465b95966771431fa873413f3,4514784,GLB,,Source de braconnier.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_crocodile_01a22213/model.glb,6a336820f9048481f6ea40f8d65b2501b3cfbb05,4346936,GLB,,Source de crocodile.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_jaguar_01a22213/model.glb,011fa8cb58441576147c91fbc4fa56fa560d50b6,4361412,GLB,,Source de jaguar.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_sanglier_01a22213/model.glb,23e7e62048ae472bf4708d130749ce2470a25765,3653948,GLB,,Source de sanglier.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_unite-tactique_01a22213/model.glb,74d1d4fba83bd212894f4ea7bdc1f1166c19d6b0,3232116,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_unite-tactique_01a22213/running_armature_glb.glb,66de8449f91897b2a3c004a86a41c6779a603034,79268,GLB,,Source de unite-tactique-course.glb,À vérifier
+art-source/isles-meshy-20261128/20261128_121355_unite-tactique_01a22213/walking_glb.glb,1dd7e97ff859348acc8c5ed4d4bb2faa4d0199f5,3779304,GLB,,Source de unite-tactique.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144624_metro_01a2229f/model.glb,64ea1a2a414e86bff32aad8db1ecc511dad4c13c,3058104,GLB,,Source de metro.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144727_train-fret_01a222a0/model.glb,b815b5e3c945e219b7560003c3f3cee17f8a18ce,3359392,GLB,,Source de train-fret.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144728_avion_01a222a0/model.glb,b26088d9fdc0c6acf7dbe72477fc103d0bef7e61,3295520,GLB,,Source de avion.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144729_requin_01a222a0/model.glb,f1651bf0ed035699f4d4ded9c246cab03a1867ff,2775836,GLB,,Source de requin.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144729_telepherique_01a222a0/model.glb,4f0dfd0b18c97fa2d3c5a2f8646b66744f85f6d7,3125340,GLB,,Source de telepherique.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144730_bateau_01a222a0/model.glb,410a1c8050669d566b0dd32bf60ad8f58dd6da65,4328668,GLB,,Source de bateau.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144730_buffle_01a222a0/model.glb,911efcc7e49271bd78e678a5ed84942aa27c79f9,2801444,GLB,,Source de buffle.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144730_camion_01a222a0/model.glb,0f15b06381e58242562f9c3675565b8389290909,3121660,GLB,,Source de camion.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144730_helicoptere_01a222a0/model.glb,014189bc0e71c4aa7201990dc0bb9e0d52209d92,3345992,GLB,,Source de helicoptere.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144730_ours-brun_01a222a0/model.glb,054907c12a691a5791787409a82609b5cb1d8ffa,3928236,GLB,,Source de ours-brun.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144948_bus_01a222a2/model.glb,485a762782a9bae4d8cd788643606b1a0eaf20e3,3012412,GLB,,Source de bus.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144948_loup_01a222a2/model.glb,4225072b765523dd10b589fda8ce5d8ff1aabf6b,4256616,GLB,,Source de loup.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144949_avion-brousse_01a222a2/model.glb,5f775560af2ad6a94607dc3b9644993b52b28c9e,3289588,GLB,,Source de avion-brousse.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144949_cerf_01a222a2/model.glb,d6c3108c3a25ad3ecccba7ccc449c3801575362f,3941076,GLB,,Source de cerf.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144949_pickup_01a222a2/model.glb,eb6b27625c4118297a77be8789ab51c14cf88781,4299100,GLB,,Source de pickup.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144949_train_01a222a2/model.glb,872364e2e33062fc7fb72655a3a18d9096a7bdea,2421260,GLB,,Source de train.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_144950_lion_01a222a2/model.glb,7f5cc9baab4c92673a052b3793dc964c33b7c141,3762692,GLB,,Source de lion.glb,À vérifier
+art-source/isles-meshy-20261128b/20261128_145352_ferry_01a222a5/model.glb,2b08b199810e88161d34747973afbd95640d092c,3435148,GLB,,Source de ferry.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_biker_01a22461/model.glb,3bf6119f8eb533ed01b02ac004132e309e5b304a,4050168,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_biker_01a22461/running_armature_glb.glb,6c2cd1f9e261dd714cc6366f20c7cf1e1ec80c9d,79504,GLB,,Source de biker-course.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_biker_01a22461/walking_glb.glb,208c8ddb8b57ef44b114d30cd8cf8f94451e9d33,4536768,GLB,,Source de biker.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_bucheron_01a22461/model.glb,4e94395dcc04e8df5ca54a6ab06449d901f0a432,4199320,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_bucheron_01a22461/running_armature_glb.glb,1dcbf842f5d6a73ed8369c32bde7f8a6fe41d3d3,79580,GLB,,Source de bucheron-course.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_bucheron_01a22461/walking_glb.glb,3e4bbaee7f1b4e0ce127019f71c4fa015a9af95c,4677464,GLB,,Source de bucheron.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_detenu_01a22461/model.glb,c3dff640d41463a87ddc33d527fa73e80e789a44,3585004,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_detenu_01a22461/running_armature_glb.glb,4029a67594ea6111b9db3aa4cd275de0cd73fbba,79700,GLB,,Source de detenu-course.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_detenu_01a22461/walking_glb.glb,3974f4976ae561a094d1050cec288b1fbe755bff,3994900,GLB,,Source de detenu.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_fermier_01a22461/model.glb,5d8be2af1d234f1c745f83a7d08cbd5c8aa9a1a9,4478372,GLB,,The Isles · source complémentaire,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_fermier_01a22461/running_armature_glb.glb,0fad42b7655e96e3f4e6cb5b44d3d13cdc4e6920,78648,GLB,,Source de fermier-course.glb,À vérifier
+art-source/isles-meshy-20261128c/20261128_225800_fermier_01a22461/walking_glb.glb,c3fe79c03674c37e70a909286bc9352a73841aea,4907976,GLB,,Source de fermier.glb,À vérifier
+public/assets/modular-weapons/falconer-drone/body.png,adcf43b5bddf3e58288e8adc6d298b6623f0e1e3,415871,PNG,1447×926,P1 · drone Falconer,À vérifier
+public/assets/modular-weapons/falconer-drone/left-wing.png,815ba344e4027974a092c837a614d9f9547f266e,149614,PNG,481×488,P1 · drone Falconer,À vérifier
+public/assets/modular-weapons/falconer-drone/right-wing.png,6054639898921278539eebefe4c54aee55809a85,148054,PNG,455×455,P1 · drone Falconer,À vérifier
+public/assets/modular-weapons/jungle-articulated-arm/base.png,794d739d75d6840f749eee2a2232bb8f184b47e0,86065,PNG,1251×826,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-articulated-arm/support-link.png,d4d967c0b38d73621482d4431331c5ad78f4fcc7,465772,PNG,775×615,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-articulated-arm/upper-yoke.png,c6f9a92834e6060dfd9fbbfbc643a7acb13a1274,204094,PNG,1173×326,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-plasmacaster-barrel/barrel.png,b7e931073ae3989c0769a8cff3d3212c7c17dbce,702103,PNG,965×653,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-plasmacaster-barrel/housing.png,bc53a8ed530f34c2358b59355b229443750e8c7e,1245806,PNG,1771×887,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-wrist-blades/housing.png,bd22694a85c3d5b7bc912afde549b839bb153106,859771,PNG,1518×1007,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-wrist-blades/lower-blade.png,fdafb249d7baca1a4aa5df11d33bbd4f6d8b09d4,119104,PNG,632×96,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-wrist-blades/upper-blade.png,53897efa6ece3a2c80dfefdc053f40954eb55d8b,122637,PNG,633×98,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-wrist-gauntlet/cuff.png,a866f51ea4d91044602fbefaef0f72cdbf9b9f5a,1520222,PNG,1024×1536,P0 · équipement Jungle,À vérifier
+public/assets/modular-weapons/jungle-wrist-gauntlet/face-plate.png,6a0fab96d7cd603b0dfbfc53eb1a3100d7009d15,788685,PNG,376×782,P0 · équipement Jungle,À vérifier
+public/audio/CREDITS.md,5ec2d0971e35ee92bf0d8431d4013041000da0f6,3657,MD,,Donnée ou référence technique,À vérifier
+public/audio/ambience/ceremony-brazier/embers.wav,40281feb42b016a4c271b1b5b7bab1614a74757c,192044,WAV / pcm_s16le,24000 Hz · 1 ch · 4.000 s,Audio · ceremony-brazier,À vérifier
+public/audio/ambience/desert/surface-v173.ogg,53daed557a63cd679b136e893fc5710dc87f3635,128163,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · desert,À vérifier
+public/audio/ambience/fungal/surface-v173.ogg,097a8b7518c5af4a91df1d3238865411b0f751af,121046,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · fungal,À vérifier
+public/audio/ambience/ice/surface-v173.ogg,c71120d7a195642d870adfa1882fda416f51428e,120163,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · ice,À vérifier
+public/audio/ambience/jungle/surface-v173.ogg,dd3ff81631106ca5a6e2a962fd7dbd6e8b500b0f,121544,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · jungle,À vérifier
+public/audio/ambience/ocean/surface-v173.ogg,a22c19caa0d14b5b3fc295f665745e7c999833ae,128519,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · ocean,À vérifier
+public/audio/ambience/ruins/surface-v173.ogg,71129a3806a3eb474bc3dde4d83c14dc9c4c21c8,111819,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · ruins,À vérifier
+public/audio/ambience/ship/v54.wav,58329214b7f7846f1f9fcfced3301e24f626fe88,418994,WAV / pcm_s16le,44100 Hz · 1 ch · 4.750 s,Audio · ship,"Kenney CC0 déclaré, à vérifier"
+public/audio/ambience/swamp/surface-v173.ogg,a4c9768bc7e19c07ff4b63ae392d1437b0f97ede,120382,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · swamp,À vérifier
+public/audio/ambience/volcano/surface-v173.ogg,6fdf5b3b24ef7acaf10b773f3b8b6d97f378109d,119395,OGG / vorbis,24000 Hz · 2 ch · 18.000 s,Audio · volcano,À vérifier
+public/audio/licenses/kenney-interface.txt,7d2458db9b590fce944bee8e8462949b64da04c3,551,TXT,,Donnée ou référence technique,À vérifier
+public/audio/licenses/kenney-rpg.txt,22e0682669d32e8d71861e5c49792dcf0cef7c30,457,TXT,,Donnée ou référence technique,À vérifier
+public/audio/licenses/kenney-sci-fi.txt,9a096e931e9e299b63d3f6c998843645db7a4e59,548,TXT,,Donnée ou référence technique,À vérifier
+public/audio/manifest.json,cec683ead66af1866cc72642a38128469fe4467e,28933,JSON,,Donnée ou référence technique,À vérifier
+public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg,2e0db42f2f70e0a664c621ade2ae82bf0a0cd567,323294,OGG / opus,48000 Hz · 1 ch · 105.007 s,Audio · ceremony-m006,À vérifier
+public/audio/music/cradle-return/MUS-15-retour.mp3,63df405ee71d66a6d06756f7716f3dfbf0b3ebea,540288,MP3 / mp3,24000 Hz · 1 ch · 90.048 s,Audio · cradle-return,À vérifier
+public/audio/music/menu/mus-01.ogg,84bf5da27ad8a675904215dd5ce13e3465b54aff,1364078,OGG / vorbis,32000 Hz · 2 ch · 180.000 s,Audio · menu,À vérifier
+public/audio/music/ship/MUS-02-veille.mp3,ed4e91123194ef7797996993062629094374bfd5,1080288,MP3 / mp3,24000 Hz · 1 ch · 180.048 s,Audio · ship,À vérifier
+public/audio/provenance-v54.json,a78429e28e2e5d16d631feb84bd023de06b65d23,24967,JSON,,Donnée ou référence technique,À vérifier
+public/audio/sfx/armor-repair/berceau.wav,82f799d8c522b17f00673e4a1421a54553e94b63,60044,WAV / pcm_s16le,24000 Hz · 1 ch · 1.250 s,Audio · armor-repair,À vérifier
+public/audio/sfx/canopy-grab/field.wav,3bea498fdb4e419860ff043338ff0df8827df313,11564,WAV / pcm_s16le,24000 Hz · 1 ch · 0.240 s,Audio · canopy-grab,À vérifier
+public/audio/sfx/canopy-release/field.wav,ede09abec834b22d76dc55c46e5658d08dbecbb4,13004,WAV / pcm_s16le,24000 Hz · 1 ch · 0.270 s,Audio · canopy-release,À vérifier
+public/audio/sfx/ceremony-cohort-response/cohort-response.wav,8000872c2134539e9e23d67e7477249a434f2c80,62666,WAV / pcm_s16le,22050 Hz · 1 ch · 1.420 s,Audio · ceremony-cohort-response,À vérifier
+public/audio/sfx/ceremony-rack/threshold-metal.wav,8fd3232fe9f2e5cebe815c4070f390184cac6956,52082,WAV / pcm_s16le,22050 Hz · 1 ch · 1.180 s,Audio · ceremony-rack,À vérifier
+public/audio/sfx/cloak-off/v54.wav,e98c5a3047534864645c51692dae6a49339fae98,84136,WAV / pcm_s16le,44100 Hz · 1 ch · 0.953 s,Audio · cloak-off,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/cloak-on/v54.wav,ea64c2a249c1ab5e8dae90ff7561535650a24ea3,84188,WAV / pcm_s16le,44100 Hz · 1 ch · 0.954 s,Audio · cloak-on,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/defeat/v54.wav,e3895f1034313a7767ed4c2888aaf7667d49d12a,123524,WAV / pcm_s16le,44100 Hz · 1 ch · 1.400 s,Audio · defeat,"Original déclaré, à vérifier"
+public/audio/sfx/enemy-alert/v54.wav,fd81a70af66a0f5ad90703a912c9fed9997c556f,29114,WAV / pcm_s16le,44100 Hz · 1 ch · 0.330 s,Audio · enemy-alert,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/field-secure/field.wav,7b959d897b46f3bb2a443959a5c21adf41452c21,13964,WAV / pcm_s16le,24000 Hz · 1 ch · 0.290 s,Audio · field-secure,À vérifier
+public/audio/sfx/field-work/field.wav,7e4b9bb1818bcb335409a37421ad118b1c902e50,9164,WAV / pcm_s16le,24000 Hz · 1 ch · 0.190 s,Audio · field-work,À vérifier
+public/audio/sfx/footstep/v54.wav,38a6c61fb145829c0a384ed05ca9069223626a34,23770,WAV / pcm_s16le,44100 Hz · 1 ch · 0.269 s,Audio · footstep,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/hit/v54.wav,76c8649347e85025e2e75ccb88a455cec567ba3a,36654,WAV / pcm_s16le,44100 Hz · 1 ch · 0.415 s,Audio · hit,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/jump/v54.wav,2f247afc0946b33d99accce216c0fe404ed09029,58346,WAV / pcm_s16le,44100 Hz · 1 ch · 0.661 s,Audio · jump,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/mask-flash/field.wav,3ce0f4565a7626c1dac00260a0a839f436879430,8204,WAV / pcm_s16le,24000 Hz · 1 ch · 0.170 s,Audio · mask-flash,À vérifier
+public/audio/sfx/mask-off/v54.wav,58b7d90ed59d210c4e34669e47c951e280d3d020,39366,WAV / pcm_s16le,44100 Hz · 1 ch · 0.446 s,Audio · mask-off,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/mask-on/v54.wav,c642b8db6fcd2f4227c90316adec910b680010d0,23092,WAV / pcm_s16le,44100 Hz · 1 ch · 0.261 s,Audio · mask-on,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/medicomp/v54.wav,7752cf72a930942843003b8a55f5331e24647b12,30408,WAV / pcm_s16le,44100 Hz · 1 ch · 0.344 s,Audio · medicomp,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3,9eac471c063cdbd31f1698c7e38f09605da23d0f,29396,MP3 / mp3,24000 Hz · 1 ch · 4.080 s,Audio · mimicry-congo-guetteur,À vérifier
+public/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3,fce9c337b8a46132ed9320f5b22f0ddc2b3ab1ba,28940,MP3 / mp3,24000 Hz · 1 ch · 3.888 s,Audio · mimicry-congo-pirogue,À vérifier
+public/audio/sfx/mimicry-congo-releve/releve-voix.mp3,2116a0f537de2c48d047ff00f998e8d4e40bbcde,34676,MP3 / mp3,24000 Hz · 1 ch · 4.704 s,Audio · mimicry-congo-releve,À vérifier
+public/audio/sfx/netgun/v54.wav,2cfa3a861941e96aec6145ab76a86080c8ef0ee9,24740,WAV / pcm_s16le,44100 Hz · 1 ch · 0.280 s,Audio · netgun,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/objective/v54.wav,3fc6157ea3ea1302d6369a544dea55a0db2e1e91,43298,WAV / pcm_s16le,44100 Hz · 1 ch · 0.490 s,Audio · objective,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/plasma/v54.wav,60524791d98bd8fada8b5802a184a25995835509,59724,WAV / pcm_s16le,44100 Hz · 1 ch · 0.677 s,Audio · plasma,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/scan/v54.wav,d8209d44cae679fb354b54a02adcc887166b5da0,33560,WAV / pcm_s16le,44100 Hz · 1 ch · 0.380 s,Audio · scan,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/select/v54.wav,9bba9f97245352d39717d3dcd420f467df06a4d6,47584,WAV / pcm_s16le,44100 Hz · 1 ch · 0.539 s,Audio · select,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/slash/v54.wav,4107c68f208050dbe0b07ba6c22afc992aba251d,52922,WAV / pcm_s16le,44100 Hz · 1 ch · 0.600 s,Audio · slash,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/snare/v54.wav,e8032477da77af328b1014646fba6dca829c7edb,63770,WAV / pcm_s16le,44100 Hz · 1 ch · 0.723 s,Audio · snare,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/trophy/v54.wav,3353a51c18a741f207e6efa91cde85d78e1186f9,105884,WAV / pcm_s16le,44100 Hz · 1 ch · 1.200 s,Audio · trophy,"Original déclaré, à vérifier"
+public/audio/sfx/ui/v54.wav,23c546256af180508bb6949b206ccece68e7543d,8610,WAV / pcm_s16le,44100 Hz · 1 ch · 0.097 s,Audio · ui,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/vacuum-energy/field.wav,b46532920c5722e7fbba2629e596e7040c6adf91,12524,WAV / pcm_s16le,24000 Hz · 1 ch · 0.260 s,Audio · vacuum-energy,À vérifier
+public/audio/sfx/vacuum-field-active/field.wav,18fff40a1a8605d14471453d10c303eb4daa0cdb,19724,WAV / pcm_s16le,24000 Hz · 1 ch · 0.410 s,Audio · vacuum-field-active,À vérifier
+public/audio/sfx/vacuum-field-clear/field.wav,ac3df6281b679df25367b16698293ef37d5e1a80,17324,WAV / pcm_s16le,24000 Hz · 1 ch · 0.360 s,Audio · vacuum-field-clear,À vérifier
+public/audio/sfx/vacuum-field-warning/field.wav,4556d87cf3e5c875492be17ae27181b471ad1524,17324,WAV / pcm_s16le,24000 Hz · 1 ch · 0.360 s,Audio · vacuum-field-warning,À vérifier
+public/audio/sfx/vacuum-impact/field.wav,2e4fe8c69a269e1dcfbd165547a85657e1ee4806,15404,WAV / pcm_s16le,24000 Hz · 1 ch · 0.320 s,Audio · vacuum-impact,À vérifier
+public/audio/sfx/vacuum-step/field.wav,8e6353d9c4dcb286d32744c35d711ec4b848d3a6,7724,WAV / pcm_s16le,24000 Hz · 1 ch · 0.160 s,Audio · vacuum-step,À vérifier
+public/audio/sfx/victory/v54.wav,238f00015188c69ee4b3b66a6758c33c06127f11,141164,WAV / pcm_s16le,44100 Hz · 1 ch · 1.600 s,Audio · victory,"Original déclaré, à vérifier"
+public/audio/sfx/weapon-switch/v54.wav,5a85b2f1a06e66fa8c4a26ece955ecd8c9f65302,39366,WAV / pcm_s16le,44100 Hz · 1 ch · 0.446 s,Audio · weapon-switch,"Kenney CC0 déclaré, à vérifier"
+public/audio/sfx/yautja-breath-01/field.wav,09d9e1fd5aa16b196df1ea91e4d369e689252698,67244,WAV / pcm_s16le,24000 Hz · 1 ch · 1.400 s,Audio · yautja-breath-01,À vérifier
+public/audio/sfx/yautja-breath-02/field.wav,5447bc4a107e46dad9ee6b6e2320273bfe218c75,67244,WAV / pcm_s16le,24000 Hz · 1 ch · 1.400 s,Audio · yautja-breath-02,À vérifier
+public/audio/sfx/yautja-breath-03/field.wav,9da23ca79f9a482eb5e52d00a9f7616e99ca2774,67244,WAV / pcm_s16le,24000 Hz · 1 ch · 1.400 s,Audio · yautja-breath-03,À vérifier
+public/audio/sfx/yautja-click-01/field.wav,1c3862affc8fe4edb335f02368efb81a4f3d6032,52844,WAV / pcm_s16le,24000 Hz · 1 ch · 1.100 s,Audio · yautja-click-01,À vérifier
+public/audio/sfx/yautja-click-02/field.wav,e86f860270d343afa57e1fa327c9a6632694cd24,52844,WAV / pcm_s16le,24000 Hz · 1 ch · 1.100 s,Audio · yautja-click-02,À vérifier
+public/audio/sfx/yautja-click-03/field.wav,8805afbc8b5f7c69dbea25341388856608a8457a,52844,WAV / pcm_s16le,24000 Hz · 1 ch · 1.100 s,Audio · yautja-click-03,À vérifier
+public/audio/sfx/yautja-growl-01/field.wav,dc892b5f5a9355947c11ac8335e875e939c6eecc,76844,WAV / pcm_s16le,24000 Hz · 1 ch · 1.600 s,Audio · yautja-growl-01,À vérifier
+public/audio/sfx/yautja-growl-02/field.wav,61aa2fa8d09c5ddfacbda8986e7bb465f3e45d8c,76844,WAV / pcm_s16le,24000 Hz · 1 ch · 1.600 s,Audio · yautja-growl-02,À vérifier
+public/audio/sfx/yautja-growl-03/field.wav,a98ef7f83d4818579894acfae14f20826100b768,76844,WAV / pcm_s16le,24000 Hz · 1 ch · 1.600 s,Audio · yautja-growl-03,À vérifier
+public/audio/sfx/yautja-pain-01/field.wav,ad2e9ec1f31a9dc04597827c09840355d54c0212,36044,WAV / pcm_s16le,24000 Hz · 1 ch · 0.750 s,Audio · yautja-pain-01,À vérifier
+public/audio/sfx/yautja-pain-02/field.wav,05c883e12db605053cc577f64c2ad47ef099003d,36044,WAV / pcm_s16le,24000 Hz · 1 ch · 0.750 s,Audio · yautja-pain-02,À vérifier
+public/audio/sfx/yautja-pain-03/field.wav,1e2e1e319e1e8175bd133d4fff670fce2ed4855d,36044,WAV / pcm_s16le,24000 Hz · 1 ch · 0.750 s,Audio · yautja-pain-03,À vérifier
+public/audio/sfx/yautja-roar-01/field.wav,554663645eeb1cf883713db9d8f5bcb77f9196b3,100844,WAV / pcm_s16le,24000 Hz · 1 ch · 2.100 s,Audio · yautja-roar-01,À vérifier
+public/audio/sfx/yautja-roar-02/field.wav,7bdc945210e271c57cba84f73c275b9afbaa09c6,100844,WAV / pcm_s16le,24000 Hz · 1 ch · 2.100 s,Audio · yautja-roar-02,À vérifier
+public/audio/sfx/yautja-roar-03/field.wav,fbc15f7d73d54ec56b2a8b81193c1c207c95f109,100844,WAV / pcm_s16le,24000 Hz · 1 ch · 2.100 s,Audio · yautja-roar-03,À vérifier
+public/game/assets/fps/reference-v1/classic-medicomp.png,7294ca4a5d0f91e5bcda37e7ee9999da34d9ee46,1512102,PNG,1024×1536,P1 · soin · FPS,À vérifier
+public/game/assets/v23/pit/fighters/jungle-hunter-key-art.webp,e17e9eb182e87a9e0b150f3f502b26aaa38e4443,251422,WEBP,1024×1536,P0 · Jungle Hunter · PIT,À vérifier
+public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png,6be581eb9e4155dd74df9ed183304b8324bb908f,909540,PNG,1254×1254,P1 · trophée · exemple distinct,À vérifier
+public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png,5e40be7989bb71d33fea139bf8aeead3b9148de1,898959,PNG,1254×1254,P1 · trophée · exemple distinct,À vérifier
+public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png,0780ccb5c6ec15a1e16a396ccb52857c0da4792b,867930,PNG,1254×1254,P1 · trophée · exemple distinct,À vérifier
+public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png,92a5ca328e6f5585c107db73fbe2650d767d8b98,862178,PNG,1254×1254,P1 · trophée · exemple distinct,À vérifier
+public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png,f681e497a8c6b44eadd8bdcfd828c0782099b163,97189,PNG,1254×1254,P1 · trophée · exemple distinct,À vérifier
+public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png,116fca986cd3f8d3ba1461834e598a3a6ef7e752,97684,PNG,1254×1254,P1 · trophée · exemple distinct,À vérifier
+public/game/biomasks-dual-20261113/originals/mk-01-jungle.png,1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd,2624929,PNG,1254×1254,P0 · biomask · originals,À vérifier
+public/game/biomasks-dual-20261113/phg/mk-01-jungle.png,9e578736991998e77dc0f242cc305324a69a5a5c,2345073,PNG,1254×1254,P0 · biomask · phg,À vérifier
+public/game/biomasks-neutral-20261113/neutral/mk-01-jungle.png,20bf6dfba9eff54d00dc7a7f3883f8c68273724d,1224222,PNG,1254×1254,P0 · biomask · neutral,À vérifier
+public/game/clan-ship/interiors/archives-v1.webp,02aa884e2d4a0b9d2ea710fb3a4c3304b618ad85,269652,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/interiors/armurerie-v1.webp,6b2d1e5d24b3b7c3e529670615a0417dd2f3e11e,210174,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/interiors/conseil-v1.webp,edf6e600d69527228782825a3dc18d6c22c6bf29,253562,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/interiors/entrainement-v1.webp,bb925edca60db11526da987f7136a1328e666e8e,227810,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/interiors/hangar-v1.webp,327c4c3702aeff5f3bf86300d00577d19cc0ce0d,244498,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/interiors/soins-v1.webp,3e8cdfe2b811f0a3ddfe57065bee270a134745df,220874,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/interiors/trophees-v1.webp,eee3d6b2fc3192894d351db41cc2bd44cde62f61,234882,WEBP,1440×800,P0 · Clan Ship · background,À vérifier
+public/game/clan-ship/manifest.json,4e98eb9e405dc8e4e559eb7a16c4b58a69f91e45,5129,JSON,,Donnée ou référence technique,À vérifier
+public/game/clan-ship/props/archive-terminal-v1.webp,ae0b6fa29dadfe62134e2c679a661fec31053cb9,144098,WEBP,533×1024,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/armory-forge-v1.webp,fef120d757a59b48ea015a0e355170d71b3e220e,217542,WEBP,683×1024,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/armory-rack-v1.webp,5f645fc544bb266015733e6c889c3bfb8e192b7f,213156,WEBP,1024×614,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/berth-console-v1.webp,998391edfd7afa386c379116fb97f02a46c51e42,174630,WEBP,1024×614,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/council-table-v1.webp,7b56f261d66c75c7b478040c2fdb6dc99c08fe1f,144870,WEBP,1024×614,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/manifest.json,5f553bd317d9749c687d0f1c713e3913d6f0d487,7359,JSON,,Donnée ou référence technique,À vérifier
+public/game/clan-ship/props/medical-bed-v1.webp,878c3513dec0c327367d90f21c501c4813d556eb,137336,WEBP,1024×538,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/training-station-v1.webp,0df365e9651770e6710ff7fe7aab5610406f36fb,177044,WEBP,683×1024,P0 · Clan Ship · fixture,À vérifier
+public/game/clan-ship/props/trophy-workbench-v1.webp,7227b23ae646579c3ecf670b1c89915321ffe6c0,160024,WEBP,1024×603,P0 · Clan Ship · fixture,À vérifier
+public/game/dlc/the-pit/pit-jungle-hunter/assets/data/animations.json,f1e80699453f962999fe771177f37d782a0fa8c0,20016,JSON,,P0 · Jungle Hunter · PIT,À vérifier
+public/game/dlc/the-pit/pit-jungle-hunter/assets/data/fighter.json,26de804191fa2a5d8a4bf262ff0f073e036fc63b,3027,JSON,,P0 · Jungle Hunter · PIT,À vérifier
+public/game/hud/field/chronometer.webp,fee1d48636fd5cc477c533a70b9e58c06743f5b8,4586,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/cloak-off.webp,e34a53d27fe9ce9bde50487268a487052653988c,5892,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/cloak-on.webp,a08972292b943ea6a9e23e5c2c150d2957235eeb,6134,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/endurance.webp,65fbcc98e60d4e750de70ffd5bb77649a8500a59,7846,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/energy.webp,c42fd214b33debf91231bef7617e7c19efef2259,6680,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/integrity.webp,2c2cf78408fcd525aa057f804877b243d80783e1,5960,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/map-hunter.webp,378c0d62b84643244a3b279e9b490251eb18ae85,5860,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/map-pin.webp,8d7ade4bb6f2872a5a9cb204a69fc2496ecdfe91,4690,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/mask-off.webp,774486ad4bb08ad450c60673f540b722e6823886,5868,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/mask-on.webp,42b55e28bde7a3ec73aac5b7d0554f824ddac963,7066,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/medicomp.webp,53dd2662ead6edb7ad261fcac9f703f9e24de42b,2384,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/rite-interact.webp,7635073a748a0328bb543c893d7d67672169cf03,5544,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/rite-left.webp,f05f0a871eebdc566b2ef35de92d6a3393a0157c,4592,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/rite-melee.webp,e7443849217effe637c4dddfc0d34022a43e51e1,6908,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/rite-right.webp,56095fc6f3652aaea78ac94146487404a07342de,4520,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/sentinel-clear.webp,fc5a6adc89dcbad26553c794d2edb93bda25471d,4490,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/sentinel-contact.webp,3f4d4a6707c8a4a3ec87780b0c331331f52ffb6d,4414,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/sentinel-energy.webp,f46203e6c01aeca43383faccf634ac90f3e66dfb,4198,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/sentinel-vibration.webp,eaf9a277feb5c2c1a307f4b4b21f466999313b80,5608,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/target-acquiring.webp,6f27ee01a2634ced07a512761d4d8a84cc8c09e4,3098,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/target-jammed.webp,9ccc4f5e87546df51e0dc5295371e0779d947c8a,4210,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/target-locked.webp,0d14abf61629c4650893186669ac3cf5a362432f,4704,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/target-manual.webp,3bd4365ba4749da62a477eb17b530c759bae7a52,1080,WEBP,128×128,HUD terrain,À vérifier
+public/game/hud/field/target-searching.webp,83126fefb2cf0725d1e282821d406131802a117f,2824,WEBP,128×128,HUD terrain,À vérifier
+public/game/interface/v211/verdant/ratelier.webp,3cd16038b2d0216dff5259421d6986f457ee051e,254580,WEBP,1280×720,Verdant · râtelier,À vérifier
+public/game/isles/models/archeologue.glb,ed74b3c80fbc2c16c7a1b79208550018ae8f3432,1182860,GLB,H 1.68,The Isles · archeologue,À vérifier
+public/game/isles/models/autel.glb,36aeaf2d67a8f890247dfd5e6d8317c1d9bfbb3b,709168,GLB,H 3.4,The Isles · autel,À vérifier
+public/game/isles/models/avion-brousse.glb,68c1dab1b0dc2d8501eb9cef9345b99aa258a754,679792,GLB,L 13.3,The Isles · avion-brousse,À vérifier
+public/game/isles/models/avion.glb,b958d540cf489359ea4a4186d4227e84905e11e4,622332,GLB,L 38,The Isles · avion,À vérifier
+public/game/isles/models/bateau.glb,d77cc95a72795706404d7e649b2c525aba8e4165,807976,GLB,L 14,The Isles · bateau,À vérifier
+public/game/isles/models/biker-course.glb,b76647af484ca9ebf158bac99d2597088193bd68,79432,GLB,H 1.8,The Isles · biker,À vérifier
+public/game/isles/models/biker.glb,1a0f850bbdfffa2b2a889aac6114e8d12cf5b9c3,1159404,GLB,H 1.8,The Isles · biker,À vérifier
+public/game/isles/models/braconnier-course.glb,e1cda6c7268232f533769ae3c176a537a1f2de0f,79516,GLB,H 1.78,The Isles · braconnier,À vérifier
+public/game/isles/models/braconnier.glb,bea6e14b65d9eae3011d2eba6f93104c616fea06,1259096,GLB,H 1.78,The Isles · braconnier,À vérifier
+public/game/isles/models/bucheron-course.glb,9140c2cf5b46131708c2f584abad145956029c28,79484,GLB,H 1.85,The Isles · bucheron,À vérifier
+public/game/isles/models/bucheron.glb,9aab094dd7ccda726f3ecdec28d550ae70a67c11,1161408,GLB,H 1.85,The Isles · bucheron,À vérifier
+public/game/isles/models/buffle.glb,83c070e4ff401b054f0843711cabf23488ccf61d,466160,GLB,L 2.8,The Isles · buffle,À vérifier
+public/game/isles/models/bus.glb,8372ed572264d63f30a7c6ecc1c5df51db978fd5,607556,GLB,L 12,The Isles · bus,À vérifier
+public/game/isles/models/camion.glb,97e8734950ce04ae7715881a5e9a208f58364698,733068,GLB,L 16,The Isles · camion,À vérifier
+public/game/isles/models/cerf.glb,68ba096b60262d4614de63a9d863bc25962bfdbc,593828,GLB,L 2.0,The Isles · cerf,À vérifier
+public/game/isles/models/chien.glb,dbdc143c9990525a9933c795ea8176f4b8850cbd,639920,GLB,L 1.1,The Isles · chien,À vérifier
+public/game/isles/models/crocodile.glb,4ce84cb4054b9e149d473a5c16a0040ba78f2026,682748,GLB,L 3.6,The Isles · crocodile,À vérifier
+public/game/isles/models/detenu-course.glb,b746b0909697416421701e3597ce921eaf587950,79624,GLB,H 1.76,The Isles · detenu,À vérifier
+public/game/isles/models/detenu.glb,4d2da6598e01840de4f7716ee9a6d008d7d89e62,983160,GLB,H 1.76,The Isles · detenu,À vérifier
+public/game/isles/models/fermier-course.glb,8053cadcec31bcf66c5dfe6877251b309953269e,78540,GLB,H 1.78,The Isles · fermier,À vérifier
+public/game/isles/models/fermier.glb,3aba9690c4a1292365f2d4398c3982b42ed1c4d0,1116832,GLB,H 1.78,The Isles · fermier,À vérifier
+public/game/isles/models/ferry.glb,debed9c7545401efa9e78a182ab99ffb20abd325,741352,GLB,L 60,The Isles · ferry,À vérifier
+public/game/isles/models/helicoptere.glb,f3580e33ebe80c91b161c901ee6813b28da9fa60,659292,GLB,L 13,"The Isles · helicoptere, helicoptere-militaire, helicoptere-argos",À vérifier
+public/game/isles/models/jaguar.glb,de6784296157980edcb02ceff2a3a0bc00c3ad95,655620,GLB,L 1.9,The Isles · jaguar,À vérifier
+public/game/isles/models/lion.glb,0e0348ebc6954d2b70c2355514a4f0146163616f,733056,GLB,L 2.4,The Isles · lion,À vérifier
+public/game/isles/models/loup.glb,d98c46be7a7d58365dd92256fa3649658ec98dfa,850860,GLB,L 1.5,The Isles · loup,À vérifier
+public/game/isles/models/manifest.json,34db183df5ab51ba79f2c05fc97d12ea96907fcb,12910,JSON,,Donnée ou référence technique,À vérifier
+public/game/isles/models/metro.glb,0034973027f27d9c89a78a6dcb42e7973c7c308f,757308,GLB,L 15,The Isles · metro,À vérifier
+public/game/isles/models/ours-brun.glb,5f806368988411b418ec56d66abda82dca0b7674,680500,GLB,L 2.2,The Isles · ours-brun,À vérifier
+public/game/isles/models/pickup.glb,6f9aef2567edf945fc8cb60e26ea59ed207dcc50,829632,GLB,L 5.5,The Isles · pickup,À vérifier
+public/game/isles/models/requin.glb,f4dc6640a9c185deada42d3e1932ec5cf29cd2b4,502292,GLB,L 2.6,The Isles · requin,À vérifier
+public/game/isles/models/sanglier.glb,a76ab54420e87efc7d1c8f48e5d3d4bc017891a9,666788,GLB,L 1.4,The Isles · sanglier,À vérifier
+public/game/isles/models/telepherique.glb,7b6072a1e46a2ab47f0c6776a7c7717de960f72a,685360,GLB,L 5,The Isles · telepherique,À vérifier
+public/game/isles/models/train-fret.glb,6775ced9620169a6b93cb12351dc53d9314479f9,806996,GLB,L 16,The Isles · train-fret,À vérifier
+public/game/isles/models/train.glb,b489e9257845bd00444fbfc3c3c941485ee1a335,723920,GLB,L 14,The Isles · train,À vérifier
+public/game/isles/models/unite-tactique-course.glb,416908a67ea8037ff7a99e5d96fafb46dde0c6f6,79208,GLB,H 1.82,The Isles · unite-tactique,À vérifier
+public/game/isles/models/unite-tactique.glb,6441e4e92fdae02939f331986168f62eb35f8d34,1188620,GLB,H 1.82,The Isles · unite-tactique,À vérifier
+public/game/ship-interior/v20/corridor-wall.webp,9728159c8254e2e7aab2ab65d85ad4c51f54b605,577450,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/console-navigation.webp,c736fe5055250ce3f7abf9eb4256c249bac97ebb,126112,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/door-frame.webp,4b08e3d6bf8d5df6ebe64756c032c36ff86a8a48,72468,WEBP,1023×1537,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/door-leaf.webp,fb3470bc48494d38a021a9562f28b1906d57d412,122512,WEBP,941×1672,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/foreground-rib.webp,88eb1b6e699b132293e1db616463212ece07bfc0,63984,WEBP,1024×1536,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/wall-machinery.webp,72b72c65236239504d12ef5bdd546797ce74dedd,326832,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/wall-observatory.webp,c2e67c6d0adf2afafdb2c6ea0a78981b1c78eba5,156540,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v21/wall-sanctum.webp,cd8103f4403a80c4ee4efc2b6fab461f8904d373,304676,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/archive-terminal.webp,5aafa82df3959fd1b1e7201c7773181d9726b240,153362,WEBP,1024×1536,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/armory-rack.webp,d7edaa2b73e9bb8d3bde05acc6a3d75c27dfcf59,169014,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/floor-edge.webp,2f9fae92a26df23216aece281cb23e9714224ed0,61170,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/forge-station.webp,c15e8d95cc1d8e2793952cd12a420ab1f4cbfd58,141856,WEBP,1024×1536,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/gantry.webp,c7129078c14d5bcb370e5ede77b9d14f3c77fe14,60078,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/medbay-bed.webp,65bf8b5aa26f14c5250b0bf0df37c2d706d55839,78310,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v22/service-ladder.webp,a4aaef778f29a9c26c69217659690e5523ba31bd,51858,WEBP,1024×1536,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/armory-rack.webp,c81dd22c3df6da35f985bb27f37e4b98c6622b7a,1472372,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/floor-panel.png,7457bed609652d7b6fa81ada3994938eec7e2f9f,2849410,PNG,1254×1254,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/forge-station.webp,3e491bf0ab26cc8a094a7866f60358762cdb6ceb,1445088,WEBP,1024×1536,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/medbay-bed.webp,18d444728dbe03681053ddb5bd2995d8cb320bcf,956502,WEBP,1774×887,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/navigation-console.webp,8be8f94e5373421bb41db6c9f28f479ce932423a,1326022,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/training-emitter.webp,623f7a07c153c5e728eeeaca105dc53c775d1101,671344,WEBP,1024×1536,P0 · module intérieur,À vérifier
+public/game/ship-interior/v23/trophy-plinth.webp,a77f292a3632e830852effc5bd727758e7a951d3,766328,WEBP,1536×1024,P0 · module intérieur,À vérifier
+public/game/ships/v12/classic-predator-spaceship.webp,d732d51ba1d232810c7950dc0c25a9ef2bb74661,154650,WEBP,1536×1024,P0 · référence extérieure distincte,À vérifier
+public/game/ships/v13/classic-predator-spaceship-top.webp,0527ceb4a79a7e856c3b85a9d079c0010f80baf4,197962,WEBP,1536×1024,P0 · référence extérieure distincte,À vérifier
+public/game/sprites/hunter-support-actions/v1/atlases/cloak_off.png,6b7e572bd92f833d240d57e9bdc60d346fd65c46,1409346,PNG,1254×1254,P0 · camouflage,À vérifier
+public/game/sprites/hunter-support-actions/v1/atlases/cloak_on.png,ea38a178cf0da65544e75b44971b2e9b75c70e29,1416691,PNG,1254×1254,P0 · camouflage,À vérifier
+public/game/sprites/v32/pit/jungle-hunter-idle.png,3b6e05b398c4f8916f6d64ee27a481a7919edac2,1895251,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v32/pit/jungle-hunter-light.png,cf3e801948013fd73fda472d7e602cf8cc53e1a1,1839985,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-crouch-v34.png,097e0304c6088112dc396f2a5c113eb9764eb068,2078024,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-guard-v34.png,c6254418db67c28af197d0582b96284b42a19aab,2277236,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-heavy-v34.png,04b41d1b39d51e2c838bdf3b98dbb217bfd8bcf6,2410741,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-hurt-v34.png,acc363ae311ed3012b0fd4f91bd188b368562d56,2396886,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-medium-v34.png,3139d99b7e7e0f6670cbb1b5d3d4f5e8b6040939,2031969,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-crouch-planted-v34.png,deb0799da4ece325586c01b1aec82bcb4d6c7a8f,2062019,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-repair-walk-forward-alternation-v34.png,c02a7935757731545a620f35f6c4162d01c8a727,2136880,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-walk-backward-v34.png,a72e837bd4dfded671ca51c5331fa87eba1b5b81,2147099,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v34/pit/jungle-hunter/jungle-hunter-walk-forward-v34.png,f70611cb64f547e7bcf5fe9d9408e3e9efbad33c,2226331,PNG,1536×1024,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png,8ee70868594c989371ccef33881454da59839c08,2046433,PNG,1024×1536,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v93/pit/jungle-hunter/005-jungle-hunter-masked-dizzy-r2-v93.png,66e50d7900e17f5004422fca3cfe50c83e6ef963,1840313,PNG,1024×1536,P0 · Jungle Hunter · PIT,À vérifier
+public/game/sprites/v93/pit/jungle-hunter/006-jungle-hunter-masked-taunt-r2-v93.png,8a028443857fc07a927df4c325b029b110e0cf18,2042714,PNG,1024×1536,P0 · Jungle Hunter · PIT,À vérifier
+public/game/user-pack/v56/cutouts/amengi-female.png,9d0081895a8fa94deb3e94993069c5c397930817,980572,PNG,1533×1026,Donnée ou référence technique,À vérifier
+public/game/user-pack/v56/cutouts/arid-ermit-yautja.png,38c322fdbe5003d4872e136eabe8490fde0750a5,2239723,PNG,1024×1536,Donnée ou référence technique,À vérifier
+public/game/user-pack/v56/cutouts/companion-01.png,7ce9a5c7729f3b07027b777fd26d894e5c27bbf1,853867,PNG,1517×1037,P1 · original-companion-01 · Kharok · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-02.png,28ec38982ea7ad9a4f7306998abc9cba4d45393f,1426885,PNG,1469×1071,P1 · original-companion-02 · Drash · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-03.png,49501e9c66b2a4b5be69b338656feb18a8da8246,1549862,PNG,1426×1103,P1 · original-companion-03 · Threk · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-04.png,c2707cc6ab9306a84cc6689f04552c39ed29590a,1623142,PNG,1426×1103,P1 · original-companion-04 · Vrashak · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-05.png,3fcdec03d519bcb259dadbd55e8468e0fd68c266,1082194,PNG,1746×901,P1 · original-companion-05 · Skaarn · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-06.png,eeb4b50ca6ef532ca5e64580c293a302c4c53ae1,1064911,PNG,1774×887,P1 · original-companion-06 · Neshk · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-07.png,f20d5752b41d03766a6228e03b3b7e90cb448ad0,1058996,PNG,1774×887,P1 · original-companion-07 · Kreshar · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-08.png,7009b07cf9cb77a6fb147e3d8259057f8a2028d1,1300351,PNG,1426×1103,P1 · original-companion-08 · Vashrok · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-09.png,c641533dc9dfa225516064e3a343c9089f0d1d74,1299505,PNG,1426×1103,P1 · original-companion-09 · Rhazhek · découpe,À vérifier
+public/game/user-pack/v56/cutouts/companion-10.png,dac2421c2fdca2652ddeab763d00a18d47772099,1213755,PNG,1426×1103,P1 · original-companion-10 · Khaaz · découpe,À vérifier
+public/game/user-pack/v56/cutouts/mutated-yautja.png,11667edc513f7c0c8bcefd0d1af0054f82dc1a51,1828190,PNG,1024×1536,Donnée ou référence technique,À vérifier
+public/game/user-pack/v56/cutouts/preddog.png,88bd3acda16870b334a37ecb961b2480666234a6,1615162,PNG,1312×1199,P1 · user-preddog-2018 · Chien yautja — The Predator (2018) · découpe,À vérifier
+public/game/user-pack/v56/source/Amengi female.png,45b1aa20a924139b4a8d686bc7ce12698d2740f2,1763273,PNG,1533×1026,Donnée ou référence technique,À vérifier
+public/game/user-pack/v56/source/Arid Ermit Yautja.png,00fbeccbfc86caf71b219eef70ac5cd87990715b,2390813,PNG,1024×1536,Donnée ou référence technique,À vérifier
+public/game/user-pack/v56/source/Yautja Mutated.png,4bdcc99b167f86f96ef266106dd5fd6ee851e896,2001687,PNG,1024×1536,Donnée ou référence technique,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-10.jpg,a76b283d0077b7e594342136dbba52248bc90cca,1848937,JPEG,2360×1824,P1 · original-companion-10 · Khaaz · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-2.jpg,31433e1aaca1484297a2a1788efc5f76370ff31a,1997587,JPEG,2414×1760,P1 · original-companion-02 · Drash · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-3.jpg,a1df07ea1ad750c9ed0b4e0921013b86357971ff,2340649,JPEG,2360×1824,P1 · original-companion-03 · Threk · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-4.jpg,fed9df582bbc104b8ae2a071433514b30deea09d,2105812,JPEG,2360×1824,P1 · original-companion-04 · Vrashak · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-5.jpg,29c0bbf967dddb55bf595e08a8cb109104249834,1962742,JPEG,2360×1824,P1 · original-companion-05 · Skaarn · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-6.jpg,89f6b24108e59db670766239e6502e5f0809a695,2228786,JPEG,2360×1824,P1 · original-companion-06 · Neshk · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-7.jpg,87ed61a07ce7d98bea649a4c7bd58db6551cbf37,2074438,JPEG,2360×1824,P1 · original-companion-07 · Kreshar · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-8.jpg,98dc7593955761b778c7bae712ed49218e6d9d6f,2000316,JPEG,2360×1824,P1 · original-companion-08 · Vashrok · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion-9.jpg,499c8a1fa122906d60b8565192fd9749d2b13def,2175022,JPEG,2360×1824,P1 · original-companion-09 · Rhazhek · source,À vérifier
+public/game/user-pack/v56/source/Yautja-Compagnion.jpg,01a1a2a51dc97bac14ec01d1ef5a1abcb3c17354,2031907,JPEG,2484×1696,P1 · original-companion-01 · Kharok · source,À vérifier
+public/game/user-pack/v56/source/Yautja-PredDog.jpg,687e9b0b0b71e7f6c46f6259015f65a5fa097138,2207621,JPEG,2106×2048,P1 · user-preddog-2018 · Chien yautja — The Predator (2018) · source,À vérifier
+public/game/user-pack/v56/source/f9813tjlmsz21.jpg,7ddf9c46cf922cf0845ef40fc65019822d42e903,24715,JPEG,575×385,Donnée ou référence technique,À vérifier

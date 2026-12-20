@@ -1,0 +1,3 @@
+# Préserver les octets contrôlés par SHA256SUMS dans ce dossier.
+* -text
+*.xlsx binary
