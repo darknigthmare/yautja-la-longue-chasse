@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-16T10:30:00Z",
+  "sourceCommit": "b21a173addc59f01ab02246bf9c427ac5dde6082",
+  "sourceTree": "38176653ce1f0ab648e265c4023029cedad71a19",
+  "workflowRunId": 49758607679,
+  "jobId": 153287591303,
+  "artifactId": 16980209984,
+  "candidate": {
+    "files": 9311,
+    "entryBytes": 3620820053,
+    "bytes": 1794430,
+    "sha256": "a5245ca819fe523a7f554a323211df3fc173139a980de52171721fdff4073411",
+    "gitBlob": "b4e9122852999c9f8ce95f54a1da2fe7ec72055f"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b21a173a/generator-receipt.json"
+  },
+  "incrementalBase": {
+    "admittedSource": "705b2e9f92a5da88f5f1ba90be644a7d459e1423",
+    "inventoryGitBlob": "7bc72ce928727066fa4775ba017245d792de61b6",
+    "changedRows": 103,
+    "unchangedRows": 9120,
+    "added": 88,
+    "removed": 0
+  },
+  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b21a173a/runtime-inventory-delta.json",
+  "checks": [
+    {
+      "name": "Candidate bytes, SHA-256 and git blob recomputed from the downloaded artifact equal the values of the generator receipt and the inventory committed in the source",
+      "result": "PASS"
+    },
+    {
+      "name": "Row comparison against the previously admitted inventory (705b2e9f, blob 7bc72ce9): 103 changed, 88 added, 0 removed, 9120 identical (local delta)",
+      "result": "PASS"
+    },
+    {
+      "name": "Every changed or added path is in git diff cd0f363420..b21a173a",
+      "result": "PASS"
+    },
+    {
+      "name": "Bytes and SHA-256 of the 191 changed or added files recomputed from the git objects of b21a173a",
+      "result": "PASS"
+    }
+  ],
+  "notCovered": [
+    "The 9120 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-705b2e9f/root-review.json"
+}
