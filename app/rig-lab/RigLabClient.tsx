@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { solveHunterRig } from "../game/hunterRig";
 
 import HunterRigPreview, {
   type HunterRigPreviewProps,
@@ -236,7 +237,25 @@ function appearanceFor(morph: HunterBodyMorphId): HunterAppearance {
 
 export default function RigLabClient() {
   const [morph, setMorph] = useState<HunterBodyMorphId>("classic");
+  const [deployment, setDeployment] = useState(100);
+  const [recoil, setRecoil] = useState(0);
+  const [mount, setMount] = useState<"native" | "left" | "right">("native");
+  const [mirrored, setMirrored] = useState(false);
   const appearance = appearanceFor(morph);
+
+  function casterProps(rigCase: RigCase): Partial<HunterRigPreviewProps> {
+    if (!rigCase.id.startsWith("caster-")) return {};
+    if (deployment === 100 && !recoil && mount === "native" && !mirrored) return {};
+    const facing = mirrored ? -1 : 1;
+    const angle = rigCase.props.aimAngle;
+    const aimAngle = mirrored && angle !== undefined ? Math.PI - angle : angle;
+    const rigFrame = solveHunterRig({
+      pose: "idle", facing, aimAngle, recoil: recoil / 100,
+      casterDeployment: deployment / 100,
+      casterMountSide: mount === "native" ? undefined : mount,
+    });
+    return { facing, aimAngle, recoil: recoil / 100, rigFrame };
+  }
 
   return (
     <main
@@ -304,6 +323,37 @@ export default function RigLabClient() {
         ))}
       </nav>
 
+      <details id="plasmacaster" style={{ maxWidth: 1180, margin: "0 auto 22px", scrollMarginTop: 16 }}>
+        <summary style={{ color: "#b8e05a", cursor: "pointer" }}>Plasmacaster · articulation et recul</summary>
+        <p>Les quatre vues du canon partagent ces réglages. Inverse la vue pour contrôler le côté de montage.</p>
+        <fieldset style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16, border: "1px solid #385047", padding: 14, minWidth: 0 }}>
+          <legend>Support d’épaule</legend>
+          <label>Épaule{" "}
+            <select value={mount} onChange={(event) => {
+              const value = event.target.value;
+              if (value === "native" || value === "left" || value === "right") setMount(value);
+            }}>
+              <option value="native">Montage d’origine</option>
+              <option value="left">Gauche</option>
+              <option value="right">Droite</option>
+            </select>
+          </label>
+          <label>Déploiement {deployment} %<br />
+            <input type="range" min="0" max="100" value={deployment} onChange={event => setDeployment(event.target.valueAsNumber)} />
+          </label>
+          <label>Recul {recoil} %<br />
+            <input type="range" min="0" max="100" value={recoil} onChange={event => setRecoil(event.target.valueAsNumber)} />
+          </label>
+          <label><input type="checkbox" checked={mirrored} onChange={event => setMirrored(event.target.checked)} /> Inverser la vue</label>
+          <button type="button" onClick={() => {
+            setDeployment(100);
+            setRecoil(0);
+            setMount("native");
+            setMirrored(false);
+          }}>Réinitialiser</button>
+        </fieldset>
+      </details>
+
       <section
         aria-label={`Assemblages ${morph}`}
         style={{
@@ -361,6 +411,7 @@ export default function RigLabClient() {
                 debugBones={rigCase.id === "bind"}
                 size={184}
                 {...rigCase.props}
+                {...casterProps(rigCase)}
               />
             </div>
           </article>
