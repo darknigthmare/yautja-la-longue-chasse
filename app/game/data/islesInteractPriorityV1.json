@@ -1,0 +1,10 @@
+{
+  "note": "Lot AO (ISLES-LOT-AO) : priorité de la touche G entre l'action de la mission en cours et les actions d'ambiance. Lu par app/game/isles/islesInteractPriorityV1.ts. Doc : docs/campagne/ISLES_LOT_AO_HALE_TOUCHES_20261220.md.",
+  "missionBeforeAmbient": true,
+  "ambientYields": {
+    "vehicle": true,
+    "trial": true
+  },
+  "trialDuringBossFight": false,
+  "damageSources": ["boss", "froid", "autre"]
+}
