@@ -66,13 +66,13 @@ const paths = {
   "orbitField": "tests/orbital-signals-v175.test.mjs",
   "orbitBrowser": "scripts/qa-orbital-signals-v175-browser.mjs",
   "guided": "app/dev/guided-routes.tsx",
-  "artIndex": "app/dev/bible-art-candidates.json",
   "selector": "app/game/hunterAppearanceControlsV178.ts",
   "field": "app/game/systems/clanWarRtsFieldPlansV244.ts",
   "plates": "app/game/systems/lastLooksPlates.ts",
   "fieldQA": "tests/clan-war-rts-field-missions-v244.test.mjs",
   "audioQA": "tests/field-audio.test.mjs",
-  "platesQA": "scripts/qa-last-looks-plates.mjs"
+  "platesQA": "scripts/qa-last-looks-plates.mjs",
+  "artIndex": "app/dev/bible-art-candidates.json"
 };
 
 const root = new URL("../../", import.meta.url);
