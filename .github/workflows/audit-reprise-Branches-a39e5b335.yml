@@ -1,0 +1,79 @@
+name: État des branches et des écarts
+on:
+  push:
+    branches: ['codex/audit-reprise-Branches-a39e5b335']
+    paths: ['.github/workflows/audit-reprise-Branches-a39e5b335.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+          persist-credentials: false
+      - name: Comparer les arbres sans exécuter les branches
+        env:
+          GIT_NO_LAZY_FETCH: '1'
+        run: |
+          python3 - <<'PY'
+          import subprocess as sp, json, collections, os, re, csv
+          def git(*args):
+              return sp.check_output(['git',*args]).decode('utf-8','surrogateescape')
+          refs = git('for-each-ref','--format=%(objectname) %(refname:strip=3)','refs/remotes/origin').splitlines()
+          target='a39e5b335a5e784570f9a9286760f396711b2256'
+          main=git('rev-parse','refs/remotes/origin/main').strip()
+          def reachable(commit): return set(git('rev-list',commit).splitlines())
+          current, seen=reachable(main),reachable(target)
+          live={x.split('\t',1)[1]:x.split('\t',1)[0].split()[0::2] for x in git('ls-tree','-rz',target).strip('\0').split('\0') if x}
+          # git diff --raw returns old mode, new mode, old sha, new sha and status.
+          def diff(base,tip):
+              z=git('diff','--raw','-z','--no-abbrev','--no-renames',base,tip).split('\0')
+              for i in range(0,len(z)-1,2):
+                  a,b,c,d,op=z[i][1:].split()
+                  yield z[i+1],None if int(b)==0 else [b,d],None if int(a)==0 else [a,c]
+          out=[]
+          for line in refs:
+              h,name=line.split(' ',1)
+              if name=='HEAD':continue
+              row={'branch':name,'sha':h,'main':h in current,'integrated':h in seen,'delta':0,'same':0,'new':0,'overlap':0,'work':0}
+              if row['main'] or row['integrated']: row['state']='main' if row['main'] else 'candidate'
+              else:
+                  base=sp.run(['git','merge-base',target,h],capture_output=True,text=True).stdout.strip()
+                  if not base:
+                      row['state']='unrelated'
+                  else:
+                      changes={}
+                      for p,end,old in diff(base,h):
+                          row['delta']+=1
+                          if live.get(p)==end:
+                              row['same']+=1
+                              continue
+                          status='new' if live.get(p)==old else 'overlap'
+                          row[status]+=1
+                          if not p.startswith(('.github/workflows/','production/qa/','docs/qa/','outputs/')):
+                              row['work']+=1
+                              changes[p]=status
+                      row['base']=base
+                      row['state']='equal' if row['same']==row['delta'] else 'proof' if not row['work'] else 'review'
+                      row['sample']=list(changes)[:4]
+                      row['runtime']=sum(1 for p in changes if p.startswith(('app/','public/','desktop/','worker/','supabase/')))
+                      row['paths']=changes
+              out.append(row)
+          report={'main':main,'target':target,'branches':out}
+          print('STATS_GIT',main,target,len(out),collections.Counter(r['state'] for r in out))
+          with open('branches.json','w') as f:json.dump(report,f,ensure_ascii=True,indent=2)
+          for r in out:
+              print('BRANCH_RESULT',json.dumps([r['branch'],r['sha'][:10],r['state'],r['delta'],r['same'],r['new'],r['overlap'],r.get('runtime',0),r['work'],r.get('sample',[])[:1]],ensure_ascii=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: branches
+          path: branches.json
+          retention-days: 30
