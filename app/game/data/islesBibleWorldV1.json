@@ -6,7 +6,7 @@
   "seaReachMeters": 500, "shoreMarginMeters": 0, "gapMeters": 2, "maxOffsetMeters": 900, "gateMeters": 6,
   "ruinGapShare": 0.3, "mastPadMeters": 8, "stackBaseMeters": 22, "stackShaftMeters": 8, "deckHeight": 1,
   "isletBlendMeters": 120,
-  "hull": {"freeboard": 2.5, "deck": 1.5, "side": "building", "bowShare": 0.3, "cabinFrom": 0.08, "cabinTo": 0.32, "cabinHeight": 6, "gangwayMeters": 2}
+  "hull": {"freeboard": 2.5, "deck": 1.5, "side": "wall", "bowShare": 0.3, "cabinFrom": 0.08, "cabinTo": 0.32, "cabinHeight": 6, "gangwayMeters": 2, "wreck": {"breakFrom": 0.56, "breakTo": 0.67, "shiftMeters": 2, "bowFreeboard": 0.5, "sternFreeboard": 1.5, "deckHeight": 1, "side": "ruin"}}, "mound": {"rampHalfDegrees": 25, "craterFloorShare": 0.4}
  },
  "shapes": {
   "block": {"label": "bâtiment plein de `h` mètres"},
@@ -19,9 +19,9 @@
   "grove": {"label": "bosquet : arbres du type `tree` à la densité `density`, dessinés avec la forme `flora`"},
   "field": {"label": "champ en rangs droits"},
   "deck": {"label": "ponton, quai sur pilotis ou viaduc : tablier à `h` mètres, du sol `ground` (dalle si absent)"},
-  "hull": {"label": "bateau à quai : coque effilée vers l’étrave (côté +u), pavois franc autour d’un pont du sol `ground`, passerelle à l’arrière, mât de `h` mètres au milieu si `h` est donné ; réglages dans `rules.hull`"},
+  "hull": {"label": "bateau à quai : coque effilée vers l’étrave (côté +u), pavois franc autour d’un pont du sol `ground`, passerelle à l’arrière, mât de `h` mètres au milieu si `h` est donné ; réglages dans `rules.hull` ; `wreck` : épave brisée en deux moitiés décalées, l’avant au ras de l’eau, sans mât, pont disparu à l’avant, `h` = hauteur du reste de passerelle (`rules.hull.wreck`)"},
   "rows": {"label": "rangées de petits bâtiments `cell` séparés par des allées de `lane` mètres"},
-  "mound": {"label": "butte de roche (ou de glace si `ground` = snow) qui monte à `h` mètres"},
+  "mound": {"label": "butte de roche (ou de glace si `ground` = snow) qui monte à `h` mètres ; butte dessinée (lot AJ) : `stone` genre de tuile de la butte, `crown` genre du sommet, `plateau` part du rayon en sommet plat, `tiers` flanc en gradins francs, `crater` part du rayon creusée (bouche), `ramp` direction en degrés d’une rampe laissée dans le flanc (`rules.mound`)"},
   "stack": {"label": "cheminée d’usine : fût de `h` mètres sur un socle bâti"},
   "scatter": {"label": "objets épars de `h` mètres (caisses, carcasses, étals) à la densité `density`"},
   "terrace": {"label": "terrasses de culture : une marche de `step` mètres tous les `band` mètres, murets entre deux"},
@@ -146,6 +146,7 @@
   "3.2": {"island": "ember", "role": "empty", "summary": "Autour de Sulfur Springs, côté volcan : le derrick du forage n° 3, la conduite de vapeur, les vasques de soufre, les baraquements des foreurs et le poste de garde de la conduite.", "props": ["vannes", "tuyaux calorifugés", "fûts de boue de forage"],
    "note": "Lot AC : tout se tient à l’ouest de la centrale, à plus de 440 m de l’ancre (hors du lieu nommé).", "places": [
    {"id": "3.2-centrale", "name": "Centrale géothermique", "sub": "Sulfur Springs", "shape": "marker", "at": [-60, -128], "size": [8, 8], "existing": true, "play": "Tours de refroidissement de 24 m : la vapeur brouille la vue thermique des deux côtés."},
+   {"id": "3.2-tours", "name": "Tours de refroidissement", "sub": "Centrale géothermique", "shape": "marker", "at": [111, -139], "size": [100, 40], "existing": true, "play": "Les tours de refroidissement de la centrale, déjà bâties par le lieu : d’en haut, la centrale, les bassins et le village thermal."},
    {"id": "3.2-forage", "name": "Derrick du forage n° 3", "sub": "Champ de forage", "shape": "mast", "at": [-460, -120], "size": [14, 14], "h": 24, "ground": "mud", "light": "floodlit", "point": "viewpoint", "play": "Vue sur la centrale, les vasques et la conduite."},
    {"id": "3.2-garde", "name": "Poste de garde de la conduite", "sub": "Champ de forage", "shape": "block", "at": [-420, -200], "size": [8, 6], "h": 3.5, "light": "searchlight", "who": "gardes privés", "play": "Une vanne ouverte fait hurler la sirène de la centrale."},
    {"id": "3.2-conduite", "name": "Conduite de vapeur", "sub": "Champ de forage", "shape": "deck", "at": [-470, 60], "size": [4, 180], "h": 4, "play": "On marche dessus, à 4 m, au-dessus des gardes ; la vapeur couvre la chaleur du corps."},
@@ -245,7 +246,7 @@
    {"id": "5.3-camions", "name": "Usine de camions", "sub": "Usine de camions", "shape": "block", "at": [-130, 80], "size": [120, 60], "h": 16, "point": "transport", "who": "ouvriers (civils), un passeur", "play": "Suivre un camion jusqu’à sa livraison."},
    {"id": "5.3-centrale", "name": "Centrale électrique", "sub": "Centrale électrique", "shape": "block", "at": [70, 90], "size": [70, 50], "h": 20, "light": "windows", "point": "sabotage", "who": "techniciens (civils), gardes", "play": "Couper le courant de l’île."},
    {"id": "5.3-refroidissement", "name": "Tour de refroidissement", "sub": "Centrale électrique", "shape": "block", "at": [150, 90], "size": [40, 40], "h": 60},
-   {"id": "5.3-cheminee-grande", "name": "La Grande, cheminée de la centrale", "sub": "Centrale électrique", "shape": "stack", "at": [40, 150], "size": [30, 30], "h": 120, "light": "stack", "point": "viewpoint", "play": "120 m : grimpable au grappin, palier par palier."},
+   {"id": "5.3-cheminee-grande", "name": "La Grande, cheminée de la centrale", "sub": "Centrale électrique", "shape": "stack", "at": [160, 150], "size": [30, 30], "h": 120, "light": "stack", "point": "viewpoint", "play": "120 m : grimpable au grappin, palier par palier."},
    {"id": "5.3-cheminee-jumelle", "name": "La Jumelle, cheminée de la centrale", "sub": "Centrale électrique", "shape": "stack", "at": [100, 150], "size": [30, 30], "h": 120, "light": "stack"}
   ]},
   "5.4": {"island": "steelwater", "role": "generic", "summary": "Entrepôts sud : silos et hangars réfrigérés, l’atelier abandonné sous la Vieille (cheminée éteinte), le parc à camions, le lavage des citernes et le motel des routiers.", "props": ["camions-citernes", "fûts", "palettes"], "places": [
@@ -413,6 +414,7 @@
   "10.3": {"island": "shallows", "role": "empty", "summary": "Autour du cargo Meridian : le platier que la marée découvre, le campement des trafiquants d’armes, leurs caisses et leur canot.", "props": ["caisses étanches", "bouées", "cordages", "bâches"],
    "people": {"day": {"contrebandier": 2}, "night": {"contrebandier": 4}, "perCell": 0.4}, "places": [
    {"id": "10.3-cargo", "name": "Cargo Meridian", "sub": "Cargo échoué", "shape": "marker", "at": [0, 0], "size": [20, 20], "existing": true, "point": "viewpoint", "who": "trafiquants d’armes", "play": "Pont incliné, cales, salle des machines : la seule vraie hauteur du récif."},
+   {"id": "10.3-mats", "name": "Mâts du Meridian", "sub": "Épave du Meridian", "shape": "marker", "at": [-102, -47], "size": [62, 56], "existing": true, "play": "Le château et les mâts du cargo échoué, déjà bâtis par le lieu : d’en haut, le platier et le campement des trafiquants."},
    {"id": "10.3-cabine", "name": "Cabine du commandant", "sub": "Cargo échoué", "shape": "marker", "at": [30, -8], "size": [6, 6], "existing": true, "point": "lair", "play": "Repaire de l’île."},
    {"id": "10.3-platier", "name": "Platier du récif", "sub": "Cargo échoué", "shape": "pad", "at": [-320, 60], "size": [80, 50], "ground": "sand", "sea": true, "who": "crabes, oiseaux de mer"},
    {"id": "10.3-campement", "name": "Campement des trafiquants", "sub": "Cargo échoué", "shape": "rows", "at": [-320, 0], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "sand", "sea": true, "light": "campfire"},
@@ -431,7 +433,7 @@
    {"id": "11.1-cafes", "name": "Terrasses de cafés", "sub": "Port de plaisance", "shape": "scatter", "at": [0, -110], "size": [60, 12], "h": 1, "density": 0.3, "ground": "road", "light": "lanterns"},
    {"id": "11.1-village", "name": "Village blanc", "sub": "Village blanc", "shape": "rows", "at": [0, -40], "size": [136, 74], "h": 7, "cell": [10, 9], "lane": 4, "ground": "road", "light": "windows", "who": "habitants (civils), hommes de main de la famille", "play": "Toits-terrasses reliés ; ruelles trop étroites pour les véhicules."},
    {"id": "11.1-eglise", "name": "Église à coupole", "sub": "Village blanc", "shape": "block", "at": [100, -40], "size": [16, 22], "h": 14},
-   {"id": "11.1-campanile", "name": "Campanile", "sub": "Village blanc", "shape": "mast", "at": [100, -4], "size": [10, 10], "h": 22, "ground": "road", "light": "floodlit", "point": "viewpoint"},
+   {"id": "11.1-campanile", "name": "Campanile", "sub": "Village blanc", "shape": "mast", "at": [116, -40], "size": [10, 10], "h": 22, "ground": "road", "light": "floodlit", "point": "viewpoint"},
    {"id": "11.1-place", "name": "Place du marché", "sub": "Village blanc", "shape": "pad", "at": [0, 30], "size": [36, 30], "ground": "road", "light": "lamps"},
    {"id": "11.1-villa", "name": "Villa de la famille", "sub": "Villa de la famille", "shape": "block", "at": [-130, 60], "size": [26, 18], "h": 9, "light": "windows", "point": "prime", "who": "contrebandiers armés", "play": "Cible de prime ; cave à vin et bureau."},
    {"id": "11.1-villa-cour", "name": "Cour fortifiée de la villa", "sub": "Villa de la famille", "shape": "court", "at": [-130, 100], "size": [60, 44], "h": 4, "ground": "road", "light": "searchlight"}
@@ -500,6 +502,7 @@
   "13.2": {"island": "frost-isle", "role": "empty", "summary": "Autour de la station polaire : la crête de congères au vent, le mât anémométrique, le dépôt de carburant, le chenil des chiens de traîneau et l’abri de carottage.", "props": ["fûts", "traîneaux", "fanions"],
    "note": "Lot AC : tout se tient à plus de 400 m de l’ancre (hors du lieu nommé et de sa piste de motoneige).", "places": [
    {"id": "13.2-station", "name": "Station polaire", "sub": "Station", "shape": "marker", "at": [0, 0], "size": [8, 8], "existing": true, "play": "Dôme radar de 12 m et mât de 30 m : les seuls points hauts à des kilomètres."},
+   {"id": "13.2-dome", "name": "Dôme radar", "sub": "Station polaire", "shape": "marker", "at": [1, 106], "size": [64, 34], "existing": true, "play": "Le dôme radar de la station, déjà bâti par le lieu : d’en haut, les modules, le garage et la piste de motoneige."},
    {"id": "13.2-crete", "name": "Crête de congères", "sub": "Abords de la station", "shape": "mound", "at": [-430, -120], "size": [160, 36], "h": 10, "ground": "snow", "play": "Sous le vent de la station : l’affût d’où l’on compte les gardes."},
    {"id": "13.2-mat", "name": "Mât anémométrique", "sub": "Abords de la station", "shape": "mast", "at": [300, -330], "size": [8, 8], "h": 18, "ground": "snow", "light": "beacon-red", "point": "viewpoint", "play": "Vue sur les modules, le dôme et la piste de motoneige."},
    {"id": "13.2-cuves", "name": "Dépôt de carburant", "sub": "Abords de la station", "shape": "rows", "at": [420, 150], "size": [40, 20], "h": 4, "cell": [8, 8], "lane": 4, "ground": "snow", "light": "lamps"},
@@ -556,18 +559,18 @@
   ]},
   "BR.1": {"island": "breakwater", "name": "Les Brisants", "at": [8.16, 9.58], "role": "islet", "summary": "Deux rochers battus par la mer, une balise et une cache entre Eastbank et Steelwater.", "props": ["bouée", "chaîne", "bois flotté"], "places": [
    {"id": "BR.1-balise", "name": "Balise des Brisants", "sub": "Les Brisants", "shape": "mast", "at": [0, 0], "size": [8, 8], "h": 14, "ground": "rock", "light": "nav-white", "point": "viewpoint"},
-   {"id": "BR.1-rocher-nord", "name": "Rocher du nord", "sub": "Les Brisants", "shape": "mound", "at": [-20, -60], "size": [60, 40], "h": 6, "who": "oiseaux de mer, phoques", "play": "Passage à la nage."},
-   {"id": "BR.1-rocher-sud", "name": "Rocher du sud", "sub": "Les Brisants", "shape": "mound", "at": [30, 60], "size": [40, 30], "h": 4},
+   {"id": "BR.1-rocher-nord", "name": "Rocher du nord", "sub": "Les Brisants", "shape": "mound", "at": [-20, -60], "size": [60, 40], "h": 8, "who": "oiseaux de mer, phoques", "play": "Passage à la nage.", "plateau": 0.5, "tiers": 1, "ramp": 90},
+   {"id": "BR.1-rocher-sud", "name": "Rocher du sud", "sub": "Les Brisants", "shape": "mound", "at": [30, 60], "size": [40, 30], "h": 4, "plateau": 0.5, "tiers": 1, "ramp": 270, "stone": "rail"},
    {"id": "BR.1-cache", "name": "Cache des Brisants", "sub": "Les Brisants", "shape": "scatter", "at": [50, 0], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache"},
    {"id": "BR.1-phoques", "name": "Reposoir des phoques", "sub": "Les Brisants", "shape": "pad", "at": [-70, -110], "size": [16, 10], "ground": "rock", "point": "meat", "who": "phoques", "play": "Viande fraîche à mi-chemin de la nage ; les phoques plongent au premier bruit."},
-   {"id": "BR.1-epave", "name": "Épave du caseyeur", "sub": "Les Brisants", "shape": "block", "at": [244, 603], "size": [14, 5], "h": 2.5, "angle": 30, "sea": true, "play": "Une coque drossée sur les rochers : on y reprend souffle hors de vue des bateaux."}
+   {"id": "BR.1-epave", "name": "Épave du caseyeur", "sub": "Les Brisants", "shape": "hull", "at": [244, 603], "size": [18, 8], "h": 2.5, "angle": 0, "sea": true, "play": "Une coque drossée sur les rochers : on y reprend souffle hors de vue des bateaux.", "wreck": true, "ground": "rail"}
   ]},
   "GR.1": {"island": "gull-rock", "name": "Rocher aux Mouettes", "at": [10.21, 9.31], "role": "islet", "summary": "Un îlot nu : la cabane d’un pêcheur, sa cale et le feu de camp des contrebandiers.", "props": ["casiers", "filets", "fûts"],
    "people": {"day": {"pecheur": 1}, "night": {"contrebandier": 3}, "perCell": 0.3}, "places": [
    {"id": "GR.1-cabane", "name": "Cabane de pêcheur", "sub": "Rocher aux Mouettes", "shape": "block", "at": [0, 0], "size": [7, 5], "h": 3, "light": "windows"},
    {"id": "GR.1-feu", "name": "Feu de camp", "sub": "Rocher aux Mouettes", "shape": "pad", "at": [20, 20], "size": [10, 10], "ground": "sand", "light": "campfire", "point": "exchange", "who": "contrebandiers", "play": "Rendez-vous en canot."},
    {"id": "GR.1-sechoir", "name": "Séchoir à poisson", "sub": "Rocher aux Mouettes", "shape": "scatter", "at": [-20, 16], "size": [10, 6], "h": 2, "density": 0.4, "ground": "rock"},
-   {"id": "GR.1-rocher", "name": "Rocher des nids", "sub": "Rocher aux Mouettes", "shape": "mound", "at": [-40, -50], "size": [50, 36], "h": 8, "point": "viewpoint", "who": "mouettes, macareux", "play": "Du haut des nids, à 8 m : on compte les canots qui accostent la nuit sans être vu du feu."},
+   {"id": "GR.1-rocher", "name": "Rocher des nids", "sub": "Rocher aux Mouettes", "shape": "mound", "at": [-40, -50], "size": [50, 36], "h": 8, "point": "viewpoint", "who": "mouettes, macareux", "play": "Du haut des nids, à 8 m : on compte les canots qui accostent la nuit sans être vu du feu.", "plateau": 0.55, "tiers": 1, "crown": "snow", "ramp": 45},
    {"id": "GR.1-cale", "name": "Cale de mise à l’eau", "sub": "Rocher aux Mouettes", "shape": "deck", "at": [288, 288], "size": [20, 3], "angle": 45, "ground": "rail", "sea": true},
    {"id": "GR.1-casiers", "name": "Casiers des contrebandiers", "sub": "Rocher aux Mouettes", "shape": "scatter", "at": [70, -30], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache", "play": "Ce que les canots laissent entre deux rendez-vous."}
   ]},
@@ -578,14 +581,14 @@
    {"id": "CE.1-station", "name": "Station de prélèvement d’ARGOS", "sub": "Les Cendres", "shape": "rows", "at": [40, -40], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "rock", "light": "lamps", "point": "sabotage", "play": "Prélèvements d’ARGOS à voler ou à détruire."},
    {"id": "CE.1-capteurs", "name": "Mât des capteurs", "sub": "Les Cendres", "shape": "mast", "at": [70, -40], "size": [6, 6], "h": 6, "ground": "rock", "light": "beacon-red"},
    {"id": "CE.1-cache", "name": "Cache des Cendres", "sub": "Les Cendres", "shape": "scatter", "at": [-120, 0], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache"},
-   {"id": "CE.1-bouche", "name": "Bouche éteinte", "sub": "Les Cendres", "shape": "mound", "at": [-20, -120], "size": [36, 28], "h": 7, "ground": "rock", "point": "viewpoint", "play": "Du bord de la bouche, à 7 m : on compte les gardes de la station ; la roche chaude brouille le thermique des deux côtés."}
+   {"id": "CE.1-bouche", "name": "Bouche éteinte", "sub": "Les Cendres", "shape": "mound", "at": [-20, -120], "size": [36, 28], "h": 7, "ground": "rock", "point": "viewpoint", "play": "Du bord de la bouche, à 7 m : on compte les gardes de la station ; la roche chaude brouille le thermique des deux côtés.", "stone": "rail", "plateau": 0.75, "crater": 0.4, "tiers": 2, "ramp": 90}
   ]},
   "PE.1": {"island": "little-ember", "name": "Petite Ember", "at": [6.05, 7.45], "role": "islet", "summary": "Un cône éteint : le cratère repris par la végétation, la lèvre d’où l’on voit l’Ember, un cairn et un abri sous roche.", "props": ["blocs de basalte", "fougères", "nids"], "places": [
    {"id": "PE.1-cratere", "name": "Cratère envahi", "sub": "Petite Ember", "shape": "grove", "at": [0, 0], "size": [120, 120], "tree": "palm", "flora": "tree-fern", "density": 0.3, "ground": "jungle", "who": "chèvres sauvages, iguanes"},
    {"id": "PE.1-levre", "name": "Lèvre du cratère", "sub": "Petite Ember", "shape": "pad", "at": [0, -90], "size": [60, 12], "ground": "rock", "point": "viewpoint", "play": "Point de vue sur le volcan."},
    {"id": "PE.1-cairn", "name": "Cairn", "sub": "Petite Ember", "shape": "mound", "at": [50, -90], "size": [8, 8], "h": 3},
    {"id": "PE.1-abri", "name": "Abri sous roche", "sub": "Petite Ember", "shape": "marker", "at": [-80, 40], "size": [8, 8], "point": "lair", "play": "Repaire possible."},
-   {"id": "PE.1-aiguille", "name": "Aiguille de basalte", "sub": "Petite Ember", "shape": "mound", "at": [110, 30], "size": [20, 16], "h": 9, "ground": "rock", "point": "viewpoint", "play": "Du haut de l’aiguille, à 9 m : le Vieux Port, la passe et les caseyeurs qui la prennent."},
+   {"id": "PE.1-aiguille", "name": "Aiguille de basalte", "sub": "Petite Ember", "shape": "mound", "at": [110, 30], "size": [20, 16], "h": 9, "ground": "rock", "point": "viewpoint", "play": "Du haut de l’aiguille, à 9 m : le Vieux Port, la passe et les caseyeurs qui la prennent.", "stone": "rail", "plateau": 0.5, "tiers": 1, "ramp": 180},
    {"id": "PE.1-sente", "name": "Sente des chèvres", "sub": "Petite Ember", "shape": "pad", "at": [-100, -40], "size": [24, 6], "angle": 45, "ground": "rock", "point": "meat", "who": "chèvres sauvages", "play": "Viande fraîche : les chèvres y passent à l’aube et au soir."}
   ]}
  },
