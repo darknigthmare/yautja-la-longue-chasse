@@ -165,6 +165,19 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
   const campaignAvatar = Boolean(personal?.selected && personal.available);
   const playerAvailable = campaignAvatar || isPitDlcFighterAvailable(playerId);
   const opponentAvailable = eventOnly || isPitDlcFighterAvailable(opponentId);
+  // A character's documented setting and the sector that earns a challenge
+  // are separate choices. The campaign avatar cannot earn an exhibition reward.
+  const playerPack = getPitDlcPack(playerId);
+  const opponentPack = getPitDlcPack(opponentId);
+  const challengeSectors = mode === "cpu" && !imposed && !eventOnly && !campaignAvatar
+    && playerAvailable && opponentAvailable && playerPack?.role !== "boss"
+    ? [playerPack?.role === "fighter" ? playerPack : null, opponentPack?.role === "boss" ? opponentPack : null]
+      .flatMap(pack => pack ? pack.stageIds.flatMap(key => {
+        const id = key as PitArenaId;
+        return PIT_ARENA_IDS.includes(id) && isPitDlcArenaAvailable(id) && getPitDlcStagePack(id)?.id === pack.id
+          ? [{ id, pack }] : [];
+      }) : [])
+    : [];
   const stageReady = arenaAvailable && preview?.id === arenaId && preview.status === "ready" && !props.stageAssetsPending;
   const dlcBlockReason = getPitDlcBlockReason(pitFightersRequiringPacksV147(eventOnly ? [playerId] : [playerId, opponentId], campaignAvatar), [arenaId]);
   const installedPacks = Object.values(dlc.packs).filter(pack => pack.status === "installed").length;
@@ -387,6 +400,15 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
         {characterStage.sourceStatus === "primary-limited" && "Sources primaires limitées · "}{characterStage.reason}
         {recommendedStage && !imposed && <button type="button" data-pit-recommended-stage={recommendedStage} disabled={locked || !isPitDlcArenaAvailable(recommendedStage) || arenaId === recommendedStage} onClick={() => { setStageFamily("all"); setStageWork("all"); chooseArena(recommendedStage); }}>Décor associé à {PIT_FIGHTERS[playerId].name} : {PIT_ARENAS[recommendedStage].name}</button>}
       </p>}
+      {challengeSectors.length > 0 && <div className={styles.referenceNote} role="group" aria-label="Secteurs de défi">
+        <strong>Secteurs de défi</strong>
+        {challengeSectors.map(({id, pack}) => <button key={id} type="button" data-pit-pack-sector={id}
+          aria-pressed={arenaId === id} disabled={locked || arenaId === id}
+          onClick={() => { setStageFamily("all"); setStageWork("all"); chooseArena(id); }}>
+          {pack.role === "boss" ? "Affronter " : "Combattre avec "}{PIT_FIGHTERS[pack.role === "boss" ? opponentId : playerId].name} · {PIT_ARENAS[id].name}
+          {arenaId === id ? " · sélectionné" : ""}
+        </button>)}
+      </div>}
       </section>
       <section className={styles.stageBrowser} aria-label="Catalogue des arènes">
       <div className={styles.stageFilters} aria-label="Filtres des stages">

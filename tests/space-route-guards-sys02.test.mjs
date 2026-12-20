@@ -10,6 +10,11 @@ import {
 } from "./helpers/chronology-campaign-v8.mjs";
 import { createEarnedRescueCampaignR1E, createSpaceRescueCampaignFixtureR1E } from "./helpers/space-rescue-intervention-fixture-r1ef.mjs";
 
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
+import { createRescuePlayerJourneyR1EE } from "./helpers/space-rescue-player-campaign-r1ee.mjs";
+
 const qa = homeworldSceneSsrV78();
 const api = chronologyCampaignApiV8(qa);
 const resume = session => chronologyCampaignSessionV8(api, null, { storage: session.storage, resume: true });
@@ -129,4 +134,52 @@ test("SYS02-R1-QA-043 · la navigatrice ne tient pas le conseil depuis le cotre"
     f.actSortie("safe-return-step");
   }
   check(f.reload(), false);
+});
+
+test("SYS02-R1-QA-108 · la Fosse et la Réserve vérifient la présence au moment d’ouvrir la scène", () => {
+  const path = "app/game/GameClient.tsx";
+  const source = ts.createSourceFile(path, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const effects = [];
+  function visit(node) {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === "useEffect" &&
+        node.arguments[0]?.getText(source).includes("menuModeStartedRefV81.current")) {
+      effects.push(node.arguments[0]);
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  assert.equal(effects.length, 1, "effet de menu du client");
+  const code = ts.transpileModule("const effect = (" + effects[0].getText(source) + "); effect();", {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText;
+  const menu = qa.load("app/game/systems/mainMenuModesV81.ts");
+  const { activeSpaceRescuePresenceR1EF } = qa.load("app/game/systems/spaceRescuePresenceR1EF.ts");
+  const j = createRescuePlayerJourneyR1EE(qa);
+  const intervention = j.propose(j.open, sortie("intervention-start"));
+  assert.deepEqual(menu.mainMenuModeAccessV81(j.base), { "the-pit": true, "game-reserve": true });
+  assert.ok(activeSpaceRescuePresenceR1EF(intervention)?.interventionActive);
+  const transfer = [j.transfer[4], j.transfer[6], j.inbound, j.atClan, j.reception1];
+  for (const save of transfer) assert.ok(j.read(save).activeTransfer);
+  assert.ok(j.read(j.received).clanArrival);
+  for (const menuMode of ["the-pit", "game-reserve"]) {
+    for (const save of [j.base, intervention, ...transfer, j.received]) {
+      const saveRef = { current: j.base }, before = structuredClone(save);
+      const pending = [], opened = [], messages = [];
+      runInNewContext(code, {
+        ...menu, saveRef, hydrated: true, entry: { menuMode }, archiveRecoveryIssue: null,
+        menuModeStartedRefV81: { current: false }, sessionAliveRef: { current: true },
+        window: { setTimeout: fn => pending.push(fn) }, setToast: value => messages.push(value),
+        openPit: () => opened.push("the-pit"), openGameReserveV66: () => opened.push("game-reserve"),
+      });
+      assert.equal(pending.length, 1);
+      assert.deepEqual(opened, []);
+      // A rescue can begin between hydration and the deferred menu request.
+      saveRef.current = save;
+      pending[0]();
+      pending[0]();
+      assert.deepEqual(opened, save === j.base ? [menuMode] : []);
+      assert.equal(messages.length, save === j.base ? 0 : 1);
+      assert.deepEqual(saveRef.current, before);
+    }
+  }
 });

@@ -4157,8 +4157,8 @@ function PitDuelScreen({
               onFighterChange={selected => {
                 if (!isPitDlcFighterAvailable(selected) || !canPitFighterEnterMode(selected, mode)) return;
                 setLeftId(selected); setLeftVariantId(null); setPersonalSelectedV147(false);
-                if (selected === rightId) setRightId(defaultPitOpponent(selected));
-                selectionFlowRef.current?.reset(); closeSelectionOptions();
+                if (selected === rightId) { setRightId(defaultPitOpponent(selected)); setRightVariantId(null); }
+                selectionFlowRef.current?.reset(selected); closeSelectionOptions();
               }}
               onStageChange={selected => { if (isPitDlcArenaAvailable(selected)) { chooseArenaWithJourney(selected); selectionFlowRef.current?.reset(); closeSelectionOptions(); } }}
             />}
