@@ -2075,7 +2075,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           const out = islesRoomModeHitV1(roomModeId, resolveIslesHunterHitV1(pvp, pvpRules, roomCombat, {attacker: {id: message.from, badBlood: false, sanctuary: false, health: 1},
             target: {id: hunterId, badBlood: bible?.badBlood.status==="bad-blood", sanctuary: false, health: living.health}, damage: message.damage, timeSeconds: seconds}), living.health, roomModesRules);
           pvp = out.state;
-          if (out.damage > 0) { living.health -= out.damage; living.hurtAt = seconds; note("Touché par " + (hunters.find(item => item.id === message.from)?.name ?? "un chasseur") + (out.reason === "duel" ? " (duel)." : " (tir ami).")); }
+          if (out.damage > 0) { living.health -= recordIslesDamageV1(damageLedger, "chasseur", out.damage); living.hurtAt = seconds; note("Touché par " + (hunters.find(item => item.id === message.from)?.name ?? "un chasseur") + (out.reason === "duel" ? " (duel)." : " (tir ami).")); }
         } else if (message.type === "roomMode") {
           const next = setIslesRoomModeV1(roomModeId, {from: message.from, eldest: eldestId, mode: message.mode}, roomModesRules);
           if (next !== roomModeId) note("Mode de la salle : " + roomModesRules.modes[next].label + ". " + roomModesRules.modes[next].rule);
@@ -3661,7 +3661,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               groundY: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z)), release: true}).fall : null;
             const to = landing(actor.x + 4, actor.z + 4);
             actor = createIslesActorV1(map, to.x, to.z, cloak); living.riding = null; cling = null;
-            if (released?.damage) { living.health -= released.damage; living.hurtAt = seconds; rideNote("Saut du véhicule en marche : − " + released.damage); }
+            if (released?.damage) { living.health -= recordIslesDamageV1(damageLedger, "chute", released.damage, "vehicule"); living.hurtAt = seconds; rideNote("Saut du véhicule en marche : − " + released.damage); }
           } else if (!passDoorway()) {
             // A doorway (4 m) comes before a vehicle (reached from its whole length): an entrance often stands by a stop.
             // At the start of a trial of the Bible suite (its G hint shown last frame), G starts the trial: a passing vehicle does not take it.
@@ -3713,7 +3713,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             cling = null; living.riding = null;
             const to = landing(gripped.position.x, gripped.position.z);
             actor = createIslesActorV1(map, to.x, to.z, cloak);
-            if (gripped.fall?.damage) { living.health -= gripped.fall.damage; living.hurtAt = seconds; rideNote("Chute : − " + gripped.fall.damage); }
+            if (gripped.fall?.damage) { living.health -= recordIslesDamageV1(damageLedger, "chute", gripped.fall.damage, "prise"); living.hurtAt = seconds; rideNote("Chute : − " + gripped.fall.damage); }
           }
           if (input.cloak) actor = {...actor, cloaked: !actor.cloaked && actor.cloakEnergy >= cloak.minToEngage};
           const energy = actor.cloaked ? actor.cloakEnergy - cloak.drainPerSecond * w.cloakDrain * dt : Math.min(cloak.capacity, actor.cloakEnergy + cloak.regenPerSecond * dt);
@@ -3746,7 +3746,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           swim = swum.state; swimFactor = swum.speedFactor; swimExposure = actor.swimming ? swum.exposure : 1;
           for (const event of swum.events) if (event === "dived" || event === "surfaced") rideNote(event === "dived" ? "Le chasseur plonge : sous l’eau, les humains le voient à peine." : "Le chasseur refait surface.");
           for (const event of swum.events) if (event === "tired" || event === "exhausted" || event === "drowning") rideNote(event === "tired" ? "La nage épuise le chasseur." : event === "exhausted" ? "À bout de forces dans l’eau : regagnez la rive." : "Le chasseur se noie.");
-          if (swum.damage > 0 && living.deadFor <= 0) { living.health -= swum.damage; living.hurtAt = seconds; }
+          if (swum.damage > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "eau", swum.damage); living.hurtAt = seconds; }
         }
         // Rain, storms and ash make the cloak shimmer: it is seen from further away.
         const cloakSight = w.cloakFlicker ? livingJson.weatherRules.cloakFlickerSight : 1;
@@ -3754,7 +3754,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const h = {...livingJson.hunter,health:armor.maxHealth}, note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         // Lava bombs of an eruption around the summit.
         const lava = living.deadFor <= 0 && !living.riding ? islesEventHazardDamageV1(living.events, zoneAt, actor, worldClock.worldSeconds(seconds), worldClock.worldSeconds(seconds + dt), seed) : 0;
-        if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); suiteShake = islesSuiteShakeExplosionV1(suiteShake, shakeRules, "lava", 0, suiteShakeSetting()); }
+        if (lava > 0) { living.health -= recordIslesDamageV1(damageLedger, "evenement", lava, "lave"); living.hurtAt = seconds; note("Bombe de lave : − " + lava); suiteShake = islesSuiteShakeExplosionV1(suiteShake, shakeRules, "lava", 0, suiteShakeSetting()); }
         const fired = arsenal.events.includes("plasma");
         if (fired) living.plasmaAt = seconds;
         // Lot F (IA3): an incident leaves its mark on the zone where it took place, for some game days.
@@ -3857,7 +3857,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
-          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId); living.hurtAt = seconds;} }
+          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= recordIslesDamageV1(damageLedger,"bete",hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId),living.fauna.animals.find(animal=>animal.id===event.animalId)?.species??"inconnue"); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
           if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note(islesScentNoteV2(ISLES_FAUNA_SENSES_V2.scentReaction, islesVieLabelV1(vieRules, event.species), event.outcome)); }
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
@@ -3909,7 +3909,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (grille) { const rung = grille.alarm(living.people, peopleRules, seconds); living.people = rung.people; if (rung.text) note(rung.text); }
         spent("people", peopleFrom);
         for (const event of lived.events) {
-          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by); living.hurtAt = seconds;} }
+          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= recordIslesDamageV1(damageLedger,"humain",hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by),living.people.people.find(person=>person.id===event.by)?.type??"inconnu"); living.hurtAt = seconds;} }
           if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; zoneIncident("signalement", actor.x, actor.z);
             if (islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, "appel", worldHour() * 60, peopleRules.alert.max).state; }
           if (islesBibleSuiteSpottedV1([event])) suiteSpotted = true;
@@ -4089,7 +4089,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               const struck=islesInfestationStrikeV1(infestation,impact.targetId,impact.amount,{weaponId:impact.weapon,contact:impact.melee?"blade":impact.contact??"projectile",
                 distance:target?Math.hypot(target.x-actor.x,target.z-actor.z):10,armorId:hunter.loadout.armorId});
               infestationRoom?.strike(impact.targetId,impact.amount,{weapon:impact.weapon,contact:impact.melee?"blade":"projectile",distance:0},struck.events);
-              if(struck.hunterDamage>0){living.health-=struck.hunterDamage;living.hurtAt=seconds;}
+              if(struck.hunterDamage>0){living.health-=recordIslesDamageV1(damageLedger,"infestation",struck.hunterDamage,"sang acide");living.hurtAt=seconds;}
               if(struck.message)note(struck.message);
               confirmWeaponContact(impact,target?.health??0,struck.dealt>0);
             }
@@ -4292,7 +4292,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               hits: [...(sameBoss ? bossHits : []), ...qaMaraHits.splice(0)], lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
               canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt, gift);
             grayMara = out.state; living.boss = out.state.boss;
-            if (out.hunterDamage > 0) { living.health -= receiveHunterHitV3(out.hunterDamage, "boss"); living.hurtAt = seconds; }
+            if (out.hunterDamage > 0) { living.health -= recordIslesDamageV1(damageLedger, "boss", receiveHunterHitV3(out.hunterDamage, "boss"), b.boss); living.hurtAt = seconds; }
             for (const event of out.events) {
               if (event.type === "phase") note(grayCampaign.mara.boss.label + " · " + event.label + (event.text ? " : " + event.text : ""));
               else if (event.type === "line") note(event.speaker + " : « " + event.text + " »");
@@ -4339,7 +4339,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                 }}
               if (out.hunterDamage > 0) {
                 const directed=out.events.reduce((sum,event)=>sum+(event.type==="attack"&&event.hit?event.damage:0),0);
-                living.health-=recordIslesDamageV1(damageLedger,"boss",hudHitV1(receiveHunterHitV3(directed,"boss"),"boss")+hudHitV1(receiveHunterHitV3(Math.max(0,out.hunterDamage-directed),undefined),undefined));
+                living.health-=recordIslesDamageV1(damageLedger,"boss",hudHitV1(receiveHunterHitV3(directed,"boss"),"boss")+hudHitV1(receiveHunterHitV3(Math.max(0,out.hunterDamage-directed),undefined),undefined),b.boss);
                 living.hurtAt = seconds;
               }
               for (const event of out.events) {
@@ -4379,7 +4379,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if (event.type === "bite") note("Un requin mord · − " + event.damage);
             else bibleEvents.push(event);
           }
-          if (moved.hunterDamage > 0 && living.deadFor <= 0) { living.health -= receiveHunterHitV3(moved.hunterDamage, undefined); living.hurtAt = seconds; }
+          if (moved.hunterDamage > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "bete", receiveHunterHitV3(moved.hunterDamage, undefined), "acteur annexe"); living.hurtAt = seconds; }
         }
         // The beasts of the quarantine (islesGrayhavenBeastV1): those of the day, from their dens; at night they prowl, smell a
         // contaminated hunter through his camouflage, stalk, charge and maul; at dawn they go back. Never the Restés.
@@ -4393,7 +4393,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const mine = blows.filter(blow => blow.id === beast.id);
             const out = stepIslesGrayhavenBeastV1(grayBeastRules, beast, {hunter: {x: actor.x, z: actor.z, cloaked: actor.cloaked, moving: movingBeast}, contamination: contam.gauge, night: nightBeast,
               hits: mine.map(blow => blow.damage), canStand: (x, z) => { const [tx, tz] = tileAtV1(map, x, z); return isWalkableV1(map, tx, tz) && kindAtV1(map, tx, tz) !== "water"; }}, dt);
-            if (out.hunterDamage > 0 && living.deadFor <= 0) { living.health -= receiveHunterHitV3(out.hunterDamage, "graybeast:" + beast.id); living.hurtAt = seconds; }
+            if (out.hunterDamage > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "bete", receiveHunterHitV3(out.hunterDamage, "graybeast:" + beast.id), grayBeastRules.species); living.hurtAt = seconds; }
             for (const event of out.events) {
               if (event.type === "mode" && event.text) note(event.text);
               else if (event.type === "rage") note(event.text);
@@ -4665,7 +4665,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             dt: bibleDt, worn: maskWorn ? ["biomask"] : [], hunter: actor, zoneAt, interact: gFree, interactHeld: held("KeyG") && !living.riding, day: Math.floor(worldHour() / 24), flags});
           contam = exposed.state;
           for (const event of exposed.events) eventLog(event.text);
-          if (exposed.healthLoss > 0 && living.deadFor <= 0) { living.health -= exposed.healthLoss; living.hurtAt = seconds; }
+          if (exposed.healthLoss > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "evenement", exposed.healthLoss, "contamination"); living.hurtAt = seconds; }
           if (exposed.cloakDown && actor.cloaked) { actor = {...actor, cloaked: false}; }
           grayScrambled = exposed.biomaskScrambled; grayBlind = exposed.cloakDown && exposed.biomaskScrambled;
           // After a failure (the hunter fell, or the bracelet burnt him), the mission goes on from its step once he stands again;
@@ -4850,7 +4850,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             honor: worldProfile.honor, badBlood: !!bible && islesBibleViewV1(bible, {nowMs: 0, worldSeconds}).standing.badBlood, reputation: level, visited: suiteVisited,
             discoveredLairs: worldProfile.lairs, openIslands: suiteOpenIslands(),
             missionsDone: worldProfile.missions, storyFlags, graySentence: gray.sentence === "erase" || gray.sentence === "keep" ? gray.sentence : null, grayTraces: gray.traces,
-            kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree && gTrial, holding: held("KeyG"),
+            kills: suiteKills.splice(0), effects: suiteEffects, interact: gFree && gTrial, trialOffered: gTrial, holding: held("KeyG"),
             attacked: suiteAttacked, spotted: suiteSpotted, civilHurt: suiteCivil, vehiclesDestroyed: suiteVehicles.splice(0),
             hurt: suiteHurt, seenByRestes, restesHurt: suiteRestesHurt, rescued: suiteRescued,
             prey: suitePrey, markedPreyId, canStand: (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)), quality: suiteQuality, world: suiteWorld, freeHunt: !living.mission.id,
@@ -4937,7 +4937,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             living.boss = createIslesBossV1(bossRules, o.bossStart.id, {x: o.bossStart.x, y: heightAtV1(map, ...tileAtV1(map, o.bossStart.x, o.bossStart.z)), z: o.bossStart.z}, seed ^ 0x5e1e6e);
             suiteBossIds.add(o.bossStart.id); bossStatusIncarnation++;
           }
-          if (o.hunterDamage > 0 && living.deadFor <= 0) { living.health -= o.hunterDamage; living.hurtAt = seconds; }
+          if (o.hunterDamage > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "suite", o.hunterDamage); living.hurtAt = seconds; }
           if (o.heal > 0) living.health = Math.max(living.health, armor.maxHealth * Math.min(1, o.heal));
           if (o.recharge) suiteRecharge();
           if (o.nihonOpen) note("Le ferry de Calder à Nihon reprend la mer : Nihon est ouverte.");
@@ -5079,7 +5079,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           infestationRoomFrame = frame;
           const roomTick = infestationRoom.tick(frame);
           infestationRoomHost = roomTick.host;
-          if (roomTick.hurt > 0 && living.deadFor <= 0 && living.health > 0) { living.health -= receiveHunterHitV3(roomTick.hurt, undefined); living.hurtAt = seconds; }
+          if (roomTick.hurt > 0 && living.deadFor <= 0 && living.health > 0) { living.health -= recordIslesDamageV1(damageLedger, "infestation", receiveHunterHitV3(roomTick.hurt, undefined), "salle"); living.hurtAt = seconds; }
           for (const line of roomTick.notes) note(line);
           if (roomTick.granted) { const to = landing(roomTick.granted.x, roomTick.granted.z); actor = createIslesActorV1(map, to.x, to.z, cloak); infestationLedAt = {x: actor.x, z: actor.z}; }
           if (roomTick.revoked) infestationLedAt = null;
@@ -5126,7 +5126,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           watchInfestation(infestation);
           // The tracker's pulse is paid from the cloak's energy.
           if (out.trackerEnergy) { actor = {...actor, cloakEnergy: Math.max(0, actor.cloakEnergy - out.trackerEnergy)}; equipment.energy = actor.cloakEnergy; }
-          if (out.hunterDamage > 0 && alive) { living.health -= receiveHunterHitV3(out.hunterDamage, undefined); living.hurtAt = seconds; }
+          if (out.hunterDamage > 0 && alive) { living.health -= recordIslesDamageV1(damageLedger, "infestation", receiveHunterHitV3(out.hunterDamage, undefined)); living.hurtAt = seconds; }
           for (const gone of out.removed) {
             if (gone.person) { living.people = islesPeopleRemoteDeathV1(living.people, gone.id); continue; }
             // A nest of the free hunt counts its kills in the populations of the archipelago; the mode apart never does.

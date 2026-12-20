@@ -43,6 +43,27 @@ export function islesLevelDesignPlayInputsV1(): IslesLevelDesignInputsV1 {
     missions: [missionsJson, missionsIlesJson], underground: [interiorsJson, cavesJson, metroJson]} as unknown as IslesLevelDesignInputsV1;
 }
 
+/**
+ * ISLES-LOT-AP: the land of every zone whose grid is placed in play. The fifteen islands, then every other land a point of
+ * the grid stands on (the islets lot AN adds to `points` through `ilots` of islesLevelDesignPlayV1.json), each with all
+ * its zones (islesLevelDesignZonesV1). Before this lot the fifteen islands only were listed: on an islet the map had no
+ * plan and no marks, though its perches were points of the grid. A land without any point keeps no plan.
+ */
+export function islesLevelDesignPlayLandOfZoneV1(inputs: IslesLevelDesignInputsV1, points: readonly Pick<IslesLevelDesignPlayPointV1, "island">[]): Map<string, string> {
+  const lands = islesLevelDesignIslandsV1(inputs.source).map(island => island.id), out = new Map<string, string>();
+  for (const point of points) if (!lands.includes(point.island)) lands.push(point.island);
+  for (const land of lands) for (const zone of islesLevelDesignZonesV1(inputs, land)) if (!out.has(zone.id)) out.set(zone.id, land);
+  return out;
+}
+
+/** ISLES-LOT-AP: the land under a point of the world: the land (`lands`, islesLevelDesignPlayLandOfZoneV1) of the zone whose
+ * anchor is nearest. Null when that zone belongs to no land of the grid, or when the world has no anchor. */
+export function islesLevelDesignPlayLandAtV1(sites: readonly IslesLevelDesignPlaySiteV1[], lands: ReadonlyMap<string, string>, x: number, z: number): string | null {
+  let best = Infinity, zone: string | null = null;
+  for (const site of sites) { const d = Math.hypot(site.x - x, site.z - z); if (d < best) { best = d; zone = site.id; } }
+  return zone === null ? null : lands.get(zone) ?? null;
+}
+
 /** What the mode gives at each step. `heightAt` and `propAt` read a tile (tile coordinates). */
 export interface IslesLevelDesignPlayHostStepV1 {
   actor: {x: number; y: number; z: number; grounded: boolean; swimming: boolean};
@@ -81,7 +102,8 @@ export interface IslesLevelDesignPlayHostV1 {
   marques(x: number, z: number): {x: number; z: number; label: string; tone: "site" | "lair"}[];
   /** Lot AM: the plan of the island under the hunter for the map (islesLevelDesignPlayMapV1): the marks he knows, laid out.
    * `maskWorn`: the worn Bio-mask reads the alarm it announces and the traversal he is on; they then stay on the plan
-   * (`connaissance.memoire`). Null inside a place or underground, and away from every island. The same object is returned
+   * (`connaissance.memoire`). Null inside a place or underground, and away from every land of the grid (lot AP: the islets
+   * whose grid is placed are such lands). The same object is returned
    * while nothing changed (island, readings, sabotages, night, hunter within `cadre.pasChasseurMetres`). */
   carte(maskWorn: boolean): IslesLevelDesignPlayMapPlanV1 | null;
   /** What the grid reads here and the memory (QA and tests). */
@@ -92,8 +114,8 @@ export interface IslesLevelDesignPlayHostV1 {
 export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesignPlaySiteV1[]): IslesLevelDesignPlayHostV1 {
   const rules = ISLES_LEVEL_DESIGN_PLAY_RULES_V1, inputs = islesLevelDesignPlayInputsV1();
   const points = islesLevelDesignPlayPointsV1(rules, GRID, inputs, {sites, places: (bibleWorldJson as unknown as {zones: IslesLevelDesignPlayWorldV1["places"]}).zones, travel: TRAVEL});
-  const islandOfZone = new Map<string, string>();
-  for (const island of islesLevelDesignIslandsV1(inputs.source)) for (const zone of islesLevelDesignZonesV1(inputs, island.id)) islandOfZone.set(zone.id, island.id);
+  // ISLES-LOT-AP: the islets whose grid is placed (lot AN) are lands of the plan and of the marks like the fifteen islands.
+  const islandOfZone = islesLevelDesignPlayLandOfZoneV1(inputs, points);
   const lairNames = new Map(TRAVEL.lairs.map(lair => [lair.id, lair.name]));
   const none: IslesLevelDesignPlayHereV1 = {perchoir: null, traversee: null, alarme: null, extraction: null};
   let state = createIslesLevelDesignPlayV1(), here = none, alert = 0, at = {x: 0, z: 0};
@@ -104,11 +126,7 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
   const mapRules = ISLES_LEVEL_DESIGN_PLAY_MAP_RULES_V1;
   let lues: ReadonlySet<string> = new Set<string>(), inside = false, nuit = false, sabotages: readonly string[] = [];
   let planKey = "", plan: IslesLevelDesignPlayMapPlanV1 | null = null;
-  const islandAt = (x: number, z: number): string | null => {
-    let best = Infinity, zone: string | null = null;
-    for (const site of sites) { const d = Math.hypot(site.x - x, site.z - z); if (d < best) { best = d; zone = site.id; } }
-    return zone === null ? null : islandOfZone.get(zone) ?? null;
-  };
+  const islandAt = (x: number, z: number): string | null => islesLevelDesignPlayLandAtV1(sites, islandOfZone, x, z);
   return {
     points,
     step(input) {
@@ -144,9 +162,7 @@ export function createIslesLevelDesignPlayHostV1(sites: readonly IslesLevelDesig
       lairName: id => lairNames.get(id) ?? id, vaisseau: vaisseau && {...vaisseau, aPorteeMetres: TRAVEL.call.boardMeters}}),
     toucheVaisseau: vaisseau => islesLevelDesignPlayShipKeyV1(rules, vaisseau && {...vaisseau, aPorteeMetres: TRAVEL.call.boardMeters}),
     marques(x, z) {
-      let best = Infinity, zone: string | null = null;
-      for (const site of sites) { const d = Math.hypot(site.x - x, site.z - z); if (d < best) { best = d; zone = site.id; } }
-      const island = zone === null ? null : islandOfZone.get(zone) ?? null;
+      const island = islandAt(x, z);
       if (island !== marksIsland) { marksIsland = island; marks = islesLevelDesignPlayMarksV1(points, island); }
       return marks;
     },

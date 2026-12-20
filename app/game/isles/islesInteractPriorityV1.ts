@@ -22,7 +22,9 @@ export interface IslesInteractPriorityRulesV1 {
   ambientYields: {vehicle: boolean; trial: boolean};
   /** Whether a trial of the suite may be offered and started while a boss of a mission fights or waits for its choice. */
   trialDuringBossFight: boolean;
-  /** The sources the ledger of received damage tells apart; the last one takes whatever is not named. */
+  /** The sources the ledger of received damage tells apart; the last one takes whatever is not named. Lot AP: every loss
+   * of health of the mode is recorded under one of them (beasts, people, other hunters, falls, water, infestation, events
+   * of the archipelago, the Bible suite). */
   damageSources: string[];
 }
 
@@ -87,20 +89,23 @@ export function islesBossChoiceCarriedAwayV1(carried: boolean, away: number, lea
   return carried && away >= leaveMeters;
 }
 
-/** The damage the hunter received, by source, since the ledger was made. */
-export interface IslesDamageLedgerV1 { total: number; by: Record<string, number>; }
+/** The damage the hunter received, by source, since the ledger was made. `detail` (lot AP): under « source:who » (the
+ * species of a beast, the type of a person, the id of a boss…), the health lost to it and the number of blows. */
+export interface IslesDamageLedgerV1 { total: number; by: Record<string, number>; detail: Record<string, {amount: number; hits: number}>; }
 
 /** An empty ledger with the sources of the rules. */
 export function createIslesDamageLedgerV1(rules: Pick<IslesInteractPriorityRulesV1, "damageSources">): IslesDamageLedgerV1 {
-  return {total: 0, by: Object.fromEntries(rules.damageSources.map(source => [source, 0]))};
+  return {total: 0, by: Object.fromEntries(rules.damageSources.map(source => [source, 0])), detail: {}};
 }
 
 /** Adds `amount` (health really lost) to `source`; an unknown source goes to the last one of the rules. Mutates the ledger
- * (it is a counter of the mode, read by the recipes) and returns `amount` unchanged so that the call can wrap a value. */
-export function recordIslesDamageV1(ledger: IslesDamageLedgerV1, source: string, amount: number): number {
+ * (it is a counter of the mode, read by the recipes) and returns `amount` unchanged so that the call can wrap a value.
+ * `who` (lot AP): who of that source struck (a species, a type of person, a boss); kept under `detail`. */
+export function recordIslesDamageV1(ledger: IslesDamageLedgerV1, source: string, amount: number, who?: string): number {
   if (!(amount > 0)) return amount;
   const names = Object.keys(ledger.by), key = source in ledger.by ? source : names[names.length - 1] ?? source;
   ledger.by[key] = (ledger.by[key] ?? 0) + amount; ledger.total += amount;
+  if (who) { const line = ledger.detail[key + ":" + who] ??= {amount: 0, hits: 0}; line.amount += amount; line.hits += 1; }
   return amount;
 }
 

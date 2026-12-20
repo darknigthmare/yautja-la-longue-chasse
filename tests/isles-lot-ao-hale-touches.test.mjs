@@ -144,7 +144,8 @@ test('registre des dégâts reçus : par source, le reste attribué à la derni�
   const ledger = F.createIslesDamageLedgerV1(RULES), rest = RULES.damageSources.at(-1);
   assert.equal(F.recordIslesDamageV1(ledger, 'boss', 28), 28);
   F.recordIslesDamageV1(ledger, 'froid', 4); F.recordIslesDamageV1(ledger, 'froid', 0); F.recordIslesDamageV1(ledger, 'inconnue', 8);
-  assert.deepEqual(ledger.by, {boss: 28, froid: 4, [rest]: 8}); assert.equal(ledger.total, 40);
+  // Lot AP : le registre nomme plus de sources ; celles que rien n'a touchées restent à zéro.
+  assert.deepEqual(Object.fromEntries(Object.entries(ledger.by).filter(([, amount]) => amount > 0)), {boss: 28, froid: 4, [rest]: 8}); assert.equal(ledger.total, 40);
   const shares = F.islesDamageSharesV1(ledger, 100);
   assert.equal(shares.boss.amount, 28); assert.equal(shares[rest].amount, 68);
   assert.ok(Math.abs(Object.values(shares).reduce((sum, item) => sum + item.share, 0) - 1) < 1e-9);
@@ -153,7 +154,7 @@ test('registre des dégâts reçus : par source, le reste attribué à la derni�
 
 test('branchement dans le mode : le véhicule cède à la mission, l’épreuve au combat, le relèvement ne choisit pas', () => {
   assert.match(MODE, /islesInteractAmbientV1\(interactPriorityRules, gClaim, gBossFight\)\.vehicle \? undefined : living\.vehicles\.find/);
-  assert.match(MODE, /interact: gFree && gTrial, holding: held\("KeyG"\)/);
+  assert.match(MODE, /interact: gFree && gTrial, (trialOffered: gTrial, )?holding: held\("KeyG"\)/);
   assert.match(MODE, /if \(living\.boss\?\.status === "awaitingChoice"\) bossChoiceCarriedAway = true;/);
   assert.match(MODE, /carriedAway: \(bossChoiceCarriedAway = islesBossChoiceCarriedAwayV1\(/);
   assert.match(MODE, /b\.status === "awaitingChoice" && gFree && !bossChoiceCarriedAway/);
