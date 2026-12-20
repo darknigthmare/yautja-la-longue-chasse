@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9337,
-  "bytes": 3621327308,
+  "bytes": 3621332129,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -9745,8 +9745,8 @@
     },
     {
       "path": "app/game/isles/islesMovementV1.ts",
-      "bytes": 9819,
-      "sha256": "f0be0a6b6e6b824c23d6f7176f627f00665fc36be52842539fbf5d1b30fcacdb"
+      "bytes": 10256,
+      "sha256": "431a780cff20490bd8fd251bacbf0fe81ccefebfc2743cf507c38ff27c9372fc"
     },
     {
       "path": "app/game/isles/islesNativePoolV269.ts",
@@ -14355,8 +14355,8 @@
     },
     {
       "path": "app/game/systems/huntMeleeCombat.ts",
-      "bytes": 37619,
-      "sha256": "f3498e3a0445c82c453695bf823983e6fe79e0388a048d28ab33224c0d542a14"
+      "bytes": 37878,
+      "sha256": "bd005eed217411158e4333960700c10f669981c96dc5ea34ba5735d317240b02"
     },
     {
       "path": "app/game/systems/huntPlasmaTargeting.ts",
@@ -15105,8 +15105,8 @@
     },
     {
       "path": "app/game/systems/phgWeaponBurnV275.ts",
-      "bytes": 3571,
-      "sha256": "d09cd0b8c6e15cca3515ed20e8940a732477aac5994cc9b1d93ef3d9490604c3"
+      "bytes": 3756,
+      "sha256": "630a5215863891b00a455427c43785c7241e72dacb60cbab1d4572b833345dba"
     },
     {
       "path": "app/game/systems/physicalShipMotion.ts",
@@ -16645,8 +16645,8 @@
     },
     {
       "path": "app/game/systems/trophyRitual.ts",
-      "bytes": 12715,
-      "sha256": "c20e3988a0857359440a2f310134ade092573b9fe892ec0f355401a816ecd3f8"
+      "bytes": 12920,
+      "sha256": "b388857f2dbbf4704e356f4d82205f9c3fed8011f9f74a141214c049aa515f4c"
     },
     {
       "path": "app/game/systems/trophyTutorialV6.ts",
@@ -44810,8 +44810,8 @@
     },
     {
       "path": "tests/hunt-melee-combat.test.mjs",
-      "bytes": 30294,
-      "sha256": "abad92b1c9c6c642079ebf0b396f3271e45ba4e2c9466ebb8870332017593227"
+      "bytes": 31670,
+      "sha256": "49777960f23b0dca11212b8d96ed4fc067c29140c48ce36c7974dee4a05a88fc"
     },
     {
       "path": "tests/hunt-mimicry-native-v275.test.mjs",
@@ -45235,8 +45235,8 @@
     },
     {
       "path": "tests/isles-first-person-scene-v1.test.mjs",
-      "bytes": 21539,
-      "sha256": "237d3d31e93105564f71af9c47224110ddf20d6bfd3304b4e7db0174f2f3ec88"
+      "bytes": 22005,
+      "sha256": "e46aa8541d89cbfcb8ee4a720331a57df2de735366adf7b54f064cce0d2c4d28"
     },
     {
       "path": "tests/isles-first-person-v1.test.mjs",
@@ -45615,8 +45615,8 @@
     },
     {
       "path": "tests/phg-arsenal-v275.test.mjs",
-      "bytes": 13009,
-      "sha256": "8cee3b9b033b4c53e378e53cdd0d1a95927df25efeb004b6d8afca457d0a1b69"
+      "bytes": 14902,
+      "sha256": "04a1b83b80af455c99564013ed311e25209e463e1afda6cb6af4ce8994553438"
     },
     {
       "path": "tests/phg-carried-mimicry-native-v282.test.mjs",
