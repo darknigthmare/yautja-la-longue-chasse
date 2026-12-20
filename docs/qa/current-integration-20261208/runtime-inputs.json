@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9340,
-  "bytes": 3621399658,
+  "bytes": 3621446240,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -605,13 +605,13 @@
     },
     {
       "path": "app/dev/progress-20261214.json",
-      "bytes": 103127,
-      "sha256": "186e299eb49f8cd0580e147080c3aaf731f6522b9fcac0075aa28cf2f7e1fa87"
+      "bytes": 137185,
+      "sha256": "f641eb170589a7957f1d5c1ca47ba564073b2612d45d5218369713051521f7c9"
     },
     {
       "path": "app/dev/progress-panel.tsx",
-      "bytes": 8774,
-      "sha256": "223b77ad650b7eac9fa0e1d4f45a509fa428a76b46ee389b5200f589c55da46c"
+      "bytes": 11286,
+      "sha256": "ce21c773d5a4dfc9f93a0c520167374cca7faffa1abf14f924919d77973836fa"
     },
     {
       "path": "app/dev/progress.module.css",
@@ -4050,8 +4050,8 @@
     },
     {
       "path": "app/game/PitCanvas.tsx",
-      "bytes": 345660,
-      "sha256": "d783dcee03bd61f2163ee135bb34ecc9ddea3e92e569052b87ef0172a93edb4d"
+      "bytes": 345697,
+      "sha256": "0fd4d2d3bf80b6517790af9ec2b5bbb2e0321284668f11c06459eeab32077f7c"
     },
     {
       "path": "app/game/PitDlcPackPanel.tsx",
@@ -4155,8 +4155,8 @@
     },
     {
       "path": "app/game/PitSelectionFlow.tsx",
-      "bytes": 40399,
-      "sha256": "fe25941521ef6859795793853b5325d7409bef1d5a173092d50bf2c0cb284397"
+      "bytes": 41878,
+      "sha256": "5698cf93c96189beef80cd08c1796af6112e29f69524c5f31f7035821882386d"
     },
     {
       "path": "app/game/PitStagePreview.tsx",
@@ -15250,8 +15250,8 @@
     },
     {
       "path": "app/game/systems/pitDlcCatalogue.generated.json",
-      "bytes": 694364,
-      "sha256": "b2d1c3b5b780168bdd2ef6f5d5408df422f41d61777b2b0f6ac675fe828f66cf"
+      "bytes": 694696,
+      "sha256": "fdeb7581a0d2640f2f1ac6914741f0075d5da057854078e62a442c70a541fade"
     },
     {
       "path": "app/game/systems/pitDlcCatalogue.ts",
@@ -16900,8 +16900,8 @@
     },
     {
       "path": "app/game/systems/yautjaVocalAudio.ts",
-      "bytes": 8031,
-      "sha256": "e29146a0497eb99c772d8577174c7665fb9320d16ec9e9a230533ae3e68f4699"
+      "bytes": 8408,
+      "sha256": "1dd97ba2d643510c607a17526acbf83c5665a0494706834ce5050b797f6fd718"
     },
     {
       "path": "app/game/systems/yautjaVocalTimingV285.ts",
@@ -28080,8 +28080,8 @@
     },
     {
       "path": "public/audio/manifest.json",
-      "bytes": 28933,
-      "sha256": "da5f507ff0311bf250eda75300fd992f5566f99601f26e7989cfbe24daec1901"
+      "bytes": 32361,
+      "sha256": "b104f29ad083190b1f3d6e5d041ca34a38e0d66d80cc07e5fe5cd6f7a45bfe48"
     },
     {
       "path": "public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg",
@@ -40295,8 +40295,8 @@
     },
     {
       "path": "scripts/lib/runtime-audio-field-20261215.mjs",
-      "bytes": 5264,
-      "sha256": "0298df6cd5d45988b8aa4c351dc0cd4e2b9863353f90dfa95d48d19628e31b54"
+      "bytes": 7572,
+      "sha256": "779e9e7ec3d525e7e42087bb64ea93f8c484c811e6a4e2c7b900a0367bafa622"
     },
     {
       "path": "scripts/lib/runtime-audio-generation-20261208.mjs",
@@ -41765,8 +41765,8 @@
     },
     {
       "path": "scripts/qa-temple-mobile-m017.mjs",
-      "bytes": 15833,
-      "sha256": "ff3fb4e5bc05a9c38e23be11453b2ea0c9744a617e5f81730f89c41203b72718"
+      "bytes": 16643,
+      "sha256": "ef95a5e6a25b7c622ae895b4ef8ec997bac9a2f5d5405c997b6e445eb3ba4d5c"
     },
     {
       "path": "scripts/qa-traversal-controls-v260.mjs",
@@ -42130,8 +42130,8 @@
     },
     {
       "path": "tests/audio-pack-v54.test.mjs",
-      "bytes": 8742,
-      "sha256": "63faddbe59da2ec2cb5f081ffe4777e68e1ba98aeef81eba5775faec391e7752"
+      "bytes": 9269,
+      "sha256": "f33888b6c3d2146f8b538bb52869eafde36f446bb83bd6cec8acdaa2a00cbe8a"
     },
     {
       "path": "tests/bad-blood-native-canvas-v3.test.mjs",
@@ -46280,8 +46280,8 @@
     },
     {
       "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
-      "bytes": 27541,
-      "sha256": "e8daf3cb1a810cd8c376f5f1b8db77b96ec5889f536aa3158c5b96ad1f344ac7"
+      "bytes": 27544,
+      "sha256": "2c681f0f4790d8219381cf5a706790726d51313a9baaadb0e2a0b68c87622b2f"
     },
     {
       "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
@@ -46670,8 +46670,8 @@
     },
     {
       "path": "tests/yautja-vocal-restoration.test.mjs",
-      "bytes": 5653,
-      "sha256": "9d226d74f217774a639f33e8f43908c9682a010daf2f6b5d8a793f61b02e627b"
+      "bytes": 6364,
+      "sha256": "c038d6c66849ec210217021b412da34a9274d386519a0eb78597066944eb394b"
     },
     {
       "path": "tests/youth-campaign.test.mjs",

@@ -1,36 +1,36 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "21e4415a5ec015c9eeafd2580fecdc6c2c71434a",
-  "sourceTree": "e3085bef54a498b2554042aac7a93ca483d64082",
+  "sourceCommit": "92122d3fc2b6e63258f6ed88d050173a5a816938",
+  "sourceTree": "4602c66fa841d61fa1a2e514eb8eff62aab97db2",
   "incrementalBase": {
-    "admittedSource": "87f5a0102fb863175d32116a3039be5a3f8c9269",
-    "inventoryGitBlob": "33108e697692a461d0238aa9bad5b8db4b1fb3e2",
-    "changedRows": 4,
-    "unchanged": 9333,
-    "added": 3,
+    "admittedSource": "21e4415a5ec015c9eeafd2580fecdc6c2c71434a",
+    "inventoryGitBlob": "4674a78c819cf8489afb55ac202d62affbfabbf3",
+    "changedRows": 12,
+    "unchanged": 9328,
+    "added": 0,
     "removed": 0
   },
-  "workflowRunId": 50621500697,
-  "jobId": 156199970659,
-  "artifactId": 17364927488,
+  "workflowRunId": 50632922315,
+  "jobId": 156235637454,
+  "artifactId": 17369336275,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-20T12:10:42Z",
+  "reviewedAtUtc": "2026-12-20T13:51:31Z",
   "candidate": {
     "files": 9340,
-    "entryBytes": 3621399658,
-    "bytes": 1799480,
-    "gitBlob": "4674a78c819cf8489afb55ac202d62affbfabbf3",
-    "sha256": "2860b1eccf6b19a219e36f0d01e08079f8b6f92fadc7509866b653c438c2a59b"
+    "entryBytes": 3621446240,
+    "bytes": 1799481,
+    "gitBlob": "8dc9bdf04294ce321f0e6b7489c74ed4a01515e1",
+    "sha256": "0f549c71f60ce38aa01021a50f95283c77d9404d8dd7febf06f55c221e98250c"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-21e4415a/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-92122d3f/generator-receipt.json"
   },
-  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-21e4415a/runtime-delta-review.json",
-  "previousReview": "bible-continuation-20261210/previous-current-87f5a010/root-review.json",
+  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-92122d3f/runtime-delta-review.json",
+  "previousReview": "bible-continuation-20261210/previous-current-21e4415a/root-review.json",
   "checks": [
     {
       "name": "Verify the previous admitted Git object and retain identical rows byte for byte",

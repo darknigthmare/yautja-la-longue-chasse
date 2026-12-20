@@ -94,3 +94,17 @@ Les commandes avec accolades utilisent Bash. Les parcours Chromium demandent les
 [Crédits et reproduction des 26 sons de terrain](../../docs/audio/SONS-DE-TERRAIN-20261215.md)
 
 Le test `node scripts/qa-isles-perches-lot-b-20261220.mjs` place le chasseur au pied de chaque structure, par temps clair. Les déplacements d’approche et les variantes météo restent à vérifier.
+
+## Vérification des branches au 20 décembre
+
+Le [relevé des 1 047 branches](BRANCHES-3c9430ee.csv) correspond à la révision [3c9430ee](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/3c9430ee048d8d31615bb17f1f0901bc01040fc5), avant publication de cette passe. Il complète la sélection de PR du classeur. Il se lit en UTF-8 avec le point-virgule comme séparateur.
+
+| Classement | Branches | Critère |
+|---|---:|---|
+| Référence | 1 | Branche main du relevé |
+| Ancêtre de main | 67 | Le dernier commit de la branche appartient déjà à l’historique de main |
+| Fusion de PR retrouvée | 7 | La révision de la branche est celle d’une PR fusionnée dont le commit de fusion figure dans main |
+| PR ouverte en conflit | 4 | PR 319, 323, 330 et 331, dont deux brouillons |
+| Contenu à comparer | 968 | Aucune des preuves précédentes. Ce groupe comprend aussi des archives, des vérifications et des reprises manuelles |
+
+Les 6 486 commits accessibles depuis la révision cible ont été parcourus, parents compris, et croisés avec les 416 PR disponibles au relevé. Deux branches peuvent avoir la même révision. Une reprise sélective peut changer les identifiants de commits. Avant de supprimer une branche ou de réintroduire sa version, vérifier les différences de contenu et les usages des liens vers ses preuves. Le relevé n’entraîne aucune suppression.
