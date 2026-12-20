@@ -73,8 +73,10 @@ export async function islesPerchAuditV1(data, {only = null, parts = ['perchoirs'
   const islands = F.islesLevelDesignIslandsV1(source).map(island => island.id);
   const islets = [...new Set(Object.values(bible.zones).filter(zone => zone.role === 'islet').map(zone => zone.island))];
   const wanted = id => !only || only.includes(id);
+  // Lot AN : « en jeu » se lit dans la grille en jeu elle-même (les îlots de `ilots.roles` de islesLevelDesignPlayV1.json en sont).
+  const enJeu = new Set(F.islesLevelDesignPlayLandsV1(play, inputs));
   const points = [...islands, ...islets].filter(wanted).flatMap(id => F.islesLevelDesignPlayIslandPointsV1(play, grid, inputs, worldOf, F.islesLevelDesignIslandV1(grid, inputs, id))
-    .map(point => ({...point, enJeu: islands.includes(id)})));
+    .map(point => ({...point, enJeu: enJeu.has(id)})));
 
   const tiles = new Map();
   /** Tuile du monde, gardée (les fenêtres se recouvrent peu : la mémoire est vidée entre deux mesures). */

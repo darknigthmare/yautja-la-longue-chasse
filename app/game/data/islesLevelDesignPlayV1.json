@@ -3,6 +3,7 @@
   "story": "ISLES-LOT-AE",
   "note": "La grille de level design en jeu (islesLevelDesignPlayV1.ts ; lot AE, 19 décembre 2026 ; docs/campagne/ISLES_LOT_AE_GRILLE_EN_JEU_20261219.md). Le lot AC a écrit la grille (islesLevelDesignV1.json) ; ce fichier dit ce que ses perchoirs, alarmes, traversées et sorties font en jeu. Rien n’est un système neuf : la vue des gens et le bruit passent par les couloirs de traversée (islesTraverseeV1), l’alerte par ses cinq niveaux (islesPeopleV1), la frappe par les dégâts et l’honneur « sans témoin » existants, la sortie par le vaisseau et les repaires (islesHunterTravelV1). Valeurs de départ, à valider en jeu.",
   "source": "Bible Yautja_Base : un terrain de chasse se lit par ses perchoirs, traversées, alarmes, objectifs et extraction ; l’embuscade se tend d’en haut ; pas de déplacement de canopée dans les grottes.",
+  "ilots": {"roles": ["islet"], "why": "Lot AN (docs/campagne/ISLES_LOT_AN_ILOTS_VOLEES_20261220.md) : les îlots que la bible du monde ajoute (rôle `islet` de islesBibleWorldV1.json) sont des terres comme les quinze îles ; leurs perchoirs, sorties et traversées sont des points de la grille en jeu, lus par la ligne de contexte et l’embuscade."},
   "tileMeters": 2,
   "perchoir": {
     "rayonMetres": 12,
