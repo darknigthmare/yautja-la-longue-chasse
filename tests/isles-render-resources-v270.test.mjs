@@ -3,7 +3,7 @@ import {test} from "node:test";
 import {build} from "esbuild";
 import * as THREE from "three";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
-import {createIslesModelCacheV270, createIslesRenderResourcesV270, isIslesAbortErrorV270} from "../app/game/isles/islesRenderResourcesV270.ts";
+import {createIslesModelCacheV270, loadIslesModelV270, createIslesRenderResourcesV270, isIslesAbortErrorV270} from "../app/game/isles/islesRenderResourcesV270.ts";
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 function deferred() { let resolve; const promise = new Promise(done => { resolve = done; }); return {promise, resolve}; }
@@ -423,4 +423,29 @@ test("native optics upload only when sampled and refresh on every return to refr
   scene.render({...state(actors(true,9)),seconds:9,vision:'normal'});
   assert.deepEqual(optical.map(texture=>texture.version),initialOptical.map(value=>value+3));
   scene.dispose();assert.equal(scene.stats().resources.resources,0);
+});
+
+test("Isles wildlife consumes the complete binary body and rejects broken local models before parsing", async () => {
+  const path = "/game/isles/models/cerf.glb";
+  const bytes = new Uint8Array([0x67,0x6c,0x54,0x46, 2,0,0,0, 24,0,0,0, 4,0,0,0, 0x4a,0x53,0x4f,0x4e, 123,125,32,32]);
+  let parses = 0;
+  const loader = {
+    async parseAsync(buffer, directory) {
+      parses++;
+      assert.equal(directory, "/game/isles/models/");
+      assert.deepEqual(new Uint8Array(buffer), bytes);
+      return "parsed";
+    },
+    async loadAsync(url) { assert.equal(url,"alternate"); return "alternate"; },
+  };
+  assert.equal(await loadIslesModelV270("alternate",loader,assert.fail),"alternate");
+  assert.equal(await loadIslesModelV270(path,loader,async url => {
+    assert.equal(url,path);
+    return new Response(bytes);
+  }), "parsed");
+  for (const data of [bytes.slice(0,8), bytes.slice(0,22), new Uint8Array(bytes.length)]) {
+    await assert.rejects(loadIslesModelV270(path, loader, async () => new Response(data)), /Invalid GLB/);
+  }
+  await assert.rejects(loadIslesModelV270(path, loader, async () => new Response(null,{status:404})), /404/);
+  assert.equal(parses,1);
 });
