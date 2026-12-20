@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "sourceCommit": "87f5a0102fb863175d32116a3039be5a3f8c9269",
+  "sourceTree": "31fa0ad1221843ddcf66a9f8edfbbdd133057c49",
+  "incrementalBase": {
+    "admittedSource": "ea9ace9c463efa100a4513391a0b939c828de3b4",
+    "inventoryGitBlob": "e8fda203e64e780a1d06583d6e50cf30a5755283",
+    "changedRows": 7,
+    "unchanged": 9330,
+    "added": 0,
+    "removed": 0
+  },
+  "workflowRunId": 50620086360,
+  "jobId": 156195524283,
+  "artifactId": 17363827252,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-20T11:46:01Z",
+  "candidate": {
+    "files": 9337,
+    "entryBytes": 3621332129,
+    "bytes": 1798962,
+    "gitBlob": "33108e697692a461d0238aa9bad5b8db4b1fb3e2",
+    "sha256": "0481265172c78b3591a88ca03c4e501358579dbd603172791fdabfd872d95244"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-87f5a010/generator-receipt.json"
+  },
+  "evidencePath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-87f5a010/runtime-delta-review.json",
+  "previousReview": "bible-continuation-20261210/previous-current-ea9ace9c/root-review.json",
+  "checks": [
+    {
+      "name": "Verify the previous admitted Git object and retain identical rows byte for byte",
+      "result": "PASS"
+    },
+    {
+      "name": "Read each new or changed Git blob, recompute its Git ID, byte length and SHA-256 and match the reviewed tree",
+      "result": "PASS"
+    },
+    {
+      "name": "Compare the independent candidate bytes and digests against the generator receipt and confirm reproduction",
+      "result": "PASS"
+    }
+  ],
+  "notCovered": [
+    "Unchanged payloads rely on the previous review and the new generator run. Artistic admission and the full pull request checks are separate."
+  ]
+}

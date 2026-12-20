@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9337,
-  "bytes": 3621332129,
+  "files": 9340,
+  "bytes": 3621399658,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -520,8 +520,8 @@
     },
     {
       "path": "app/dev/client.tsx",
-      "bytes": 14442,
-      "sha256": "cd104c43877bab1a8bb28d5c15b2e805ea65838f7caf1367e2407f8466a5a342"
+      "bytes": 14640,
+      "sha256": "d01e16b5020c2a79c054afb626577a042dfb68884d1e4b79f2a921894a4c2704"
     },
     {
       "path": "app/dev/customization-production-v22.tsx",
@@ -8090,8 +8090,18 @@
     },
     {
       "path": "app/game/fps/fpsBiomaskHudV1.ts",
-      "bytes": 24879,
-      "sha256": "b5a21f31ed518c6a3ae8b2adb7b88198cc8b487a855954310bd058fb7825e482"
+      "bytes": 25756,
+      "sha256": "8ff182c9d8a3ee6394f13a22512299c38950142b5b7953cf62d815f28e07aba0"
+    },
+    {
+      "path": "app/game/fps/fpsBiomaskProfilesV1.ts",
+      "bytes": 8399,
+      "sha256": "2c0866c93a4f4dbf8169bd6e11d383d487150f62ecde5843c5746fb1869c28cf"
+    },
+    {
+      "path": "app/game/fps/fpsBiomaskShapeDataV1.json",
+      "bytes": 49755,
+      "sha256": "a113fc10582230070ee6a8ebc09e1319e05acff1c9b52ef691122d36ccf16a29"
     },
     {
       "path": "app/game/fps/fpsBoreCalibrationV1.ts",
@@ -8524,6 +8534,11 @@
       "sha256": "8ae0fcee49d0f5d6987e6ec855dfa2d515e080a6dc3aec73907bd6aaee82b44e"
     },
     {
+      "path": "app/game/hunterCasterKinematicsV1.ts",
+      "bytes": 3860,
+      "sha256": "6bfebd0f7e5c384fa6bfb20c8b8f5cb0ab2481d1c4f10ac47ca3591202ef2e3b"
+    },
+    {
       "path": "app/game/hunterChromaticCanvasV113.ts",
       "bytes": 10343,
       "sha256": "e10a03c740319b59f9af095b5dfa2161c7c7f466331e80b1bf15f2b7ee3f2408"
@@ -8885,8 +8900,8 @@
     },
     {
       "path": "app/game/hunterRig.ts",
-      "bytes": 21007,
-      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+      "bytes": 22708,
+      "sha256": "18e5f93043f2311183f6e270b6db18de0c51c0631ae3945920f3c7d8391a017f"
     },
     {
       "path": "app/game/hunterRigBodyBuildV186.ts",
@@ -17385,8 +17400,8 @@
     },
     {
       "path": "app/rig-lab/RigLabClient.tsx",
-      "bytes": 8857,
-      "sha256": "ee5a6240e0e0df10b1c8c5828fdb015243d22b97943ec7e1a3a6c00a34f19bbb"
+      "bytes": 11596,
+      "sha256": "7904a34515159999a90cff715b6010a890defdce411cb559124c015dec6a73cf"
     },
     {
       "path": "app/rig-lab/page.tsx",

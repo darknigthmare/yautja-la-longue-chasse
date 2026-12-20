@@ -1,38 +1,38 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "87f5a0102fb863175d32116a3039be5a3f8c9269",
-  "sourceTree": "31fa0ad1221843ddcf66a9f8edfbbdd133057c49",
+  "sourceCommit": "21e4415a5ec015c9eeafd2580fecdc6c2c71434a",
+  "sourceTree": "e3085bef54a498b2554042aac7a93ca483d64082",
   "incrementalBase": {
-    "admittedSource": "ea9ace9c463efa100a4513391a0b939c828de3b4",
-    "inventoryGitBlob": "e8fda203e64e780a1d06583d6e50cf30a5755283",
-    "changedRows": 7,
-    "unchanged": 9330,
-    "added": 0,
+    "admittedSource": "87f5a0102fb863175d32116a3039be5a3f8c9269",
+    "inventoryGitBlob": "33108e697692a461d0238aa9bad5b8db4b1fb3e2",
+    "changedRows": 4,
+    "unchanged": 9333,
+    "added": 3,
     "removed": 0
   },
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "baseCommit": "7cf808603b674328b0146d313f4cbb0ee981ba26",
-  "admittedAtUtc": "2026-12-20T11:46:01Z",
+  "baseCommit": "b11d6352296dac95772d070a97f9c4aa583e03c1",
+  "admittedAtUtc": "2026-12-20T12:10:42Z",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9337,
-    "entryBytes": 3621332129,
-    "bytes": 1798962,
-    "gitBlob": "33108e697692a461d0238aa9bad5b8db4b1fb3e2",
-    "sha256": "0481265172c78b3591a88ca03c4e501358579dbd603172791fdabfd872d95244"
+    "files": 9340,
+    "entryBytes": 3621399658,
+    "bytes": 1799480,
+    "gitBlob": "4674a78c819cf8489afb55ac202d62affbfabbf3",
+    "sha256": "2860b1eccf6b19a219e36f0d01e08079f8b6f92fadc7509866b653c438c2a59b"
   },
   "officialProduction": {
-    "workflowRunId": 50620086360,
-    "jobId": 156195524283,
-    "artifactId": 17363827252,
+    "workflowRunId": 50621500697,
+    "jobId": 156199970659,
+    "artifactId": 17364927488,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-87f5a010/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-21e4415a/generator-receipt.json"
   },
   "independentReview": "root-review.json",
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-ea9ace9c/",
-  "sourceChanges": "Deep swimming and shore exits, melee chain transitions, burn cadence and target isolation, trophy timing and terrain shader checks.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-87f5a010/",
+  "sourceChanges": "Native first-person biomask profiles and shoulder cannon kinematics with a rig lab exercise.",
   "publicationChanges": "Review and inventory only. No change to reviewed runtime inputs.",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
