@@ -1,0 +1,247 @@
+ligne,id,domaine,priorite,etat,exigence,rapprochements
+5,SYS03-R1-01,Exploration planétaire,P0,À démarrer,Fixer les propriétaires et le schéma des nouvelles instances,INT100-03
+6,SYS03-R1-02,Exploration planétaire,P0,À démarrer,Construire les seuils appariés et le graphe de trois niveaux,
+7,SYS03-R1-03,Exploration planétaire,P0,À démarrer,Relier la praticabilité aux enveloppes et capacités réelles,
+8,SYS03-R1-04,Exploration planétaire,P0,À démarrer,Donner une vraie reprise au transfert inter-instance,
+9,SYS03-R1-05,Exploration planétaire,P1,Partiel,Ajouter les degrés de découverte et la fraîcheur des observations,
+10,SYS03-R1-06,Exploration planétaire,P1,À démarrer,Installer/replier camp et dépôts avec vrais conteneurs,
+11,SYS03-R1-07,Exploration planétaire,P1,À démarrer,Produire une crue qui modifie effectivement le passage,
+12,SYS03-R1-08,Exploration planétaire,P1,À démarrer,Ajouter vapeur/tempête et compteurs suspendables,VIS91-05 CLO92-07
+13,SYS03-R1-09,Exploration planétaire,P1,À démarrer,Raccorder le retour physique et les rapports partiels,HON99-07
+14,SYS03-R1-10,Exploration planétaire,P1,À démarrer,Préserver les voies ordinaires et les limites Elite,
+15,SYS03-R1-11,Exploration planétaire,P2,À démarrer,Monter les quatre parcours et leurs ressources modulaires,
+16,SYS03-R1-12,Exploration planétaire,P2,À démarrer,Qualifier les conséquences et la continuité complète,
+17,SYS05-R1-01,Guerre et occupation,P0,À démarrer,"Fixer propriétaire, contexte et activation explicite de l'extension",
+18,SYS05-R1-02,Guerre et occupation,P0,À démarrer,Relier la preuve tactique à l'état de présence,
+19,SYS05-R1-03,Guerre et occupation,P0,À démarrer,Réserver et relever les gardes identifiés,
+20,SYS05-R1-04,Guerre et occupation,P0,À démarrer,Raccorder stocks et étapes de convoyage existants,
+21,SYS05-R1-05,Guerre et occupation,P0,À démarrer,Définir les mandats et les droits locaux,
+22,SYS05-R1-06,Guerre et occupation,P1,À démarrer,Calculer alertes et pressions depuis des causes uniques,
+23,SYS05-R1-07,Guerre et occupation,P1,À démarrer,"Jouer négociation, capitulation et restitution",
+24,SYS05-R1-08,Guerre et occupation,P1,À démarrer,Réaliser repli et abandon partiel persistants,
+25,SYS05-R1-09,Guerre et occupation,P1,À démarrer,Produire OCC-01 et OCC-02 de bout en bout,
+26,SYS05-R1-10,Guerre et occupation,P2,À démarrer,Produire OCC-03 et OCC-04 avec conséquences différées,
+27,SYS05-R1-11,Guerre et occupation,P2,À démarrer,"Raccorder interface, assets et sons des lots OCC",
+28,SYS05-R1-12,Guerre et occupation,P0,À démarrer,"Qualifier reprise, conflits, imports et limites d'archive",
+29,SYS06-R1-01,Honneur et Enforcers,P0,Partiel,Inventorier producteurs et propriétaires réels ; corriger les annonces documentaires obsolètes.,COM93-11 TRP98-12 HON99-01 HON99-05
+30,SYS06-R1-02,Honneur et Enforcers,P0,Partiel,"Modèle versionné des faits, affirmations et pièces ; conservation des formats justice/V147.",HON99-04 HON99-06
+31,SYS06-R1-03,Honneur et Enforcers,P0,Partiel,Réception locale et transmission confirmée aux juridictions.,HON99-12
+32,SYS06-R1-04,Honneur et Enforcers,P0,Partiel,"Responsabilité personnelle, ordre reçu et contre-ordre.",HON99-13
+33,SYS06-R1-05,Honneur et Enforcers,P0,Partiel,Délibération par affirmation ; récidive établie ; exil et Bad Blood qualifiés.,HON99-03
+34,SYS06-R1-06,Honneur et Enforcers,P0,Partiel,"Reprise, révisions, déduplication et échec de sauvegarde.",HON99-09 INT100-13
+35,SYS06-R1-07,Honneur et Enforcers,P1,Partiel,Audience au lieu réel et commandes équivalentes.,HON99-11
+36,SYS06-R1-08,Honneur et Enforcers,P1,À démarrer,Parcours La piste empruntée et Le passage tenu.,
+37,SYS06-R1-09,Honneur et Enforcers,P1,À démarrer,Preuve tardive et réexamen lié au verdict initial.,
+38,SYS06-R1-10,Honneur et Enforcers,P1,À démarrer,Réparation par contrat identifié et remise vérifiée.,
+39,SYS06-R1-11,Honneur et Enforcers,P2,À démarrer,Intervention Enforcer physique et juridictionnelle.,
+40,SYS06-R1-12,Honneur et Enforcers,P2,À démarrer,"Art, audio, lisibilité et recette des quatre parcours.",
+41,SYS12-R2-01,Quêtes et ramifications,P0,À démarrer,"Fixer instance d'arc, version, propriétaire et réception des faits",
+42,SYS12-R2-02,Quêtes et ramifications,P0,À démarrer,"Produire progression partielle, suspension et reprise",
+43,SYS12-R2-03,Quêtes et ramifications,P0,À démarrer,"Séparer preuve, copie, possession et transmission biomask",
+44,SYS12-R2-04,Quêtes et ramifications,P0,À démarrer,"Relier état vital, disponibilité et présence des PNJ",
+45,SYS12-R2-05,Quêtes et ramifications,P1,À démarrer,"Construire remise, délégation et garde temporaire",
+46,SYS12-R2-06,Quêtes et ramifications,P0,À démarrer,Dédupliquer règlement d'arc et récompenses,
+47,SYS12-R2-07,Quêtes et ramifications,P1,À démarrer,Créer file de conséquences conditionnelles et annulation,
+48,SYS12-R2-08,Quêtes et ramifications,P0,À démarrer,Raccorder préavis d'époque à la commande propriétaire,
+49,SYS12-R2-09,Quêtes et ramifications,P1,À démarrer,Relier conséquences aux sauvegardes séparées,
+50,SYS12-R2-10,Quêtes et ramifications,P1,À démarrer,Monter les quatre arcs et leurs alternatives de terrain,
+51,SYS12-R2-11,Quêtes et ramifications,P2,À démarrer,"Produire journal, mémoires, art, animations et audio",
+52,SYS12-R2-12,Quêtes et ramifications,P2,À démarrer,"Qualifier migrations, concurrence et branches complètes",
+53,SYS13-R2-01,IA et écosystèmes,P0,À démarrer,"Fixer propriétaires, identités et frontières R3/R5A",
+54,SYS13-R2-02,IA et écosystèmes,P0,À démarrer,Déclarer six profils et capacités explicites,VIS91-06
+55,SYS13-R2-03,IA et écosystèmes,P0,À démarrer,Borner observations et décision après perte de contact,
+56,SYS13-R2-04,IA et écosystèmes,P1,À démarrer,Raccorder routines et locomotion réelle,COMP96-05
+57,SYS13-R2-05,IA et écosystèmes,P1,À démarrer,"Identifier groupes, rôles, signaux locaux et succession",
+58,SYS13-R2-06,IA et écosystèmes,P0,À démarrer,Conserver individus suivis et cohortes sans double compte,CLO92-11
+59,SYS13-R2-07,IA et écosystèmes,P1,À démarrer,"Limiter consommation, prédation et renouvellement",
+60,SYS13-R2-08,IA et écosystèmes,P1,À démarrer,Réaliser migration et reprise par passage admissible,
+61,SYS13-R2-09,IA et écosystèmes,P0,À démarrer,Borner les pas hors champ et sauvegardes,
+62,SYS13-R2-10,IA et écosystèmes,P1,À démarrer,Produire ECO-01 et ECO-02,
+63,SYS13-R2-11,IA et écosystèmes,P2,À démarrer,"Produire ECO-03 et ECO-04, art et lisibilité",
+64,SYS13-R2-12,IA et écosystèmes,P0,À démarrer,Exécuter les douze recettes et qualifier les raccords,
+65,SYS17-R2-01,"Furtivité, alarmes et poursuite",P0,Partiel,"Cartographier producteurs, cellules et propriétaires de scène/temps",CLO92-02
+66,SYS17-R2-02,"Furtivité, alarmes et poursuite",P0,Partiel,"Messages figés, provenance et identité distincte du contact",VIS91-04 CLO92-09
+67,SYS17-R2-03,"Furtivité, alarmes et poursuite",P0,Partiel,"Réceptions, accusés et coupures avant/après envoi",TRP98-11
+68,SYS17-R2-04,"Furtivité, alarmes et poursuite",P0,Partiel,États de cellule et recherche distribuée,HON99-10
+69,SYS17-R2-05,"Furtivité, alarmes et poursuite",P0,Partiel,"Déduplication, limites de sauts et saturation",TRP98-07
+70,SYS17-R2-06,"Furtivité, alarmes et poursuite",P0,À démarrer,Réservations et arrivée des renforts finis,
+71,SYS17-R2-07,"Furtivité, alarmes et poursuite",P1,À démarrer,Adaptateur de découverte V112 et rondes manquées,
+72,SYS17-R2-08,"Furtivité, alarmes et poursuite",P1,À démarrer,Quatre graphes locaux et leurs canaux,
+73,SYS17-R2-09,"Furtivité, alarmes et poursuite",P1,À démarrer,Quatre opérations et continuité furtif/combat/repli,CLO92-01 CLO92-08 INT100-06
+74,SYS17-R2-10,"Furtivité, alarmes et poursuite",P0,Partiel,"Sauvegarde, reprise et compatibilité des graphes",CLO92-03 CLO92-14 HON99-14
+75,SYS17-R2-11,"Furtivité, alarmes et poursuite",P1,À démarrer,"Vigilance de site, différé et signalement limité",
+76,SYS17-R2-12,"Furtivité, alarmes et poursuite",P2,À démarrer,"Art, audio, commandes et recettes de terrain",CLO92-10
+77,SYS07-R3-01,"Blessures, mort et secours",P0,À démarrer,Fixer sélection et compatibilité des quatre politiques,PRO97-01 PRO97-03
+78,SYS07-R3-02,"Blessures, mort et secours",P0,À démarrer,Décrire incidents et limitations fonctionnelles persistantes,
+79,SYS07-R3-03,"Blessures, mort et secours",P0,À démarrer,Raccorder défaite accessible et reprise qualifiée,
+80,SYS07-R3-04,"Blessures, mort et secours",P0,À démarrer,"Distinguer assistance, stabilisation et traitement engagé",
+81,SYS07-R3-05,"Blessures, mort et secours",P0,À démarrer,"Réconcilier patient, porteur et capacité de passage",PRO97-04 INT100-11
+82,SYS07-R3-06,"Blessures, mort et secours",P1,À démarrer,Raccorder réception et admission aux services existants,PRO97-09 PRO97-10
+83,SYS07-R3-07,"Blessures, mort et secours",P1,À démarrer,Produire récupération logique et contrôle d'aptitude,
+84,SYS07-R3-08,"Blessures, mort et secours",P0,À démarrer,Isoler résultats non létaux et corps de session PIT,PRO97-14
+85,SYS07-R3-09,"Blessures, mort et secours",P0,À démarrer,"Qualifier mort autorisée, dépouille et garde des biens",
+86,SYS07-R3-10,"Blessures, mort et secours",P0,À démarrer,"Préserver reprises, reçus et refus entre propriétaires",PRO97-02 PRO97-12
+87,SYS07-R3-11,"Blessures, mort et secours",P2,À démarrer,"Produire scènes, animations et retours accessibles",PRO97-06 PRO97-07
+88,SYS07-R3-12,"Blessures, mort et secours",P2,À démarrer,Qualifier compatibilité et traversées complètes,PRO97-15
+89,SYS09-R3-01,Économie et acquisition,P0,À démarrer,Fixer propriétaires et frontières des stocks,
+90,SYS09-R3-02,Économie et acquisition,P0,À démarrer,"Lots, divisions, provenance et droits",
+91,SYS09-R3-03,Économie et acquisition,P0,Partiel,Devis révisés et réservations,
+92,SYS09-R3-04,Économie et acquisition,P0,À démarrer,"Marchand, poste et budget finis",
+93,SYS09-R3-05,Économie et acquisition,P0,À démarrer,Étapes de travail et bilan matière,
+94,SYS09-R3-06,Économie et acquisition,P0,À démarrer,Livraison partielle et rapprochement,
+95,SYS09-R3-07,Économie et acquisition,P1,À démarrer,Filière 01 et raccord réparation,
+96,SYS09-R3-08,Économie et acquisition,P1,À démarrer,Filière 02 et admission au poste,
+97,SYS09-R3-09,Économie et acquisition,P1,À démarrer,Filière 03 et restitution,
+98,SYS09-R3-10,Économie et acquisition,P1,À démarrer,"Filière 04, prix et pénuries motivées",
+99,SYS09-R3-11,Économie et acquisition,P2,À démarrer,"Art, contrôles et lecture du comptoir",
+100,SYS09-R3-12,Économie et acquisition,P0,À démarrer,Qualifier reprise et douze recettes,
+101,SYS11-R3-01,Habitations et Clan Ships,P0,À démarrer,"Fixer hôtes, propriétaires et versions des deux plans",
+102,SYS11-R3-02,Habitations et Clan Ships,P0,À démarrer,Raccorder accès et enveloppes d'usage aux services,
+103,SYS11-R3-03,Habitations et Clan Ships,P0,À démarrer,Réserver le personnel et calculer la prestation disponible,
+104,SYS11-R3-04,Habitations et Clan Ships,P0,À démarrer,Implémenter les six machines de service,
+105,SYS11-R3-05,Habitations et Clan Ships,P0,À démarrer,"Relier stocks, réception et gestes de réparation",
+106,SYS11-R3-06,Habitations et Clan Ships,P1,À démarrer,Construire accueil et orientation de BASE-01,
+107,SYS11-R3-07,Habitations et Clan Ships,P1,À démarrer,Produire BASE-02 avec atelier limité et essai,
+108,SYS11-R3-08,Habitations et Clan Ships,P1,À démarrer,"Raccorder incident causal, défense finie et BASE-03",
+109,SYS11-R3-09,Habitations et Clan Ships,P1,À démarrer,Qualifier évacuation et assistance physique,
+110,SYS11-R3-10,Habitations et Clan Ships,P1,À démarrer,Produire BASE-04 et raccord des droits de transmission,
+111,SYS11-R3-11,Habitations et Clan Ships,P2,À démarrer,"Produire présentation, animations et sons admissibles",
+112,SYS11-R3-12,Habitations et Clan Ships,P0,À démarrer,Raccorder persistance et exécuter les douze recettes,
+113,SYS14-R4-01,THE PIT,P0,Partiel,"Fixer propriétaires de carrière, identités et frontières de modes.",CLO92-13 COM93-01 ARM94-15
+114,SYS14-R4-02,THE PIT,P0,Partiel,Produire inscription et règlement versionné.,
+115,SYS14-R4-03,THE PIT,P0,Partiel,"Raccorder présence, disponibilité et réservations des participants.",
+116,SYS14-R4-04,THE PIT,P0,Partiel,Relier résultat durable et distinction de carrière.,
+117,SYS14-R4-05,THE PIT,P0,Partiel,Protéger mémoire longue et reprise des résultats.,
+118,SYS14-R4-06,THE PIT,P1,À démarrer,Construire PIT14-A et le retour situé.,
+119,SYS14-R4-07,THE PIT,P1,À démarrer,Produire PIT14-B et la contestation motivée.,
+120,SYS14-R4-08,THE PIT,P1,À démarrer,Produire PIT14-C comme route d'équipe à duels alternés.,
+121,SYS14-R4-09,THE PIT,P1,À démarrer,Produire PIT14-D et ses préavis de disponibilité.,
+122,SYS14-R4-10,THE PIT,P0,À démarrer,Raccorder attestations recevables au dossier rituel.,
+123,SYS14-R4-11,THE PIT,P2,À démarrer,"Produire scènes, gestes, sons et commandes accessibles.",
+124,SYS14-R4-12,THE PIT,P0,Partiel,"Qualifier migrations, sorties et douze recettes.",
+125,SYS15-R4-01,Rangs et responsabilités,P0,À démarrer,"Cartographier rang de profil, chronique, honneur et droits",HON99-02
+126,SYS15-R4-02,Rangs et responsabilités,P0,À démarrer,Rapprocher preuves par origine et propriétaire,
+127,SYS15-R4-03,Rangs et responsabilités,P1,À démarrer,Raccorder le mandat après nomination Adjutant,
+128,SYS15-R4-04,Rangs et responsabilités,P1,À démarrer,Étendre le dossier de préparation Elite sans doubler le rite,
+129,SYS15-R4-05,Rangs et responsabilités,P1,À démarrer,"Relier décision, cérémonie, reçu et sortie",
+130,SYS15-R4-06,Rangs et responsabilités,P1,À démarrer,"Définir mandats, disponibilité et relève des fonctions",
+131,SYS15-R4-07,Rangs et responsabilités,P0,À démarrer,Isoler résultats Pit et qualification de campagne,
+132,SYS15-R4-08,Rangs et responsabilités,P0,À démarrer,Réconcilier préavis existants et ellipses narratives,
+133,SYS15-R4-09,Rangs et responsabilités,P1,À démarrer,"Raccorder restrictions, examen et restauration ciblée",
+134,SYS15-R4-10,Rangs et responsabilités,P0,À démarrer,"Raccorder versions, writer et reprises incertaines",
+135,SYS15-R4-11,Rangs et responsabilités,P2,À démarrer,"Produire gestes, parcours et retours accessibles",
+136,SYS15-R4-12,Rangs et responsabilités,P2,À démarrer,Qualifier raccords complets et conservation des acquis,
+137,SYS16-R4-01,Chronologie et héritiers,P0,À démarrer,Réconcilier les horloges et propriétaires sur les révisions d'intégration choisies,
+138,SYS16-R4-02,Chronologie et héritiers,P0,À démarrer,Définir événement temporel et correspondance versionnée sans date inventée,
+139,SYS16-R4-03,Chronologie et héritiers,P0,À démarrer,Raccorder le préavis existant aux commandes narratives qui changent réellement l'époque,
+140,SYS16-R4-04,Chronologie et héritiers,P0,À démarrer,Revalider accord et engagements avant départ puis règlement,
+141,SYS16-R4-05,Chronologie et héritiers,P0,À démarrer,Ordonner les sous-phases historiques de S-V20-001,
+142,SYS16-R4-06,Chronologie et héritiers,P1,À démarrer,"Raccorder indisponibilité, soin, captivité, portage et garde des biens",
+143,SYS16-R4-07,Chronologie et héritiers,P1,À démarrer,Séparer vérité de continuité et connaissance transmise au joueur,
+144,SYS16-R4-08,Chronologie et héritiers,P1,À démarrer,Raccorder les représentants existants à leurs propres accords et preuves,
+145,SYS16-R4-09,Chronologie et héritiers,P1,À démarrer,"Préserver legs entre parties, original unique et isolation des modes",
+146,SYS16-R4-10,Chronologie et héritiers,P1,À démarrer,Produire migrations et reprise des événements temporels,
+147,SYS16-R4-11,Chronologie et héritiers,P2,À démarrer,"Produire préavis lisible, scènes d'adieux et rencontre du représentant",
+148,SYS16-R4-12,Chronologie et héritiers,P2,À démarrer,Jouer les quatre parcours et leurs refus sur les propriétaires raccordés,
+149,SYS02-R5-01,Voyages spatiaux,P0,À démarrer,"Fixer révision cible, autorités de voyage, identités et table d’alias clan.",
+150,SYS02-R5-02,Voyages spatiaux,P0,À démarrer,"Définir manifeste personnes, appareil, lots, réservations et réception chez leurs propriétaires.",
+151,SYS02-R5-03,Voyages spatiaux,P0,À démarrer,"Qualifier gabarits, arrimage et chemins de chargement/déchargement.",
+152,SYS02-R5-04,Voyages spatiaux,P0,À démarrer,"Raccorder admission, segments et budgets de propulsion sans confondre les échelles.",
+153,SYS02-R5-05,Voyages spatiaux,P0,À démarrer,Inscrire départ et transfert physique avec reçus et accusé source.,
+154,SYS02-R5-06,Voyages spatiaux,P0,À démarrer,"Préserver incidents, combat natif et reprise de transit.",
+155,SYS02-R5-07,Voyages spatiaux,P0,À démarrer,"Réconcilier accueil E, visite F2 et fin de service sur la branche retenue.",
+156,SYS02-R5-08,Voyages spatiaux,P1,À démarrer,"Construire récupération partielle, sortie vide et devenir de l’épave.",
+157,SYS02-R5-09,Voyages spatiaux,P0,À démarrer,Raccorder préavis R4 et événements d’arrivée sans double horloge.,
+158,SYS02-R5-10,Voyages spatiaux,P1,À démarrer,"Produire information de quai, animation, signaux et alternatives de contrôle.",
+159,SYS02-R5-11,Voyages spatiaux,P0,À démarrer,"Recetter imports, conflits, coupures et limites de journaux sur les vrais writers.",INT100-14
+160,SYS02-R5-12,Voyages spatiaux,P1,À démarrer,Jouer les quatre parcours et publier leurs preuves de portée explicite.,
+161,SYS10-R5-01,Montures et véhicules,P0,À démarrer,"Fixer propriétaires, identités et frontières des branches",
+162,SYS10-R5-02,Montures et véhicules,P0,À démarrer,"Étendre provenance, droits et acquisition sans doubler les registres",
+163,SYS10-R5-03,Montures et véhicules,P0,À démarrer,Raccorder position territoriale et disponibilité exclusive,
+164,SYS10-R5-04,Montures et véhicules,P0,À démarrer,"Mesurer cavalier, selle, monture, coque et passages",COMP96-11
+165,SYS10-R5-05,Montures et véhicules,P0,À démarrer,"Raccorder peur, soin, aptitude et rappel physique",
+166,SYS10-R5-06,Montures et véhicules,P1,À démarrer,"Construire charge, places et arrimage par usage",COMP96-10
+167,SYS10-R5-07,Montures et véhicules,P0,À démarrer,"Préserver devis, reçus et reprise entre propriétaires",
+168,SYS10-R5-08,Montures et véhicules,P1,À démarrer,"Produire stationnement, transport et réception physique",COMP96-07 INT100-10
+169,SYS10-R5-09,Montures et véhicules,P1,À démarrer,"Produire chute, panne, récupération, remorquage et épave",
+170,SYS10-R5-10,Montures et véhicules,P0,À démarrer,"Qualifier migrations, retraite et mort selon mode",
+171,SYS10-R5-11,Montures et véhicules,P2,À démarrer,Produire assemblages 1:1 et les quatre scènes,
+172,SYS10-R5-12,Montures et véhicules,P2,À démarrer,Jouer les douze recettes sur les raccords produits,
+173,SYS18-R5-01,Transitions et cinématiques,P0,À démarrer,"Fixer les propriétaires, opérations et ancres de chaque raccord.",
+174,SYS18-R5-02,Transitions et cinématiques,P0,À démarrer,Documenter les points d’engagement et de reprise des quatre protocoles.,VIS91-08 COM93-06 ARM94-07 TRP98-05
+175,SYS18-R5-03,Transitions et cinématiques,P0,À démarrer,Raccorder le retour de persistance à l’hôte qui doit retenir le passage.,VIS91-09 TRO95-14 TRP98-10 INT100-02 INT100-12
+176,SYS18-R5-04,Transitions et cinématiques,P0,À démarrer,Revalider commandes asynchrones et requêtes de contrôleur différé.,VIS91-13 COM93-13
+177,SYS18-R5-05,Transitions et cinématiques,P0,À démarrer,"Séparer passage de présentation, consentement et actes physiques.",VIS91-07 VIS91-12 CLO92-04 CLO92-06 COM93-02 ARM94-12 TRO95-11 TRO95-13 PRO97-13 TRP98-09 INT100-04
+178,SYS18-R5-06,Transitions et cinématiques,P0,À démarrer,Produire et éprouver les gabarits des ancres et passages nouveaux.,COM93-08 TRO95-07 PRO97-05 TRP98-04
+179,SYS18-R5-07,Transitions et cinématiques,P0,À démarrer,Raccorder les preuves individuelles de groupe et de cargaison.,TRO95-06
+180,SYS18-R5-08,Transitions et cinématiques,P1,À démarrer,"Qualifier pause, horloges, focus et retour neutre des entrées.",
+181,SYS18-R5-09,Transitions et cinématiques,P0,À démarrer,"Préserver séparation des instances, modes et formats futurs.",INT100-01
+182,SYS18-R5-10,Transitions et cinématiques,P1,À démarrer,Produire les variantes visuelles et sonores des quatre parcours.,CLO92-05 CLO92-15 COM93-15
+183,SYS18-R5-11,Transitions et cinématiques,P0,À démarrer,Exécuter les douze recettes sur une révision intégrée identifiée.,VIS91-14 CLO92-12 COM93-14
+184,SYS18-R5-12,Transitions et cinématiques,P1,À démarrer,Consolider les preuves et limites par parcours.,VIS91-15 HON99-15 INT100-15
+185,SYS01-R6-01,Chasse et trophées,P0,À démarrer,"Fixer les autorités de cible, de rencontre, de prise et les frontières des modes.",TRO95-01
+186,SYS01-R6-02,Chasse et trophées,P0,À démarrer,"Raccorder individu, état vital et version de terrain sans généraliser le seed R5A.",TRO95-02 HON99-08
+187,SYS01-R6-03,Chasse et trophées,P0,À démarrer,"Relier pistes, observations, témoins et mémoire locale.",
+188,SYS01-R6-04,Chasse et trophées,P0,À démarrer,"Revalider objectif, groupe, outils, charge et issue de retour au départ.",
+189,SYS01-R6-05,Chasse et trophées,P1,À démarrer,Étendre une poursuite située avec route et interruption attestées.,
+190,SYS01-R6-06,Chasse et trophées,P0,À démarrer,Qualifier les prélèvements interrompus sur dépouille et appui réels.,TRO95-03
+191,SYS01-R6-07,Chasse et trophées,P0,À démarrer,"Relier prise portée, dépôt temporaire, extraction et réception.",TRO95-05 INT100-09
+192,SYS01-R6-08,Chasse et trophées,P1,À démarrer,Raccorder un événement de capture autorisé au propriétaire de Réserve.,
+193,SYS01-R6-09,Chasse et trophées,P1,À démarrer,Produire la revendication située d'une prise et sa remise au bon dossier.,TRO95-04 TRO95-12
+194,SYS01-R6-10,Chasse et trophées,P0,À démarrer,"Qualifier reprises, résultats en attente et versions inconnues.",TRO95-10
+195,SYS01-R6-11,Chasse et trophées,P2,À démarrer,"Produire les gestes, signaux et variantes accessibles des quatre parcours.",TRO95-08 TRO95-09
+196,SYS01-R6-12,Chasse et trophées,P2,À démarrer,Exécuter les douze recettes sur une révision intégrée identifiée.,TRO95-15
+197,SYS04-R6-01,Compagnons et acolytes,P0,À démarrer,"Fixer identité, propriétaires et axes d'engagement",COMP96-01
+198,SYS04-R6-02,Compagnons et acolytes,P0,À démarrer,"Raccorder rencontre, preuve nouvelle et consentement final",COMP96-02
+199,SYS04-R6-03,Compagnons et acolytes,P0,À démarrer,"Réconcilier affectation, installation et départ V29",COMP96-06
+200,SYS04-R6-04,Compagnons et acolytes,P0,À démarrer,"Revalider mission, service et mentorat aux transitions",
+201,SYS04-R6-05,Compagnons et acolytes,P1,À démarrer,Approfondir les six actes et leurs débriefs sans dupliquer V26,COMP96-04 COMP96-12
+202,SYS04-R6-06,Compagnons et acolytes,P1,À démarrer,"Produire refus situés, faits reçus et indépendance",COMP96-09 COMP96-13
+203,SYS04-R6-07,Compagnons et acolytes,P0,À démarrer,"Raccorder recherche, capture attestée et délivrance physique",
+204,SYS04-R6-08,Compagnons et acolytes,P0,À démarrer,"Réconcilier admission, soins et aptitude au départ",
+205,SYS04-R6-09,Compagnons et acolytes,P0,À démarrer,"Qualifier effet durable, reçu, acquittement et reprise",COMP96-03 COMP96-08
+206,SYS04-R6-10,Compagnons et acolytes,P1,À démarrer,Relier départs et représentants distincts aux accords,COMP96-14
+207,SYS04-R6-11,Compagnons et acolytes,P2,À démarrer,Produire les quatre parcours et leurs gestes accessibles,
+208,SYS04-R6-12,Compagnons et acolytes,P2,À démarrer,"Qualifier migrations, graphes et reprises sur les raccords produits",COMP96-15
+209,SYS08-R6-01,Armes et modularité,P0,À démarrer,"Fixer révision intégrée, propriétaires et identités par famille",VIS91-01 ARM94-01 TRP98-01
+210,SYS08-R6-02,Armes et modularité,P0,À démarrer,"Raccorder obtention, prêt et remise des exemplaires",
+211,SYS08-R6-03,Armes et modularité,P0,À démarrer,"Qualifier gabarits, sockets et chaînes de pièces",VIS91-02 COM93-09 ARM94-05 ARM94-06 ARM94-09 PRO97-08
+212,SYS08-R6-04,Armes et modularité,P0,À démarrer,"Figer configuration, ressources et restrictions du mode",VIS91-03 ARM94-02 ARM94-13 TRP98-02
+213,SYS08-R6-05,Armes et modularité,P0,À démarrer,"Raccorder engagement, interruption et contacts par profil",COM93-03 COM93-05 COM93-10 ARM94-11 INT100-07
+214,SYS08-R6-06,Armes et modularité,P1,À démarrer,"Raccorder projectile, support, ramassage et perte autorisée",COM93-04 ARM94-08 ARM94-10 INT100-08
+215,SYS08-R6-07,Armes et modularité,P1,À démarrer,Définir incidents fonctionnels et diagnostics sans confusion médicale,VIS91-11
+216,SYS08-R6-08,Armes et modularité,P0,Partiel,"Réconcilier entretien, devis et matériaux avec la forge native",TRP98-13
+217,SYS08-R6-09,Armes et modularité,P0,À démarrer,"Produire réception, accusé et clôture des prêts et reliquats",COM93-07 PRO97-11 TRP98-06
+218,SYS08-R6-10,Armes et modularité,P0,À démarrer,"Qualifier anciennes archives, reprises et écrivains concurrents",VIS91-10 COM93-12 ARM94-14 TRP98-08 INT100-05
+219,SYS08-R6-11,Armes et modularité,P2,À démarrer,"Produire art, poses et retours sensoriels des quatre parcours",ARM94-03 ARM94-04 TRP98-03 TRP98-14
+220,SYS08-R6-12,Armes et modularité,P1,À démarrer,Exécuter les douze recettes sur la révision retenue,TRP98-15
+221,SYS19-R6-01,Abordage et fins de mission,P0,Partiel,"Fixer hôtes, versions, identités d’engagement et propriétaires de règlement",
+222,SYS19-R6-02,Abordage et fins de mission,P0,Partiel,"Qualifier insertion, passages, charge et issues physiques",
+223,SYS19-R6-03,Abordage et fins de mission,P0,Partiel,"Décrire objectifs, acteurs et originaux admis par coque",
+224,SYS19-R6-04,Abordage et fins de mission,P1,À démarrer,"Raccorder observations, relais et réserves de renforts",
+225,SYS19-R6-05,Abordage et fins de mission,P0,Partiel,"Préserver sabotage, contre-ordre, sas et séparation natifs",
+226,SYS19-R6-06,Abordage et fins de mission,P0,Partiel,"Raccorder personne, portage partagé, soin et réception",
+227,SYS19-R6-07,Abordage et fins de mission,P1,À démarrer,"Produire provenance, transport et réception partielle du fret",
+228,SYS19-R6-08,Abordage et fins de mission,P1,À démarrer,"Produire dossier de prise, garde, équipage et livraison",
+229,SYS19-R6-09,Abordage et fins de mission,P1,À démarrer,"Produire épave, remorquage et suites de défense",
+230,SYS19-R6-10,Abordage et fins de mission,P0,Partiel,"Réconcilier reprises, terminaux et écritures refusées",
+231,SYS19-R6-11,Abordage et fins de mission,P2,Partiel,"Produire variantes d’espace, art, interface et sons",
+232,SYS19-R6-12,Abordage et fins de mission,P2,À démarrer,Exécuter les douze recettes sur une révision intégrée identifiée,
+233,INT01-R7-01,"Expédition, piste et secours",P0,À démarrer,Fixer l'admission de l'annexe et son propriétaire sans réinterpréter la chasse régionale,
+234,INT01-R7-02,"Expédition, piste et secours",P0,À démarrer,"Construire les trois niveaux, seuils et retour large mesuré",
+235,INT01-R7-03,"Expédition, piste et secours",P1,À démarrer,"Raccorder huit moments, trois approches et observations locales",
+236,INT01-R7-04,"Expédition, piste et secours",P0,À démarrer,"Relier groupe, prélèvement, dépôt et variante de secours",
+237,INT01-R7-05,"Expédition, piste et secours",P0,À démarrer,"Raccorder quatre issues, réception et reprise du résultat en attente",
+238,INT01-R7-06,"Expédition, piste et secours",P1,À démarrer,Produire la lecture audiovisuelle et exécuter les huit recettes sur les variantes admises,
+239,INT02-R7-01,"Convoi, abordage et poste",P0,À démarrer,Fixer l’admission poste–combat piloté–abordage et le propriétaire du règlement durable.,
+240,INT02-R7-02,"Convoi, abordage et poste",P0,À démarrer,Monter les huit espaces et relier les trois approches au retour chargé.,
+241,INT02-R7-03,"Convoi, abordage et poste",P0,À démarrer,"Relier la réserve finie, les messages reçus et les objectifs natifs aux décisions de coque.",
+242,INT02-R7-04,"Convoi, abordage et poste",P0,À démarrer,"Enchaîner garde, extraction, réception partielle et remise au technicien.",
+243,INT02-R7-05,"Convoi, abordage et poste",P0,À démarrer,"Clore les quatre bilans avec occupation, transport final et reprise de terminal.",
+244,INT02-R7-06,"Convoi, abordage et poste",P1,À démarrer,Qualifier les huit recettes et la présentation du parcours intégré.,
+245,INT03-R7-01,Rivalité du PIT et responsabilité,P0,À démarrer,"Fixer admission de la séance, identités et observation narrative compatible avec les modes Pit",
+246,INT03-R7-02,Rivalité du PIT et responsabilité,P0,À démarrer,"Produire accès, échauffement, deux cercles et retour avec les passages réellement qualifiés",
+247,INT03-R7-03,Rivalité du PIT et responsabilité,P1,À démarrer,"Raccorder les huit moments, leurs lectures de combat et leurs variantes accessibles",
+248,INT03-R7-04,Rivalité du PIT et responsabilité,P0,À démarrer,Recevoir le fait sportif limité et ouvrir le jugement natif sans contourner ses preuves,
+249,INT03-R7-05,Rivalité du PIT et responsabilité,P0,À démarrer,"Relier assemblée, décision de relève et préavis aux acteurs et obligations réels",
+250,INT03-R7-06,Rivalité du PIT et responsabilité,P1,À démarrer,Exécuter les huit recettes sur les tranches intégrées et consigner leurs limites,

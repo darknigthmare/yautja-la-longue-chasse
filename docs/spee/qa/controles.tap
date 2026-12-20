@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: Échelle et centres des 102 zones, îlots compris
+ok 1 - Échelle et centres des 102 zones, îlots compris
+  ---
+  duration_ms: 1.016677
+  type: 'test'
+  ...
+# Subtest: Les polygones principaux gardent leur échelle et leurs deux axes
+ok 2 - Les polygones principaux gardent leur échelle et leurs deux axes
+  ---
+  duration_ms: 0.766045
+  type: 'test'
+  ...
+# Subtest: La graine 20261128 reproduit 33 réseaux souterrains de 8 types
+ok 3 - La graine 20261128 reproduit 33 réseaux souterrains de 8 types
+  ---
+  duration_ms: 2.631892
+  type: 'test'
+  ...
+# Subtest: Chaque réseau est connexe à sec et les accès restent hors de l’eau
+ok 4 - Chaque réseau est connexe à sec et les accès restent hors de l’eau
+  ---
+  duration_ms: 1.862231
+  type: 'test'
+  ...
+# Subtest: Les prévisions concordent avec 24 blocs de trois heures pour chacun des 12 climats
+ok 5 - Les prévisions concordent avec 24 blocs de trois heures pour chacun des 12 climats
+  ---
+  duration_ms: 3.283488
+  type: 'test'
+  ...
+# Subtest: Horloge active, perte de visibilité, interruption et lecture par le bon propriétaire
+ok 6 - Horloge active, perte de visibilité, interruption et lecture par le bon propriétaire
+  ---
+  duration_ms: 0.345572
+  type: 'test'
+  ...
+# Subtest: Orbites en unités de carte, satellite avant le parent et projection absolue
+ok 7 - Orbites en unités de carte, satellite avant le parent et projection absolue
+  ---
+  duration_ms: 0.575593
+  type: 'test'
+  ...
+# Subtest: Retour de mission, portes filtrées, état du chasseur et refus des champs étrangers
+ok 8 - Retour de mission, portes filtrées, état du chasseur et refus des champs étrangers
+  ---
+  duration_ms: 0.521433
+  type: 'test'
+  ...
+# Subtest: Camouflage de l’évacuation, pression maintenue et décharge en sprint
+ok 9 - Camouflage de l’évacuation, pression maintenue et décharge en sprint
+  ---
+  duration_ms: 0.209951
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15.912959
