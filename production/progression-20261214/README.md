@@ -6,6 +6,11 @@ Le dossier garde sa date de création pour conserver les liens. [Relevé du 15 d
 
 ## Nouveautés du relevé
 
+- **Évolution** compare les résultats à la [révision de la PR 416](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/3c9430ee048d8d31615bb17f1f0901bc01040fc5). Les 52 indicateurs ont chacun leur périmètre. Une couverture de fichiers ne mesure ni la finition ni la fidélité artistique.
+- **Audio** permet d’écouter les 81 sources dans `/dev`. Les 14 nouveaux rendus sont repérés par un losange. [Méthode, crédits et contrôles](../../docs/audio/SIGNAUX-20261220.md).
+- **Fosse** distingue deux boss et 199 combattants standards dans les 201 packs. Cherche un nom dans les indicateurs PIT de `/dev` pour consulter les secteurs. En duel contre le jeu, les liens de défi mènent au secteur du pack installé.
+- **Voyages** sépare cinq nouveaux cas automatisés et deux constats archivés de la qualification sur une partie continue.
+
 - **Atelier visuel** dans `/dev` · cherche une fiche, puis choisis localement un WebP de l’un des cinq lots. Le comparateur reconnaît les fichiers par leur empreinte et montre la contrepartie du jeu lorsqu’elle existe. Les 281 images couvrent 271 identifiants. Les dix variantes de scènes conservent leur lot d’origine. La feuille **Visuels** signale 17 points de vigilance.
 - **Revue en local** · avec le dépôt complet, lance `node art-source/review-openai-bible-v1.mjs` et ouvre `outputs/revue-bible-v1.html`. Exporte les notes avant de fermer. Le script compare le catalogue de l’atelier aux images et aux cinq manifestes. Le contrôle `node scripts/qa-dev-bible-art-20261220.mjs` utilise Chromium.
 - **Retour du Temple** · le scénario tactile part d’une triade préparée sans reçu et utilise l’ancien ordre du rite. Les quinze reçus sont vérifiés avant le retour à l’observation. La campagne continue et le téléphone réel restent à contrôler.
@@ -45,7 +50,7 @@ Quatre essais ciblés initialisent le joueur près des points à vérifier. Deux
 - Le registre R7 recense 246 exigences supplémentaires dans 19 systèmes et trois opérations transversales. Les 29 lignes partielles restent à qualifier. Les essais ponctuels ne changent pas le classement du registre.
 - Le registre de voyage compte 71 cas automatisés et 22 cas en navigateur isolé. Les preuves complémentaires sont rattachées à leur scénario et à leur révision. La feuille **Voyages** conserve l’état d’origine et met à part les contrôles partiels.
 - **Contenus et fidélité**. Une entrée de catalogue, un fichier disponible et une validation artistique mesurent des choses différentes. Les noms et marques du clan restent ceux du jeu. Les références V5 en relecture, les études graphiques et les montures animées demandent un examen de leur contexte et de leur rendu en mouvement avant toute approbation.
-- Les 79 propositions examinées dans les deux passes comportent des recouvrements. Les lots des îles de la branche de retour sont distingués des fusions sur main. La PR 414 reste une proposition de documentation séparée. Le classeur se fonde sur les sources du jeu, avec des liens vers les essais sur chaque révision.
+- Les 81 propositions examinées comprennent des travaux qui se recouvrent. Les PR 414, 415 et 416 sont intégrées. Les PR 319, 323, 330 et 331 restent à examiner séparément. La colonne de suivi conserve aussi les reprises partielles.
 
 ## Ce qui a été rejoué
 
