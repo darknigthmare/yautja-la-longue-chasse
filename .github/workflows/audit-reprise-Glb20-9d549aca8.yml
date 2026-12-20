@@ -1,0 +1,70 @@
+name: Progression du jeu 9d549aca8
+on:
+  push:
+    branches: ['codex/audit-reprise-Glb20-9d549aca8']
+    paths: ['.github/workflows/audit-reprise-Glb20-9d549aca8.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '9d549aca8a4e1d4b92c8b745f5510837fb5eed5d'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  glb-integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d549aca8a4e1d4b92c8b745f5510837fb5eed5d
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.openai/hosting.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+            /app/
+            /desktop/
+            /scripts/
+            /worker/
+            /build/
+            /types/
+            /tests/
+            /docs/**/*.json
+            /public/**/*.json
+            /content/
+            /public/game/isles/models/
+            /art-source/review-openai-bible-v1.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Ouvrir les modèles des Îles et leurs cycles de course
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          import { loadIslesModelV270 } from "./app/game/isles/islesRenderResourcesV270.ts";
+          const inventory=JSON.parse(await readFile("app/game/data/islesModelsV1.json","utf8")).models;
+          const urls=new Set(Object.values(inventory).flatMap(r=>[r.url,r.runUrl].filter(Boolean)));
+          const decoder={loadAsync:assert.fail,async parseAsync(buffer,dir) {
+            assert.equal(dir,"/game/isles/models/");
+            const v=new DataView(buffer);
+            assert.equal(v.getUint32(16,true),0x4e4f534a);
+            const desc=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,v.getUint32(12,true))));
+            assert.ok(desc.meshes.length>0&&desc.nodes.length>0);
+            return desc.meshes.length;
+          }};
+          let meshes=0;
+          for(const url of urls)meshes+=await loadIslesModelV270(url,decoder,async p=>new Response(await readFile("public"+p)));
+          console.log("GLB_INPUTS",JSON.stringify({entries:Object.keys(inventory).length,files:urls.size,meshes}));
+          JS
