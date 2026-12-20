@@ -1,0 +1,230 @@
+{
+  "story": "ISLES-LOT-AJ",
+  "startedAt": "2026-12-20T00:17:58.690Z",
+  "viewport": "960x540@1",
+  "places": [
+    {
+      "place": "PE.1-aiguille",
+      "name": "Aiguille de basalte",
+      "zone": "PE.1",
+      "shape": "mound",
+      "h": 9,
+      "at": {
+        "x": 24322.2,
+        "z": 29842.2
+      },
+      "fallen": false,
+      "shot": "PE.1-aiguille.jpg"
+    },
+    {
+      "place": "PE.1-aiguille",
+      "name": "Aiguille de basalte",
+      "zone": "PE.1",
+      "shape": "mound",
+      "h": 9,
+      "at": {
+        "x": 24297,
+        "z": 29843
+      },
+      "fallen": false,
+      "shot": "PE.1-aiguille-rampe.jpg"
+    },
+    {
+      "place": "CE.1-bouche",
+      "name": "Bouche éteinte",
+      "zone": "CE.1",
+      "shape": "mound",
+      "h": 7,
+      "at": {
+        "x": 30397.8,
+        "z": 38097.8
+      },
+      "fallen": false,
+      "shot": "CE.1-bouche.jpg"
+    },
+    {
+      "place": "CE.1-bouche",
+      "name": "Bouche éteinte",
+      "zone": "CE.1",
+      "shape": "mound",
+      "h": 7,
+      "at": {
+        "x": 30383,
+        "z": 38083
+      },
+      "fallen": false,
+      "shot": "CE.1-bouche-fond.jpg"
+    },
+    {
+      "place": "GR.1-rocher",
+      "name": "Rocher des nids",
+      "zone": "GR.1",
+      "shape": "mound",
+      "h": 8,
+      "at": {
+        "x": 40820.6,
+        "z": 37210.6
+      },
+      "fallen": false,
+      "shot": "GR.1-rocher.jpg"
+    },
+    {
+      "place": "GR.1-rocher",
+      "name": "Rocher des nids",
+      "zone": "GR.1",
+      "shape": "mound",
+      "h": 8,
+      "at": {
+        "x": 40801,
+        "z": 37191
+      },
+      "fallen": false,
+      "shot": "GR.1-rocher-sommet.jpg"
+    },
+    {
+      "place": "BR.1-rocher-nord",
+      "name": "Rocher du nord",
+      "zone": "BR.1",
+      "shape": "mound",
+      "h": 6,
+      "at": {
+        "x": 32642,
+        "z": 38282
+      },
+      "fallen": false,
+      "shot": "BR.1-rocher-nord.jpg"
+    },
+    {
+      "place": "BR.1-rocher-sud",
+      "name": "Rocher du sud",
+      "zone": "BR.1",
+      "shape": "mound",
+      "h": 4,
+      "at": {
+        "x": 32686.4,
+        "z": 38396.4
+      },
+      "fallen": false,
+      "shot": "BR.1-rocher-sud.jpg"
+    },
+    {
+      "place": "BR.1-epave",
+      "name": "Épave du caseyeur",
+      "zone": "BR.1",
+      "shape": "hull",
+      "h": 2.5,
+      "at": {
+        "x": 32893.4,
+        "z": 38932.4
+      },
+      "fallen": false,
+      "shot": "BR.1-epave.jpg"
+    },
+    {
+      "place": "BR.1-epave",
+      "name": "Épave du caseyeur",
+      "zone": "BR.1",
+      "shape": "hull",
+      "h": 2.5,
+      "at": {
+        "x": 32881,
+        "z": 38924
+      },
+      "fallen": false,
+      "shot": "BR.1-epave-pont.jpg"
+    },
+    {
+      "place": "3.3-caboteur",
+      "name": "Caboteur à quai",
+      "zone": "3.3",
+      "shape": "hull",
+      "h": 16,
+      "at": {
+        "x": 28831.2,
+        "z": 32026.2
+      },
+      "fallen": false,
+      "shot": "3.3-caboteur.jpg"
+    },
+    {
+      "place": "3.3-caboteur",
+      "name": "Caboteur à quai",
+      "zone": "3.3",
+      "shape": "hull",
+      "h": 16,
+      "at": {
+        "x": 28832,
+        "z": 32009
+      },
+      "fallen": false,
+      "shot": "3.3-caboteur-poupe.jpg"
+    },
+    {
+      "place": "13.1-chalutier",
+      "name": "Chalutier à quai",
+      "zone": "13.1",
+      "shape": "hull",
+      "h": 14,
+      "at": {
+        "x": 20524.8,
+        "z": 4078.8
+      },
+      "fallen": false,
+      "shot": "13.1-chalutier.jpg"
+    },
+    {
+      "place": "11.1-campanile",
+      "name": "Campanile",
+      "zone": "11.1",
+      "shape": "mast",
+      "h": 22,
+      "at": {
+        "x": 20798.8,
+        "z": 19242.8
+      },
+      "fallen": false,
+      "shot": "11.1-campanile.jpg"
+    },
+    {
+      "place": "5.3-cheminee-grande",
+      "name": "La Grande, cheminée de la centrale",
+      "zone": "5.3",
+      "shape": "stack",
+      "h": 120,
+      "at": {
+        "x": 41251,
+        "z": 41449
+      },
+      "fallen": false,
+      "shot": "5.3-cheminee-grande.jpg"
+    },
+    {
+      "place": "13.2-dome",
+      "name": "Dôme radar",
+      "zone": "13.2",
+      "shape": "marker",
+      "h": null,
+      "at": {
+        "x": 23989.8,
+        "z": 1802.8
+      },
+      "fallen": false,
+      "shot": "13.2-dome.jpg"
+    },
+    {
+      "place": "10.3-mats",
+      "name": "Mâts du Meridian",
+      "zone": "10.3",
+      "shape": "marker",
+      "h": null,
+      "at": {
+        "x": 23849.8,
+        "z": 44984.8
+      },
+      "fallen": false,
+      "shot": "10.3-mats.jpg"
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de ce qui est construit, pas une mesure de performance."
+}
