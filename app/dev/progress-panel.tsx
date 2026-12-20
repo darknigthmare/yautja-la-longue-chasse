@@ -21,6 +21,7 @@ const detailTitles: Record<string, string> = {
   Capteurs: "Systèmes de détection",
   "The Isles": "The Isles · Lieux",
   Atlas: "Vues de l’atlas",
+  PIT: "Combattants et secteurs de défi",
 };
 
 function countTasks(rows: typeof report.tasks) {
@@ -59,6 +60,41 @@ function DetailList({ domain }: { domain: string }) {
   </details>;
 }
 
+const cueNames: Record<string, string> = {
+  "pod-arm": "Capsule · armement", "pod-cancel": "Capsule · annulation", "pod-detonate": "Capsule · détonation",
+  "yautja-click": "Claquement", "yautja-growl": "Grondement", "yautja-roar": "Rugissement",
+  "yautja-pain": "Douleur", "yautja-breath": "Souffle", "homeworld-city": "Cité du monde natal",
+  galaxy: "Carte stellaire", exploration: "Exploration", combat: "Combat", boss: "Adversaire majeur", homeworld: "Monde natal",
+};
+const cues = report.audio;
+const categoryNames: Record<string, string> = { sfx: "Effets et voix", ambience: "Ambiances", music: "Musiques" };
+
+function ListenPanel() {
+  const [folder, select] = useState("sfx/pod-arm");
+  const [failed, setFailed] = useState(false);
+  const cue = cues.find(entry => entry.folder === folder) ?? cues[0];
+  if (!cue) return <p>Aucune source audio dans cette version.</p>;
+  const source = cue.source;
+  return <section className={styles.detail} aria-label="Écoute des fichiers audio" data-progress-audio>
+    <h3>Écoute des fichiers du jeu</h3>
+    <p>Les nouveaux sons sont repérés par un losange. Compare les voix avec leurs prises numérotées. Les musiques et les ambiances bouclent.</p>
+    <label>Son à écouter
+      <select value={cue.folder} data-progress-cue onChange={event => { setFailed(false); select(event.target.value); }}>
+        {Object.entries(categoryNames).map(([category, name]) =>
+          <optgroup key={category} label={name}>
+            {cues.filter(entry => entry.category === category).map(entry =>
+              <option key={entry.folder} value={entry.folder}>{entry.source.url.includes("/signal.wav?") ? "◆ " : ""}{cueNames[entry.id] ?? entry.id}</option>)}
+          </optgroup>)}
+      </select>
+    </label>
+    <p>{cue.folder} · {Math.ceil(source.bytes / 1024)} Kio · {source.mime}</p>
+    <audio key={source.url} controls preload="none" style={{ maxWidth: "100%" }} src={source.url}
+      aria-label={cueNames[cue.id] ?? cue.id} loop={cue.category !== "sfx"} onError={() => setFailed(true)} />
+    {failed && <p role="alert">Lecture impossible pour {cue.folder}. Vérifie que le fichier est installé et lisible dans ce navigateur.</p>}
+    <p>Écoute isolée, sans les filtres du masque ni les variations de distance du jeu.</p>
+  </section>;
+}
+
 export default function ProgressPanel() {
   const [group, setGroup] = useState("Inventaire");
   const [system, setSystem] = useState("");
@@ -88,7 +124,7 @@ export default function ProgressPanel() {
     </div>
     <details className={styles.detail} data-progress-history>
       <summary>Évolution depuis le bilan précédent · {report.changes.length} domaines</summary>
-      <p>Choisis un domaine pour voir ses indicateurs. La flèche compare le bilan du 14 décembre au relevé affiché.</p>
+      <p>Choisis un domaine pour voir ses indicateurs. La flèche compare la référence {report.basis} aux essais {report.observed}.</p>
       <div className={styles.shortcuts}>
         {report.changes.map(item =>
           <button type="button" key={item.key} data-progress-change={item.key}
@@ -109,6 +145,7 @@ export default function ProgressPanel() {
         <p>{i.meaning}</p>
       </article>)}
     </div>
+    {group === "Audio" && <ListenPanel />}
     <DetailList key={group} domain={group} />
     <p>Chaque taux a son propre périmètre. Un raccordement peut encore demander des essais ou une relecture artistique.</p>
     <h3>Les {report.tasks.length} exigences d’approfondissement · R7</h3>

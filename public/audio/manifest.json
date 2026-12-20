@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "019b0f224e4a95aaeaa495d7fda2e82b956d000a184bfeb0d57231baeddeb023",
+  "version": "69261a8327af26d40a07a573a445dcfa38f09cb92fc7d9e6eb53598e446a9821",
   "entries": [
     {
       "id": "ui",
@@ -132,21 +132,42 @@
       "id": "pod-arm",
       "category": "sfx",
       "folder": "sfx/pod-arm",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/pod-arm/signal.wav?v=e40ac4ba8b1ee616",
+          "mime": "audio/wav",
+          "bytes": 20684,
+          "sha256": "e40ac4ba8b1ee6160197d9832611bebb6620f3d22d3a9b624440ee113cc9aa29"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "pod-cancel",
       "category": "sfx",
       "folder": "sfx/pod-cancel",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/pod-cancel/signal.wav?v=20defab6126d1221",
+          "mime": "audio/wav",
+          "bytes": 16844,
+          "sha256": "20defab6126d1221f192fb04484744011e786a2fed2f2c648523f687fffcfa6e"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "pod-detonate",
       "category": "sfx",
       "folder": "sfx/pod-detonate",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/pod-detonate/signal.wav?v=1a8f1ed09cd341d1",
+          "mime": "audio/wav",
+          "bytes": 71084,
+          "sha256": "1a8f1ed09cd341d17282e7566215ab71eb374bc510f321eae36748115ed89238"
+        }
+      ],
       "fallback": "procedural"
     },
     {
@@ -195,35 +216,70 @@
       "id": "yautja-click",
       "category": "sfx",
       "folder": "sfx/yautja-click",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-click/signal.wav?v=e1892f8876fa4a93",
+          "mime": "audio/wav",
+          "bytes": 52844,
+          "sha256": "e1892f8876fa4a9322ed8ecaaf230823b29441ab0e3794f99516965a9ddabd55"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-growl",
       "category": "sfx",
       "folder": "sfx/yautja-growl",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-growl/signal.wav?v=1f11942243a498c5",
+          "mime": "audio/wav",
+          "bytes": 76844,
+          "sha256": "1f11942243a498c57bfc323763f2e639dc8fad8464e1598c58a0fc8b61c7aa75"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-roar",
       "category": "sfx",
       "folder": "sfx/yautja-roar",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-roar/signal.wav?v=38a44632db5335bb",
+          "mime": "audio/wav",
+          "bytes": 100844,
+          "sha256": "38a44632db5335bb496f756448cf235f970cc75585ee2a7eaa98ffe9bfecda00"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-pain",
       "category": "sfx",
       "folder": "sfx/yautja-pain",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-pain/signal.wav?v=0ca81d32062046c1",
+          "mime": "audio/wav",
+          "bytes": 36044,
+          "sha256": "0ca81d32062046c1f29ba1bafb40d86842978f6125971dc3345c3193a80d4eb4"
+        }
+      ],
       "fallback": "procedural"
     },
     {
       "id": "yautja-breath",
       "category": "sfx",
       "folder": "sfx/yautja-breath",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/sfx/yautja-breath/signal.wav?v=151d23f8162d73d6",
+          "mime": "audio/wav",
+          "bytes": 67244,
+          "sha256": "151d23f8162d73d63ed49c3b94872acfac8b59f3e89efedfbfdabfde07cbd03a"
+        }
+      ],
       "fallback": "procedural"
     },
     {
@@ -944,7 +1000,14 @@
       "id": "homeworld-city",
       "category": "ambience",
       "folder": "ambience/homeworld-city",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/ambience/homeworld-city/signal.wav?v=01194f6f6ef50b4a",
+          "mime": "audio/wav",
+          "bytes": 1728044,
+          "sha256": "01194f6f6ef50b4a1f09096391940e7248f973aadd0d48ffb6c21e7c43628684"
+        }
+      ],
       "fallback": "procedural"
     },
     {
@@ -979,35 +1042,70 @@
       "id": "galaxy",
       "category": "music",
       "folder": "music/galaxy",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/music/galaxy/signal.wav?v=6d900e6a0388521e",
+          "mime": "audio/wav",
+          "bytes": 2304044,
+          "sha256": "6d900e6a0388521eee780a097be49f5a3235947f18e5ccb4d36bcaa17c456e6f"
+        }
+      ],
       "fallback": "silence"
     },
     {
       "id": "exploration",
       "category": "music",
       "folder": "music/exploration",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/music/exploration/signal.wav?v=9ee904c2451df6d6",
+          "mime": "audio/wav",
+          "bytes": 2304044,
+          "sha256": "9ee904c2451df6d6181123a880b31791678bffabe1e208744e0bf8a0a9c495ff"
+        }
+      ],
       "fallback": "silence"
     },
     {
       "id": "combat",
       "category": "music",
       "folder": "music/combat",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/music/combat/signal.wav?v=17c0c2a0345d0555",
+          "mime": "audio/wav",
+          "bytes": 1728044,
+          "sha256": "17c0c2a0345d0555a372c9221e856d4f8d67a6ffd44610cf838981d78fa172e7"
+        }
+      ],
       "fallback": "silence"
     },
     {
       "id": "boss",
       "category": "music",
       "folder": "music/boss",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/music/boss/signal.wav?v=dac60d326847da43",
+          "mime": "audio/wav",
+          "bytes": 1536044,
+          "sha256": "dac60d326847da43e000aee93201b72f346489f28d3c1f2304f442fba7dac835"
+        }
+      ],
       "fallback": "silence"
     },
     {
       "id": "homeworld",
       "category": "music",
       "folder": "music/homeworld",
-      "sources": [],
+      "sources": [
+        {
+          "url": "/audio/music/homeworld/signal.wav?v=fdb797aa11c2053e",
+          "mime": "audio/wav",
+          "bytes": 2304044,
+          "sha256": "fdb797aa11c2053ec8feb74a6c9f31a550435e66d09a96bdf697844a15ee3ca2"
+        }
+      ],
       "fallback": "silence"
     },
     {

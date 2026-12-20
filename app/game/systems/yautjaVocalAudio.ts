@@ -8,6 +8,7 @@ const timedClicks = new Set([
   "f874d82413fb827cfcb9b84498378c6efae90198b7eba71dd15c054f761946f6",
   "abd39b5ce7b7dba424acf91192997449a84560e9dc313f3052c949d91d588d7f",
   "bc42dcd5a722f1484929a1772adf1bdf1d56371169010915752b03fb54fac6b9",
+  "e1892f8876fa4a9322ed8ecaaf230823b29441ab0e3794f99516965a9ddabd55",
 ]);
 export interface YautjaVocalReceipt {
   clickTiming?: "v285";
@@ -87,6 +88,12 @@ export class YautjaVocalAudio extends GameSceneAudio {
       const id=candidates[(take+i)%candidates.length],buffer=this.vocalOwner.sample?.(id);
       if(!buffer||!Number.isFinite(buffer.duration)||buffer.duration<=0)continue;
       selected={id,duration:buffer.duration,variant:(take+i)%candidates.length};break;
+    }
+    // Prefer a numbered take, then the common cue while its variants stream in.
+    if(!selected){
+      const id="yautja-"+cue,buffer=this.vocalOwner.sample?.(id);
+      if(buffer && Number.isFinite(buffer.duration) && buffer.duration>0)
+        selected={id,duration:buffer.duration,variant:take};
     }
     if(offset>=(selected?.duration??preset.duration))return null;
     if(options.maskClosed!==undefined)this.setMaskClosed(options.maskClosed);

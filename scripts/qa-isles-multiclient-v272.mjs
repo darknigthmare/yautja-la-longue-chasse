@@ -108,10 +108,12 @@ const server=createServer(async(req,res)=>{
   if(await audio.serve(req,res)||await native.serve(req,res))return;
   res.writeHead(404);res.end();
 });
-let interruptedSender=null,droppedPresentations=0;
+let interruptedSender=null,droppedPresentations=0,notifyDrop=null;
 const relay=attachIslesRealtimeRelayV269(server,{dropPresentation(id){
   if(interruptedSender===null||id!==interruptedSender)return false;
-  droppedPresentations++;return true;
+  droppedPresentations++;
+  notifyDrop?.();
+  return true;
 }});
 const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete production IslesMode scenes at 1100×800, default stream radius, actual native assets and actual local/remote vocal playback. Realtime loopback relay and real local WS server.',checks:[],captures:[],errors:[],warnings:[],sourceSha256:hashes,bundleSha256:sha(js.contents),
   crashes:[],contextEvents:[],processSamples:[],cleanups:[],
@@ -293,9 +295,17 @@ try{
     const view=window.__islesV1.remotePresentation().peers[0]?.view;
     return view?.fresh&&view.receivedAt>previous&&view.biomask?.snapshot.paused;
   },initialReceipt);
-  interruptedSender=pausedSender.room.id;
-  let expired;
+  // A slow frame can already have made the previous pose stale before the
+  // relay intercepts its first packet. Prove real transport loss first.
+  let expired,dropTimeout;
   try{
+    await new Promise((resolve,reject)=>{
+      notifyDrop=resolve;
+      interruptedSender=pausedSender.room.id;
+      dropTimeout=setTimeout(()=>reject(new Error('No paused presentation reached the relay in 45 s')),45000);
+    });
+    clearTimeout(dropTimeout);
+    notifyDrop=null;
     await b.waitForFunction(()=>{
       const view=window.__islesV1.remotePresentation().peers[0]?.view;
       const actor=window.__islesV1.hunterVisuals().find(v=>v.id.startsWith('remote:'));
@@ -305,7 +315,11 @@ try{
     assert.equal(expired.fresh,false);assert.ok(expired.ageMs>750);
     assert.equal((await peerA()).pose,'idle');assert.equal((await peerA()).maskFlashAt,-100);
     assert.ok(droppedPresentations>0,'the relay must observe and drop real paused presentation packets');
-  }finally{interruptedSender=null;}
+  }finally{
+    clearTimeout(dropTimeout);
+    notifyDrop=null;
+    interruptedSender=null;
+  }
   await b.waitForFunction(receipt=>{
     const view=window.__islesV1.remotePresentation().peers[0]?.view;
     return view?.fresh&&view.receivedAt>receipt&&view.biomask?.snapshot.paused;

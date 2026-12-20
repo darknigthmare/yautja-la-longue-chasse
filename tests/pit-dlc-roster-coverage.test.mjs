@@ -29,7 +29,13 @@ test('all thirty campaign opponents are native, the 201 optional packs keep thei
   assert(packs.some(pack => pack.fighterId === 'original-mutated-yautja'));
   assert(packs.every(pack => !baseIds.includes(pack.fighterId)));
   const entries = await readdir('public/game/dlc/the-pit', { withFileTypes: true });
-  assert.deepEqual(entries.filter(entry => entry.isDirectory()).map(entry => entry.name).sort(), expectedOptional);
+  // Artwork in reference-packs is delivered alongside, outside the installable DLC.
+  const directories = entries.filter(entry => entry.isDirectory()).map(entry => entry.name);
+  assert.deepEqual(directories.filter(name => name !== 'reference-packs').sort(), expectedOptional);
+  if (directories.includes('reference-packs')) {
+    const references = await readdir('public/game/dlc/the-pit/reference-packs');
+    assert(!references.includes('manifest.json'), 'Reference artwork cannot masquerade as an installed DLC');
+  }
   for (const file of ['catalogue.json', 'status.json']) {
     const data = JSON.parse(await readFile('public/game/dlc/the-pit/' + file, 'utf8'));
     assert.deepEqual(data.packs.map(pack => pack.id).sort(), expectedOptional);
@@ -75,6 +81,13 @@ test('each modern duel installs its real portrait, verified arena binding, curre
     }
     const binding = JSON.parse(await readFile(dir + 'assets/duel.json'));
     assert.equal(binding.fighterId, fighter);
+    if (['user-dek','user-kwei'].includes(fighter)) {
+      assert.equal(binding.runtimeArenaId, 'arena-badlands-amber-cave');
+      assert.equal(binding.sourceStatus, association.sourceStatus);
+      assert.equal(pack.continuityNote, association.reason);
+      assert.equal(binding.sourceUrls[0], association.sourceUrls[0]);
+      assert.equal(pack.rewardDefinitions[0].id, fighter + '-title-duel');
+    }
     assert.equal(binding.runtimeArenaId, pack.runtimeArenaId);
     assert.equal(binding.arenaId, pack.stageIds[0]);
     assert.equal(binding.portrait.original, icon.src);

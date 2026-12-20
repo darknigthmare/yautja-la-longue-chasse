@@ -84,3 +84,17 @@ test('closed masks soften synthesis without muting Feral or altering cue duratio
  const open=yautjaVocalSynthesis('roar',false,0),closed=yautjaVocalSynthesis('roar',true,0);
  assert.equal(open.tones[0].duration,closed.tones[0].duration);assert.ok(closed.tones[0].gain<open.tones[0].gain);assert.ok(closed.tones[0].filterFrequency<open.tones[0].filterFrequency);
 });
+
+test('numbered vocal takes precede the common cue and synthesis stays available', () => {
+  for (const [cue, takes] of Object.entries(YAUTJA_VOCAL_RECORDING_SLOTS)) {
+    const base = {duration:1.55}, take = {duration:1.75};
+    const id = 'yautja-' + cue;
+    const common = fixture({[id]:base});
+    assert.equal(common.channel.cue(cue,{variant:2}).source, 'recording');
+    assert.equal(common.sources[0].buffer, base);
+    const preferred = fixture({[id]:base, [takes[1]]:take});
+    assert.equal(preferred.channel.cue(cue,{variant:2}).duration, take.duration);
+    assert.equal(preferred.sources[0].buffer, take);
+    assert.equal(fixture({[id]:{duration:NaN}}).channel.cue(cue).source, 'synth');
+  }
+});

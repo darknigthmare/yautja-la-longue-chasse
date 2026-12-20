@@ -60,6 +60,7 @@ on:
       - 'app/game/sound.ts'
       - 'public/audio/manifest.json'
       - 'public/audio/sfx/*/field.wav'
+      - 'public/audio/*/*/signal.wav'
       - 'app/game/isles/islesAudioEngineV1.ts'
       - 'app/game/isles/islesRemoteHunterV269.ts'
       - 'app/game/isles/islesSceneV1.ts'
@@ -415,12 +416,19 @@ jobs:
           import {readFileSync} from 'node:fs';
           import {execFileSync} from 'node:child_process';
           import {createHash} from 'node:crypto';
-          const field = JSON.parse(readFileSync('public/audio/manifest.json', 'utf8')).entries
-            .filter(row => row.category === 'sfx').flatMap(row => row.sources).filter(row => row.url.includes('/field.wav'));
+          const entries = JSON.parse(readFileSync('public/audio/manifest.json', 'utf8')).entries;
+          const field = entries.filter(row => row.category === 'sfx').flatMap(row => row.sources).filter(row => row.url.includes('/field.wav'));
           const extra = field.map(row => row.url.split('?')[0]);
           if (field.length !== 26 || new Set(extra).size !== 26 || !field.every((row,i) =>
             /^[/]audio[/]sfx[/][a-z0-9-]+[/]field[.]wav$/.test(extra[i]) && row.mime === 'audio/wav' && row.bytes > 44 &&
             row.url === extra[i] + '?v=' + row.sha256.slice(0,16))) throw new Error('Invalid field audio declarations');
+          const signals = entries.flatMap(row => row.sources).filter(row => row.url.includes('/signal.wav'));
+          const clips = signals.map(row => row.url.split('?')[0]);
+          if (signals.length !== 14 || new Set(clips).size !== 14 || !signals.every((row,i) =>
+            /^[/]audio[/](sfx|ambience|music)[/][a-z0-9-]+[/]signal[.]wav$/.test(clips[i]) &&
+            row.mime === 'audio/wav' && row.bytes > 44 && row.url === clips[i] + '?v=' + row.sha256.slice(0,16)))
+            throw new Error('Invalid signal audio declarations');
+          extra.push(...clips);
           const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json',
             'tests/fixtures/phg-crossbolt-assets-v282.json', 'tests/fixtures/isles-native-assets-v277.json',
             'tests/fixtures/isles-phg-assets-v284.json']
@@ -428,7 +436,7 @@ jobs:
           if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
             throw new Error('Invalid bounded native asset list');
           execFileSync('git',['sparse-checkout','add','--stdin'],{input:assets.map(path=>'/public'+path).join('\n')+'\n',stdio:['pipe','inherit','inherit']});
-          for (const [i, source] of field.entries()) {
+          for (const [i, source] of field.concat(signals).entries()) {
             const raw = readFileSync('public' + extra[i]);
             if (raw.length !== source.bytes || createHash('sha256').update(raw).digest('hex') !== source.sha256)
               throw new Error('Native audio mismatch: ' + extra[i]);
@@ -534,6 +542,7 @@ jobs:
             /docs/**/*.json
             /content/**/*.json
             /public/**/*.json
+            /public/audio/*/*/signal.wav
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'

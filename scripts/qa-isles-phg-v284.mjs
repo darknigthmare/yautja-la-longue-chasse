@@ -245,6 +245,13 @@ async function runBrowser(caseName){
     if(fixture.reverseMap)await page.locator(`[data-isles-reverse-choice="${fixture.reverseMap}"]`).click();
     await page.locator(`[data-isles-start="${fixture.mode}"]`).click({timeout:45000});
     await wait(()=>window.__islesV1?.hunterVisuals().some(v=>v.id==="me"&&v.native&&v.missing===0));
+    if(caseName==="burn"){
+      // Reverse hunt streams wildlife when the world opens. Wait for the
+      // initial local requests before the player starts the approach.
+      report.networkSettledAtSpawn=await native.settled(page);
+      assert.ok(report.networkSettledAtSpawn.settled,"Native resources must settle at spawn");
+      await observe("native-spawn-ready");
+    }
     const playCanvas=page.locator('[data-isles-play-v1] > canvas[tabindex="0"]');
     assert.equal(await playCanvas.count(),1,"One interactive Isles canvas must be present");
     await playCanvas.click({position:{x:550,y:400}});
@@ -253,11 +260,29 @@ async function runBrowser(caseName){
     if(caseName==="crossbolt")await crossbolt({page,wait,key,snapshot,capture,check,observe,report});
     else if(caseName==="burn")await burn({page,wait,key,snapshot,capture,check,observe,fixture,report});
     else await activation({page,wait,key,snapshot,capture,check,observe,fixture});
-    // Lazy model/audio loads started by the scene must finish before leaving, otherwise teardown aborts them (ERR_ABORTED).
-    report.networkSettledBeforeLeave=await native.settled(page);await observe("network-settled-before-leave");
-    await page.getByRole("button",{name:"Quitter",exact:true}).click();await wait(()=>!window.__islesV1);
+    // The approach can stream new wildlife even after a quiet network sample.
+    // Stop movement via the player controls before waiting for those models.
+    if(caseName==="burn"){
+      if(!await page.evaluate(()=>window.__islesV1.paused()))await page.locator("[data-isles-pause]").click();
+      await wait(()=>window.__islesV1.paused());
+      await page.getByRole("dialog",{name:"Chasse en pause"}).waitFor();
+      await observe("native-pause-before-leave");
+    }
+    const exit=caseName==="burn"?"Retour aux Îles":"Quitter";
+    const button=page.getByRole("button",{name:exit,exact:true});
+    await button.waitFor({state:"visible"});
+    report.networkSettledBeforeLeave=await native.settled(page,{quietMs:caseName==="burn"?2000:750});
+    assert.ok(report.networkSettledBeforeLeave.settled,"Native resources must settle before leaving");
+    await observe("network-settled-before-leave");
+    await button.click();await wait(()=>!window.__islesV1);
     const campaign=await page.evaluate(()=>{const f=window.__islesPhgV284Fixture;return{unchanged:localStorage.getItem(f.campaignKey)===f.before,active:!!window.__islesV1};});
     assert.equal(campaign.unchanged,true);assert.equal(campaign.active,false);check("leaving destroys the scene without changing the campaign snapshot",campaign);
+    if(caseName==="burn"){
+      const wildlife=report.resourceEvents.filter(e=>e.path.endsWith(".glb"));
+      console.log("WILDLIFE",JSON.stringify(wildlife.map(({event,path,phase,status})=>({event,path,phase,status}))));
+      for(const path of ["/game/isles/models/lion.glb","/game/isles/models/cerf.glb"])
+        assert.ok(wildlife.some(e=>e.path===path&&e.event==="finished"),"Incomplete native model "+path);
+    }
     native.assertSuccessful();audio.assertSuccessful();
     if(caseName==="crossbolt")assert.ok(served.get("public/assets/phg-crossbolt-v282/crossbolt.png")?.requests>0&&served.get("public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png")?.requests>0);
     assert.deepEqual(report.errors,[]);check("all requested native artwork and audio were served from their pinned Git bytes",{producedArt:[...served.values()]});

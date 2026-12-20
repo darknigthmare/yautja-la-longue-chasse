@@ -4,15 +4,15 @@
   "contentVersion": "pit-dlc-v1",
   "id": "pit-user-dek",
   "fighterId": "user-dek",
-  "title": "Dek — Domaine du clan",
+  "title": "Dek — Caverne ambrée · Yautja Prime",
   "stageIds": [
     "arena-dlc-user-dek-duel"
   ],
   "files": [
     {
       "path": "assets/duel.json",
-      "size": 2968,
-      "sha256": "eb54ad5799a2b0625949a6f8afc9606ea6324ae5724c722005b1f7c27deb37ae"
+      "size": 2878,
+      "sha256": "92069b0b4a430ec5f4dd4c202ff6c2e3bd05262614118e82cdef41c2a377a6d1"
     },
     {
       "path": "assets/roster-icon.webp",
@@ -23,19 +23,17 @@
   "content": {
     "id": "pit-user-dek",
     "fighterId": "user-dek",
-    "title": "Dek — Domaine du clan",
+    "title": "Dek — Caverne ambrée · Yautja Prime",
     "sourceWork": "Films — figurines NECA",
     "sourceUrls": [
-      "https://www.20thcenturystudios.com/movies/predator-badlands",
-      "https://www.youtube.com/watch?v=LkBqjfg8TGM",
-      "https://www.youtube.com/watch?v=i8dKccr9OiU",
+      "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
       "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
       "https://cdn.shopify.com/s/files/1/1227/0654/files/Legal_and_logo_51752_UNP_13_jpg.png?v=1764783932",
       "https://www.avpgalaxy.net/2026/06/25/neca-announces-predator-badlands-bone-bison-armor-ultimate-dek-figure/",
       "https://www.facebook.com/necaofficial/posts/pfbid02Qm39b9TzrZoMdkKB5QcPSzRzRqYBEmCLEzrutHqXfy2rRpGotDvqeznMqNJeECPMl"
     ],
-    "continuityNote": "Cadre du clan dans Badlands, déjà représenté ; géométrie latérale recomposée.",
-    "intro": "Dek entre en lice sur le terrain « Domaine du clan ».",
+    "continuityNote": "The Yard décrit la grotte d’entraînement, ses piliers et ses cristaux ambrés translucides. Le parcours de duel est une adaptation latérale originale.",
+    "intro": "Dek entre en lice sur le terrain « Caverne ambrée · Yautja Prime ».",
     "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
     "stageIds": [
       "arena-dlc-user-dek-duel"
@@ -44,20 +42,20 @@
       {
         "id": "arena-dlc-user-dek-duel",
         "slug": "duel",
-        "name": "Domaine du clan · Dek",
-        "setting": "Lieu du prologue de Dek et Kwei",
+        "name": "Caverne ambrée · Yautja Prime · Dek",
+        "setting": "Un passage de pierre au cœur des formations cristallines ambrées du monde natal.",
         "sector": 0,
-        "visualTheme": "Domaine du clan",
+        "visualTheme": "Caverne ambrée · Yautja Prime",
         "landmarks": [],
-        "canonicalStatus": "Cadre du clan dans Badlands, déjà représenté ; géométrie latérale recomposée.",
+        "canonicalStatus": "The Yard décrit la grotte d’entraînement, ses piliers et ses cristaux ambrés translucides. Le parcours de duel est une adaptation latérale originale.",
         "palette": {
-          "sky": "#0d1716",
-          "ground": "#2b2921",
-          "accent": "#a2ad83"
+          "sky": "#1e120c",
+          "ground": "#3a2415",
+          "accent": "#e5b05c"
         }
       }
     ],
-    "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+    "runtimeArenaId": "arena-badlands-amber-cave",
     "stageBindingKind": "existing-work-setting",
     "role": "fighter",
     "silhouetteKind": "yautja",
@@ -88,7 +86,7 @@
         "id": "user-dek-title-duel",
         "type": "title",
         "label": "Dek · Victoire en exhibition",
-        "description": "Titre de profil gagné sur Domaine du clan.",
+        "description": "Titre de profil gagné sur Caverne ambrée · Yautja Prime.",
         "exclusiveToPack": "user-dek"
       }
     ]

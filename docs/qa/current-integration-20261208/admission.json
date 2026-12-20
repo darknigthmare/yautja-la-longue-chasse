@@ -1,38 +1,38 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "21e4415a5ec015c9eeafd2580fecdc6c2c71434a",
-  "sourceTree": "e3085bef54a498b2554042aac7a93ca483d64082",
+  "sourceCommit": "9d549aca8a4e1d4b92c8b745f5510837fb5eed5d",
+  "sourceTree": "e3054215fd97179e00d5f95cd1012a4cbed1d37e",
   "incrementalBase": {
-    "admittedSource": "87f5a0102fb863175d32116a3039be5a3f8c9269",
-    "inventoryGitBlob": "33108e697692a461d0238aa9bad5b8db4b1fb3e2",
+    "admittedSource": "951c923cda8dfc5e95988d2265d4a9ca8b1b7b7a",
+    "inventoryGitBlob": "76e0ed16f9bbb495d3263ea9fc2c648bc0e9581c",
     "changedRows": 4,
-    "unchanged": 9333,
-    "added": 3,
+    "unchanged": 9336,
+    "added": 0,
     "removed": 0
   },
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "baseCommit": "b11d6352296dac95772d070a97f9c4aa583e03c1",
-  "admittedAtUtc": "2026-12-20T12:10:42Z",
+  "baseCommit": "9c54d839b217064639a959b798a6cf734b781031",
+  "admittedAtUtc": "2026-12-20T15:01:38Z",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 9340,
-    "entryBytes": 3621399658,
-    "bytes": 1799480,
-    "gitBlob": "4674a78c819cf8489afb55ac202d62affbfabbf3",
-    "sha256": "2860b1eccf6b19a219e36f0d01e08079f8b6f92fadc7509866b653c438c2a59b"
+    "entryBytes": 3621471190,
+    "bytes": 1799481,
+    "gitBlob": "e5855de7e84cb3674e5f292083096df72e76a745",
+    "sha256": "fcc6e5b20fab21374648bb4a3019a5947b7719f4c2bd96c036fbe538c43d9849"
   },
   "officialProduction": {
-    "workflowRunId": 50621500697,
-    "jobId": 156199970659,
-    "artifactId": 17364927488,
+    "workflowRunId": 50640071532,
+    "jobId": 156258037164,
+    "artifactId": 17370724965,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-21e4415a/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9d549aca/generator-receipt.json"
   },
   "independentReview": "root-review.json",
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-87f5a010/",
-  "sourceChanges": "Native first-person biomask profiles and shoulder cannon kinematics with a rig lab exercise.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-951c923c/",
+  "sourceChanges": "Validate and fully read bundled GLBs before decoding Isles wildlife. Observe spawn and exit requests before admission of the weapon status test.",
   "publicationChanges": "Review and inventory only. No change to reviewed runtime inputs.",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",

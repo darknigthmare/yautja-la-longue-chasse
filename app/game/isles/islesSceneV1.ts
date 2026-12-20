@@ -28,7 +28,7 @@ import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
 import type {IslesWeaponEffectV284} from "./islesWeaponFeedbackV284";
-import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
+import {createIslesModelCacheV270, loadIslesModelV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
 import {createIslesInfestationMeshKitV1, type IslesInfestationMeshInfoV1, type IslesInfestationMeshKitV1} from "./islesInfestationDnaMeshV1";
 import {islesInfestationDnaFormV1, ISLES_INFESTATION_DNA_CONTEXT_V1} from "./islesInfestationDnaV1";
 import type {IslesInfestationPartV1, IslesInfestationStandardKindV1} from "./islesInfestationDnaShapeV1";
@@ -1463,7 +1463,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
 
   // Runtime models (Meshy, public/game/isles/models), loaded once and cloned per entity.
   const modelLoading = new LoadingManager(), loader = new GLTFLoader(modelLoading);
-  const modelCache = createIslesModelCacheV270<GLTF>(url => loader.loadAsync(url), renderResources);
+  const modelCache = createIslesModelCacheV270<GLTF>(url => loadIslesModelV270(url, loader), renderResources);
 
   /** Tint the already-private spectral clone, keeping its live palette and the
    * entity's ownership instead of retaining a second material in a global cache. */
