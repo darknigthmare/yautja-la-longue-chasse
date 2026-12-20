@@ -185,3 +185,16 @@ autres captures n'ont pas été regardées.
    `islesLevelDesignPlayMapV1.json` (`cadre`), non touché.
 5. **Recettes des lots AM et AO** : leurs mesures « tir F » sont des lancers de lance ; à relire à cette lumière.
 6. **Valeurs de Hale, `islesReverseHuntV1.json`, seuils V277** : non touchés.
+
+## Après la fusion du lot AN dans la branche
+
+La réserve du sujet 2 est levée : le lot AN (#411) est dans codex et codex est fusionné dans cette branche.
+Sur cet arbre, sans aucune source lue dans git (`report.lotAN` : « dans l’arbre ») :
+
+- `node --test tests/isles-*.test.mjs` : 2 474 tests, 2 466 réussis, les 8 échecs connus de l'extraction partielle ;
+- recette `scripts/qa-isles-lot-ap-20261220.mjs` : 14 vérifications sur 14, code 0, aucune erreur de page ;
+- `tsc --noEmit` : aucune erreur dans les fichiers Isles ; eslint sans message sur les fichiers du lot.
+
+Captures relues après ce passage : `1-plan-ilot-navigateur.jpg` (panneau « Plan de chasse », perchoir 1 et extraction 2 ;
+l'îlot occupe peu de place dans le cadre, étiré jusqu'au débarcadère à 593 m) et `3-combat-invite.jpg` (Hale à 54 %,
+aucune invite d'épreuve).

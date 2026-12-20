@@ -1,9 +1,9 @@
 {
  "story": "ISLES-LOT-AP",
  "mode": "après (sources de la branche)",
- "startedAt": "2026-12-20T03:28:40.762Z",
+ "startedAt": "2026-12-20T03:40:36.477Z",
  "viewport": "960x540@1",
- "lotAN": "absent de l’arbre : 5 fichiers lus dans git (b9b72b0a9b) à la construction, rien écrit sur disque",
+ "lotAN": "dans l’arbre",
  "scenes": [
   "ilot",
   "hale"
@@ -198,12 +198,14 @@
      "message": "Énergie, endurance ou munitions insuffisantes."
     }
    ],
-   "touches": []
+   "touches": [
+    30
+   ]
   },
   "lanceAuSol": {
-   "x": 16694.9,
+   "x": 16692.4,
    "z": 2025,
-   "distanceDuChasseur": 13.9
+   "distanceDuChasseur": 11.4
   },
   "lameLanceAuSol": {
    "coups": [
@@ -229,7 +231,7 @@
     },
     {
      "lances": 0,
-     "lanceA": 5.8
+     "lanceA": 4.8
     }
    ],
    "touches": [
@@ -285,9 +287,9 @@
     },
     {
      "key": "E:lance-au-sol",
-     "phase": 0,
+     "phase": 1,
      "corps": 0,
-     "piece": 22,
+     "piece": 10,
      "lame": "wristblades",
      "coup": "light",
      "combo": 0,
@@ -331,8 +333,8 @@
     {
      "key": "E:lance-en-main",
      "phase": 1,
-     "corps": 0,
-     "piece": 18,
+     "corps": 30,
+     "piece": 0,
      "lame": "combistick",
      "coup": "light",
      "combo": 0,
@@ -390,7 +392,7 @@
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 3.1,
+       "haleBouge": 2.6,
        "message": "",
        "energie": 79
       },
@@ -399,43 +401,43 @@
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 1.8,
+       "haleBouge": 1.9,
        "message": "",
-       "energie": 64
-      },
-      {
-       "d": 11.8,
-       "denivele": 0,
-       "parti": true,
-       "touche": true,
-       "haleBouge": 1.4,
-       "message": "",
-       "energie": 48
+       "energie": 65
       },
       {
        "d": 11.8,
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 1.8,
+       "haleBouge": 0.6,
        "message": "",
-       "energie": 32
+       "energie": 47
+      },
+      {
+       "d": 11.8,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 3,
+       "message": "",
+       "energie": 31
       },
       {
        "d": 11.9,
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 2.9,
+       "haleBouge": 0.7,
        "message": "",
-       "energie": 14
+       "energie": 17
       },
       {
        "d": 11.9,
        "denivele": 0,
        "parti": false,
        "touche": false,
-       "haleBouge": 1.4,
+       "haleBouge": 1.7,
        "message": "Énergie, endurance ou munitions insuffisantes.",
        "energie": 28
       },
@@ -444,23 +446,21 @@
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 1.6,
+       "haleBouge": 0.7,
        "message": "",
-       "energie": 14
+       "energie": 12
       },
       {
        "d": 11.9,
        "denivele": 0,
        "parti": false,
        "touche": false,
-       "haleBouge": 1.9,
+       "haleBouge": 1.6,
        "message": "Énergie, endurance ou munitions insuffisantes.",
-       "energie": 27
+       "energie": 24
       }
      ],
-     "touches": [
-      4.3
-     ],
+     "touches": [],
      "partis": 6
     },
     "visee-K": {
@@ -470,16 +470,7 @@
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 4,
-       "message": "",
-       "energie": 22
-      },
-      {
-       "d": 11.9,
-       "denivele": 0,
-       "parti": true,
-       "touche": true,
-       "haleBouge": 2,
+       "haleBouge": 4.7,
        "message": "",
        "energie": 12
       },
@@ -488,27 +479,27 @@
        "denivele": 0,
        "parti": false,
        "touche": false,
-       "haleBouge": 2.9,
+       "haleBouge": 2.1,
        "message": "Énergie, endurance ou munitions insuffisantes.",
-       "energie": 33
-      },
-      {
-       "d": 11.9,
-       "denivele": 0,
-       "parti": true,
-       "touche": false,
-       "haleBouge": 3.1,
-       "message": "",
-       "energie": 22
+       "energie": 34
       },
       {
        "d": 11.9,
        "denivele": 0,
        "parti": true,
        "touche": true,
-       "haleBouge": 2,
+       "haleBouge": 2.1,
        "message": "",
-       "energie": 10
+       "energie": 24
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": false,
+       "haleBouge": 4.2,
+       "message": "",
+       "energie": 14
       },
       {
        "d": 11.9,
@@ -517,6 +508,15 @@
        "touche": false,
        "haleBouge": 2.2,
        "message": "Énergie, endurance ou munitions insuffisantes.",
+       "energie": 34
+      },
+      {
+       "d": 11.9,
+       "denivele": 0,
+       "parti": true,
+       "touche": true,
+       "haleBouge": 2.3,
+       "message": "",
        "energie": 27
       },
       {
@@ -524,40 +524,40 @@
        "denivele": 0,
        "parti": true,
        "touche": false,
-       "haleBouge": 4.6,
+       "haleBouge": 3.6,
        "message": "",
-       "energie": 18
+       "energie": 17
       },
       {
        "d": 11.9,
        "denivele": 0,
        "parti": false,
        "touche": false,
-       "haleBouge": 2.7,
+       "haleBouge": 1.8,
        "message": "Énergie, endurance ou munitions insuffisantes.",
-       "energie": 36
+       "energie": 35
       }
      ],
      "touches": [
-      60.8,
-      59
+      61.7,
+      62.7
      ],
      "partis": 5
     }
    }
   },
-  "secondes": 55.6,
+  "secondes": 55.8,
   "invite": {
    "lecturesPendantLeCombat": 0,
-   "sur": 473
+   "sur": 462
   },
   "degatsRecus": {
-   "perdusVusParLaRecette": 961,
-   "inscritsAuRegistre": 973,
+   "perdusVusParLaRecette": 1034,
+   "inscritsAuRegistre": 1046,
    "parSource": {
-    "boss": 362,
+    "boss": 388,
     "froid": 0,
-    "bete": 611,
+    "bete": 658,
     "humain": 0,
     "chasseur": 0,
     "chute": 0,
@@ -569,12 +569,12 @@
    },
    "detail": {
     "boss:hale": {
-     "amount": 362,
-     "hits": 25
+     "amount": 388,
+     "hits": 26
     },
     "bete:ours-polaire": {
-     "amount": 611,
-     "hits": 13
+     "amount": 658,
+     "hits": 14
     }
    },
    "nonAttribue": 0,
@@ -618,7 +618,7 @@
      "lances": 0
     },
     {
-     "degats": 22,
+     "degats": 10,
      "arme": "wristblades",
      "coup": "light",
      "combo": 0,
@@ -627,7 +627,7 @@
    ],
    "lanceEnMain": [
     {
-     "degats": 18,
+     "degats": 30,
      "arme": "combistick",
      "coup": "light",
      "combo": 0,
@@ -681,7 +681,7 @@
   "Roi-des-Glaces, une ruse : recule quand il saigne pour revenir plus tard",
   "Un ours polaire a flairé le sang et remonte votre piste."
  ],
- "finishedAt": "2026-12-20T03:30:15.116Z",
+ "finishedAt": "2026-12-20T03:42:10.459Z",
  "passed": 14,
  "failed": 0,
  "ok": true
