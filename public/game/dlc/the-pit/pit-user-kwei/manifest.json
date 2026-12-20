@@ -4,15 +4,15 @@
   "contentVersion": "pit-dlc-v1",
   "id": "pit-user-kwei",
   "fighterId": "user-kwei",
-  "title": "Kwei — Domaine du clan",
+  "title": "Kwei — Caverne ambrée · Yautja Prime",
   "stageIds": [
     "arena-dlc-user-kwei-duel"
   ],
   "files": [
     {
       "path": "assets/duel.json",
-      "size": 1967,
-      "sha256": "9c89f97ac3039392fa832a5eaee788fb2b6c2d4ee339b0ad0d22ecacdfcbeec1"
+      "size": 1877,
+      "sha256": "b06e23ad834705823acc8cf226a9817bf2d9f9ffbf31c62c1d0646f059cc10ed"
     },
     {
       "path": "assets/roster-icon.webp",
@@ -23,17 +23,15 @@
   "content": {
     "id": "pit-user-kwei",
     "fighterId": "user-kwei",
-    "title": "Kwei — Domaine du clan",
+    "title": "Kwei — Caverne ambrée · Yautja Prime",
     "sourceWork": "Films — figurines NECA",
     "sourceUrls": [
-      "https://www.20thcenturystudios.com/movies/predator-badlands",
-      "https://www.youtube.com/watch?v=LkBqjfg8TGM",
-      "https://www.youtube.com/watch?v=i8dKccr9OiU",
+      "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
       "https://store.necaonline.com/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
       "https://cdn.shopify.com/s/files/1/1227/0654/files/51760_UNP_4.jpg?v=1784139187"
     ],
-    "continuityNote": "Cadre du clan dans Badlands, déjà représenté ; géométrie latérale recomposée.",
-    "intro": "Kwei entre en lice sur le terrain « Domaine du clan ».",
+    "continuityNote": "The Yard décrit la grotte d’entraînement, ses piliers et ses cristaux ambrés translucides. Le parcours de duel est une adaptation latérale originale.",
+    "intro": "Kwei entre en lice sur le terrain « Caverne ambrée · Yautja Prime ».",
     "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
     "stageIds": [
       "arena-dlc-user-kwei-duel"
@@ -42,20 +40,20 @@
       {
         "id": "arena-dlc-user-kwei-duel",
         "slug": "duel",
-        "name": "Domaine du clan · Kwei",
-        "setting": "Lieu du prologue de Dek et Kwei",
+        "name": "Caverne ambrée · Yautja Prime · Kwei",
+        "setting": "Un passage de pierre au cœur des formations cristallines ambrées du monde natal.",
         "sector": 0,
-        "visualTheme": "Domaine du clan",
+        "visualTheme": "Caverne ambrée · Yautja Prime",
         "landmarks": [],
-        "canonicalStatus": "Cadre du clan dans Badlands, déjà représenté ; géométrie latérale recomposée.",
+        "canonicalStatus": "The Yard décrit la grotte d’entraînement, ses piliers et ses cristaux ambrés translucides. Le parcours de duel est une adaptation latérale originale.",
         "palette": {
-          "sky": "#0d1716",
-          "ground": "#2b2921",
-          "accent": "#a2ad83"
+          "sky": "#1e120c",
+          "ground": "#3a2415",
+          "accent": "#e5b05c"
         }
       }
     ],
-    "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+    "runtimeArenaId": "arena-badlands-amber-cave",
     "stageBindingKind": "existing-work-setting",
     "role": "fighter",
     "silhouetteKind": "yautja",
@@ -86,7 +84,7 @@
         "id": "user-kwei-title-duel",
         "type": "title",
         "label": "Kwei · Victoire en exhibition",
-        "description": "Titre de profil gagné sur Domaine du clan.",
+        "description": "Titre de profil gagné sur Caverne ambrée · Yautja Prime.",
         "exclusiveToPack": "user-kwei"
       }
     ]
