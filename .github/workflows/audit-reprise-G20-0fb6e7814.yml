@@ -1,0 +1,78 @@
+name: Progression du jeu a4f69aaad
+on:
+  push:
+    branches: ['codex/audit-reprise-F20-a4f69aaad']
+    paths: ['.github/workflows/audit-reprise-F20-a4f69aaad.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: 'a4f69aaad145b831ace156997c1cfe5b3e037400'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  gameplay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a4f69aaad145b831ace156997c1cfe5b3e037400
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.openai/hosting.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+            /app/
+            /desktop/
+            /scripts/
+            /worker/
+            /build/
+            /types/
+            /tests/
+            /docs/**/*.json
+            /public/**/*.json
+            /content/
+            /docs/campagne/
+            /docs/**/*.md
+            /public/game/dlc/the-pit/
+            /public/audio/
+            /production/ship-boarding-v2-20261207/qa-v13/result.json
+            /production/ship-boarding-v2-20261207/qa-v17/browser/result.json
+            /production/qa/evidence/space-route-incident-battle-v1-20261205/
+            /production/qa/evidence/space-travel-boarding-v1-20261205/
+            /art-source/review-openai-bible-v1.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Comparer les liens sectoriels et les réglages des duels
+        run: |
+          node --input-type=module <<'JS'
+          import fs from "node:fs/promises";
+          const source=await fs.readFile("tests/pit-dlc-roster-coverage.test.mjs","utf8");
+          const probe=source.slice(0,source.indexOf("test('all thirty"))+`
+          for(const pack of packs.filter(p=>p.runtimeArenaId)){
+            const a=game.getPitCharacterStageAssociation(pack.fighterId);
+            if(pack.runtimeArenaId!==(a.stageId??'the-pit')||pack.stageBindingKind!==a.coverage)
+              console.log('SECTOR',pack.fighterId,pack.runtimeArenaId,pack.stageBindingKind,a.stageId,a.coverage);
+          }`;
+          await fs.writeFile("check-sectors.mjs",probe);
+          JS
+          node check-sectors.mjs
+      - run: node --experimental-strip-types --test --test-concurrency=1 tests/space-route-guards-sys02.test.mjs tests/space-route-incident-battle-v1.test.mjs tests/pit-dlc-roster-coverage.test.mjs tests/pit-pack-sector-links.test.mjs tests/pit-dlc-gameplay.test.mjs tests/pit-dlc-ui-guards.test.mjs tests/space-route-boarding-receipts.test.mjs tests/{audio-files,audio-manifest,audio-pack-v54,field-audio,pod-audio,sound-lifecycle,yautja-vocal-restoration,yautja-spatial-vocal-v270,yautja-click-articulation-v285,hunt-signals-20261220}.test.mjs
+      - run: node node_modules/playwright-core/cli.js install chromium
+        if: always()
+      - run: node scripts/qa-dev-audio-20261220.mjs
+        if: always()
+      - run: npm run typecheck
+        if: always()
