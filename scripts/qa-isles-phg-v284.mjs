@@ -253,9 +253,21 @@ async function runBrowser(caseName){
     if(caseName==="crossbolt")await crossbolt({page,wait,key,snapshot,capture,check,observe,report});
     else if(caseName==="burn")await burn({page,wait,key,snapshot,capture,check,observe,fixture,report});
     else await activation({page,wait,key,snapshot,capture,check,observe,fixture});
-    // Lazy model/audio loads started by the scene must finish before leaving, otherwise teardown aborts them (ERR_ABORTED).
-    report.networkSettledBeforeLeave=await native.settled(page);await observe("network-settled-before-leave");
-    await page.getByRole("button",{name:"Quitter",exact:true}).click();await wait(()=>!window.__islesV1);
+    // The approach can stream new wildlife even after a quiet network sample.
+    // Stop movement via the player controls before waiting for those models.
+    if(caseName==="burn"){
+      if(!await page.evaluate(()=>window.__islesV1.paused()))await key("Escape");
+      await wait(()=>window.__islesV1.paused());
+      await page.getByRole("dialog",{name:"Chasse en pause"}).waitFor();
+      await observe("native-pause-before-leave");
+    }
+    const exit=caseName==="burn"?"Retour aux Îles":"Quitter";
+    const button=page.getByRole("button",{name:exit,exact:true});
+    await button.waitFor({state:"visible"});
+    report.networkSettledBeforeLeave=await native.settled(page,{quietMs:caseName==="burn"?2000:750});
+    assert.ok(report.networkSettledBeforeLeave.settled,"Native resources must settle before leaving");
+    await observe("network-settled-before-leave");
+    await button.click();await wait(()=>!window.__islesV1);
     const campaign=await page.evaluate(()=>{const f=window.__islesPhgV284Fixture;return{unchanged:localStorage.getItem(f.campaignKey)===f.before,active:!!window.__islesV1};});
     assert.equal(campaign.unchanged,true);assert.equal(campaign.active,false);check("leaving destroys the scene without changing the campaign snapshot",campaign);
     native.assertSuccessful();audio.assertSuccessful();
