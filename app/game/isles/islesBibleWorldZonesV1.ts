@@ -49,6 +49,11 @@ export interface IslesBibleWreckRulesV1 {
  * half-angle in degrees of the ramp left in its flank (`ramp` of the place), and the floor of a crater as a share of `h`. */
 export interface IslesBibleMoundRulesV1 { rampHalfDegrees: number; craterFloorShare: number }
 
+/** How the option `stair` of a place draws a flight of landings one climbs (ISLES-LOT-AL), `rules.stair` of islesBibleWorldV1.json:
+ * `riseMeters` is the height between two landings (it must stay within what the hunter climbs in one go, `climbMaxHeight` of
+ * islesTuningV1.json), `kind` the tile kind of a landing (a kind the hunter climbs). */
+export interface IslesBibleStairRulesV1 { riseMeters: number; kind: IslesTileKindV1 }
+
 /** One place of a zone. */
 export interface IslesBiblePlaceV1 {
   id: string; name: string;
@@ -84,6 +89,12 @@ export interface IslesBiblePlaceV1 {
    * `crater`: share of the radius, inside the plateau, sunk to `rules.mound.craterFloorShare` of `h` (a vent).
    * `ramp`: direction in degrees (0 = along the footprint, toward +u) of a ramp left in the flank: an even slope one climbs. */
   stone?: IslesTileKindV1; crown?: IslesTileKindV1; plateau?: number; tiers?: number; crater?: number; ramp?: number;
+  /** Any shape with a height (ISLES-LOT-AL): a flight of landings that winds down around the core of the place, so that its top
+   * is reached by climbing. `stair` is the side the flight starts from, at the top, in degrees (0 = +u, 90 = +v, 180, 270); from
+   * there each tile of the ring is one landing lower, clockwise, down to the foot. The core is the shaft of a `mast`, of a
+   * `wheel` (its top nacelle) or of a `stack`; for any other shape the flight is cut in the outer ring of the footprint.
+   * `rise`: metres between two landings of this place, `rules.stair.riseMeters` when absent. */
+  stair?: number; rise?: number;
   /** Already drawn by the named place of the zone: a point of interest only, no tile. */
   existing?: boolean;
   /** Light it shows at night (islesBibleWorldInfraV1, `lights.kinds`). */
@@ -132,7 +143,9 @@ export interface IslesBibleWorldV1 {
     /** Metres over which the levelled ground of an islet joins its natural relief (ISLES-LOT-AH); 0 or absent: no levelling. */
     isletBlendMeters?: number;
     /** Shape `mound` with a plateau, tiers, a crater or a ramp (ISLES-LOT-AJ); `ISLES_BIBLE_MOUND_DEFAULT_V1` when absent. */
-    mound?: IslesBibleMoundRulesV1};
+    mound?: IslesBibleMoundRulesV1;
+    /** Option `stair` of a place (ISLES-LOT-AL); `ISLES_BIBLE_STAIR_DEFAULT_V1` when absent. */
+    stair?: IslesBibleStairRulesV1};
   shapes: Record<string, {label: string}>;
   zones: Record<string, IslesBibleZoneV1>;
   plans: Record<string, IslesBiblePlanV1>;
@@ -158,6 +171,8 @@ export const ISLES_BIBLE_HULL_DEFAULT_V1: IslesBibleHullRulesV1 = {freeboard: 2.
   cabinHeight: 6, gangwayMeters: 2, wreck: ISLES_BIBLE_WRECK_DEFAULT_V1};
 /** Values of a drawn butte when the data gives none (those of islesBibleWorldV1.json `rules.mound`). */
 export const ISLES_BIBLE_MOUND_DEFAULT_V1: IslesBibleMoundRulesV1 = {rampHalfDegrees: 25, craterFloorShare: 0.4};
+/** Values of a flight of landings when the data gives none (those of islesBibleWorldV1.json `rules.stair`). */
+export const ISLES_BIBLE_STAIR_DEFAULT_V1: IslesBibleStairRulesV1 = {riseMeters: 6, kind: "wall"};
 const TREES: readonly string[] = ["tree", "pine", "palm", "cactus", "deadtree"];
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 
@@ -242,6 +257,30 @@ export function islesBibleFootprintGapV1(a: Point[], b: Point[]): number {
   return best;
 }
 
+/** Height in metres of the landing of the flight `stair` of a place at local metres (u, v), or null where the place has no
+ * landing (ISLES-LOT-AL). The flight is a ring one tile wide around the core of the place (see `stair` of `IslesBiblePlaceV1`):
+ * its first landing, on the side `stair`, is one `rise` under the top `h`; each next tile of the ring, clockwise, is one `rise`
+ * lower, until the foot of the place (the base of a `stack`, the ground otherwise). Two landings in a row are side by side. */
+export function islesBibleStairTopV1(place: IslesBiblePlaceV1, u: number, v: number, rules: IslesBibleWorldV1["rules"], tileMeters = 2): number | null {
+  const S = rules.stair ?? ISLES_BIBLE_STAIR_DEFAULT_V1, T = tileMeters, h = place.h ?? 0, rise = place.rise ?? S.riseMeters;
+  if (place.stair === undefined || !(h > 0) || !(rise > 0)) return null;
+  const shaft = place.shape === "mast" || place.shape === "wheel" ? T : place.shape === "stack" ? rules.stackShaftMeters / 2 : -1;
+  // The top nacelle of a wheel is one tile wide along u, on the +u side of the hub: the ring is drawn around that column.
+  const wheel = place.shape === "wheel", cu = wheel ? T / 2 : shaft >= 0 ? shaft : Math.max(0, place.size[0] / 2 - T), cv = shaft >= 0 ? shaft : Math.max(0, place.size[1] / 2 - T);
+  // The ring in tiles: `a` along u, `b` along v, its tile (i, j) counted from the corner −u, −v.
+  const a = Math.max(1, Math.round(2 * (cu + T) / T)), b = Math.max(1, Math.round(2 * (cv + T) / T));
+  // In the outer ring of a footprint, a footprint that is not a whole number of tiles keeps its last row in the ring.
+  const last = (index: number, count: number) => shaft < 0 ? Math.min(count - 1, index) : index;
+  const i = last(Math.floor((u - (wheel ? T / 2 : 0) + cu + T) / T), a), j = last(Math.floor((v + cv + T) / T), b);
+  if (i < 0 || j < 0 || i >= a || j >= b || (i > 0 && j > 0 && i < a - 1 && j < b - 1)) return null;
+  const n = a === 1 || b === 1 ? a * b : 2 * (a - 1) + 2 * (b - 1);
+  const along = (x: number, z: number) => b === 1 ? x : a === 1 ? z : z === 0 ? x : x === a - 1 ? a - 1 + z : z === b - 1 ? a - 1 + b - 1 + (a - 1 - x) : 2 * (a - 1) + (b - 1) + (b - 1 - z);
+  const side = mod(Math.round(place.stair / 90), 4);
+  const start = side === 0 ? along(a - 1, b >> 1) : side === 1 ? along(a >> 1, b - 1) : side === 2 ? along(0, (b - 1) >> 1) : along((a - 1) >> 1, 0);
+  const foot = place.shape === "stack" ? Math.min(h, 12) : 0, top = Math.round((h - (mod(along(i, j) - start, n) + 1) * rise) * 2) / 2;
+  return top > foot ? top : null;
+}
+
 /** Tile of one place at local metres (u along its angle, v across, from its centre), or null outside its footprint. */
 export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: number, seed: number, rules: IslesBibleWorldV1["rules"], tileMeters = 2): IslesWorldTileV1 | null {
   const hx = place.size[0] / 2, hz = place.size[1] / 2;
@@ -250,6 +289,9 @@ export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: nu
   // Tile indices from the north-west corner of the footprint, and the edge test in tiles.
   const iu = Math.floor((u + hx) / T), iv = Math.floor((v + hz) / T), nu = Math.max(1, Math.round(place.size[0] / T)), nv = Math.max(1, Math.round(place.size[1] / T));
   const edge = iu <= 0 || iv <= 0 || iu >= nu - 1 || iv >= nv - 1, r = hash(iu, iv, seed);
+  // A flight of landings (ISLES-LOT-AL) wins over the shape: it is how one climbs it.
+  const landing = place.stair === undefined ? null : islesBibleStairTopV1(place, u, v, rules, T);
+  if (landing !== null) return flat((rules.stair ?? ISLES_BIBLE_STAIR_DEFAULT_V1).kind, landing);
   switch (place.shape) {
     case "block": return flat("building", h);
     case "wheel": {

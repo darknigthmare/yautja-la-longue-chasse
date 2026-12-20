@@ -62,7 +62,7 @@
   },
   "redmesa": {
    "traversees": [
-    {"id": "rm-canyon", "type": "sentier", "zones": ["1S.1", "1S.6"], "label": "Canyon sec, du désert ouvert aux sous-sols"},
+    {"id": "rm-canyon", "type": "sentier", "zones": ["1S.1", "1S.3", "1S.2", "1S.6"], "label": "Canyon sec, du désert ouvert aux sous-sols"},
     {"id": "rm-ligne", "type": "ligne", "zones": ["1S.4", "1S.3"], "label": "Ligne électrique de la mine à Dustwater"}
    ],
    "perchoirs": [{"id": "rm-arche", "zone": "1S.1", "label": "Arche de grès", "hauteurMetres": 12, "domine": "la source et la piste des canyons", "place": "1S.1-arche"}],
