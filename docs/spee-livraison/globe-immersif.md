@@ -1,6 +1,8 @@
 # SPEE · Globe terrestre
 
-Dans l’atlas, la caméra peut aller de 20 000 km à **5 km** au-dessus de l’ellipsoïde WGS84. Le zoom change la distance de vue. La hauteur du vaisseau et la simulation de vol restent indépendantes. Les noms et les repères sont sélectionnables à la souris ou au toucher. Le zoom sépare les groupes de sites proches. Un clic ailleurs sur le globe reprend le rayon de la caméra en coordonnées ECEF et son intersection avec WGS84.
+Dans l’atlas, la caméra peut aller de 20 000 km à **150 m** au-dessus de l’ellipsoïde WGS84. Le zoom change la distance de vue. La hauteur du vaisseau et la simulation de vol restent indépendantes. Les noms et les repères sont sélectionnables à la souris ou au toucher. Le zoom sépare les groupes de sites proches. Un clic ailleurs sur le globe reprend le rayon de la caméra en coordonnées ECEF et son intersection avec WGS84.
+
+Le [gros plan terrestre](globe-detail.md) détaille les sources hors ligne et l’option satellite. Les [tuiles OpenFreeMap](tuiles-osm.md) peuvent aussi compléter la carte à l’approche et suivre la navette.
 
 ## Du ciel aux quartiers
 

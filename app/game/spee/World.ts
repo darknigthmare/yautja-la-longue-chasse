@@ -11,6 +11,7 @@ import { ORBIT_HEIGHT, destination, approachHeight, trajectory, isOutside, local
 import { vehicle, orbitArc } from './physics';
 import { releaseHeight } from './spaceflight';
 import {arcHeading,bayPose,chaseArm} from './launch';
+import {dockingCamera,dockingPose} from './docking';
 import { bodyId, profile, surfaceSun, worldAir, sitePosition } from './worlds';
 import type { GeoPoint } from './geo';
 
@@ -370,6 +371,7 @@ export class World {
     if(!this.fit(dt))return;
     const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
     const launching=s.phase==='launch';
+    const docking=s.phase==='docking';
     const hangar=launching||['hangar','cockpit','docking'].includes(s.phase);
     const high=!localTerrain(s)&&(s.phase==='descent'||s.phase==='ascent');
     const jd=missionJD(s), site=siteFor(s), id=bodyId(site);
@@ -391,38 +393,46 @@ export class World {
     // At altitude, keep sub-metre shorelines distinct in a 24-bit depth buffer.
     const cockpit=!s.third&&['flight','landing','landed','descent','ascent'].includes(s.phase);
     cam.near=hangar||height<50?.04:cockpit?.12:T.MathUtils.clamp(height/200,.12,2);
-    cam.far=hangar||high?300:height>1000?120000:6000;
+    if(docking)cam.near=T.MathUtils.clamp(-s.ship.z/100,.09,2);
+    cam.far=docking||launching?2200:hangar||high?300:height>1000?120000:6000;
     cam.updateProjectionMatrix();
     if(this.hunter) this.hunter.visible=false;
     if(this.suited) this.suited.visible=false;
     const craft=this.ship??=createShip();
     if(!craft.parent) this.scene.add(craft);
+    const arrival=docking?dockingPose(s.progress):undefined;
+    const lens=docking?dockingCamera(s.progress,cam.aspect):undefined;
+    const bay=arrival??bayPose(launching?s.progress:0);
+    const carrier=s.space?.free?s.space.carrier:undefined;
     if(hangar||high){
       this.surface?.dispose();this.surface=undefined;
       this.room??=new Hangar(this.scene,this.orbit.bayMaps);
-      const pose=bayPose(launching?s.progress:0);
-      this.room.departure(pose.z,pose.shadow,high);
-      this.room.update(s.time,jd,site);
+      this.room.departure(bay.z,bay.shadow,high,bay.clamps);
+      this.room.update(s.time,jd,carrier??site,docking);
     }
     if (hangar) {
       this.deployment?.hide();
-      const pose=bayPose(launching?s.progress:0);
       craft.visible=true;
-      craft.position.set(0,pose.y,pose.z);
-      craft.rotation.set(pose.pitch,0,0);
-      setShipFlying(craft,launching&&pose.power>0,false,true,pose,s.time*(1.9+pose.power*5));
-      if(launching) {
-        this.trail(s,0,pose.clear);
+      craft.position.set(bay.x,bay.y,bay.z);
+      craft.rotation.set(bay.pitch,arrival?.yaw??0,arrival?.roll??0,'YXZ');
+      setShipFlying(craft,(launching||docking)&&bay.power>0,false,true,bay,s.time*5);
+      if(launching||docking) {
+        if(lens){
+          cam.position.set(lens.x,lens.y,lens.z);
+          cam.lookAt(lens.lookX,lens.lookY,lens.lookZ);
+        }else this.trail(s,0,bay.clear);
         this.deployment??=new Deployment(this.scene);
-        this.deployment.update({time:s.time,ship:{model:craft,thrust:pose.power*.56,cruise:pose.power*.68,brake:0,
-          velocity:{x:0,y:0,z:-pose.velocity}},dust:{x:0,y:0,z:pose.z}});
+        const direction=s.abort?-1:1;
+        const velocity=arrival?{x:direction*arrival.vx,y:direction*arrival.vy,z:direction*arrival.velocity}:
+          {x:0,y:0,z:-direction*bay.velocity};
+        this.deployment.update({time:s.time,ship:{model:craft,thrust:bay.power*.56,
+          cruise:arrival?.cruise??bay.power*.68,brake:arrival?.brake??0,velocity},
+          dust:launching?{x:0,y:0,z:bay.z}:undefined});
       }else if (s.phase==='cockpit') {
         this.firstPerson=true;
         const entering=1-T.MathUtils.smoothstep(s.elapsed,0,.54);
         cam.position.set(0,2.67+.55*entering,.62*entering);
         cam.rotation.set(-.09-.12*entering,0,0);
-      } else if (s.phase==='docking') {
-        cam.position.set(8-2*s.elapsed,5,14);cam.lookAt(0,1.5,0);
       } else this.walk(s,moving,true);
     } else {
       this.prepare(s);
@@ -435,12 +445,12 @@ export class World {
     }
     const seated=s.phase==='cockpit'||cockpit;
     if(seated||hangar&&s.player.z<5) this.instruments??=new Cockpit(craft);
-    this.instruments?.update(s,cam.aspect,seated,hangar?undefined:this.ground,this.pose);
+    this.instruments?.update(s,cam.aspect,seated,hangar?undefined:this.ground,this.pose,cam);
     // Inside the bay a longer boom would put the eye behind the aft wall.
     // Widen the lens for the wingtips until the camera itself clears the hatch.
     const extra=launching?Math.max(0,2*Math.atan(.415/cam.aspect)*180/Math.PI-64):0;
-    const widen=launching?Math.min(38,extra)*(1-bayPose(s.progress).clear):0;
-    const fov=64+widen+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
+    const widen=launching?Math.min(38,extra)*(1-bay.clear):0;
+    const fov=lens?.fov??64+widen+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
     if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
     if(hangar||high){
       const target=sitePosition(site,{...s.ship,y:0});
@@ -449,11 +459,12 @@ export class World {
         // camera's local bearing into the same east/up/south basis as flight.
         const pad=launching?s.zone:this.ground?.pad;
         const to=id==='earth'?sitePosition(site,{x:pad?.x??0,z:(pad?.z??0)-(s.insertion==='ship'?0:SOCKET),y:0}):{lat:0,lon:0};
-        const berth=orbitArc(to,ORBIT_HEIGHT,1,s.visited).point;
+        const berth=carrier??orbitArc(to,ORBIT_HEIGHT,1,s.visited).point;
+        const heading=carrier?.heading??arcHeading(berth,to,s.visited);
         const sky=this.backgroundCamera;
         sky.fov=cam.fov;
-        sky.quaternion.setFromAxisAngle(T.Object3D.DEFAULT_UP,-arcHeading(berth,to,s.visited)).multiply(cam.quaternion);
-        this.orbit.render(dt,ORBIT_HEIGHT,berth,jd,sky);
+        sky.quaternion.setFromAxisAngle(T.Object3D.DEFAULT_UP,-heading).multiply(cam.quaternion);
+        this.orbit.render(dt,carrier?.altitude??ORBIT_HEIGHT,berth,jd,sky);
       }else{
         const arc=trajectory(s);
         const point=arc?.point??target;

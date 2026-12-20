@@ -57,10 +57,10 @@ export function tangent(lat:number,lon:number) {
   }
   function project(x:number,z:number) {
     const {lat,lon,length,linear,r,gz,y}=foot(x,z);
-    const {height,wet,shore,inland,flow,width,lateral}=surfacePoint(lat,lon);
+    const {height,wet,shore,harbour,inland,flow,width,lateral}=surfacePoint(lat,lon);
     const scale=height/length;
     return {x:x+x*scale,y:y+scale*(linear+A*y),z:z+(r*sp-gz*cp)*scale,
-      lat,lon,height,wet,shore,inland,flow,width,lateral,biome:surfaceBiome(lat,lon,wet?0:height)};
+      lat,lon,height,wet,shore,harbour,inland,flow,width,lateral,biome:surfaceBiome(lat,lon,wet?0:height)};
   }
   return {matrix,inverse,project,foot};
 }
@@ -79,6 +79,7 @@ export class GroundRing {
   private coarser=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private stream=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private coarseStream=new T.BufferAttribute(new Float32Array(4*capacity),4);
+  private harbour=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private tint=new T.BufferAttribute(new Uint8Array(4*capacity),4,true);
   private data=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private indices=new T.BufferAttribute(new Uint16Array(6*(size-1)**2),1);
@@ -97,10 +98,11 @@ export class GroundRing {
     geo.setAttribute('coarser',this.coarser);
     geo.setAttribute('stream',this.stream);
     geo.setAttribute('coarseStream',this.coarseStream);
+    geo.setAttribute('harbour',this.harbour);
     geo.setAttribute('tint',this.tint);
     geo.setAttribute('groundData',this.data);
     geo.setIndex(this.indices);
-    for(const a of [this.indices,this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data]) a.setUsage(T.DynamicDrawUsage);
+    for(const a of [this.indices,this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data,this.harbour]) a.setUsage(T.DynamicDrawUsage);
     this.mesh=new T.Mesh(geo,material);
     this.mesh.frustumCulled=false;
     this.mesh.renderOrder=-50;
@@ -125,6 +127,7 @@ export class GroundRing {
         const c=landColor(p);
         this.position.setXYZ(k,p.x,p.y,p.z);
         this.grid.setXY(k,i*s,j*s);
+        this.harbour.setXY(k,p.height,p.harbour??0);
         this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,p.biome==='mountain'?1:0);
         this.data.setXYZW(k,s,p.shore,p.biome==='desert'?1:0,p.biome==='ice'?1:0);
         // Encode the centreline in normal form. Interpolating a common
@@ -145,9 +148,12 @@ export class GroundRing {
         const k=address(i,j),a=address(i-dx,j-dz),b=address(i+dx,j+dz);
         for(let n=0;n<3;n++) coarse[4*k+n]=(pos[3*a+n]+pos[3*b+n])*.5;
         coarse[4*k+3]=(shore[4*a+1]+shore[4*b+1])*.5;
+        const banks=this.harbour.array;
+        banks[4*k+2]=(banks[4*a]+banks[4*b])*.5;
+        banks[4*k+3]=(banks[4*a+1]+banks[4*b+1])*.5;
         for(let n=0;n<4;n++) lowRiver[4*k+n]=(river[4*a+n]+river[4*b+n])*.5;
       }
-      for(const field of [this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data]) field.needsUpdate=true;
+      for(const field of [this.position,this.grid,this.coarser,this.stream,this.coarseStream,this.tint,this.data,this.harbour]) field.needsUpdate=true;
       this.geometry.boundingSphere=null;
       this.geometry.boundingBox=null;
     }

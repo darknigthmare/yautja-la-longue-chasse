@@ -102,7 +102,7 @@ test('SPEE · Earth atlas labels, WGS84 picking, local maps, sky and 20 km hando
         style:r.domElement.style.touchAction,memory:r.info.memory};
     });
     assert.ok(result.dayNight&&result.cached&&result.local&&result.same&&result.clear&&result.auto);
-    assert.ok(Math.abs(result.zoom-5000)<1);
+    assert.ok(Math.abs(result.zoom-150)<1);
     assert.equal(result.style,'pan-y');
     assert.deepEqual(result.memory,{geometries:0,textures:0});
     assert.deepEqual(errors,[]);

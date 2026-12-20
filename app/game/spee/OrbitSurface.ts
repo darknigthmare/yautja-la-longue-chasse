@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import { enuToGeo, localFrame, OSM_SITES, WGS84, wrapLongitude, type GeoPoint } from './geo';
-import { osmRegion, VIADUC_ID } from './osm';
+import { streamedRegions } from './planetObstacles.ts';
+import { localRegions, osmRegion, VIADUC_ID } from './osm';
 import { isRiviera, rivieraFrame } from './RivieraAtlas';
 import { bridgeFrame } from './BridgeAtlas';
 import { BRIDGE_ROAD_ID } from './bridge';
-import land from './data/land50m.json' with { type: 'json' };
+import {globeTopography,paintGeography,topographySize} from './globeGeography';
+import {satelliteUniforms,setGlobeDetailOnline,updateGlobeDetail} from './globeDetail';
 import coast from './data/elevationRiviera.json' with { type: 'json' };
 import vaduz from './data/elevationVaduz.json' with { type: 'json' };
 
@@ -49,41 +51,31 @@ function layer(size:number) {
   return {ctx,texture};
 }
 
-// Rasterise the selection polygons into one moving georeferenced tile.
-// Bbox pruning and reuse over several degrees keep this off the hot path.
-function drawCoast(ctx:CanvasRenderingContext2D,lon:number,lat:number,span:number) {
-  const size=ctx.canvas.width;
-  ctx.fillStyle='black';
-  ctx.fillRect(0,0,size,size);
-  ctx.fillStyle='white';
-  const scale=size/span/1e6;
-  for(const copy of [lon,lon-360,lon+360]){
-    const x=(copy-span/2)*1e6,y=(lat+span/2)*1e6;
-    if(x>180e6||x+span*1e6< -180e6) continue;
-    for(const {bbox,rings} of land.land) {
-      if(bbox[0]>x+span*1e6||bbox[1]>y||bbox[2]<x||bbox[3]<y-span*1e6) continue;
-      ctx.beginPath();
-      for(const ring of rings) {
-        let a=ring[0], b=ring[1];
-        ctx.moveTo((a-x)*scale,(y-b)*scale);
-        for(let i=2;i<ring.length;i+=2){
-          a+=ring[i]; b+=ring[i+1];
-          ctx.lineTo((a-x)*scale,(y-b)*scale);
-        }
-        ctx.closePath();
-      }
-      ctx.fill('evenodd');
-    }
-  }
-}
-
 // Local planar cartography at the end of the atlas zoom. Keep the polygon
 // holes and metre widths used by the 3D terrain. No third-party tile requests.
-function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bounds) {
+function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bounds,mode:'full'|'bridge'|'overlay'|'local'='full') {
   const [w,s,e,n]=bounds;
   const size=ctx.canvas.width, kx=size/(e-w), ky=size/(n-s);
-  ctx.fillStyle='#827e6c';
-  ctx.fillRect(0,0,size,size);
+  const detail=mode==='overlay'||mode==='local';
+  if(mode!=='overlay'){
+    ctx.fillStyle='#827e6c';
+    ctx.fillRect(0,0,size,size);
+  }
+  // Reject features before constructing Canvas paths, especially when
+  // zooming in on one street of a dense neighbouring tile.
+  const visible=(coords:number[][])=>{
+    if(!detail)return true;
+    const dx=40/kx,dy=40/ky;
+    let left=true,right=true,above=true,below=true;
+    for(const point of coords) {
+      if(point[0]>=w-dx)left=false;
+      if(point[0]<=e+dx)right=false;
+      if(point[1]>=s-dy)below=false;
+      if(point[1]<=n+dy)above=false;
+      if(!(left||right||above||below))return true;
+    }
+    return false;
+  };
   const path=(coords:number[][])=>{
     for(let i=0;i<coords.length;i++){
       const x=(coords[i][0]-w)*kx, y=(n-coords[i][1])*ky;
@@ -93,6 +85,7 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
   const paint=(polygons:Region['parks'],color:string)=>{
     ctx.fillStyle=color;
     for(const shape of polygons) {
+      if(!visible(shape.ring))continue;
       ctx.beginPath();
       path(shape.ring);
       shape.holes?.forEach(path);
@@ -102,19 +95,23 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
   paint(region.parks,'#365839');
   paint(region.water,'#063956');
   ctx.lineCap=ctx.lineJoin='round';
-  ctx.strokeStyle='#514c49';
-  for(const {line,width} of region.roads) {
-    ctx.beginPath();
-    path(line);
-    ctx.lineWidth=Math.max(.5,width*ky/111132);
-    ctx.stroke();
+  const roads=detail?region.roads.filter(road=>visible(road.line)):region.roads;
+  for(const border of detail?[true,false]:[false]){
+    for(const {line,width} of roads) {
+      ctx.beginPath();
+      path(line);
+      const px=width*ky/111132;
+      ctx.lineWidth=Math.max(.65,px)+(border?Math.max(1,Math.min(4,px*.32)):0);
+      ctx.strokeStyle=border?'#403c38':detail?width>=8?'#d9b685':'#bab5a7':'#514c49';
+      ctx.stroke();
+    }
   }
   ctx.save();
   ctx.translate(1.7,2.4);
   paint(region.buildings,'#383d42');
   ctx.restore();
   paint(region.buildings,'#c7bca9');
-  if(bounds!==region.bounds){
+  if(mode==='bridge'){
     const road=region.roads.find(way=>way.id===BRIDGE_ROAD_ID);
     if(!road) return;
     ctx.beginPath();
@@ -129,14 +126,68 @@ function drawTown(ctx:CanvasRenderingContext2D,region:Region,bounds=region.bound
   }
 }
 
+const towns=OSM_SITES.map(site=>osmRegion(site)!);
+type WindowMap={
+  lat:number;lon:number;span:number;bounds:number[];origin:ReturnType<typeof localFrame>;
+  overlays:Region[];surveys:Region[];
+};
+
+function townWindow(lat:number,lon:number,span:number,old?:WindowMap){
+  const radians=Math.PI/180,phi=lat*radians;
+  const den=1-WGS84.e2*Math.sin(phi)**2;
+  const halfLon=span*.5*Math.sqrt(den)/(WGS84.a*Math.cos(phi)*radians);
+  const halfLat=span*.5*den**1.5/(WGS84.a*(1-WGS84.e2)*radians);
+  const reuse=old&&span===old.span&&Math.abs(wrapLongitude(lon-old.lon))<halfLon*.24&&
+    Math.abs(lat-old.lat)<halfLat*.24;
+  if(reuse){lat=old.lat;lon=old.lon;}
+  const bounds=reuse?old.bounds:[lon-halfLon,lat-halfLat,lon+halfLon,lat+halfLat];
+  const overlaps=(r:Region)=>{
+    const [w,s,e,n]=r.bounds;
+    const shift=360*Math.round((lon-(w+e)*.5)/360);
+    return w+shift<bounds[2]&&e+shift>bounds[0]&&s<bounds[3]&&n>bounds[1];
+  };
+  const overlays=Array.from(streamedRegions.values()).filter(overlaps);
+  const surveys=[...towns,...localRegions.values()].filter(overlaps);
+  if(!overlays.length&&!surveys.length)return;
+  const same=(a:Region[],b:Region[])=>a.length===b.length&&a.every((r,i)=>r===b[i]);
+  if(reuse&&same(old.overlays,overlays)&&same(old.surveys,surveys))return old;
+  return {lat,lon,span,bounds,origin:localFrame({lat,lon,altitude:0}),overlays,surveys};
+}
+
+function drawWindow(ctx:CanvasRenderingContext2D,frame:WindowMap){
+  const size=ctx.canvas.width;
+  ctx.clearRect(0,0,size,size);
+  const [west,s,east,n]=frame.bounds;
+  const kx=size/(east-west),ky=size/(n-s);
+  function paint(region:Region,local:boolean){
+    const [w,b,e,t]=region.bounds;
+    // Unwrap each tile around the camera, including both sides of 180°.
+    const shift=360*Math.round((frame.lon-(w+e)*.5)/360);
+    const x=(w+shift-west)*kx,y=(n-t)*ky;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(Math.floor(x),Math.floor(y),Math.ceil((e-w)*kx)+1,Math.ceil((t-b)*ky)+1);
+    ctx.clip();
+    drawTown(ctx,region,[west-shift,s,east-shift,n],local?'local':'overlay');
+    ctx.restore();
+  }
+  for(const region of frame.overlays)paint(region,false);
+  // Permanent and player-installed maps cover only their own footprints.
+  for(const region of frame.surveys)paint(region,true);
+}
+
 export class OrbitSurface {
+  private topography?:THREE.DataTexture;
   private coastTile?:ReturnType<typeof layer>;
   private cityTile?:ReturnType<typeof layer>;
   private region?:Region;
+  private windowMap?:WindowMap;
   private cropped=false;
   private readonly origin=localFrame(bridgeFrame.crossing);
   private relief=new Map<Survey,THREE.DataTexture>();
   readonly uniforms={
+    ...satelliteUniforms,
+    elevationMap:{value:null as THREE.Texture|null},elevationFrame:{value:new THREE.Vector3()},
     shoreline:{value:null as THREE.Texture|null}, coastFrame:{value:new THREE.Vector3()},
     cityMap:{value:null as THREE.Texture|null}, cityFrame:{value:new THREE.Vector4()},
     hillMap:{value:null as THREE.Texture|null}, hillFrame:{value:new THREE.Vector4()},
@@ -146,16 +197,30 @@ export class OrbitSurface {
     localCoast:{value:false}, regional:{value:false}, urban:{value:false},
   };
 
-  update(distance:number,lat:number,lon:number,target:GeoPoint & {id?:string},eye?:THREE.Vector3){
+  update(distance:number,lat:number,lon:number,target:GeoPoint & {id?:string},eye?:THREE.Vector3,viewRatio=1.5){
     const u=this.uniforms;
+    updateGlobeDetail(lat,lon,distance*viewRatio);
     u.localCoast.value=distance<2_400_000;
     u.regional.value=u.urban.value=u.riviera.value=u.crossing.value=false;
+    if(distance>18000)this.windowMap=undefined;
     if(!u.localCoast.value) return;
     const frame=u.coastFrame.value;
-    const span=distance<120_000?6:30;
+    const map=u.elevationFrame.value;
+    if(!map.z||Math.abs(wrapLongitude(lon-map.x))>5||Math.abs(lat-map.y)>5){
+      if(!this.topography){
+        this.topography=new THREE.DataTexture(new Uint8Array(topographySize**2*4),topographySize,topographySize);
+        this.topography.magFilter=this.topography.minFilter=THREE.LinearFilter;
+        u.elevationMap.value=this.topography;
+      }
+      const area=globeTopography(this.topography.image.data as Uint8Array,lat,lon);
+      map.set(area.lon,area.lat,area.span);
+      this.topography.needsUpdate=true;
+    }
+    const footprint=distance*viewRatio/(111132*Math.max(.08,Math.cos(lat*Math.PI/180)));
+    const span=Math.min(64,Math.max(1/64,2**Math.ceil(Math.log2(footprint*2.35))));
     if(frame.z!==span || Math.abs(wrapLongitude(lon-frame.x))>span*.24 || Math.abs(lat-frame.y)>span*.24){
       const tile=this.coastTile??=layer(1024);
-      drawCoast(tile.ctx,lon,lat,span);
+      paintGeography(tile.ctx,lon,lat,span);
       frame.set(lon,lat,span);
       u.shoreline.value=tile.texture;
       tile.texture.needsUpdate=true;
@@ -172,6 +237,37 @@ export class OrbitSurface {
     }
     if(distance>80_000) return;
     const viaduct=target.id===VIADUC_ID;
+    const useWindow=!viaduct&&!isRiviera(target)&&Math.abs(lat)<85.1&&distance<=18000;
+    const spanMetres=2**Math.ceil(Math.log2(Math.max(256,distance*viewRatio*1.7)));
+    const detail=useWindow?townWindow(lat,lon,spanMetres,this.windowMap):undefined;
+    if(detail){
+      if(detail!==this.windowMap){
+        const tile=this.cityTile??=layer(2048);
+        drawWindow(tile.ctx,detail);
+        tile.texture.needsUpdate=true;
+        u.cityMap.value=tile.texture;
+        const [w,s,e,n]=detail.bounds;
+        u.cityFrame.value.set(w,n,1/(e-w),1/(n-s));
+        this.windowMap=detail;
+        this.region=undefined;
+      }
+      if(eye){
+        // Reuse the viaduct's camera-relative UV projection at street
+        // scale. Subtracting longitudes on the GPU loses sub-metre detail.
+        const phi=detail.lat*Math.PI/180,lambda=detail.lon*Math.PI/180;
+        u.bridgeAxes.value.set(
+          -Math.sin(lambda),Math.cos(lambda),0,
+          Math.sin(phi)*Math.cos(lambda),Math.sin(phi)*Math.sin(lambda),-Math.cos(phi),
+          0,0,0).multiplyScalar(WGS84.a/detail.span);
+        const offset=detail.origin.toENU(eye);
+        u.bridgeOffset.value.set(offset.east,-offset.north,0).divideScalar(detail.span);
+        u.eyeNorm.value=(eye.x**2+eye.y**2)/WGS84.a**2+eye.z**2/WGS84.b**2-1;
+        u.crossing.value=true;
+      }
+      u.urban.value=true;
+      return;
+    }
+    this.windowMap=undefined;
     const explicit=viaduct||isRiviera(target)||target.id?.startsWith('map-');
     const nearest=OSM_SITES.find(site=>Math.abs(site.lat-lat)<.024&&Math.abs(site.lon-lon)<.024);
     const region=(explicit?osmRegion(target):undefined)??osmRegion({lat,lon})??
@@ -184,12 +280,12 @@ export class OrbitSurface {
       &&Math.abs(lat-bridgeFrame.crossing.lat)<.006;
     if(this.region!==region||this.cropped!==cropped){
       this.cropped=cropped;
-      const tile=this.cityTile??=layer(1024);
+      const tile=this.cityTile??=layer(2048);
       if(cropped){
         const half=bridgeFrame.span/2;
         const nw=enuToGeo({east:-half,north:half,up:0},bridgeFrame.crossing);
         const se=enuToGeo({east:half,north:-half,up:0},bridgeFrame.crossing);
-        drawTown(tile.ctx,region,[nw.lon,se.lat,se.lon,nw.lat]);
+        drawTown(tile.ctx,region,[nw.lon,se.lat,se.lon,nw.lat],'bridge');
         const lat=bridgeFrame.crossing.lat*Math.PI/180,lon=bridgeFrame.crossing.lon*Math.PI/180;
         // ECEF -> east, south, up. The horizontal axes are measured in tile widths.
         u.bridgeAxes.value.set(
@@ -213,8 +309,11 @@ export class OrbitSurface {
   }
 
   dispose() {
+    setGlobeDetailOnline(false);
+    this.topography?.dispose();
     this.coastTile?.texture.dispose();
     this.cityTile?.texture.dispose();
+    this.windowMap=undefined;
     this.relief.forEach(texture=>texture.dispose());
     this.relief.clear();
   }

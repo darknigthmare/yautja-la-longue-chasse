@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {createHunter, Panels} from './models';
+import type {mounting} from './PilotSeat';
 import {WINCH_GRIP, WINCH_LINE, type PlanetFrame} from './planetFrame';
 
 const {smoothstep,clamp,damp}=T.MathUtils;
@@ -56,7 +57,7 @@ function fieldKit(side:number,hand:Panels,shin:Panels,boot:Panels) {
 
 function wristDisplay(){
   const glass=new T.ShaderMaterial({
-    uniforms:{clock:{value:0},energy:{value:1},reading:{value:0},lineTravel:{value:-1},latched:{value:false},heat:{value:false},enabled:{value:true}},
+    uniforms:{clock:{value:0},energy:{value:1},reading:{value:0},lineTravel:{value:-1},latched:{value:false},swing:{value:0},load:{value:0},alarm:{value:false},heat:{value:false},enabled:{value:true}},
     vertexShader:`
       varying vec2 p;
       void main(){
@@ -66,8 +67,8 @@ function wristDisplay(){
     fragmentShader:`
       varying vec2 p;
       uniform float clock,energy,reading;
-      uniform bool heat,enabled,latched;
-      uniform float lineTravel;
+      uniform bool heat,enabled,latched,alarm;
+      uniform float lineTravel,swing,load;
       float line(float d,float w){return 1.-smoothstep(w,w+max(.012,fwidth(d)),abs(d));}
       void main(){
         vec3 aqua=heat?vec3(1.,.51,.069):vec3(.21,.98,.78);
@@ -81,11 +82,15 @@ function wristDisplay(){
           float sweep=fract(theta*.159155-clock*(.16+reading*.45));
           ink+=aqua*(.5*line(r-.81,.018)+(.15+.65*tick)*line(r-.708,.027));
           if(lineTravel>=0.){
-            vec3 state=latched?aqua:amber;
+            vec3 state=alarm?vec3(1.,.092,.035):latched?aqua:amber;
             float hook=.371-.73*lineTravel;
             ink+=aqua*line(q.y-.45,.027)*step(abs(q.x),.34);
-            ink+=state*(line(q.x,.018)*step(q.y,.43)*step(hook,q.y)
-              +line(length(q-vec2(0.,hook))-.091,.031));
+            vec2 tip=vec2(.31*swing,hook);
+            vec2 v=tip-vec2(0.,.43);
+            float along=clamp(dot(q-vec2(0.,.43),v)/max(.0001,dot(v,v)),0.,1.);
+            ink+=state*(line(length(q-vec2(0.,.43)-along*v),.018)
+              +line(length(q-tip)-.091,.031));
+            ink+=state*line(r-.616,.018)*step(fract(theta*.159155+.75),load);
             ink+=state*line(q.y+.5,.039)*step(abs(q.x),latched?.285:.137);
             for(int i=0;i<2;i++){
               float chevron=abs(q.x)-.316;
@@ -262,7 +267,7 @@ export class PlanetScout {
     const recovery=f.recall;
     const lifted=recovery?.lift??0;
     const line=recovery?clamp(recovery.cable/WINCH_LINE,0,1):-1;
-    const locked=lifted>0||line>=.999;
+    const locked=lifted>0||line>=.999&&!recovery?.emergency;
     const brace=lifted>0?1:smoothstep(line,.79,1);
     const command=recovery&&recovery.phase!=='relocate'&&recovery.phase!=='park';
     const scanning=(!!f.scan||!!command)&&mask;
@@ -292,6 +297,17 @@ export class PlanetScout {
       const body=this.scout.children[0];
       const rise=smoothstep(lifted,0,.68);
       body.rotation.x*=1-brace;
+      if(recovery&&rise>0){
+        // Resolve east/south drift in the pilot's axes. Rotate the load
+        // about the lifting eye so it stays on the jaws throughout a swing.
+        const lateral=(recovery.swayX??0)+.28*(recovery.swayVX??0);
+        const aft=(recovery.swayZ??0)+.28*(recovery.swayVZ??0);
+        const tilt=new T.Vector3(lateral,0,aft).applyQuaternion(this.scout.quaternion.clone().invert());
+        const response=rise/Math.max(1.3,recovery.drop??recovery.cable);
+        body.rotation.set(-clamp(tilt.z*response,-.22,.22),0,clamp(tilt.x*response,-.22,.22));
+        const eye=new T.Vector3(0,WINCH_GRIP-.965,gripOffset);
+        body.position.set(0,WINCH_GRIP,gripOffset).sub(eye.applyQuaternion(body.quaternion));
+      }
       neck.rotation.x+=.295*brace;
       for(const [shoulder,elbow,s] of [[this.left,this.wrist,-1],[this.right,this.glove,1]] as const) {
         touch(shoulder,elbow,new T.Vector3(s*.179,.51,-.326),new T.Vector3(s*.52,-1,-.23),brace);
@@ -309,6 +325,9 @@ export class PlanetScout {
     u.enabled.value=mask;
     u.lineTravel.value=command?line:-1;
     u.latched.value=locked;
+    u.swing.value=recovery?clamp(((recovery.swayX??0)*cos(f.heading)+(recovery.swayZ??0)*sin(f.heading))/.6,-1,1):0;
+    u.load.value=clamp((recovery?.tension??0)/2500,0,1);
+    u.alarm.value=!!recovery?.emergency;
     u.heat.value=f.thermal;
     u.reading.value=read;
     u.clock.value=f.time%1000;
@@ -336,5 +355,34 @@ export class PlanetScout {
       .lerp(new T.Vector3(.142*width,-.226,-.47/scale),brace);
     this.index.quaternion.copy(subjectiveTouch);
     this.index.position.addScaledVector(subjectiveTip,-fingertip);
+  }
+
+  board(progress:number,mount:ReturnType<typeof mounting>,seat:number){
+    const body=this.scout.children[0];
+    const settle=smoothstep(progress,0,.19);
+    const landing=smoothstep(seat,0,.32);
+    const cycle=progress*Math.PI*4;
+    this.kit.neck.rotation.x-=.36*settle;
+    this.kit.neck.rotation.y*=1-settle;
+    const angle=1.465*mount.sit;
+    body.position.y-=.45*(1-cos(angle));
+    for(const [shoulder,elbow,s] of [[this.left,this.wrist,-1],[this.right,this.glove,1]] as const) {
+      const hip=body.getObjectByName('hip'+s)!;
+      const knee=body.getObjectByName('knee'+s)!;
+      const ankle=body.getObjectByName('ankle'+s)!;
+      const stride=Math.sin(cycle)*s*(1-mount.step);
+      const bend=Math.max(0,cos(cycle)*s)*.76*(1-mount.step);
+      hip.rotation.x=T.MathUtils.lerp(hip.rotation.x,angle+.418*stride+.5*bend,landing);
+      hip.rotation.z*=1-landing;
+      knee.rotation.x=T.MathUtils.lerp(knee.rotation.x,-angle-bend,landing);
+      ankle.rotation.x=T.MathUtils.lerp(ankle.rotation.x,-.418*stride+.5*bend,landing);
+      const hand=new T.Vector3(s*.485,.288,-.532);
+      hand.lerp(new T.Vector3(s*.551,.590,-.536),mount.grab);
+      touch(shoulder,elbow,hand,new T.Vector3(s*.86,-.71,.14),settle);
+    }
+    // The closed gauntlets on the sticks take over as the wrists drop.
+    this.view.position.add(new T.Vector3(0,-.55*smoothstep(progress,.22,.59),0)
+      .applyQuaternion(this.view.quaternion));
+    if(progress>.62)this.view.visible=false;
   }
 }

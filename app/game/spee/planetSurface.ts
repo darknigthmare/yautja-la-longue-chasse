@@ -2,7 +2,7 @@ import {demDetail} from './planetDEM.ts';
 import {marineMargin} from './planetShore.ts';
 import {inlandWater,WATER_RANGE} from './planetWater.ts';
 import {riverBank} from './planetRivers.ts';
-import {coastOverride,surveyedPort} from './planetBanks.ts';
+import {coastOverride,surveyedPort,portBank} from './planetBanks.ts';
 import land from './data/land50m.json' with {type:'json'};
 import cover from './data/planetCover.json' with {type:'json'};
 import {wrapLongitude,type Site} from './geo.ts';
@@ -93,6 +93,10 @@ function coast(lat:number,lon:number,signed=false){
 export function shoreDistanceV7(lat:number,lon:number):number{
   if(!Number.isFinite(lat)||Math.abs(lat)>90)throw new RangeError('Latitude terrestre invalide');
   lon=wrapLongitude(lon);
+  if(!oldSurface&&surveyedPort(lat,lon)){
+    const bank=portBank(lat,lon);
+    if(bank)return bank.shore;
+  }
   const d=coast(lat,lon,true);
   const weight=coastOverride(lat,lon,Math.max(0,d));
   if(weight!==Math.max(0,d))return weight>0?Math.min(90,weight*6000):-40;
@@ -148,7 +152,7 @@ export function surfaceBiome(lat:number,lon:number,height:number):Site['biome']|
 }
 
 export type SurfacePoint={
-  height:number;wet:boolean;shore:number;inland?:'lake'|'river';flow?:number;width?:number;lateral?:number;
+  height:number;wet:boolean;shore:number;harbour?:number;inland?:'lake'|'river';flow?:number;width?:number;lateral?:number;
   name?:string;estimated?:boolean;reservoir?:boolean;referenceLevel?:number;
 };
 const clamp01=(t:number)=>Math.min(1,Math.max(0,t));
@@ -164,13 +168,48 @@ function measuredGround(lat:number,lon:number,base:number) {
   const tile=demDetail(lat,lon);
   return tile?lerp(base,Math.max(.1,tile.height),tile.weight):base;
 }
+let oldSurface=false;
+export function withSurfaceV10<T>(fn:()=>T):T {
+  const previous=oldSurface;
+  oldSurface=true;
+  try{return fn();}finally{oldSurface=previous;}
+}
+export function legacyCoast(){return oldSurface;}
+
+function portPoint(lat:number,lon:number,bank:{shore:number;weight:number}):SurfacePoint {
+  const {shore,weight}=bank;
+  let height=0;
+  if(shore>0){
+    // SRTM includes masts and buildings and can also read zero on a narrow
+    // pier. Keep a low apron, then return to the measured inland gradient.
+    const attenuation=smooth(shore/6000);
+    const relief=measuredGround(lat,lon,groundShape(lat,lon,attenuation,planetHeight(lat,lon)));
+    const grade=smooth(clamp01((shore-5)/Math.min(80,16+relief*2)));
+    const quay=lerp(2.2,relief,smooth(clamp01((relief-12)/32)));
+    height=lerp(quay,Math.max(1.7,relief),grade);
+  }
+  if(weight===1)return {height,wet:shore<0,shore,harbour:1};
+  const base=worldPoint(lat,lon);
+  const d=lerp(base.shore,shore,weight);
+  if(d<=0)return {height:0,wet:true,shore:Math.min(-.00001,d),harbour:weight};
+  const dry=lerp(Math.max(0,base.shore),Math.max(0,shore),weight);
+  const h=lerp(base.height,height,weight)*d/dry;
+  return {height:Math.max(.001,h),wet:false,shore:d,harbour:weight};
+}
+
 export function surfacePoint(lat:number,lon:number):SurfacePoint{
   if(!Number.isFinite(lat)||Math.abs(lat)>90)throw new RangeError('Latitude terrestre invalide');
   lon=wrapLongitude(lon);
-  if(surveyedPort(lat,lon)){
+  if(!oldSurface){
+    const bank=portBank(lat,lon);
+    if(bank)return portPoint(lat,lon,bank);
+  }else if(surveyedPort(lat,lon)){
     const height=surfaceHeightV7(lat,lon);
     return {height:height?measuredGround(lat,lon,height):0,wet:height===0,shore:shoreDistanceV7(lat,lon)};
   }
+  return worldPoint(lat,lon);
+}
+function worldPoint(lat:number,lon:number):SurfacePoint {
   const sea=marineMargin(lat,lon);
   const shore=sea*6000;
   const lake=inlandWater(lat,lon);

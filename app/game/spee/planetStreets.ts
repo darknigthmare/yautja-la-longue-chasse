@@ -1,8 +1,9 @@
+import {advanceGeo} from './planetGeodesy.ts';
 import {streamedRegions,type Survey} from './planetObstacles.ts';
 import {readVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
 
 const side=16384;
-type Position={lat:number;lon:number;agl:number;speed:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
+type Position={lat:number;lon:number;agl:number;speed:number;course?:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
 type Request={key:string;x:number;y:number};
 const endpoint='https://tiles.openfreemap.org/planet';
 const credits='© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL 1.0';
@@ -144,23 +145,38 @@ export class StreetStream {
       streamedRegions.clear();
       this.fresh=false;
     }
-    if(this.mode==='off'||f.agl<12||(!f.auto&&f.speed>350))return changed;
-    const p=f.auto&&f.target?f.target:f;
-    const cell=vectorCell(p.lat,p.lon);
-    const focus=cell?vectorTileName(Math.floor(cell.x),Math.floor(cell.y)):'polar';
+    if(this.mode==='off'||f.agl<12)return changed;
+    const target=f.auto&&f.target;
+    const flying=!target&&f.speed>=24&&f.speed<1500&&f.agl<8500&&Number.isFinite(f.course);
+    if(!target&&!flying&&f.speed>350)return changed;
+    const p=target||(flying?advanceGeo(f,f.course!,Math.min(1200,f.speed*1.6)):f);
+    const address=(p:{lat:number;lon:number})=>{
+      const c=vectorCell(p.lat,p.lon);
+      return c?vectorTileName(Math.floor(c.x),Math.floor(c.y)):'polar';
+    };
+    const here=address(f),ahead=address(p);
+    const focus=(target?'guide':'flight')+here+'>'+ahead;
     if(focus!==this.focus){
       this.focus=focus;
-      this.queue=streetWindow(p.lat,p.lon).filter(t=>this.mode==='world'||this.files.has(t.key));
+      // Preserve the tile under the ship when guidance changes destination.
+      // During manual flight, read the current tile and then the forward
+      // corridor. Keep the nine-tile cap, including across longitude 180°.
+      const current=streetWindow(f.lat,f.lon),next=streetWindow(p.lat,p.lon);
+      const order=here===ahead?next:target
+        ?[...next.slice(0,1),...current.filter(t=>streamedRegions.has(t.key)).slice(0,2),...next]
+        :[...current.slice(0,1),...next.slice(0,2),...current,...next];
+      const unique=new Map(order.map(t=>[t.key,t]));
+      this.queue=Array.from(unique.values()).filter(t=>this.mode==='world'||this.files.has(t.key)).slice(0,9);
       const keep=new Set(this.queue.map(t=>t.key));
       for(const [key,c] of this.active)if(!keep.has(key)){c.abort();this.active.delete(key);}
       for(const key of this.waiting.keys())if(!keep.has(key))this.waiting.delete(key);
       for(const key of this.failed)if(!keep.has(key))this.failed.delete(key);
       for(const key of streamedRegions.keys())if(!keep.has(key)){streamedRegions.delete(key);changed=true;}
     }
-    const ready=this.waiting.entries().next();
-    if(!ready.done){
-      const [key,tile]=ready.value;
-      streamedRegions.set(key,tile);this.waiting.delete(key);changed=true;
+    const ready=this.queue.find(t=>this.waiting.has(t.key));
+    if(ready){
+      const {key}=ready;
+      streamedRegions.set(key,this.waiting.get(key)!);this.waiting.delete(key);changed=true;
     }
     // A single catalog request. No automatic retries after network failure.
     if(this.active.size<(this.mode==='world'&&!this.pattern?1:2)&&!this.unavailable&&performance.now()>=this.wake){

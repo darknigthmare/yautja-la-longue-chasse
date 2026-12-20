@@ -3,10 +3,12 @@ import { geoToENU } from './geo';
 import { surfaceHeight, surfaceWet } from './planetSurface';
 import { landingPad } from './planetFlight';
 import { tangent } from './planetGrid';
-import { WINCH_ANCHOR, WINCH_LINE, type PlanetFrame } from './planetFrame';
-import { Panels, animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
+import { WELL_Z, WINCH_LINE, type PlanetFrame } from './planetFrame';
+import { animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
 import { Deployment } from './Deployment';
-import { PlanetScout, gripOffset } from './PlanetScout';
+import { PlanetScout } from './PlanetScout';
+import { PilotSeat,mounting } from './PilotSeat';
+import { RescueWinch,recoveryPath } from './RetrievalRig';
 import { EntryWake, PlanetConsole, PlanetOptics } from './PlanetOptics';
 
 type Mooring=NonNullable<PlanetFrame['ship']>;
@@ -194,81 +196,32 @@ function footShadow() {
   return shadow;
 }
 
-// An independent belly winch follows the flight model. Its pivot slides
-// within the circular fairlead so the vertical line clears the helmet.
-class RescueWinch {
-  readonly root=new T.Group();
-  private readonly cable:T.Group;
-  private readonly hook:T.Group;
-  private readonly jaws:T.Group[]=[];
-  private readonly pulley:T.Group;
-  private readonly offset=new T.Vector3();
-  private readonly inverse=new T.Quaternion();
-
-  constructor(){
-    const base=new Panels(),line=new Panels(),clasp=new Panels();
-    base.add(new T.CylinderGeometry(.76,.68,.175,16),0x212f3d,0,-.076,0);
-    for(let i=0;i<12;i++){
-      const angle=Math.PI*i/6;
-      base.box(i%3?0xcb894d:0x9ffaff,.59*sin(angle),-.167,.59*cos(angle),.083,.022,.083,true);
-    }
-    line.add(new T.CylinderGeometry(.029,.029,1,8),0x2a3339,0,-.5,0);
-    for(const s of [-1,1]){
-      line.box(0xffbf55,s*.021,-.5,0,.019,1,.031,true);
-      const jaw=new Panels();
-      jaw.box(0x9c6633,0,-.071,0,.052,.149,.105);
-      jaw.box(0x526776,-s*.039,-.135,0,.098,.039,.106);
-      const arm=jaw.build('planet-winch-jaw'+s);
-      arm.position.set(s*.109,.046,0);
-      this.jaws.push(arm);
-      clasp.box(0x75eddf,s*.092,.045,0,.071,.032,.114,true);
-    }
-    const roller=new Panels();
-    roller.add(new T.CylinderGeometry(.113,.113,.22,12).rotateZ(Math.PI/2),0x526776,0,0,0);
-    for(let i=0;i<6;i++){
-      const angle=Math.PI*i/3;
-      roller.box(0xb5804c,0,.107*sin(angle),.107*cos(angle),.212,.027,.027);
-    }
-    this.pulley=roller.build('planet-winch-roller');
-    clasp.add(new T.CylinderGeometry(.057,.12,.166,8),0x536879,0,.054,0);
-    clasp.add(new T.CylinderGeometry(.089,.087,.042,8),0xffbf55,0,.096,0,true);
-    this.cable=line.build('planet-winch-cable');
-    this.hook=clasp.build('planet-winch-hook');
-    this.hook.add(...this.jaws);
-    this.root.name='planet-winch';
-    this.root.add(base.build('planet-winch-socket'),this.pulley,this.cable,this.hook);
-    this.root.visible=false;
-  }
-
-  update(f:PlanetFrame,ship:T.Group,scout:T.Group) {
-    const recall=f.onFoot?f.recall:undefined;
-    this.root.visible=!!recall&&ship.visible&&(recall.cable>0||recall.lift>0||recall.phase==='hover');
-    if(!this.root.visible||!recall)return;
-    this.root.position.set(0,WINCH_ANCHOR,0).applyQuaternion(ship.quaternion).add(ship.position);
-    this.root.quaternion.copy(ship.quaternion);
-    const offset=this.offset.set(0,0,gripOffset).applyQuaternion(scout.quaternion)
-      .applyQuaternion(this.inverse.copy(ship.quaternion).invert());
-    this.pulley.position.copy(offset);
-    this.pulley.position.y-=.159;
-    this.pulley.rotation.x=recall.cable/.113;
-    const spread=recall.lift>0?0:.66*(1-smoothstep(recall.cable,WINCH_LINE-.28,WINCH_LINE));
-    this.jaws[0].rotation.z=-spread;
-    this.jaws[1].rotation.z=spread;
-    this.cable.position.copy(offset);
-    this.cable.scale.y=recall.cable;
-    this.cable.visible=this.hook.visible=recall.cable>.01;
-    this.hook.position.copy(offset);
-    this.hook.position.y-=recall.cable;
-    this.hook.quaternion.copy(this.inverse).multiply(scout.quaternion);
-  }
-}
-
 // Frame the whole descent, close in as the clasp reaches the harness, then
 // pull back for the lift. The camera moves independently of the ground datum.
-function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group) {
+function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group,scout:T.Group) {
   const {lift,cable,approach}=f.recall!;
-  camera.position.y+=lift;
-  if(!f.third)return;
+  const path=recoveryPath(f.recall!);
+  const mount=mounting(path.walk,0,WELL_Z);
+  const x=scout.position.x,z=scout.position.z;
+  if(path.seat>0&&f.third){
+    // Cut to a camera inside the pressurised bay. Never fly the lens
+    // through the closed aft hatch or through the seat.
+    camera.position.set(-.45,2.88+.27*mount.step,3.682-.62*mount.sit)
+      .applyQuaternion(ship.quaternion).add(ship.position);
+    camera.lookAt(x,scout.position.y+1.39-.22*mount.sit,z-.43*mount.sit);
+    return;
+  }
+  camera.position.add(new T.Vector3(x,scout.position.y-f.altitude,z));
+  if(!f.third){
+    if(path.slide>0){
+      const offset=new T.Vector3(0,(mount.eye-mount.foot-1.86)*smoothstep(path.seat,0,.32),.145*mount.sit).applyQuaternion(ship.quaternion);
+      camera.position.add(offset);
+      const q=ship.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(
+        new T.Vector3(1,0,0),-.15-.14*sin(Math.PI*path.walk)));
+      camera.quaternion.slerp(q,path.slide);
+    }
+    return;
+  }
   const weight=smoothstep(approach,0,1);
   if(weight===0)return;
   const height=Math.max(0,ship.position.y-f.altitude-lift);
@@ -290,27 +243,28 @@ function recoveryCamera(f:PlanetFrame,camera:T.PerspectiveCamera,ship:T.Group) {
   const reach=lerp(lerp(distance,3.6,close),back,dock);
   const seat=ship.position.y+2.35+chase*sin(.275);
   const eye=lerp(y+lerp(height*.32+1.2,1.48,close),seat,dock);
-  camera.position.set(-reach*sin(heading),eye,reach*cos(heading));
+  camera.position.set(x*(1-dock)-reach*sin(heading),eye,z*(1-dock)+reach*cos(heading));
   camera.position.lerp(end,1-weight);
-  const {x,z}=camera.position;
-  const floor=tangent(f.lat,f.lon).project(x,z).y;
+  const floor=tangent(f.lat,f.lon).project(camera.position.x,camera.position.z).y;
   camera.position.y=Math.max(camera.position.y,floor+.54);
   // Blend points of interest, keeping the scout inside portrait framing as
   // the camera arm grows from walking distance to full ship clearance.
+  pivot.x=x*(1-dock);pivot.z=z*(1-dock);
   pivot.y=lerp(y+lerp(height*.5+1.65,1.25,close),seat-back*Math.tan(.15),dock);
   camera.lookAt(aim.lerp(pivot,weight));
 }
 
 export class PlanetActors {
   readonly root=new T.Group();
-  readonly ship=createShip();
+  readonly ship=createShip(true);
   private readonly observer=new PlanetScout();
   private readonly scout=this.observer.scout;
   private readonly wake=new EntryWake();
   private readonly plantFeet=walkingRig(this.scout);
   private readonly struts=strutDrive(this.ship);
   private readonly ramp=this.ship.getObjectByName('boarding-ramp')!;
-  private readonly winch=new RescueWinch();
+  private readonly seat=new PilotSeat(this.ship);
+  private readonly winch=new RescueWinch(this.ship);
   private readonly shipVision=new PlanetOptics(this.ship,false,this.winch.root);
   private readonly hunterVision=new PlanetOptics(this.scout,true,this.observer.view);
   private readonly instruments=new PlanetConsole();
@@ -330,6 +284,7 @@ export class PlanetActors {
   private berth?:ReturnType<typeof suspension>;
   private footing?:{lat:number;lon:number;plane:ContactPlane};
   private transition=Infinity;
+  private seated=Infinity;
   private stride=0;
   private strideAngle=0;
   private cloak=0;
@@ -417,11 +372,18 @@ export class PlanetActors {
       ship.visible=ship.position.distanceToSquared(this.head.set(0,f.altitude,0))<4000**2;
     }else ship.visible=false;
     if(!recall)ship.position.y+=hover;
+    const path=recall&&recoveryPath(recall);
     scout.position.set(0,f.altitude+lift,0);
     scout.rotation.set(0,-f.heading,0);
+    if(recall&&path&&lift>0){
+      const mount=mounting(path.walk,0,WELL_Z);
+      scout.position.set(0,path.height+(mount.foot-1)*smoothstep(path.seat,.41,.53),path.rail+mount.z-WELL_Z)
+        .applyQuaternion(ship.quaternion).add(this.head.set(recall.swayX??0,f.altitude+lift,recall.swayZ??0));
+      scout.quaternion.slerp(ship.quaternion,path.slide);
+    }
     scout.visible=f.third;
     if(f.third&&ship.visible&&lift===0) this.cameraArm(camera,f);
-    if(recall)recoveryCamera(f,camera,ship);
+    if(recall)recoveryCamera(f,camera,ship,scout);
     if(exiting&&this.berth) {
       const t=smoothstep(this.transition,.46,1.45);
       const z=4.08+4.92*t;
@@ -449,14 +411,16 @@ export class PlanetActors {
     this.strideAngle=T.MathUtils.damp(this.strideAngle,-facing,12,dt);
     const cadence=moving?Math.max(clamp(speed*.36,.35,1.57)+.38*sprint,speed*Math.PI/(20*.53)):1;
     this.stride+=dt*cadence*(back?-1:1);
-    animateHunter(scout,this.stride,moving,false);
     const body=scout.children[0];
+    body.position.z=body.rotation.z=0;
+    animateHunter(scout,this.stride,moving,false);
     const lean=-.102*sprint;
     body.rotation.x+=lean;
     body.rotation.y+=this.strideAngle;
     for(const s of [-1,1])body.getObjectByName('hip'+s)!.rotation.x-=lean;
     body.position.x=moving?(.027+.01*sprint)*sin(this.stride*10):0;
     this.observer.update(f,camera,dt,reset,this.stride*10,turn);
+    if(path&&path.seat>0)this.observer.board(path.walk,mounting(path.walk,0,WELL_Z),path.seat);
     if(exiting)this.observer.view.visible=false;
     this.hunterVision.update(f.thermal,this.cloak,f.time);
     this.contact.visible=scout.visible&&!f.thermal&&!exiting&&lift===0;
@@ -487,6 +451,7 @@ export class PlanetActors {
     this.cloak=T.MathUtils.damp(this.cloak,f.cloak?1:0,13,dt);
     if(this.cloak<.005) this.cloak=0;
     const flying=!f.onFoot;
+    this.seated=f.recall?.seat?0:flying&&consecutive?this.seated+dt:Infinity;
     const position={lat:f.lat,lon:f.lon,altitude:0};
     const delta=f.speed>0&&consecutive&&!switching?geoToENU({...prev,altitude:0},position):null;
     const travel=delta?Math.hypot(delta.east,delta.north):0;
@@ -520,10 +485,18 @@ export class PlanetActors {
       }else{
         // Pitch about the seat rather than displacing the pilot's eye.
         ship.quaternion.copy(camera.quaternion);
+        if(this.seated<.61)ship.rotateX(.15*(1-smoothstep(this.seated,0,.61)));
         ship.position.set(0,-2.67,0).applyQuaternion(ship.quaternion).add(camera.position);
       }
     }else agl=this.walk(f,camera,sun,dt,turn,!consecutive||!!switching,Math.atan2(vx,-vz));
     this.winch.update(f,ship,this.scout);
+    const bay=recall&&recoveryPath(recall);
+    const mount=bay&&mounting(bay.walk,0,WELL_Z);
+    const indoor=!!bay&&bay.seat>0;
+    const inside=flying&&!f.third||indoor;
+    this.seat.update(inside,!f.third,camera.aspect,flying?attitude.drive:0,
+      flying?attitude.roll+this.bank:0,flying?attitude.brake:0,indoor?mount!.grab:1,
+      bay?Math.max(mount!.rest,1-bay.slide):1,!!f.scan);
     const config=landingConfiguration(agl);
     const active=agl>0;
     setShipFlying(ship,active,false,true,config,attitude.rotor);
@@ -533,7 +506,7 @@ export class PlanetActors {
     }
     // The pilot's own visor and the instrument panel stay readable. In
     // external view, power follows the wearer to the deployed vehicle.
-    this.shipVision.update(f.thermal&&(f.third||f.onFoot),flying&&f.third?this.cloak:0,f.time);
+    this.shipVision.update(f.thermal&&!indoor&&(f.third||f.onFoot),flying&&f.third?this.cloak:0,f.time);
     this.wake.update(f,ship,vx*velocity,f.vertical??climb,vz*velocity);
     const drive=attitude.drive;
     const lift=active?clamp(.42+climb*.014,.22,1)*smoothstep(agl,0,1):0;

@@ -1,4 +1,5 @@
 import {useState,type ReactNode} from 'react';
+import {Satellite} from './SpaceHud';
 import {Icon} from './InstrumentPanel';
 import type {Frame,Expedition} from './Expedition';
 import {PlanetChart} from './PlanetChart';
@@ -51,6 +52,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const scanning=scanTime>0&&s.mask;
   const locked=s.onFoot||s.landing;
   const post=!!op.post;
+  const decimal=(n:number)=>n.toFixed(1).replace('.',',');
   const winching=['lower','hoist','stow','abort'].includes(recall.phase);
   const distance=recall.active?recall.distance:post?op.distance:info.distance;
   const angle=recall.active?recall.bearing:post?op.bearing:info.bearing;
@@ -79,7 +81,8 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <div className={base.eyebrow}>SPEE · Terre entière</div>
       <h2>Vol planétaire en pause</h2>
       <button className={base.primary} onClick={()=>game.resume()}>Reprendre</button>
-      <button onClick={()=>game.closePlanet()}>Retour à la carte</button>
+      <button disabled={planet.linked&&(locked||recall.active)} onClick={()=>game.closePlanet()}>{planet.linked?'Rejoindre l’espace':'Retour à la carte'}</button>
+      <Satellite game={game} f={f}/>
       <PlanetRecords planet={planet} game={game}/>
       <PlanetDemPanel locked={locked} position={s}/>
       <PlanetStreetPanel locked={locked}/>
@@ -111,7 +114,8 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     {op.heat>.01&&<div className={css.reentry} style={{opacity:op.heat}}/>}
     <header className={css.head}>
       <div><b>SPEE</b><span>TERRE ENTIÈRE</span></div>
-      <button onClick={()=>game.closePlanet()} data-planet-action="exit">{info.canReturn?'Orbite':'Atlas'}</button>
+      <button disabled={planet.linked&&(locked||recall.active||planet.returning)} onClick={()=>game.closePlanet()} data-planet-action="exit">
+        {planet.linked?planet.returning?'Ascension…':s.onFoot?'À pied':'Vers l’espace':info.canReturn?'Orbite':'Atlas'}</button>
       {!s.onFoot&&act('chart','Plan de vol','P')}
       <button aria-label="Carnet du chasseur" title="Carnet · K" onClick={()=>game.showJournal()} data-planet-action="journal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19q0-2 2-2h12M9 7h6m-6 4h4"/></svg>
@@ -148,12 +152,19 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         <circle r="1" fill="currentColor"/>
       </svg>
       {(distance!==null||op.active||op.phase==='complete')&&<div className={css.compass}
+        data-winch={winching||undefined} data-rescue={recall.emergency||undefined}
         data-planet-distance={info.distance!==null?Math.round(info.distance):undefined}>
-        {distance!==null&&<span style={{transform:'rotate('+(angle??0)+'rad)'}}>↑</span>}
+        {distance!==null&&!winching&&<span style={{transform:'rotate('+(angle??0)+'rad)'}}>↑</span>}
         <div>
           {recall.active&&<><b>{recall.hint}</b><meter min={0} max={1} value={recall.progress} aria-label="Rappel de la navette"/></>}
           {!recall.active&&op.phase!=='idle'&&<b data-testid="operation-hint">{op.hint}</b>}
-          {winching?<div>Câble · {format(recall.cable)}</div>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?'Coque':'Cible'} · {format(distance)}</div>}
+          {recall.safety&&<strong className={css.winchAlarm} role="alert">{recall.safety}</strong>}
+          {winching?<dl aria-label="Treuil" className={css.winch} data-caution={recall.caution}>
+            <div><dt>Câble</dt><dd>{decimal(recall.cable)} m</dd></div>
+            <div><dt>Angle</dt><dd>{decimal(recall.angle)}°</dd></div>
+            <div><dt>Déport</dt><dd>{Math.round(recall.sway*100)} cm</dd></div>
+            <div><dt>Tension</dt><dd>{Math.round(recall.tension)} N</dd></div>
+          </dl>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?'Coque':'Cible'} · {format(distance)}</div>}
           {op.heat>.01&&<meter min={0} max={1} value={op.heat} aria-label="Échauffement"/>}
         </div>
       </div>}
@@ -164,6 +175,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       {(streets.unavailable||dem.errors>0||dem.networkErrors>0)&&<small role="status">Données partielles · cartes intégrées actives</small>}
       {warning&&<small role="alert">Vol en mémoire · enregistrement local indisponible</small>}
       {canTransfer&&!s.auto&&!s.assist&&!s.landing&&<button className={css.transfer} data-planet-action="mission" onClick={()=>game.closePlanet(true)}>Préparer une mission ici ↗</button>}
+      {!s.mask&&recall.safety&&<small role="alert">{recall.safety} · {recall.hint}</small>}
       {s.onFoot&&(recall.block||s.recallIssue)&&!recall.active&&<small role="status">{recall.hint} · {recall.weather} · Rafales {Math.round(recall.gust*3.6)} km/h</small>}
       <div className={css.actions}>
         {s.onFoot&&act('recall',recall.label,'H',recall.active,!recall.enabled)}

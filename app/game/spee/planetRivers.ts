@@ -87,3 +87,22 @@ export function riverBank(lat:number,lon:number){
   const original=String(data.features[index][0]);
   return {name:names[original]||original||'Cours d’eau',distance:best,flow,width,lateral,axisLat,axisLon};
 }
+
+/** Iterate the same geographic segments and model widths as riverBank.
+ * Longitudes are unwrapped around the requested viewport. */
+export function visitRiverSegments(west:number,south:number,east:number,north:number,
+  visit:(x:number,y:number,dx:number,dy:number,width:number)=>void){
+  const {lines,owners,buckets}=rivers??=riverIndex();
+  const first=Math.floor((180+west)*8),last=Math.min(first+cols-1,Math.floor((180+east)*8));
+  const seen=new Set<number>(),center=(west+east)/2;
+  for(let j=Math.max(0,row(south));j<=row(north);j++)for(let i=first;i<=last;i++){
+    const list=buckets.get(j*cols+(i+cols)%cols);
+    if(!list)continue;
+    for(const id of list){
+      if(seen.has(id))continue;
+      seen.add(id);
+      const k=id*4;
+      visit(center+wrapLongitude(lines[k]-center),lines[k+1],lines[k+2],lines[k+3],widths[+data.features[owners[id]][1]]);
+    }
+  }
+}

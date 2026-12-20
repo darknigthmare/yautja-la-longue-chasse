@@ -162,7 +162,7 @@ export class AudioScene {
     const hangar = phase === 'hangar' || phase === 'docking';
     const id = bodyId(site);
     const altitude = outside ? s.player.y : s.ship.y;
-    const density = hangar ? 1.225 : ['transfer', 'orbit', 'cockpit', 'launch'].includes(phase) ? 0
+    const density = hangar ? 1.225 : ['transfer', 'space', 'orbit', 'cockpit', 'launch'].includes(phase) ? 0
       : worldAir(id, altitude).density;
     const transmission = clamp(Math.sqrt(density / 1.225));
     const dx = s.ship.x - s.player.x, dz = s.ship.z - s.player.z;

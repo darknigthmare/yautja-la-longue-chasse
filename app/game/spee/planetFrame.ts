@@ -17,4 +17,12 @@ export type RecallPhase='relocate'|'launch'|'inbound'|'hover'|'lower'|'hoist'|'s
 export type RecallVisual={
   phase:RecallPhase;altitude:number;speed:number;vertical:number;
   cable:number;lift:number;progress:number;approach:number;
+  drop:number;swayX:number;swayZ:number;swayVX:number;swayVZ:number;
+  tension:number;angle:number;emergency:boolean;seat:number;
 };
+
+export const WELL_Z=2.19;
+export function winchTravel(lift:number){
+  const u=Math.max(0,Math.min(1,(lift-10.38)/(13.55-10.38)));
+  return WELL_Z*u*u*(3-2*u);
+}

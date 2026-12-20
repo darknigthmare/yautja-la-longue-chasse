@@ -2,7 +2,97 @@ import * as T from 'three';
 import type { PlanetFrame } from './planetFrame.ts';
 import { tangent, GroundRing, type Chart } from './planetGrid.ts';
 import { soilShader, type ShoreTile } from './planetSoil.ts';
+import { geoToECEF } from './geo.ts';
+import { portEdges } from './planetBanks.ts';
 import { GroundCover } from './planetCover.ts';
+
+
+// One local mesh follows the actual OSM edges. Cover the oblique triangles
+// of the ground rings with a narrow cap and a vertical retaining face.
+function quayMesh(lat:number,lon:number,chart:Chart) {
+  const edges=portEdges(lat,lon);
+  if(!edges.length)return;
+  const positions:number[]=[],colors:number[]=[],indices:number[]=[];
+  const color=new T.Color();
+  const project=(lat:number,lon:number)=>{
+    const p=geoToECEF({lat,lon,altitude:0});
+    return new T.Vector3(p.x,p.y,p.z).applyMatrix4(chart.inverse);
+  };
+  function face(a:T.Vector3,b:T.Vector3,c:T.Vector3,d:T.Vector3,hex:number) {
+    const start=positions.length/3;
+    color.setHex(hex);
+    for(const p of [a,b,c,d]){
+      positions.push(p.x,p.y,p.z);
+      colors.push(color.r,color.g,color.b);
+    }
+    indices.push(start,start+1,start+2,start,start+2,start+3);
+  }
+  for(const edge of edges) {
+    const a=project(edge.lat,edge.lon),b=project(edge.endLat,edge.endLon);
+    const length=a.distanceTo(b);
+    if(length<.1)continue;
+    const ux=(b.x-a.x)/length,uz=(b.z-a.z)/length;
+    const n=Math.ceil(length/5),step=length/n;
+    for(let i=0;i<n;i++){
+      const centre=(i+.5)*step,x=a.x+ux*centre,z=a.z+uz*centre;
+      if(x*x+z*z>88*88)continue;
+      const left=chart.project(x-uz*.25,z+ux*.25);
+      const right=chart.project(x+uz*.25,z-ux*.25);
+      if(left.wet===right.wet)continue;
+      const land=left.wet?right:left;
+      if(!land.harbour||land.harbour<.998||Math.abs(land.height-2.2)>.1)continue;
+      const sign=left.wet?1:-1;
+      const point=(u:number,v:number,h:number)=>new T.Vector3(
+        x+ux*u-uz*sign*v,land.y-land.height+h,z+uz*u+ux*sign*v);
+      const section=(v:number,bottom:number,width:number,top:number,hex:number)=>{
+        const d=step*.5+.005;
+        face(point(-d,v,bottom),point(d,v,bottom),point(d,width,top),point(-d,width,top),hex);
+      };
+      section(.18,-.2,.18,.52,0x414644);
+      section(.18,.52,.18,2.1,i%2?0x827d72:0x878477);
+      section(.22,2.08,.22,2.28,0xb7af97);
+      section(.22,2.28,-.48,2.28,0xccc6ae);
+      section(-.48,2.28,-.48,1.99,0x847c6a);
+      if(step<3)continue;
+      // Iron fenders and short amber reflectors are fixed to the wet
+      // side, leaving the full pedestrian footprint clear.
+      const slab=(r:number,h:number,top:number,col:number,v:number)=>{
+        face(point(-r,v,h),point(r,v,h),point(r,v,top),point(-r,v,top),col);
+        face(point(-r,.16,top),point(r,.16,top),point(r,v,top),point(-r,v,top),col);
+        for(const u of [-r,r])face(point(u,.16,h),point(u,v,h),point(u,v,top),point(u,.16,top),col);
+      };
+      slab(.14,.28,2.13,0x303235,.32);
+      slab(.13,1.66,1.87,0xe3aa45,.33);
+    }
+  }
+  if(!indices.length)return;
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  return geo;
+}
+
+// Ground triangles cover both the dry deck and the basin. Behind a close
+// retaining face the shader clips their submerged half. Fill this sliver at
+// sea level with the same wave, thermal, light and fog code as the ocean.
+function basin(matrix:T.Matrix4) {
+  const geo=new T.BufferGeometry();
+  const positions:number[]=[],coarse:number[]=[];
+  for(const [x,z] of [[-72,-72],[72,-72],[72,72],[-72,72]]){
+    const p=new T.Vector3(x,-.018,z).applyMatrix4(matrix);
+    positions.push(p.x,p.y,p.z);
+    coarse.push(p.x,p.y,p.z,-6);
+  }
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('coarser',new T.Float32BufferAttribute(coarse,4));
+  geo.setAttribute('groundData',new T.Float32BufferAttribute(Array(4).fill([1,-6,0,0]).flat(),4));
+  for(const key of ['stream','coarseStream','harbour','tint','gridPoint']){
+    geo.setAttribute(key,new T.Float32BufferAttribute(new Float32Array(16),key==='gridPoint'?2:4));
+  }
+  geo.setIndex([0,2,1,0,3,2]);
+  return geo;
+}
 
 export class PlanetGround {
   readonly root=new T.Group();
@@ -11,6 +101,38 @@ export class PlanetGround {
   private material:T.ShaderMaterial;
   private eye=new T.Vector3();
   private cover=new GroundCover();
+  private quayMaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+  private quay?:T.Mesh;
+  private basin?:T.Mesh;
+  private anchor?:T.Vector3;
+
+  private clearQuay(){
+    this.material.uniforms.dockCenter.value.z=0;
+    this.basin?.geometry.dispose();
+    this.basin?.removeFromParent();
+    this.basin=undefined;
+    this.quay?.geometry.dispose();
+    this.quay?.removeFromParent();
+    this.quay=undefined;this.anchor=undefined;
+  }
+  private docks(frame:PlanetFrame,here:Chart,chart:Chart){
+    this.quayMaterial.emissive.setHex(frame.thermal?0x052a46:0);
+    if(this.anchor&&this.eye.distanceToSquared(this.anchor)<24**2)return;
+    this.clearQuay();
+    this.anchor=this.eye.clone();
+    const geometry=quayMesh(frame.lat,frame.lon,here);
+    if(!geometry)return;
+    this.quay=new T.Mesh(geometry,this.quayMaterial);
+    this.quay.name='OSM · couronnement des quais';
+    this.quay.matrixAutoUpdate=false;
+    this.quay.matrix.multiplyMatrices(chart.inverse,here.matrix);
+    this.quay.matrixWorldNeedsUpdate=true;
+    this.basin=new T.Mesh(basin(this.quay.matrix),this.material);
+    this.basin.name='OSM · bassin au niveau marin';
+    this.basin.renderOrder=-49;
+    this.material.uniforms.dockCenter.value.set(this.eye.x,this.eye.z,62);
+    this.root.add(this.quay,this.basin);
+  }
 
   constructor(day?:T.Texture,night?:T.Texture,shore?:ShoreTile) {
     this.material=soilShader(this.cover.contacts,this.cover.center,day,night,shore);
@@ -21,6 +143,7 @@ export class PlanetGround {
 
   update(frame:PlanetFrame,sun:T.Vector3,time=frame.time) {
     const agl=Math.max(0,frame.agl);
+    if(agl>=105)this.clearQuay();
     this.root.visible=agl<110000;
     if(!this.root.visible) return;
     const here=tangent(frame.lat,frame.lon);
@@ -28,6 +151,7 @@ export class PlanetGround {
     if(this.chart) eye.applyMatrix4(this.chart.inverse);
     // This 3D test also catches jumps to the opposite side of the planet.
     if(!this.chart || eye.lengthSq()>65536**2) {
+      this.clearQuay();
       this.chart=here;
       eye.set(0,0,0);
     }
@@ -35,6 +159,7 @@ export class PlanetGround {
     this.root.matrix.multiplyMatrices(here.inverse,chart.matrix);
     this.root.matrixWorldNeedsUpdate=true;
     this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal);
+    if(agl<105)this.docks(frame,here,chart);
     const scale=Math.max(.5,agl/110,Math.min(agl/30,Math.abs(frame.speed)*.016));
     const fade=T.MathUtils.clamp(agl*6.5,65000,655000);
     const first=Math.floor(Math.log2(scale)),last=Math.ceil(Math.log2(1.42*fade/17));
@@ -67,6 +192,7 @@ export class PlanetGround {
   dispose() {
     this.root.removeFromParent();
     this.material.dispose();
+    this.clearQuay();this.quayMaterial.dispose();
     this.cover.dispose();
     for(const ring of this.rings.values()) ring.geometry.dispose();
     this.rings.clear();

@@ -4,9 +4,10 @@ import {MONACO} from '../app/game/spee/geo.ts';
 import {selectPlanetDEM,updatePlanetDEM,closePlanetDEM,planetDemStatus} from '../app/game/spee/planetDEM.ts';
 import {START_JD} from '../app/game/spee/physics.ts';
 import {advanceGeo,inverseGeo} from '../app/game/spee/planetGeodesy.ts';
-import {surfaceHeight} from '../app/game/spee/planetSurface.ts';
+import {surfaceHeight,withSurfaceV10} from '../app/game/spee/planetSurface.ts';
 import {cityRoof,streamedRegions} from '../app/game/spee/planetObstacles.ts';
-import {WINCH_HOVER,WINCH_GRIP,WINCH_ANCHOR,WINCH_CLEARANCE} from '../app/game/spee/planetFrame.ts';
+import {WINCH_HOVER,WINCH_GRIP,WINCH_ANCHOR,WINCH_CLEARANCE,winchTravel,WELL_Z} from '../app/game/spee/planetFrame.ts';
+import {clearWinch,integrateWinch,winchDrive,winchPose,HOIST_TIME,LOWER_TIME} from '../app/game/spee/planetWinch.ts';
 import {FLIGHT_KEY,flightAction,flightFrame,flightInfo,isPlanetFlight,newFlight,observeFlight,
   rebasePlanetFlight,restoreFlight,saveFlight,stepFlight} from '../app/game/spee/planetFlight.ts';
 
@@ -98,7 +99,7 @@ test('Remote extraction has a moving ship, a taut cable and a resumable survey t
       close(r.altitude-s.altitude,WINCH_HOVER);
       close(r.speed,0);close(r.vertical,0);
     }
-    if(r.phase==='hoist'||r.phase==='stow')close(r.lift+WINCH_GRIP+r.cable,WINCH_HOVER+WINCH_ANCHOR);
+    if(r.phase==='hoist'||r.phase==='stow')close(r.lift+WINCH_GRIP+r.drop,WINCH_HOVER+WINCH_ANCHOR);
     if(r.phase!=='stow')assert.ok(r.lift<=WINCH_HOVER-WINCH_CLEARANCE);
     stepFlight(s,idle,.05);
   }
@@ -129,7 +130,7 @@ test('Cancelling in the air lowers the pilot, retracts the cable and lands back 
     const r=frame(s).recall;
     if(!phases.has(r.phase)){phases.add(r.phase);s=resume(s);}
     assert.ok(r.progress<=last.progress&&r.lift<=last.lift);
-    if(r.lift>0)close(r.lift+WINCH_GRIP+r.cable,WINCH_HOVER+WINCH_ANCHOR);
+    if(r.lift>0)close(r.lift+WINCH_GRIP+r.drop,WINCH_HOVER+WINCH_ANCHOR);
     if(r.phase!=='abort')close(r.cable+r.lift,0);
     last=r;
     stepFlight(s,idle,.05);
@@ -302,4 +303,147 @@ test('A confined pedestrian keeps manual controls if no safe path reaches an alt
   assert.ok(isPlanetFlight(s));
   stepFlight(s,{...idle,right:1},.1);
   assert.ok(!s.recallIssue&&s.speed>0);
+});
+
+test('Cable geometry, local wind, inertia and changing drum load agree through docking',t=>{
+  storage(t);
+  let s=ground(paris,true);
+  call(s);
+  until(s,s=>s.recall.phase==='lower');
+  let drifting=false,loaded=false,peak=0;
+  while(s.recall.phase!=='stow'){
+    const r=frame(s).recall;
+    close(r.cable,Math.hypot(r.drop,r.swayX,r.swayZ),1e-8);
+    if(r.lift)close(r.lift+WINCH_GRIP+r.drop,WINCH_HOVER+WINCH_ANCHOR);
+    if(r.angle>.4&&r.phase==='lower')drifting=true;
+    if(r.lift>2&&r.lift<6){
+      assert.ok(r.tension>900&&r.tension<2000);
+      if(!loaded){
+        assert.ok(r.cable>r.drop);
+        const a=resume(s);
+        stepFlight(a,idle,.05);stepFlight(s,idle,.05);
+        assert.deepEqual(frame(a),frame(s));
+        loaded=true;
+      }
+    }
+    peak=Math.max(peak,Math.hypot(r.swayX,r.swayZ));
+    stepFlight(s,idle,.05);
+  }
+  assert.ok(drifting&&loaded&&peak>.1);
+  until(s,s=>frame(s).recall?.seat>.5);
+  const docked=frame(s).recall;
+  close(docked.cable+docked.tension+docked.angle,0);
+  close(winchTravel(docked.lift),WELL_Z);
+  s=resume(s);
+  call(s);
+  stepFlight(s,idle,.25);
+  assert.ok(frame(s).recall.seat<docked.seat);
+  until(s,s=>!s.recall);
+  assert.ok(s.onFoot&&s.operation.phase==='survey');
+});
+
+test('A crosswind loads the line and drift persists briefly after the gust ends',()=>{
+  const drive=winchDrive(LOWER_TIME+1.5,0);
+  const wind={windX:9,windZ:-4,gust:12},calm={windX:0,windZ:0,gust:0};
+  let active;
+  for(let i=0;i<120;i++)active=integrateWinch(active,drive,wind,i/120,0,1/120,false);
+  assert.ok(active.x>0&&active.z<0&&active.vx>0&&active.vz<0);
+  const drifting=integrateWinch(active,drive,calm,1,0,1/120,false);
+  assert.ok(drifting.x>active.x&&drifting.z<active.z&&drifting.vx<active.vx);
+  let braking=drifting;
+  for(let i=0;i<240;i++)braking=integrateWinch(braking,drive,wind,i/120,0,1/120,true);
+  assert.ok(Math.hypot(braking.x,braking.z)<.03);
+});
+
+test('Excessive swing below the weather cut-off engages the brake, survives a reload and returns the survey',t=>{
+  storage(t);
+  let s=ground(paris,true);
+  s.jd=START_JD+13.5;
+  assert.ok(observeFlight(s));
+  assert.ok(info(s).enabled&&info(s).gust<16);
+  call(s);
+  until(s,s=>info(s).emergency);
+  assert.equal(s.recall.reason,'swing');
+  assert.equal(info(s).safety,'Déport excessif');
+  assert.ok(s.recall.brake>0&&info(s).lift>0);
+  const held=info(s).lift;
+  s=resume(s);
+  stepFlight(s,idle,.2);
+  close(info(s).lift,held);
+  until(s,s=>!s.recall);
+  assert.ok(s.onFoot&&!s.auto&&s.operation.phase==='return');
+  assert.equal(s.recallIssue,'swing');
+  flightAction(s,'operation');
+  until(s,s=>!s.onFoot);
+  assert.equal(s.operation.phase,'ascent');
+});
+
+test('Swept clearance includes the moving trolley and the full body around the slanted cable',t=>{
+  const high=winchPose(winchDrive(LOWER_TIME+HOIST_TIME));
+  const low=winchPose(winchDrive(LOWER_TIME+1.5));
+  const bent=winchPose(winchDrive(LOWER_TIME+1.5),{x:1.2,z:0,vx:0,vz:0});
+  assert.ok(clearWinch(sahara,height(sahara),high,high));
+  house(t,advanceGeo(sahara,Math.PI,WELL_Z),'trolley',.28);
+  assert.ok(!clearWinch(sahara,height(sahara),high,high));
+  assert.ok(clearWinch(sahara,height(sahara),high,high,Math.PI));
+  house(t,advanceGeo(sahara,Math.PI/2,1.52),'swing',.22);
+  assert.ok(clearWinch(sahara,height(sahara),low,low));
+  assert.ok(!clearWinch(sahara,height(sahara),low,bent));
+});
+
+test('A newly mapped wall near a suspended pilot triggers an emergency return instead of boarding',t=>{
+  storage(t);
+  let s=ground(sahara,true);
+  call(s);
+  until(s,s=>info(s).lift>6);
+  const prior=frame(s);
+  house(t,advanceGeo(s,s.heading,5),'winch-wall');
+  rebasePlanetFlight(s);
+  assert.equal(s.recall?.reason,'obstacle');
+  close(info(s).lift,prior.recall.lift);
+  assert.equal(info(s).safety,'Obstacle sur le trajet');
+  s=resume(s);
+  until(s,s=>!s.recall);
+  assert.ok(s.ship&&s.onFoot&&!s.assist);
+  assert.equal(s.recallIssue,'obstacle');
+});
+
+test('Legacy v2 timestamps remain attached to the same part of the hoist and forged momentum is rejected',t=>{
+  const data=storage(t);
+  const s=ground(paris,true);
+  call(s);until(s,s=>info(s).lift>4);
+  const legacy=structuredClone(s);
+  delete legacy.recall.dynamic;
+  delete legacy.recall.swing;
+  legacy.recall.elapsed-=LOWER_TIME-2.6;
+  data.set(FLIGHT_KEY,JSON.stringify({version:2,state:legacy}));
+  const next=restoreFlight();
+  assert.ok(next.recall.dynamic);
+  close(info(next).lift,info(s).lift);
+  assert.equal(info(next).phase,'hoist');
+  for(const change of [{swing:null},{swing:{x:50,z:0,vx:0,vz:0}},{swing:{x:0,z:0,vx:30,vz:2}},
+    {swing:{x:0,z:0,vx:0,vz:0,hidden:1}},{dynamic:false},{brake:.32},{reason:'other'}]){
+    const altered={...s,recall:{...s.recall,...change}};
+    assert.ok(!isPlanetFlight(altered));
+    data.set(FLIGHT_KEY,JSON.stringify({version:2,state:altered}));
+    assert.equal(restoreFlight(),undefined);
+  }
+});
+
+test('SPEE 10 harbour bookmarks retain pilot coordinates or resume in a safe hover over newly surveyed water',t=>{
+  const data=storage(t);
+  for(const p of [MONACO,{lat:43.7480064,lon:7.43964}]){
+    const old=withSurfaceV10(()=>ground(p,true));
+    assert.ok(old.onFoot&&!isPlanetFlight(old));
+    data.set(FLIGHT_KEY,JSON.stringify({version:2,state:old}));
+    const s=restoreFlight();
+    assert.ok(s&&isPlanetFlight(s));
+    close(s.lat,old.lat);close(s.lon,old.lon);
+    if(p===MONACO){
+      assert.ok(s.onFoot&&s.ship);close(s.altitude,height(s));
+    }else{
+      assert.ok(!s.onFoot&&!s.operation&&!s.ship);
+      assert.equal(s.recovery,'water');assert.ok(s.agl>=12);
+    }
+  }
 });

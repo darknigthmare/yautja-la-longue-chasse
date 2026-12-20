@@ -10,6 +10,24 @@ Le jeu compose le fond orbital et le modèle local dans le même contexte WebGL.
 
 Les [tests de sortie](../../tests/spee-launch.test.mjs) couvrent le seuil, les contrôles du siège, la reprise, la marche arrière et le refus d’une carte périmée. Le [parcours Chromium](../../scripts/qa-spee-launch.mjs) part du menu de l’édition autonome. Il vérifie la caméra et l’identité de la carte jusqu’à la marche.
 
+## SPEE 11 · Amarrage au vaisseau-mère
+
+Au retour d’une mission, confirme le retour au hangar depuis l’orbite terrestre. En vol libre, demande le rappel de la navette vers le vaisseau-mère. Le guidage rejoint un point situé **850 m devant le berceau**, décalé de 36 m à tribord et de 28 m vers le haut. La navette s’y immobilise face au sas. Le point d’alignement et la baie sont attachés au même repère. La latitude, la longitude, l’altitude et le cap du vaisseau-mère déterminent l’horizon en vol libre.
+
+L’[amarrage](../../app/game/spee/docking.ts) prend **20 s** après alignement. La touche **F** bascule entre le temps normal et une lecture huit fois plus rapide. La touche **X** interrompt la rentrée et fait retracer le couloir en sens inverse. La navette retrouve son point de départ en orbite ou en vol libre. Une interruption pendant l’ouverture de la rampe commence par la refermer, puis libère les patins avant de soulever la coque. Le sens de parcours s’inverse dès la commande, sans calcul du freinage nécessaire pour changer de direction.
+
+| Temps depuis l’alignement | Ce que voit le pilote |
+|---|---|
+| 0 à 6 s | La caméra suit la navette depuis l’arrière. La coque extérieure et les feux du [vaisseau-mère](../../app/game/spee/Carrier.ts) s’agrandissent à l’approche du sas. |
+| 6 à 9,5 s | La navette arrive sur l’axe à 145 m du berceau et 55 m/s. Elle ralentit jusqu’à 13 m/s à 26 m du centre. |
+| Vers 10,72 s | Le centre franchit le seuil. La coque reste de niveau et les patins sont rentrés. |
+| 12,25 à 13,5 s | Les patins commencent à sortir. La navette s’immobilise en sustentation au-dessus du berceau. |
+| 13,5 à 16,9 s | La navette pivote de 180° pour présenter sa rampe à l’allée du fond. La caméra suit le virage entre les portiques. |
+| 16,9 à 18,7 s | La navette descend de 2,28 m jusqu’au pont. |
+| 18,7 à 20 s | Quatre brides viennent retenir les patins. Après verrouillage, le volet s’écarte et la rampe se déploie. Le pilote reprend la marche vers la borne. |
+
+L’approche initiale utilise une interpolation cubique depuis l’arrêt. Les deux freinages suivants appliquent des décélérations longitudinales de 12 puis 3,25 m/s². La position et la vitesse restent continues aux raccords. C’est une manœuvre guidée dans le repère du pont. Elle ne modélise ni le choc sur les patins, ni les forces entre deux véhicules indépendants. Les [brides du hangar](../../app/game/spee/Hangar.ts) et la caméra dépendent de la progression enregistrée. Une reprise au milieu du demi-tour retrouve les mêmes angles et les mêmes distances. Une ancienne sauvegarde restée au stade du compte à rebours orbital reprend au début de la nouvelle approche.
+
 ## Profils terrestres
 
 | Parcours | Approche | Retour |
@@ -36,6 +54,7 @@ Une poussée négative commande les buses supérieures. Les jets de freinage res
 
 ```sh
 SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium node --test --test-isolation=none tests/spee-deployment*.test.mjs
+SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium node --test --test-isolation=none tests/spee-docking*.test.mjs
 ```
 
 La suite contrôle le dégagement de la porte sur neuf rayons, les poses, la répétabilité des particules, les extrémités du câble, le mât, la combinaison et la libération des ressources. Les tests Chromium vérifient la production de pixels, les erreurs WebGL et un trajet lunaire aller-retour en capsule avec les trois prélèvements. Sans la variable d’environnement, les cinq tests géométriques et physiques restent actifs.
@@ -43,3 +62,7 @@ La suite contrôle le dégagement de la porte sur neuf rayons, les poses, la ré
 Un contrôle séparé dans Chromium à 640 × 360 a parcouru les trois itinéraires de Verdant par commandes simulées, avec 19 images de contrôle entre le largage, le retour au sol et l’extraction. Dans une scène isolée à 720 × 405, la capsule fermée a demandé 8 appels de dessin et 3 306 triangles. Le treuillage avec vaisseau, balise et chasseur a demandé 33 appels et 6 090 triangles. Ces mesures excluent le terrain et l’interface.
 
 Une seconde série de 17 vues dans Chromium couvre la capsule sur la Lune de nuit, le harnais sur Phobos et le vaisseau sur Mars et Titan. Le contrôle visuel des prélèvements porte sur la Lune et Mars.
+
+Les [contrôles d’amarrage](../../tests/spee-docking.test.mjs) parcourent les 1 200 pas de la manœuvre, testent six points d’abandon, puis reproduisent un rappel complet depuis une altitude de 525 km. Le premier rappel est interrompu dans le sas. Le second est sauvegardé et repris pendant le demi-tour. L’identité de la navette, le cap du vaisseau-mère et la position finale du pilote sont contrôlés.
+
+Les sommets visibles du modèle de navette sont projetés à 241 instants sur chacun des trois formats 16/9, 390/844 et 1/3. À proximité du seuil, la coque se trouve entre **2,886 et 6,982 m de haut** et s’étend jusqu’à **4,929 m** de part et d’autre de l’axe. Les trois cadrages conservent les sommets à l’intérieur de l’image. Des rayons vérifient que le hangar laisse libre l’axe de la caméra pendant la rentrée. Le [contrôle WebGL](../../tests/spee-docking-world.test.mjs) suit neuf instants de la manœuvre dans Chromium à 720 × 405. Définir la variable `SPEE_QA_CAPTURE` avec un dossier de sortie permet de conserver ces vues.

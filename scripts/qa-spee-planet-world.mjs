@@ -568,7 +568,7 @@ async function atlas(earth,palette,targets,featured,packed,channels,classify,inf
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const html=`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPEE 10 · Atlas de la Terre</title>
+<title>SPEE 11 · Atlas de la Terre</title>
 <style>
 *{box-sizing:border-box}html{background:#041017;color:#f2fbff;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
 body{max-width:1512px;margin:auto;padding:clamp(16px,3vw,42px)}

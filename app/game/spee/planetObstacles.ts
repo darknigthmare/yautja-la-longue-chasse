@@ -1,7 +1,7 @@
 import { WGS84, MONACO, OSM_SITES, wrapLongitude } from './geo.ts';
 import { localRegions, osmRegion, polygonHit, type City, type GroundPoint } from './osm.ts';
 import { hasPlanetDEM, planetDemRevision } from './planetDEM.ts';
-import { surfaceHeight } from './planetSurface.ts';
+import { legacyCoast,surfaceHeight } from './planetSurface.ts';
 
 export type Survey=NonNullable<ReturnType<typeof osmRegion>>;
 export const streamedRegions=new Map<string,Survey>();
@@ -200,7 +200,7 @@ function prepare(data:Survey,streamed:boolean) {
     }
   }
   function building(f:Feature) {
-    const revision=hasPlanetDEM()?planetDemRevision():-1;
+    const revision=legacyCoast()?-2:hasPlanetDEM()?planetDemRevision():-1;
     if(f.projected&&f.revision===revision)return f.projected;
     const {id,height,ring,holes}=f.record;
     let base=Infinity,top=-Infinity;

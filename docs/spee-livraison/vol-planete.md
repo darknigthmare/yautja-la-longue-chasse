@@ -10,18 +10,35 @@ Le [modèle de vol](../../app/game/spee/planetFlight.ts) partage les coordonnée
 4. À pied, s’éloigner puis choisir **Vers la coque**. La flèche indique la direction de la navette. À moins de 13 m de son centre, **Remonter à bord** replace le pilote aux commandes à 3 m du sol.
 5. **Monter** vise 408 km au-dessus du niveau marin. Relancer la montée à cette altitude permet d’atteindre 20 000 km. Répéter une commande de montée ou de descente en cours interrompt la manœuvre et freine.
 
+## SPEE 11 · Balancement du treuil et retour d’urgence
+
+Pour observer le treuil, terminer la marche jusqu’au poste, se tourner vers la navette avec **B** et demander le rappel avec **H**. Lorsque le câble se tend, le masque affiche la longueur déroulée, l’angle par rapport à la verticale, le déport latéral et la tension en newtons. La longueur inclut l’inclinaison du câble. Le déport mesure la distance horizontale entre le crochet et la verticale du chariot. Sur les écrans étroits en paysage, le masque privilégie la longueur, l’angle et la tension.
+
+Le [modèle de suspension](../../app/game/spee/planetWinch.ts) suit les déplacements et les vitesses vers l’est et le sud par pas de 1/120 s au plus. Le crochet de 7,5 kg et la charge totale de 124 kg après accrochage réagissent au vent relatif, aux rafales et au déplacement du chariot. Ce sont des paramètres de jeu. Le retour vers l’axe dépend de la tension et de la longueur verticale. Un amortisseur recentre la charge à l’approche du sol et du sas. Le modèle garde le câble tendu et ne simule ni son élasticité ni sa rupture.
+
+| Signal | Réponse du système |
+|---|---|
+| Angle supérieur à 12° ou déport supérieur à 1,25 m | Freinage et recentrage de la charge |
+| Tension supérieure à 2 400 N | Arrêt du treuil et retour préventif |
+| Nouvelle façade ou trajectoire dangereuse | Contrôle du passage avant le déplacement, freinage et retour |
+| Orage, rafales ou visibilité hors limites | Refus du départ ou interruption du rappel |
+
+Les valeurs du masque passent à l’orange à l’approche d’une limite. Pendant une urgence, le motif s’affiche aussi si le pilote a retiré le masque. Le treuil maintient sa hauteur pendant 0,48 s pour amortir le balancement, puis inverse la manœuvre à vitesse réduite. Le pilote retrouve le sol avant le repli du câble et le retour de la coque. **X** interrompt également le transfert vers le siège. Le relevé acquis reste disponible.
+
+Le contrôle de collision suit le déplacement du chariot sur 2,19 m vers l’arrière, le câble incliné, l’encombrement du pilote et le sol à l’approche des pieds. Il dépend des reliefs et volumes bâtis disponibles. La végétation décorative, les obstacles mobiles et les fils aériens absents des données peuvent traverser cette représentation.
+
 ## SPEE 10 · Rappeler la navette à pied
 
 **H** appelle la navette dans un rayon de 12 km. Depuis le poste de reconnaissance, lancer le relevé avec **O** ou **L**, puis appuyer sur **H** pendant le retour à pied. La navette rejoint l’éclaireur. Le relevé reste à bord jusqu’à l’arrivée à 408 km. Le même rappel est possible après une pose libre avec **E**. Une extraction sans relevé laisse la reconnaissance inachevée.
 
 1. Le pilote attend sur une zone dégagée. Près d’une façade ou sur un terrain instable, **Chercher un repli** examine six distances de 6 à 64 m, dans seize directions par distance. L’éclaireur rejoint à pied le premier emplacement accessible. La coque attend la fin de cette marche avant de décoller. En l’absence de passage, le pilote peut changer de position ou revenir à la rampe avec **R**.
 2. La navette quitte son aire, suit une géodésique WGS84 et freine à la verticale du pilote. Le calcul du trajet ajoute 24 m au point le plus haut détecté parmi les toits et le terrain. La coque se stabilise ensuite à 16 m du sol.
-3. Le câble se déroule sur 15,13 m en 2,6 s. L’attache du pilote se situe à 1,51 m au-dessus des pieds, celle de la coque à 64 cm au-dessus des patins. Après 4,1 s de remontée, les pieds se trouvent à 2,35 m sous la coque. L’entrée dans le sas prend encore 1,15 s. Le vol reprend au-dessus du point de prise et la montée vers 408 km commence. **Grand trajet** accélère le rappel à ×2.
-4. **H**, **X** ou une commande de déplacement interrompent le rappel. La manœuvre se déroule en sens inverse. Si le pilote est déjà suspendu, il retrouve son appui avant l’enroulement du câble. La navette revient sur ses patins au point de départ. Le relevé reste disponible pour un nouvel essai. Après la fermeture du sas, **X** interrompt la montée en vol.
+3. Le crochet descend de 15,13 m en 3,45 s. L’attache du pilote se situe à 1,51 m au-dessus des pieds, celle de la coque à 64 cm au-dessus des patins. Après 4,1 s de remontée, les pieds se trouvent à 2,35 m sous la coque. L’entrée dans le sas prend encore 1,15 s, puis le transfert vers le siège dure 3,25 s. Le vol reprend au-dessus du point de prise et la montée vers 408 km commence. **Grand trajet** accélère le rappel à ×2.
+4. **H**, **X** ou une commande de déplacement interrompent le rappel. La manœuvre se déroule en sens inverse. Si le pilote est déjà suspendu, il retrouve son appui avant l’enroulement du câble. La navette revient sur ses patins au point de départ. Le relevé reste disponible pour un nouvel essai. Après l’installation au siège, **X** interrompt la montée en vol.
 
 Le [guidage du rappel](../../app/game/spee/planetRecall.ts) vérifie les bâtiments dans un rayon de 9 m, les rives à moins de 2 m, les pentes locales au-delà de 22° et le dégagement sous la coque. Le trajet vers un repli est sondé tous les 40 cm au plus. Les obstacles non cartographiés et la végétation décorative échappent à ces contrôles. La recherche suit des segments directs. Elle peut manquer une issue derrière un virage.
 
-La [météo simulée](../../app/game/spee/weather.ts) peut interdire le départ ou déclencher le retour pendant le rappel. Les seuils de jeu sont l’orage, des rafales à partir de 16 m/s ou une visibilité sous 1 200 m. Les conditions sont contrôlées au point de pose, au point de prise et le long de la translation de la navette. L’heure de la partie détermine cette météo. Le câble reste guidé sur la verticale, sans ballant ni simulation de rupture.
+La [météo simulée](../../app/game/spee/weather.ts) peut interdire le départ ou déclencher le retour pendant le rappel. Les seuils de jeu sont l’orage, des rafales à partir de 16 m/s ou une visibilité sous 1 200 m. Les conditions sont contrôlées au point de pose, au point de prise et le long de la translation de la navette. L’heure de la partie détermine cette météo.
 
 ## SPEE 9 · Insertion et extraction en vol libre
 
@@ -41,7 +58,7 @@ Pour essayer l’opération complète, ouvrir **Terre entière** au Port Hercule
 
 **X** interrompt l’opération. Une translation manuelle reprend la main en vol. À pied, cette reprise de contrôle permet de contourner un obstacle, puis **O** relance la marche vers le poste ou le retour avec le relevé. Après une pose classique par **E**, **O** peut aussi rechercher un poste depuis la coque. La marche et le retour guidés d’une opération sont limités à ×2 afin que les derniers mètres restent visibles.
 
-Le [calcul du poste](../../app/game/spee/planetOperation.ts) examine sept directions dans le demi-plan situé derrière le vaisseau, jusqu’à 32 m de la sortie. Il vérifie l’eau, la pente et les bâtiments tous les 40 cm. Le premier trajet complet praticable est retenu. À défaut, le pilote peut rejoindre le meilleur trajet partiel de plus de 10 m. Sans trajet praticable, la descente automatique s’interrompt avant la sortie. Un détour peut encore nécessiter une reprise manuelle.
+Le [calcul du poste](../../app/game/spee/planetOperation.ts) examine sept directions dans le demi-plan situé derrière le vaisseau, jusqu’à 32 m de la sortie. Il vérifie l’eau, la pente et les bâtiments tous les 40 cm. Le premier trajet complet praticable avec une colonne dégagée et au moins 3 m de recul par rapport à la rive est retenu. Si tous les postes sont étroits, le trajet à pied reste disponible. À défaut, le pilote peut rejoindre le meilleur trajet partiel de plus de 10 m. Sans trajet praticable, la descente automatique s’interrompt avant la sortie. Un détour peut encore nécessiter une reprise manuelle.
 
 Le vol, la sortie et le retour partagent le même état WGS84 et le même rendu. Cette opération concerne le vaisseau en vol libre. La capsule, le saut en harnais et les missions sectorisées restent dans la procédure du hangar. La vitesse verticale est régulée par un modèle de poussée de jeu. L’indicateur d’échauffement combine la vitesse et l’altitude pour piloter des effets visuels et sonores. Il ne prédit aucune température réelle. L’arrivée à 408 km stabilise la coque au-dessus du site.
 
@@ -99,6 +116,8 @@ Si une ancienne position à pied, la navette ou un point de retour se trouve dé
 
 Le signet reste en version 2. Il peut aussi mémoriser l’étape de reconnaissance, la position du poste ou le relevé et le retour en cours. Les contrôles rejettent notamment une étape incompatible avec la marche ou un poste hors de portée de la rampe. Si une nouvelle empreinte OSM masque une navette, la reprise place celle-ci au-dessus du toit avec 12 m de garde. Les [dalles HGT temporaires](dem-planete.md) ne sont jamais nécessaires pour rouvrir le signet. Une copie est recalée sur le relief permanent avant chaque sauvegarde, sans toucher à la position jouée. Quand les appuis du terrain permanent sont dangereux, cette copie prévoit une reprise en vol.
 
+Le signet mémorise aussi le déport, la vitesse de balancement, la durée de freinage restante et le motif d’urgence. Les signets SPEE 10 conservent leur position relative dans la manœuvre et démarrent avec une vitesse latérale nulle. Au port, une ancienne position est vérifiée sur l’ancien rivage avant son adaptation aux nouveaux quais.
+
 Le signet retient le point de prise, l’aire de départ, le profil de vol, l’étape du treuillage et le sens de la manœuvre. Si une dalle temporaire disparaît, le calcul conserve l’avancement dans l’étape en cours sur le relief permanent. Pendant le treuillage, la longueur de câble reste donc identique. Un emplacement de prise devenu dangereux interrompt le rappel sans valider l’extraction.
 
 Exécuter le [banc de tests](../../tests/spee-planet-flight.test.mjs) hors ligne depuis la racine du dépôt sous Node.js 24.
@@ -112,7 +131,7 @@ Il couvre notamment le midi polaire, les antipodes, le passage de 180°, les app
 
 Les [contrôles d’opération](../../tests/spee-planet-operation.test.mjs) reprennent chaque étape après sauvegarde. Ils vérifient également le franchissement de l’antiméridien à pied, la marche au pôle Sud et au bord du Léman, le contrôle du masque, le freinage devant une façade, l’apparition d’un bâtiment pendant l’approche et la perte d’une dalle HGT qui aplanissait une pente impraticable.
 
-Les [contrôles du rappel](../../tests/spee-planet-recall.test.mjs) suivent la navette, l’accrochage et la reprise aux différentes étapes. Ils couvrent l’annulation en suspension, un orage, un repli devant une façade, un passage sans issue, le survol d’un toit, une dalle HGT manquante, les signets invalides, le pôle Sud et l’antiméridien.
+Les [contrôles du rappel](../../tests/spee-planet-recall.test.mjs) suivent la navette, l’accrochage et la reprise aux différentes étapes. Ils couvrent l’annulation en suspension et durant le transfert au siège, le passage du chariot, les effets de l’inertie, le freinage sous rafales, la reprise des anciens quais, un orage, un repli devant une façade, un passage sans issue, le survol d’un toit, une dalle HGT manquante, les signets invalides, le pôle Sud et l’antiméridien.
 
 Pour vérifier le jeu autonome, le [scénario Chromium](../../scripts/qa-spee-recall.mjs) lance le vol à Monaco en qualité éco, hors ligne. Il interrompt un premier rappel, effectue le relevé, recommence le treuillage, recharge le même fichier en pleine suspension et contrôle la présence du relevé dans le carnet après l’ascension. Le test utilise les commandes et les indicateurs visibles du jeu.
 

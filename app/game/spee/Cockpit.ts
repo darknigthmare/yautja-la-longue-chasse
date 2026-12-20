@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {PilotSeat,mounting} from './PilotSeat';
 import { type FlightPose, landingConfiguration, Panels } from './models';
 import { siteFor, wrap, type SpeeState } from './simulation';
 import type { TerrainModel } from './terrainModel';
@@ -18,7 +19,7 @@ export function readInstruments(s:SpeeState,m?:TerrainModel) {
   const docked=s.phase==='cockpit'||s.phase==='hangar';
   const air=worldAir(bodyId(site),y+(m?.elevation?.originMSL??0));
   const district=s.siteId==='riviera'?m?.districts?.[s.waypoint]:undefined;
-  const pad=district?.pad??m?.pad;
+  const pad=s.space?.free?undefined:district?.pad??m?.pad;
   const dx=pad?pad.x-x:0,dz=pad?pad.z-z:0;
   const range=Math.hypot(dx,dz);
   const heading=s.phase==='flight'||s.phase==='landing'?s.yaw:0;
@@ -36,7 +37,7 @@ export function readInstruments(s:SpeeState,m?:TerrainModel) {
   const braking=active&&Math.abs(s.vertical)>.25&&s.vertical*(s.thrust-air.gravity+resistance)<-.05;
   const gear=landingConfiguration(altitude).gear;
   return {docked, altitude, margin, braking, gear, speed, power, range,
-    heading:bearing(heading), target:(district?.name??site.name).toUpperCase(), vertical:active?s.vertical:0,
+    heading:bearing(heading), target:s.space?.free?'VOL LIBRE':(district?.name??site.name).toUpperCase(), vertical:active?s.vertical:0,
     relative:range>.1?wrap(Math.atan2(dx,-dz)-heading):0,
     drift:speed>.1?wrap(Math.atan2(s.vx,-s.vz)-heading):null,
     pressure:docked?'—':air.pascal>1000?(air.pascal/1000).toFixed(1)+' kPa':air.pascal.toFixed(1)+' Pa',
@@ -60,25 +61,9 @@ function bezel() {
   return b.build('flight-console');
 }
 
-function grips() {
-  const b=new Panels();
-  for(const s of [-1,1]) {
-    b.beam(iron,[s*.56,1.99,-.67],[s*.55,2.38,-.69],.094);
-    b.box(steel,s*.55,2.39,-.684,.101,.091,.119);
-    b.box(0xff9b54,s*.55,2.44,-.68,.058,.013,.052,true);
-    b.beam(iron,[s*.47,2.02,-.26],[s*.57,2.25,-.63],.131);
-    b.beam(brass,[s*.48,2.12,-.32],[s*.565,2.287,-.533],.128);
-    b.add(new T.DodecahedronGeometry(1).scale(.098,.119,.118),steel,s*.57,2.291,-.642);
-    for(let i=0;i<4;i++) b.box(iron,s*.503,2.207+i*.042,-.686,.069,.036,.128);
-    b.beam(iron,[s*.535,2.32,-.58],[s*.48,2.375,-.653],.058);
-    for(let i=0;i<3;i++) b.box(cyan,s*.527,2.277+i*.013,-.471-i*.017,.066,.006,.02,true);
-  }
-  return b.build('pilot-grips');
-}
-
 export class Cockpit {
   private readonly plate=bezel();
-  private readonly controls=grips();
+  private readonly seat:PilotSeat;
   private readonly context:CanvasRenderingContext2D;
   private readonly texture:T.CanvasTexture;
   private readonly visor=document.createElement('canvas');
@@ -114,14 +99,27 @@ export class Cockpit {
     }));
     this.readout.name='radar-altimeter';
     this.readout.position.set(0,2.935,-2.36);
-    ship.add(this.plate,this.controls,this.readout);
+    this.seat=new PilotSeat(ship);
+    ship.add(this.plate,this.readout);
   }
 
-  update(s:SpeeState,aspect:number,seated:boolean,m?:TerrainModel,pose?:FlightPose) {
-    this.controls.visible=seated;
+  update(s:SpeeState,aspect:number,seated:boolean,m?:TerrainModel,pose?:FlightPose,camera?:T.PerspectiveCamera) {
+    const entering=s.phase==='cockpit';
+    const progress=entering?T.MathUtils.clamp(s.elapsed/1.55,0,1):1;
+    const mount=mounting(progress,s.player.x,s.player.z);
+    const aisle=s.phase==='hangar'&&s.player.z<5;
+    const rest=aisle?T.MathUtils.smoothstep(s.player.z,2,4):mount.rest;
+    this.seat.update(seated||aisle,seated,aspect,entering?0:pose?.drive??0,entering?0:pose?.roll??0,
+      entering?0:pose?.brake??0,mount.grab,rest);
+    if(entering&&camera){
+      // Start at the player's actual position in the aisle. Turn toward
+      // the controls before lowering the eye into the seat.
+      const turn=1-T.MathUtils.smoothstep(progress,0,.51);
+      camera.position.set(mount.x,mount.eye,mount.z+.145*mount.sit);
+      camera.rotation.set(-.09+turn*(s.pitch+.09)-.203*Math.sin(progress*PI),-wrap(s.yaw)*turn,0,'YXZ');
+    }
     this.plate.visible=seated||s.phase==='hangar';
     this.plate.scale.x=seated?Math.min(1,aspect*.935):1;
-    this.controls.rotation.z=seated&&pose?pose.roll*.14:0;
     this.readout.visible=seated&&s.phase!=='cockpit';
     this.readout.scale.x=Math.min(1,aspect*1.48);
     this.readout.rotation.z=-(pose?.roll??0);
@@ -228,7 +226,7 @@ export class Cockpit {
   dispose() {
     this.texture.dispose();
     this.readout.material.map!.dispose();
-    for(const obj of [this.controls,this.plate,this.readout]) {
+    for(const obj of [this.seat.root,this.plate,this.readout]) {
       obj.removeFromParent();
       obj.traverse(child=>{
         if(child instanceof T.Mesh) {child.material.dispose();child.geometry.dispose();}

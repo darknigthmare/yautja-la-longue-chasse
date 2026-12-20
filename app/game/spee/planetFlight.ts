@@ -1,5 +1,5 @@
 import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recallMotion, stepRecall,
-  validRecall, type FlightRecall } from './planetRecall.ts';
+  validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
 import { WINCH_HOVER } from './planetFrame.ts';
 import { cityRoof } from './planetObstacles.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
@@ -8,7 +8,7 @@ import { entryHeat, MAX_GRADE, operationInfo, ORBIT, SCAN_COST, SCAN_RADIUS, sur
 import { wrapLongitude } from './geo.ts';
 import { advanceGeo, inverseGeo, type LatLon } from './planetGeodesy.ts';
 import type { PlanetFrame } from './planetFrame';
-import { surfaceHeight, surfaceHeightV7, surfacePoint, surfaceWet } from './planetSurface.ts';
+import { surfaceHeight, surfaceHeightV7, surfacePoint, surfaceWet, withSurfaceV10 } from './planetSurface.ts';
 import { localSun, sunPosition } from './physics.ts';
 
 export type FlightControls={
@@ -20,7 +20,7 @@ export type PlanetFlight=Omit<PlanetFrame,'dt'|'scan'|'entryHeat'|'recall'> & {
   orbitEntry:boolean;auto:boolean;target:LatLon|null;landing:boolean;braking:boolean;
   assist:'ascend'|'descend'|null;guideAltitude:number;route:LatLon[];
   recovery?:'water'|'slope'|'building';obstacle?:'water'|'slope'|'hull'|'building';
-  operation?:FlightOperation;recall?:FlightRecall;recallIssue?:'terrain'|'weather';
+  operation?:FlightOperation;recall?:FlightRecall;recallIssue?:'terrain'|RecallHazard;
   refusal?:'Aucun passage vers le relevé'|'Aire devenue impraticable'|'Façade · remonte la coque';
 };
 export const FLIGHT_KEY='spee.earth.free-flight.v2';
@@ -663,14 +663,18 @@ export function rebasePlanetFlight(s:PlanetFlight):void {
 }
 
 function migrateFlight(value:unknown,legacy:boolean) {
-  if(!validFlight(value,legacy,true))return;
-  rebasePlanetFlight(value);
-  if(isPlanetFlight(value))return value;
+  // A v2 bookmark from the earlier harbour survey is valid only against
+  // the previous shoreline. Recheck its entire structure before migrating.
+  const source=validFlight(value,legacy,true)?value:
+    !legacy&&withSurfaceV10(()=>validFlight(value,false,true)?value:undefined);
+  if(!source)return;
+  rebasePlanetFlight(source);
+  if(isPlanetFlight(source))return source;
 }
 
 /** Never depend on a transient file handle to restore a bookmark. Convert a
  * detached copy to the shipped relief, leaving live controls and routes alone. */
-function stableState(s:PlanetFlight){
+export function stableState(s:PlanetFlight){
   if(!hasPlanetDEM())return s;
   return withoutPlanetDEM(()=>{
     const stable=structuredClone(s);
@@ -700,7 +704,7 @@ export function restoreFlight():PlanetFlight|undefined {
     if(current===null&&record?.version===1)return migrateFlight(record.state,true);
     if(current!==null&&record?.version===2){
       const state=withoutPlanetDEM(()=>isPlanetFlight(record.state)?record.state:migrateFlight(record.state,false));
-      if(state&&hasPlanetDEM())rebasePlanetFlight(state);
+      if(state&&(hasPlanetDEM()||state.recall&&!state.recall.dynamic))rebasePlanetFlight(state);
       if(isPlanetFlight(state))return state;
     }
   } catch {

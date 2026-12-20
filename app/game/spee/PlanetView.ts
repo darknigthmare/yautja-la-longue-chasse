@@ -1,3 +1,4 @@
+import {satelliteUniforms,updateGlobeDetail} from './globeDetail.ts';
 import * as T from 'three';
 import type { PlanetFrame } from './planetFrame.ts';
 import { type Orbit, earthAsset } from './Orbit.ts';
@@ -120,6 +121,7 @@ export class PlanetView {
     const maps=this.maps=new PlanetMaps(borrowed,renderer.capabilities.maxTextureSize);
     this.ground=new PlanetGround(maps.day,maps.night,maps.shore);
     const uniforms={
+      ...satelliteUniforms,
       dayMap:{value:maps.day},nightMap:{value:maps.night},reliefMap:{value:maps.relief},noiseMap:{value:maps.noise},
       landMap:{value:maps.shore.map},landCenter:{value:maps.shore.center},
       mapped:{value:false},thermal:{value:false},deferred:{value:false},
@@ -224,6 +226,9 @@ export class PlanetView {
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
     this.viewpoint(frame,here);
+    // Keep a useful approach footprint even when the camera is at eye level.
+    const span=Math.max(5000,2.4*agl*Math.max(1,c.aspect));
+    updateGlobeDetail(lat,lon,span);
     const fog=planetHaze(frame,this.sun);
     this.fog.color.copy(fog.color);
     this.fog.density=fog.density;

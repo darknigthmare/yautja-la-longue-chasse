@@ -11,10 +11,10 @@ const {outputFiles}=await build({
     export {landingPad} from './app/game/spee/planetFlight';
     export {tangent} from './app/game/spee/planetGrid';
     export {advanceGeo} from './app/game/spee/planetGeodesy';
-    export {PerspectiveCamera,Vector3,Scene} from 'three';
+    export {Raycaster,PerspectiveCamera,Vector3,Scene} from 'three';
   `},bundle:true,format:'iife',globalName:'rigTest',platform:'node',write:false,
 });
-const {PlanetActors,parkedPose,surfaceHeight,landingPad,tangent,advanceGeo,PerspectiveCamera,Vector3,Scene}=
+const {PlanetActors,parkedPose,surfaceHeight,landingPad,tangent,advanceGeo,Raycaster,PerspectiveCamera,Vector3,Scene}=
   runInThisContext(outputFiles[0].text+'\nrigTest',{filename:'spee-planet-rig.js'});
 
 test('the parked hull stays at the same geodetic fix across a pole and the date line',()=>{
@@ -517,4 +517,98 @@ test('portrait framing keeps the scout and tether in view throughout the approac
     const screen=part(name).getWorldPosition(new Vector3()).project(camera);
     assert.ok(Math.max(Math.abs(screen.x),Math.abs(screen.y))<.91);
   }
+});
+
+test('the inclined cable and the dorsal eye agree in world space under a lateral gust and braking',t=>{
+  const {frame,part,camera}=exercise(t);
+  for(const phase of ['lower','hoist','abort']){
+    const lift=phase==='lower'?0:7.02;
+    const patch=recovery(phase,lift);
+    const swayX=.381,swayZ=-.23,drop=8.11;
+    const cable=Math.hypot(swayX,swayZ,drop);
+    Object.assign(patch.recall,{drop,cable,swayX,swayZ,swayVX:-.04,swayVZ:.11,seat:0,tension:1230,emergency:phase==='abort'});
+    frame(patch);
+    const line=part('planet-winch-cable');
+    const start=line.getWorldPosition(new Vector3());
+    const end=line.localToWorld(new Vector3(0,-1,0));
+    const hook=part('planet-winch-hook').getWorldPosition(new Vector3());
+    const ring=part('scout').localToWorld(new Vector3(0,.545,.401));
+    assert.ok(end.distanceTo(hook)<1e-6);
+    assert.ok(end.clone().sub(start).distanceTo(new Vector3(swayX,-drop,swayZ))<1e-6);
+    if(!lift){
+      assert.ok(part('planet-scout').position.distanceTo(new Vector3(0,altitude,0))<1e-6);
+      continue;
+    }
+    assert.ok(end.distanceTo(ring)<1e-5);
+    assert.ok(Math.abs(part('scout').rotation.z)>.005);
+    frame({...patch,third:false});
+    assert.ok(camera.position.distanceTo(new Vector3(swayX,altitude+lift+1.86,swayZ))<1e-6);
+    const u=part('planet-reader').getObjectByName('planet-wrist-display').material.uniforms;
+    assert.equal(u.alarm.value,phase==='abort');
+    assert.equal(u.load.value,1230/2500);
+  }
+});
+
+function boarding(seat,third=true){
+  const patch=recovery('stow',15.13,0);
+  patch.third=third;
+  Object.assign(patch.recall,{seat,swayX:0,swayZ:0,drop:0});
+  return patch;
+}
+
+test('the lift enters a real opening, releases the harness and seals the deck in both directions',t=>{
+  const {frame,part,rig,camera}=exercise(t);
+  const local=node=>rig.ship.worldToLocal(node.getWorldPosition(new Vector3()));
+  for(const seat of [.02,.18,.32,.5,.75,1,.75,.5,.32,.18,.02]){
+    frame(boarding(seat));
+    const pilot=local(part('planet-scout'));
+    assert.ok(Math.abs(pilot.x)<1e-5);
+    const ray=new Raycaster(rig.ship.localToWorld(new Vector3(.261,1.56,2.19)),new Vector3(0,-1,0),0,.99);
+    const slab=ray.intersectObject(rig.ship,true).filter(hit=>hit.object.parent.visible);
+    if(seat<=.32){
+      assert.ok(Math.abs(pilot.z-2.19)<1e-5);
+      assert.ok(Math.abs(pilot.y-local(part('retrieval-platform')).y-.006)<1e-5);
+      const hook=part('planet-winch-hook').getWorldPosition(new Vector3());
+      assert.ok(hook.distanceTo(part('scout').localToWorld(new Vector3(0,.545,.401)))<1e-5);
+      assert.ok(slab.every(h=>h.object.parent.name==='retrieval-platform'));
+      assert.ok(part('belly-door1').position.x>.81);
+    }
+    if(seat===1){
+      assert.ok(slab.some(h=>h.object.parent.name==='belly-door1'));
+      assert.equal(part('retrieval-platform').visible,false);
+      assert.ok(Math.abs(pilot.z+.145)<1e-6);
+      for(const s of [-1,1]){
+        const finger=part('elbow'+s).localToWorld(new Vector3(0,-.512,0));
+        const grip=part('seat-stick'+s).localToWorld(new Vector3(0,.248,0));
+        assert.ok(finger.distanceTo(grip)<.003);
+      }
+    }
+    camera.updateMatrixWorld(true);
+    const eye=part('planet-neck').getWorldPosition(new Vector3());
+    const line=new Raycaster(camera.position,eye.clone().sub(camera.position).normalize(),0,camera.position.distanceTo(eye));
+    assert.ok(!line.intersectObject(part('retrieval-guides'),true).some(h=>h.object.parent.visible));
+  }
+});
+
+test('the cockpit eye and both closed hands meet the sticks before the automatic ascent',t=>{
+  const {frame,part,rig,camera}=exercise(t);
+  frame(boarding(.22,false));
+  assert.ok(part('planet-hands').visible);
+  assert.equal(part('seat-glove1').visible,false);
+  frame(boarding(1,false));
+  assert.equal(part('planet-hands').visible,false);
+  assert.ok(part('planet-console').visible);
+  const eye=rig.ship.worldToLocal(camera.position.clone());
+  assert.ok(eye.distanceTo(new Vector3(0,2.67,0))<1e-6);
+  for(const s of [-1,1]){
+    const hand=part('seat-glove'+s);
+    assert.ok(hand.visible);
+    assert.ok(hand.position.distanceTo(part('seat-stick'+s).position.clone().add(new Vector3(0,.248,0)))<1e-6);
+  }
+  const position=camera.position.clone();
+  frame({ship:null,onFoot:false,third:false,recall:undefined,agl:16,altitude:altitude+16,heading:2.08,pitch:-.15});
+  assert.ok(camera.position.distanceTo(position)<1e-5);
+  assert.equal(part('planet-winch').visible,false);
+  assert.equal(part('belly-door1').position.x,0);
+  assert.ok(part('pilot-grips').visible);
 });

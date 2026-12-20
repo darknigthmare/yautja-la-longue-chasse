@@ -1,3 +1,4 @@
+import {satelliteShader} from './globeDetail.ts';
 import { earthSampling } from './earthSampling.ts';
 
 export const globeVertex=`
@@ -24,6 +25,7 @@ uniform bool thermal,mapped,deferred;
 const float PI=3.14159265359;
 const float R=6378137.;
 ${earthSampling}
+${satelliteShader}
 
 vec2 coords(vec3 n){
   return vec2(.5+atan(n.y,n.x)/(2.*PI),.5+asin(clamp(n.z,-1.,1.))/PI);
@@ -164,6 +166,10 @@ vec3 surface(vec3 origin,vec3 ray,vec3 stepDir,vec3 axis,float t,float b,float i
     float drift=.48*band+.32*noise(polar+5.*band)+.20*noise(4.*polar);
     vec3 sheet=mix(vec3(.67,.79,.92),vec3(.995,1.,1.),drift);
     albedo=mix(albedo,sheet,pole*(1.-water));
+  }
+  if(satelliteFrame.w>.5){
+    vec4 survey=satellitePatch(uv);
+    albedo=mix(albedo,survey.rgb,survey.a*.96);
   }
   vec3 n=normalize(normal+(east*slope.x+north*slope.y)*(1.-water));
   float solar=dot(normal,sun);

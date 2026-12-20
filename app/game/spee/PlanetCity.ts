@@ -6,7 +6,7 @@ import {tangent,type Chart} from './planetGrid.ts';
 import {planetDemRevision} from './planetDEM.ts';
 import {localSun} from './physics.ts';
 
-type Resident={group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
+type Resident={revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
 type District={chart:Chart;group:T.Group;cells:Map<CityCell,Resident>};
 type Request={data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
 const budget=20*1024*1024;
@@ -52,6 +52,7 @@ function asphalt() {
 // and longitudinal paint phase across cell boundaries.
 function* streetGeometry(cell:CityCell,chart:Chart,lod:number) {
   let batch=0;
+  const submerged:boolean[]=[];
   const positions:number[]=[],colors:number[]=[],spans:number[]=[],uv:number[]=[],indices:number[]=[];
   const color=new T.Color(),step=lod===2?3:9;
   for(const piece of cell.roads){
@@ -73,10 +74,12 @@ function* streetGeometry(cell:CityCell,chart:Chart,lod:number) {
         positions.push(p.x,p.y+(lod===2?.055:.14)+(path?0:.012),p.z);
         colors.push(color.r,color.g,color.b);
         spans.push(path?-radius:width*.5);
+        submerged.push(p.wet&&(p.harbour??0)>.5);
         uv.push(d,offset+s);
-        if(i<along&&j<cross){
-          const next=q+cross+1;
-          indices.push(q,q+1,next,q+1,next+1,next);
+        if(i&&j&&!submerged[q-cross-1]&&!submerged[q-1]){
+          const start=q-cross-2;
+          if(!submerged[start])indices.push(start,start+1,q-1);
+          if(!submerged[q])indices.push(start+1,q,q-1);
         }
       }
     }
@@ -154,7 +157,7 @@ export class PlanetCity {
     const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod):null;
     if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
     if(streets)add('OSM · voirie',streets,this.roads);
-    return {group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
+    return {revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
   }
 
   private drop(area:District,cell:CityCell) {
@@ -203,11 +206,11 @@ export class PlanetCity {
     this.stats.painting=false;
     const {lat,lon,agl,thermal}=frame;
     const range=Math.min(3800,1370+.72*agl);
-    const visible=agl<8500?cityIndexes(lat,lon,range+100):[];
+    const lead=Math.min(2200,Math.max(0,frame.speed||0)*2.5);
+    const visible=agl<8500?cityIndexes(lat,lon,range+100+lead):[];
     const revision=planetDemRevision();
     for(const [data,area] of this.districts){
       if(!visible.includes(data))this.remove(data,area);
-      else if(this.revision!==revision)for(const cell of area.cells.keys())this.drop(area,cell);
     }
     if(this.revision!==revision)this.pending=undefined;
     this.revision=revision;
@@ -232,8 +235,8 @@ export class PlanetCity {
       const {x,z}=data.locate(lat,lon);
       area.group.matrix.multiplyMatrices(here.inverse,area.chart.matrix);
       area.group.matrixWorldNeedsUpdate=true;
-      // Index the same objects as physics. A landing query can finish the
-      // wall stage on demand even while the renderer is still approaching.
+      // The approach can prepare the complete index while physics probes
+      // the immediate footprint directly from these same contours.
       while(!data.ready&&this.stats.steps<maxSteps&&
           (!this.stats.steps||performance.now()<start+2.6)){
         this.stats.steps++;
@@ -277,7 +280,12 @@ export class PlanetCity {
     const pending=this.pending;
     if(pending&&!queue.some(q=>q.cell===pending.cell&&q.lod===pending.lod))this.pending=undefined;
     let count=0;
-    const todo=queue.filter(q=>q.area.cells.get(q.cell)?.lod!==q.lod);
+    // A DEM refresh replaces each complete shell in place. Dropping every
+    // resident at once would make the town vanish during a tile handoff.
+    const todo=queue.filter(q=>{
+      const resident=q.area.cells.get(q.cell);
+      return resident?.lod!==q.lod||resident.revision!==revision;
+    });
     this.stats.queued=todo.length+this.stats.indexing+Number(this.stats.painting);
     while(todo.length&&count<3&&this.stats.steps<maxSteps){
       if(this.stats.steps&&performance.now()>=deadline)break;

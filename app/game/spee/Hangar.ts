@@ -2,6 +2,7 @@ import * as T from 'three';
 import { earthSampling } from './earthSampling';
 import { START_JD, sunPosition } from './physics';
 import { Panels } from './models';
+import { Carrier } from './Carrier';
 
 // The outboard lanes are reserved for the docking arms. A pilot can enter
 // the central aisle only from the ramp foot, never through a wing or nose.
@@ -143,6 +144,22 @@ function berth() {
   return room;
 }
 
+// The skid shoes run from |x|=1.75 to 2.59 m. The outer chocks move
+// inward only after touchdown, then hold the shoe beneath a short lip.
+function chocks(side:number){
+  const b=new Panels();
+  for(const z of [-2.32,2.82]){
+    b.box(iron,side*2.85,.115,z,.51,.23,1.14);
+    b.box(bronze,side*2.67,.253,z,.45,.071,1.01);
+    b.box(blue,side*2.76,.295,z,.066,.023,.82,true);
+    for(const d of [-.38,.38]){
+      b.box(steel,side*2.97,.2,z+d,.23,.12,.17);
+      b.add(new T.CylinderGeometry(.053,.053,.08,8),charcoal,side*2.97,.26,z+d);
+    }
+  }
+  return b.build('skid-chocks-'+side);
+}
+
 function stars() {
   const coords: number[] = [];
   for (let i = 0; i < 700; i++) {
@@ -157,7 +174,9 @@ function stars() {
 }
 
 export class Hangar {
-  private root = new T.Group();
+  readonly root = new T.Group();
+  private carrier?:Carrier;
+  private locks=[chocks(-1),chocks(1)];
   private lamp = new T.PointLight(0xff9a5d, 25, 9);
   private solar=new T.Vector3();
   private shadow=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({
@@ -234,13 +253,21 @@ export class Hangar {
     this.shadow.scale.set(4.78,4.89,1);
     this.sky.add(stars(),planet);
     this.lights.add(skylight,rim,fill,this.lamp,pad);
+    this.structure.add(...this.locks);
     this.root.add(this.structure,this.sky,this.shadow,this.lights);
     scene.add(this.root);
   }
 
   /** Streaming the full orbital background through the open bay is optional
    * for isolated room previews. The shadow must stay on the flight deck. */
-  departure(z:number,opacity:number,outside:boolean) {
+  departure(z:number,opacity:number,outside:boolean,clamps=1) {
+    if(!outside&&!this.carrier){
+      this.carrier=new Carrier();
+      this.root.add(this.carrier.root);
+    }
+    if(this.carrier)this.carrier.root.visible=!outside;
+    this.locks[0].position.x=-.83*(1-clamps);
+    this.locks[1].position.x=.83*(1-clamps);
     this.sky.visible=false;
     this.structure.visible=!outside;
     this.shadow.visible=!outside&&opacity>0;
@@ -248,7 +275,8 @@ export class Hangar {
     this.shadow.material.opacity=.63*opacity;
   }
 
-  update(time:number,jd:number,point:{lat:number;lon:number}) {
+  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust=.14) {
+    if(this.carrier?.root.visible)this.carrier.update(time,thrust,landing);
     const {x,y,z}=sunPosition(jd);
     this.solar.set(x,y,z);
     this.drift.value=((jd-START_JD)%15)/15;
@@ -260,6 +288,8 @@ export class Hangar {
   }
 
   dispose() {
+    this.carrier?.dispose();
+    this.carrier=undefined;
     this.root.removeFromParent();
     this.root.traverse(object => {
       if (object instanceof T.Mesh || object instanceof T.Points) {

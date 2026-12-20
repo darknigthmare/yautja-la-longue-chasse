@@ -1,5 +1,8 @@
 import { createHerd } from './wildlife';
 import verdant from '../data/islesVerdantWorldV1.json' with {type:'json'};
+import {isPlanetFlight} from './planetFlight';
+import {withoutPlanetDEM} from './planetDEM';
+import {beginDocking} from './docking';
 import { destination, expeditionDefaults, trackingDefaults, explorationDefaults, createSpeeState, isSpeeState, missionDefaults, type SpeeState } from './simulation';
 
 // No campaign, Isles, PIT or clan-war storage is opened by this module.
@@ -32,10 +35,10 @@ function checkSize(text: string) {
 
 // Keep unknown fields out of portable files, including values inherited from
 // a different game mode. The simulation owns the actual gameplay constraints.
-const shape = createSpeeState();
+const shape = {...createSpeeState(),space:undefined,sortie:undefined};
 function checkState(state: unknown): asserts state is SpeeState {
   const known = (obj: object, model: object) => Object.keys(obj).every(k => Object.hasOwn(model, k));
-  if (!isSpeeState(state) || !known(state, shape) || !known(state.manifest, shape.manifest) ||
+  if (!isSpeeState(state) || (state.sortie!==undefined&&(state.space?.order!=='surface'||!withoutPlanetDEM(()=>isPlanetFlight(state.sortie)))) || !known(state, shape) || !known(state.manifest, shape.manifest) ||
       !known(state.player, shape.player) || !known(state.ship, shape.ship) ||
       !known(state.zone, shape.zone) || !known(state.origin, shape.origin)) throw invalid();
 }
@@ -117,6 +120,9 @@ async function decode(text: string, profileId: string, expectedSlot?: string): P
     if (!state || typeof state !== 'object' || Object.keys(defaults).some(k => Object.hasOwn(state, k))) throw invalid();
     state = { ...state, ...defaults };
   } else if (migrated) state = migrateMission(state);
+  // Legacy saves held the skiff in orbit during the entire docking timer.
+  if(state?.phase==='docking'&&!state.space&&state.progress===0&&state.ship?.y===408000&&state.thrust===0&&!state.abort)
+    beginDocking(state);
   checkState(state);
   if(body.activeGameSeconds !== state.time) throw invalid();
   if(migrated&&body.catalog!==RIVIERA){

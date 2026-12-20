@@ -171,7 +171,7 @@ export class PlanetConsole {
     this.root.rotation.x=-.312;
   }
   update(f:PlanetFrame,aspect:number,power:number,gear:number,brake:number) {
-    this.root.visible=!f.onFoot&&!f.third;
+    this.root.visible=!f.onFoot&&!f.third||!!f.recall?.seat;
     if(!this.root.visible) return;
     this.root.scale.x=Math.min(1,aspect*.87);
     const u=this.glass.uniforms;

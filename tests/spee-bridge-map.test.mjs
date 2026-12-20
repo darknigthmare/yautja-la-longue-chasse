@@ -115,7 +115,8 @@ test('SPEE · viaduct camera, WGS84 mission anchor, stacked levels and evacuatio
     orbit.zoom(.001);
     return [restored,closest,orbit.zoomTarget];
   });
-  assert.deepEqual(zooms,[frame.height,150,5000]);
+  // The regional bridge and the rest of the planet now share the same limit.
+  assert.deepEqual(zooms,[frame.height,150,150]);
   const card=async(mode,w=230,h=170)=>{
     const data=await page.evaluate(([mode,w,h])=>render(mode,w,h),[mode,w,h]);
     if(process.env.SPEE_QA_CAPTURE){

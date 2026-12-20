@@ -1,3 +1,4 @@
+import {satelliteShader,satelliteUniforms} from './globeDetail.ts';
 import * as T from 'three';
 
 export type ShoreTile={map:T.Texture;center:T.Vector2};
@@ -40,7 +41,7 @@ function reliefNoise() {
 const vertexShader=`
 attribute vec4 coarser,stream,coarseStream;
 attribute vec2 gridPoint;
-attribute vec4 tint,groundData;
+attribute vec4 tint,groundData,harbour;
 uniform mat4 earthBasis;
 uniform vec2 center;
 uniform float heightScale;
@@ -48,6 +49,7 @@ varying vec3 world,geo;
 varying vec2 metric;
 varying vec4 palette,waterData;
 varying vec3 soil;
+varying vec2 dock;
 #include <fog_pars_vertex>
 void main(){
   float stepM=groundData.x;
@@ -62,6 +64,7 @@ void main(){
   // as the ground, including when a ring disappears during ascent.
   soil=vec3(mix(groundData.y,coarser.w,blend),groundData.zw);
   waterData=mix(stream,coarseStream,blend);
+  dock=mix(harbour.xy,harbour.zw,blend);
   metric=p.xz;
   vec4 mvPosition=viewMatrix*vec4(world,1.);
   gl_Position=projectionMatrix*mvPosition;
@@ -69,17 +72,20 @@ void main(){
 }`;
 
 const fragmentShader=`
+${satelliteShader}
 uniform sampler2D noiseMap,earthDay,earthNight,contacts;
 uniform sampler2D shoreTile;
 uniform vec2 shoreCenter;
 uniform float hasTile;
 uniform vec2 coverCenter;
+uniform vec3 dockCenter;
 uniform vec3 sunlight;
 uniform float clockTime,thermal,hasMap,hasNight,fadeStart,opacity;
 varying vec3 world,geo;
 varying vec2 metric;
 varying vec4 palette,waterData;
 varying vec3 soil;
+varying vec2 dock;
 #include <fog_pars_fragment>
 void main(){
   vec3 view=cameraPosition-world;
@@ -105,6 +111,13 @@ void main(){
   float shore=currentStrength>.08?min(soil.x,bank+loss*740.):soil.x;
   float surf=clamp(.65*fwidth(shore),.054,120.);
   float dry=smoothstep(-surf,surf,shore);
+  // Where a harbour wall connects the two levels, water ends at MSL.
+  // Never run the specular sea shader up the intervening triangles.
+  float harbourWeight=smoothstep(.22,.96,dock.y);
+  float heel=smoothstep(.015,.095,dock.x);
+  float masonry=harbourWeight*(1.-smoothstep(4.,13.,dock.x));
+  if(dockCenter.z>0.&&masonry>.95&&shore<0.&&dock.x>.005&&length(metric-dockCenter.xy)<dockCenter.z)discard;
+  dry=mix(dry,heel,masonry);
   float beach=1.-smoothstep(.0,2.+min(1200.,reach*.019),abs(shore));
   vec3 base=palette.rgb;
   vec3 lights=vec3(0.);
@@ -132,6 +145,12 @@ void main(){
       vec3 city=textureLod(earthNight,uv,lod).rgb;
       lights=city*city*farMix*(1.-day);
     }
+  }
+  if(satelliteFrame.w>.5&&reach>24.&&thermal<.5){
+    vec3 n=normalize(geo);
+    vec2 uv=vec2(atan(n.y,n.x+1.e-10)*.15915494,asin(clamp(n.z,-1.,1.))*.31830989)+.5;
+    vec4 survey=satellitePatch(uv);
+    base=mix(base,survey.rgb,survey.a*dry*.93*smoothstep(24.,380.,reach));
   }
   vec3 sum=vec3(0.);
   float detail=1.-farMix;
@@ -171,6 +190,22 @@ void main(){
       ground+=vec3(.02,.047,.07)*veins*frost;
       normal=normalize(normal+vec3(fine.g+bed.g-1.,0.,fine.b+bed.b-1.)*.22*detail);
       if(reach<19.) ground*=1.-.58*texture2D(contacts,(metric-coverCenter)/51.2+.5).r*(1.-smoothstep(11.,19.,reach));
+      if(masonry>.001) {
+        float apron=(1.-smoothstep(9.,14.,shore))*masonry;
+        float face=max(smoothstep(.004,.14,slope),1.-smoothstep(.6,2.,dock.x));
+        vec2 slabs=metric*mat2(.8,.6,-.6,.8)/vec2(2.4,1.2);
+        vec2 dist=abs(fract(slabs+.5)-.5);
+        vec2 pixel=max(fwidth(slabs),vec2(.0001));
+        vec2 line=(1.-smoothstep(vec2(.003),vec2(.004)+pixel,dist))*(1.-smoothstep(.015,.1,pixel));
+        float seams=max(line.x,line.y);
+        float tide=1.-smoothstep(.08,.75,dock.x+.24*(bed.r-.5));
+        vec3 stonework=mix(vec3(.54,.51,.46),vec3(.39,.405,.41),face);
+        stonework*=1.+.15*(bed.r-.5)+.095*(fine.a-.5)*close-.19*seams*(1.-face);
+        stonework*=1.-.41*tide;
+        float stripe=(1.-smoothstep(.04,.08+surf,abs(shore-.76)))*middle;
+        stonework=mix(stonework,vec3(.94,.69,.19),stripe*(1.-face)*.82);
+        ground=mix(ground,stonework,apron);
+      }
       base=mix(base,ground,detail);
     }
     float diffuse=max(0.,dot(sunlight,normal));
@@ -254,10 +289,10 @@ void main(){
 export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,night?:T.Texture,tile?:ShoreTile) {
   const noise=reliefNoise();
   const uniforms={
-    ...T.UniformsUtils.clone(T.UniformsLib.fog),
+    ...T.UniformsUtils.clone(T.UniformsLib.fog),...satelliteUniforms,
     earthBasis:{value:new T.Matrix4()},center:{value:new T.Vector2()},heightScale:{value:0},
     noiseMap:{value:noise},earthDay:{value:day??noise},earthNight:{value:night??noise},
-    contacts:{value:contacts},coverCenter:{value:center},
+    contacts:{value:contacts},coverCenter:{value:center},dockCenter:{value:new T.Vector3()},
     shoreTile:{value:tile?.map??noise},shoreCenter:{value:tile?.center??new T.Vector2()},hasTile:{value:tile?1:0},
     hasMap:{value:day?1:0},hasNight:{value:night?1:0},clockTime:{value:0},
     sunlight:{value:new T.Vector3()},thermal:{value:0},fadeStart:{value:65000},opacity:{value:1},

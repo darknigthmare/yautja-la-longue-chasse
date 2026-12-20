@@ -3,17 +3,25 @@ import {surfaceBiome,surfaceHeight,surfacePoint} from './planetSurface.ts';
 import {cityRoof} from './planetObstacles.ts';
 import {weather} from './weather.ts';
 import {MAX_GRADE} from './planetOperation.ts';
-import {WINCH_LINE,WINCH_CLEARANCE,WINCH_HOVER,type RecallPhase,type RecallVisual} from './planetFrame.ts';
+import {WINCH_HOVER,type RecallPhase,type RecallVisual} from './planetFrame.ts';
+import {ANGLE_LIMIT,HOIST_TIME,LOAD_LIMIT,LOWER_TIME,SEAT_TIME,STOW_TIME,SWAY_LIMIT,
+  clearWinch,integrateWinch,validPendulum,winchDrive,winchPose,type Pendulum} from './planetWinch.ts';
 import type {PlanetFlight} from './planetFlight.ts';
 
 type Ship=NonNullable<PlanetFlight['ship']>;
+export type RecallHazard='weather'|'swing'|'obstacle'|'overload';
 export type FlightRecall={
   phase:RecallPhase;point:LatLon;elapsed:number;ceiling:number;start:number;end:number;
-  reason?:'pilot'|'weather';
+  reason?:'pilot'|RecallHazard;
+  dynamic?:true;swing?:Pendulum;brake?:number;
 };
 
 const MAX_RANGE=12000,SEARCH_RADIUS=64,TAU=2*Math.PI;
-const LIFT=WINCH_HOVER-WINCH_CLEARANCE;
+const warnings:Record<RecallHazard,string>={
+  weather:'Météo dangereuse',swing:'Déport excessif',obstacle:'Obstacle sur le trajet',overload:'Surcharge du treuil',
+};
+const hazard=(r?:FlightRecall)=>r?.reason&&r.reason!=='pilot'?r.reason:null;
+const rate=(r:FlightRecall)=>r.brake?0:hazard(r)?-.8:r.reason?-1:1;
 const height=(p:LatLon)=>surfaceHeight(p.lat,p.lon);
 const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
 const clamp=(t:number)=>Math.max(0,Math.min(1,t));
@@ -30,7 +38,7 @@ function windAt(p:LatLon,jd:number,altitude=height(p)){
   const biome=surfaceBiome(lat,lon,altitude);
   const w=weather({id:'earth-recall',name:'Terre',fictional:false,lat,lon,altitude,biome:biome==='ocean'?'wetland':biome},jd);
   const block=w.kind==='storm'?'Orage en cours':w.gust>=16?'Rafales trop fortes':w.visibility<1200?'Visibilité insuffisante':null;
-  return {weather:w.name,gust:w.gust,wind:Math.hypot(w.windX,w.windZ),block};
+  return {weather:w.name,gust:w.gust,wind:Math.hypot(w.windX,w.windZ),windX:w.windX,windZ:w.windZ,block};
 }
 
 // The pilot needs stable footing and the entire hovering hull must stay clear.
@@ -97,8 +105,9 @@ function plan(ship:Ship,r:FlightRecall){
   const launch=Math.max(2.5,(r.ceiling-start)/9);
   const inbound=launch+Math.max(2.6,path.metres/28,Math.sqrt(path.metres*.32));
   const hover=inbound+Math.max(1.8,(r.ceiling-end)/7);
-  const lower=hover+2.6,hoist=lower+4.1,total=hoist+1.15;
-  return {path,start,end,launch,inbound,hover,lower,hoist,total};
+  const lower=hover+(r.dynamic?LOWER_TIME:2.6),hoist=lower+HOIST_TIME,stow=hoist+STOW_TIME;
+  const total=stow+(r.dynamic?SEAT_TIME:0);
+  return {path,start,end,launch,inbound,hover,lower,hoist,stow,total};
 }
 type Plan=ReturnType<typeof plan>;
 function phaseAt(r:FlightRecall,p:Plan):RecallPhase{
@@ -110,12 +119,10 @@ function phaseAt(r:FlightRecall,p:Plan):RecallPhase{
 
 export function recallMotion(s:PlanetFlight):{ship:Ship;recall:RecallVisual}{
   const r=s.recall!,ship=s.ship!,p=plan(ship,r);
-  const t=r.elapsed,sign=r.reason?-1:1;
+  const t=r.elapsed,sign=rate(r);
   const up=clamp(t/p.launch),across=clamp((t-p.launch)/(p.inbound-p.launch));
   const down=clamp((t-p.inbound)/(p.hover-p.inbound));
-  const line=clamp((t-p.hover)/(p.lower-p.hover)),hoist=clamp((t-p.lower)/(p.hoist-p.lower));
-  const stow=clamp((t-p.hoist)/(p.total-p.hoist));
-  const lift=LIFT*ease(hoist)+(WINCH_LINE-LIFT)*ease(stow);
+  const load=winchPose(winchDrive(t-p.hover,sign),r.swing);
   const position=advanceGeo(ship,p.path.heading,p.path.metres*ease(across));
   // Align with the flight path only once the legs have cleared the pad.
   const yaw=ease(clamp((up-.22)/.78));
@@ -124,8 +131,8 @@ export function recallMotion(s:PlanetFlight):{ship:Ship;recall:RecallVisual}{
     ship:{lat:across===1?r.point.lat:position.lat,lon:across===1?r.point.lon:position.lon,heading},
     recall:{phase:r.phase,altitude:p.start+(r.ceiling-p.start)*ease(up)+(p.end-r.ceiling)*ease(down),
       vertical:sign*((r.ceiling-p.start)*speed(up)/p.launch+(p.end-r.ceiling)*speed(down)/(p.hover-p.inbound)),
-      speed:p.path.metres*speed(across)/(p.inbound-p.launch),cable:WINCH_LINE*ease(line)-lift,
-      lift,progress:t/p.total,approach:clamp((t-p.inbound+1.9)/1.9)},
+      speed:Math.abs(sign)*p.path.metres*speed(across)/(p.inbound-p.launch),
+      ...load,emergency:!!hazard(r),progress:t/p.total,approach:clamp((t-p.inbound+1.9)/1.9)},
   };
 }
 
@@ -139,11 +146,17 @@ export function recallInfo(s:PlanetFlight,motion=s.recall?recallMotion(s):null){
   const path=dest&&inverseGeo(s,dest);
   const block=!s.onFoot?'À pied uniquement':wind.block??(path&&path.metres>MAX_RANGE?'Navette à plus de 12 km':null);
   const local=!block&&!r?pickupBlock(s):null;
-  const hint=r?labels[r.phase]:block??(s.recallIssue==='terrain'?'Aucune zone sûre · déplace-toi':
-    s.recallIssue==='weather'?'Retour préventif · météo':local?local+' · repli possible':'Treuil puis orbite à 408 km');
+  const risk=hazard(r);
+  const safety=risk?warnings[risk]:null;
+  const caution=visual&&(visual.angle>=ANGLE_LIMIT*.8||Math.hypot(visual.swayX,visual.swayZ)>=SWAY_LIMIT*.8||
+    visual.tension>=LOAD_LIMIT*.9);
+  const hint=r?r.brake?'Freinage du treuil':visual?.seat&&!r.reason?'Transfert au siège':labels[r.phase]:block??(s.recallIssue==='terrain'?'Aucune zone sûre · déplace-toi':
+    s.recallIssue?'Retour préventif · '+warnings[s.recallIssue]:local?local+' · repli possible':'Treuil puis orbite à 408 km');
   return {...wind,phase:r?.phase??'idle' as const,active:!!r,enabled:r?!r.reason:!block,
     label:r?r.reason?'Retour en cours':'Annuler le rappel':local?'Chercher un repli':'Rappeler la navette',
     hint,block,distance:path?.metres??null,bearing:path?angle(path.heading-s.heading):null,
+    angle:visual?.angle??0,tension:visual?.tension??0,emergency:!!risk,safety,caution:!!caution,
+    sway:visual?Math.hypot(visual.swayX,visual.swayZ):0,
     point,progress:visual?.progress??0,lift:visual?.lift??0,cable:visual?.cable??0,
     altitude:visual?.altitude??null,vertical:visual?.vertical??0,speed:visual?.speed??0};
 }
@@ -153,26 +166,29 @@ export function beginRecall(s:PlanetFlight){
   const point=pickup(s);
   if(!point){s.recallIssue='terrain';return false;}
   if(windAt(point,s.jd).block||windAt(s.ship,s.jd).block){s.recallIssue='weather';return false;}
-  s.recall={point,phase:point.lat===s.lat&&point.lon===s.lon?'launch':'relocate',
+  s.recall={point,dynamic:true,phase:point.lat===s.lat&&point.lon===s.lon?'launch':'relocate',
     elapsed:0,ceiling:clearance(s.ship,point),start:height(s.ship),end:height(point)+WINCH_HOVER};
   delete s.recallIssue;
   return true;
 }
 
-export function cancelRecall(s:PlanetFlight,reason:'pilot'|'weather'='pilot'){
+export function cancelRecall(s:PlanetFlight,reason:'pilot'|RecallHazard='pilot'){
   const r=s.recall;
   if(!r||r.reason)return;
-  if(reason==='weather')s.recallIssue='weather';
+  if(reason!=='pilot')s.recallIssue=reason;
   if(!r.elapsed){delete s.recall;s.speed=0;s.rate=1;return;}
   r.reason=reason;
-  r.phase=phaseAt(r,plan(s.ship!,r));
+  const p=plan(s.ship!,r);
+  if(r.elapsed>p.hover&&r.elapsed<p.stow)r.brake=.48;
+  r.phase=phaseAt(r,p);
 }
 
 // A cancelled hoist retraces the complete sequence, including touchdown of
 // the pilot before the cable is withdrawn. No separate teleport or respawn.
 export function stepRecall(s:PlanetFlight,dt:number){
   const r=s.recall!,ship=s.ship!;
-  if(!r.reason&&(windAt(r.point,s.jd,r.end-WINCH_HOVER).block||windAt(ship,s.jd,r.start).block||
+  const wind=windAt(r.point,s.jd,r.end-WINCH_HOVER);
+  if(!r.reason&&(wind.block||windAt(ship,s.jd,r.start).block||
     r.phase==='inbound'&&windAt(recallMotion(s).ship,s.jd).block)){
     cancelRecall(s,'weather');
     if(!s.recall)return false;
@@ -193,7 +209,38 @@ export function stepRecall(s:PlanetFlight,dt:number){
     return false;
   }
   const p=plan(ship,r);
-  r.elapsed=Math.max(0,Math.min(p.total,r.elapsed+(r.reason?-dt:dt)));
+  if(!r.reason&&r.elapsed>=p.inbound&&cityRoof(r.point.lat,r.point.lon,9)!==null)
+    cancelRecall(s,'obstacle');
+  // Sample even a fast-forwarded hoist at no more than 1/120 simulated s.
+  // A candidate collision stops the drum before publishing the next pose.
+  const heading=r.elapsed+dt>=p.hover?advanceGeo(ship,p.path.heading,p.path.metres).heading:0;
+  const count=Math.ceil(dt*120),h=dt/count;
+  const seconds=(s.jd-2451545)*86400;
+  for(let i=0;i<count;i++){
+    const sign=rate(r),next=Math.max(0,Math.min(p.total,r.elapsed+h*sign));
+    if(next>=p.hover||r.elapsed>=p.hover){
+      const drive=winchDrive(next-p.hover,sign);
+      const old=winchPose(winchDrive(r.elapsed-p.hover,sign),r.swing);
+      const swing=integrateWinch(r.swing,drive,wind,seconds+i*h,r.end-drive.drop,h,!!r.reason,heading);
+      const pose=winchPose(drive,swing);
+      const blocked=!clearWinch(r.point,r.end-WINCH_HOVER,old,pose,heading);
+      const risk=blocked?'obstacle':pose.tension>LOAD_LIMIT?'overload':
+        pose.angle>ANGLE_LIMIT||Math.hypot(pose.swayX,pose.swayZ)>SWAY_LIMIT?'swing':null;
+      if(risk&&!r.reason)cancelRecall(s,risk);
+      if(blocked){
+        if(r.swing){r.swing.vx=0;r.swing.vz=0;}
+        r.brake=.48;
+        break;
+      }
+      if(swing)r.swing=swing;
+      else delete r.swing;
+      if(r.brake){
+        r.brake-=h;
+        if(r.brake<=0)delete r.brake;
+      }
+    }
+    r.elapsed=next;
+  }
   r.phase=phaseAt(r,p);
   if(r.reason&&r.elapsed===0){delete s.recall;s.rate=1;}
   return r.elapsed===p.total;
@@ -201,25 +248,35 @@ export function stepRecall(s:PlanetFlight,dt:number){
 
 export function validRecall(s:PlanetFlight,ignoreBuildings=false){
   const r=s.recall;
-  if(s.recallIssue!==undefined&&(!s.onFoot||!['terrain','weather'].includes(s.recallIssue)))return false;
+  if(s.recallIssue!==undefined&&(!s.onFoot||!['terrain',...Object.keys(warnings)].includes(s.recallIssue)))return false;
   if(r===undefined)return true;
   if(!r||!s.ship||!s.onFoot||s.auto||s.braking||s.assist||s.landing||s.obstacle||s.refusal||
     (r.phase!=='relocate'&&s.speed!==0)||!r.point||typeof r.point!=='object'||
     Object.keys(r.point).length!==2||!Number.isFinite(r.point.lat)||Math.abs(r.point.lat)>90||
     !Number.isFinite(r.point.lon)||r.point.lon< -180||r.point.lon>=180||
-    Object.keys(r).length!==(r.reason===undefined?6:7)||
+    Object.keys(r).some(key=>!['point','phase','elapsed','ceiling','start','end','dynamic','reason','swing','brake'].includes(key))||
+    r.dynamic!==undefined&&r.dynamic!==true||!validPendulum(r.swing)||
+    !r.dynamic&&(r.swing!==undefined||r.brake!==undefined)||
+    r.brake!==undefined&&(!r.reason||!Number.isFinite(r.brake)||r.brake<=0||r.brake>.48)||
     r.start!==height(s.ship)||r.end!==height(r.point)+WINCH_HOVER||
-    r.reason!==undefined&&!['pilot','weather'].includes(r.reason)||
+    r.reason!==undefined&&!['pilot',...Object.keys(warnings)].includes(r.reason)||
     !Number.isFinite(r.elapsed)||r.elapsed<0||!Number.isInteger(r.ceiling)||r.ceiling<Math.max(r.start,r.end-WINCH_HOVER)+24-.001||r.ceiling>14000||
     inverseGeo(s.ship,r.point).metres>MAX_RANGE)return false;
   if(r.phase==='relocate'){
-    if(r.reason||r.elapsed!==0||inverseGeo(s,r.point).metres>SEARCH_RADIUS+.01||
+    if(r.reason||r.swing||r.elapsed!==0||inverseGeo(s,r.point).metres>SEARCH_RADIUS+.01||
       !ignoreBuildings&&!walkable(s,r.point,s.ship))return false;
   }else{
     const p=plan(s.ship,r);
     if(s.lat!==r.point.lat||s.lon!==r.point.lon||r.elapsed>=p.total||phaseAt(r,p)!==r.phase)return false;
+    if(r.brake&&r.phase!=='abort')return false;
+    if(r.swing){
+      const drive=winchDrive(r.elapsed-p.hover,rate(r));
+      const pose=winchPose(drive,r.swing);
+      if(!drive.blend||pose.angle>22||Math.hypot(pose.swayX,pose.swayZ)>2.4||
+        !ignoreBuildings&&!clearWinch(r.point,r.end-WINCH_HOVER,pose,pose,recallMotion(s).ship.heading))return false;
+    }
   }
-  return ignoreBuildings||!pickupBlock(r.point)&&r.ceiling>=clearance(s.ship,r.point);
+  return ignoreBuildings||(!pickupBlock(r.point)||r.reason==='obstacle')&&r.ceiling>=clearance(s.ship,r.point);
 }
 
 // A temporary height file can disappear between sessions. Carry the fraction
@@ -229,12 +286,15 @@ export function rebaseRecall(s:PlanetFlight){
   const r=s.recall,ship=s.ship;
   if(!r||!ship)return;
   const start=height(ship),end=height(r.point)+WINCH_HOVER;
-  if(start===r.start&&end===r.end)return;
+  if(r.elapsed>=plan(ship,r).hover&&cityRoof(r.point.lat,r.point.lon,9)!==null)cancelRecall(s,'obstacle');
+  const moved=start!==r.start||end!==r.end;
+  if(!moved&&r.dynamic&&r.reason!=='obstacle')return;
   const previous=plan(ship,r);
-  r.start=start;r.end=end;r.ceiling=clearance(ship,r.point);
+  r.start=start;r.end=end;r.dynamic=true;
+  if(moved||r.reason==='obstacle')r.ceiling=clearance(ship,r.point);
   const next=plan(ship,r);
   let from=0,to=0;
-  for(const key of ['launch','inbound','hover','lower','hoist','total'] as const){
+  for(const key of ['launch','inbound','hover','lower','hoist','stow','total'] as const){
     if(r.elapsed<previous[key]){
       const fraction=(r.elapsed-from)/(previous[key]-from);
       r.elapsed=to+fraction*(next[key]-to);

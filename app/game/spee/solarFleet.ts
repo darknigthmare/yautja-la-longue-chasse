@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { Carrier } from './Carrier';
 import { WGS84 } from './geo';
 import { BODY, J2000 } from './solar';
 
@@ -31,6 +32,15 @@ export function earthTrack(body:Definition) {
 }
 
 function spacecraft(body:Definition) {
+  if(body.id==='clan-ship'){
+    const carrier=new Carrier();
+    // In the track frame +X is radial up and +Y is along the orbit.
+    const basis=new T.Matrix4().makeBasis(
+      new T.Vector3(0,0,-1),new T.Vector3(1,0,0),new T.Vector3(0,-1,0));
+    carrier.root.quaternion.setFromRotationMatrix(basis);
+    return {craft:carrier.root,dispose:()=>carrier.dispose(),
+      tick:(jd:number)=>carrier.update((jd-J2000)*86400,.12,false)};
+  }
   const craft=new T.Group();
   const steel=new T.MeshLambertMaterial({color:0xc4d6df});
   const copper=new T.MeshLambertMaterial({color:0xa87239});
@@ -46,44 +56,31 @@ function spacecraft(body:Definition) {
     craft.add(part);
     return part;
   };
-  if(body.id==='clan-ship'){
-    // Dimensions in metres. Smooth crescent silhouette with opposing nacelles.
-    const hull=new T.SphereGeometry(1,32,14);
-    box(0,0,0,178,132,48,graphite,hull);
-    box(0,32,31,86,75,27,copper,hull);
-    for(const side of [-1,1]){
-      box(side*186,0,0,114,64,32,graphite,hull);
-      box(side*252,46,0,43,122,25,copper,hull);
-      box(side*252,-71,0,26,8,19,glow,hull);
-      for(let i=0;i<5;i++) box(side*(48+i*28),-102+i*8,18,8,4,4,glow);
-    }
-  } else {
-    const station=body.id==='station';
-    const arm=station?54:15;
-    box(0,0,0,arm*2,station?1.8:.6,station?1.8:.6,steel);
-    box(0,0,0,station?3:2,station?31:5,station?3:2,steel,barrel);
-    for(const side of [-1,1]){
-      const pairs=station?4:1;
-      for(let j=0;j<pairs;j++){
-        const span=station?8:11,width=station?16:2.7;
-        const x=side*(station?21+j*10:9.5);
-        for(const half of [-1,1]){
-          const y=half*(width/2+(station?2:.6));
-          box(x,y,0,span+.4,width+.4,.22,copper);
-          box(x,y,0,span,width,.32,cells);
-          for(let k=-1;k<=1;k++) box(x+k*span/4,y,0,.18,width,.46,graphite);
-        }
-      }
-      if(station){
-        box(side*8,0,0,2.4,11,2.4,steel,barrel).rotation.z=Math.PI/2;
-        box(side*5,-8,0,2.2,11,2.2,copper,barrel);
-        box(0,side*12,0,3.2,2.5,3.2,graphite,barrel);
-        box(0,side*15.3,0,1.8,1.6,1.8,glow,barrel);
+  const station=body.id==='station';
+  const arm=station?54:15;
+  box(0,0,0,arm*2,station?1.8:.6,station?1.8:.6,steel);
+  box(0,0,0,station?3:2,station?31:5,station?3:2,steel,barrel);
+  for(const side of [-1,1]){
+    const pairs=station?4:1;
+    for(let j=0;j<pairs;j++){
+      const span=station?8:11,width=station?16:2.7;
+      const x=side*(station?21+j*10:9.5);
+      for(const half of [-1,1]){
+        const y=half*(width/2+(station?2:.6));
+        box(x,y,0,span+.4,width+.4,.22,copper);
+        box(x,y,0,span,width,.32,cells);
+        for(let k=-1;k<=1;k++) box(x+k*span/4,y,0,.18,width,.46,graphite);
       }
     }
-    const dish=new T.SphereGeometry(1,18,12);
-    box(0,0,station?4:2,station?4:2.6,station?4:2.6,.9,copper,dish);
+    if(station){
+      box(side*8,0,0,2.4,11,2.4,steel,barrel).rotation.z=Math.PI/2;
+      box(side*5,-8,0,2.2,11,2.2,copper,barrel);
+      box(0,side*12,0,3.2,2.5,3.2,graphite,barrel);
+      box(0,side*15.3,0,1.8,1.6,1.8,glow,barrel);
+    }
   }
+  const dish=new T.SphereGeometry(1,18,12);
+  box(0,0,station?4:2,station?4:2.6,station?4:2.6,.9,copper,dish);
   const size=new T.Box3().setFromObject(craft).getSize(new T.Vector3());
   craft.scale.setScalar(body.width/size.x);
   // The repeated frames and panel ribs share one draw per material.
@@ -119,7 +116,7 @@ export class SolarFleet {
     const model=spacecraft(def);
     const group=new T.Group();
     group.add(model.craft);
-    return {...track,orbit,group,dispose:model.dispose};
+    return {...track,orbit,group,dispose:model.dispose,tick:model.tick};
   });
 
   constructor(){
@@ -129,7 +126,7 @@ export class SolarFleet {
 
   update(jd:number,earth:T.Vector3){
     this.sun.position.copy(earth).negate().normalize();
-    for(const entry of this.entries) entry.update(jd);
+    for(const entry of this.entries){entry.update(jd);entry.tick?.(jd);}
   }
 
   dispose(){

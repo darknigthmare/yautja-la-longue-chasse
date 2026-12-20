@@ -1,4 +1,4 @@
-# SPEE 10 · Ville en vol libre
+# SPEE 11 · Ville en vol libre
 
 Le bâti et les voies apparaissent dans **Terre entière** au cours de la descente. Le pilote voit les mêmes murs depuis la coque et à pied. La collision utilise les contours géographiques dès que la source est active, même si les façades sont encore en cours de construction.
 
@@ -37,6 +37,40 @@ Le couvert au sol évite les emprises et les chaussées. Les voies épousent le 
 [PlanetCity.ts](../../app/game/spee/PlanetCity.ts) adapte les géométries de [façades](facades-progressives.md) à la courbure terrestre. L’éclairage des vitrages suit le Soleil local. Le niveau proche est demandé à moins de 160 m de distance oblique et conservé jusqu’à 215 m. Les enveloppes texturées avec voirie sont demandées sous 900 m et conservées jusqu’à 1 050 m. Plus loin, il reste les volumes simples.
 
 Le moteur examine un rayon horizontal de 1 370 à 3 800 m et privilégie les 90 cellules les plus proches. À partir de 8 500 m au-dessus du sol, il libère toutes leurs géométries. Le plafond de 20 Mio porte sur les attributs et indices des maillages résidents. Il exclut textures, index de collision et allocations temporaires. Une géométrie de route accepte jusqu’à 38 000 sommets. Les textures préparées servent aux quartiers suivants jusqu’à la fermeture du vol.
+
+## SPEE 11 · Quais et raccordement au relief mondial
+
+Depuis le plan de vol, viser 43,73481° N, 7,42188° E. Le quai du Port Hercule longe la droite du personnage lorsqu’il regarde au cap 030°. Une vue vers l’est montre le bassin et le couronnement opposé. En prenant de l’altitude, suivre le littoral de Cap-d’Ail à Roquebrune. Les limites des trois anciens extraits ne doivent plus dessiner des murs d’eau entre les quartiers.
+
+[Le calcul des rives](../../app/game/spee/planetBanks.ts) utilise les polygones d’eau et les trous du même extrait continu de la Riviera que les bâtiments. Il couvre aussi les extraits de New York, Singapour et Baltimore. La rive du Rhin à Vaduz reste traitée par le modèle fluvial. Le bord rectiligne qui ferme un polygone découpé par le fichier ne devient pas un quai. La distance signée utilise les rayons de courbure WGS84 au milieu du secteur et reste plafonnée à 96 m. Dans les 360 m autour du relevé, [la surface](../../app/game/spee/planetSurface.ts) retrouve progressivement les hauteurs et le masque mondial. Ce traitement portuaire s’applique aux quatre relevés côtiers fournis. Une tuile contenant uniquement la voirie et le bâti ne fournit pas de relevé des quais.
+
+Les hauteurs basses mesurées près de la rive peuvent inclure des mâts ou de l’eau dans un même échantillon de relief. Sur les bas quais, le jeu adopte une cote estimée de 2,20 m pour les cinq premiers mètres, puis rejoint la pente du relief. Les reliefs élevés conservent leur profil. Les hauteurs des toitures, la sonde de pose et les appuis de marche suivent cette même surface. Pour relire une sauvegarde précédente, le validateur dispose du calcul SPEE 10 pendant la vérification initiale. La reprise utilise ensuite les appuis et les obstacles actuels.
+
+| Contrôle au Port Hercule | SPEE 10 | SPEE 11 |
+|---|---:|---:|
+| Distance du point à pied au premier bord d’eau | 30 m | 1,236 m |
+| Hauteur du sol au même point | 3,713 m | 2,200 m |
+| Hauteur à l’origine du repère de Monaco | 2,396 m | 2,361 m |
+
+La distance au premier bord a été comparée à une projection indépendante de tous les segments de la Riviera dans le plan tangent du point à pied, avec un écart inférieur à 4 mm. Cette comparaison contrôle la cohérence du calcul sur les données du jeu. Elle ne mesure pas la précision du relevé sur place. À moins de 2 m de la rive, le rappel doit chercher un appui plus éloigné du bord.
+
+### Eau, béton et végétation
+
+[Les anneaux de terrain](../../app/game/spee/planetGrid.ts) transmettent au [matériau](../../app/game/spee/planetSoil.ts) la hauteur du terrain et la présence du relevé portuaire, avec la même interpolation que le relief. Le béton des quais bas, les joints et la ligne de sécurité suivent la distance à la rive. Les reflets restent au niveau de l’eau. Les touffes et les galets évitent cette bande minérale. Les triangles de chaussée qui touchent un sommet immergé dans le port sont omis pour éviter de dessiner du bitume sur le bassin.
+
+Sous 105 m de garde au sol, [PlanetTerrain](../../app/game/spee/PlanetTerrain.ts) construit un maillage local de parois verticales, couronnements et défenses avec réflecteurs. Un second maillage utilise le matériau de l’océan pour combler les triangles coupés côté bassin dans un rayon de 62 m. La fenêtre se déplace par pas de 24 m. La montée et la sortie du secteur libèrent les deux géométries. Les défenses sont décoratives. Au loin, les anneaux simplifient les petits angles de la rive et peuvent encore gommer les jetées étroites. Les ponts n’ont pas de tablier physique indépendant en vol libre.
+
+### Arrivée et changement de secteur
+
+Le vol prépare les index à une distance supplémentaire allant jusqu’à 2 200 m selon sa vitesse. À la révision du relief, les obstacles utilisent immédiatement les nouvelles hauteurs. Les maillages déjà présents restent affichés pendant la préparation de leur remplacement cellule par cellule. Un écart visuel temporaire peut donc apparaître lors d’un changement important de relief. Un secteur retiré libère ses ressources et le travail en cours est annulé.
+
+Le [chargement vectoriel](tuiles-osm.md) privilégie la tuile sous le vaisseau, puis les colonnes d’arrivée. La file conserve au plus neuf tuiles. Le passage de l’antiméridien à 480 m/s et la redirection du guidage vers Monaco ont été vérifiés avec des fichiers locaux en mémoire.
+
+Les contrôles visuels sous Chromium en WebGL 2 logiciel, en 928 × 536, couvrent le quai à pied sous deux angles, le port à 130 m et Baltimore à 86 m. Après stabilisation, la vue à pied contenait 4 076 emprises bâties dans 90 cellules, pour 6 922 122 octets d’attributs et indices urbains hors couronnement et eau. Aucune erreur WebGL n’a été observée sur ces quatre rendus. Les [tests des quais](../../tests/spee-planet-quays.test.mjs) contrôlent les distances, le retour au relief mondial, la lecture historique, les ressources graphiques et la priorité des tuiles.
+
+```sh
+node --experimental-strip-types --test --test-isolation=none tests/spee-planet-{surface,terrain,city,quays,rivers,vector,operation,flight,recall,survey}.test.mjs
+```
 
 ## SPEE 10 · Arrivée progressive
 

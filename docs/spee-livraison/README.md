@@ -2,6 +2,22 @@
 
 Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V11 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
 
+## Livraison 11 · Deux vaisseaux, une Terre
+
+Le [chapitre 11 de la bible](bible-spee-11.md) décrit le vol continu depuis la [passerelle](vaisseau-mere.md), le choix d’un point terrestre et la récupération dans le sas.
+
+1. **Vaisseau-mère** donne la main à la passerelle. **E** stabilise le vaisseau et rejoint le hangar. Sans mission, la navette sort en vol libre. Une sélection explicite conserve le parcours guidé de la livraison 10.
+2. **P** ouvre la Terre depuis l’espace. Vise au clic ou par GPS, puis choisis **Mettre le cap** ou **Descendre ici**. L’[atlas](globe-detail.md) propose des images Sentinel-2 et les [tuiles OpenFreeMap](tuiles-osm.md) sur activation explicite.
+3. En navette, **H** appelle le guidage d’amarrage. À pied, **H** appelle le [treuil](vol-planete.md). **Vers l’espace** rejoint le vol spatial après la mise à bord.
+
+Pour contrôler l’aller-retour depuis le fichier autonome avec Chromium, utilise les commandes suivantes.
+
+```sh
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node scripts/qa-spee-space.mjs out/spee/SPEE.html
+node scripts/qa-spee-globe-detail.mjs
+```
+
 ## Livraison 10 · Du hangar à la surface
 
 Le [chapitre 10 de la bible](bible-spee-10.md) suit une sortie au départ du vaisseau de clan.

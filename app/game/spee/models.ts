@@ -1,6 +1,7 @@
 /** Original survey-craft and scout silhouettes for the experimental expedition.
  * Lengths in metres. -Z is forward, +Y is up. No dependency on legacy rigs. */
 import * as T from 'three';
+import {WELL_Z} from './planetFrame';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 type XYZ = [number, number, number];
@@ -77,14 +78,37 @@ export class Panels {
   }
 }
 
-export function createShip(): T.Group {
-  const hull = new Panels(), gear = new Panels(), ramp = new Panels();
+// The Earth retrieval variant opens two real deck leaves. The walkable
+// compartment and closed sill retain the dimensions of the hangar vehicle.
+export function createShip(recoveryBay=false): T.Group {
+  const hull = new Panels(), gear = new Panels(), ramp = new Panels(), backrest=new Panels(),cushion=new Panels();
   const hatch = new T.Group(), rotors = new T.Group();
   hatch.name='aft-hatch';
   rotors.name='in-flight';
-  // Split dorsal armour around a hollow, walkable pressure compartment.
-  hull.shell(dark, [[-7, 0, 1.65, .28, .12], [-3.6, 0, 1.23, 2.32, .65], [-1.4, 0, .8, 2.4, .21], [4, 0, .8, 1.93, .21]]);
-  hull.box(steel, 0, .96, 1.3, 3, .08, 5.4);
+  const leaves:T.Group[]=[];
+  if(recoveryBay) {
+    const fore=WELL_Z-.98,aft=WELL_Z+.98;
+    hull.shell(dark, [[-7, 0, 1.65, .28, .12], [-3.6, 0, 1.23, 2.32, .65], [-1.4, 0, .8, 2.4, .21],[fore,0,.8,2.18,.21]]);
+    hull.shell(dark, [[aft,0,.8,2.004,.21],[4,0,.8,1.93,.21]]);
+    hull.box(steel,0,.96,(fore-1.4)/2,3,.08,fore+1.4);
+    hull.box(steel,0,.96,(aft+4)/2,3,.08,4-aft);
+    for(const s of [-1,1]){
+      hull.box(dark,s*1.391,.8,WELL_Z,1.146,.382,1.96);
+      hull.box(steel,s*1.16,.96,WELL_Z,.68,.08,1.96);
+      const leaf=new Panels();
+      leaf.box(dark,s*.41,.8,WELL_Z,.82,.38,1.96);
+      leaf.box(steel,s*.41,.96,WELL_Z,.82,.08,1.96);
+      for(let j=0;j<7;j++){
+        leaf.box(black,s*.403,1.005,WELL_Z+(j-3)*.255,.675,.01,.198);
+        leaf.box(j%2?amber:ice,s*.758,1.008,WELL_Z+(j-3)*.255,.043,.015,.153,true);
+        leaf.box(bronze,s*.749,.596,WELL_Z+(j-3)*.255,.074,.044,.18);
+      }
+      leaves.push(leaf.build('belly-door'+s));
+    }
+  }else{
+    hull.shell(dark, [[-7, 0, 1.65, .28, .12], [-3.6, 0, 1.23, 2.32, .65], [-1.4, 0, .8, 2.4, .21], [4, 0, .8, 1.93, .21]]);
+    hull.box(steel, 0, .96, 1.3, 3, .08, 5.4);
+  }
   hull.shell(steel, [[-2.8, 0, 3.89, 1.38, .08], [-.3, 0, 4.12, 1.98, .32], [3.95, 0, 3.87, 1.66, .22]]);
   hull.shell(bronze, [[-3, 0, 4, .19, .035], [0, 0, 4.35, .58, .16], [3.96, 0, 4.06, .33, .09]]);
   for (const s of [-1, 1]) {
@@ -186,9 +210,9 @@ export function createShip(): T.Group {
     hull.box(dark, .71*s, 1.51, -.81, .34, 1.02, 1.43);
     for (let i = 0; i < 6; i++) hull.box(i % 3 ? amber : ice, .71*s, 2.03, -1.3 + i*.18, .22, .02, .08, true);
     hull.box(bronze, .54*s, 1.68, .01, .13, .52, .6);
-    hull.box(steel, s*.405, 2.02, .497, .09, 1.09, .12);
-    hull.beam(bronze, [s*.028, 2.09, .52], [s*.29, 2.34, .52], .067);
-    hull.beam(ice, [s*.028, 2.09, .56], [s*.29, 2.34, .56], .019, true);
+    backrest.box(steel, s*.405, 2.02, .497, .09, 1.09, .12);
+    backrest.beam(bronze, [s*.028, 2.09, .52], [s*.29, 2.34, .52], .067);
+    backrest.beam(ice, [s*.028, 2.09, .56], [s*.29, 2.34, .56], .019, true);
     for (let j = 0; j < 5; j++) {
       hull.box(steel, s*1.27, 1.52, .75 + .47*j, .18, .59, .39);
       hull.box(black, s*1.17, 1.52, .75 + .47*j, .05, .42, .27);
@@ -199,13 +223,14 @@ export function createShip(): T.Group {
   hull.box(black,0,3.52,-1.34,.9,.16,.207);
   for(let i=-6;i<=6;i++) hull.box(i%4?steel:amber,.059*i,3.457,-1.23,.038,.033,.02,i%4===0);
   for(let i=0;i<6;i++) {
+    if(recoveryBay&&i<5)continue;
     hull.box(steel,0,1.004,1.21+i*.49,1.65,.008,.451);
     hull.box(black,0,1.01,1.21+i*.49,.488,.007,.332);
   }
-  hull.box(black, 0, 1.29, 0, .98, .58, .84);
-  hull.box(steel, 0, 1.46, 0, 1.04, .3, .97);
-  hull.box(black, 0, 2.04, .38, .94, 1.24, .24);
-  hull.box(bronze, 0, 2.64, .38, .83, .14, .29);
+  cushion.box(black, 0, 1.29, 0, .98, .58, .84);
+  cushion.box(steel, 0, 1.46, 0, 1.04, .3, .97);
+  backrest.box(black, 0, 2.04, .38, .94, 1.24, .24);
+  backrest.box(bronze, 0, 2.64, .38, .83, .14, .29);
   hull.box(dark, 0, 1.67, -1.7, 2.98, .77, .73);
   for (let i = -10; i <= 10; i++) {
     hull.box(ice, .12*i, 1.98 + .03*cos(i), -1.31, .073, .12 + .04*cos(i), .02, true);
@@ -223,7 +248,7 @@ export function createShip(): T.Group {
   }));
   canopy.position.set(0, 2.78, -4.18);
   canopy.rotation.x = Math.atan(3/2.3);
-  ship.add(gear.build('landing-gear'),slide,rotors,hatch,canopy);
+  ship.add(gear.build('landing-gear'),slide,rotors,hatch,canopy,backrest.build('pilot-backrest'),cushion.build('pilot-cushion'),...leaves);
   setShipFlying(ship, false);
   return ship;
 }

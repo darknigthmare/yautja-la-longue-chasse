@@ -1,3 +1,5 @@
+import {zoomCenter} from './globeZoom.ts';
+import {satelliteShader} from './globeDetail.ts';
 import { earthSampling } from './earthSampling';
 import * as THREE from 'three';
 import { SITES, WGS84, ecefToGeo, geoToECEF, wrapLongitude, type GeoPoint, type Site } from './geo';
@@ -17,7 +19,7 @@ const RAD = Math.PI / 180;
 const FOV = 43;
 const HALF_VIEW = Math.tan(FOV * RAD / 2);
 const INITIAL_ALTITUDE = 15_000_000;
-const MIN_ALTITUDE = 5_000;
+const MIN_ALTITUDE = 150;
 const MAX_ALTITUDE = 20_000_000;
 
 // Solar ephemerides are J2000 ecliptic vectors. Undo the lunar series' mean
@@ -97,8 +99,8 @@ const globeFragment = `
 varying vec2 viewPlane;
 uniform sampler2D dayMap, nightMap, noiseMap, depthMap, hillMap, moonMap;
 uniform vec3 eye, sun, moon, eclipticPole, galacticPole, galacticCore;
-uniform sampler2D shoreline, cityMap;
-uniform vec3 coastFrame;
+uniform sampler2D shoreline, cityMap, elevationMap;
+uniform vec3 coastFrame, elevationFrame;
 uniform vec4 hillFrame, cityFrame;
 uniform bool localCoast, urban, riviera, crossing;
 uniform mat3 bridgeAxes;
@@ -122,6 +124,7 @@ const vec3 sky = vec3(.18,.50,.95);
 const vec3 sunset = vec3(1.,.44,.14);
 
 ${earthSampling}
+${satelliteShader}
 
 // Subpixel texture, not additional geographic data. Anchor it to the globe
 // and fade each octave as soon as the pixel footprint is too large to sample.
@@ -144,8 +147,12 @@ void main() {
   vec3 ro = eye*axis;
   vec3 rd = ray*axis;
   float t0 = -dot(ro,rd)/dot(rd,rd);
-  vec3 closest = ro + t0*rd;
-  float edge = dot(closest,closest);
+  // Only the forward half-ray can hit Earth. On an outward view the
+  // infinite line would project a second, inverted limb above the pilot.
+  // Fade the airglow smoothly as the ray turns away from the tangent.
+  vec3 closest = ro + max(0.,t0)*rd;
+  float away = max(0.,-t0);
+  float edge = dot(closest,closest) + away*away;
   float aa = max(fwidth(edge),.00001);
   float daylight = dot(closest*axis,sun)/max(length(closest*axis),.00001);
   float twilight = exp(-abs(daylight)*12.);
@@ -222,7 +229,9 @@ void main() {
     vec2 delta = degrees-coastFrame.xy;
     delta.x -= 360.*floor(delta.x/360.+.5);
     vec2 tile = delta*vec2(1.,-1.)/coastFrame.z;
-    float shore = texture2D(shoreline,tile+.5).r;
+    vec3 surveyMask=texture2D(shoreline,tile+.5).rgb;
+    float shore=surveyMask.r;
+    float inlandWater=clamp(surveyMask.b-shore,0.,1.);
     float weight = (1.-smoothstep(.38,.5,max(abs(tile.x),abs(tile.y))))
                  * (1.-smoothstep(.10,.36,dist));
     // Near a coastline, islands smaller than a Blue Marble pixel acquire a
@@ -231,9 +240,34 @@ void main() {
     float fill = 1.-smoothstep(.9,1.,inland);
     vec3 land = mix(day,vec3(.31,.36,.21),ocean*fill*.84);
     vec3 sea = mix(vec3(.018,.19,.28),water,ocean);
+    sea=mix(sea,vec3(.039,.278,.348),inlandWater);
     day = mix(day,mix(sea,land,shore),weight);
     ocean = mix(ocean,1.-shore,weight*max(fill,1.-shore));
     night *= 1.-weight*(1.-shore);
+    // Signed ETOPO5 posts and the local gradient, over land and sea.
+    vec2 d=degrees-elevationFrame.xy;
+    d.x-=360.*floor(d.x/360.+.5);
+    vec2 grid=d*vec2(1.,-1.)/elevationFrame.z;
+    vec4 post=texture2D(elevationMap,.5+grid);
+    float h=dot(post.rg,vec2(65280.,255.))-12000.;
+    float amount=(1.-smoothstep(.325,.498,max(abs(grid.x),abs(grid.y))))
+                *(1.-smoothstep(.055,.175,dist));
+    vec2 slope=(post.ba*255.-128.)/127.;
+    float shade=clamp(dot(slope,vec2(-.83,.56))*2.45,-.55,.47);
+    vec3 upland=mix(vec3(.21,.325,.167),vec3(.52,.39,.255),smoothstep(220.,2400.,h));
+    upland=mix(upland,vec3(.86,.91,.94),smoothstep(2900.,5500.,h));
+    vec3 seabed=mix(vec3(.043,.29,.35),vec3(.005,.045,.112),smoothstep(0.,5100.,-h));
+    vec3 relief=mix(mix(day,upland,.31),mix(day,seabed,.71),ocean);
+    // Isolines use the actual interpolated grid. Suppress them below one
+    // pixel, on inland water, and on flat areas between identical posts.
+    float spacing=mix(50.,250.,smoothstep(.004,.035,dist));
+    float derivative=fwidth(h)/spacing;
+    float isoline=abs(fract(h/spacing+.5)-.5);
+    float ink=(1.-smoothstep(.0,max(.0001,derivative*1.35),isoline))
+              *smoothstep(.0006,.002,derivative)*(1.-smoothstep(.12,.32,derivative));
+    relief*=1.+shade-.20*ink;
+    day=mix(day,relief,amount*(1.-inlandWater));
+    night*=1.-.4*amount*ocean;
   }
   if (regional) {
     vec2 coord = (degrees-hillFrame.xy)*hillFrame.zw*vec2(1.,-1.);
@@ -254,6 +288,13 @@ void main() {
     ocean = mix(ocean,wet,blend);
     night *= 1.-blend*max(wet,.80*smoothstep(.15,.55,hill.b));
   }
+  if(satelliteFrame.w>.5) {
+    vec4 survey=satellitePatch(uv);
+    day=mix(day,survey.rgb,survey.a);
+    // Sentinel-2 supplies colour. Land/water selection remains geodetic.
+    ocean*=1.-survey.a*.8;
+    grain*=1.-survey.a*.9;
+  }
   if (urban) {
     vec2 coord = (degrees-cityFrame.xy)*cityFrame.zw*vec2(1.,-1.);
     if(crossing) {
@@ -266,7 +307,9 @@ void main() {
     vec2 radial = abs(2.*coord-1.);
     float edgeDist = max(radial.x,radial.y);
     float blend = (1.-smoothstep(riviera?.996:.81,1.,edgeDist)) * (1.-smoothstep(.002,.012,dist));
-    vec3 mapColor = texture2D(cityMap,coord).rgb;
+    vec4 town=texture2D(cityMap,coord);
+    vec3 mapColor=town.rgb;
+    blend*=town.a;
     float wet = step(.15,mapColor.b-mapColor.r);
     day = mix(day,mapColor,blend);
     ocean = mix(ocean,wet,blend);
@@ -485,6 +528,7 @@ export class Orbit {
   private lon: number;
   private distance = INITIAL_ALTITUDE;
   private zoomTarget = INITIAL_ALTITUDE;
+  private zoomAnchor?:{point:GeoPoint;east:number;north:number};
   private locked = false;
   private halfView = HALF_VIEW;
   private shift = 0;
@@ -562,6 +606,9 @@ export class Orbit {
   }
 
   get altitude() { return this.distance; }
+  // Scale at the optical axis on the tangent plane, in CSS pixels.
+  get metresPerPixel(){return 2*this.halfView*this.distance/Math.max(1,this.canvas.clientHeight);}
+  get centre() { return {lat:this.lat,lon:wrapLongitude(this.lon)}; }
   // The bay borrows the orbital maps. Only the atlas owns their lifetime.
   get bayMaps() { return {day:this.dayMap,night:this.nightMap,noise:this.noise}; }
 
@@ -593,7 +640,20 @@ export class Orbit {
     if (!active) this.resetPointers();
   }
 
+  inspect(point:GeoPoint,altitude=2500){
+    if(this.disposed||!Number.isFinite(point.lat)||Math.abs(point.lat)>90||
+      !Number.isFinite(point.lon)||!Number.isFinite(altitude))return;
+    this.resetPointers();
+    this.destination={...point};
+    this.target={...point,lon:wrapLongitude(point.lon)};
+    this.selected.copy(surface(point));
+    this.lat=this.target.lat;
+    this.lon=this.target.lon;
+    this.distance=this.zoomTarget=THREE.MathUtils.clamp(altitude,MIN_ALTITUDE,MAX_ALTITUDE);
+  }
+
   focus(point: GeoPoint) {
+    this.zoomAnchor=undefined;
     this.destination = { ...point };
     this.selected.copy(surface(point));
     this.target = { ...point };
@@ -610,6 +670,7 @@ export class Orbit {
   }
 
   private resetPointers() {
+    this.zoomAnchor=undefined;
     for (const id of this.touches.keys()) {
       if (this.canvas.hasPointerCapture(id)) this.canvas.releasePointerCapture(id);
     }
@@ -642,7 +703,8 @@ export class Orbit {
     const next = new THREE.Vector2(event.clientX,event.clientY);
     if (this.touches.size === 2) {
       const other = [...this.touches.values()].find(p => p !== point)!;
-      this.zoom(point.distanceTo(other) / Math.max(1,next.distanceTo(other)));
+      this.zoomAt(point.distanceTo(other)/Math.max(1,next.distanceTo(other)),
+        (point.x+other.x)/2,(point.y+other.y)/2,(next.x+other.x)/2,(next.y+other.y)/2);
     } else {
       if (this.press && this.press.distanceTo(next) > 5) this.press = null;
       const scale = 2*this.halfView*this.distance/(WGS84.a*Math.max(1,this.canvas.clientHeight));
@@ -663,12 +725,14 @@ export class Orbit {
   private wheel = (event: WheelEvent) => {
     if (!this.active || this.locked) return;
     event.preventDefault();
-    this.zoom(Math.exp(THREE.MathUtils.clamp(event.deltaY*(event.deltaMode ? .035 : .0012),-.5,.5)));
+    this.zoomAt(Math.exp(THREE.MathUtils.clamp(event.deltaY*(event.deltaMode ? .035 : .0012),-.5,.5)),
+      event.clientX,event.clientY);
   };
 
   /** Camera displacement in radians, positive east and north. */
   rotate(dx: number, dy: number) {
     if (!this.active || this.locked || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
+    this.zoomAnchor=undefined;
     this.target.lon = wrapLongitude(this.target.lon + dx/RAD);
     this.target.lat = THREE.MathUtils.clamp(this.target.lat + dy/RAD,-90,90);
   }
@@ -676,7 +740,19 @@ export class Orbit {
   /** Multiply target altitude. A factor greater than one zooms out. */
   zoom(factor: number) {
     if (!this.active || this.locked || !(factor > 0) || !Number.isFinite(factor)) return;
-    this.zoomTarget = THREE.MathUtils.clamp(this.zoomTarget*factor,isBridgeSite(this.destination)?150:MIN_ALTITUDE,MAX_ALTITUDE);
+    this.zoomAnchor=undefined;
+    this.zoomTarget = THREE.MathUtils.clamp(this.zoomTarget*factor,MIN_ALTITUDE,MAX_ALTITUDE);
+  }
+
+  private zoomAt(factor:number,x:number,y:number,toX=x,toY=y){
+    const point=this.pick(x,y);
+    this.zoom(factor);
+    if(!point||'id' in point)return;
+    const box=this.canvas.getBoundingClientRect();
+    if(!box.width||!box.height)return;
+    const east=((toX-box.left)*2/box.width-1-this.shift)*this.camera.aspect*this.halfView;
+    const north=(1-(toY-box.top)*2/box.height)*this.halfView;
+    this.zoomAnchor={point,east,north};
   }
 
   // The inverse ray follows exactly the same camera and ellipsoid as the shader.
@@ -793,6 +869,15 @@ export class Orbit {
       this.lat += (this.target.lat-this.lat)*ease;
       this.lon += wrapLongitude(this.target.lon-this.lon)*ease;
       this.distance += (this.zoomTarget-this.distance)*ease;
+      if(this.zoomAnchor){
+        const {point,east,north}=this.zoomAnchor;
+        const center=zoomCenter(this.lat,point,this.distance,east,north);
+        if(center){
+          this.target.lat=this.lat=center.lat;
+          this.target.lon=this.lon=center.lon;
+        }
+        if(!center||Math.abs(this.zoomTarget-this.distance)<.001)this.zoomAnchor=undefined;
+      }
     }
     const right = this.cursor.set(-Math.sin(this.lon*RAD),Math.cos(this.lon*RAD),0);
     const up = direction(this.lat,this.lon);
@@ -826,7 +911,7 @@ export class Orbit {
       uniforms.galacticCore.value.copy(direction(-28.9362,266.4051)).applyMatrix4(frame.stars);
     }
     uniforms.mappedMoon.value = this.mappedMoon;
-    this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position);
+    this.ground.update(this.distance,this.lat,this.lon,point??this.destination,this.camera.position,2*this.halfView*Math.max(1,aspect));
     uniforms.shift.value = this.shift;
     uniforms.viewSize.value.set(this.halfView*aspect,this.halfView);
     uniforms.basis.value.setFromMatrix4(this.camera.matrixWorld);

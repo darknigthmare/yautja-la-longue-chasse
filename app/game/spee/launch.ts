@@ -3,22 +3,23 @@
  * Only simulation time drives the clamps, skids, shadows and camera. */
 export const LAUNCH_SECONDS=7.5;
 export const SILL_Z=-12.55;
-const ease=(t:number,a:number,b:number)=>{
+export const BAY_CLEARANCE=2.28;
+export const bayEase=(t:number,a:number,b:number)=>{
   const u=Math.min(1,Math.max(0,(t-a)/(b-a)));
   return u*u*(3-2*u);
 };
 
 export function bayPose(progress:number){
   const t=progress*LAUNCH_SECONDS;
-  const lift=ease(t,.96,2.85);
+  const lift=bayEase(t,.96,2.85);
   // Zero speed on the pad and no horizontal motion until clear of the sill.
   // The straight part of the track keeps the hull level under the upper braces.
-  const forward=Math.max(t-2.52,0),z=-3.65*forward*forward;
-  const clear=ease(-z,29,76);
-  const y=2.28*lift;
-  return {x:0,y,z,clear,velocity:7.3*forward,gear:1-ease(t,1.9,3.54),
-    ramp:1-ease(t,0,.92),door:1-ease(t,.22,1.16),power:ease(t,.65,2.65),
-    pitch:-.045*ease(t,2.66,3.6)*(1-clear),shadow:(1-lift*.64)*(1-ease(-z,6,12.5))};
+  const forward=Math.max(t-2.52,0),z=forward?-3.65*forward*forward:0;
+  const clear=bayEase(-z,29,76);
+  const y=BAY_CLEARANCE*lift;
+  return {x:0,y,z,clear,clamps:1-bayEase(t,.21,.9),velocity:7.3*forward,gear:1-bayEase(t,1.9,3.54),
+    ramp:1-bayEase(t,0,.92),door:1-bayEase(t,.22,1.16),power:bayEase(t,.65,2.65),
+    pitch:-.045*bayEase(t,2.66,3.6)*(1-clear),shadow:(1-lift*.64)*(1-bayEase(-z,6,12.5))};
 }
 
 export function bayInstruction(progress:number,abort:boolean){
@@ -34,8 +35,8 @@ export function bayInstruction(progress:number,abort:boolean){
 /** Keep the aft nozzles below the horizon. Converge to free flight at
  * the terminal hover and maintain the same framing on either side of LOD. */
 export function chaseArm(aspect:number,clear:number,height:number,orbit:number,release:number) {
-  const approach=1-ease(height,Math.min(orbit*.2,40000),orbit);
-  const close=1-ease(height-release,0,Math.min(3500,orbit*.18));
+  const approach=1-bayEase(height,Math.min(orbit*.2,40000),orbit);
+  const close=1-bayEase(height-release,0,Math.min(3500,orbit*.18));
   const elevation=.17+clear*(.115+.80*approach-.545*close);
   const length=18+clear*(Math.max(0,1/Math.max(.32,aspect)-1)*8);
   return {elevation,length,aim:1.75*clear*(1-close)};

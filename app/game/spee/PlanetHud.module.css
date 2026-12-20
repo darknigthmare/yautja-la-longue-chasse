@@ -131,3 +131,25 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
   .hud .contact {font-size:10px;padding:4px 8px;top:calc(50% - 46px)}
   .compass {max-width:32vw}
 }
+
+.compass[data-winch] {padding:8px 11px;border-top:2px solid var(--mint);text-align:center}
+.compass[data-winch] b {max-width:none}
+.winch {margin:6px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:12px}
+.winch dt {font-size:10px;color:#c7e6ea}
+.winch dd {margin:2px 0 0;color:#f8fffe;font-variant-numeric:tabular-nums;white-space:nowrap}
+.winch[data-caution=true] dd {color:#ffd082}
+.compass[data-rescue] {border-top:2px solid #ff8565;background:#210e08eb}
+.winchAlarm {display:block;margin-top:3px;color:#ffb198;font-size:12px}
+@media (max-width:970px) {
+  .compass[data-winch] {padding:6px 8px}
+  .winch {gap:6px;font-size:11px}
+}
+@media (max-width:770px) and (orientation:landscape) {
+  .compass[data-winch] {left:56%;padding:4px 6px;max-width:none}
+  .winch {font-size:10px;gap:4px}
+  .winch dt {font-size:9px}
+}
+@media (max-width:600px) and (orientation:landscape) {
+  .compass[data-winch] {left:57%}
+  .winch div:nth-child(3) {display:none}
+}
