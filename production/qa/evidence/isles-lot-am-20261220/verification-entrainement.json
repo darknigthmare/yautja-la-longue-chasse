@@ -1,0 +1,133 @@
+{
+  "story": "ISLES-LOT-AM",
+  "startedAt": "2026-12-20T01:06:30.557Z",
+  "viewport": "960x540@1",
+  "scenes": {
+    "entrainement": {
+      "shots": [
+        "3-entrainement-chasseur-trophee.jpg"
+      ],
+      "checks": {
+        "chasseur:vueExposeLHorlogeDeLaRegle": true,
+        "chasseur:aucunTropheeSousLeFeu": false,
+        "chasseur:aucunTropheeQueLaRegleSavaitSousLeFeu": true,
+        "chasseur:partieJouee": true,
+        "ancien:vueExposeLHorlogeDeLaRegle": true,
+        "ancien:aucunTropheeSousLeFeu": true,
+        "ancien:aucunTropheeQueLaRegleSavaitSousLeFeu": true,
+        "ancien:partieJouee": true
+      },
+      "hooks": [
+        "training (lecture, dont hurtAt)"
+      ],
+      "levels": {
+        "chasseur": {
+          "lectures": 164,
+          "tropheeLectures": 16,
+          "tropheeSousLeFeu": 2,
+          "regleSavait": 0,
+          "memePas": 0,
+          "retardDeLecture": 2,
+          "signalees": [
+            {
+              "genre": "retardDeLecture",
+              "temps": 58.383,
+              "coupDateParLaRecette": 54.633,
+              "coupVuParLaRegle": 54.233000000000004,
+              "vieBaisseeACetteLecture": false,
+              "lecturePrecedente": {
+                "temps": 57.883,
+                "intent": "patrouille",
+                "vie": 17
+              },
+              "vie": 17,
+              "suivante": {
+                "temps": 59.883,
+                "intent": "trophée",
+                "coupVuParLaRegle": 54.233000000000004
+              }
+            },
+            {
+              "genre": "retardDeLecture",
+              "temps": 68.6,
+              "coupDateParLaRecette": 64.6,
+              "coupVuParLaRegle": 64.517,
+              "vieBaisseeACetteLecture": false,
+              "lecturePrecedente": {
+                "temps": 68.1,
+                "intent": "patrouille",
+                "vie": 2
+              },
+              "vie": 2,
+              "suivante": {
+                "temps": 69.1,
+                "intent": "trophée",
+                "coupVuParLaRegle": 64.517
+              }
+            }
+          ],
+          "intents": {
+            "patrouille": 2.3,
+            "approche": 20.3,
+            "plasma": 21,
+            "lame": 27.4,
+            "repli": 30.9,
+            "attente": 47.4,
+            "trophée": 58.4
+          },
+          "last": {
+            "time": 77.33333333333023,
+            "health": 0,
+            "intent": "attente",
+            "hurtAt": 71.3166666666639,
+            "outcome": {
+              "winner": "humans",
+              "kind": "abattu",
+              "humanScore": 0,
+              "honor": 0,
+              "escaped": 0,
+              "alive": 3
+            },
+            "coups": 5,
+            "tirs": 8
+          },
+          "wallSeconds": 90
+        },
+        "ancien": {
+          "lectures": 772,
+          "tropheeLectures": 0,
+          "tropheeSousLeFeu": 0,
+          "regleSavait": 0,
+          "memePas": 0,
+          "retardDeLecture": 0,
+          "signalees": [],
+          "intents": {
+            "patrouille": 2.2,
+            "attente": 15.5,
+            "plasma": 62.2,
+            "approche": 63.6,
+            "lame": 67,
+            "repli": 198.9
+          },
+          "last": {
+            "time": 279.13333333340813,
+            "health": 6,
+            "intent": "attente",
+            "hurtAt": 259.1333333334263,
+            "outcome": null,
+            "coups": 3,
+            "tirs": 8
+          },
+          "wallSeconds": 400
+        }
+      },
+      "calm": 4,
+      "periodMs": 350,
+      "ok": false,
+      "ranAt": "2026-12-20T01:14:55.188Z"
+    }
+  },
+  "errors": [],
+  "note": "SwiftShader (rendu logiciel) : captures de la fonction, aucune mesure de performance. `ok` d’une scène : toutes ses assertions (`checks`) tiennent.",
+  "endedAt": "2026-12-20T01:14:55.188Z"
+}

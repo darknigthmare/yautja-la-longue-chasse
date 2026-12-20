@@ -322,6 +322,8 @@ import {createIslesStoryCableCarV2, islesStoryCabinPoseV2, islesStoryCableLineV2
 import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
 import {IslesBiomaskHudV1} from "./isles/hud/IslesBiomaskHudV1";
+import {IslesLevelDesignPlayMapV1} from "./IslesLevelDesignPlayMapV1";
+import type {IslesLevelDesignPlayMapPlanV1} from "./isles/islesLevelDesignPlayMapV1";
 import {IslesHudSettingsV1} from "./isles/hud/IslesHudSettingsV1";
 import {useIslesHudPrefsV1} from "./isles/hud/islesHudPrefsV1";
 import {useIslesHudDeviceV2} from "./isles/hud/islesHudDeviceV2";
@@ -641,6 +643,8 @@ interface HudV1 {
     couloir?: string | null;
     /** ISLES-LOT-AE: the line of the level-design grid here (perch, alarm point, quiet traversal, extraction). */
     grille?: string | null;
+    /** ISLES-LOT-AM: the plan of the island under the hunter for the map (the marks of the grid he knows, laid out). */
+    grilleCarte?: IslesLevelDesignPlayMapPlanV1 | null;
     /** ISLES-LOT-D (GD8, LD8): the in-game season, the tint of the landscape and the ground under the hunter (mud, flood, snow). */
     saison?: string; saisonTeinte?: string; sol?: string;
     /** ISLES-LOT-N (GD1, GD7, GD9): the view of the drawer « Fil de chasse » (free hunt of the archipelago only). */
@@ -1183,6 +1187,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
         {mapMarks.map((mark, i) => <span key={i} className={styles.mapMark} data-tone={mark.tone}
           style={{left: (mark.x / mapExtent.x * 100) + "%", top: (mark.z / mapExtent.z * 100) + "%"}}>{isGlyphMapTone(mark.tone) && <IslesHudGlyph icon={`map-${mark.tone}`}/>} {mark.label}</span>)}
       </div>
+      {w?.grilleCarte ? <IslesLevelDesignPlayMapV1 plan={w.grilleCarte} terrain={mapRef} extent={mapExtent} open={mapOpen}/> : null}
       <button type="button" onClick={() => setMapOpen(false)}>Fermer la carte <kbd>M</kbd></button>
     </div>
     {r?.outcome ? <div className={styles.outcome} role="dialog" aria-modal="true" aria-labelledby="isles-outcome-title" data-isles-outcome={r.outcome.kind}>
@@ -5834,7 +5839,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             suite: suite && worldProfile ? {hud: suiteHudNow ?? islesBibleSuiteUiStepV1(suiteUi, suite, null, seconds, suiteQuality), quality: suiteQuality,
               panel: suitePanelOpenRef.current ? islesBibleSuitePanelViewV1(suite, suitePanelCtx()) : null} : null,
             track: living?.trackText ?? null, vieLines: living?.vieLines.slice() ?? [],
-            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn), grille: grille?.ligne(maskWorn, seconds, grilleVaisseau(worldClock.worldSeconds(seconds))) ?? null};
+            couloir: islesTraverseeIndiceV1(couloirIci, maskWorn), grille: grille?.ligne(maskWorn, seconds, grilleVaisseau(worldClock.worldSeconds(seconds))) ?? null, grilleCarte: grille?.carte(maskWorn) ?? null};
         })() : undefined,
         // The free-hunt event counts no lives (a death there is the free hunt's): its HUD shows none.
         infestation: infestation ? {...((own: IslesInfestationHudV1) => { const world = infestationRoomWorld(); return world ? islesInfestationRoomHudV1(own, world, hunterId, actor) : own; })(
@@ -5875,7 +5880,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
           ...(worldProfile ? islesHuntOpenBountiesV1(huntRules, worldProfile.bountiesClaimed).flatMap(bounty => {
             const at = zoneAt(islesHuntBountyZoneV1(huntRules, bounty, seed, worldHour()));
             return at ? [{x: at.x, z: at.z, label: "Prime · " + bounty.name, tone: "bounty" as const}] : [];
-          }) : []), ...suiteMapMarks, ...(grille && !inside ? grille.marques(actor.x, actor.z) : []), ...islesSquadsMarksV1(squads, ISLES_SQUADS_RULES_V1, restrictedSites, actor), {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
+          }) : []), ...suiteMapMarks, ...islesSquadsMarksV1(squads, ISLES_SQUADS_RULES_V1, restrictedSites, actor), {x: self.x, z: self.z, label: "Vous", tone: "player" as const}]);
       }
       if (free && world) {
         const marks: IslesMapMark[] = world.sites
