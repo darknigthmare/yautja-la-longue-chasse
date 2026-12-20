@@ -1,38 +1,38 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "951c923cda8dfc5e95988d2265d4a9ca8b1b7b7a",
-  "sourceTree": "c300cf4b9dd5747a1036bfafdcbac1e55c46118f",
+  "sourceCommit": "9d549aca8a4e1d4b92c8b745f5510837fb5eed5d",
+  "sourceTree": "e3054215fd97179e00d5f95cd1012a4cbed1d37e",
   "incrementalBase": {
-    "admittedSource": "92122d3fc2b6e63258f6ed88d050173a5a816938",
-    "inventoryGitBlob": "8dc9bdf04294ce321f0e6b7489c74ed4a01515e1",
+    "admittedSource": "951c923cda8dfc5e95988d2265d4a9ca8b1b7b7a",
+    "inventoryGitBlob": "76e0ed16f9bbb495d3263ea9fc2c648bc0e9581c",
     "changedRows": 4,
     "unchanged": 9336,
     "added": 0,
     "removed": 0
   },
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "baseCommit": "cf56172b0cd735d163d48db8e291a55ebb4c37a7",
-  "admittedAtUtc": "2026-12-20T14:15:36Z",
+  "baseCommit": "9c54d839b217064639a959b798a6cf734b781031",
+  "admittedAtUtc": "2026-12-20T15:01:38Z",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 9340,
-    "entryBytes": 3621467453,
+    "entryBytes": 3621471190,
     "bytes": 1799481,
-    "gitBlob": "76e0ed16f9bbb495d3263ea9fc2c648bc0e9581c",
-    "sha256": "e9e29644ec46d358c3801c8cd95178761bf15d6aac6c3dd52667a09a5df76b1f"
+    "gitBlob": "e5855de7e84cb3674e5f292083096df72e76a745",
+    "sha256": "fcc6e5b20fab21374648bb4a3019a5947b7719f4c2bd96c036fbe538c43d9849"
   },
   "officialProduction": {
-    "workflowRunId": 50635309527,
-    "jobId": 156243098589,
-    "artifactId": 17370455360,
+    "workflowRunId": 50640071532,
+    "jobId": 156258037164,
+    "artifactId": 17370724965,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-951c923c/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9d549aca/generator-receipt.json"
   },
   "independentReview": "root-review.json",
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-92122d3f/",
-  "sourceChanges": "Read the audition catalogue from the generated developer report and hydrate signal sounds in the native equipment verification. Observe a real dropped presentation packet before checking the pose expiry in Isles.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-951c923c/",
+  "sourceChanges": "Validate and fully read bundled GLBs before decoding Isles wildlife. Observe spawn and exit requests before admission of the weapon status test.",
   "publicationChanges": "Review and inventory only. No change to reviewed runtime inputs.",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",

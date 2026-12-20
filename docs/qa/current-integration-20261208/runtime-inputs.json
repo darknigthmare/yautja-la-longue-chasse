@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9340,
-  "bytes": 3621467453,
+  "bytes": 3621471190,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -9845,8 +9845,8 @@
     },
     {
       "path": "app/game/isles/islesRenderResourcesV270.ts",
-      "bytes": 7642,
-      "sha256": "fb91afb4040bffdfe7c1f93bc1447e2dddc0f0d371fa45ca746914ca44284520"
+      "bytes": 8729,
+      "sha256": "819938d4c4000310fce3ec8be05340696c3b2409cb0c0e0cd3908efe06748d39"
     },
     {
       "path": "app/game/isles/islesResidentsNotorietyV1.ts",
@@ -9925,8 +9925,8 @@
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
-      "bytes": 199746,
-      "sha256": "187bd580000cb7d3ad1519c6a73fd4ebad006f1df41cf66643da6e2e23e44c5b"
+      "bytes": 199776,
+      "sha256": "1bdd97b6099e407b686716c714ade887a2850d0ce21942855c06d0069b503627"
     },
     {
       "path": "app/game/isles/islesSeasonEventsV1.ts",
@@ -41205,8 +41205,8 @@
     },
     {
       "path": "scripts/qa-isles-phg-v284.mjs",
-      "bytes": 42096,
-      "sha256": "c117833c05013ead592242594ce42808d272cf7e9e25f278698cd9fed1e26413"
+      "bytes": 43519,
+      "sha256": "21097016717543d9162cc1e1195b45fd081b1239030cc07921c972f730a8b7fa"
     },
     {
       "path": "scripts/qa-isles-realtime-relay-v269.mjs",
@@ -45325,8 +45325,8 @@
     },
     {
       "path": "tests/isles-render-resources-v270.test.mjs",
-      "bytes": 38401,
-      "sha256": "dc9d972082b19f78065cc223a4ec58cdf1c6c9061f51d06d9cc0b23dd87ef7eb"
+      "bytes": 39598,
+      "sha256": "47df2119b3717288d35f892b91931def39e62cd420e6a7fe60b9085b8b5bdaf8"
     },
     {
       "path": "tests/isles-reverse-hunt-cities-v1.test.mjs",
