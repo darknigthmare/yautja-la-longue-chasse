@@ -14,6 +14,12 @@ import {activateCampaignCheckpoint,continueCampaignSlot,createCampaignSlot,creat
 const Mausoleum=lazy(()=>import("./Mausoleum"));
 const BonusModes=lazy(()=>import('./MainMenuBonusModesV81'));
 const ClanWarPanelV85=lazy(()=>import('./ClanWarPanelV85'));
+// Littéral de build normalisé en "1"/"0" (next.config env, vite define). Un littéral faux
+// permet au bundler d'éliminer import() : aucun chunk SPEE dans les builds par défaut.
+const SPEE_BUILD=process.env.NEXT_PUBLIC_YAUTJA_SPEE==='1';
+const SpeeMode=SPEE_BUILD?lazy(()=>import('./spee/SpeeMode').catch(()=>({default:function SpeeUnavailable({onExit}:{onExit:()=>void}){
+ return <div role="alert">Module SPEE indisponible. <button onClick={onExit}>Revenir au menu</button></div>;
+}}))):null;
 const IslesModeV1=lazy(()=>import('./IslesModeV1'));
 const RecentSpriteLibraryV85=lazy(()=>import('./RecentSpriteLibraryV85'));
 export interface CampaignSessionEntry {slotId:CampaignSlotId;ownerCreatedAt:string;token:string;location:CampaignResumeLocation;menuMode?:MainMenuGameModeV81}
@@ -25,6 +31,7 @@ function currentModeCampaign(catalog:CampaignSlotCatalog):SaveGame|null{
 export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:ComponentType<{entry:CampaignSessionEntry;onMainMenu:()=>void}>}){
  const [catalog,setCatalog]=useState<CampaignSlotCatalog|null>(null),[entry,setEntry]=useState<CampaignSessionEntry|null>(null),[busy,setBusy]=useState(true),[message,setMessage]=useState<string|null>(null);
  const [mausoleumOpen,setMausoleumOpen]=useState(false);
+ const [speeOpen,setSpeeOpen]=useState(false);
  const [islesOpen,setIslesOpen]=useState(false);
  const [clanWarOpen,setClanWarOpen]=useState(false),[spritesOpen,setSpritesOpen]=useState(false);
  const [modeCampaign,setModeCampaign]=useState<SaveGame|null>(null),[bonusMode,setBonusMode]=useState<MainMenuGameModeV81|null>(null);
@@ -72,6 +79,7 @@ export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:Co
  const validId=(id:number):id is CampaignSlotId=>CAMPAIGN_SLOT_IDS.includes(id as CampaignSlotId);
  if(bonusMode)return <Suspense fallback={<p role="status">Ouverture du mode libre…</p>}><BonusModes key={bonusMode} mode={bonusMode} settings={modeCampaign?.settings??defaultSave().settings} onExit={showMenu} /></Suspense>;
  if(clanWarOpen)return <Suspense fallback={<p role="status">Ouverture des exercices des clans…</p>}><ClanWarPanelV85 save={modeCampaign??defaultSave()} onClose={()=>setClanWarOpen(false)} /></Suspense>;
+ if(speeOpen&&SpeeMode)return <Suspense fallback={<div role="status">Ouverture de SPEE… <button onClick={()=>setSpeeOpen(false)}>Annuler</button></div>}><SpeeMode onExit={()=>setSpeeOpen(false)} /></Suspense>;
  if(islesOpen){const campaign=modeCampaign??defaultSave();let shipId,storage=null;try{storage=window.localStorage;shipId=islesSelectedShipV268(campaign,storage);}catch{/* Storage is optional. */}
   return <Suspense fallback={<p role="status">Ouverture de The Isles…</p>}><IslesModeV1 hunter={islesHunterLoadoutV268(campaign,{shipId,storage})} audioSettings={campaign.settings} onExit={()=>setIslesOpen(false)} /></Suspense>;}
  if(spritesOpen)return <Suspense fallback={<p role="status">Ouverture des archives visuelles…</p>}><RecentSpriteLibraryV85 onClose={()=>setSpritesOpen(false)} /></Suspense>;
@@ -94,6 +102,7 @@ export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:Co
   modeAccess={mainMenuModeAccessV81(modeCampaign,modeContext)} onOpenGameMode={(mode,confirmed)=>{setMenuEntry({section:'modes',action:mode});openGameMode(mode,confirmed);}}
   onMausoleum={()=>{setMenuEntry({section:'archives',action:'mausoleum'});setMausoleumOpen(true);}}
   onOpenClanWar={()=>{setMenuEntry({section:'modes',action:'clan-war'});setClanWarOpen(true);}}
+  onOpenSpee={SPEE_BUILD?()=>{setMenuEntry({section:'modes',action:'spee'});setSpeeOpen(true);}:undefined}
   onOpenIsles={()=>{setMenuEntry({section:'modes',action:'the-isles'});setIslesOpen(true);}} onOpenSprites={()=>{setMenuEntry({section:'archives',action:'sprites'});setSpritesOpen(true);}}
   onCreate={(id,name,originId,heritageFromSlotId,options)=>{if(!validId(id))return;if(heritageFromSlotId!==undefined&&!validId(heritageFromSlotId))return;setMenuEntry({section:'campaign',action:'new'});void run(async()=>{const created=heritageFromSlotId===undefined?await createCampaignSlot(id,name,undefined,originId,options):await createHeirCampaignSlot(id,name,heritageFromSlotId,undefined,originId,options);if(!created.ok||!created.checkpoint)return created;const slot=created.catalog.slots.find(s=>s.id===id)!;return activateCampaignCheckpoint(id,created.checkpoint.id,{expectedRevision:slot.revision});},true);}}
   onContinue={id=>{if(!validId(id))return;const slot=catalog?.slots.find(s=>s.id===id);if(!slot?.lastCheckpointId)return;setMenuEntry({section:'campaign',action:'continue'});void run(()=>catalog?.activeSlotId===id?continueCampaignSlot(id,{expectedRevision:slot.revision,location:slot.checkpoints.find(checkpoint=>checkpoint.id===slot.lastCheckpointId)?.resumeLocation}):activateCampaignCheckpoint(id,slot.lastCheckpointId!,{expectedRevision:slot.revision}),true);}}

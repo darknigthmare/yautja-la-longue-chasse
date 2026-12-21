@@ -1,0 +1,335 @@
+import {marble,marbleShader} from './blueMarble.ts';
+import {CanvasTexture,Matrix3,Vector4,type Texture} from 'three';
+import {jpegSide,orthophotos,readOrthophoto,type PhotoIndex} from './orthophotos.ts';
+import {WGS84,wrapLongitude} from './geo.ts';
+
+export const globeDetailCredit='EOxCloudless · https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · CC BY 4.0';
+const base='https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/';
+const limit=85.0511287798066,maxBytes=256*1024,circumference=2*Math.PI*WGS84.a;
+type Cell={key:string;url:string;x:number;y:number;tx:number;ty:number};
+type Window={key:string;zoom:number;west:number;north:number;side:number;cells:Cell[]};
+type Reader=(url:string,signal:AbortSignal)=>Promise<ImageBitmap>;
+type Request={key:string;url:string};
+const mercatorY=(phi:number)=>(1-Math.asinh(Math.tan(phi))/Math.PI)*.5;
+const id=(z:number,x:number,y:number)=>z+'/'+y+'/'+x;
+
+function windowAt(lat:number,lon:number,zoom:number,side:number,previous?:Window):Window{
+  const n=2**zoom;
+  const x=(wrapLongitude(lon)+180)*n/360,y=mercatorY(lat*Math.PI/180)*n;
+  const west=Math.round(x)-side/2,north=Math.round(y)-side/2;
+  const key=id(zoom,(west+n)%n,north);
+  if(previous?.key===key)return previous;
+  const cells:Cell[]=[];
+  for(let j=0;j<side;j++)for(let i=0;i<side;i++){
+    const tx=(west+i+n)%n,ty=north+j;
+    if(ty<0||ty>=n)continue;
+    const key=id(zoom,tx,ty);
+    cells.push({key,url:base+key+'.jpg',x:i,y:j,tx,ty});
+  }
+  const rank=(cell:Cell)=>(cell.x+.5+west-x)**2+(cell.y+.5+north-y)**2;
+  cells.sort((a,b)=>rank(a)-rank(b));
+  return {key,zoom,west,north,cells,side};
+}
+
+// Only indexed levels are visited for local sources. The outer half-tile
+// margin keeps the whole projected footprint inside the patch on a pan.
+export function globeWindow(lat:number,lon:number,widthM:number,photos?:PhotoIndex,previous?:Window):Window|null{
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=limit||!(widthM>0)||widthM>3_500_000)return null;
+  const side=photos?8:4;
+  const span=circumference*Math.cos(lat*Math.PI/180)*(side-1);
+  const target=Math.max(3,Math.floor(Math.log2(span/widthM)));
+  if(!photos)return windowAt(lat,lon,Math.min(14,target),side,previous);
+  // Sparse user pyramids often contain a world overview and only one
+  // detailed city sheet. Prefer a nearby level before losing that sheet
+  // entirely. On ties, the coarser of the two covers the full viewport.
+  const choose=(z:number)=>{
+    const w=windowAt(lat,lon,z,side,previous);
+    return w===previous||w.cells.some(cell=>photos.files.has(cell.key))?w:null;
+  };
+  for(const z of [target,target-1,target+1,target-2,target+2]){
+    if(!photos.levels.includes(z))continue;
+    const w=choose(z);
+    if(w)return w;
+  }
+  for(const z of photos.levels)if(z<target-2){
+    const w=choose(z);
+    if(w)return w;
+  }
+  return null;
+}
+
+export function isGlobeJPEG(bytes:Uint8Array){return jpegSide(bytes)===256;}
+
+async function download(url:string,signal:AbortSignal){
+  const res=await fetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors',redirect:'error'});
+  if(!res.ok||!res.body)throw Error('Image Sentinel indisponible');
+  const reader=res.body.getReader(),bytes=new Uint8Array(maxBytes);
+  let length=0;
+  try{
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(length+value.length>maxBytes)throw RangeError('Image Sentinel trop grande');
+      bytes.set(value,length);length+=value.length;
+    }
+  }finally{await reader.cancel().catch(()=>{});}
+  if(!isGlobeJPEG(bytes.subarray(0,length)))throw RangeError('Image Sentinel incorrecte');
+  return createImageBitmap(new Blob([bytes.subarray(0,length)],{type:'image/jpeg'}));
+}
+
+// The atlas, orbital shell and terrain rings borrow a single GPU mosaic.
+// Source bitmaps are closed on eviction, opt-out or cancelled reads.
+export function createGlobeStream(read:Reader=download,now=()=>performance.now(),readLocal=readOrthophoto){
+  const uniforms={
+    satelliteMap:{value:null as Texture|null},satelliteFrame:{value:new Vector4(0,0,0,0)},
+    satelliteAnchor:{value:new Vector4()},satelliteCurve:{value:new Vector4()},
+    satelliteAxes:{value:new Matrix3()},
+  };
+  let online=false,photos:PhotoIndex|undefined;
+  let errors=0,loaded=0,revision=0,due=0,retry=0,nextUpload=0,fallback=0,pixelWidth=0;
+  let wanted:Window|null=null,visible='',dirty=false,waiting=false;
+  let ctx:CanvasRenderingContext2D|undefined;
+  const cache=new Map<string,ImageBitmap>();
+  const pending=new Map<string,AbortController>();
+  let queue:Request[]=[];
+  const keep=new Set<string>();
+  let previousLat=NaN,previousLon=NaN,previousWidth=NaN,maxWidth=0,resolution=0;
+  function reset(){
+    for(const ctrl of pending.values())ctrl.abort();
+    keep.clear();
+    queue=[];waiting=false;
+    wanted=null;previousLat=previousLon=previousWidth=NaN;
+    visible='';loaded=errors=retry=nextUpload=fallback=pixelWidth=0;dirty=false;
+    for(const image of cache.values())image.close();
+    cache.clear();
+    uniforms.satelliteMap.value?.dispose();
+    uniforms.satelliteMap.value=null;
+    uniforms.satelliteFrame.value.w=0;
+    ctx=undefined;
+  }
+  function toggle(value:boolean){
+    if(online===value&&!photos)return;
+    reset();
+    photos=undefined;online=value;
+  }
+  function local(files:ArrayLike<File>){
+    const indexed=orthophotos(files);
+    reset();
+    online=false;photos=indexed;
+  }
+
+  async function fetchCell(item:Request){
+    const controller=new AbortController();
+    const {key}=item,source=photos;
+    pending.set(key,controller);
+    let expired=false;
+    const timeout=setTimeout(()=>{expired=true;controller.abort();},9000);
+    try{
+      const image=source?await readLocal(source.files.get(key)!,controller.signal):await read(item.url,controller.signal);
+      if(!keep.has(key)||controller.signal.aborted||image.width!==image.height||
+          (image.width!==256&&(!source||image.width!==512))){
+        image.close();
+        return;
+      }
+      while(cache.size>=(photos?80:32)){
+        const oldest=cache.keys().next().value!;
+        cache.get(oldest)!.close();
+        cache.delete(oldest);
+      }
+      cache.set(key,image);
+      dirty=true;
+    }catch{
+      if(source===photos&&keep.has(key)&&(expired||!controller.signal.aborted)){
+        errors++;
+        retry=now()+30000;
+        if(online&&errors>=3&&!loaded)queue=[];
+        if(source){
+          // A damaged tile can still use the corresponding crop from an
+          // installed coarser sheet. No remote substitute is requested.
+          const [z,ty,tx]=key.split('/').map(Number);
+          const spare=parent({tx,ty},z,source.files);
+          if(spare&&!keep.has(spare.key)){
+            keep.add(spare.key);
+            if(cache.has(spare.key))dirty=true;
+            else queue.push({key:spare.key,url:''});
+          }
+        }
+      }
+    }finally{
+      clearTimeout(timeout);
+      pending.delete(key);
+    }
+  }
+
+  function parent(cell:Pick<Cell,'tx'|'ty'>,z:number,available:Map<string,ImageBitmap>|Map<string,File>){
+    for(let i=1;i<=z-3;i++){
+      const key=id(z-i,cell.tx>>i,cell.ty>>i);
+      if(available.has(key))return {key,scale:2**i};
+    }
+  }
+  function prepare(w:Window){
+    queue=[];keep.clear();
+    loaded=errors=0;
+    for(const cell of w.cells){
+      const key=!photos||photos.files.has(cell.key)?cell.key:parent(cell,w.zoom,photos.files)?.key;
+      if(!key||keep.has(key))continue;
+      keep.add(key);
+      const tile=cache.get(key);
+      if(tile){cache.delete(key);cache.set(key,tile);}
+      else if(!pending.has(key)||pending.get(key)!.signal.aborted)queue.push({key,url:cell.url});
+    }
+    // Preserve in-flight columns on a one-tile pan. Cancel anything that
+    // cannot be used in the new frame without waiting on the old fetch.
+    for(const [key,ctrl] of pending)if(!keep.has(key))ctrl.abort();
+    dirty=visible!==w.key&&cache.size>0;
+  }
+
+  function publish(w:Window,time:number,maxSize:number){
+    let side=256;
+    loaded=fallback=0;
+    const tiles=w.cells.map(cell=>{
+      const direct=cache.get(cell.key);
+      const ancestor=direct?undefined:parent(cell,w.zoom,cache);
+      const image=ancestor?cache.get(ancestor.key):direct;
+      if(image){
+        if(!loaded&&!fallback)resolution=Math.min(maxSize,w.side*image.width/(ancestor?.scale??1));
+        if(ancestor)fallback++;else loaded++;
+        side=Math.max(side,image.width);
+      }
+      return {cell,image,scale:ancestor?.scale??1};
+    });
+    dirty=false;
+    if(!loaded&&!fallback)return;
+    const width=Math.min(side*w.side,maxSize);
+    if(!ctx||pixelWidth!==width){
+      const image=document.createElement('canvas');
+      image.width=image.height=width;
+      ctx=image.getContext('2d')!;
+      const map=new CanvasTexture(image);
+      map.flipY=false;
+      map.premultiplyAlpha=true;
+      map.anisotropy=4;
+      uniforms.satelliteMap.value?.dispose();
+      uniforms.satelliteMap.value=map;
+      pixelWidth=width;
+    }
+    const size=width/w.side;
+    ctx.clearRect(0,0,width,width);
+    for(const {cell,image,scale} of tiles){
+      if(!image)continue;
+      const source=image.width/scale;
+      ctx.drawImage(image,(cell.tx%scale)*source,(cell.ty%scale)*source,source,source,
+        cell.x*size,cell.y*size,size,size);
+    }
+    const n=2**w.zoom;
+    uniforms.satelliteMap.value!.needsUpdate=true;
+    uniforms.satelliteFrame.value.set((w.west+w.side/2)/n,(w.north+w.side/2)/n,n/w.side,1);
+    visible=w.key;
+    revision++;
+    nextUpload=time+(photos?260:160);
+  }
+
+  // Subtract the patch origin in binary64. A float longitude near ±180°
+  // otherwise quantises a few-centimetre orthophoto in metre-wide strips.
+  function anchor(lat:number,lon:number){
+    const frame=uniforms.satelliteFrame.value;
+    if(!frame.w)return;
+    const phi=lat*Math.PI/180,lambda=lon*Math.PI/180;
+    const c=Math.cos(phi),s=Math.sin(phi),cl=Math.cos(lambda),sl=Math.sin(lambda);
+    const e=1-WGS84.e2*s*s,N=WGS84.a/Math.sqrt(e),M=N*(1-WGS84.e2)/e;
+    const dx=(wrapLongitude(lon)+180)/360-frame.x,k=frame.z/(2*Math.PI*c);
+    uniforms.satelliteAnchor.value.set((dx-Math.round(dx))*frame.z,(mercatorY(phi)-frame.y)*frame.z,k/N,k/M);
+    uniforms.satelliteCurve.value.set(Math.tan(phi)/N,1/N,1/M,N/(k*resolution));
+    uniforms.satelliteAxes.value.set(-sl,cl,0,c*cl,c*sl,s,s*cl,s*sl,-c);
+  }
+
+  function update(lat:number,lon:number,widthM:number,maxSize=4096){
+    if(!online&&!photos)return;
+    const time=now();
+    if(lat!==previousLat||lon!==previousLon||widthM!==previousWidth){
+      const next=globeWindow(lat,lon,widthM,photos,wanted??undefined);
+      previousLat=lat;previousLon=lon;previousWidth=widthM;
+      if(next?.key!==wanted?.key){
+        wanted=next;
+        waiting=!!next;
+        dirty=false;loaded=errors=fallback=0;
+        if(next){
+          prepare(next);
+          due=time+(photos?0:visible?100:340);
+        }else{
+          keep.clear();queue=[];
+          for(const ctrl of pending.values())ctrl.abort();
+        }
+      }
+    }
+    const w=wanted;
+    if(!w){
+      uniforms.satelliteFrame.value.w=0;
+      visible='';
+      return;
+    }
+    if(maxWidth!==maxSize){
+      maxWidth=maxSize;
+      if(visible===w.key){dirty=true;nextUpload=0;}
+    }
+    if(online&&!waiting&&errors&&time>=retry&&!pending.size&&!queue.length)prepare(w);
+    if(waiting&&time>=due)waiting=false;
+    if(!waiting)while(queue.length&&pending.size<2&&!pending.has(queue[0].key))void fetchCell(queue.shift()!);
+    if(dirty&&(time>=nextUpload||(!queue.length&&!pending.size)))publish(w,time,maxSize);
+    anchor(lat,lon);
+  }
+
+  function status(){
+    const mode:'world'|'local'|'off'=online?'world':photos?'local':'off';
+    return {online,local:!!photos,mode,active:online||!!photos,files:photos?.files.size??0,
+      minZoom:photos?.levels.at(-1)??(online?3:0),maxZoom:photos?.levels[0]??(online?14:0),
+      metresPerPixel:loaded||fallback?uniforms.satelliteCurve.value.w:0,
+      loading:!!(wanted&&(waiting||pending.size||queue.length||dirty)),loaded,fallback,pixelWidth,
+      total:wanted?.cells.length??0,zoom:wanted?.zoom??0,errors,cached:cache.size,revision,
+      source:photos?'Orthophotos XYZ locales':online?'Sentinel-2 cloudless 2016':'NASA · NOAA · Natural Earth',
+      credit:photos?'Orthophotos XYZ locales · droits du fournisseur':online?globeDetailCredit:''};
+  }
+  return {uniforms,update,toggle,local,status};
+}
+
+const service=createGlobeStream();
+export const setGlobeDetailOnline=service.toggle;
+export const setGlobeDetailLocal=service.local;
+export const globeDetailStatus=()=>({...service.status(),marble:marble.status()});
+export function updateGlobeDetail(lat:number,lon:number,widthM:number,maxSize=4096){
+  marble.update(lat,lon,widthM,maxSize);
+  service.update(lat,lon,widthM,maxSize);
+}
+export const satelliteUniforms={...service.uniforms,...marble.uniforms};
+
+// UV starts in the south-west, WMTS in the north-west. Fade the border
+// before the atlas ends and keep unavailable pixels fully transparent.
+export const satelliteShader=`
+${marbleShader}
+uniform sampler2D satelliteMap;
+uniform vec4 satelliteFrame,satelliteAnchor,satelliteCurve;
+uniform mat3 satelliteAxes;
+vec4 satelliteRead(vec2 p) {
+  float edge=max(abs(p.x),abs(p.y));
+  if(edge>=.5)return vec4(0.);
+  vec4 tile=texture2D(satelliteMap,p+.5);
+  return vec4(tile.rgb/max(tile.a,.001),tile.a*(1.-smoothstep(.44,.50,edge)));
+}
+vec4 satellitePatch(vec2 uv) {
+  if(satelliteFrame.w<.5||abs(uv.y-.5)>.47250627)return vec4(0.);
+  float phi=(uv.y-.5)*3.14159265359;
+  float y=.5-log(tan(.7853981634+.5*phi))*.15915494309;
+  vec2 p=vec2(uv.x,y)-satelliteFrame.xy;
+  p.x-=floor(p.x+.5);
+  return satelliteRead(p*satelliteFrame.z);
+}
+// East/up/south metres about the player's WGS84 normal. A second-order
+// Mercator expansion accounts for altitude and convergence toward the pole.
+vec4 satelliteNear(vec2 uv,vec3 localPoint) {
+  vec2 metres=localPoint.xz;
+  float extent=length(metres);
+  if(extent>18000.||extent*abs(satelliteCurve.x)>.008)return satellitePatch(uv);
+  vec2 delta=metres*(1.-localPoint.y*satelliteCurve.yz);
+  delta+=satelliteCurve.x*vec2(-metres.x*metres.y,.5*(metres.x*metres.x-metres.y*metres.y));
+  return satelliteRead(satelliteAnchor.xy+delta*satelliteAnchor.zw);
+}`;

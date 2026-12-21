@@ -9,7 +9,10 @@ export default defineConfig(async () => {
   const paths = desktopBuildPaths();
   await assertDesktopOutputSafety(paths);
   return {
-  define: { "process.env.NEXT_PUBLIC_YAUTJA_BUILD_ID": JSON.stringify(gameBuildIdentity()) },
+  define: {
+    "process.env.NEXT_PUBLIC_YAUTJA_BUILD_ID": JSON.stringify(gameBuildIdentity()),
+    "process.env.NEXT_PUBLIC_YAUTJA_SPEE": JSON.stringify(process.env.NEXT_PUBLIC_YAUTJA_SPEE === "1" ? "1" : "0"),
+  },
   root: path("./"),
   publicDir: path("../public"),
   plugins: [react()],

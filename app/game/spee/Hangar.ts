@@ -1,0 +1,302 @@
+import * as T from 'three';
+import { earthSampling } from './earthSampling';
+import { START_JD, sunPosition } from './physics';
+import { Panels } from './models';
+import { Carrier } from './Carrier';
+
+// The outboard lanes are reserved for the docking arms. A pilot can enter
+// the central aisle only from the ramp foot, never through a wing or nose.
+export function hangarBlocked(x: number, z: number) {
+  if (Math.abs(x) > 10 || z > 19 || z < -11) return true;
+  if (Math.abs(Math.abs(x) - 2.7) < .96 && Math.abs(z - 17.4) < .83) return true;
+  return z < 7 && z > -7.5 && Math.abs(x) < 5.2 && (z < .64 || Math.abs(x) > .83);
+}
+
+export function hangarFloor(x: number, z: number) {
+  return Math.abs(x) <= .83 && z >= .64 ? T.MathUtils.clamp((7 - z) / 3, 0, 1) : 0;
+}
+
+const steel = 0x455665, bronze = 0xa97b59, blue = 0x7de9ff, gold = 0xffb565;
+const iron = 0x263645, charcoal = 0x14202b;
+
+// All dimensions are local to the berth. Its braces, deck, floor lamps
+// and launch aperture are fixed fixtures and share two draw calls.
+function berth() {
+  const b = new Panels();
+  b.box(charcoal, 0, -.2, 4, 28, .3, 35);
+  for (let i = -4; i <= 4; i++) {
+    for (let j = -4; j <= 6; j++) {
+      const x = i * 3, z = 3*j + .5;
+      b.box(!i ? 0x415565 : i%2 ? 0x30414d : 0x354956, x, -.053, z, 2.96, .105, 2.94);
+      for (const s of [-1, 1]) b.box(iron, x + s*1.35, 0, z, .065, .012, 2.38);
+    }
+  }
+  for (const [radius, thickness, color] of [[6.5, .15, bronze], [6.8, .045, blue], [5.8, .07, charcoal], [4.5, .04, steel]]) {
+    b.add(new T.RingGeometry(radius, radius + thickness, 64).rotateX(-Math.PI/2), color, 0, .009, 0, color === blue);
+  }
+  for(let i=0;i<80;i++) {
+    const a=2*Math.PI*i/80;
+    const length=i%5===0?.34:.145;
+    b.beam(i%5===0?gold:steel,[6.94*Math.sin(a),.019,6.94*Math.cos(a)],
+      [(6.94+length)*Math.sin(a),.019,(6.94+length)*Math.cos(a)],.036,i%5===0);
+  }
+  for (const s of [-1, 1]) {
+    const x = 12.5*s;
+    b.box(iron, x, 6, 4, .45, 13, 36);
+    b.box(charcoal, x*.92, 1, 4, 1.8, 2, 35);
+    b.box(bronze, x*.88, 2.05, 4, .28, .13, 35);
+    b.box(steel, x*.88, 4.8, 4, 3.2, .5, 35);
+    b.box(gold, x*.75, 4.76, 4, .07, .13, 35, true);
+    b.box(charcoal, x*.83, 4.43, 4, 1.65, .25, 35);
+    b.box(iron, 1.59*s, .012, 13, .39, .012, 12.4);
+    b.box(blue, 1.59*s, .021, 13, .04, .009, 12.4, true);
+    b.box(bronze, 5.17*s, .015, 0, .15, .018, 14.7);
+    b.box(blue, 5.41*s, .016, 0, .044, .014, 14.7, true);
+    for(let i=0;i<6;i++) {
+      const z=15.8-i*4.68;
+      b.box(charcoal,s*8,.016,z,2.1,.018,1.36);
+      for(let j=0;j<10;j++) b.box(steel,s*8,.027,z-.58+j*.127,1.96,.008,.072);
+      b.box(gold,s*6.66,.018,z,.078,.016,1.15,true);
+      for(let j=0;j<5;j++) b.beam(bronze,[s*4,.014,z-.44+j*.18],[s*4.35,.014,z-.34+j*.18],.05);
+    }
+    // Pressure lines and suspended gantry rails stay beyond the walkable lanes.
+    for(let j=0;j<4;j++) {
+      b.add(new T.CylinderGeometry(.13,.13,32,12).rotateX(Math.PI/2),j===1?bronze:steel,s*10.33,2.34+.31*j,4);
+      b.box(j%2?iron:charcoal,s*(2.9+j*.27),11.04,4,.21,.4,32);
+    }
+    for (let i = 0; i < 10; i++) {
+      const z = i * 3.6 - 12;
+      b.box(steel, s*11.6, 5.75, z, .85, 11.5, .68);
+      b.beam(steel, [s*10.5, 2, z], [s*11.55, 6.7, z], .73);
+      b.beam(bronze, [s*11.52, 5.8, z], [s*6, 11.5, z], .85);
+      b.beam(blue, [s*10.4, 6.28, z], [s*7.26, 9.56, z], .1, true);
+      b.box(iron, s*10.91, 6, z, 1.68, .59, 1.11);
+      b.box(steel, s*6, 11.38, z, 1.05, 1, 1.06);
+      b.beam(steel, [s*5.87, 11.63, z], [0, 11.63, z], .61);
+      b.box(blue, 5*s, 11.2, z, 2.83, .1, .2, true);
+      b.box(i % 2 ? charcoal : iron, s*11.58, 2.7, z + 1.8, 1.6, 1.6, 2.4);
+      b.box(gold, 10.74*s, 2.96, z + 1.8, .08, .08, .84, true);
+      b.box(charcoal, s*10.31, 2.8, z, .43,1.54,.21);
+      b.box(bronze,s*10.04,2.7,z,.14,.56,.18);
+      b.beam(iron,[s*9.38,4.4,z],[s*10.45,3.54,z],.24);
+      b.box(iron,s*10.6,1.04,z+1.79,.24,1.6,3.36);
+      b.box(steel,s*10.45,1.04,z+1.79,.09,1.41,2.98);
+      for(let j=0;j<7;j++) b.box(charcoal,s*10.37,.54+j*.16,z+1.79,.08,.096,2.68);
+      b.box(blue,s*10.29,1.81,z+1.79,.08,.066,1.98,true);
+      b.box(iron,s*2.7,10.64,z,.46,.54,1.11);
+      b.box(blue,s*2.7,10.36,z,.28,.05,.79,true);
+      for (let j = 0; j < 5; j++) b.box(charcoal, s*7, .003, z + j*.2, 1.02, .014, .093);
+    }
+    for (let z = 8; z < 19; z += 1.8) {
+      b.beam(blue, [.05*s, .025, z], [.48*s, .025, z + .3], .034, true);
+      b.box(bronze, 2*s, .012, z, .38, .013, .11);
+    }
+    b.box(iron, s*6, 4, 20.86, 11.93, 8, .48);
+    b.box(charcoal, s*.89, 1.65, 20.55, 1.72, 3.3, .25);
+    b.beam(bronze, [s*1.8, 0, 20.39], [s*1.8, 3.3, 20.39], .34);
+    b.box(blue, s*1.8, 1.68, 20.17, .08, 3.32, .03, true);
+    for (let j = 0; j < 3; j++) {
+      const y = 4.1 + j*.55;
+      b.beam(bronze, [s*.07, y, 20.49], [s*(j+1)*.52, y + .84, 20.49], .18);
+      b.beam(gold, [s*.07, y, 20.37], [s*(j+1)*.52, y + .84, 20.37], .06, true);
+    }
+    for (let j = 0; j < 3; j++) {
+      b.box(steel, s*(3.52 + j*3.1), 4, 20.41, .32, 8, .48);
+      b.box(bronze, s*(3.52 + j*3.1), 2.6, 20.12, .43, .32, .29);
+    }
+    // De-brief stations flank the return path without blocking the spawn.
+    b.box(steel, s*2.7, .69, 17.4, .98, 1.38, .84);
+    b.box(charcoal, s*2.7, 1.45, 17.4, 1.21, .22, .96);
+    b.box(iron, s*2.7, 1.57, 17.4, .99, .035, .76);
+    for (let j = -2; j < 3; j++) {
+      b.box(j === -1 ? gold : blue, s*(2.7 - .08*j), 1.591, 17.4 + j*.122, .5 + .11*j, .012, .04, true);
+      b.box(charcoal, s*2.7, .74 + j*.12, 16.97, .68, .07, .061);
+    }
+    b.box(blue, s*2.7, 1.34, 16.91, .82, .065, .061, true);
+    b.box(bronze, s*9.67, 5.9, -12.64, 3.7, 11.8, .74);
+    b.box(blue, s*7.82, 5.7, -12.18, .16, 11.4, .13, true);
+    b.beam(steel, [s*7.62, 7.7, -12], [s*4, 10.67, -12], 1.13);
+    b.beam(blue, [s*7.55, 7.5, -11.4], [s*4, 10.38, -11.4], .13, true);
+  }
+  b.box(iron, 0, 12.16, 4, 27, .45, 36);
+  b.box(iron, 0, .41, -12.55, 23, .79, .67);
+  b.box(gold, 0, .89, -12.47, 21, .06, .48, true);
+  b.box(iron, 0, 10.91, 20.82, 25, 6, .54);
+  b.box(bronze, 0, 3.36, 20.42, 3.94, .36, .34);
+  b.box(blue, 0, 3.36, 20.19, 3.65, .072, .029, true);
+  const room=b.build('clan-ship-berth');
+  const metal=(room.children[0] as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>).material;
+  metal.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 bay;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n bay=position;');
+    shader.fragmentShader='varying vec3 bay;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      float pool=.5+.5*cos(bay.z*1.74533+2.);
+      float lane=abs(abs(bay.x)-1.59);
+      float hatch=abs(abs(bay.x)-5.41);
+      float deck=1.-smoothstep(.06,.32,bay.y);
+      diffuseColor.rgb*=.45+.22*pool+.35*(1.-smoothstep(0.,8.,abs(bay.x)));
+      float glow=exp(-lane*4.)*step(6.7,bay.z)+exp(-hatch*3.)*step(abs(bay.z),7.);
+      diffuseColor.rgb+=deck*vec3(.012,.19,.24)*glow;
+    `);
+  };
+  metal.roughness=.37;
+  return room;
+}
+
+// The skid shoes run from |x|=1.75 to 2.59 m. The outer chocks move
+// inward only after touchdown, then hold the shoe beneath a short lip.
+function chocks(side:number){
+  const b=new Panels();
+  for(const z of [-2.32,2.82]){
+    b.box(iron,side*2.85,.115,z,.51,.23,1.14);
+    b.box(bronze,side*2.67,.253,z,.45,.071,1.01);
+    b.box(blue,side*2.76,.295,z,.066,.023,.82,true);
+    for(const d of [-.38,.38]){
+      b.box(steel,side*2.97,.2,z+d,.23,.12,.17);
+      b.add(new T.CylinderGeometry(.053,.053,.08,8),charcoal,side*2.97,.26,z+d);
+    }
+  }
+  return b.build('skid-chocks-'+side);
+}
+
+function stars() {
+  const coords: number[] = [];
+  for (let i = 0; i < 700; i++) {
+    const x = Math.sin(i*26.44 + 17)*9627, y = Math.cos(i*15.51)*502;
+    coords.push(151*(x - Math.floor(x) - .5), 76*(y - Math.floor(y)) - 4, -113);
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(coords, 3));
+  const field=new T.Points(geo,new T.PointsMaterial({size:1.3,sizeAttenuation:false,color:0xc3e5ff,depthWrite:false}));
+  field.renderOrder=-2;
+  return field;
+}
+
+export class Hangar {
+  readonly root = new T.Group();
+  private carrier?:Carrier;
+  private locks=[chocks(-1),chocks(1)];
+  private lamp = new T.PointLight(0xff9a5d, 25, 9);
+  private solar=new T.Vector3();
+  private shadow=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({
+    color:0x060a0c,transparent:true,opacity:.63,depthWrite:false,
+  }));
+  private lights=new T.Group();
+  private structure=berth();
+  private sky=new T.Group();
+  private axes=new T.Matrix3();
+  private drift={value:0};
+  constructor(scene: T.Scene,maps:{day:T.Texture;night:T.Texture;noise:T.Texture}) {
+    // At 408 km the Earth's limb spans about 140 degrees. The scaled sphere
+    // follows the eye, so walking on the deck introduces no local parallax.
+    const scale=180/(6371+408);
+    const planet=new T.Mesh(new T.SphereGeometry(6371*scale,144,96),new T.ShaderMaterial({
+      uniforms:{
+        dayMap:{value:maps.day},nightMap:{value:maps.night},noiseMap:{value:maps.noise},
+        axes:{value:this.axes},sun:{value:this.solar},cloudOffset:this.drift,
+      },
+      vertexShader:`
+        varying vec3 n,view;
+        void main(){
+          n=normal;
+          vec4 pos=modelMatrix*vec4(position,1.);
+          view=cameraPosition-pos.xyz;
+          gl_Position=projectionMatrix*viewMatrix*pos;
+          gl_Position.z=.99996*gl_Position.w;
+        }
+      `,
+      fragmentShader:`
+        uniform sampler2D dayMap,nightMap,noiseMap;
+        uniform mat3 axes;
+        uniform vec3 sun;
+        uniform float cloudOffset;
+        const float PI=3.14159265359;
+        varying vec3 n,view;
+        ${earthSampling}
+        void main(){
+          vec3 local=normalize(n);
+          vec3 dir=normalize(axes*vec3(local.x,dot(local,vec3(0.,.90097,.43382)),dot(local,vec3(0.,.43382,-.90097))));
+          vec2 uv=vec2(.5+atan(dir.y,dir.x)/(2.*PI),.5+asin(clamp(dir.z,-1.,1.))/PI);
+          float angle=dot(dir,sun);
+          float lit=smoothstep(-.13,.14,angle);
+          float cover=clouds(uv);
+          vec3 day=earthSample(dayMap,uv);
+          float ocean=smoothstep(.01,.14,day.b-day.r);
+          day=mix(day,day*vec3(.18,.50,.64)+vec3(.003,.018,.062),ocean);
+          vec3 cloud=mix(day,vec3(.88,.94,1.),cover);
+          vec3 city=earthSample(nightMap,uv)*vec3(1.,.72,.45)*(1.-cover*.82);
+          vec3 col=mix(vec3(.002,.006,.02)+city,cloud*(.28+.86*sqrt(max(angle,0.))),lit);
+          float rim=pow(clamp(1.-dot(local,normalize(view)),0.,1.),4.);
+          vec3 haze=mix(vec3(.008,.048,.125),vec3(.20,.52,.97),lit);
+          gl_FragColor=vec4(col+haze*rim+vec3(1.,.32,.08)*exp(-abs(angle)*16.)*(.06+rim),1.);
+          #include <colorspace_fragment>
+        }
+      `,
+    }));
+    planet.renderOrder=-1;
+    planet.position.set(0,-162,-78);
+    planet.onBeforeRender=(_renderer,_scene,camera)=>{
+      planet.position.set(0,-162,-78).setLength(180).add(camera.position);
+      planet.updateMatrixWorld(true);
+    };
+    const skylight = new T.HemisphereLight(0xc9dfff, 0x737289, 1.36);
+    const rim = new T.DirectionalLight(0x9fe0ff, 2.7);
+    rim.position.set(6, 9, -8);
+    const fill = new T.DirectionalLight(0xffd0a6, 1.7);
+    fill.position.set(-5, 4, 9);
+    this.lamp.position.set(0, 2.9, 3.69);
+    const pad = new T.PointLight(0x6ef6ff, 33, 11);
+    pad.position.set(0, 4, 10);
+    this.shadow.rotation.x=-Math.PI/2;
+    this.shadow.position.y=.017;
+    this.shadow.scale.set(4.78,4.89,1);
+    this.sky.add(stars(),planet);
+    this.lights.add(skylight,rim,fill,this.lamp,pad);
+    this.structure.add(...this.locks);
+    this.root.add(this.structure,this.sky,this.shadow,this.lights);
+    scene.add(this.root);
+  }
+
+  /** Streaming the full orbital background through the open bay is optional
+   * for isolated room previews. The shadow must stay on the flight deck. */
+  departure(z:number,opacity:number,outside:boolean,clamps=1) {
+    if(!outside&&!this.carrier){
+      this.carrier=new Carrier();
+      this.root.add(this.carrier.root);
+    }
+    if(this.carrier)this.carrier.root.visible=!outside;
+    this.locks[0].position.x=-.83*(1-clamps);
+    this.locks[1].position.x=.83*(1-clamps);
+    this.sky.visible=false;
+    this.structure.visible=!outside;
+    this.shadow.visible=!outside&&opacity>0;
+    this.shadow.position.z=z;
+    this.shadow.material.opacity=.63*opacity;
+  }
+
+  update(time:number,jd:number,point:{lat:number;lon:number},landing=false,thrust=.14) {
+    if(this.carrier?.root.visible)this.carrier.update(time,thrust,landing);
+    const {x,y,z}=sunPosition(jd);
+    this.solar.set(x,y,z);
+    this.drift.value=((jd-START_JD)%15)/15;
+    // The deck looks east. Its starboard (+X) points south.
+    const lat=point.lat*Math.PI/180,lon=point.lon*Math.PI/180;
+    const c=Math.cos(lat),s=Math.sin(lat),u=Math.cos(lon),v=Math.sin(lon);
+    this.axes.set(s*u,c*u,-v, s*v,c*v,u, -c,s,0);
+    this.lamp.intensity = 25 + 2.4*Math.sin(time * 2.3);
+  }
+
+  dispose() {
+    this.carrier?.dispose();
+    this.carrier=undefined;
+    this.root.removeFromParent();
+    this.root.traverse(object => {
+      if (object instanceof T.Mesh || object instanceof T.Points) {
+        object.geometry.dispose();
+        object.material.dispose();
+      }
+    });
+    this.root.clear();
+  }
+}

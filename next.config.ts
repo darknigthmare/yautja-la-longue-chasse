@@ -4,7 +4,10 @@ import { nativeAssetDestinationV1, readNativeAssetOriginV1 } from "./scripts/nat
 const nextConfig: NextConfig = {
   // Reduce Webpack string/buffer retention on the bounded production builder.
   experimental: { webpackMemoryOptimizations: true },
-  env: { NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity() },
+  env: {
+    NEXT_PUBLIC_YAUTJA_BUILD_ID: gameBuildIdentity(),
+    NEXT_PUBLIC_YAUTJA_SPEE: process.env.NEXT_PUBLIC_YAUTJA_SPEE === "1" ? "1" : "0",
+  },
   // Independent local QA servers keep the compiled production build untouched.
   distDir: process.env.YAUTJA_NEXT_DIST_DIR || '.next',
   async rewrites() {
