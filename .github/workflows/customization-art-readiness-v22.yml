@@ -33,4 +33,4 @@ jobs:
       - name: TypeScript validation
         run: npm run typecheck
       - name: Lint updated UI, index and source model
-        run: npx eslint app/game/systems/customizationAssetQueueV22.ts app/dev/customization-production-v22.tsx app/dev/lore-inventory.tsx
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/systems/customizationAssetQueueV22.ts app/dev/customization-production-v22.tsx app/dev/lore-inventory.tsx

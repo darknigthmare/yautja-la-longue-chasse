@@ -647,7 +647,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: |
           mkdir -p outputs/life-paths-v10
-          node node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/save.ts \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/save.ts \
             app/game/WarpEpochsPanelV165.tsx app/game/WarpPrototypeSearchSceneV10.tsx \
             app/game/systems/warpEpochsV165.ts app/game/systems/warpPrototypeLeadCampaignV9.ts \
             app/game/systems/warpPrototypeSearchCampaignV10.ts app/game/systems/warpPrototypeSearchV10.ts \

@@ -69,7 +69,7 @@ jobs:
         run: npm run typecheck
       - name: Lint the Pit and masked prologue code
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/PitCanvas.tsx app/game/PitExperienceV79.tsx app/game/PitMasksBrokenPrologue.tsx
           app/game/PitBonusTrialPanelV1.tsx app/game/PitHonorsPanel.tsx app/game/PitHonorDetail.tsx
           app/game/systems/pitMasksBrokenPrologue.ts app/game/systems/pitBonusTrialV1.ts

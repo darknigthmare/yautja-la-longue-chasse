@@ -142,7 +142,7 @@ jobs:
           tests/planet-material-v101.test.mjs
       - name: Lint new planet modules
         run: >-
-          npx eslint
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js
           app/game/systems/clanWarPlanetStrategyV114.ts
           app/game/planetModularExportV124.ts
           app/game/planetRegionKitRasterV128.ts

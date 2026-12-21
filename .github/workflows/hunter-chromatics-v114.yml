@@ -232,4 +232,4 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run typecheck
       - run: node --test tests/save-storage-status.test.mjs
-      - run: npx eslint app/game/hunterChromaticsV113.ts app/game/hunterChromaticCanvasV113.ts app/game/systems/hunterChromaticPersistenceV116.ts app/game/HunterChromaticForgeV113.tsx app/game/ChromaticSurfaceV113.tsx app/game/HomeworldModularHunter.tsx app/game/GameClient.tsx app/game/HuntCanvas.tsx app/game/HomeworldHub.tsx
+      - run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/hunterChromaticsV113.ts app/game/hunterChromaticCanvasV113.ts app/game/systems/hunterChromaticPersistenceV116.ts app/game/HunterChromaticForgeV113.tsx app/game/ChromaticSurfaceV113.tsx app/game/HomeworldModularHunter.tsx app/game/GameClient.tsx app/game/HuntCanvas.tsx app/game/HomeworldHub.tsx

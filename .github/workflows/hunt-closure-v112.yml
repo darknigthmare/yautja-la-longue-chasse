@@ -160,7 +160,7 @@ jobs:
       - name: Lint changed hunting controls and inherited planet consumers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/ConservationPanelV112.tsx app/game/HuntFieldGuideV112.tsx
           app/game/HuntCanvas.tsx app/game/GameClient.tsx app/game/useMenuGamepad.ts
           app/game/HuntRitesMenuV77.tsx app/game/systems/huntRitesRuntimeV77.ts app/game/systems/ritesOfHuntV77.ts
@@ -380,7 +380,7 @@ jobs:
       - name: Materialize current V19 sector bindings without rewriting the historical index
         run: node scripts/materialize-asset-raccords-20261120.mjs hunt-runtime
       - name: Strict lint of the full GameClient browser recipe
-        run: node node_modules/eslint/bin/eslint.js --max-warnings=0 scripts/qa-skinning-canopy-durable-browser-20261109.mjs tests/browser/skinning-canopy-durable-20261109.fixture.jsx
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0 scripts/qa-skinning-canopy-durable-browser-20261109.mjs tests/browser/skinning-canopy-durable-20261109.fixture.jsx
       - name: Play field work, durable reloads, extraction, workshop and canopy
         run: node scripts/qa-skinning-canopy-durable-browser-20261109.mjs
       - name: Preserve the actual browser report and original captures

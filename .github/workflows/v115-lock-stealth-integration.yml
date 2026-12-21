@@ -53,8 +53,8 @@ jobs:
             tests/clan-war-rts-squads-v133.test.mjs \
             tests/clan-war-rts-rally-v134.test.mjs \
             tests/clan-war-council-v146.test.mjs
-      - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v146.json
-      - run: npx --no-install eslint app/game/ClanWarOperationsV115.tsx scripts/qa-stealth-reconciliation-browser.mjs
+      - run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v146.json
+      - run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx scripts/qa-stealth-reconciliation-browser.mjs
       - name: Fetch PR57 trees for source-verified test archives
         run: git fetch --no-tags --depth=1 --filter=blob:none origin f25cd7a33e04f789e7c6df231ccad9116a50b38c
       - name: Install Chromium
