@@ -1,5 +1,5 @@
 import * as T from 'three';
-import catalogue from '../../../public/game/spee/earth/stars.json' with {type:'json'};
+import catalogue from './data/stars.json' with {type:'json'};
 import type { Site } from './geo';
 import type { Geology } from './geology';
 import { BODY, J2000, position, rotation } from './solar';

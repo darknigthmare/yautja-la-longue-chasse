@@ -4,7 +4,7 @@ import { WGS84 } from './geo';
 import { bodyRaster,demIterations,hasBodyDEM } from './bodyDEM';
 import { earthAsset } from './Orbit';
 import type { SolarBody } from './solar';
-import manifest from '../../../public/game/spee/solar/manifest.json' with { type: 'json' };
+import manifest from './data/solarManifest.json' with { type: 'json' };
 
 const palette: Record<string,string> = {
   sun:'#ffcf73', mercury:'#c8b6a4', venus:'#ffd18b', earth:'#54e4ff', mars:'#ff8a62',
