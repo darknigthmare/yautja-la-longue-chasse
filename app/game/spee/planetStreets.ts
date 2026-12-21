@@ -2,7 +2,7 @@ import {advanceGeo} from './planetGeodesy.ts';
 import {streamedRegions,type Survey} from './planetObstacles.ts';
 import {readVectorTile,vectorCell,vectorLimit,vectorTileName} from './planetVector.ts';
 
-const side=16384;
+const side=16384,limit=9,cacheLimit=3;
 type Position={lat:number;lon:number;agl:number;speed:number;course?:number;onFoot:boolean;landing:boolean;auto:boolean;target:{lat:number;lon:number}|null};
 type Request={key:string;x:number;y:number};
 const endpoint='https://tiles.openfreemap.org/planet';
@@ -81,10 +81,21 @@ export class StreetStream {
   private pattern='';
   private focus='';
   private queue:Request[]=[];
+  // One retired column of the 3×3 window, outside collision ownership.
+  // The decoder caps each survey at 12,000 building and 4,000 road points.
+  private readonly retired=new Map<string,Survey>();
+  private readonly totals={requested:0,committed:0,evicted:0,aborted:0,reused:0};
   private fresh=false;
   private wake=0;
   private failures=0;
   private unavailable=false;
+
+  get metrics(){
+    const queued=this.queue.filter(t=>!this.failed.has(t.key)&&!this.active.has(t.key)&&
+      !this.waiting.has(t.key)&&!streamedRegions.has(t.key)).length;
+    return {...this.totals,waiting:this.waiting.size,queued,limit,active:this.active.size,
+      cached:this.retired.size,cacheLimit,resident:streamedRegions.size};
+  }
 
   status(){
     return {mode:this.mode,files:this.files.size,loaded:streamedRegions.size,loading:this.active.size,
@@ -93,6 +104,7 @@ export class StreetStream {
   select(files:'world'|ArrayLike<File>|null){
     const indexed=files&&files!=='world'?streetFiles(files):new Map<string,File>();
     for(const a of this.active.values())a.abort();
+    this.retired.clear();
     this.files=indexed;
     this.mode=files==='world'?'world':files?'local':'off';
     this.active.clear();this.waiting.clear();this.failed.clear();
@@ -100,13 +112,15 @@ export class StreetStream {
     this.failures=0;this.wake=0;this.unavailable=false;
   }
   close(){
-    this.select(null);streamedRegions.clear();this.fresh=false;
+    this.select(null);this.totals.evicted+=streamedRegions.size;streamedRegions.clear();this.fresh=false;
   }
 
   private async load(item:Request){
     const {x,y,key}=item;
     const c=new AbortController();
     this.active.set(key,c);
+    this.totals.requested++;
+    c.signal.addEventListener('abort',()=>{this.totals.aborted++;},{once:true});
     const timer=setTimeout(()=>c.abort(),12000);
     try{
       const file=this.files.get(key);
@@ -141,6 +155,7 @@ export class StreetStream {
     if(f.onFoot||f.landing)return false;
     let changed=false;
     if(this.fresh){
+      this.totals.evicted+=streamedRegions.size;
       changed=streamedRegions.size>0;
       streamedRegions.clear();
       this.fresh=false;
@@ -163,19 +178,36 @@ export class StreetStream {
       // corridor. Keep the nine-tile cap, including across longitude 180°.
       const current=streetWindow(f.lat,f.lon),next=streetWindow(p.lat,p.lon);
       const order=here===ahead?next:target
-        ?[...next.slice(0,1),...current.filter(t=>streamedRegions.has(t.key)).slice(0,2),...next]
-        :[...current.slice(0,1),...next.slice(0,2),...current,...next];
+        ?[...next.slice(0,1),...current.slice(0,1),...current.filter(t=>streamedRegions.has(t.key)).slice(0,2),...next]
+        :[...current.slice(0,1),...next.slice(0,1),...current,...next];
       const unique=new Map(order.map(t=>[t.key,t]));
-      this.queue=Array.from(unique.values()).filter(t=>this.mode==='world'||this.files.has(t.key)).slice(0,9);
+      this.queue=Array.from(unique.values()).filter(t=>this.mode==='world'||this.files.has(t.key)).slice(0,limit);
       const keep=new Set(this.queue.map(t=>t.key));
       for(const [key,c] of this.active)if(!keep.has(key)){c.abort();this.active.delete(key);}
       for(const key of this.waiting.keys())if(!keep.has(key))this.waiting.delete(key);
       for(const key of this.failed)if(!keep.has(key))this.failed.delete(key);
-      for(const key of streamedRegions.keys())if(!keep.has(key)){streamedRegions.delete(key);changed=true;}
+      // Restore cached reads first so the outgoing column cannot evict
+      // the returning one. Publication remains capped at one per frame.
+      for(const key of keep){
+        const cached=this.retired.get(key);
+        if(cached){
+          this.waiting.set(key,cached);
+          this.retired.delete(key);
+          this.totals.reused++;
+        }
+      }
+      for(const [key,data] of streamedRegions)if(!keep.has(key)){
+        streamedRegions.delete(key);
+        this.totals.evicted++;
+        this.retired.set(key,data);
+        if(this.retired.size>cacheLimit)this.retired.delete(this.retired.keys().next().value!);
+        changed=true;
+      }
     }
     const ready=this.queue.find(t=>this.waiting.has(t.key));
     if(ready){
       const {key}=ready;
+      this.totals.committed++;
       streamedRegions.set(key,this.waiting.get(key)!);this.waiting.delete(key);changed=true;
     }
     // A single catalog request. No automatic retries after network failure.

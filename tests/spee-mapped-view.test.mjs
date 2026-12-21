@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const executablePath=[process.env.SPEE_QA_CHROMIUM_PATH,chromium.executablePath()].find(p=>p&&existsSync(p));
 
-test('Moon and Mars · terrain, cockpit and pursuit stay aligned at the surface gate',
+test('Six mapped bodies · terrain, cockpit and pursuit stay aligned at the surface gate',
   {skip:!executablePath&&'Set SPEE_QA_CHROMIUM_PATH for Chromium WebGL.'},async t=>{
   const bundle=await build({stdin:{resolveDir:root,contents:`
     import {World} from './app/game/spee/World';
@@ -67,6 +67,7 @@ test('Moon and Mars · terrain, cockpit and pursuit stay aligned at the surface 
       }
       const mean=4*sum/pixels.length;
       return {old,mean,contrast:Math.sqrt(4*squared/pixels.length-mean*mean),delta,axis,reset:world.renderer.autoClear,
+        terrain:world.relief?.surface.geometry.drawRange.count/3,
         triangles:world.renderer.info.render.triangles,
         url:window.capture?canvas.toDataURL('image/png').split(',')[1]:null};
     }
@@ -88,7 +89,8 @@ test('Moon and Mars · terrain, cockpit and pursuit stay aligned at the surface 
   assert.deepEqual(errors,[]);
   const folder=process.env.SPEE_QA_CAPTURE;
   await page.evaluate(b=>{window.capture=b;},!!folder);
-  for(const id of ['moon','mars']){
+  for(const id of ['moon','mars','mercury','venus','ceres','enceladus']){
+    let approach;
     for(const [name,third,height,phase,polar] of [
       ['orbit',true,105000,'orbit'],['approach',true,48000,'orbit'],['ridge',true,3900,'orbit'],
       ['gate',true,650,'compare'],['canopy',false,650,'compare'],['low',true,36,'local'],
@@ -101,6 +103,8 @@ test('Moon and Mars · terrain, cockpit and pursuit stay aligned at the surface 
       }
       assert.deepEqual(errors,[]);
       assert.ok(result.reset&&result.mean>1&&result.contrast>8&&result.triangles>200,JSON.stringify(result));
+      if(name==='approach')approach=result.terrain;
+      if(name==='ground')assert.ok(approach>0&&approach<.6*result.terrain,'orbital LOD on '+id);
       assert.ok(result.axis<1e-6&&result.delta<.15,JSON.stringify(result));
     }
   }

@@ -1,6 +1,9 @@
 import {satelliteUniforms,updateGlobeDetail} from './globeDetail.ts';
 import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
+import {Visibility} from './Visibility.ts';
+import {VisibilityPass} from './VisibilityPass.ts';
+import {planetStreets} from './planetStreets.ts';
 import {PlanetCity} from './PlanetCity.ts';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
@@ -118,6 +121,8 @@ export class PlanetView {
   private clouds:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>;
   private stars=catalog();
   private actors=new PlanetActors();
+  private readonly visibility=new Visibility();
+  private readonly pass:VisibilityPass;
   private city=new PlanetCity();
   readonly landmarks=new EarthLandmarks();
   private field=new FieldObjects();
@@ -131,6 +136,7 @@ export class PlanetView {
   private offset=0;
 
   constructor(private renderer:T.WebGLRenderer,borrowed?:Orbit['bayMaps']){
+    this.pass=new VisibilityPass(renderer);
     const maps=this.maps=new PlanetMaps(borrowed,renderer.capabilities.maxTextureSize);
     this.ground=new PlanetGround(maps.day,maps.night,maps.shore);
     const uniforms={
@@ -152,7 +158,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -247,7 +253,12 @@ export class PlanetView {
 
   }
 
-  invalidateTerrain(){this.ground.invalidate();}
+  get visibilityStats(){
+    return {gpu:this.pass.stats,cover:this.ground.coverStats,city:this.city.stats,
+      terrain:this.ground.stats,fauna:this.fauna.stats,stream:planetStreets.metrics,view:this.visibility.stats};
+  }
+
+  invalidateTerrain(){this.pass.invalidate();this.ground.invalidate();}
 
   // The planet and its vehicle are the same render objects on both sides
   // of 120 km. Only the distant cartographic sky is faded above 160 km.
@@ -337,13 +348,20 @@ export class PlanetView {
       this.ambient.groundColor.lerp(new T.Color(0x737289),orbital);
       this.ambient.intensity=T.MathUtils.lerp(this.ambient.intensity,1.36,orbital);
     }
-    this.ground.update(frame,this.sun);
-    this.city.update(frame);
-    this.field.update(frame);
-    this.fauna.update(frame,eco);
     const split=agl>750;
+    if(split){
+      c.near=Math.min(500,agl*.018);
+      c.updateProjectionMatrix();
+    }
+    this.visibility.begin(c,this.pass);
+    this.pass.begin(c,!split);
+    this.ground.update(frame,this.sun,frame.time,this.visibility);
+    this.city.update(frame,this.visibility);
+    this.field.update(frame);
+    this.fauna.update(frame,eco,this.visibility);
+    this.visibility.finish();
     this.clouds.visible=u.deferred.value=split&&c.position.y>4500&&agl<110000;
-    if(!split){r.render(this.scene,c);return;}
+    if(!split){r.render(this.scene,c);this.pass.end();return;}
     // Fit the near plane to the terrain while high above it. A second depth
     // range keeps the instruments, pilot and ship precise even at 20,000 km.
     const auto=r.autoClear,reset=r.info.autoReset;
@@ -354,8 +372,6 @@ export class PlanetView {
         r.clearDepth();
         r.info.autoReset=false;
       }
-      c.near=Math.min(500,agl*.018);
-      c.updateProjectionMatrix();
       this.actors.root.visible=false;
       r.render(this.scene,c);
       r.info.autoReset=false;
@@ -381,6 +397,8 @@ export class PlanetView {
   dispose(){
     if(this.pending.signal.aborted)return;
     this.pending.abort();
+    this.visibility.dispose();
+    this.pass.dispose();
     this.actors.dispose();
     this.city.dispose();
     this.landmarks.dispose();

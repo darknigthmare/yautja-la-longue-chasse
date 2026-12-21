@@ -2,6 +2,7 @@ import {GALAXY_SECTOR_REGISTRY,GALAXY_SYSTEM_REGISTRY,type GalaxyBodyType} from 
 import {projectPlanetarySystemV1} from '../systems/planetaryOrbitV1';
 import {interstellarTrafficForV2} from '../systems/interstellarTrafficV2';
 import {AU,type Vec3} from './solar';
+import {generateFrontier,isFrontier} from './frontier';
 
 // The game registry owns identities. Its chart coordinates never become SI
 // distances. The synthetic dynamics below have an explicit, versioned origin.
@@ -23,11 +24,12 @@ export function seedOf(id:string){
 }
 export type StarNode=Readonly<{
   id:string;name:string;kind:GalaxyBodyType;biome:string;summary:string;accent:string;
-  signal:string;hazard:string;environment:string;parentId:string|null;radius:number;mass:number;
+  signal:string;hazard:string;environment:string;temperatureK?:number;parentId:string|null;radius:number;mass:number;
   axis:number;period:number;phase:number;inclination:number;eccentricity:number;tilt:number;spin:number;
 }>;
 type Beacon=Readonly<{id:string;name:string;radius:number;mass:number;color:number}>;
 export type StarSystem=Readonly<{
+  address?:string;centreM?:Readonly<Vec3>;generator?:string;
   id:string;name:string;sector:string;starName:string;starClass:string;summary:string;accent:string;
   bodies:readonly StarNode[];suns:readonly Beacon[];entry:string;
   pilots:readonly Readonly<{id:string;label:string;role:string}>[];
@@ -80,7 +82,19 @@ export const STAR_SYSTEMS:readonly StarSystem[]=Object.freeze(GALAXY_SYSTEM_REGI
     sector:sector.name,accent:s.accent,bodies,suns,entry,pilots:Object.freeze(pilots)});
 }));
 const catalog=new Map(STAR_SYSTEMS.map(s=>[s.id,s]));
-export const starSystem=(id:string)=>catalog.get(id);
+const recent=new Map<string,StarSystem>();
+let current:StarSystem|undefined;
+export const FRONTIER_CACHE_LIMIT=8;
+export function starSystem(id:string):StarSystem|undefined{
+  if(current&&id===current.id)return current;
+  if(!isFrontier(id))return catalog.get(id);
+  const found=recent.get(id);
+  if(found)recent.delete(id);
+  else if(recent.size===FRONTIER_CACHE_LIMIT)recent.delete(recent.keys().next().value!);
+  current=found??generateFrontier(id)!;
+  recent.set(id,current);
+  return current;
+}
 
 // SI coordinates, seconds of active game time. Newton's method converges
 // rapidly for these low eccentricities. The barycentre is the system origin.

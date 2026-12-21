@@ -1,6 +1,8 @@
 import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
-import {STAR_SYSTEMS,starEntryCost,starInfo,starSystem,type StarSystem,type StarAction} from './starflight';
+import {FrontierRoutes} from './FrontierRoutes';
+import {FieldOrders,FieldWarnings} from './FieldOrders';
+import {STAR_SYSTEMS,starLanding,starEntryCost,starInfo,starSystem,type StarSystem,type StarAction} from './starflight';
 import {stellarPositions} from './starCatalog';
 import {chartObject,stationJob,surveyRange} from './galaxyRoutes';
 import {cellCount} from './fieldKit';
@@ -47,13 +49,17 @@ function EarthBook({f,game}:Props){
   const busy=r.trip?.scanned&&r.trip.id!==id;
   const flight=f.planet?.state;
   const orbital=!flight&&f.s.phase==='space';
-  const [replace,setReplace]=useState(false);
+  const [replace,setReplace]=useState<string|null>(null);
+  const start=(order?:string)=>{
+    if(!flight&&!orbital&&f.resumeFlight){setReplace(order??'');return;}
+    game.registerSite(id,order);
+  };
   const known=done||r.trip?.id===id&&r.trip.scanned;
   const locked=!!(flight?.operation||flight?.landing||flight?.recall);
   return <div className={css.split}>
     <div className={css.list}>
       <small>{r.reports.length} / 20 relevés · Indice {r.index} / 100</small>
-      {earthSites.map(s=><button key={s.id} data-earth-site={s.id} aria-pressed={id===s.id} onClick={()=>{choose(s.id);setReplace(false);}}>
+      {earthSites.map(s=><button key={s.id} data-earth-site={s.id} aria-pressed={id===s.id} onClick={()=>{choose(s.id);setReplace(null);}}>
         <b>{index(s.id)}</b>{s.name}<span>{r.reports.some(e=>e.id===s.id)?'✓':s.id===r.trip?.id?'◎':'›'}</span>
       </button>)}
     </div>
@@ -72,16 +78,18 @@ function EarthBook({f,game}:Props){
         <small>{levels[Math.min(4,Math.floor(r.index/20))]} · Sensibilité {site.sensitivity}{r.argos?' · ARGOS actif':''}</small>
       </div>
       {done?<strong>Rapport déposé · {done.seen?'Image transmise':'Passage discret'}</strong>:
-        <button className={base.primary} disabled={!!busy||locked} data-spee-action="earth-trip" onClick={()=>{
-            if(!flight&&!orbital&&f.resumeFlight&&!replace){setReplace(true);return;}
-            game.registerSite(id);
-          }}>
-          {busy?'Rapport en attente de retour':locked?'Termine la manœuvre en cours':flight?flight.onFoot?'Suivre le relevé':'Marquer le point':orbital?'Viser depuis l’orbite':replace?'Confirmer le remplacement du vol enregistré':'Départ en survol'}　↗
+        <button className={base.primary} disabled={!!busy||locked||!!r.trip?.order} data-spee-action="earth-trip" onClick={()=>start()}>
+          {r.trip?.order?'Contrat en cours':busy?'Rapport en attente de retour':locked?'Termine la manœuvre en cours':flight?flight.onFoot?'Suivre le relevé':'Marquer le point':orbital?'Viser depuis l’orbite':'Départ en survol'}　↗
         </button>}
-      {replace&&<p>Ce départ remplace le vol terrestre enregistré. Tu peux reprendre ce vol depuis l’atlas et y marquer la cible.</p>}
-      {r.trip&&<button className={css.cancel} onClick={()=>game.registerSite(0)}>Abandonner le relevé en cours</button>}
+      <FieldOrders r={r} site={id} locked={locked||replace!==null} onSelect={start}/>
+      {replace!==null&&<div className={css.card}>
+        <p>Ce départ remplace le survol enregistré. Tu peux aussi reprendre ce vol depuis l’atlas et y marquer la cible.</p>
+        <button data-spee-action="confirm-trip" onClick={()=>game.registerSite(id,replace||undefined)}>Remplacer le survol</button>
+        <button onClick={()=>setReplace(null)}>Annuler</button>
+      </div>}
+      {r.trip&&<button className={css.cancel} onClick={()=>game.registerSite(0)}>{r.trip.order?'Abandonner le contrat':'Abandonner le relevé en cours'}</button>}
       {r.reports.length===20&&<p>Registre complet · Les vingt observations sont archivées.</p>}
-      <p className={css.note}>Reconnaissance libre. Coordonnées et marquages de jeu indicatifs. Les rangs et contrats ci-dessous appartiennent à la campagne. Ce relevé ne les débloque pas.</p>
+      <p className={css.note}>Coordonnées et marques de jeu indicatives. Les contrats SPEE ont leur propre progression. Les fiches de campagne détaillent les objectifs d’origine.</p>
       <details>
         <summary>Fiche du terrain et contrats · {contracts.length}</summary>
         <p>{site.rule}</p>
@@ -117,14 +125,15 @@ function Diagram({system,clock}:{system:StarSystem;clock:number}){
   </svg>;
 }
 function Routes({game,f}:Props){
-  const [id,choose]=useState('system-nivalis');
+  const [id,choose]=useState(f.s.space?.interstellar?.systemId??'system-nivalis');
   const log=f.s.space!,system=starSystem(id)??STAR_SYSTEMS[0];
   const entry=system.bodies.find(b=>b.id===system.entry)!;
-  const cost=starEntryCost(!!log.skiff),charge=log.voyage?.charge??log.reserve??100;
+  const cost=starEntryCost(!!log.skiff),charge=log.interstellar?.charge??log.voyage?.charge??log.reserve??100;
   const seen=log.charts?.observations??{};
   return <div className={css.split}>
     <div className={css.list}>
-      <small>{STAR_SYSTEMS.length} systèmes · {Object.keys(seen).length} relevés</small>
+      <FrontierRoutes selected={id} onSelect={choose} flight={log.interstellar} charts={log.charts}/>
+      <small>{STAR_SYSTEMS.length} systèmes répertoriés · {Object.keys(seen).length} relevés</small>
       {STAR_SYSTEMS.map((s,i)=><button key={s.id} data-star-route={s.id} aria-pressed={s.id===system.id} onClick={()=>choose(s.id)}>
         <b>{index(i+1)}</b>{s.name}<span>{s.bodies.filter(b=>seen[b.id]).length}/{s.bodies.length}</span>
       </button>)}
@@ -137,8 +146,8 @@ function Routes({game,f}:Props){
       <Diagram system={system} clock={f.s.physical}/>
       <small>Orbites schématiques · Arrivée à {entry.name}</small>
       <p>{system.summary}</p>
-      <button className={base.primary} disabled={charge<cost} data-spee-action="interstellar" onClick={()=>game.systemJump(system.id)}>
-        {charge<cost?'Recharge nécessaire':'Engager le transit'}　{cost} / {Math.floor(charge)} %
+      <button className={base.primary} disabled={charge<cost||log.interstellar?.systemId===system.id} data-spee-action="interstellar" onClick={()=>game.systemJump(system.id)}>
+        {log.interstellar?.systemId===system.id?'Système actuel':charge<cost?'Recharge nécessaire':'Engager le transit'}　{cost} / {Math.floor(charge)} %
       </button>
       <p className={css.note}>Corrige la trajectoire au manche. K permet de retrouver le système solaire. Prévois 14 points pour le retour.</p>
       {system.bodies.map(b=><div key={b.id} className={css.row}>
@@ -154,7 +163,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
   const {system,target,speed,range,bearing,pitch,traffic,station,returning}=info;
   const berthed=flight.mode==='docked',job=log.charts?.contract,offer=stationJob(log);
   const goal=job&&chartObject(job.sampled?job.station:job.object);
-  const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Impulsion',transit:returning?'Retour solaire':'Transit',brake:'Freinage'};
+  const labels={docked:'À quai',coast:'Vol libre',jump:'Hypersaut',boost:'Impulsion',transit:returning?flight.origin?'Retour · '+starSystem(flight.origin.systemId)?.starName:'Retour solaire':'Transit',brake:'Freinage'};
   const action=(id:StarAction|'scan'|'job'|'abandon',key:string,label:string,disabled=false)=>
     <button disabled={disabled} data-star-action={id} onClick={e=>{game.stellar(id);e.currentTarget.blur();}}>{key&&<kbd>{key}</kbd>}{label}</button>;
   return <>
@@ -178,11 +187,13 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     </div>
     <div className={base.prompt+' '+css.centre}>
       {flight.warning&&<strong role="status">{flight.warning}</strong>}
+      {starLanding(flight)&&<button data-star-action="land" onClick={()=>game.exo('land')}><kbd>N</kbd>Descendre sur {target.name}</button>}
       {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):<small>Approche du quai · Face au sas, sous 35 m/s</small>)}
       {berthed&&<>
         {job?job.station===flight.target&&job.sampled?action('job','','Déposer le rapport · +35 %'):
           <><small>{job.sampled?'Livrer à ':'Scanner puis revenir · '}{goal?.name}</small>{action('abandon','','Annuler le contrat')}</>:
           offer?action('job','','Relever '+offer.name):<small>Station visitée · Mission accomplie</small>}
+        <button data-star-action="enter" onClick={()=>game.station('enter')}><kbd>I</kbd>Entrer dans la station</button>
         {action('dock','E','Quitter le quai')}
       </>}
     </div>
@@ -203,14 +214,15 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
 
 export function FieldSignal({f}:{f:Frame}){
   const p=f.planet?.state,t=f.register.trip;
-  if(!p||!t||!p.mask||f.planet?.chart||f.paused||p.operation||p.recall)return null;
+  if(!p||!t||f.planet?.chart||f.paused||p.operation||p.recall)return null;
+  if(!p.mask)return <div className={css.signal}><FieldWarnings r={f.register} player={p}/></div>;
   const cue=fieldReading(f.register,{...p,recall:undefined,dt:0});
   if(!cue)return null;
   const text=t.scanned?'Revenir à la coque':!p.onFoot?'Poser la navette':cue.blocked?'Accès obstrué':cue.ready?
     cue.site.kind==='inscribe'?'L · Inscrire':cue.site.kind==='absence'?'L · Documenter':'L · Relever':cue.close?'Viser la marque':'Rejoindre le repère';
   return <div className={css.signal} data-field-signal={cue.ready?'ready':t.scanned?'return':'approach'}>
-    <b><span style={{transform:'rotate('+cue.bearing+'rad)'}}>↑</span> {text} · {distance(cue.metres)}</b>
-    <small>{cue.visible?'Exposé':p.cloak?'Camouflé':cue.site.name} · Indice {f.register.index}</small>
+    <b><span style={{transform:'rotate('+cue.bearing+'rad)'}}>↑</span> {cue.objective||text} · {distance(cue.metres)}</b>
+    <FieldWarnings r={f.register} player={p}/>
     {f.registerWarning&&<small>Registre en mémoire uniquement</small>}
   </div>;
 }

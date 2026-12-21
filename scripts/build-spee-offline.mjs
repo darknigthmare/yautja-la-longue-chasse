@@ -26,7 +26,9 @@ const relief=(await readFile('docs/spee-livraison/elevation.md','utf8')).split('
 const planet=JSON.parse(await readFile('app/game/spee/data/planetRelief.json','utf8'));
 const lakes=JSON.parse(await readFile('app/game/spee/data/planetLakes.json','utf8'));
 const dem=JSON.parse(await readFile('app/game/spee/data/planetDEM.json','utf8'));
-const credits=[...notices,relief,lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
+const altimetry=await Promise.all(['moon','mars','mercury','venus','ceres','enceladus'].map(async name=>
+  JSON.parse(await readFile('app/game/spee/data/'+name+'DEM.json','utf8')).credit));
+const credits=[...notices,...altimetry,relief,lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
   ...manifest.sources.map(source=>source.attribution),manifest.repository,solar.copyright,solar.terms,solar.repository,...solar.sources.map(source=>source.attribution)].join('\n\n');
 const code=`
 import {createRoot} from 'react-dom/client';

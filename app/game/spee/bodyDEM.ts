@@ -1,25 +1,53 @@
 import moon from './data/moonDEM.json' with {type:'json'};
 import mars from './data/marsDEM.json' with {type:'json'};
+import mercury from './data/mercuryDEM.json' with {type:'json'};
+import venus from './data/venusDEM.json' with {type:'json'};
+import ceres from './data/ceresDEM.json' with {type:'json'};
+import enceladus from './data/enceladusDEM.json' with {type:'json'};
 import {BODY} from './solar.ts';
 
 type Origin={lat:number;lon:number};
 type Grid={samples:Int16Array;shade:Uint8Array;scale:number};
 const {width,height}=moon;
 const rad=Math.PI/180,ppd=width/360;
-const grids=new Map<string,Grid>();
-export const BODY_DEM_CREDIT=moon.credit+' · '+mars.credit;
-export const hasBodyDEM=(id:string)=>id==='moon'||id==='mars';
+const sources={moon,mars,mercury,venus,ceres,enceladus};
+type MappedBody=keyof typeof sources;
+const grids=new Map<MappedBody,Grid>();
+const cacheLimit=3;
+let current:MappedBody|undefined;
+export const BODY_DEM_CREDIT=Object.values(sources).map(source=>source.credit).join(' · ');
+export const hasBodyDEM=(id:string):id is MappedBody=>Object.hasOwn(sources,id);
+
+// The two SPICE meshes deviate by several percent from a sphere.
+// Atlas picking and GLSL must use the same number of ray refinements.
+export const demIterations=(id:string)=>id==='ceres'||id==='enceladus'?5:2;
+
+export function bodyDemCacheStats(){
+  let bytes=0;
+  for(const grid of grids.values())bytes+=grid.samples.byteLength+grid.shade.byteLength;
+  return {ids:Array.from(grids.keys()),bytes};
+}
 const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
 
 // North first, east positive from each body’s prime meridian.
-// Keep the PDS signed words intact. Two extra rows collapse each polar cap
+// Keep the signed words intact. Two extra rows collapse each polar cap
 // to one common height, without changing any of the original cell centres.
-function gridFor(id:string){
+function gridFor(id:MappedBody){
   const cached=grids.get(id);
-  if(cached)return cached;
-  const source=id==='moon'?moon:mars;
+  if(cached){
+    // Touch the LRU only on a change of world, never per terrain vertex.
+    if(current!==id){
+      grids.delete(id);
+      grids.set(id,cached);
+      current=id;
+    }
+    return cached;
+  }
+  const source=sources[id];
+  if(source.id!==id||source.width!==width||source.height!==height||
+    ('radius' in source&&source.radius!==BODY[id].radius))throw new Error('Repère altimétrique incorrect pour '+id);
   const {scale,littleEndian}=source,bytes=atob(source.int16);
-  if(bytes.length!==width*height*2)throw new Error('Taille de la grille PDS incorrecte');
+  if(bytes.length!==width*height*2)throw new Error('Taille de la grille altimétrique incorrecte');
   const samples=new Int16Array(width*(height+2));
   for(let i=0;i<width*height;i++){
     const a=bytes.charCodeAt(2*i),b=bytes.charCodeAt(2*i+1);
@@ -53,7 +81,9 @@ function gridFor(id:string){
     shade.fill(Math.round(sum/width),y*width,(y+1)*width);
   }
   const grid={samples,shade,scale};
+  if(grids.size>=cacheLimit)grids.delete(grids.keys().next().value!);
   grids.set(id,grid);
+  current=id;
   return grid;
 }
 
@@ -75,7 +105,7 @@ function sample(data:Int16Array|Uint8Array,lat:number,lon:number){
   return interpolate(data,x,y,u-x,v-y);
 }
 
-/** LOLA height above the 1737.4 km sphere, MOLA elevation above the areoid. */
+/** Metres above the mission datum, or above the mean sphere for the two DSKs. */
 export function bodyHeight(id:string,lat:number,lon:number){
   if(!hasBodyDEM(id))return 0;
   const grid=gridFor(id);
@@ -108,7 +138,7 @@ export function bodyRaster(id:string){
 // Project the local tangent plane onto a body-fixed sphere. Unlike a linear
 // degrees-per-metre conversion this crosses both poles and the date line.
 // The output height is relative to the landing origin and includes curvature.
-function localGrid(id:string,origin:Origin){
+function localGrid(id:MappedBody,origin:Origin){
   const r=BODY[id].radius,base=bodyHeight(id,origin.lat,origin.lon);
   const c=Math.cos(origin.lat*rad),s=Math.sin(origin.lat*rad);
   const {samples,shade,scale}=gridFor(id);

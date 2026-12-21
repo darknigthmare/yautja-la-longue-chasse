@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { Visibility } from './Visibility.ts';
 import type { PlanetFrame } from './planetFrame.ts';
 import type { EarthAnimal, EarthSpecies, EarthTrack, EcologyFrame } from './planetEcology.ts';
 import { tangent, type Chart } from './planetGrid.ts';
@@ -9,6 +10,7 @@ const {sin,cos,PI}=Math;
 const {clamp,smoothstep}=T.MathUtils;
 const UP=new T.Vector3(0,1,0);
 const sides=[-1,1];
+const detailLevels=[24,48];
 const herdLimit=24,trailLimit=100;
 const hoof=0x291e1a,eye=0x120e0c,ivory=0xf5ebcc;
 
@@ -136,6 +138,7 @@ type Pose={time:number;cycle:number;graze:number;alert:number;run:number;stalk:n
 type Stamp=Pick<EarthTrack,'lat'|'lon'|'altitude'|'heading'>&{matrix:T.Matrix4};
 
 export class PlanetFauna {
+  readonly stats={resident:0,drawn:0,tracks:0,visibleTracks:0,near:0,detailed:0};
   readonly root=new T.Group();
   private readonly daylight=new T.MeshLambertMaterial();
   private readonly fur=new T.MeshLambertMaterial({vertexColors:true});
@@ -291,11 +294,13 @@ export class PlanetFauna {
     }
   }
 
-  private animal(here:Chart,a:EarthAnimal,time:number,range:number,season:number,prey?:EarthAnimal){
+  private animal(site:Chart,a:EarthAnimal,time:number,level:number,season:number,prey?:EarthAnimal){
     const {species,state,scale}=a;
     const {height,width,chest,neck,belly,legs}=builds[species];
-    const site=this.mount(here,a);
-    const near=range<48,detail=range<24;
+    const near=level<2,detail=level===0;
+    this.stats.drawn++;
+    if(near)this.stats.near++;
+    if(detail)this.stats.detailed++;
     const boar=species==='boar',slim=species==='gazelle',polar=species==='reindeer';
     const wolf=species==='wolf',young=a.juvenile===true;
     const youth=young?1-.69*smoothstep(scale,.51,.89):0;
@@ -461,7 +466,7 @@ export class PlanetFauna {
     }
   }
 
-  private track(here:Chart,t:EarthTrack,i:number){
+  private track(here:Chart,t:EarthTrack,i:number,visibility?:Visibility){
     // Keep the ground normal and geographic transform while a print fades.
     // A changed sort order or DEM tile must never reuse another contact.
     const {lat,lon,altitude,heading}=t;
@@ -477,6 +482,9 @@ export class PlanetFauna {
       stamp=this.stamps[i]={lat,lon,altitude,heading,matrix};
     }
     this.base.multiplyMatrices(here.inverse,stamp.matrix);
+    const e=this.base.elements;
+    if(visibility&&!visibility.sphereVisible(e[12],e[13],e[14],.4*(t.scale??1)))return;
+    this.stats.visibleTracks++;
     const fade=clamp(t.strength,.05,1)*(t.scale??1);
     const scale=builds[t.species].width*fade;
     this.tone=1;
@@ -500,7 +508,9 @@ export class PlanetFauna {
     }
   }
 
-  update(frame:PlanetFrame,snapshot?:EcologyFrame|null){
+  update(frame:PlanetFrame,snapshot?:EcologyFrame|null,visibility?:Visibility){
+    const stats=this.stats;
+    stats.resident=stats.drawn=stats.tracks=stats.visibleTracks=stats.near=stats.detailed=0;
     this.thermal=frame.thermal;
     for(const pose of this.poses.values())pose.seen=false;
     for(const mesh of this.meshes)mesh.count=0;
@@ -508,11 +518,21 @@ export class PlanetFauna {
       const here=tangent(frame.lat,frame.lon);
       const season=sin(2*PI*(frame.jd-2451545-79)/365.2422);
       for(const animal of snapshot.animals){
-        if(this.torso.count>=herdLimit)break;
         const range=Math.hypot(animal.distance,animal.altitude-frame.altitude);
         if(range<240){
+          stats.resident++;
+          // Keep the distance band for every neighbour when the hunter
+          // turns away. The ecological simulation owns the full snapshot.
+          const level=visibility?visibility.lod(animal.id,range,detailLevels):range<24?0:range<48?1:2;
+          if(this.torso.count>=herdLimit)continue;
+          const site=this.mount(here,animal),e=this.base.elements;
+          if(visibility&&!visibility.sphereVisible(e[12],e[13],e[14],3.5*animal.scale)){
+            const pose=this.poses.get(animal.id);
+            if(pose)pose.seen=true;
+            continue;
+          }
           const prey=animal.preyId?snapshot.animals.find(a=>a.id===animal.preyId):undefined;
-          this.animal(here,animal,frame.time,range,season,prey);
+          this.animal(site,animal,frame.time,level,season,prey);
         }
       }
       if(frame.onFoot&&frame.agl<12){
@@ -523,7 +543,10 @@ export class PlanetFauna {
         }
         for(let i=0;i<Math.min(trailLimit,snapshot.tracks.length);i++){
           const track=snapshot.tracks[i];
-          if(track.distance<18&&track.strength>0)this.track(here,track,i);
+          if(track.distance<18&&track.strength>0){
+            stats.tracks++;
+            this.track(here,track,i,visibility);
+          }
         }
       }
     }

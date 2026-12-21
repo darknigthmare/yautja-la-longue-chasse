@@ -17,8 +17,8 @@ function impact(t:number) {
   return -.39*bowl+.16*ridge*ridge+.045*(1-ramp((t-1)/.45));
 }
 
-/** LRO/MGS elevations on the Moon and Mars. The remaining small bodies
- * use synthetic geology constrained by the astronomical radius. */
+/** Use mission elevations where available. Other worlds use synthetic
+ * geology constrained by their astronomical radii. */
 export function geology(id:string, seed:number, hash:Field, noise:Field,origin:{lat:number;lon:number}) {
   const measured=bodyRelief(id,origin),fine=bodyFineRelief(id,origin);
   const body=BODY[id], material=profile(id);

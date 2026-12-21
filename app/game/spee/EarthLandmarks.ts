@@ -4,12 +4,16 @@ import {inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {surfaceHeight} from './planetSurface.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {activeSite,patrol,type Register} from './earthRegister.ts';
+import {nextClue} from './earthOrders.ts';
+import {floodFor} from './earthFlood.ts';
+import {FloodView} from './FloodView.ts';
 
 /** Survey highlights are projected by the mask. Only the marker itself and
  * the patrol are visible without it. Never place an old relic at a new site. */
 export class EarthLandmarks{
   readonly root=new T.Group();
   private stone=new T.Group();
+  private flood=new FloodView();
   private drone=new T.Group();
   private halo=new T.Group();
   private glow=new T.MeshBasicMaterial({color:0x91ffe6,toneMapped:false});
@@ -21,7 +25,7 @@ export class EarthLandmarks{
   constructor(){
     const dark=new T.MeshStandardMaterial({color:0x213341,metalness:.45,roughness:.58});
     const box=new T.BoxGeometry();
-    this.root.add(this.stone,this.drone,this.sweep);
+    this.root.add(this.stone,this.drone,this.sweep,this.flood);
     this.disk.position.y=.12;
     this.stone.add(this.disk,this.halo);
     for(let i=0;i<3;i++){
@@ -60,7 +64,9 @@ export class EarthLandmarks{
     };
     this.root.visible=true;
     const powered=!!frame.mask&&!!frame.charge;
-    this.stone.position.copy(project(site.point));
+    this.flood.update(floodFor(r),project);
+    this.stone.position.copy(project(nextClue(r)?.point??site.point));
+    this.stone.visible=!r.trip.order||!r.trip.scanned;
     this.disk.visible=site.kind==='observe'||site.kind==='inscribe'&&r.trip.scanned;
     this.halo.visible=powered;
     this.glow.color.setHex(r.trip.scanned?0xe9b264:0x77ffe5);
@@ -75,7 +81,7 @@ export class EarthLandmarks{
   }
   dispose(){
     const resources=new Set<T.BufferGeometry|T.Material>();
-    this.root.traverse(n=>{if(n instanceof T.Mesh){resources.add(n.geometry);resources.add(n.material);}});
+    this.root.traverse(n=>{if(n instanceof T.Mesh||n instanceof T.Points){resources.add(n.geometry);resources.add(n.material);}});
     for(const item of resources)item.dispose();
     this.root.removeFromParent();this.root.clear();
   }

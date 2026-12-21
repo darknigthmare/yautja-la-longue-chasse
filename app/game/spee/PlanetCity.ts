@@ -1,12 +1,13 @@
 import * as T from 'three';
 import {facadeSteps,geometrySteps} from './cityArchitecture.ts';
 import {cityIndexes,type CityCell,type CitySurvey} from './planetObstacles.ts';
+import type {Visibility} from './Visibility.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
 import {planetDemRevision} from './planetDEM.ts';
 import {localSun} from './physics.ts';
 
-type Resident={revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
+type Resident={probe:object;bounds:T.Box3;world:T.Box3;revision:number;group:T.Group;lod:number;bytes:number;buildings:number;pieces:number};
 type District={chart:Chart;group:T.Group;cells:Map<CityCell,Resident>};
 type Request={data:CitySurvey;area:District;cell:CityCell;lod:number;distance:number;x:number;z:number};
 const budget=20*1024*1024;
@@ -119,7 +120,7 @@ function release(cell:Resident) {
 
 export class PlanetCity {
   readonly root=new T.Group();
-  readonly stats={resident:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
+  readonly stats={resident:0,drawn:0,preloaded:0,queued:0,buildings:0,pieces:0,built:0,evicted:0,bytes:0,budget,maximum,
     steps:0,maxSteps,indexing:0,painting:false,frameBudget};
   private readonly districts=new Map<CitySurvey,District>();
   private readonly costs=new WeakMap<CityCell,number[]>();
@@ -136,9 +137,11 @@ export class PlanetCity {
 
   private *build(request:Request):Generator<void,Resident> {
     const {data,area,cell,lod,x,z}=request;
-    const group=new T.Group();
+    const group=new T.Group(),bounds=new T.Box3();
     let bytes=0;
     function add(name:string,geometry:T.BufferGeometry,material:T.Material){
+      geometry.computeBoundingBox();
+      bounds.union(geometry.boundingBox!);
       const mesh=new T.Mesh(geometry,material);
       mesh.name=name;group.add(mesh);
       bytes+=(geometry.index?.array.byteLength??0)+Object.values(geometry.attributes).reduce((n,a)=>n+a.array.byteLength,0);
@@ -157,7 +160,7 @@ export class PlanetCity {
     const streets=lod&&cell.roads.length?yield* streetGeometry(cell,area.chart,lod):null;
     if(blocks)add('OSM · bâti',blocks,lod&&this.facade?this.facade:this.distant);
     if(streets)add('OSM · voirie',streets,this.roads);
-    return {revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
+    return {probe:{},bounds,world:new T.Box3(),revision:this.revision,group,bytes,lod,buildings:cell.buildings.length,pieces:lod?cell.roads.length:0};
   }
 
   private drop(area:District,cell:CityCell) {
@@ -200,14 +203,17 @@ export class PlanetCity {
     }
   }
 
-  update(frame:PlanetFrame) {
+  update(frame:PlanetFrame,visibility?:Visibility) {
     const start=performance.now(),deadline=start+frameBudget;
-    this.stats.steps=this.stats.indexing=0;
+    this.stats.steps=this.stats.indexing=this.stats.drawn=this.stats.preloaded=0;
     this.stats.painting=false;
     const {lat,lon,agl,thermal}=frame;
     const range=Math.min(3800,1370+.72*agl);
     const lead=Math.min(2200,Math.max(0,frame.speed||0)*2.5);
-    const visible=agl<8500?cityIndexes(lat,lon,range+100+lead):[];
+    // The full 360° neighbourhood has priority over the warm outer
+    // ring. A change of viewing direction never invalidates the queue.
+    const radius=range+Math.max(240,lead);
+    const visible=agl<8500?cityIndexes(lat,lon,radius+100):[];
     const revision=planetDemRevision();
     for(const [data,area] of this.districts){
       if(!visible.includes(data))this.remove(data,area);
@@ -246,7 +252,7 @@ export class PlanetCity {
       for(const cell of data.cells.values()){
         const dx=Math.max(0,cell.x0-x,x-cell.x1),dz=Math.max(0,cell.z0-z,z-cell.z1);
         const distance=Math.hypot(dx,dz);
-        if(distance>range)continue;
+        if(distance>radius)continue;
         const old=area.cells.get(cell);
         const d=Math.hypot(agl,distance);
         const lod=d<(old?.lod===2?215:160)?2:d<(old?.lod?1050:900)?1:0;
@@ -320,6 +326,20 @@ export class PlanetCity {
       this.stats.built++;
       this.stats.queued--;
     }
+    // Apply visibility even when no build was needed this frame. Keep
+    // current geometry in memory for instant turns and LOD handovers.
+    for(const {cell,area,distance} of queue){
+      const resident=area.cells.get(cell);
+      if(!resident)continue;
+      if(distance>range)this.stats.preloaded++;
+      const {group,bounds,world}=resident;
+      group.visible=distance<=range&&!bounds.isEmpty()&&
+        (!visibility||visibility.staticBox(resident.probe,world.copy(bounds).applyMatrix4(area.group.matrix)));
+      if(group.visible)this.stats.drawn++;
+      if(visibility)for(const child of group.children){
+        if(child instanceof T.Mesh)visibility.buffer(child.geometry,group.visible);
+      }
+    }
     for(const mat of [this.distant,this.roads,this.facade]){
       if(!mat)continue;
       mat.color.setHex(thermal?0x42789c:0xffffff);
@@ -330,7 +350,7 @@ export class PlanetCity {
 
   dispose() {
     this.pending=this.painting=undefined;
-    this.stats.indexing=this.stats.queued=this.stats.steps=0;
+    this.stats.indexing=this.stats.queued=this.stats.steps=this.stats.drawn=this.stats.preloaded=0;
     this.stats.painting=false;
     for(const [data,area] of this.districts)this.remove(data,area);
     this.facade?.map?.dispose();this.facade?.emissiveMap?.dispose();

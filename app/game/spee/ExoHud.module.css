@@ -1,0 +1,15 @@
+.place {max-width:38vw}
+.place h2 {overflow-wrap:anywhere}
+.place small {color:#ebf9fc;margin-top:5px;font:12px/1.4 ui-monospace,monospace}
+.place small:last-child {color:#9fe0d9}
+.notice>* {background:#06131ada;padding:5px 11px;border-radius:4px}
+.notice strong {color:#ffe0a6}
+.compass {display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--mint);font:13px monospace}
+.compass b {display:inline-block;font-size:23px}
+@media (max-width:700px),(max-height:510px) {
+  .place small {display:none}
+  .place {max-width:46vw}
+  .place h2 {font-size:15px}
+  .notice {max-width:calc(100% - 180px);left:auto;right:14px;transform:none}
+  .notice strong {font-size:12px}
+}

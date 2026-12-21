@@ -1,7 +1,7 @@
 import { bodyHeight, hasBodyDEM } from './bodyDEM';
 import { bankAngle, SKIFF_LIMIT } from './planetFrame';
 import { berthOffset, groundGate } from './space';
-import { sitePosition, worldSite } from './worlds';
+import { sitePosition, worldSite, worldAir } from './worlds';
 import type { Site } from './geo';
 import type { Controls, SpeeState } from './simulation';
 import type { TerrainModel } from './terrainModel';
@@ -67,7 +67,7 @@ export function flyMapped(s:SpeeState,c:Controls,m:TerrainModel,dt:number){
   const strata=min(1,max(0,(agl-31)/40));
   const power=9+strata*(c.sprint?61:23);
   const lift=agl<5&&c.lift<=0?1:c.lift;
-  s.thrust=(s.location==='moon'?1.62:3.71)+power*lift;
+  s.thrust=worldAir(s.location,agl).gravity+power*lift;
   s.vertical+=dt*(power*lift-.9*s.vertical);
   const cap=SKIFF_LIMIT/max(SKIFF_LIMIT,hypot(s.vx,s.vz,s.vertical));
   s.vx*=cap;s.vz*=cap;s.vertical*=cap;

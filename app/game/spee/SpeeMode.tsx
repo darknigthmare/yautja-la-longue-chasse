@@ -5,6 +5,7 @@ import {ExpeditionAtlas,FieldSignal} from './ExpeditionAtlas';
 import {EarthEntry,PlanetHud} from './PlanetHud';
 import {Expedition, type Frame} from './Expedition';
 import {MONACO, VERDANT, SITES, type GeoPoint} from './geo';
+import {hasBodyDEM,BODY_DEM_CREDIT} from './bodyDEM';
 import {BODY} from './solar';
 import {WORLD_SITES,surfaceSun} from './worlds';
 import {allowedInsertion,releaseHeight} from './spaceflight';
@@ -19,6 +20,8 @@ import SolarPanel, {utc} from './SolarPanel';
 import {SourcesOSM} from './SourcesOSM';
 import {StreetMap} from './StreetMap';
 import {EVA_CAPACITY,createSpeeState, phaseNames as phases, type Action, type Phase} from './simulation';
+import {StationInteriorHud} from './StationInteriorHud';
+import {ExoHud} from './ExoHud';
 import {SpaceHud,GroundTools,GroundScale,ImageryCredit} from './SpaceHud';
 import {FieldKitPanel} from './FieldKitPanel';
 import {helm} from './space';
@@ -93,7 +96,7 @@ function Atlas({f,game}:View) {
       {earth&&<GroundTools game={game} f={f}/>}
       {!chart&&<>
       {!probe&&unplanned?<small>Choisis un repère de vol ou décolle sans destination.</small>:f.probe?<div className={css.probe}>
-        {f.canPlan&&<small>{!earth?'Altimétrie NASA · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
+        {f.canPlan&&<small>{!earth?(hasBodyDEM(id)?'Relief mesuré':'Relief simulé')+' · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
         {f.coarse!==null&&!hasOSM(f.position)&&<small>ETOPO1 · maille 1° ≈ {Math.round(f.coarse)} m</small>}
         <button className={css.nearest} onClick={()=>game.select(f.canPlan?f.probe!:site)}>
           {f.canPlan?earth?'Site proche · '+f.probe.name:'Centrer sur '+f.probe.name:'Recentrer sur '+site.name} ↗</button>
@@ -158,6 +161,8 @@ function Pad({game,flight}:{game:Expedition;flight:boolean}) {
 
 function Hud({f,game}:View) {
   const {s}=f, p=s.phase, foot=p==='foot', flying=p==='flight', walk=p==='hangar'||foot;
+  if(p==='space'&&f.s.space?.interior)return <StationInteriorHud log={f.s.space} onAction={a=>game.station(a)} pad={<Pad game={game} flight={false}/>}/>;
+  if(p==='space'&&f.s.space?.exo)return <ExoHud s={f.s} act={a=>game.exo(a)} view={()=>game.command('view')} pad={<Pad game={game} flight={!f.s.space.exo.onFoot}/>}/>;
   if(p==='space')return <SpaceHud f={f} game={game} pad={<Pad game={game} flight/>}/>;
   if(f.crossing) return <Transit game={game} f={f}/>;
   const crossing=!!f.bridge&&foot;
@@ -299,6 +304,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
       <Preferences f={f} game={game}/>
       <details>
         <summary>Commandes et objectif</summary>
+        <p>En orbite d’une planète solide distante, N permet de descendre. E te fait passer de la navette au sol. À pied, G creuse. De retour en vol, N permet de reprendre de l’altitude. À quai, I ouvre le sas de la station et H te ramène à la cabine.</p>
         <p>Y ouvre le Registre sur Terre ou la carte de la galaxie en vol spatial. Depuis l’orbite terrestre, Galaxie permet aussi de viser un site du Registre. Dans un autre système, E prend le quai, J engage le saut local, L relève la cible et K rejoint le Soleil.</p>
         <p>Pour rejoindre la baie depuis la navette, approche à moins de 3 km et presse U. R oriente le nez, X freine. Pilote jusqu’à 3,25 m du berceau. H lance le retour guidé.</p>
         <p>En vol libre, P ouvre la carte de la Terre. Sélectionne un point ou saisis ses coordonnées. F accélère le temps, X freine, R reprend le guidage et V change de vue. Depuis le vaisseau-mère, E rejoint le hangar. En navette, E lance la descente et H ramène au sas.</p>
@@ -324,6 +330,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
       <details>
         <summary>Géographie, astronomie et échelle</summary>
         <p>NASA WorldWind et NASA 3D Resources · Orbites JPL approchées · Relief SRTM NASA/NGA, USGS · ETOPO1 NOAA/NCEI · Côtes Natural Earth.</p>
+        <p>{BODY_DEM_CREDIT}</p>
         <p>Vaduz · produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
         <p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
         <p>La redistribution du relief de Vaduz est soumise à la <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf" target="_blank" rel="noopener noreferrer">licence Copernicus WorldDEM-30</a>, notamment à son article 6.</p>
@@ -364,7 +371,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
   const {f,game}=view??{};
   const log=f?.s.phase==='space'?f.s.space:undefined;
   return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId}
-    data-stellar={log?.interstellar?.mode} data-system-id={log?.interstellar?.systemId} data-berth={log?.berth}
+    data-exo-phase={log?.exo?.phase} data-excavations={log?.exoDigs?.length} data-stellar={log?.interstellar?.mode} data-system-id={log?.interstellar?.systemId} data-berth={log?.berth}
     data-body={log&&(log.body??'earth')} data-voyage={log?.voyage?.mode} data-star={log?.voyage?.target??log?.star}
     data-phase={f?.s.phase} data-pulse={log?.pulse} data-craft={log?log.skiff?'skiff':'carrier':undefined} data-space-order={log?.order}
     data-space-lat={log&&helm(log).lat} data-space-lon={log&&helm(log).lon}
@@ -384,7 +391,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
-          {log?.free&&!f.globe&&!log.interstellar&&!log.voyage?.jump&&!log.berth&&<button data-spee-action="galaxy" onClick={()=>game.directoryMode('galaxy')}><kbd>Y</kbd>Galaxie</button>}
+          {log?.free&&!f.globe&&!log.interior&&!log.exo&&!log.interstellar?.leg&&log.interstellar?.mode!=='docked'&&!log.voyage?.jump&&!log.berth&&<button data-spee-action="galaxy" onClick={()=>game.directoryMode('galaxy')}><kbd>Y</kbd>Galaxie</button>}
           {!f.globe&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
           {!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
           {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}

@@ -6,7 +6,7 @@ import { SolarLabels, type Marker } from './solarLabels';
 import { WORLD_SITES, SOLID_IDS, bodyId, profile, worldSun } from './worlds';
 import { approachHeight } from './simulation';
 import { BodySky } from './bodySky';
-import {bodyCameraOffset,bodyHeight,hasBodyDEM} from './bodyDEM';
+import {bodyCameraOffset,bodyHeight,demIterations,hasBodyDEM} from './bodyDEM';
 
 const RAD = Math.PI / 180;
 const FOV = Math.tan(43 * RAD / 2);
@@ -28,7 +28,10 @@ export function surfacePoint(ray:T.Ray,world?:string):GeoPoint|null {
     const nearest=ray.at(-ray.origin.dot(ray.direction),new T.Vector3());
     const radial2=nearest.lengthSq();
     const weight=1-T.MathUtils.smoothstep(radial2,.93,.99);
-    for(let i=0;i<2;i++){
+    // When the eye lies below the nominal radius, intersectSphere
+    // returns the far side. Start on the near side as in the shader.
+    hit.copy(nearest).addScaledVector(ray.direction,-Math.sqrt(Math.max(0,1-radial2)));
+    for(let i=0;i<demIterations(world);i++){
       const lat=Math.atan2(hit.z,Math.hypot(hit.x,hit.y))/RAD;
       const lon=Math.atan2(hit.y,hit.x)/RAD;
       const r=1+weight*bodyHeight(world,lat,lon)/BODY[world].radius;
@@ -237,14 +240,17 @@ export class BodyOrbit {
     const markers:Marker[]=[];
     const visible=this.selected?.id==='@pin'?[this.selected,...this.sites]:this.sites;
     for(const {normal,id,name,point:location} of visible){
-      if(normal.dot(this.camera.position)<=1) continue;
       this.projected.copy(normal);
       if(hasBodyDEM(this.world)){
         const eye=this.camera.position;
-        const radial2=(eye.lengthSq()-normal.dot(eye)**2)/Math.max(1e-12,normal.distanceToSquared(eye));
+        const relief=bodyHeight(this.world,location.lat,location.lon)/this.radius;
+        const radius=1+relief;
+        this.projected.multiplyScalar(radius);
+        const radial2=radius**2*(eye.lengthSq()-normal.dot(eye)**2)/Math.max(1e-12,this.projected.distanceToSquared(eye));
         const weight=1-T.MathUtils.smoothstep(radial2,.93,.99);
-        this.projected.multiplyScalar(1+weight*bodyHeight(this.world,location.lat,location.lon)/this.radius);
+        this.projected.copy(normal).multiplyScalar(1+weight*relief);
       }
+      if(normal.dot(this.camera.position)<=this.projected.length())continue;
       const point=this.projected.project(this.camera);
       if(Math.abs(point.x)>1||Math.abs(point.y)>1) continue;
       const color=id===this.selected?.id?'#96ffee':'#ffdd9e';

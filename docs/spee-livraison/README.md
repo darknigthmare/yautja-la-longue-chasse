@@ -2,6 +2,26 @@
 
 Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V13 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
 
+## Livraison 14 · Les pistes de Féraar
+
+Dans le [chapitre 14](bible-spee-14.md), suis le parcours de l’Okavango au relais de Féraar. Le [classeur](SPEE-14-suivi.xlsx) conserve le suivi historique et détaille les étapes des nouveaux contrats.
+
+- Sur Terre, le [registre](crues-contrats.md) donne accès aux enquêtes, aux trois épreuves d’honneur et aux traversées à crue. Hors contrat, **N** à pied creuse à six mètres dans l’axe du regard.
+- Dans l’espace, **Y** ouvre les [routes](univers.md). Saisis `C0DE-2A7B-104F`, ouvre la fiche et engage le transit. **E** amarre, **I** entre dans la [station](stations.md).
+- Après avoir quitté le quai, vise une planète solide. **J** engage le saut, **N** l’approche et **E** la pose puis la sortie. Sur ces [mondes extérieurs](exoplanetes.md), **G** fore le sol.
+- Le survol exploite [quatre grilles supplémentaires](autres-reliefs.md). En pause terrestre, **Affichage et performances** donne accès aux [compteurs de visibilité](visibilite.md).
+
+```sh
+python3 scripts/build-spee-14-tracker.py
+node scripts/build-spee-offline.mjs out/spee
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node scripts/qa-spee-enquete.mjs out/spee/SPEE.html
+node scripts/qa-spee-mondes.mjs out/spee/SPEE.html
+node --experimental-strip-types scripts/qa-spee-visibility.mjs
+node scripts/qa-spee-gpu.mjs
+SPEE_TEST_WEBGPU=1 node scripts/qa-spee-gpu.mjs
+```
+
 ## Livraison 13 · De l’Okavango à Nivalis
 
 Le [chapitre 13](bible-spee-13.md) et le [classeur de suivi](SPEE-13-suivi.xlsx) séparent les actions jouables des références aux contrats de campagne.

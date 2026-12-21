@@ -106,7 +106,7 @@ export function Logbook({game,f}:View) {
   </div>;
 }
 export function Preferences({game,f}:View) {
-  const b=f.stats.blocks;
+  const b=f.stats.blocks,v=f.visibility;
   const mib=(bytes:number)=>(bytes/1048576).toFixed(1).replace('.',',');
   return <details>
     <summary>Affichage et performances</summary>
@@ -115,6 +115,13 @@ export function Preferences({game,f}:View) {
     </div>
     <p>Le mode adaptatif ajuste la résolution selon la cadence. Le réglage est conservé dans ce navigateur.</p>
     <button aria-pressed={f.metrics} onClick={()=>game.metrics()}>Compteur de performances</button>
+    {v&&<p data-spee-visibility={v.cover.mode}>
+      Relief · {v.terrain.drawn} / {v.terrain.tiles} tuiles · {v.terrain.resident} anneaux en mémoire<br/>
+      Quartiers · {v.city.drawn} / {v.city.resident} · {mib(v.city.bytes)} / {mib(v.city.budget)} Mio<br/>
+      Végétation · {v.cover.mode} · {format(v.cover.visible)} / {format(v.cover.tested)} dans le champ<br/>
+      Occlusion · {v.gpu.occluded} masqués · {v.gpu.pending} requêtes en attente<br/>
+      Faune · {v.fauna.drawn} / {v.fauna.resident} · {v.fauna.detailed} détaillés
+    </p>}
     {b&&<p data-spee-cells={b.loaded}>Bâti · {b.loaded} / {b.cells} cellules détaillées · {b.queued} en attente · {b.evicted} libérées<br/>
       Maillages · {mib(b.baseBytes)} Mio de silhouettes · {mib(b.detailBytes+b.trimBytes)} Mio de détails</p>}
     <p>Dernière passe WebGL · {format(f.stats.calls)} appels · {format(f.stats.triangles)} triangles · Échelle ×{f.stats.ratio.toFixed(2)}</p>

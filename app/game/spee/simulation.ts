@@ -1,3 +1,5 @@
+import {stepStation} from './stationInterior';
+import {stepExo} from './exoSurface';
 import { flyMapped, localGate, meridianTurn, mappedBody, roaming } from './remoteFlight';
 import {beginDocking, capture, dockStart, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
 import {newSpace, bayCommand, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
@@ -155,6 +157,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
       ||log.free&&(s.visited||id!=='earth'||s.location!=='earth'||s.insertion!=='ship'||
          !['space','launch','hangar','cockpit','docking'].includes(s.phase)))return false;
   }
+  if((s.space?.interior||s.space?.exo)&&s.phase!=='space')return false;
   if(s.phase==='space'&&!s.space?.free||s.phase==='docking'&&(!isDockingState(s)||s.space?.free&&!s.space.skiff))return false;
   if(!Number.isInteger(s.waypoint)||!finite(s.waypoint,0,2)||!Number.isInteger(s.verified)||!finite(s.verified,0,7)) return false;
   if(!Number.isInteger(s.walkFrom)||!finite(s.walkFrom,-1,2)||!Number.isInteger(s.pathIndex)||s.pathIndex<0) return false;
@@ -888,6 +891,15 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   s.time+=dt;s.elapsed+=dt;
   if(s.phase==='space'&&s.space){
     const log=s.space;
+    if(log.exo){
+      stepExo(log,c,dt);s.physical+=dt;s.thrust=0;
+      return;
+    }
+    if(log.interior){
+      navigate(log,neutral(),dt,missionJD(s));
+      stepStation(log,c,dt);s.physical+=dt;s.thrust=0;
+      return;
+    }
     let remaining=0;
     const event=navigate(log,c,dt,missionJD(s),time=>{remaining=time;});
     if(remaining&&crossed)crossed(remaining);

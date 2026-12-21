@@ -5,11 +5,16 @@ import { outcrops, deposits } from './geologicalView';
 import { type Site } from './geo';
 import { type TerrainModel } from './terrainModel';
 import { type SpeeState } from './simulation';
-import { surfaceSun } from './worlds';
+import { profile, surfaceSun } from './worlds';
 
 const {sin,cos,PI}=Math;
 const {smoothstep}=T.MathUtils;
 const slices=128,rows=124;
+const directions=Array.from({length:slices},(_,j)=>{
+  const angle=2*PI*j/slices;
+  return {x:cos(angle),z:sin(angle)};
+});
+const radii=Array.from({length:rows+1},(_,i)=>.28*Math.expm1(i*.124));
 export const NEAR_SURFACE=35000,FAR_SURFACE=85000;
 
 // One indexed fan covers the eye's near field and extends beyond the
@@ -35,7 +40,7 @@ function regolith(){
   return new T.ShaderMaterial({
     uniforms:{
       sunlight:{value:new T.Vector3()},base:{value:new T.Color()},anchor:{value:new T.Vector3()},
-      strata:{value:new T.Vector3()},basis:{value:new T.Matrix3()},air:{value:0},thermal:{value:false},opacity:{value:1},
+      strata:{value:new T.Vector3()},basis:{value:new T.Matrix3()},haze:{value:new T.Color()},air:{value:0},thermal:{value:false},opacity:{value:1},
       hull:{value:new T.Vector3()},lamp:{value:new T.Vector3()},beam:{value:new T.Vector3()},
     },
     transparent:true,side:T.DoubleSide,forceSinglePass:true,
@@ -51,7 +56,7 @@ function regolith(){
     fragmentShader:`
       varying vec3 local;
       varying float stone;
-      uniform vec3 sunlight,base,anchor,strata,hull,lamp,beam;
+      uniform vec3 sunlight,base,haze,anchor,strata,hull,lamp,beam;
       uniform mat3 basis;
       uniform float air,opacity;
       uniform bool thermal;
@@ -93,7 +98,7 @@ function regolith(){
         vec3 albedo=base*roughness*stone;
         vec3 color=albedo*lit*mix(vec3(1.),vec3(1.05,.94,.87),day);
         float dust=air*(1.-exp(-range*.000057));
-        color=mix(color,vec3(.61,.352,.211)*(.035+.8*day),dust);
+        color=mix(color,haze*(.035+.8*day),dust);
         if(thermal)color=mix(vec3(.035,.058,.19),vec3(.98,.44,.17),clamp(lit*.61*stone*roughness,0.,1.));
         gl_FragColor=vec4(color,opacity);
         #include <colorspace_fragment>
@@ -104,7 +109,7 @@ function regolith(){
 
 function twilight(){
   return new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:{air:{value:0},sunlight:{value:new T.Vector3()}},
+    uniforms:{air:{value:0},haze:{value:new T.Color()},sunlight:{value:new T.Vector3()}},
     transparent:true,depthWrite:false,depthTest:false,
     vertexShader:`
       varying vec3 look;
@@ -116,13 +121,13 @@ function twilight(){
     fragmentShader:`
       varying vec3 look;
       uniform float air;
-      uniform vec3 sunlight;
+      uniform vec3 sunlight,haze;
       void main(){
         vec3 ray=normalize(look);
         float day=smoothstep(-.15,.22,sunlight.y);
         float rim=exp(-abs(ray.y)*5.);
         float glare=pow(max(0.,dot(ray,sunlight)),24.);
-        vec3 sky=mix(vec3(.23,.095,.058),vec3(.61,.352,.211),rim);
+        vec3 sky=mix(haze*vec3(.38,.27,.27),haze,rim);
         sky=mix(sky,vec3(.64,.74,.96),.79*glare);
         gl_FragColor=vec4(sky*(.035+.8*day),air*(.38+.62*day));
         #include <colorspace_fragment>
@@ -155,7 +160,7 @@ export class RemoteTerrain {
   private sun=new T.DirectionalLight(0xfff9ed,3.2);
   private rim=new T.DirectionalLight(0x9fe0ff,2.7);
   private fill=new T.HemisphereLight(0xc9dfff,0x737289,1.36);
-  private last={lat:NaN,lon:NaN,x:NaN,z:NaN,id:'',detail:false};
+  private last={skip:0,lat:NaN,lon:NaN,x:NaN,z:NaN,id:'',detail:false};
   constructor(){
     this.surface.frustumCulled=this.sky.frustumCulled=false;
     this.sky.renderOrder=-2;
@@ -190,11 +195,14 @@ export class RemoteTerrain {
     this.sample?.(s.time,s.samples,s.thermal);
   }
 
-  private field(site:Site,x:number,z:number,m?:TerrainModel){
+  private field(site:Site,x:number,z:number,altitude:number,m?:TerrainModel){
     const id=site.bodyId!,{lat,lon}=site;
+    // Collapse the innermost rings below one percent of eye height.
+    // The full 360° fan, its outer extent and index buffer stay resident.
+    const skip=Math.min(rows-1,Math.floor(Math.log1p(Math.max(0,altitude-40)/30)/.124));
     const prev=this.last;
-    if(prev.lat===lat&&prev.lon===lon&&prev.id===id&&prev.detail===!!m&&Math.abs(prev.x-x)<.4&&Math.abs(prev.z-z)<.4)return;
-    this.last={lat,lon,id,x,z,detail:!!m};
+    if(prev.skip===skip&&prev.lat===lat&&prev.lon===lon&&prev.id===id&&prev.detail===!!m&&Math.abs(prev.x-x)<.4&&Math.abs(prev.z-z)<.4)return;
+    this.last={skip,lat,lon,id,x,z,detail:!!m};
     const radius=BODY[id].radius,base=bodyHeight(id,lat,lon);
     const patch=bodyPatch(id,site),fine=bodyFineRelief(id,site)!;
     const u=this.surface.material.uniforms;
@@ -206,12 +214,11 @@ export class RemoteTerrain {
     anchor.set(anchor.x%2048,anchor.y%2048,anchor.z%2048);
     const {position,shade}=this.surface.geometry.attributes;
     let index=0;
-    for(let i=0;i<=rows;i++){
-      const r=i===0?0:.28*(Math.exp(i*.124)-1);
+    for(let i=0;i<=rows-skip;i++){
+      const r=i===0?0:radii[i+skip];
       const detail=m?1-smoothstep(r,95,220):0,micro=1-smoothstep(r,1200,4200);
       for(let j=0;j<(i?slices:1);j++){
-        const angle=2*PI*j/slices;
-        const dx=x+r*cos(angle),dz=z+r*sin(angle);
+        const dx=x+r*directions[j].x,dz=z+r*directions[j].z;
         const point=patch(dx,dz);
         const elevation=point.height+(micro?micro*fine(dx,dz):0);
         const height=detail&&m?T.MathUtils.lerp(elevation,m.height(dx,dz),detail):elevation;
@@ -220,17 +227,26 @@ export class RemoteTerrain {
         shade.setX(index++,point.shade);
       }
     }
-    position.needsUpdate=shade.needsUpdate=true;
+    this.surface.geometry.setDrawRange(0,3*slices*(2*(rows-skip)-1));
+    for(const attr of [position,shade]){
+      if(attr instanceof T.BufferAttribute){
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0,index*attr.itemSize);
+      }
+      attr.needsUpdate=true;
+    }
   }
 
   render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,site:Site,jd:number,height:number,s:SpeeState,m?:TerrainModel){
     const local=!!m;
-    this.field(site,c.position.x,c.position.z,height<500?m:undefined);
+    this.field(site,c.position.x,c.position.z,height,height<500?m:undefined);
     const id=site.bodyId!,u=this.surface.material.uniforms;
-    const air=id==='mars'?(1-smoothstep(height,0,30000))**2:0;
+    const air=id==='venus'?1-smoothstep(height,45000,FAR_SURFACE)
+      :id==='mars'?(1-smoothstep(height,0,30000))**2:0;
+    u.haze.value.set(profile(id).sky);
     const sun=surfaceSun(site,jd);
     u.sunlight.value.copy(sun);
-    u.base.value.setHex(id==='mars'?0xb96742:0x979491);
+    u.base.value.set(profile(id).ground);
     u.opacity.value=1-smoothstep(height,NEAR_SURFACE,FAR_SURFACE);
     u.air.value=air;
     u.thermal.value=s.thermal;
@@ -244,6 +260,7 @@ export class RemoteTerrain {
     }else u.hull.value.set(0,height,0);
     this.sky.visible=air>0;
     this.sky.material.uniforms.air.value=air;
+    this.sky.material.uniforms.haze.value.copy(u.haze.value);
     this.sky.material.uniforms.sunlight.value.copy(sun);
     const {autoClear}=renderer,{near,far}=c,y=c.position.y;
     try{

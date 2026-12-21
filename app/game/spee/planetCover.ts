@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { cityPaving, citySurveys } from './planetObstacles.ts';
+import { FrustumBatch } from './FrustumBatch.ts';
 import type { Chart } from './planetGrid.ts';
 
 function blades() {
@@ -97,11 +98,30 @@ export class GroundCover {
   private grass=new T.InstancedMesh(blades(),this.foliage.material,2704);
   private herbs=new T.InstancedMesh(rosette(),this.foliage.material,640);
   private pebbles=new T.InstancedMesh(new T.DodecahedronGeometry(1),this.rock.material,600);
+  private readonly batch=new FrustumBatch();
+  // Originals stay resident in every direction. Only the compacted prefix
+  // of each instanced geometry is uploaded when the visibility mask changes.
+  private readonly layers=[this.grass,this.herbs,this.pebbles].map(mesh=>({
+    mesh,count:0,matrices:new Float32Array(mesh.instanceMatrix.array.length),
+    colors:new Float32Array(mesh.instanceMatrix.count*3),
+  }));
+  private readonly mask=new Uint8Array(this.layers.reduce((n,l)=>n+l.mesh.instanceMatrix.count,0));
+  private readonly spheres=new Float32Array(this.mask.length*4);
+  private readonly origin=new T.Matrix4();
+  private readonly world=new T.Matrix4();
+  private readonly eye=new T.Vector3();
+  private revision=0;
+  private resident=0;
+  private submitted=0;
   private chart?:Chart;
   private x=NaN;
   private z=NaN;
 
   constructor() {
+    for(const {mesh} of this.layers){
+      mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count*3),3).setUsage(T.DynamicDrawUsage);
+    }
     this.contacts.minFilter=this.contacts.magFilter=T.LinearFilter;
     this.grass.name='Graminées';
     this.herbs.name='Feuilles en rosette';
@@ -111,14 +131,83 @@ export class GroundCover {
     this.grass.frustumCulled=this.pebbles.frustumCulled=this.herbs.frustumCulled=false;
   }
 
-  update(chart:Chart,east:number,south:number,agl:number,time:number,thermal:boolean) {
+  get stats(){
+    const stats=this.batch.stats;
+    return {...stats,resident:this.resident,submitted:this.root.visible?this.submitted:0,
+      tested:this.root.visible?stats.tested:0,visible:this.root.visible?stats.visible:0};
+  }
+
+  private capture(){
+    this.resident=0;
+    this.revision++;
+    // Relative coordinates keep the GPU plane margin tight even on a
+    // mountain, or after travelling kilometres from the tangent origin.
+    let height=0;
+    for(const layer of this.layers){
+      const {mesh,matrices,colors}=layer;
+      layer.count=mesh.count;
+      matrices.set(mesh.instanceMatrix.array.subarray(0,16*mesh.count));
+      colors.set(mesh.instanceColor!.array.subarray(0,3*mesh.count));
+      for(let i=0;i<mesh.count;i++){
+        const m=i*16,k=this.resident++*4;
+        if(!k)height=matrices[m+13];
+        this.spheres[k]=matrices[m+12]-this.x;
+        this.spheres[k+1]=matrices[m+13]-height;
+        this.spheres[k+2]=matrices[m+14]-this.z;
+        // Conservative envelope including tip movement in coverMaterial.
+        this.spheres[k+3]=2*Math.max(matrices[m+5],Math.hypot(matrices[m],matrices[m+2]),
+          Math.hypot(matrices[m+8],matrices[m+10]))+.02;
+      }
+    }
+    this.origin.makeTranslation(this.x,height,this.z);
+    this.mask.fill(2);
+  }
+
+  private compact(camera?:T.Camera){
+    this.root.updateWorldMatrix(true,false);
+    this.world.multiplyMatrices(this.root.matrixWorld,this.origin);
+    const flags=camera?this.batch.mask(camera,this.world,this.spheres,this.resident,this.revision):null;
+    if(camera)this.eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(this.world.invert());
+    else this.batch.stats.tested=this.batch.stats.visible=this.resident;
+    this.submitted=0;
+    let base=0;
+    for(const {mesh,count,matrices,colors} of this.layers){
+      let changed=false;
+      for(let i=base;i<base+count;i++){
+        const k=i*4,dx=this.spheres[k]-this.eye.x,dy=this.spheres[k+1]-this.eye.y,dz=this.spheres[k+2]-this.eye.z;
+        // The shader fades the entire instance to zero at 19 m.
+        const show=flags?Number(flags[i]&&dx*dx+dy*dy+dz*dz<19.02**2):1;
+        if(show!==this.mask[i]){changed=true;this.mask[i]=show;}
+      }
+      if(changed){
+        const matrix=mesh.instanceMatrix,color=mesh.instanceColor!;
+        let n=0;
+        for(let i=0;i<count;i++)if(this.mask[base+i]){
+          for(let j=0;j<16;j++)matrix.array[n*16+j]=matrices[i*16+j];
+          for(let j=0;j<3;j++)color.array[n*3+j]=colors[i*3+j];
+          n++;
+        }
+        mesh.count=n;
+        if(n)for(const attr of [matrix,color]){
+          attr.clearUpdateRanges();
+          attr.addUpdateRange(0,n*attr.itemSize);
+          attr.needsUpdate=true;
+        }
+      }
+      this.submitted+=mesh.count;
+      mesh.visible=mesh.count>0;
+      base+=count;
+    }
+  }
+
+  update(chart:Chart,east:number,south:number,agl:number,time:number,thermal:boolean,camera?:T.Camera) {
     this.root.visible=agl<20;
     if(!this.root.visible) return;
     this.foliage.time.value=time;
     this.foliage.material.emissive.setHex(thermal?0x052a46:0);
     this.rock.material.emissive.copy(this.foliage.material.emissive);
     const cx=Math.round(east/6)*6,cz=Math.round(south/6)*6;
-    if(this.chart===chart && this.x===cx && this.z===cz) return;
+    if(this.chart===chart && this.x===cx && this.z===cz) return this.compact(camera);
     this.x=cx;this.z=cz;this.chart=chart;
     this.center.set(cx,cz);
     this.pixels.fill(0);
@@ -167,13 +256,12 @@ export class GroundCover {
       }
     }
     this.contacts.needsUpdate=true;
-    for(const mesh of [this.pebbles,this.grass,this.herbs]) {
-      mesh.instanceMatrix.needsUpdate=true;
-      if(mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
-    }
+    this.capture();
+    this.compact(camera);
   }
 
   dispose() {
+    this.batch.dispose();
     this.contacts.dispose();
     for(const mesh of [this.pebbles,this.grass,this.herbs]) {
       mesh.dispose();

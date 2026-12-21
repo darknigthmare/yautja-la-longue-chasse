@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { Visibility } from './Visibility.ts';
 import { geoToECEF, WGS84 } from './geo.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
 
@@ -83,6 +84,18 @@ export class GroundRing {
   private tint=new T.BufferAttribute(new Uint8Array(4*capacity),4,true);
   private data=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private indices=new T.BufferAttribute(new Uint16Array(6*(size-1)**2),1);
+  // Keep the full tessellation in CPU memory. A mask change compacts
+  // only the index stream, preserving one draw and one set of vertices.
+  private complete=new Uint16Array(this.indices.array.length);
+  private tiles=Array.from({length:16},()=>({
+    box:new T.Box3(),world:new T.Box3(),key:{},start:0,end:0,
+  }));
+  private mask=-1;
+  private warm=new Map<number,{i:number;j:number;p:ReturnType<Chart['project']>}>();
+  private warmX=0;
+  private warmZ=0;
+  private cursor=0;
+  readonly stats={tiles:0,drawn:0,triangles:0,submitted:0,reused:0,sampled:0,compacted:0};
   private originX=Infinity;
   private originZ=Infinity;
   private chart?:Chart;
@@ -109,7 +122,38 @@ export class GroundRing {
     this.mesh.name='WGS84-'+step;
   }
 
-  update(chart:Chart,east:number,south:number,solid:boolean) {
+  // Four-cell movement is the clipmap's scroll quantum. Sample at most
+  // the exposed strips, never the existing interior or a speculative GPU mesh.
+  anticipate(vx:number,vz:number,allowance:number,deadline:number){
+    const dx=Math.abs(vx)>.15*this.step?4*Math.sign(vx):0;
+    const dz=Math.abs(vz)>.15*this.step?4*Math.sign(vz):0;
+    if(!this.chart||(!dx&&!dz)||!allowance)return 0;
+    const x=this.originX+dx,z=this.originZ+dz;
+    if(x!==this.warmX||z!==this.warmZ){
+      this.cursor=0;this.warmX=x;this.warmZ=z;this.warm.clear();
+    }
+    const columns=dx?4*size:0;
+    const total=columns+(dz?4*(size-Math.abs(dx)):0);
+    let sampled=0;
+    while(this.cursor<total&&sampled<allowance){
+      if(!(sampled%8)&&performance.now()>=deadline)break;
+      const k=this.cursor++,row=k-columns;
+      const i=k<columns?x+Math.sign(dx)*(radius-k%4):x-radius+Math.max(0,-dx)+Math.floor(row/4);
+      const j=k<columns?z-radius+Math.floor(k/4):z+Math.sign(dz)*(radius-row%4);
+      this.warm.set(address(i,j),{i,j,p:this.chart.project(i*this.step,j*this.step)});
+      sampled++;
+    }
+    return sampled;
+  }
+
+  update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4) {
+    this.stats.reused=this.stats.sampled=this.stats.compacted=0;
+    if(chart!==this.chart){this.warm.clear();this.warmX=Infinity;}
+    this.rebuild(chart,east,south,solid);
+    this.select(visibility,world);
+  }
+
+  private rebuild(chart:Chart,east:number,south:number,solid:boolean) {
     const s=this.step;
     const x=4*Math.round(east/(4*s)),z=4*Math.round(south/(4*s));
     const hx=solid?Infinity:2*Math.round(east/(2*s));
@@ -122,8 +166,10 @@ export class GroundRing {
     if(moved) {
       for(let j=top;j<=bottom;j++) for(let i=left;i<=right;i++) {
         if(Math.abs(i-ox)<=radius && Math.abs(j-oz)<=radius) continue;
-        const p=chart.project(i*s,j*s);
-        const k=address(i,j);
+        const k=address(i,j),cached=this.warm.get(k);
+        const hit=cached&&cached.i===i&&cached.j===j;
+        const p=hit?cached.p:chart.project(i*s,j*s);
+        if(hit)this.stats.reused++;else this.stats.sampled++;
         const c=landColor(p);
         this.position.setXYZ(k,p.x,p.y,p.z);
         this.grid.setXY(k,i*s,j*s);
@@ -163,15 +209,63 @@ export class GroundRing {
     const vertex=(i:number,j:number)=>address(
       i-((j===top||j===bottom)?i&1:0),
       j-((i===left||i===right)?j&1:0));
-    const index=this.indices.array;
-    let count=0;
-    for(let j=top;j<bottom;j++) for(let i=left;i<right;i++) {
-      if(i>=hx-radius/2 && i<hx+radius/2 && j>=hz-radius/2 && j<hz+radius/2) continue;
-      const a=vertex(i,j),b=vertex(i+1,j),c=vertex(i+1,j+1),d=vertex(i,j+1);
-      if(a!==d && d!==c) {index[count++]=a;index[count++]=d;index[count++]=c;}
-      if(a!==b && b!==c) {index[count++]=a;index[count++]=c;index[count++]=b;}
+    const index=this.complete;
+    const vertexPoint=new T.Vector3();
+    this.mask=-1;
+    let count=0,tileIndex=0;
+    for(let v=top;v<bottom;v+=10)for(let u=left;u<right;u+=10){
+      const tile=this.tiles[tileIndex++];
+      tile.start=count;
+      for(let j=v;j<v+10;j++)for(let i=u;i<u+10;i++){
+        if(i>=hx-radius/2 && i<hx+radius/2 && j>=hz-radius/2 && j<hz+radius/2) continue;
+        const a=vertex(i,j),b=vertex(i+1,j),c=vertex(i+1,j+1),d=vertex(i,j+1);
+        if(a!==d && d!==c) {index[count++]=a;index[count++]=d;index[count++]=c;}
+        if(a!==b && b!==c) {index[count++]=a;index[count++]=c;index[count++]=b;}
+      }
+      tile.end=count;
+      // Both endpoints of the vertex shader's morph must fit the box.
+      // Moving the toroidal slot invalidates outstanding occlusion results.
+      if(moved){
+        tile.box.makeEmpty();
+        tile.key={};
+        for(let j=v;j<=v+10;j++)for(let i=u;i<=u+10;i++){
+          const k=address(i,j);
+          tile.box.expandByPoint(vertexPoint.fromBufferAttribute(this.position,k));
+          tile.box.expandByPoint(vertexPoint.fromBufferAttribute(this.coarser,k));
+        }
+        tile.box.expandByScalar(.04);
+      }
     }
-    this.indices.needsUpdate=true;
+    this.stats.triangles=count/3;
+  }
+
+  private select(visibility?:Visibility,world?:T.Matrix4){
+    let mask=0;
+    const stats=this.stats;
+    stats.tiles=stats.drawn=0;
+    for(let i=0;i<this.tiles.length;i++){
+      const tile=this.tiles[i];
+      if(tile.end===tile.start)continue;
+      stats.tiles++;
+      if(visibility&&world&&!visibility.staticBox(tile.key,tile.world.copy(tile.box).applyMatrix4(world)))continue;
+      stats.drawn++;mask|=1<<i;
+    }
+    this.mesh.visible=!!mask;
+    if(mask===this.mask)return;
+    this.mask=mask;
+    let count=0;
+    for(let i=0;i<this.tiles.length;i++)if(mask&(1<<i)){
+      const {start,end}=this.tiles[i];
+      this.indices.array.set(this.complete.subarray(start,end),count);
+      count+=end-start;
+    }
     this.geometry.setDrawRange(0,count);
+    stats.submitted=count/3;
+    if(count){
+      this.indices.clearUpdateRanges();
+      this.indices.addUpdateRange(0,count);
+      this.indices.needsUpdate=true;
+      stats.compacted=1;
+    }
   }
 }

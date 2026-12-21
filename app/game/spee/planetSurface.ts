@@ -1,3 +1,4 @@
+import {depthAt} from './earthCuts.ts';
 import {demDetail} from './planetDEM.ts';
 import {marineMargin} from './planetShore.ts';
 import {inlandWater,WATER_RANGE} from './planetWater.ts';
@@ -207,7 +208,14 @@ export function surfacePoint(lat:number,lon:number):SurfacePoint{
     const height=surfaceHeightV7(lat,lon);
     return {height:height?measuredGround(lat,lon,height):0,wet:height===0,shore:shoreDistanceV7(lat,lon)};
   }
-  return worldPoint(lat,lon);
+  // Cut only the final dry ground, after DEM and bank blending. Altering
+  // measuredGround itself would lower river axes and surveyed quay levels.
+  const ground=worldPoint(lat,lon);
+  if(!ground.wet&&ground.shore>=12){
+    const depth=depthAt(lat,lon);
+    if(depth>0)ground.height=Math.min(ground.height,Math.max(.1,ground.height-depth));
+  }
+  return ground;
 }
 function worldPoint(lat:number,lon:number):SurfacePoint {
   const sea=marineMargin(lat,lon);

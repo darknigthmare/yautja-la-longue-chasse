@@ -79,14 +79,17 @@ try{
   });
   await page.goto('https://spee.test/');
   for(const sample of [['moon',-43.3,-11.4,380000],['moon',-20.4,129.1,640000],
-    ['mars',18.65,-133.8,1000000],['mars',-13.9,-59.2,180000]]){
+    ['mars',18.65,-133.8,1000000],['mars',-13.9,-59.2,180000],
+    ['mercury',30.5,162.7,210000],['venus',65.2,3.3,330000],
+    ['ceres',19.8,-120.7,43000],['ceres',-78.875,-134.375,12500],
+    ['enceladus',-87,0,29000]]){
     const result=await page.evaluate(args=>window.draw(...args),sample);
     const image=sample.join('-')+'.png';
     await page.screenshot({path:join(dir,image)});
     console.log(image,result);
     assert.ok(result.difference&&result.hidden&&result.on&&result.error<.001);
   }
-  for(const id of ['moon','mars']){
+  for(const id of ['moon','mars','mercury','venus','ceres','enceladus']){
     assert.ok(await page.evaluate(id=>window.pilot(id),id));
     await page.screenshot({path:join(dir,id+'-pilot.png')});
   }

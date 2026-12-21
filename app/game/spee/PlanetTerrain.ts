@@ -4,6 +4,7 @@ import { tangent, GroundRing, type Chart } from './planetGrid.ts';
 import { soilShader, type ShoreTile } from './planetSoil.ts';
 import { geoToECEF } from './geo.ts';
 import { portEdges } from './planetBanks.ts';
+import type { Visibility } from './Visibility.ts';
 import { GroundCover } from './planetCover.ts';
 
 
@@ -96,7 +97,33 @@ function basin(matrix:T.Matrix4) {
 
 export class PlanetGround {
   readonly root=new T.Group();
+  readonly stats={resident:0,active:0,tiles:0,drawn:0,triangles:0,submitted:0,
+    reused:0,sampled:0,compacted:0,prefetched:0,evicted:0,budget:192,budgetMs:.75};
+  private lastUsed=new Map<number,number>();
+  private first=0;
+  private clock=0;
   private chart?:Chart;
+  get coverStats(){return this.cover.stats;}
+
+  private retire(){
+    if(this.rings.size>this.stats.active){
+      // Keep at most two idle buffers. Prefer the landing ring during a
+      // brief altitude excursion, then the most recently active levels.
+      const idle=[...this.lastUsed].filter(([,last])=>last!==this.clock)
+        .sort(([a,t],[b,u])=>Number(b===-1)-Number(a===-1)||u-t||a-b);
+      let retained=0;
+      for(const [index,last] of idle){
+        if(this.clock-last<45&&retained++<2)continue;
+        const ring=this.rings.get(index)!;
+        ring.geometry.dispose();
+        ring.mesh.removeFromParent();
+        this.rings.delete(index);this.lastUsed.delete(index);
+        this.stats.evicted++;
+      }
+    }
+    this.stats.resident=this.rings.size;
+  }
+
   private rings=new Map<number,GroundRing>();
   private material:T.ShaderMaterial;
   private eye=new T.Vector3();
@@ -141,11 +168,15 @@ export class PlanetGround {
     this.root.add(this.cover.root);
   }
 
-  update(frame:PlanetFrame,sun:T.Vector3,time=frame.time) {
+  update(frame:PlanetFrame,sun:T.Vector3,time=frame.time,visibility?:Visibility) {
+    this.clock++;
+    const stats=this.stats;
+    stats.active=stats.tiles=stats.drawn=stats.triangles=stats.submitted=0;
+    stats.prefetched=stats.reused=stats.sampled=stats.compacted=0;
     const agl=Math.max(0,frame.agl);
     if(agl>=105)this.clearQuay();
     this.root.visible=agl<110000;
-    if(!this.root.visible) return;
+    if(!this.root.visible){this.cover.root.visible=false;this.retire();return;}
     const here=tangent(frame.lat,frame.lon);
     const eye=this.eye.setFromMatrixPosition(here.matrix);
     if(this.chart) eye.applyMatrix4(this.chart.inverse);
@@ -158,11 +189,16 @@ export class PlanetGround {
     const chart=this.chart;
     this.root.matrix.multiplyMatrices(here.inverse,chart.matrix);
     this.root.matrixWorldNeedsUpdate=true;
-    this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal);
+    this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
     if(agl<105)this.docks(frame,here,chart);
     const scale=Math.max(.5,agl/110,Math.min(agl/30,Math.abs(frame.speed)*.016));
     const fade=T.MathUtils.clamp(agl*6.5,65000,655000);
-    const first=Math.floor(Math.log2(scale)),last=Math.ceil(Math.log2(1.42*fade/17));
+    const level=Math.floor(Math.log2(scale)),last=Math.ceil(Math.log2(1.42*fade/17));
+    // During ascent retain the finest ring for another 12% after all its
+    // vertices have completely morphed. On descent the matching coarse
+    // triangles are still present when the finer mesh is restored.
+    if(!this.rings.size||level<this.first||scale>=2**(this.first+1)*1.12)this.first=level;
+    const first=this.first;
     const u=this.material.uniforms;
     u.earthBasis.value.copy(chart.matrix);
     u.center.value.set(eye.x,eye.z);
@@ -182,8 +218,27 @@ export class PlanetGround {
         this.root.add(ring.mesh);
         this.rings.set(i,ring);
       }
-      ring.mesh.visible=true;
-      ring.update(chart,eye.x,eye.z,i===first);
+      this.lastUsed.set(i,this.clock);
+      ring.update(chart,eye.x,eye.z,i===first,visibility,this.root.matrix);
+      visibility?.buffer(ring.geometry,ring.mesh.visible);
+      const counters=ring.stats;
+      stats.active++;
+      stats.tiles+=counters.tiles;stats.drawn+=counters.drawn;
+      stats.triangles+=counters.triangles;stats.submitted+=counters.submitted;
+      stats.reused+=counters.reused;stats.sampled+=counters.sampled;
+      stats.compacted+=counters.compacted;
+    }
+    this.retire();
+    if(visibility&&frame.speed>.1){
+      // Warm only likely future strips. The complete 360° rings and all
+      // mandatory collision samples are independent of this time slice.
+      const course=frame.course??frame.heading;
+      const vx=frame.speed*Math.sin(course),vz=-frame.speed*Math.cos(course);
+      const deadline=performance.now()+stats.budgetMs;
+      for(let i=first;i<=last&&stats.prefetched<stats.budget;i++){
+        if(performance.now()>=deadline)break;
+        stats.prefetched+=this.rings.get(i)!.anticipate(vx,vz,stats.budget-stats.prefetched,deadline);
+      }
     }
   }
 
@@ -195,7 +250,7 @@ export class PlanetGround {
     this.clearQuay();this.quayMaterial.dispose();
     this.cover.dispose();
     for(const ring of this.rings.values()) ring.geometry.dispose();
-    this.rings.clear();
+    this.rings.clear();this.lastUsed.clear();this.stats.resident=this.stats.active=0;
     this.root.clear();
   }
 }

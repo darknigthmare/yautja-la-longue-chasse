@@ -30,9 +30,9 @@ function start(id,lat,lon,east,north){
   return s;
 }
 
-for(const id of ['moon','mars']){
+for(const id of ['moon','mars','mercury','venus','ceres','enceladus']){
   test(id+' · real velocity, curvature and save continuity far across the antimeridian',()=>{
-    const s=start(id,0,179.985,7900,0);
+    const s=start(id,0,179.94,7900,0);
     const cruise={...neutral(),forward:1,sprint:true};
     const initial=sitePosition(siteFor(s),s.ship);
     let m,changes=0,metres=0;
@@ -47,7 +47,7 @@ for(const id of ['moon','mars']){
       Object.assign(s,snapshot);
     }
     const p=sitePosition(siteFor(s),s.ship);
-    assert.ok(p.lon< -179&&p.lon> -180);
+    assert.ok(p.lon< -180+11000*180/Math.PI/BODY[id].radius&&p.lon> -180);
     const distance=(p.lon+360-initial.lon)*Math.PI/180*(BODY[id].radius+461);
     assert.ok(Math.abs(metres-distance)<3,JSON.stringify({distance,metres}));
     assert.ok(metres>10600&&changes>30);

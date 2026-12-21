@@ -3,6 +3,7 @@ import {flightFloor,helm,speed,stepSpace,type SpaceLog} from './space';
 import {BODY,position} from './solar';
 import {newStarflight,stepStarflight} from './starflight';
 import {starSystem} from './starCatalog';
+import {rememberSystem} from './galaxyRoutes';
 import {SOLID_IDS,profile} from './worlds';
 import {stepSurvey} from './spaceSurvey';
 import {bodyHelm,earthHelm,fromBody,setVoyageTarget,stepVoyage,voyageCommand,voyageInfo} from './voyage';
@@ -56,7 +57,20 @@ export function drive(log:SpaceLog,action:Drive,jd:number){
   }else{log.order='brake';log.boost=log.pulse=false;log.warning='';}
 }
 export function departSystem(log:SpaceLog,id:string,jd:number,elapsed=0){
-  if(!log.free||log.berth||log.order==='surface'||log.voyage?.jump||log.interstellar||!starSystem(id))return false;
+  if(!log.free||log.berth||log.exo||log.interior||log.order==='surface'||log.voyage?.jump||!starSystem(id))return false;
+  const previous=log.interstellar;
+  if(previous){
+    if(!log.voyage||!log.charts?.departure||previous.leg||previous.mode==='docked'||previous.systemId===id)return false;
+    const next=newStarflight({...log.voyage,charge:previous.charge},id,previous.time);
+    if(!next){previous.warning='Charge de saut insuffisante';return false;}
+    // Keep just one reversible leg. The solar departure remains anchored
+    // to the original voyage even after an arbitrary number of transfers.
+    next.origin=previous;
+    log.interstellar=next;
+    rememberSystem(log.charts,previous.systemId);
+    rememberSystem(log.charts,id);
+    return true;
+  }
   const local=!log.voyage;
   const v=log.voyage??fromBody(helm(log),log.body??'earth',jd,!!log.skiff);
   if(local)v.charge=log.reserve??100;
@@ -64,6 +78,7 @@ export function departSystem(log:SpaceLog,id:string,jd:number,elapsed=0){
   if(!next){log.warning=v.warning||'Charge de saut insuffisante';return false;}
   const chart=log.charts??={observations:{},completed:[]};
   chart.departure={jd,local,reference:voyageInfo(v,jd).nearest};
+  rememberSystem(chart,id);
   log.voyage=v;v.mode='coast';v.warning='';
   log.interstellar=next;log.order='manual';log.pulse=log.boost=false;log.warning='';
   delete log.survey;

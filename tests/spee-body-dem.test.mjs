@@ -44,7 +44,7 @@ test('Named sites use bilinear metres on the appropriate datum, with continuous 
   close(bodyHeight('moon',-43.3,-11.4),-2400.83);
   close(bodyHeight('mars',18.65,-133.8),19779.29);
   close(bodyHeight('mars',18.44,77.45),-2463.522);
-  for(const id of ['moon','mars']){
+  for(const id of ['moon','mars','mercury','venus','ceres','enceladus']){
     for(const f of [bodyHeight,bodyShade]){
       for(const lat of [-90,-65,0,20,90]){
         close(f(id,lat,-180),f(id,lat,180));
@@ -64,11 +64,11 @@ test('Named sites use bilinear metres on the appropriate datum, with continuous 
   }
   assert.equal(bodyHeight('earth',0,0),0);
   assert.equal(bodyRelief('phobos',{lat:0,lon:0}),null);
-  assert.equal(bodyRaster('venus'),null);
+  assert.equal(bodyRaster('titan'),null);
 });
 
 test('Spherical terrain, moving rings and collision share a datum without changing the saved landing site',()=>{
-  for(const id of ['moon','mars']){
+  for(const id of ['moon','mars','mercury','venus','ceres','enceladus']){
     for(const [lat,lon] of [[37.283,-179.998],[89.999,44],[-90,0],[-13.9,-59.2]]){
       const site=worldSite(id,lat,lon);
       const r=BODY[id].radius;
@@ -96,7 +96,7 @@ test('Spherical terrain, moving rings and collision share a datum without changi
 });
 
 test('Flying over a new sector checks the same triangles and rocks before and after the ground mesh is requested',()=>{
-  for(const id of ['moon','mars']){
+  for(const id of ['moon','mars','mercury','venus','ceres','enceladus']){
     const site=worldSite(id,-21.38,88.246);
     const model=createTerrain(site);
     const probe=()=>{

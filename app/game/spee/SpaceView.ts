@@ -5,6 +5,8 @@ import { bayHeading, carrierENU, sameOrbit, helm, speed, type Helm, type SpaceLo
 import { BayCorridor } from './BayCorridor';
 import { voyageInfo } from './voyage';
 import { starInfo } from './starflight';
+import {StationInteriorView} from './StationInteriorView';
+import {ExoView} from './ExoView';
 import { StarView } from './StarView';
 import { VoyageMarker } from './VoyageMarker';
 import { VoyageSky, voyageBasis } from './VoyageSky';
@@ -89,6 +91,8 @@ export class SpaceView {
   private readonly solarKey=new T.DirectionalLight(0xffeddb,0);
   private sky?:VoyageSky;
   private stars?:StarView;
+  private interior?:StationInteriorView;
+  private exo?:ExoView;
 
   constructor(world:World){
     this.world=world;
@@ -169,7 +173,17 @@ export class SpaceView {
 
   render(s:SpeeState,dt:number,globalView?:PlanetView){
     const log=s.space;
+    if(log?.exo){
+      (this.exo??=new ExoView(this.world)).render(s,dt);
+      return;
+    }
+    if(this.exo){this.exo.dispose();this.exo=undefined;}
     if(!log||!this.world.fit(dt))return;
+    if(log.interior){
+      (this.interior??=new StationInteriorView()).render(this.world.renderer,log,this.stars??=new StarView(this.world.orbit.bayMaps.noise));
+      return;
+    }
+    if(this.interior){this.interior.dispose();this.interior=undefined;}
     this.corridor.update(log,s.time);
     const {renderer,orbit}=this.world;
     const c=this.camera,size=renderer.getSize(this.size);
@@ -261,6 +275,7 @@ export class SpaceView {
   }
 
   dispose(){
+    this.interior?.dispose();this.exo?.dispose();
     this.survey.dispose();
     this.sky?.dispose();
     this.stars?.dispose();

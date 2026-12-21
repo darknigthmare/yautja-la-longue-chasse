@@ -1,7 +1,10 @@
+import type {Register} from './earthRegister.ts';
+import {floodAt,floodBlock,floodFor,type Flood} from './earthFlood.ts';
 import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recallMotion, stepRecall,
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
 import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } from './planetFrame.ts';
-import { cityRoof } from './planetObstacles.ts';
+import {cutAhead,setCuts,withCuts,validCuts,type EarthCut} from './earthCuts.ts';
+import { cityPaving,cityRoof } from './planetObstacles.ts';
 import {fieldKit} from './fieldKit.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
@@ -18,10 +21,11 @@ export type FlightControls={
 };
 export type FlightAction='interact'|'view'|'thermal'|'cloak'|'mask'|'fast'|'guide'|'brake'|'turn'|'back'|'ascend'|'descend'|'operation'|'recall'|'pilot';
 export type PlanetFlight=Omit<PlanetFrame,'dt'|'scan'|'entryHeat'|'recall'> & {
+  cuts?:EarthCut[];
   mask:boolean;charge:number;fast:number;rate:number;vertical:number;course:number;
   orbitEntry:boolean;auto:boolean;target:LatLon|null;landing:boolean;braking:boolean;
   assist:'ascend'|'descend'|null;guideAltitude:number;route:LatLon[];
-  recovery?:'water'|'slope'|'building';obstacle?:'water'|'slope'|'hull'|'building';
+  recovery?:'water'|'slope'|'building';obstacle?:'water'|'slope'|'hull'|'building'|'flood';
   operation?:FlightOperation;recall?:FlightRecall;recallIssue?:'terrain'|RecallHazard;
   refusal?:'Aucun passage vers le relevé'|'Aire devenue impraticable'|'Façade · remonte la coque';
 };
@@ -355,7 +359,7 @@ export function flightInfo(s:PlanetFlight) {
   const path=dest?inverseGeo(s,dest):null;
   const pad=s.onFoot?null:landingPad(s);
   const block=pad?pad.block:'Surface en eau';
-  const feedback=s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
+  const feedback=s.obstacle==='flood'?'Passage fermé · voie haute à l’est':s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
     s.obstacle==='building'?'Bâtiment':s.obstacle==='hull'?'Coque du vaisseau':'Rejoins le vaisseau';
   const wall=s.refusal==='Façade · remonte la coque';
   const room=s.onFoot?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
@@ -373,7 +377,12 @@ export function flightInfo(s:PlanetFlight) {
     pad,water:!s.onFoot&&!pad,canReturn:s.orbitEntry&&!s.onFoot&&s.altitude>=100000};
 }
 
-function walk(s:PlanetFlight,c:FlightControls,dt:number) {
+function walk(s:PlanetFlight,c:FlightControls,dt:number,flood?:Flood) {
+  if(s.obstacle==='flood'&&!flood?.closed)delete s.obstacle;
+  if(flood&&floodAt(flood,s)>.18){
+    s.cloak=false;
+    if(flood.steam)s.thermal=false;
+  }
   const ship=s.ship!;
   const outbound=s.operation?.phase==='walk'?s.operation:null;
   if(s.auto&&!outbound) {
@@ -408,7 +417,7 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number) {
   while(left>0) {
     const d=Math.min(left,.4);
     const p=advanceGeo(s,course,d),ground=surfacePoint(p.lat,p.lon);
-    const obstacle=ground.wet?'water':building(p)||structure(p)?'building':insideShip(ship,p)?'hull':
+    const obstacle=ground.wet?'water':floodBlock(flood,s,p)?'flood':building(p)||structure(p)?'building':insideShip(ship,p)?'hull':
       Math.abs(ground.height-s.altitude)>d*MAX_GRADE+1e-6?'slope':null;
     if(obstacle) {
       s.obstacle=obstacle;stop(s);
@@ -666,7 +675,7 @@ function extract(s:PlanetFlight,dt:number){
 
 /** For a linked skiff, return the unused wall seconds at the upward
  * handoff. Undefined means the entire frame remains in Earth flight. */
-export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=false):number|undefined {
+export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=false,register?:Register):number|undefined {
   if(!Number.isFinite(dt)||dt<0) return;
   // The host can apply a drag before the first frame after closing the map.
   if(dt===0) {s.heading=compass(s.heading);return;}
@@ -684,7 +693,7 @@ export function stepFlight(s:PlanetFlight,c:FlightControls,dt:number,linked=fals
       if(s.roll)s.roll=bankAngle(s.roll,{yaw:0,right:0},slice);
     }
     // Arriving resets the next rate to one. Keep this interval's duration.
-    const simulated=motion?.simulated??(s.recall?extract(s,slice):s.onFoot?walk(s,c,slice):fly(s,c,slice));
+    const simulated=motion?.simulated??(s.recall?extract(s,slice):s.onFoot?walk(s,c,slice,floodFor(register,(i+1)*slice)):fly(s,c,slice));
     const wall=motion?.wall??slice;
     s.time+=wall;
     s.jd+=simulated/86400;
@@ -707,7 +716,7 @@ const legacyFields=new Set([
   'lat','lon','heading','pitch','altitude','agl','jd','speed','thermal','onFoot','third','ship','cloak','time',
   'mask','charge','fast','rate','vertical','course','orbitEntry','auto','target','landing','braking','assist','guideAltitude','route',
 ]);
-const fields=new Set([...legacyFields,'recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll']);
+const fields=new Set([...legacyFields,'cuts','recovery','obstacle','operation','refusal','recall','recallIssue','manual','roll']);
 const validPoint=(p:LatLon)=>!!p&&typeof p==='object'&&finite(p.lat,-90,90)&&finite(p.lon,-180,180)&&p.lon<180;
 const validAngle=(v:number)=>finite(v,0,TAU)&&v<TAU;
 const oldHeight=(p:LatLon)=>surfaceHeightV7(p.lat,p.lon);
@@ -736,6 +745,11 @@ function validOperation(s:PlanetFlight) {
   }
 }
 function validFlight(value:unknown,legacy:boolean,ignoreBuildings=false):value is PlanetFlight {
+  const cuts=(value as PlanetFlight|null)?.cuts;
+  if(cuts!==undefined&&!validCuts(cuts))return false;
+  return withCuts(cuts,()=>checkFlight(value,legacy,ignoreBuildings));
+}
+function checkFlight(value:unknown,legacy:boolean,ignoreBuildings:boolean) {
   const s=value as PlanetFlight;
   const keys=legacy?legacyFields:fields;
   const dry=(p:LatLon)=>legacy?oldHeight(p)>0:!wet(p);
@@ -752,7 +766,7 @@ function validFlight(value:unknown,legacy:boolean,ignoreBuildings=false):value i
     (s.thermal||s.cloak)&&(!s.mask||!s.charge)||[s.auto,s.landing,s.assist,s.braking].filter(Boolean).length>1||
     s.refusal!==undefined&&!['Aucun passage vers le relevé','Aire devenue impraticable','Façade · remonte la coque'].includes(s.refusal)||
     s.recovery!==undefined&&(s.onFoot||!['water','slope','building'].includes(s.recovery))||
-    s.obstacle!==undefined&&(!s.onFoot||!['water','slope','hull','building'].includes(s.obstacle))||
+    s.obstacle!==undefined&&(!s.onFoot||!['water','slope','hull','building','flood'].includes(s.obstacle))||
     !Array.isArray(s.route)||s.route.length>MAX_TURNS||!s.onFoot&&s.route.length>0||
     !s.route.every(p=>validPoint(p)&&Object.keys(p).length===2&&dry(p)&&(legacy||ignoreBuildings||!building(p)))||
     s.target!==null&&(!validPoint(s.target)||Object.keys(s.target).length!==2)||
@@ -768,6 +782,30 @@ function validFlight(value:unknown,legacy:boolean,ignoreBuildings=false):value i
     &&(ignoreBuildings||!s.operation||!('post' in s.operation)||!wet(s.operation.post)&&!building(s.operation.post));
 }
 
+/** Excavation belongs to this sortie. Check the footprint before altering
+ * either the persisted centres or the live elevation sampler. */
+export function excavateEarth(s:PlanetFlight):string {
+  if(!s.onFoot||!s.ship||s.operation||s.recall||s.auto)return 'Arrête le guidage et descends à pied';
+  if(!s.mask||s.charge<8)return 'Masque actif et 8 unités de charge requis';
+  if((s.cuts?.length??0)>=48)return 'Limite de 48 excavations atteinte';
+  const p=cutAhead(s);
+  if(inverseGeo(s.ship,p).metres<18)return 'Éloigne-toi de la coque';
+  if(fieldKit().snapshot().sites.some(site=>inverseGeo(p,site).metres<24))return 'Installation protégée';
+  if(s.cuts?.some(q=>inverseGeo(p,q).metres<8))return 'Sol déjà excavé';
+  if(cityRoof(p.lat,p.lon,4.5)!==null)return 'Bâtiment protégé';
+  for(let i=0;i<17;i++){
+    const q=i?advanceGeo(p,i*Math.PI/8,4):p;
+    const ground=surfacePoint(q.lat,q.lon);
+    if(ground.wet||ground.harbour||ground.shore<12||ground.height<1.8)return 'Cherche un sol sec, loin de la rive';
+    if(cityPaving(q.lat,q.lon))return 'Chaussée protégée';
+  }
+  s.cuts=[...s.cuts??[],p];
+  setCuts(s.cuts);
+  s.charge-=8;
+  if(!s.charge)s.thermal=s.cloak=false;
+  return '';
+}
+
 export function isPlanetFlight(value:unknown):value is PlanetFlight {
   return validFlight(value,false);
 }
@@ -776,6 +814,9 @@ export function isPlanetFlight(value:unknown):value is PlanetFlight {
  * ground keep clearance, at altitude keep MSL. A walker displaced by a new
  * obstacle resumes in a hover above it, without a fictitious extraction. */
 export function rebasePlanetFlight(s:PlanetFlight):void {
+  withCuts(s.cuts,()=>rebaseHere(s));
+}
+function rebaseHere(s:PlanetFlight):void {
   const ground=surfacePoint(s.lat,s.lon);
   if(s.agl>500)s.agl=clamp(s.altitude-ground.height,12,TOP);
   if(s.onFoot||s.landing) {

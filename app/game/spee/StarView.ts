@@ -3,6 +3,7 @@ import {voyageBasis} from './VoyageSky';
 import {starScene,type StarFlight,type StarNode,type StarSystem} from './starflight';
 import {seedOf} from './starCatalog';
 import {portModel,contactModel} from './starModels';
+import {globeDetail,hiddenGlobe} from './stellarVisibility';
 
 const vec=()=>new T.Vector3();
 const dust=/* glsl */`
@@ -76,7 +77,7 @@ const palette:Record<string,[number,number,number]>={
   desert:[0x754331,0xeab981,0xfbb969],ocean:[0x103367,0x5ecabf,0x95d3ff],
   fungal:[0x3e2651,0xa27ca7,0xf5ace4],ruins:[0x2a4156,0xc2a582,0x9de2ff],
 };
-function globe(b:StarNode,noise:T.Texture){
+function globe(b:StarNode,noise:T.Texture,geometry:T.SphereGeometry){
   const [sea,rock,air]=palette[b.biome]??palette.ruins;
   const u={noiseMap:{value:noise},star:{value:vec()},sea:{value:new T.Color(sea)},rock:{value:new T.Color(rock)},
     air:{value:new T.Color(air)},base:{value:seedOf(b.id)%191},gas:{value:Number(b.kind==='gas-giant')},
@@ -113,7 +114,7 @@ function globe(b:StarNode,noise:T.Texture){
       gl_FragColor=vec4(color,1.);
       #include <colorspace_fragment>
     }`});
-  const body=new T.Mesh(new T.SphereGeometry(1,72,48),mat);
+  const body=new T.Mesh(geometry,mat);
   if(b.kind==='gas-giant'){
     const rings=new T.Mesh(new T.RingGeometry(1.27,2.1,128),new T.ShaderMaterial({
       transparent:true,side:T.DoubleSide,depthWrite:false,vertexShader:`
@@ -126,7 +127,7 @@ function globe(b:StarNode,noise:T.Texture){
     }));
     rings.rotation.x=Math.PI/2;body.add(rings);
   }
-  return {body,u,b};
+  return {body,u,b,d:0,offset:vec(),extent:b.kind==='gas-giant'?2.1:1,detail:0};
 }
 function field(b:StarNode){
   const geometry=new T.IcosahedronGeometry(1,1);
@@ -142,10 +143,11 @@ function field(b:StarNode){
   }
   return debris;
 }
-function release(root:T.Object3D){
+function release(root:T.Object3D,sharedRootGeometry=false){
   root.traverse(n=>{
     if(n instanceof T.Mesh||n instanceof T.Points){
-      n.geometry.dispose();n.material.dispose();
+      if(n!==root||!sharedRootGeometry)n.geometry.dispose();
+      n.material.dispose();
       if(n instanceof T.InstancedMesh)n.dispose();
     }
   });
@@ -161,6 +163,11 @@ export class StarView{
   private readonly background=new T.Scene();
   private readonly local=new T.Scene();
   private readonly worlds:ReturnType<typeof globe>[]=[];
+  private readonly shells=[24,48,96].map(n=>new T.SphereGeometry(1,n,n*2/3));
+  private readonly frustum=new T.Frustum();
+  private readonly clip=new T.Matrix4();
+  private readonly bounds=new T.Sphere();
+  private readonly viewport=new T.Vector2();
   private readonly contacts:ReturnType<typeof contactModel>[]=[];
   private readonly key=new T.DirectionalLight(0xffedcd,2.7);
   private readonly dust:ReturnType<typeof sky>;
@@ -174,7 +181,7 @@ export class StarView{
   }
   private clear(){
     release(this.local);
-    for(const entry of this.worlds)release(entry.body);
+    for(const entry of this.worlds)release(entry.body,true);
     this.worlds.length=this.contacts.length=0;
     this.objects=[];this.station=undefined;this.active=undefined;
   }
@@ -196,7 +203,7 @@ export class StarView{
             new T.MeshBasicMaterial({color:b.accent,transparent:true,opacity:.6,blending:T.AdditiveBlending}));
           ring.rotation.set(i*.86,i*.47,0);model.add(ring);
         }
-      }else{this.worlds.push(globe(b,this.noise));continue;}
+      }else{this.worlds.push(globe(b,this.noise,this.shells[0]));continue;}
       this.objects.push({id:b.id,model});this.local.add(model);
     }
     for(const ship of f.contacts){
@@ -205,7 +212,8 @@ export class StarView{
   }
   render(renderer:T.WebGLRenderer,c:T.PerspectiveCamera,f:StarFlight){
     const {system:s,relative}=starScene(f);
-    if(this.active!==s)this.system(s,f);
+    // Chart validation may have evicted and regenerated an identical system.
+    if(this.active?.id!==s.id)this.system(s,f);
     const cam=this.camera,basis=voyageBasis(f);
     cam.fov=c.fov;cam.aspect=c.aspect;cam.near=.01;cam.far=5;
     cam.quaternion.copy(basis).multiply(c.quaternion);
@@ -225,11 +233,21 @@ export class StarView{
     this.key.position.copy(u.sunA.value);
     renderer.autoClear=true;renderer.render(this.background,cam);renderer.autoClear=false;
 
-    const visible=this.worlds.map(w=>{
-      const offset=delta(w.b.id).divideScalar(w.b.radius);
-      return {...w,offset,d:offset.length()};
-    }).filter(w=>w.d<4200&&w.d>1).sort((a,b)=>b.d*b.b.radius-a.d*a.b.radius);
-    for(const {body,b:planet,u:uniforms,d,offset} of visible){
+    // All orbital passes are centred on the camera. The same normalised
+    // frustum works in each body's local radii, even at interplanetary range.
+    cam.near=.0000001;cam.far=4204;cam.updateProjectionMatrix();
+    this.frustum.setFromProjectionMatrix(this.clip.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+    const scale=renderer.getDrawingBufferSize(this.viewport).y*cam.projectionMatrix.elements[5];
+    const visible=this.worlds.filter(w=>{
+      w.offset.copy(relative(w.b.id)).sub(eye).divideScalar(w.b.radius);
+      w.d=w.offset.length();
+      return w.d<4200&&w.d>1&&this.frustum.intersectsSphere(this.bounds.set(w.offset,w.extent));
+    }).sort((a,b)=>b.d*b.b.radius-a.d*a.b.radius);
+    for(const world of visible){
+      if(visible.some(front=>hiddenGlobe(front,world)))continue;
+      const {body,b:planet,u:uniforms,d,offset}=world;
+      world.detail=globeDetail(world.detail,scale/Math.sqrt(d*d-1));
+      body.geometry=this.shells[world.detail];
       cam.near=Math.max(.0000001,(d-1)*.025);cam.far=d+4;
       cam.updateProjectionMatrix();
       body.position.copy(offset);
@@ -262,5 +280,8 @@ export class StarView{
     });
     renderer.clearDepth();renderer.render(this.local,cam);
   }
-  dispose(){this.clear();release(this.background);}
+  dispose(){
+    this.clear();release(this.background);
+    for(const geometry of this.shells)geometry.dispose();
+  }
 }

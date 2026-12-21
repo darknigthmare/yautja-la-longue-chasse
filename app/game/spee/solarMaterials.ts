@@ -1,6 +1,7 @@
 import * as T from 'three';
+import { profile } from './worlds';
 import { WGS84 } from './geo';
-import { bodyRaster,hasBodyDEM } from './bodyDEM';
+import { bodyRaster,demIterations,hasBodyDEM } from './bodyDEM';
 import { earthAsset } from './Orbit';
 import type { SolarBody } from './solar';
 import manifest from '../../../public/game/spee/solar/manifest.json' with { type: 'json' };
@@ -68,6 +69,7 @@ const float PI = 3.14159265359;
 ${ringModel}
 #ifdef ALTIMETRY
 uniform sampler2D altimetry;
+uniform vec3 regolith;
 uniform float heightScale;
 // PDS longitudes start at 0 E. Pixel centres are half a cell in from
 // either edge, with the two extra rows at the poles (bodyDEM.ts).
@@ -77,7 +79,7 @@ vec3 demValue(vec3 n){
   v=v<.5?2.*v:v>719.5?721.-2.*(720.-v):v+.5;
   return textureLod(altimetry,vec2(u,(v+.5)/722.),0.).rgb;
 }
-// The local atlas and pilot pass refine a ray twice against the signed
+// The local atlas and pilot pass refine a ray against the signed
 // elevation. Fade at grazing incidence to keep the analytic limb stable.
 float demDepth(vec3 n,float radial2){
   vec2 h=demValue(n).rg;
@@ -174,7 +176,7 @@ void main() {
   }
   vec3 offset=normalize(closest+ray*sqrt(max(0.,1.-radial*radial)));
 #ifdef ALTIMETRY
-  if(heightScale>0.)for(int i=0;i<2;i++){
+  if(heightScale>0.)for(int i=0;i<DEM_ITERATIONS;i++){
     offset=closest+ray*demDepth(toBody*normalize(offset),radial*radial);
   }
 #endif
@@ -195,7 +197,7 @@ void main() {
     vec3 nearest = cameraPosition - V*dot(V,cameraPosition);
     n = normalize(nearest + V*sqrt(max(0.,1.-dot(nearest,nearest))));
 #ifdef ALTIMETRY
-    if(heightScale>0.)for(int i=0;i<2;i++){
+    if(heightScale>0.)for(int i=0;i<DEM_ITERATIONS;i++){
       n=normalize(nearest+V*demDepth(n,dot(nearest,nearest)));
     }
 #endif
@@ -258,7 +260,6 @@ void main() {
   if(heightScale>0.){
     vec3 dem=demValue(n);
     float exposure=.58+.72*dem.b;
-    vec3 regolith=kind==3?vec3(.592,.580,.569):vec3(.725,.404,.259);
     if(!mapped)albedo=regolith;
     float close=detail;
 #ifdef PILOT_VIEW
@@ -402,10 +403,14 @@ export class SolarMaterials {
     const kind = id==='sun'?1:id==='earth'?2:id==='moon'?3:ring||id==='titan'?4:0;
     const sphere = new T.Mesh(this.sphere,new T.ShaderMaterial({
       vertexShader,fragmentShader:surfaceShader,
-      defines:{...(pilot?{PILOT_VIEW:1}:{}),...(measured?{ALTIMETRY:1}:{})},
-      side:pilot?T.BackSide:T.FrontSide,transparent:!!pilot,
+      defines:{...(pilot?{PILOT_VIEW:1}:{}),...(measured?{ALTIMETRY:1,DEM_ITERATIONS:demIterations(id)}:{})},
+      // Near the Ceres poles the atlas camera can be inside the mean
+      // sphere while still kilometres above the actual ground. The far
+      // faces cover the pixels and the shader resolves the near hit.
+      side:pilot||measured&&atlasAtmosphere!==undefined?T.BackSide:T.FrontSide,transparent:!!pilot,
       uniforms:{
         altimetry:{value:null},heightScale:{value:0},
+        regolith:{value:measured?new T.Color(profile(id).ground).convertLinearToSRGB():null},
         surface:{value:null},night:{value:null},field:{value:this.field},mapped:{value:false},
         atlas:{value:atlasAtmosphere!==undefined},coverage:{value:1},
         kind:{value:kind},seed:{value:body.radius%251},time:{value:0},detail:{value:0},

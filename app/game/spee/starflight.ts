@@ -16,6 +16,7 @@ export type StarFlight={
   mode:'transit'|'jump'|'coast'|'boost'|'brake'|'docked';
   position:Vec3;velocity:Vec3;forward:Vec3;up:Vec3;gate:Vec3;hold:number;
   leg:Leg|null;charge:number;warning:string;contacts:StarContact[];
+  origin?:StarFlight;
 };
 const up=V(0,1,0),zero=V();
 const limit=(v:Vec3,max:number)=>norm(v)>max?mul(unit(v),max):v;
@@ -108,6 +109,47 @@ function anchorAt(f:StarFlight,s:StarSystem,target:StarNode){
   f.hold=target.kind==='station'?0:gateDistance(target,f.skiff);
   f.contacts=localTraffic(f,s);
 }
+// A moon and its station can line up behind a planet. Before spending a leg
+// on a blocked chord, try a bounded set of alternative departure directions.
+// The swept in-flight guard still has final authority after steering or drift.
+function clearBridge(f:StarFlight,k:Bridge,end:Vec3,duration:number){
+  const {system,relative}=starScene(f),later=starScene(f,f.time+duration);
+  const obstacles=[...system.suns,...system.bodies.filter(b=>b.kind!=='asteroid-belt'&&b.kind!=='anomaly')]
+    .map(b=>{
+      const p=relative(b.id),drift=b.id===k.source?0:norm(sub(later.relative(b.id),p));
+      const radius=guard(f.skiff,b.radius*('color' in b?1.21:1))+drift;
+      return {p,r2:radius*radius};
+    });
+  function clear(a:Vec3,b:Vec3){
+    const ab=sub(b,a),d=dot(ab,ab);
+    for(const {p,r2} of obstacles){
+      const delta=sub(p,a);
+      const closest=add(delta,ab,-clamp(dot(delta,ab)/(d||1),0,1));
+      if(dot(closest,closest)<r2)return false;
+    }
+    return true;
+  }
+  function passes(side:Vec3,arrival:Vec3){
+    const lift=add(f.position,side),turn=add(end,arrival);
+    return clear(f.position,lift)&&clear(lift,turn)&&clear(turn,end);
+  }
+  if(passes(k.side,k.arrival))return;
+  const axis=unit(f.position),side=unit(k.side),normal=unit(cross(axis,side));
+  const span=norm(k.side),arrival=norm(k.arrival);
+  const expanded=clamp(norm(f.position)*.1,span,1.8e10);
+  for(const length of [span,expanded]){
+    for(let i=0;i<16;i++){
+      const v=rotate(side,normal,(i+1)*Math.PI/8);
+      const lift=mul(v,length);
+      for(const approach of [k.arrival,mul(v,arrival)]){
+        if(passes(lift,approach)){
+          k.side=lift;k.arrival=approach;
+          return;
+        }
+      }
+    }
+  }
+}
 export function starCommand(f:StarFlight,action:StarAction):boolean{
   f.warning='';
   if(f.mode==='docked'){
@@ -175,6 +217,7 @@ export function starCommand(f:StarFlight,action:StarAction):boolean{
     bridge={source,origin,side:mul(unit(tangent),span),arrival};
   }
   const to=mul(unit(f.position),distance);
+  if(bridge)clearBridge(f,bridge,to,info.eta);
   if(f.hold>0){
     // Patrols follow the actual approach hemisphere, not the default gate.
     f.gate=unit(to);
@@ -215,6 +258,7 @@ function contact(f:StarFlight,p:Vec3,dt:number){
       shipRadius(ship.role)+(f.skiff?20:230),ship.label);
   }
   if(impact){
+    delete f.origin;
     f.leg=null;f.mode='coast';f.velocity=V();f.warning='Garde de sécurité · '+label;
     return impact;
   }
@@ -298,8 +342,17 @@ function tick(f:StarFlight,c:Controls,dt:number){
   }
   stepTraffic(f,dt);
   if(f.leg&&L){
-    if(L.back&&!L.elapsed)return 'solar';
+    if(L.back&&!L.elapsed){
+      if(!f.origin)return 'solar';
+      // Re-enter the moving frame at the original offset. Neither active
+      // time nor energy is rewound when the pilot reverses a crossing.
+      const {origin,time,charge}=f;
+      delete f.origin;
+      Object.assign(f,origin,{time,charge,warning:'Retour · '+starSystem(origin.systemId)!.name});
+      return;
+    }
     if(!L.back&&L.elapsed===L.duration){
+      delete f.origin;
       f.mode='coast';f.leg=null;f.velocity=V();
       const info=starInfo(f);
       f.warning=info.range<gateDistance(info.target,f.skiff)*1.5?'Arrivée · '+info.target.name:'Sortie hors trajectoire';
@@ -324,12 +377,19 @@ function vector(v:Vec3,max=2e16){
 const versor=(v:Vec3)=>vector(v,1.000001)&&norm(v)>.999999;
 export function validStarFlight(value:unknown):value is StarFlight{
   const f=value as StarFlight;
-  if(!keys(f,17)||f.version!==STAR_MODEL||!finite(f.time,0,1.01e11)||
+  if(!keys(f,f?.origin===undefined?17:18)||f.version!==STAR_MODEL||!finite(f.time,0,1.01e11)||
     typeof f.skiff!=='boolean'||typeof f.warning!=='string'||f.warning.length>=100||
     !finite(f.charge,0,100)||!vector(f.position)||!vector(f.velocity,40000001)||
     !versor(f.gate)||!versor(f.forward)||!versor(f.up)||Math.abs(dot(f.forward,f.up))>1e-6)return false;
   const s=starSystem(f.systemId);
   if(!s||!node(s,f.anchor)||!node(s,f.target))return false;
+  if(f.origin!==undefined){
+    const source=f.origin;
+    if(!source||source.origin!==undefined||f.mode!=='transit'||!validStarFlight(source)||
+      source.leg||source.mode==='docked'||source.skiff!==f.skiff||source.systemId===f.systemId||
+      f.time<source.time||f.anchor!==s.entry||f.target!==s.entry||f.leg?.cost!==starEntryCost(f.skiff)||
+      Math.abs(f.charge+f.leg.cost-source.charge)>1e-6)return false;
+  }
   const base=node(s,f.anchor);
   if(f.hold!==(base.kind==='station'?0:gateDistance(base,f.skiff)))return false;
   if(!Array.isArray(f.contacts)||f.contacts.length!==s.pilots.length||
@@ -350,7 +410,17 @@ export function validStarFlight(value:unknown):value is StarFlight{
     (L.cost!==starEntryCost(f.skiff)&&L.cost!==STAR_RETURN_COST)))return false;
   const k=L.bridge;
   if(k!==null&&(!k||!keys(k,4)||f.mode!=='jump'||!node(s,k.source)||
-    !vector(k.origin,5e12)||!vector(k.side,1e9)||!vector(k.arrival,1e9)))return false;
+    !vector(k.origin,5e12)||!vector(k.side,1.81e10)||!vector(k.arrival,1e9)))return false;
   const expected=add(course(f,L,L.elapsed/L.duration,f.time),L.offset);
   return norm(sub(expected,f.position))<.1;
+}
+
+/** In the co-moving orbital frame, radius is measured from the centre.
+ * The surface pilot owns the final approach and its vehicle restrictions. */
+export function starLanding(f:StarFlight):StarNode|null{
+  if(f.leg||f.mode==='docked'||f.anchor!==f.target)return null;
+  const s=starSystem(f.systemId),b=s&&node(s,f.anchor);
+  if(!b||(b.kind!=='planet'&&b.kind!=='moon'))return null;
+  const range=norm(f.position);
+  return range>=b.radius&&range<=b.radius*3?b:null;
 }

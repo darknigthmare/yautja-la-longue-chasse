@@ -1,0 +1,209 @@
+import * as T from 'three';
+import {ExoGround,palette,type ExoChart} from './ExoGround';
+import {ExoHabitat} from './ExoHabitat';
+import {makeTerrain,rangeTo,travel,type ExoTerrain} from './exoTerrain';
+import {drillSite,surfaceOrbit,type ExoSurface} from './exoSurface';
+import {StarView} from './StarView';
+import {starLanding,type StarNode} from './starflight';
+import {animateHunter,createHunter,createShip,landingConfiguration,setShipFlying} from './models';
+import type {World} from './World';
+import type {SpeeState} from './simulation';
+
+function canopy(noise:T.Texture){
+  const u={light:{value:new T.Vector3()},air:{value:new T.Color()},sunset:{value:new T.Color()},
+    coverage:{value:0},mist:{value:noise},time:{value:0}};
+  const mesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms:u,depthTest:false,depthWrite:false,transparent:true,
+    vertexShader:`
+      varying vec3 sky;
+      void main(){
+        sky=vec3(position.xy/vec2(projectionMatrix[0][0],projectionMatrix[1][1]),-1.)*mat3(viewMatrix);
+        gl_Position=vec4(position.xy,1.,1.);
+      }`,
+    fragmentShader:`
+      varying vec3 sky;
+      uniform vec3 light,air,sunset;
+      uniform float coverage,time;
+      uniform sampler2D mist;
+      void main(){
+        vec3 n=normalize(sky);
+        float day=smoothstep(-.28,.32,light.y);
+        float hz=exp(-max(0.,n.y)*3.2);
+        vec3 color=mix(air*.21,sunset,hz);
+        vec2 uv=n.xz/max(.08,n.y)*.035+time*.00024;
+        float vapor=.58*texture2D(mist,uv).r+.29*texture2D(mist,uv*2.7).r+.13*texture2D(mist,uv*7.9).r;
+        float cloud=smoothstep(.43,.7,vapor)*smoothstep(.0,.27,n.y);
+        color=mix(color,vec3(.63,.78,.85)*(.02+day*.98),cloud*.68);
+        float d=distance(n,light);
+        color+=vec3(1.,.79,.49)*(1.2*exp(-d*11.)+.35*exp(-d*3.)+1.9*(1.-smoothstep(.023,.026,d)));
+        float stars=pow(texture2D(mist,n.xy+n.z*.45).r,32.);
+        color+=(1.-day)*(1.-hz)*(vec3(.01,.02,.065)+.47*stars);
+        gl_FragColor=vec4(color,coverage);
+        #include <colorspace_fragment>
+      }`,
+  }));
+  mesh.frustumCulled=false;
+  return {mesh,u};
+}
+
+function loop(count:number,color:number,opacity:number){
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.BufferAttribute(new Float32Array(count*3),3));
+  const line=new T.LineLoop(geo,new T.LineBasicMaterial({color,opacity,transparent:true,depthWrite:false}));
+  line.frustumCulled=false;
+  return line;
+}
+
+/** StarView owns the orbital pass. The local terrain, wildlife and ship use
+ * metre-scale depth, with a floating chart origin and no cut to a loading UI. */
+export class ExoView{
+  private readonly scene=new T.Scene();
+  private readonly atmosphere=new T.Scene();
+  private readonly camera=new T.PerspectiveCamera(63,1,.08,48000);
+  private readonly size=new T.Vector2();
+  private readonly ground:ExoGround;
+  private readonly life=new ExoHabitat();
+  private readonly craft=createShip();
+  private readonly hunter=createHunter(true);
+  private readonly sun=new T.DirectionalLight(0xffecc9,2.4);
+  private readonly ambient=new T.HemisphereLight(0xd8efff,0x948295,1.8);
+  private readonly fog=new T.FogExp2(0x87ceeb,.001);
+  private readonly aim=loop(48,0x72ffeb,.88);
+  private readonly shadow=new T.Mesh(new T.CircleGeometry(1,32).rotateX(-Math.PI/2),
+    new T.MeshBasicMaterial({color:0x08121c,transparent:true,opacity:.48,depthWrite:false}));
+  private readonly sky:StarView;
+  private readonly haze:ReturnType<typeof canopy>;
+  private terrain?:ExoTerrain;
+  private revision=-1;
+  private clearance=0;
+  private touchdown=0;
+
+  constructor(private readonly world:World){
+    const noise=world.orbit.bayMaps.noise;
+    this.ground=new ExoGround(noise);
+    this.sky=new StarView(noise);
+    this.haze=canopy(noise);
+    this.atmosphere.add(this.haze.mesh);
+    this.scene.fog=this.fog;
+    this.scene.add(this.ground.mesh,this.life.root,this.hunter,this.craft,this.sun,this.ambient,this.shadow,this.aim);
+  }
+
+  private target(e:ExoSurface,b:StarNode,chart:ExoChart){
+    const site=drillSite(e,b),line=this.aim.geometry.getAttribute('position');
+    for(let i=0;i<line.count;i++){
+      const p=chart.position(travel(site,2*Math.PI*i/line.count,.47,b.radius));
+      line.setXYZ(i,p.x,p.y+.067,p.z);
+    }
+    line.needsUpdate=true;
+    this.aim.material.color.setHex(e.alert>5?0xffae5f:0x72ffeb);
+  }
+
+  render(s:SpeeState,dt:number){
+    const log=s.space!,f=log.interstellar!,e=log.exo!,b=starLanding(f);
+    if(!b||!this.world.fit(dt))return;
+    const {renderer}=this.world,c=this.camera,size=renderer.getSize(this.size);
+    this.world.firstPerson=!s.third;
+    c.aspect=size.x/size.y;
+    c.fov=s.third?64:72;
+    c.updateProjectionMatrix();
+    const foot=e.onFoot;
+    if(e.phase==='landed'&&this.clearance>0&&this.clearance<=41){
+      this.touchdown=Math.min(1,this.touchdown+dt/1.05);
+    }else{
+      this.touchdown=0;this.clearance=e.altitude;
+    }
+    const h=this.clearance*(1-T.MathUtils.smoothstep(this.touchdown,0,1));
+    const flying=!foot&&h>.01;
+    const terrainFade=1-T.MathUtils.smoothstep(h,5100,11700);
+    const revision=log.exoDigs?.reduce((n,d)=>n+d.depth,0)??0;
+    if(!this.terrain||this.revision!==revision){
+      this.terrain=makeTerrain(b,log.exoDigs,f.systemId);this.revision=revision;
+    }
+    const chart=terrainFade>0?this.ground.update(e,b,this.terrain,h):undefined;
+    this.ground.mesh.visible=!!chart;
+    const soil=this.ground.mesh.material;
+    soil.opacity=terrainFade;
+    if(soil.transparent!==(terrainFade<1)){soil.transparent=terrainFade<1;soil.needsUpdate=true;}
+    const pos=chart?.position(e)??new T.Vector3();
+    const yaw=chart?.yaw(e,e.heading)??e.heading;
+    const cameraTarget=pos.clone().add(new T.Vector3(0,h,0));
+    const downward=T.MathUtils.smoothstep(Math.log10(h+1),1.2,5);
+    const pitch=T.MathUtils.clamp(e.pitch-(s.third?(foot?.32:.27):foot?.2:.12)-downward*1.04,-1.47,1.3);
+    const arm=s.third?(foot?4.7:23)*Math.max(1,.95/c.aspect):0;
+    const reach=arm*Math.cos(pitch);
+    c.rotation.set(pitch,-yaw,0,'YXZ');
+    c.position.set(-Math.sin(yaw)*reach,(foot?(s.third?1.5:1.88):(s.third?2:2.55))-arm*Math.sin(pitch),
+      Math.cos(yaw)*reach);
+    if(foot&&s.third){
+      c.position.x+=Math.cos(yaw)*1.13;
+      c.position.z+=Math.sin(yaw)*1.13;
+    }
+    if(chart&&s.third){
+      const lookBehind=travel(e,e.heading+Math.PI,reach,b.radius);
+      c.position.y=Math.max(c.position.y,chart.position(lookBehind).y-cameraTarget.y+.9);
+    }
+    const clear=renderer.autoClear,reset=renderer.info.autoReset;
+    renderer.info.autoReset=false;renderer.info.reset();
+    try{
+      this.sky.render(renderer,c,{...f,...surfaceOrbit(e,b,f.time)});
+      const daylight=T.MathUtils.smoothstep(this.sky.sunlight.y,-.28,.32);
+      const {u}=this.haze;
+      u.light.value.copy(this.sky.sunlight);
+      u.coverage.value=1-T.MathUtils.smoothstep(h,3700,18000);
+      u.air.value.setHex(palette(b)[2]).multiplyScalar(.16+daylight*.84);
+      u.sunset.value.copy(u.air.value).lerp(new T.Color(0xe4f6fd),.37*daylight);
+      u.time.value=f.time%1e5;
+      if(u.coverage.value>0)renderer.render(this.atmosphere,c);
+      this.sun.position.copy(this.sky.sunlight);
+      if(!daylight)this.sun.position.set(-.6,.57,-.8);
+      this.sun.color.setHex(daylight?0xffecc9:0x9ac4ff);
+      this.sun.intensity=daylight?2.7*daylight:.96;
+      this.ambient.intensity=1.45+daylight*.66;
+      this.fog.color.copy(u.sunset.value);
+      this.fog.density=.91/(1150+h*4.8);
+
+      c.position.add(cameraTarget);
+      this.craft.visible=(foot||s.third)&&(!e.ship||rangeTo(e,e.ship,b.radius).distance<1600);
+      if(this.craft.visible){
+        const vehicle=e.ship??e;
+        this.craft.position.copy(e.ship&&chart?chart.position(e.ship):cameraTarget);
+        this.craft.rotation.y=-(chart?.yaw(vehicle,vehicle.heading)??yaw);
+        setShipFlying(this.craft,flying,foot,true,landingConfiguration(h),f.time*5);
+      }
+      this.hunter.visible=foot&&s.third;
+      if(this.hunter.visible){
+        this.hunter.position.copy(pos);this.hunter.rotation.y=-yaw;
+        animateHunter(this.hunter,f.time,e.motion>.05,false);
+      }
+      this.shadow.visible=h<48&&(!foot||s.third);
+      this.shadow.position.copy(pos);this.shadow.position.y+=.074;
+      this.shadow.scale.set(foot?.57:5.7,1,foot?.43:7);
+      this.shadow.rotation.y=-yaw;
+      this.shadow.material.opacity=.38*(1-h/48);
+      this.aim.visible=foot;
+      if(foot&&chart)this.target(e,b,chart);
+      if(chart)this.life.update(e,b,chart,c,this.craft.position,f.time);
+      else this.life.root.visible=false;
+      renderer.clearDepth();
+      renderer.render(this.scene,c);
+    }finally{
+      renderer.autoClear=clear;
+      renderer.info.autoReset=reset;
+    }
+  }
+
+  dispose(){
+    this.life.dispose();this.sky.dispose();
+    for(const root of [this.scene,this.atmosphere]){
+      root.traverse(o=>{
+        if(o instanceof T.Mesh||o instanceof T.Line){
+          o.geometry.dispose();
+          if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());
+          else o.material.dispose();
+          if(o instanceof T.InstancedMesh)o.dispose();
+        }
+      });
+      root.clear();
+    }
+  }
+}
