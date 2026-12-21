@@ -492,6 +492,10 @@
         "x": 1145,
         "y": 381
       },
+      "muzzle": {
+        "x": 128,
+        "y": 313
+      },
       "pivotStatus": "model-assisted-native-visual-candidate",
       "registration": {
         "anchor": "shoulder-cannon",
@@ -1593,6 +1597,10 @@
       "pivot": {
         "x": 1081,
         "y": 662
+      },
+      "muzzle": {
+        "x": 171,
+        "y": 512
       },
       "pivotStatus": "model-assisted-native-visual-candidate",
       "registration": {

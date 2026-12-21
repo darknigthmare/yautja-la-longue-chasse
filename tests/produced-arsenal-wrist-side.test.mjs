@@ -52,6 +52,10 @@ const bundle = await build({
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
     export * from "./app/game/hunterEquipmentColors.ts";
+    export * from "./app/game/hunterAssembliesV188.ts";
+    export * from "./app/game/hunterCasterColorsV188.ts";
+    export * from "./app/game/systems/huntCasterMotionV1.ts";
+    export { WEAPON_BY_ID } from "./app/game/data.ts";
     export * from "./app/game/hunterNativeColorCanvas.ts";
     export * from "./app/game/huntFacePerformance.ts";
     export * from "./app/game/systems/medicompPresentationV270.ts";
@@ -83,10 +87,10 @@ const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "H
   "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
   "externalCrossboltLoadedV282", "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "selectedHandWeapon", "hunterBackWristTentacleV266", "drawHunterHandWeapon",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
+  "externalHunterFrames", "huntCasterAssetBanksV1", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawPlayerProstheticArmV1", "currentFieldTrophyVictoryV282",
-  "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "wristCannonAimAngle", "wristCannonActionBlocked", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
+  "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "drawHunterLayered", "drawHuntCasterEmissionV1", "drawHunterLayeredParts", "wristCannonAimAngle", "wristCannonActionBlocked", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
