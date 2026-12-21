@@ -32,7 +32,7 @@ Les anciens signets v2 dépourvus de mode reprennent en vol stabilisé. Une nouv
 
 ### Sur les 29 autres mondes solides
 
-Descendre en navette jusqu’à la zone de vol local puis utiliser **E** au-dessus d’une aire sûre pour se poser. Le plafond de la zone vaut 650 m sur la plupart des mondes, 418 m sur Phobos et 342 m sur Déimos. L’approche de Déimos peut durer plus de cent secondes du fait de sa faible gravité. La translation locale est limitée pour les manœuvres à proximité du sol. Le relief de ces [sites](mondes.md) est procédural et borné autour du point d’entrée.
+Descendre en navette jusqu’à la zone de vol local puis utiliser **E** au-dessus d’une aire sûre pour se poser. Le plafond de la zone vaut 650 m sur la plupart des mondes, 418 m sur Phobos et 342 m sur Déimos. L’approche de Déimos peut durer plus de cent secondes du fait de sa faible gravité. Sur [la Lune et Mars](survol-lune-mars.md), la navette peut suivre le relief autour de l’astre entier. Les 27 autres mondes conservent une zone de translation locale autour du point d’entrée et le relief procédural des [sites](mondes.md).
 
 Une fois posé, **E** ouvre la rampe et **R** guide le pilote vers chaque dépôt. **E** prélève l’échantillon visé à portée. Rejoindre ensuite la rampe ou demander un rappel avec **H** sur un terrain dégagé. **X** interrompt une pose en cours, freine en vol local ou rend les commandes après la pose. Maintenir **Espace** pour décoller et franchir le plafond. La navette rejoint le vol orbital autour du même astre à sa position de sortie. Le vaisseau-mère conserve sa propre position. Après une pose, le journal reçoit à la sortie le bilan des prélèvements, y compris si le pilote est reparti avant d’avoir terminé.
 

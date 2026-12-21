@@ -1,3 +1,5 @@
+import {validCharts,type StarCharts} from './galaxyRoutes';
+import {validStarFlight,type StarFlight} from './starflight';
 import {bankAngle,ATMOSPHERE,MAX_BANK} from './planetFrame';
 import {validVoyage,type Voyage} from './voyage';
 import {validSpaceSurvey,type SpaceSurvey} from './spaceSurvey';
@@ -7,6 +9,7 @@ import {enuToGeo,geoToENU,WGS84,type GeoPoint} from './geo';
 import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy';
 import {bayPose} from './launch';
 import {dockingPose} from './docking';
+import {bayReading,MAX_RANGE,OUTER_Z,stepBay,validBay,type BayMode} from './bayPilot';
 import type {Controls} from './simulation';
 
 /** Planet-fixed powered flight. Distances and velocities are metres and m/s.
@@ -14,7 +17,7 @@ import type {Controls} from './simulation';
 export type Helm=GeoPoint&{roll?:number;heading:number;pitch:number;east:number;north:number;up:number};
 type Order='manual'|'brake'|'route'|'approach'|'return'|'align'|'surface';
 export type SpaceLog={
-  body?:string;carrierBody?:string;voyage?:Voyage;survey?:SpaceSurvey;
+  charts?:StarCharts;interstellar?:StarFlight;berth?:BayMode;body?:string;carrierBody?:string;voyage?:Voyage;survey?:SpaceSurvey;
   reserve?:number;star?:string;pulse?:boolean;mark?:LatLon;
   carrier:Helm; skiff?:Helm; free:boolean; target:LatLon|null; order:Order;
   boost:boolean; warning:string;
@@ -72,14 +75,87 @@ export function berthPoint(h:Helm,p:{x:number;y:number;z:number},id?:string){
 export function separate(log:SpaceLog){
   const h=log.carrier,exit=bayPose(1);
   if(log.carrierBody)log.body=log.carrierBody;else delete log.body;
-  log.skiff={...berthPoint(h,exit,log.body),...blank,heading:h.heading,
-    east:Math.sin(h.heading)*exit.velocity,north:Math.cos(h.heading)*exit.velocity};
+  log.skiff={...berthPoint(h,exit,log.body),...blank,heading:h.heading};
+  const axis=bayHeading(log);
+  Object.assign(log.skiff,{heading:axis,east:Math.sin(axis)*exit.velocity,north:Math.cos(axis)*exit.velocity});
   log.target=log.mark??null;delete log.mark;log.order='manual';log.boost=false;log.warning='';
 }
 export function berthOffset(p:GeoPoint,h:Helm,id?:string){
   const v=relative(p,h,id),c=Math.cos(h.heading),s=Math.sin(h.heading);
   return {x:c*v.east-s*v.north,y:v.up,z:-s*v.east-c*v.north};
 }
+// The carrier holds its planet-fixed position. Transport the axes of its
+// berth to the active tangent plane, including during polar approaches.
+export function bayHeading(log:SpaceLog){
+  const base=log.carrier,h=log.skiff!;
+  const half=(h.lon-base.lon)*deg*.5;
+  return wrap(base.heading+2*Math.atan2(Math.sin(half)*Math.sin((h.lat+base.lat)*deg*.5),
+    Math.cos(half)*Math.cos((h.lat-base.lat)*deg*.5)));
+}
+function bayFrame(log:SpaceLog){
+  const h=log.skiff!,a=bayHeading(log),c=Math.cos(a),s=Math.sin(a);
+  return {...berthOffset(h,log.carrier,log.body),vx:c*h.east-s*h.north,vy:h.up,vz:-s*h.east-c*h.north,
+    yaw:wrap(h.heading-a-Math.PI),pitch:h.pitch,roll:h.roll??0};
+}
+export function bayInfo(log:SpaceLog){
+  if(!log.skiff||!sameOrbit(log)||log.voyage)return null;
+  const p=bayFrame(log);
+  return {...p,...bayReading(p)};
+}
+export function bayCommand(log:SpaceLog,action:string){
+  const mode=log.berth;
+  if(!mode){
+    if(action!=='dock')return false;
+    const b=bayInfo(log);
+    if(!b||!log.free||log.order==='surface'||log.survey)log.warning='Baie indisponible';
+    else if(Math.hypot(b.x,b.y,b.z)>MAX_RANGE)log.warning='Baie à plus de 3 km · H pour le retour guidé';
+    else if(b.z>OUTER_Z+.00001)log.warning='Rejoindre l’avant du vaisseau · H pour le guidage';
+    else if(b.speed>120)log.warning='Freiner sous 120 m/s · X';
+    else{
+      log.berth='pilot';log.boost=log.pulse=false;log.order='manual';log.warning='';
+    }
+    return true;
+  }
+  if(typeof mode==='object')return true;
+  if(action==='dock'||action==='recall'){
+    const p=bayFrame(log);
+    log.warning='';log.order='manual';
+    if(p.z<=OUTER_Z+.00001){
+      delete log.berth;
+      if(action==='recall')log.order='return';
+      else if(p.vz>0)log.order='brake';
+    }else log.berth=action==='recall'?'guide':'exit';
+  }else if(action==='back'){
+    log.berth='pilot';log.order='brake';log.warning='';
+  }else if(action==='guide'){
+    log.berth=mode==='orient'?'pilot':'orient';log.warning='';
+  }else if(action==='fast'||action==='turn')log.warning='Vitesse limitée dans le couloir';
+  return true;
+}
+function pilotBay(log:SpaceLog,c:Controls,seconds:number){
+  const h=log.skiff!,p=bayFrame(log);
+  // Wait for neutral before returning the thrusters after an emergency
+  // stop. A held key or touch button must not restart a rejected approach.
+  const next=stepBay(p,log.berth!,c,seconds,log.order==='brake');
+  const fix=berthPoint(log.carrier,p,log.body);
+  if(fix.altitude<flightFloor(log.body,true)||fix.altitude>upper+300){
+    stop(h);log.order='manual';log.warning='Limite du vol orbital';return;
+  }
+  Object.assign(h,fix);
+  const axis=bayHeading(log),k=Math.cos(axis),s=Math.sin(axis);
+  h.heading=wrap(axis+Math.PI+p.yaw);h.pitch=p.pitch;h.roll=p.roll;
+  h.east=k*p.vx-s*p.vz;h.north=-s*p.vx-k*p.vz;h.up=p.vy;
+  log.warning=next.warning;
+  if(next.clear||Math.hypot(p.x,p.y,p.z)>MAX_RANGE){
+    log.order=next.mode==='guide'?'return':'brake';
+    delete log.berth;log.warning='Couloir dégagé';
+    return;
+  }
+  log.berth=next.mode;
+  if(typeof next.mode==='object'){log.order='manual';return 'dock' as const;}
+  if(log.order==='brake'&&!speed(h)&&!c.forward&&!c.right&&!c.lift)log.order='manual';
+}
+
 export function spaceInfo(log:SpaceLog){
   const h=helm(log),fix=log.skiff&&sameOrbit(log)?carrierENU(log):null;
   const carrier=fix?Math.hypot(fix.north,fix.east,fix.up):null;
@@ -90,7 +166,7 @@ export function spaceInfo(log:SpaceLog){
     bearing:path?wrap(path.heading-h.heading):null,rate:spaceRate(log)};
 }
 export function spaceRate(log:SpaceLog){
-  if(log.voyage||!log.boost||log.order==='align'||log.order==='brake')return 1;
+  if(log.berth||log.voyage||!log.boost||log.order==='align'||log.order==='brake')return 1;
   if(log.skiff&&sameOrbit(log)){
     const p=carrierENU(log);
     if(Math.hypot(p.east,p.north,p.up)<3000)return 4;
@@ -107,10 +183,11 @@ export function spaceRate(log:SpaceLog){
   return 128;
 }
 export function setCourse(log:SpaceLog,fix:LatLon){
-  if(!position(fix))return;
+  if(log.berth||!position(fix))return;
   log.pulse=false;log.target={lat:fix.lat,lon:fix.lon};log.order='route';log.warning='';
 }
-export function spaceCommand(log:SpaceLog,action:'back'|'guide'|'fast'|'recall'|'interact'){
+export function spaceCommand(log:SpaceLog,action:'dock'|'back'|'guide'|'fast'|'recall'|'interact'){
+  if(bayCommand(log,action))return;
   log.warning='';
   if(action!=='fast')log.pulse=false;
   if(action==='back'){log.order='brake';log.boost=false;}
@@ -130,14 +207,14 @@ function turn(h:Helm,bearing:number,dt:number){
 // over the exclusion volume, even while the clock is compressed.
 function obstructed(p:GeoPoint,h:Helm,id?:string){
   const at=berthOffset(p,h,id);
-  return at.z> -56&&at.z<390&&Math.abs(at.x)<318&&Math.abs(at.y)<88;
+  return at.z>OUTER_Z&&at.z<390&&Math.abs(at.x)<318&&Math.abs(at.y)<88;
 }
 // Intersect the entire guided step in the same local box as manual flight.
 // A compressed step may cross both walls without either endpoint inside.
 function crossesBay(a:GeoPoint,b:GeoPoint,carrier:Helm,id?:string){
   const first=berthOffset(a,carrier,id),last=berthOffset(b,carrier,id);
   let enter=0,exit=1;
-  for(const [x,y,lo,hi] of [[first.x,last.x,-318,318],[first.y,last.y,-88,88],[first.z,last.z,-56,390]]){
+  for(const [x,y,lo,hi] of [[first.x,last.x,-318,318],[first.y,last.y,-88,88],[first.z,last.z,OUTER_Z,390]]){
     if(x===y){if(x<=lo||x>=hi)return false;continue;}
     const u=(lo-x)/(y-x),v=(hi-x)/(y-x);
     enter=Math.max(enter,Math.min(u,v));exit=Math.min(exit,Math.max(u,v));
@@ -200,6 +277,7 @@ function follow(log:SpaceLog,h:Helm,dt:number){
 export function stepSpace(log:SpaceLog,c:Controls,seconds:number,crossed?:(remaining:number)=>void){
   const h=helm(log);
   if(log.order==='surface')return 'surface';
+  if(log.berth)return pilotBay(log,c,seconds);
   if(c.roll||c.yaw||c.right||h.roll)h.roll=bankAngle(h.roll??0,c,seconds);
   if(c.roll||c.forward||c.right||c.lift||c.yaw||c.pitch){log.order='manual';log.warning='';}
   const dt=seconds*spaceRate(log);
@@ -259,7 +337,7 @@ export function stepSpace(log:SpaceLog,c:Controls,seconds:number,crossed?:(remai
     move(h,h.east*part,h.north*part,h.up*part,log.body);
     if(crossing)h.altitude=limit;
     if(relative&&obstructed(h,log.carrier,log.body)){
-      Object.assign(h,before);stop(h);log.pulse=false;log.boost=false;log.warning='Sécurité du sas · H pour amarrer';break;
+      Object.assign(h,before);stop(h);log.pulse=false;log.boost=false;log.warning='Sécurité du sas · U en manuel ou H guidé';break;
     }
     if(h.altitude<=limit||h.altitude>=upper){
       h.altitude=clamp(h.altitude,limit,upper);
@@ -285,7 +363,7 @@ function validHelm(h:Helm,min:number){
     &&[h.east,h.north,h.up].every(Number.isFinite)&&speed(h)<=11500.01;
 }
 export function validSpace(log:SpaceLog){
-  return !!log&&Object.keys(log).every(k=>['carrier','skiff','target','order','boost','free','warning','body','carrierBody','voyage','reserve','star','pulse','survey','mark'].includes(k))
+  return !!log&&Object.keys(log).every(k=>['charts','interstellar','berth','carrier','skiff','target','order','boost','free','warning','body','carrierBody','voyage','reserve','star','pulse','survey','mark'].includes(k))
     &&(log.body===undefined||SOLID_IDS.includes(log.body))&&(log.carrierBody===undefined||SOLID_IDS.includes(log.carrierBody))
     &&(log.skiff||sameOrbit(log))
     &&(log.star===undefined||typeof log.star==='string'&&Object.hasOwn(BODY,log.star))
@@ -295,6 +373,12 @@ export function validSpace(log:SpaceLog){
     &&(log.survey===undefined||!log.voyage&&!log.body&&validSpaceSurvey(log.survey))
     &&(log.voyage===undefined||log.free&&log.order==='manual'&&validVoyage(log.voyage)&&log.voyage.skiff===!!log.skiff)
     &&validHelm(log.carrier,flightFloor(log.carrierBody,false))&&(log.skiff===undefined||log.free&&validHelm(log.skiff,flightFloor(log.body,true)))
+    &&(log.charts===undefined||validCharts(log.charts))
+    &&(!!log.interstellar===!!log.charts?.departure)
+    &&(log.interstellar===undefined||log.free&&log.voyage&&!log.voyage.jump&&!log.survey&&!log.berth&&
+       log.order==='manual'&&validStarFlight(log.interstellar)&&log.voyage.skiff===log.interstellar.skiff)
+    &&(log.berth===undefined||!!log.skiff&&sameOrbit(log)&&!log.survey&&!log.voyage&&!log.pulse&&!log.boost&&
+      (log.order==='manual'||log.order==='brake')&&validBay(bayFrame(log),log.berth))
     &&(log.target===null||position(log.target)&&Object.keys(log.target).length===2)
     &&['manual','brake','route','approach','return','align','surface'].includes(log.order)
     &&(!['approach','return','align','surface'].includes(log.order)||!!log.skiff)

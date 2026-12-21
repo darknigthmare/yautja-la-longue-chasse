@@ -5,10 +5,12 @@ import {capacity,fieldDeposits,fieldKit,limits,names,nearbyStation,orders,reach,
   stationPoint,supplies,total,type Cargo,type FieldAction,type Material,type Order,type Receipt} from './fieldKit';
 import {inverseGeo,type LatLon} from './planetGeodesy';
 import type {PlanetFlight} from './planetFlight';
+import {FieldArchives,FieldBaseControls} from './FieldBaseControls';
+import {roomAt,stockLimit} from './fieldHabitat';
 import css from './FieldKitPanel.module.css';
 
 type Props={flight?:PlanetFlight|null;onClose:()=>void;onGo?:(p:LatLon)=>void};
-const tabs={terrain:'Terrain',workshop:'Fabrication',sites:'Installations',orders:'Contrats',market:'Troc'};
+const tabs={terrain:'Terrain',workshop:'Fabrication',sites:'Installations',orders:'Contrats',market:'Troc',archives:'Sauvegarde'};
 type Tab=keyof typeof tabs;
 const colour={iron:'#ffa863',quartz:'#73eafa',carbon:'#c9a0ff'};
 const effect={beacon:'Un repère de navigation au sol.',post:'Atelier et dépôt de 24 unités à cette balise.',
@@ -34,7 +36,7 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
   const kit=fieldKit();
   const state=useSyncExternalStore(kit.subscribe,kit.snapshot,kit.snapshot);
   const f=flight??undefined;
-  const [page,setPage]=useState<Tab>(f?.onFoot?'terrain':f?'sites':'workshop');
+  const [page,setPage]=useState<Tab>(()=>f?.onFoot&&!nearbyStation(f,state)?.base?'terrain':f?'sites':'workshop');
   const [notice,setNotice]=useState<Receipt>();
   const [selected,select]=useState('');
   const back=useRef<HTMLButtonElement>(null);
@@ -49,7 +51,9 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
   const count=total(state.bag),max=capacity(state);
   const build=f&&foot&&page==='terrain'?stationPoint(f,state):undefined;
   const hangar=!f;
-  const workshop=hangar||!!site?.outpost;
+  const currentRoom=site&&f?roomAt(site,f):undefined;
+  const accessible=!!site&&(!site.base||currentRoom===(site.base.rooms.includes('store')?'store':'hall'));
+  const workshop=hangar||!!site?.outpost&&(!site.base||currentRoom==='hall');
   const run=(action:FieldAction)=>{
     const result=kit.run(f,action,state.revision);
     setNotice(result);
@@ -63,7 +67,7 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
   return <section className={css.shade} role="dialog" aria-modal="true" aria-label="Équipement" data-testid="field-kit"
     onKeyDown={e=>{
       if(e.key!=='Tab')return;
-      const all=e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),summary');
+      const all=e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),summary,input[type=file]');
       const visible=Array.from(all).filter(el=>el.getClientRects().length);
       const first=visible[0],last=visible[visible.length-1];
       if(e.shiftKey&&e.target===first){e.preventDefault();last?.focus();}
@@ -83,7 +87,7 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
         <div><small>Cellules de saut</small><strong data-field-item="cells">{state.cells} / {limits.cells}</strong></div>
       </div>
       <nav className={css.tabs} aria-label="Sections de l’équipement">
-        {(Object.keys(tabs) as Tab[]).filter(k=>k==='terrain'?f?.onFoot:k==='market'?hangar:true).map(tab=>
+        {(Object.keys(tabs) as Tab[]).filter(k=>k==='terrain'?f?.onFoot:k==='market'||k==='archives'?hangar:true).map(tab=>
           <button key={tab} data-kit-tab={tab} aria-pressed={page===tab} onClick={()=>change(tab)}>{tabs[tab]}</button>)}
       </nav>
       <div ref={content} className={css.content} tabIndex={-1}>
@@ -118,7 +122,7 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
                 <span style={{color:colour[d.material]}}>{names[d.material]}</span> {metres(d.metres)} · {heading(d.heading)}</button>)}
             </div>
             {site?<article className={css.row}><div><h3>{site.outpost?'Avant-poste':'Balise'} {site.id}</h3><p>Installation à portée.</p></div>
-              <button onClick={()=>change(site.outpost?'sites':'workshop')}>{site.outpost?'Gérer le dépôt':'Construire'}</button></article>:
+              <button onClick={()=>change(site.outpost?'sites':'workshop')}>{site.outpost?'Base et dépôt':'Construire'}</button></article>:
               <article className={css.row}><div><h3>Balise de repérage</h3>
                 <p>{cost(recipes.beacon.cost)} · {build?'À 2,75 m, cap '+heading(inverseGeo(f,build).heading):'Cherche un sol plat et libre.'}</p></div>
                 <button data-testid="kit-beacon" disabled={!build||!enough(state.bag,recipes.beacon.cost)} onClick={()=>run({type:'craft',recipe:'beacon'})}>Déployer</button>
@@ -126,7 +130,7 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
           </>}
         </>}
         {page==='workshop'&&<>
-          <p>{workshop?'Atelier disponible. Les matériaux sont pris dans ton paquetage.':
+          <p>{workshop?'Atelier disponible. Les matériaux sont pris dans ton paquetage.':site?.base?'Rejoins le vestibule pour accéder à l’atelier.':
             'Transforme une balise proche en avant-poste. Les autres plans se fabriquent au hangar ou à un avant-poste.'}</p>
           {(Object.keys(recipes) as (keyof typeof recipes)[]).filter(k=>k!=='beacon'&&(!hangar||k!=='post')).map(k=>{
             const recipe=recipes[k];
@@ -143,26 +147,30 @@ export function FieldKitPanel({flight,onClose,onGo}:Props){
             <div className={css.choices}>{supplies.map(item=><button key={item} disabled={!state.bag[item]} onClick={()=>run({type:'discard',item})}>Abandonner 1 {names[item].toLowerCase()}</button>)}</div>
           </details>
         </>}
+        {page==='archives'&&hangar&&<FieldArchives state={state} notify={setNotice}/>}
         {page==='sites'&&<>
           <p>{state.sites.length} / {limits.sites} sites sur Terre. Déploie une balise à pied. À moins de 4 m, tu peux la transformer en avant-poste.</p>
-          {site&&<section className={css.store}>
-            <h3>{site.outpost?'Dépôt '+site.id+' · '+total(site.stock)+' / '+limits.stock:'Balise '+site.id}</h3>
+          {site?.outpost&&f&&<FieldBaseControls key={site.id} site={site} state={state} flight={f} run={run}/>}
+          {site?.base&&!accessible&&<p>Le dépôt est {site.base.rooms.includes('store')?'dans la réserve à l’est':'dans le vestibule'}.</p>}
+          {site&&accessible&&<section className={css.store}>
+            <h3>{site.outpost?'Dépôt '+site.id+' · '+total(site.stock)+' / '+stockLimit(site):'Balise '+site.id}</h3>
             {site.outpost?supplies.map(item=><div key={item} className={css.row}>
               <strong>{names[item]}　{site.stock[item]}</strong>
               <div className={css.choices}>
-                <button disabled={!state.bag[item]||total(site.stock)>=limits.stock} onClick={()=>run({type:'store',item})}>Déposer 1</button>
+                <button disabled={!state.bag[item]||total(site.stock)>=stockLimit(site)} onClick={()=>run({type:'store',item})}>Déposer 1</button>
                 <button disabled={!site.stock[item]||count===max} onClick={()=>run({type:'take',item})}>Reprendre 1</button>
               </div></div>):<button onClick={()=>change('workshop')}>Accéder au plan de construction</button>}
-            <details className={css.drop}><summary>Démonter ce site</summary>
+            {!site.base&&<details className={css.drop}><summary>Démonter ce site</summary>
               <p>Vide le dépôt. Le démontage récupère une seule unité de fer.</p>
               <button disabled={total(site.stock)>0||count>=max} onClick={()=>run({type:'recycle',id:site.id})}>Confirmer le démontage</button>
-            </details>
+            </details>}
           </section>}
           {state.sites.map(p=>{
             const route=f&&inverseGeo(f,p);
             return <article className={css.row} key={p.id}><div>
-              <h3>{p.outpost?'Avant-poste':'Balise'} {p.id}{p.outpost?' · '+total(p.stock)+' en dépôt':''}</h3>
+              <h3>{p.base?'Base':p.outpost?'Avant-poste':'Balise'} {p.id}{p.outpost?' · '+total(p.stock)+' en dépôt':''}</h3>
               <small>{p.lat.toFixed(5)}°　{p.lon.toFixed(5)}°</small>
+              {p.base&&<small>{p.base.rooms.length} modules · sas {p.base.open?'ouvert':'fermé'} · entrée au sud</small>}
               {route&&<p>{metres(route.metres)} · Cap {heading(route.heading)}</p>}</div>
               {f&&!f.onFoot&&onGo&&<button disabled={f.landing} onClick={()=>onGo({lat:p.lat,lon:p.lon})}>Viser le site</button>}
             </article>;

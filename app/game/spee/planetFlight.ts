@@ -2,6 +2,8 @@ import { beginRecall, cancelRecall, insideShip, rebaseRecall, recallInfo, recall
   validRecall, type FlightRecall, type RecallHazard } from './planetRecall.ts';
 import { ATMOSPHERE, bankAngle, MAX_BANK, MAX_PITCH, SKIFF_LIMIT, WINCH_HOVER } from './planetFrame.ts';
 import { cityRoof } from './planetObstacles.ts';
+import {fieldKit} from './fieldKit.ts';
+import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { hasPlanetDEM, withoutPlanetDEM } from './planetDEM.ts';
 import { entryHeat, MAX_GRADE, operationInfo, ORBIT, SCAN_COST, SCAN_RADIUS, surveyPost,
   type FlightOperation } from './planetOperation.ts';
@@ -29,7 +31,21 @@ const R=6371000, FLOOR=3, TOP=20000000, TAU=2*Math.PI;
 const modes=['Temps réel','Croisière','Transit','Grand trajet'];
 const caps=[1,32,64,512];
 const MAX_TURNS=192;
-const roof=(p:LatLon)=>cityRoof(p.lat,p.lon,9);
+function roof(p:LatLon){
+  const city=cityRoof(p.lat,p.lon,9),base=baseRoof(fieldKit().snapshot(),p,9);
+  return city===null?base:base===null?city:Math.max(city,base);
+}
+const structure=(p:LatLon)=>baseBlocks(fieldKit().snapshot(),p);
+function canBoard(s:PlanetFlight){
+  if(!s.ship)return false;
+  const path=inverseGeo(s,s.ship);
+  if(path.metres>=13)return false;
+  const kit=fieldKit().snapshot();
+  if(!kit.sites.length)return true;
+  if(walkSurface(kit,s)?.room)return false;
+  for(let d=.35;d<path.metres;d+=.35)if(baseBlocks(kit,advanceGeo(s,path.heading,d),.3))return false;
+  return true;
+}
 const building=(p:LatLon)=>cityRoof(p.lat,p.lon,.42)!==null;
 const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
 const wrap=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
@@ -168,7 +184,7 @@ function disembark(s:PlanetFlight) {
   s.route=[{lat:s.lat,lon:s.lon}];
 }
 function board(s:PlanetFlight) {
-  if(!s.ship||inverseGeo(s,s.ship).metres>=13) return;
+  if(!s.ship||!canBoard(s))return;
   stop(s);
   delete s.obstacle;delete s.recallIssue;
   const {lat,lon,heading}=s.ship;
@@ -342,8 +358,9 @@ export function flightInfo(s:PlanetFlight) {
   const feedback=s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
     s.obstacle==='building'?'Bâtiment':s.obstacle==='hull'?'Coque du vaisseau':'Rejoins le vaisseau';
   const wall=s.refusal==='Façade · remonte la coque';
-  const ready=s.onFoot?!!path&&path.metres<13:!s.landing&&!block&&!wall;
-  const prompt=s.onFoot?(ready?'Remonter à bord':feedback):
+  const room=s.onFoot?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
+  const ready=s.onFoot?canBoard(s):!s.landing&&!block&&!wall;
+  const prompt=s.onFoot?(room?bays[room].name+' · U Équipement':ready?'Remonter à bord':feedback):
     wall?s.refusal!:s.landing?'Atterrissage en cours':block??'Se poser et débarquer';
   const top=s.onFoot?null:roof(s);
   const operation=operationInfo(s,s.operation&&s.operation.phase!=='complete'?null:insertionBlock(s,pad));
@@ -361,7 +378,7 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number) {
   const outbound=s.operation?.phase==='walk'?s.operation:null;
   if(s.auto&&!outbound) {
     const home=inverseGeo(s,ship);
-    if(home.metres<11.5) {
+    if(home.metres<11.5&&canBoard(s)) {
       s.heading=home.heading;stop(s);
       if(s.operation?.phase==='return')board(s);
       return dt;
@@ -391,7 +408,7 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number) {
   while(left>0) {
     const d=Math.min(left,.4);
     const p=advanceGeo(s,course,d),ground=surfacePoint(p.lat,p.lon);
-    const obstacle=ground.wet?'water':building(p)?'building':insideShip(ship,p)?'hull':
+    const obstacle=ground.wet?'water':building(p)||structure(p)?'building':insideShip(ship,p)?'hull':
       Math.abs(ground.height-s.altitude)>d*MAX_GRADE+1e-6?'slope':null;
     if(obstacle) {
       s.obstacle=obstacle;stop(s);
@@ -402,7 +419,7 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number) {
     s.heading=compass(s.heading+p.heading-course);
     s.course=course=p.heading;s.lat=p.lat;s.lon=p.lon;s.altitude=ground.height;
     left-=d;
-    if(returning&&!outbound&&inverseGeo(s,ship).metres<11.5) {
+    if(returning&&!outbound&&inverseGeo(s,ship).metres<11.5&&canBoard(s)) {
       stop(s);
       if(s.operation?.phase==='return')board(s);
       break;
@@ -747,7 +764,7 @@ function validFlight(value:unknown,legacy:boolean,ignoreBuildings=false):value i
   return s.agl===0&&dry(s)&&s.vertical===0&&!s.assist&&!s.landing&&s.ship!==null&&validPoint(s.ship)
     &&validAngle(s.ship.heading)&&Object.keys(s.ship).length===3&&!insideShip(s.ship,s)
     &&(legacy?dry(s.ship):landingPad(s.ship,ignoreBuildings)?.block===null)
-    &&(legacy||ignoreBuildings||!building(s))&&validOperation(s)&&validRecall(s,ignoreBuildings)
+    &&(legacy||ignoreBuildings||!building(s)&&!structure(s))&&validOperation(s)&&validRecall(s,ignoreBuildings)
     &&(ignoreBuildings||!s.operation||!('post' in s.operation)||!wet(s.operation.post)&&!building(s.operation.post));
 }
 
@@ -765,7 +782,7 @@ export function rebasePlanetFlight(s:PlanetFlight):void {
     const berth=s.ship??s;
     const pad=landingPad(berth);
     const flooded=ground.wet||!pad||pad.block===SHORE||s.route.some(wet);
-    const occupied=roof(berth)!==null||building(s)||s.route.some(building);
+    const occupied=roof(berth)!==null||building(s)||structure(s)||s.route.some(building);
     if(flooded||occupied||pad.block!==null) {
       stop(s);
       delete s.operation;delete s.obstacle;delete s.refusal;

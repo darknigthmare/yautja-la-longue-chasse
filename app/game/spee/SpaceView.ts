@@ -1,11 +1,13 @@
 import * as T from 'three';
 import type { World } from './World';
 import { missionJD, type SpeeState } from './simulation';
-import { carrierENU, sameOrbit, helm, speed, type Helm, type SpaceLog } from './space';
-import { BODY } from './solar';
+import { bayHeading, carrierENU, sameOrbit, helm, speed, type Helm, type SpaceLog } from './space';
+import { BayCorridor } from './BayCorridor';
 import { voyageInfo } from './voyage';
+import { starInfo } from './starflight';
+import { StarView } from './StarView';
 import { VoyageMarker } from './VoyageMarker';
-import { VoyageSky } from './VoyageSky';
+import { VoyageSky, voyageBasis } from './VoyageSky';
 import { SpaceTrails } from './SpaceTrails';
 import { SpaceSurveyView } from './SpaceSurveyView';
 import type { PlanetView } from './PlanetView';
@@ -69,6 +71,7 @@ export class SpaceView {
   private readonly size=new T.Vector2();
   private readonly bayScene=new T.Scene();
   private readonly carrier=new T.Group();
+  private readonly corridor=new BayCorridor();
   private readonly room:Hangar;
   private readonly scene=new T.Scene();
   private readonly skiff=createShip();
@@ -85,13 +88,14 @@ export class SpaceView {
   private readonly key=new T.DirectionalLight(0xffdcc0,2.1);
   private readonly solarKey=new T.DirectionalLight(0xffeddb,0);
   private sky?:VoyageSky;
+  private stars?:StarView;
 
   constructor(world:World){
     this.world=world;
     const deck=new T.Scene();
     this.room=new Hangar(deck,world.orbit.bayMaps);
     this.room.departure(0,0,false,0);
-    this.carrier.add(...deck.children);
+    this.carrier.add(...deck.children,this.corridor.root);
     // Keep the hangar rim lights aimed at their deck as it recedes from
     // the floating origin. Three's default target stays at the world origin.
     const targets:T.Object3D[]=[];
@@ -166,17 +170,21 @@ export class SpaceView {
   render(s:SpeeState,dt:number,globalView?:PlanetView){
     const log=s.space;
     if(!log||!this.world.fit(dt))return;
+    this.corridor.update(log,s.time);
     const {renderer,orbit}=this.world;
     const c=this.camera,size=renderer.getSize(this.size);
     c.aspect=size.x/Math.max(1,size.y);
-    const h=helm(log),v=log.voyage,jd=missionJD(s);
+    const h=helm(log),v=log.voyage,stellar=log.interstellar,jd=missionJD(s);
     const shuttle=v?.skiff??!!log.skiff;
-    const info=v?voyageInfo(v,jd):undefined;
+    const info=stellar?starInfo(stellar):v?voyageInfo(v,jd):undefined;
+    const mode=stellar?.mode??v?.mode;
     const velocity=info?.speed??speed(h);
     const fast=smoothstep(velocity,45,shuttle?11500:8300);
-    const pulse=Number(v?v.mode==='boost':!!log.pulse);
-    const jump=v?.mode==='jump'&&info?Math.sin(Math.PI*clamp(info.progress,0,1)):0;
-    const brake=Number(v?v.mode==='brake':log.order==='brake');
+    const pulse=Number(v?mode==='boost':!!log.pulse);
+    const jump=(mode==='jump'||mode==='transit')&&info?Math.sin(Math.PI*clamp(info.progress,0,1)):0;
+    const brake=Number(v?mode==='brake':log.order==='brake');
+    const motion={velocity:info?.relativeVelocity??{x:h.east,y:h.up,z:-h.north},
+      basis:stellar?voyageBasis(stellar):v?voyageBasis(v):undefined,brake:!!brake,cockpit:!s.third};
     const power=brake?0:clamp(.06+.55*smoothstep(velocity,0,180)+fast*.39+pulse+jump,0,1);
     const bodyId=log.body??'earth';
     const terrestrial=!v&&bodyId==='earth';
@@ -184,7 +192,7 @@ export class SpaceView {
     if(!v&&together&&shuttle){
       const fix=carrierENU(log);
       this.carrier.position.set(fix.east,fix.up,-fix.north);
-      this.carrier.rotation.set(0,-log.carrier.heading,0,'YXZ');
+      this.carrier.rotation.set(0,-(log.berth?bayHeading(log):log.carrier.heading),0,'YXZ');
     }else this.carrier.position.set(0,0,0);
     this.world.firstPerson=!s.third;
     this.aimCamera(log,h,s.third,fast,this.carrier.position.length(),pulse,jump);
@@ -195,7 +203,7 @@ export class SpaceView {
     if(globalView&&terrestrial&&shuttle){
       const entry=orbitalFrame(s,dt);
       globalView.renderOrbital(entry,orbit,eye=>{
-        this.trails.render(renderer,eye,this.attitude,s.time,entry.orbital?.pulse??0,0);
+        this.trails.render(renderer,eye,this.attitude,s.time,entry.orbital?.pulse??0,0,motion);
         this.survey.render(log,renderer,eye);
         if(visible)this.drawCarrier(eye);
       });
@@ -208,7 +216,7 @@ export class SpaceView {
       this.drive.update({time:s.time,ship:{model:this.skiff,thrust:power*.16,cruise:power,brake,
         velocity:v?{x:0,y:0,z:-velocity}:{x:h.east,y:h.up,z:-h.north}}});
     }else this.drive.hide();
-    this.dial.update(s,h,shuttle,c.aspect,power,v&&info?{speed:info.speed,range:info.range,charge:v.charge}:undefined);
+    this.dial.update(s,h,shuttle,c.aspect,power,v&&info?{speed:info.speed,range:info.range,charge:stellar?.charge??v.charge}:undefined);
     if(!shuttle&&!s.third){
       const lens=Math.tan(c.fov*Math.PI/360)/Math.tan(64*Math.PI/360);
       this.dial.root.position.y*=lens;
@@ -219,7 +227,13 @@ export class SpaceView {
     renderer.info.reset();
     try{
       this.key.position.set(-5,4,9);this.key.intensity=2.1;
-      if(v){
+      if(stellar){
+        const sky=this.stars??=new StarView(orbit.bayMaps.noise);
+        sky.render(renderer,c,stellar);
+        this.key.position.copy(sky.sunlight);
+        this.solarKey.position.copy(sky.sunlight);
+        this.solarKey.intensity=2.1;
+      }else if(v){
         const sky=this.sky??=new VoyageSky(orbit.bayMaps);
         sky.render(renderer,c,v,jd,s.time);
         this.key.position.copy(sky.sunlight);
@@ -227,10 +241,11 @@ export class SpaceView {
         this.solarKey.position.copy(sky.sunlight);
         this.solarKey.intensity=2.25*sky.shadow;
       }else if(terrestrial)orbit.render(dt,h.altitude,h,jd,c);
-      else this.world.other.render(dt,h.altitude,{...h,bodyId,id:'',name:BODY[bodyId].name,biome:'ice',fictional:false},jd,c);
+      else this.world.remoteSky(s,c,dt);
       renderer.autoClear=false;
-      this.trails.render(renderer,c,this.attitude,s.time,pulse,jump);
-      if(v&&this.sky)this.marker.render(renderer,c,this.sky.destination,s.third,shuttle,size.y);
+      this.trails.render(renderer,c,this.attitude,s.time,pulse,jump,motion);
+      const activeSky=stellar?this.stars:this.sky;
+      if(v&&activeSky)this.marker.render(renderer,c,activeSky.destination,s.third,shuttle,size.y);
       if(terrestrial)this.survey.render(log,renderer,c);
       if(visible)this.drawCarrier(c);
       if(shuttle||!s.third){
@@ -248,8 +263,10 @@ export class SpaceView {
   dispose(){
     this.survey.dispose();
     this.sky?.dispose();
+    this.stars?.dispose();
     this.marker.dispose();
     this.trails.dispose();
+    this.corridor.dispose();
     this.room.dispose();
     this.drive.dispose();
     this.dial.map.dispose();

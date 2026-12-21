@@ -62,7 +62,7 @@ export function regolith(material:T.MeshLambertMaterial, world:Geology) {
   };
 }
 
-function outcrops(root:T.Group, model:TerrainModel,world:Geology) {
+export function outcrops(root:T.Group, model:TerrainModel,world:Geology) {
   const {kind,ground}=world.material;
   const tint=new T.Color(), base=new T.Color(ground);
   const face=new T.Color(kind==='ice'?0x95d7ed:kind==='volcanic'?0x42343b:0x69616a);
@@ -100,7 +100,7 @@ function outcrops(root:T.Group, model:TerrainModel,world:Geology) {
   return chips;
 }
 
-function deposits(root:T.Group,model:TerrainModel) {
+export function deposits(root:T.Group,model:TerrainModel) {
   const geometry=new T.CylinderGeometry(.72,1,1,6,2);
   const p=geometry.attributes.position;
   for(let i=0;i<p.count;i++) {

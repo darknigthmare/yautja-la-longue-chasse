@@ -312,8 +312,8 @@ export function voyageInfo(v:Voyage,jd:number){
   const {nearest,altitude,velocity}=reference(v.position,sky(jd));
   const {delta,range,duration,cost}=plan(v,jd);
   const along=dot(delta,v.forward),across=dot(delta,cross(v.forward,v.up));
-  const j=v.jump;
-  return {nearest,altitude,range,cost:j?.cost??cost,speed:norm(sub(v.velocity,velocity)),
+  const j=v.jump,relativeVelocity=sub(v.velocity,velocity);
+  return {nearest,altitude,range,cost:j?.cost??cost,relativeVelocity,speed:norm(relativeVelocity),
     bearing:Math.atan2(across,along),pitch:Math.atan2(dot(delta,v.up),Math.hypot(across,along)),
     progress:j?j.elapsed/j.duration:0,eta:j?j.duration-j.elapsed:duration,
     canReturn:nearest==='earth'&&earthHelm(v,jd)!==null};

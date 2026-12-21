@@ -7,8 +7,8 @@ import {surfaceHeight} from '../app/game/spee/planetSurface.ts';
 import {advanceGeo,inverseGeo} from '../app/game/spee/planetGeodesy.ts';
 
 function memory(initial=newKit()){
-  let raw=JSON.stringify(initial);
-  return {getItem:()=>raw,setItem:(key,v)=>{assert.equal(key,FIELD_KEY);raw=v;}};
+  const map=new Map([[FIELD_KEY,JSON.stringify(initial)]]);
+  return {getItem:(key=FIELD_KEY)=>map.get(key)??null,setItem:(key,v)=>map.set(key,v)};
 }
 function walker({lat,lon}={lat:24.3,lon:9.5},heading=0){
   return {lat,lon,heading,ship:{...advanceGeo({lat,lon},Math.PI,70),heading:0},onFoot:true,
@@ -135,14 +135,16 @@ test('Sauvegarde · écriture refusée, page concurrente et action périmée san
 
 test('Sauvegarde · rejette données invalides et préserve le fichier incompatible',()=>{
   assert(validKit(newKit()));
-  for(const invalid of [{version:2},{ore:NaN},{bonus:1},{bag:{iron:-1,quartz:2,carbon:2}},
+  for(const invalid of [{version:3},{ore:NaN},{bonus:1},{bag:{iron:-1,quartz:2,carbon:2}},
     {sites:[null]},{depleted:[deposit.id,deposit.id]},{depleted:['0.8888']},
     {active:'repair',completed:['repair']},{completed:['toString']}])assert(!validKit({...newKit(),...invalid}));
   const bad=memory({version:3}),raw=bad.getItem(),k=new FieldKit(bad);
   assert(k.warning);assert(k.useCell());assert.equal(bad.getItem(),raw);
 });
 
-test('Rendu · groupes réutilisés, masque, signal de balise et libération des géométries',()=>{
+test('Rendu · groupes réutilisés, masque, signal de balise et libération des géométries',t=>{
+  const before=fieldKit().exportArchive();
+  t.after(()=>fieldKit().importArchive(before,fieldKit().snapshot().revision));
   const view=new FieldObjects(),mesh=name=>view.root.getObjectByName(name);
   view.update(source);
   const count=mesh('Filons').count;
@@ -157,5 +159,5 @@ test('Rendu · groupes réutilisés, masque, signal de balise et libération des
   view.update({...source,onFoot:false,agl:700});assert(!view.root.visible);
   let disposed=0;
   for(const m of view.root.children)m.geometry.addEventListener('dispose',()=>disposed++);
-  view.dispose();assert.equal(disposed,7);assert.equal(view.root.children.length,0);
+  view.dispose();assert.equal(disposed,8);assert.equal(view.root.children.length,0);
 });

@@ -1,4 +1,5 @@
 import { BODY } from './solar.ts';
+import { bodyFineRelief,bodyRelief } from './bodyDEM.ts';
 import { profile } from './worlds.ts';
 
 type Field = (x:number,z:number,seed:number)=>number;
@@ -16,9 +17,10 @@ function impact(t:number) {
   return -.39*bowl+.16*ridge*ridge+.045*(1-ramp((t-1)/.45));
 }
 
-/** Original local relief. Only physical scale and mean radius come from
- * the astronomical catalogue. These are not DEM samples or mapped craters. */
-export function geology(id:string, seed:number, hash:Field, noise:Field) {
+/** LRO/MGS elevations on the Moon and Mars. The remaining small bodies
+ * use synthetic geology constrained by the astronomical radius. */
+export function geology(id:string, seed:number, hash:Field, noise:Field,origin:{lat:number;lon:number}) {
+  const measured=bodyRelief(id,origin),fine=bodyFineRelief(id,origin);
   const body=BODY[id], material=profile(id);
   const {kind}=material;
   const {radius}=body;
@@ -46,6 +48,14 @@ export function geology(id:string, seed:number, hash:Field, noise:Field) {
   function height(x:number,z:number) {
     const d=Math.sqrt(x*x+z*z);
     if (d<=14) return 0;
+    if(measured&&fine){
+      // Preserve the short playable ramp and the three survey stops, even
+      // at a steep crater wall. Outside the strip the DEM sets the grade.
+      const track=Math.max(Math.abs(x)-44,-z-4,z-64,0);
+      const blend=ramp(track/128);
+      const grain=fine(x,z);
+      return ramp((d-14)/16)*(grain*.08+blend*(measured(x,z)+grain*.92));
+    }
     const u=x*c-z*s, v=x*s+z*c;
     const scale=horizontalScale(x,z);
     const lateral=d*scale;

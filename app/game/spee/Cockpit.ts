@@ -1,4 +1,7 @@
 import * as T from 'three';
+import {spacePanel} from './SpacePanel';
+import {roaming} from './remoteFlight';
+import {orbitalPower} from './ShuttleView';
 import {PilotSeat,mounting} from './PilotSeat';
 import { type FlightPose, landingConfiguration, Panels } from './models';
 import { siteFor, wrap, type SpeeState } from './simulation';
@@ -63,6 +66,7 @@ function bezel() {
 
 export class Cockpit {
   private readonly plate=bezel();
+  private nav?:ReturnType<typeof spacePanel>;
   private readonly seat:PilotSeat;
   private readonly context:CanvasRenderingContext2D;
   private readonly texture:T.CanvasTexture;
@@ -109,8 +113,24 @@ export class Cockpit {
     const mount=mounting(progress,s.player.x,s.player.z);
     const aisle=s.phase==='hangar'&&s.player.z<5;
     const rest=aisle?T.MathUtils.smoothstep(s.player.z,2,4):mount.rest;
-    this.seat.update(seated||aisle,seated,aspect,entering?0:pose?.drive??0,entering?0:pose?.roll??0,
+    const remote=seated&&roaming(s);
+    const power=remote?orbitalPower(Math.hypot(s.vx,s.vz,s.vertical)):entering?0:pose?.drive??0;
+    this.seat.update(seated||aisle,seated,aspect,power,entering?0:pose?.roll??0,
       entering?0:pose?.brake??0,mount.grab,rest);
+    if(this.nav)this.nav.root.visible=false;
+    if(remote&&m&&camera){
+      // Keep the orbital display attached to the seat all the way down.
+      this.plate.visible=this.readout.visible=false;
+      this.nav??=spacePanel();
+      const dial=this.nav.root;
+      const altitude=Math.max(0,s.ship.y-m.height(s.ship.x,s.ship.z));
+      this.nav.update(s,{...s.space!.skiff!,altitude,heading:s.yaw,east:s.vx,north:-s.vz,up:s.vertical},true,aspect,power);
+      if(!dial.parent)this.plate.parent!.add(dial);
+      dial.position.applyAxisAngle(new T.Vector3(1,0,0),-.075);
+      dial.position.y+=2.67;
+      dial.rotation.x=-.315-.075;
+      return;
+    }
     if(entering&&camera){
       // Start at the player's actual position in the aisle. Turn toward
       // the controls before lowering the eye into the seat.
@@ -226,7 +246,8 @@ export class Cockpit {
   dispose() {
     this.texture.dispose();
     this.readout.material.map!.dispose();
-    for(const obj of [this.seat.root,this.plate,this.readout]) {
+    this.nav?.map.dispose();
+    for(const obj of [this.seat.root,this.plate,this.readout,...(this.nav?[this.nav.root]:[])]) {
       obj.removeFromParent();
       obj.traverse(child=>{
         if(child instanceof T.Mesh) {child.material.dispose();child.geometry.dispose();}

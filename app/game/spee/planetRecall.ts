@@ -1,6 +1,9 @@
 import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {surfaceBiome,surfaceHeight,surfacePoint} from './planetSurface.ts';
 import {cityRoof} from './planetObstacles.ts';
+import {fieldKit} from './fieldKit.ts';
+import {baseBlocks,baseRoof,insideShip} from './fieldHabitat.ts';
+export {insideShip} from './fieldHabitat.ts';
 import {weather} from './weather.ts';
 import {MAX_GRADE} from './planetOperation.ts';
 import {WINCH_HOVER,type RecallPhase,type RecallVisual} from './planetFrame.ts';
@@ -43,7 +46,7 @@ function windAt(p:LatLon,jd:number,altitude=height(p)){
 
 // The pilot needs stable footing and the entire hovering hull must stay clear.
 function pickupBlock(p:LatLon){
-  if(cityRoof(p.lat,p.lon,9)!==null)return 'Façade proche';
+  if(cityRoof(p.lat,p.lon,9)!==null||baseRoof(fieldKit().snapshot(),p,9)!==null)return 'Façade proche';
   const base=surfacePoint(p.lat,p.lon);
   if(base.wet||base.shore<2)return 'Berge trop proche';
   for(let i=0;i<8;i++){
@@ -61,17 +64,11 @@ function walkable(start:LatLon,end:LatLon,ship:Ship){
   for(let i=1;i<=steps;i++){
     const p=advanceGeo(start,path.heading,path.metres*i/steps),ground=surfacePoint(p.lat,p.lon);
     if(ground.wet||Math.abs(ground.height-y)>MAX_GRADE*path.metres/steps+1e-6||
-      cityRoof(p.lat,p.lon,.42)!==null||insideShip(ship,p))return false;
+      cityRoof(p.lat,p.lon,.42)!==null||baseBlocks(fieldKit().snapshot(),p)||insideShip(ship,p))return false;
     y=ground.height;
   }
   return true;
 }
-export function insideShip(ship:Ship,p:LatLon) {
-  const path=inverseGeo(ship,p);
-  const offset=path.heading-ship.heading;
-  return Math.abs(path.metres*Math.sin(offset))<4.4&&Math.abs(path.metres*Math.cos(offset))<6.8;
-}
-
 function pickup(s:PlanetFlight){
   if(!pickupBlock(s))return {lat:s.lat,lon:s.lon};
   // Nearest ring first. A walkable escape matters more than a clear roof.
@@ -92,7 +89,7 @@ function clearance(ship:Ship,point:LatLon){
   let highest=0;
   for(let i=0;i<=steps;i++){
     const p=advanceGeo(ship,path.heading,path.metres*i/steps);
-    highest=Math.max(highest,height(p),cityRoof(p.lat,p.lon,10)??0,
+    highest=Math.max(highest,height(p),cityRoof(p.lat,p.lon,10)??0,baseRoof(fieldKit().snapshot(),p,10)??0,
       height(advanceGeo(p,p.heading+Math.PI/2,8)),height(advanceGeo(p,p.heading-Math.PI/2,8)));
   }
   return Math.ceil(highest+24);
@@ -209,7 +206,7 @@ export function stepRecall(s:PlanetFlight,dt:number){
     return false;
   }
   const p=plan(ship,r);
-  if(!r.reason&&r.elapsed>=p.inbound&&cityRoof(r.point.lat,r.point.lon,9)!==null)
+  if(!r.reason&&r.elapsed>=p.inbound&&(cityRoof(r.point.lat,r.point.lon,9)!==null||baseRoof(fieldKit().snapshot(),r.point,9)!==null))
     cancelRecall(s,'obstacle');
   // Sample even a fast-forwarded hoist at no more than 1/120 simulated s.
   // A candidate collision stops the drum before publishing the next pose.
@@ -286,7 +283,7 @@ export function rebaseRecall(s:PlanetFlight){
   const r=s.recall,ship=s.ship;
   if(!r||!ship)return;
   const start=height(ship),end=height(r.point)+WINCH_HOVER;
-  if(r.elapsed>=plan(ship,r).hover&&cityRoof(r.point.lat,r.point.lon,9)!==null)cancelRecall(s,'obstacle');
+  if(r.elapsed>=plan(ship,r).hover&&(cityRoof(r.point.lat,r.point.lon,9)!==null||baseRoof(fieldKit().snapshot(),r.point,9)!==null))cancelRecall(s,'obstacle');
   const moved=start!==r.start||end!==r.end;
   if(!moved&&r.dynamic&&r.reason!=='obstacle')return;
   const previous=plan(ship,r);

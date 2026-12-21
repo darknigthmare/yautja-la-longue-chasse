@@ -1,6 +1,7 @@
 "use client";
 import {useEffect, useRef, useState} from 'react';
 import {LevelSurvey,Itinerary,Compass,Forecast,Icon,Logbook,PhotoControls,Preferences,Sensor} from './InstrumentPanel';
+import {ExpeditionAtlas,FieldSignal} from './ExpeditionAtlas';
 import {EarthEntry,PlanetHud} from './PlanetHud';
 import {Expedition, type Frame} from './Expedition';
 import {MONACO, VERDANT, SITES, type GeoPoint} from './geo';
@@ -65,6 +66,7 @@ function Atlas({f,game}:View) {
       <div className={css.rule}/>
       <div className={css.siteHeading}>
       <label htmlFor="spee-site">{chart?'Cible du vol libre':f.canPlan?'Site de reconnaissance':'Destination en cours'}</label>
+      {earth&&(f.canPlan||chart)&&<button title="Registre des Anciens · Y" data-spee-action="register" onClick={()=>game.directoryMode('earth')}>Registre</button>}
       {earth&&f.canPlan&&<button aria-label="Importer un quartier OSM" onClick={()=>{game.setBusy(true);setAdding(true);}}>+ OSM</button>}
       {(f.canPlan||chart)&&<button aria-label="Saisir des coordonnées" aria-expanded={locating} onClick={()=>setLocating(!locating)}>{locating?'Fermer':'GPS'}</button>}</div>
       {locating&&<form className={css.locator} onSubmit={e=>{
@@ -91,7 +93,7 @@ function Atlas({f,game}:View) {
       {earth&&<GroundTools game={game} f={f}/>}
       {!chart&&<>
       {!probe&&unplanned?<small>Choisis un repère de vol ou décolle sans destination.</small>:f.probe?<div className={css.probe}>
-        {f.canPlan&&<small>{!earth?'Relief simulé · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
+        {f.canPlan&&<small>{!earth?'Altimétrie NASA · longitude positive à l’est':f.custom?hasOSM(f.custom)?'Emprise OSM · pose sur aire sûre proche':f.custom.id.endsWith('~8')?'Relief du vol libre · rive estimée':'Point GPS classique · terrain simulé':'Eau ou côte incertaine · pose indisponible'}</small>}
         {f.coarse!==null&&!hasOSM(f.position)&&<small>ETOPO1 · maille 1° ≈ {Math.round(f.coarse)} m</small>}
         <button className={css.nearest} onClick={()=>game.select(f.canPlan?f.probe!:site)}>
           {f.canPlan?earth?'Site proche · '+f.probe.name:'Centrer sur '+f.probe.name:'Recentrer sur '+site.name} ↗</button>
@@ -297,6 +299,8 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
       <Preferences f={f} game={game}/>
       <details>
         <summary>Commandes et objectif</summary>
+        <p>Y ouvre le Registre sur Terre ou la carte de la galaxie en vol spatial. Depuis l’orbite terrestre, Galaxie permet aussi de viser un site du Registre. Dans un autre système, E prend le quai, J engage le saut local, L relève la cible et K rejoint le Soleil.</p>
+        <p>Pour rejoindre la baie depuis la navette, approche à moins de 3 km et presse U. R oriente le nez, X freine. Pilote jusqu’à 3,25 m du berceau. H lance le retour guidé.</p>
         <p>En vol libre, P ouvre la carte de la Terre. Sélectionne un point ou saisis ses coordonnées. F accélère le temps, X freine, R reprend le guidage et V change de vue. Depuis le vaisseau-mère, E rejoint le hangar. En navette, E lance la descente et H ramène au sas.</p>
         <p>Monte par la rampe et assieds-toi aux commandes. E au siège lance la navette. Sans destination, tu prends la main dans l’espace. Une mission sélectionnée depuis l’atlas déclenche la descente guidée. X permet de rentrer tant que la coque dégage la baie. Choisis le vaisseau, la capsule ou le harnais. Après la pose, observe la faune ou relève la balise urbaine, reviens au vaisseau et dépose ton rapport entre les deux bornes du hangar.</p>
         <p>ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder. E pour agir, X pour annuler une manœuvre. En vol, Espace monte et C descend. Sur la carte, utilise les flèches et + ou −.</p>
@@ -327,7 +331,7 @@ function Pause({game,f,onExit}:View & {onExit:()=>void}) {
         <p>Les distances sont en mètres. Les extraits OSM sont historiques et certains gabarits sont estimés. Hors des cartes installées, les décors sont générés. Les reliefs des 29 mondes hors Terre sont simulés. Le transit utilise une propulsion fictive et une vue agrandie de la cible.</p>
         <p>Sur Terre, un arc guidé relie l’orbite à 120 km d’altitude. L’atmosphère standard et les caractéristiques fictives des appareils produisent une trajectoire de jeu. Le mode temps réel désactive l’accélération automatique.</p>
       </details>
-      <Archives store={game.store} state={f.s} onLoad={s=>game.load(s)} onBusy={v=>{game.setBusy(v);setBusy(v);}}/>
+      <Archives store={game.store} state={f.s} register={f.register} onLoad={(s,r)=>game.load(s,r)} onBusy={v=>{game.setBusy(v);setBusy(v);}}/>
       <small>Les relevés restent dans SPEE. La campagne et The Isles conservent leurs propres sauvegardes.</small>
     </div>
   </section>;
@@ -360,6 +364,7 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
   const {f,game}=view??{};
   const log=f?.s.phase==='space'?f.s.space:undefined;
   return <main className={css.root} data-gamepad-scene-v1="spee" data-site={f?.s.siteId}
+    data-stellar={log?.interstellar?.mode} data-system-id={log?.interstellar?.systemId} data-berth={log?.berth}
     data-body={log&&(log.body??'earth')} data-voyage={log?.voyage?.mode} data-star={log?.voyage?.target??log?.star}
     data-phase={f?.s.phase} data-pulse={log?.pulse} data-craft={log?log.skiff?'skiff':'carrier':undefined} data-space-order={log?.order}
     data-space-lat={log&&helm(log).lat} data-space-lon={log&&helm(log).lon}
@@ -372,14 +377,15 @@ export default function SpeeMode({onExit}:{onExit:()=>void}) {
       <h2>{error?'SPEE indisponible':'Initialisation de la Terre…'}</h2>
       {error&&<p role="alert">{error} Le mode 3D nécessite WebGL 2.</p>}
       <button onClick={onExit}>Retour au menu</button>
-    </div></div>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
+    </div></div>:f.directory?<ExpeditionAtlas game={game} f={f}/>:f.outfitting?<FieldKitPanel flight={f.planet?.state} onClose={()=>game.equipment()} onGo={p=>game.fieldTarget(p)}/>:f.photo?<PhotoControls f={f} game={game}/>:f.planet?<><PlanetHud f={f} game={game} pad={<Pad game={game} flight={!f.planet.state.onFoot}/>}/>{!f.planet.chart&&<FieldSignal f={f}/>}</>:f.paused?<Pause game={game} f={f} onExit={onExit}/>:<>
       {f.metrics&&<output className={css.fps} aria-live="off">{f.fps} i/s · ×{f.stats.ratio.toFixed(2)}</output>}
       <header className={css.header}>
         <div className={css.brand}><Insignia/><strong>SPEE</strong><small>{f.solar?'Navigation solaire':f.atlas?'Carte stratégique':phases[f.s.phase]}</small></div>
         <div className={css.row}>
           {f.globe&&!f.solar&&f.s.phase!=='space'&&f.id==='earth'&&<EarthEntry f={f} game={game}/>}
           {f.globe&&f.s.phase!=='space'&&<button onClick={()=>game.system(!f.solar)}><Icon id="system"/>{f.solar?BODY[f.id].name+' 3D':'Système solaire'}</button>}
-          {!f.globe&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
+          {log?.free&&!f.globe&&!log.interstellar&&!log.voyage?.jump&&!log.berth&&<button data-spee-action="galaxy" onClick={()=>game.directoryMode('galaxy')}><kbd>Y</kbd>Galaxie</button>}
+          {!f.globe&&!log?.berth&&!log?.voyage&&!f.s.space?.body&&<button onClick={()=>game.atlas()}>{BODY[f.id].name} 3D</button>}
           {!f.globe&&['hangar','foot','flight'].includes(f.s.phase)&&<button aria-label="Mode photo" title="Mode photo · I" onClick={()=>game.photo()}><Icon id="camera"/></button>}
           {!f.globe&&<button aria-label="Son" title="Son" aria-pressed={f.audible} onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>}
           <button aria-label="Pause" title="Pause et journal" onClick={()=>game.pause()}><Icon id="pause"/><span>Pause</span></button>

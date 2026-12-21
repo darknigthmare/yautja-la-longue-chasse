@@ -1,5 +1,7 @@
 import type {ReactNode} from 'react';
 import {streetCredits} from './planetStreets';
+import {StellarHud} from './ExpeditionAtlas';
+import {BayHud,BayButton} from './BayHud';
 import {SpaceSurveyHud} from './SpaceSurveyHud';
 import {BODIES,BODY,AU} from './solar';
 import {missionJD} from './simulation';
@@ -68,6 +70,8 @@ export function GroundTools({f,game}:View){
 
 export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
   const log=f.s.space!,info=spaceInfo(log),{h,home,range,bearing,carrier}=info;
+  if(log.interstellar)return <StellarHud game={game} f={f} pad={pad}/>;
+  if(log.berth)return <BayHud game={game} log={log} pad={pad}/>;
   const skiff=!!log.skiff,v=log.voyage,deep=v?voyageInfo(v,missionJD(f.s)):null;
   const star=v?.target??log.star??(log.body?'earth':'moon'),charge=v?.charge??log.reserve??100;
   const cells=cellCount(),pulse=v?v.mode==='boost':log.pulse;
@@ -119,6 +123,7 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
       {!v?.jump&&<button data-spee-action="system" onClick={e=>{game.drive('system');e.currentTarget.blur();}}><kbd>K</kbd>{v?'Orbite locale':'Système'}</button>}
       {!v&&!log.body&&!log.survey&&<button data-spee-action="scan" onClick={()=>game.survey('scan')}><kbd>L</kbd>Scanner</button>}
       {button('back','X','Frein',v?v.mode==='brake':log.order==='brake')}
+      {!v&&<BayButton game={game} log={log}/>}
       {skiff&&!v?.jump&&button('recall','H',v||log.body!==log.carrierBody?'Vaisseau-mère':'Amarrer',home)}
     </div>
     <div className={base.instructions}>ZQSD / WASD · Poussée　 Maj · Pleine puissance　 Espace / C · Altitude　 Flèches ou glisser · Cap　 , / . · Roulis</div>

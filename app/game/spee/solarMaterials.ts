@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { WGS84 } from './geo';
+import { bodyRaster,hasBodyDEM } from './bodyDEM';
 import { earthAsset } from './Orbit';
 import type { SolarBody } from './solar';
 import manifest from '../../../public/game/spee/solar/manifest.json' with { type: 'json' };
@@ -65,6 +66,26 @@ uniform mat3 toBody;
 #endif
 const float PI = 3.14159265359;
 ${ringModel}
+#ifdef ALTIMETRY
+uniform sampler2D altimetry;
+uniform float heightScale;
+// PDS longitudes start at 0 E. Pixel centres are half a cell in from
+// either edge, with the two extra rows at the poles (bodyDEM.ts).
+vec3 demValue(vec3 n){
+  float u=atan(n.y,n.x)/(2.*PI);
+  float v=(.5-asin(clamp(n.z,-1.,1.))/PI)*720.;
+  v=v<.5?2.*v:v>719.5?721.-2.*(720.-v):v+.5;
+  return textureLod(altimetry,vec2(u,(v+.5)/722.),0.).rgb;
+}
+// The local atlas and pilot pass refine a ray twice against the signed
+// elevation. Fade at grazing incidence to keep the analytic limb stable.
+float demDepth(vec3 n,float radial2){
+  vec2 h=demValue(n).rg;
+  float relativeHeight=(dot(h,vec2(256.,1.))*255.-32768.)*heightScale;
+  float radius=1.+relativeHeight*(1.-smoothstep(.93,.99,radial2));
+  return sqrt(max(0.,radius*radius-radial2));
+}
+#endif
 
 float grain(vec3 p){
   vec2 q = p.xy + floor(p.z)*vec2(37.,17.);
@@ -152,12 +173,17 @@ void main() {
     return;
   }
   vec3 offset=normalize(closest+ray*sqrt(max(0.,1.-radial*radial)));
+#ifdef ALTIMETRY
+  if(heightScale>0.)for(int i=0;i<2;i++){
+    offset=closest+ray*demDepth(toBody*normalize(offset),radial*radial);
+  }
+#endif
   if(kind==2){
     n=normalize(offset*inverseAxes);
     N=n*toBody;
     offset=(offset/inverseAxes)*toBody;
   }else{
-    N=offset;
+    N=normalize(offset);
     n=toBody*N;
   }
   vec4 hit=clip*vec4(center+offset,1.);
@@ -168,6 +194,11 @@ void main() {
     // intersection for UVs as for picking, including at grazing angles.
     vec3 nearest = cameraPosition - V*dot(V,cameraPosition);
     n = normalize(nearest + V*sqrt(max(0.,1.-dot(nearest,nearest))));
+#ifdef ALTIMETRY
+    if(heightScale>0.)for(int i=0;i<2;i++){
+      n=normalize(nearest+V*demDepth(n,dot(nearest,nearest)));
+    }
+#endif
     N = n;
   }
   float rim = clamp(1.-dot(N,V),0.,1.);
@@ -183,9 +214,9 @@ void main() {
   }
   vec3 albedo;
   if (kind==3) {
-    // NASA's Moon.jpg shows one disc, not a cylindrical map. Project the
-    // observed hemisphere over the procedural far side, fading near its limb.
-    albedo = geology(n);
+    // NASA's Moon.jpg is a single disc. Preserve the observed near-side
+    // albedo and use the LOLA terrain on both hemispheres.
+    albedo = vec3(.592,.580,.569);
     if(mapped){
       vec2 disk = vec2(.53,.49)+n.yz*.39;
       float limb = smoothstep(.01,.53,n.x+.22*(clouds(n*9.)-.5));
@@ -223,10 +254,35 @@ void main() {
     float bands = sin(n.z*63.+.2*grain(n*11.))*.024 + .07*grain(vec3(n.xy*2.,n.z*28.));
     albedo = tone*(.8+bands) + vec3(.08)*abs(n.z);
   } else albedo = geology(n);
+#ifdef ALTIMETRY
+  if(heightScale>0.){
+    vec3 dem=demValue(n);
+    float exposure=.58+.72*dem.b;
+    vec3 regolith=kind==3?vec3(.592,.580,.569):vec3(.725,.404,.259);
+    if(!mapped)albedo=regolith;
+    float close=detail;
+#ifdef PILOT_VIEW
+    close*=1.-smoothstep(.06,.25,length(center+offset));
+#else
+    if(atlas)close*=1.-smoothstep(1.035,1.20,length(cameraPosition));
+#endif
+    albedo=mix(albedo,regolith,.14+.64*close)*exposure;
+    if(detail>0.){
+      // Sub-cell roughness is fixed to the body, even through a handoff.
+      // Keep the large basins and regional shading entirely DEM-driven.
+      vec3 rock=n*textureScale;
+      float fissure=1.-abs(2.*clouds(rock*6.+clouds(rock*1.7)) - 1.);
+      float dust=grain(rock*47.+grain(rock*13.))-.5;
+      float roughness=.47*approachRelief(n)+.32*(fissure-.75)+.19*dust;
+      albedo*=1.+detail*(.63+.37*close)*roughness;
+    }
+  }
+#else
   if(atlas&&detail>.0) albedo *= 1.+detail*approachRelief(n);
 #ifdef PILOT_VIEW
   if(detail>.0&&kind!=4&&kind!=2)albedo*=1.+detail*approachRelief(n);
   if(detail>.0&&kind==4)albedo*=.92+.19*clouds(n*110.+seed);
+#endif
 #endif
   float brightness = .10 + lit*(.20 + .86*sqrt(max(0.,mu)));
   if(atlas) brightness = .45 + lit*(.17+.55*sqrt(max(0.,mu)));
@@ -306,6 +362,22 @@ export class SolarMaterials {
     return map;
   }
 
+  private relief(id:string){
+    const key='@'+id;
+    let texture=this.maps.get(key);
+    if(!texture){
+      const raster=bodyRaster(id)!;
+      texture=new T.DataTexture(raster.data,raster.width,raster.height,T.RGBAFormat);
+      texture.minFilter=texture.magFilter=T.LinearFilter;
+      texture.wrapS=T.RepeatWrapping;
+      texture.userData.scale=raster.scale;
+      texture.needsUpdate=true;
+      this.maps.set(key,texture);
+    }
+    texture.userData.frame=this.frame;
+    return texture;
+  }
+
   // Keep the active textures plus a few recent inspections. Satellite maps
   // stay compressed on disk until the corresponding disc becomes legible.
   finishFrame(){
@@ -323,16 +395,17 @@ export class SolarMaterials {
   create(body: SolarBody, atlasAtmosphere?: number, pilot?:{
     clip:T.Matrix4;scaleHeight:number;airTint:number;day:T.Texture;night:T.Texture;
   }){
-    const id = body.id;
+    const id = body.id,measured=hasBodyDEM(id);
     const file = files.get(id);
     const ring = rings[id];
     const belt = ring ? new T.Vector3(ring[0]*1000/body.radius,ring[1]*1000/body.radius,ring[2]) : new T.Vector3();
     const kind = id==='sun'?1:id==='earth'?2:id==='moon'?3:ring||id==='titan'?4:0;
     const sphere = new T.Mesh(this.sphere,new T.ShaderMaterial({
       vertexShader,fragmentShader:surfaceShader,
-      defines:pilot?{PILOT_VIEW:1}:{},
+      defines:{...(pilot?{PILOT_VIEW:1}:{}),...(measured?{ALTIMETRY:1}:{})},
       side:pilot?T.BackSide:T.FrontSide,transparent:!!pilot,
       uniforms:{
+        altimetry:{value:null},heightScale:{value:0},
         surface:{value:null},night:{value:null},field:{value:this.field},mapped:{value:false},
         atlas:{value:atlasAtmosphere!==undefined},coverage:{value:1},
         kind:{value:kind},seed:{value:body.radius%251},time:{value:0},detail:{value:0},
@@ -362,6 +435,11 @@ export class SolarMaterials {
     const inverse = new T.Quaternion();
     const update = (sun: T.Vector3, angle: number, time: number, pixels: number, poleTilt?:number, basis?:T.Quaternion) => {
       const uniforms = sphere.material.uniforms;
+      if(measured){
+        const map=pixels>10?this.relief(id):null;
+        uniforms.altimetry.value=map;
+        uniforms.heightScale.value=map?map.userData.scale/body.radius:0;
+      }
       if (id==='earth'&&pilot){
         uniforms.surface.value=pilot.day;
         uniforms.night.value=pilot.night;

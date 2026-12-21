@@ -1,15 +1,23 @@
+import { CATCH_Z,type BayMode,type Capture } from './bayPilot.ts';
 import { BAY_CLEARANCE, SILL_Z, bayEase as ease } from './launch.ts';
 
 /** Metres and seconds in the moving carrier frame. The berth is at (0,0,0).
  * A positive Z velocity enters the aperture. +Y is the deck normal. */
 export const DOCK_SECONDS=20;
 export const DOCK_FAST=8;
-const ALIGN=6, FINAL=9.5, STOP=13.5, TURN=16.9, TOUCHDOWN=18.7;
+const GRIP=10.6, ALIGN=6, FINAL=9.5, STOP=13.5, TURN=16.9, TOUCHDOWN=18.7;
 
 type Point={x:number;y:number;z:number};
 type DockState={
+  space?:{berth?:BayMode};
   ship:Point;origin:Point;progress:number;abort:boolean;fast:boolean;thrust:number;
 };
+
+export function capture(s:Pick<DockState,'space'>){
+  const mode=s.space?.berth;
+  return typeof mode==='object'?mode:undefined;
+}
+export function dockStart(s:Pick<DockState,'space'>){return capture(s)?GRIP/DOCK_SECONDS:0;}
 
 function seconds(progress:number) {
   return Math.max(0,Math.min(1,progress))*DOCK_SECONDS;
@@ -31,7 +39,7 @@ function inbound(t:number) {
   return {z:remaining?-1.625*remaining*remaining:0,velocity:3.25*remaining};
 }
 
-export function dockingPose(progress:number) {
+export function dockingPose(progress:number,catchAt?:Capture) {
   const t=seconds(progress),{z,velocity}=inbound(t);
   const u=Math.min(1,t/ALIGN),v=Math.max(0,Math.min(1,(t-TURN)/(TOUCHDOWN-TURN)));
   const alignment=1-u*u*u*(10+u*(6*u-15)),lift=1-ease(t,TURN,TOUCHDOWN);
@@ -44,21 +52,34 @@ export function dockingPose(progress:number) {
   const yaw=Math.PI*(1-turn)+(t<ALIGN?Math.atan2(vx,velocity):0);
   const pitch=t<ALIGN?Math.atan2(vy,Math.hypot(vx,velocity)):0;
   const roll=.078*Math.sin(2*Math.PI*u)*Math.sin(Math.PI*u);
-  const clear=ease(-z,26,145);
+  const clear=catchAt?0:ease(-z,26,145);
   const power=(.57-.29*clear)*(1-ease(t,18.05,18.85));
   const cruise=.83*(1-ease(t,2.4,3.31));
   const brake=(.36+.44*clear)*ease(t,3.31,4.2)*(1-ease(t,11.3,STOP));
-  return {x,y,z,yaw,pitch,roll,vx,vy,velocity,clear,turn,power,brake,cruise,
+  const pose={x,y,z,yaw,pitch,roll,vx,vy,velocity,clear,turn,power,brake,cruise,
     gear:ease(t,12.25,14.3),clamps:ease(t,TOUCHDOWN,19.12),
     door:ease(t,19.12,19.73),ramp:ease(t,19.12,DOCK_SECONDS),
     shadow:(1-lift*.64)*(1-ease(-z,6,12.5))};
+  if(catchAt&&t<STOP){
+    // Cubic Hermite contact keeps the exact position and approach velocity
+    // of the three skids. The turntable only starts once all axes are at rest.
+    const span=STOP-GRIP,a=Math.max(0,(t-GRIP)/span),b=1-a;
+    const value=(p:number,v:number)=>b*b*((1+2*a)*p+a*span*v);
+    const derivative=(p:number,v:number)=>-6*a*b*p/span+b*(1-3*a)*v;
+    const tilt=b*b*(1+2*a);
+    const q=catchAt,dy=q.y-BAY_CLEARANCE;
+    Object.assign(pose,{x:value(q.x,q.vx),y:BAY_CLEARANCE+value(dy,q.vy),z:value(CATCH_Z,q.vz),
+      vx:derivative(q.x,q.vx),vy:derivative(dy,q.vy),velocity:derivative(CATCH_Z,q.vz),
+      yaw:Math.PI-q.yaw*tilt,pitch:q.pitch*tilt,roll:-q.roll*tilt,shadow:1-lift*.64});
+  }
+  return pose;
 }
 
 /** The boom stays behind the moving shuttle. During the half-turn it
  * shortens laterally to clear the gantries. Lens compensation prevents the
  * transition to the shorter radius from clipping a wing in portrait mode. */
-export function dockingCamera(progress:number,aspect:number) {
-  const p=dockingPose(progress);
+export function dockingCamera(progress:number,aspect:number,contact?:Capture) {
+  const p=dockingPose(progress,contact);
   const side=Math.sin(Math.PI*p.turn),aft=Math.cos(Math.PI*p.turn);
   const portrait=Math.max(0,1/Math.max(.32,aspect)-1);
   const length=17.6+p.clear*(7+8*portrait);
@@ -73,9 +94,10 @@ export function dockingCamera(progress:number,aspect:number) {
   return {x,y,z,lookX,lookY,lookZ,fov};
 }
 
-export function dockingInstruction(progress:number,abort=false) {
-  if(abort)return 'Dégagement vers l’orbite';
-  const p=dockingPose(progress);
+export function dockingInstruction(progress:number,abort=false,contact?:Capture) {
+  if(abort)return contact?'Dégagement du berceau':'Dégagement vers l’orbite';
+  const p=dockingPose(progress,contact);
+  if(contact&&p.velocity>0)return 'Prise mécanique du berceau';
   if(p.clear>.01)return 'Alignement sur le vaisseau-mère';
   if(p.z<SILL_Z-7)return 'Freinage devant le sas';
   if(p.z<SILL_Z+7)return 'Franchissement du sas';
@@ -87,7 +109,7 @@ export function dockingInstruction(progress:number,abort=false) {
 }
 
 function place(s:DockState) {
-  const p=dockingPose(s.progress);
+  const p=dockingPose(s.progress,capture(s));
   s.ship={x:p.x,y:p.y,z:p.z};
   s.thrust=p.power*14;
 }
@@ -95,7 +117,7 @@ function place(s:DockState) {
 export function beginDocking(s:DockState){
   s.origin={...s.ship};
   s.abort=false;
-  s.progress=0;
+  s.progress=dockStart(s);
   place(s);
 }
 
@@ -104,7 +126,7 @@ export function beginDocking(s:DockState){
 export function stepDocking(s:DockState,dt:number):'docking'|'orbit'|'hangar' {
   const distance=dt*(s.fast?DOCK_FAST:1)/DOCK_SECONDS;
   const next=s.progress+(s.abort?-distance:distance);
-  if(s.abort&&next<1e-9){
+  if(s.abort&&next<dockStart(s)+1e-9){
     s.progress=0;s.abort=false;s.thrust=0;
     s.ship={...s.origin};
     return 'orbit';
@@ -115,7 +137,7 @@ export function stepDocking(s:DockState,dt:number):'docking'|'orbit'|'hangar' {
 }
 
 export function isDockingState(s:DockState&{elapsed:number}) {
-  if(!s.ship||!s.origin||!(s.progress>=0&&s.progress<1&&s.elapsed*DOCK_FAST+.0001>=s.progress*DOCK_SECONDS))return false;
-  const p=dockingPose(s.progress);
+  if(!s.ship||!s.origin||!(s.progress>=dockStart(s)&&s.progress<1&&s.elapsed*DOCK_FAST+.0001>=(s.progress-dockStart(s))*DOCK_SECONDS))return false;
+  const p=dockingPose(s.progress,capture(s));
   return Math.hypot(s.ship.x-p.x,s.ship.y-p.y,s.ship.z-p.z)<.0001&&Math.abs(s.thrust-p.power*14)<.0001;
 }

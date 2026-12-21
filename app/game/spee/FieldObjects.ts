@@ -6,7 +6,8 @@ import {streamedRegions,type Survey} from './planetObstacles.ts';
 import {surfaceHeight} from './planetSurface.ts';
 import type {PlanetFrame} from './planetFrame.ts';
 import {tangent,type Chart} from './planetGrid.ts';
-import {fieldDeposits,fieldKit,limits,stationClear,type Kit} from './fieldKit.ts';
+import {assembleHabitat} from './fieldArchitecture.ts';
+import {fieldDeposits,fieldKit,limits,type Kit} from './fieldKit.ts';
 
 const tints={iron:0xf29848,quartz:0x69edfa,carbon:0xc899fe};
 const core={iron:0x99533a,quartz:0x6aadae,carbon:0x443650};
@@ -31,12 +32,15 @@ export class FieldObjects {
     depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-1});
   private rocks=batch('Affleurements',new T.DodecahedronGeometry(1),this.stone,320);
   private veins=batch('Filons',new T.OctahedronGeometry(1),this.alloy,320);
-  private rods=batch('Trépieds',new T.CylinderGeometry(.76,1,1,8),this.alloy,limits.sites*20);
-  private panels=batch('Plaques',new T.BoxGeometry(1,1,1),this.alloy,limits.sites*20);
+  // A fully equipped, shut shelter uses 734 boxes, 153 strips and 47
+  // rods. Allocate once for the 16-site limit, including nearby clusters.
+  private rods=batch('Trépieds',new T.CylinderGeometry(.76,1,1,8),this.alloy,limits.sites*56);
+  private panels=batch('Plaques',new T.BoxGeometry(1,1,1),this.alloy,limits.sites*800);
+  private strips=batch('Conduites',new T.BoxGeometry(1,1,1),this.light,limits.sites*176);
   private lamps=batch('Signaux',new T.OctahedronGeometry(1),this.light,196);
   private rings=batch('Repères',new T.TorusGeometry(1,.044,5,24).rotateX(-Math.PI/2),this.light,128);
   private shadows=batch('Contacts',new T.CircleGeometry(1,12).rotateX(-Math.PI/2),this.contact,96);
-  private batches=[this.rocks,this.veins,this.rods,this.panels,this.lamps,this.rings,this.shadows];
+  private batches=[this.rocks,this.veins,this.rods,this.panels,this.lamps,this.rings,this.shadows,this.strips];
   private anchor?:LatLon;
   private chart?:Chart;
   private stored?:Kit;
@@ -112,9 +116,14 @@ export class FieldObjects {
     };
     for(const mesh of this.batches)mesh.count=0;
     for(const site of state.sites){
-      if(inverseGeo(frame,site).metres>850||!stationClear(site))continue;
+      const dist=inverseGeo(frame,site).metres;
+      // A new terrain tile may prevent access. Keep the physical obstacle
+      // visible even while its storage and building rights are unavailable.
+      if(dist>850)continue;
       place(site,surfaceHeight(site.lat,site.lon));
-      this.station(site.outpost);
+      if(site.base)assembleHabitat(site.base,dist<155,this.draw.bind(this,this.panels),
+        this.draw.bind(this,this.strips),this.draw.bind(this,this.rods));
+      else this.station(site.outpost);
     }
     if(frame.onFoot)for(const d of fieldDeposits(frame,state,37)){
       place(d,d.height);

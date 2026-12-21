@@ -1,5 +1,7 @@
 # SPEE 12 · Équipement de terrain
 
+Depuis SPEE 13, un avant-poste peut devenir une [base modulaire visitable](bases-terrestres.md). Le hangar permet aussi de transférer la progression du terrain.
+
 ## Première expédition
 
 1. Au hangar, ouvre **Équipement** avec **U** ou le bouton à l’écran. Dans **Contrats**, accepte *Ouvrir la piste*. Tu pars avec deux unités de fer, un quartz et une cellule de saut.
@@ -40,6 +42,6 @@ Ces missions logistiques sont des créations de jeu. Aucun trophée, rang ou poi
 
 - Les filons sont fictifs, générés de façon déterministe sur Terre, avec des distances et caps WGS84. Le radar porte à 32 m. Les 4 096 derniers filons épuisés sont mémorisés dans l’ordre de collecte. Les plus anciens peuvent réapparaître au-delà de cette limite.
 - Chaque prélèvement recalcule la position depuis l’identifiant du filon. Le jeu vérifie la marche au sol, la portée, le cap, la coque, les obstacles et la ligne de vue tous les 30 cm. La collecte est suspendue pendant le rappel. Un site exige un terrain sec, dégagé et stable sur huit points d’appui.
-- Les maquettes instanciées ne bloquent pas le déplacement. Le rendu des sites est limité à 850 m de distance et à une hauteur de vol de 650 m. Les installations restent enregistrées si une nouvelle donnée de relief ou de voirie rend temporairement leur emplacement impraticable. Le site et ses stocks redeviennent accessibles si les conditions le permettent.
-- La sauvegarde locale versionnée utilise la clé `spee.earth.field-kit.v1`, indépendante de celle du pilotage. Toute écriture vérifie la révision et relit le contenu précédent. Une modification détectée dans un autre onglet exige un rechargement. Un échec d’écriture annule la transaction. Un enregistrement incompatible est préservé et une session temporaire est signalée à l’écran. Il n’y a pas de synchronisation entre appareils.
+- Les installations sont des obstacles pour la marche, le rappel et la pose depuis SPEE 13. Le rendu des sites est limité à 850 m de distance et à une hauteur de vol de 650 m. Les installations restent enregistrées si une nouvelle donnée de relief ou de voirie rend temporairement leur emplacement impraticable. Le site et ses stocks redeviennent accessibles si les conditions le permettent.
+- La sauvegarde locale versionnée de SPEE 13 utilise la clé `spee.earth.field-kit.v2` et importe l’ancienne clé v1. Le pilotage reste séparé. Toute écriture vérifie la révision et relit le contenu précédent. Une modification détectée dans un autre onglet exige un rechargement. Un échec d’écriture annule la transaction. Un enregistrement incompatible est préservé et une session temporaire est signalée à l’écran. Il n’y a pas de synchronisation entre appareils.
 - Tests ciblés avec `node --experimental-strip-types tests/spee-field-kit.test.mjs`.

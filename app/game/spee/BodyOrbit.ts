@@ -6,6 +6,7 @@ import { SolarLabels, type Marker } from './solarLabels';
 import { WORLD_SITES, SOLID_IDS, bodyId, profile, worldSun } from './worlds';
 import { approachHeight } from './simulation';
 import { BodySky } from './bodySky';
+import {bodyCameraOffset,bodyHeight,hasBodyDEM} from './bodyDEM';
 
 const RAD = Math.PI / 180;
 const FOV = Math.tan(43 * RAD / 2);
@@ -19,9 +20,21 @@ export function bodyNormal(point: Pick<GeoPoint,'lat'|'lon'>, out=new T.Vector3(
 }
 
 /** Inverse projection in the body-fixed unit sphere. East is positive. */
-export function surfacePoint(ray:T.Ray):GeoPoint|null {
+export function surfacePoint(ray:T.Ray,world?:string):GeoPoint|null {
   const hit=ray.intersectSphere(BALL,new T.Vector3());
   if(!hit) return null;
+  if(world&&hasBodyDEM(world)){
+    // Mirror demDepth() in solarMaterials, including the grazing-angle fade.
+    const nearest=ray.at(-ray.origin.dot(ray.direction),new T.Vector3());
+    const radial2=nearest.lengthSq();
+    const weight=1-T.MathUtils.smoothstep(radial2,.93,.99);
+    for(let i=0;i<2;i++){
+      const lat=Math.atan2(hit.z,Math.hypot(hit.x,hit.y))/RAD;
+      const lon=Math.atan2(hit.y,hit.x)/RAD;
+      const r=1+weight*bodyHeight(world,lat,lon)/BODY[world].radius;
+      hit.copy(nearest).addScaledVector(ray.direction,-Math.sqrt(Math.max(0,r*r-radial2)));
+    }
+  }
   const rho=Math.hypot(hit.x,hit.y);
   return {lat:Math.atan2(hit.z,rho)/RAD,lon:rho<1e-10?0:wrapLongitude(Math.atan2(hit.y,hit.x)/RAD),altitude:0};
 }
@@ -188,7 +201,7 @@ export class BodyOrbit {
     const hit=this.labels.pick(u*this.size.x,v*this.size.y);
     const label=hit===this.selected?.id?this.selected:this.sites.find(s=>s.id===hit);
     this.pointerRay.setFromCamera(new T.Vector2(2*u-1,1-2*v),this.camera);
-    const point=label?.point??surfacePoint(this.pointerRay.ray);
+    const point=label?.point??surfacePoint(this.pointerRay.ray,this.world);
     if(point){this.aim(point);this.onSelect(point);}
   };
 
@@ -200,7 +213,7 @@ export class BodyOrbit {
 
   private orient(pursuit?:T.PerspectiveCamera){
     const {x:w,y:h}=this.size;
-    const altitude=this.height/this.radius;
+    const altitude=(this.height+bodyCameraOffset(this.world,this.lat,this.lon,this.height))/this.radius;
     const aspect=w/h;
     this.halfView=pursuit?Math.tan(pursuit.fov*RAD/2):FOV*Math.max(1,h/(w-2*this.inset));
     this.camera.fov=2*Math.atan(this.halfView)/RAD;
@@ -223,9 +236,16 @@ export class BodyOrbit {
     const {x:w,y:h}=this.size;
     const markers:Marker[]=[];
     const visible=this.selected?.id==='@pin'?[this.selected,...this.sites]:this.sites;
-    for(const {normal,id,name} of visible){
+    for(const {normal,id,name,point:location} of visible){
       if(normal.dot(this.camera.position)<=1) continue;
-      const point=this.projected.copy(normal).project(this.camera);
+      this.projected.copy(normal);
+      if(hasBodyDEM(this.world)){
+        const eye=this.camera.position;
+        const radial2=(eye.lengthSq()-normal.dot(eye)**2)/Math.max(1e-12,normal.distanceToSquared(eye));
+        const weight=1-T.MathUtils.smoothstep(radial2,.93,.99);
+        this.projected.multiplyScalar(1+weight*bodyHeight(this.world,location.lat,location.lon)/this.radius);
+      }
+      const point=this.projected.project(this.camera);
       if(Math.abs(point.x)>1||Math.abs(point.y)>1) continue;
       const color=id===this.selected?.id?'#96ffee':'#ffdd9e';
       markers.push({body:{id,name,color,kind:'site'},x:(point.x+1)*w/2,y:(1-point.y)*h/2,depth:point.z,radius:0});
@@ -249,11 +269,12 @@ export class BodyOrbit {
     return true;
   }
 
-  render(dt:number,altitude:number|undefined,site:Site,jd:number,pursuit?:T.PerspectiveCamera){
+  render(dt:number,altitude:number|undefined,site:Site,jd:number,pursuit?:T.PerspectiveCamera,skipSurface=false){
     if(this.disposed||!this.resize()) return;
     if(bodyId(site)!==this.world) this.focus(site);
     if(!this.globe||bodyId(site)!==this.world) return;
     const free=altitude===undefined;
+    this.globe.sphere.visible=!skipSurface;
     if(!free){
       if(!this.locked){ this.release();this.desired=this.radius*INITIAL; }
       this.place(site,altitude,jd);
@@ -307,6 +328,7 @@ export class BodyOrbit {
     const pixels=this.size.y*this.radius/(2*this.halfView*this.height);
     this.globe.update(this.sun.copy(worldSun(id,jd)),0,0,pixels);
     const {sphere}=this.globe, material=sphere.material;
+    sphere.visible=true;
     const autoClear=this.renderer.autoClear;
     material.uniforms.coverage.value=Math.min(Math.max(0,maxCoverage),T.MathUtils.smoothstep(altitude,.48*boundary,.98*boundary));
     material.depthTest=material.depthWrite=false;

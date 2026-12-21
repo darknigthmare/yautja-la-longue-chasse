@@ -1,6 +1,26 @@
 # SPEE · De la Terre aux 29 autres mondes solides
 
-Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V12 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
+Cette version expérimentale ajoute **SPEE · Terre 3D** au menu de jeu. La branche de préparation V13 range cette entrée dans **Modes de jeu**. La version antérieure du menu la présente directement. La campagne conserve sa propre progression. Le [Hunter Speeder](../hunter-speeder.md) reste disponible dans les Marais Luminescents.
+
+## Livraison 13 · De l’Okavango à Nivalis
+
+Le [chapitre 13](bible-spee-13.md) et le [classeur de suivi](SPEE-13-suivi.xlsx) séparent les actions jouables des références aux contrats de campagne.
+
+- **Y** ouvre le Registre depuis l’atlas ou le vol terrestre. Depuis le vaisseau-mère en orbite terrestre, ouvre **Y → Registre Terre** pour viser l’un des 20 sites sans translation automatique.
+- **Y → Nivalis** lance une [traversée interstellaire](vol-interstellaire.md). Pilote en suivant les [indices de mouvement](parallaxe-spatiale.md), amarre-toi avec **E** et accepte un contrat. **K** revient dans le système solaire.
+- [Survole la Lune ou Mars](survol-lune-mars.md) sur les [grilles NASA](altimetrie-lune-mars.md). Pour rejoindre le hangar, active le [couloir manuel](amarrage-manuel.md) avec **U** à proximité du sas.
+- Sur Terre, **U** ouvre le plan des [bases modulaires](bases-terrestres.md). Depuis la pause générale, **Expédition complète** exporte ensemble la mission, le matériel, les bases et le Registre.
+
+Pour reconstruire les données terrestres et le suivi depuis un dépôt complet, utilise Python avec openpyxl et les dépendances Node installées. La fiche d’altimétrie précise les deux produits PDS requis pour reconstruire les grilles.
+
+```sh
+python3 scripts/import-spee-earth.py
+python3 scripts/build-spee-tracker.py
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node scripts/qa-spee-frontiers.mjs out/spee/SPEE.html
+node scripts/qa-spee-bay.mjs out/spee/SPEE.html
+node scripts/qa-spee-portable.mjs out/spee/SPEE.html
+```
 
 ## Livraison 12 · Du hangar à l’hypersaut
 

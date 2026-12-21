@@ -7,6 +7,7 @@ import { createOSM, hasOSM, nearestPad, OSM_LIMIT, RIVIERA_DISTRICTS, RIVIERA_ID
 import { createBridge } from './bridge.ts';
 import { createElevation } from './elevation.ts';
 import { geology } from './geology.ts';
+import { hasBodyDEM } from './bodyDEM.ts';
 export { hasOSM, osmOrigin } from './osm.ts';
 
 let verdantMap:IslesMapV1|undefined;
@@ -69,7 +70,7 @@ export function noise(x: number, z: number, seed: number) {
 export function createTerrain(site: Site) {
   let seed = 0;
   for (const c of site.id) seed = Math.imul(31, seed) + c.charCodeAt(0) | 0;
-  const offworld=site.bodyId && site.bodyId!=='earth'?geology(site.bodyId,seed,hash,noise):null;
+  const offworld=site.bodyId && site.bodyId!=='earth'?geology(site.bodyId,seed,hash,noise,site):null;
   const map=!offworld && site.id===verdant.id?freeMap():undefined;
   const shelf=map?Math.hypot(map.width,map.depth)*map.tileMeters*.6:0;
   const osm=!offworld && hasOSM(site);
@@ -131,15 +132,25 @@ export function createTerrain(site: Site) {
   // The collision grid exists independently of GPU upload and draw distance.
   // The renderer uses the same diagonals. No bilinear interpolation through a ridge.
   const n = 2 * tileRadius / tileStep + 1;
-  const grid = new Float32Array(n * n);
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    grid[j * n + i] = reliefAt(i * tileStep - tileRadius, j * tileStep - tileRadius);
+  // A fast flyover may replace its origin every frame. In that case cache
+  // only the rows and vertices touched by the sweep, still rounded to float32.
+  const streaming=hasBodyDEM(site.bodyId??'');
+  const grid=streaming?null:new Float32Array(n*n);
+  const rows:Float32Array[]=[];
+  if(grid)for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    grid[j*n+i]=reliefAt(i*tileStep-tileRadius,j*tileStep-tileRadius);
+  }
+  function vertex(i:number,j:number){
+    const row=rows[j]??=new Float32Array(n).fill(NaN);
+    if(Number.isNaN(row[i]))row[i]=reliefAt(i*tileStep-tileRadius,j*tileStep-tileRadius);
+    return row[i];
   }
   function height(x: number, z: number): number {
     if (Math.max(Math.abs(x), Math.abs(z)) >= tileRadius) return reliefAt(x, z);
     const u = (x + tileRadius) / tileStep, v = (z + tileRadius) / tileStep;
     const i = Math.min(n-2,Math.floor(u)), j = Math.min(n-2,Math.floor(v)), index = j * n + i;
-    const a = grid[index], b = grid[index + 1], c = grid[index + n], d = grid[index + n + 1];
+    const a=grid?grid[index]:vertex(i,j),b=grid?grid[index+1]:vertex(i+1,j);
+    const c=grid?grid[index+n]:vertex(i,j+1),d=grid?grid[index+n+1]:vertex(i+1,j+1);
     const s = u - i, t = v - j;
     return s + t <= 1 ? a + s * (b - a) + t * (c - a) : d + (1 - s) * (c - d) + (1 - t) * (b - d);
   }
@@ -155,7 +166,21 @@ export function createTerrain(site: Site) {
     if (!cell) { cell = []; buckets.set(key, cell); }
     cell.push(f);
   }
+  let scattered=false;
   function nearby(x: number, z: number, radius: number, test: (f: Feature) => boolean) {
+    if(streaming&&!scattered){
+      // A landing query during flight needs only the cells intersecting
+      // its footprint. Rendering the rocks later uses the same generator.
+      const span=radius+2.5;
+      const endX=Math.min(43,Math.floor((x+span)/8)),endZ=Math.min(43,Math.floor((z+span)/8));
+      for(let i=Math.max(-44,Math.floor((x-span)/8));i<=endX;i++){
+        for(let j=Math.max(-44,Math.floor((z-span)/8));j<=endZ;j++){
+          const f=featureAt(i,j);
+          if(f&&(x-f.x)**2+(z-f.z)**2<=(radius+f.radius)**2&&test(f))return true;
+        }
+      }
+      return false;
+    }
     const span = Math.ceil((radius + 2.5) / 16);
     const u = Math.floor(x / 16), v = Math.floor(z / 16);
     for (let i = u - span; i <= u + span; i++) for (let j = v - span; j <= v + span; j++) {
@@ -177,33 +202,44 @@ export function createTerrain(site: Site) {
     }
   } else if (!offworld) place({kind: "stone", x: 20, y: height(20, 20), z: 20, radius: 2.4, height: 3.3});
   const density = offworld ? (offworld.cratered?.34:.24) : bare ? .1 : site.biome === "grass" ? .17 : .69;
-  for (let i = -44; !city && i < 44; i++) for (let j = -44; j < 44; j++) {
-    if (hash(i, j, seed + 1) > density) continue;
+  function featureAt(i:number,j:number):Feature|undefined {
+    if (hash(i, j, seed + 1) > density) return;
     const x = (i + .16 + .68 * hash(i, j, seed + 2)) * 8;
     const z = (j + .16 + .68 * hash(i, j, seed + 3)) * 8;
     if (offworld) {
       // The widening approach keeps all three deposits mutually visible.
-      if (Math.hypot(x,z)<18 || (Math.abs(x)<Math.min(44,Math.max(0,z-8)+7) && z>-8 && z<66)) continue;
+      if (Math.hypot(x,z)<18 || (Math.abs(x)<Math.min(44,Math.max(0,z-8)+7) && z>-8 && z<66)) return;
       const size=hash(i,j,seed+4)**2;
       const radius=.32+1.68*size, y=height(x,z);
       // Keep loose stones off steep cliff faces.
       if (Math.abs(height(x-radius,z)-height(x+radius,z))>radius ||
-        Math.abs(height(x,z-radius)-height(x,z+radius))>radius) continue;
-      place({x,z,kind:'stone',y,height:.42+(offworld.material.kind==='ice'?4.3:2.6)*size,radius});
-      continue;
+        Math.abs(height(x,z-radius)-height(x,z+radius))>radius) return;
+      return {x,z,kind:'stone',y,height:.42+(offworld.material.kind==='ice'?4.3:2.6)*size,radius};
     }
     const kind=kindAt(x,z);
-    if(kind && !['tree','jungle','bush','rock'].includes(kind)) continue;
+    if(kind && !['tree','jungle','bush','rock'].includes(kind)) return;
     const y = height(x, z);
     if (y < seaLevel || waterAt?.(x,z) || Math.hypot(x, z) < 17 || (x > -9 && x < 15 && z > 0 && z < 57)
-      || Math.hypot(x - 20, z - 20) < 4) continue;
+      || Math.hypot(x - 20, z - 20) < 4) return;
     const size = hash(i, j, seed + 4);
     if (bare || kind==='rock' || hash(i, j, seed + 5) < .24) {
-      place({x, y, z, kind: "stone", height: .75 + 1.6 * size, radius: .6 + size});
+      return {x, y, z, kind: "stone", height: .75 + 1.6 * size, radius: .6 + size};
     } else {
-      place({x, y, z, kind: "tree", height: 7 + 19 * size, radius: .28 + .54 * size});
+      return {x, y, z, kind: "tree", height: 7 + 19 * size, radius: .28 + .54 * size};
     }
   }
+
+  function allFeatures(){
+    if(!scattered&&!city){
+      for(let i=-44;i<44;i++)for(let j=-44;j<44;j++){
+        const f=featureAt(i,j);
+        if(f)place(f);
+      }
+    }
+    scattered=true;
+    return features;
+  }
+  if(!streaming)allFeatures();
 
   function ceiling(x:number,z:number,y:number,radius=.34) {
     return bridge?.ceiling(x,z,y,radius)??Infinity;
@@ -315,7 +351,7 @@ export function createTerrain(site: Site) {
     }
     return true;
   }
-  return {seed, site, seaLevel, waterAt, kindAt, features, height, floor, blocked, landing, animal, visible, visiblePoint,
+  return {seed, site, seaLevel, waterAt, kindAt, get features(){return allFeatures();}, height, floor, blocked, landing, animal, visible, visiblePoint,
     osm, city, pad, limit, elevation, clearance, tileRadius, tileStep, offworld, samples,
     districts:Object.freeze(districts),districtAt,bridge,ceiling,intersects,nearby};
 }

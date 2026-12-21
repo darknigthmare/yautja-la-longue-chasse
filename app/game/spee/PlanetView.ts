@@ -2,7 +2,11 @@ import {satelliteUniforms,updateGlobeDetail} from './globeDetail.ts';
 import * as T from 'three';
 import { type Orbit, earthAsset } from './Orbit.ts';
 import {PlanetCity} from './PlanetCity.ts';
+import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
+import {fieldKit} from './fieldKit.ts';
+import {baseRoof,walkSurface} from './fieldHabitat.ts';
+import {advanceGeo} from './planetGeodesy.ts';
 import {PlanetFauna} from './PlanetFauna.ts';
 import type {EcologyFrame} from './planetEcology.ts';
 import type {ShuttleFrame} from './ShuttleView.ts';
@@ -115,6 +119,7 @@ export class PlanetView {
   private stars=catalog();
   private actors=new PlanetActors();
   private city=new PlanetCity();
+  readonly landmarks=new EarthLandmarks();
   private field=new FieldObjects();
   private fauna=new PlanetFauna();
   private ground:PlanetGround;
@@ -147,7 +152,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.fauna.root,this.clouds);
+    this.backdrop.add(this.globe,this.stars,this.ground.root,this.city.root,this.field.root,this.landmarks.root,this.fauna.root,this.clouds);
     this.scene.add(this.key,this.ambient,this.fill,this.backdrop,this.actors.root);
     this.scene.fog=this.fog;
     void this.loadCatalog();
@@ -247,6 +252,7 @@ export class PlanetView {
   // The planet and its vehicle are the same render objects on both sides
   // of 120 km. Only the distant cartographic sky is faded above 160 km.
   renderOrbital(frame:ShuttleFrame,orbit:Orbit,afterSky?:OrbitalPass['afterSky']){
+    this.landmarks.root.visible=false;
     this.render(frame,undefined,{orbit,afterSky});
     return this.helmCamera;
   }
@@ -260,7 +266,22 @@ export class PlanetView {
     this.sky(jd);
     u.toEarth.value.setFromMatrix4(here.matrix);
     this.sun.copy(u.sun.value).transformDirection(here.inverse);
-    this.viewpoint(frame,here);
+    // Keep saved flight heights tied to the DEM. Only the local walking
+    // surface raises the eye. Restore the chosen view on leaving the shelter.
+    let visual=frame;
+    if(frame.onFoot){
+      const kit=fieldKit().snapshot();
+      const deck=walkSurface(kit,frame);
+      let close=!!deck;
+      if(!close&&frame.third&&baseRoof(kit,frame,5)!==null){
+        for(let i=1;i<=9&&!close;i++){
+          const q=advanceGeo(frame,frame.heading+Math.PI,i*.5);
+          close=!!walkSurface(kit,q);
+        }
+      }
+      if(close)visual={...frame,third:false,altitude:deck?.altitude??frame.altitude};
+    }
+    this.viewpoint(visual,here);
     // Keep a useful approach footprint even when the camera is at eye level.
     const span=Math.max(5000,2.4*agl*Math.max(1,c.aspect));
     updateGlobeDetail(lat,lon,span);
@@ -362,6 +383,7 @@ export class PlanetView {
     this.pending.abort();
     this.actors.dispose();
     this.city.dispose();
+    this.landmarks.dispose();
     this.field.dispose();
     this.fauna.dispose();
     this.ground.dispose();

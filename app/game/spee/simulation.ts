@@ -1,5 +1,6 @@
-import {beginDocking, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
-import {newSpace, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
+import { flyMapped, localGate, meridianTurn, mappedBody, roaming } from './remoteFlight';
+import {beginDocking, capture, dockStart, DOCK_SECONDS, DOCK_FAST, dockingInstruction, isDockingState, stepDocking} from './docking';
+import {newSpace, bayCommand, validSpace, separate, spaceCommand, berthOffset, groundGate, sameOrbit, spaceRate as helmRate, helm, speed, type SpaceLog} from './space';
 import {drive,navigate,selectStar} from './navigation';
 import { VERDANT, type Site } from './geo';
 import { atSurveyPoint, crossingPath, joinCrossing } from './viaductMission';
@@ -27,7 +28,7 @@ export const phaseNames={
   foot:'Reconnaissance',recall:'Approche du vaisseau',winch:'Hélitreuillage',ascent:'Ascension',docking:'Amarrage',
 };
 export type Phase=keyof typeof phaseNames;
-export type Action='interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloak'|'guide'|'fast'|'turn'|'recall'|'tracker'|'field';
+export type Action='dock'|'interact'|'back'|'jump'|'view'|'mask'|'thermal'|'cloak'|'guide'|'fast'|'turn'|'recall'|'tracker'|'field';
 export interface Controls { roll?:number; forward:number; right:number; lift:number; sprint:boolean; yaw:number; pitch:number }
 export const neutral=():Controls=>({forward:0,right:0,lift:0,sprint:false,yaw:0,pitch:0});
 type Point={x:number;y:number;z:number};
@@ -126,15 +127,17 @@ let verification:{site:string;terrain:TerrainModel}|undefined;
 export function isSpeeState(value:unknown):value is SpeeState {
   if (!value||typeof value!=='object') return false;
   const s=value as SpeeState;
+  const mapped=s.phase==='flight'&&roaming(s);
+  const pitchLimit=mapped||s.phase==='landing'&&roaming(s)?1.57:1.45;
   if (s.version!==1 || typeof s.phase!=='string'|| !Object.hasOwn(phaseNames,s.phase) || !siteFor(s) || !s.manifest ||
     !Object.entries(manifest).every(([key,id])=>s.manifest[key as keyof typeof manifest]===id) ||
     ![s.auto,s.fast,s.cloak,s.thermal,s.mask,s.third,s.observed,s.visited,s.abort,s.realtime].every(v=>typeof v==='boolean') ||
     !['ship','pod','drop'].includes(s.insertion) || !finite(s.epoch,2378497,2469808) ||
     !finite(s.physical,0,1e11)||s.orbitHeight!==profile(destination(s)).orbit||!finite(s.heat,0,100)||
     !finite(s.progress,0,1)||!finite(s.thrust,-100,100)||!finite(s.ceiling,-1000,10000)||
-    !finite(s.vx,-50,50)||!finite(s.vz,-50,50)||!finite(s.surveyedAt,0,1e11)||
+    (mapped?(!Number.isFinite(s.vx)||!Number.isFinite(s.vz)||Math.hypot(s.vx,s.vz,s.vertical)>11500.01):!finite(s.vx,-50,50)||!finite(s.vz,-50,50))||!finite(s.surveyedAt,0,1e11)||
     !finite(s.time,0,1e10)||!finite(s.elapsed,0,s.time+.01)||!finite(s.charge,0,100)||
-    !finite(s.yaw,-Math.PI,Math.PI)||!finite(s.pitch,-1.45,1.45)||
+    !finite(s.yaw,-Math.PI,Math.PI)||!finite(s.pitch,-pitchLimit,pitchLimit)||
     !finite(s.vertical,-3000,3000)||!finite(s.scan,0,1)||(s.thermal&&!s.mask)||(s.observed&&!s.visited)||
     (s.cloak||s.thermal)&&(!s.charge||s.phase!=='foot')||
     !Array.isArray(s.reports)||s.reports.length>512||new Set(s.reports).size!==s.reports.length||
@@ -143,6 +146,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(s.space!==undefined){
     const log=s.space;
     if(!validSpace(log)||s.phase!=='space'&&(log.voyage||log.survey))return false;
+    if(log.berth&&(typeof log.berth==='object'?s.phase!=='docking':s.phase!=='space'))return false;
     if(remoteFlight(s)){
       const h=log.skiff!;
       if(id!==log.body||s.siteId!==worldSite(id,h.lat,h.lon)?.id||s.insertion!=='ship'||s.sortie!==undefined||
@@ -200,7 +204,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     if(verification?.site!==s.siteId) verification={site:s.siteId,terrain:createTerrain(siteFor(s))};
     const m=verification.terrain;
     if(s.wildlife?!isWildlife(s.wildlife,m):(s.traces||s.tracker)&&trail(m).length!==3) return false;
-    if(remoteFlight(s)&&s.ship.y>groundGate(id)+.001)return false;
+    if(remoteFlight(s)&&s.ship.y>localGate(s,m.site)+.001)return false;
     if (Math.max(Math.abs(s.ship.x),Math.abs(s.ship.z))>m.limit || s.ship.y<m.height(s.ship.x,s.ship.z)-.001) return false;
     if(s.insertion==='ship'&&['foot','landed','landing','disembark','board'].includes(s.phase)) {
       if(m.landing(s.ship.x,s.ship.z)) return false;
@@ -295,7 +299,7 @@ export function message(s:SpeeState,m?:TerrainModel) {
       return profile(s.location).vacuum?'Amorcer la descente':'Entrer dans l’atmosphère';
     case 'descent':return s.progress<1&&s.ship.y>=profile(destination(s)).interfaceHeight?'Freinage orbital':'Approche guidée';
     case 'ascent':return s.abort?'Abandon · fin du freinage orbital':s.progress?'Circularisation':'Remontée vers l’orbite';
-    case 'docking':return dockingInstruction(s.progress,s.abort);
+    case 'docking':return dockingInstruction(s.progress,s.abort,capture(s));
     case 'flight':return m?.landing(s.ship.x,s.ship.z)??'Poser le vaisseau';
     case 'landing':return 'Train déployé';
     case 'landed':return s.siteId==='riviera'&&!s.observed&&checked(s.verified,s.waypoint)?'Décoller vers '+stops[nextStop(s)]:s.observed?'Décoller':'Sortir par la rampe';
@@ -394,8 +398,8 @@ function remoteFlight(s:SpeeState){
   return !!(log?.free&&log.body&&log.skiff&&s.location===log.body&&
     ['flight','landing','landed','disembark','foot','board','recall','winch'].includes(s.phase));
 }
-function report(s:SpeeState,outcome:string){
-  const receipt=s.siteId+'/'+outcome;
+function report(s:SpeeState,outcome:string,site=s.siteId){
+  const receipt=site+'/'+outcome;
   if(s.reports.includes(receipt))return;
   if(s.reports.length>=512)s.reports.shift();
   s.reports.push(receipt);
@@ -410,13 +414,6 @@ function localMap(s:SpeeState,site:Site){
   s.scan=s.surveyedAt=s.heat=s.ceiling=0;
   delete s.sortie;
 }
-// Parallel transport of heading across the two tangent planes. At the poles
-// the canonical site uses zero longitude while the incoming craft may not.
-function meridianTurn(site:Site,fix:{lat:number;lon:number}){
-  const half=Math.PI/360,d=(fix.lon-site.lon)*half;
-  return 2*Math.atan2(Math.sin(d)*Math.sin((fix.lat+site.lat)*half),
-    Math.cos(d)*Math.cos((fix.lat-site.lat)*half));
-}
 function enterRemote(s:SpeeState){
   const log=s.space!,h=log.skiff!,id=log.body!,site=worldSite(id,h.lat,h.lon)!;
   localMap(s,site);
@@ -425,21 +422,22 @@ function enterRemote(s:SpeeState){
   // Keep the sub-metre offset omitted from the rounded map key.
   s.ship=berthOffset(h,{...h,lat:site.lat,lon:site.lon,altitude:site.altitude,heading:0},id);
   const turn=meridianTurn(site,h),k=Math.cos(turn),u=Math.sin(turn);
-  s.yaw=wrap(h.heading-turn);s.pitch=clamp(h.pitch,-1.4,1.4);
+  s.yaw=wrap(h.heading-turn);s.pitch=mappedBody(id)?h.pitch:clamp(h.pitch,-1.4,1.4);
   enter(s,'flight');
   s.vertical=clamp(h.up,-60,0);
-  // The local terrain model only supports low-speed translation.
-  const scale=Math.max(1,Math.hypot(h.east,h.north)/38);
+  // The small static landing maps retain their original approach speed.
+  const scale=mappedBody(id)?1:Math.max(1,Math.hypot(h.east,h.north)/38);
   s.vx=(k*h.east-u*h.north)/scale;s.vz=-(k*h.north+u*h.east)/scale;
 }
 function leaveRemote(s:SpeeState){
   const log=s.space!,site=siteFor(s),fix=sitePosition(site,s.ship);
   const turn=meridianTurn(site,fix),k=Math.cos(turn),u=Math.sin(turn);
-  Object.assign(log.skiff!,fix,{altitude:Math.max(fix.altitude,groundGate(log.body!)),
-    heading:wrap(s.yaw+turn),pitch:s.pitch,roll:0,
+  Object.assign(log.skiff!,fix,{altitude:roaming(s)?groundGate(s.location):Math.max(fix.altitude,groundGate(log.body!)),
+    heading:wrap(s.yaw+turn),pitch:s.pitch,roll:roaming(s)?log.skiff!.roll??0:0,
     east:k*s.vx-u*s.vz,north:-k*s.vz-u*s.vx,up:s.vertical});
   if(s.visited)report(s,s.observed?'survey':s.samples?'partial'+s.samples:'withdraw');
   localMap(s,VERDANT);
+  s.pitch=clamp(s.pitch,-1.4,1.4);
   enter(s,'space');
 }
 
@@ -467,6 +465,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
   if(action==='view') {if(!['launch','transfer','descent','docking'].includes(p))s.third=!s.third;return;}
   if(p==='space'&&s.space){
     const log=s.space;
+    if(bayCommand(log,action))return;
     if(action==='back'||action==='turn')drive(log,action==='back'?'brake':'boost',missionJD(s));
     else if(action==='recall'&&log.skiff&&(log.voyage||!sameOrbit(log))){
       if(selectStar(log,log.carrierBody??'earth')){
@@ -488,6 +487,7 @@ export function act(s:SpeeState,action:Action,m?:TerrainModel) {
     }
     return;
   }
+  if(action==='dock'&&p==='docking'&&s.space?.berth){s.abort=true;s.fast=false;return;}
   if(action==='turn'&&['foot','hangar'].includes(p)){s.yaw=wrap(s.yaw+Math.PI);s.pitch=-.08;return;}
   if(action==='fast'&&['descent','ascent','docking','fall','transfer'].includes(p)) s.fast=!s.fast;
   if(action==='guide'&&p==='flight') {s.auto=!s.auto;s.fast=false;}
@@ -738,8 +738,9 @@ function travel(s:SpeeState,m:TerrainModel|undefined,dt:number) {
   s.vertical=next.v;s.thrust=next.thrust;
   // E can request a landing during a climb. Braking at the local ceiling
   // must not hand control back to orbit or leave an invalid checkpoint.
-  if(landing&&remoteFlight(s)&&p.y>=groundGate(id)){
-    p.y=groundGate(id);s.vertical=Math.min(0,s.vertical);
+  if(landing&&remoteFlight(s)){
+    const ceiling=localGate(s,m!.site);
+    if(p.y>=ceiling){p.y=ceiling;s.vertical=Math.min(0,s.vertical);}
   }
   const air=earth?atmosphere(p.y+msl):worldAir(id,p.y);
   // Relative heating index, not a measured skin temperature.
@@ -768,6 +769,17 @@ function travel(s:SpeeState,m:TerrainModel|undefined,dt:number) {
 function fly(s:SpeeState,c:Controls,m:TerrainModel,dt:number) {
   const a=s.ship;
   if(c.forward||c.right||c.lift) {s.auto=false;s.fast=false;}
+  if(roaming(s)&&!s.auto){
+    const from=s.siteId;
+    const orbit=flyMapped(s,c,m,dt);
+    if(from!==s.siteId&&s.visited){
+      report(s,s.observed?'survey':s.samples?'partial'+s.samples:'withdraw',from);
+      s.visited=s.observed=false;
+      s.scan=s.samples=0;
+    }
+    if(orbit)leaveRemote(s);
+    return;
+  }
   const speed=(c.sprint?38:14)/Math.max(1,Math.hypot(c.right,c.forward));
   const pad=currentPad(s,m);
   const regional=skiffOnly(s.siteId);
@@ -885,7 +897,8 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
     if(event==='dock'){log.order='manual';enter(s,'docking');}
     return;
   }
-  s.yaw=wrap(s.yaw+c.yaw*dt);s.pitch=clamp(s.pitch+c.pitch*dt,-1.4,1.4);
+  const bound=roaming(s)&&s.phase==='flight'?1.57:1.4;
+  s.yaw=wrap(s.yaw+c.yaw*dt);s.pitch=clamp(s.pitch+c.pitch*dt,-bound,bound);
   const segment=s.phase;
   if(segment==='launch'){
     s.physical+=dt;
@@ -927,13 +940,20 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
       break;
     case 'hangar':walk(s,c,dt);break;
     case 'docking': {
-      s.physical+=Math.min(dt*count,DOCK_SECONDS*(s.abort?s.progress:1-s.progress))-dt;
+      s.physical+=Math.min(dt*count,DOCK_SECONDS*(s.abort?s.progress-dockStart(s):1-s.progress))-dt;
       const phase=stepDocking(s,dt);
       if(phase==='hangar'){
-        if(s.space?.free){delete s.space.skiff;s.space.order='manual';s.space.boost=false;s.space.target=null;}
+        if(s.space?.free){delete s.space.berth;delete s.space.skiff;s.space.order='manual';s.space.boost=false;s.space.target=null;}
         s.ship=point();s.player={x:0,y:hangarFloor(0,1),z:1};
         s.yaw=Math.PI;s.pitch=-.1;enter(s,'hangar');
-      }else if(phase==='orbit')enter(s,s.space?.skiff?'space':'orbit');
+      }else if(phase==='orbit'){
+        if(s.space?.berth&&s.space.skiff){
+          const h=s.space.skiff;
+          h.east=-h.east;h.north=-h.north;h.up=-h.up;
+          s.space.berth='exit';
+        }
+        enter(s,s.space?.skiff?'space':'orbit');
+      }
       break;
     }
     case 'landed':

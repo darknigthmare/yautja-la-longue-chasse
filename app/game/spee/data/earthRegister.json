@@ -1,0 +1,949 @@
+{
+  "sites": [
+    {
+      "id": 1,
+      "name": "Delta de l'Okavango, Botswana",
+      "tier": 1,
+      "rank": "Blooded",
+      "season": "saison sèche chaude (septembre–novembre)",
+      "layout": "sous-zones liées par les chenaux",
+      "apex": "lion. Secondaire : crocodile du Nil, hippopotame, buffle",
+      "opponents": "braconniers d'ivoire",
+      "rule": "le niveau d'eau change pendant la chasse et ouvre ou ferme des passages",
+      "trophy": "« Crinière-Noire », vieux lion de troupe",
+      "sensitivity": "faible",
+      "evolution": "vers 2080, le delta s'assèche par endroits ; les braconniers laissent place à des drones de surveillance",
+      "lat": -19.33,
+      "lon": 22.88,
+      "history": "La saison des hippopotames : un jeune chasseur y apprit qu'une bête sans arme peut tuer un Yautja",
+      "mark": "dents d'hippopotame gravées sous le baobab"
+    },
+    {
+      "id": 2,
+      "name": "Sundarbans, Inde / Bangladesh",
+      "tier": 1,
+      "rank": "Blooded",
+      "season": "pré-mousson (mars–mai)",
+      "layout": "sous-zones transformées par la marée",
+      "apex": "tigre (protégé sauf s'il attaque). Secondaire : crocodile marin",
+      "opponents": "trafiquants de peaux sur bateaux rapides",
+      "rule": "la marée change entièrement le terrain toutes les quelques minutes",
+      "trophy": "« Celle-des-Racines », tigresse qui chasse à marée haute (si elle attaque le joueur)",
+      "sensitivity": "faible",
+      "evolution": "vers 2100, la montée des eaux a englouti une partie des îles ; chasse presque entièrement sur l'eau",
+      "lat": 22.04,
+      "lon": 89.38,
+      "history": "La marée de Tarak : un chasseur noyé par la marée, retrouvé par son frère trois saisons plus tard",
+      "mark": "lame rouillée dans les racines"
+    },
+    {
+      "id": 3,
+      "name": "Pantanal, Brésil",
+      "tier": 1,
+      "rank": "Blooded",
+      "season": "saison sèche (juillet–octobre)",
+      "layout": "profondeur (avant / arrière) avec feux en arrière-plan",
+      "apex": "jaguar. Secondaire : anaconda, caïman",
+      "opponents": "braconniers, incendiaires de terres",
+      "rule": "les feux allumés par les humains brouillent la vision thermique du joueur",
+      "trophy": "jaguar mélanique",
+      "sensitivity": "faible",
+      "evolution": "vers 2060, les feux deviennent annuels ; la chasse se fait sur des terres brûlées",
+      "lat": -17.48,
+      "lon": -56.78,
+      "history": "Le grand feu : un clan entier vit les Oomans brûler la plaine pour les chasser",
+      "mark": "crâne noirci dans une termitière"
+    },
+    {
+      "id": 4,
+      "name": "Kimberley, Australie",
+      "tier": 1,
+      "rank": "Blooded",
+      "season": "« build-up » avant la mousson (octobre–décembre)",
+      "layout": "vertical (gorges)",
+      "apex": "crocodile marin. Secondaire : buffle sauvage",
+      "opponents": "trafiquants opérant depuis la côte",
+      "rule": "les orages coupent la vision des humains et du joueur",
+      "trophy": "« le Vieux du Fitzroy », crocodile marin géant",
+      "sensitivity": "faible",
+      "evolution": "stable ; vers 2100, un port de fret automatisé remplace les trafiquants",
+      "lat": -16.52,
+      "lon": 126.28,
+      "history": "Les peintures : un chasseur grava ses chasses sur la roche à côté des peintures humaines, par respect",
+      "mark": "gravure dans l'abri sous roche (T-AN-04)"
+    },
+    {
+      "id": 5,
+      "name": "Everglades, Floride",
+      "tier": 1,
+      "rank": "Blooded",
+      "season": "été humide (juin–septembre)",
+      "layout": "sous-zones avec hydroglisseurs",
+      "apex": "alligator. Secondaire : python (espèce invasive)",
+      "opponents": "chasseurs de python armés, contrebandiers en hydroglisseur",
+      "rule": "premier site proche des villes ; l'Indice monte deux fois plus vite en bordure de zone",
+      "trophy": "python géant",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2100, les marais ont avancé sur les banlieues : site semi-urbain, sensibilité forte",
+      "lat": 25.52,
+      "lon": -80.84,
+      "history": "Le marais des pirates : chasse contre des pirates armés de sabres",
+      "mark": "sabre ancien dans l'épave d'une barque"
+    },
+    {
+      "id": 6,
+      "name": "Carpates, Roumanie",
+      "tier": 1,
+      "rank": "Blooded",
+      "season": "été (juin–août)",
+      "layout": "metroidvania en forêt et grottes",
+      "apex": "ours brun. Secondaire : loup, lynx",
+      "opponents": "bûcherons illégaux et leurs gardes armés",
+      "rule": "le brouillard aide le camouflage mais réduit la portée des armes à distance",
+      "trophy": "ours brun géant",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2070, la forêt est classée réserve : gardes forestiers armés et drones remplacent les bûcherons",
+      "lat": 45.57,
+      "lon": 25.34,
+      "history": "L'hiver du loup : un chasseur y passa un hiver entier, contre la règle de la chaleur",
+      "mark": "crâne de loup gravé dans la grotte"
+    },
+    {
+      "id": 7,
+      "name": "Bassin du Congo",
+      "tier": 2,
+      "rank": "Adjutant",
+      "season": "saisons sèches",
+      "layout": "sous-zones ; canopée infranchissable pour le vaisseau",
+      "apex": "léopard. Secondaire : éléphant de forêt (digne seulement s'il charge)",
+      "opponents": "milices armées, braconniers",
+      "rule": "deux groupes armés s'affrontent ; le joueur peut les laisser s'user",
+      "trophy": "chef de milice désigné",
+      "sensitivity": "faible",
+      "evolution": "vers 2090, une exploitation minière géante s'installe : gardes privés et robots de chantier",
+      "lat": -1.85,
+      "lon": 21.82,
+      "history": "Les porteurs : un Ancien refusa de toucher les porteurs d'une expédition et ne chassa que leurs gardes",
+      "mark": "disque ancien dans le lit de la rivière"
+    },
+    {
+      "id": 8,
+      "name": "Bornéo (Kalimantan)",
+      "tier": 2,
+      "rank": "Adjutant",
+      "season": "saison sèche (juin–septembre)",
+      "layout": "verticale : arbres de plus de 60 m, combat dans la canopée",
+      "apex": "panthère nébuleuse. Secondaire : crocodile, sanglier barbu",
+      "opponents": "gardes armés d'exploitations forestières illégales",
+      "rule": "les abattages font tomber des arbres et changent les chemins de canopée",
+      "trophy": "chef de sécurité de l'exploitation",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2080, la canopée est en partie remplacée par des plantations : moins de couvert",
+      "lat": -0.49,
+      "lon": 114.02,
+      "history": "La chasse sans sol : un chasseur traversa la forêt sans toucher terre",
+      "mark": "marque taillée à la cime d'un arbre géant"
+    },
+    {
+      "id": 9,
+      "name": "Hautes terres de Nouvelle-Guinée",
+      "tier": 2,
+      "rank": "Adjutant",
+      "season": "mai–octobre (pluies malgré tout)",
+      "layout": "profondeur + mine en intérieur",
+      "apex": "aucune grande ; site centré sur les humains. Faune dangereuse : casoar",
+      "opponents": "gardes de mines illégales, mercenaires",
+      "rule": "les traces s'effacent vite ; pistage difficile",
+      "trophy": "chef mercenaire",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2070, la mine est abandonnée ; ses galeries servent de base à ARGOS",
+      "lat": -5.85,
+      "lon": 144.1,
+      "history": "Les crêtes : chasse dans les nuages contre des soldats égarés",
+      "mark": "plaque d'unité ancienne dans la mine"
+    },
+    {
+      "id": 10,
+      "name": "Kamtchatka, Russie",
+      "tier": 2,
+      "rank": "Adjutant",
+      "season": "été (juillet–août)",
+      "layout": "sous-zones liées par les rivières",
+      "apex": "ours brun du Kamtchatka. Secondaire : loup",
+      "opponents": "braconniers organisés (saumon, ours)",
+      "rule": "les geysers et sources chaudes masquent la signature thermique du joueur",
+      "trophy": "ours dominant de la rivière",
+      "sensitivity": "faible",
+      "evolution": "vers 2100, une éruption a changé la vallée ; nouvelle carte",
+      "lat": 55.04,
+      "lon": 159.77,
+      "history": "Le chasseur et l'ours : un Yautja et un ours se disputèrent la même proie",
+      "mark": "crâne d'ours gravé près des geysers"
+    },
+    {
+      "id": 11,
+      "name": "Désert du Namib / Skeleton Coast, Namibie",
+      "tier": 2,
+      "rank": "Adjutant",
+      "season": "été austral (décembre–février)",
+      "layout": "profondeur large + intérieurs d'épaves",
+      "apex": "lion du désert. Secondaire : hyène brune",
+      "opponents": "contrebandiers de diamants",
+      "rule": "épaves comme zones de combat fermées",
+      "trophy": "lion du désert solitaire",
+      "sensitivity": "faible",
+      "evolution": "vers 2090, de nouvelles épaves (cargos automatisés) s'ajoutent à la côte",
+      "lat": -20.53,
+      "lon": 13.43,
+      "history": "Le naufrage : chasse dans un navire échoué plein de marins armés",
+      "mark": "trophée ancien dans l'épave (T-AN-11)"
+    },
+    {
+      "id": 12,
+      "name": "Tibesti, Tchad",
+      "tier": 2,
+      "rank": "Adjutant",
+      "season": "printemps chaud (avril–juin)",
+      "layout": "profondeur + canyons",
+      "apex": "aucune ; site centré sur les humains",
+      "opponents": "trafiquants transsahariens, orpailleurs armés",
+      "rule": "les convois se déplacent ; embuscade à préparer sur leur route",
+      "trophy": "chef de convoi",
+      "sensitivity": "faible",
+      "evolution": "vers 2080, les convois deviennent des camions autonomes escortés",
+      "lat": 20.79,
+      "lon": 17.74,
+      "history": "Les caravanes : chasses contre des pillards de caravanes",
+      "mark": "lance ancienne dans une grotte"
+    },
+    {
+      "id": 13,
+      "name": "Désert de Gobi, Mongolie",
+      "tier": 3,
+      "rank": "Elite",
+      "season": "été (juin–août)",
+      "layout": "à découvert ; quelques falaises",
+      "apex": "loup. Ours du Gobi protégé",
+      "opponents": "patrouilles frontalières, trafiquants",
+      "rule": "le camouflage est la seule protection ; les horizons ouverts multiplient les témoins",
+      "trophy": "chef de patrouille",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2120, des fermes solaires couvrent une partie du désert : nouveaux couverts, nouvelles caméras",
+      "lat": 43.62,
+      "lon": 102.23,
+      "history": "Les cavaliers : un chasseur vaincu par un cavalier et épargné par lui",
+      "mark": "pointe de flèche gardée dans un cairn"
+    },
+    {
+      "id": 14,
+      "name": "Alang, Inde (urbain)",
+      "tier": 3,
+      "rank": "Elite",
+      "season": "pré-mousson (avril–juin)",
+      "layout": "verticale dans les coques échouées",
+      "apex": "aucune ; site 100 % humain",
+      "opponents": "gardes privés et hommes de main d'un trafiquant d'armes caché sur le chantier",
+      "rule": "la marée découvre ou noie les coques",
+      "trophy": "le trafiquant d'armes",
+      "sensitivity": "forte",
+      "evolution": "vers 2100, le chantier démonte des vaisseaux spatiaux de commerce ; composants de haute technologie à récupérer",
+      "lat": 21.426,
+      "lon": 72.192,
+      "history": "Le cimetière de navires : chasse récente, la plus moderne du Registre",
+      "mark": "rien : c'est au joueur d'y laisser la première marque"
+    },
+    {
+      "id": 15,
+      "name": "Mustang, Népal",
+      "tier": 3,
+      "rank": "Elite",
+      "season": "été (juin–août)",
+      "layout": "metroidvania en grottes",
+      "apex": "loup de l'Himalaya. Léopard des neiges protégé",
+      "opponents": "pilleurs d'antiquités armés",
+      "rule": "réseau de grottes où les pilleurs se cachent",
+      "trophy": "chef des pilleurs",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2090, des glaciers fondus inondent une partie des grottes",
+      "lat": 28.97,
+      "lon": 83.8,
+      "history": "Les grottes peintes : un chasseur passa un hiver dans les grottes ; les Oomans peignirent sa silhouette",
+      "mark": "gravures (T-CT-15B)"
+    },
+    {
+      "id": 16,
+      "name": "Altiplano, Bolivie",
+      "tier": 3,
+      "rank": "Elite",
+      "season": "été austral (novembre–mars)",
+      "layout": "à découvert + mine en intérieur",
+      "apex": "puma",
+      "opponents": "gardes armés d'une mine illégale",
+      "rule": "sur le salar, le camouflage produit un reflet visible",
+      "trophy": "chef de la sécurité de la mine",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2070, une grande exploitation de lithium automatisée couvre le salar",
+      "lat": -20.23,
+      "lon": -67.43,
+      "history": "Le miroir : un chasseur vit son camouflage se refléter dans le sel et apprit à attendre les nuages",
+      "mark": "lame plantée dans le salar"
+    },
+    {
+      "id": 17,
+      "name": "Brooks Range, Alaska",
+      "tier": 3,
+      "rank": "Elite",
+      "season": "été arctique (juin–août), soleil permanent",
+      "layout": "sous-zones de montagne",
+      "apex": "grizzly. Secondaire : loup, bœuf musqué",
+      "opponents": "chasseurs d'élite, guides de chasse",
+      "rule": "les chasseurs humains pistent le joueur en retour",
+      "trophy": "guide de chasse légendaire",
+      "sensitivity": "moyenne",
+      "evolution": "vers 2100, la toundra dégelée change les rivières ; nouveaux passages",
+      "lat": 68.21,
+      "lon": -150.7,
+      "history": "Le soleil qui ne se couche pas : un chasseur sans sommeil pendant toute une saison",
+      "mark": "crâne de grizzly dans le lodge (T-AN-17)"
+    },
+    {
+      "id": 18,
+      "name": "Iakoutie, Sibérie",
+      "tier": 3,
+      "rank": "Elite",
+      "season": "été court (juillet) ; hiver en chasse d'épreuve",
+      "layout": "sous-zones avec mine d'or en intérieur",
+      "apex": "ours brun. Secondaire : loup, glouton",
+      "opponents": "orpailleurs armés, chasseurs de fourrure",
+      "rule": "jauge de chaleur corporelle ; trouver des sources de chaleur",
+      "trophy": "glouton réputé invincible",
+      "sensitivity": "faible",
+      "evolution": "vers 2100, le permafrost fondu libère des cratères et des boues ; le froid n'est plus que saisonnier",
+      "lat": 63.03,
+      "lon": 129.62,
+      "history": "Le grand froid : un chasseur mort de froid, que son clan ne retrouva jamais",
+      "mark": "son masque gelé dans le permafrost (récupérable en E4)"
+    },
+    {
+      "id": 19,
+      "name": "Norilsk, Russie (urbain)",
+      "tier": 4,
+      "rank": "Elder",
+      "season": "été arctique (juillet)",
+      "layout": "cité en sous-zones, avec tunnels",
+      "apex": "aucune ; site 100 % humain",
+      "opponents": "garnison, sécurité industrielle, ARGOS",
+      "rule": "confrontation finale avec ARGOS ; Varga (ou celle qui lui a succédé) tend son piège",
+      "trophy": "la cheffe d'ARGOS",
+      "sensitivity": "forte",
+      "evolution": "site daté du palier 4 ; en 2100, la ville est en partie sous dômes",
+      "lat": 69.346,
+      "lon": 88.19,
+      "history": "aucune : site nouveau",
+      "mark": "—"
+    },
+    {
+      "id": 20,
+      "name": "Patagonie, Chili / Argentine",
+      "tier": 4,
+      "rank": "Elder",
+      "season": "été austral (décembre–février)",
+      "layout": "grande chasse en sous-zones",
+      "apex": "puma de Patagonie",
+      "opponents": "choisis par le contrat selon le registre du joueur",
+      "rule": "chasse ultime : contrat écrit d'après le registre (section 13.1)",
+      "trophy": "selon le contrat",
+      "sensitivity": "faible",
+      "evolution": "vers 2150, les glaciers ont reculé : la chasse se fait entre roche nue et lacs",
+      "lat": -49.32,
+      "lon": -72.94,
+      "history": "La dernière chasse de l'Ancien : l'Ancien du clan y a fait sa propre chasse ultime",
+      "mark": "sa marque au sommet du champ de glace (T-AN-20)"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "T-CT-01A",
+      "site": "1",
+      "name": "L'ivoire rouge",
+      "objective": "Konrad Lisle",
+      "honor": "chef à la lame ; aucun éléphant tué pendant la chasse ; trophée de lion sans plasma"
+    },
+    {
+      "id": "T-CT-01B",
+      "site": "1",
+      "name": "Crinière-Noire",
+      "objective": "lion nommé",
+      "honor": "mise à mort en mêlée ; sans camouflage"
+    },
+    {
+      "id": "T-CT-01C",
+      "site": "1",
+      "name": "L'héritier de Lisle",
+      "objective": "héritier de Lisle (E3)",
+      "honor": "aucun drone de surveillance ne voit le joueur"
+    },
+    {
+      "id": "T-CT-02A",
+      "site": "2",
+      "name": "Les peaux",
+      "objective": "Viktor Sahl",
+      "honor": "ne jamais tirer depuis l'eau ; aucun pêcheur blessé"
+    },
+    {
+      "id": "T-CT-02B",
+      "site": "2",
+      "name": "La marée haute",
+      "objective": "équipe de Sahl en bateaux rapides",
+      "honor": "couler les bateaux à marée haute"
+    },
+    {
+      "id": "T-CT-02C",
+      "site": "2",
+      "name": "Celle-des-Racines",
+      "objective": "tigresse (si elle attaque)",
+      "honor": "la laisser vivre si elle ne charge pas"
+    },
+    {
+      "id": "T-CT-03A",
+      "site": "3",
+      "name": "Les incendiaires",
+      "objective": "Dalton Rourke",
+      "honor": "éteindre un foyer ; chef en mêlée"
+    },
+    {
+      "id": "T-CT-03B",
+      "site": "3",
+      "name": "Nuit-Ronde",
+      "objective": "jaguar mélanique",
+      "honor": "mise à mort en mêlée"
+    },
+    {
+      "id": "T-CT-03C",
+      "site": "3",
+      "name": "Terres brûlées",
+      "objective": "héritier de Rourke (E3)",
+      "honor": "aucun nouveau feu allumé"
+    },
+    {
+      "id": "T-CT-04A",
+      "site": "4",
+      "name": "Le pilote",
+      "objective": "Mick Carver",
+      "honor": "aucun tir pendant l'orage ; pilote désarmé épargné"
+    },
+    {
+      "id": "T-CT-04B",
+      "site": "4",
+      "name": "Le Vieux du Fitzroy",
+      "objective": "crocodile marin",
+      "honor": "combat dans l'eau"
+    },
+    {
+      "id": "T-CT-04C",
+      "site": "4",
+      "name": "Le port automatisé",
+      "objective": "sécurité du port (E4)",
+      "honor": "aucune caméra ne garde d'image"
+    },
+    {
+      "id": "T-CT-05A",
+      "site": "5",
+      "name": "Le canal",
+      "objective": "Wade Tolliver",
+      "honor": "aucun témoin ; panthère non touchée"
+    },
+    {
+      "id": "T-CT-05B",
+      "site": "5",
+      "name": "La Reine du Canal",
+      "objective": "python",
+      "honor": "sans arme à distance"
+    },
+    {
+      "id": "T-CT-05C",
+      "site": "5",
+      "name": "La ville gagne",
+      "objective": "gang des marais (E4)",
+      "honor": "bordure urbaine sans témoin"
+    },
+    {
+      "id": "T-CT-06A",
+      "site": "6",
+      "name": "La scierie",
+      "objective": "Anton Grell",
+      "honor": "loups libérés ; ours au combistick"
+    },
+    {
+      "id": "T-CT-06B",
+      "site": "6",
+      "name": "Brise-Hêtre",
+      "objective": "ours brun",
+      "honor": "mise à mort en mêlée"
+    },
+    {
+      "id": "T-CT-06C",
+      "site": "6",
+      "name": "La réserve",
+      "objective": "gardes forestiers armés et drones (E3)",
+      "honor": "Ilie Popa épargné ou honoré"
+    },
+    {
+      "id": "T-CT-07A",
+      "site": "7",
+      "name": "Deux milices",
+      "objective": "Ossian Dray",
+      "honor": "ne frapper aucun groupe déjà vaincu ; porteurs épargnés"
+    },
+    {
+      "id": "T-CT-07B",
+      "site": "7",
+      "name": "Le léopard",
+      "objective": "léopard",
+      "honor": "traque sans tir"
+    },
+    {
+      "id": "T-CT-07C",
+      "site": "7",
+      "name": "La mine géante",
+      "objective": "sécurité minière (E3)",
+      "honor": "aucune image envoyée"
+    },
+    {
+      "id": "T-CT-08A",
+      "site": "8",
+      "name": "Le dernier grand arbre",
+      "objective": "Harlan Vos",
+      "honor": "ne jamais toucher le sol ; arbre sauvé"
+    },
+    {
+      "id": "T-CT-08B",
+      "site": "8",
+      "name": "La panthère nébuleuse",
+      "objective": "panthère nébuleuse",
+      "honor": "combat dans la canopée"
+    },
+    {
+      "id": "T-CT-08C",
+      "site": "8",
+      "name": "Les plantations",
+      "objective": "héritier de Vos (E3)",
+      "honor": "aucune alerte au-dessus de 2"
+    },
+    {
+      "id": "T-CT-09A",
+      "site": "9",
+      "name": "Les mercenaires",
+      "objective": "Bram Kessler",
+      "honor": "aucun mineur désarmé blessé ; chef sans arme à distance"
+    },
+    {
+      "id": "T-CT-09B",
+      "site": "9",
+      "name": "La mine",
+      "objective": "équipe de Kessler dans la mine",
+      "honor": "aucune lumière allumée"
+    },
+    {
+      "id": "T-CT-09C",
+      "site": "9",
+      "name": "La base dans la mine",
+      "objective": "équipe ARGOS (E3)",
+      "honor": "récupérer un dossier ARGOS"
+    },
+    {
+      "id": "T-CT-10A",
+      "site": "10",
+      "name": "La rivière",
+      "objective": "Yuri Stavin",
+      "honor": "geysers jamais utilisés contre un humain"
+    },
+    {
+      "id": "T-CT-10B",
+      "site": "10",
+      "name": "Vieux-Cendre",
+      "objective": "ours dominant",
+      "honor": "lame seulement"
+    },
+    {
+      "id": "T-CT-10C",
+      "site": "10",
+      "name": "La vallée nouvelle",
+      "objective": "braconniers de E4",
+      "honor": "trouver le nouveau passage"
+    },
+    {
+      "id": "T-CT-11A",
+      "site": "11",
+      "name": "Les diamants",
+      "objective": "Lucas Ferreira",
+      "honor": "chasse à l'aube dans le brouillard ; aucun corps sur la plage"
+    },
+    {
+      "id": "T-CT-11B",
+      "site": "11",
+      "name": "Le Solitaire des Dunes",
+      "objective": "lion du désert",
+      "honor": "mise à mort en mêlée"
+    },
+    {
+      "id": "T-CT-11C",
+      "site": "11",
+      "name": "Les épaves nouvelles",
+      "objective": "trafiquants de E3",
+      "honor": "combat dans un cargo automatisé"
+    },
+    {
+      "id": "T-CT-12A",
+      "site": "12",
+      "name": "Le convoi",
+      "objective": "Simon Arkell",
+      "honor": "passagers désarmés épargnés ; duel du chef"
+    },
+    {
+      "id": "T-CT-12B",
+      "site": "12",
+      "name": "La tempête",
+      "objective": "escorte du convoi",
+      "honor": "combattre dans la tempête"
+    },
+    {
+      "id": "T-CT-12C",
+      "site": "12",
+      "name": "Les camions sans chauffeur",
+      "objective": "escorte de E3",
+      "honor": "arrêter le convoi sans détruire la cargaison"
+    },
+    {
+      "id": "T-CT-13A",
+      "site": "13",
+      "name": "La patrouille",
+      "objective": "Teodor Ilić",
+      "honor": "à découvert de jour ; ours du Gobi évité"
+    },
+    {
+      "id": "T-CT-13B",
+      "site": "13",
+      "name": "Les loups",
+      "objective": "meute de loups",
+      "honor": "sans camouflage"
+    },
+    {
+      "id": "T-CT-13C",
+      "site": "13",
+      "name": "Les fermes solaires",
+      "objective": "sécurité de E4",
+      "honor": "aucune caméra active à la fin"
+    },
+    {
+      "id": "T-CT-14A",
+      "site": "14",
+      "name": "La cale",
+      "objective": "Dmitri Volkan",
+      "honor": "aucun ouvrier blessé ; trafiquant dans sa cale"
+    },
+    {
+      "id": "T-CT-14B",
+      "site": "14",
+      "name": "La marée des coques",
+      "objective": "gardes privés",
+      "honor": "pas un pas sur la plage"
+    },
+    {
+      "id": "T-CT-14C",
+      "site": "14",
+      "name": "Les vaisseaux démontés",
+      "objective": "équipe W-Y (E4)",
+      "honor": "récupérer un composant"
+    },
+    {
+      "id": "T-CT-15A",
+      "site": "15",
+      "name": "Les pilleurs",
+      "objective": "Jonas Weller",
+      "honor": "objets rendus intacts ; aucun tir dans les grottes peintes"
+    },
+    {
+      "id": "T-CT-15B",
+      "site": "15",
+      "name": "Les gravures",
+      "objective": "pilleurs qui ont trouvé des gravures yautja",
+      "honor": "Hanne Lund épargnée"
+    },
+    {
+      "id": "T-CT-15C",
+      "site": "15",
+      "name": "Les grottes noyées",
+      "objective": "pilleurs de E3",
+      "honor": "combat sous l'eau"
+    },
+    {
+      "id": "T-CT-16A",
+      "site": "16",
+      "name": "Le salar",
+      "objective": "Inés Valcárcel",
+      "honor": "traverser le salar sans être vu"
+    },
+    {
+      "id": "T-CT-16B",
+      "site": "16",
+      "name": "Ombre-du-Salar",
+      "objective": "puma",
+      "honor": "combistick"
+    },
+    {
+      "id": "T-CT-16C",
+      "site": "16",
+      "name": "Le lithium",
+      "objective": "sécurité W-Y (E3)",
+      "honor": "aucun synthétique n'envoie d'image"
+    },
+    {
+      "id": "T-CT-17A",
+      "site": "17",
+      "name": "Le guide",
+      "objective": "Abel Strand",
+      "honor": "guide vaincu sans camouflage"
+    },
+    {
+      "id": "T-CT-17B",
+      "site": "17",
+      "name": "Grand-Dos",
+      "objective": "grizzly",
+      "honor": "lame seulement"
+    },
+    {
+      "id": "T-CT-17C",
+      "site": "17",
+      "name": "L'élève de Strand",
+      "objective": "héritier de Strand",
+      "honor": "duel accepté"
+    },
+    {
+      "id": "T-CT-18A",
+      "site": "18",
+      "name": "L'or",
+      "objective": "Pavel Orlov",
+      "honor": "chasse d'hiver complète"
+    },
+    {
+      "id": "T-CT-18B",
+      "site": "18",
+      "name": "Dent-de-Fer",
+      "objective": "glouton",
+      "honor": "sans arme à distance"
+    },
+    {
+      "id": "T-CT-18C",
+      "site": "18",
+      "name": "Les cratères",
+      "objective": "orpailleurs de E4",
+      "honor": "aucun piège déclenché"
+    },
+    {
+      "id": "T-CT-19A",
+      "site": "19",
+      "name": "Le piège",
+      "objective": "cheffe d'ARGOS",
+      "honor": "aucun civil touché ; combat loyal ou épargner ; rien laisser"
+    },
+    {
+      "id": "T-CT-20A → E",
+      "site": "20",
+      "name": "Chasse ultime (5 contrats)",
+      "objective": "selon le registre",
+      "honor": "fixés par le contrat"
+    },
+    {
+      "id": "T-CT-E1 → E6",
+      "site": "Chasse d'épreuve (Adjutant)",
+      "name": "6 gabarits de conditions (sans plasma, sans camouflage, de jour, une seule arme, sans soin, chrono)",
+      "objective": null,
+      "honor": null
+    },
+    {
+      "id": "T-CT-P1 → P6",
+      "site": "Sortie du pack (Adjutant)",
+      "name": "une par site du palier 1 ; faune seulement",
+      "objective": null,
+      "honor": null
+    },
+    {
+      "id": "T-CT-C1 → C8",
+      "site": "Contrat Cleaner (Elite)",
+      "name": "8 scénarios : vaisseau écrasé, chasseur blessé, technologie perdue, corps exposés filmés, ruche naissante, ARGOS sur les lieux, W-Y sur les lieux, journaliste avec des images",
+      "objective": null,
+      "honor": null
+    }
+  ],
+  "threads": [
+    {
+      "id": "T-AN-01",
+      "site": "1",
+      "name": "La carcasse : suivre la piste d'un éléphant blessé et achever ses braconniers",
+      "reward": "honneur, ivoire rendu à la terre"
+    },
+    {
+      "id": "T-AN-02",
+      "site": "2",
+      "name": "Le pêcheur : protéger le vieux pêcheur d'un trafiquant, sans être vu",
+      "reward": "Honoré possible"
+    },
+    {
+      "id": "T-AN-03",
+      "site": "3",
+      "name": "La galerie : sauver la forêt-galerie d'un incendie",
+      "reward": "Indice – 3"
+    },
+    {
+      "id": "T-AN-04",
+      "site": "4",
+      "name": "Les peintures : trouver un abri sous roche avec des gravures yautja anciennes",
+      "reward": "entrée au Registre des Anciens"
+    },
+    {
+      "id": "T-AN-05",
+      "site": "5",
+      "name": "Le roi python : tuer un python géant sans arme",
+      "reward": "trophée secondaire"
+    },
+    {
+      "id": "T-AN-06",
+      "site": "6",
+      "name": "Les loups : libérer une meute prise aux pièges",
+      "reward": "honneur"
+    },
+    {
+      "id": "T-AN-07",
+      "site": "7",
+      "name": "Le gorille : écarter une milice d'un groupe de gorilles",
+      "reward": "honneur"
+    },
+    {
+      "id": "T-AN-08",
+      "site": "8",
+      "name": "La canopée : traverser tout le site sans toucher le sol",
+      "reward": "épreuve"
+    },
+    {
+      "id": "T-AN-09",
+      "site": "9",
+      "name": "Les mineurs : libérer des mineurs retenus de force",
+      "reward": "honneur, Indice + 2 (témoins)"
+    },
+    {
+      "id": "T-AN-10",
+      "site": "10",
+      "name": "Le saumon : défaire les filets des braconniers",
+      "reward": "honneur"
+    },
+    {
+      "id": "T-AN-11",
+      "site": "11",
+      "name": "L'épave : explorer le cargo et trouver un ancien trophée yautja perdu",
+      "reward": "trophée ancien (don possible)"
+    },
+    {
+      "id": "T-AN-12",
+      "site": "12",
+      "name": "L'oasis : protéger l'oasis d'un convoi armé",
+      "reward": "honneur"
+    },
+    {
+      "id": "T-AN-13",
+      "site": "13",
+      "name": "Le cavalier : un cavalier armé chasse le joueur ; le vaincre loyalement",
+      "reward": "trophée, don possible"
+    },
+    {
+      "id": "T-AN-14",
+      "site": "14",
+      "name": "Les ouvriers : faire sortir des ouvriers d'une coque qui s'effondre",
+      "reward": "honneur, Indice + 2"
+    },
+    {
+      "id": "T-AN-15",
+      "site": "15",
+      "name": "Les objets : rendre au village 5 objets pillés",
+      "reward": "honneur"
+    },
+    {
+      "id": "T-AN-16",
+      "site": "16",
+      "name": "Le reflet : traverser le salar à midi sans être vu",
+      "reward": "épreuve"
+    },
+    {
+      "id": "T-AN-17",
+      "site": "17",
+      "name": "Le lodge : détruire la salle des trophées d'un chasseur de trophées humains (proposé)",
+      "reward": "trophée"
+    },
+    {
+      "id": "T-AN-18",
+      "site": "18",
+      "name": "L'hiver : survivre une nuit d'hiver complète dehors",
+      "reward": "épreuve, trophée de fourrure"
+    },
+    {
+      "id": "T-AN-19",
+      "site": "19",
+      "name": "Les caméras : couper le réseau de caméras d'un quartier",
+      "reward": "Indice – 5"
+    },
+    {
+      "id": "T-AN-20",
+      "site": "20",
+      "name": "Le glacier : monter au sommet du champ de glace",
+      "reward": "vue sur toute la Patagonie"
+    },
+    {
+      "id": "T-AN-30",
+      "site": "Le Registre des Anciens",
+      "name": "20 marques de chasses yautja anciennes, une par site (gravures, crânes, armes enfouies)",
+      "reward": "à 20 : arme ancienne du clan, entrée au Registre"
+    },
+    {
+      "id": "T-AN-31",
+      "site": "Les Honorés",
+      "name": "retrouver chaque humain honoré (allié, rival, héritier)",
+      "reward": "contrats de retour"
+    },
+    {
+      "id": "T-AN-32",
+      "site": "Le dossier du Patient",
+      "name": "voler 8 pages du dossier ARGOS sur le joueur, sur 8 sites",
+      "reward": "ce qu'ARGOS sait ; Indice – 10"
+    },
+    {
+      "id": "T-AN-33",
+      "site": "La journaliste",
+      "name": "Amara Diallo suit le joueur de site en site ; récupérer ses images ou la laisser publier",
+      "reward": "fin propre ou Indice + 15"
+    },
+    {
+      "id": "T-AN-34",
+      "site": "Kerr-Vath",
+      "name": "3 rencontres avec un chasseur d'un autre clan : rivalité, puis chasse commune",
+      "reward": "trophée commun"
+    },
+    {
+      "id": "T-AN-35",
+      "site": "Thar-Kesh",
+      "name": "traquer le renégat sur 3 sites",
+      "reward": "trophée de Bad Blood, honneur au clan"
+    },
+    {
+      "id": "T-AN-36",
+      "site": "Les écoutes",
+      "name": "écouter 50 nouvelles humaines",
+      "reward": "entrées de codex sur l'histoire humaine"
+    },
+    {
+      "id": "T-AN-37",
+      "site": "Les espèces",
+      "name": "voir sans les chasser les 4 espèces protégées",
+      "reward": "entrée de codex, gravure de masque"
+    }
+  ]
+}

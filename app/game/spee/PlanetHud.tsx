@@ -179,6 +179,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       {!s.mask&&recall.safety&&<small role="alert">{recall.safety} · {recall.hint}</small>}
       {s.onFoot&&(recall.block||s.recallIssue)&&!recall.active&&<small role="status">{recall.hint} · {recall.weather} · Rafales {Math.round(recall.gust*3.6)} km/h</small>}
       <div className={css.actions}>
+        {!recall.active&&<button data-planet-action="register" onClick={()=>game.directoryMode('earth')}><kbd>Y</kbd>Registre</button>}
         {s.onFoot&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
         {!recall.active&&act('operation',op.label,'O',op.active,!op.enabled)}
         {!recall.active&&act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}

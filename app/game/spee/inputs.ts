@@ -5,7 +5,7 @@ import {
 import type { Action, Controls } from './simulation';
 
 type Mode = 'photo' | 'walk' | 'flight' | 'orbit' | 'paused' | 'transit';
-type Command = Action | 'pause';
+type Command = Exclude<Action,'dock'> | 'pause';
 const buttons: Record<Exclude<Command,'field'>, number> = {
   pause: pad.START, back: pad.B, interact: pad.A, jump: pad.X, view: pad.Y,
   tracker:pad.BACK, cloak: pad.LB, thermal: pad.RB, turn: pad.RS, mask: pad.UP, guide: pad.RIGHT, fast: pad.DOWN, recall: pad.LEFT,

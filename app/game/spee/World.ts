@@ -1,5 +1,10 @@
 import * as T from 'three';
 import { Orbit } from './Orbit';
+import { RemoteTerrain, NEAR_SURFACE, FAR_SURFACE } from './RemoteTerrain';
+import { remoteCamera } from './RemoteCamera';
+import { mappedBody, meridianTurn, roaming } from './remoteFlight';
+import { orbitalPower } from './ShuttleView';
+import { berthOffset, helm } from './space';
 import { BodyOrbit } from './BodyOrbit';
 import { Cockpit } from './Cockpit';
 import { Hangar, hangarBlocked } from './Hangar';
@@ -11,9 +16,9 @@ import { ORBIT_HEIGHT, destination, approachHeight, trajectory, isOutside, local
 import { vehicle, orbitArc } from './physics';
 import { releaseHeight } from './spaceflight';
 import {arcHeading,bayPose,chaseArm} from './launch';
-import {dockingCamera,dockingPose} from './docking';
+import {capture,dockingCamera,dockingPose} from './docking';
 import { worldSite, bodyId, profile, surfaceSun, worldAir, sitePosition } from './worlds';
-import type { GeoPoint } from './geo';
+import type { GeoPoint, Site } from './geo';
 
 export class World {
   readonly renderer:T.WebGLRenderer;
@@ -36,6 +41,7 @@ export class World {
   private readonly pose=new FlightPose();
   private room?:Hangar;
   private surface?:Terrain;
+  private relief?:RemoteTerrain;
   private deployment?:Deployment;
   private modelSite='';
   ground?:TerrainModel;
@@ -73,6 +79,34 @@ export class World {
       this.modelSite=s.siteId;
     }
     if (!this.ground && (checkPad||s.phase==='launch'||s.phase==='descent'||s.phase==='ascent'||localTerrain(s))) this.ground=createTerrain(siteFor(s));
+  }
+
+  // Same planet-fixed relief, sun and parent-body sky on either side of
+  // the local navigation gate. SpaceView retains its own foreground pass.
+  remoteSky(s:SpeeState,camera:T.PerspectiveCamera,dt:number){
+    const log=s.space!,h=helm(log),bodyId=log.body!;
+    const site:Site={...h,bodyId,id:'',name:profile(bodyId).id,biome:'ice',fictional:false};
+    const height=h.altitude,jd=missionJD(s);
+    const close=mappedBody(bodyId)&&height<FAR_SURFACE;
+    this.other.render(dt,height,site,jd,camera,close&&height<=NEAR_SURFACE);
+    if(close){
+      this.relief??=new RemoteTerrain();
+      // Project even the last centimetres of the orbital pass into the
+      // exact rounded map frame used by the local collision solver.
+      const origin=worldSite(bodyId,h.lat,h.lon)!;
+      const offset=berthOffset(h,{...h,...origin,heading:0},bodyId);
+      const turn=meridianTurn(origin,h);
+      const pos=camera.position.clone(),q=camera.quaternion.clone();
+      try{
+        camera.position.applyAxisAngle(T.Object3D.DEFAULT_UP,turn);
+        camera.position.x+=offset.x;camera.position.z+=offset.z;
+        camera.position.y+=offset.y-height;
+        camera.rotateOnWorldAxis(T.Object3D.DEFAULT_UP,turn);
+        this.relief.render(this.renderer,camera,origin,jd,height,s);
+      }finally{
+        camera.position.copy(pos);camera.quaternion.copy(q);camera.updateMatrixWorld();
+      }
+    }
   }
 
   private scout(s:SpeeState,moving:boolean) {
@@ -251,12 +285,18 @@ export class World {
     this.pose.sample(s.time,yaw,s.vx,s.vz,phase==='flight'?clearance:0);
     const nose=guided?Math.max(-.26,Math.min(.18,s.vertical/2600)):0;
     craft.rotation.set(this.pose.pitch+nose,-yaw,this.pose.roll,'YXZ');
+    const mapped=roaming(s);
+    const drive=mapped?orbitalPower(Math.hypot(s.vx,s.vertical,s.vz)):0;
+    if(mapped&&(phase==='flight'||phase==='landing'||phase==='landed')){
+      remoteCamera(s,this.ground!,this.camera,craft);
+      this.firstPerson=!s.third;
+    }
     const world=this.eva?profile(id):undefined;
     const air=world?worldAir(id,fall?p.y:a.y):undefined;
     const retrieval=s.visited&&Math.abs(p.z-a.z-SOCKET)<.01&&Math.abs(p.x-a.x)<.01;
     const low=phase==='landing'||phase==='flight'||phase==='ascent'&&!retrieval&&s.insertion==='ship';
     const config=landingConfiguration(low?clearance:inAir?26:0);
-    setShipFlying(craft,inAir,stowing,true,config,this.pose.rotor);
+    setShipFlying(craft,inAir,stowing,true,config,mapped?s.time*(3+8*drive):this.pose.rotor);
     const powered=['flight','landing','descent','ascent'].includes(phase);
     const brake=vehicle[fall?s.insertion:'ship'].brake;
     const thrust=air&&s.thrust<0?Math.max(-1,s.thrust/brake):
@@ -267,8 +307,8 @@ export class World {
       time:s.time, dust:surface,
       latched:winch?T.MathUtils.smoothstep(s.progress,.456,.5):1,
       environment:world&&air?{vacuum:world.vacuum,ground:world.ground,gravity:air.gravity,density:air.density}:undefined,
-      ship:{model:craft,thrust:powered?thrust:inAir?.37:0,velocity:powered?velocity:undefined,
-        cruise:phase==='flight'?this.pose.drive:guided?.38+.48*Math.min(1,Math.abs(s.vertical)/850):0,brake:phase==='flight'?this.pose.brake:0},
+      ship:{model:craft,thrust:mapped&&phase==='flight'?drive*.16:powered?thrust:inAir?.37:0,velocity:powered?velocity:undefined,
+        cruise:phase==='flight'?(mapped?drive:this.pose.drive):guided?.38+.48*Math.min(1,Math.abs(s.vertical)/850):0,brake:phase==='flight'?this.pose.brake:0},
     };
     const attached={x:a.x,y:a.y-(pod?3.45:1.75),z:a.z+SOCKET};
     const carried=phase==='release'||phase==='descent'||phase==='ascent';
@@ -326,7 +366,7 @@ export class World {
       };
     }
     if(phase==='release'||isOutside(s)&&phase!=='foot') this.deploymentCamera(s,actor);
-    else if(phase!=='foot') this.fly(s,yaw);
+    else if(phase!=='foot'&&!mapped) this.fly(s,yaw);
     deployment.update(f);
     if(this.eva&&actor&&!s.cloak&&(phase==='foot'||transit||recall)) {
       // Separate light and mesh so the pilot still sees the beam in first person.
@@ -375,6 +415,8 @@ export class World {
     const hangar=launching||['hangar','cockpit','docking'].includes(s.phase);
     const high=!localTerrain(s)&&(s.phase==='descent'||s.phase==='ascent');
     const jd=missionJD(s), site=siteFor(s), id=bodyId(site);
+    const mapped=roaming(s);
+    if(!mapped)this.relief?.hide();
     this.eva=!hangar&&id!=='earth';
     this.lamp.visible=false;
     this.firstPerson=false;
@@ -400,8 +442,8 @@ export class World {
     if(this.suited) this.suited.visible=false;
     const craft=this.ship??=createShip();
     if(!craft.parent) this.scene.add(craft);
-    const arrival=docking?dockingPose(s.progress):undefined;
-    const lens=docking?dockingCamera(s.progress,cam.aspect):undefined;
+    const arrival=docking?dockingPose(s.progress,capture(s)):undefined;
+    const lens=docking?dockingCamera(s.progress,cam.aspect,capture(s)):undefined;
     const bay=arrival??bayPose(launching?s.progress:0);
     const carrier=s.space?.free?s.space.carrier:undefined;
     if(hangar||high){
@@ -438,7 +480,10 @@ export class World {
       this.prepare(s);
       if(!high){
         this.room?.dispose();this.room=undefined;
-        this.surface??=new Terrain(this.scene,site,this.ground!);
+        if(mapped){
+          this.relief??=new RemoteTerrain();
+          this.relief.foreground(this.scene,s,this.ground!,new T.Vector3().copy(surfaceSun(site,jd)));
+        }else this.surface??=new Terrain(this.scene,site,this.ground!);
       }
       this.local(s,moving,id);
       this.surface?.update(s.time,cam,s.thermal,surfaceSun(site,jd),s.samples,jd,s);
@@ -450,6 +495,23 @@ export class World {
     // Widen the lens for the wingtips until the camera itself clears the hatch.
     const extra=launching?Math.max(0,2*Math.atan(.415/cam.aspect)*180/Math.PI-64):0;
     const widen=launching?Math.min(38,extra)*(1-bay.clear):0;
+    if(mapped){
+      if(!['flight','landing','landed'].includes(s.phase)){cam.fov=64;cam.updateProjectionMatrix();}
+      const m=this.ground!,agl=Math.max(.08,cam.position.y-m.height(cam.position.x,cam.position.z));
+      this.other.render(dt,agl,site,jd,cam,true);
+      this.relief!.render(this.renderer,cam,site,jd,agl,s,m);
+      const clear=this.renderer.autoClear,bg=this.scene.background;
+      try{
+        this.renderer.autoClear=false;
+        // Preserve the relief depth in walking range so a ridge masks
+        // samples and stones on its far side.
+        if(agl<120){cam.near=.04;cam.far=2_000_000;cam.updateProjectionMatrix();}
+        else this.renderer.clearDepth();
+        this.scene.background=null;
+        this.renderer.render(this.scene,cam);
+      }finally{this.renderer.autoClear=clear;this.scene.background=bg;}
+      return;
+    }
     const fov=lens?.fov??64+widen+(s.phase==='flight'?(s.third?7:2)*this.pose.speed:0);
     if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix();}
     if(hangar||high){
@@ -505,7 +567,7 @@ export class World {
   dispose() {
     this.orbit.dispose();this.other.dispose();this.lamp.dispose();
     this.instruments?.dispose();
-    this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();
+    this.room?.dispose();this.surface?.dispose();this.deployment?.dispose();this.relief?.dispose();
     this.scene.traverse(obj=>{
       if(obj instanceof T.Mesh) {
         obj.geometry.dispose();

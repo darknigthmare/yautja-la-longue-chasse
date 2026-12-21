@@ -1,13 +1,15 @@
 import type {Controls} from './simulation';
 import {flightFloor,helm,speed,stepSpace,type SpaceLog} from './space';
-import {BODY} from './solar';
+import {BODY,position} from './solar';
+import {newStarflight,stepStarflight} from './starflight';
+import {starSystem} from './starCatalog';
 import {SOLID_IDS,profile} from './worlds';
 import {stepSurvey} from './spaceSurvey';
 import {bodyHelm,earthHelm,fromBody,setVoyageTarget,stepVoyage,voyageCommand,voyageInfo} from './voyage';
 
 export type Drive='system'|'boost'|'jump'|'brake'|'local';
 export function selectStar(log:SpaceLog,id:string){
-  if(!Object.hasOwn(BODY,id)||log.voyage&&!setVoyageTarget(log.voyage,id))return false;
+  if(log.interstellar||!Object.hasOwn(BODY,id)||log.voyage&&!setVoyageTarget(log.voyage,id))return false;
   log.star=id;log.warning='';
   return true;
 }
@@ -24,7 +26,7 @@ export function startVoyage(log:SpaceLog,jd:number){
 // For the shuttle the carrier remains anchored in its own local frame.
 export function localOrbit(log:SpaceLog,jd:number,id:string){
   const v=log.voyage;
-  if(!v||v.jump||id!=='earth'&&!SOLID_IDS.includes(id))return false;
+  if(log.interstellar||!v||v.jump||id!=='earth'&&!SOLID_IDS.includes(id))return false;
   const h=id==='earth'?earthHelm(v,jd):bodyHelm(v,id,jd);
   if(!h||h.altitude>20000000||speed(h)>11500.001)return false;
   const body=id==='earth'?undefined:id;
@@ -41,7 +43,7 @@ export function localOrbit(log:SpaceLog,jd:number,id:string){
   return true;
 }
 export function drive(log:SpaceLog,action:Drive,jd:number){
-  if(!log.free||log.order==='surface')return;
+  if(!log.free||log.order==='surface'||log.interstellar||log.berth)return;
   const v=log.voyage;
   if(action==='local'||action==='system'&&v){
     if(v&&!localOrbit(log,jd,voyageInfo(v,jd).nearest))
@@ -53,8 +55,42 @@ export function drive(log:SpaceLog,action:Drive,jd:number){
     log.pulse=!log.pulse;log.order='manual';log.warning='';
   }else{log.order='brake';log.boost=log.pulse=false;log.warning='';}
 }
+export function departSystem(log:SpaceLog,id:string,jd:number,elapsed=0){
+  if(!log.free||log.berth||log.order==='surface'||log.voyage?.jump||log.interstellar||!starSystem(id))return false;
+  const local=!log.voyage;
+  const v=log.voyage??fromBody(helm(log),log.body??'earth',jd,!!log.skiff);
+  if(local)v.charge=log.reserve??100;
+  const next=newStarflight(v,id,elapsed);
+  if(!next){log.warning=v.warning||'Charge de saut insuffisante';return false;}
+  const chart=log.charts??={observations:{},completed:[]};
+  chart.departure={jd,local,reference:voyageInfo(v,jd).nearest};
+  log.voyage=v;v.mode='coast';v.warning='';
+  log.interstellar=next;log.order='manual';log.pulse=log.boost=false;log.warning='';
+  delete log.survey;
+  return true;
+}
+function returnToSol(log:SpaceLog,jd:number){
+  const v=log.voyage!,d=log.charts?.departure;
+  v.charge=log.interstellar!.charge;
+  delete log.interstellar;
+  if(log.charts)delete log.charts.departure;
+  if(d?.local){
+    log.reserve=v.charge;delete log.voyage;
+    log.warning='Retour · '+BODY[log.body??'earth'].name;
+  }else if(d){
+    // Retain the departure offset from the world, not a stale inertial point
+    // through which a planet may have travelled while the pilot was away.
+    const a=position(d.reference,d.jd),b=position(d.reference,jd);
+    for(const k of ['x','y','z'] as const)v.position[k]+=b[k]-a[k];
+    v.warning='Retour au système solaire';
+  }
+}
 export function navigate(log:SpaceLog,c:Controls,seconds:number,jd:number,crossed?:(remaining:number)=>void){
   const v=log.voyage;
+  if(log.interstellar){
+    if(stepStarflight(log.interstellar,c,seconds)==='solar')returnToSol(log,jd+seconds/86400);
+    return;
+  }
   if(v){
     const jumping=!!v.jump;
     const event=stepVoyage(v,c,seconds,jd),end=jd+seconds/86400;
