@@ -1,0 +1,111 @@
+{
+  "kind": "failed",
+  "requests": [
+    "qa/entryA02-QQTQLLZH.js"
+  ],
+  "cold": {
+    "local": [
+      [
+        "unknown",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "yautja-long-hunt.the-pit.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja-main-menu-bonus.v81.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.clan-war.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.isles.profile.v1",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ]
+    ],
+    "session": [
+      [
+        "unknown",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "yautja-long-hunt.the-pit.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja-main-menu-bonus.v81.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.clan-war.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.isles.profile.v1",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ]
+    ],
+    "raf": 1,
+    "deadlines": 0,
+    "listeners": 18,
+    "producers": 0,
+    "db": 0,
+    "writes": 0
+  },
+  "rows": [],
+  "result": {
+    "probes": 0,
+    "released": 0,
+    "events": [
+      [
+        1,
+        1,
+        1829,
+        "open",
+        ""
+      ],
+      [
+        1,
+        2,
+        1834.699999999255,
+        "import-request",
+        ""
+      ],
+      [
+        1,
+        3,
+        1839.0999999996275,
+        "error",
+        "import"
+      ],
+      [
+        1,
+        4,
+        1839.5,
+        "disposed",
+        ""
+      ],
+      [
+        1,
+        5,
+        1839.5999999996275,
+        "menu",
+        ""
+      ]
+    ],
+    "evaluations": 0
+  }
+}

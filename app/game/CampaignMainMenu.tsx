@@ -49,11 +49,14 @@ function navigateKeys(event:KeyboardEvent<HTMLElement>,root:HTMLElement|null,onB
  const next=menuFocusIndex(nodes.map(node=>{const r=node.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}),nodes.indexOf(active),direction as MenuDirection);
  nodes[next]?.focus();
 }
-export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreate,onContinue,onLoad,onRecover,onMausoleum,onReplace,onWorkspaceRecover,onRecoverNew,modeAccess,onOpenGameMode,onOpenClanWar,onOpenIsles,onOpenSprites,onPrepareImport,onImport,onPrepareSuccession,onConfirmSuccession,initialEntry}:{
+/** Present the four menu sections and restore focus to the action selected by the host. */
+export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreate,onContinue,onLoad,onRecover,onMausoleum,onReplace,onWorkspaceRecover,onRecoverNew,modeAccess,onOpenGameMode,onOpenClanWar,onOpenIsles,onOpenSpee,onOpenSprites,onPrepareImport,onImport,onPrepareSuccession,onConfirmSuccession,initialEntry}:{
  initialEntry?:CampaignMenuEntry;
  onMausoleum?:()=>void;
  onOpenClanWar?:()=>void;
  onOpenIsles?:()=>void;
+ /** Offer an independent temporary session only on opted-in builds. */
+ onOpenSpee?:()=>void;
  onOpenSprites?:()=>void;
  onPrepareImport?:(slotId:number,serialized:string)=>CampaignSlotImportPreparation;
  onImport?:(preview:CampaignSlotImportPreview)=>void;
@@ -96,7 +99,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
    setView(isMenuSection(view)?'main':'campaign');
   }
  },[busy,confirmation,replacement,spoilerMode,importConfirmation,successionPreview,view]);
- useMenuGamepad(rootRef,true,`${view}:${selected}:${Boolean(confirmation||replacement||spoilerMode||importConfirmation||successionPreview)}:${busy}`,back);
+ const dialogOpen=Boolean(confirmation||replacement||spoilerMode||importConfirmation||successionPreview);
+ useMenuGamepad(rootRef,true,`${view}:${selected}:${dialogOpen}:${busy}`,back);
  useLayoutEffect(()=>{
   if(busy)return;
   // The initial view already opened Archives for a Killer of Killers return; only clear its hash here.
@@ -199,7 +203,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  };
  return <main ref={rootRef} className={styles.root} data-campaign-menu={view} data-game-content-version={GAME_CONTENT_VERSION} aria-busy={busy} onKeyDown={event=>navigateKeys(event,dialogRef.current??rootRef.current,back)}>
   <MainMenuSceneryV1 menuSceneKey={sceneCheckpoint?.menuSceneKey??null} resumeLocation={sceneCheckpoint?(sceneCheckpoint.hasActiveHunt?'mission':sceneCheckpoint.resumeLocation??null):'new-game'} seed={current&&sceneCheckpoint?`${current.id}:${sceneCheckpoint.savedAt}`:'new-game'} />
-  <div className={styles.shell} inert={confirmation!==null||replacement!==null||spoilerMode!==null||importConfirmation!==null||successionPreview!==null}>
+  <div className={styles.shell} inert={dialogOpen}>
    <header className={styles.header}>
     <div className={styles.archiveBar}><p>CHRONIQUES DU CLAN</p><GameVersionBadge className={styles.versionBadge} compact /></div>
     <h1>Yautja<span>La Longue Chasse</span></h1>
@@ -209,7 +213,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
      {view==='main'?<>
       <div className={styles.sectionIntro}><p className={styles.eyebrow}>Menu principal</p><h2 id="menu-section-title">Choisissez votre voie</h2></div>
       <button className={styles.featured} type="button" disabled={busy} data-menu-section="campaign" onClick={()=>openSection('campaign')}><span className={styles.actionTitle}>Campagne</span><small>{current?`${currentClosed?'Consulter':'Reprendre'} ${current.hunterName??'votre chronique'} · gérer vos parties`:'Commencer votre histoire sur Yautja Prime'}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
-      <button type="button" disabled={busy||(!onOpenGameMode&&!onOpenClanWar&&!onOpenIsles)} data-menu-section="modes" onClick={()=>openSection('modes')}><span className={styles.actionTitle}>Modes de jeu</span><small>The Pit · Game Reserve Planet · Guerres des clans{onOpenIsles?' · The Isles':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
+      <button type="button" disabled={busy||(!onOpenGameMode&&!onOpenClanWar&&!onOpenIsles&&!onOpenSpee)} data-menu-section="modes" onClick={()=>openSection('modes')}><span className={styles.actionTitle}>Modes de jeu</span><small>The Pit · Game Reserve Planet · Guerres des clans{onOpenIsles?' · The Isles':''}{onOpenSpee?' · SPEE':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
       <button type="button" disabled={busy} data-menu-section="archives" onClick={()=>openSection('archives')}><span className={styles.actionTitle}>Archives & chroniques</span><small>Extensions jouables, collections visuelles et récits des Grandes Chasses</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
       <button type="button" disabled={busy} data-menu-section="system" onClick={()=>openSection('system')}><span className={styles.actionTitle}>Système</span><small>Compte, synchronisation et affichage</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
      </>:<>
@@ -228,6 +232,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
        </>}
        {onOpenClanWar&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="clan-war" onClick={event=>{if(busy)return;confirmationTriggerRef.current=event.currentTarget;setSpoilerMode('clan-war');}}><span className={styles.actionTitle}>Guerres des clans</span><small>30 planètes · conquêtes libres avec spoilers</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
        {onOpenIsles&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="the-isles" onClick={onOpenIsles}><span className={styles.actionTitle}>The Isles</span><small>Archipel ouvert de 48 × 49 km · chasse libre et Chasse inversée · 1 à 6 chasseurs</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
+       {onOpenSpee&&<button className={styles.gameMode} type="button" disabled={busy} data-menu-action="spee" onClick={()=>{if(!busy&&!dialogOpen&&!dialogRef.current)onOpenSpee();}}><span className={styles.actionTitle}>Exploration SPEE · expérimental</span><small>Vérifier la disponibilité · profil temporaire</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
       </>:view==='archives'?<>
        <button type="button" disabled={busy} data-menu-action="trois-cendres" onClick={() => window.location.assign('/dlc/serment-des-trois-cendres/index.html?archives=1')}>
         <span className={styles.actionTitle}>Le Serment des Trois Cendres</span><small>Jouer la chronique autonome du convoi de Sa’ren</small><span className={styles.actionArrow} aria-hidden="true">›</span>

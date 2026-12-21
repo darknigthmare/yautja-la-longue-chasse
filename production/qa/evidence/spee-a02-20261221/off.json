@@ -1,0 +1,93 @@
+{
+  "kind": "off",
+  "requests": [],
+  "cold": {
+    "local": [
+      [
+        "unknown",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "yautja-long-hunt.campaign-slot.1",
+        12795,
+        "880bf8a0cc5a3404bc8a84d668501272cc9e89032532a9d1d28f9264a1913936"
+      ],
+      [
+        "yautja-long-hunt.save",
+        9573,
+        "526c76130703f8ab6fc992075fa5a4581d7285ee9000af245a0a60c20fb5849b"
+      ],
+      [
+        "yautja-long-hunt.save.backup",
+        9573,
+        "526c76130703f8ab6fc992075fa5a4581d7285ee9000af245a0a60c20fb5849b"
+      ],
+      [
+        "yautja-long-hunt.ship-progression",
+        2639,
+        "acc8bc039dc1fb237a2e5e5a87ec5ee342d3dbf4187eba0ece73bcf46d71e38b"
+      ],
+      [
+        "yautja-long-hunt.the-pit.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja-main-menu-bonus.v81.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.clan-war.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.isles.profile.v1",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ]
+    ],
+    "session": [
+      [
+        "unknown",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "yautja-long-hunt.the-pit.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja-main-menu-bonus.v81.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.clan-war.witness",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ],
+      [
+        "yautja.isles.profile.v1",
+        7,
+        "ba1c566a4bad288c22a0b7511458c92ca5822cd41632e51806e9ea75ed12d13d"
+      ]
+    ],
+    "raf": 1,
+    "deadlines": 0,
+    "listeners": 18,
+    "producers": 0,
+    "db": 0,
+    "writes": 7
+  },
+  "rows": [],
+  "result": {
+    "probes": 0,
+    "released": 0,
+    "events": [],
+    "evaluations": 0
+  }
+}
