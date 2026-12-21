@@ -31,6 +31,27 @@ export interface ReverseTrainingLevelV1 {
   packMax?: number; packMeters?: number; patienceSeconds?: number;
   /** Lot AK. Share of its life above which it accepts a duel (absent: always, as before). */
   duelAbove?: number;
+  /** Lot AR. Seconds it breaks contact after a human of the team falls (down or dead), before it picks a new target: it takes
+   * the trophy if the place is clear, then withdraws and goes round the landmarks. Absent or 0: it chains its targets, as before.
+   * Set only by the overlay of a training match (`match.levels`), never in `levels`. */
+  restSeconds?: number;
+}
+
+/**
+ * Lot AR (Story ISLES-LOT-AR): the values of a training match, apart from the shared engine values of islesReverseHuntV1.json
+ * (which also serve the multiplayer and are never changed here). Applied only while a training match is played
+ * (reverseTrainingMatchRulesV1, reverseTrainingMatchLevelV1). Doc: docs/campagne/ISLES_LOT_AR_ARENE_ENTRAINEMENT_20261221.md.
+ */
+export interface ReverseTrainingMatchOverlayV1 {
+  /** Factor on every damage the team and the island deal to the hunter (weapons of the roles, pistol of a downed human, trap,
+   * duel, wildlife). */
+  damageToHunter: number;
+  /** Factor on the blades and the plasma of the hunter. */
+  damageToHumans: number;
+  /** Seconds between the call of the extraction and the landing of the plane (absent: the shared value). */
+  arrivalSeconds?: number;
+  /** Per level: its own factors (replacing the ones above) and its pace (`restSeconds`). */
+  levels?: Record<string, {damageToHunter?: number; damageToHumans?: number; arrivalSeconds?: number; restSeconds?: number}>;
 }
 
 /** Rules of islesReverseHuntTrainingV1.json. `strikeShare`, `plasmaShare`: share of the reach of a weapon inside which it is used. */
@@ -41,6 +62,8 @@ export interface ReverseTrainingRulesV1 {
   /** Lot AK. Distance it keeps from a target it will not engage yet (absent: 16 m). */
   standoffMeters?: number;
   levels: Record<string, ReverseTrainingLevelV1>;
+  /** Lot AR. Values of a training match (absent: the shared engine values, as before). */
+  match?: ReverseTrainingMatchOverlayV1;
 }
 
 /** The rules of the data. */
@@ -62,6 +85,8 @@ export interface ReverseTrainingMemoryV1 {
   health: number; hurtAt: number;
   /** Lot AK: since when it holds off a target that stands in a group (null: it is not waiting). */
   waitSince: number | null;
+  /** Lot AR: humans of the team fallen at the last step, and until when it breaks contact (`restSeconds`; absent: never). */
+  fallen?: number; restUntil?: number;
 }
 
 /** A fresh memory, at the start of a match. */
@@ -72,6 +97,35 @@ export function createReverseTrainingV1(): ReverseTrainingMemoryV1 {
 /** The level of an id, or the default one. */
 export function reverseTrainingLevelV1(id: string | null | undefined, rules: ReverseTrainingRulesV1 = REVERSE_TRAINING_RULES_V1): ReverseTrainingLevelV1 {
   return rules.levels[id ?? ""] ?? rules.levels[rules.default];
+}
+
+/**
+ * Lot AR. The engine values of a training match for a level: the shared values `rules` (islesReverseHuntV1.json, after the map
+ * and the armour of the mode) with the factors and the extraction time of `training.match`. A new object is returned; `rules`
+ * is never changed. Without an overlay the same object is returned. Not to be called for an ordinary or a multiplayer match.
+ */
+export function reverseTrainingMatchRulesV1(rules: ReverseHuntRulesV1, levelId: string | null | undefined,
+  training: ReverseTrainingRulesV1 = REVERSE_TRAINING_RULES_V1): ReverseHuntRulesV1 {
+  const overlay = training.match;
+  if (!overlay) return rules;
+  const id = training.levels[levelId ?? ""] ? levelId! : training.default, own = overlay.levels?.[id] ?? {};
+  const toHunter = own.damageToHunter ?? overlay.damageToHunter, toHumans = own.damageToHumans ?? overlay.damageToHumans;
+  const arrival = own.arrivalSeconds ?? overlay.arrivalSeconds;
+  const roles = Object.fromEntries(Object.entries(rules.roles).map(([role, values]) => [role, {...values, damage: values.damage * toHunter,
+    ...(values.trapDamage !== undefined ? {trapDamage: values.trapDamage * toHunter} : {})}])) as ReverseHuntRulesV1["roles"];
+  return {...rules, roles,
+    downed: {...rules.downed, pistolDamage: rules.downed.pistolDamage * toHunter},
+    duel: {...rules.duel, humanDamage: rules.duel.humanDamage * toHunter},
+    wildlife: {...rules.wildlife, damage: rules.wildlife.damage * toHunter},
+    yautja: {...rules.yautja, strikeDamage: rules.yautja.strikeDamage * toHumans, plasmaDamage: rules.yautja.plasmaDamage * toHumans},
+    extraction: arrival === undefined ? rules.extraction : {...rules.extraction, arrivalSeconds: arrival}};
+}
+
+/** Lot AR. The level of a training match: the level of the data with the pace of `training.match` (`restSeconds`). */
+export function reverseTrainingMatchLevelV1(levelId: string | null | undefined, training: ReverseTrainingRulesV1 = REVERSE_TRAINING_RULES_V1): ReverseTrainingLevelV1 {
+  const id = training.levels[levelId ?? ""] ? levelId! : training.default, rest = training.match?.levels?.[id]?.restSeconds;
+  const level = reverseTrainingLevelV1(id, training);
+  return rest === undefined ? level : {...level, restSeconds: rest};
 }
 
 const far = (a: {x: number; z: number}, b: {x: number; z: number}) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -154,8 +208,19 @@ export function reverseTrainingDecideV1(state: ReverseHuntStateV1, map: IslesMap
   if (y.trophy || (downed && far(downed, a) < rules.trophy.range * 0.8)) {
     if (calm && (y.trophy ? clear(state.humans.find(h => h.id === y.trophy!.humanId) ?? a as unknown as ReverseHumanV1) : true)) { input.trophyHeld = true; next.intent = "trophée"; return {input, memory: next}; }
   }
+  // Lot AR: after a human of the team falls, it breaks contact for `restSeconds` (training pace; absent: as before).
+  const fallen = state.humans.filter(h => h.status !== "active" && h.status !== "escaped").length;
+  if ((level.restSeconds ?? 0) > 0 && fallen > (memory.fallen ?? 0)) next.restUntil = now + level.restSeconds!;
+  next.fallen = fallen;
+  const resting = !dueling && now < (next.restUntil ?? 0);
+  if (resting && fighters.length && far(fighters[0], a) < (training.standoffMeters ?? 16) * 1.5) {
+    const from = fighters[0], dx = a.x - from.x, dz = a.z - from.z, length = Math.hypot(dx, dz) || 1;
+    go({x: a.x + dx / length * 12, z: a.z + dz / length * 12}, "repli", true);
+    wantCloak(true); next.intent = "repli"; next.targetId = null;
+    return {input, memory: next};
+  }
   const duelist = dueling ? state.humans.find(h => h.id === y.duel.humanId && h.status === "active") : undefined;
-  const target = duelist ?? fighters[0];
+  const target = resting ? undefined : duelist ?? fighters[0];
   if (!target) {
     if (downed) { go(downed, "trophy:" + downed.id, true); wantCloak(true); next.intent = "trophée"; return {input, memory: next}; }
     const caches = state.pieces.filter(piece => !piece.found).flatMap(piece => piece.candidates);

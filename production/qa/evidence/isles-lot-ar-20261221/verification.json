@@ -1,0 +1,247 @@
+{
+ "story": "ISLES-LOT-AR",
+ "startedAt": "2026-12-21T09:28:25.791Z",
+ "viewport": "960x540@1",
+ "shots": [
+  "1-hale-arene.jpg",
+  "2-betes-pendant.jpg",
+  "3-betes-apres.jpg"
+ ],
+ "checks": {
+  "pasDArenaHorsCombat": true,
+  "haleSeMontre": true,
+  "arenePendantLeCombat": true,
+  "betePosseeDedansSort": true,
+  "beteDehorsResteDehors": true,
+  "aucunDegatDeBeteDansLArene": true
+ },
+ "errors": [],
+ "hooks": [
+  "profilePatch (missions faites sauf I-MP-08)",
+  "setHour",
+  "forceWeather",
+  "travel/place",
+  "calm",
+  "living().mission.step = 2 si le G ne l'atteint pas",
+  "arenaProbe (bête posée dedans et au-dehors de l'arène)",
+  "lectures : bossArena, fauna, boss, damageBy, missionPoint"
+ ],
+ "note": "SwiftShader (rendu logiciel) : aucune mesure de performance. Les bêtes sont posées par le crochet arenaProbe ; leur trajet ensuite vient du jeu.",
+ "arena": {
+  "boss": "hale",
+  "x": 16693,
+  "z": 2025,
+  "radius": 205
+ },
+ "especes": [
+  "macareux",
+  "hermine",
+  "harfang",
+  "renne"
+ ],
+ "betes": {
+  "dedans": {
+   "id": "132:14:1:0",
+   "species": "hermine"
+  },
+  "dehors": {
+   "id": "129:15:0:7",
+   "species": "renne"
+  }
+ },
+ "positionsJusteApres": {
+  "dedans": {
+   "x": 16814.099999999984,
+   "z": 2025,
+   "dead": false
+  },
+  "dehors": {
+   "x": 16843.492081348093,
+   "z": 2185.2352345364543,
+   "dead": false
+  },
+  "chasseur": {
+   "x": 16843,
+   "z": 2025
+  }
+ },
+ "brut": [
+  {
+   "i": 0,
+   "bi": {
+    "x": 16816.99999999994,
+    "z": 2025,
+    "dead": false
+   },
+   "bo": {
+    "x": 16845.57253478222,
+    "z": 2185.9867414708037,
+    "dead": false
+   }
+  },
+  {
+   "i": 10,
+   "bi": {
+    "x": 16843.34999999956,
+    "z": 2025,
+    "dead": false
+   },
+   "bo": {
+    "x": 16845.994711521616,
+    "z": 2185.9881391097106,
+    "dead": false
+   }
+  },
+  {
+   "i": 20,
+   "bi": {
+    "x": 16882.649999998986,
+    "z": 2025,
+    "dead": false
+   },
+   "bo": {
+    "x": 16845.994711521616,
+    "z": 2185.9881391097106,
+    "dead": false
+   }
+  },
+  {
+   "i": 30,
+   "bi": {
+    "x": 16898.049999998762,
+    "z": 2025,
+    "dead": false
+   },
+   "bo": {
+    "x": 16845.994711521616,
+    "z": 2185.9881391097106,
+    "dead": false
+   }
+  }
+ ],
+ "traces": {
+  "dedans": [
+   124,
+   125.9,
+   127.7,
+   129.9,
+   132,
+   133.9,
+   135.9,
+   139.3,
+   142.9,
+   146.7,
+   150.3,
+   154.1,
+   158.1,
+   162,
+   165.4,
+   169.4,
+   173.7,
+   178.2,
+   181.7,
+   185.6,
+   189.6,
+   198.2,
+   199.9,
+   201.7,
+   203.8,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205,
+   205
+  ],
+  "dehors": [
+   221.8,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1,
+   222.1
+  ]
+ },
+ "areneEncoreActive": true,
+ "ledger": {
+  "avant": {
+   "total": 0,
+   "by": {
+    "boss": 0,
+    "froid": 0,
+    "bete": 0,
+    "humain": 0,
+    "chasseur": 0,
+    "chute": 0,
+    "eau": 0,
+    "infestation": 0,
+    "evenement": 0,
+    "suite": 0,
+    "autre": 0
+   },
+   "detail": {}
+  },
+  "apres": {
+   "total": 0,
+   "by": {
+    "boss": 0,
+    "froid": 0,
+    "bete": 0,
+    "humain": 0,
+    "chasseur": 0,
+    "chute": 0,
+    "eau": 0,
+    "infestation": 0,
+    "evenement": 0,
+    "suite": 0,
+    "autre": 0
+   },
+   "detail": {}
+  }
+ },
+ "finishedAt": "2026-12-21T09:29:20.554Z",
+ "ok": true
+}

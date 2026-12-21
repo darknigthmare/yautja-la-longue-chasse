@@ -177,6 +177,8 @@ import {groundAtV1, heightAtV1, kindAtV1, isWalkableV1, isTreeKindV1, markerV1, 
 import {createIslesActorV1, stepIslesActorV1, type IslesActorV1, type IslesCloakTuningV1, type IslesMovementTuningV1, type IslesMoveInputV1} from "./isles/islesMovementV1";
 import {applyReverseWeaponHitV268, createReverseHuntV1, reverseHumanConcealedV1, reverseLabelsV1, reversePhaseLabelV1, stepReverseHuntV1, type ReverseHuntRulesV1, type ReverseHuntStateV1, type ReverseRoleIdV1, type ReversePieceIdV1} from "./isles/islesReverseHuntV1";
 import {reverseMapDefV1, reverseMapListV1, reverseMapRulesV1, type ReverseMapsFileV1} from "./isles/islesReverseHuntMapsV1";
+import {reverseTrainingMatchRulesV1} from "./isles/islesReverseHuntTrainingV1";
+import {islesBossArenaInsideV1, islesBossArenaKeepOutV1, islesBossArenaV1, type IslesBossArenaDefV1, type IslesBossArenaV1} from "./isles/islesBossArenaV1";
 import {createIslesReverseTrainingHostV1, islesReverseTrainingChoicesV1, ISLES_REVERSE_TRAINING_HOST_RULES_V1, type IslesReverseTrainingViewV1} from "./isles/islesReverseTrainingHostV1";
 import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createFreeHuntV1, freeHuntClockV1, freeHuntReputationV1, stepFreeHuntV1, type FreeHuntRulesV1, type FreeHuntStateV1, type FreeHuntWorldV1, lineOfSightFreeV1} from "./isles/islesFreeHuntV1";
 import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, recordIslesAsymMatchV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
@@ -799,8 +801,11 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, training, room, onQuit, 
   const reverseDef = reverseMapDefV1(reverseMaps, reverseMap);
   const rules = useMemo(() => {
     const mapped=reverseMapRulesV1(verdantRules,reverseDef);
+    // Lot AR: a training match keeps the life of the engine for its hunter (not the armour of the player who watches) and
+    // plays with the values of the training (islesReverseHuntTrainingV1.json, `match`); the shared values stay for any other match.
+    if(training)return reverseTrainingMatchRulesV1(mapped,training);
     return {...mapped,yautja:{...mapped.yautja,health:armor.maxHealth}};
-  }, [reverseDef,armor.maxHealth]);
+  }, [reverseDef,armor.maxHealth,training]);
   const freeRules=useMemo<FreeHuntRulesV1>(()=>({...defaultFreeRulesV1,player:{...defaultFreeRulesV1.player,health:armor.maxHealth}}),[armor.maxHealth]);
   const [paused,setPaused]=useState(false);
   // ISLES-HUD-BIOMASK-V2: Bio-mask layout, one drawer at a time (F1–F4), ability bar on touch/gamepad or while ² is held.
@@ -1617,6 +1622,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     let scentNoteAt = -Infinity, peopleScentNoteAt = -Infinity;
     /** QA only (window.__islesV1.scent, read-only): the air the fauna smelled in at the last step. */
     let qaScentAir: ReturnType<typeof islesScentAirV2> | null = null;
+    /** Lot AR: the arena of a mission boss closed to beasts this frame (islesBossArenaV1), for the step and the QA. */
+    let qaBossArena: IslesBossArenaV1 | null = null;
     /** QA only (window.__islesV1.qaReveal): until this clock time, the unarmed adults near the hunter keep facing him. Never set for a player. */
     let qaRevealUntil = -Infinity, qaRevealRadius = 0;
     const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
@@ -3777,9 +3784,17 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const scentWind = inside ? null : islesEcosystemWindV1(vieRules.eco, islandId, worldHour(), seed, w.type);
         const scentAir = islesScentAirV2(scentWind, w.type, scentWind ? islesWindGustV2(ISLES_FAUNA_SENSES_V2.wind, seed + "|" + islandId, worldClock.worldSeconds(seconds)) : 1);
         qaScentAir = scentAir;
+        const faunaBeforeArena = new Map(living.fauna.animals.map(animal => [animal.id, {x: animal.x, z: animal.z}]));
         const stepped = stepIslesFaunaV1(living.fauna, islesAiFaunaRulesV1(faunaRules, aiMultipliers()), archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets()}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight * swimExposure, noiseCover: w.noiseCover, cloakSight, wind: scentAir}, dt);
         living.fauna = stepped.state;
+        // Lot AR: while a mission boss fights or waits for its choice, no beast enters its arena (those inside walk out).
+        const bossArena = islesBossArenaV1(living.boss, living.boss ? bossRules.bosses[living.boss.boss] as unknown as IslesBossArenaDefV1 | undefined : null);
+        qaBossArena = bossArena;
+        if (bossArena) living.fauna = {...living.fauna, animals: living.fauna.animals.map(animal => {
+          const was = faunaBeforeArena.get(animal.id) ?? animal, at = islesBossArenaKeepOutV1(bossArena, was, animal, dt);
+          return at.x === animal.x && at.z === animal.z ? animal : {...animal, x: at.x, z: at.z};
+        })};
         // The legendary of the island, on the days it is met, once the hunter comes near its zone (once per game).
         if (worldProfile) [...(livingJson.legendaries as unknown as IslesFaunaLegendaryV1[]), ...islandLegends].forEach((legend, index) => {
           if (legend.island !== islandId || worldProfile.legendariesTaken.includes(legend.id) || islesStoryLegendaryHeldV2(storyHuntRules, legend.id, worldProfile.missions)
@@ -3858,7 +3873,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
-          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= recordIslesDamageV1(damageLedger,"bete",hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId),living.fauna.animals.find(animal=>animal.id===event.animalId)?.species??"inconnue"); living.hurtAt = seconds;} }
+          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding&&!islesBossArenaInsideV1(qaBossArena,actor)){living.health -= recordIslesDamageV1(damageLedger,"bete",hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId),living.fauna.animals.find(animal=>animal.id===event.animalId)?.species??"inconnue"); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
           if (event.type === "scented" && event.drift > 0.35 && seconds - scentNoteAt >= (ISLES_FAUNA_SENSES_V2.wind?.noteSeconds ?? 20)) { scentNoteAt = seconds; note(islesScentNoteV2(ISLES_FAUNA_SENSES_V2.scentReaction, islesVieLabelV1(vieRules, event.species), event.outcome)); }
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
@@ -4394,7 +4409,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const mine = blows.filter(blow => blow.id === beast.id);
             const out = stepIslesGrayhavenBeastV1(grayBeastRules, beast, {hunter: {x: actor.x, z: actor.z, cloaked: actor.cloaked, moving: movingBeast}, contamination: contam.gauge, night: nightBeast,
               hits: mine.map(blow => blow.damage), canStand: (x, z) => { const [tx, tz] = tileAtV1(map, x, z); return isWalkableV1(map, tx, tz) && kindAtV1(map, tx, tz) !== "water"; }}, dt);
-            if (out.hunterDamage > 0 && living.deadFor <= 0) { living.health -= recordIslesDamageV1(damageLedger, "bete", receiveHunterHitV3(out.hunterDamage, "graybeast:" + beast.id), grayBeastRules.species); living.hurtAt = seconds; }
+            // Lot AR: the arena of a mission boss in a fight is closed to the beasts of the quarantine too.
+            if (qaBossArena) { const at = islesBossArenaKeepOutV1(qaBossArena, beast, out.state, dt); if (at.x !== out.state.x || at.z !== out.state.z) out.state = {...out.state, x: at.x, z: at.z}; }
+            if (out.hunterDamage > 0 && living.deadFor <= 0 && !islesBossArenaInsideV1(qaBossArena, actor)) { living.health -= recordIslesDamageV1(damageLedger, "bete", receiveHunterHitV3(out.hunterDamage, "graybeast:" + beast.id), grayBeastRules.species); living.hurtAt = seconds; }
             for (const event of out.events) {
               if (event.type === "mode" && event.text) note(event.text);
               else if (event.type === "rage") note(event.text);
@@ -6111,6 +6128,16 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
         // ISLES-LOT-AE (QA only, read-only): what the level-design grid reads where the hunter stands, and its points.
+        bossArena: () => qaBossArena ? {...qaBossArena} : null,
+        /** QA (lot AR recipe): a living ordinary beast of the world (of `species` when given, else the first one) put at (x, z), its home there and its goal at (goalX, goalZ) (default: there); its id, or null when none fits. */
+        arenaProbe: (x: number, z: number, species?: string, goalX = x, goalZ = z) => {
+          if (!living) return null;
+          const pool = living.fauna.animals.filter(a => !a.dead && !a.flies && !a.waterOnly && !a.id.startsWith("leg:"));
+          const beast = species ? pool.find(a => a.species === species) : pool[0];
+          if (!beast) return null;
+          living.fauna = {...living.fauna, animals: living.fauna.animals.map(a => a === beast ? {...a, x, z, homeX: x, homeZ: z, goalX, goalZ} : a)};
+          return {id: beast.id, species: beast.species};
+        },
         training: () => trainer && match ? {...trainer.view(match), time: match.time, outcome: match.outcome, health: match.yautja.health, cloaked: match.yautja.actor.cloaked, faults: match.city?.faults ?? 0,
           humans: match.humans.map(h => ({id: h.id, status: h.status, armed: h.armed, health: h.health, x: h.x, z: h.z}))} : null,
         grille: () => grille && {...grille.etat(), ligne: grille.ligne(maskWorn, seconds, grilleVaisseau(worldClock.worldSeconds(seconds))), lecture: grille.lecture() ?? null, points: grille.points},

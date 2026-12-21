@@ -13,5 +13,16 @@
   "jeune-sang": {"name": "Jeune-sang", "senseMeters": 22, "reactionSeconds": 1.8, "cloak": true, "uncloakMeters": 16, "mastFirst": true, "packMax": 99, "packMeters": 12, "patienceSeconds": 0, "duelAbove": 0, "plasma": false, "plasmaMinMeters": 8, "retreatBelow": 0, "retreatSeconds": 0, "retreatAgainSeconds": 60, "trophy": true, "trophyClearMeters": 14, "duel": true, "selfDestruct": false},
   "chasseur": {"name": "Chasseur", "senseMeters": 40, "reactionSeconds": 0.6, "cloak": true, "uncloakMeters": 5.2, "mastFirst": false, "packMax": 1, "packMeters": 12, "patienceSeconds": 60, "duelAbove": 0.5, "plasma": true, "plasmaMinMeters": 8, "retreatBelow": 0.3, "retreatSeconds": 10, "retreatAgainSeconds": 45, "trophy": true, "trophyClearMeters": 12, "duel": true, "selfDestruct": false},
   "ancien": {"name": "Ancien", "senseMeters": 70, "reactionSeconds": 0.25, "cloak": true, "uncloakMeters": 5.2, "mastFirst": false, "packMax": 0, "packMeters": 14, "patienceSeconds": 120, "duelAbove": 0.9, "plasma": true, "plasmaMinMeters": 6, "retreatBelow": 0.45, "retreatSeconds": 14, "retreatAgainSeconds": 30, "trophy": true, "trophyClearMeters": 18, "duel": true, "selfDestruct": true}
+ },
+ "match": {
+  "note": "Lot AR (Story ISLES-LOT-AR ; reverseTrainingMatchRulesV1, reverseTrainingMatchLevelV1 ; docs/campagne/ISLES_LOT_AR_ARENE_ENTRAINEMENT_20261221.md, § 2). Valeurs d'une partie d'entraînement seulement : islesReverseHuntV1.json, partagé avec le multijoueur, n'est pas touché. Mesure d'avant (lot AK, navigateur) : 42, 77 et 324 s pour 900 s annoncées. Durée d'une partie ≈ min(T_fuite, T_chute du chasseur, T_chute de l'équipe, 900 s). Trois leviers : `damageToHunter` (facteur sur tout dégât reçu par le chasseur : armes des rôles, pistolet à terre, piège, duel, bêtes) et `damageToHumans` (facteur sur la lame et le plasma) allongent chaque combat d'environ 1/facteur ; `levels.*.restSeconds` (rythme : après chaque humain tombé, il rompt le contact ce temps, prend le trophée si la place est libre, puis refait le tour des repères) espace les combats ; `arrivalSeconds` (appel → atterrissage de l'hydravion, 120 s partagés) place l'atterrissage vers 700–740 s, au début du « Dernier carré » (phases.lastStand 720 s, MODE_THE_ISLES § 13.3) : sans lui, une équipe que le chasseur laisse respirer s'enfuit vers 210–260 s (mesuré, chasseur passif). Le chasseur d'entraînement garde la vie du moteur (yautja.health), pas celle de l'armure du joueur qui regarde. Valeurs de départ, à valider en jeu.",
+  "damageToHunter": 0.12,
+  "damageToHumans": 0.35,
+  "arrivalSeconds": 600,
+  "levels": {
+   "jeune-sang": {"restSeconds": 120},
+   "chasseur": {"restSeconds": 150},
+   "ancien": {"restSeconds": 180}
+  }
  }
 }
