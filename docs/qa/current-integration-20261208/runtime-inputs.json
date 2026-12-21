@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 9340,
-  "bytes": 3621471923,
+  "bytes": 3621479992,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -25,8 +25,8 @@
     },
     {
       "path": ".github/workflows/audit-v94.yml",
-      "bytes": 123924,
-      "sha256": "83d88a375188cf4ffea3bcf40a56b70fbb02d87da70dda12c2292cabc589b8ab"
+      "bytes": 123952,
+      "sha256": "b21ec1b7687bb4fa83e4b136b3d7e594f927ca3778f70602937a2302816d2578"
     },
     {
       "path": ".github/workflows/badlands-prime-20261209.yml",
@@ -24340,8 +24340,8 @@
     },
     {
       "path": "next.config.ts",
-      "bytes": 1775,
-      "sha256": "be5bc895f6c2a839dbf502cdcc8741fbf23236ab65b06dfba9183105791b7b88"
+      "bytes": 2041,
+      "sha256": "302dd9c5eb1a3b09f3ecdbe779f18dffd86f40806cd785de03252a15684fc75f"
     },
     {
       "path": "package-lock.json",
@@ -39910,8 +39910,8 @@
     },
     {
       "path": "scripts/build-production-v94.mjs",
-      "bytes": 13237,
-      "sha256": "23b2cf2c8a3bf2db56b848a869d6e4add61da9432a16e9fbec38fdb7d9ffce5a"
+      "bytes": 16111,
+      "sha256": "567e200c2f657bba47536759a35b225902cf68279c95b6e8ece8d735306a715f"
     },
     {
       "path": "scripts/build-runtime-public-inputs-v112.mjs",
@@ -45965,8 +45965,8 @@
     },
     {
       "path": "tests/production-pipeline-v94.test.mjs",
-      "bytes": 28502,
-      "sha256": "07539f352ce2899bc97885ee3b4641d6fb988505b639d230d38ffe8ecbff9db4"
+      "bytes": 33403,
+      "sha256": "7b34f848661f41b12ec9e904201e4825dc79b639b55670050cc4399dc8e470c3"
     },
     {
       "path": "tests/quatza-rij.test.mjs",
