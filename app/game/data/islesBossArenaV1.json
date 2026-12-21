@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "story": "ISLES-LOT-AR",
+ "note": "Lot AR des Îles (islesBossArenaV1.ts ; docs/campagne/ISLES_LOT_AR_ARENE_ENTRAINEMENT_20261221.md, § 1). Décision du propriétaire : tant qu'un boss de mission (champ `mission` de sa définition : I-MP-07 Kost, I-MP-08 Hale, I-GH-06 Mara…) combat ou attend son choix final (`statuses`), aucune bête n'entre dans son arène ni n'y attaque le chasseur. L'arène n'a pas de valeur propre : c'est un disque centré sur l'origine du boss (`origin`), de rayon laisse (`leash`, le boss ne s'en éloigne jamais) + la plus longue portée de ses attaques (le chasseur que le boss peut toucher se tient au plus là). Kost : 26 + 35 = 61 m ; Hale : 150 + 55 = 205 m ; Mara : 40 m (aucune attaque écrite dans sa définition). Une bête déjà dans l'arène au début du combat en sort en marchant, droit vers le bord, au moins à `exitMetersPerSecond` (pas de téléportation) ; une bête dehors s'arrête au bord, `edgeMeters` à l'extérieur. Les valeurs des boss ne changent pas.",
+ "statuses": ["fighting", "awaitingChoice"],
+ "exitMetersPerSecond": 3,
+ "edgeMeters": 0.5
+}

@@ -15,7 +15,7 @@
 import hostJson from "../data/islesReverseTrainingHostV1.json";
 import livingJson from "../data/islesLivingWorldV1.json";
 import type {IslesMapV1} from "./islesMapV1";
-import {createReverseTrainingV1, REVERSE_TRAINING_RULES_V1, reverseTrainingDecideV1, reverseTrainingLevelV1, type ReverseTrainingIntentV1, type ReverseTrainingLevelV1,
+import {createReverseTrainingV1, REVERSE_TRAINING_RULES_V1, reverseTrainingDecideV1, reverseTrainingMatchLevelV1, type ReverseTrainingIntentV1, type ReverseTrainingLevelV1,
   type ReverseTrainingRulesV1} from "./islesReverseHuntTrainingV1";
 import {stepReverseHuntV1, type ReverseHuntInputV1, type ReverseHuntRulesV1, type ReverseHuntStateV1, type ReverseTuningV1} from "./islesReverseHuntV1";
 
@@ -104,7 +104,8 @@ export interface IslesReverseTrainingHostV1 {
 export function createIslesReverseTrainingHostV1(levelId: string | null | undefined, training: ReverseTrainingRulesV1 = REVERSE_TRAINING_RULES_V1,
   host: IslesReverseTrainingHostRulesV1 = ISLES_REVERSE_TRAINING_HOST_RULES_V1): IslesReverseTrainingHostV1 | null {
   if (!levelId) return null;
-  const id = training.levels[levelId] ? levelId : training.default, level = reverseTrainingLevelV1(id, training);
+  // Lot AR: the level with the pace of a training match (training.match.levels; absent: the level of the data, as before).
+  const id = training.levels[levelId] ? levelId : training.default, level = reverseTrainingMatchLevelV1(id, training);
   let memory = createReverseTrainingV1(), coups = 0, tirs = 0, retenus = 0;
   return {
     levelId: id, level, viewNotice: host.hud.view,

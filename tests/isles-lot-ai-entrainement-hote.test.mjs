@@ -47,14 +47,16 @@ test('lot AI · sans niveau, pas d’hôte : la Chasse inversée ordinaire ne ch
   assert.equal(R.createIslesReverseTrainingHostV1(''), null);
   const host = R.createIslesReverseTrainingHostV1('inconnu');
   assert.equal(host.levelId, TRAIN.default);
-  assert.equal(host.level, R.REVERSE_TRAINING_RULES_V1.levels[TRAIN.default]);
+  // Lot AR : l'hôte joue le niveau avec le rythme d'une partie d'entraînement (`match.levels`), le reste du niveau à l'identique.
+  assert.deepEqual(host.level, R.reverseTrainingMatchLevelV1(TRAIN.default));
+  assert.deepEqual({...host.level, restSeconds: undefined}, {...R.REVERSE_TRAINING_RULES_V1.levels[TRAIN.default], restSeconds: undefined});
   assert.equal(R.createIslesReverseTrainingHostV1('ancien').levelId, 'ancien');
 });
 
 test('lot AI · le pas de l’hôte joue le chasseur du lot AF et ignore les touches du joueur', () => {
   for (const id of LEVELS) {
     const viaHost = R.createReverseHuntV1(map, rules, T, SEED), direct = R.createReverseHuntV1(map, rules, T, SEED);
-    const host = R.createIslesReverseTrainingHostV1(id), level = R.reverseTrainingLevelV1(id);
+    const host = R.createIslesReverseTrainingHostV1(id), level = R.reverseTrainingMatchLevelV1(id); // lot AR : le niveau avec son rythme d'entraînement
     let memory = R.createReverseTrainingV1();
     for (let i = 0; i < 800; i++) {
       const returned = host.step(viaHost, WILD, map, rules, T, DT);
