@@ -1211,7 +1211,7 @@ jobs:
       - name: Lint changed game runtime
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/Mausoleum.tsx app/game/useHomeworldMotionAssetsV74.ts
           app/game/useNativeImageAssetsV94.ts app/game/useTrophyWorkshopRuntimeV94.ts
           app/game/TrainingDrill.tsx app/game/useTrainingDrillRuntimeV94.ts

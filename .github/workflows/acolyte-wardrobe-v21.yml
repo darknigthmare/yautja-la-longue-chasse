@@ -101,7 +101,7 @@ jobs:
           tests/companion-residence.test.mjs
       - name: ESLint modified wardrobe and panel
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionWardrobeV21.ts
           app/game/systems/companionArmorDyesV22.ts
           app/game/systems/companionArmorDetailsV23.ts

@@ -105,7 +105,7 @@ jobs:
             tests/hunter-morphology-v186.test.mjs
       - name: Lint modified V180-V186 modules
         run: |
-          npx eslint \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js \
             app/game/hunterCustomizationV180.ts \
             app/game/hunterOfficialVariantsV181.ts \
             app/game/hunterOfficialAdditionsV182.ts \

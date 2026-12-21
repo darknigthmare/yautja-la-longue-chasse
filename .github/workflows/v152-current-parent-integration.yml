@@ -50,7 +50,7 @@ jobs:
             tests/clan-war-production-v147.test.mjs \
             tests/clan-war-rts-web-lock-v152.test.mjs
       - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v152.json
-      - run: npx --no-install eslint app/game/ClanWarOperationsV115.tsx app/game/ClanWarPanelV85.tsx app/game/systems/clanWarProvenanceGateV152.ts app/game/systems/clanWarCouncilAuditV146.ts tests/clan-war-council-v146.test.mjs tests/clan-war-rts-web-lock-v152.test.mjs scripts/qa-clan-war-rts-two-tabs-v152.mjs
+      - run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx app/game/ClanWarPanelV85.tsx app/game/systems/clanWarProvenanceGateV152.ts app/game/systems/clanWarCouncilAuditV146.ts tests/clan-war-council-v146.test.mjs tests/clan-war-rts-web-lock-v152.test.mjs scripts/qa-clan-war-rts-two-tabs-v152.mjs
       - run: npx --no-install playwright-core install --with-deps chromium
       - name: V115 two-tab races, timers and stale reset
         run: |

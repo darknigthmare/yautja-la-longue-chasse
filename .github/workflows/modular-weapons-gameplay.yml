@@ -241,7 +241,7 @@ jobs:
         run: node scripts/build-produced-arsenal-previews.mjs --check
       - name: Lint the PHG continuation and campaign integration
         run: >-
-          node node_modules/eslint/bin/eslint.js
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js
           app/game/HuntCanvas.tsx app/game/GameClient.tsx
           app/game/HuntFieldAudioContextV275.tsx
           app/game/systems/huntWeaponEffectsV276.ts

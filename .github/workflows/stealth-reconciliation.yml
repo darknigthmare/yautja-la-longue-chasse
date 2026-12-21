@@ -58,7 +58,7 @@ jobs:
           "$RUNNER_TEMP/stealth-tracker-venv/bin/python" -m unittest tests/test_stealth_contact_tracker.py
       - name: Lint changed files
         run: |
-          npx --no-install eslint app/game/ClanWarOperationsV115.tsx \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx \
             app/game/systems/clanWarOperationsV115.ts \
             app/game/systems/clanWarStealthReinforcementV144.ts \
             app/game/systems/clanWarStealthGuardPlacement.ts \

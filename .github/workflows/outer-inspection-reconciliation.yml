@@ -53,7 +53,7 @@ jobs:
       - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v152.json
       - name: Lint changed code
         run: |
-          npx --no-install eslint app/game/ClanWarOperationsV115.tsx \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx \
             app/game/systems/clanWarOperationsV115.ts \
             app/game/systems/clanWarOuterInspectionV144.ts \
             app/game/systems/clanWarOuterRerouteV144.ts \

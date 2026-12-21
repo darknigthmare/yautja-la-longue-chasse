@@ -325,7 +325,7 @@ jobs:
         run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/spaceRoutesV159.ts
           app/game/systems/spaceTravelBoardingV1.ts
           app/game/systems/spaceRouteHullR1C.ts

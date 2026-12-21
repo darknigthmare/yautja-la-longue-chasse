@@ -61,7 +61,7 @@
         },
         {
           "name": "Scoped radio static checks",
-          "run": "npx eslint --max-warnings=0 app/game/systems/huntContactRadioV1.ts tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs\nnpx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck app/game/systems/huntContactRadioV1.ts"
+          "run": "node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/huntContactRadioV1.ts tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs\nnpx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck app/game/systems/huntContactRadioV1.ts"
         },
         {
           "name": "Mounted production HuntCanvas radio and native checkpoint",

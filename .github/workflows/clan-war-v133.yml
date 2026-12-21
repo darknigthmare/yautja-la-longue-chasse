@@ -73,7 +73,7 @@ jobs:
         run: npx --no-install tsc --noEmit --project tsconfig.clan-war-v133.json
       - name: ESLint new prototype and tests
         if: always()
-        run: npx --no-install eslint app/game/systems/clanWarRtsSquadsV133.ts app/game/ClanWarRtsSquadsV133.tsx tests/clan-war-rts-squads-v133.test.mjs tests/clan-war-rts-rally-v134.test.mjs tests/clan-war-production-v134.test.mjs
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/systems/clanWarRtsSquadsV133.ts app/game/ClanWarRtsSquadsV133.tsx tests/clan-war-rts-squads-v133.test.mjs tests/clan-war-rts-rally-v134.test.mjs tests/clan-war-production-v134.test.mjs
       - name: Assert Bible V6 navigation is wired without overwriting V129
         if: always()
         run: |

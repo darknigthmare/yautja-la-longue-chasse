@@ -54,7 +54,7 @@ jobs:
       - name: TypeScript check
         run: npx --no-install tsc --noEmit --project tsconfig.clan-war-v128.json
       - name: Strict lint
-        run: npx --no-install eslint app/game/systems/clanWarSourceMapsV128.ts app/game/ClanWarSourceMapStudyV128.tsx tests/clan-war-source-maps-v128.test.mjs tests/clan-war-w3-bots-v128.test.mjs scripts/export-clan-war-source-maps-v128.mjs
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/systems/clanWarSourceMapsV128.ts app/game/ClanWarSourceMapStudyV128.tsx tests/clan-war-source-maps-v128.test.mjs tests/clan-war-w3-bots-v128.test.mjs scripts/export-clan-war-source-maps-v128.mjs
       - name: Smoke build V128 React panel
         run: |
           node --input-type=module <<'EOF'

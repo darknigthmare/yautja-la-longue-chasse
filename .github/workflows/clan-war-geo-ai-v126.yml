@@ -63,7 +63,7 @@ jobs:
       - name: TypeScript 126
         run: npx --no-install tsc --noEmit --project tsconfig.clan-war-v126.json
       - name: Lint source and UI
-        run: npx --no-install eslint app/game/systems/clanWarEarthV126.ts app/game/systems/clanWarWorldClimateV126.ts app/game/systems/clanWarEnemyProfilesV126.ts app/game/systems/clanWarMultiplayerV126.ts app/game/EarthPlanetMapV126.tsx app/game/ClanWarGeoAiV126.tsx tests/clan-war-geo-ai-multiplayer-v126.test.mjs scripts/export-clan-war-geo-v126.mjs
+        run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/systems/clanWarEarthV126.ts app/game/systems/clanWarWorldClimateV126.ts app/game/systems/clanWarEnemyProfilesV126.ts app/game/systems/clanWarMultiplayerV126.ts app/game/EarthPlanetMapV126.tsx app/game/ClanWarGeoAiV126.tsx tests/clan-war-geo-ai-multiplayer-v126.test.mjs scripts/export-clan-war-geo-v126.mjs
       - name: Smoke-bundle client views and geographic geometry
         run: |
           node --input-type=module <<'EOF'

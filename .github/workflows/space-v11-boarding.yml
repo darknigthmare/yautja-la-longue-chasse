@@ -101,7 +101,7 @@ jobs:
         run: npm run typecheck
       - name: Lint physical boarding, ship pressure, crew and V12 handoff
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/shipEscapeDeckV11.ts
           app/game/systems/shipBoardingContinuityV12.ts
           app/game/systems/shipEscapeBulkheadVisionV13.ts
