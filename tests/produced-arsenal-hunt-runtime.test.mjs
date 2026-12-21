@@ -57,6 +57,8 @@ const bundle = await build({
     export { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
       applyHuntFieldGadgetEventsV1 } from "./app/game/huntFieldGadgetBridgeV1.ts";
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
+    export { casterMountSideV1 } from "./app/game/hunterAssembliesV188.ts";
+    export { huntCasterReadyV1, pulseHuntCasterMotionV1, stepHuntCasterMotionV1 } from "./app/game/systems/huntCasterMotionV1.ts";
     export * from "./app/game/systems/huntMeleeCombat.ts";
     export { resolvePlatformMotion } from "./app/game/systems/platformCollision.ts";
     export { multiplyAffine, relativeBoneMatrix, solveHunterRig, HUNTER_RIG_CANVAS } from "./app/game/hunterRig.ts";

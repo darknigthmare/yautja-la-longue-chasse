@@ -61,6 +61,7 @@ const bundle = await build({
     export { hunterDreadAdornmentLayersV264, drawHunterDreadAdornmentV264 } from "./app/game/hunterDreadAdornmentsV264.ts";
     export { hunterWeaponIsCarried } from "./app/game/systems/huntSystems.ts";
     export { clanLeaderShoulderMountV265 } from "./app/game/hunterClanLeaderTentacleV265.ts";
+    export { casterMountSideV1 } from "./app/game/hunterAssembliesV188.ts";
     export * from "./app/game/playerProstheticsVisualV1.ts";
     export * from "./app/game/systems/biomaskLifecycleV1.ts";
     export * from "./app/game/biomaskPresentationV1.ts";
