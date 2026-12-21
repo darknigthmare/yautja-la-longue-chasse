@@ -56,7 +56,7 @@ jobs:
             tests/clan-war-operations-v115.test.mjs \
             tests/clan-war-due-events-v151.test.mjs
       - name: Typecheck real V146 game types
-        run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v146.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v146.json
       - name: Lint integrated gameplay
         run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx app/game/systems/clanWarOperationsV115.ts tests/clan-war-due-events-v151.test.mjs tests/clan-war-stealth-last-contact.test.mjs tests/clan-war-integrated-last-contact-v150.test.mjs
       - name: Validate integrated workbook format and sheet count

@@ -58,7 +58,7 @@ jobs:
             tests/clan-war-council-v146.test.mjs \
             tests/clan-war-source-consolidation-v147.test.mjs
       - name: Typecheck integrated V147 modules
-        run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v147.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v147.json
       - name: Lint integrated gameplay and browser tools
         run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx tests/clan-war-v115-multitab-v151.test.mjs scripts/qa-clan-war-v115-multitab-v151.mjs tests/browser/clan-war-v151-four-modes.fixture.tsx
       - name: Install Chromium

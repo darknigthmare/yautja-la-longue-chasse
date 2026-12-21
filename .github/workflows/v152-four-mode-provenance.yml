@@ -66,7 +66,7 @@ jobs:
             tests/clan-war-provenance-gate-v152.test.mjs \
             tests/clan-war-production-v152.test.mjs
       - name: Typecheck V152 provenance and existing V151 modules
-        run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v152.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v152.json
       - name: Lint integrated gameplay and browser tools
         run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx app/game/ClanWarPanelV85.tsx app/game/systems/clanWarProvenanceGateV152.ts tests/clan-war-provenance-gate-v152.test.mjs tests/clan-war-production-v152.test.mjs tests/clan-war-v115-multitab-v151.test.mjs scripts/qa-clan-war-v115-multitab-v151.mjs tests/browser/clan-war-v151-four-modes.fixture.tsx scripts/qa-clan-provenance-v152-browser.mjs tests/browser/clan-war-provenance-v152.fixture.tsx
       - name: Install Chromium

@@ -54,7 +54,7 @@ jobs:
       - name: Validate 1200 unique V120 mission briefs
         run: node --test --test-reporter=spec tests/clan-war-variants-v120.test.mjs
       - name: TypeScript narrow check for atlas and UI
-        run: npx --no-install tsc --noEmit --project tsconfig.clan-war-variants-v120.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --project tsconfig.clan-war-variants-v120.json
       - name: Lint authored atlas, UI and export script
         run: node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/systems/clanWarVariantAtlasV120.ts app/game/ClanWarVariantAtlasV120.tsx tests/clan-war-variants-v120.test.mjs scripts/export-clan-war-variants-v120.mjs
       - name: Export checked Excel-compatible mission register

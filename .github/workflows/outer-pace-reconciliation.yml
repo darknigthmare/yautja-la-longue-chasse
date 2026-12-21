@@ -39,7 +39,7 @@ jobs:
             tests/clan-war-four-modes-v{137,138,139,140,141,142,143,144,145}.test.mjs \
             tests/clan-war-outer-pace-reconcile.test.mjs \
             tests/clan-war-council-v146.test.mjs
-      - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v146.json
+      - run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v146.json
       - name: Lint changed source
         run: |
           node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx \
