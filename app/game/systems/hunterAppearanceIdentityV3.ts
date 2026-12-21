@@ -110,6 +110,12 @@ const VISUAL_FIELDS = {
   effectsV267: true,
   marksV146: true,
   skinPatternIdV146: true,
+  // Main's later body pieces (knee guards, clan-leader tentacle mounts and
+  // tusks) are drawn on the hunter, so they belong to the shared identity.
+  kneeGuardsV259: true,
+  clanLeaderTentacleMountV264: true,
+  clanLeaderTentacleMountV265: true,
+  faceTusksIdV264: true,
 } as const satisfies Record<keyof HunterAppearance, boolean>;
 
 export interface HunterAppearanceVisualOptionsV3 {
