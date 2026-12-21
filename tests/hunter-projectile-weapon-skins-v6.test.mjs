@@ -20,6 +20,7 @@ await build({
     'export * from "./app/game/hunterWeaponSkinsV5.ts";',
     'export { normalizeHunterChromaticsV113 } from "./app/game/hunterChromaticsV113.ts";',
     'export * from "./app/game/modularWeapons.ts";',
+    'export * from "./app/game/systems/phgCrossboltV282.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },
   bundle: true, format: "esm", platform: "node", target: "es2022", outfile, logLevel: "silent",
 });
