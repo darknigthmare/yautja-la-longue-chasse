@@ -101,6 +101,27 @@ export function nextOldSpaceCapV94(memory) {
   return effective>=12288?6144:4096;
 }
 
+/** The old-space cap of the stand-alone TypeScript check, which runs after `next build` has exited.
+ * Next's own checker is a child of the Next process and inherits its NODE_OPTIONS cap (4096 MiB in an
+ * 8 GiB container), which the type graph exceeds; alone in the container it can use 6144 MiB.
+ * Effective memory as in nextOldSpaceCapV94. Below 7680 MiB the inherited environment is kept (null).
+ * @param {{totalMemoryMiB?:number,constrainedMemoryMiB?:number}|null|undefined} memory a record of probeProductionMemoryV94
+ * @returns {number|null} */
+export function typecheckOldSpaceCapV94(memory) {
+  const total=Number(memory?.totalMemoryMiB),constrained=Number(memory?.constrainedMemoryMiB);
+  const totalMiB=Number.isFinite(total)&&total>0?total:0;
+  const effective=Number.isFinite(constrained)&&constrained>0&&constrained<totalMiB?constrained:totalMiB;
+  return effective>=7680?6144:null;
+}
+
+/** NODE_OPTIONS of the TypeScript step: the parent's options without memory flags, plus the cap.
+ * The parent environment is returned unchanged when no cap applies or NODE_OPTIONS cannot be parsed. */
+export function typecheckEnvV94(env,memory) {
+  const cap=typecheckOldSpaceCapV94(memory),partition=partitionMemoryOptionsV94(env.NODE_OPTIONS);
+  if(cap===null||partition===null)return {env,policy:cap===null?'inherited-environment':'node-options-unparsed'};
+  return {env:{...env,NODE_OPTIONS:[partition.retainedOptions,`--max-old-space-size=${cap}`].filter(Boolean).join(' ')},policy:`typecheck-old-space-${cap}`};
+}
+
 function nextMemoryV94(env,execArgv,probeMemory) {
   // Probe explicit CLI memory flags as well as NODE_OPTIONS. Other parent CLI
   // flags (for example the test runner's --test) must not enter the Next CLI.
@@ -167,6 +188,13 @@ function nextMemoryV94(env,execArgv,probeMemory) {
   if(!baseline)diagnostic.policy=explicit?'explicit-memory-options-preserved-probe-unavailable':'native-default-preserved-probe-unavailable';
   return {env,execArgv:memoryArgs,diagnostic};
 }
+function typescriptExecutable(root) {
+  const manifestPath = require.resolve('typescript/package.json', {paths:[root]});
+  const manifest = JSON.parse(readFileSync(manifestPath,'utf8'));
+  const bin = typeof manifest.bin === 'string' ? manifest.bin : manifest.bin?.tsc;
+  if (typeof bin !== 'string' || !bin) throw new Error('Le compilateur TypeScript installé est introuvable. Exécute npm ci.');
+  return resolve(dirname(manifestPath),bin);
+}
 function nextExecutable(root) {
   const manifestPath = require.resolve('next/package.json', {paths:[root]});
   const manifest = JSON.parse(readFileSync(manifestPath,'utf8'));
@@ -174,21 +202,27 @@ function nextExecutable(root) {
   if (typeof bin !== 'string' || !bin) throw new Error('Le binaire Next.js installé est introuvable. Exécute npm ci.');
   return resolve(dirname(manifestPath),bin);
 }
-export function productionBuildStepsV94(root, nextCli) {
+/** Ordered production steps. `next build` skips its in-process type check only through
+ * YAUTJA_TYPECHECK_V94 (next.config.ts); the same `tsc` check then runs as its own blocking step. */
+export function productionBuildStepsV94(root, nextCli, tscCli=resolve(root,'node_modules/typescript/bin/tsc')) {
   return [
     ['native-git', [resolve(root,'scripts/ensure-self-contained-git-v89.mjs')]],
     ['dlc', [resolve(root,'scripts/prepare-installed-dlc.mjs')]],
     ['audio', [resolve(root,'scripts/build-audio-manifest.mjs')]],
     ['pit-dlc', [resolve(root,'scripts/prepare-pit-dlc-web.mjs')]],
     ['next', [nextCli,'build','--webpack']],
+    ['typegen', [nextCli,'typegen']],
+    // The arguments of Next 16.3.5's CLI checker (runTypeCheckCli), with the same tsconfig.
+    ['typecheck', [tscCli,'--project','tsconfig.json','--noEmit','--declarationMap','false','--emitDeclarationOnly','false']],
     ['pit-css', [resolve(root,'scripts/verify-pit-built-css-v61.mjs')]],
     ['native-origin', [resolve(root,'scripts/vercel-native-origin-v89.mjs')]],
     ['static-output', [resolve(root,'scripts/compact-vercel-static-v87.mjs')]],
   ].map(([id,args]) => ({id,command:process.execPath,args}));
 }
-export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,log=console.log,env=process.env,
+export function runProductionBuildV94({root=projectRoot,nextCli,tscCli,spawn=spawnSync,log=console.log,env=process.env,
   execArgv=process.execArgv,probeMemory=probeProductionMemoryV94}={}) {
-  for(const step of productionBuildStepsV94(root,nextCli ?? nextExecutable(root))) {
+  let measuredMemory=null;
+  for(const step of productionBuildStepsV94(root,nextCli ?? nextExecutable(root),tscCli ?? (nextCli?undefined:typescriptExecutable(root)))) {
     log(`[production] ${step.id}`);
     // Next 16.3.5 reads this base module-task limit without replacing its build
     // worker. Base 1 timed out remotely; try two tasks on the two-core runner,
@@ -199,7 +233,8 @@ export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,
       const nativePool=nextNativePoolV94(env.UV_THREADPOOL_SIZE);
       const rayonPool=nextRayonPoolV94(env.RAYON_NUM_THREADS);
       const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value,UV_THREADPOOL_SIZE:nativePool.value,RAYON_NUM_THREADS:rayonPool.value},execArgv,probeMemory);
-      stepEnv=memory.env;stepArgs=[...memory.execArgv,...step.args];
+      stepEnv={...memory.env,YAUTJA_TYPECHECK_V94:'separate-step'};stepArgs=[...memory.execArgv,...step.args];
+      measuredMemory=memory.diagnostic.baseline;
       log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM} (${parallelism.policy})`);
       log(`[production] Pool natif Node/SWC : ${stepEnv.UV_THREADPOOL_SIZE} (${nativePool.policy})`);
       log(`[production] Threads Rayon SWC/Tailwind : ${stepEnv.RAYON_NUM_THREADS} (${rayonPool.policy})`);
@@ -208,6 +243,11 @@ export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,
         log('[production] Impossible de confirmer le budget mémoire transmis au Worker Next.');
         return {ok:false,step:step.id,exitCode:1};
       }
+    }
+    if(step.id==='typecheck') {
+      const typecheck=typecheckEnvV94(env,measuredMemory);
+      stepEnv=typecheck.env;
+      log(`[production] Mémoire de la vérification TypeScript : ${typecheck.policy}`);
     }
     const result=spawn(step.command,stepArgs,{cwd:root,stdio:'inherit',shell:false,env:stepEnv});
     if(result.error || result.signal || result.status !== 0) {

@@ -436,6 +436,7 @@ jobs:
             /package-lock.json
             /vercel.json
             /.vercelignore
+            /next.config.ts
             /app/game/Mausoleum.tsx
             /app/game/GameVersionBadge.*
             /app/game/buildInfo.ts
