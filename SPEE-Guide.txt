@@ -1,4 +1,4 @@
-SPEE 14 · Les pistes de Féraar
+SPEE 15 · Horizons
 
 Démarrage
 Ouvre SPEE.html dans un navigateur récent avec WebGL 2, IndexedDB et Web Crypto. Le fichier inclut les cartes et fonctionne sans téléchargement supplémentaire. Si le navigateur refuse l’enregistrement local, lance la commande suivante depuis le dossier contenant le jeu puis ouvre http://127.0.0.1:8000/SPEE.html
@@ -7,10 +7,20 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 La sauvegarde dépend de l’adresse du jeu et du profil du navigateur. Avant de changer de dossier ou de navigateur, exporte ta partie depuis la pause. Pour retrouver une expédition précédente, importe le fichier JSON. Les parties locales v1 à v5 sont acceptées après vérification. Les importations se font dans des copies au format v6. Les quartiers ajoutés par + OSM doivent être réinstallés avant de reprendre une mission qui en dépend.
 
-Nouveautés du chapitre 14
+Chapitre 15 · Horizons
+
+La Terre est protégée. Toutes les commandes de creusement concernent les autres mondes solides. Les anciennes cuvettes terrestres enregistrées avec le chapitre 14 restent visibles.
+
+1. En vol planétaire terrestre, P ouvre la carte des 16 repères. Dans la pause, Photos aériennes donne accès aux orthophotos XYZ du joueur. Relief local lit les HGT et les PNG Terrarium. Le fond mondial de la NASA fonctionne hors ligne. Les téléchargements EOX, Mapzen et OpenFreeMap sont facultatifs. Les relevés réels détaillés dépendent des régions disponibles.
+2. Pour observer une migration, choisis Finnmark ou Yukon Flats. Les autres couloirs traversent la Bohême, la Tarentaise et le Dornod. Le calendrier du jeu règle les déplacements. À pied, garde tes distances et examine les traces avec L. L’atlas autonome montre deux issues possibles d’une poursuite en Alaska.
+3. Sur les 29 autres mondes solides du système solaire, descends à pied loin de la navette et du point de retour. N creuse une fosse. J ouvre une galerie, puis la prolonge à moins de 5 m du front. N ou J déblaye les gravats. B permet de faire demi-tour.
+4. Sur Féraar, ouvre le bilan Faune. G fore à la surface et dérange les animaux. B ouvre une rampe puis prolonge la galerie à moins de 3 m du front. Aux tronçons 3 et 5, approche des gravats puis utilise G. Recule pour rejoindre la coque. Chaque galerie est droite et limitée à 54 m avec la rampe. La simulation animale mémorise huit régions, jusqu’à 384 animaux.
+5. Pour ajuster les nuages et la houle, ouvre Affichage et performances. Économie, Adaptatif et Haute définition ajustent le coût de la traversée. Les vagues sont visuelles. Les mesures sur carte graphique physique restent à effectuer.
+
+Itinéraire du chapitre 14
 
 1. Dans le Registre terrestre, ouvre le site 01 et engage T-CT-01A. À pied, suis la flèche. L examine le premier indice puis T et L permettent de lire la trace suivante en thermique. En cas de crue, reviens vers le sec ou gagne le refuge. R guide vers la coque, E permet de remonter. Les contrats et les qualifications restent propres au SPEE.
-2. En exploration terrestre libre, loin de la côte, des installations et de la coque, N à pied creuse à 6 m au prix de 8 unités de charge. Le survol garde jusqu’à 48 emplacements. Remplacer son signet remplace ces traces. En pause terrestre, ouvre Affichage et performances pour afficher la cadence, le niveau de détail et le mode de sélection.
+2. Sur Terre, le creusement est désactivé. En pause, ouvre Affichage et performances pour afficher les compteurs.
 3. Depuis Vaisseau-mère, Y ouvre les routes. Saisis C0DE-2A7B-104F, clique sur Ouvrir puis engage le transit. J inverse un transit en cours. Les 18 systèmes du registre et les 2⁴⁸ adresses utilisent des distances locales métriques et des durées de saut comprimées.
 4. À l’arrivée, E prend le quai du relais. I ouvre la station. Rejoins le comptoir à pied ou clique sur sa destination. E ouvre le terminal. Cède deux unités de fer, X ferme le panneau. Demande une caisse au fret, attends le chariot, puis retire-la. H guide vers la cabine, E permet de remonter, un autre E de quitter le quai.
 5. Sélectionne Féraar 104F I, presse J et attends la fin du saut. N engage l’approche et stabilise à 16 m du sol. Espace et C rendent le pilotage vertical. Sous 40 m, E pose la navette. Un autre E fait sortir. G à pied creuse à 5 m par paliers jusqu’à 6 m de profondeur. Le journal conserve jusqu’à 128 excavations.
@@ -23,7 +33,7 @@ Nouveautés du chapitre 13
 3. En vol, Y ouvre aussi la galaxie. Essaie Nivalis, E pour prendre le quai, accepte une commande et sors avec E. Choisis Nivalis-K, J pour le saut et L pour le relevé. Reviens au quai pour remettre ton rapport. K retourne au Soleil.
 4. En navette, survole la Lune et Mars sur les altitudes LOLA et MOLA. Près du vaisseau-mère, U affiche le couloir de retour. R pointe le nez. Pilote avec ZQSD ou WASD et freine avec X. Les bras du berceau prennent le relais à 3,25 m.
 5. U ouvre l’atelier sur Terre et au hangar. Construis un poste, le vestibule puis les ailes. Depuis la pause générale, Expédition complète exporte la mission, le matériel, les bases et le Registre. Au retour, vérifie le résumé avant de remplacer le terrain partagé.
-6. La bible illustrée comporte 80 fiches et sept profils interactifs. SPEE-14-suivi.xlsx distingue les 20 reconnaissances des 59 lignes de contrats de campagne et des 28 annexes.
+6. La bible illustrée comporte 87 fiches et sept profils interactifs. SPEE-15-suivi.xlsx distingue les 20 reconnaissances des 59 lignes de contrats de campagne et des 28 annexes.
 
 Première traversée libre
 1. Ouvre Vaisseau-mère. Sélectionne Lune et appuie sur J. Le système vérifie les obstacles et engage la charge au départ. Tu peux modifier le cap, appuyer de nouveau sur J pour couper le saut ou sur X pour freiner.
@@ -130,7 +140,7 @@ Commandes
 ZQSD ou WASD pour marcher, Maj pour courir, flèches ou glisser pour regarder, V pour la vue, Espace pour sauter, T pour la vision thermique, M pour le masque sur Terre et G pour le camouflage. En vol, Espace monte, C descend, R rejoint l’aire de pose. X interrompt une approche. Échap affiche les commandes manette et les sauvegardes. La combinaison garde le masque scellé hors Terre. Quand la réserve EVA est épuisée, rejoins le point de retour ou demande une extraction.
 
 Fichiers joints
-La bible illustrée SPEE-Bible.html contient le nouveau chapitre avec sept coupes de terrain interactives et 80 fiches, accessibles hors connexion. Larvotto.geojson regroupe les deux balises superposées, les trois étapes et l’axe du pont. Les hauteurs relatives sont des propriétés de jeu. Riviera.geojson contient les trois parcours et les six points de jeu pour les comparer dans QGIS. Les tracés sont dérivés de données © OpenStreetMap contributors du 5 mars 2016, sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Ils servent à l’étude du jeu et ne conviennent pas à la navigation réelle.
+La bible illustrée SPEE-Bible.html contient le nouveau chapitre avec sept coupes de terrain interactives et 87 fiches, accessibles hors connexion. Larvotto.geojson regroupe les deux balises superposées, les trois étapes et l’axe du pont. Les hauteurs relatives sont des propriétés de jeu. Riviera.geojson contient les trois parcours et les six points de jeu pour les comparer dans QGIS. Les tracés sont dérivés de données © OpenStreetMap contributors du 5 mars 2016, sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Ils servent à l’étude du jeu et ne conviennent pas à la navigation réelle.
 
 Cartes et limites
 Les distances suivent l’ellipsoïde WGS84. La grille NOAA couvre toute la Terre à 5 minutes d’arc. Natural Earth au 1:10 000 000 fournit les côtes, les grands lacs et des axes de rivière. Sur 1 346 plans d’eau, 118 niveaux disposent d’une référence documentée. Les autres sont estimés. Les largeurs fluviales sont simulées et certaines embouchures restent disjointes. La Riviera et Vaduz incluent des grilles régionales plus fines. Les autres données HGT facultatives s’ajoutent avant la compilation. Les crédits sont accessibles dans la pause et la bible.
