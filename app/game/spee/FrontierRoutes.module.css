@@ -1,0 +1,59 @@
+.frontier {
+  padding:4px 8px 14px;
+  margin-bottom:12px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+.frontier .field {
+  display:block;
+  color:var(--mint);
+  font-size:11px;
+  line-height:1.55;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.field input {
+  display:block;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  background:#030f18;
+  border:1px solid #47787f;
+  border-radius:3px;
+  color:#ffe1a3;
+  font:500 clamp(13px,1.3vw,16px)/1.4 ui-monospace,monospace;
+  letter-spacing:.04em;
+  padding:9px 7px;
+  margin:6px 0;
+  user-select:text;
+}
+.field input[aria-invalid=true] {border-color:#ff9979}
+.frontier :is(button,input,summary):focus-visible {outline:2px solid #cafff1;outline-offset:1px}
+.tools {display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px}
+.frontier .tools button[type],.frontier button.route[type] {
+  display:flex;
+  justify-content:center;
+  text-align:center;
+  border:1px solid var(--line);
+  background:#11323e;
+  padding:6px 3px;
+  font-size:12px;
+  min-height:36px;
+}
+.frontier .tools button[data-frontier-open] {background:var(--mint);color:#082223;font-weight:700}
+.frontier button.route[type] {
+  margin-top:4px;
+  background:transparent;
+  font:500 12px ui-monospace,monospace;
+  color:#deecf0;
+}
+.frontier .tools button[type]:enabled:hover,.frontier button.route[type]:hover,.frontier button.route[aria-pressed=true] {
+  border-color:var(--mint);
+  background:#20534e;
+  color:#eafff8;
+}
+.frontier summary {cursor:pointer;color:#c2d8e2;line-height:2.6}
+.status:not(:empty),.job {padding:8px 0 2px;color:#ffd495;line-height:1.5}
+@media (max-width:640px) and (orientation:landscape){
+  .tools button:last-child {grid-column:1/-1}
+}

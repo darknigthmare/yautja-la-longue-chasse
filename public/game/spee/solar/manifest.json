@@ -1,0 +1,170 @@
+{
+  "repository": "https://github.com/nasa/NASA-3D-Resources",
+  "revision": "11ebb4ee043715aefbba6aeec8a61746fad67fa7",
+  "copyright": "NASA 3D Resources · Free and without copyright · See NASA usage guidelines",
+  "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media",
+  "sources": [
+    {
+      "file": "ariel.jpg",
+      "path": "Images and Textures/Uranus - Ariel/Uranus - Ariel.jpg",
+      "sha256": "fc0f8a59b5c29e44e4a3409e452f0427f5b53b8c9b41c89dc35d28babaae5cee",
+      "attribution": "NASA 3D Resources · Uranus - Ariel"
+    },
+    {
+      "file": "callisto.jpg",
+      "path": "Images and Textures/Jupiter - Callisto/Jupiter - Callisto.jpg",
+      "sha256": "b9f4fa5db94debabd12814853fd132db3449889646a490b6f95a897b2c47b121",
+      "attribution": "NASA 3D Resources · Jupiter - Callisto"
+    },
+    {
+      "file": "charon.jpg",
+      "path": "Images and Textures/Pluto - Charon/Pluto - Charon.jpg",
+      "sha256": "c1fb3c19d448c82b9cc29c769d0875250cb2731cab0bb7c8d67243cd2272570b",
+      "attribution": "NASA 3D Resources · Pluto - Charon"
+    },
+    {
+      "file": "deimos.jpg",
+      "path": "Images and Textures/Mars - Deimos/Mars - Deimos.jpg",
+      "sha256": "204e89cc7dc128e9fa6ae5f14cc23dc7917a4a8ccab9feff1a9544d22b354dce",
+      "attribution": "NASA 3D Resources · Mars - Deimos"
+    },
+    {
+      "file": "dione.jpg",
+      "path": "Images and Textures/Saturn - Dione/Saturn - Dione.jpg",
+      "sha256": "c55d228900524557b6aff323f4b9391fc9816433e213a24ccf348c9b4291f89e",
+      "attribution": "NASA 3D Resources · Saturn - Dione"
+    },
+    {
+      "file": "enceladus.jpg",
+      "path": "Images and Textures/Saturn - Enceladus/Saturn - Enceladus.jpg",
+      "sha256": "4e16d38b98b788468e4f005b56d04282ccfe2f086eebfb1c0e5d20d8fd65ebef",
+      "attribution": "NASA 3D Resources · Saturn - Enceladus"
+    },
+    {
+      "file": "europa.jpg",
+      "path": "Images and Textures/Jupiter - Europa/Jupiter - Europa.jpg",
+      "sha256": "50d01ca5c01352d1c507bb17fefd1c46ba11260305656250062c6cdac89c8ebf",
+      "attribution": "NASA 3D Resources · Jupiter - Europa"
+    },
+    {
+      "file": "ganymede.jpg",
+      "path": "Images and Textures/Jupiter - Ganymede/Jupiter - Ganymede.jpg",
+      "sha256": "1aa9d5a6f20e72230c13ce3d78592fc056e22f1e1ee39ea7acfa7e08d09fe173",
+      "attribution": "NASA 3D Resources · Jupiter - Ganymede"
+    },
+    {
+      "file": "iapetus.jpg",
+      "path": "Images and Textures/Saturn - Iapetus/Saturn - Iapetus.jpg",
+      "sha256": "9acb66830defdeffcf7938976c737d772600d9bc808e8cf45829690e8d1c7405",
+      "attribution": "NASA 3D Resources · Saturn - Iapetus"
+    },
+    {
+      "file": "io.jpg",
+      "path": "Images and Textures/Jupiter - Io (A)/Jupiter - Io (A).jpg",
+      "sha256": "fdd79a58331864ec1f93035b3ebb92767b01715d2ce75d5b73cf8537b6af3382",
+      "attribution": "NASA 3D Resources · Jupiter - Io (A)"
+    },
+    {
+      "file": "jupiter.jpg",
+      "path": "Images and Textures/Jupiter/Jupiter.jpg",
+      "sha256": "ac2d387f8ea56a59f45dea37993c779a730f49d7d9fdbc8d36c307a351b1f1a1",
+      "attribution": "NASA 3D Resources · Jupiter"
+    },
+    {
+      "file": "mars.jpg",
+      "path": "Images and Textures/Mars/Mars.jpg",
+      "sha256": "12ec6bf02ebd42a246edc778cb2ce8c595b4d9f0892badf0bfff8abb2303c780",
+      "attribution": "NASA 3D Resources · Mars"
+    },
+    {
+      "file": "mimas.jpg",
+      "path": "Images and Textures/Saturn - Mimas/Saturn - Mimas.jpg",
+      "sha256": "0836f8f98719dc1cb1ccc58b23d5f3e50cc3ba01d1a7f0535b4f7d11695a378b",
+      "attribution": "NASA 3D Resources · Saturn - Mimas"
+    },
+    {
+      "file": "miranda.jpg",
+      "path": "Images and Textures/Uranus - Miranda/Uranus - Miranda.jpg",
+      "sha256": "844b2deb88b8dbc93142bf5b85036ce7dd45db131e6251b4e6a95e179ae44c81",
+      "attribution": "NASA 3D Resources · Uranus - Miranda"
+    },
+    {
+      "file": "moon.jpg",
+      "path": "Images and Textures/Moon/Moon.jpg",
+      "sha256": "1318334a5089fb186d39996f60677b5f5b42cde74158ceff97b3e2283bfd41d4",
+      "attribution": "NASA 3D Resources · Moon"
+    },
+    {
+      "file": "neptune.jpg",
+      "path": "Images and Textures/Neptune/Neptune.jpg",
+      "sha256": "e9bb2b7bcfb98d3f1adc6f2e20e833a00c11e9677238d8a00ae7431214ca70aa",
+      "attribution": "NASA 3D Resources · Neptune"
+    },
+    {
+      "file": "oberon.jpg",
+      "path": "Images and Textures/Uranus - Oberon/Uranus - Oberon.jpg",
+      "sha256": "ed29842e1b1fb96ee9626a62d4ee7bbf53756997ef33b1edda2dbead43383460",
+      "attribution": "NASA 3D Resources · Uranus - Oberon"
+    },
+    {
+      "file": "phobos.jpg",
+      "path": "Images and Textures/Mars - Phobos/Mars - Phobos.jpg",
+      "sha256": "8ec807b353eb28f44b5aa24b8a887935ee5563f5b63bde2430a9988220f71463",
+      "attribution": "NASA 3D Resources · Mars - Phobos"
+    },
+    {
+      "file": "pluto.jpg",
+      "path": "Images and Textures/Pluto/Pluto.jpg",
+      "sha256": "a921387426a506b6f6ae8fd24872eeab59b81f963cd9c010b59d825059b29c64",
+      "attribution": "NASA 3D Resources · Pluto"
+    },
+    {
+      "file": "rhea.jpg",
+      "path": "Images and Textures/Saturn - Rhea/Saturn - Rhea.jpg",
+      "sha256": "487f642639a3a4b2e8e21c2aaf9dc5cd010e5e4a91d2e6b6ff61aff97bc157ac",
+      "attribution": "NASA 3D Resources · Saturn - Rhea"
+    },
+    {
+      "file": "saturn.jpg",
+      "path": "Images and Textures/Saturn/Saturn.jpg",
+      "sha256": "d959a239e3d87630daf08e2a688dcbf315fe01b1fd474e55522770108f40aca7",
+      "attribution": "NASA 3D Resources · Saturn"
+    },
+    {
+      "file": "tethys.jpg",
+      "path": "Images and Textures/Saturn - Tethys/Saturn - Tethys.jpg",
+      "sha256": "84f70e3fe6fa48661df4d973f78a540771e629ebbc68e032539d2e28e1d8eea1",
+      "attribution": "NASA 3D Resources · Saturn - Tethys"
+    },
+    {
+      "file": "titan.jpg",
+      "path": "Images and Textures/Saturn - Titan/Saturn - Titan.jpg",
+      "sha256": "a213516e3ccbe46bfbdb576963859c82c75799612ccab775ec3cf24b451feca0",
+      "attribution": "NASA 3D Resources · Saturn - Titan"
+    },
+    {
+      "file": "titania.jpg",
+      "path": "Images and Textures/Uranus - Titania/Uranus - Titania.jpg",
+      "sha256": "087425752c8f5090965f5a4fac7d50a4c450563edd50b807bbc1d45ebeedd312",
+      "attribution": "NASA 3D Resources · Uranus - Titania"
+    },
+    {
+      "file": "triton.jpg",
+      "path": "Images and Textures/Neptune - Triton/Neptune - Triton.jpg",
+      "sha256": "6a5015beaf860426d9505f054565c9ad28ba3822054d5b750c74b4d8e61eb4f3",
+      "attribution": "NASA 3D Resources · Neptune - Triton"
+    },
+    {
+      "file": "umbriel.jpg",
+      "path": "Images and Textures/Uranus - Umbriel/Uranus - Umbriel.jpg",
+      "sha256": "f1378bc2880bb0d4ddad50815083987aab38c9aae630cbd65465c6773495e511",
+      "attribution": "NASA 3D Resources · Uranus - Umbriel"
+    },
+    {
+      "file": "venus.jpg",
+      "path": "Images and Textures/Venus/Venus.jpg",
+      "sha256": "e395bced59e95339efbdd002d4a0bbbf81fe323a6694f3a4039120560c80e789",
+      "attribution": "NASA 3D Resources · Venus"
+    }
+  ]
+}
