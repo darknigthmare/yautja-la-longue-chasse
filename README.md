@@ -1,36 +1,40 @@
-# SPEE 13 · De l’Okavango à Nivalis
+# SPEE 14 · Les pistes de Féraar
 
-[Télécharger le jeu hors ligne, la bible, la carte et le classeur de suivi](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-13-hors-ligne.zip)
+[Télécharger le jeu hors ligne, la bible, la carte et le classeur de suivi](https://github.com/darknigthmare/yautja-la-longue-chasse/archive/refs/heads/codex/spee-14-hors-ligne.zip)
 
-![Navigation vers Nivalis-K](SPEE-Nivalis.png)
+![Arrivée du vaisseau de clan au-dessus de Féraar 104F I](SPEE-Orbite.png)
 
 ## Lancement
 
-Extrais **tout** le ZIP. Garde **Donnees** à côté de **SPEE.html** et ouvre cette page avec un navigateur récent compatible WebGL 2. Si le navigateur refuse l’ouverture des fichiers locaux ou le stockage, lance cette commande dans le dossier décompressé puis ouvre [SPEE sur cet ordinateur](http://127.0.0.1:8000/SPEE.html).
+Extrais **tout** le ZIP, conserve le dossier **Donnees** à côté de **SPEE.html** et ouvre cette page avec un navigateur récent compatible WebGL 2. Si le navigateur empêche l’accès aux fichiers locaux, lance le serveur suivant dans le dossier décompressé puis ouvre [le jeu sur cet ordinateur](http://127.0.0.1:8000/SPEE.html).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Utilise toujours la même adresse et le même profil pour retrouver la partie. Depuis la pause générale, **Expédition complète** exporte une copie de la mission avec le matériel, les bases et le Registre. Vérifie le résumé avant d’importer une copie dans un autre profil. Le signet du survol indépendant, les photos et les fichiers de relief locaux restent propres au navigateur.
+Le navigateur associe la partie à une adresse et à un profil. Avant de changer de dossier ou de profil, utilise **Expédition complète** dans la pause générale. Le signet du survol terrestre libre est indépendant. Pour retrouver les commandes, consulte **SPEE-Guide.txt**.
 
-## À essayer
+## Une sortie à essayer
 
-- **Registre des Anciens** · Sur l’atlas, presse **Y** et choisis le delta de l’Okavango. **C** descend et **E** pose l’appareil. Active le camouflage avec **G**, vise la marque avec le masque et presse **L**. Reviens par la rampe et monte avec **E**.
-- **Vol spatial** · Ouvre Vaisseau-mère et presse **Y**. Choisis Nivalis et engage le transit. Prends le quai avec **E**. Accepte un contrat, repars et vise Nivalis-K. **J** engage le saut local, **L** fait le relevé et **K** revient au Soleil après livraison.
-- **Retour au hangar** · En navette, approche le sas du vaisseau-mère, active **U**, oriente le nez avec **R** et pilote jusqu’au berceau. **X** freine. La prise commence à 3,25 m.
-- **Bases terrestres** · Au sol, **U** permet de transformer une balise en avant-poste, de bâtir un vestibule et d’ajouter une réserve, un générateur et une forge.
+1. Sur l’atlas, clique sur **Vaisseau-mère** puis ouvre les routes avec **Y**. Saisis `C0DE-2A7B-104F`, ouvre la fiche et engage le transit.
+2. À l’arrivée, **E** amarre et **I** entre dans la station. Suis le balisage ou sélectionne un service pour t’y rendre. **E** ouvre son terminal, **X** le referme. Cède deux unités de fer, puis commande du carbone au fret et retire la caisse. **H** guide vers la cabine, **E** remonte à bord, puis **E** libère le quai.
+3. Sélectionne **Féraar 104F I**, puis presse **J**. À l’approche du monde, **N** engage la descente. Pilote avec **ZQSD** ou **WASD**, **Espace** et **C**. Sous 40 m sur une aire dégagée, utilise **E** pour poser la navette et une deuxième fois pour descendre à pied.
+4. **G** fore le sol devant toi. À moins de 12 m de la navette, **E** permet de remonter. **N** rejoint l’orbite, **K** revient dans le système solaire. Conserve au moins 14 points de charge pour ce trajet.
 
-| Approche de la baie | Survol de Mars |
-|---|---|
-| ![Approche manuelle](SPEE-Amarrage.png) | ![Relief martien](SPEE-Mars.png) |
+| Le sas du relais | À pied sur Féraar 104F I |
+| --- | --- |
+| ![Entrée de la station](SPEE-Station.png) | ![Sortie de la navette](SPEE-Feraar.png) |
 
-**SPEE-Bible.html** rassemble le chapitre 13, 73 fiches et sept profils interactifs. **SPEE-Carte.html** présente le globe terrestre hors ligne. **SPEE-13-suivi.xlsx** distingue les 20 reconnaissances des lignes de contrats et des annexes documentaires.
+## Sur Terre
+
+Dans **Registre**, choisis le site 01 et engage **T-CT-01A**. À pied, suis la flèche. **L** examine le premier indice. Active le thermique avec **T** puis examine la seconde trace. Surveille la crue et le drone. Reviens à la coque avec **R** et remonte avec **E**. En exploration libre, **N** à pied creuse à 6 m devant toi sur terrain sec hors des zones protégées.
+
+**SPEE-Bible.html** rassemble le chapitre 14, 80 fiches illustrées ou techniques et sept profils interactifs. **SPEE-Carte.html** présente la carte de la Terre hors ligne. **SPEE-14-suivi.xlsx** contient 21 feuilles de progression et de référence.
 
 ## Sources et limites
 
-[Code source de cette livraison](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/3539354341fe8f5bc41b694a0c3ab9d3c1709213) · [Bible et fiches techniques](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/3539354341fe8f5bc41b694a0c3ab9d3c1709213/docs/spee-livraison) · [Sommes de contrôle](SHA256SUMS.txt)
+[Code source](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/codex/spee-14-mondes) · [Bible et fiches techniques](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/codex/spee-14-mondes/docs/spee-livraison/bible-spee-14.md)
 
-La Terre suit WGS84. La précision des détails dépend des données disponibles. Les produits NASA LOLA et MOLA couvrent la Lune et Mars à quatre échantillons par degré. Les 18 systèmes distants sont des créations du jeu et se visitent en vol. L’imagerie fine en ligne et les données de voirie sont facultatives. Les conditions de réutilisation et les attributions NASA, NOAA, Natural Earth, EOX, MONDIAL et © OpenStreetMap contributors figurent dans les documents fournis.
+Les distances locales suivent WGS84 sur Terre et les rayons du catalogue sur les autres mondes. Le détail des cartes varie selon les données disponibles. Six mondes solides du système solaire hors Terre utilisent des grilles issues d’observations. Les systèmes extérieurs proposent 2⁴⁸ adresses, des surfaces procédurales, une faune locale et des excavations de surface. Les crues sont des scénarios de jeu. Les épreuves du registre n’attribuent aucun rang dans la campagne principale.
 
-Les deux présentations du jeu utilisent le même code. La version GitHub range les scripts compressés dans **Donnees** et vérifie leur empreinte au chargement quand Web Crypto est disponible. La version livrée en ZIP autonome intègre ces scripts dans les pages HTML.
+Les tests du calcul WebGPU ont utilisé un adaptateur logiciel. Le tri CPU reste disponible. Les scripts compressés du dossier **Donnees** sont chargés localement. Le lanceur vérifie leur empreinte quand Web Crypto est disponible. **SHA256SUMS.txt** contient les empreintes des fichiers décompressés.
