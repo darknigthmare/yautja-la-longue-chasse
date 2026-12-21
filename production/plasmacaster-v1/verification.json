@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-11",
+  "branch": "feat/plasmacaster-articulation-20261211",
+  "baseCommit": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "implementationStatus": "targeted-verification-complete",
+  "tests": {
+    "status": "PASS",
+    "count": 109,
+    "passed": 109,
+    "failed": 0,
+    "skipped": 0,
+    "files": 13,
+    "concurrency": 1,
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/hunter-rig-v3.test.mjs tests/hunter-caster-kinematics-v1.test.mjs tests/hunter-caster-assembly-v1.test.mjs tests/hunter-caster-pigments-v1.test.mjs tests/hunter-caster-workshop-v1.test.mjs tests/hunter-caster-preview-v1.test.mjs tests/hunt-caster-motion-v1.test.mjs tests/hunter-caster-colors-lot14.test.mjs tests/produced-arsenal-aim.test.mjs tests/hunt-input-runtime.test.mjs tests/produced-arsenal-wrist-side.test.mjs tests/golden-angel-scabbard-render-v252.test.mjs tests/isles-optics-clock-v272.test.mjs",
+    "log": "targeted-tests.log"
+  },
+  "browser": {
+    "status": "PASS",
+    "scenarios": 8,
+    "desktopViewport": {
+      "width": 1400,
+      "height": 1100
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "Production editor component with real save normalizer in isolated campaign; not a full campaign playthrough",
+    "report": "browser/browser-report.json"
+  },
+  "lint": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "scope": [
+      "app/game/HunterPlasmacasterWorkbenchV1.tsx",
+      "app/game/hunterPlasmacasterWorkshopV1.ts",
+      "app/game/hunterCasterKinematicsV1.ts",
+      "app/game/systems/huntCasterMotionV1.ts",
+      "tests/browser/plasmacaster-workbench-v1.fixture.tsx",
+      "scripts/qa-plasmacaster-workbench-v1.mjs",
+      "tests/hunter-caster-preview-v1.test.mjs"
+    ]
+  },
+  "typescript": {
+    "status": "BLOCKED",
+    "lastCommand": "node --max-old-space-size=2048 node_modules/typescript/bin/tsc -p tsconfig.plasmacaster-v1.json --pretty false",
+    "exitCode": 137,
+    "diagnostics": "Process killed by execution environment; no completed typecheck on delivered revision"
+  },
+  "fullBuild": {
+    "status": "NOT_RUN"
+  },
+  "fullCampaign": {
+    "status": "NOT_RUN"
+  },
+  "art": {
+    "newSprites": 0,
+    "namedCasterModels": 7,
+    "existingCasterModels": 42,
+    "humanCanonicalReview": "NOT_VALIDATED",
+    "newSoundBank": false
+  },
+  "sourceFiles": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "40f9dc8e547ac2f22e4cdb2957b12e73dab99a1c18801fa299b688ae931befc2"
+    },
+    {
+      "path": "app/game/HunterAssembliesForgeV188.tsx",
+      "sha256": "594909b1d76911c9236c2cb05ad0006d1773db656731199f33e39d40141bff18"
+    },
+    {
+      "path": "app/game/HunterLookBasics.tsx",
+      "sha256": "0dea5b5d5c2349ef1a1bc7aee061ef041a77ed8685ff0146c8738d02d7771c65"
+    },
+    {
+      "path": "app/game/HunterPlasmacasterWorkbenchV1.module.css",
+      "sha256": "9474f7fc2cfb738a6306782c264b5ee71fbf8124607145046762de0148895990"
+    },
+    {
+      "path": "app/game/HunterPlasmacasterWorkbenchV1.tsx",
+      "sha256": "92985d48096c79c9b6e489fa7940af38d290162c1ef6941269adccd58b7b49b7"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "de078815bd76145ae2d4b7d786f35e67f43c60e46f5e2f8ea3043a067ef9fac5"
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "afd1168dc4c78cc0514457b665b6bfb5477a13a98f20cb2b17f4de08977ce3a2"
+    },
+    {
+      "path": "app/game/hunterAssembliesV188.ts",
+      "sha256": "c01421d9f2a69a177f212ccb8da0696d66725cfa5ca8fad0941b0fd0da0b6c53"
+    },
+    {
+      "path": "app/game/hunterCasterColorsV188.ts",
+      "sha256": "6eadce72d18ca96fbaedbd815b88d49f2b927869fe1fd73cc4135ebc2c103295"
+    },
+    {
+      "path": "app/game/hunterCasterKinematicsV1.ts",
+      "sha256": "6bfebd0f7e5c384fa6bfb20c8b8f5cb0ab2481d1c4f10ac47ca3591202ef2e3b"
+    },
+    {
+      "path": "app/game/hunterEquipmentColors.ts",
+      "sha256": "d749e07f99ff9a7003255e3d79892145a1b9b8dff6295722827218e6073a0d2c"
+    },
+    {
+      "path": "app/game/hunterLookAppearance.ts",
+      "sha256": "bade546d25adfbdb4852ceb474f42a4a01f980f616ef069bc104011d0eed2981"
+    },
+    {
+      "path": "app/game/hunterPlasmacasterWorkshopV1.ts",
+      "sha256": "5813a641e1d4e7c6f6f84f7fd6f303db0be45fea972291e9a1a8698b9f4bef03"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "sha256": "18e5f93043f2311183f6e270b6db18de0c51c0631ae3945920f3c7d8391a017f"
+    },
+    {
+      "path": "app/game/modularWeapons.ts",
+      "sha256": "38c8797f95ca4b02486f88046514114c4e2f17be0203ea374c04c63315be3596"
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "sha256": "170420b7eb1ac661e50be6d682aa4e907971dcf35b8f4ae7091aa74e9469bc76"
+    },
+    {
+      "path": "app/game/systems/huntCasterMotionV1.ts",
+      "sha256": "4320ef8e93cd85b9f0183bd6a0da01ac6e1519cd4ed639ff24cf14c167efbb15"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "8857b9ecee8869193796805dc674a6982d5852fc5bb279f2c2148c4128378a3c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ebb340490621bf50455030640a03b2645760a941089a56a69906a7e9596ef7af"
+    },
+    {
+      "path": "scripts/qa-plasmacaster-workbench-v1.mjs",
+      "sha256": "060ed9ac6e7026bb7688aeb0b6dc42c005f786e28abe7768a37f9119a0b6d923"
+    },
+    {
+      "path": "tests/browser/plasmacaster-workbench-v1.fixture.tsx",
+      "sha256": "06cb7ccdcd173ffccbc3affe217947f6dac9127d637d4ca6eaef4ea562b25386"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "sha256": "90d2507f994fe65d77bbf12256fe6741b0a16d93061f5b9cf9cb14535b19f78c"
+    },
+    {
+      "path": "tests/hunt-caster-motion-v1.test.mjs",
+      "sha256": "08ec0dd7a72660085b4b41d1302e0beb1b73b5b56ab85be3f2ab86101235a0b1"
+    },
+    {
+      "path": "tests/hunt-input-runtime.test.mjs",
+      "sha256": "a7c326300c6fdef0d7a687109010fd4989d741abb9e3d8bcfa92e0994e6af3b9"
+    },
+    {
+      "path": "tests/hunter-caster-assembly-v1.test.mjs",
+      "sha256": "086cb32263bb919f39f11ad3fc63e4abea9aa79d8d78b4986c32fd47a1236e63"
+    },
+    {
+      "path": "tests/hunter-caster-colors-lot14.test.mjs",
+      "sha256": "19b91e1816c68437f0fda7ae62156ffa7aa87d4a03dbab9fbd89cf2aeef554dc"
+    },
+    {
+      "path": "tests/hunter-caster-kinematics-v1.test.mjs",
+      "sha256": "5670e121d49dddb01cc161bfbdbabb7d09847899ff55d12e15903d82dcf123fa"
+    },
+    {
+      "path": "tests/hunter-caster-pigments-v1.test.mjs",
+      "sha256": "3aac62b15e451986daef000ab4a145d02d4a8085359f467eb098815f2b82abce"
+    },
+    {
+      "path": "tests/hunter-caster-preview-v1.test.mjs",
+      "sha256": "acd78a228a4c916037e301fce01497a2c545520f00cb5297e6345b42689f841b"
+    },
+    {
+      "path": "tests/hunter-caster-workshop-v1.test.mjs",
+      "sha256": "8eeab1b830c6301e040abbacdab906d3c5f18f1614cd1f1a7138b20858638d32"
+    },
+    {
+      "path": "tests/isles-optics-clock-v272.test.mjs",
+      "sha256": "b2e95d6e7f5422d2eb3754ed396bdff7b28658cfbad803bb3817e49e28ffdee0"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "sha256": "50021847a4e8f0e9b808f1ca4edcd6644fd641dbc8ad4c5a4d8f9d870542ddfa"
+    },
+    {
+      "path": "tests/produced-arsenal-wrist-side.test.mjs",
+      "sha256": "c25d5090a667b7f25cdc836ea0f132ba059460ae40a2063cfcb7eb97235921c1"
+    },
+    {
+      "path": "tsconfig.plasmacaster-v1.json",
+      "sha256": "3748b2bca0fa036f4701595f92c042de9f2498b239b93b6535b9c8c86135c006"
+    }
+  ]
+}

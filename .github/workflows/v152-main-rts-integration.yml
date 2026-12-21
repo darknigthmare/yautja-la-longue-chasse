@@ -50,9 +50,9 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Typecheck merged planet editor and strategic panel
-        run: npx --no-install tsc --noEmit -p tsconfig.main-rts-integration.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.main-rts-integration.json
       - name: Typecheck V152
-        run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v152.json
+        run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v152.json
       - name: Planet, Council, archive and provenance regressions
         run: |
           node --experimental-strip-types --test --test-concurrency=1 \

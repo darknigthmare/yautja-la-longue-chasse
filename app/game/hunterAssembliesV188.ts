@@ -29,7 +29,7 @@ export interface CasterAssemblyV188 {
   readonly baseId: string;                      // socle d'épaule
   readonly articulationIds: readonly string[];  // 1..3 articulations (bras, coude, joug)
   readonly cannonSegmentIds: readonly string[]; // 1..4 segments (corps, fût, bouche, carénage…)
-  readonly mountSide: "left" | "right";         // côté anatomique
+  readonly mountSide: "left" | "right" | "reference"; // côté anatomique, ou fixation propre au modèle
   readonly colors?: Partial<Record<"base" | "articulation" | "cannon" | "energy", HexColorV188>>;
 }
 
@@ -191,13 +191,20 @@ export function setCasterMountV188(
   side: CasterAssemblyV188["mountSide"] | "",
 ): HunterAssembliesV188 | undefined {
   if (side === "") return removeAssemblyV188(assemblies, "caster");
-  if (side !== "left" && side !== "right") return assemblies;
+  if (side !== "left" && side !== "right" && side !== "reference") return assemblies;
   const current = assemblies?.caster;
   if (current?.mountSide === side) return assemblies;
   return { ...assemblies, caster: current ? { ...current, mountSide: side } : {
     baseId: "caster-base", articulationIds: ["caster-articulation-1"],
     cannonSegmentIds: ["caster-cannon-1"], mountSide: side,
   } };
+}
+
+/** An authored mounting is not an implicit request to move the weapon. In
+ * particular, creating a colour override must leave its shoulder unchanged. */
+export function casterMountSideV1(assemblies: HunterAssembliesV188 | undefined): "left" | "right" | undefined {
+  const side = assemblies?.caster?.mountSide;
+  return side === "left" || side === "right" ? side : undefined;
 }
 
 /** Resize one caster chain while retaining its authored prefix and all other settings. */
@@ -310,9 +317,12 @@ export function validateAssembliesV188(a: HunterAssembliesV188, p?: PlayerProgre
   };
   if (a.caster) {
     const c = a.caster, L = CASTER_LIMITS_V188;
-    if (!c.baseId) add("caster-base-missing", "socle obligatoire");
-    if (c.articulationIds.length < L.articulations.min || c.articulationIds.length > L.articulations.max) add("caster-articulations", String(c.articulationIds.length));
-    if (c.cannonSegmentIds.length < L.cannonSegments.min || c.cannonSegmentIds.length > L.cannonSegments.max) add("caster-cannon", String(c.cannonSegmentIds.length));
+    if (typeof c.baseId !== "string" || !c.baseId) add("caster-base-missing", "socle obligatoire");
+    if (!Array.isArray(c.articulationIds) || c.articulationIds.length < L.articulations.min || c.articulationIds.length > L.articulations.max
+      || c.articulationIds.some(id => typeof id !== "string" || !id)) add("caster-articulations", "pièces articulées invalides");
+    if (!Array.isArray(c.cannonSegmentIds) || c.cannonSegmentIds.length < L.cannonSegments.min || c.cannonSegmentIds.length > L.cannonSegments.max
+      || c.cannonSegmentIds.some(id => typeof id !== "string" || !id)) add("caster-cannon", "segments invalides");
+    if (c.mountSide !== "left" && c.mountSide !== "right" && c.mountSide !== "reference") add("caster-side", "fixation invalide");
     colors(c.colors, "caster");
   }
   if (a.triLaser) {

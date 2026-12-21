@@ -50,7 +50,7 @@ jobs:
             tests/clan-war-rts-squads-v133.test.mjs \
             tests/clan-war-rts-rally-v134.test.mjs \
             tests/clan-war-council-v146.test.mjs
-      - run: npx --no-install tsc --noEmit -p tsconfig.clan-war-v146.json
+      - run: node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit -p tsconfig.clan-war-v146.json
       - name: Validate the additive workbook
         run: |
           python3 -m venv "$RUNNER_TEMP/stealth-tracker-venv"
@@ -58,7 +58,7 @@ jobs:
           "$RUNNER_TEMP/stealth-tracker-venv/bin/python" -m unittest tests/test_stealth_contact_tracker.py
       - name: Lint changed files
         run: |
-          npx --no-install eslint app/game/ClanWarOperationsV115.tsx \
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js app/game/ClanWarOperationsV115.tsx \
             app/game/systems/clanWarOperationsV115.ts \
             app/game/systems/clanWarStealthReinforcementV144.ts \
             app/game/systems/clanWarStealthGuardPlacement.ts \

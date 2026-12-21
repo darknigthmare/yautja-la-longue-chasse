@@ -140,7 +140,7 @@ test('the actual layered-body render guard preserves the factory optical clock a
   let observed = null;
   const scope = {
     bindHunterMask: M.bindHunterMask, clearHunterMask: M.clearHunterMask, getHuntFacePerformance: M.getHuntFacePerformance,
-    externalHunterFrames: {has: () => true}, hunterDeathVisionAtV269: new WeakMap(),
+    externalHunterFrames: {has: () => true}, hunterDeathVisionAtV269: new WeakMap(), huntCasterAssetBanksV1: new WeakMap(),
     weaponModelChargeRatio: M.weaponModelChargeRatio, selectedProducedArsenal: M.selectedProducedArsenal,
     hunterMuzzleFlashSampleV258: M.hunterMuzzleFlashSampleV258,
     withHunterVisionSignalsV269: (_context, _signature, paint) => paint(),

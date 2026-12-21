@@ -100,7 +100,7 @@ jobs:
         run: npm run typecheck
       - name: Lint earned mastery and campaign contract
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionMasteryV22.ts
           app/game/systems/companionResidence.ts
           app/game/systems/huntInsertion.ts

@@ -90,6 +90,6 @@ jobs:
         run: npm run typecheck
       - name: Lint the paint model and editor
         run: >-
-          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          node --max-old-space-size=6144 node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/shipAppearance.ts
           app/game/ShipAppearancePanel.tsx

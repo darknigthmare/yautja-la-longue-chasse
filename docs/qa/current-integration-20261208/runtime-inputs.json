@@ -5,28 +5,28 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9340,
-  "bytes": 3621479992,
+  "files": 9344,
+  "bytes": 3621541447,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
-      "bytes": 6487,
-      "sha256": "3a06b98470b76ed37aae4efda0fd26e4ec0c7e9c964c7e096749759afacf5223"
+      "bytes": 6513,
+      "sha256": "7e888a638edb3f161bd74748d46b0a3d73ece0d781c78868b2ce475358ccc2f6"
     },
     {
       "path": ".github/workflows/alien-base-archive-v1.yml",
-      "bytes": 3225,
-      "sha256": "67bbfdadac14eb1a2c508e2aa80da88bc5b75b10e1f1740a4a26e467f7a53ec6"
+      "bytes": 3308,
+      "sha256": "21e4ca507f93622f73c0ff7292716c53544ef231ede481f12b79e16d8c7fac4f"
     },
     {
       "path": ".github/workflows/assets-raccords-20261120.yml",
-      "bytes": 19946,
-      "sha256": "e298aab22c8d89bb5c302570c722bd4c10f41118c237d76d5ddb832278b5fe08"
+      "bytes": 19972,
+      "sha256": "73edf76e89b448f8ce5dc5f78ecc00dc5ff415617084ca3e2d4ce2108133a52c"
     },
     {
       "path": ".github/workflows/audit-v94.yml",
-      "bytes": 123952,
-      "sha256": "b21ec1b7687bb4fa83e4b136b3d7e594f927ca3778f70602937a2302816d2578"
+      "bytes": 123978,
+      "sha256": "e830334345e9676fa376403ed4b6539d375468195b04b465558aeabca1876f86"
     },
     {
       "path": ".github/workflows/badlands-prime-20261209.yml",
@@ -35,13 +35,13 @@
     },
     {
       "path": ".github/workflows/bible-continuation-20261210.yml",
-      "bytes": 35338,
-      "sha256": "dda19f27e6e84c1c36aae4ecd432d74b415c2814d39d9a366b2aae2fe1e1cd4f"
+      "bytes": 35501,
+      "sha256": "19914f746bedbecc3ca6220d83ab839578c3b451bae692c377978fdc58674053"
     },
     {
       "path": ".github/workflows/biomask-fit-v1.yml",
-      "bytes": 9412,
-      "sha256": "1debd97c9b807b5287e6bcce6daab655b1488b719c7e6b4be7a43e72f282e5c7"
+      "bytes": 9438,
+      "sha256": "aa420e9ab962483dfc5f87708b86cd83c34457f6f13bade707ea5731a0c06139"
     },
     {
       "path": ".github/workflows/biomask-revision-exports-20261209.yml",
@@ -50,28 +50,28 @@
     },
     {
       "path": ".github/workflows/biomask-source-audit-v24.yml",
-      "bytes": 4546,
-      "sha256": "144cb3874cd226b6178d667f34fa9f5321fcf4b77f241dd395af795bd46edecf"
+      "bytes": 4572,
+      "sha256": "924a29a7bb1f44a2da94f455be3a3ead08011b2337cbf035eb16195430c176fd"
     },
     {
       "path": ".github/workflows/clan-field-sprites-20261103.yml",
-      "bytes": 6697,
-      "sha256": "aad0b12ed14f3a56b72cc4ea5a07409584db2e4a36a939019202ea52aaf81a38"
+      "bytes": 6780,
+      "sha256": "95a4fc94cb3733ebc3e096b7e5e7f3934939eef67edcabf4bfb8329979345464"
     },
     {
       "path": ".github/workflows/clan-quest-dialogue.yml",
-      "bytes": 10148,
-      "sha256": "16b24b6bd7908fe0b8e808422041dbd1d9b676d9940ce232270d6281e96996bb"
+      "bytes": 10174,
+      "sha256": "a564a98b56fa19a50b3fd7551624240362a96c26125556f1b0e41b01a7c442b4"
     },
     {
       "path": ".github/workflows/clan-ship-docking.yml",
-      "bytes": 10554,
-      "sha256": "e1b3d29a0274f5f78f209fa446c7fa25856bf9e9b2b13e65427f0aa6d296451d"
+      "bytes": 10580,
+      "sha256": "6e08dc09678456569da43123c5f176b2d15dd9b1bc0450a9938d7e52baec4b75"
     },
     {
       "path": ".github/workflows/clan-war-geo-ai-v126.yml",
-      "bytes": 4111,
-      "sha256": "7f79998bc7bbb54f411d907f5bcdb54442bf651aecddf26bbddaf17b31eb0190"
+      "bytes": 4194,
+      "sha256": "9ed164a4ae013712601332a9954196c690b9bfe34ab14f1a2b0156e58bb7e64b"
     },
     {
       "path": ".github/workflows/clan-war-rts-branch-check.yml",
@@ -80,18 +80,18 @@
     },
     {
       "path": ".github/workflows/clan-war-v114.yml",
-      "bytes": 1968,
-      "sha256": "b147385c241b013f066e2f477e9832553a0cb8084e06222436f0c0b7eca3e1cf"
+      "bytes": 2022,
+      "sha256": "f88edb2d88c6051db6af84b7f46d7d4ea1c291f778abc43a6364c7cc985e287f"
     },
     {
       "path": ".github/workflows/clan-war-v115.yml",
-      "bytes": 5120,
-      "sha256": "f15aa217a49806d82819ce83b84fad590ac36f35d85fb4192669894336e935ce"
+      "bytes": 5161,
+      "sha256": "d6ef9dd0ae937af83c6ea07853bc31b4d3a81dfbe8fba8b207fa87ccac2c600f"
     },
     {
       "path": ".github/workflows/clan-war-v131.yml",
-      "bytes": 19630,
-      "sha256": "b584d3f1ef43d97142913a6d977f17c17c8a824d6c5ae6441bd05c3859f25ac9"
+      "bytes": 19713,
+      "sha256": "730237a9ce9cf9e44bf13ed5030a7aa6bfae8b0fdc319d63ea2ed8406b907e88"
     },
     {
       "path": ".github/workflows/clan-war-v143-browser.yml",
@@ -105,8 +105,8 @@
     },
     {
       "path": ".github/workflows/clan-war-v145.yml",
-      "bytes": 14609,
-      "sha256": "93bd57ac0c9e2788802d98f4c278136437e033bf852a0271abc4345c95057167"
+      "bytes": 14692,
+      "sha256": "f92361ecf009ec81b7ed5f275ff71139f9fea8453019babc1cd0fb790beec308"
     },
     {
       "path": ".github/workflows/clan-war-v146-planets.yml",
@@ -115,8 +115,8 @@
     },
     {
       "path": ".github/workflows/clan-war-v146.yml",
-      "bytes": 16092,
-      "sha256": "a44206d2bf4924c7ba02f188a8f01984956989232882a32495e4165e8e5011a1"
+      "bytes": 16175,
+      "sha256": "5b1114dc66bfb48a1b1b8f56a0892d17d3861a583dc161797085145848016951"
     },
     {
       "path": ".github/workflows/clan-war-v147-four-modes.yml",
@@ -125,8 +125,8 @@
     },
     {
       "path": ".github/workflows/clan-war-v147.yml",
-      "bytes": 18574,
-      "sha256": "3d7adb7bde2ef1f5fbefb8f94685ff1257036e7d4734a090601eb4c4791da21a"
+      "bytes": 18657,
+      "sha256": "ce546c1c654329a81c6340e13a2838f98ce35a693b9d226d7980624dd5aa6ac9"
     },
     {
       "path": ".github/workflows/clan-war-v148-multitab-ops.yml",
@@ -135,38 +135,38 @@
     },
     {
       "path": ".github/workflows/clan-war-v152-rts-web-lock.yml",
-      "bytes": 3363,
-      "sha256": "ad6968365ef02a10f0e09d9a11385c499bff7ef455a5a150baae5894082c5d7d"
+      "bytes": 3446,
+      "sha256": "70eb25c9bbe7abefd1c492f72dbcd9f077bcac7f6ec97e2ca27e3948f6cc5350"
     },
     {
       "path": ".github/workflows/clan-war-variants-v120.yml",
-      "bytes": 3896,
-      "sha256": "4a940ee56b5897cd93640dbcb07cbb37c4a65ac74d1f02181a0ab2faa0887256"
+      "bytes": 3979,
+      "sha256": "96a0940faffa9ed459b0b1c658afa5e72c0ef6c5296b3201c85c1e53d0e216cb"
     },
     {
       "path": ".github/workflows/dev-catalogue-phase2-20261210.yml",
-      "bytes": 5949,
-      "sha256": "df90543f25791845b4bbf6f1b64973709ca70f1bb165c729e0389def26107b0a"
+      "bytes": 6003,
+      "sha256": "1db6406a40f330a1caef1156caadb00cd99112fefff00cb7bb19b7b2e5b8f72e"
     },
     {
       "path": ".github/workflows/dev-travel.yml",
-      "bytes": 10875,
-      "sha256": "f8a5120384e82d24c0b72d58fa95a1acdd3b28ae42e8d62e6af5b7d2fc9038f6"
+      "bytes": 10901,
+      "sha256": "adbb48bfd6f2c3885053952705d3d8d6ca6a13cfb036183eb71cc63a4f430c0e"
     },
     {
       "path": ".github/workflows/field-tool-service-v1.yml",
-      "bytes": 4267,
-      "sha256": "00e1c128c423e508882983c7e989c34ccabe9a8166d4caef5ded4373493d1b52"
+      "bytes": 4321,
+      "sha256": "df0c4b69dc92046a6fcd4ac8f858ec4222064cd5e04c419a38be85790e456c4c"
     },
     {
       "path": ".github/workflows/forge-crafting-v1.yml",
-      "bytes": 6648,
-      "sha256": "72a085832b2945eebda9684fb50a2da69fb81115e1fd16a9ae04332065f51bff"
+      "bytes": 6674,
+      "sha256": "140d5b4ad77876d28189723f1502c163eb5b35a5f8799a1db997a8ade4c69468"
     },
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
-      "bytes": 10203,
-      "sha256": "e590b8b3f5ad96da8f793b4757f957a5ba6b66385908e00ccffeaf2bd9a86a08"
+      "bytes": 10229,
+      "sha256": "9e57dc55cab3fd13437612a243f36d682e02e4790706c6daa9e35abd2493dbd1"
     },
     {
       "path": ".github/workflows/gauntlet-v136-full-integration.yml",
@@ -180,13 +180,13 @@
     },
     {
       "path": ".github/workflows/hunt-closure-v112.yml",
-      "bytes": 28846,
-      "sha256": "f4ca156ce49360354a8ed3949b7b5f32e3f0d281cafd6e71fc8a494f06491424"
+      "bytes": 28898,
+      "sha256": "8581638eb65b644ed388fc75d53a4099f0255f42ff8969d38be5f2e66a9a0871"
     },
     {
       "path": ".github/workflows/hunter-chromatics-v114.yml",
-      "bytes": 12424,
-      "sha256": "712e0fd473e8cf5e8aab21f7117059ae02a55f61645155def3f1c46eebff34ea"
+      "bytes": 12478,
+      "sha256": "da35287bff541cd68db26c82a938e71b2291c1fa46c8fc8a67ed8f5a15510cc7"
     },
     {
       "path": ".github/workflows/hunter-materials-v113.yml",
@@ -195,8 +195,8 @@
     },
     {
       "path": ".github/workflows/hunter-official-customization-v181.yml",
-      "bytes": 5626,
-      "sha256": "7158cc31bbd9b83dfd06791163f073045b3e78c060d610e6c45be3c9c8dbb063"
+      "bytes": 5680,
+      "sha256": "24c2b61ef67f9d500d7630d6b358b85fc5c4110c385fae6f141bc586e4694321"
     },
     {
       "path": ".github/workflows/life-paths-v2.yml",
@@ -205,43 +205,43 @@
     },
     {
       "path": ".github/workflows/life-paths-v3.yml",
-      "bytes": 51957,
-      "sha256": "32854843d0668f585b2c55b977094654b2948ce38a99400038cf2ebe25393787"
+      "bytes": 51983,
+      "sha256": "f990be2b07a96dd039902aa099505d928d9454eaa49806d9c223401b8221e748"
     },
     {
       "path": ".github/workflows/modular-export-calibration-v258.yml",
-      "bytes": 5879,
-      "sha256": "c89fd95100304d97a0f102b79746cd203d84780c6eeb54e728d28c21ae69e839"
+      "bytes": 5933,
+      "sha256": "8cef21bfd344d43002ae9271fbd82c83a285d633822e4c58c4047871391c8dcc"
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
-      "bytes": 30489,
-      "sha256": "b2ba33c235c43270469ac3ba79f21cc54470db9ff962d9f2b1954e81a24cc169"
+      "bytes": 30515,
+      "sha256": "d8c7f6547daec2c51e63abf894bf66c67f83a51388757cea6ced8ebdf0b8be6d"
     },
     {
       "path": ".github/workflows/official-arsenal-v264-20261210.yml",
-      "bytes": 4100,
-      "sha256": "c592054d9f2af74a9d7bc40ff31da7ac838c0a2c610c7f877a69c0a1ea168fe7"
+      "bytes": 4154,
+      "sha256": "bcd6921de021891bf8e49c18c3146a5d1f51d8c5c16e89cb853b674e9298218d"
     },
     {
       "path": ".github/workflows/official-arsenal-v265-20261211.yml",
-      "bytes": 5313,
-      "sha256": "c75e32d0ade71d1ecf1839799087fad0478a71ca0cf54a4ec8161536d54aca43"
+      "bytes": 5367,
+      "sha256": "df6147a778ee21c58ec308fba31545e8f39bf3c67111fd5ae9d5e8d2a88fbf05"
     },
     {
       "path": ".github/workflows/official-arsenal-v266-20261211.yml",
-      "bytes": 5767,
-      "sha256": "96592508008202677fb866a67bc7e61d80b4374abdc901133ec08a43ef632ce8"
+      "bytes": 5821,
+      "sha256": "8c0bbb90053c13e2c153cd484ec7f10118afdb1ce8387afd42f7d4129e856f0d"
     },
     {
       "path": ".github/workflows/outer-inspection-reconciliation.yml",
-      "bytes": 3202,
-      "sha256": "ef75bebaacf47c8ccfee19402b428bce4b1afa547caa5b7ec828a8e9ca4ffb42"
+      "bytes": 3285,
+      "sha256": "b4b472e6093209531299318d5f597f32be642d6524cc39314bd6ed0918bfd76a"
     },
     {
       "path": ".github/workflows/outer-pace-reconciliation.yml",
-      "bytes": 2897,
-      "sha256": "816040a35fc7ec13d546b82a2f00e55405f94487fe08372324f250172a2c4b8b"
+      "bytes": 2980,
+      "sha256": "cc682fd2c8af3561441a6aebc475b4e7b76d8d53c1badfe7e763c51b492831dd"
     },
     {
       "path": ".github/workflows/p0-p1-coherence-20261109.yml",
@@ -250,13 +250,13 @@
     },
     {
       "path": ".github/workflows/planet-arrival-spatial.yml",
-      "bytes": 12541,
-      "sha256": "cc0bef70ccf035c7bf704b294d5946f4a51a484af50429693df192721af5d9e6"
+      "bytes": 12567,
+      "sha256": "f310fdb66f9dbbb69206ec13488c4c29ee080f0084f9ba8b0cdff38165864206"
     },
     {
       "path": ".github/workflows/planet-v114.yml",
-      "bytes": 11564,
-      "sha256": "ec1235a5cf5dc0535d9c59ff58a027455b064e5862fa0481c11d793836ee3b0b"
+      "bytes": 11618,
+      "sha256": "dc19522fb61639aa3f01570730b80cece7a0a57dd3d4a7de30ee514e8fd6c191"
     },
     {
       "path": ".github/workflows/planet-v122-compat.yml",
@@ -275,43 +275,43 @@
     },
     {
       "path": ".github/workflows/pod-systems.yml",
-      "bytes": 12188,
-      "sha256": "56cbd651650d205b6a56e8f94c940a5cb91a80f641dff88be471d2e2d0880c88"
+      "bytes": 12214,
+      "sha256": "48fcd07dc7132716008ae10983161cff26fa32ad77f9bf8642942170f8a502dc"
     },
     {
       "path": ".github/workflows/produced-arsenal-assets.yml",
-      "bytes": 17830,
-      "sha256": "a7feaf1863010a3d792c848a77d555457730388ad24159a31f21b4dec71e06eb"
+      "bytes": 18019,
+      "sha256": "3c532a1087f0f8b0a00fc7ce1a5524ea76a1d23a46058a123d28dcbc3fe3d684"
     },
     {
       "path": ".github/workflows/reserve-hunt-tactics.yml",
-      "bytes": 61377,
-      "sha256": "2044dbb77030b16ae7094460ec00181c763275ab8115ffe1dcc0cc1c885c9e2f"
+      "bytes": 61417,
+      "sha256": "73e683530ad80e68f77ab6e53a4a4f5294618e7d17b636ba8be7e7d102055d94"
     },
     {
       "path": ".github/workflows/ship-boarding-v2.yml",
-      "bytes": 10077,
-      "sha256": "61145b77a170490440a87f428caf1b70d2e7a55548d8bcaa119839468b0c5ddd"
+      "bytes": 10103,
+      "sha256": "4451bcd5161da205b1e4d1864e5119dce7ba467f4d51486e8cf48c0c3038eee3"
     },
     {
       "path": ".github/workflows/ship-interior-25d.yml",
-      "bytes": 10266,
-      "sha256": "84d8fe70e37de8e02abe27bdae7796c35799a1dc9371a32d2df9f01e0ef1f7b1"
+      "bytes": 10292,
+      "sha256": "1b19aac66d2fcba7907c6309f0528b636b165b8f5d40b3d5e5c4386ccbe59890"
     },
     {
       "path": ".github/workflows/ship-motion.yml",
-      "bytes": 15872,
-      "sha256": "539fb87aab0fb44b065bb7a67b2abbcd095f4a8c0cd3198c3e041cd48c4e2e86"
+      "bytes": 15898,
+      "sha256": "47e31739942a3975ef467599555eeac9b98663fc2932448a1325be202456236f"
     },
     {
       "path": ".github/workflows/space-map-v4.yml",
-      "bytes": 4192,
-      "sha256": "794897ef3d19323ca4d7dd75172e684626b87a8fe94577bc48cd30c502b45e81"
+      "bytes": 4218,
+      "sha256": "c74e33562f20a4d58f9be75e728b31d91df23bcb937725e5fa7d9942e741179d"
     },
     {
       "path": ".github/workflows/space-v11-boarding.yml",
-      "bytes": 4625,
-      "sha256": "4f018d8116749a35bb8658d7dd7cc419fa9a78f0c603a10bbeef614c472d05f3"
+      "bytes": 4651,
+      "sha256": "ef5661359f33c21da87fe9456ebf0bd827b50c8312d79a6985d58ed1594cfd2c"
     },
     {
       "path": ".github/workflows/spiderman-skinner-clinical-v1.yml",
@@ -320,28 +320,28 @@
     },
     {
       "path": ".github/workflows/stealth-perception.yml",
-      "bytes": 1976,
-      "sha256": "8a978be8f66738a855d0c71ffc2c2e597b45f4ae602cf6946ba709750e13d327"
+      "bytes": 2085,
+      "sha256": "396c212616b88ecd79fe03515538fc1ea3289df80e21dbb9d62761ba999b1a54"
     },
     {
       "path": ".github/workflows/stealth-reconciliation.yml",
-      "bytes": 5002,
-      "sha256": "32dc63fa4835d57b4bd5562f9dd32feb0f14068ff555dd2bf492179e592e04ee"
+      "bytes": 5085,
+      "sha256": "40b58735a3b5352e986e8dcc667fd550e16e283d3e87df0314bd8199a2f8ddc7"
     },
     {
       "path": ".github/workflows/sys02-route-return.yml",
-      "bytes": 24377,
-      "sha256": "0cd45ec5bbb7cd2c15eac9626d288443fe6b4315a20b75fd4c834eb02583cd68"
+      "bytes": 24403,
+      "sha256": "fb3f7c3ebd7cadb46436f5780eecf1b269e7837a3afb76dcac424d9e03783e1d"
     },
     {
       "path": ".github/workflows/sys17-contact-radio-v1.yml",
-      "bytes": 3538,
-      "sha256": "440e6b55018e5155354695ee5d44788ced31ed5225de3dab40d99f7bd80fc137"
+      "bytes": 3647,
+      "sha256": "7f02d7d7618232704718f283867b949798de523e302d63812b287299e6fa7e37"
     },
     {
       "path": ".github/workflows/the-pit-guide-extensions.yml",
-      "bytes": 3188,
-      "sha256": "4b4d577572c613afe28b1fc58774728c72de13b0c9ea46b4f808dc0511753ec6"
+      "bytes": 3214,
+      "sha256": "9ffbdb2c01392746dfd44a5c234892fc12f82564dd28abb0977cbab4e28f8a1a"
     },
     {
       "path": ".github/workflows/the-predator-2018-art-lot01.yml",
@@ -350,63 +350,63 @@
     },
     {
       "path": ".github/workflows/v115-four-modes-web-lock-v151.yml",
-      "bytes": 3761,
-      "sha256": "88b829f08565296c853d9419bbca98db83faa8034ef82bfa27f22ca5967f5357"
+      "bytes": 3844,
+      "sha256": "6dce6f1f3bc9d91d13d2bc357e3aceebd492d32c4ae97b5c255b3b1a95c5ccc4"
     },
     {
       "path": ".github/workflows/v115-last-contact-outer-lock-v150.yml",
-      "bytes": 5508,
-      "sha256": "4d2219c686635a7e1b87806a59ff053580f1717830a431c63583368cc3f60685"
+      "bytes": 5591,
+      "sha256": "967ec798ba8cde50f2eaed5a2bc17c30f1d6846bd840031738b7f64d9df4b08a"
     },
     {
       "path": ".github/workflows/v115-lock-stealth-integration.yml",
-      "bytes": 3222,
-      "sha256": "240b245b5c00de7108926ee6a8514098578d969b073a0cdc3ef8b897b882a2ad"
+      "bytes": 3305,
+      "sha256": "6a4ddc6abfb5fb515dad06d28564659a5778135a04472029b523728f0e479fb7"
     },
     {
       "path": ".github/workflows/v115-outer-lock-integration.yml",
-      "bytes": 3514,
-      "sha256": "91157bbd232b0f21c19e879d8402b09def1e1ad1f3e08a7a760515c5e32bd198"
+      "bytes": 3597,
+      "sha256": "498bfcd1099e0697dc2f90ed36e1ca02ac97e09ef1ec5de05dac8bd3d110c8d2"
     },
     {
       "path": ".github/workflows/v152-current-parent-integration.yml",
-      "bytes": 2989,
-      "sha256": "1daa28e83131d573020cac37763ecf40706ecfa3f28d7abfa89fd63b9fc1bcee"
+      "bytes": 3072,
+      "sha256": "482b8412e07c5e421803f767b9872991bf144630b6c9d1662f25b4bebcd32898"
     },
     {
       "path": ".github/workflows/v152-four-mode-provenance.yml",
-      "bytes": 5198,
-      "sha256": "889abbc51bd58c30aa3650ba03521b03fdf5027fef7fa6ada736ba6f67cbc105"
+      "bytes": 5281,
+      "sha256": "c22e6b3418348d5d624222aadcc20f7b6fcf336c2307386516a15f8b46077963"
     },
     {
       "path": ".github/workflows/wolf-castle-arrival.yml",
-      "bytes": 7931,
-      "sha256": "0a38fd3ed2bbcbad2607f8e8182b112764d3d6e74d38a7ef3144676e59539eea"
+      "bytes": 7957,
+      "sha256": "d37a70ef7f7b39d13b723fe6a98d3c93340b02a36484e92da52a3420fda2ce52"
     },
     {
       "path": ".github/workflows/yautja-cadet-training-v23.yml",
-      "bytes": 6460,
-      "sha256": "32e3ff9db6b1041684ed3dfc6f5604dcedf1351300e8a354be0e49a38a3f0a14"
+      "bytes": 6486,
+      "sha256": "13e4f4e9bba3d61b7664fb073f25bd98454dd99696a4809131da25071c370baf"
     },
     {
       "path": ".github/workflows/yautja-canonical-heroes-v20.yml",
-      "bytes": 7196,
-      "sha256": "9471483862963501316bba82511a6ef1679517bca0d8e52334a56432659ad500"
+      "bytes": 7222,
+      "sha256": "a123101d6fd062227b52aafa7782206ce1093dccdd79b92294e4de8e466333bc"
     },
     {
       "path": ".github/workflows/yautja-companion-loyalty-v26.yml",
-      "bytes": 4229,
-      "sha256": "ec2fe1937ff23036fd0760956377319ee36ec93c0a2fae2fbfece1bdbc263322"
+      "bytes": 4255,
+      "sha256": "17723bd4758b28c6641d7a126e31af68ee7a223fb84a3d3e071cedb9be0c6f8f"
     },
     {
       "path": ".github/workflows/yautja-companion-mastery-v22.yml",
-      "bytes": 4261,
-      "sha256": "1af272cd451a15dd770f50e08d6207315fbc32ca9bf8bba831c24d55b9f31455"
+      "bytes": 4287,
+      "sha256": "e2244d171f32e94518dd5c2cbe4f706d74a05a83eb4c9365d403cd6a24625931"
     },
     {
       "path": ".github/workflows/yautja-companion-melee-kit-v27.yml",
-      "bytes": 7779,
-      "sha256": "29c2671a2390d26559053f64caf3801f3bdecdbaf4458b0cb0ebfb74e3cf9603"
+      "bytes": 7805,
+      "sha256": "febeadf15753b3ef44e1b08f02ecb494a83d00ee177e49c87ae1cc4ff30efe87"
     },
     {
       "path": ".github/workflows/yautja-face-fx-v267.yml",
@@ -415,18 +415,18 @@
     },
     {
       "path": ".github/workflows/yautja-historical-v13.yml",
-      "bytes": 5469,
-      "sha256": "9fa44243030fc0f541d001dbfe0f3b2c469bfaab3cd514c17a87815d79fb9333"
+      "bytes": 5495,
+      "sha256": "54c3d6111d9bc3dade6bdd3ad8bf8bacf79ac77350ce77a37b5ab8332d07f56d"
     },
     {
       "path": ".github/workflows/yautja-hull-paints-v15.yml",
-      "bytes": 3560,
-      "sha256": "b07923a5c4f326b9deb96c604c14c723ab5c29220fcd6784f5237895a54615d6"
+      "bytes": 3586,
+      "sha256": "d0524b62ea9b9ecd6eef58151ec47cdf762e7789fac83407730cf7c729a31b48"
     },
     {
       "path": ".github/workflows/yautja-triad-tactics-v25.yml",
-      "bytes": 3313,
-      "sha256": "18cbfbff8014a21030c1f6a063593c4f7b43b506d412366f0964b728d99fb0ca"
+      "bytes": 3339,
+      "sha256": "7d4f70de89e110fb95ee4c2a902a3b456a83f366dabb91868ee90df790ba2b71"
     },
     {
       "path": ".github/workflows/yautja-universal-colors.yml",
@@ -435,8 +435,8 @@
     },
     {
       "path": ".github/workflows/yautja-vehicle-livery-v20.yml",
-      "bytes": 5532,
-      "sha256": "23a3d592061318723a6fd9c156da552e1e362ba8bb3678261c141633ce97ef6c"
+      "bytes": 5558,
+      "sha256": "dd1159180a43e4485e2ce0aa44b420eea951fb5434abe439b72874c10bb92dac"
     },
     {
       "path": ".openai/hosting.json",
@@ -3185,8 +3185,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1256990,
-      "sha256": "ed4c67330e81fede94af0e9e430f3a7e3dee035f0888b1da8d852c16404033ca"
+      "bytes": 1267490,
+      "sha256": "e0f8af7c1e7482126b64a80b5d9e7bed2e69936d6633d79f5d7831063dfadfcb"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3280,8 +3280,8 @@
     },
     {
       "path": "app/game/HunterAssembliesForgeV188.tsx",
-      "bytes": 18902,
-      "sha256": "3d6f46434b90c7a3281a2c8808f75057350974348503ba352b53d9456ae2f7fb"
+      "bytes": 19046,
+      "sha256": "594909b1d76911c9236c2cb05ad0006d1773db656731199f33e39d40141bff18"
     },
     {
       "path": "app/game/HunterChromaticForgeV113.module.css",
@@ -3340,8 +3340,8 @@
     },
     {
       "path": "app/game/HunterLookBasics.tsx",
-      "bytes": 26910,
-      "sha256": "c708e843bf6fb18e14ebf017de91e63fba364c3356c727217b79dbad07f6889a"
+      "bytes": 27128,
+      "sha256": "cb0390db930e196f472c18fc3bf1591cada2f58cfe73af4de08fa4eefb8f694a"
     },
     {
       "path": "app/game/HunterMaskEyeOverlay.tsx",
@@ -3399,6 +3399,16 @@
       "sha256": "8c301930f29c076afe451754e9a06ab54b6ab251dfd64b5ebc0757aa1e0b6e9e"
     },
     {
+      "path": "app/game/HunterPlasmacasterWorkbenchV1.module.css",
+      "bytes": 3942,
+      "sha256": "9474f7fc2cfb738a6306782c264b5ee71fbf8124607145046762de0148895990"
+    },
+    {
+      "path": "app/game/HunterPlasmacasterWorkbenchV1.tsx",
+      "bytes": 12385,
+      "sha256": "92985d48096c79c9b6e489fa7940af38d290162c1ef6941269adccd58b7b49b7"
+    },
+    {
       "path": "app/game/HunterRearInspectionV180.module.css",
       "bytes": 1561,
       "sha256": "c718f32900051af9f541f2dadab62c3c0bf3aff201b6b5acc0886a523691ccf6"
@@ -3410,8 +3420,8 @@
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 88467,
-      "sha256": "30d3783354859a8293eb0b8e2f2063cb8084bb769f5206676c25a92bfdbdf38e"
+      "bytes": 92980,
+      "sha256": "14ad0b104ac230a12e5615e1ba781c499fd70d0ac7ad164025cc4a6d13f1d35c"
     },
     {
       "path": "app/game/HunterWorkshopHairV264.tsx",
@@ -7575,8 +7585,8 @@
     },
     {
       "path": "app/game/data/producedArsenal.json",
-      "bytes": 557142,
-      "sha256": "df92998cabea14544341d6a8c7043ac73f2179519284a287896e7511ff6a45dd"
+      "bytes": 557204,
+      "sha256": "fe119cab9d23d910307b4b8ad2697f6d862a11c295492ff37221d3021095ba0a"
     },
     {
       "path": "app/game/data/producedBodyStudies.json",
@@ -8505,8 +8515,8 @@
     },
     {
       "path": "app/game/hunterAssembliesV188.ts",
-      "bytes": 26075,
-      "sha256": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27"
+      "bytes": 26880,
+      "sha256": "c01421d9f2a69a177f212ccb8da0696d66725cfa5ca8fad0941b0fd0da0b6c53"
     },
     {
       "path": "app/game/hunterAssemblyEditingV249.ts",
@@ -8530,8 +8540,8 @@
     },
     {
       "path": "app/game/hunterCasterColorsV188.ts",
-      "bytes": 1810,
-      "sha256": "8ae0fcee49d0f5d6987e6ec855dfa2d515e080a6dc3aec73907bd6aaee82b44e"
+      "bytes": 3042,
+      "sha256": "6eadce72d18ca96fbaedbd815b88d49f2b927869fe1fd73cc4135ebc2c103295"
     },
     {
       "path": "app/game/hunterCasterKinematicsV1.ts",
@@ -8610,8 +8620,8 @@
     },
     {
       "path": "app/game/hunterEquipmentColors.ts",
-      "bytes": 1479,
-      "sha256": "576779bb78405f4104629fc6c8cb4773883124e392f815b3728b4aa3759e3233"
+      "bytes": 2248,
+      "sha256": "d749e07f99ff9a7003255e3d79892145a1b9b8dff6295722827218e6073a0d2c"
     },
     {
       "path": "app/game/hunterEquipmentReadinessV258.ts",
@@ -8665,8 +8675,8 @@
     },
     {
       "path": "app/game/hunterLookAppearance.ts",
-      "bytes": 2979,
-      "sha256": "d5db1413455b3bdd02e9a2aeba8e1edd314647b4f2dc980d18147f0542140f73"
+      "bytes": 3011,
+      "sha256": "517413271b2308b748ae1b1c0fe30f180784b5e3c7a59e990711630a4ea1a7a9"
     },
     {
       "path": "app/game/hunterLookOptions.ts",
@@ -8897,6 +8907,11 @@
       "path": "app/game/hunterPiecesV146.ts",
       "bytes": 17977,
       "sha256": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7"
+    },
+    {
+      "path": "app/game/hunterPlasmacasterWorkshopV1.ts",
+      "bytes": 3628,
+      "sha256": "5813a641e1d4e7c6f6f84f7fd6f303db0be45fea972291e9a1a8698b9f4bef03"
     },
     {
       "path": "app/game/hunterRig.ts",
@@ -10220,8 +10235,8 @@
     },
     {
       "path": "app/game/modularWeapons.ts",
-      "bytes": 7129,
-      "sha256": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe"
+      "bytes": 7743,
+      "sha256": "38c8797f95ca4b02486f88046514114c4e2f17be0203ea374c04c63315be3596"
     },
     {
       "path": "app/game/mountAppearanceArt.ts",
@@ -10680,8 +10695,8 @@
     },
     {
       "path": "app/game/producedArsenal.ts",
-      "bytes": 30521,
-      "sha256": "b197110fe6c76fb84986caa5ffa9777aaffee777ccb179d51ca9692fc3851e86"
+      "bytes": 32606,
+      "sha256": "735da58737b3b1f6f6151873c9d1950ccdf7e0c11fbe348ba654027c3595c6df"
     },
     {
       "path": "app/game/producedBodyStudies.ts",
@@ -14269,6 +14284,11 @@
       "sha256": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa"
     },
     {
+      "path": "app/game/systems/huntCasterMotionV1.ts",
+      "bytes": 3410,
+      "sha256": "4320ef8e93cd85b9f0183bd6a0da01ac6e1519cd4ed639ff24cf14c167efbb15"
+    },
+    {
       "path": "app/game/systems/huntCodeV1.ts",
       "bytes": 4988,
       "sha256": "9fecab31d6438fd5974d784f3295e2f51ac59143641d9fcb08c7612b49e724f0"
@@ -17160,8 +17180,8 @@
     },
     {
       "path": "app/game/userHunterVariants.ts",
-      "bytes": 38339,
-      "sha256": "18921575c7ec500ccd202eb1fd95127a493288db71e1eed5edf8764cb0a1be8a"
+      "bytes": 39184,
+      "sha256": "63dcab22afc092703c6ec659ee3d231e699a19875b7126a859ab0847490d6fb2"
     },
     {
       "path": "app/game/v6Visuals.ts",
@@ -24350,8 +24370,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 14623,
-      "sha256": "39b143286ce69d830e2aa01e75c86674d9f7cbc620dd130d2995b6db97801592"
+      "bytes": 15319,
+      "sha256": "fb4858f390d503045e1eef90e9a93d5c34e8607a680437ddc6d0970e43b7656d"
     },
     {
       "path": "postcss.config.mjs",
@@ -25166,12 +25186,12 @@
     {
       "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json",
       "bytes": 220356,
-      "sha256": "79505ee7b7ec14aa3b8c91bd1299d4d9d9bd2bddf2cafa6d7c36f947586af9f6"
+      "sha256": "6a65032f3986582260513ebf82bb7f3238bad16f9387d9bd8d5da63e0e7328ea"
     },
     {
       "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
       "bytes": 663436,
-      "sha256": "9bb9b5bf043afa97bced87cbcc7fd7ef481d9d00bba944ec2ed56f42c74dff8f"
+      "sha256": "30bc49464f4094d51172c811c591d69a7d32da000d67d80015c69ab087e72aff"
     },
     {
       "path": "production/reserve-isles-v9-20261211/README.md",
@@ -25236,7 +25256,7 @@
     {
       "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
       "bytes": 2171616,
-      "sha256": "b98d369b71d173804227fcf593f3d72e75b0d4da7c3a502a19327c414982f814"
+      "sha256": "5d06136c420d88d7dfda2ef7f64c0fad736e89122b3b9a868158d47b41ee77f0"
     },
     {
       "path": "public/assets/comics/spiderman-skinner/bone-props.png",
@@ -39905,8 +39925,8 @@
     },
     {
       "path": "scripts/build-produced-arsenal-manifest.py",
-      "bytes": 99887,
-      "sha256": "306b5d59f7de1a4ae1d996480a4e3d05bbfcc8ef19753bed244b122752c998ee"
+      "bytes": 101963,
+      "sha256": "7f61f93630d4c5fe708ad55341b3d8a3b5c6ecf5d4e3225fa637d09c13124928"
     },
     {
       "path": "scripts/build-production-v94.mjs",
@@ -43745,8 +43765,8 @@
     },
     {
       "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
-      "bytes": 23738,
-      "sha256": "80a5337fb5062e450dcd1eb826740150412ec8dc9c8bf28d4df2f2dbb3ab6761"
+      "bytes": 23820,
+      "sha256": "d9f0a1b7f81577e168f48f6bc876847f9cb0774d4104d12675cb153f214ad509"
     },
     {
       "path": "tests/golden-angel-scabbard-v252.test.mjs",
@@ -44730,8 +44750,8 @@
     },
     {
       "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
-      "bytes": 8698,
-      "sha256": "07cb98454b6af308e6034a87ccfa82bbfa3217862c5f87b51c0824257e7069e4"
+      "bytes": 8744,
+      "sha256": "570f9c68120454bfe4ec5e1f2e41ff465a0d879ad4dccaadb1c6d644de142e44"
     },
     {
       "path": "tests/hunt-field-audio-context-v275.test.mjs",
@@ -44790,13 +44810,13 @@
     },
     {
       "path": "tests/hunt-hound-runtime-v147.test.mjs",
-      "bytes": 14349,
-      "sha256": "e0abef9ba6cfe3f9fdedf6b8fed236154de0277d0659ce34fd398e67a1344249"
+      "bytes": 14396,
+      "sha256": "198b4d70a3a891e5391892b407cc63655080bf825ab18cfff01ac04d5807878a"
     },
     {
       "path": "tests/hunt-input-runtime.test.mjs",
-      "bytes": 15438,
-      "sha256": "59870884c3a1d86301da69c6cff37804d931cb71142875a16f1424b146f81fe1"
+      "bytes": 16105,
+      "sha256": "a7c326300c6fdef0d7a687109010fd4989d741abb9e3d8bcfa92e0994e6af3b9"
     },
     {
       "path": "tests/hunt-insertion.test.mjs",
@@ -44805,8 +44825,8 @@
     },
     {
       "path": "tests/hunt-jump-assist-runtime.test.mjs",
-      "bytes": 26247,
-      "sha256": "019b8a1a127f496c4e46205a63a0a07cf841162fbf9cf859c200a947efa19660"
+      "bytes": 26356,
+      "sha256": "ebd9703e6a2709a683ba719a5bf915b01b0982001243256dd852db940faf9dcc"
     },
     {
       "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
@@ -45015,8 +45035,8 @@
     },
     {
       "path": "tests/hunter-caster-colors-lot14.test.mjs",
-      "bytes": 11373,
-      "sha256": "c1492813fe2563e0874097d2130331bcb9b9c353151e764ea725433981a19420"
+      "bytes": 11439,
+      "sha256": "4d9489f628cf7f2a84f6fcbf6854571b7cce33bc7bb5861c2f0b3bff54c3efb6"
     },
     {
       "path": "tests/hunter-city-caster-catalogue-v259.test.mjs",
@@ -45065,8 +45085,8 @@
     },
     {
       "path": "tests/hunter-equipment-colors.test.mjs",
-      "bytes": 15225,
-      "sha256": "44427d320ab09b3a47ec74e37824ed3b936c8fb2ca9a404fb774929a18fe2748"
+      "bytes": 15302,
+      "sha256": "931887e5248880deb95813082f7bde537b4644560ea10eb6e38cc1db1cc40cf6"
     },
     {
       "path": "tests/hunter-equipment-hunt-integration-v258.test.mjs",
@@ -45280,8 +45300,8 @@
     },
     {
       "path": "tests/isles-optics-clock-v272.test.mjs",
-      "bytes": 13797,
-      "sha256": "e9b325e07fba1fe2392088fecdcd2c25246189e24ea7c500636a624dafcfa79e"
+      "bytes": 13836,
+      "sha256": "30354ae4266f71151bd9d26c2453f08efedb27a98abb25de0b9faafbfaf62416"
     },
     {
       "path": "tests/isles-parity-v268.test.mjs",
@@ -45845,13 +45865,13 @@
     },
     {
       "path": "tests/planetary-native-regions-v2.test.mjs",
-      "bytes": 28825,
-      "sha256": "77f072d20c410c3974c0a1c61d0a033399ceff7c9bbf885b4ea959650a13b1c9"
+      "bytes": 28941,
+      "sha256": "f92a598964cef5a7cedce995f71f95d0335a6485c301450d18bf000befc9d37b"
     },
     {
       "path": "tests/planetary-native-scene-v1.test.mjs",
-      "bytes": 20967,
-      "sha256": "cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba"
+      "bytes": 21083,
+      "sha256": "97fbcedeab8fa18a04dbb644151cf6f7d84d31b4da2a241c213b9220f2b61e31"
     },
     {
       "path": "tests/planetary-navigation-live-v1.test.mjs",
@@ -45925,8 +45945,8 @@
     },
     {
       "path": "tests/produced-arsenal-aim.test.mjs",
-      "bytes": 93435,
-      "sha256": "a22ab24712ed2a35bef04d21b8a5f38429bf8fd79c6258003328e7327381c8e9"
+      "bytes": 101458,
+      "sha256": "3e1b1d5cc38566434e25823af056cadcb3a79b8443f4090a2a46b4ad0a7b20e9"
     },
     {
       "path": "tests/produced-arsenal-ci-inputs.test.mjs",
@@ -45935,8 +45955,8 @@
     },
     {
       "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
-      "bytes": 71221,
-      "sha256": "8c1e9108313faa1477cd812dbc5205eabccdbbad18a34070af9764ed24a38cc8"
+      "bytes": 71428,
+      "sha256": "879314f9f62a147f5f2f100b99389553947a1be1bf20e69303e865b8099d29b0"
     },
     {
       "path": "tests/produced-arsenal-render.test.mjs",
@@ -45945,8 +45965,8 @@
     },
     {
       "path": "tests/produced-arsenal-wrist-side.test.mjs",
-      "bytes": 28297,
-      "sha256": "4614964435b6946718f92d6a27aa9640e5efc66120bb9a5e588404470e974f76"
+      "bytes": 28582,
+      "sha256": "6605f62008cdcb5a2573e27dadc06950436da99ec1ba6c6cf4c47aaf4862e95d"
     },
     {
       "path": "tests/produced-bow-nocking-lot16.test.mjs",
@@ -46555,8 +46575,8 @@
     },
     {
       "path": "tests/user-hunter-variants.test.mjs",
-      "bytes": 59574,
-      "sha256": "c48e4bfa2727dc879169b94497b367eafe9ab93319102c2fcbff7a4c151361aa"
+      "bytes": 59650,
+      "sha256": "08b5abeae0e4ee65affc953f8440d8b4b340ee4b795b7e9b30787f28b44da104"
     },
     {
       "path": "tests/vercel-static-compaction-v87.test.mjs",
