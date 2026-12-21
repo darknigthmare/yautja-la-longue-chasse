@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9575,
-  "bytes": 3647357905,
+  "files": 9577,
+  "bytes": 3647372399,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3540,8 +3540,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 657303,
-      "sha256": "d291769cdc5096af1b36152d3903778954eab53b2b3a58be3860fa0c60c3e7b2"
+      "bytes": 660093,
+      "sha256": "7cdeaec16a3145c9a4397482c4699f7459097ef0508296e685ffe2a2f116d872"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6704,6 +6704,11 @@
       "sha256": "1d22258fdf30aa299b06ae19c97d0babe5b339a8389afc7eae0f1229205f7952"
     },
     {
+      "path": "app/game/data/islesBossArenaV1.json",
+      "bytes": 1124,
+      "sha256": "83f3eb6449c30a6f50feb384fad71b0125459f1384cd4ef5a58ebfcf05c55af0"
+    },
+    {
       "path": "app/game/data/islesBossesV1.json",
       "bytes": 6915,
       "sha256": "ceb7e384139758ba02a98651d75a7a5361251951ca78e384109493e2d68a0c36"
@@ -7025,8 +7030,8 @@
     },
     {
       "path": "app/game/data/islesReverseHuntTrainingV1.json",
-      "bytes": 4463,
-      "sha256": "71f33f67bc89f9a5741721122ea95951c63ed8f6775277fe6ba9d4b322655891"
+      "bytes": 6028,
+      "sha256": "71c1ed6f8cea2a8a443476e75e11ea88355501573f20c9d78f51addc09648c59"
     },
     {
       "path": "app/game/data/islesReverseHuntV1.json",
@@ -9319,6 +9324,11 @@
       "sha256": "6f558d5498f44423c0bbe80f79855edb949e446bab523e7fae9494d85385a0a2"
     },
     {
+      "path": "app/game/isles/islesBossArenaV1.ts",
+      "bytes": 4096,
+      "sha256": "e671a52c3376d2cadfee44feae00bc0b509ebb972442ec76b5df177146adaf0e"
+    },
+    {
       "path": "app/game/isles/islesBossSpoilsV1.ts",
       "bytes": 3914,
       "sha256": "99ae2ecc02fe83f193da7e7cab67a198c82bd6ffbba510e48a9aab731f5a16f7"
@@ -9900,8 +9910,8 @@
     },
     {
       "path": "app/game/isles/islesReverseHuntTrainingV1.ts",
-      "bytes": 15156,
-      "sha256": "85f5158673e11100832c1fff8eb32f6e13b981aee1461eb0a20a28f2c1a13866"
+      "bytes": 19941,
+      "sha256": "93b99172d4b23b4391da1c9ff9eef47c8f1c6a43670769bc4f33dcfbb3371e5e"
     },
     {
       "path": "app/game/isles/islesReverseHuntV1.ts",
@@ -9920,8 +9930,8 @@
     },
     {
       "path": "app/game/isles/islesReverseTrainingHostV1.ts",
-      "bytes": 9268,
-      "sha256": "432f75e5fa89fee9e0d8ce25a99c578e6a14b24f1d0ebe96f5189484ab5b8c31"
+      "bytes": 9402,
+      "sha256": "17353ccec35745ccfe910a878356677096a15b74c802752bc0580da3ef93dc6d"
     },
     {
       "path": "app/game/isles/islesRoomModesV1.ts",
